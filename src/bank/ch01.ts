@@ -1,0 +1,473 @@
+import { projectileY, radians } from '../rigs/physics'
+import { book, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
+import type { Chapter } from './author'
+
+const physics='https://openstax.org/books/university-physics-volume-1/pages/'
+const units=book(physics+'1-3-unit-conversion','Use the stated nominal values and SI prefix definitions. Ignore measurement uncertainty unless specified.',{
+  diagnostic: ({b})=>one(
+    b?'Which reading could describe how fast a belt moves past a scanner?':'Which measurement describes the rate a parcel crosses the floor?',
+    b?'35 cm/s':'1.2 m/s',
+    [[b?'35 cm':'1.2 m','A ruler gives a distance. Speed also needs the time taken to cover it.','dimension'],
+     [b?'35 s':'1.2 s','A timer alone cannot distinguish two parcels covering different distances in the same interval.','dimension'],
+     [b?'35 cm/s²':'1.2 m/s²','This describes how speed or direction changes. Count the time factors.','dimension']],
+    'Decide which quantity belongs in the numerator.',
+    'Speed is distance traveled divided by elapsed time.',
+    'Dividing a length by a time gives speed. A second time factor in the denominator instead describes acceleration.'),
+  concept: ({b})=>one(
+    b?'A sensor display changes from seconds to milliseconds. The delay stays fixed. What happens to the displayed number?':'A caliper changes from meters to millimeters while still gripping the same block. What happens to the number?',
+    'It grows by a factor of 1000.',
+    [['It falls by a factor of 1000.','A shorter unit fits more times into the same measured quantity.','inversion'],
+     ['It stays the same.','The physical quantity stays fixed. The display now counts smaller units.','quantity-unit'],
+     ['It grows by a factor of 100.','A factor of 100 belongs to centi. Check the scale for milli.','prefix']],
+    'The numerical reading times the unit must stay constant.',
+    'The prefix milli means one thousandth.',
+    'The new unit is one thousandth as large. It takes 1000 times as many of them to represent the same physical quantity.'),
+  apply: ({pick})=>{
+    const mm=pick(600,450,720,540,360), ms=pick(250,300,400,600,120)
+    return calc(
+      `A camera records a parcel crossing ${mm} mm in ${ms} ms. Find its mean speed in meters per second.`,'m/s',mm/ms,
+      [[mm/ms/1000,'Converting only the length leaves milliseconds in the denominator. Express the duration in seconds as well.','prefix'],
+       [mm/ms*1000,'This result fits millimeters per second. Express the camera distance in meters too.','prefix']],
+      'Convert both sensor readings before dividing.',
+      'Divide each reading by 1000. Notice how the two scale factors cancel in the quotient.',
+      `${mm/1000} m / ${ms/1000} s = ${fmt(mm/ms)} m/s. A millimeter per millisecond has the same size as a meter per second.`,
+      {min:0,label:'Mean speed'})
+  },
+  debug: ({pick})=>{
+    const n=pick(50,80,20,35)
+    return one(
+      `A square label measures ${n} mm on each side. A report converts ${n*n} mm² to ${fmt(n*n/1000)} m². What went wrong?`,
+      'Both side lengths need conversion, so divide the area by a million.',
+      [['The number is already right.','A square meter contains 1000 rows of millimeter squares, each with 1000 columns.','area-scale'],
+       ['Multiply the area by 1000 instead.','A square meter covers many square millimeters. The same label needs a smaller number in square meters.','inversion'],
+       ['Divide by a billion because the label is a physical object.','A third factor of length would convert volume. Here only width and height enter the area.','dimension']],
+      'Convert each side to meters and multiply.',
+      'Squaring a length also squares the conversion factor.',
+      `The label covers (${n/1000} m)² = ${fmt((n/1000)**2)} m². Each factor of length contributes a factor of 1/1000.`,{purpose:'interpretation'})
+  },
+  exit: ({pick})=>{
+    const t=pick(120,90,150,180), v=pick(18,12,24,30)
+    return calc(
+      `A brake closes ${t} ms after the photoeye trips. A package keeps moving at ${v} m/min until then. How many millimeters does it travel before braking begins?`,
+      'mm',v*t/60,[
+        [v*t,'This treats the speed reading as meters per second. The belt specification is per minute.','time-base'],
+        [v*t/60000,'That distance is in meters. Check the requested display unit.','scale'],
+      ],
+      'First find meters traveled in one second.',
+      'Multiply v/60 by t/1000. The product is in meters.',
+      `${v} m/min = ${fmt(v/60)} m/s. In ${t/1000} s the parcel travels ${fmt(v*t/60000)} m or ${fmt(v*t/60)} mm. This is travel before the brake engages.`,
+      {min:0,label:'Travel'})
+  },
+  transfer: ({pick})=>{
+    const pixels=pick(120,200,80,250), dist=pick(48,150,20,75), count=pick(36,40,72,60)
+    return calc(
+      `A robot camera sees a reference strip ${dist} mm long spanning ${pixels} pixels. A loose connector in the same plane lies ${count} pixels to the right of its target. How far apart are their centers in mm?`,
+      'mm',dist*count/pixels,[
+        [pixels*count/dist,'Track which ratio converts a pixel count into a physical distance.','inversion'],
+        [count,'The strip spans different counts of pixels and millimeters. Use its measured scale before reporting distance.','calibration'],
+      ],
+      'Find the span represented by one pixel at the object plane.',
+      'Use the known length over the calibration pixel count so that pixels cancel.',
+      `The scale is ${fmt(dist/pixels)} mm/pixel. Multiply by ${count} pixels to obtain ${fmt(dist*count/pixels)} mm. A change of depth could invalidate this calibration.`,
+      {min:0,label:'Separation',assumptions:'Uniform image scale. The camera looks squarely at the plane. Ignore lens distortion.'})
+  },
+  test1: ({b,pick})=>{
+    const L=pick(1.5,1.2,2.4,1.8), s=b?450:300
+    return calc(
+      b?'Use the belt log to express the marker speed in kilometers per hour.':
+        `A marker advances ${L} m every ${s} ms. The service menu expects km/h. What value belongs there?`,
+      'km/h',L*3600/s,[
+        [L*1000/s,'That gives meters per second. The menu has a different length and time scale.','time-base'],
+        [L*1000/s/3.6,'Try converting a one-meter-per-second speed to meters covered in one hour.','inversion']],
+      'Convert the elapsed time to seconds first.',
+      'Each meter per second represents 3600 meters or 3.6 km in an hour.',
+      `The measured speed is ${L}/${s/1000} ≈ ${fmt(L*1000/s)} m/s. Multiply by 3.6 for ${fmt(L*3600/s)} km/h.`,
+      {label:'Marker speed',min:0,...(b?{figure:table(['Elapsed time (ms)','Travel (m)'],[[0,0],[s,L]],'Two observations from the belt encoder.')}:{})})
+  },
+  test2: ({b,pick})=>{
+    const loads=pick(48,36,72,60), mass=b?180:250
+    return one(
+      b?'The feeder runs continuously. Which estimate of total mass over an hour fits this sample?':
+        `A feeder passes ${loads} parts every minute. Each part is about ${mass} g. Which estimate of total mass in one hour fits a continuous shift?`,
+      `About ${Math.round(loads*mass*.06)} kg`,
+      [[`About ${fmt(loads*mass/1000)} kg`,'This is the mass in one minute. Extend the estimate through the full hour.','time-base'],
+       [`About ${Math.round(loads*mass*60)} kg`,'This total counts grams. The scale reports kilograms, each containing 1000 g.','prefix'],
+       [`About ${Math.round(loads*mass*.006)} kg`,'Check the order of magnitude with roughly fifty parts at a fifth of a kilogram each per minute.','scale']],
+      'Estimate kilograms per minute before scaling to the shift.',
+      'Multiply the part count by 60 for the hour, then by kilograms per part.',
+      `${loads} × 60 parts × ${mass/1000} kg/part gives about ${Math.round(loads*mass*.06)} kg. The supplied mass is approximate, so a long decimal would imply false precision.`,
+      {purpose:'model',source:physics+'1-5-estimates-and-fermi-calculations',...(b?{figure:table(['Sample duration','Count','Nominal mass'],[['1 min',loads,'180 g/part']],'One-minute production sample.')}:{})})
+  },
+  mixed: ({b})=>match(
+    `The ${b?'sorter’s':'test track’s'} recorder lost its field labels. Pair the unit with the physical quantity it can report.`,
+    [[b?'mm/s':'m/min','Speed'],[b?'μs':'ms','Delay'],[b?'cm²':'mm²','Area'],[b?'m/s²':'mm/s²','Acceleration']],
+    'Speed needs a length as well as a duration.',
+    'Inspect powers and denominators before looking at the prefixes.',
+    'Two lengths give area. Dividing a speed by another time gives acceleration.',
+    'Speed has units of length per time, delay has units of time, area is squared length and acceleration is length per time squared. Prefixes change the scale.'),
+  exam: ({pick})=>{
+    const density=pick(800,950,1200,750), V=pick(240,360,125,640)
+    return calc(
+      `A metering cell dispenses ${V} cm³ of oil with a density of ${density} kg/m³. What mass should the scale register in grams?`,'g',density*V/1000,
+      [[density*V,'One cubic centimeter is a millionth of a cubic meter. Convert the volume before converting the final mass to grams.','volume-scale'],
+       [density*V/1e6,'Your result may still be in kilograms. Check the scale display.','prefix']],
+      'Density times volume gives mass if the volume units cancel.',
+      'There are 100³ cubic centimeters in one cubic meter.',
+      `Convert the dose to ${fmt(V/1e6)} m³ and multiply by ${density} kg/m³. That is ${fmt(density*V/1e6)} kg or ${fmt(density*V/1000)} g.`,
+      {min:0,label:'Dose mass'})
+  },
+})
+
+const plane='Use a fixed floor frame, positive x to the right and positive y up the page. Angles increase counterclockwise from +x unless stated.'
+const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',plane,{
+  diagnostic: ({b})=>one(
+    `A parcel moves ${b?'down and right':'up and left'} across the camera view. What are the signs of its (x, y) displacement?`,
+    b?'(+, −)':'(−, +)',
+    [[b?'(−, +)':'(+, −)','These signs point along the return path. Read from the original tail to the head.','reverse'],
+     ['(+, +)','A magnitude is nonnegative, but each projection has its own sign.','sign'],
+     ['(−, −)','One coordinate increases. Trace the arrowhead relative to the tail.','sign']],
+    'Compare the arrow’s tail and head on each axis separately.',
+    'Right is positive x. Up is positive y.',
+    b?'The rightward component increases x while the downward component decreases y, giving (+, −).':'Travel to the left decreases x while upward travel increases y, giving (−, +).'),
+  concept: ({b})=>one(
+    `An arrow rotates ${b?'90°':'180°'} in the plane while its tail remains fixed. What must stay the same?`,
+    'The magnitude of the vector',
+    [['Both signed components','Try rotating an arrow that starts along +x and compare its horizontal projection before and after.','axis'],
+     ['The angle to the original x axis','Measure the direction twice using the same axis.','angle'],
+     ['The sum of the signed components','Test the component sum for an arrow initially pointing upward. A turn can change that sum.','sum']],
+    'Think of a rigid ruler pivoting about one end.',
+    'The squared projections add to the squared length.',
+    'The tip sweeps a circle at constant radius. Its coordinates change, but the square root of x² + y² remains fixed.'),
+  apply: ({pick})=>{
+    const m=pick(8,12,10,20,15), a=pick(30,120,240,330)
+    const x=m*Math.cos(radians(a)), y=m*Math.sin(radians(a))
+    return vector(
+      `A diverter nudges a package ${m} cm at ${a}°. Resolve the motion into signed x and y displacements.`,
+      [['x','cm',x],['y','cm',y]],[
+        [[y,x],'The horizontal projection lies beside the angle measured from +x. The vertical projection lies opposite it.','angle'],
+        [[x,-y],'Check whether the arrow ends above or below its tail.','sign'],
+        [[-x,y],'Check whether the arrow ends to the left or right of its tail.','sign']],
+      'Mark the quadrant before touching the calculator.',
+      'Use x = r cos θ and y = r sin θ in degree mode.',
+      `The components are ${m} cos(${a}°) ≈ ${fmt(x)} cm and ${m} sin(${a}°) ≈ ${fmt(y)} cm. Squaring and adding recovers ${m*m} cm².`)
+  },
+  debug: ({pick})=>{
+    const x=pick(3,5,6,8), y=pick(4,12,8,15), d=Math.hypot(x,y)
+    return one(
+      `A robot travels ${x} m left then ${y} m up. Its dashboard reports a straight-line offset of ${x+y} m from the start. Which reading should replace that offset?`,
+      `${d} m`,
+      [[`${x+y} m`,'This totals both legs. The straight line between their endpoints takes a shorter diagonal route.','path'],
+       [`${y-x} m`,'The moves lie along perpendicular axes. A move upward cannot cancel travel to the left.','axis'],
+       [`${d*d} m`,'The sum of squares has units of area. A final square root restores units of length.','dimension']],
+      'Draw a direct arrow from the start to the finish.',
+      'The two legs form perpendicular sides of a right triangle.',
+      `The offset magnitude is √((−${x})² + ${y}²) = ${d} m. The longer value ${x+y} m is the distance along the route.`,
+      {purpose:'interpretation'})
+  },
+  exit: ({pick})=>{
+    const x=pick(12,18,9,15), y=pick(7,5,4,11), u=pick(-3,-4,-6,-2), v=pick(4,2,7,3)
+    return vector(
+      `A pick head starts at (${x}, −${y}) mm. Its intended drop point is (${u}, ${v}) mm. What signed displacement should the controller command?`,
+      [['Δx','mm',u-x],['Δy','mm',v+y]],[
+        [[x-u,-y-v],'This would command a return trip. Subtract start from target on each axis.','reverse'],
+        [[u,v],'These are the target coordinates. The head already has a nonzero position before moving.','origin'],
+        [[u-x,v-y],'The starting y coordinate is negative. Subtracting its signed value adds its magnitude.','sign']],
+      'Draw the arrow tail at the current position.',
+      'Subtract the starting coordinate separately on each axis.',
+      `Δx = ${u} − ${x} = ${u-x} mm and Δy = ${v} − (−${y}) = ${v+y} mm. Add both changes to the start to check the destination.`)
+  },
+  transfer: ({pick})=>{
+    const drift=pick(.3,.4,.6,.5), speed=pick(.5,.6,.8,1.2)
+    return vector(
+      `A camera dolly runs on a platform sliding right at ${drift} m/s. The director wants the camera to move straight up the picture at ${speed} m/s relative to the floor. What (x, y) velocity should the dolly have relative to the platform?`,
+      [['Dolly x','m/s',-drift],['Dolly y','m/s',speed]],[
+        [[0,speed],'That command neglects the motion of the platform under the dolly.','reference'],
+        [[drift,speed],'An additional rightward speed reinforces the platform motion. The dolly’s horizontal component must instead cancel it.','sign']],
+      'Start by making the net horizontal speed zero.',
+      'Add dolly-relative and platform velocities to get floor velocity.',
+      `The platform contributes (${drift}, 0) m/s. The dolly must supply (−${drift}, ${speed}) m/s so the floor sees exactly (0, ${speed}) m/s.`,
+      {assumptions:plane+' The platform translates without rotating.'})
+  },
+  test1: ({b,pick})=>{
+    const dx=pick(4,6,8,12), m=dx*1.25, dy=(b?-1:1)*dx*.75
+    return calc(
+      b?'The tracker lost its y channel. Recover the signed y velocity from the remaining readings and direction.':
+        `A marker moves upward and to the right at ${m} m/s. Its rightward component is ${dx} m/s. Recover the signed upward component.`,
+      'm/s',dy,[
+        [-dy,'Squaring loses the sign. Check the logged direction before choosing a root.','sign'],
+        [(b?-1:1)*(m-dx),'Subtract squared components before taking the root. A diagonal is shorter than two perpendicular legs added together.','axis']],
+      'The full speed sets the hypotenuse of a velocity triangle.',
+      'Solve vᵧ² = v² − vₓ² and choose the sign from the direction.',
+      `The missing magnitude is √(${m}² − ${dx}²) = ${Math.abs(dy)} m/s. The marker moves ${b?'downward':'upward'}, giving vᵧ = ${dy} m/s.`,
+      {label:'Velocity y',...(b?{figure:table(['Speed','x component','Direction'],[[m+' m/s',dx+' m/s','Down and right']],'Recovered tracker channels.')}:{})})
+  },
+  test2: ({b,pick})=>{
+    const n=pick(40,60,30,80), a=b?60:30
+    const F=n/Math.cos(radians(a))
+    return calc(
+      b?'A guide rail needs the specified rightward force. Find the required total cable tension from its direction and the guide requirement.':
+        `A rope runs 30° above a horizontal track. Its rightward pull must be ${n} N. What tension must the rope carry?`,
+      'N',F,[
+        [n*Math.cos(radians(a)),'The horizontal pull is only a component of the cable tension. The full tension must be at least that large.','inversion'],
+        [n/Math.sin(radians(a)),'The angle runs from the horizontal to the cable. The adjacent leg is the horizontal projection.','angle']],
+      'Sketch the full tension along the cable.',
+      'The horizontal projection is T cos θ. Isolate T.',
+      `T = ${n} N / cos(${a}°) ≈ ${fmt(F)} N. The full tension exceeds the required horizontal component.`,
+      {label:'Tension',min:0,...(b?{figure:table(['Angle above +x','Required x force'],[['60°',n+' N']],'Cable and guide requirement.')}:{})})
+  },
+  mixed: ({b})=>many(
+    `A return stroke must exactly reverse the nonzero vector ${b?'(−5, 2)':'(2, −3)'} cm. Which operations work? Select all that apply.`,
+    ['Negate both components.','Rotate the original direction 180° at fixed length.'],
+    [['Swap the components.','Swap the entries and add them to the original vector. A true reversal leaves zero on each axis.','axis'],
+     ['Negate the longer component only.','Even the shorter component must return to its starting coordinate.','sign']],
+    'The outward and return vectors must add to the zero vector.',
+    'An opposite arrow has equal length and the opposite sign on every nonzero axis.',
+    'Changing both signs gives the additive inverse. A half turn does the same thing geometrically. Swapping coordinates or reflecting just one component leaves residual travel.'),
+  exam: ({b,pick})=>{
+    const x=pick(1,3,2), y=pick(4,7,5), t=b?-1:1
+    return one(
+      `An overhead tracker reports offsets from the same starting mark. Which frame shows the greatest straight-line separation from that mark?`,
+      'Frame C',
+      [['Frame A','A large horizontal coordinate alone may still give a short diagonal. Compare squared lengths.','axis'],
+       ['Frame B','Inspect both components, even if one is negative.','sign'],
+       ['All three are equally far.','Use the same origin and compare x² + y². The greatest sum gives the longest straight-line separation.','magnitude']],
+      'You only need a ranking. Square roots preserve order for nonnegative values.',
+      'Add the squared offsets in each row.',
+      `Frame A gives ${y*y} cm². B gives ${x*x+(y-1)**2} cm². C gives ${x*x+y*y} cm², the largest squared distance.`,
+      {purpose:'interpretation',figure:table(['Frame','Δx (cm)','Δy (cm)'],[['A',t*y,0],['B',-x,y-1],['C',x,-t*y]],'Three measured offsets.')})
+  }
+})
+
+const line='Straight track, positive to the right. Treat each described leg as uniform in its indicated direction. Turns take negligible time.'
+const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
+  diagnostic: ({b})=>one(
+    `A shuttle runs from home to the ${b?'left':'right'} stop and back home. Which trip quantity must be zero?`,
+    'Displacement',
+    [['Distance traveled','The wheels still roll on the return. Their odometer adds that travel to the outgoing leg.','path'],
+     ['Average speed','A positive path length divided by elapsed time cannot be zero.','path'],
+     ['Elapsed time','Even a return to the same coordinate takes time.','origin']],
+    'Compare the final and initial positions.',
+    'Signed displacement uses the two endpoints, even if the route includes a turn.',
+    'The final coordinate equals the starting coordinate. Their difference is zero even though the machine has covered a finite distance.'),
+  concept: ({b})=>one(
+    `A position trace stays entirely ${b?'below':'above'} zero and slopes ${b?'upward':'downward'} at a steady rate. Which statement about the motion is true?`,
+    b?'The parcel moves right from a negative coordinate.':'The parcel moves left from a positive coordinate.',
+    [[b?'The parcel must move left.':'The parcel must move right.','The sign of the coordinate locates the parcel. Follow how that coordinate changes to determine direction.','position-velocity'],
+     ['The parcel stays at rest.','Look for a horizontal segment in a position trace.','slope'],
+     ['The parcel is accelerating.','Compare the slopes in the first and last seconds.','slope']],
+    'Read position from height and velocity from slope.',
+    'A rising trace has positive velocity. A falling trace has negative velocity.',
+    `The sign of x locates the parcel. The ${b?'positive':'negative'} slope of x(t) indicates ${b?'rightward':'leftward'} velocity, regardless of where the origin lies.`,
+    {figure:plot('Time (s)','Position (m)',[[0,b?-4:4],[3,b?-1:1]],'A straight segment between two nonzero positions.')} ),
+  apply: ({pick})=>{
+    const r=pick(6,5,8,9), l=pick(2,7,4,12)
+    return vector(
+      `A package travels ${r} m right, then ${l} m left. Report total distance and signed displacement.`,
+      [['Distance','m',r+l,{min:0}],['Displacement','m',r-l]],[
+        [[r+l,r+l],'A retraced segment counts twice for travel but cancels in net progress.','path'],
+        [[Math.abs(r-l),r-l],'Imagine the total registered on an odometer while retracing the track.','path'],
+        [[r+l,l-r],'Check the positive direction assigned to the first leg.','sign']],
+      'Record each leg once as a length and once as a signed change.',
+      'Distance adds the lengths. Displacement adds the signed changes.',
+      `Distance = ${r} + ${l} = ${r+l} m. Displacement = ${r} − ${l} = ${r-l} m. The net change cannot exceed the distance in magnitude.`)
+  },
+  debug: ({pick})=>{
+    const slow=pick(1,2,3,4), fast=slow*3
+    return calc(
+      `A cart runs half the track at ${slow} m/s and half at ${fast} m/s. A report simply averages those speeds. Find the actual average speed over the full run.`,
+      'm/s',1.5*slow,[
+        [2*slow,'The slower half of the track takes longer, so it accounts for more of the total time.','weighting'],
+        [.75*slow,'You found one leg’s distance divided by total time. Include both legs.','path']],
+      'Choose a convenient distance for each half.',
+      `If each half is ${fast} m, the slow leg takes 3 s and the fast one 1 s.`,
+      `Total distance is ${2*fast} m in 4 s for that choice of scale. The mean is ${1.5*slow} m/s. More of the time was spent at the lower speed.`,
+      {min:0,label:'Trip speed',purpose:'interpretation'})
+  },
+  exit: ({pick})=>{
+    const start=pick(3,5,-2,7), final=pick(-1,2,-6,1), t=pick(4,6,5,3), mid=pick(6,8,2,10)
+    return calc(
+      `A position sensor logs a reversal. Find average velocity over the full ${t} s interval.`,
+      'm/s',(final-start)/t,[
+        [(2*mid-final-start)/t,'This uses the whole path length. Average velocity uses the final coordinate minus the starting one.','path'],
+        [final/t,'The carriage starts away from zero. Subtract the first reading before dividing by elapsed time.','origin'],
+        [(start-final)/t,'The final point is left of the start. The signed change in position is negative.','sign']],
+      'Only the first and last readings enter the net displacement.',
+      'Divide final position minus initial position by the elapsed time.',
+      `Average velocity = (${final} − (${start})) / ${t} = ${fmt((final-start)/t)} m/s. The intermediate turn would matter for average speed.`,
+      {figure:table(['Time (s)','Position (m)'],[[0,start],[1,mid],[t,final]],'Three track readings.'),label:'Average velocity'})
+  },
+  transfer: ({pick})=>{
+    const pitch=pick(.1,.2,.25,.5), p=pick(160,120,90,60), n=pick(40,45,30,25)
+    return calc(
+      `A 3D printer must track wear in its guide. The carriage advances ${p} encoder ticks then backs up ${n}. Each tick corresponds to ${pitch} mm. What sliding length should the maintenance counter add?`,
+      'mm',(p+n)*pitch,[
+        [(p-n)*pitch,'The return stroke retraces part of the path. It adds another pass of sliding contact over that length.','path'],
+        [p*pitch,'The return motion also rubs the guide. Include that stroke.','path']],
+      'Choose what matters for wear, even if the carriage returns home.',
+      'Every tick adds the same contact travel in either direction.',
+      `Count both strokes. (${p} + ${n}) × ${pitch} = ${fmt((p+n)*pitch)} mm. Net position would instead use the difference.`,
+      {min:0,label:'Sliding length',assumptions:'The carriage stays in contact and the encoder tracks actual travel without slip.'})
+  },
+  test1: ({b,pick})=>{
+    const x=pick(2,3,1,5), v=b?-2:2
+    return sketch(
+      b?'Sketch the shuttle position through each stage of its move. Use the initial coordinate in the first row.':
+        `A parcel starts at x = ${x} m. It travels right at 2 m/s for 2 s, rests for 1 s, then travels left at 2 m/s for 1 s. Sketch its position through all four time marks.`,
+      'Time (s)',[0,2,3,4],'Position','m',[x,x+2*v,x+2*v,x+v],[
+        [[0,2*v,2*v,v],'The shape matches the motion. Shift the curve vertically to the stated initial position.','origin'],
+        [[x,x+2*v,0,x+v],'When velocity is zero, the current position stays constant.','position-velocity']],
+      'The first ordinate is the initial position.',
+      'Add velocity times duration to each previous position, keeping the plateau during rest.',
+      `Starting at ${x} m, add ${2*v} m, then zero, then ${-v} m. The ordinates are ${x}, ${x+2*v}, ${x+2*v}, ${x+v} m.`,
+      b?{figure:table(['Time window','Command'],[['Start','x = '+x+' m'],['0–2 s','−2 m/s'],['2–3 s','Hold'],['3–4 s','+2 m/s']],'Drive command log.')}:{})
+  },
+  test2: ({b,pick})=>{
+    const d=pick(8,12,14,16), v=b?3:2
+    return calc(
+      b?'Two carts move on parallel lanes from the logged positions. When do their centers reach the same along-track coordinate?':
+        `Cart A starts at the origin moving right at 2 m/s. On a parallel track B starts at x = ${d} m moving left at 1 m/s. How long until they pass each other?`,
+      's',d/(v+1),[
+        [d/v,'The other cart moves during the approach. Both motions change the gap.','reference'],
+        [d/(v-1),'One velocity is negative. Subtract the signed velocities to find the rate at which the gap closes.','sign']],
+      'Write a position for each cart at the same time t.',
+      'Set vₐt = d − t, with lengths in meters and t in seconds.',
+      `The gap closes at ${v+1} m/s. Time until the center marks align = ${d}/${v+1} ≈ ${fmt(d/(v+1))} s.`,
+      {min:0,label:'Meeting time',...(b?{figure:table(['Cart','Start (m)','Velocity (m/s)'],[['A',0,3],['B',d,-1]],'Two carts on parallel lanes.')}:{})})
+  },
+  mixed: ({b})=>one(
+    `A service tech wants ${b?'motor run distance':'net position change'} from a signed velocity log. Which calculation gives the requested length, including reversals?`,
+    b?'Add speed times duration for each leg.':'Add signed velocity times duration for each leg.',
+    [[b?'Add signed velocity times duration for each leg.':'Add speed times duration for each leg.','A full return leaves zero displacement and positive travel. The requested total determines which one to keep.','path'],
+     ['Multiply the final velocity by the full elapsed time.','A sign change means the final command does not represent the entire run.','weighting'],
+     ['Add the velocities alone.','The result must have units of length. Each velocity reading needs a duration.','dimension']],
+    'Test the method on a short outward stroke followed by a matching return.',
+    'Each signed leg contributes vΔt to displacement and |v|Δt to distance.',
+    b?'Wear counts every stroke, so sum |v|Δt. A reversal adds distance even when net motion is zero.':'Net motion allows opposing strokes to cancel, so sum vΔt. A return stroke contributes negative motion if it runs to the left.',{purpose:'model'}),
+  exam: ({b})=>one(
+    `A logger reports an average speed of ${b?5:3} m/s and an average velocity of ${b?'+6':'−4'} m/s over the same interval. Which conclusion follows?`,
+    'At least one reading, unit or time window is wrong.',
+    [['A reversal alone explains the pair.','Retracing any segment adds distance while canceling some displacement. Average speed can only be larger than or equal to the magnitude of average velocity.','path'],
+     ['The two readings can differ arbitrarily.','Compare the straight path between endpoints with the actual path.','path'],
+     ['The origin must have been misplaced.','A coordinate offset cancels when you subtract two positions.','origin']],
+    'Both averages have the same positive time denominator.',
+    'A path cannot be shorter than the separation between its endpoints.',
+    'The magnitude of average velocity cannot exceed average speed. Here the claimed endpoint separation is larger than the claimed distance traveled.')
+})
+
+const gravity='Vertical axis positive up. Near Earth use g = 10 m/s² downward and neglect air resistance. Treat objects as points until contact.'
+const falling=book(physics+'3-5-free-fall',gravity,{
+  diagnostic: ({b})=>one(
+    `At the highest point of a tossed ${b?'ball':'tool pouch'}, what are its instantaneous vertical velocity and acceleration?`,
+    '0 m/s and −10 m/s²',
+    [['0 m/s and 0 m/s²','Gravity still acts at the top. It changes the velocity through zero and starts the descent.','velocity-acceleration'],
+     ['0 m/s and +10 m/s²','The positive axis points up. Gravity points toward Earth throughout the flight.','sign'],
+     ['−10 m/s and 0 m/s²','At reversal the vertical velocity passes continuously from a positive value to a negative one.','velocity-acceleration']],
+    'Separate the state of motion from its rate of change.',
+    'Gravity continues acting at the top of the path.',
+    'The vertical velocity changes sign through zero. The acceleration stays at −10 m/s² throughout the free flight.'),
+  concept: ({b})=>one(
+    `A dropped ${b?'sensor':'parcel'} and another object ${b?'three':'five'} times as heavy start side by side at rest. Which reaches the ground first?`,
+    'They arrive together.',
+    [['The heavier one because its weight is larger.','Doubling mass doubles the weight. In F/m those two factors cancel.','mass-gravity'],
+     ['The lighter one because it has less inertia.','The smaller mass also feels a proportionally smaller gravitational force.','mass-gravity'],
+     ['It depends on their surface areas.','Shape could affect air drag. This model leaves drag out.','model-scope']],
+    'Use the same acceleration for objects in the same gravitational field.',
+    'Free fall from rest covers a vertical distance gt²/2.',
+    'Mass cancels in a = −mg/m. With identical release conditions both objects follow the same vertical trajectory. Drag could change that result.'),
+  apply: ({pick})=>{
+    const t=pick(.4,.6,.3,.2,.5)
+    const d=-projectileY(0,0,t,10)
+    return calc(
+      `A parcel clears the edge of a horizontal belt with no initial vertical velocity. How far down is it after ${t} s? The receiving bin is well below this point.`,
+      'm',d,[
+        [10*t*t,'This uses the final vertical speed throughout the drop. The vertical speed begins at zero.','weighting'],
+        [10*t,'This is a final speed in meters per second. Use average speed times elapsed time to obtain distance.','dimension']],
+      'The initial vertical speed vanishes. Only the acceleration term remains.',
+      'For downward distance use gt²/2, a positive magnitude.',
+      `The average downward speed is (0 + ${fmt(10*t)})/2 = ${fmt(5*t)} m/s. Multiplying by ${t} s gives ${fmt(d)} m. Doubling flight time would quadruple the drop.`,
+      {label:'Drop',min:0})
+  },
+  debug: ({pick})=>{
+    const start=pick(6,8,10,12), end=pick(-2,-4,-5,-3), t=pick(2,3,5,6)
+    return calc(
+      `A horizontal cart starts at +${start} m/s and ends at ${end} m/s in ${t} s. Its software subtracts speeds and ignores the reversal. Find the correct signed average acceleration.`,
+      'm/s²',(end-start)/t,[
+        [(-end-start)/t,'The final velocity points left. Keep that sign inside the subtraction.','sign'],
+        [(start-end)/t,'On the right-positive axis, keep both velocity signs in final minus initial.','reverse']],
+      'Acceleration tracks change in signed velocity, including direction.',
+      'Use (final velocity − initial velocity)/elapsed time.',
+      `Δv = ${end} − ${start} = ${end-start} m/s. Divide by ${t} s to get ${fmt((end-start)/t)} m/s². The negative sign indicates acceleration to the left.`,
+      {source:physics+'3-3-average-and-instantaneous-acceleration',assumptions:'Horizontal track with positive direction right. Velocities use the same ground frame.',label:'Average acceleration'})
+  },
+  exit: ({pick})=>{
+    const v=pick(5,8,10,4), t=pick(.7,1.1,1.4,.6)
+    const y=projectileY(0,v,t,10)
+    return vector(
+      `A vertical launcher gives a marker +${v} m/s at y = 0. At ${t} s, find its height above the release mark and signed vertical velocity.`,
+      [['Height','m',y],['Velocity','m/s',v-10*t]],[
+        [[v*t,v],'That prediction omits the downward acceleration. Each second removes 10 m/s of upward velocity.','acceleration'],
+        [[y,10*t-v],'The marker can be above the launch mark and already descending.','position-velocity']],
+      'Compare observation time with time to reach the top.',
+      'Use y = v₀t − gt²/2 and v = v₀ − gt.',
+      `Height = ${v} × ${t} − 5 × ${t}² ≈ ${fmt(y)} m. Velocity = ${v} − 10 × ${t} = ${fmt(v-10*t)} m/s. The marker is above the origin on its way down.`)
+  },
+  transfer: ({pick})=>{
+    const h=pick(.8,.45,1.25,1.8), v=pick(3,5,2,4), t=Math.sqrt(2*h/10)
+    return calc(
+      `An inspection drone moves horizontally at ${v} m/s when it releases a bead ${h} m above a tray. At what horizontal distance ahead of the release point should the tray center be placed?`,
+      'm',v*t,[
+        [0,'The bead already has the drone’s horizontal velocity at release. Gravity changes only its vertical component.','inertia'],
+        [v*h/10,'Height divided by gravitational acceleration has units of seconds squared. Find a time first.','dimension'],
+        [v*Math.sqrt(h/10),'Compare the average downward speed with the speed just before landing.','weighting']],
+      'Use the same elapsed time for vertical and horizontal motion.',
+      'Solve h = gt²/2 for the positive time. Use constant horizontal speed.',
+      `The fall takes √(2 × ${h}/10) = ${fmt(t)} s. In that time the bead advances ${v} × ${fmt(t)} = ${fmt(v*t)} m. Horizontal speed alone does not change the flight time.`,
+      {source:physics+'4-3-projectile-motion',min:0,label:'Lead distance'})
+  },
+  test1: ({b,pick})=>{
+    const v=pick(4,7,8,5), t=b?.3:.2
+    const initial=b?-v:v
+    return calc(
+      b?'Use the released marker’s speed and direction in the test record. What is its signed vertical velocity at the reading time?':
+        `A marker leaves the launcher at +${v} m/s. What is its signed vertical velocity ${t} s later?`,
+      'm/s',initial-10*t,[
+        [initial+10*t,'Check the stated upward axis before adding the gravitational change.','sign'],
+        [-10*t,'This gives the gravitational change since release. Add it to the signed release velocity.','initial-condition']],
+      'Write an initial vertical velocity with its sign.',
+      'Gravity contributes −10t m/s for t in seconds.',
+      `Use v = ${initial} − 10 × ${t} = ${initial-10*t} m/s. Gravity reduces the upward component even during descent.`,
+      {label:'Velocity',...(b?{figure:table(['Release speed','Direction','Reading time'],[[v+' m/s','Down','0.30 s']],'A vertical drop test over a deep shaft.')}:{})})
+  },
+  test2: ({b,pick})=>{
+    const u=b?pick(9,11,7,5):pick(6,8,10,12), t=u/10
+    return calc(
+      b?'A capsule is launched vertically and returns to its launch height. Use the trace to find the maximum rise above the launch point.':
+        `A vertical launcher sends a capsule up at ${u} m/s. What maximum height does it gain before descending?`,
+      'm',u*u/20,[
+        [u*t,'The capsule slows uniformly from launch speed to zero. Use the mean of those two speeds during ascent.','weighting'],
+        [t,'This is the time to the top. Multiply that interval by the average upward speed to get the rise.','dimension']],
+      'Find the time when vertical velocity first reaches zero.',
+      'Multiply that time by the mean of the initial and final upward speeds.',
+      `Time to the top is ${u}/10 = ${t} s. Mean speed is ${u/2} m/s. Their product gives a rise of ${fmt(u*u/20)} m, the positive triangular area under the velocity trace during ascent.`,
+      {label:'Maximum rise',min:0,...(b?{figure:plot('Time (s)','Vertical velocity (m/s)',[[0,u],[t,0],[2*t,-u]],'A straight velocity trace through the apex.')}:{})})
+  },
+  mixed: ({b})=>order(
+    `A ball is tossed upward and caught back at its starting level. Arrange these records in time order for a launch speed of ${b?8:6} m/s.`,
+    [`Velocity is +${b?8:6} m/s.`,'Velocity is +2 m/s.','Velocity is zero.','Velocity is −2 m/s.',`Velocity is −${b?8:6} m/s.`],
+    'The first record after release must have positive velocity.',
+    'During a free flight, velocity changes by the same negative amount each second.',
+    'Sort the signed velocities from largest to smallest.',
+    'The ball starts upward, slows to zero, then speeds up downward. The signed velocity decreases throughout even though the speed eventually increases.'),
+  exam: ({b})=>one(
+    `A model for a falling tracker assumes a constant downward acceleration. The measured downward speed approaches a steady ${b?12:18} m/s over a long drop. What should the team investigate first?`,
+    'A speed-dependent upward drag force',
+    [['Whether the time axis begins at zero','Moving the origin shifts every time label equally and cannot flatten the velocity trace.','origin'],
+     ['Reversing the sign convention for velocity','Changing a sign reflects the graph without changing where it flattens.','sign'],
+     ['A larger constant acceleration','A larger constant acceleration would give a steeper straight line. The observed line is flattening.','acceleration']],
+    'Ask what the slope of the measured speed curve approaches.',
+    'At a steady descent the net force tends to zero although weight remains.',
+    'An upward drag that increases with speed can approach the weight and give terminal speed. A constant-acceleration model cannot predict this plateau.',
+    {purpose:'model',assumptions:'Near-Earth test at ordinary speeds. The sensor remains calibrated. The air is still and the tracker falls vertically.',source:physics+'6-4-drag-force-and-terminal-speed'})
+})
+
+export default {'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter

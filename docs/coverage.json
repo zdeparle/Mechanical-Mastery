@@ -1,0 +1,38 @@
+{
+  "baseline": "1f2f00d87ef7aaad71558ea3c99cee8f422b4b7b",
+  "edition": "2.0.0",
+  "branch": "rebuild/workshop",
+  "targets": {
+    "chapters": 12,
+    "lessons": 48,
+    "films": 48,
+    "labs": 12,
+    "experiments": 48,
+    "challenges": 12,
+    "families": 480,
+    "chapterForms": 24,
+    "cumulativeForms": 2,
+    "projects": 3
+  },
+  "verification": {
+    "data": "npm run audit:content",
+    "numerics": "npm test",
+    "types": "npm run typecheck",
+    "browser": "npm run e2e",
+    "release": "npm run audit:release",
+    "previewInventory": "/inventory.json"
+  },
+  "gates": {
+    "destination": "verified",
+    "opening": "guest browser checks passed",
+    "breadth": "written course, calculations and question bank in build",
+    "art": "16 drawings in use, additional visual production paused",
+    "films": "one local narrated proof, no films published",
+    "technical": "model and guide checks in tests",
+    "assessment": "five unit tests and three-engine learner journeys",
+    "accounts": "guest import and export tested, private sync pending",
+    "accessibility": "representative keyboard and motion paths tested, AA review pending",
+    "devices": "three browser engines on Mac, physical phone checks pending",
+    "production": "preserved original, pending release checks"
+  }
+}

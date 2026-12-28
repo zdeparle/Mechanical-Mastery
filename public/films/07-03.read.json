@@ -1,0 +1,148 @@
+{
+  "id": "07-03",
+  "version": "bc54e455d99a0da6",
+  "title": "Read a vibration from the printed wall",
+  "chapters": [
+    {
+      "title": "Light across the corner",
+      "description": "Side light catches a sequence of progressively shallower ridges after a sharp corner. Their spacing is nearly uniform. The model relates each ridge to one sideways oscillation of the toolhead.",
+      "lines": [
+        "Hold a freshly printed corner sideways to the light.",
+        "Several faint ridges follow the edge. Each one is shallower than the last.",
+        "Imagine the nozzle swaying sideways while it prints forward at constant speed.",
+        "If we doubled the mass of the head, how would the ridge spacing change?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "With stiffness, damping ratio and print speed fixed, how would a heavier head change the spacing?",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 80,
+          "damping": 0.02,
+          "amplitude": 0.4,
+          "trace": 0
+        },
+        "camera": "machine",
+        "fraction": 0.52
+      }
+    },
+    {
+      "title": "Release without a push",
+      "description": "A sideways offset of 0.40 mm compresses the model spring. The 0.20 kg head starts with zero lateral speed. The spring pulls it toward center. A viscous damper opposes motion.",
+      "lines": [
+        "Move the head 0.40 mm off center. Release it from rest.",
+        "The spring pulls it toward the middle.",
+        "At center, the spring force vanishes. The moving head carries straight through.",
+        "A damper resists that motion and takes energy from each swing.",
+        "On the graph, measure time from one positive peak to the next."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 80,
+          "damping": 0.02,
+          "amplitude": 0.4,
+          "trace": 0
+        },
+        "fraction": 0.105
+      }
+    },
+    {
+      "title": "A clock in the wall",
+      "description": "Successive positive peaks are 9.94 ms apart. At a hypothetical forward print speed of 100 mm/s, one oscillation would leave about 0.994 mm between ridges.",
+      "lines": [
+        "We find a period just under 10 milliseconds.",
+        "One divided by that period in seconds gives cycles per second.",
+        "That’s about 101 hertz.",
+        "At 100 mm/s, each cycle would mark nearly 1 mm of wall."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 80,
+          "damping": 0.02,
+          "amplitude": 0.4,
+          "trace": 0
+        },
+        "fraction": 0.25
+      }
+    },
+    {
+      "title": "Fit the spacing first",
+      "description": "A simulated reference and trial model start together. With a known 0.20 kg mass and trial stiffness of 60 kN/m, model peaks are separated by 11.48 ms. Timing error grows with each cycle.",
+      "lines": [
+        "Compare a trial spring with the simulated reference.",
+        "The trial peaks fall later each time. We need a stiffer spring.",
+        "Without damping, angular frequency is the square root of stiffness over mass.",
+        "For light damping, estimate it by multiplying the observed hertz by two pi.",
+        "Square that rate and multiply by the known mass. What stiffness do you get?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Use a 9.94 ms period and 0.20 kg head. Estimate stiffness, then adjust damping to fit the peak heights.",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 60,
+          "damping": 0.04,
+          "amplitude": 0.4,
+          "trace": 1
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Use the fading peaks",
+      "description": "At 80 kN/m the peaks nearly align. With a damping ratio of 0.04 the model fades too quickly. A ratio of 0.02 gives a second positive peak near 0.353 mm, matching the reference.",
+      "lines": [
+        "Near 80 kN/m, the timing lines up.",
+        "Our peaks still fade too quickly.",
+        "Reduce the damping ratio from four percent of critical to two percent.",
+        "The next positive peak now reaches about 0.353 mm.",
+        "The spacing tells us about frequency. The fading tells us about energy loss."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 80,
+          "damping": 0.02,
+          "amplitude": 0.4,
+          "trace": 1
+        },
+        "fraction": 0.17
+      }
+    },
+    {
+      "title": "A convincing fit with the wrong mass",
+      "description": "Doubling just the mass multiplies the period and ridge spacing by √2. Halving both stiffness and mass preserves the ratio, so the same damping ratio gives an indistinguishable free release.",
+      "lines": [
+        "Double the mass alone and the period grows by the square root of two.",
+        "The ridges spread out by that same factor.",
+        "Now halve both the original mass and the original stiffness.",
+        "The ratio stays fixed. At the same damping ratio, the entire trace matches again.",
+        "Which quantity would you measure independently before ordering a new spring?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "mass": 0.2,
+          "stiffness": 80,
+          "damping": 0.02,
+          "amplitude": 0.4,
+          "trace": 1
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I §15.5, damped oscillations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"
+    }
+  ]
+}

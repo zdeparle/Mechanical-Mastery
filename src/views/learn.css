@@ -1,0 +1,27 @@
+.course-link{display:flex;align-items:baseline;gap:1em;text-decoration:none;font-size:1.08em;font-weight:510;letter-spacing:-.022em}
+.course-link:hover span{text-decoration:underline;text-underline-offset:.22em}
+.course-link .mono{font-weight:400}
+.learn .controls-info{position:sticky;top:1.5rem}
+.dependencies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:1.4rem}
+.dependencies button{border-block:1px solid var(--rule);padding-block:1rem}
+.dependencies button:hover{color:var(--oxide);border-color:var(--oxide)}
+.learn .segmented,.guide .segmented{flex-wrap:wrap;align-self:flex-start}
+.sequence{display:flex;gap:.48em 1.55em;flex-wrap:wrap;border-block:1px solid var(--rule);padding-block:.18rem;align-items:baseline}
+.sequence a{display:inline-flex;align-items:center;gap:.48em;text-decoration:none;min-height:42px;font-size:.91rem}
+.sequence a[aria-current]{font-weight:660;color:var(--oxide);text-decoration:underline}
+.sequence a span{color:var(--gray);font-size:.79em}
+.guide .tutor p,.reading p{max-width:63ch}
+.guide-question legend{display:block;font-weight:580;font-size:1.15rem;line-height:1.33;padding-bottom:.9rem}
+.guide .instrument .rig-art{border-block:1px solid var(--rule)}
+.guide .sticky{position:sticky;top:1rem}
+.guide .explain{max-width:44em}
+.guide .choices label,.problem .choices label{display:flex;gap:.8em;padding:.84em .2em;align-items:flex-start;line-height:1.46}
+.guide .choices input,.problem .choices input{margin-top:.15em}
+.guide .step-note{padding-bottom:.5rem}
+.guide hr{width:100%;border:none;border-bottom:1px solid var(--rule)}
+.guide .derivation{counter-reset:count;padding-left:0;list-style:none}
+.guide .derivation li{display:grid;grid-template-columns:2.1rem minmax(0,1fr);border-top:1px solid var(--rule);padding:.8em 0}
+.guide .derivation li::before{counter-increment:count;content:counter(count,decimal-leading-zero);font-family:var(--mono);font-size:.8em;color:var(--oxide);padding-top:.16em}
+.reading .term-list .ruled-row{display:grid;grid-template-columns:minmax(8rem,.45fr) 1fr;align-items:baseline}
+@media(max-width:850px){.guide .sticky,.learn .controls-info{position:static}.sequence{gap:.22em 1rem}.guide .split{grid-template-columns:100%}}
+@media(max-width:500px){.reading .term-list .ruled-row{grid-template-columns:100%;gap:.25rem}.guide .sequence{display:grid;grid-template-columns:1fr 1fr 1fr}.sequence a{line-height:1.26;gap:.26em;font-size:.79rem}.course-link{gap:.6em}}

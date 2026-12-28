@@ -1,0 +1,159 @@
+{
+  "id": "08-04",
+  "version": "b38be04afab37593",
+  "title": "A joint at the two ends of the wrench range",
+  "chapters": [
+    {
+      "title": "One cover, many cycles",
+      "description": "A simulated gearbox mount experiences a repeating separating force between 1 and 11 kN. The bolt takes 20% of each change while the joint remains closed.",
+      "lines": [
+        "Every turn of the drive pulls on the cover and lets it relax again.",
+        "We can tighten the bolt harder to keep the faces together.",
+        "Would that also make the bolt less vulnerable to repeated loading?",
+        "Follow both the top and bottom of each stress cycle."
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "While contact holds, how will extra preload change the mean bolt stress and its alternating component?",
+        "preset": {
+          "torque": 20,
+          "scatter": 0,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "camera": "diagram",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "How much of the pull reaches the bolt?",
+      "description": "With a fixed nut factor of 0.20 and torque of 20 N·m, preload is 10 kN. Contact persists. The 1 to 11 kN pull gives bolt tensions from 10.2 to 12.2 kN.",
+      "lines": [
+        "Begin with exactly 10 kN of preload.",
+        "The bolt picks up one fifth of the pull while the faces touch.",
+        "An external cycle from 1 to 11 kN adds 0.2 to 2.2 kN.",
+        "Add the preload at each end.",
+        "The difference between the two bolt forces is only two kilonewtons."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "torque": 20,
+          "scatter": 0,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Split the range in half",
+      "description": "The midpoint force is 11.2 kN. The alternating force is half the range. Both act on the same effective tensile area of 58 mm².",
+      "lines": [
+        "The midpoint tells us the mean tension.",
+        "The distance from the midpoint to either extreme gives the amplitude.",
+        "Divide each by the same tensile area to get stress.",
+        "Use 58 square millimeters. What is the alternating stress?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the stress amplitude and mean for bolt forces of 10.2 and 12.2 kN. Use 58 mm².",
+        "preset": {
+          "torque": 20,
+          "scatter": 0,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "camera": "diagram",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Two terms in a fatigue screen",
+      "description": "The amplitude is 17.24 MPa and the mean is 193.10 MPa. The example uses an endurance strength of 100 MPa and an ultimate strength of 800 MPa. The modified Goodman index is 0.414.",
+      "lines": [
+        "The amplitude is about 17 MPa. The mean is about 193.",
+        "In a modified Goodman check, divide amplitude by endurance strength.",
+        "Divide mean stress by ultimate strength.",
+        "Together these fractions add up to about 0.41.",
+        "Increasing preload while contact holds raises the mean and leaves the range alone."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "torque": 20,
+          "scatter": 0,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A loss of contact at one extreme",
+      "description": "A ±20% spread in the nut factor puts the lowest preload near 8.33 kN. At the top of the cycle the members could lose 8.80 kN of clamp, so this joint opens.",
+      "lines": [
+        "Allow a twenty percent spread in the nut factor.",
+        "At the lowest preload, the joint opens briefly near the top of the cycle.",
+        "The bolt must then take the entire pull.",
+        "At the other extreme, the larger preload raises the mean stress.",
+        "Can we keep both joints closed without driving that mean too high?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Vary torque only. Retain 0.30 kN of clamp across the spread and keep the example index below 0.50.",
+        "preset": {
+          "torque": 20,
+          "scatter": 20,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "camera": "diagram",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Different bolts set the two limits",
+      "description": "At 22 N·m the smallest remaining clamp is 0.367 kN and the largest index is 0.495. At 28 N·m the index rises to 0.575. Reducing torque to 14 N·m permits separation and shifts the largest index to the low-preload end.",
+      "lines": [
+        "At 22 N·m, our weakest joint keeps a little clamping force.",
+        "The strongest tightening gives the largest index, just under our limit.",
+        "More torque pushes the mean too high for this exercise.",
+        "Go far enough the other way and separation makes the alternating stress jump.",
+        "Now the weakest tightening governs both checks.",
+        "This screen cannot tell us how many cycles a threaded bolt will survive."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "torque": 22,
+          "scatter": 20,
+          "fraction": 0.2,
+          "minimum": 1,
+          "maximum": 11
+        },
+        "fraction": 0.5
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "NASA, The Mechanism of Bolt Loading",
+      "url": "https://ntrs.nasa.gov/citations/19930003224"
+    },
+    {
+      "label": "NASA RP-1228, Fastener Design Manual",
+      "url": "https://ntrs.nasa.gov/citations/19900009424"
+    },
+    {
+      "label": "Fairfield University ME 311, fluctuating stress fatigue",
+      "url": "https://www.faculty.fairfield.edu/wdornfeld/ME311/FluctuatingFatigue.pdf"
+    }
+  ]
+}

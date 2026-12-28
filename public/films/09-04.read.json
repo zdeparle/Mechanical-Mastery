@@ -1,0 +1,157 @@
+{
+  "id": "09-04",
+  "version": "bd7e4c55295e4d01",
+  "title": "The heat we can use twice",
+  "chapters": [
+    {
+      "title": "At the same mark again",
+      "description": "A sealed charge returns to the starting volume, temperature and pressure after four steps. Expansion occurs at a higher pressure than compression. A heat store can exchange energy with the gas twice per cycle.",
+      "lines": [
+        "Watch the piston travel out and back.",
+        "The gas finishes at exactly its starting temperature, pressure and volume.",
+        "The piston is back at its starting mark.",
+        "Could we still have delivered useful work to the outside?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "What must differ between expansion and compression for this closed loop to deliver positive work?",
+        "preset": {
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2,
+          "recovery": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Trace the four legs",
+      "description": "The gas heats at fixed volume to 500 K, expands at that temperature to twice the volume, cools at fixed volume to 300 K and compresses at 300 K. The loop runs clockwise.",
+      "lines": [
+        "Heat the trapped gas at fixed volume to 500 kelvin.",
+        "Keep it hot as the piston moves out and the volume doubles.",
+        "Lock the piston again. Cool the gas back to its starting temperature.",
+        "Compress it at 300 kelvin.",
+        "Only the two curved parts of this loop involve piston motion."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "recovery": 0,
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A subtraction of areas",
+      "description": "The hot expansion delivers 144.08 J. The cold compression requires 86.45 J of work input. Their difference is the clockwise area of the pressure–volume loop.",
+      "lines": [
+        "Expansion takes place at higher pressure at every matching volume.",
+        "That means more work comes out than goes back in.",
+        "The hot stroke delivers about 144 joules.",
+        "The return costs about 86 joules.",
+        "With 352 joules of heat from outside, what fraction becomes net work?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Estimate cycle efficiency. Subtract the compression work before dividing by the 352 J external heat input.",
+        "preset": {
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2,
+          "recovery": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A store inside our boundary",
+      "description": "The original cycle delivers 57.63 J per cycle at 16.38% efficiency. A regenerator accepts part of the heat released during fixed-volume cooling and returns it during fixed-volume heating.",
+      "lines": [
+        "About 58 joules of net work gives just over 16% efficiency.",
+        "Look for heat we can keep inside the engine.",
+        "During cooling, store some of the heat that the gas gives up.",
+        "Return it during the next heating step.",
+        "This store is called a regenerator. Include it inside the engine boundary."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "recovery": 80,
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2
+        },
+        "fraction": 0.25
+      }
+    },
+    {
+      "title": "Less heat in, the same work out",
+      "description": "At 80% recovery, external heat input drops to 185.65 J and heat rejection drops to 128.02 J. The same 57.63 J of work now corresponds to 31.04% efficiency.",
+      "lines": [
+        "Recover eighty percent of the fixed volume heating requirement.",
+        "The hot reservoir now supplies much less heat.",
+        "The piston follows the same path, so the work stays the same.",
+        "Efficiency climbs to about 31%.",
+        "Can further recovery push it all the way to a hundred percent?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "recovery": 80,
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The reservoir limit",
+      "description": "The ideal reversible ceiling is 1 − 300/500 = 40%. The cold reservoir gains Qc/Tc in entropy and the hot reservoir loses Qh/Th. At perfect recovery those changes cancel for this ideal loop.",
+      "lines": [
+        "Subtract the cold to hot absolute temperature ratio from one.",
+        "The reversible ceiling here is 40%.",
+        "For each reservoir, divide its signed heat gain by its absolute temperature.",
+        "Add those entropy changes. The gas and store both return to their initial states.",
+        "Only in the perfect limit does total entropy generation reach zero here.",
+        "A real engine also needs time to exchange heat.",
+        "Work per cycle alone can’t tell us power."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "recovery": 100,
+          "hot": 500,
+          "cold": 300,
+          "ratio": 2
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Ohio University, the ideal Stirling engine",
+      "url": "https://sites.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter3b.html"
+    },
+    {
+      "label": "OpenStax University Physics II, Carnot cycle",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle"
+    },
+    {
+      "label": "OpenStax University Physics II, entropy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy"
+    },
+    {
+      "label": "OpenStax University Physics II, first law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics"
+    }
+  ]
+}

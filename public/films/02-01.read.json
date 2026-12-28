@@ -1,0 +1,154 @@
+{
+  "id": "02-01",
+  "version": "ceda52977c443c0d",
+  "title": "Two marks on a dolly track",
+  "chapters": [
+    {
+      "title": "A different strip of tape",
+      "description": "A camera dolly rolls from zero to the two-meter mark in four seconds. A second tape can be installed with its three-meter mark at the same starting point.",
+      "lines": [
+        "Watch the carriage come to rest.",
+        "The pointer moved from 0 to 2 m in 4 s.",
+        "Suppose we replace the tape along this track.",
+        "The new tape reads 3 m at the starting point.",
+        "If the motor repeats the same move, what happens to the average velocity?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Will a three-meter shift in the tape change the slope between the first and last frames?",
+        "preset": {
+          "duration": 4,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "origin": 0,
+          "window": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Use two readings",
+      "description": "The same carriage motion now starts at 3 m and ends at 5 m. The position curve moves upward by 3 m. The difference between its endpoints stays at two meters.",
+      "lines": [
+        "The final frame reads 5 m. Dividing that by 4 s would count extra travel.",
+        "Read the first frame too.",
+        "Subtract the earlier position from the later position.",
+        "Both tapes give a rise of 2 m over 4 s.",
+        "Either way, the average velocity is +0.50 m/s."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "origin": 0,
+          "window": 0,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A straight line through two points",
+      "description": "The straight line through the two endpoint positions has the same average slope as the entire curved trace. Its slope need not equal the local slope of the trace at either endpoint.",
+      "lines": [
+        "Join the two endpoint marks with a straight line.",
+        "The slope of that line represents the average rate of change.",
+        "Follow the actual curve. It starts nearly horizontal, then steepens.",
+        "The velocity trace explains why.",
+        "The motor starts from rest, speeds up, then slows down again before stopping."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "origin": 3,
+          "window": 0,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Only the middle of the shot",
+      "description": "A new measurement window starts one second into the take and ends at three seconds. The tape readings are 3.40 m and 4.80 m. The full take still lasts four seconds.",
+      "lines": [
+        "The editor only needs the middle half of the take.",
+        "At 1 s, the pointer reads 3.40 m.",
+        "At 3 s, it reads 4.80 m.",
+        "Which time interval belongs under that change in position?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the average velocity from 1 s to 3 s. Select the middle half to check.",
+        "preset": {
+          "duration": 4,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "origin": 3,
+          "window": 0
+        },
+        "camera": "diagram",
+        "fraction": 0.75
+      }
+    },
+    {
+      "title": "Shorter windows",
+      "description": "The middle interval covers 1.40 m in 2 s, giving 0.70 m/s. The first and last quarters each last a second. The first covers 0.40 m and the last 0.20 m.",
+      "lines": [
+        "Use 2 s. That’s the difference between the two times.",
+        "The middle average is 0.70 m/s.",
+        "Compare the first second with the last.",
+        "Each window has the same width, but the last one covers only half as much ground."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "origin": 3,
+          "window": 2,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "An average can hide a reversal",
+      "description": "A different command returns the dolly to its original position. The endpoint line is horizontal while the position curve rises and falls. Average velocity is zero despite actual travel.",
+      "lines": [
+        "Here’s a loop that brings the dolly back to its first mark.",
+        "Join the endpoints again.",
+        "The line is horizontal. The average velocity is zero.",
+        "The wheels still covered ground in both directions.",
+        "If you were choosing the motor, what part of the trace would you inspect next?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "origin": 0,
+          "window": 0,
+          "v1": 0.8,
+          "v2": 0,
+          "v3": -0.8,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax Calculus I §3.4, rates of change",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change"
+    }
+  ]
+}

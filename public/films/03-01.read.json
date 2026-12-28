@@ -1,0 +1,156 @@
+{
+  "id": "03-01",
+  "version": "a443fd516ab9be71",
+  "title": "What pulls the instrument?",
+  "chapters": [
+    {
+      "title": "One cable, two bodies",
+      "description": "A taut cable pulls a loaded sled upward and to the right. The sled slides right on a level floor. A two-kilogram instrument sits in a rigid mount on its deck.",
+      "lines": [
+        "Follow the cable to the eye on the sled.",
+        "It ends well short of the instrument on top.",
+        "Pull the sled harder and the instrument speeds up with it.",
+        "Imagine cutting around the instrument alone.",
+        "Which contact gives it the horizontal force it needs?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Draw the horizontal forces on the instrument alone. Where does each one enter its case?",
+        "preset": {
+          "boundary": 0,
+          "pull": 30,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "An inventory across the boundary",
+      "description": "A free-body diagram encloses both sled and instrument. External forces come from the cable, Earth and floor. The two opposing mount forces act inside this boundary.",
+      "lines": [
+        "First draw a larger boundary around the whole assembly.",
+        "Make a free-body diagram by keeping each force that crosses the boundary.",
+        "Earth pulls down. The cable pulls forward and up.",
+        "The floor pushes up and resists sliding.",
+        "The mount pushes on the instrument. The instrument pushes back on the sled.",
+        "Both forces act inside our boundary, so they cancel in this sum."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "boundary": 0,
+          "pull": 30,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The cable’s contribution",
+      "description": "Right and up count as positive. At 30° above horizontal, a 30 N tension supplies about 25.98 N forward and 15 N upward. The floor supplies 102.72 N upward and 8 N backward.",
+      "lines": [
+        "The 30 N pull slopes up at 30°.",
+        "Its sine component lifts with 15 N.",
+        "That much of the weight comes off the floor.",
+        "Cosine gives nearly 26 N forward.",
+        "Take away 8 N for the prescribed floor resistance."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "boundary": 0,
+          "pull": 30,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Share an acceleration",
+      "description": "About 18 N accelerates the combined 12 kg assembly at about 1.50 m/s². The rigid mount constrains the instrument to have the same horizontal acceleration.",
+      "lines": [
+        "Net force equals the mass inside the boundary times its acceleration.",
+        "Divide about 18 N by the loaded mass of 12 kg.",
+        "That’s about 1.5 m/s² to the right.",
+        "The mount holds both bodies together.",
+        "What forward force would give just 2 kg that acceleration?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Use the shared acceleration to find the force of the mount on the instrument. Then switch the boundary.",
+        "preset": {
+          "boundary": 0,
+          "pull": 30,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A force appears on the cut",
+      "description": "The instrument diagram includes the mount and weight. On the instrument the mount pushes about 3 N right and 19.62 N up. On the sled the contact components reverse.",
+      "lines": [
+        "The instrument needs about 3 N forward.",
+        "The mount supplies all of it. It also carries the instrument’s weight.",
+        "The cable never crosses this smaller boundary.",
+        "Now isolate the sled. The instrument pushes back and down.",
+        "These two opposite contact forces belong on different diagrams."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "boundary": 2,
+          "pull": 30,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The cable goes slack",
+      "description": "With zero cable tension the sled still slides to the right. The prescribed resistance slows it. The mount now exerts about 1.33 N to the left on the instrument.",
+      "lines": [
+        "Ease the tension away while the sled is still sliding to the right.",
+        "Watch the mount force pass through zero.",
+        "Drag slows the sled. The mount has to slow the instrument too.",
+        "Its horizontal force now points left.",
+        "Loosen the mount and the case might slip.",
+        "Which step in our calculation would you lose first?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "boundary": 1,
+          "pull": 0,
+          "angle": 30,
+          "drag": 8,
+          "mass": 12
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I §5.7, free-body diagrams",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams"
+    },
+    {
+      "label": "OpenStax University Physics I §5.3, Newton’s second law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+    }
+  ]
+}

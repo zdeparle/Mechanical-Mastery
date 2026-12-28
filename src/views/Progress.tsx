@@ -1,0 +1,176 @@
+import {useState} from 'react'
+import {ArrowRight,Check} from 'lucide-react'
+import {Link,go,shortDate,safeRoute} from '../core/route'
+import {useVault,useSaved,vault} from '../core/vault'
+import {useBook,historyRows} from '../core/shelf'
+import type {BuildReview,SavedRun} from '../core/shelf'
+import {calendarLabel,attempted,reviewList,summary,unaided} from '../core/study'
+import type {Attempt,Bookmark,Evidence} from '../core/study'
+import {chapters,skills,titleFor} from '../course/catalog'
+import {Action,Back,Fold,Tag} from '../ui/base'
+import type {Note} from '../ui/base'
+import {ReviewItem,statusText} from '../ui/problem'
+import {RunIndex} from './Lab'
+import {ResultList,InProgress} from './Practice'
+import {startSheet} from '../core/cards'
+import type {Slot} from '../bank'
+import {answerText} from '../bank'
+import {Select} from '../ui/controls'
+
+function SkillEvidence({e}:{e:Evidence}){
+  const id=e.skill,worked=e.rows.filter(r=>attempted(r)).length
+  const help=new Set(e.rows.filter(r=>r.hints||r.reveal||r.try>1).map(r=>r.question))
+  return <div className="page narrow flow problem">
+    <Back href="/progress">Progress</Back>
+    <Tag>{id.replace('-','.')} / {e.state}</Tag><h1>{titleFor(id)}</h1>
+    <p className="lead">{e.independent!==undefined?'You solved at least two different kinds of problem independently, including an application.':!e.families.length?'There’s no independent success recorded yet.':!e.application?'Next, try an application without help.':'Try a different type of problem without help.'}</p>
+    <div className="stack-tight">
+      {e.independent!==undefined&&<p>Independent since {shortDate(e.independent)}.</p>}
+      {e.retained!==undefined?<p>Retained on {shortDate(e.retained)} after an unfamiliar application in a later session.</p>:e.independent!==undefined&&<p>Retention still needs a fresh application, in another session at least seven days after your first independent result.</p>}
+      {e.dueDay!==undefined&&<p>{e.due?'Review due':'Next review'} · {calendarLabel(e.dueDay)}</p>}
+      {e.repair&&<p className="inkline">A recent response suggests another check would help. Your earlier evidence still counts.</p>}
+    </div>
+    <div className="actions"><Action href={(e.repair?'/repair/':e.rows.length?'/review/':'/quiz/')+id}>{e.repair?'Check that step':'Test myself'}</Action><Link href={'/lesson/'+id}>Open lesson</Link><Link href={'/lab/'+id}>Try the lab</Link></div>
+    <section className="stack head-rule">
+      <h2>Behind the result</h2>
+      <p>{e.exposures.length?e.exposures.length+' kinds of guided activity.':'No guided activity.'} {worked} graded responses, {help.size} problems with support. {e.eligible.length} correct first attempts across {e.families.length} families without help.</p>
+      <div>{e.rows.toReversed().filter(a=>attempted(a)||a.reveal).map(a=><Fold key={a.id} title={shortDate(a.at)+' · '+statusText(a)+' · '+(e.eligible.some(r=>a.id===r.id)?'Independent evidence':'Practice')}>
+        <ReviewItem a={a}/><small>Case {a.item.id} · v{a.item.version} · {a.item.form} / {a.item.seed}</small>
+      </Fold>)}</div>
+    </section>
+  </div>
+}
+type Portfolio={id:string,project:string,title:string,route:string,pass:boolean,summary:string}
+export function Shelf(){
+  const db=useVault()
+  const designs=db.list<BuildReview>('design:')
+  const projects=db.list<Portfolio>('portfolio:')
+  const runs=db.list<SavedRun>('run:').map(row=>row.value!)
+  const earned=runs.filter(r=>r.success&&r.skill==='06-03')
+  return <section className="stack head-rule"><h2>Project shelf</h2>
+    {!projects.length&&!designs.length&&!earned.length&&<p>Save your first design to replay it here. Keep a failed run too, so you can see what fixed it.</p>}
+    {earned.length>0&&<Link href={'/lab/06-03?run='+earned[0].id}>Night shoot · Replay the shot</Link>}
+    {projects.map(({value:v,at,key})=>v&&safeRoute(v.route)&&<Link key={key} className="ruled-row" href={v.route}><span>{v.title}<small>{shortDate(at)} · {v.pass?'Meets the brief':'Needs revision'}</small><small>{v.summary}</small></span><ArrowRight size={18}/></Link>)}
+    {designs.map(({value:d,key})=>d&&<Fold key={key} title={d.title+' / '+(d.passed?'Meets brief':'Needs revision')}>
+      {d.decision&&<p>{d.decision}</p>}{d.evidence&&<p>{d.evidence}</p>}
+      {d.assumption&&<p>{d.assumption}</p>}{d.test&&<p>{d.test}</p>}
+      <div className="actions"><Link href={'/lab/'+d.skill+'?run='+d.run}>Replay design</Link><Link href={'/challenge/'+d.skill}>Review the brief</Link></div>
+    </Fold>)}
+    <Link href="/projects">See design projects</Link>
+  </section>
+}
+const rate=(r:{n:number,correct:number})=>r.n?r.correct+' of '+r.n:'No attempts'
+export function Progress({id}:{id:string}){
+  const book=useBook()
+  const [filter,set]=useState('all')
+  if(id)return <SkillEvidence e={book[id]}/>
+  const m=summary(book),due=reviewList(book,48)
+  const touched=Object.values(book).filter(e=>e.last)
+  return <div className="page flow">
+    <Tag>Progress / Your evidence</Tag>
+    <h1>{!touched.length?'Your first check awaits':m.independent?m.independent+' independent '+(m.independent===1?'skill':'skills'):'In progress'}</h1>
+    <div className="split">
+      <div className="flow">
+        <section className="head-rule stack"><h2>What can I do unaided?</h2>
+          {touched.length?<><p>{m.independent} of {skills.length} skills demonstrated independently. {m.retained} confirmed in a later session at least a week afterward.</p>
+            <div>
+              <div className="ruled-row"><span>First attempts</span><b>{rate(m.first)}</b></div>
+              <div className="ruled-row"><span>At least seven days later</span><b>{rate(m.delayed)}</b></div>
+              <div className="ruled-row"><span>Transfer problems</span><b>{rate(m.transfer)}</b></div>
+            </div>
+            <p className="caption">Correct, unaided answers over fresh first attempts. Guesses and repeat answers never count as independent successes.</p>
+          </>:<><p>Try a few problems to see which skills you can use without hints. No prior knowledge is assumed.</p><Action href="/placement">Choose a starting point</Action></>}
+          <Fold title="How these decisions work"><p>Reading, watching and exploring count as exposure. Solving two different problem families correctly on the first try without support earns independence if at least one is an application.</p>
+            <p>Retention requires a new application in another session at least seven days later. Reviews begin roughly 1, 3, 7, 14 and 30 days after independence. A miss schedules an earlier check. Skipped days leave the record intact.</p>
+          </Fold>
+        </section>
+        <section className="head-rule stack">
+          <h2>What needs another look?</h2>
+          {due.length?<div>{due.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}><span>{titleFor(r.skill)}<small>{r.repair?'Recent miss':r.needsApplication?'Fresh application':'Due review'} · {calendarLabel(r.dueDay!)}</small></span><ArrowRight size={16}/></Link>)}</div>:<p>Nothing due today.</p>}
+          <p>{m.missed?m.recovered+' of '+m.missed+' skills with a miss later had a fresh, independent success.':'There are no missed first attempts to revisit yet.'}</p>
+          {m.patterns>0&&<p>Responses on {m.patterns} skills fit repeated error patterns. A short prerequisite check can help narrow down what happened.</p>}
+          <Link href="/mistakes">Mistake notebook</Link>
+        </section>
+        <InProgress/><ResultList/>
+        <Shelf/><RunIndex/>
+      </div>
+      <section className="head-rule stack"><h2>By skill</h2>
+        <Select label="Filter evidence" value={filter} set={set} options={[[ 'all','All'],['studied','Started'],['ready','Independent']]}/>
+        {filter!=='all'&&!(filter==='ready'?m.independent:touched.length)&&<p>No matching skills yet.</p>}
+        {chapters.map(c=>{
+          const matches=c.lessons.filter(s=>filter==='all'||(filter==='ready'?book[s.id].independent!==undefined:!!book[s.id].last))
+          return matches.length>0&&<section className="stack-tight" key={c.id}><h3>{c.name}</h3>
+            <div>{matches.map(s=>{
+              const e=book[s.id]
+              return <Link className="ruled-row" href={'/progress/'+s.id} key={s.id}><span>{s.title}<small>{e.state}{e.due?' · Due':''}{e.last?' · '+shortDate(e.last):''}</small></span>{e.retained?<Check/>:<ArrowRight size={17}/>}</Link>
+            })}</div>
+          </section>
+        })}
+      </section>
+    </div>
+  </div>
+}
+function Mistake({a}:{a:Attempt}){
+  const e=useBook()[a.item.skill]
+  const [resolved,set]=useSaved('resolved:'+a.id,false)
+  const [reason,note]=useSaved('mistake-note:'+a.id,'')
+  const [error,warn]=useState('')
+  const retry=async()=>{
+    const it=a.item
+    const slot:Slot=['test1','test2','exam','diagnostic','transfer'].includes(it.slot)?'mixed':it.slot
+    try{
+      const sheet=await startSheet({kind:'repair',minutes:3,title:titleFor(it.skill),items:[{skill:it.skill,slot}],timed:false,form:it.form==='A'?'B':'A'})
+      go('/session/'+sheet.id)
+    }catch{warn('The question could not load. Please try again.')}
+  }
+  const after=e.eligible.find(r=>r.at>a.at)
+  return <Fold title={shortDate(a.at)+' · '+titleFor(a.item.skill)+' / '+(resolved?'Marked resolved':after?'Later success':'Revisit')}>
+    <ReviewItem a={a}/>
+    {a.grade.pattern&&e.patterns.includes(a.grade.pattern)&&<p className="inkline">A similar response appeared on another problem. A possible explanation is a repeated {a.grade.pattern.replaceAll('-',' ')} error. A short check can help distinguish it from a slip.</p>}
+    <label className="field">What would you check next time?<textarea maxLength={2000} rows={3} value={reason} onChange={e=>note(e.target.value)}/></label>
+    {after&&<p>Independent success on a fresh case · {shortDate(after.at)}</p>}
+    <div className="actions"><button className="primary" onClick={retry}>Try again</button>
+      <Link href={'/lesson/'+a.item.skill+'?step=explain'}>Show the governing idea</Link>
+      <button className="link" onClick={()=>set(!resolved)}>{resolved?'Reopen':'I’ve resolved this'}</button>
+    </div>{error&&<p role="alert">{error}</p>}
+  </Fold>
+}
+export function Mistakes(){
+  const db=useVault()
+  const [showAll,choose]=useState(false)
+  const all=historyRows().filter(a=>attempted(a)&&!a.grade.correct).toReversed()
+  const rows=all.filter(r=>showAll||!db.get('resolved:'+r.id))
+  return <div className="page narrow flow problem">
+    <Back href="/practice">Practice</Back><Tag>Field notes</Tag><h1>Mistake notebook</h1>
+    <p>Each entry keeps the exact case and your answer. Marking one resolved tidies the notebook. A fresh problem checks the skill.</p>
+    <label className="row"><input type="checkbox" checked={showAll} onChange={e=>choose(e.target.checked)}/>Include resolved entries</label>
+    {rows.length?<div>{rows.map(a=><Mistake key={a.id} a={a}/>)}</div>:<p>{all.length?'All your mistakes are marked resolved.':'No mistakes recorded yet.'} <Link href="/practice">Try a problem</Link></p>}
+  </div>
+}
+export function Notebook(){
+  const db=useVault()
+  const [q,set]=useState('')
+  const match=(...s:string[])=>s.join(' ').toLowerCase().includes(q.toLowerCase().trim())
+  const notes=db.list<Note>('note:').filter(s=>s.value?.text?.trim()&&match(s.value.title,s.value.text))
+  const reflections=db.list<string>('reflection:').filter(s=>s.value?.trim()&&match(s.value,titleFor(s.key.split(':')[1])))
+  const clips=db.list<Bookmark>('clip:').concat(db.list<Bookmark>('bookmark:')).filter(s=>s.value&&match(s.value.title))
+  return <div className="page flow"><Tag>Notebook</Tag><h1>Notes & clips</h1>
+    <label className="line-search"><input type="search" placeholder="Look through your notes" aria-label="Filter your notes" value={q} onChange={e=>set(e.target.value)}/></label>
+    <div className="split">
+      <section className="stack head-rule"><h2>Field notes</h2>
+        {!notes.length&&!reflections.length&&<p>{q?'No matching notes.':'Open the notebook icon on a lesson or in the lab to make a note.'}</p>}
+        {notes.map(({key,value:v,at})=>v&&<Fold key={key} title={shortDate(at)+' · '+v.title}>
+          <label className="field">Edit note<textarea value={v.text} maxLength={6000} rows={5} onChange={e=>db.put(key,{...v,text:e.target.value})}/></label>
+          {safeRoute(v.route)&&<Link href={v.route}>Open the original page</Link>}</Fold>)}
+        {reflections.map(({key,value:v})=><Fold key={key} title={'Reflection · '+titleFor(key.split(':')[1])}><p>{v}</p><Link href={'/lesson/'+key.split(':')[1]+'?step=reflect'}>Return to the experiment</Link></Fold>)}
+        <Link href="/mistakes">Open the mistake notebook</Link>
+      </section>
+      <div className="flow"><section className="stack head-rule"><h2>Clips & bookmarks</h2>
+        {!clips.length&&<p>{q?'No matches.':'Bookmark a page to return here, or save a scene from a film.'}</p>}
+        {clips.map(({value:v,key})=>v&&safeRoute(v.route)&&<div key={key} className="ruled-row"><Link href={v.route}>{v.title}</Link>
+          <button className="link" onClick={()=>db.put(key,null)}>Remove</button></div>)}
+      </section>
+      <RunIndex/></div>
+    </div>
+  </div>
+}

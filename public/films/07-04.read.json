@@ -1,0 +1,196 @@
+{
+  "id": "07-04",
+  "version": "701900493b211214",
+  "title": "A second command to quiet the corner",
+  "chapters": [
+    {
+      "title": "The second nudge",
+      "description": "A heavier 0.30 kg head rings after a sudden 0.40 mm change in commanded position. The visible ripple represents sideways displacement at a fixed print speed.",
+      "lines": [
+        "Turn the printed corner back into the light.",
+        "The heavier nozzle still leaves a row of ripples.",
+        "Instead of asking the head to move all at once, we can ask twice.",
+        "When would the second command quiet the first swing?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Would you space two smaller steps a half cycle or a full cycle apart to cancel the ringing?",
+        "preset": {
+          "profile": 0,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.3,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Let the first swing do the moving",
+      "description": "The first command moves the equilibrium position partway. The head passes it and momentarily stops at its first overshoot. The next command can place the new equilibrium at that turning point.",
+      "lines": [
+        "Picture the new commanded position as the center of a spring.",
+        "Move that center partway. The head accelerates, passes it and overshoots.",
+        "Half a cycle later the head pauses at the top of its swing.",
+        "Move the spring center right there.",
+        "With zero speed and zero spring force, the head can stay still."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "profile": 0,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.3,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "fraction": 0.12
+      }
+    },
+    {
+      "title": "Set the delay",
+      "description": "The damped frequency for this head is about 82.17 Hz. The period is the time per cycle. The programmable delay uses 0.01 ms steps.",
+      "lines": [
+        "This head rings at 82.17 hertz.",
+        "Take the reciprocal for the period in seconds.",
+        "Halve the result and convert it to milliseconds.",
+        "What delay would you enter on the controller?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the half-period delay to the nearest 0.01 ms. Try it with two equal steps.",
+        "preset": {
+          "profile": 0,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.3,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "camera": "diagram",
+        "fraction": 0.3
+      }
+    },
+    {
+      "title": "The small adjustment that matters",
+      "description": "Two equal steps 6.08 ms apart leave about 0.0122 mm of residual vibration. Damping has weakened the first swing. Putting about 51.57% of the move first leaves a bound below 0.0005 mm.",
+      "lines": [
+        "The nearest delay is 6.08 milliseconds.",
+        "Equal steps leave a little vibration because the first swing loses energy.",
+        "Make the first step slightly larger and the second slightly smaller.",
+        "Together they must still give the full displacement.",
+        "Here about 51.6% goes into the first step.",
+        "That nearly erases the ripple in our single mode model."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "profile": 1,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.3,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "fraction": 0.35
+      }
+    },
+    {
+      "title": "A different test for the same filter",
+      "description": "A separate periodic force command has 2 N amplitude and 82 Hz frequency. Unfiltered, the steady amplitude is 0.622 mm. The compensated pair gives 0.0197 mm. The equal pair gives 0.00282 mm.",
+      "lines": [
+        "Now run a separate test. Command a force that repeats near resonance.",
+        "Each cycle can add energy in step with the head.",
+        "At 82 hertz the steady motion exceeds 0.60 mm in amplitude.",
+        "Delayed copies of this repeating force nearly cancel.",
+        "Here the equal split actually gives the smaller steady response.",
+        "Which split would you choose if both corner error and steady shaking mattered?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "profile": 1,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.3,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Read the wall again",
+      "description": "The compensated command takes 86.08 ms instead of 80 ms. Changing to a 0.24 kg head at the old delay raises the residual bound to 0.0706 mm. A new delay is required.",
+      "lines": [
+        "Under the same light, the tuned corner is much quieter.",
+        "We paid for it by adding the delay to our original command time.",
+        "Fit a lighter head. Its period changes and the ripples return.",
+        "Check the new period before adjusting the delay.",
+        "Can you quiet the corner and still meet a limit on steady motion?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Retune the delay for 0.24 kg. Keep the corner residual below 0.001 mm and the steady amplitude below 0.025 mm.",
+        "preset": {
+          "profile": 2,
+          "delay": 6.08,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.24,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A fresh delay for the new head",
+      "description": "The new half-period rounds to 5.44 ms. The residual bound falls to 0.00028 mm while the 82 Hz steady amplitude rises to 0.0207 mm. Both fit the specified limits.",
+      "lines": [
+        "Our new half period rounds to 5.44 milliseconds.",
+        "That brings the corner error back down.",
+        "The steady motion increases, but it still fits the limit.",
+        "A second vibration mode could spoil the cancellation.",
+        "And a shake coming from the table bypasses our command filter entirely."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "profile": 2,
+          "delay": 5.44,
+          "frequency": 82,
+          "force": 2,
+          "mass": 0.24,
+          "stiffness": 80,
+          "damping": 0.02
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I §15.5, damped oscillations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations"
+    },
+    {
+      "label": "OpenStax University Physics I §15.6, forced oscillations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations"
+    },
+    {
+      "label": "NASA NTRS 19930003764, input shaping and residual vibration",
+      "url": "https://ntrs.nasa.gov/citations/19930003764"
+    }
+  ]
+}

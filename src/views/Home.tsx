@@ -1,0 +1,92 @@
+import {ArrowRight,ArrowUpRight,Check} from 'lucide-react'
+import {useEffect,useState} from 'react'
+import {Link,useRoute} from '../core/route'
+import {useSaved,useVault,usePrefs} from '../core/vault'
+import {lastVisit,useBook} from '../core/shelf'
+import {reviewList,schedule,dayAt,attempted,type Mode} from '../core/study'
+import {chapterFor,titleFor} from '../course/catalog'
+import {drawCamera} from '../rigs/camera'
+import {Action,Canvas,Slider,Tag} from '../ui/base'
+import {Select} from '../ui/controls'
+import type {Setup} from '../core/take'
+import './home.css'
+const lessons=[['08-01','Why shift gears?'],['06-03','Why does the rail bend?'],['09-02','What drives a piston?']]
+const builds=[['08-01','Gear trains'],['09-02','Piston motion'],['10-04','Inside a pump']]
+export function Home(){
+  const {section}=useRoute()
+  const db=useVault(),book=useBook()
+  const last=lastVisit()
+  const returning=(!!last||section==='today')&&section!=='welcome'
+  const [minutes,duration]=useSaved('minutes',15)
+  const [goal]=useSaved<Mode>('goal','build')
+  const rail=db.get<Setup>('rail-v2')
+  const [prefs]=usePrefs()
+  const plan=schedule(book,minutes,goal,last)
+  const {start,mix}=plan,reviews=prefs.reminders?plan.reviews:[],reason=prefs.reminders?plan.reason:'Choose where to begin. You can find due checks in Practice.'
+  const days=new Set(Object.values(book).flatMap(e=>e.rows.filter(attempted).map(a=>a.day)))
+  const today=dayAt(Date.now())
+  let streak=0
+  while(days.has(today-streak))streak++
+  const night=!returning||start.id==='06-03'&&['Night shoot','Bending stress and deflection'].includes(start.name)
+  const [position,set]=useState(rail?.position??.5)
+  const [active,interact]=useState(false)
+  useEffect(()=>{if(!active)set(rail?.position??.5)},[rail?.position,active])
+  const visit=returning&&!!last
+  const title=returning?visit?night?<>Night <em>shoot</em></>:start.name:'Choose a starting point':<>How machines <em>work.</em></>
+  const desc=visit?start.detail:returning?'Start with a short challenge on a camera rail, or choose a path through the lessons.':'Take a machine apart. Predict what happens when you change one thing. Then put it to the test.'
+  const target=visit?start.route:returning?'/learn':'/lesson/06-03'
+  const chapter=chapterFor(start.id)
+  const click=()=>{
+    if(active&&(!visit||night)){
+      const now=db.get<Setup>('rail-v2')
+      if(now)db.put('rail-v2',{...now,position})
+      else db.put('first-position',position)
+    }
+  }
+  return <div className={returning?'returning':'welcome'}>
+    <div className="home-lead">
+      <div className="home-copy">
+        {returning&&<Tag>{visit?'Continue learning':'Today'}</Tag>}
+        <h1>{title}</h1><p>{desc}</p>
+        <div className="actions"><Link className="primary" onClick={click} href={target}>{visit?'Resume '+(target.startsWith('/lab/')?'experiment':target.startsWith('/session/')?'practice':'lesson'):returning?'Choose a path':'Try a lesson'} <ArrowRight/></Link>
+          {!returning&&<Link className="link" href="/learn">Browse lessons</Link>}
+        </div>
+        {returning&&<div className="mono">{visit?start.id.replace('-','.')+'  /  '+chapter.name+' · '+start.minutes+' min':'A short session can start with just five minutes.'}</div>}
+      </div>
+      {night?<div className="lead-rail">
+        <Link href={visit?target:'/lesson/06-03'} onClick={click} className="hero-rig surface" aria-label="Open the camera experiment">
+          <Canvas label="Cinema camera supported by a carriage on one rail." draw={(c,w,h)=>drawCamera(c,w,h,{position:position,edge:!!rail?.edge,flip:!!rail?.flip,loupe:!visit,dots:false,magnification:1})}/>
+        </Link>
+        <Slider compact hideValue label="Move the camera" min={0} max={1} step={.01} value={position} set={x=>{interact(true);set(x)}} format={n=>Math.round(n*1000)+' mm from A'}/>
+      </div>:<article className="stack sheet">
+        <Tag>{chapter.machine}</Tag><h2>{chapter.build}</h2>
+        <div className="stack-tight">{chapter.lessons.map(s=><Link key={s.id} className="ruled-row" href={'/lesson/'+s.id}><span>{s.title}</span>{book[s.id].independent!==undefined?<Check/>:<ArrowUpRight/>}</Link>)}</div>
+      </article>}
+    </div>
+    <section className="firsts">
+      <div className="between"><h2>{returning?'The workshop':'First lessons'}</h2><Link className="link mono" href={returning?'/lab':'/learn'}>{returning?'All projects':'View all'} <ArrowUpRight size={20}/></Link></div>
+      <div className="columns">{(returning?builds:lessons).map(([id,q])=><Link key={id} className="first-link stack-tight" href={(returning?'/lab/':'/lesson/')+id}><span className="mini">{id.replace('-','.')} / {chapterFor(id).name}</span><h3>{q}</h3><span className="underline"/></Link>)}</div>
+    </section>
+    {returning&&<section className="page split head-rule">
+      <div className="stack">
+        <Tag>Plan this session</Tag><h2>How long do you have?</h2>
+        <Select label="Choose a session length" options={[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']]} value={minutes} set={duration}/>
+        <p>{reason}</p>
+        <div>
+          {reviews.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}>Recall · {titleFor(r.skill)}<ArrowUpRight/></Link>)}
+          <Link className="ruled-row" href={start.route}>{minutes===5?'One decision':'Investigate'} · {start.name}<ArrowUpRight/></Link>
+          {mix.length>0&&<Link className="ruled-row" href={'/mix?skills='+mix.map(r=>r.skill).join('.')}>Mix in {mix.map(e=>titleFor(e.skill)).join(' and ')}<ArrowUpRight/></Link>}
+        </div>
+        <Action href={reviews.length?'/review/'+reviews[0].skill:start.route}>Start this session</Action>
+      </div><div className="stack">
+        {prefs.streaks&&<p className="mini">Consecutive practice days · {streak}</p>}
+        {prefs.reminders&&<><Tag>Review queue</Tag>
+        <h2>{reviewList(book,48).length||'Nothing'} due today</h2>
+        <p>{reviews.length?'A few reviews are enough for this sitting. Later work will stay in the queue.':'The first follow-up appears after independent work. An unassisted answer to two different kinds of question, including an application, starts the schedule.'}</p>
+        </>}<div className="actions"><Link href="/practice">Choose practice</Link><Link href="/progress">See my evidence</Link></div>
+      </div>
+    </section>}
+    {!returning&&<section className="page split head-rule"><div className="stack"><h2>Start at the conveyor</h2><p>Use distance, time and direction to catch a parcel as a belt reverses. Follow that thread all the way to the forces that stop it.</p><Link className="link" href="/learn/foundations">Learn from the beginning <ArrowRight size={18}/></Link></div>
+      <div className="stack"><h2>Pick up an old skill</h2><p>Think you remember statics? Try a few questions without notes. See which assumptions you still spot and which ones need a second look.</p><Link className="link" href="/placement">Test what I know <ArrowRight size={18}/></Link></div></section>}
+  </div>
+}

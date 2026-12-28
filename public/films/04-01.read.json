@@ -1,0 +1,170 @@
+{
+  "id": "04-01",
+  "version": "a7fa816945433f45",
+  "title": "Where the pull acts",
+  "chapters": [
+    {
+      "title": "The same spring scale",
+      "description": "A socket holds the left end of a wrench still. A pull of 100 N at the other end points first straight up and then 30° above the handle. Its magnitude and attachment point stay fixed.",
+      "lines": [
+        "The socket holds this wrench still. Pull straight up at the hole.",
+        "With 100 N, you get 30 N·m of turning effect.",
+        "That turning effect about a point is called a moment.",
+        "Keep the same tension, and lower the line of pull.",
+        "At 30°, how much of the original moment remains?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "What fraction of the straight-up turning effect survives at 30°?",
+        "preset": {
+          "force": 100,
+          "angle": 30,
+          "length": 0.3,
+          "couple": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Aim through the socket",
+      "description": "As the pull rotates into line with the handle, its infinite line of action crosses the socket center. The turning moment then falls to zero while the horizontal force stays at 100 N.",
+      "lines": [
+        "Take that change all the way.",
+        "Aim along the handle and trace the force line backward through the socket.",
+        "You could pull hard enough to stretch the handle.",
+        "Yet the turning effect about the socket is zero.",
+        "The direction has to enter the calculation somewhere."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "angle": 0,
+          "force": 100,
+          "length": 0.3,
+          "couple": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Resolve the pull",
+      "description": "A right triangle resolves the 100 N pull into a component along the handle and a 50 N component perpendicular to it. A curved arrow shows positive rotation counterclockwise around the socket.",
+      "lines": [
+        "Come back to 30°.",
+        "Split the force into one part along the wrench and one across it.",
+        "Only the part across the wrench gives a moment here.",
+        "Its size is 100 N times the sine of 30°.",
+        "That gives 50 N upward on a 0.30 m handle.",
+        "The product is positive 15 N·m, counterclockwise."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "angle": 30,
+          "force": 100,
+          "length": 0.3,
+          "couple": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The shortest arm",
+      "description": "The full force line extends behind the grip. The perpendicular dropped from the socket meets that line 0.15 m from the socket. Using this distance with the full 100 N gives the same 15 N·m.",
+      "lines": [
+        "Here’s a useful check when you can see the line of pull.",
+        "Extend that line past the hand.",
+        "From the socket, draw the shortest path to it.",
+        "This perpendicular distance is the moment arm, 0.15 m.",
+        "Because the arm already accounts for the angle, use the full force.",
+        "Using half the force again would count the angle twice."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "angle": 30,
+          "force": 100,
+          "length": 0.3,
+          "couple": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Pull back toward the socket",
+      "description": "The horizontal component flips to the left at 150°. The upward component stays the same. Reflecting across the vertical may preserve a moment even when the pull changes direction.",
+      "lines": [
+        "Keep the hook in that hole.",
+        "Swing the pull over to 150°, measured from the right.",
+        "The horizontal component has reversed.",
+        "What happens to the sign and size of the moment?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "What signed moment does the 150° pull produce about the left socket?",
+        "preset": {
+          "force": 100,
+          "angle": 150,
+          "length": 0.3,
+          "couple": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Two settings that work",
+      "description": "Two diagrams show the same positive moment. Moving below the handle makes the moment negative. The plot crosses zero when the pull passes through the socket.",
+      "lines": [
+        "The vertical component still points up.",
+        "Both settings give positive 15 N·m.",
+        "An inverse problem can have two valid angles.",
+        "To reverse the turning direction, put the pull below the handle.",
+        "That portion of the curve lies below zero."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "angle": -30,
+          "force": 100,
+          "length": 0.3,
+          "couple": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Cancel the moment",
+      "description": "Two equal and opposite parallel forces, offset by 0.30 m, create a clockwise couple of 15 N·m. It cancels the pull moment. The socket still has to balance the net force.",
+      "lines": [
+        "Now apply a pair of equal and opposite forces on separate parallel lines.",
+        "They cancel as forces, but both turn the wrench clockwise.",
+        "That pair is a couple.",
+        "A couple of minus 15 N·m cancels our original turning effect.",
+        "The hand still pulls. What force must the socket supply to hold the wrench?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "angle": 30,
+          "force": 100,
+          "length": 0.3,
+          "couple": -15
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Engineering Statics, moment of force",
+      "url": "https://engineeringstatics.org/moment-of-force.html"
+    },
+    {
+      "label": "Engineering Statics, couples",
+      "url": "https://engineeringstatics.org/Chapter_04-couples.html"
+    }
+  ]
+}

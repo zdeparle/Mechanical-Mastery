@@ -1,0 +1,138 @@
+{
+  "id": "06-01",
+  "version": "f2a97f19baeef144",
+  "title": "A cut through the track",
+  "chapters": [
+    {
+      "title": "Just before the wheel",
+      "description": "A 100 N carriage rests halfway along a one-meter rail. A section line advances from the left support to one centimeter before the point load.",
+      "lines": [
+        "Leave the carriage parked. Move the cut through the rail.",
+        "We’re asking what the metal has to transmit across this line.",
+        "Stop just before the wheel.",
+        "Imagine taking the next step, across the point where the load acts.",
+        "Which reading would you expect to jump, the shear force or the bending moment?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "When the cut crosses the point load, which of the two internal actions will jump?",
+        "preset": {
+          "load": 100,
+          "cut": 0.49,
+          "position": 0.5
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Keep the left piece",
+      "description": "A pin and roller each push upward with 50 N. The cut exposes the right face of the left piece. On that face positive shear points downward and positive moment acts counterclockwise.",
+      "lines": [
+        "Treat the rail as weightless, supported by a pin and a roller.",
+        "Each carries half of the centered 100 N load.",
+        "Isolate the piece to the left of the cut.",
+        "The pin pushes up with 50 N. The cut face has to push down with 50 N.",
+        "On this face, call downward shear positive."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "cut": 0.49,
+          "position": 0.5,
+          "load": 100
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Turn balance into a graph",
+      "description": "As the cut moves right the left reaction gets a longer arm. The required counterclockwise moment rises at 50 N·m per meter, reaching 24.5 N·m at the 0.49 m cut.",
+      "lines": [
+        "Take moments about the cut itself.",
+        "The shear force at the cut has no arm about that point.",
+        "The pin force turns the piece clockwise. The exposed face must oppose that turn.",
+        "At 0.49 m the moment is 50 times 0.49.",
+        "That’s 24.5 N·m, counterclockwise."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "cut": 0.49,
+          "position": 0.5,
+          "load": 100
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Cross the contact",
+      "description": "The point load enters the free body as the cut crosses the wheel. Shear drops from +50 N to −50 N. Moment remains continuous at 25 N·m. At the load the display reports the right-hand shear.",
+      "lines": [
+        "Cross the wheel. Its whole downward force joins the left piece.",
+        "Shear falls from positive 50 to negative 50 N.",
+        "Exactly at the wheel this display takes the value immediately to the right.",
+        "The new force starts with zero lever arm about the cut.",
+        "So the moment stays continuous at 25 N·m.",
+        "Its slope changes sign. That’s where the peak occurs."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "cut": 0.5,
+          "position": 0.5,
+          "load": 100
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Shift the peak",
+      "description": "Moving the carriage to 0.85 m changes the pin and roller reactions. The cut approaches from the left, still short of the wheel.",
+      "lines": [
+        "Roll the carriage toward the right support.",
+        "The left pin now carries only 15 N.",
+        "The wheel sits at 0.85 m.",
+        "Use the free body on the left to predict the new peak moment."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "For this off-center load, what is the largest bending moment? Where is it?",
+        "preset": {
+          "load": 100,
+          "cut": 0.8,
+          "position": 0.85
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Point load or contact patch?",
+      "description": "The off-center section reaches 12.75 N·m just under the wheel. A single, ideal force produces a shear jump. Distributed contact pressure would spread that change over a finite distance.",
+      "lines": [
+        "Multiply 15 N by 0.85 m.",
+        "The peak is 12.75 N·m, right under the wheel.",
+        "The load stayed the same. Its position changed the demand on the metal.",
+        "A real wheel spreads pressure over a small contact patch.",
+        "How would that change the vertical step in the shear graph?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "cut": 0.85,
+          "position": 0.85,
+          "load": 100
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Engineering Statics, shear and bending diagrams",
+      "url": "https://engineeringstatics.org/graphical_method.html"
+    }
+  ]
+}

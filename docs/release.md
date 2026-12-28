@@ -1,0 +1,7 @@
+# Release and recovery
+
+Public endpoint https://mechanical-mastery.vercel.app/. Live before this rebuild was Git SHA `1f2f00d87ef7aaad71558ea3c99cee8f422b4b7b` at [the original deployment](https://mechanical-mastery-obkl90br5-zachary-deparles-projects.vercel.app). The GitHub integration for this exact repository builds main as production. Other existing domain aliases follow that deployment. Change no DNS records.
+
+Verify the active project, Git metadata, root and build logs on a branch preview first. Recheck for main changes, run the release tests and compare authenticated preview to a clean browser. Advance main by fast-forward only. Verify alias, TLS, production SHA, media range requests and guest and account journeys. No force pushes.
+
+If a regression reaches users, use [Instant Rollback](https://vercel.com/docs/instant-rollback) on this project's previous working production deployment. Validate its SHA and alias. Auto assignment stops after rollback. Only [promote](https://vercel.com/docs/deployments/promoting-a-deployment) again after verifying the corrected build. If rollback is unavailable, branch from current main, restore the tracked source tree from the recorded SHA as a new commit, test it on preview and fast-forward. Preserve any intervening unrelated edits. Retain all learner data and media when rolling application code back. Old keys mm-theme and mm-best-scores remain intact.

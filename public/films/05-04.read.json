@@ -1,0 +1,155 @@
+{
+  "id": "05-04",
+  "version": "8105ddd936c083c4",
+  "title": "Two shafts of equal mass",
+  "chapters": [
+    {
+      "title": "Two index marks drift apart",
+      "description": "A circular shaft carries 90 N·m of steady torque over one meter. Two index marks give the angular lag of the resisting end relative to the drive. The shear modulus is 80 GPa.",
+      "lines": [
+        "Line up the marks at both ends of the shaft.",
+        "Apply torque slowly. The input mark moves ahead of the output mark.",
+        "The coupling can tolerate just two degrees of lag.",
+        "Could you cut the twist in half with the same length and mass of metal?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "If some metal moves farther from the shaft axis, what happens to its resistance to twisting?",
+        "preset": {
+          "outer": 20,
+          "bore": 0,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A stress check passes",
+      "description": "The solid diameter is 20 mm. The elastic shear stress rises linearly from zero at the center to 57.3 MPa at the outside. The exercise limit is 65 MPa.",
+      "lines": [
+        "Imagine a radius drawn on each end of the shaft.",
+        "As the ends twist, material near the rim travels farther than material near the axis.",
+        "In a uniform circular shaft the elastic shear stress grows linearly with radius.",
+        "Here the outer surface reaches about 57 MPa.",
+        "That clears our 65 MPa limit. What about the alignment?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "outer": 20,
+          "bore": 0,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Add up the twist along the length",
+      "description": "For uniform torque the angular lag grows in direct proportion to length. Twist in radians equals torque times length divided by shear modulus and polar second moment of area.",
+      "lines": [
+        "Each short length adds a little more rotation.",
+        "Multiply torque by length. Divide by the shear modulus and polar moment of area.",
+        "That gives the twist in radians.",
+        "Convert to degrees and we find 4.10° over one meter.",
+        "The shaft meets the stress limit and misses the alignment requirement."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "outer": 20,
+          "bore": 0,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where to remove the metal",
+      "description": "The outside diameter can grow to 25 mm. To keep the original area, the difference between outside and inside diameters squared must equal 20² mm².",
+      "lines": [
+        "Increase the outside diameter to 25 mm.",
+        "The twist drops, but the solid shaft has grown heavier.",
+        "Bore out the center to bring the mass back down.",
+        "Circle area scales with diameter squared.",
+        "What bore leaves exactly as much metal as the original cross section?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the bore diameter and convert it to a percentage of the 25 mm outside diameter. Keep the original mass.",
+        "preset": {
+          "outer": 25,
+          "bore": 0,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A gain from radius",
+      "description": "A 15 mm bore is 60% of the outside diameter. Both shafts have area 100π mm². The tube’s polar second moment is 10,625π mm⁴, compared with 5,000π mm⁴ for the original.",
+      "lines": [
+        "Subtract 20 squared from 25 squared. That leaves 225.",
+        "The square root is 15 mm, or 60% of the outside diameter.",
+        "The masses now match.",
+        "Material farther out carries greater shear and acts through a longer lever arm.",
+        "The polar moment counts each small patch of area times its radius squared.",
+        "Our tube more than doubles that moment."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "outer": 25,
+          "bore": 60,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "One more step on the dial",
+      "description": "The equal-mass tube twists 1.93° and reaches 33.7 MPa. Increasing the bore to 65% lowers mass but raises twist to 2.046°. This comparison assumes uniform sections without keyways.",
+      "lines": [
+        "Twist falls to 1.93°.",
+        "The surface shear is about 34 MPa.",
+        "Both checks pass for this uniform tube.",
+        "Open the bore one more step and watch the index marks.",
+        "The angular lag exceeds the limit again.",
+        "If the coupling needs a keyway, where would you investigate local stress?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "outer": 25,
+          "bore": 65,
+          "torque": 90,
+          "length": 1,
+          "modulus": 80
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Engineering LibreTexts, Strength of Materials, torsion",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/06%3A_Torsion"
+    },
+    {
+      "label": "OpenStax University Physics I §12.3, stress and strain",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    }
+  ]
+}

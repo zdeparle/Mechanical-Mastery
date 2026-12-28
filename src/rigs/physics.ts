@@ -1,0 +1,121 @@
+import type { Values } from './types'
+
+/** Pure engineering relationships in SI unless explicitly documented. */
+export const gravity = 9.81
+export const gasConstant = 8.31446261815324
+export const stefanBoltzmann = 5.670374419e-8
+export const radians = (degrees: number) => finite(degrees) * Math.PI / 180
+export function finite(value: number) {
+  if (!Number.isFinite(value)) throw new RangeError('Enter a finite number.')
+  return value
+}
+export function positive(value: number) {
+  if (finite(value) <= 0) throw new RangeError('This quantity must be positive.')
+  return value
+}
+export function range(value: number, min = 0, max = 1) {
+  if (finite(value) < min || value > max) throw new RangeError(`Expected a value between ${min} and ${max}.`)
+  return value
+}
+export const nonnegative = (value: number) => range(value, 0, Infinity)
+
+/** Signed out-of-plane moment, angle counterclockwise from the handle in degrees. */
+export function torque(length: number, force: number, angleDegrees: number) {
+  return nonnegative(length) * finite(force) * Math.sin(radians(angleDegrees))
+}
+/** Simply supported member, positive downward load, upward reactions, position from left. */
+export function reactions(load: number, span: number, position: number) {
+  const right = finite(load) * finite(position) / positive(span)
+  return { left: load - right, right }
+}
+export const ix = (b: number, h: number) => positive(b) * positive(h)**3 / 12
+export const euler = (E: number, I: number, L: number, K: number) =>
+  Math.PI**2 * positive(E) * positive(I) / (positive(K) * positive(L))**2
+/** Height relative to a datum, with upward velocity positive and g a magnitude. */
+export const projectileY = (h: number, v0: number, t: number, g = gravity) =>
+  finite(h) + finite(v0) * nonnegative(t) - nonnegative(g) * t**2 / 2
+export const angular = (k: number, m: number) => Math.sqrt(positive(k) / positive(m))
+export const axial = (E: number, A: number, L: number) => positive(E) * positive(A) / positive(L)
+/** Solid circular shaft. Signed shear at the outer radius, angle in radians. */
+export function shaft(T: number, L: number, G: number, d: number) {
+  const J = Math.PI * positive(d)**4 / 32
+  return { J, twist: finite(T) * nonnegative(L) / (positive(G) * J), stress: T * d / (2 * J) }
+}
+/** Concentric, elastic joint. Once the interface opens, the bolt takes all the load. */
+export function joint(preload: number, C: number, F: number) {
+  range(C)
+  if (C === 1) throw new RangeError('The clamped members must have positive stiffness.')
+  const threshold = nonnegative(preload) / (1 - C)
+  const separated = nonnegative(F) >= threshold
+  return {
+    separated, threshold,
+    clamp: separated ? 0 : preload - (1 - C) * F,
+    bolt: separated ? F : preload + C * F,
+  }
+}
+/** Hydrostatic gauge contribution. Depth is positive below the datum. */
+export const pressure = (rho: number, g: number, h: number) => positive(rho) * nonnegative(g) * finite(h)
+export const ideal = (n: number, T: number, V: number) => positive(n) * gasConstant * positive(T) / positive(V)
+/** Outward net heat rate. Temperatures can both be in K or both in °C. */
+export const convection = (h: number, A: number, Ts: number, Tinf: number) =>
+  nonnegative(h) * nonnegative(A) * (finite(Ts) - finite(Tinf))
+/** Diffuse gray object in large isothermal black surroundings. Temperatures in kelvins. */
+export const radiation = (epsilon: number, A: number, Ts: number, Tsur: number) =>
+  range(epsilon) * stefanBoltzmann * nonnegative(A) * (nonnegative(Ts)**4 - nonnegative(Tsur)**4)
+/** Lumped response to a step. Same temperature scale for both arguments and result. */
+export const cooling = (T0: number, Tamb: number, t: number, tau: number) =>
+  finite(Tamb) + (finite(T0) - Tamb) * Math.exp(-nonnegative(t) / positive(tau))
+
+/** External gears with either one mesh or an idler and two meshes. */
+export function gearPair(v:Values,t=1) {
+  if(!Number.isInteger(v.driver)||!Number.isInteger(v.driven))throw new RangeError('Gear teeth must be whole.')
+  const ratio=positive(v.driven)/positive(v.driver),eta=range(v.efficiency)**(1+v.idler)
+  const input=positive(v.speed)*Math.PI/30,T=nonnegative(v.torque)*range(t)
+  const out=(v.idler?1:-1)*input/ratio,outputTorque=T*ratio*eta
+  const inPower=T*input,outPower=inPower*eta
+  return {ratio,eta,input,out,outputTorque,inPower,outPower,loss:inPower-outPower}
+}
+
+/** Prescribed torque, diameter and nut-factor interval. No randomness and no
+ * implied reliability distribution. Clamp force bounds follow the reciprocal.
+ */
+export function preloadBounds(torque:number,K:number,spread:number,d=.010) {
+  const nominal=nonnegative(torque)/(positive(d)*positive(K))
+  const s=range(spread)
+  if(s===1)throw new RangeError('The minimum nut factor must be positive.')
+  return {nominal,low:nominal/(1+s),high:nominal/(1-s),Klow:K*(1-s),Khigh:K*(1+s)}
+}
+
+/** Pump head H₀−aQ² intersects a rising z+bQ² system. Use a single unit of
+ * head and the same flow unit for the two coefficients. Only forward flow.
+ * The upper bracket is selected using the steeper of the two curves.
+ */
+export function pumpIntersection(shutoff:number,fall:number,lift:number,rise:number) {
+  const available=nonnegative(shutoff)-nonnegative(lift)
+  const slope=positive(Math.max(nonnegative(fall),nonnegative(rise)))
+  if(available<0)throw new RangeError('The pump cannot reach the static lift. No forward operating point exists.')
+  let lo=0,hi=finite(Math.sqrt(available/slope))
+  const error=(Q:number)=>available-(fall+rise)*Q**2
+  for(let i=0;i<56;i++){
+    const mid=(lo+hi)/2
+    if(error(mid)>0)lo=mid
+    else hi=mid
+  }
+  const flow=(lo+hi)/2,head=finite(lift+rise*flow**2)
+  const residual=finite(shutoff-fall*flow**2-head)
+  if(Math.abs(residual)>1e-10*Math.max(1,shutoff))throw new RangeError('The pump and system curves did not converge.')
+  return {flow,head,residual}
+}
+
+/** Rectangular opening and external tongue. Free linear expansion with
+ * constant coefficients. Intervals are deterministic dimensional limits.
+ */
+export function fitLimits(slot:number,slotBound:number,tongue:number,tongueBound:number,temperature:number,alpha=80e-6){
+  const dT=temperature-20
+  const S=positive(1+23e-6*dT),D=positive(1+positive(alpha)*dT)
+  if(nonnegative(slotBound)>=positive(slot)||nonnegative(tongueBound)>=positive(tongue))
+    throw new RangeError('A size tolerance cannot consume the full part dimension.')
+  const nominal=slot*S-tongue*D
+  const allowance=slotBound*S+tongueBound*D
+  return {nominal,min:nominal-allowance,max:nominal+allowance,opening:slot*S,width:tongue*D}
+}

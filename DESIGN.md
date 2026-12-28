@@ -1,0 +1,35 @@
+# Mechanical Mastery · Field notes
+
+[Instrument Studio in Figma](https://www.figma.com/design/UHF8Kv3Lne1ALIPBCYFm5P) is the shared drawing room. This standard follows the owner's final Mechanical Mastery Design Kit. The four supplied concept screens govern composition. Only Field notes and Night shoot remain active. The previous studio cover is archived for comparison. No concept image ships in any form.
+
+## One illustrated handbook
+
+**C is the book.** An ivory spread, one dominant technical illustration and a question you can answer by touching the machine. Use a narrow reading column and about two thirds of the width for the figure. Align the overline, figure controls, main action and assembly slider on common baselines. Keep a clear margin, a fine rule and a visible folio. Let constrained screens stack the figure between the question and the control. Make the drawing enlargable without a drag. Reflow legends separately. Each page, problem, note and review should be recognizable as part of the same book.
+
+**B opens the story.** The small working shot expands into the same figure. Use a cool dusk miniature set, practical lamps and a fixed nearby registration target. The level lens translates down. The target rises in the image. A distant skyline should barely shift. Replay the actual result, compare two frames and return with the rig unchanged.
+
+**Read a section in ink.** Keep the cut, hatching, reference axis, vermilion probe, signed readings and both stress triangles on the same ivory page. Compare the two orientations on a common scale. Offer a keyboard-controlled cursor, true deformation scale and values in a table. The prior X-ray treatment, graphic controls and studio display direction are superseded.
+
+## Four signature screens
+
+1. **How machines work.** A large two-line book title with an italic last word. The motorcycle is one design rendered twice at the same scale, registration and angle. Drag or use arrow keys to move the divide. The first three illustrated entries lead to real lessons on gears, bending and pistons.
+2. **Continue learning.** Use the saved machine, decision and reading position. For Night shoot, set the line illustration over the evening city. Never assume a guest has completed work. The workshop selection opens working mechanisms.
+3. **Drawing.** Show the folio, Drawing / Film switch, short prediction question, shot inset and a large dotted drawing field. Start with no prediction. Connect a circular detail to the carriage wheel. A single position control scrubs the assembly. Keep the chapter, hint and step visible.
+4. **Film.** Keep the same header and show a wide, matched cinematic take with a label attached to the rail. Controls, elapsed time and captions remain available. Show the observed result before the explanation and offer a direct adjustment. Maintain the same camera parameters across the cut.
+
+## Ink, type and motion
+
+- Paper #FAF7EF, ink #191A18, muted graphite #595B57, vermilion #EB4824 on the part under study. Use oxide #AC3019 for small accent copy or focus. Primary buttons use ink with ivory type. Reserve the saturated color for parts and marks. No lime.
+- Applied loads #AC3019 with solid tips, reactions #00655C with open tips, motion #815218 dashed and internal quantities #4B5185 paired on paper. Label compression and tension directly. Indicate magnitude, sign and unit independently of color.
+- Local Source Serif 4 with optical sizing and occasional emphasis in italic, Inter for instructions, IBM Plex Mono for folios, axes and readings. Keep numbers tabular. Set equations as selectable math. Maintain generous reading measure and a 4 px baseline. Use restrained 1 px rules and at least 44 px touch controls where possible. Keep high contrast, visible focus and keyboard parity.
+- Construct axonometric figures from authored geometry. Differentiate contour, hidden edge, section and hatch. Put numbered leaders on the parts they identify. Explode along assembly axes, including the screws and mating holes. Preserve orientation across media. A camera move should help a learner see a physical change. Make still states useful. Respect reduced motion and audio preferences. Keep the period of free manipulation entirely under the learner's control.
+
+## Teach from a specific observation
+
+The challenge is “Why does the shot drift?” The first decision asks “Where will the camera dip the most?” Keep the solution name out of headings, thumbnails, preset selection and clues until a decision. Let someone try an idea without grading the prediction. Show the result before the explanation. A learner can lift the carriage, inspect its section, try a change and replay from the same position. Label any visual magnification. Keep the analytical model separate from surface appearance. Preserve the exact apparatus state on a detour.
+
+Write as if pointing at the machine. Introduce terms where the learner needs them. State the geometry, sign, units, constraints and limits that make a numerical answer possible. Use real readings and avoid generic praise, stock transitions and slogans. A repair should indicate a specific next move and allow a fresh check. Review each hint, question, empty state, script and caption separately. Never imply verified learning gains or human approval.
+
+## Review before release
+
+Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

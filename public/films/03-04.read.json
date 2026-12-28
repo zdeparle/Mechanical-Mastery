@@ -1,0 +1,151 @@
+{
+  "id": "03-04",
+  "version": "ff544a038f49cd13",
+  "title": "A damaging peak in a gentle average",
+  "chapters": [
+    {
+      "title": "The report gives one number",
+      "description": "The brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant.",
+      "lines": [
+        "The test report says the sled came to rest in four tenths of a second.",
+        "Average braking force, 60 N.",
+        "For this instrument, the sled force must stay below 100 N.",
+        "Would you accept that stop from the average alone?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Could a 60 N mean hide a peak above 100 N? Sketch a possible force history.",
+        "preset": {
+          "profile": 0,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The momentum to remove",
+      "description": "A 12 kg cart moving right at 2 m/s has momentum of +24 kg·m/s. Its momentum after the stop is zero. The signed impulse is −24 N·s.",
+      "lines": [
+        "Start with the same incoming motion for every run.",
+        "The 12 kg sled travels right at 2 m/s.",
+        "Multiply mass by velocity to get momentum.",
+        "A stop without rebound takes that momentum down to zero.",
+        "That takes an impulse of −24 N·s.",
+        "Impulse is the signed area under the force history."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "profile": 1,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "fraction": 0.35
+      }
+    },
+    {
+      "title": "Equal area in less space",
+      "description": "The rectangular force history has magnitude 60 N. A symmetric triangular pulse lasts just as long. Both must enclose the same signed area below zero.",
+      "lines": [
+        "Spread that impulse evenly across four tenths of a second.",
+        "A rectangle 60 N deep does the job.",
+        "Now imagine ramping the force up from zero and back down.",
+        "We have the same duration and need the same area.",
+        "How tall must the triangle be?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the peak for a triangular stop of the same 0.40 s duration. Will the sled force stay below 100 N?",
+        "preset": {
+          "profile": 0,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The pulse breaks the limit",
+      "description": "With the same base and area a triangle needs twice the height. The brake force on the sled reaches −120 N halfway through the stop. Its mean magnitude is still 60 N.",
+      "lines": [
+        "At the original height, the triangle would have only half the area.",
+        "Double the height to make up the difference.",
+        "The force reaches 120 N halfway through the stop.",
+        "The average is exactly the one in our report. The peak breaks the limit."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "profile": 1,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Two ways to lower the peak",
+      "description": "A longer triangular stop would consume 0.60 m. At the original duration a half sine spreads the impulse more evenly while starting and ending at zero.",
+      "lines": [
+        "Stretch the triangle to six tenths of a second and the peak falls.",
+        "That uses 0.60 m of track. We only have 0.45 m.",
+        "Return to the original duration. Try half a sine wave.",
+        "Its rounded shoulders give more area at the same height.",
+        "Can you meet both limits while starting and ending at zero force?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Choose a pulse that fits 0.45 m of track, stays under 100 N and starts and ends at zero force.",
+        "preset": {
+          "profile": 2,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What the graph can settle",
+      "description": "Over half a sine wave the peak is π/2 times the mean, about 94.25 N here. This pulse stops the sled in 0.40 m. A distinct ramp with its peak at the start uses only 0.267 m but reaches 120 N.",
+      "lines": [
+        "For a half sine, multiply the mean by half of pi to find the peak.",
+        "That gives just over 94 N.",
+        "The stop takes forty centimeters. Both limits hold.",
+        "Move a triangular peak to the very beginning and the distance shrinks.",
+        "We lose more speed early, so there’s less area under the speed graph.",
+        "A flexible mount could amplify the shock.",
+        "I’d measure acceleration at the instrument before relying on this result."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "profile": 2,
+          "duration": 0.4,
+          "mass": 12,
+          "speed": 2
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I §9.2, impulse and collisions",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions"
+    },
+    {
+      "label": "OpenStax University Physics I §5.3, Newton’s second law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+    }
+  ]
+}

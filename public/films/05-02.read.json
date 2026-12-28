@@ -1,0 +1,147 @@
+{
+  "id": "05-02",
+  "version": "d19d3cdcc1eb1ef7",
+  "title": "Will the marks come back together?",
+  "chapters": [
+    {
+      "title": "A line that no longer matches",
+      "description": "Two witness marks start 100 mm apart. A small pull and release returns the strip to its starting length. The next run stretches it further under displacement control.",
+      "lines": [
+        "Draw a fine line across a metal strip and a fixed scale beside it.",
+        "Give the strip a small stretch. Release it. The lines meet again.",
+        "Now move the grip far enough to pass the yield point.",
+        "When the force returns to zero, will those lines still meet?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Will the entire extension disappear on release? Identify what would have to be reversible.",
+        "preset": {
+          "peak": 0.25,
+          "yield": 250,
+          "modulus": 200,
+          "length": 100
+        },
+        "camera": "machine",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "The slope of the first pull",
+      "description": "The initial elastic slope is 200 GPa. A strain of 0.10%, or 0.001 as a fraction, produces 200 MPa of tensile stress, below the 250 MPa yield level.",
+      "lines": [
+        "Begin with the smaller pull.",
+        "In the elastic range, stress grows in proportion to strain.",
+        "The slope is Young’s modulus, here 200 GPa.",
+        "Multiply by one thousandth of strain to get 200 MPa.",
+        "Unloading traces the line right back to the origin."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "peak": 0.1,
+          "yield": 250,
+          "modulus": 200,
+          "length": 100
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the line turns",
+      "description": "Dividing yield stress by modulus in matching units gives 250/200,000 = 0.00125, or 0.125%. Above that strain the ideal plastic model keeps stress level.",
+      "lines": [
+        "Our model changes at 250 MPa.",
+        "Divide this yield stress by the elastic slope.",
+        "Use matching stress units before dividing.",
+        "Yield starts at 0.125% strain.",
+        "As the grip moves farther, stress stays level in this idealization.",
+        "We control extension, so we can follow that flat part of the curve."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "peak": 0.25,
+          "yield": 250,
+          "modulus": 200,
+          "length": 100
+        },
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Release from twice the yield strain",
+      "description": "The maximum strain is 0.25%. Release begins at 250 MPa. The unloading line is parallel to the initial elastic line. Its horizontal travel gives the recoverable strain.",
+      "lines": [
+        "Stop at 0.25% strain.",
+        "Start releasing the grip. Stress falls with the original elastic slope.",
+        "How much of the stretch can that slope recover before stress reaches zero?",
+        "Use the 100 mm gauge to predict the permanent extension."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Subtract the elastic recovery from the peak strain. How far apart will the two witness lines end up?",
+        "preset": {
+          "peak": 0.25,
+          "yield": 250,
+          "modulus": 200,
+          "length": 100
+        },
+        "camera": "diagram",
+        "fraction": 0.63
+      }
+    },
+    {
+      "title": "Read the intercept",
+      "description": "A strain of 0.125% recovers. The remaining strain of 0.125% leaves a 0.125 mm permanent extension over the 100 mm gauge, even though the stress has returned to zero.",
+      "lines": [
+        "We recover exactly the elastic part that brought us to yield.",
+        "That’s half of the peak strain in this run.",
+        "The other 0.125% remains as plastic strain.",
+        "Our witness lines finish 0.125 mm apart.",
+        "Stop exactly at first yield and the lines still meet on release."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "peak": 0.25,
+          "yield": 250,
+          "modulus": 200,
+          "length": 100
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A different yield level",
+      "description": "Raising yield stress to 300 MPa at the same modulus changes the recoverable strain to 0.15% and leaves a 0.10 mm permanent extension at the original peak strain.",
+      "lines": [
+        "Give the material a higher yield stress and keep the same elastic slope.",
+        "Now more of the total strain can recover.",
+        "At 300 MPa yield, the final gap shrinks to 0.10 mm.",
+        "Real metals can harden as they deform.",
+        "If the curve kept rising after first yield, which stress would start the unload?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "peak": 0.25,
+          "yield": 300,
+          "modulus": 200,
+          "length": 100
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Roylance, Stress–Strain Curves",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/01%3A_Tensile_Response_of_Materials/1.04%3A_Stress-Strain_Curves"
+    },
+    {
+      "label": "Roylance, Yield and Plastic Flow",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/06%3A_Yield_and_Fracture/6.01%3A_Yield_and_Plastic_Flow"
+    }
+  ]
+}

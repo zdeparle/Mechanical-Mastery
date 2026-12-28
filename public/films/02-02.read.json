@@ -1,0 +1,155 @@
+{
+  "id": "02-02",
+  "version": "fe3db8121a051303",
+  "title": "How fast at the shutter click?",
+  "chapters": [
+    {
+      "title": "Three frames, two estimates",
+      "description": "The shutter clicks one second into a four-second camera move. Comparing the click with frames 0.20 s earlier and later produces different average velocities.",
+      "lines": [
+        "Pause the carriage at the instant the shutter clicks.",
+        "One frame just before the click and one just after it give us two short trips.",
+        "Each lasts 200 ms.",
+        "The earlier trip gives a smaller average velocity.",
+        "What would happen to that disagreement if we brought the frames closer?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "As frame spacing shrinks, do these two estimates approach a single velocity?",
+        "preset": {
+          "duration": 4,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "shutter": 25,
+          "interval": 200
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The earlier frame",
+      "description": "Between 0.80 s and 1.00 s the carriage moves from 0.256 m to 0.400 m. The average velocity over the interval is 0.72 m/s. The following interval has a constant velocity of 0.80 m/s.",
+      "lines": [
+        "Start with the earlier frame and the click.",
+        "The carriage moved 144 mm in 0.20 s.",
+        "That gives a slope of 0.72 m/s.",
+        "The next interval gives 0.80 m/s.",
+        "Each estimate describes its own interval correctly."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "shutter": 25,
+          "interval": 200,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Move the frames inward",
+      "description": "Reducing the spacing to 20 ms raises the earlier slope to 0.792 m/s. At 1 ms it is 0.7996 m/s. The later slope stays fixed because that part of the position graph is straight.",
+      "lines": [
+        "Leave the click at the same instant. Shorten both intervals.",
+        "At 20 ms, the earlier estimate rises to 0.792 m/s.",
+        "At one millisecond the gap is barely visible.",
+        "Both sides approach the same slope.",
+        "That limiting slope is the derivative of position, our instantaneous velocity."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "shutter": 25,
+          "interval": 1,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A corner in velocity",
+      "description": "The velocity is continuous at one second. Its slope changes from +0.80 m/s² to zero. The acceleration therefore has two distinct one-sided limits at this idealized join.",
+      "lines": [
+        "Now inspect the velocity graph at the same click.",
+        "Just before it, the motor is still speeding up.",
+        "Just after it, velocity holds steady.",
+        "The acceleration changes from 0.80 m/s² to zero.",
+        "At this sharp corner there’s no single acceleration that describes both sides."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "shutter": 25,
+          "interval": 200,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Click during the slowdown",
+      "description": "A new click is planned at three seconds. Here velocity slopes down steadily across the click. The two surrounding 200 ms intervals will give different estimates again.",
+      "lines": [
+        "Move the click to 3 s, three quarters of the way through the shot.",
+        "The carriage is slowing down there.",
+        "Which interval should now give the higher estimate?",
+        "Predict the velocity at the click itself."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Set the shutter to 75%. Estimate the velocity there and compare the two neighboring slopes.",
+        "preset": {
+          "duration": 4,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "shutter": 25,
+          "interval": 200
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "How close is close enough?",
+      "description": "The earlier and later estimates are 0.44 and 0.36 m/s. They bracket the true local velocity of 0.40 m/s. In real measurements shrinking the frame spacing can magnify position error.",
+      "lines": [
+        "The earlier estimate is 0.44 m/s. The later one is 0.36.",
+        "They close in on 0.40 m/s.",
+        "These simulated positions are exact.",
+        "With real frames even a small reading error gets divided by that tiny time interval.",
+        "Check the camera resolution before trusting your shortest interval."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "shutter": 75,
+          "interval": 200,
+          "v1": 0.8,
+          "v2": 0.8,
+          "v3": 0.4,
+          "duration": 4
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax Calculus I §3.4, rates of change",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change"
+    }
+  ]
+}

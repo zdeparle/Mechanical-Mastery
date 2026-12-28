@@ -1,0 +1,95 @@
+import {Component,lazy,Suspense,useEffect,useLayoutEffect,useRef} from 'react'
+import type {ErrorInfo,ReactNode} from 'react'
+import {Link,useRoute} from './core/route'
+import {useMedia,usePrefs,useVault} from './core/vault'
+import {skillFor,titleFor} from './course/catalog'
+import {Header,Footer,IndexList} from './ui/nav'
+import {Loader,Tag,Action} from './ui/base'
+import {Home} from './views/Home'
+const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
+const Bracket=lazy(()=>import('./views/RailAnalysis').then(m=>({default:m.Bracket})))
+
+const Lab=lazy(()=>import('./views/Lab').then(m=>({default:m.Lab})))
+const Learn=lazy(()=>import('./views/Learn').then(m=>({default:m.Learn})))
+const Lesson=lazy(()=>import('./views/Lesson').then(m=>({default:m.Lesson})))
+const Practice=lazy(()=>import('./views/Practice').then(m=>({default:m.Practice})))
+const Progress=lazy(()=>import('./views/Progress').then(m=>({default:m.Progress})))
+const Mistakes=lazy(()=>import('./views/Progress').then(m=>({default:m.Mistakes})))
+const Notebook=lazy(()=>import('./views/Progress').then(m=>({default:m.Notebook})))
+const Settings=lazy(()=>import('./views/Settings').then(m=>({default:m.Settings})))
+const Reference=lazy(()=>import('./views/Reference').then(m=>({default:m.Reference})))
+const About=lazy(()=>import('./views/About').then(m=>({default:m.About})))
+const Status=lazy(()=>import('./views/Status').then(m=>({default:m.Status})))
+const Projects=lazy(()=>import('./projects').then(m=>({default:m.Projects})))
+const Companion=lazy(()=>import('./views/Companion').then(m=>({default:m.Companion})))
+class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
+  state={error:false}
+  static getDerivedStateFromError(){return {error:true}}
+  componentDidCatch(error:Error,_info:ErrorInfo){
+    // Never transmit answers, URL parameters or account identifiers.
+    if(import.meta.env.DEV)console.warn('Page unavailable',error.name)
+  }
+  render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
+}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',challenge:'Design review'}
+export function Missing(){
+  return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
+}
+function Page(){
+  const {section,id,mode,query,path}=useRoute()
+  if(path.split('/').length>4)return <Missing/>
+  if(['','today','welcome'].includes(section)&&!id&&!mode)return <Home/>
+  if(section==='lesson'&&id==='06-03'&&!mode&&!query.has('step'))return <Rail/>
+  if(section==='harder'&&id==='06-03')return <Bracket/>
+  if(section==='index')return <div className="page narrow stack"><Tag>Mechanical Mastery</Tag><h1>Index</h1><IndexList/></div>
+  if(section==='lab'&&(!id||skillFor(id))&&!mode||section==='challenge'&&skillFor(id)&&id.endsWith('-04'))return <Lab id={id} challenge={section==='challenge'}/>
+  if(section==='learn'&&['','foundations','map'].includes(id)&&!mode)return <Learn/>
+  if(section==='lesson'&&skillFor(id)&&['','text'].includes(mode))return <Lesson id={id} read={mode==='text'}/>
+  if(!mode&&(['exam','placement','practice','mix'].includes(section)&&!id||['quiz','review','repair'].includes(section)&&skillFor(id)||section==='test'&&skillFor(id+'-01')||section==='session'&&/^[A-Za-z0-9_-]{8,90}$/.test(id)))return <Practice/>
+  if(section==='progress'&&(!id||skillFor(id))&&!mode)return <Progress id={id}/>
+  if(section==='mistakes'&&!id)return <Mistakes/>
+  if(section==='notebook'&&!id)return <Notebook/>
+  if(section==='settings'&&!id)return <Settings/>
+  if(section==='reference'&&(!id||id==='glossary'||skillFor(id))&&!mode)return <Reference id={id}/>
+  if(section==='about'&&!id)return <About/>
+  if(section==='status'&&!id)return <Status/>
+  if(section==='projects'&&['','rover','ghost','cooling'].includes(id)&&!mode)return <Projects id={id}/>
+  if(section==='watch'&&skillFor(id)&&!mode)return <Companion id={id}/>
+  return <Missing/>
+}
+export function App(){
+  const {section,id,path,url,hash}=useRoute()
+  const [prefs]=usePrefs()
+  const dark=useMedia('(prefers-color-scheme:dark)')
+  const db=useVault()
+  const main=useRef<HTMLElement>(null)
+  const previous=useRef('')
+  useLayoutEffect(()=>{
+    const root=document.documentElement
+    root.dataset.theme=prefs.theme==='system'?(dark?'dark':'paper'):prefs.theme
+    root.dataset.motion=prefs.motion
+    root.dataset.hand=prefs.hand
+    root.dataset.read=String(prefs.read)
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim())
+  },[dark,prefs.theme,prefs.motion,prefs.hand,prefs.read])
+  useLayoutEffect(()=>{
+    const topic=skillFor(id)?id==='06-03'?'Night shoot':titleFor(id):''
+    const label=titles[section]??(topic?'':'Workshop')
+    document.title=[label,topic,'Mechanical Mastery'].filter(Boolean).join(' · ')
+    if(hash){
+      const scroll=()=>document.getElementById(hash.slice(1))?.scrollIntoView()
+      requestAnimationFrame(scroll)
+      const token=setTimeout(scroll,300);return()=>clearTimeout(token)
+    }
+    if(previous.current&&previous.current!==url){window.scrollTo(0,0);main.current?.focus({preventScroll:true})}
+    previous.current=url
+  },[path,section,id,hash,url])
+  useEffect(()=>{document.documentElement.lang='en'},[])
+  return <>
+    <Header/>
+    {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}
+    <main id="content" ref={main} tabIndex={-1}>
+      <PageBoundary key={db.scope+url}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>
+    </main><Footer/>
+  </>
+}

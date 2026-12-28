@@ -1,0 +1,166 @@
+{
+  "id": "12-02",
+  "version": "e248e3f3a6bbaadb",
+  "title": "A drawing and a gauge disagree",
+  "chapters": [
+    {
+      "title": "One reading near the limit",
+      "description": "A gauge indicates 0.12 mm of total clearance on one slide at 20 °C. The permitted interval is 0.10 to 0.45 mm inclusive. Both the measurement and the dimensions have stated bounds.",
+      "lines": [
+        "A gauge says this slide has 0.12 mm of clearance.",
+        "The lower limit is 0.10 mm.",
+        "Would you accept the slide?",
+        "Would you accept every slide built to this drawing?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "What information would you need for the measured slide? What else would you need for every allowed assembly?",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.02,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "camera": "machine",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Follow the stack from left to right",
+      "description": "The frame datums are 52.00 mm apart. Each guide strip extends inward by 6.00 mm. Subtracting both strips and a 39.74 mm tongue leaves nominal clearance of 0.26 mm.",
+      "lines": [
+        "Start with the drawing. Follow a line across the assembly.",
+        "The frame sets a span of 52 mm.",
+        "Two guide strips each take six millimeters from the opening.",
+        "Subtract both strips and the printed tongue from the frame span.",
+        "At nominal dimensions we have 0.26 mm of clearance."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.02,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "Every term can take away room",
+      "description": "Frame, strip and tongue bounds are ±0.04, ±0.02 each and ±0.08 mm. All unfavorable deviations may occur together. Their sum is 0.16 mm.",
+      "lines": [
+        "For the tightest fit, shrink the frame and enlarge everything inside it.",
+        "This time each of the two strips has its own tolerance.",
+        "Add their two bounds to the frame and tongue bounds.",
+        "Together they could consume 0.16 mm.",
+        "The drawing allows gaps from 0.10 to 0.42 mm.",
+        "Those limits fit inside the requirement."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.02,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Which way does the bias go?",
+      "description": "The simulated gauge reads 0.01 mm high. After that known bias is removed, a residual error of up to 0.02 mm in either direction remains possible.",
+      "lines": [
+        "Now look at the particular slide on the bench.",
+        "Our gauge reads 0.01 mm high.",
+        "Subtract that known bias from the reading.",
+        "Then allow for the remaining error in either direction.",
+        "What range of true gaps would explain this reading alone?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Correct the 0.12 mm reading for a +0.01 mm bias and apply a ±0.02 mm residual error bound.",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.02,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "camera": "diagram",
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "An interval that straddles the limit",
+      "description": "The corrected estimate is 0.11 mm with a possible range of 0.09 to 0.13 mm. The measurement alone cannot establish compliance. A verified tighter error bound of ±0.01 mm would give 0.10 to 0.12 mm.",
+      "lines": [
+        "Our corrected estimate is 0.11 mm.",
+        "It could be as low as 0.09.",
+        "The measurement alone leaves the decision open.",
+        "A better gauge with half the error bound could resolve this case.",
+        "We would need evidence for that smaller bound."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.02,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The reverse can happen",
+      "description": "Widening each strip bound to ±0.03 mm allows gaps down to 0.08 mm. At an indicated 0.20 mm, the inspected gap lies between 0.17 and 0.21 mm. This part can pass while the drawing allows a failure.",
+      "lines": [
+        "Relax the bound on each strip by ten micrometers.",
+        "The drawing now allows some gaps below the limit.",
+        "An individual slide can still measure comfortably inside the requirement.",
+        "Keep the two claims separate.",
+        "If the measured range misses the drawing range entirely, investigate both."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "reading": 0.12,
+          "bias": 0.01,
+          "uncertainty": 0.02,
+          "frame": 0.04,
+          "strip": 0.03,
+          "width": 39.74,
+          "tolerance": 0.08
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "University of Washington, arithmetic tolerance stacks",
+      "url": "https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7"
+    },
+    {
+      "label": "NIST/SEMATECH, treatment of measurement bias",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc58.htm"
+    }
+  ]
+}

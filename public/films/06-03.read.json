@@ -1,0 +1,231 @@
+{
+  "id": "06-03",
+  "version": "89c5869235787514",
+  "title": "Why does the shot drift?",
+  "chapters": [
+    {
+      "title": "Where will the camera dip?",
+      "description": "The level camera sits on a horizontal rail. A support carries each end. The rail drawing uses true-scale deflection. No comparison has run yet.",
+      "lines": [
+        "Where will the camera dip most?",
+        "Near a support, or in the middle?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Will the camera dip most near a support or at the center?",
+        "preset": {
+          "position": 0.5,
+          "edge": 0,
+          "magnification": 1,
+          "flip": 0
+        },
+        "camera": "studio",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A moving roofline",
+      "description": "The camera turns to face the model, then the carriage travels to the middle of the rail. In its camera view, a nearby model roof rises through a fixed guide as the level camera sinks. The distant skyline barely moves.",
+      "lines": [
+        "Watch the roof of the little building.",
+        "It rises past the guide.",
+        "The camera stayed level, but dropped."
+      ],
+      "figure": {
+        "camera": "studio",
+        "preset": {
+          "edge": 0,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Keep the center mark",
+      "description": "The camera drops 3.13 mm at the center, past a 0.50 mm limit. The rectangular cut end measures 40 mm across and 10 mm high. The same rail must carry the shot at the same center mark.",
+      "lines": [
+        "At the middle of this 1 m rail, the camera sinks 3.13 mm.",
+        "The shot allows just 0.50 mm.",
+        "Keep this same rail, and bring the camera back to the center mark.",
+        "What would you change?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "What can you change while keeping the same rail and the same camera position?",
+        "preset": {
+          "position": 0.5,
+          "edge": 0,
+          "magnification": 10,
+          "flip": 0
+        },
+        "camera": "studio",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Run the comparison",
+      "description": "In this demonstration the carriage lifts clear. The rail turns a quarter turn and settles into adjustable supports. The mount is adjusted to restore the starting lens height. On the second run the roof moves much less. Both supports still carry 50 N. The peak moment stays at 25 N·m.",
+      "lines": [
+        "Here’s one way. Lift the carriage clear.",
+        "Turn the rail.",
+        "Reset the starting height of the lens.",
+        "Watch that roof again.",
+        "The pin and roller still carry 50 N apiece.",
+        "The bending moment at the middle is still 25 N·m."
+      ],
+      "figure": {
+        "camera": "studio",
+        "preset": {
+          "edge": 1,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the stress changes sign",
+      "description": "The analytical bending model shows compression at the top and tension at the bottom. The red cursor moves through a hatched cut at midspan and follows the stress diagram to the right. The signed stress crosses zero halfway down, on the neutral axis.",
+      "lines": [
+        "Look at a cut just under the camera.",
+        "The top shortens. The bottom stretches.",
+        "Right here, the bending stress changes sign.",
+        "This is the neutral axis."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "edge": 0,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What a strip of metal does",
+      "description": "Two tiny equal areas move twice as far from the neutral axis at fixed curvature. Each carries twice the force on twice the lever arm. A stack of thin strips shows how the contributions build the second moment of area.",
+      "lines": [
+        "Follow two tiny patches. Keep the bend just as tight.",
+        "Twice as far out, each stretches or squeezes twice as much.",
+        "That doubles the elastic force.",
+        "Its lever arm has doubled too.",
+        "Each patch now contributes four times as much moment.",
+        "Sum area times distance squared to get the second moment of area."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "edge": 0,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Count both dimensions",
+      "description": "Dimension arrows turn with the unloaded part. Height increases fourfold and width falls to a quarter. The second moment of area and the bending stiffness increase sixteenfold. For the same span and center load, divide the original sag by sixteen.",
+      "lines": [
+        "For a rectangle, that’s width times height cubed over twelve.",
+        "Height quadruples, but only a quarter of the width remains.",
+        "That gives sixteen times the bending stiffness.",
+        "How far should the camera drop now?",
+        "Divide the original sag by sixteen."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Starting from 3.125 mm, how far will the camera drop on edge?",
+        "preset": {
+          "position": 0.5,
+          "edge": 1,
+          "magnification": 10,
+          "flip": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The 90° Fix",
+      "description": "The corrected run reaches 0.195 mm of sag. Rounded to a hundredth, the gauge reads 0.20 mm. The roof stays inside the tolerance guide. The first run remains visible for comparison.",
+      "lines": [
+        "Just under 0.20 mm.",
+        "The roof stays inside the guide.",
+        "For peak stress, start with the bending moment."
+      ],
+      "figure": {
+        "camera": "studio",
+        "preset": {
+          "edge": 1,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Stress at the surface",
+      "description": "On a common signed scale the surface stress amplitude falls from 37.5 to 9.375 MPa. Distance to the surface quadruples while the second moment of area increases sixteenfold. At a fixed bending moment the peak stress falls to a quarter.",
+      "lines": [
+        "Multiply by the distance from the axis to the surface.",
+        "Divide by the second moment of area.",
+        "The distance quadrupled. Four over sixteen leaves a quarter."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "edge": 1,
+          "position": 0.5,
+          "magnification": 10,
+          "flip": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The clearance problem",
+      "description": "A bracket leaves only 24 mm of height. A solid rectangle must keep 400 mm² of area. Choose a height, calculate its width and compare the sag with the same 0.50 mm limit.",
+      "lines": [
+        "For the next shot, the rail must fit under a bracket.",
+        "Keep all 400 mm² of solid area.",
+        "With just 24 mm of height, can any rectangle pass?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Keep 400 mm² of solid area under a 24 mm bracket. Can any rectangle meet the sag limit?",
+        "preset": {
+          "position": 0.5,
+          "edge": 0,
+          "magnification": 10,
+          "flip": 0,
+          "height": 24,
+          "width": 16.666666666666668
+        },
+        "camera": "studio",
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Illinois TAM 251, simply supported beams",
+      "url": "https://courses.grainger.illinois.edu/tam251/fa2017/BeamDeflectionTables.pdf"
+    },
+    {
+      "label": "Purdue ME 323, Craig superposition tables",
+      "url": "https://www.purdue.edu/freeform/me323/wp-content/uploads/sites/2/2024/02/ME-323-Craig-Superposition-Tables.pdf"
+    },
+    {
+      "label": "Engineering Statics, parallel axis theorem",
+      "url": "https://engineeringstatics.org/parallel-axis-theorem-section.html"
+    }
+  ]
+}

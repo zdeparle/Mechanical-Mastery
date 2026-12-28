@@ -1,0 +1,143 @@
+{
+  "id": "09-03",
+  "version": "6ce1b30b51467f75",
+  "title": "The price of moving the piston first",
+  "chapters": [
+    {
+      "title": "Identical final readings",
+      "description": "A sealed piston reaches 450 K and 1.80 L by two routes from 300 K and 1.20 L. Each run uses the same 0.050 mol charge. The initial and final pressures happen to be equal.",
+      "lines": [
+        "I’ve hidden the heater reading on these two runs.",
+        "Check the final pressure. Check volume and temperature too.",
+        "All three readings match. We even started with the same sealed charge.",
+        "One run heats the gas before moving the piston. The other moves it first.",
+        "Would you expect the heater to supply the same energy?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Both routes connect identical states. Must the heat added be equal? What else crosses the boundary?",
+        "preset": {
+          "order": 1,
+          "temperature": 450,
+          "ratio": 1.5
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Heating against a stop",
+      "description": "At fixed volume the gas heats from 300 to 450 K. The pressure rises but the piston stays still. The internal energy change is nCᵥΔT with Cᵥ = 2.5R.",
+      "lines": [
+        "Hold the piston against a stop while we heat the gas.",
+        "The pressure rises. The piston goes nowhere.",
+        "That vertical line on the pressure plot has no width, so there’s no piston work.",
+        "All the heat entering the gas increases its internal energy.",
+        "Multiply the amount of gas by its constant volume heat capacity and temperature rise.",
+        "Here that gives about 156 joules."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "order": 0,
+          "temperature": 450,
+          "ratio": 1.5
+        },
+        "fraction": 0.5
+      }
+    },
+    {
+      "title": "An expansion at the higher temperature",
+      "description": "The piston now moves slowly at 450 K. Its volume grows by a factor of 1.5. Isothermal work is nRT ln 1.5, or 75.85 J, and requires the same heat input on this leg.",
+      "lines": [
+        "Keep the temperature at 450 kelvin while the volume grows by half.",
+        "For an ideal gas, internal energy depends only on temperature at fixed amount.",
+        "Heat entering during this leg replaces the work leaving.",
+        "The area under the expansion curve gives another 75.85 joules.",
+        "How much heat went in over both legs?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Heat into the gas and work by the gas count positive. Combine a 155.90 J energy rise with 75.85 J of work.",
+        "preset": {
+          "order": 0,
+          "temperature": 450,
+          "ratio": 1.5
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Balance the whole journey",
+      "description": "For the sealed gas, ΔU = Q − W. Rearranging gives Q = ΔU + W. The first route requires 231.75 J of heat. Its final internal energy is 155.90 J above the starting value.",
+      "lines": [
+        "Write the first law from the gas’s point of view.",
+        "Heat in minus work out equals the rise in stored energy.",
+        "Add the work back to the stored energy change to find heat input.",
+        "We supplied about 231.75 joules."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "order": 0,
+          "temperature": 450,
+          "ratio": 1.5
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Move while the gas is cooler",
+      "description": "Expanding at 300 K instead gives 50.57 J of work. Heating at fixed volume still adds 155.90 J of internal energy. The second route needs 206.46 J of heat in total.",
+      "lines": [
+        "Swap the order. Move the piston while the gas is cooler.",
+        "At each volume, the lower temperature gives lower pressure.",
+        "That smaller area means less work.",
+        "The temperature rise still costs the same amount of stored energy.",
+        "The second route saves about 25 joules of heat.",
+        "Exactly that much less work comes out."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "order": 1,
+          "temperature": 450,
+          "ratio": 1.5
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "When the advantage changes sides",
+      "description": "If the volume ratio falls below one, the piston compresses the gas. Moving it at the hotter temperature requires more work input. At unity ratio the order has no effect.",
+      "lines": [
+        "Try ending at a smaller volume.",
+        "Higher pressure now means the surroundings do more work on the gas.",
+        "Heating first can reduce the heat we need to supply.",
+        "The endpoint tells us the change in internal energy.",
+        "We need the route to divide the transfer between heat and work."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "order": 0,
+          "temperature": 450,
+          "ratio": 0.8
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, first law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics"
+    },
+    {
+      "label": "OpenStax University Physics II, ideal gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas"
+    }
+  ]
+}

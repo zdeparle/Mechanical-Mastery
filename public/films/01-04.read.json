@@ -1,0 +1,182 @@
+{
+  "id": "01-04",
+  "version": "ee16cae894dc6808",
+  "title": "Catch it on the way back",
+  "chapters": [
+    {
+      "title": "The gate opens too late",
+      "description": "The tray reverses and passes under a waiting parcel. The gate opens at that instant. By the time the parcel reaches tray height, the tray center has moved 0.25 m left of the chute.",
+      "lines": [
+        "Here comes the tray on its way back.",
+        "Open the gate just as the center passes under the carton.",
+        "Watch the gap close.",
+        "We missed by 25 cm. The tray kept moving during the fall.",
+        "The gate delay is adjustable. Which way would you move it?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Keep this height and return speed. Should the gate open earlier or later?",
+        "preset": {
+          "release": 3.5,
+          "height": 1.22625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The falling parcel",
+      "description": "The carton starts at rest. Ignoring air resistance, the downward speed grows in proportion to time after release. Its height above the tray follows a parabola.",
+      "lines": [
+        "Freeze the belt in your mind and look only at the vertical gap.",
+        "The carton starts from rest. Ignore air resistance.",
+        "Gravity adds 9.81 m/s of downward speed every second.",
+        "The average speed over the fall is half the final speed.",
+        "Multiply that average by the flight time.",
+        "The distance fallen is half the gravitational acceleration times time squared."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "release": 3.5,
+          "height": 1.22625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Start the fall in advance",
+      "description": "For a 1.22625 m gap and g = 9.81 m/s², twice the gap divided by g is 0.25 s². Taking the positive square root gives 0.50 s of flight.",
+      "lines": [
+        "The gap is just over 1.22 m.",
+        "Use the full value on the dial. Double it and divide by gravity.",
+        "That gives 0.25 s².",
+        "Take the positive square root.",
+        "The gate needs a 0.50 s head start."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "release": 3.5,
+          "height": 1.22625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Find the return crossing",
+      "description": "The tray reaches 3 m at three seconds and returns at 0.50 m/s. The chute is fixed at 2.75 m. The return pass is required for this trial.",
+      "lines": [
+        "The tray turns around at 3 m, exactly 3 s into the run.",
+        "The chute sits at 2.75 m.",
+        "Moving left at 0.50 m/s, when will the tray reach the chute?",
+        "Work backward from that instant to set the release."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "When should you open the gate to center the parcel on the return pass?",
+        "preset": {
+          "release": 3.5,
+          "height": 1.22625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 0
+        },
+        "camera": "diagram",
+        "fraction": 0.875
+      }
+    },
+    {
+      "title": "A good catch and a bad reading",
+      "description": "Releasing at 3 s gives contact at 3.50 s. The path counter shows 3.25 m at contact while the actual position is 2.75 m. A signed encoder tracks the return correctly.",
+      "lines": [
+        "The centers meet at 3.50 s.",
+        "Open the gate at the reversal, half a second earlier.",
+        "But the panel reads 3.25 m. Where did that come from?",
+        "It added the return travel. We need position at the chute.",
+        "Use the signed encoder and repeat the shot."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "release": 3,
+          "height": 1.22625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 1
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Two ways through the same point",
+      "description": "An earlier opening at 2.25 s also centers the parcel, this time on the outward pass. A lower chute changes the flight time. The acceptance band is 0.10 m either side of center.",
+      "lines": [
+        "Opening at 2.25 s also centers the carton.",
+        "That catches it on the outward pass, so it misses our timing requirement.",
+        "Now lower the gate to about a quarter of its original height.",
+        "Find a new return catch within ten centimeters of center."
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "With the lower gate, set a new release. Keep the miss within 0.10 m on the return pass.",
+        "preset": {
+          "release": 3,
+          "height": 0.30625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 1
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A shorter drop",
+      "description": "The shorter fall takes about 0.25 s. Releasing at 3.25 s aligns the centers to within a millimeter in this ideal model. Alignment alone says nothing about rebound.",
+      "lines": [
+        "A quarter of the height gives about half the flight time.",
+        "Try 3.25 s for the release.",
+        "The centers line up. Whether the carton bounces out is a different experiment."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "release": 3.25,
+          "height": 0.30625,
+          "reverse": 3,
+          "out": 1,
+          "back": 0.5,
+          "sensor": 1
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I, free fall",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall"
+    },
+    {
+      "label": "OpenStax University Physics I, speed and velocity",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed"
+    }
+  ]
+}

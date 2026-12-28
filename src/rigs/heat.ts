@@ -1,0 +1,208 @@
+import { convection, cooling, finite, nonnegative, positive, radiation } from './physics'
+import { control,eq,fmt,lerp,metric,plot,pointSeries,preset,rig,select,series,source } from './factory'
+import { contactDrawing, convectionDrawing, exchangeDrawing, transientDrawing } from './enclosure'
+import type { Point,Values } from './types'
+
+const heatRef=source('OpenStax University Physics II, heat transfer mechanisms','https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer')
+const finRef=source('MIT Unified Engineering, heat transfer from a fin','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html')
+const thermal=source('Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3','https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf')
+const C=60,panelArea=.02
+const area=(fins:number,efficiency=.8)=>panelArea+fins*efficiency/1e4
+const rad=(v:Values,T:number)=>radiation(v.emissivity,panelArea,T+273.15,v.ambient+273.15)
+const coefficient=control('h','Film coefficient h','W/(m²·K)',5,60,1)
+const extraArea=control('fins','Total fin area','cm²',0,800,25)
+const air=control('ambient','Ambient','°C',-10,45,1)
+const power=control('power','Dissipation','W',0,30,1)
+const finish=control('emissivity','Emissivity','',0,1,.05)
+
+export function contactPad({area,thickness,k,contact}:Values) {
+  const bulk=positive(thickness)/1e3/(positive(k)*positive(area)/1e4)
+  return {bulk,total:bulk+nonnegative(contact)}
+}
+export function heatLoss(v:Values,T:number) {
+  const air=convection(v.h,area(v.fins),T,v.ambient),rays=rad(v,T)
+  return {air,rays,net:v.power-air-rays}
+}
+/** Exact linear step or a step-doubled fourth-order integration of nonlinear radiation.
+ * Restrict integration to the lab's 300 s experiment and compare order-four estimates.
+ */
+export function advanceThermal(v:Values,T:number,seconds:number) {
+  nonnegative(seconds)
+  if(seconds>300)throw new RangeError('Maximum thermal run is 300 seconds.')
+  const UA=positive(v.h)*area(v.fins)
+  if(!v.emissivity)return cooling(T,v.ambient+v.power/UA,seconds,C/UA)
+  const rate=(x:number)=>heatLoss(v,x).net/C
+  const step=(x:number,h:number)=>{
+    const a=rate(x),b=rate(x+h*a/2),c=rate(x+h*b/2),d=rate(x+h*c)
+    return finite(x+h*(a+2*b+2*c+d)/6)
+  }
+  const n=Math.ceil(seconds/.8)||1,h=seconds/n
+  let value=T
+  for(let i=0;i<n;i++) {
+    const one=step(value,h),two=step(step(value,h*.5),h*.5)
+    if(Math.abs(one-two)>1e-5)throw new RangeError('Thermal integration failed the refinement check.')
+    value=two
+  }
+  return value
+}
+export function heatTrace(v:Values):Point[] {
+  const points:Point[]=[[0,v.start]]
+  let temp=v.start
+  for(let i=1;i<=60;i++){
+    temp=advanceThermal(v,temp,v.duration/60)
+    points.push([v.duration*i/60,temp])
+  }
+  return points
+}
+const simulatedH=24
+function fitError(estimate:Point[],reference:Point[]) {
+  return Math.sqrt(estimate.reduce((s,[,y],i)=>s+(y-reference[i][1])**2,0)/estimate.length)
+}
+
+const conduction=rig({
+  id:'11-01',assembly:true,title:'The cooler with a hot seam',
+  question:'Would twice the conductivity cut the temperature rise in half if the joint is poorly seated?',
+  instruction:'Reduce contact resistance first. Then improve the pad. Read the two drops separately at the same heat rate.',
+  controls:[control('contact','Joint resistance','K/W',0,1.5,.05),control('thickness','Pad thickness','mm',.5,5,.1),control('k','Pad conductivity','W/(m·K)',.5,10,.1),control('area','Contact area','cm²',50,200,5),power,control('sink','Sink base','°C',10,60,1)],
+  defaults:{contact:.5,thickness:2,k:.8,area:100,power:20,sink:35},
+  presets:[preset('Poor fit',{contact:1.2}),preset('Perfect contact',{contact:0}),preset('Twice k',{k:1.6})],
+  assumptions:'One-dimensional steady conduction from electronics through a pad and a lumped interface to a fixed sink. All heat takes this path. The joint value is total K/W at the selected area. The layer thickness is exaggerated.',
+  limit:'A small chip on a large plate has spreading resistance. Contact pressure, roughness and area can change the actual contact resistance.',
+  sign:'Power is positive toward the sink. Drops are upstream minus downstream. Each frame is a separate steady power setting, not a transient.',
+  sources:[heatRef,thermal,source('Wright State, conduction and thermal contact resistance','https://www.cecs.wright.edu/~sthomas/htchapter03.pdf#page=13')],
+  formula:eq`T_s-T_b=\dot Q\left(\frac{L}{kA}+R_c\right)`,
+  symbols:'Tₛ is source temperature and Tᵦ sink base in °C. Heat rate Q̇ is in W. L is thickness in m, A in m², conductivity k in W/(m·K) and joint R꜀ in K/W.',
+  derive:'The same watts cross each layer at steady state. Multiply the heat rate by each thermal resistance to get its temperature drop, then add the drops along the path.',
+  counterexample:'Even an infinitely conductive pad leaves a rise of heat rate times contact resistance. A parallel metal bridge would break the equal-flow assumption.',
+  solve:(v,t)=>{
+    const {bulk,total}=contactPad(v),q=v.power*t,T=v.sink+total*q
+    return {
+      metrics:[metric('source','Source','°C',T),metric('bulk','Pad resistance','K/W',bulk,4),metric('joint','Joint drop','K',q*v.contact),metric('pad','Pad drop','K',q*bulk),metric('power','Heat flow','W',q)],
+      plots:[plot('Temperature along the path','Path station','','Temperature','°C',[pointSeries('0 source · 1 seam · 2 sink',[[0,T],[1,T-q*bulk],[1,v.sink],[2,v.sink]])]),plot('Reseating the interface','Contact resistance','K/W','Source','°C',[series('Source',0,1.5,z=>v.sink+q*(bulk+z))],v.contact)],
+      description:`${fmt(q)} W travels from the ${fmt(T)} °C source to a ${fmt(v.sink)} °C sink. The pad takes ${fmt(q*bulk)} K of the drop and the contact takes ${fmt(q*v.contact)} K.`,
+      feedback:!q?'Without heat flow there is no drop across either resistance.':v.contact>bulk?'The larger drop is in the joint. Better bulk conductivity leaves the contact penalty intact.':v.contact===0?'With the interface penalty removed, doubling conductivity halves the entire rise.':'The pad now takes at least half the rise. A thinner layer shortens the conduction path.'
+    }
+  },
+  paint:(p,v,t,{baseline})=>{
+    const {bulk,total}=contactPad(v)
+    contactDrawing(p,v,v.power*t,bulk,total,baseline?{q:baseline.power*t,bulk:contactPad(baseline).bulk,contact:baseline.contact}:undefined)
+  }
+})
+const convectionRig=rig({
+  id:'11-02',assembly:true,title:'A quiet cooling fan',
+  question:'Can extra fin area replace a stronger airflow? Count how much surface really participates.',
+  instruction:'Change the heat transfer coefficient h, then add fins. Lower their efficiency to account for cooler tips.',
+  controls:[coefficient,extraArea,control('efficiency','Fin efficiency','',.1,1,.05),power,air],
+  defaults:{h:20,fins:500,efficiency:.8,power:20,ambient:25},
+  presets:[preset('Bare panel',{fins:0}),preset('Double airflow coefficient',{h:40}),preset('Lossy fins',{efficiency:.4})],
+  assumptions:'Steady heat leaves a 200 cm² exposed base and added fins only by convection to uniform air. Prescribed mean h and efficiency. Each frame is an independent power setting. The fan illustrates flow, with no speed calibration.',
+  limit:'Packing fins into a narrow gap can choke flow, changing h. Fin efficiency itself generally changes with h, geometry and material.',
+  sign:'Positive power leaves the module. The temperature difference is surface minus air. Increasing h represents stronger convection.',
+  sources:[heatRef,finRef,source('BYU ME 340, fin performance and overall resistance','https://www.et.byu.edu/~vps/ME340/TABLES/3.6.3.pdf')],
+  formula:eq`A_{\rm eff}=A_b+\eta A_f,\quad T_s=T_\infty+\frac{P}{h A_{\rm eff}}`,
+  symbols:'Exposed base Aᵦ and added fin area A𝒻 in m². Fin efficiency η is dimensionless. h is in W/(m²·K). Input P in W. T∞ is ambient air in °C.',
+  derive:'Imagine every fin at its base temperature. That overestimates its heat transfer. Multiply fin area by efficiency to recover actual heat flow at the same base-to-air difference. The exposed base is counted once.',
+  counterexample:'An ambient-temperature fin tip contributes nearly no local convection even if you can see a large physical area.',
+  solve:(v,t)=>{
+    const q=v.power*t,A=area(v.fins,v.efficiency),rise=q/(v.h*A)
+    return {
+      metrics:[metric('source','Base temperature','°C',v.ambient+rise),metric('effective','Effective area','cm²',A*1e4,1),metric('rise','Rise over air','K',rise),metric('fins','Heat through fins','W',q-convection(v.h,panelArea,rise,0)),metric('conductance','Conductance','W/K',v.h*A,3)],
+      plots:[plot('A larger exchange surface','Film coefficient','W/(m²·K)','Base','°C',[series('With fins',5,60,h=>v.ambient+q/(h*A)),series('Bare panel',5,60,h=>v.ambient+q/(h*panelArea))],v.h)],
+      description:`Effective area is ${fmt(A*1e4)} cm². At ${fmt(v.h)} W per square meter kelvin and ${fmt(q)} W, the base reaches ${fmt(v.ambient+rise)} °C.`,
+      feedback:!q?'With zero input the steady surface reaches air temperature.':!v.fins?'The bare base is the only heat path. Adding surface reduces the required temperature rise.':`The fins add ${fmt(v.efficiency*v.fins)} cm² of equivalent area. The same heat now needs ${fmt(rise)} K of driving difference.`
+    }
+  },
+  paint:(p,v,t,{baseline})=>{
+    const A=area(v.fins,v.efficiency),q=t*v.power,temp=v.ambient+q/(v.h*A)
+    convectionDrawing(p,v,q,A,temp,t,baseline)
+  }
+})
+const radiating=rig({
+  id:'11-03',assembly:true,title:'The finish that trades heat',
+  question:'A black camera faces a hotter wall. Does a high-emissivity coating still cool it?',
+  instruction:'Raise the surroundings above the case temperature. Compare the outgoing and absorbed rates. Then turn down emissivity.',
+  controls:[finish,control('surface','Case temperature','°C',0,140,1),control('surroundings','Wall temperature','°C',-25,120,1),control('area','Exposed area','cm²',50,500,10)],
+  defaults:{emissivity:.9,surface:80,surroundings:25,area:200},
+  presets:[preset('Polished surface',{emissivity:.1}),preset('Hot wall',{surroundings:105}),preset('Equilibrium',{surface:25})],
+  assumptions:'A diffuse gray surface sees a much larger black enclosure with view factor 1. Thermal absorptivity equals emissivity. Prescribed uniform temperatures. Playback sweeps the case from wall temperature to the setpoint.',
+  limit:'Two small facing plates need view factors and reflections. Visible color alone does not specify infrared emissivity.',
+  sign:'Net positive means heat leaves the case. The fourth powers use absolute kelvin temperatures. Incoming power here means absorbed radiation.',
+  sources:[heatRef,thermal],
+  formula:eq`\dot Q=\varepsilon\sigma A(T_s^4-T_w^4)`,
+  symbols:'ε is emissivity. σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴). Area A in m². Surface Tₛ and wall T𝓌 in K are each entered in °C plus 273.15. Heat rate in W.',
+  derive:'Subtract two exchanges. The case emits in proportion to its absolute temperature to the fourth power. It absorbs the same fraction of black enclosure radiation at the wall temperature. Equal temperatures cancel exactly.',
+  counterexample:'At a colder case, increasing emissivity increases absorbed net power. A coating helps a hot emitter but can hurt a cold receiver.',
+  solve:(v,t)=>{
+    const Ts=lerp(v.surroundings,v.surface,t),A=v.area/1e4,k=Ts+273.15,w=v.surroundings+273.15
+    const emit=radiation(v.emissivity,A,k,0),absorb=radiation(v.emissivity,A,w,0),net=radiation(v.emissivity,A,k,w)
+    return {
+      metrics:[metric('net','Net outward','W',net,3),metric('emit','Emitted','W',emit,3),metric('absorb','Absorbed','W',absorb,3),metric('Ts','Case','K',k),metric('Tw','Wall','K',w)],
+      plots:[plot('Thermal radiation exchange','Case temperature','°C','Net heat','W',[series('Current finish',-25,140,z=>radiation(v.emissivity,A,z+273.15,w)),series('Black surface',-25,140,z=>radiation(1,A,z+273.15,w))],Ts)],
+      description:`A case at ${fmt(k)} K inside a ${fmt(w)} K enclosure emits ${fmt(emit)} W and absorbs ${fmt(absorb)} W. Net outward exchange is ${fmt(net)} W.`,
+      feedback:v.emissivity===0?'An ideal perfectly reflecting finish neither absorbs nor emits in this gray model.':Math.abs(net)<1e-9?'Equal temperatures balance the two rates. Both directions still carry radiation.':net<0?'The enclosure is hotter. This finish now delivers heat to the case.':'The case is hotter. A higher emissivity increases the net radiative loss at these fixed temperatures.'
+    }
+  },
+  paint:(p,v,t)=>{
+    const temp=lerp(v.surroundings,v.surface,t),A=v.area/1e4,k=temp+273.15,w=v.surroundings+273.15
+    const emit=radiation(v.emissivity,A,k,0),absorb=radiation(v.emissivity,A,w,0)
+
+    exchangeDrawing(p,v,k,w,emit,absorb,t)
+  }
+})
+
+const coolingRig=rig({
+  id:'11-04',assembly:true,title:'The cooldown fingerprint',
+  question:'After one time constant, has the camera lost half its temperature excess, all of it, or something else?',
+  instruction:'Compare the case to the air at 60 s. Switch on the simulated reference and tune h until the curves agree. Add power and surface radiation for a new run.',
+  controls:[coefficient,extraArea,finish,power,air,control('start','Initial case','°C',10,120,1),control('duration','Record length','s',10,300,5),select('trace','Simulated reference','Hidden','Show fit target')],
+  defaults:{h:20,fins:375,emissivity:0,power:0,ambient:20,start:80,duration:60,trace:0},duration:7,
+  presets:[preset('One time constant',{}),preset('Fit the decay',{trace:1,h:12}),preset('Warm studio',{start:35,ambient:35,duration:180,power:20,h:12,fins:375,emissivity:.1}),preset('Zero excess',{start:20})],
+  assumptions:'One uniform thermal node, C = 60 J/K, constant power, h and surroundings. The 200 cm² case radiates to a large black enclosure at air temperature. Convection also sees fins at efficiency 0.80. Neglect fin heat capacity and radiation. The optional target is a simulation with a hidden h.',
+  limit:'Internal temperature gradients or changing flow can defeat this fit. Check a small Biot number, often below 0.1 for a lumped estimate. Radiation makes the exact decay nonlinear.',
+  sign:'Heat losses are positive outward. Stored power is input minus both losses. The quoted time constant includes convection only. Fit error is the root-mean-square difference at 61 sample times.',
+  sources:[heatRef,finRef,thermal,source('FIU, transient lumped capacitance and Biot number','https://web.eng.fiu.edu/LEVY/images/Stanford-ME%20Courses/Summary%20notes%20Heat%20Transfer.pdf#page=2')],
+  formula:eq`C\frac{dT}{dt}=P-hA_{\rm eff}(T-T_a)-\varepsilon\sigma A_b(T^4-T_a^4),\quad \tau_c=\frac{C}{h A_{\rm eff}}`,
+  symbols:'C in J/K, input P in W, t in s, h in W/(m²·K), Aₑff = Aᵦ + 0.8 A𝒻 in m². Use K for radiation. σ is the Stefan–Boltzmann constant. With no power or radiation, T = Tₐ + (T₀ − Tₐ) exp(−t/τ꜀).',
+  derive:'Energy stored changes by net power times a small interval. With only convection, the slope of excess temperature is proportional to its negative value. Each time constant leaves 1/e of the excess. For radiation we integrate the balance and check against smaller time steps.',
+  counterexample:'A zero-power case initially at ambient stays there for every h. A flat trace carries no information about the film coefficient.',
+  solve:(v,t)=>{
+    const seconds=t*v.duration,temp=advanceThermal(v,v.start,seconds),loss=heatLoss(v,temp)
+    const estimate=heatTrace(v),reference=v.trace?heatTrace({...v,h:simulatedH}):null
+    const tauC=C/(v.h*area(v.fins)),error=reference?fitError(estimate,reference):0
+    return {
+      metrics:[metric('T','Temperature','°C',temp),metric('time','Elapsed','s',seconds),metric('tau','Convection time','s',tauC),metric('air','Convection out','W',loss.air),metric('radiation','Radiation out','W',loss.rays),metric('net','Stored power','W',loss.net),...(reference?[metric('error','Fit error','K',error,3)]:[])],
+      plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),pointSeries('Ambient',[[0,v.ambient],[v.duration,v.ambient]])],seconds)],
+      description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C with ${fmt(loss.net)} W going into storage. ${reference?'The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
+      feedback:!v.power&&v.start===v.ambient?'There is no driving difference. Try a hotter start before fitting h.':reference?error<=.5?'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.':'Compare the steepness early in the trace. A slow cooldown suggests raising h if all other properties are known.':v.emissivity?'The radiative term changes with absolute temperature. The convection time alone no longer predicts the whole curve.':v.power?'A powered node approaches air temperature plus P divided by hA. It can warm or cool toward that value.':`After ${fmt(tauC)} s, about 37% of the original temperature difference remains.`
+    }
+  },
+  paint:(p,v,t,{baseline})=>{
+    const end=t*v.duration,temp=advanceThermal(v,v.start,end),points=heatTrace(v)
+    const ref=v.trace?heatTrace({...v,h:simulatedH}):null
+    const prior=baseline?heatTrace(baseline).filter(([x])=>x<=v.duration):[]
+    transientDrawing(p,v,temp,end,points,ref,prior,ref?fitError(points,ref):0)
+  },
+  challenge:{
+    title:'Calibrate, then cool',
+    brief:'Load “Fit the decay”. Keep the 80 °C start, 20 °C air, 60 s record, 375 cm² fins, zero radiation and zero power. Fit h to the simulated target within 0.50 K RMS.',
+    twist:'Load “Warm studio”. Run at 20 W for 180 s starting at 35 °C in 35 °C air. Keep the final case at or below 54 °C with h ≤ 16 W/(m²·K) and no more than 500 cm² of fins. You may change the finish.',
+    answer:{h:24,trace:1},
+    alternate:{h:15,fins:500,emissivity:.9,power:20,ambient:35,start:35,duration:180},
+    review:'A fitted h of 24 W/(m²·K) reproduces the target with known area and capacity. In the studio I use 500 cm² of fins, h = 15 and ε = 0.90. The computed case reaches 53.54 °C after 180 s. That passes a timed test only. I would check internal gradients and run to steady operation.',
+    check:(v,twist)=>{
+      if(!twist) {
+        if(!v.trace||v.start!==80||v.ambient!==20||v.duration!==60||v.fins!==375||v.emissivity||v.power)
+          return {pass:false,reason:'Choose “Fit the decay” and vary only h.'}
+        const error=fitError(heatTrace(v),heatTrace({...v,h:simulatedH}))
+        return {pass:error<=.5,reason:error<=.5?`The 61 samples differ by ${fmt(error,3)} K RMS.`:'Focus on the early slope. Does your model remove too much heat or too little?'}
+      }
+      if(v.start!==35||v.ambient!==35||v.duration!==180||v.power!==20)
+        return {pass:false,reason:'Restore “Warm studio” with a 35 °C start and air, 20 W input and 180 s duration.'}
+      if(v.h>16||v.fins>500)return {pass:false,reason:'Stay at or below both the airflow coefficient and fin area limits.'}
+      const T=advanceThermal(v,35,180)
+      return {pass:T<=54,reason:T<=54?`The model reaches ${fmt(T)} °C after 180 s. Recheck before extending the run.`:'Above the limit. Try the remaining fin allowance or an outer surface that radiates more effectively.'}
+    }
+  }
+})
+
+export default [conduction,convectionRig,radiating,coolingRig]

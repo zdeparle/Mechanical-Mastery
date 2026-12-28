@@ -1,55 +1,48 @@
-# ⚙️ Mechanical Mastery
+# Mechanical Mastery
 
-An interactive mechanical engineering learning app — subject guides, live
-calculators, canvas simulations, a quiz engine, and a full reference sheet.
-Built as a zero-dependency, zero-build static site: open `index.html` or serve
-the folder and it just works (GitHub Pages friendly).
+A hands-on mechanical engineering course. Start at [Night shoot](https://mechanical-mastery.vercel.app/lesson/06-03) after release, or run the current branch locally. The workshop edition is under review. The established production site remains on main until release approval.
 
-## What's inside
+## Run the workshop
 
-| Area | Contents |
-|---|---|
-| **Learn** | 6 subjects · 27 topics — Statics, Dynamics, Mechanics of Materials, Thermodynamics, Fluid Mechanics, Heat Transfer. Each topic has a summary, key ideas, equations with variable definitions, and a worked example. |
-| **Calculators** | Unit converter (12 quantity types), beam calculator, axial stress & safety factor, shaft & torsion, ideal-gas solver, gas-process (W/Q/ΔU), pipe flow (Reynolds/Darcy–Weisbach), heat transfer, projectile motion. |
-| **Simulations** | Projectile with air drag vs. vacuum, live beam shear/moment diagrams, damped spring–mass oscillator. |
-| **Quiz** | 36-question bank, 10 random questions per run, instant feedback with explanations, per-subject best scores (localStorage). |
-| **Reference** | Complete equation sheet, physical constants, material property table. |
-
-Plus: dark/light theme, full-text search (press `/`), keyboard-accessible
-navigation, reduced-motion support, mobile layout.
-
-## Architecture
-
-```
-index.html          app shell (nav, search dialog, script loading)
-css/main.css        design tokens + components, light/dark via [data-theme]
-js/physics.js       pure computation core — no DOM, exported for Node too
-js/data.js          all learning content (subjects, quiz bank, materials)
-js/tools.js         calculator definitions on a shared form builder
-js/sims.js          canvas simulations (each returns a destroy() for cleanup)
-js/app.js           hash router, views, quiz engine, search, theming
-tests/run-tests.js  test suite for the physics core
-```
-
-The rule that keeps this maintainable: **every formula lives in
-`js/physics.js`**, is pure, and is covered by tests. UI files only format and
-display.
-
-## Development
-
-No build step. To run locally:
+Use Node 24 and npm. A clean installation uses the committed lockfile.
 
 ```sh
-python3 -m http.server 8000   # or any static server
+npm ci
+npm run dev
 ```
 
-To run the tests:
+Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/01-01`, `/lab/04-01`, `/practice` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
+
+## Verify a change
 
 ```sh
-node tests/run-tests.js
+npm run check
+node --import tsx media/manuscripts.ts --check --all
+npx tsc -p media/tsconfig.json --noEmit
+npx playwright install chromium-headless-shell firefox webkit
+npm run e2e
+npm audit
 ```
 
-## Disclaimer
+`npm run check` runs TypeScript, numerical and state tests, the content audit, Vite and static rendering. Browser tests start a production preview on loopback port 5275. Set `MM_TEST_URL` to test another isolated origin you control. The browser projects use throwaway profiles. No user progress or login is required.
 
-Built for learning. Values and formulas are textbook-standard but this is not
-a substitute for engineering judgment or code-stamped design.
+`npm run audit:release` applies the full publication gate, including 48 separate film editions. It intentionally fails on text-first builds. Keep the branch on preview while any release requirement remains open. See [release and recovery](docs/release.md), [build log](STATUS.md) and [coverage](docs/coverage.json).
+
+## Where things live
+
+| Path | Purpose |
+| --- | --- |
+| `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md) |
+| `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
+| `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
+| `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |
+| `src/projects` | Film-set rail, motion control and thermal design projects |
+| `src/views` and `src/ui` | Pages and common controls |
+| `media` | Scene manuscripts, voice and movie build tools |
+| `public/films` | Publishable written companions and verified media inventory |
+| `scripts` | Content checks and static lesson pages |
+| `tests` | Model, course, browser and state checks |
+
+The guest workspace uses IndexedDB and a small write journal. A guest export is private learner data. Keep it out of source control. Review the exact readings, load cases, units and limits of a model before interpreting its output. These lessons support self-study and formative assessment.
+
+The content and code milestone includes all 48 lesson guides and their written companions. Further illustration and movie production is paused by request. Existing interactive drawings and the live camera demonstration still run. No local screening files, models, private credentials or browser profiles are part of the deployment.

@@ -1,0 +1,143 @@
+import {useEffect,useMemo,useState} from 'react'
+import {ArrowDown,ArrowRight,Check,ChevronsLeft,ChevronsRight,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
+import type {Rig,Result,Control,Values,Plot} from '../rigs/types'
+import {drawCamera} from '../rigs/camera'
+import {Link,digits,readable} from '../core/route'
+import {useSaved,usePrefs} from '../core/vault'
+import {Canvas,Fold,Modal,Slider} from './base'
+import {Equation} from './math'
+import {Select,useTransport} from './controls'
+import './rig.css'
+
+type BenchState={values:Values,t:number,view:'machine'|'diagram',baseline:Values|null,baselineTitle:string,explode:number,azimuth:number}
+export const benchKey=(id:string)=>'lab:'+id
+export function freshBench(r:Rig):BenchState{return {values:r.defaults,t:1,view:'machine',baseline:null,baselineTitle:'',explode:0,azimuth:24}}
+export function useBench(r:Rig,key=benchKey(r.id)){
+  const [state,set]=useSaved<BenchState>(key,freshBench(r))
+  const [message,warn]=useState('')
+  const patch=(delta:Partial<BenchState>)=>set(old=>({...old,...delta}))
+  const playback=useTransport(state.t,r.duration,t=>patch({t}))
+  const values=useMemo(()=>{try{return r.normalize(state.values)}catch{return r.defaults}},[r,state.values])
+  const apply=(next:Values,t=1,more:Partial<BenchState>={})=>{
+    try{
+      const v=r.normalize(next);r.solve(v,t)
+      if(playback.playing)playback.pause()
+      patch({values:v,t,...more});warn('')
+    }catch(e){warn(e instanceof Error?e.message:'This combination is outside the model. Try a preset.')}
+  }
+  const change=(key:string,value:number)=>apply({...values,[key]:value},state.t===0?1:playback.t)
+  const reset=()=>{playback.pause();playback.speed(1);set(freshBench(r));warn('')}
+  const results=useMemo(()=>{
+    try{return {result:r.solve(values,playback.t),reference:state.baseline?r.solve(state.baseline,playback.t):null}}
+    catch(e){return {result:r.solve(r.defaults),reference:null,problem:e instanceof Error?e.message:'That run is outside the model.'}}
+  },[r,values,state.baseline,playback.t])
+  return {rig:r,state,values,patch,playback,apply,change,reset,...results,message:message||results.problem}
+}
+export type Bench=ReturnType<typeof useBench>
+export function MetricList({result,baseline}:{result:Result,baseline?:Result|null}){
+  return <dl className="ledger">
+    {result.metrics.map(m=>{
+      const old=baseline?.metrics.find(v=>v.key===m.key)
+      return <div key={m.key}><dt>{m.label}</dt><dd>{digits(m.value,m.digits)} <span className="mini">{m.unit}</span></dd>
+        {old&&<small>Before {digits(old.value,m.digits)} {old.unit}</small>}</div>
+    })}
+  </dl>
+}
+export function ValueInput({spec,value,change}:{spec:Control,value:number,change:(v:number)=>void}){
+  if(spec.options)return <label className="field">{spec.label}
+    <select value={value} onChange={e=>change(Number(e.target.value))}>
+      {spec.options.map((o,i)=><option value={i} key={i}>{o}</option>)}
+    </select>
+  </label>
+  return <Slider edit label={spec.label} min={spec.min} max={spec.max} step={spec.step} value={value} unit={spec.unit} set={change}/>
+}
+export function Inputs({b,first=false,presets=true}:{b:Bench,first?:boolean,presets?:boolean}){
+  const {rig:r,values,change,apply,reset}=b
+  return <div className="stack inputs">
+    {r.controls.slice(0,first?1:undefined).map(c=><ValueInput key={c.key} spec={c} value={values[c.key]} change={v=>change(c.key,v)}/>)}
+    {b.message&&<p role="alert">{b.message} Previous values kept.</p>}
+    {!first&&presets&&r.presets.length>0&&<Fold title="Load a preset"><div className="actions">
+      {r.presets.map(p=><button key={p.name} className="link" onClick={()=>apply(p.values)}>{p.name}</button>)}
+    </div></Fold>}
+    {!first&&<button className="subtle" onClick={reset}><RotateCcw size={17}/> Reset experiment</button>}
+  </div>
+}
+export function RigPlayback({b}:{b:Bench}){
+  const p=b.playback
+  return <div className="rigplay">
+    <div className="row"><button aria-label={p.playing?'Pause':p.t>=1?'Replay':'Play'} className="icon" onClick={p.toggle}>{p.playing?<Pause size={20}/>:p.t>=1?<RotateCcw size={20}/>:<Play size={20}/>}</button>
+    <input type="range" min={0} max={1} step=".001" value={p.t} aria-label="Run position" aria-valuetext={digits(100*p.t,1)+' percent'} onChange={e=>p.seek(e.currentTarget.valueAsNumber)}/>
+    <output>{digits(100*p.t,0)}%</output></div>
+    <div className="between"><button className="subtle" onClick={()=>{p.speed(-p.rate);if(!p.playing)p.seek(p.rate>0&&p.t===0?1:p.rate<0&&p.t===1?0:p.t)}}>{p.rate<0?<ChevronsLeft/>:<ChevronsRight/>}{p.rate<0?'Reverse':'Forward'}</button>
+      <Select label="Playback speed" value={Math.abs(p.rate)} set={v=>p.speed(Math.sign(p.rate)*v)} options={[[.25,'¼×'],[.5,'½×'],[1,'1×']]}/>
+    </div>
+  </div>
+}
+export function Instrument({b,only=false}:{b:Bench,only?:boolean}){
+  const {state:s,rig:r,values:v,reference,playback,result}=b
+  const [large,enlarge]=useState(false)
+  const [prefs]=usePrefs()
+  const view=prefs.detail==='diagram'?'diagram':s.view
+  const paper=r.presentation!=='readings'||r.id==='06-03'
+  const picture=<div className="rig-art surface">
+    <Canvas label={result.description} quality={prefs.detail==='auto'?2:1} draw={(c,w,h)=>{
+      if(r.id==='06-03'&&view==='machine')drawCamera(c,w,h,{edge:!!v.edge,position:v.position*playback.t,magnification:v.magnification,flip:!!v.flip,explode:s.explode,loupe:false})
+      else r.draw(c,w,h,v,playback.t,{reduced:playback.reduced,view,baseline:s.baseline??undefined,explode:s.explode,azimuth:s.azimuth})
+    }}/>
+    {!large&&<button className="icon enlarge-rig" aria-label="Enlarge figure" onClick={()=>enlarge(true)}><Maximize2 size={18}/></button>}
+  </div>
+  return <div className="stack instrument">
+    {paper&&<div>
+      {!only&&<div className="between">{prefs.detail!=='diagram'&&<Select label="View" value={view} set={value=>b.patch({view:value})} options={[[ 'machine','Machine'],['diagram','Diagram']]}/>}<span className="caption">Simulation {r.id==='06-03'?' · sag ×'+v.magnification:''}</span></div>}
+      {picture}
+    </div>}
+    {result.warning&&<p className="inkline" role="status">{result.warning}</p>}
+    <MetricList result={result} baseline={reference}/>
+    {!only&&<><RigPlayback b={b}/>
+      {(r.assembly||r.id==='06-03')&&view==='machine'&&<div className="stack-tight">
+        <Slider label="Assembly separation" value={s.explode} min={0} max={1} step={.01} set={explode=>b.patch({explode})} format={v=>v===1?'Exploded':v===0?'Assembled':digits(100*v,0)+'%'}/>
+        {r.id!=='06-03'&&<Slider label="Viewing angle" value={s.azimuth} min={12} max={45} set={azimuth=>b.patch({azimuth})} unit="°"/>}
+      </div>}
+      <p>{result.description}</p>
+    </>}
+    {large&&<Modal title={r.title} wide close={()=>enlarge(false)}><div className="stack">{picture}<RigPlayback b={b}/><p>{result.description}</p></div></Modal>}
+  </div>
+}
+export function TableReadout({plot}:{plot:Plot}){
+  const [cursor,set]=useState(0)
+  const size=Math.max(...plot.series.map(s=>s.points.length))
+  useEffect(()=>{set(0)},[size])
+  const row=Math.min(cursor,size-1)
+  const value=(n:number)=>Math.abs(n)<.00001&&n!==0||Math.abs(n)>1e6?n.toExponential(3):readable(n,6)
+  return <div className="stack-tight">
+    <h4>{plot.title}</h4>
+    <p className="caption">{plot.xLabel} {plot.xUnit} · {plot.yLabel} {plot.yUnit}</p>
+    {size>1&&<Slider label="Sample" min={1} max={size} step={1} value={row+1} set={v=>set(v-1)}/>}
+    <div className="scroll"><table><thead><tr><th>Trace</th><th>{plot.xLabel}</th><th>{plot.yLabel}</th></tr></thead>
+      <tbody>{plot.series.map((s,i)=>{
+        const pair=s.points[Math.round(row*(s.points.length-1)/Math.max(1,size-1))]
+        return <tr key={i}><td>{s.label}</td><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
+      })}</tbody>
+    </table></div>
+    <Fold title="All sample values">
+      <p className="caption">Each trace follows its own sample order. A returning curve may visit the same horizontal coordinate twice.</p>
+      {plot.series.map((s,i)=><div key={i} className="scroll table-series" role="region" tabIndex={0} aria-label={s.label}>
+        <table><caption>{s.label}</caption><thead><tr><th>#</th><th>{plot.xLabel} {plot.xUnit}</th><th>{plot.yLabel} {plot.yUnit}</th></tr></thead>
+          <tbody>{s.points.map(([x,y],i)=><tr key={i}><th>{i+1}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
+        </table></div>)}
+    </Fold>
+  </div>
+}
+export function ModelNote({r,links=true}:{r:Rig,links?:boolean}){
+  return <div className="stack">
+    <h3>Inside the calculation</h3>
+    <Equation value={r.formula}/>
+    <p>{r.symbols}</p><p>{r.derive}</p>
+    <div className="folds">
+      <Fold title="Assumptions and signs"><p>{r.assumptions}</p><p>{r.sign}</p></Fold>
+      <Fold title="When would this be wrong?"><p>{r.counterexample}</p><p>{r.limit}</p></Fold>
+      <Fold title="Engineering references"><ul>{r.sources.map(s=><li key={s.url}><a rel="noreferrer" target="_blank" href={s.url}>{s.label}</a></li>)}</ul></Fold>
+    </div>
+    {links&&<div className="actions"><Link href={'/reference/'+r.id}>Use the calculator <ArrowRight size={16}/></Link><Link href={'/lesson/'+r.id+'/text'}>Read the lesson</Link></div>}
+  </div>
+}

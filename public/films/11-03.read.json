@@ -1,0 +1,148 @@
+{
+  "id": "11-03",
+  "version": "5ab95bfb5dfdd3db",
+  "title": "The finish that trades heat",
+  "chapters": [
+    {
+      "title": "Two arrows at the same temperature",
+      "description": "A camera case faces a much larger black enclosure. Both start at 25 °C. The case emits radiation toward the wall and absorbs radiation arriving from it.",
+      "lines": [
+        "There’s no net heat leaving this case by radiation.",
+        "Yet both arrows are still there.",
+        "The case and the wall have the same temperature. Each sends energy to the other.",
+        "Now warm the case while the wall stays cool.",
+        "Which arrow will grow?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "At fixed wall temperature and surface finish, what changes when the case heats up?",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 25,
+          "surroundings": 25,
+          "area": 200
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What the finish controls",
+      "description": "As the case warms to 80 °C, emission rises while absorbed radiation from the wall stays constant. The model considers only radiation from a diffuse gray case inside a uniform black enclosure.",
+      "lines": [
+        "The outgoing arrow grows. The energy absorbed from the wall stays the same.",
+        "We’re isolating radiation in a large enclosure.",
+        "Emissivity compares this surface with a perfect thermal emitter at its temperature.",
+        "Our finish has an emissivity of 0.90.",
+        "In this gray surface model, it also absorbs that fraction of the incident radiation."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 80,
+          "surroundings": 25,
+          "area": 200
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Use an absolute scale",
+      "description": "Converting the case and wall temperatures to kelvins gives 353.15 K and 298.15 K. The radiative balance uses the difference of their fourth powers. The exposed area is 0.020 m².",
+      "lines": [
+        "The emitted power depends on the fourth power of absolute temperature.",
+        "The 80 °C case is at 353.15 K.",
+        "The wall is at 298.15 K.",
+        "Raise each temperature to the fourth power before subtracting.",
+        "Multiply by the Stefan–Boltzmann constant, emissivity and exposed area.",
+        "Use 0.020 m² for this panel."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 80,
+          "surroundings": 25,
+          "area": 200
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Read the net power",
+      "description": "The case emits about 15.88 W and absorbs about 8.07 W. The difference is 7.81 W outward. Reducing emissivity from 0.90 to 0.30 divides both contributions by three.",
+      "lines": [
+        "Almost 16 W leaves the case. Just over 8 W is absorbed.",
+        "The difference is 7.81 W outward.",
+        "Now try a finish with a third of that emissivity.",
+        "Both rates shrink in the same proportion.",
+        "Net radiative cooling drops to about 2.60 W."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 80,
+          "surroundings": 25,
+          "area": 200
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Turn up the wall temperature",
+      "description": "The case temperature is held at 80 °C. The next test raises the wall to 100 °C. Positive readings denote energy leaving the case.",
+      "lines": [
+        "Keep the case at eighty degrees.",
+        "Now imagine the nearby wall is at 100 °C.",
+        "Before you move that setting, choose a finish to reduce heat entering the case.",
+        "Which sign do you expect on the net power reading?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "At a wall temperature of 100 °C, choose the finish that admits less radiative heat.",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 80,
+          "surroundings": 25,
+          "area": 200
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "When the heat flows inward",
+      "description": "With the hotter wall, the original finish absorbs 3.91 W net. The lower emissivity reduces that gain to about 1.30 W. Visible paint color alone cannot establish infrared emissivity.",
+      "lines": [
+        "The incoming rate passes the outgoing rate.",
+        "The original finish now gains about 3.91 W.",
+        "The lower emissivity reduces that gain to 1.30 W.",
+        "For a real coating, look up its thermal infrared properties.",
+        "Two finishes that look equally black to your eye can behave quite differently here."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "emissivity": 0.9,
+          "surface": 80,
+          "surroundings": 100,
+          "area": 200
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, heat transfer mechanisms",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+    },
+    {
+      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
+      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+    }
+  ]
+}

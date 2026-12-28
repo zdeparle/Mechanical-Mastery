@@ -1,0 +1,143 @@
+{
+  "id": "04-03",
+  "version": "e0b5f779134267c1",
+  "title": "A shallow roof under load",
+  "chapters": [
+    {
+      "title": "Lower the top joint",
+      "description": "A lamp hangs from the top joint of a triangular truss. With the feet four meters apart, a two-meter rise puts the sloping bars at 45°. Each foot carries half the vertical load.",
+      "lines": [
+        "This triangular frame has two sloping bars and a tie across the bottom.",
+        "Hang 600 N from the joint at the top.",
+        "Each foot carries 300 N.",
+        "The frame needs to fit under a lower ceiling.",
+        "If we lower the top joint, will either sloping bar feel more force?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Keep the feet fixed and halve the rise. How will compression in each rafter change?",
+        "preset": {
+          "span": 4,
+          "height": 2,
+          "load": 600
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Follow a single bar",
+      "description": "Each ideal bar has a force at each pin and no other load. Without an applied couple, the two forces must share one line through the pins. Each bar either pulls its pins together or pushes them apart.",
+      "lines": [
+        "Look at one sloping bar, the rafter.",
+        "Ignore its weight and let each end turn freely on a pin.",
+        "Those two pin forces have to be equal and opposite.",
+        "If they acted along different lines, the bar would have a turning moment.",
+        "So both forces act along the bar. We call it a two force member."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 1,
+          "span": 4,
+          "load": 600
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Balance the top pin",
+      "description": "The rise is now one meter. The left and right rafters push upward and inward on the top pin. Their horizontal components cancel. The two upward components together carry the lamp.",
+      "lines": [
+        "Try a 1 m rise over the same 4 m span.",
+        "Isolate the pin at the top.",
+        "The weight pulls it down. Each rafter has to push up on it.",
+        "That makes both rafters compression members.",
+        "By symmetry each needs a vertical component of 300 N.",
+        "Their sideways pushes cancel."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 1,
+          "span": 4,
+          "load": 600
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The force triangle",
+      "description": "Each rafter runs two meters horizontally for one meter vertically. A vertical force component of 300 N therefore goes with a horizontal component of 600 N. The resultant magnitude is about 671 N.",
+      "lines": [
+        "Trace one rafter from a foot to the top.",
+        "For every meter up, it runs two meters across.",
+        "The force triangle has the same proportions.",
+        "That gives 600 N horizontally and 300 N vertically.",
+        "Combine those perpendicular components to get about 671 N.",
+        "One bar carries more force than the entire lamp weighs."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 1,
+          "span": 4,
+          "load": 600
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What keeps the feet together?",
+      "description": "At the roller joint the rafter pushes outward. The roller supplies no horizontal reaction. The horizontal tie must balance that outward push in tension.",
+      "lines": [
+        "Move to the bottom joint on the roller.",
+        "The rafter pushes that joint outward. The tie pulls it back in.",
+        "That’s 600 N of tension with a 1 m rise.",
+        "Halve the rise again. How much tension would you expect?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "With the top joint only 0.50 m high, what force is in the tie? Use tension as positive.",
+        "preset": {
+          "span": 4,
+          "height": 1,
+          "load": 600
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The flat limit",
+      "description": "At 0.50 m rise, each rafter runs four times farther horizontally than vertically. Tie tension is 1,200 N and each rafter carries about 1,237 N of compression. A flat triangle would be unstable.",
+      "lines": [
+        "Now the horizontal run is four times the rise.",
+        "The tie carries 1,200 N. Each foot still carries 300 N.",
+        "As the roof flattens, it takes more compression to get the same upward component.",
+        "A perfectly flat pair of axial bars can’t supply it at all.",
+        "Before using the shallow design, check whether the compressed bars can buckle."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 0.5,
+          "span": 4,
+          "load": 600
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Engineering Statics, method of joints",
+      "url": "https://engineeringstatics.org/method-of-joints.html"
+    },
+    {
+      "label": "Engineering Statics, simple trusses",
+      "url": "https://engineeringstatics.org/Chapter_06-trusses.html"
+    }
+  ]
+}

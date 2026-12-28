@@ -1,0 +1,162 @@
+{
+  "id": "11-01",
+  "version": "911e548ec10cef2a",
+  "title": "The cooler with a hot seam",
+  "chapters": [
+    {
+      "title": "Where is the hot spot?",
+      "description": "A thin pad conducts heat from a camera module to a sink. Its contact with the sink adds thermal resistance. The source reaches 50 °C while the sink stays at 35 °C.",
+      "lines": [
+        "Look at the thin pad under the electronics.",
+        "All the heat from the module has to pass through that pad and its joint.",
+        "At 20 W the module settles at 50 °C.",
+        "The sink stays at 35 °C.",
+        "Would a pad with twice the conductivity cut that temperature rise in half?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Double only the pad conductivity. What fraction of the original temperature rise will remain?",
+        "preset": {
+          "contact": 0.5,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Read across the section",
+      "description": "The temperature profile falls from 50 to 45 °C through the pad. At the modeled seam there is a further drop to 35 °C. Horizontal positions label stations on the heat path.",
+      "lines": [
+        "Trace the section from the source to the sink.",
+        "The sloping part of the graph belongs to the pad.",
+        "The sudden drop at the seam represents imperfect contact.",
+        "Even apparently flat surfaces touch at small patches.",
+        "Here we put all that resistance into one interface of negligible thickness."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "contact": 0.5,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What the pad contributes",
+      "description": "A 2 mm pad covers 100 cm². Its conductivity is 0.80 W/(m·K). Thickness divided by conductivity and area gives 0.25 K/W. At 20 W this produces a 5 K drop.",
+      "lines": [
+        "The pad is 2 mm thick, over an area of 100 cm².",
+        "In meters, that’s 0.002 m and 0.010 m².",
+        "Divide thickness by the product of conductivity and area.",
+        "The pad resistance is 0.25 K/W.",
+        "At 20 W, the drop through the pad is 5 K."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "contact": 0.5,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The heat rate is the same",
+      "description": "The seam resistance is 0.50 K/W. In steady operation the same 20 W crosses it, producing a further 10 K drop. The original rise above the sink is therefore 15 K.",
+      "lines": [
+        "In steady operation, no heat accumulates between these layers.",
+        "The same 20 W crosses a joint with 0.50 K/W of resistance.",
+        "That accounts for the other 10 K.",
+        "Double the conductivity. Only the drop inside the pad halves.",
+        "The module still reaches 47.5 °C."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "contact": 0.5,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Reseat the joint",
+      "description": "The original pad is back in place. A trial joint will reduce the interface resistance from 0.50 to 0.10 K/W. The heat rate and the sink temperature stay fixed.",
+      "lines": [
+        "Put the original pad back.",
+        "Suppose better seating cuts contact resistance to 0.10 K/W.",
+        "Find the new seam drop. Then work back from the sink to the source."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "At 20 W, what source temperature follows from a 0.10 K/W joint and the original pad?",
+        "preset": {
+          "contact": 0.5,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Which change mattered more?",
+      "description": "With a 2 K seam drop and 5 K pad drop the module reaches 42 °C. Improving the pad as well gives 39.5 °C. A parallel metal path would change how power divides.",
+      "lines": [
+        "The new seam drop is 2 K.",
+        "Add that and the pad drop to 35 °C. The result is 42 °C.",
+        "Reseating this joint made the bigger difference.",
+        "Now imagine a metal screw carrying heat around the pad.",
+        "Would the full twenty watts still cross each layer?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "contact": 0.1,
+          "thickness": 2,
+          "k": 0.8,
+          "area": 100,
+          "power": 20,
+          "sink": 35
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, heat transfer mechanisms",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+    },
+    {
+      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
+      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+    },
+    {
+      "label": "Wright State, conduction and thermal contact resistance",
+      "url": "https://www.cecs.wright.edu/~sthomas/htchapter03.pdf#page=13"
+    }
+  ]
+}

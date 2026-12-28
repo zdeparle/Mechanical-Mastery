@@ -1,0 +1,151 @@
+{
+  "id": "10-04",
+  "version": "540f606e236d636a",
+  "title": "More flow at the pump, less at both coolers",
+  "chapters": [
+    {
+      "title": "The meter at the wrong place",
+      "description": "A pump circulates coolant through two parallel coolers. A third path can return water around both coolers. A single meter upstream of the split reads total pump flow.",
+      "lines": [
+        "A pump supplies two coolers. The meter sits beside the pump.",
+        "Open a bypass that sends some water straight back to the return.",
+        "The meter reading climbs.",
+        "What do you think happens at the coolers?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Keep pump speed fixed. Can both coolers lose flow while the pump delivers more?",
+        "preset": {
+          "speed": 100,
+          "bypass": 0,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the two curves meet",
+      "description": "At fixed speed the pump’s available head falls as total flow rises. Pipe losses increase with flow. With the bypass closed, the curves cross near 11.35 L/min and 7.49 m.",
+      "lines": [
+        "The pump supplies less head as flow increases along this curve.",
+        "The piping needs more head as flow rises.",
+        "The two curves meet where the available head exactly covers the losses.",
+        "With the bypass shut, we get about 11.35 liters per minute.",
+        "In this closed loop, every meter climbed on the way out comes back on the return."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "bypass": 0,
+          "speed": 100,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The pressure drop the coolers share",
+      "description": "Common piping takes 1.93 m of head. The parallel cooler paths share the remaining 5.56 m. For each branch, head in meters equals resistance times its flow in L/min squared.",
+      "lines": [
+        "Subtract the loss in the common pipe.",
+        "Both coolers connect to the same pair of junctions, so their head drops match.",
+        "Each branch loses head in proportion to its own flow squared.",
+        "Cooler B has 2.25 times the resistance of A.",
+        "How many times as much water goes through the easier path?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "At equal head loss, find the flow ratio A to B using resistances 0.12 and 0.27 in the same units.",
+        "preset": {
+          "speed": 100,
+          "bypass": 0,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The square root sets the split",
+      "description": "The square root of 0.27/0.12 gives a ratio of 1.5. With the bypass closed the two rates sum to 11.35 L/min, giving about 6.81 L/min in A and 4.54 L/min in B.",
+      "lines": [
+        "Take the square root of the resistance ratio.",
+        "The easier path carries one and a half times the flow of the harder path.",
+        "That divides the total into three parts and two parts.",
+        "Cooler A gets about 6.81 liters per minute.",
+        "Cooler B gets 4.54."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "bypass": 0,
+          "speed": 100,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A new crossing",
+      "description": "The open bypass lowers the system curve. The operating point moves to 13.14 L/min at 5.95 m of pump head. The common line loss rises to 2.59 m, leaving 3.36 m for the parallel paths.",
+      "lines": [
+        "Open the third path. The flow now has a way around the coolers.",
+        "The system curve falls. Its crossing moves to higher flow and lower pump head.",
+        "The common pipe carries more water, so it takes a larger share of that head.",
+        "This leaves even less for the parallel branches.",
+        "Both coolers lose flow."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "bypass": 100,
+          "speed": 100,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Check the missing water",
+      "description": "A receives 5.29 L/min and B receives 3.53 L/min. The bypass carries about 4.32 L/min. These sum to the observed total. Branch temperatures require a separate thermal model.",
+      "lines": [
+        "A now gets 5.29 liters per minute. B gets 3.53.",
+        "The remaining 4.32 liters per minute bypass both coolers.",
+        "Add all three and we recover the reading at the pump.",
+        "Where would you place a second meter to test this diagnosis?",
+        "We still need a heat transfer model to predict temperatures."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "bypass": 100,
+          "speed": 100,
+          "lossA": 0.12,
+          "lossB": 0.27
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Purdue ME 309, pump operating point",
+      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/Pumps_OperatingPoint_Reading.pdf"
+    },
+    {
+      "label": "Purdue ME 309, pipe systems and head losses",
+      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_PipeSystems_LectureNotes.pdf"
+    },
+    {
+      "label": "OpenStax University Physics I, fluid dynamics",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics"
+    }
+  ]
+}

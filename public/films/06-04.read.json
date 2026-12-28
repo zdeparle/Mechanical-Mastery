@@ -1,0 +1,148 @@
+{
+  "id": "06-04",
+  "version": "522d4a7d22738792",
+  "title": "Stand the rail on end",
+  "chapters": [
+    {
+      "title": "A new direction of loading",
+      "description": "A two-meter mast made from the rail section is compressed through its center. Pins restrain both ends against sideways motion and allow rotation. The drawn bow represents a possible mode, with an arbitrary amplitude.",
+      "lines": [
+        "Stand a longer piece of our camera rail upright.",
+        "Press straight down through the center. Both ends can turn on pins.",
+        "The outline shows a way this slender mast could bow sideways.",
+        "Remember how much a quarter turn helped the camera?",
+        "Would turning this mast about its length raise the buckling load?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "The mast is unbraced in both directions. What does a quarter turn do to its first buckling load?",
+        "preset": {
+          "height": 10,
+          "length": 2,
+          "load": 3,
+          "ends": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Either side is available",
+      "description": "Rotating the 40 × 10 mm section interchanges its two principal directions. The smaller second moment remains 3,333 mm⁴. The ideal elastic threshold stays at 1.645 kN.",
+      "lines": [
+        "The camera bent the rail in one particular plane.",
+        "An unbraced mast has another direction available.",
+        "Turn the section and its weak direction turns with it.",
+        "The smaller second moment stays near 3,333 mm⁴.",
+        "Both orientations reach the same threshold, about 1.64 kN."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 40,
+          "length": 2,
+          "load": 3,
+          "ends": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the threshold comes from",
+      "description": "For a pinned elastic column the first bending shape is a half sine wave. A sideways offset produces a moment from the compressive force. At the critical load this balances the elastic restoring moment.",
+      "lines": [
+        "Imagine a small sideways bow between the pins.",
+        "The compressive load now acts at a distance from the bent centerline.",
+        "That extra moment tends to increase the bow. Elastic bending resists it.",
+        "For the first pinned mode, the shape is half a sine wave.",
+        "Balancing those moments gives Euler’s critical load.",
+        "It scales with the weaker bending stiffness divided by length squared."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 10,
+          "length": 2,
+          "load": 3,
+          "ends": 0
+        },
+        "fraction": 0.55
+      }
+    },
+    {
+      "title": "Spend the same area twice?",
+      "description": "Solid rectangles share an area of 400 mm². Raising the section depth makes the width smaller. The lower of the two principal bending stiffnesses reaches its greatest value when they are equal.",
+      "lines": [
+        "Keep the same 400 mm² of solid area.",
+        "Add depth and the width has to shrink.",
+        "Follow the lower of the two stiffnesses as the proportions change.",
+        "They meet at a square, 20 mm on each side.",
+        "The two-pin threshold is now 6.58 kN."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "height": 20,
+          "length": 2,
+          "load": 3,
+          "ends": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Take away the top guide",
+      "description": "For the next comparison, replace the two pins with a fixed base and a free tip. The effective length of the same physical mast will double.",
+      "lines": [
+        "Keep the square and change the end restraints.",
+        "Clamp the base and leave the top free to move sideways.",
+        "For this ideal cantilever the effective length doubles.",
+        "What fraction of the original critical load remains?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "With a fixed base and a free tip, will the square mast still have an ideal threshold above 3 kN?",
+        "preset": {
+          "height": 20,
+          "length": 2,
+          "load": 3,
+          "ends": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What the bow can tell you",
+      "description": "The effective length is now four meters. The theoretical threshold falls to a quarter, below the three-kilonewton demand. The idealized mode cannot predict real deflection or certify a mast.",
+      "lines": [
+        "Doubling effective length puts a factor of four in the denominator.",
+        "That brings the threshold down to about 1.64 kN.",
+        "The original load exceeds that value.",
+        "The drawn bow tells you the shape of the mode. Its size is arbitrary.",
+        "A real check needs the initial crookedness, load alignment and actual restraints."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "height": 20,
+          "length": 2,
+          "load": 3,
+          "ends": 1
+        },
+        "fraction": 0.55
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "MIT 2.002, elastic buckling of slender columns, §5",
+      "url": "https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/9aebe9fc6669d928aa716a5033cc9c9f_lab_1_s04.pdf#page=5"
+    },
+    {
+      "label": "Engineering Statics, parallel axis theorem",
+      "url": "https://engineeringstatics.org/parallel-axis-theorem-section.html"
+    }
+  ]
+}

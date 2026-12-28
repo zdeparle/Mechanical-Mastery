@@ -1,0 +1,141 @@
+{
+  "id": "09-02",
+  "version": "5f99ff7d159a5358",
+  "title": "One piston stroke, three amounts of work",
+  "chapters": [
+    {
+      "title": "Three strokes of equal length",
+      "description": "A sealed charge of 0.050 mol of ideal gas starts at 300 K and 1.20 L. Three slow piston motions double the volume. One fixes temperature, one fixes pressure and one prevents heat exchange.",
+      "lines": [
+        "Pull the piston through the same stroke three times.",
+        "Reset the gas to the same state before each run.",
+        "Hold temperature steady on the first run and pressure steady on the second.",
+        "Insulate the cylinder for the last run.",
+        "Which gas pushes hardest through the whole stroke?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Which path delivers the greatest expansion work for the same increase in volume? Explain using pressure.",
+        "preset": {
+          "process": 2,
+          "ratio": 2
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A narrow strip of work",
+      "description": "Gas force on a frictionless piston equals absolute pressure times face area. Face area times a small outward displacement is the volume increase. Work by the gas is positive in expansion.",
+      "lines": [
+        "Focus on a short step of the piston.",
+        "Multiply the gas pressure by the piston area to find the outward force.",
+        "Multiply again by the small distance moved.",
+        "Area times distance gives the increase in volume.",
+        "On a pressure against volume plot, each thin strip represents work by the gas."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "process": 0,
+          "ratio": 2
+        },
+        "fraction": 0.29
+      }
+    },
+    {
+      "title": "The rectangle",
+      "description": "At constant pressure the graph forms a rectangle 103.93 kPa high and 1.20 L wide. A kilopascal times a liter is one joule. Sealed mass and constant pressure require heating as volume grows.",
+      "lines": [
+        "At constant pressure the strips all have the same height.",
+        "Multiply about 104 kPa by the 1.20 liter change.",
+        "A kilopascal times a liter gives one joule.",
+        "How much work do you get?",
+        "What must happen to the absolute temperature as the sealed gas doubles in volume?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the constant-pressure work and final temperature, starting at 300 K. The amount of gas is fixed.",
+        "preset": {
+          "process": 1,
+          "ratio": 2
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The temperature held fixed",
+      "description": "Constant pressure gives 124.72 J and a final temperature of 600 K. At fixed temperature the pressure is inversely proportional to volume, so the smaller area is nRT ln 2 or 86.45 J.",
+      "lines": [
+        "The rectangle gives about 125 joules.",
+        "Temperature doubles to 600 kelvin.",
+        "Hold temperature fixed instead and pressure falls as volume grows.",
+        "Integrating one over volume gives the natural logarithm of the volume ratio.",
+        "Multiply that by the initial pressure and volume. We get about 86 joules.",
+        "Heat enters throughout to keep the temperature steady."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "process": 1,
+          "ratio": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "No heat enters",
+      "description": "For a reversible adiabatic expansion the gas supplies the work from stored energy. With heat capacity ratio 1.4 its temperature falls to 227.36 K. It delivers 75.50 J.",
+      "lines": [
+        "Finally, insulate the cylinder and let it expand reversibly.",
+        "The work has to come from the gas’s internal energy.",
+        "Its temperature falls. Its pressure drops faster than in the constant temperature run.",
+        "We get about 75.5 joules, the smallest area.",
+        "Equal piston travel gave us three different amounts of work."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "process": 2,
+          "ratio": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Reverse the stroke",
+      "description": "Isothermal compression to 60% of the original volume gives −63.71 J of work by the gas. A free expansion into a vacuum would require a different analysis.",
+      "lines": [
+        "Reverse the motion and compress the gas at constant temperature.",
+        "Volume decreases, so work by the gas changes sign.",
+        "The surroundings now supply the work.",
+        "Our curves assume a slowly moving piston and a well defined gas pressure.",
+        "Would they describe a sudden release into an empty chamber?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "process": 0,
+          "ratio": 0.6
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, ideal gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas"
+    },
+    {
+      "label": "OpenStax University Physics II, adiabatic processes",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas"
+    },
+    {
+      "label": "OpenStax University Physics II, first law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics"
+    }
+  ]
+}

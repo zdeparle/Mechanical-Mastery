@@ -1,0 +1,207 @@
+import { fitLimits, nonnegative, positive, range } from './physics'
+import { control, count, eq, fmt, lerp, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
+import type { Point,Values } from './types'
+
+export { fitLimits } from './physics'
+
+const expansion=source('OpenStax University Physics II, thermal expansion','https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion')
+const stackRef=source('University of Washington, arithmetic tolerance stacks','https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7')
+const metrology=source('NIST/SEMATECH, treatment of measurement bias','https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc58.htm')
+const printing=source('Prusa Research, modeling with 3D printing in mind','https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135')
+const verification=source('NASA, Standard for Models and Simulations','https://standards.nasa.gov/standard/nasa/nasa-std-7009')
+
+const mm=1e-3,ppm=1e-6
+const frameAlpha=23*ppm
+const cad=control('cad','CAD outside width','mm',39.5,40.4,.01)
+const process=control('tolerance','Printed width bound, ±','mm',.03,.15,.01)
+const gapConvention='Clearance is the full opening minus the outside width, before any contact deformation. Negative clearance means geometric interference. All widths are specified at 20 °C.'
+const nominalSlot=40*mm,slotTol=.02*mm
+const toMM=(m:number)=>m/mm
+
+const fit=measurementRig({
+  id:'12-01',title:'A slide that binds after warm-up',
+  question:'The printed carriage is narrower than the slot on the drawing. Does every allowed carriage fit?',
+  instruction:'Compare the nominal gap with the tightest permitted pair. Heat both parts together, then reduce the printed width until even the tight pair clears.',
+  controls:[control('width','Printed outside width','mm',39.5,40.1,.01),process,control('slot','Slot width','mm',39.9,40.1,.01),control('slotTol','Slot bound, ±','mm',0,.08,.005),control('temperature','Service temperature','°C',0,80,1)],
+  defaults:{width:39.95,tolerance:.08,slot:40,slotTol:.02,temperature:20},
+  presets:[preset('Hot carriage',{temperature:60}),preset('More room',{width:39.7,temperature:60}),preset('Interference at every limit',{width:40.1,slot:39.9})],
+  assumptions:'A printed tongue slides between straight parallel machined faces. Sizes vary independently within their limits. Both parts warm freely and uniformly from 20 °C to the service setting. Use illustrative linear expansion rates of 80 µm/(m·K) for the tongue and 23 for the slot.',
+  sign:gapConvention,
+  limit:'Form, alignment, moisture, surface texture and thermal gradients can consume the calculated gap. Interference alone does not determine assembly force.',
+  sources:[expansion,stackRef],
+  formula:eq`g_{\min}=(S-t_S)(1+\alpha_S\Delta T)-(D+t_D)(1+\alpha_D\Delta T)`,
+  symbols:'S and D are nominal slot and tongue widths. The positive bounds t are half-widths of the allowed intervals. Use consistent lengths, expansion coefficients α in 1/K and temperature change in K.',
+  derive:'Select the smallest allowed opening and largest allowed tongue. Expand each limiting size by its own fractional change, then subtract. For the loosest pair, reverse both size limits.',
+  counterexample:'When both parts have the same expansion coefficient, a positive original gap grows in the same proportion as the sizes. A faster-expanding tongue can instead consume the gap.',
+  solve:(v,t)=>{
+    const at=(T:number)=>fitLimits(v.slot*mm,v.slotTol*mm,v.width*mm,v.tolerance*mm,T)
+    const T=lerp(20,v.temperature,t),z=at(T)
+    return {
+      metrics:[metric('min','Tightest gap','mm',toMM(z.min),5),metric('nominal','Nominal gap','mm',toMM(z.nominal),5),metric('max','Loosest gap','mm',toMM(z.max),5),metric('slot','Nominal opening','mm',toMM(z.opening),5),metric('width','Nominal tongue','mm',toMM(z.width),5),metric('temperature','Current temperature','°C',T,3)],
+      plots:[plot('All allowed pairs','Temperature','°C','Clearance','mm',[series('Tight',0,80,u=>toMM(at(u).min)),series('Nominal',0,80,u=>toMM(at(u).nominal)),series('Loose',0,80,u=>toMM(at(u).max)),pointSeries('Touching',[[0,0],[80,0]])],T)],
+      description:`At ${fmt(T,3)} °C, the nominal clearance is ${fmt(toMM(z.nominal),5)} mm. Allowed pairs span ${fmt(toMM(z.min),5)} through ${fmt(toMM(z.max),5)} mm.`,
+      feedback:z.min>1e-12?'Even the largest tongue clears the smallest slot in this size model. Check whether the loose pair has excessive play.':z.max< -1e-12?'Every allowed pair interferes before deformation. Increase opening width or remove material from the tongue.':Math.abs(z.min)<1e-12?'The tightest pair just touches. There is no remaining room for roughness or alignment error.':'The limits admit a binding pair. A positive nominal gap alone cannot clear the tolerance range.',
+      warning:z.min< -1e-12?'The tight pair has geometric interference. No contact stress is calculated.':undefined
+    }
+  }
+})
+
+/** Frame datum distance minus two inward strips and a printed tongue.
+ * A bounded single-assembly measurement is a separate source of evidence.
+ */
+export function toleranceStack(v:Values,t=1){
+  const nominal=(52-2*6-v.width)*mm
+  const tolerance=(nonnegative(v.frame)+2*nonnegative(v.strip)+nonnegative(v.tolerance))*mm
+  const indicated=v.reading*mm,bias=v.bias*mm,bound=nonnegative(v.uncertainty)*mm
+  const corrected=indicated-bias
+  const lower=corrected-bound,upper=corrected+bound
+  const min=nominal-tolerance,max=nominal+tolerance
+  const classify=(lo:number,hi:number)=>lo>=.10*mm-1e-12&&hi<=.45*mm+1e-12?'within':hi<.10*mm-1e-12||lo>.45*mm+1e-12?'outside':'overlap'
+  const consistent=upper>=min-1e-12&&lower<=max+1e-12
+  return {nominal,min,max,corrected,lower,upper,part:classify(lower,upper),lot:classify(min,max),consistent,
+    sample:lerp(min,max,range(t))}
+}
+const stack=measurementRig({
+  id:'12-02',title:'The one slide on the bench',
+  question:'A gauge reads 0.12 mm against a 0.10 mm minimum. Is this slide ready for acceptance?',
+  instruction:'Correct the gauge bias, then bound the possible true gap. Compare that single slide with every combination allowed by the drawing.',
+  controls:[control('reading','Indicated gap','mm',-.1,.6,.005),control('bias','Known gauge bias','mm',-.05,.05,.005),control('uncertainty','Residual error bound, ±','mm',0,.06,.005),control('frame','Frame bound, ±','mm',.01,.1,.01),control('strip','Each strip bound, ±','mm',.005,.06,.005),control('width','Printed width','mm',39.5,39.95,.01),process],
+  defaults:{width:39.74,tolerance:.08,frame:.04,strip:.02,reading:.12,bias:.01,uncertainty:.02},
+  presets:[preset('Finer gauge',{uncertainty:.005}),preset('Wide production spread',{frame:.08,strip:.05}),preset('Check the setup',{reading:.54})],
+  assumptions:'At 20 °C, two 6.00 mm guide strips project inward from frame datums 52.00 mm apart. The gap must lie between 0.10 and 0.45 mm inclusive. Dimensional bounds can all occur together. The simulated gauge has a known signed bias and a hard residual error bound. Replay sweeps the allowable stack from tight to loose.',
+  sign:'Positive bias means the gauge reads high. Subtract it from the indicated gap. The residual bound is a length on either side of the corrected estimate.',
+  limit:'A hard bound is a teaching assumption. A statistical uncertainty statement needs a coverage model. Inspecting one slide does not establish a whole process distribution.',
+  sources:[stackRef,metrology],
+  formula:eq`g=F-s_1-s_2-D,\quad t_g=t_F+2t_s+t_D,\quad \hat g=y-b`,
+  symbols:'All lengths in the same unit. F is datum spacing, s each strip thickness and D the printed width. Positive t values are one-sided bounds. The gauge reads y with bias b.',
+  derive:'For the smallest clearance, shrink the frame and enlarge both strips and the tongue. Every tolerance subtracts from clearance in that combination. Correct the gauge separately. Accept the inspected gap only when its full bounded interval lies inside the limits and the evidence is consistent.',
+  counterexample:'A batch can permit a too-tight assembly even if a particular inspected slide is in tolerance. Conversely, an impossible reading can expose a datum or calibration problem.',
+  solve:(v,t)=>{
+    const z=toleranceStack(v,t),lo=toMM(z.lower),hi=toMM(z.upper),min=toMM(z.min),max=toMM(z.max)
+    const span=(n:number,label:string,a:number,b:number)=>pointSeries(label,[[a,n],[b,n]])
+    return {
+      metrics:[metric('corrected','Corrected gap','mm',toMM(z.corrected),4),metric('lower','Gauge lower bound','mm',lo,4),metric('upper','Gauge upper bound','mm',hi,4),metric('min','Stack minimum','mm',min,4),metric('max','Stack maximum','mm',max,4),metric('sample','Swept clearance','mm',toMM(z.sample),4)],
+      plots:[plot('Acceptance and evidence','Clearance','mm','Interval row','',[span(3,'3 · Allowed',.1,.45),span(2,'2 · Production',min,max),span(1,'1 · Inspected',lo,hi)],toMM(z.sample))],
+      description:`Permitted combinations give ${fmt(min,4)} to ${fmt(max,4)} mm. After the bias correction, the inspected gap lies between ${fmt(lo,4)} and ${fmt(hi,4)} mm. ${z.lot==='within'?'All drawing combinations meet the gap requirement.':'The drawing allows an out-of-limit combination.'}`,
+      feedback:!z.consistent?'The gauge and stack intervals do not overlap. Check the datum, calibration and individual sizes before accepting this slide.':z.part==='within'?'The inspected interval fits inside both limits. Check the full stack separately before clearing the drawing.':z.part==='outside'?'The full gauge interval is beyond an acceptance limit. Set this slide aside and check its component widths.':'The inspected interval crosses an acceptance line. Reduce measurement uncertainty before making a pass or fail decision.',
+      warning:!z.consistent?'The indicated assembly conflicts with the assumed part limits.':undefined
+    }
+  }
+})
+
+/** Constant-width extrusion paths in a centered wall. This classroom
+ * constraint is a minimum geometric path budget, not a slicing algorithm.
+ */
+export function printBudget(v:Values,t=1){
+  if(!Number.isInteger(v.paths)||v.paths<1)throw new RangeError('Use a whole number of perimeter paths.')
+  const width=positive(v.cad)*mm*(1-range(v.shrink/100)*range(t))
+  const tol=nonnegative(v.tolerance)*mm
+  const wall=(width-tol-positive(v.pocket)*mm)/2,required=v.paths*positive(v.bead)*mm
+  const gap=fitLimits(nominalSlot,slotTol,width,tol,20)
+  return {width,wall,required,margin:wall-required,gap}
+}
+const fabrication=measurementRig({
+  id:'12-03',title:'Room for four perimeter paths',
+  question:'The outside width fits the frame. Can the printer still leave four paths beside the electronics pocket?',
+  instruction:'Budget the thinner of the two allowed walls. Try a narrower extrusion path before increasing the outside width. Recheck the clearance at both size limits.',
+  controls:[control('bead','Finished path pitch','mm',.35,.6,.01),count('paths','Required full paths','paths',2,6),control('pocket','Maximum centered pocket','mm',35,37,.05),cad,control('shrink','Width shrinkage','%',0,1,.05),process],
+  defaults:{cad:39.9,bead:.45,paths:4,pocket:36.2,shrink:.5,tolerance:.08},
+  presets:[preset('Narrower paths',{bead:.4}),preset('Extra perimeter',{paths:5}),preset('Wider CAD body',{cad:40.2})],
+  assumptions:'The CAD width shrinks by the selected fraction, then varies within an absolute print bound. A centered finished pocket has the specified maximum size. Each wall needs the chosen number of full path pitches. The 40.00 ± 0.02 mm opening needs 0.10 to 0.42 mm total clearance. Replay sweeps assumed shrinkage from zero.',
+  sign:'Wall margin is available wall minus required full-path width. Positive clearance leaves room around the printed body. The pocket and path pitch are finished dimensions.',
+  limit:'Actual path spacing depends on overlap, extrusion width and slicer settings. Warping, tool access, pocket position errors and strength across layers need their own checks. Inspect the toolpath and print a coupon.',
+  sources:[printing,stackRef],
+  formula:eq`D=D_{\rm CAD}(1-s),\quad w_{\min}=\frac{D-t_D-P_{\max}}{2},\quad w_{\min}\ge Np`,
+  symbols:'D is mean finished width, s shrink fraction, tᴅ width bound, P maximum pocket width, N whole paths and p their effective pitch. Use one length unit throughout.',
+  derive:'Start with the smallest permitted printed body and the largest centered pocket. Divide the leftover width between two walls. Compare one wall with the space consumed by the full paths. Any outside-width change also changes the sliding fit.',
+  counterexample:'A wider body can clear the path budget at the expense of a binding fit. A smaller path pitch may fix both constraints while increasing print time.',
+  solve:(v,t)=>{
+    const z=printBudget(v,t),min=toMM(z.gap.min),max=toMM(z.gap.max)
+    const wall=toMM(z.wall),need=toMM(z.required),margin=toMM(z.margin)
+    const badGap=min<.1-1e-9||max>.42+1e-9
+    const sample=(cad:number)=>printBudget({...v,cad},t)
+    return {
+      metrics:[metric('width','Mean printed width','mm',toMM(z.width),5),metric('wall','Minimum wall','mm',wall,5),metric('required','Required wall','mm',need,4),metric('margin','Wall margin','mm',margin,5),metric('min','Minimum clearance','mm',min,5),metric('max','Maximum clearance','mm',max,5)],
+      plots:[plot('Changing the outside width','CAD width','mm','Margin','mm',[series('Wall paths',39.5,40.4,x=>toMM(sample(x).margin)),series('Tight clearance',39.5,40.4,x=>toMM(sample(x).gap.min)-.1),series('Loose clearance',39.5,40.4,x=>.42-toMM(sample(x).gap.max)),pointSeries('Limit',[[39.5,0],[40.4,0]])],v.cad)],
+      description:`At ${fmt(v.shrink*t,4)}% shrinkage, each worst-case centered wall has ${fmt(wall,5)} mm for ${v.paths} paths needing ${fmt(need,4)} mm. Clearance spans ${fmt(min,5)} to ${fmt(max,5)} mm.`,
+      feedback:margin< -1e-9?`The path budget is short by ${fmt(-margin,5)} mm per side. Check a smaller pitch or a smaller pocket before widening the body.`:badGap?'The perimeter paths fit, but an allowed outside width fails the clearance band. Check both limits on the fit plot.':'The path budget and width limits both pass. Check the actual path spacing at a corner before approving the toolpath.'
+    }
+  }
+})
+
+/** Fixed simulated comparison data. Changes are relative to the same
+ * reference fixture at 20 °C. These are separate from the design dimensions.
+ */
+const observations:Point[]=[[30,-.023],[40,-.046],[50,-.069],[60,-.091]]
+const ref=39.74*mm,obsLimit=.005*mm
+export function trialEvidence(v:Values) {
+  const alpha=v.model?positive(v.alpha)*ppm:frameAlpha
+  const pred=(T:number)=>(nominalSlot*frameAlpha-ref*alpha)*(T-20)
+  const rows=observations.map(([T,reading])=>({T,reading:reading*mm,predicted:pred(T),residual:pred(T)-reading*mm}))
+  const maxError=Math.max(...rows.map(z=>Math.abs(z.residual)))
+  return {alpha,pred,rows,maxError,consistent:maxError<=obsLimit+1e-12}
+}
+/** Service intervals use the full stated coefficient range, separate from
+ * the simulated fixture check. Endpoints suffice for linear expansion.
+ */
+export function carriageTrial(v:Values,t=1) {
+  const d=positive(v.cad)*mm*.995,tol=nonnegative(v.tolerance)*mm
+  const evidence=trialEvidence(v),u=v.model?3*ppm:0
+  const at=(T:number)=>{
+    const lo=fitLimits(nominalSlot,slotTol,d,tol,T,evidence.alpha+u)
+    const hi=fitLimits(nominalSlot,slotTol,d,tol,T,evidence.alpha-u)
+    return {T,min:lo.min,max:hi.max}
+  }
+  range(v.hot,20,80)
+  const cold=at(20),hot=at(v.hot),current=at(lerp(20,v.hot,range(t)))
+  const min=Math.min(cold.min,hot.min),max=Math.max(cold.max,hot.max)
+  const wall=(d-tol-.0362)/2
+  return {evidence,min,max,cold,hot,current,at,wall}
+}
+const validation=measurementRig({
+  id:'12-04',title:'A simulator that predicts more room',
+  question:'The model says the gap grows with heat. The comparison fixture loses clearance. Which input would you audit first?',
+  instruction:'Use the fixed simulated fixture to check the expansion model. Compare each predicted gap change with its ±0.005 mm error bound. Then size a different carriage across the service range.',
+  controls:[select('model','Expansion model','Frame coefficient for both','Separate coefficients'),control('alpha','Printed expansion rate','µm/(m·K)',65,100,1),cad,process,control('hot','Upper service temperature','°C',40,80,1)],
+  defaults:{model:0,alpha:80,cad:39.95,tolerance:.08,hot:60},
+  presets:[preset('Two materials',{model:1}),preset('Extrapolation',{model:1,hot:75,tolerance:.05}),preset('Clearance tradeoff',{model:1,cad:39.8})],
+  assumptions:'The simulated comparison fixture has a 40.00 mm slot and 39.74 mm tongue at 20 °C. Its four gap changes have a supplied error bound of ±0.005 mm. In the separate design, use a 40.00 ± 0.02 mm slot and 0.50% print shrinkage. The frame rate is 23 µm/(m·K). The separate-coefficient model allows ±3 µm/(m·K) variation around the selected print rate in production. Materials expand uniformly from 20 °C.',
+  sign:'A positive residual means the model predicts more clearance change than the simulated observation. Production gaps are full widths. Uncertainty limits are deterministic bounds, without a probability claim.',
+  limit:'Agreement on a simulated fixture checks consistency, not real performance. Tuning against those same points weakens their independence. Above 60 °C the model extrapolates. A real trial should test held-out parts and temperatures.',
+  sources:[expansion,verification,metrology,printing],
+  formula:eq`\Delta g=(S_0\alpha_S-D_0\alpha_D)\Delta T,\qquad e_i=\Delta g_{\rm model}-\Delta g_{i,\rm obs}`,
+  symbols:'Reference opening S₀ and width D₀ use the same length unit. Linear expansion rates α in 1/K, temperature change ΔT in K. Compare the magnitude of every residual e with the supplied bound.',
+  derive:'Check the implementation at zero temperature change first. Subtract the expanded reference sizes to predict the change in clearance. Compare that change to the independent fixture dimensions before optimizing the new CAD part. For production, the largest tongue, fastest expansion and smallest slot give the tight hot gap.',
+  counterexample:'Both models reproduce the starting gap exactly. A single room-temperature check cannot distinguish a matched expansion model from a differential one.',
+  solve:(v,t)=>{
+    const z=carriageTrial(v,t),q=z.evidence,min=toMM(z.min),max=toMM(z.max)
+    const gauge=(offset:number)=>q.rows.map((r):Point=>[r.T,toMM(r.reading)+offset])
+    return {
+      metrics:[metric('error','Largest fixture residual','mm',toMM(q.maxError),6),metric('min','Minimum service gap','mm',min,6),metric('max','Maximum service gap','mm',max,6),metric('now','Tight gap now','mm',toMM(z.current.min),6),metric('wall','Smallest wall at 20 °C','mm',toMM(z.wall),5),metric('temperature','Current temperature','°C',z.current.T,3)],
+      plots:[plot('Simulated fixture at four temperatures','Temperature','°C','Gap change','mm',[pointSeries('Model',q.rows.map(r=>[r.T,toMM(r.predicted)])),pointSeries('Simulated',gauge(0)),pointSeries('Upper bound',gauge(.005)),pointSeries('Lower bound',gauge(-.005))]),
+        plot('Different production carriage','Temperature','°C','Clearance','mm',[series('Tight',20,v.hot,T=>toMM(z.at(T).min)),series('Loose',20,v.hot,T=>toMM(z.at(T).max)),pointSeries('Minimum',[[20,.1],[v.hot,.1]]),pointSeries('Maximum',[[20,.42],[v.hot,.42]])],z.current.T)],
+      description:`The largest discrepancy on the fixed simulated fixture is ${fmt(toMM(q.maxError),6)} mm against a 0.005 mm bound. The proposed production gap spans ${fmt(min,6)} to ${fmt(max,6)} mm from 20 to ${fmt(v.hot)} °C.`,
+      feedback:!q.consistent?'The comparison falls outside at least one error bound. Changing the proposed CAD width cannot repair the reference model. Check both coefficients.':min<.1-1e-9?'The reference agrees, but the tight production pair lacks running clearance. Reduce the printed width or tighten its size bound.':max>.42+1e-9?'The loose pair permits too much play. A narrower print tolerance can help without consuming the entire hot clearance.':'The simulated checks and the service interval agree with the proposed design. Check the wall budget and identify the next temperature to test on hardware.',
+      warning:v.hot>60?'The fixture data stop at 60 °C. The hotter design prediction is an extrapolation.':!q.consistent?'These service predictions use a model that disagrees with the supplied fixture.':undefined
+    }
+  },
+  challenge:{
+    title:'Release the carriage drawing',
+    brief:'Check every simulated fixture change within 0.005 mm. At a fixed ±0.08 mm print bound, keep the full production clearance within 0.10–0.42 mm from 20 to 60 °C. Leave four 0.40 mm path pitches on each side of a 36.20 mm centered pocket at 20 °C.',
+    twist:'The owner asks for a 75 °C estimate. Set the improved print bound to ±0.05 mm. Keep all other limits. Treat this as an extrapolation and name a test you would require before release.',
+    answer:{model:1,alpha:80,cad:39.90},
+    alternate:{model:1,alpha:80,cad:39.89,hot:75,tolerance:.05},
+    review:'I use separate rates of 23 and 80 µm/(m·K). The largest discrepancy is 0.001224 mm. A CAD width of 39.90 mm gives 0.10421 to 0.39950 mm clearance. At 75 °C I use 39.89 mm and the tighter process for 0.10861 to 0.37945 mm. I would hot-soak an independent tight pair at 75 °C and measure both gap and sliding force.',
+    check:(v,twist)=>{
+      if(v.hot!==(twist?75:60)||Math.abs(v.tolerance-(twist?.05:.08))>1e-9)
+        return {pass:false,reason:twist?'Set the hot limit to 75 °C and print bound to ±0.05 mm.':'Keep the hot limit at 60 °C and the print bound at ±0.08 mm.'}
+      const z=carriageTrial(v)
+      if(!z.evidence.consistent)return {pass:false,reason:'The fixed comparison fixture disagrees with the model. Check its expansion rates before changing the new part.'}
+      if(z.wall<.0016-1e-12)return {pass:false,reason:'The tight outside width leaves less than 1.60 mm per wall beside the centered pocket.'}
+      if(z.min<.0001-1e-12)return {pass:false,reason:'The smallest service gap is below 0.10 mm. Check the largest tongue at the high expansion rate.'}
+      if(z.max>.00042+1e-12)return {pass:false,reason:'The loosest pair exceeds 0.42 mm. Increase outside width slightly and revisit the hot end.'}
+      return {pass:true,reason:`The modeled service gap is ${fmt(toMM(z.min),6)} to ${fmt(toMM(z.max),6)} mm. ${twist?'The 75 °C estimate still needs a new physical check.':'The fixture comparison and wall budget both pass.'}`}
+    }
+  }
+})
+export default [fit,stack,fabrication,validation]

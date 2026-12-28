@@ -1,0 +1,143 @@
+{
+  "id": "07-01",
+  "version": "9f194afb9b7eaf08",
+  "title": "A pulley turn becomes a line of print",
+  "chapters": [
+    {
+      "title": "A tooth beside a pencil mark",
+      "description": "A motor pulley pulls a belt attached to the printer head. A pulley tooth curves around the shaft while the toolhead follows a straight guide.",
+      "lines": [
+        "Put a pencil mark on a printer belt beside one tooth of its drive pulley.",
+        "Run a short move. The tooth goes round. The head draws a straight line.",
+        "Suppose we send the very same turns to a pulley twice as large.",
+        "How far along the guide will the head go?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Hold the motor’s rotation fixed. What changes about head travel if the pitch radius doubles?",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": 600,
+          "duration": 0.25
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Measure the arc at the belt",
+      "description": "At a pitch radius of 10 mm the belt advances 20π mm per positive revolution. The calculation assumes no slip and no belt extension.",
+      "lines": [
+        "Use the pitch radius, where the pulley drives the belt.",
+        "With no slip, each full turn feeds one circumference onto the straight run.",
+        "A 10 mm radius gives just under 63 mm per turn.",
+        "For part of a turn, multiply the angle in radians by the radius.",
+        "One radian feeds exactly one radius of belt."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": 0,
+          "duration": 0.25
+        },
+        "fraction": 0.8
+      }
+    },
+    {
+      "title": "The motor speeds up",
+      "description": "A constant ramp of 600 rpm per second raises motor speed from 300 to 450 rpm in 0.25 s. The area under the straight speed ramp gives the shaft rotation after unit conversion.",
+      "lines": [
+        "Start at 300 revolutions per minute.",
+        "Over a quarter second the motor climbs steadily to 450.",
+        "Find the area under that speed ramp.",
+        "Average the two speeds, then divide by sixty to get turns per second.",
+        "How many turns fit into the quarter second?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the net turns during the 0.25 s ramp. Multiply by the circumference to get toolhead travel.",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": 600,
+          "duration": 0.25
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "From turns to travel",
+      "description": "The mean of 300 and 450 rpm is 375 rpm, or 6.25 turns per second. The pulley turns 1.5625 times and moves the toolhead 98.17 mm. A 20 mm radius doubles that travel.",
+      "lines": [
+        "The average is six and a quarter turns per second.",
+        "Multiply by a quarter second. We get 1.5625 turns.",
+        "That feeds about 98 mm of belt.",
+        "Double the radius and we feed twice as much, provided the motor follows the command."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": 600,
+          "duration": 0.25
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Which acceleration reaches the head?",
+      "description": "At a steady 300 rpm the tangential acceleration is zero. A point on the pulley still has inward acceleration of about 9.87 m/s². Only the first component drives the straight belt run.",
+      "lines": [
+        "Hold the shaft at a steady speed.",
+        "The toolhead now moves at constant velocity.",
+        "A pulley tooth keeps changing direction, even at constant speed.",
+        "Its inward acceleration is speed squared divided by radius.",
+        "The guide keeps the head moving straight. It follows the belt’s tangential motion."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": 0,
+          "duration": 0.25
+        },
+        "fraction": 0.8
+      }
+    },
+    {
+      "title": "The mark comes home",
+      "description": "A new command ramps from +300 to −300 rpm in half a second. The head advances 39.27 mm before reversing. The net displacement is zero at the end, with velocity still negative.",
+      "lines": [
+        "Try a ramp that crosses through zero to the same speed in reverse.",
+        "The two signed areas cancel.",
+        "The head first moves right, then comes all the way back.",
+        "Our belt mark is home. The motor is still turning backward.",
+        "Would you send that command if the next line had to start from rest?",
+        "Check final speed as well as final position."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "radius": 10,
+          "speed": 300,
+          "rate": -1200,
+          "duration": 0.5
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I §10.2, angular acceleration",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/10-2-rotation-with-constant-angular-acceleration"
+    }
+  ]
+}

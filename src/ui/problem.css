@@ -1,0 +1,29 @@
+.problem .choices>*{display:flex;align-items:flex-start;gap:.78em;padding:.83em .2em;line-height:1.44}
+.problem .choices input{margin-top:.12em}
+.problem .field select{width:100%}
+.problem .step-note{padding-bottom:.8rem}
+.problem .handle{aspect-ratio:16/9;position:relative}
+.handle canvas{position:absolute;inset:0}
+.problem .field small{font-weight:400}
+.answer-body{max-width:45rem}
+.answer-body .lead{font-size:clamp(1.22rem,1.65vw,1.72rem);line-height:1.38}
+.problem h1,.paper-title{font-size:clamp(35px,3.4vw,65px)}
+.problem .marker{min-height:44px;min-width:44px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;gap:.3rem}
+.problem .marker[aria-current]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.problem .marker[aria-current] svg{color:var(--paper)}
+.problem .marker svg{color:var(--teal)}
+.problem .marker svg.flag{color:var(--oxide)}
+.marker-grid{display:flex;flex-wrap:wrap;gap:.45rem}
+.problem .coach{margin-top:1rem}
+.problem .flagged{color:var(--oxide)}
+.problem .notes{position:sticky;top:1rem}
+.problem .score{font-family:var(--serif);font-size:clamp(38px,4.5vw,62px);line-height:1;letter-spacing:-.05em}
+.problem .spread{grid-template-columns:minmax(0,1.7fr) minmax(250px,.85fr)}
+.problem .folio{min-height:unset}
+.problem fieldset legend{line-height:1.4}
+.problem .marks{border-bottom:1px solid var(--rule);padding-bottom:1rem}
+@media(max-width:780px){.problem .spread{grid-template-columns:100%}.problem .notes{position:static}.problem .lead{font-size:1.16rem}.problem .marker{min-width:40px;min-height:40px}}
+
+.problem .prompt-title{font-size:clamp(1.35rem,2.15vw,2rem);letter-spacing:-.025em;font-weight:585;line-height:1.25;text-wrap:pretty}.prompt-title:focus{outline:none}
+.success-check{color:var(--teal);margin-right:.25rem;animation:checked .26s ease-out}
+@keyframes checked{from{transform:translateY(3px);opacity:.4}to{opacity:1;transform:none}}

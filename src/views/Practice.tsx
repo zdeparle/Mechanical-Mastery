@@ -1,0 +1,175 @@
+import {useEffect,useRef,useState} from 'react'
+import {ArrowRight} from 'lucide-react'
+import {Link,useRoute,go,shortDate,safeRoute} from '../core/route'
+import {chapters,skills,titleFor,skillFor} from '../course/catalog'
+import {useBook} from '../core/shelf'
+import {vault,useVault,useSaved} from '../core/vault'
+import {reviewList} from '../core/study'
+import type {Submission} from '../core/study'
+import {startSheet,unfinished,expireAll} from '../core/cards'
+import {mixPlan,recallPlan,quizPlan,placementPlan,examPlan,chapterPlan,testMode,score} from '../core/sheets'
+import type {Plan,Sheet} from '../core/sheets'
+import {Action,Back,Tag,Loader,Fold} from '../ui/base'
+import {Select} from '../ui/controls'
+import type {Form} from '../bank'
+import {Session} from './Session'
+import './practice.css'
+
+const routeOf=(s:Sheet)=>'/session/'+s.id
+export function InProgress(){
+  useVault()
+  const open=unfinished()
+  if(!open.length)return null
+  return <div className="stack head-rule"><h3>In progress</h3>
+    <div>{open.map(s=><Link key={s.id} className="ruled-row" href={routeOf(s)}>
+      <span>{s.title}<small>{testMode(s.kind)?'Form '+s.form+' · ':''}Question {s.index+1}{s.kind==='placement'?'':' of '+s.questions.length}{s.deadline?' · Clock running':''}</small></span>
+      <ArrowRight size={17}/></Link>)}</div>
+  </div>
+}
+export function ResultList(){
+  const reports=useVault().list<Submission>('submit:')
+  return <div className="stack head-rule"><h3>Test history</h3>
+    {!reports.length?<p>No tests submitted yet. Your first report will show which problems you could do independently.</p>:<div>{reports.map(({value:s,at,key})=>s&&<Link key={key} className="ruled-row" href={'/session/'+s.id}>
+      <span>{s.title}<small>{shortDate(at)} · {s.kind==='placement'?'Diagnostic':(s.timed?'Timed':'Untimed')+' · Form '+s.form}</small></span>
+      <small>{score(s.rows).correct} of {s.rows.length} correct</small></Link>)}</div>}
+  </div>
+}
+
+function launch(plan:Plan,previous=true){
+  const origin=plan.origin??''
+  const active=previous&&unfinished().find(s=>s.origin===origin&&s.kind===plan.kind&&s.title===plan.title&&s.form===plan.form)
+  return active?Promise.resolve(active):startSheet(plan)
+}
+function Start({plan,label,auto=false}:{plan:Plan,label:string,auto?:boolean}){
+  const [busy,wait]=useState(false),[problem,warn]=useState('')
+  const lock=useRef(false)
+  const {url}=useRoute()
+  const begin=async()=>{
+    if(lock.current)return
+    lock.current=true;wait(true);warn('')
+    try{
+      const sheet=await launch({...plan,origin:plan.origin??url},!testMode(plan.kind))
+      if(location.pathname+location.search+location.hash===url)go(routeOf(sheet),auto)
+    }catch{warn('The problem sheet couldn’t open. Check your connection and try again.')}
+    finally{lock.current=false;wait(false)}
+  }
+  useEffect(()=>{if(auto)void begin()},[])
+  return auto&&!problem?<Loader label="Opening your questions…"/>:<div className="stack-tight">
+    <button className="primary" disabled={busy} onClick={begin}>{busy?'Opening…':label}<ArrowRight size={17}/></button>
+    {problem&&<p role="alert">{problem}</p>}
+  </div>
+}
+function TestStart({chapter,placement=false}:{chapter?:string,placement?:boolean}){
+  const {query}=useRoute()
+  const [form,select]=useState<Form>(query.get('form')==='B'?'B':'A'),[timed,limit]=useState(0)
+  const plan=placement?placementPlan():chapter?chapterPlan(chapter,form,!!timed):examPlan(form,!!timed)
+  const open=unfinished().find(s=>s.title===plan.title&&s.kind===plan.kind)
+  return <div className="page narrow flow">
+    <Back href="/practice">Practice</Back>
+    <Tag>{placement?'Placement / Optional':(chapter?'Chapter test':'Exam')+' / '+plan.items.length+' questions'}</Tag>
+    <h1>{plan.title}</h1>
+    {open&&<div className="sheet stack"><h3>You have a sheet open.</h3>
+      <p>Continue at question {open.index+1}. {open.deadline?'The timer continues while you’re away.':'You can stop and return any time.'}</p>
+      <Action href={routeOf(open)}>Resume</Action></div>}
+    {placement?<><p className="lead">We’ll begin with motion. Your answers guide which problems come next. A short check can miss things you know, so you can start any lesson.</p>
+      <p>Expect 6–12 questions. Pick “unsure” or skip whenever you like. The report separates the skills you tried from those you didn’t see.</p>
+      <p>Bring paper and a calculator. For a useful starting point, try without hints or a formula sheet.</p>
+      {!open&&<Start plan={plan} label="Try the first question"/>}
+      <Link href="/learn">Skip the check and choose a lesson</Link></>:<>
+      <p className="lead">{chapter?'Two problems for each skill in the chapter.':'Two problems from each of the twelve chapters. Forms A and B sample different skills.'}</p>
+      <div className="split">
+        <div className="stack"><h3>Conditions</h3>
+          <Select label="Test form" value={form} set={select} options={[[ 'A','Form A'],['B','Form B']]}/>
+          <Select label="Timing" value={timed} set={limit} options={[[0,'Untimed'],[1,plan.minutes+' minutes']]}/>
+          <p>{timed?'The timer starts when you open the first question. Closing this page won’t pause it. At the deadline we submit your last saved answers.':'Leave when you need to. We save answers as you go.'}</p>
+        </div>
+        <div className="stack"><h3>What to use</h3>
+          <p>Scratch paper and a scientific calculator. No formula sheet, lesson notes or outside help. Each problem includes its own assumptions.</p>
+          <p>Flag questions for review. You’ll see scores, hints and worked solutions only after you hand in the test.</p>
+        </div>
+      </div>
+      <p className="caption">For practice and feedback. This is an open, self-administered assessment. It carries no academic or licensing credit.</p>
+      <Start plan={plan} label={(open?'Start another test':'Start test')+' · Form '+form}/>
+    </>}
+  </div>
+}
+function Hub(){
+  const book=useBook(),due=reviewList(book,48)
+  const [topic,pick]=useSaved('practice-topic','')
+  const [minutes,duration]=useSaved('practice-minutes',5)
+  const [level,choose]=useSaved('practice-level',0)
+  const pool=topic.length===2?chapters.find(c=>c.id===topic)?.lessons.map(s=>s.id):topic?[topic]:[]
+  const plan=mixPlan(book,minutes,pool,level)
+  const eligible=Object.values(book).some(e=>e.independent!==undefined)
+  return <div className="page flow practice">
+    <Tag>Practice</Tag>
+    <h1>What can you do from memory?</h1>
+    <div className="split">
+      <div className="flow">
+        <InProgress/>
+        <section className="stack head-rule">
+          <h2>Make a problem set</h2>
+          <label className="field">Topic<select value={topic} onChange={e=>pick(e.target.value)}>
+            <option value="">Mix my recent skills</option>{chapters.map(c=><optgroup label={c.name} key={c.id}>
+              <option value={c.id}>{c.name} · whole chapter</option>
+              {c.lessons.map(l=><option value={l.id} key={l.id}>{l.title}</option>)}
+            </optgroup>)}
+          </select></label>
+          <div className="stack-tight"><span>Time budget</span><Select label="Time budget" value={minutes} set={duration} options={[[5,'5 min'],[15,'15 min'],[30,'30 min']]}/></div>
+          <div className="stack-tight"><span>Difficulty</span><Select label="Difficulty" value={level} set={choose} options={[[0,'Mixed'],[1,'Concepts'],[2,'Standard'],[3,'Stretch']]}/></div>
+          <p>{!topic&&!Object.values(book).some(e=>e.last)?'Begin with a parcel on a conveyor. As you work, the mix will draw on skills you’ve tried.':'The set favors your chosen level and uses each task family at most once.'} {plan.items.length} problems, no timer.</p>
+          <Start plan={{...plan,origin:'/practice?set='+topic+'-'+minutes+'-'+level}} label="Start a set"/>
+          {topic.length===5&&<Link href={'/quiz/'+topic}>Take the lesson quiz instead</Link>}
+        </section>
+        <section className="head-rule stack"><h2>Recall</h2>
+          {due.length?<><p>{due.length} due. Start with up to three.</p><div>
+            {due.slice(0,3).map(e=><Link key={e.skill} className="ruled-row" href={'/review/'+e.skill}><span>{titleFor(e.skill)}<small>{e.repair?'Recheck a recent miss':e.needsApplication?'Try a less familiar application':'Return to a previous idea'}</small></span><ArrowRight size={18}/></Link>)}
+          </div></>:<p>Nothing due today. Reviews begin after you solve two kinds of problem independently, including an application.</p>}
+          <Link href="/mistakes">Open your mistake notebook</Link>
+          <Fold title="This week’s mystery fault">{eligible?<><p>Find an error drawn from a skill you’ve used independently. Look for which quantity breaks the model.</p><Start plan={{...mixPlan(book,5,[],0,true),origin:'/practice?week='+Math.floor(Date.now()/604800000)}} label="Inspect the fault"/></>:<p>Your first independent skill supplies the first fault. You can practice any topic now.</p>}</Fold>
+        </section>
+      </div>
+      <aside className="flow">
+        <section className="stack head-rule"><h2>Tests</h2>
+          <p>Try a short diagnostic, check a chapter or sit a 24-question exam.</p>
+          <div><Link className="ruled-row" href="/placement">Find a starting point <ArrowRight size={17}/></Link>
+            {chapters.map(c=><Link key={c.id} className="ruled-row" href={'/test/'+c.id}><span><small className="mono">{c.id}</small>{c.name}</span><ArrowRight size={17}/></Link>)}</div>
+          <Action href="/exam">Cumulative exam</Action>
+        </section>
+        <ResultList/>
+      </aside>
+    </div>
+  </div>
+}
+function Repair({id}:{id:string}){
+  const {query}=useRoute(),book=useBook(),e=book[id]
+  const target=query.get('back')
+  const returnTo=safeRoute(target)&&target.startsWith('/session/')?target:''
+  const previous=skillFor(id)?.prerequisites??[]
+  const foundation=previous.find(p=>!book[p].independent)??previous.at(-1)
+  return <div className="page narrow flow">
+    <Tag>Coach / {id.replace('-','.')}</Tag><h1>{titleFor(id)}</h1>
+    {e.repair&&<section className="stack"><p>{e.repair.item.stem}</p><p className="inkline">{e.repair.grade.feedback}</p></section>}
+    {foundation&&<div className="stack"><h3>Check the groundwork</h3>
+      <p>One possible sticking point is {titleFor(foundation).toLowerCase()}. Try a short probe to see whether it needs attention.</p>
+      <Start plan={{kind:'repair',title:'Check the groundwork',form:'A',timed:false,minutes:2,items:[{skill:foundation,slot:'concept'}],returnTo:'/repair/'+id+(returnTo?'?back='+encodeURIComponent(returnTo):'')}} label="Try a prerequisite problem"/>
+      <Link href={'/lesson/'+foundation+'?step=explain'}>Review {titleFor(foundation)}</Link>
+    </div>}
+    <Link href={'/lesson/'+id+'?step=explain'}>Read the explanation for this skill</Link>
+    <Start plan={recallPlan(id,book,'repair',returnTo)} label="Check the repair on two problems"/>
+    {returnTo&&<Link href={returnTo}>Return to the question</Link>}
+  </div>
+}
+export function Practice(){
+  const book=useBook(),{section,id,query}=useRoute()
+  useEffect(()=>{expireAll()},[])
+  if(section==='session')return <Session id={id}/>
+  if(section==='test')return <TestStart chapter={id}/>
+  if(section==='exam')return <TestStart/>
+  if(section==='placement')return <TestStart placement/>
+  if(section==='repair')return <Repair id={id}/>
+  if(section==='quiz')return <Start plan={quizPlan(id)} auto label="Try opening the quiz again"/>
+  if(section==='review')return <Start plan={recallPlan(id,book)} auto label="Try opening the review again"/>
+  if(section==='mix')return <Start plan={mixPlan(book,5,(query.get('skills')??'').split('.'))} auto label="Open the set"/>
+  return <Hub/>
+}

@@ -1,0 +1,181 @@
+{
+  "id": "04-04",
+  "version": "ed34cb86f1dda745",
+  "title": "The edge of the stage",
+  "chapters": [
+    {
+      "title": "Watch the left foot",
+      "description": "A rightward push acts two meters above the floor. The stage stands on two unanchored feet four meters apart. A lamp sits one meter inboard of the right foot.",
+      "lines": [
+        "Watch the left foot while the deck takes a sideways push.",
+        "The load on that foot falls.",
+        "On this stage the feet simply rest on the floor.",
+        "They can lose their grip, and either one can lift clear.",
+        "As the push grows, which limit do you expect to reach first?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Will the stage slide first, or will the left foot lift while the right foot still grips?",
+        "preset": {
+          "position": 3,
+          "push": 100,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "How much grip is available?",
+      "description": "The frame weighs 200 N and the lamp weighs 600 N. The feet share 800 N of normal force. Both have the same coefficient of static friction, 0.40.",
+      "lines": [
+        "Treat the whole braced frame as one rigid body.",
+        "Its weight is 200 N. The lamp adds 600 N.",
+        "The two upward forces must add to 800 N.",
+        "Both feet have a static friction coefficient of 0.40.",
+        "Their combined grip can oppose up to 320 N.",
+        "That’s the maximum. For a smaller push, friction only matches the push."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "position": 3,
+          "push": 100,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A pivot at the right foot",
+      "description": "For impending lift, the left normal is zero. About the right foot, the frame contributes 400 N·m and the lamp 600 N·m in the stabilizing direction. A push at two meters would need 500 N to balance those moments.",
+      "lines": [
+        "For tipping, imagine the left foot just losing contact.",
+        "Take moments about the right foot.",
+        "The frame weight acts 2 m away. The lamp is 1 m away.",
+        "Together they resist 1,000 N·m of turning.",
+        "A push 2 m up would need 500 N to match that.",
+        "Friction runs out first. At 320 N the left foot still carries 90 N."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "position": 3,
+          "push": 500,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Move the light to the edge",
+      "description": "The lamp can move directly above the right foot. This removes its stabilizing lever arm without reducing the total normal force. Only the frame weight then resists tipping about that foot.",
+      "lines": [
+        "Slide the lamp one meter to the right for the next test.",
+        "The weight stays the same. The stabilizing arm of the lamp vanishes.",
+        "What happens to the sliding threshold?",
+        "Calculate the new push that would unload the left foot."
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Move the lamp to 4 m. At what push will the first limit occur? Identify the limit too.",
+        "preset": {
+          "position": 3,
+          "push": 100,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The order reverses",
+      "description": "With the lamp over the right foot, the lift threshold is 200 N. The slip threshold remains 320 N. The playback stops at first loss of static equilibrium.",
+      "lines": [
+        "Only 400 N·m of stabilizing moment remain.",
+        "Now the foot lifts at 200 N.",
+        "The sliding limit stayed put. The order of the two events reversed.",
+        "The calculation stops there. It doesn’t tell us what happens during motion."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "position": 4,
+          "push": 500,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Find the changeover",
+      "description": "The slip limit is constant as the lamp moves. The lift threshold decreases along a straight line. Their crossing gives simultaneous onset in this model.",
+      "lines": [
+        "Plot the two thresholds against lamp position.",
+        "Follow the falling line to its crossing with the friction limit.",
+        "Can you make both limits occur together?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Set the lamp position so both limits equal 320 N. Increase the commanded push to check.",
+        "preset": {
+          "position": 3,
+          "push": 100,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A different push height",
+      "description": "The thresholds match at 3.60 m. Lowering the application height changes the moment from the push. At one meter above the floor even an edge lamp reaches sliding before lift.",
+      "lines": [
+        "At 3.60 m, both thresholds are 320 N.",
+        "Try the lamp at the edge again, this time pushing lower.",
+        "Which line on the graph moved? Explain it using the arm of the push."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "position": 3.6,
+          "push": 500,
+          "mu": 0.4,
+          "height": 2,
+          "load": 600,
+          "prediction": 0
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Engineering Statics, slipping versus tipping",
+      "url": "https://engineeringstatics.org/Chapter_09-slipping-vs--tipping.html"
+    },
+    {
+      "label": "Engineering Statics, planar rigid body equilibrium",
+      "url": "https://engineeringstatics.org/Chapter_05-2d-rigid-body-equilibrium.html"
+    }
+  ]
+}

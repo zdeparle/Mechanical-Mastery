@@ -1,0 +1,128 @@
+import {decide as d,type Guides} from '../teaching'
+
+export default [
+{
+  id:'05-01',
+  objective:'Compare tensile tests made on coupons of different sizes using engineering stress and strain.',
+  encounter:'The shop has cut two flat strips from the stock intended for a drive shaft. A technician marks 100 mm on one strip and 200 mm on the other. Both sets of marks spread by 0.12 mm.',
+  prediction:d('Which marked length stretched more for each millimeter of original material?','The shorter gauge.','They stretched equally because both extensions are 0.12 mm.','The shorter interval accumulates the same extension over half as much material. Its fractional stretch is twice as large.','Imagine dividing the long gauge into two equal sections. How much extension belongs to each if the strain is uniform?'),
+  investigate:'Use the “Longer gauge” preset. Hold extension at 0.12 mm and return the gauge length to 100 mm. Now double the original area without changing the load cell. Which reading responds to each change?',
+  explain:[
+    'The load cell reports force carried through the entire section. To compare coupons, divide that force by the original area. This gives engineering stress, the average axial force per unit area.',
+    'The gauge measures a change of length between two marks. Divide the extension by their original spacing to obtain engineering strain. A strain of 0.001 can be written as 0.1% or 1,000 microstrain.',
+    'In this experiment you supply two instrument readings. Their ratio alone cannot prove that the material behaved elastically. A load–unload record would tell you whether the marks came back.'
+  ],
+  reason:d('The camera tracking the marks drifts 0.3 mm to the right during a pull. Both marks shift equally in the recorded frame. What happens to their measured separation?','It stays the same.','The inferred extension grows by 0.3 mm.','Separation is the second position minus the first. A common translation cancels. A change in image scale would be a different error.','Put the same extra length into both position readings before subtracting.'),
+  example:{
+    brief:'A 75 mm² coupon carries 9.0 kN. Its marks started 175 mm apart and now read 175.21 mm. Find the engineering stress and strain.',
+    estimate:'Roughly 10,000 N on a section a little under 100 mm² puts the stress near 100 MPa. A few tenths of a millimeter over hundreds of millimeters suggests strain near one part in a thousand.',
+    model:'The pull is centered and deformation between the marks is uniform. Use the dimensions before loading. One N/mm² equals one MPa.',
+    steps:[
+      'Convert the force. 9.0 kN × 1,000 N/kN = 9,000 N.',
+      'Divide by the original section. 9,000 N / 75 mm² = 120 MPa.',
+      'The separation increased by 175.21 − 175.00 = 0.21 mm.',
+      'The strain is 0.21 / 175 = 0.0012. Multiplying by 100 gives 0.12%.'
+    ],
+    result:'At this sample the coupon carries 120 MPa and shows 1,200 microstrain. These two readings describe a point on its tensile record.',
+    check:'At the same uniform strain, marks 87.5 mm apart would spread by 0.105 mm. Putting two such lengths end to end recovers the measured extension.'
+  },
+  finish:{prompt:'A second coupon must carry the same 120 MPa average stress at 8.10 kN. What original area is needed?',unit:'mm²',answer:67.5,tolerance:.01,hint:'Each square millimeter must carry 120 N. Count how many patches will carry 8,100 N.',solution:'The required original area is 8,100 N / (120 N/mm²) = 67.50 mm².'},
+  setup:d('A neck forms in a tensile sample. A scanner reports a smaller local area while the load cell records the same force. How should the original engineering-stress series continue?','Keep the original area in the denominator.','Replace the original area with the smallest measured area at every frame.','The original area preserves the definition across the record. A force divided by current area answers a separate question about local average stress.','Which area defined the first sample in this series?'),
+  reflect:'If the testing machine reports more extension than the two marks do, what else might be stretching between the grips?',
+  takeaway:'Use original area to compare axial loading and original gauge length to compare fractional stretch.',
+  glossary:[['Coupon','A specimen prepared for a material test.'],['Gauge length','The original spacing between the two marks used to measure extension.'],['Engineering stress','Axial force divided by the original area.'],['Microstrain','One millionth of unit strain.']]
+},
+{
+  id:'05-02',
+  objective:'Predict how much of a prescribed tensile extension remains after the load returns to zero.',
+  encounter:'A drive coupling must line up again after a proof pull. The load cell has returned to zero. The technician is still waiting for the reading between two scribed marks.',
+  prediction:d('In a test that carried the material beyond first yield, where will those marks finish after release?','Farther apart than before the pull.','At their original spacing as soon as the load reaches zero.','Once plastic strain has accumulated, the elastic portion can recover while a permanent length change remains.','Separate what a spring could give back from the extra stretch accumulated along a flat stress plateau.'),
+  investigate:'Run “First yield” and pause at the turn. Follow the unloading line all the way to zero stress. Keep E at 200 GPa and yield stress at 250 MPa, set maximum strain to 0.25%, then compare the two return points.',
+  explain:[
+    'During the first part of loading the ratio of stress to elastic strain is Young’s modulus E. A higher modulus means a steeper line on the stress–strain graph.',
+    'At the yield stress this ideal material can keep stretching at constant stress. The testing machine controls extension, so the model knows how far along that plateau to go.',
+    'Unloading traces a line of slope E. Its intersection with the strain axis measures permanent set. A real coupon may harden, in which case the actual peak stress determines how far back that line runs.'
+  ],
+  reason:d('The peak strain increases while the peak stress stays on the same yield plateau. Which part of the strain grows?','The permanent part.','The recovered part, because unloading starts farther to the right.','Recovered strain equals peak stress divided by E. Neither of those quantities changes along the plateau.','Compare the vertical distance back to zero stress on the two runs.'),
+  example:{
+    brief:'A 180 mm gauge reaches 0.32% strain. The ideal material has E = 150 GPa and yield stress 270 MPa. Find the unloaded gauge length.',
+    estimate:'Yield begins near 300 / 150,000, about 0.2% strain. The test goes beyond that by about a tenth of a percent, so expect a few tenths of a millimeter of permanent extension.',
+    model:'Use a straight elastic loading line, a flat plastic plateau and elastic unloading to zero stress. The specimen begins without residual strain.',
+    steps:[
+      'Use one stress unit. E = 150,000 MPa, so first yield occurs at 270 / 150,000 = 0.0018.',
+      'The imposed strain is 0.0032, above first yield. The unloading line begins at 270 MPa.',
+      'Subtract the recovered elastic fraction. Permanent strain is 0.0032 − 0.0018 = 0.0014.',
+      'Multiply by the original gauge length. The permanent extension is 180 mm × 0.0014 = 0.252 mm.'
+    ],
+    result:'The unloaded marks are 180.252 mm apart. A coupling with only 0.20 mm of take-up would still be out of position.',
+    check:'The total extension at the turn was 0.576 mm. Elastic recovery of 0.324 mm plus permanent extension of 0.252 mm accounts for all of it.'
+  },
+  finish:{prompt:'A 240 mm tie reaches 0.29% total strain. Its unloading line recovers 0.17 percentage points. How much permanent extension remains?',unit:'mm',answer:.288,tolerance:.0005,hint:'Convert the difference in percentage points to a fraction before multiplying by length.',solution:'The remaining strain is (0.29 − 0.17) / 100 = 0.0012. The tie remains 240 × 0.0012 = 0.288 mm longer.'},
+  setup:d('A real test hardens above first yield. You know its measured peak stress, peak strain and linear unloading modulus. Which recovery estimate uses all the relevant evidence?','Subtract peak stress divided by unloading modulus from peak strain.','Subtract first yield stress divided by unloading modulus from peak strain.','The unloading line starts at the measured peak. Hardening raises that point above first yield, so the recoverable strain can also grow.','Draw the return line from the point where the operator actually reversed the test.'),
+  reflect:'Which two readings from an unload test would tell you whether the coupling can return to its original index?',
+  takeaway:'The return line measures recovery. Its zero-stress intercept gives the strain that remains.',
+  glossary:[['Young’s modulus','The slope of the linear elastic stress–strain relation.'],['First yield','The start of plastic flow in this ideal loading model.'],['Permanent set','A change of dimension still present after unloading.']]
+},
+{
+  id:'05-03',
+  objective:'Find the load that engages a second tie and calculate the force in each tie after engagement.',
+  encounter:'A backup tie hangs from a pin in a short slot. Both ties connect the same support and guided end plate, yet the backup strain gauge can stay quiet during the first part of the pull.',
+  prediction:d('The plate moves 0.03 mm while the slot has 0.05 mm of free travel. How much of the applied pull does the backup tie carry?','None yet.','A share based on its stiffness from the start.','The free travel exceeds the plate motion. The pin has not reached the slot end, so no tension has developed in that tie.','Locate the end of the slot relative to the pin after the 0.03 mm movement.'),
+  investigate:'Load “Below engagement”. Raise the pull above 1.6 kN while leaving the 0.05 mm gap in place. Find the change in slope of the force in A. Use “Tight clevis” and compare the forces at 6 kN.',
+  explain:[
+    'A tie of area A and active length L extends by FL/(EA). Its axial stiffness is the force needed per unit extension, EA/L.',
+    'Equilibrium tells you that both tensile forces must add to the applied pull. That gives one equation for two forces. The guided plate supplies a second relationship because it cannot rotate.',
+    'Before engagement, A takes the entire pull. Afterward, A extends by the whole plate travel while B extends only by the travel beyond the gap. The two ties share each new increment in proportion to stiffness.'
+  ],
+  reason:d('After the pin reaches the end of the slot, can you split the full applied force in proportion to the two stiffnesses?','Only the additional force splits that way while the gap remains in the geometry.','Yes. Engagement redistributes everything as though the slot had never existed.','Tie A already carries the load that closed the gap. Equal increments of extension after engagement do not erase its earlier extension.','Compare the two gauge lengths at the instant B first begins pulling.'),
+  example:{
+    brief:'Two 600 mm ties pull on a translating plate. A has area 90 mm² and E = 200 GPa. B has area 180 mm², E = 70 GPa and 0.06 mm of free travel. Apply 6.90 kN. Find the plate motion and both forces.',
+    estimate:'A alone can stretch several hundredths of a millimeter under a few kilonewtons. The full pull should take up the slot. A had a head start and is also stiffer.',
+    model:'Centered axial tension, elastic ties and a frictionless guide. Keep lengths in mm and force in kN, so the moduli are 200 and 70 kN/mm².',
+    steps:[
+      'Compute stiffness. A gives 200 × 90 / 600 = 30 kN/mm. B gives 70 × 180 / 600 = 21 kN/mm.',
+      'Moving A through 0.06 mm requires 30 × 0.06 = 1.80 kN. The 6.90 kN pull engages B.',
+      'The remaining 5.10 kN stretches both ties. Divide by their combined stiffness of 51 kN/mm to get 0.10 mm of additional motion.',
+      'The plate moves 0.16 mm in total. A carries 30 × 0.16 = 4.80 kN. B carries 21 × 0.10 = 2.10 kN.'
+    ],
+    result:'The backup tie carries 2.10 kN. Its extension is shorter than the plate travel by exactly the original slot clearance.',
+    check:'The forces add to 6.90 kN. Removing the slot would reduce travel to 6.90 / 51 ≈ 0.135 mm, as expected for earlier load sharing.'
+  },
+  finish:{prompt:'A replacement primary tie has stiffness 28 kN/mm. Its backup pin has 0.075 mm of free travel. At what total pull does the pin first reach the end?',unit:'kN',answer:2.1,tolerance:.001,hint:'At first contact the backup force is still zero.',solution:'All the pull is in the primary tie at contact. Multiply 28 kN/mm by 0.075 mm to get 2.10 kN.'},
+  setup:d('The guide is removed and the crosshead can rotate under an off-center pull. Which setup should replace the common-travel assumption?','Use force and moment equilibrium with a separate attachment displacement for each tie.','Keep equal attachment displacements and adjust both stiffnesses by the load offset.','Rotation changes attachment motions according to their distances from the rotation point. The material stiffnesses themselves do not change when the pull moves sideways.','Imagine the plate rotating a small angle about its midpoint. How far do the ends move?'),
+  reflect:'What would a flat portion at the start of a tie’s force record tell you to inspect before changing its material?',
+  takeaway:'Find the engagement load first. Share the remaining pull using the motion the two ties actually have in common.',
+  glossary:[['Compatibility','A displacement relationship imposed by the connections and motion of the parts.'],['Axial stiffness','The tensile force increase per unit extension.'],['Clevis','A forked connection that carries a pin.']]
+},
+{
+  id:'05-04',
+  objective:'Decide whether a round drive shaft meets separate shear-stress and angular-lag limits.',
+  encounter:'A mark on the drive motor reaches its commanded angle. A second mark on the far coupling still trails it under torque. The stress calculation is inside the workshop limit.',
+  prediction:d('Keep torque and cross section fixed. If the active shaft length doubles, which reading doubles in the elastic model?','Angular lag alone.','Both angular lag and peak shear stress.','Every short piece of shaft twists under the same torque. A longer drive accumulates more angle. A cut still has the same torque and geometry.','Compare a cut 50 mm from the motor on the two shafts. Which load has changed there?'),
+  investigate:'At 100 N·m use the solid 20 mm shaft. Compare 0.40 m with 0.80 m. Restore 0.80 m, increase the outside diameter and open a bore. Watch the actual lag in degrees alongside the mass.',
+  explain:[
+    'A twisted section rotates through one angle. A point near the outside sweeps a larger arc than one near the axis. In a circular elastic shaft the shear strain and shear stress increase in direct proportion to radius.',
+    'The same outer material also has a longer moment arm about the axis. Both advantages appear in the polar second moment J, which integrates squared radius over area.',
+    'Peak stress depends on torque, outer radius and J. The lag between couplings also depends on length and shear modulus. The drive can satisfy a stress criterion while missing its timing mark.'
+  ],
+  reason:d('A machinist removes a small amount of material from the center of a solid shaft. Why can the percent loss in torsional stiffness be much smaller than the percent mass saved?','Material close to the center contributes little squared radius to J.','The remaining metal acquires a larger shear modulus.','Boring changes the geometry. The modulus belongs to the material. A concentric bore removes area in proportion to bore diameter squared and J in proportion to its fourth power.','Compare a small patch at the axis with an equal patch at the outer radius.'),
+  example:{
+    brief:'A circular shaft has a 25 mm outside diameter and a 15 mm bore. It transmits 120 N·m over 0.95 m with G = 75 GPa. Check a 65 MPa peak shear limit and a 2° angular-lag limit.',
+    estimate:'The hole is 60% of the outside diameter. It removes 36% of the area but only about 13% of the solid polar moment. An angular error of only 0.035 rad would already use the full 2° allowance.',
+    model:'Uniform elastic torsion of a concentric circular annulus. No keyway or local stress concentration. Use mm, N and MPa, then convert radians to degrees.',
+    steps:[
+      'Convert torque to 120,000 N·mm, length to 950 mm and shear modulus to 75,000 N/mm².',
+      'J = π(25⁴ − 15⁴) / 32 ≈ 33,379.42 mm⁴. The outer radius is 12.5 mm.',
+      'Peak shear is 120,000 × 12.5 / 33,379.42 ≈ 44.94 MPa.',
+      'Angular lag is 120,000 × 950 / (75,000 × 33,379.42) ≈ 0.045537 rad. Multiply by 180/π to get 2.609°.'
+    ],
+    result:'The shear check passes. The drive misses its index by 0.609° beyond the allowed lag. The coupling still needs a stiffer connection.',
+    check:'The outside shear strain from stress is 44.94 / 75,000 ≈ 0.000599. The same strain from displacement is 12.5 × 0.045537 / 950 ≈ 0.000599.'
+  },
+  finish:{prompt:'Keep that shaft section, torque and modulus. The active length drops from 0.95 m to 0.70 m. Starting from 2.609° at 0.95 m, find the new angular lag.',unit:'°',answer:1.92248,tolerance:.001,hint:'Each meter adds the same twist at this constant torque.',solution:'Scale by length. 2.609° × 0.70 / 0.95 ≈ 1.922°. Peak shear remains about 44.94 MPa.'},
+  setup:d('A drive uses two circular shafts in series, joined by a rigid sleeve with no intermediate torque. Which calculation gives the motor-to-load lag?','Calculate TL/(GJ) for each segment under the transmitted torque and add the angles.','Split the torque according to the two polar moments and use a common twist angle.','With one torque path, each segment transmits the full torque. Rotations accumulate along that path. A shared angle would describe parallel paths between the same two ends.','Make a cut on each side of the sleeve. What external torque enters between those cuts?'),
+  reflect:'If the drive is long and the diameter envelope is fixed, which changes can reduce the lag even when shear stress stays the same?',
+  takeaway:'A cross section carries torque. The lag accumulates over the full length that transmits it.',
+  glossary:[['Polar second moment','The area integral of squared radius about the shaft axis.'],['Shear modulus','Elastic shear stress divided by shear strain.'],['Angular lag','The relative rotation between two loaded shaft sections.']]
+}
+] satisfies Guides

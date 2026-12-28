@@ -1,0 +1,50 @@
+{
+  "name": "mechanical-mastery",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "build": "npm run audit:content && vite build && node --import tsx scripts/prerender.tsx",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "npm run typecheck && npm test && npm run build",
+    "audit:release": "node --import tsx scripts/audit.ts --release && npm run films:audit",
+    "audit:content": "node --import tsx scripts/audit.ts",
+    "e2e": "playwright test",
+    "film": "node --import tsx media/render.ts",
+    "films:changed": "node --import tsx media/render.ts --changed",
+    "films:verify": "node --import tsx media/verify.ts",
+    "films:audit": "node --import tsx media/verify.ts --metadata"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/source-serif-4": "6.0.2",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@vercel/blob": "3.0.1",
+    "katex": "0.19.4",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.1",
+    "@types/katex": "0.16.8",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

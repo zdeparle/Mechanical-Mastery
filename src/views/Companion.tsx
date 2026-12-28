@@ -1,0 +1,169 @@
+import {useEffect,useRef,useState} from 'react'
+import {ArrowLeft,ArrowRight,Bookmark,BookOpen,Clapperboard} from 'lucide-react'
+import {Link,useRoute} from '../core/route'
+import {useSaved,vault} from '../core/vault'
+import {see,useJourney} from '../core/shelf'
+import type {LessonRecord} from '../course/book'
+import {courseVersion} from '../course/catalog'
+import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
+import {Issue,WithLesson} from '../ui/load'
+import {useAsync} from '../ui/controls'
+import {ModelNote} from '../ui/rig'
+import {Player} from './CompanionPlayer'
+import {Workshop} from './CompanionLab'
+import {bookIndex,chapterIndex,order,positionKey,readEdition,readManuscript} from './companionState'
+import type {FilmPlace,VideoEdition} from './companionState'
+import type {FilmManifest,Manuscript} from '../../media/types'
+import './companion.css'
+
+const release='https://github.com/zdeparle/Mechanical-Mastery/releases/download/workshop-v2/'
+async function data(path:string){
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),10000)
+  try{
+    const response=await fetch(path,{signal:controller.signal})
+    if(!response.ok||!response.headers.get('Content-Type')?.includes('json'))throw Error('Lesson unavailable')
+    return await response.json()
+  }finally{clearTimeout(timer)}
+}
+
+/** The release manifest is the publication boundary. Empty entries never create media elements. */
+async function filmFor(s:LessonRecord):Promise<VideoEdition|null>{
+  const index:FilmManifest=await data('/films/manifest.json')
+  if(index.schema!==1||!Array.isArray(index.films))throw Error('Unknown film index')
+  const entry=index.films.find(row=>row.id===s.id)
+  if(entry){
+    const base=import.meta.env.VITE_FILM_BASE_URL||(import.meta.env.DEV?'/__films/':release)
+    return readEdition(await data(s.media.edition),s.id,base.replace(/\/?$/,'/'),entry)
+  }
+  if(import.meta.env.DEV&&s.id==='06-03'){
+    try{return readEdition(await data('/__proofs/06-03.json'),s.id,'/__proofs/')}
+    catch{return null}
+  }
+  return null
+}
+
+export function Companion({id}:{id:string}){
+  return <WithLesson id={id}>{s=><Book s={s} key={id}/>}</WithLesson>
+}
+
+function Book({s}:{s:LessonRecord}){
+  const text=useAsync(s.id,async()=>readManuscript(await data(s.media.companion),s.id))
+  const edition=useAsync(s.id,()=>filmFor(s))
+  const {query}=useRoute()
+  const [choice,choose]=useState<'text'|'film'|undefined>()
+  const [failure,fail]=useState(false)
+  const [jump,begin]=useState<number>()
+  const [current,focus]=useState<number>()
+  const id=s.id,video=edition.value
+  const reader=choice==='text'||!video||failure||choice!=='film'&&query.get('mode')==='read'
+  const name=text.value?.title??video?.film.title??s.title
+  useJourney({id,route:'/watch/'+id,name,detail:'Return to the explanation and try a setup.',minutes:4})
+  useEffect(()=>{see(id,'entered')},[id])
+  function showText(i:number){
+    focus(i)
+    choose('text')
+  }
+  function retry(){
+    fail(false)
+    choose('film')
+    if(edition.error)edition.retry()
+  }
+  if((!text.value&&!video&&!text.error)||(video===undefined&&!edition.error&&query.get('mode')!=='read'))return <Issue retry={text.retry}/>
+  return <article className="page stack watch">
+    <header className="stack watch-head">
+      <div className="between">
+        <Back href={'/lesson/'+id}>{s.title}</Back>
+        <div className="row tight"><Journal id={'watch-'+id} title={name}/><Mark id={'watch-'+id} title={name}/></div>
+      </div>
+      <Tag>{id.replace('-','.')} / {reader?'Scene by scene':'Film'}</Tag>
+      <h1>{name}</h1>
+    </header>
+    {(failure||edition.error)&&<section className="stack-tight inkline" aria-label="Playback unavailable">
+      <p role="alert">The film couldn’t load. {text.value?'The written lesson and experiment controls are available below.':'Check your connection.'}</p>
+      <div className="actions"><button className="secondary" onClick={retry}>Retry film</button><Link href={'/lesson/'+id+'/text'}>Read the study guide</Link></div>
+    </section>}
+    {reader?text.value?<Reader s={s} text={text.value} video={!failure&&video?video:undefined} query={query} first={current}
+      watch={n=>{begin(n);choose('film')}}/>:<Issue error={text.error} retry={text.retry}/>:
+      <Player edition={video} query={query} begin={jump} r={s.rig} onRead={showText}
+        onFail={i=>{focus(i);fail(true)}}/>}
+    <footer className="stack head-rule">
+      <Tag>Continue with {id.replace('-','.')}</Tag>
+      <div className="actions">
+        <Action href={'/lesson/'+id+'/text'}>Worked example</Action>
+        <Link href={'/lab/'+id}>Open the workshop</Link>
+        <Link href={'/quiz/'+id}>Independent check</Link>
+      </div>
+    </footer>
+  </article>
+}
+
+type ReaderProps={s:LessonRecord,text:Manuscript,video?:VideoEdition,first?:number,query:URLSearchParams,watch:(n:number)=>void}
+function Reader({s,text,video,first,query,watch}:ReaderProps){
+  const {id,chapters}=text
+  const version='read-'+(text.version??courseVersion)
+  const key=positionKey(id,version)
+  const [index,select]=useState(()=>{
+    const saved=vault.get<FilmPlace>(key)
+    const hint=first??(video&&query.has('t')?chapterIndex(video.film.chapters,Number(query.get('t'))):undefined)
+    return bookIndex(hint===undefined?query:new URLSearchParams(),chapters.length,hint??saved?.chapter)
+  })
+  const [all,expand]=useState(false)
+  const [mark,toggle]=useSaved<{route:string,title:string}|null>('bookmark:scene-'+id+'-'+index,null)
+  const top=useRef<HTMLElement>(null)
+  const chapter=chapters[index]
+  const figure=chapter.decision??chapter.figure
+  const last=index===chapters.length-1
+  const route='/watch/'+id+'?chapter='+(index+1)+'&mode=read'
+  useEffect(()=>{
+    if(vault.get<FilmPlace>(key)?.chapter!==index)vault.put<FilmPlace>(key,{chapter:index,time:0})
+  },[key,index])
+  const navigate=(i:number)=>{
+    select(i)
+    requestAnimationFrame(()=>{
+      top.current?.focus({preventScroll:true})
+      top.current?.scrollIntoView({block:'start'})
+    })
+  }
+  const markLabel=mark?'Remove section bookmark':'Bookmark this section'
+  const groups=Array.from({length:Math.ceil(chapter.lines.length/2)},(_,i)=>chapter.lines.slice(i*2,i*2+2).join(' '))
+  return <div className="watch-content watch-book">
+    <nav className="watch-toc" aria-label="Written chapters">
+      <p className="caption">In this explanation</p>
+      {chapters.map((c,i)=><div className="watch-index-entry" key={i}>
+        <button onClick={()=>navigate(i)} aria-current={index===i?'step':undefined}>
+          <span className="mono">{order(i)}</span>{c.title}
+          {c.decision&&<span className="sr"> · includes a question</span>}
+        </button></div>)}
+    </nav>
+    <section className="stack watch-leaf" tabIndex={-1} ref={top} aria-labelledby="watch-heading">
+      <div className="between">
+        <div className="row"><span className="caption">Section {order(index)} of {chapters.length}</span>
+          <button className="icon" aria-label={markLabel} title={markLabel} aria-pressed={!!mark} onClick={()=>toggle(mark?null:{title:chapter.title,route})}><Bookmark size={19} fill={mark?'currentColor':'none'}/></button></div>
+        {video&&<button className="subtle" onClick={()=>watch(video.film.chapters[index]?.time??0)}><Clapperboard size={18}/>{video.proof?'Watch local proof':'Watch from here'}</button>}
+      </div>
+      <h2 id="watch-heading">{chapter.title}</h2>
+      <div className="stack watch-copy">
+        {groups.map((p,i)=><p key={index+'-'+i}>{p}</p>)}
+      </div>
+      <Fold title="What happens in the demonstration" key={'description-'+index}><p>{chapter.description}</p></Fold>
+      {figure&&<Workshop r={s.rig} version={version} index={index} figure={figure} prompt={chapter.decision} key={'prompt-'+index}/>}
+      <div className="between watch-next">
+        {index>0?<button className="subtle" onClick={()=>navigate(index-1)}><ArrowLeft size={17}/> Previous section</button>:<span/>}
+        {last?<Action href={'/lesson/'+id+'/text'}>Work through an example</Action>:<button className="primary" onClick={()=>navigate(index+1)}>
+          {chapter.decision?'Continue the explanation':'Next section'} <ArrowRight size={18}/></button>}
+      </div>
+      <div>
+        <Fold title="Equation, assumptions and limits"><ModelNote r={s.rig} links={false}/></Fold>
+        <button className="subtle watch-open" aria-expanded={all} onClick={()=>expand(!all)}><BookOpen size={18}/>{all?'Close full text':'Read all sections together'}</button>
+        {all&&<div className="stack watch-full">{chapters.map((item,i)=><section className="stack" key={i}>
+          <h3>{order(i)} · {item.title}</h3><p>{item.lines.join(' ')}</p>
+          <p className="small">{item.description}</p>
+          {item.decision&&<p className="inkline">{item.decision.prompt}</p>}
+          <button className="link" onClick={()=>navigate(i)}>Open section {i+1}</button>
+        </section>)}</div>}
+      </div>
+      <p className="caption">{text.credit}</p>
+    </section>
+  </div>
+}

@@ -1,0 +1,144 @@
+{
+  "id": "10-02",
+  "version": "2c7fd8944508b999",
+  "title": "The same bucket fills at two speeds",
+  "chapters": [
+    {
+      "title": "Two buckets fill together",
+      "description": "Two flow controllers divide the incoming water equally. Hose A has an 8 mm bore. Hose B has a 16 mm bore. Each would fill an identical bucket in the same time.",
+      "lines": [
+        "Two hoses fill equal buckets in exactly the same time.",
+        "One hose has twice the inside diameter of the other.",
+        "The valves hold each flow steady.",
+        "Imagine a spot of dye just inside each hose.",
+        "Which spot would you expect to travel farther in the next second?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Compare the mean water velocities when the same volume passes through each hose every second.",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 50,
+          "flow": 12
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Balance the junction",
+      "description": "The supply delivers 12 L/min of water at 1,000 kg/m³. This is 0.20 kg/s. With no leakage or accumulation, the mass leaving the junction matches the mass entering.",
+      "lines": [
+        "Start with conservation of mass at the junction.",
+        "Water stays at the same density. Nothing collects in the fitting.",
+        "The volume rates leaving through the two hoses must add up to the supply rate.",
+        "We supply 12 liters per minute, or 0.20 kilograms of water per second.",
+        "Half goes down each hose because our controllers enforce that split."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 50,
+          "flow": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "One second of flow",
+      "description": "Each hose carries 6 L/min, or 0.0001 m³/s. The circular bore area is π times diameter squared divided by four. The larger hose has four times the area.",
+      "lines": [
+        "Imagine the volume passing a section in one second.",
+        "Spread it across the bore as a short cylinder.",
+        "Divide volume by area. The resulting length tells you how far the mean flow travels.",
+        "Double the diameter and that circular area grows by a factor of four.",
+        "The same volume now occupies a quarter of the length."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 50,
+          "flow": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Equal flow, unequal speed",
+      "description": "Dividing each flow by the bore area gives about 1.99 m/s in A and 0.497 m/s in B. The ratio of mean speeds is four to one.",
+      "lines": [
+        "Water in the small hose moves at nearly 2 m/s on average.",
+        "In the larger hose it moves at about half a meter per second.",
+        "We can change the split without changing the total.",
+        "To make the speeds match, send four times as much water through the larger area.",
+        "What share should go to the smaller hose?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Keep 12 L/min total. Find the percentage to send through A so that both mean velocities match.",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 50,
+          "flow": 12
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "One part and four parts",
+      "description": "Of five equal parts, A receives one and B receives four. At a 20% share to A, flows are 2.4 and 9.6 L/min. The two mean velocities are about 0.796 m/s.",
+      "lines": [
+        "Divide the supply into five equal parts.",
+        "Send one part to the smaller bore and four to the larger one.",
+        "Set the share to A at 20%.",
+        "The speed curves meet there.",
+        "The mean velocities agree even though the buckets would now fill at different rates."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 20,
+          "flow": 12
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Take away the controllers",
+      "description": "Sending all the flow to B is consistent with conservation, as is sending 80% to A. In an uncontrolled system the pressure loss of each branch and the boundary pressures determine the actual split.",
+      "lines": [
+        "Close the small branch. The large one takes everything.",
+        "Send most of the supply through the small branch instead.",
+        "Both choices satisfy the junction balance.",
+        "Remove the flow controllers and we have no way to select one from continuity alone.",
+        "What pressure information would let us predict the split?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "boreA": 8,
+          "boreB": 16,
+          "share": 0,
+          "flow": 12
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I, fluid dynamics",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics"
+    }
+  ]
+}

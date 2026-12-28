@@ -1,0 +1,181 @@
+{
+  "id": "11-04",
+  "version": "955080bdbb3d0c55",
+  "title": "The cooldown fingerprint",
+  "chapters": [
+    {
+      "title": "The minute after shutdown",
+      "description": "The simulated camera case starts at 80 °C. With the electronics off, it cools toward studio air held at 20 °C. The curve is steepest at shutdown and flattens as it approaches the air temperature.",
+      "lines": [
+        "Power off. Leave the fan running.",
+        "The case starts at 80 °C in a 20 °C room.",
+        "A minute later the case is down to about 42 °C.",
+        "Leave the fan alone for one more minute.",
+        "Should you expect the same drop again?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Will the second minute remove more, less or the same amount of heat as the first?",
+        "preset": {
+          "h": 20,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 60,
+          "trace": 0
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "What drives the cooling?",
+      "description": "The graph extends to two minutes. A reference at 20 °C marks the air temperature. The vertical gap between the case temperature and the reference gets smaller.",
+      "lines": [
+        "Look at the gap between the two lines.",
+        "That gap is the temperature difference driving convection.",
+        "The smaller it gets, the less heat the same airflow carries away per second.",
+        "After 2 min the case is still near 28 °C.",
+        "The second drop was much smaller."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "h": 20,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 120,
+          "trace": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A rate that keeps changing",
+      "description": "The model treats the case as one uniform temperature. Its effective convecting area is 0.050 m². With h at 20 W/(m²·K), the case loses one watt for every kelvin above ambient.",
+      "lines": [
+        "Treat the case as one temperature. For now, ignore radiation.",
+        "The fins and base give 0.050 m² of effective area.",
+        "Use a film coefficient of 20 W/(m²·K).",
+        "Multiplying those two numbers gives a watt per kelvin.",
+        "At shutdown the 60 K difference drives 60 W of cooling.",
+        "A minute later, just over twenty two watts leave the case."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "h": 20,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 60,
+          "trace": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "One time constant",
+      "description": "Heat capacity divided by thermal conductance is 60 s. Every 60 s the excess above room temperature falls to about 37% of its previous value.",
+      "lines": [
+        "The case stores 60 J for each kelvin of temperature rise.",
+        "Divide that heat capacity by the conductance.",
+        "You get 60 s, the cooling time constant.",
+        "After each time constant, about 37% of the excess remains.",
+        "Remember to add the room temperature back before reading the thermometer."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "h": 20,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 60,
+          "trace": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Find the missing coefficient",
+      "description": "A second simulated curve uses a hidden coefficient. The trial curve at h = 12 W/(m²·K) falls more slowly. Both runs use the same initial temperature, effective area and heat capacity.",
+      "lines": [
+        "Here’s a second simulated cooldown. One setting is hidden.",
+        "Area and heat capacity stayed fixed.",
+        "Compare the early slopes. Our trial case stays hotter.",
+        "Which way would you move the convection coefficient?"
+      ],
+      "decision": {
+        "kind": "design",
+        "prompt": "Tune h until the whole simulated cooldown agrees within 0.50 K root mean square error.",
+        "preset": {
+          "h": 12,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 60,
+          "trace": 1
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "When the fit tells you nothing",
+      "description": "At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every candidate coefficient predicts the same flat line because there is no temperature difference.",
+      "lines": [
+        "Raise the coefficient and compare the error across the whole run.",
+        "Both curves coincide at 24 W/(m²·K).",
+        "That fit depends on knowing the area and heat capacity independently.",
+        "Now start the test at room temperature.",
+        "Every coefficient fits. The flat line can’t tell them apart.",
+        "For another test, choose a warm start and check for hot spots in the case."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "h": 24,
+          "fins": 375,
+          "emissivity": 0,
+          "power": 0,
+          "ambient": 20,
+          "start": 80,
+          "duration": 60,
+          "trace": 1
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, heat transfer mechanisms",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+    },
+    {
+      "label": "MIT Unified Engineering, heat transfer from a fin",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html"
+    },
+    {
+      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
+      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+    },
+    {
+      "label": "FIU, transient lumped capacitance and Biot number",
+      "url": "https://web.eng.fiu.edu/LEVY/images/Stanford-ME%20Courses/Summary%20notes%20Heat%20Transfer.pdf#page=2"
+    }
+  ]
+}

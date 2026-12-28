@@ -1,0 +1,18 @@
+# Reviewing a workshop build
+
+Use the branch preview on the existing Vercel project. The footer links to `/status` with the build stamp, inventory and useful entry points. Each new deployment replaces the alias. Refresh the tab when a new build appears. To preserve a guest workspace, stay on the same origin or make an export from Settings before switching to a different URL.
+
+The personal workspace is local to this browser in the first preview. Nothing in a sample exercise represents a real learner's record.
+
+## Suggested paths
+
+1. Open `/lesson/06-03` at phone width. Predict the greatest drop. Try exchanging ends and then rotating the bar. Explain what changes at the neutral axis and compare the shot with the original. Open the quiz and return after a reload.
+2. Open `/lesson/01-01`, switch the encoder display, then enter `224 cm` for the calculation in meters. Use a hint in the quiz. Inspect Progress for the difference between practice and an independent result.
+3. Open `/quiz/04-01`. On the nominal wrench case, compare a 30 N·m response with a revised 15 N·m answer. Open the mistake notebook and try a new case.
+4. Start beam test A at `/test/06`. Flag one problem, fill a value on the next, and reload. Switch to the design problem with the keyboard. Submit once and inspect the report.
+5. Open `/projects`. The original and revised briefs have separate checks. Compare candidate designs and take a saved decision back to the project shelf.
+6. Open any equation from `/reference`, then read its conventions, change one control and inspect the result in the matching experiment.
+
+## What to distinguish
+
+Numerical tests check calculations under stated assumptions. A second calculation is not an independent professional sign-off. Browser tests use simulated viewport sizes. No claim is made about a real device without an observed run. The written scene reader is separate from the movie inventory. Only published, metadata-checked movies count toward the release target.

@@ -1,0 +1,160 @@
+{
+  "id": "01-01",
+  "version": "019c734be34d2689",
+  "title": "The impossible delivery",
+  "chapters": [
+    {
+      "title": "A parcel on a short belt",
+      "description": "A carton travels from zero to the last few divisions of a two-meter tape. A red pointer below its center meets the tape. The encoder display reports 1,800 m.",
+      "lines": [
+        "Follow the red mark under that carton.",
+        "Stop the belt there.",
+        "The panel says 1,800 m.",
+        "Would that trip fit on this bench?",
+        "The motor ran for 3 s at a belt speed of 0.60 m/s.",
+        "Before you change a setting, estimate where the carton ought to be."
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "About how far should the center travel on this belt in three seconds?",
+        "preset": {
+          "speed": 0.6,
+          "seconds": 3,
+          "sensor": 0
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "One second at a time",
+      "description": "Three adjacent 0.60 m strips build up the three-second trip. They end 0.20 m short of the two-meter mark. Each interval is the same because speed is constant.",
+      "lines": [
+        "Start the clock as the center crosses zero.",
+        "In 1 s the belt moves 0.60 m.",
+        "For this run, the drive holds a steady speed and the carton grips the belt.",
+        "Mark off a second strip of that length. Then a third.",
+        "The end falls just short of 2 m."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "speed": 0.6,
+          "seconds": 3,
+          "sensor": 0
+        },
+        "fraction": 0.3333333333333333
+      }
+    },
+    {
+      "title": "The slope of the trace",
+      "description": "Displacement grows along a straight line. Its rise over one second is 0.60 m. Multiplying a rate of 0.60 m/s by three seconds gives 1.80 m.",
+      "lines": [
+        "On this graph, read time across the bottom and distance up the side.",
+        "Equal steps in time give equal rises.",
+        "That makes the slope constant.",
+        "Multiply 0.60 m/s by 3 s.",
+        "The seconds cancel. We’re left with a distance.",
+        "Exactly 1.80 m in this model."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "speed": 0.6,
+          "seconds": 3,
+          "sensor": 0
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the number comes from",
+      "description": "A schematic encoder wheel turns. A magnified section of the tape subdivides 10 mm into ten single-millimeter marks. The new scale expresses the same travel with a larger number.",
+      "lines": [
+        "Now look at the drive roller.",
+        "The encoder counts increments of rotation.",
+        "Its calibration assigns one millimeter of belt travel to each count.",
+        "There are 1,000 of those little steps in a meter.",
+        "So 1.80 m gives us 1,800 counts.",
+        "The panel put the wrong unit after a perfectly good number."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "speed": 0.6,
+          "seconds": 3,
+          "sensor": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Repair the display",
+      "description": "One panel retains the raw count and labels it mm. Another divides by 1,000 and labels the quotient m. Both cartons cross the center mark together.",
+      "lines": [
+        "If the operator wants meters, write the conversion this way up.",
+        "One meter on top. 1,000 mm underneath.",
+        "Both lengths are equal, so this fraction is worth one.",
+        "Watch the two versions side by side.",
+        "Changing the display leaves the stop in precisely the same place."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "speed": 0.6,
+          "seconds": 3,
+          "sensor": 2
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "An independent check",
+      "description": "A fresh run uses 0.50 m/s and two seconds. At rest both indicators start at zero. This alone does not test their scale.",
+      "lines": [
+        "Reset both readings to zero.",
+        "Even the faulty panel passes that check.",
+        "Set the speed to 0.50 m/s. Give it 2 s.",
+        "What should the raw count be when you stop?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "How many raw counts should this two-second run produce?",
+        "preset": {
+          "speed": 0.5,
+          "seconds": 2,
+          "sensor": 0
+        },
+        "camera": "diagram",
+        "fraction": 0
+      }
+    },
+    {
+      "title": "What if the roller slips?",
+      "description": "The one-meter check ends at 1,000 counts. A separate sketch then shows the roller moving while a jammed belt stays put. A mark on the belt would expose this new fault.",
+      "lines": [
+        "1,000 counts for exactly 1 m.",
+        "A mark on the belt gives you an independent check.",
+        "Suppose the roller spins against a jammed belt.",
+        "The encoder can keep counting while the carton stands still.",
+        "If you saw that, where would you put a second sensor?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "speed": 0.5,
+          "seconds": 2,
+          "sensor": 2
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics I, unit conversion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-3-unit-conversion"
+    }
+  ]
+}

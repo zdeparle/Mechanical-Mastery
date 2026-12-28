@@ -1,0 +1,154 @@
+{
+  "id": "05-03",
+  "version": "0c7c2e7d6c235931",
+  "title": "The tie that joins late",
+  "chapters": [
+    {
+      "title": "A pin rattles in its slot",
+      "description": "A guided plate is connected to two elastic ties. The pin at tie B has 0.05 mm of travel before contact. Tie A is snug. A guide prevents the plate from rotating.",
+      "lines": [
+        "Pull on the end plate. One tie goes taut immediately.",
+        "The pin on the wider tie can still move in its slot.",
+        "A guide keeps the plate square as it slides.",
+        "As we build up the load, will the wider tie ever carry half?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Tie B has twice the area of A, a lower modulus and a loose pin. Which tie will carry more as the load grows?",
+        "preset": {
+          "slack": 0.05,
+          "load": 1,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Turn geometry into stiffness",
+      "description": "Both ties are 500 mm long. Tie A has 80 mm² area and 200 GPa modulus. Tie B has 160 mm² area and 70 GPa modulus. Their axial stiffnesses are 32 and 22.4 kN/mm.",
+      "lines": [
+        "Force balance tells us the two tensions must add up to the applied pull.",
+        "To split the load we need to know how each tie stretches.",
+        "Divide extension by length to get strain. Multiply by modulus to get stress.",
+        "Then multiply by area for force.",
+        "Group those factors together. Modulus times area over length gives stiffness.",
+        "Tie A gives 32 kN per millimeter. B gives 22.4."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "slack": 0.05,
+          "load": 6,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "fraction": 0.25
+      }
+    },
+    {
+      "title": "Find the first contact",
+      "description": "Before contact the moving plate stretches A alone. A plate travel of 0.05 mm closes the slot at B. The shoulder of the slot just touches the pin at this instant.",
+      "lines": [
+        "Tie A is stiffer, even though its area is smaller.",
+        "It takes the whole load until the slot closes.",
+        "The pin needs 0.05 mm of travel.",
+        "Multiply that distance by the stiffness of the first tie.",
+        "How hard are we pulling when the second tie just touches?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Find the total pulling force at first contact. Is B carrying any tension at that exact instant?",
+        "preset": {
+          "slack": 0.05,
+          "load": 1,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Share the next increment",
+      "description": "First contact occurs at 1.6 kN, with B carrying zero. Beyond contact both ties receive the same additional extension. Their combined incremental stiffness is 54.4 kN/mm.",
+      "lines": [
+        "It takes 1.6 kN to close the gap.",
+        "At that instant, the second tie still carries zero.",
+        "For every extra step of plate motion, both ties stretch by the same amount.",
+        "That shared displacement is the compatibility condition.",
+        "Add their stiffnesses to get 54.4 kN per millimeter."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "slack": 0.05,
+          "load": 6,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "An extra pull after contact",
+      "description": "At a 6 kN pull, the excess over first contact is 4.4 kN. The extra extension is 4.4/54.4 mm. A reaches 4.188 kN and B reaches 1.812 kN. Together they balance the applied pull.",
+      "lines": [
+        "Pull to 6 kN. That’s 4.4 beyond contact.",
+        "Dividing by the combined stiffness gives about 0.081 mm more travel.",
+        "Multiply this extra travel by the stiffness of the wider tie.",
+        "It takes 1.81 kN. The other tie carries 4.19.",
+        "The sum checks. The wider tie still carries less."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "slack": 0.05,
+          "load": 6,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A pin that never seats",
+      "description": "With no gap, B carries 2.47 kN at the same pull. With a 0.20 mm slot, A alone stretches only 0.1875 mm. The pin never reaches the shoulder.",
+      "lines": [
+        "Fit a snug pin and the wider tie starts helping earlier.",
+        "It still gains force more slowly because its stiffness is lower.",
+        "Now lengthen the slot.",
+        "Eventually the pin never seats, even at the full pull.",
+        "If you removed the guide and let the plate tilt, whose displacement would change?"
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "slack": 0.2,
+          "load": 6,
+          "areaA": 80,
+          "areaB": 160,
+          "length": 500
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "Purdue CE 474, equilibrium and compatibility",
+      "url": "https://engineering.purdue.edu/~aprakas/CE474/CE474-Ch3-ForceMethod.pdf"
+    },
+    {
+      "label": "OpenStax University Physics I §12.3, stress and strain",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    }
+  ]
+}

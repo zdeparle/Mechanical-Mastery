@@ -1,0 +1,28 @@
+.inputs{gap:.8rem}
+.inputs .slider{padding:.22em 0;border-bottom:1px solid var(--rule);line-height:1.34}
+.inputs select{font-size:1rem}
+.rig-art{position:relative;aspect-ratio:16/9;overflow:hidden}
+.rig-art canvas{position:absolute;inset:0}
+.rig-art button{position:absolute;right:5px;bottom:3px;background:#faf7efdb;color:#191a18}
+.rigplay .row{flex-wrap:nowrap}
+.rigplay .row input{flex:1}
+.rigplay output{min-width:3.5em;text-align:right}
+.table-series{max-height:20rem;overscroll-behavior:contain;margin-top:.8rem}
+.table-series caption{font-family:var(--mono);text-align:left;padding:.6rem 0}
+table caption{text-align:left}
+.instrument .ledger{gap:.97rem 1.12rem}
+.ledger dd,.ledger dt{overflow-wrap:anywhere}
+.instrument .ledger .mini{font-style:normal}
+.rig-head{border-bottom:1.5px solid var(--ink);padding-bottom:1.25rem}
+.side-form{display:grid;gap:1.4rem}
+.controls-info{position:sticky;top:1rem}
+.tools{gap:.4rem}
+.review-questions{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+@media(max-width:960px){.controls-info{position:static}.instrument .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:736px){.review-questions{grid-template-columns:100%}.spread.controls-first .side-form{grid-row:2}.rig-art button{width:34px;height:34px}}
+
+.bench-layout{display:grid;grid-template-columns:minmax(0,1.73fr) minmax(300px,1fr);gap:var(--gap);align-items:start}
+.bench-layout>*{min-width:0}
+:root[data-hand=left] .bench-layout{grid-template-columns:minmax(300px,1fr) minmax(0,1.73fr)}
+:root[data-hand=left] .bench-layout>.side-form{grid-row:1}
+@media(max-width:840px){.bench-layout,:root[data-hand=left] .bench-layout{display:flex;flex-direction:column;width:100%}.bench-layout>*{width:100%}.bench-layout>.flow{display:contents}.bench-layout>.flow>.instrument{order:-2}.bench-layout>.side-form{order:-1}}

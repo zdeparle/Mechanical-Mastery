@@ -1,0 +1,201 @@
+import {useCallback,useSyncExternalStore} from 'react'
+import type {Dispatch,SetStateAction} from 'react'
+import {newer,validEntry,validKey} from './records'
+import type {Entry,Archive} from './records'
+
+const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
+const clock=()=>Date.now()
+export const uid=():string=>globalThis.crypto?.randomUUID?.()??clock().toString(36)+'-'+Math.random().toString(36).slice(2)
+export const sessionId=uid()
+const storage={
+  get(key:string){try{return localStorage.getItem(key)}catch{return null}},
+  set(key:string,data:string){try{localStorage.setItem(key,data);return true}catch{return false}},
+  remove(key:string){try{localStorage.removeItem(key)}catch{/* Storage may be disabled. */}},
+  scan(prefix:string){const rr:string[]=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))rr.push(k)}}catch{/* IDB may still work. */}return rr}
+}
+type Subscriber=()=>void
+export type Stored={path:string,record:Entry,pending:boolean}
+const req=<T>(r:IDBRequest<T>)=>new Promise<T>((ok,fail)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)})
+function openDb(){
+  return new Promise<IDBDatabase>((ok,fail)=>{
+    const request=indexedDB.open(namespace,2)
+    request.onupgradeneeded=()=>{
+      const db=request.result
+      if(!db.objectStoreNames.contains('entries'))db.createObjectStore('entries',{keyPath:'path'})
+    }
+    request.onsuccess=()=>ok(request.result)
+    request.onblocked=()=>fail(Error('A copy of the workshop is open in an older tab.'))
+    request.onerror=()=>fail(request.error)
+  })
+}
+export class Vault{
+  private records=new Map<string,Entry>()
+  private listeners=new Set<Subscriber>()
+  private version=0
+  private db?:IDBDatabase
+  private channel?:BroadcastChannel
+  private start?:Promise<void>
+  private pending=new Set<string>()
+  private writes=new Set<Promise<void>>()
+  private id=uid()
+  scope='guest'
+  problem=''
+  onDirty?:()=>void
+  onScope?:()=>void
+  subscribe=(watch:Subscriber)=>{this.listeners.add(watch);return ()=>{this.listeners.delete(watch)}}
+  notify=()=>{this.version++;this.listeners.forEach(f=>f())}
+  snapshot=()=>this.version
+  get<T>(key:string):T|undefined{return (this.records.get(key)?.value??undefined) as T|undefined}
+  entry<T>(key:string){return this.records.get(key) as Entry<T>|undefined}
+  list<T>(prefix:string){
+    return [...this.records.values()].filter(r=>r.value!==null&&r.key.startsWith(prefix)).sort((a,b)=>b.at-a.at) as Entry<T>[]
+  }
+  get dirty(){return this.pending.size}
+  changes(){return [...this.pending].map(k=>this.records.get(k)!).filter(Boolean)}
+  export():Archive{return {app:'mechanical-mastery',schema:2,exported:clock(),entries:[...this.records.values()]}}
+  initialize(){return this.start??=this.init()}
+  private async init(){
+    try{this.db=await openDb();this.db.onversionchange=()=>this.db?.close()}catch{/* The small synchronous journal also supports private browser sessions. */}
+    this.scope=storage.get(scopeKey)||'guest'
+    await this.load(this.scope)
+    if(!this.db&&!storage.set(scopeKey,this.scope))this.problem='Your browser has blocked storage. Export your work before closing this tab.'
+    if(typeof BroadcastChannel!=='undefined'){
+      this.channel=new BroadcastChannel(namespace)
+      this.channel.onmessage=({data})=>{
+        if(data?.id===this.id)return
+        if(data?.switch){this.onScope?.();return}
+        if(data.scope!==this.scope||!validEntry(data.record))return
+        if(this.accept(data.record,data.pending,data.authoritative))this.notify()
+      }
+    }
+    window.addEventListener('storage',event=>{
+      if(event.key===scopeKey&&event.newValue!==this.scope)this.onScope?.()
+      const prefix=fallback+this.scope+'/'
+      if(!event.key?.startsWith(prefix)||!event.newValue)return
+      try{
+        const data=JSON.parse(event.newValue)
+        if(validEntry(data.record)&&this.accept(data.record,data.pending,data.authoritative))this.notify()
+      }catch{/* Ignore another browser's damaged journal. */}
+    })
+    this.notify()
+  }
+  private async load(scope:string){
+    this.records.clear();this.pending.clear()
+    const prefix=scope+'/'
+    if(this.db){
+      const tx=this.db.transaction('entries','readonly')
+      const rows=await req<Stored[]>(tx.objectStore('entries').getAll(IDBKeyRange.bound(prefix,prefix+'\uffff')))
+      for(const row of rows)if(validEntry(row.record))this.accept(row.record,row.pending)
+    }
+    for(const key of storage.scan(fallback+prefix)){
+      try{
+        const row=JSON.parse(storage.get(key)??'')
+        if(validEntry(row.record)&&this.accept(row.record,row.pending,row.authoritative)&&this.db)this.persist(row.record,row.pending,row.authoritative,false)
+      }catch{/* Leave a recoverable journal untouched. */}
+    }
+  }
+  async switchTo(scope:string,forgetPrevious=false){
+    if(!/^(guest|[A-Za-z0-9_-]{10,80})$/.test(scope))throw Error('Invalid profile')
+    await this.flush()
+    const prev=this.scope
+    if(forgetPrevious&&prev!=='guest')await this.clear(prev)
+    this.scope=scope;storage.set(scopeKey,scope);await this.load(scope)
+    this.channel?.postMessage({id:this.id,switch:true});this.notify()
+  }
+  async clear(scope=this.scope){
+    await this.flush()
+    const prefix=scope+'/'
+    if(this.db){
+      const tx=this.db.transaction('entries','readwrite')
+      await req(tx.objectStore('entries').delete(IDBKeyRange.bound(prefix,prefix+'\uffff')))
+    }
+    for(const key of storage.scan(fallback+prefix))storage.remove(key)
+    if(scope===this.scope){this.records.clear();this.pending.clear();this.notify();this.channel?.postMessage({id:this.id,switch:true})}
+  }
+  private accept(e:Entry,pending:boolean,authoritative=false){
+    const old=this.records.get(e.key)
+    const ack=old?.rev===e.rev&&!pending&&this.pending.has(e.key)
+    if(!ack&&!newer(e,old)&&!(authoritative&&e.key.startsWith('submit:')&&e.rev!==old?.rev))return false
+    this.records.set(e.key,e)
+    if(pending)this.pending.add(e.key);else this.pending.delete(e.key)
+    return true
+  }
+  private persist(e:Entry,pending:boolean,authoritative=false,broadcast=true){
+    const scope=this.scope
+    const row={path:scope+'/'+e.key,record:e,pending,authoritative}
+    const journal=fallback+row.path
+    const backup=JSON.stringify(row)
+    const saved=storage.set(journal,backup)
+    if(broadcast)this.channel?.postMessage({id:this.id,scope,record:e,pending,authoritative})
+    if(!this.db){
+      if(!saved)this.problem='Your browser has no storage space left. Export your work now.'
+      return
+    }
+    const db=this.db
+    const write=new Promise<void>((resolve,reject)=>{
+      const tx=db.transaction('entries','readwrite')
+      const st=tx.objectStore('entries')
+      const read=st.get(row.path)
+      read.onsuccess=()=>{
+        const existing=read.result as Stored|undefined
+        if(!existing||newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&e.key.startsWith('submit:')))st.put(row)
+        else if(scope===this.scope&&this.accept(existing.record,existing.pending))this.notify()
+      }
+      tx.oncomplete=()=>{if(storage.get(journal)===backup)storage.remove(journal);resolve()}
+      tx.onabort=tx.onerror=()=>reject(tx.error)
+    }).catch(()=>{
+      if(!saved){this.problem='Autosave failed. Export your progress before leaving the page.';this.notify()}
+    })
+    this.writes.add(write);void write.finally(()=>this.writes.delete(write))
+  }
+  async flush(){await Promise.all([...this.writes])}
+  put<T>(key:string,value:T){
+    if(!validKey(key))throw Error('Invalid workshop record.')
+    const prev=this.records.get(key)
+    if(key.startsWith('submit:')&&prev)return false
+    const e={key,rev:uid(),at:Math.max(clock(),(prev?.at??0)+1),value}
+    const pending=this.scope!=='guest'
+    if(!this.accept(e,pending))return false
+    this.persist(e,pending);this.notify()
+    if(pending)this.onDirty?.()
+    return true
+  }
+  merge(entries:Entry[],server=false){
+    let count=0
+    const pending=!server&&this.scope!=='guest'
+    for(const e of entries){
+      if(!validEntry(e)||!this.accept(e,pending,server))continue
+      this.persist(e,pending,server);count++
+    }
+    if(count){this.notify();if(pending)this.onDirty?.()}
+    return count
+  }
+}
+export const vault=new Vault()
+export function useVault(){useSyncExternalStore(vault.subscribe,vault.snapshot,vault.snapshot);return vault}
+export function useSaved<T>(key:string,initial:T):[T,Dispatch<SetStateAction<T>>]{
+  const current=useSyncExternalStore(vault.subscribe,()=>vault.entry<T>(key),()=>undefined)
+  const set=useCallback((value:SetStateAction<T>)=>{
+    const prev=vault.get<T>(key)??initial
+    vault.put(key,typeof value==='function'?(value as (v:T)=>T)(prev):value)
+  },[key,initial])
+  return [current?.value??initial,set]
+}
+
+export type Prefs={theme:'paper'|'dark'|'system',sound:boolean,motion:'system'|'reduced',celebrate:boolean,streaks:boolean,reminders:boolean,detail:'auto'|'light'|'diagram',captions:boolean,continuous:boolean,read:boolean,speed:number,hand:'left'|'right'}
+export const defaults:Prefs={theme:'paper',sound:false,motion:'system',celebrate:true,streaks:false,reminders:true,detail:'auto',captions:true,continuous:false,read:false,speed:1,hand:'right'}
+export function usePrefs(){
+  const [prefs,set]=useSaved<Prefs>('preferences',defaults)
+  return [{...defaults,...prefs},(change:Partial<Prefs>)=>set(p=>({...defaults,...p,...change}))] as const
+}
+export function useMedia(query:string){
+  const watch=useCallback((fn:()=>void)=>{
+    const m=matchMedia(query);m.addEventListener('change',fn);return ()=>m.removeEventListener('change',fn)
+  },[query])
+  return useSyncExternalStore(watch,()=>matchMedia(query).matches,()=>false)
+}
+export function useReduced(){
+  const [prefs]=usePrefs()
+  const pref=useMedia('(prefers-reduced-motion: reduce)')
+  return prefs.motion==='reduced'||pref
+}

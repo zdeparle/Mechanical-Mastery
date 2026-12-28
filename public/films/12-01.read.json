@@ -1,0 +1,153 @@
+{
+  "id": "12-01",
+  "version": "853715313f5b2c7c",
+  "title": "The slide that catches after warm-up",
+  "chapters": [
+    {
+      "title": "The carriage sticks",
+      "description": "A printed tongue slides inside a machined slot. The nominal slot is 40.00 mm wide and the tongue is 39.95 mm. Those dimensions refer to 20 °C.",
+      "lines": [
+        "A sample carriage glides along its guide on a cool bench.",
+        "Warm the assembly and it begins to catch.",
+        "Both parts grow when they get warmer.",
+        "Why would the space between them shrink?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Both the slot and tongue expand freely. What determines whether the gap grows or shrinks?",
+        "preset": {
+          "width": 39.95,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 20
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Start with a whole gap",
+      "description": "Full clearance is the opening minus the width that enters it. At nominal size the total gap is 0.05 mm. A centered tongue would leave half that amount on each side.",
+      "lines": [
+        "First find the space available at the drawing temperature.",
+        "Subtract 39.95 mm from 40.",
+        "The full gap is 0.05 mm.",
+        "That space can move from one side of the tongue to the other.",
+        "Count it just once."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "width": 39.95,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 20
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Try the worst pair",
+      "description": "The slot can differ from nominal by 0.02 mm either way. The printed width can differ by 0.08 mm. To minimize clearance, use the smallest opening and the widest tongue.",
+      "lines": [
+        "The dimensions on a drawing allow a range of actual parts.",
+        "The slot can be 0.02 mm smaller.",
+        "The printed tongue can be 0.08 mm wider.",
+        "Suppose those two parts arrive together.",
+        "What clearance remains at room temperature?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Subtract the largest allowed tongue width from the smallest allowed opening. What would a negative gap mean?",
+        "preset": {
+          "width": 39.95,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 20
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A negative gap",
+      "description": "The tightest pair has a 39.98 mm opening and a 40.03 mm tongue. The gap is −0.05 mm. The loosest pair has +0.15 mm. The range crosses zero.",
+      "lines": [
+        "The smallest opening is 39.98 mm.",
+        "The largest tongue reaches 40.03 mm.",
+        "Those ideal shapes overlap. We call that interference.",
+        "Other allowed pairs have room to slide.",
+        "A successful sample on the bench tells us very little about the tightest combination."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "width": 39.95,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 20
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The opening grows too",
+      "description": "For a 40 K rise, the nominal slot expands by 0.0368 mm at 23 µm/(m·K). The nominal tongue expands by 0.12784 mm at 80 µm/(m·K). The nominal gap becomes −0.04104 mm.",
+      "lines": [
+        "Now follow a nominal pair as both parts warm.",
+        "Multiply each original size by its own expansion coefficient and temperature rise.",
+        "Even the opening in a freely expanding frame gets wider.",
+        "But the printed tongue grows more than three times as much here.",
+        "Its extra growth consumes the starting gap and then some."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "width": 39.95,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 60
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Leave a margin for the hot end",
+      "description": "Reducing the nominal printed width to 39.80 mm gives 0.10 mm minimum clearance at 20 °C. At 60 °C that minimum falls to 0.00917 mm. The screen excludes form and alignment errors.",
+      "lines": [
+        "Reduce the nominal tongue to 39.80 mm.",
+        "Repeat the expansion with the tightest allowed pair.",
+        "At 60 degrees Celsius, barely 9 micrometers remain.",
+        "Surface texture or a slight alignment error could use up that margin.",
+        "What would you measure before promising a smooth slide?"
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "width": 39.8,
+          "tolerance": 0.08,
+          "slot": 40,
+          "slotTol": 0.02,
+          "temperature": 20
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "OpenStax University Physics II, thermal expansion",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion"
+    },
+    {
+      "label": "University of Washington, arithmetic tolerance stacks",
+      "url": "https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7"
+    }
+  ]
+}

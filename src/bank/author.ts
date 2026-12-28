@@ -1,0 +1,162 @@
+import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
+
+type Body<T> = T extends Base ? Omit<T, keyof Base> : never
+type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
+type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'>>
+type Draft = Content & Body<Item> & Settings
+type Distractor<T> = [response: T, clue: string, pattern?: string]
+type Numeric = Settings & Partial<Field> & { also?: number[] }
+export type Context = {
+  b: boolean
+  seed: number
+  /** First entry on seed 0. Use the same sequence for all coupled data. */
+  pick<T>(...entries: T[]): T
+}
+type Family = (context: Context) => Draft
+export type Book = { source: string; assumptions: string; families: Record<Slot, Family> }
+export type Chapter = Record<string, Book>
+
+// Choose a practice task with an extra reasoning step for each skill. In
+// particular, debugging incompatible assumptions or reconciling a trace and
+// a calculation can ask more of the learner than the final lesson check.
+const stretch: Record<string,Slot> = {
+  '01-01':'exit',  '01-02':'exit',  '01-03':'debug', '01-04':'exit',
+  '02-01':'exit',  '02-02':'debug', '02-03':'mixed', '02-04':'exit',
+  '03-01':'exit',  '03-02':'exit',  '03-03':'exit',  '03-04':'exit',
+  '04-01':'debug', '04-02':'exit',  '04-03':'exit',  '04-04':'exit',
+  '05-01':'apply', '05-02':'debug', '05-03':'debug', '05-04':'exit',
+  '06-01':'exit',  '06-02':'debug', '06-03':'exit',  '06-04':'mixed',
+  '07-01':'exit',  '07-02':'exit',  '07-03':'exit',  '07-04':'mixed',
+  '08-01':'apply', '08-02':'debug', '08-03':'mixed', '08-04':'exit',
+  '09-01':'mixed', '09-02':'debug', '09-03':'exit',  '09-04':'mixed',
+  '10-01':'exit',  '10-02':'exit',  '10-03':'apply', '10-04':'apply',
+  '11-01':'apply', '11-02':'debug', '11-03':'exit',  '11-04':'debug',
+  '12-01':'exit',  '12-02':'debug', '12-03':'debug', '12-04':'exit',
+}
+
+export function book(source: string, assumptions: string, families: Book['families']): Book {
+  return { source, assumptions, families }
+}
+export function fmt(n: number, digits=5) {
+  if (!Number.isFinite(n)) throw new RangeError('Non-finite answer')
+  return String(Number(n.toPrecision(digits)))
+}
+export function plot(x: string, y: string, points: [number,number][], alt: string): Figure {
+  return {kind:'plot',x,y,points,alt}
+}
+export function table(headers: string[], rows: (string|number)[][], alt: string): Figure {
+  return {kind:'table',headers,rows:rows.map(row=>row.map(String)),alt}
+}
+function field(label: string, unit: string, limits: Partial<Field>={}): Field {
+  return {label,unit,abs:1e-8,rel:0.005,...limits}
+}
+function choices(labels: string[]) {
+  return labels.map((label,i) => ({id:String(i),label}))
+}
+export function one(stem: string, right: string, wrong: Distractor<string>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  return {kind:'single',stem,key:'0',choices:choices([right,...wrong.map(w=>w[0])]),
+    errors:wrong.map(([,clue,pattern],i)=>({answer:String(i+1),clue,pattern})),
+    hints:[h1,h2],solution,...options}
+}
+export function many(stem: string, right: string[], wrong: Distractor<string>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  return {kind:'multi',stem,key:right.map((_,i)=>String(i)),choices:choices([...right,...wrong.map(w=>w[0])]),
+    errors:wrong.map(([,clue,pattern],i)=>({answer:[String(right.length+i)],clue,pattern})),
+    hints:[h1,h2],solution,...options}
+}
+type Arrow = [label:string, dx:number, dy:number]
+export function fbd(stem: string, body: string, right: Arrow[], wrong: [Arrow,string][], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  const vectors = [...right,...wrong.map(w=>w[0])]
+  return {kind:'fbd',body,stem,key:right.map((_,i)=>String(i)),
+    choices:vectors.map(([label,dx,dy],i)=>({label,dx,dy,id:String(i)})),
+    errors:wrong.map(([,clue],i)=>({answer:[String(right.length+i)],clue})),
+    hints:[h1,h2],solution,...options}
+}
+export function calc(stem: string, unit: string, value: number, wrong: Distractor<number>[], h1: string, h2: string, solution: string, options: Numeric={}): Draft {
+  const {label='Answer',abs=1e-8,rel=.005,min,max,also=[],...rest} = options
+  return {kind:'number',stem,field:field(label,unit,{abs,rel,min,max}),key:fmt(value,12),values:[value,...also],
+    errors:wrong.map(([n,clue,pattern])=>({answer:fmt(n,12),clue,pattern})),
+    hints:[h1,h2],solution,purpose:'calculation',...rest}
+}
+export function vector(stem: string, fields: [label:string,unit:string,value:number,bounds?:Partial<Field>][], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  const values = fields.map(f=>f[2])
+  return {kind:'vector',stem,fields:fields.map(([label,unit,,bounds])=>field(label,unit,bounds)),values,key:values.map(n=>fmt(n,12)),
+    errors:wrong.map(([ns,clue,pattern])=>({answer:ns.map(n=>fmt(n,12)),clue,pattern})),
+    hints:[h1,h2],solution,purpose:'calculation',...options}
+}
+export function sketch(stem: string, xLabel: string, xs: number[], yLabel: string, unit: string, values: number[], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings & Pick<Field,'min'|'max'>={}): Draft {
+  const {min,max,...rest}=options
+  return {kind:'sketch',stem,xLabel,xs,field:field(yLabel,unit,{min,max}),values,key:values.map(n=>fmt(n,12)),
+    errors:wrong.map(([ns,clue,pattern])=>({answer:ns.map(n=>fmt(n,12)),clue,pattern})),
+    hints:[h1,h2],solution,purpose:'interpretation',...rest}
+}
+export function order(stem: string, steps: string[], mistake: string, h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  const key = steps.map((_,i)=>String(i))
+  return {kind:'order',stem,choices:choices(steps),key,errors:[{answer:key.slice().reverse(),clue:mistake}],
+    hints:[h1,h2],solution,purpose:'model',...options}
+}
+export function match(stem: string, pairs: [string,string][], mistake: string, h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  const key = pairs.map((_,i)=>String(i))
+  return {kind:'match',stem,left:pairs.map(p=>p[0]),choices:choices(pairs.map(p=>p[1])),key,
+    errors:[{answer:[key[1],key[0],...key.slice(2)],clue:mistake}],
+    hints:[h1,h2],solution,purpose:'interpretation',...options}
+}
+export function design(stem: string, simulator: string, params: number[], controls: Control[], key: number[], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+  return {kind:'design',stem,simulator,params,controls,key:key.map(String),
+    errors:wrong.map(([ns,clue,pattern])=>({answer:ns.map(String),clue,pattern})),
+    hints:[h1,h2],solution,purpose:'model',...options}
+}
+export function slider(label: string, unit: string, min: number, max: number, step: number, initial: number): Control {
+  return {label,unit,min,max,step,initial}
+}
+
+/** Deterministic display shuffling. The IDs shown in the document are independent
+ * of authors' key order. This is formative assessment, not exam security. */
+function arrange(draft: Draft, seed: number, id: string, form: Form) {
+  if (!('choices' in draft)) return
+  let x = seed >>> 0
+  for (const c of id+form) x = (Math.imul(x,31)+c.charCodeAt(0))>>>0
+  const list: Choice[] = draft.choices
+  for (let i=list.length-1;i>0;i--) {
+    x ^= x << 13
+    x ^= x >>> 17
+    x ^= x << 5
+    const j = (x>>>0)%(i+1)
+    const tmp = list[i]
+    list[i] = list[j]
+    list[j] = tmp
+  }
+  if ((draft.kind==='order' || draft.kind==='match') && list.every(({id},i)=>id===String(i))) {
+    list.push(list.shift()!)
+  }
+  const map = new Map<string,string>()
+  list.forEach((o,i)=>{
+    const next = 'opt-'+(i+1)
+    map.set(o.id,next)
+    o.id = next
+  })
+  const remap = (answer: Answer) => Array.isArray(answer) ? answer.map(s=>map.get(s)!) : map.get(answer)!
+  draft.key = remap(draft.key)
+  for (const err of draft.errors) err.answer=remap(err.answer)
+}
+
+export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, form: Form='A', prerequisites: string[]=[]): Item {
+  if (!Number.isSafeInteger(seed) || seed<0) throw new RangeError('Use a nonnegative integer seed.')
+  if (form!=='A' && form!=='B') throw new RangeError('Unknown test form.')
+  const book = chapter[skill]
+  if (!book || !Object.hasOwn(chapter,skill) || !Object.hasOwn(book.families,slot)) throw new RangeError('Unknown item family.')
+  const id = skill+'-'+slot
+  const chapterTest = slot==='test1' || slot==='test2'
+  const draft = book.families[slot]({
+    b: chapterTest ? form==='B' : (seed%2===1)!==(form==='B'),
+    seed,
+    pick: <T>(...entries:T[])=> entries[seed%entries.length],
+  })
+  arrange(draft,seed,id,form)
+  const difficulty = slot==='diagnostic' || slot==='concept' ? 1 : slot===stretch[skill] || slot==='transfer' || slot==='exam' || slot==='test2' ? 3 : 2
+  const application = !['concept','diagnostic'].includes(slot)
+  const seconds = draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45
+  return {
+    id,skill,slot,version:1,seed,form,source:book.source,assumptions:book.assumptions,tools:['Scratch paper','Scientific calculator'],
+    prerequisites,difficulty,purpose:'concept',application,seconds,...draft,
+  }
+}

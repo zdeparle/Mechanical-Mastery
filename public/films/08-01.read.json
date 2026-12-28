@@ -1,0 +1,156 @@
+{
+  "id": "08-01",
+  "version": "ede434422a999a3f",
+  "title": "The gear that disappears from the ratio",
+  "chapters": [
+    {
+      "title": "The output turns the wrong way",
+      "description": "A small input gear drives a larger gear through one external mesh. The output turns opposite to the motor. A third gear could fit between the two shafts if the centers move apart.",
+      "lines": [
+        "The gearbox gives us the speed we want. The output turns the wrong way.",
+        "We have room to move the shafts apart and slip in one more gear.",
+        "Will the extra gear fix the direction?",
+        "And if it does, what happens to speed and torque?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "Insert one simple idler between the same input and output gears. Predict the direction and speed of the output.",
+        "preset": {
+          "idler": 0,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 0.96,
+          "speed": 1200,
+          "torque": 4
+        },
+        "camera": "machine",
+        "fraction": 0.75
+      }
+    },
+    {
+      "title": "Count the teeth passing through",
+      "description": "The 18-tooth pinion completes three turns while the 54-tooth gear completes one. Each mesh reverses rotation. With 1,200 rpm input the direct output is −400 rpm.",
+      "lines": [
+        "Count teeth as they pass the contact point.",
+        "Each tooth of the driver advances the next gear by one tooth.",
+        "Our driver has 18 teeth. The output has 54.",
+        "Three turns at the input give one turn at the output.",
+        "At 1,200 rpm in, we get 400 rpm out.",
+        "The minus sign records the reversal."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "idler": 0,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 0.96,
+          "speed": 1200,
+          "torque": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Follow one tooth through two meshes",
+      "description": "With a single idler, the first speed ratio contains its tooth count in the denominator. The second contains the same count in the numerator. Their product still has magnitude 18/54.",
+      "lines": [
+        "Add the idler. The direct reversal becomes two reversals.",
+        "The output now turns with the input.",
+        "In the first ratio, divide by the idler tooth count.",
+        "In the next, multiply by that very same count.",
+        "It cancels. We keep the three to one reduction."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "idler": 1,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 0.96,
+          "speed": 1200,
+          "torque": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Where the extra torque comes from",
+      "description": "In a lossless train, input torque times angular speed equals output torque magnitude times speed magnitude. The input carries 4 N·m and runs three times as fast as the output.",
+      "lines": [
+        "For a moment give every mesh perfect efficiency.",
+        "Power is torque times angular speed in radians per second.",
+        "With no losses, the slower shaft must deliver the same power.",
+        "The input supplies 4 N·m.",
+        "What torque can the output deliver at a third of the speed?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Calculate the ideal output torque. Then allow 96% efficiency at each of the two meshes.",
+        "preset": {
+          "idler": 1,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 1,
+          "speed": 1200,
+          "torque": 4
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Pay for each mesh",
+      "description": "The ideal torque is 12 N·m. At 96% efficiency per mesh the direct train gives 11.52 N·m. The idler train delivers 11.06 N·m at a combined efficiency of 92.16%.",
+      "lines": [
+        "The ideal answer is 12 N·m.",
+        "Restore the losses. Multiply by the fraction of power that survives each mesh.",
+        "The first mesh leaves 96%.",
+        "After two meshes, 92.16% gets through.",
+        "That gives about 11.06 N·m."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "idler": 0,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 1,
+          "speed": 1200,
+          "torque": 4
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "The limits of cancellation",
+      "description": "Exchanging the 18- and 54-tooth gears produces a speed increase with lower torque. A compound train with different gears fixed to one intermediate shaft changes the tooth-count arithmetic.",
+      "lines": [
+        "Exchange the driver and output gears. More speed now costs us torque.",
+        "One detail matters if you try this with a different train.",
+        "Our idler used the same teeth at both contacts.",
+        "What if two different gears shared that middle shaft?",
+        "Write both ratios before you cancel anything."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "idler": 1,
+          "driver": 18,
+          "driven": 54,
+          "efficiency": 0.96,
+          "speed": 1200,
+          "torque": 4
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "UMass Amherst, gears for motors",
+      "url": "https://make.cs.umass.edu/uc/gears.html"
+    }
+  ]
+}

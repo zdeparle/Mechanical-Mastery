@@ -1,0 +1,5 @@
+.practice .segmented{align-self:flex-start;flex-wrap:wrap}
+.practice .primary{align-self:flex-start}
+.practice .ruled-row small{margin-bottom:.12em}
+.practice .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:780px){.practice .split{grid-template-columns:100%}}

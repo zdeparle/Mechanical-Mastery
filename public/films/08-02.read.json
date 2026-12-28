@@ -1,0 +1,146 @@
+{
+  "id": "08-02",
+  "version": "739eba31523033c3",
+  "title": "Why the wrench can click at two different loads",
+  "chapters": [
+    {
+      "title": "The same wrench setting",
+      "description": "Two nominally identical mounting bolts receive the same torque in a simulated joint. Surface conditions alter the relationship between applied torque and tensile preload.",
+      "lines": [
+        "The wrench clicks twice at the same setting.",
+        "One bolt in our model has a lower friction finish than the other.",
+        "Both hold down the same gearbox cover.",
+        "Would you expect them to pull equally hard on that cover?"
+      ],
+      "decision": {
+        "kind": "predict",
+        "prompt": "At the same tightening torque, which bolt would you expect to stretch more? Explain what friction changes.",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 0,
+          "length": 40
+        },
+        "camera": "machine",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A stretched bolt makes a clamp",
+      "description": "Tightening stretches the bolt and compresses the members. The tensile force remaining before an external load is applied is called preload.",
+      "lines": [
+        "Tightening draws the faces together and stretches the bolt.",
+        "The elastic bolt tries to shorten again. That squeezes the joint.",
+        "We call the initial bolt tension preload.",
+        "Applied torque has to overcome friction in the threads and under the turning face.",
+        "So the wrench reading alone leaves us with an estimate."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 0,
+          "length": 40
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "Put friction in the estimate",
+      "description": "An empirical nut factor K relates torque, nominal diameter and preload through T = K d F. A 10 mm diameter is 0.010 m. With K = 0.20, 24 N·m gives 12 kN.",
+      "lines": [
+        "Use a dimensionless nut factor to represent the turning conditions.",
+        "Divide torque by the nut factor and the nominal bolt diameter.",
+        "For this example, use 0.20 and a diameter of 0.010 m.",
+        "At 24 N·m the estimate is 12 kN.",
+        "A smaller factor in the denominator means more preload."
+      ],
+      "figure": {
+        "camera": "machine",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 0,
+          "length": 40
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A symmetric spread in one input",
+      "description": "With a ±20% spread around 0.20, the nut factor ranges from 0.16 to 0.24. Both endpoints are possible in the model. No probabilities have been assigned.",
+      "lines": [
+        "Let the nut factor vary by twenty percent either way.",
+        "That puts it between 0.16 and 0.24.",
+        "Keep torque and diameter fixed. Work out the preload at each end.",
+        "Will those loads sit equally far from our original estimate?"
+      ],
+      "decision": {
+        "kind": "calculate",
+        "prompt": "Evaluate 24 N·m divided by K times 0.010 m at both bounds of K. Which end gives the greater pull?",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 0,
+          "length": 40
+        },
+        "camera": "diagram",
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A wider interval on one side",
+      "description": "The low nut factor produces 15 kN. The high factor produces 10 kN. Relative to a nominal 12 kN, those departures are +25% and about −16.7%.",
+      "lines": [
+        "The smaller factor gives 15 kN. The larger gives 10.",
+        "That puts us three above nominal on one side and two below on the other.",
+        "Taking the reciprocal made the limits asymmetric.",
+        "These are bounds. We have no information about how often either one occurs."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 20,
+          "length": 40
+        },
+        "fraction": 1
+      }
+    },
+    {
+      "title": "A second way to observe the load",
+      "description": "At 12 kN the elastic extension is 41.38 µm over an active length of 40 mm, using 58 mm² tensile area and 200 GPa modulus. Doubling active length doubles stretch at fixed preload.",
+      "lines": [
+        "An independent measurement of bolt stretch could narrow the estimate.",
+        "Divide tension by effective tensile area and elastic modulus to find strain.",
+        "Multiply by active length for extension.",
+        "Our nominal bolt stretches about 41 micrometers.",
+        "A bolt twice as long stretches twice as far under the same force.",
+        "A real installation needs its own verified tightening procedure."
+      ],
+      "figure": {
+        "camera": "diagram",
+        "preset": {
+          "torque": 24,
+          "factor": 0.2,
+          "scatter": 20,
+          "length": 40
+        },
+        "fraction": 1
+      }
+    }
+  ],
+  "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
+  "sources": [
+    {
+      "label": "NASA RP-1228, Fastener Design Manual",
+      "url": "https://ntrs.nasa.gov/citations/19900009424"
+    },
+    {
+      "label": "NASA, The Mechanism of Bolt Loading",
+      "url": "https://ntrs.nasa.gov/citations/19930003224"
+    }
+  ]
+}
