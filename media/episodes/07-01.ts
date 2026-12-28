@@ -36,6 +36,8 @@ const episode:Episode={
         say('A 10 mm radius gives just under 63 mm per turn.', 'A ten millimeter radius gives just under sixty three millimeters per turn.'),
         'For part of a turn, multiply the angle in radians by the radius.',
         'One radian feeds exactly one radius of belt.',
+        say('An encoder that counts 500 ticks per turn assigns 1/500 turn to each tick.', 'An encoder that counts five hundred ticks per turn assigns one five hundredth of a turn to each tick.'),
+        say('Here each tick stands for about 0.126 mm of belt travel.', 'Here each tick stands for about zero point one two six millimeters of belt travel.'),
       ],
     },
     {
@@ -84,6 +86,8 @@ const episode:Episode={
         'Our belt mark is home. The motor is still turning backward.',
         'Would you send that command if the next line had to start from rest?',
         'Check final speed as well as final position.',
+        say('Halfway through, speed is zero but the head is still 39.3 mm from home.', 'Halfway through, speed is zero but the head is still thirty nine point three millimeters from home.'),
+        'A sensor that reports only “home” would miss the backward motion.',
       ],
     },
   ],

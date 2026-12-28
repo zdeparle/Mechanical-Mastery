@@ -1,3 +1,4 @@
+import {validPayload} from './payload.js'
 /** Data shared by the local database, import, and both sync transports. */
 export type Entry<T=unknown>={key:string,rev:string,at:number,value:T|null}
 export type Archive={app:'mechanical-mastery',schema:2,exported:number,entries:Entry[]}
@@ -18,6 +19,9 @@ export function validEntry(e:unknown):e is Entry{
     Number.isSafeInteger(v.at)&&v.at>=0&&v.at<8e15&&safeData(v.value)&&
     JSON.stringify(v.value).length<420000
 }
+export function transferable(e:unknown):e is Entry{
+  return validEntry(e)&&validPayload(e.key,e.value)
+}
 export function newer(next:Entry,old?:Entry){
   if(!old)return true
   if(next.rev===old.rev)return false
@@ -31,6 +35,6 @@ export function parseArchive(text:string):Entry[]{
   const data=JSON.parse(text)
   if(data?.app!=='mechanical-mastery'||![1,2].includes(data.schema)||!Array.isArray(data.entries))throw Error('Select a Mechanical Mastery progress export.')
   const entries:Entry[]=data.schema===1?data.entries.map((r:Entry,i:number)=>({...r,rev:r.rev||'v1-'+i+'-'+r.at})):data.entries
-  if(entries.length>35000||!entries.every(validEntry))throw Error('Some records are incomplete. The copy on this device has not changed.')
+  if(entries.length>35000||!entries.every(transferable))throw Error('Some records are incomplete. The copy on this device has not changed.')
   return entries
 }

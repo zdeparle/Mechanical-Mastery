@@ -68,13 +68,16 @@ const episode:Episode={
     {
       title:'Read the intercept',
       description:'A strain of 0.125% recovers. The remaining strain of 0.125% leaves a 0.125 mm permanent extension over the 100 mm gauge, even though the stress has returned to zero.',
-      shots:[trace(0,0,strip),machine(2,strip,.5,1),pair(4,'set','At first yield',just,'Beyond yield',strip)],
+      shots:[trace(0,0,strip),machine(2,strip,.5,1),pair(4,'set','At first yield',just,'Beyond yield',strip),machine(5,longer,.5,1)],
       lines:[
         'We recover exactly the elastic part that brought us to yield.',
         'That’s half of the peak strain in this run.',
         say('The other 0.125% remains as plastic strain.', 'The other zero point one two five percent remains as plastic strain.'),
         say('Our witness lines finish 0.125 mm apart.', 'Our witness lines finish zero point one two five millimeters apart.'),
         'Stop exactly at first yield and the lines still meet on release.',
+        say('Release from 0.40% over a 200 mm gauge instead.', 'Release from zero point four percent over a two hundred millimeter gauge instead.'),
+        say('Subtract 0.125% and multiply the remaining fraction by the gauge length.', 'Subtract zero point one two five percent and multiply the remaining fraction by the gauge length.'),
+        say('That leaves 0.55 mm.', 'That leaves zero point five five millimeters.'),
       ],
     },
     {
@@ -82,11 +85,12 @@ const episode:Episode={
       description:'Raising yield stress to 300 MPa at the same modulus changes the recoverable strain to 0.15% and leaves a 0.10 mm permanent extension at the original peak strain.',
       shots:[sweep(0,'yield','set',250,300,strip),trace(2,0,strong),machine(4,strong,.5,1)],
       lines:[
-        'Give the material a higher yield stress and keep the same elastic slope.',
+        'Return to the original test. Raise the yield stress at the same elastic slope.',
         'Now more of the total strain can recover.',
         say('At 300 MPa yield, the final gap shrinks to 0.10 mm.', 'At three hundred megapascals yield, the final gap shrinks to zero point one millimeters.'),
         'Real metals can harden as they deform.',
         'If the curve kept rising after first yield, which stress would start the unload?',
+        'Start at the actual peak stress and follow the unloading slope from there.',
       ],
     },
   ],

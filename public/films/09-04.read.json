@@ -1,6 +1,6 @@
 {
   "id": "09-04",
-  "version": "bd7e4c55295e4d01",
+  "version": "bb485238d75e9871",
   "title": "The heat we can use twice",
   "chapters": [
     {
@@ -36,7 +36,7 @@
         "Only the two curved parts of this loop involve piston motion."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "recovery": 0,
           "hot": 500,
@@ -77,7 +77,9 @@
         "Look for heat we can keep inside the engine.",
         "During cooling, store some of the heat that the gas gives up.",
         "Return it during the next heating step.",
-        "This store is called a regenerator. Include it inside the engine boundary."
+        "This store is called a regenerator. Include it inside the engine boundary.",
+        "Without recovery, about 294 J leave for the cooler each cycle.",
+        "Subtract that from the external heat input to check our work estimate."
       ],
       "figure": {
         "camera": "diagram",
@@ -121,7 +123,8 @@
         "Add those entropy changes. The gas and store both return to their initial states.",
         "Only in the perfect limit does total entropy generation reach zero here.",
         "A real engine also needs time to exchange heat.",
-        "Work per cycle alone can’t tell us power."
+        "Work per cycle alone can’t tell us power.",
+        "An efficiency above that ceiling would require negative entropy generation."
       ],
       "figure": {
         "camera": "diagram",

@@ -1,5 +1,5 @@
 
-import { book, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const calculus='https://openstax.org/books/calculus-volume-1/pages/'
@@ -14,7 +14,7 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
     'Draw a slope triangle spanning two sample marks.',
     'Divide the vertical change by the horizontal change, keeping the axis units.',
     `The slope reports ${b?'millimeters per millisecond':'millimeters per second'}. Changing time units changes its numerical value.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A technician shifts every position sample by ${b?'−30':'15'} mm to zero a new camera mount. What changes on the velocity trace?`,
     'No change. Every position difference stays the same.',
     [['Every velocity shifts by the same numerical offset.','Subtract the two shifted endpoints of one interval. The offsets cancel.','origin'],
@@ -22,7 +22,15 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
      ['Velocity is zero throughout.','Zeroing one reading keeps all the original motion between samples.','position-velocity']],
     'Move both ends of one slope triangle by the same distance.',
     'Form (x₂ + c) − (x₁ + c) and inspect the offset terms.',
-    'A constant calibration offset moves the plot vertically. It contributes nothing to the difference quotient or the resulting velocity.'),
+    'A constant calibration offset moves the plot vertically. It contributes nothing to the difference quotient or the resulting velocity.'), ()=>one(
+    'A time recorder reports every elapsed interval as twice its actual duration. The position channel is accurate. What happens to the measured slope of a moving carriage’s position record?',
+    'Its magnitude halves and its sign stays the same.',
+    [['It doubles with the time interval.','Elapsed time appears in the denominator. Compare the same displacement over a longer reported interval.','inversion'],
+     ['It stays unchanged.','A constant shift in the time origin would cancel. This recorder stretches every interval.','origin'],
+     ['Its sign reverses.','The readings are still in chronological order. Both elapsed times are positive.','sign']],
+    'Use a move of one meter in one actual second.',
+    'The ratio changes from Δx/Δt to Δx/(2Δt).',
+    'The same signed motion appears to take twice as long. The inferred velocity has half the original magnitude in the same direction.')),
   apply:({pick})=>{
     const x=pick(14,22,9,35), v=pick(6,8,4,10), t=pick(3,4,5,2)
     return calc(
@@ -36,17 +44,28 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       `Position changes from ${x} to ${x-v*t} mm. The rate is (${x-v*t} − ${x}) / ${t} = ${-v} mm/s, toward the left.`,
       {label:'Average velocity',figure:plot('Time (s)','Position (mm)',[[1,x],[t+1,x-v*t]],'Line between two sampled positions.')})
   },
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `A display ${b?'doubles the height of':'halves the width of'} a motion plot with no change to its axis labels or the recorded coordinates. A technician says the motor now runs twice as fast. How should the claim be checked?`,
     'Use two time-position pairs in physical units.',
     [['Measure the line angle against the screen edge.','The display stretches the angle when the two axes scale differently.','axis-scale'],
      ['Count only the vertical pixels between frames.','A pixel’s physical scale changes when the plot is resized.','axis-scale'],
      ['Compare the final height with the origin of the window.','A nonzero starting coordinate would contaminate that reading.','origin']],
     'Resize the same plotted trace and keep your attention on the tick labels.',
-    'Calculate Δx/Δt from the underlying samples instead of the apparent angle.',
+    'Use the labeled coordinates of two samples to calculate Δx/Δt.',
     'A geometric stretch changes the number of pixels per unit. The carriage still traverses the same millimeters in the same seconds.',
-    {purpose:'interpretation'}),
-  exit:({pick})=>{
+    {purpose:'interpretation'}), ({pick})=>{
+    const t=pick(3,4,6), start=pick(12,10,18), displacement=pick(9,20,24)
+    return calc(
+      `At the instant a stopwatch starts, a carriage is at ${start} mm. After ${t} s it is at ${start+displacement} mm. An operator divides the final coordinate by ${t}. Correct the mean velocity.`,
+      'mm/s',displacement/t,[
+        [(start+displacement)/t,'The starting coordinate already includes the offset from the datum. Subtract it before forming the rate.','origin'],
+        [-displacement/t,'The later coordinate is larger. The motion has positive mean velocity.','sign']],
+      'Locate the origin on the rail and the point where the timing began.',
+      'Use final position minus starting position over elapsed time.',
+      `The carriage advances ${displacement} mm during the ${t} s interval. Its mean velocity is +${displacement/t} mm/s. Moving the rail datum changes both coordinates by the same amount.`,
+      {purpose:'interpretation',label:'Mean velocity'})
+  }),
+  exit:twoApplications(({pick})=>{
     const d=pick(12,18,24,30)
     return one(
       'Which interval has the largest speed magnitude? The carriage follows straight position segments between samples.',
@@ -58,8 +77,20 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       `The three interval lengths are 3, 1 and 2 s. The second change is −${d/2} mm.`,
       `The speed magnitudes are ${d/3}, ${d/2} and ${d/4} mm/s. The short reverse move from 3 to 4 s is the fastest.`,
       {purpose:'interpretation',figure:table(['Time (s)','Position (mm)'],[[0,0],[3,d],[4,d/2],[6,d]],'Controller data with uneven sample spacing.')})
-  },
-  transfer:({pick})=>{
+  }, ({pick})=>{
+    const dt=pick(4,5,3), distance=pick(20,30,18)
+    return one(
+      'A stage has three constant-speed legs. Which leg has the largest speed magnitude? Use the duration of each leg.',
+      'The first leg, moving left.',
+      [['The last leg, moving right.','It covers the greatest distance but takes several seconds. Compare the distance per second.','slope'],
+       ['The middle leg, moving right.','This leg has a positive slope. Compare its magnitude with the steep negative slope too.','sign'],
+       ['The first and last legs tie.','Compute each speed separately using its own time interval.','time-base']],
+      'Read each change of position between adjacent samples. The intervals are unequal.',
+      'Compare absolute displacement divided by duration on each leg.',
+      `The speed magnitudes are 8, 4 and ${fmt(distance/dt)} mm/s. The fastest move is the leftward one. Its velocity is −8 mm/s.`,
+      {purpose:'interpretation',figure:table(['Time (s)','Position (mm)'],[[0,12],[1,4],[3,12],[3+dt,12+distance]],'Straight motion between adjacent samples.')})
+  }),
+  transfer:twoApplications(({pick})=>{
     const m=pick(60,84,48), t=pick(3,4,6), end=pick(120,155,100)
     return calc(
       `A dispenser’s supply tank holds ${end+m} g of paste at 10 s and ${end} g at ${t+10} s. All lost paste reached the part. Find the average delivery rate to the part, positive for material added.`,
@@ -70,11 +101,23 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       'Use the supply loss over the time between the two readings.',
       `The part gains ${m} g in ${t} s. Its mean delivery rate is ${fmt(m/t)} g/s. The tank’s mass rate has the opposite sign.`,
       {label:'Delivery rate',assumptions:'No paste enters the supply tank during the interval. The line holds a constant mass of paste.'})
-  },
+  }, ({pick})=>{
+    const duration=pick(90,120,75), drop=pick(9,16,15), start=pick(83,69,77), v=-60*drop/duration
+    return calc(
+      'An oven logger starts late. Use its first and last readings to report the signed average rate of temperature change in kelvins per minute.',
+      'K/min',v,[
+        [-v,'The temperature falls over this interval. Use the later reading minus the earlier one.','sign'],
+        [v/60,'That rate uses a one-second interval. How much change would accumulate in one minute?','time-base'],
+        [-60*drop/(duration+30),'The first sample comes after the timer starts. Use the time separating the samples.','origin']],
+      'The timer’s zero and the first observation are different events.',
+      'Subtract the two time stamps. Divide the temperature change by the elapsed minutes.',
+      `The logger records a change of −${drop} K over ${duration} s, or ${fmt(duration/60)} min. Their ratio is ${fmt(v)} K/min. A Celsius degree and a kelvin have the same size for a change.`,
+      {label:'Mean temperature rate',figure:table(['Elapsed time (s)','Oven (°C)'],[[30,start],[30+duration,start-drop]],'Two readings from one cooling cycle.'),assumptions:'Positive rate means warming. Use only the recorded interval.'})
+  }),
   test1:({b,pick})=>{
     const v=pick(6,9,12), x=b?-4:5
     return calc(
-      b?'The drive repeats a uniform step. Read both samples and predict the position at 6 s assuming that command continues.':
+      b?`A carriage passes ${x+2*v} mm at 2 s and ${x+4*v} mm at 4 s. Its velocity stays constant. Predict its position at 6 s.`:
         'The carriage follows a straight position segment. Interpolate its position at 3 s.',
       'mm',x+(b?6:3)*v,[
         [(b?6:3)*v,'The first position is offset from zero. Anchor the predicted line to one sample.','origin'],
@@ -82,29 +125,35 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       'Determine the millimeters traveled per second from the two known points.',
       'Start at the sample at 2 s and add the slope times the time remaining.',
       `The rate is ${v} mm/s. Start at ${x+2*v} mm at 2 s, then add ${b?4:1} × ${v} mm to reach ${x+(b?6:3)*v} mm.`,
-      {label:'Position',figure:b?table(['Time (s)','Position (mm)'],[[2,x+2*v],[4,x+4*v]],'Constant-speed controller samples.'):plot('Time (s)','Position (mm)',[[2,x+2*v],[4,x+4*v]],'Uniform drive segment.')})
+      {label:'Position',figure:b?undefined:plot('Time (s)','Position (mm)',[[2,x+2*v],[4,x+4*v]],'Uniform drive segment.')})
   },
   test2:({b,pick})=>{
-    const m=pick(20,24,32), n=b?-1:1
+    const m=pick(20,24,32)
     return one(
       b?'Which change would reproduce the observed logger defect while leaving its time stamps alone?':
-        'Which calibration change would reproduce the logged readings from the reference trace at the same times?',
+        `A calibration slide stops at 0, ${m/2} and ${m} mm. Its encoder reports 0, ${m} and ${2*m} mm in that order. Which change would reproduce the defect?`,
       b?'The direction signal is reversed.':'Each millimeter is reported twice.',
       [[b?'Each millimeter is reported twice.':'The direction signal is reversed.','Check both the magnitude and the sign of each nonzero reading.','sign'],
-       ['The encoder has a fixed zero offset.','An offset would give the same difference in every row, including the start.','origin'],
-       ['The sensor is stuck at its first value.','The readings change from row to row. Compare the amount of change.','slope']],
+       ['The encoder has a fixed zero offset.','An offset would give the same difference at every position, including the start.','origin'],
+       ['The sensor is stuck at its first value.','The readings change between positions. Compare the amount of change.','slope']],
       'Inspect the reading where the reference coordinate is zero, then compare the nonzero readings by ratio.',
       'A reversed signal has a scale factor −1. A doubled count has a scale factor +2.',
       `The origin agrees but every nonzero reading is scaled by ${b?'−1':'+2'}. The signed rate is scaled by that same factor.`,
-      {purpose:'model',figure:b?plot('Reference (mm)','Logged (mm)',[[0,0],[m/2,-m/2],[m,-m]],'Logged reading paired with each reference coordinate.'):table(['Reference (mm)','Logged (mm)'],[[0,0],[m/2,n*m],[m,n*2*m]],'Paired position readings at the same instants.')})
+      {purpose:'model',figure:b?plot('Reference (mm)','Logged (mm)',[[0,0],[m/2,-m/2],[m,-m]],'Logged reading paired with each reference coordinate.'):undefined})
   },
-  mixed:({b})=>match(
-    `The ${b?'optical tracker':'position encoder'} displays a line segment. Pair each segment with the motion it records.`,
+  mixed:twoApplications(({b})=>match(
+    `A ${b?'camera':'position encoder'} records separate runs. Match each position trace to the motion it records.`,
     [['Flat above x = 0','Parked to the right'],['Straight and falling','Uniform leftward travel'],['Rising more steeply over time','Moving right and speeding up']],
     'A flat trace means the position stays fixed, even above the time axis.',
     'Compare two nearby coordinates to read the sign of motion.',
     'A positive slope indicates motion to the right. A growing positive slope means increasing speed.',
-    'Zero slope means rest, a fixed negative slope means constant leftward velocity and an increasingly positive slope means faster rightward motion.'),
+    'Zero slope means rest, a fixed negative slope means constant leftward velocity and an increasingly positive slope means faster rightward motion.'), ()=>match(
+    'Three velocity histories share one rightward track axis. Match each history to the signed slope of the position trace.',
+    [['Steady travel to the left','Constant negative slope'],['Speeding up to the right','Increasing positive slope'],['Coming to rest from the leftward direction','Negative slope tending to zero']],
+    'A move to the left keeps a negative position slope even while it slows.',
+    'Use direction for the sign and speed for the magnitude.',
+    'Approaching rest makes the trace flatter. Gaining speed makes the trace steeper.',
+    'A steady leftward move has fixed negative slope. Rightward acceleration from positive velocity steepens the rising line. A leftward stop flattens the falling line.')),
   exam:({b,pick})=>{
     const d=pick(12,20,30)
     return one(
@@ -130,7 +179,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
     'Read the units of rise divided by run on a position-time plot.',
     'Shrink a secant interval around the selected time. Its slope approaches dx/dt.',
     'The tangent slope is the instantaneous rate of change of position. Its sign gives direction at the marked time.'),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `The carriage follows a smooth position curve with a horizontal tangent at t = ${b?3:2} s. Must the carriage reverse there?`,
     'No. Its velocity could reach zero and then keep the same sign.',
     [['Yes. Every horizontal tangent marks a reversal.','Look for a change in the slope’s sign on either side of the point.','slope'],
@@ -138,7 +187,15 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
      ['Yes, provided the position is positive.','The coordinate origin can move without changing the direction of travel.','origin']],
     'Sketch a path that flattens for an instant, then keeps climbing.',
     'A reversal needs a sign change in dx/dt. A zero derivative alone gives only an instant at rest.',
-    `For x = (t − ${b?3:2})³ the derivative is 3(t − ${b?3:2})². It reaches zero once but stays nonnegative on both sides. The carriage keeps moving forward.`),
+    `For x = (t − ${b?3:2})³ the derivative is 3(t − ${b?3:2})². It reaches zero once but stays nonnegative on both sides. The carriage keeps moving forward.`), ()=>one(
+    'A smooth position trace slopes upward immediately before a turning point and downward immediately after. What does the instantaneous velocity do there?',
+    'It passes from positive through zero to negative.',
+    [['It stays positive because the position is positive.','A point’s height gives its position. Motion follows the local slope.','position-velocity'],
+     ['It jumps directly from positive to negative.','A smooth turn admits a common tangent from both sides. A jump would require a corner.','continuity'],
+     ['It reaches its largest positive value.','The highest position can occur where the trace is locally horizontal.','extremum']],
+    'Follow a tangent as its contact point approaches the crest.',
+    'Write the signs of the slopes on both sides. A smooth crest has a horizontal tangent.',
+    'The rising trace has positive velocity. At the crest the tangent is level. The falling trace then has negative velocity.')),
   apply:({pick})=>{
     const q=pick(3,4,2,5), t=pick(2,3,4,2), c=pick(4,6,5,7)
     const v=2*q*t-c
@@ -153,7 +210,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       `v(t) = ${2*q}t − ${c}. At ${t} s the stage moves at ${v} mm/s toward the right.`,
       {label:'Instantaneous velocity'})
   },
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `The position trace has a sharp corner at t = 1 s. Software reports zero velocity there by averaging the two neighboring slopes. Is that a derivative of the ideal trace?`,
     'No. The left and right slopes disagree.',
     [['Yes. Every turning point has a zero derivative.','A smooth turning point can have a horizontal tangent. This one has a corner.','smoothness'],
@@ -162,12 +219,23 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
     'Place a ruler against each straight side of the corner.',
     'The derivative exists only if the two one-sided limits agree.',
     `The incoming slope is ${b?-8:8} mm/s and the outgoing slope is ${b?8:-8} mm/s. Their average is zero, but there is no single tangent at the ideal corner. A physical drive rounds the turn.`,
-    {purpose:'interpretation',figure:plot('Time (s)','Position (mm)',[[0,0],[1,b?-8:8],[2,0]],'Straight segments meeting at a sharp reversal.')}),
+    {purpose:'interpretation',figure:plot('Time (s)','Position (mm)',[[0,0],[1,b?-8:8],[2,0]],'Straight segments meeting at a sharp reversal.')}), ({pick})=>{
+    const t=pick(3,4,5), k=pick(4,5,3)
+    return calc(
+      `A controller fits x(t) = ${k}t² mm from startup. An analyst uses x/t for the live velocity at ${t} s. Give the instantaneous reading.`,
+      'mm/s',2*k*t,[
+        [k*t,'This secant joins startup to the target time. The increasing slope makes that mean smaller than the end rate.','mean-instant'],
+        [2*k,'That is the constant acceleration in mm/s². The requested first derivative still depends on time.','derivative-order']],
+      'Imagine a second sample approaching the target time along the same curve.',
+      'Differentiate the square before putting in the time.',
+      `The slope is ${2*k}t mm/s. At ${t} s the live reading is ${2*k*t} mm/s, twice the mean over the entire ramp.`,
+      {purpose:'interpretation',label:'Instantaneous velocity'})
+  }),
   exit:({pick})=>{
     const t=pick(2,3,5,1), v=pick(12,18,8,16), c=pick(20,25,15,30), h=.1
     const left=c-v*h+.05,right=c+v*h+.05
     return calc(
-      `Estimate the local speed with its direction at ${t} s using a centered difference across the nearest samples.`,
+      `Estimate the signed velocity at ${t} s using a centered difference across the nearest samples.`,
       'mm/s',v,[
         [2*v,'The two outer samples span 0.20 s even though each is only 0.10 s from the target.','time-base'],
         [v+.5,'That uses only the following interval. Include the point before the target as well.','one-sided']],
@@ -176,7 +244,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       `(${fmt(right)} − ${fmt(left)}) mm / 0.20 s = ${v} mm/s. The positive slope points right. This is an estimate unless the trace shape is known.`,
       {label:'Centered velocity',figure:table(['Time (s)','Position (mm)'],[[t-h,fmt(left)],[t,c],[t+h,fmt(right)]],'Position samples equally spaced in time.')})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const a=pick(8,6,10), b=pick(.4,.25,.5), t=pick(3,4,2)
     const rate=-a+2*b*t
     return calc(
@@ -189,7 +257,18 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       `Differentiate the fit to obtain dp/dt = −${a} + ${fmt(2*b)}t.`,
       `At ${t} s, dp/dt = −${a} + ${fmt(2*b)} × ${t} = ${fmt(rate)} kPa/s. The pressure falls more slowly than it did at opening.`,
       {label:'Pressure rate',assumptions:'Time in seconds. Use the fit only on its stated interval.'})
-  },
+  }, ({pick})=>{
+    const a=pick(12,15,18), k=pick(2,3,4), target=pick(4,6,8), t=(a-target)/k
+    return calc(
+      `A film grows to thickness h(t) = 5 + ${a}t − ${k/2}t² μm during deposition. The controller changes settings as soon as the growth rate falls to ${target} μm/s. When does it switch?`,
+      's',t,[
+        [a/k,'That is the instant growth stops. The control limit is a positive growth rate.','threshold'],
+        [2*t,'That rate uses the whole interval from startup. The switch follows the slope at one instant.','mean-instant']],
+      'The controller monitors the slope of the thickness history.',
+      'The constant 5 μm is already present at startup. Differentiate the changing terms and set the result to the trigger value.',
+      `The growth rate is ${a} − ${k}t in μm/s. Solving ${a} − ${k}t = ${target} gives ${fmt(t)} s. Growth continues after the trigger if the settings stay unchanged.`,
+      {label:'Trigger time',min:0,assumptions:'Time in seconds from startup. The fit describes the unchanged deposition settings until the trigger is reached.'})
+  }),
   test1:({b,pick})=>{
     const x=pick(20,30,40), v=b?-12:15, dt=pick(.1,.2,.05)
     return calc(
@@ -216,7 +295,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       `The signed velocity changes from negative to positive at t = ${k*d}/${k} = ${d} s. The coordinate need not vanish at the turn.`,
       {label:'Reversal time',min:0,max:5,...(b?{figure:table(['a (mm/s²)','b (mm/s)','c (mm)'],[[k/2,-k*d,70]],'Position fit over the full run.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A ${b?'0.01 mm':'0.05 mm'} encoder jitters by one count. Halving the time between samples makes the velocity estimate noisier. Which effect explains that?`,
     'A similar position error is divided by a shorter time.',
     [['The shorter interval necessarily doubles true acceleration.','Changing the sampling schedule does not command the motor.','causality'],
@@ -225,7 +304,16 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
     'Imagine the carriage locked while the readout changes by one count.',
     'The apparent speed from one spurious count is count length divided by sample period.',
     'One count over half the sampling interval gives twice the apparent speed. A local fit over several points can reduce this sensitivity at the cost of smoothing quick changes.',
-    {purpose:'interpretation'}),
+    {purpose:'interpretation'}), ()=>one(
+    'A velocity estimate uses one earlier and one later position sample. What is the main risk in widening that interval around a short, sharp speed peak?',
+    'The reported peak can be much lower than the true peak.',
+    [['The estimate must become negative.','A widening interval can still contain only forward motion. Check the net displacement sign.','sign'],
+     ['Every position count error becomes more influential.','The velocity effect of a given position error decreases as the denominator grows.','noise'],
+     ['A wider interval guarantees the exact instantaneous value.','The two samples average over the motion between them. Speed may vary within that interval.','mean-instant']],
+    'Picture a short sprint surrounded by slow travel.',
+    'The secant returns average velocity over its full time window.',
+    'Widening the interval includes more of the slow approach and departure. Both can depress the reported peak while also reducing sensitivity to a single noisy count.',
+    {purpose:'interpretation'})),
   exam:({b})=>one(
     `A brake test needs the instantaneous ${b?'acceleration':'velocity'} at a trigger time. The only available record is a smooth ${b?'velocity':'position'} curve. Which construction targets the requested value?`,
     'Fit the local slope around the trigger.',
@@ -240,7 +328,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
 
 
 const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-theorem','For motion, positive velocity is rightward. Use straight segments between plotted vertices. Time increases to the right on all plots.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A velocity chart stays at ${b?'−3':'2'} m/s for 4 s. Which physical quantity does the signed rectangle between trace and time axis represent?`,
     'Change in position',
     [['Final position even with an unknown start','A translation of the starting location leaves the velocity record unchanged.','initial-condition'],
@@ -248,8 +336,19 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
      ['Elapsed time alone','Check the product of the vertical and horizontal axis units.','dimension']],
     'Multiply the height of the rectangle by its width.',
     'Meters per second times seconds gives meters along the track.',
-    `The signed product is ${b?'−12':'8'} m of displacement. A final position would also require the starting coordinate.`),
-  concept:({b})=>one(
+    `The signed product is ${b?'−12':'8'} m of displacement. A final position would also require the starting coordinate.`), ({pick})=>{
+    const t=pick(2,3,5)
+    return one(
+      `A feed motor runs a carriage left at 4 mm/s for ${t} s. The recorded velocity segment is horizontal. What signed area does it contribute under the velocity trace?`,
+      `−${4*t} mm`,
+      [[`+${4*t} mm`,'That is the distance. The chart places leftward travel below the time axis.','sign'],
+       ['0 mm','A horizontal segment has zero slope. Its area can still be nonzero.','slope-area'],
+       ['−4 mm','Four millimeters is the distance in a single second. Include the full interval.','duration']],
+      'Look at which side of the time axis contains the rectangle.',
+      'Use signed velocity as height in mm/s and duration as width in seconds.',
+      `The signed area is (−4 mm/s) × ${t} s = −${4*t} mm. It records the change in position over this leg.`)
+  }),
+  concept:twoApplications(({b})=>one(
     `A velocity log encloses ${b?9:5} m above zero and the same magnitude below zero. The carriage starts at x = 4 m. Where does it finish?`,
     'At x = 4 m',
     [['At x = 0 m','The two areas cancel a change in position. Keep the starting coordinate.','initial-condition'],
@@ -257,9 +356,17 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
      ['There is no way to tell because the detailed shapes are unknown.','The net area is already specified. Different velocity histories can give the same displacement.','local-global']],
     'Keep a running coordinate, adding positive areas and subtracting negative ones.',
     'Final position equals starting position plus signed area.',
-    'The positive and negative areas cancel exactly, so the carriage returns to 4 m. The unsigned distance records both strokes.'),
+    'The positive and negative areas cancel exactly, so the carriage returns to 4 m. The unsigned distance records both strokes.'), ()=>one(
+    'A robot moves only to the right. Its speed trace falls steadily to zero at shutdown. What does the accumulated displacement do as it approaches the stop?',
+    'It keeps increasing at a diminishing rate.',
+    [['It decreases with speed.','The remaining positive velocity continues to add area above the time axis.','rate-state'],
+     ['It returns to zero at shutdown.','Stopping ends the accumulation. Earlier travel stays in the displacement record.','initial-condition'],
+     ['It increases at a constant rate.','Equal time slices collect less area as the trace falls.','slope']],
+    'Look at the area in two consecutive equal time strips.',
+    'Both strips add positive area. The later strip is shorter.',
+    'Displacement keeps increasing until velocity reaches zero. A decreasing positive velocity makes the rise progressively flatter.')),
   apply:({pick})=>{
-    const v=pick(4,6,8,5), d=pick(3,2,4,6), a=pick(1,2,1,2)
+    const v=pick(4,6,8,5), d=pick(3,2,4,5), a=pick(1,2,1,2)
     const s=v*(a+d)
     return calc(
       'How far does the camera travel over the complete ramp, cruise and stop command?',
@@ -271,7 +378,7 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
       `Cruise adds ${v*d} m. The ramps together add ${v*a} m, giving ${s} m. All velocities are nonnegative so this is also the signed displacement.`,
       {label:'Travel',min:0,figure:plot('Time (s)','Velocity (m/s)',[[0,0],[a,v],[a+d,v],[2*a+d,0]],'Two straight ramps around a constant-speed segment.')})
   },
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `A logger integrates changing velocity by multiplying every sample by ${b?'0.10':'0.25'} s, even after several frames were dropped. Why can the position drift?`,
     'The rule assigns equal widths to unequal time intervals.',
     [['The area method works only at constant velocity.','Curved velocity traces also accumulate position. Each short slice needs an appropriate height and width.','integration'],
@@ -280,7 +387,18 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
     'Draw vertical boundaries at the actual time stamps.',
     'Use each measured Δt with its neighboring velocity readings. If the trace is linear between them, use their mean.',
     'A long gap spans more time than a short frame interval. Rebuild the intervals from the timestamps and state how the missing motion is approximated.',
-    {purpose:'interpretation',assumptions:'The time stamps are accurate. Behavior between retained samples is not known exactly.'}),
+    {purpose:'interpretation',assumptions:'The time stamps are accurate. Behavior between retained samples is not known exactly.'}), ({pick})=>{
+    const out=pick(12,15,20), back=pick(4,6,8)
+    return calc(
+      `A velocity trace encloses ${out} m above the axis and ${back} m below. The logger adds both magnitudes as displacement. Give the corrected signed displacement.`,
+      'm',out-back,[
+        [out+back,'Adding the area magnitudes measures total distance. Return travel subtracts from the net advance.','path'],
+        [back-out,'The larger area lies above the axis. Check which region contributes positively.','sign']],
+      'Label each region by the direction of travel.',
+      'Subtract the magnitude below the axis from the area above it.',
+      `Forward travel contributes +${out} m. Return travel contributes −${back} m. The result is +${out-back} m, while the path length is ${out+back} m.`,
+      {purpose:'interpretation',label:'Displacement'})
+  }),
   exit:({pick})=>{
     const v=pick(4,3,8), a=pick(2,4,3), t=pick(3,2,4), x0=pick(-5,4,7)
     const x=x0+v*t+a*t*t/2
@@ -294,10 +412,10 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
       `x = ${x0} + ${v} × ${t} + ${a/2} × ${t}² = ${x} mm. The initial motion and the ramp both contribute.`,
       {label:'Final position'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const peak=pick(12,20,16), initial=pick(55,80,75), t=pick(4,6,8)
     return calc(
-      `A reservoir starts with ${initial} L. Over ${t} min its only outlet rises linearly from zero to ${peak} L/min. What volume is left when the valve snaps shut?`,
+      `A reservoir starts with ${initial} L. Over ${t} min the flow rate through its only outlet rises linearly from zero to ${peak} L/min. What volume is left when the valve snaps shut?`,
       'L',initial-peak*t/2,[
         [peak*t/2,'That is the volume leaving during the ramp. Check the level remaining in the tank.','boundary'],
         [initial+peak*t/2,'The valve drains the tank. Follow the arrow across the reservoir boundary.','sign']],
@@ -305,7 +423,19 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
       'The mean discharge is half the peak for this straight ramp. Subtract mean flow times duration.',
       `The outlet removes ${peak/2} × ${t} = ${peak*t/2} L. The level corresponds to ${initial-peak*t/2} L remaining.`,
       {label:'Volume left',min:0,assumptions:'One outlet, no inlet and no other storage or leakage.'})
-  },
+  }, ({pick})=>{
+    const idle=pick(20,35,12), top=pick(100,80,60), t=pick(6,8,10), energy=t*(top+idle)/2
+    return calc(
+      `A battery meter records the power drawn by an actuator during a single stroke lasting ${t} s. How much energy leaves the battery during the stroke?`,
+      'J',energy,[
+        [t*(top-idle)/2,'The meter starts above zero. Include the power under the whole sloping segment.','baseline'],
+        [top*t,'The actuator reaches the higher reading only at the end. Estimate the mean draw.','integration'],
+        [(top+idle)/2,'This is the mean power. Account for how long the battery supplies it.','work-power']],
+      'Treat each second as another contribution to the total energy.',
+      'For a linear rise the mean power lies halfway between the two readings. Each watt sustained for one second supplies one joule.',
+      `Mean power is (${idle} + ${top})/2 = ${(idle+top)/2} W. Multiplying by ${t} s gives ${energy} J. This lies between the energies for constant draw at the two endpoint readings.`,
+      {label:'Energy drawn',min:0,figure:plot('Stroke time (s)','Battery power (W)',[[0,idle],[t,top]],'Power rises along a straight segment.'),assumptions:'The meter measures the full draw at the battery terminals. A watt is a joule per second.'})
+  }),
   test1:({b,pick})=>{
     const v=pick(2,3,4), w=b?2*v:v, t=b?2:3
     const s=2*v-t*w
@@ -333,13 +463,19 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
       `The ramp and cruise cover (${dt} + 0.5)v meters for v in m/s. Dividing ${D} by ${dt+.5} yields ${v} m/s. An instantaneous stop is an ideal controller limit.`,
       {label:'Peak speed',min:0,...(b?{figure:table(['Time (s)','Velocity command'],[[0,'Zero'],[1,'Peak'],[dt+1,'Peak, then stop']],'Linear ramp to a steady cruise.')}:{})})
   },
-  mixed:({b})=>order(
+  mixed:twoApplications(({b})=>order(
     `A ${b?'drive':'camera'} log contains irregular samples of signed velocity. Arrange these steps for finding the final position using a straight-line fit between samples.`,
     ['Sort the time-stamped samples.','Form adjacent intervals and their durations.','Multiply each interval’s mean endpoint velocity by its duration.','Sum the signed areas and add the initial position.'],
     'The signed sum can only be calculated after each interval’s contribution is available.',
     'Work from the raw time stamps toward one coordinate.',
     'Every trapezoid uses two adjacent heights and the interval between them.',
-    'Sorting defines neighbors. Their time gaps set the widths. Mean endpoint velocity times width gives each signed area, which adds to the starting position.'),
+    'Sorting defines neighbors. Their time gaps set the widths. Mean endpoint velocity times width gives each signed area, which adds to the starting position.'), ()=>order(
+    'A straight velocity segment crosses zero. Arrange the steps for computing distance traveled from its two endpoint readings.',
+    ['Locate the zero crossing by interpolation.','Split the interval at that crossing.','Compute the signed area of each resulting triangle.','Add the two area magnitudes.'],
+    'The crossing must be located before it can divide the interval into signed regions.',
+    'The wrong order can cancel two parts of the route.',
+    'Calculate the separate areas before taking their magnitudes.',
+    'At the zero crossing the direction changes. Splitting there produces one triangle per direction. Their absolute areas add to the distance, while their signed sum gives displacement.')),
   exam:({b,pick})=>{
     const k=pick(3,6,9), t=b?3:2
     const x=k*t**3/3
@@ -357,7 +493,7 @@ const accumulation=book(calculus+'5-4-integration-formulas-and-the-net-change-th
 
 
 const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise is an idealized design problem. Use the stated feasible range including its endpoints. Hold unspecified constraints fixed.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A camera must travel ${b?3:4} m without exceeding 2 m/s. The editor wants the shortest possible move. What is the objective?`,
     'Minimize elapsed time.',
     [['Minimize the distance traveled.','The marks fix the required travel. The editor wants to reduce the time between them.','objective'],
@@ -366,7 +502,16 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
     'Identify which quantity makes one acceptable take preferable to another.',
     'The position and speed rules decide whether a take is allowed. The editor compares take lengths.',
     'The objective is the elapsed time. The distance requirement and speed limit describe the feasible moves.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A positioning stage must finish in at most 3 s. Among commands that arrive on time, the designer wants the smallest peak motor current. What is the role of the 3 s requirement?',
+    'An upper bound on the allowed time.',
+    [['A target that all commands must hit exactly.','Finishing earlier also meets an upper limit.','bound'],
+     ['The quantity to make as small as possible.','A faster command can draw more peak current. Check which quantity the designer wants to minimize.','objective'],
+     ['A lower bound on the allowed time.','A lower bound would forbid finishing early and allow finishing late.','inequality']],
+    'Decide which commands a technician must discard immediately.',
+    'A feasible command must satisfy t ≤ 3 s. Rank the survivors by their peak current.',
+    'Three seconds limits the acceptable set. A 2 s command and a 3 s command both qualify, and the lower peak current wins.',
+    {purpose:'model'})),
   concept:({b})=>one(
     `The predicted drive loss decreases over the entire allowed interval ${b?'2 to 6':'3 to 8'} s. The curve has no stationary point there. Where is the minimum loss?`,
     b?'At 6 s':'At 8 s',
@@ -413,7 +558,7 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       `The feasible root is t = ${r} s. The derivative switches from negative to positive there, and J = ${2*r} is below both endpoint costs ${1+k} and ${fmt(8+k/8)}.`,
       {min:1,max:8,label:'Best duration'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const B=pick(24,32,40,36), x=B/4
     return calc(
       `A cable tray is folded from a sheet ${B} cm wide. Two equal vertical flanges of height h leave a flat base ${B} − 2h cm wide. Which h gives the largest open rectangular cross-sectional area? Ignore bend radii.`,
@@ -424,7 +569,19 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       `A(h) = ${B}h − 2h². Its derivative is ${B} − 4h.`,
       `Setting the derivative to zero gives h = ${x} cm. The base is ${2*x} cm. The area curve opens downward and both extreme folds enclose zero area.`,
       {min:0,max:B/2,label:'Flange height'})
-  },
+  }, ({pick})=>{
+    const size=pick(30,33,45,42), h=size/6
+    return calc(
+      `A packer cuts identical squares from the four corners of a square sheet ${size} cm on a side, then folds up the edges into an open box. Which corner cut size gives the greatest internal volume?`,
+      'cm',h,[
+        [size/4,'That choice maximizes one side area. Volume includes a second base dimension that also shrinks.','objective'],
+        [size/2,'The remaining base has zero width. Evaluate the volume before choosing this stationary point.','endpoint'],
+        [size/3,'An increase of 1 cm in height takes 2 cm from each base dimension. Count the cuts at both ends.','geometry']],
+      'Let the cut size be x. Sketch the square bottom remaining between opposite cuts.',
+      `V = x(${size} − 2x)². Its derivative factors as (${size} − 2x)(${size} − 6x). Include the limiting flat shapes when comparing candidates.`,
+      `At 0 and ${size/2} cm the volume vanishes. The interior stationary point x = ${h} cm leaves a base ${size-2*h} cm on a side and gives ${h*(size-2*h)**2} cm³. The derivative changes from positive to negative there.`,
+      {label:'Corner cut size',min:0,max:size/2,assumptions:'Negligible sheet thickness and fold radii. Cut size is the side of each removed square. The edges fold to 90°.'})
+  }),
   test1:({b,pick})=>{
     const v=pick(3,4,5), a=b?2:1
     const d=v*(6-a)
@@ -440,27 +597,35 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       {min:0,label:'Maximum travel',...(b?{figure:table(['Duration','Command'],[['2 s','From rest to peak'],['2 s','Hold peak'],['2 s','To rest'],['Speed cap',v+' m/s']],'Fixed six-second move.')}:{})})
   },
   test2:({b,pick})=>{
-    const s=pick(1,2,3), D=b?10:8
-    const best=D+s
+    const best=pick(1,2,3)+(b?10:8)
     return one(
-      b?'The motor must stay within both listed limits. Which candidate minimizes time?':
-        `The move must use at most 12 J and keep peak speed at or below 2 m/s. Select the shortest feasible row.`,
+      b?`The controller caps a move at 15 J and 3 m/s. Trials lasting ${best-1} and ${best} s both peaked at 3 m/s and used 18 and 15 J respectively. At a peak of 2 m/s, the ${best+1} s trial used 12 J and the ${best+2} s trial used 11 J. Choose the shortest feasible trial.`:
+        'The move must use at most 12 J and keep peak speed at or below 2 m/s. Select the shortest feasible row.',
       `${best} s`,
-      [[`${best-1} s`,'The shortest row exceeds one limit. Check both columns before ranking times.','constraint'],
-       [`${best+1} s`,'This row passes both limits. Compare it with the next shorter candidate.','objective'],
-       [`${best+2} s`,'The lowest effort alone does not meet the objective. Rank by duration after filtering.','objective']],
-      'Strike through each row that violates either bound.',
+      [[`${best-1} s`,'The shortest trial violates one limit. Check its peak speed and energy separately.','constraint'],
+       [`${best+1} s`,'This trial passes both limits. Compare it with the next shorter candidate.','objective'],
+       [`${best+2} s`,'The least energy belongs to a longer trial. Rank by duration after filtering.','objective']],
+      'Cross out any time that violates either bound.',
       'A value equal to a stated maximum still passes.',
-      `The ${best-1} s option exceeds the ${b?'energy':'speed'} cap. The ${best} s row sits on both limits and is faster than the remaining feasible choices.`,
-      {purpose:'interpretation',figure:b?table(['Setting','Time (s)','Energy (J)','Peak (m/s)'],[['Limit','—',15,3],['K',best+1,12,2],['L',best,15,3],['M',best-1,18,3],['N',best+2,11,2]],'Tested settings and maximum allowed energy and speed.'):table(['Time (s)','Peak (m/s)','Energy (J)'],[[best-1,2.5,11],[best,2,12],[best+1,1.8,10],[best+2,1.6,9]],'Measured settings for the same move.')})
+      `The ${best-1} s option exceeds the ${b?'energy':'speed'} cap. The ${best} s trial sits on both limits and is faster than either remaining feasible choice.`,
+      {purpose:'interpretation',...(!b?{figure:table(['Time (s)','Peak (m/s)','Energy (J)'],[[best-1,2.5,11],[best,2,12],[best+1,1.8,10],[best+2,1.6,9]],'Measured settings for the same move.')}:{})})
   },
-  mixed:({b})=>order(
+  mixed:twoApplications(({b})=>order(
     `A controller can only realize a finite set of ${b?'sample intervals':'ramp durations'}. Put the selection procedure in order to find the lowest-energy setting that satisfies both travel and speed rules.`,
     ['List the settings the controller can produce.','Evaluate speed and travel for each listed setting.','Discard rows that violate a limit.','Rank surviving rows by energy.'],
     'Comparing energy before checking travel and speed can favor an unusable command.',
     'Begin with settings the controller can represent.',
     'Feasibility uses speed and travel. The energy objective ranks the survivors.',
-    'List the realizable settings, calculate the constraints, exclude the violations and compare energy among the remaining settings.'),
+    'List the realizable settings, calculate the constraints, exclude the violations and compare energy among the remaining settings.'), ()=>one(
+    'A machine has several settings with the same minimum energy. All meet the travel and speed rules. Production adds a second priority of lowest cycle time among energy minimizers. Which selection respects both priorities?',
+    'Choose the fastest of the tied minimum-energy settings.',
+    [['Pick the fastest feasible setting in the whole list.','A faster row may use more energy and lose the first comparison.','objective'],
+     ['Add energy in joules to cycle time in seconds.','The numerical sum changes if either unit changes. The stated policy gives priority to energy.','dimension'],
+     ['Keep the first feasible row.','Feasibility alone says nothing about either objective.','constraint']],
+    'Use the first priority to narrow the candidate list.',
+    'Only rows tied on the first objective advance to the second comparison.',
+    'First keep the feasible rows with minimum energy. Within that set, choose the shortest cycle. This preserves the energy result while resolving the tie.',
+    {purpose:'model'})),
   exam:({b})=>one(
     `A faster command cuts travel time by ${b?10:15}% while raising energy use by ${b?20:25}%. Both commands satisfy every hard constraint. Without an objective or preference, which is the better design?`,
     'Neither can be ranked above the other from these facts alone.',

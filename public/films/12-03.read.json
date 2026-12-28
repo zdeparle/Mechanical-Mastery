@@ -1,6 +1,6 @@
 {
   "id": "12-03",
-  "version": "079c78b99e1ba1cf",
+  "version": "6cd564d6db70bf3c",
   "title": "The missing fourth perimeter",
   "chapters": [
     {
@@ -35,7 +35,7 @@
         "The design file calls for 39.90 mm.",
         "Suppose the print loses half a percent of that width.",
         "Multiply by the fraction left after shrinkage.",
-        "Now subtract the full process bound to find the smallest allowed body.",
+        "Subtract the full 0.08 mm process bound for the smallest body.",
         "We have about 39.62 mm left."
       ],
       "figure": {
@@ -84,7 +84,8 @@
         "The wall is short by roughly ninety micrometers.",
         "Increase the drawing width by two tenths of a millimeter.",
         "We gain the wall thickness we needed.",
-        "The tightest sliding gap almost disappears."
+        "The tightest sliding gap almost disappears.",
+        "The closest pair has just 0.0005 mm of gap. We need at least 0.10 mm."
       ],
       "figure": {
         "camera": "diagram",
@@ -92,7 +93,7 @@
           "bead": 0.45,
           "paths": 4,
           "pocket": 36.2,
-          "cad": 39.9,
+          "cad": 40.1,
           "shrink": 0.5,
           "tolerance": 0.08
         },
@@ -132,7 +133,9 @@
         "The ideal pitch is only an estimate of how a slicer places neighboring lines.",
         "Inspect the proposed toolpath and print a test wall.",
         "A pocket shifted to one side would make one wall thinner.",
-        "Which alignment tolerance is missing from this calculation?"
+        "Which alignment tolerance is missing from this calculation?",
+        "Specify the position of the pocket center relative to the outer faces.",
+        "An offset takes space from one wall and gives it to the other."
       ],
       "figure": {
         "camera": "diagram",

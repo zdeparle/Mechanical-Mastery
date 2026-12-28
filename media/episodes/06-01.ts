@@ -51,6 +51,9 @@ const episode:Episode={
         'The pin force turns the piece clockwise. The exposed face must oppose that turn.',
         say('At 0.49 m the moment is 50 times 0.49.', 'At zero point four nine meters the moment is fifty times zero point four nine.'),
         say('That’s 24.5 N·m, counterclockwise.', 'That’s twenty four point five newton meters, counterclockwise.'),
+        'There’s a useful check on units here.',
+        'The slope of moment against position has units of force.',
+        'In a region with constant shear the moment graph must be a straight line.',
       ],
     },
     {
@@ -87,6 +90,8 @@ const episode:Episode={
         'The load stayed the same. Its position changed the demand on the metal.',
         'A real wheel spreads pressure over a small contact patch.',
         'How would that change the vertical step in the shear graph?',
+        'A finite pressure would spread the drop across the width of the contact.',
+        'Integrating that pressure over the footprint still gives the wheel load.',
       ],
     },
   ],

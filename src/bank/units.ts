@@ -11,7 +11,7 @@ function normalize(unit: string) {
     .replace(/[⋅∙*×.]/gu,'·')
     .replace(/\s*([·/^])\s*/gu,'$1')
     .replace(/\(\s+/gu,'(').replace(/\s+\)/gu,')')
-    .replace(/°\s+([CF])/gu,'°$1')
+    .replace(/°\s+([CFR])/gu,'°$1')
     .replace(/([a-zA-Z)])\^(-?1|[2-5])\b/gu,'$1$2')
     .replace(/\s+/gu,'·')
 }
@@ -70,6 +70,27 @@ add('entropy or heat capacity', [1,'J/K|J/°C'],[1e3,'kJ/K|kJ/°C'])
 add('amount of substance', [1,'mol'],[1e-3,'mmol'])
 add('count', [1,'count|cycles|teeth|parts'])
 
+// Exact factors from the international inch, avoirdupois pound and
+// conventional standard gravity. Keep US gallons explicit in written input.
+// NIST SP 811 Appendix B.8 distinguishes mass, force and force moments.
+const inch=.0254, foot=12*inch, pound=.45359237
+const poundForce=pound*9.80665, psi=poundForce/inch**2, gallon=231*inch**3
+add('area',[foot**2,'ft²'])
+add('volume',[inch**3,'in³'],[foot**3,'ft³'],[gallon,'US gal'])
+add('volume per time',[gallon/60,'US gal/min|US gpm'],[foot**3/60,'ft³/min|cfm'],[foot**3,'ft³/s'])
+add('second moment of area',[inch**4,'in⁴'],[foot**4,'ft⁴'])
+add('velocity',[foot,'ft/s'],[inch,'in/s'],[foot/60,'ft/min'],[inch/60,'in/min'])
+add('acceleration',[foot,'ft/s²'],[inch,'in/s²'])
+add('mass',[pound,'lb|lbm'],[pound/16,'oz'])
+add('density',[pound/foot**3,'lb/ft³|lbm/ft³'])
+add('force',[poundForce,'lbf'],[1000*poundForce,'kip'],[9.80665,'kgf'])
+add('moment',[poundForce*foot,'ft·lbf|lbf·ft|ft-lbf|lbf-ft'],
+  [poundForce*inch,'in·lbf|lbf·in|in-lbf|lbf-in'],[1e-3,'mN·m'],[1e-6,'N·μm|μN·m'])
+add('power',[550*poundForce*foot,'hp'],[poundForce*foot,'ft·lbf/s'])
+add('pressure or stress',[psi,'psi|lbf/in²'],[1e3*psi,'ksi|kip/in²'],[101325,'atm'])
+add('force per length',[poundForce/inch,'lbf/in'],[poundForce/foot,'lbf/ft'])
+add('temperature',[5/9,'°R|degR'])
+
 export type Parsed = { value: number } | { error: string; pattern: string }
 
 export function parseQuantity(raw: string, unit: string): Parsed {
@@ -88,11 +109,23 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   const suffix = match[2].trim()
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
+  if (target.dimension==='force' && from?.dimension==='mass') return {
+    error:'That unit reports mass. Use a force unit such as N, kN or lbf. Converting a mass to its weight also requires the local gravity.',
+    pattern:'unit',
+  }
+  if (target.dimension.startsWith('volume') && /^(gal|gpm|gal\/min)$/iu.test(suffix)) return {
+    error:'US and imperial gallons differ. Specify US gal or US gal/min, or convert the reading to liters or liters per minute.',
+    pattern:'unit',
+  }
+  if ((target.dimension==='moment'||target.dimension==='energy') && /^(?:(?:ft|in)[·-]?lb|lb[·-]?(?:ft|in))$/u.test(normalize(suffix))) return {
+    error:'Specify pound-force in that product. For example, use ft·lbf or in·lbf.',
+    pattern:'unit',
+  }
   // NIST SP 330 §2.3.4. Work may be reported in N·m. Reporting a moment
   // in joules obscures the physical quantity and should invite a unit repair.
   if (target.dimension==='energy' && from?.dimension==='moment') from={...from,dimension:'energy'}
   if (target.dimension==='moment' && from?.dimension==='energy') return {
-    error:'A joule measures energy. Report this moment as force times perpendicular distance, in '+unit+' or an equivalent unit.',
+    error:'That unit describes energy. Report this moment as force times perpendicular distance, in '+unit+' or an equivalent unit.',
     pattern:'unit',
   }
   if (target.dimension==='viscous coefficient' && from?.dimension==='mass flow') from = {...from, dimension:target.dimension}
@@ -103,8 +136,10 @@ export function parseQuantity(raw: string, unit: string): Parsed {
     error: unit ? 'Check the unit for ' + target.dimension + '. Use ' + unit + ' or an equivalent unit.' : 'Enter a dimensionless ratio or a percentage.',
     pattern:'unit'
   }
-  const value = (given*from.scale + (from.offset-target.offset))/target.scale
-  return Number.isFinite(value) ? { value } : bad
+  const offset=from.offset-target.offset
+  const value = offset===0 ? given*(from.scale/target.scale) : (given*from.scale+offset)/target.scale
+  if (!Number.isFinite(value) || (value===0 && given!==0 && offset===0)) return bad
+  return { value }
 }
 
 export function close(value: number, wanted: number, field: Pick<Field,'abs'|'rel'>) {

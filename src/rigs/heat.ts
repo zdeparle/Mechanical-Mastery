@@ -1,15 +1,17 @@
-import { convection, cooling, finite, nonnegative, positive, radiation } from './physics'
+import { convection, cooling, finite, nonnegative, positive, radiation, range, transitionGap } from './physics'
 import { control,eq,fmt,lerp,metric,plot,pointSeries,preset,rig,select,series,source } from './factory'
 import { contactDrawing, convectionDrawing, exchangeDrawing, transientDrawing } from './enclosure'
 import type { Point,Values } from './types'
 
 const heatRef=source('OpenStax University Physics II, heat transfer mechanisms','https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer')
 const finRef=source('MIT Unified Engineering, heat transfer from a fin','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html')
-const thermal=source('Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3','https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf')
+const thermal=source('MIT Unified Engineering, thermal resistance circuits','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node118.html')
+const emissivityRef=source('MIT Unified Engineering, Kirchhoff’s law and real bodies','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node135.html')
+const sinkRef=source('MIT 6.622, thermal modeling and heat sinking','https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec16_hand.pdf')
 const C=60,panelArea=.02
-const area=(fins:number,efficiency=.8)=>panelArea+fins*efficiency/1e4
+const area=(fins:number,efficiency=.8)=>panelArea+nonnegative(fins)*range(efficiency)/1e4
 const rad=(v:Values,T:number)=>radiation(v.emissivity,panelArea,T+273.15,v.ambient+273.15)
-const coefficient=control('h','Film coefficient h','W/(m²·K)',5,60,1)
+const coefficient=control('h','Film coefficient h','W/(m²·K)',5,60,.5)
 const extraArea=control('fins','Total fin area','cm²',0,800,25)
 const air=control('ambient','Ambient','°C',-10,45,1)
 const power=control('power','Dissipation','W',0,30,1)
@@ -21,7 +23,7 @@ export function contactPad({area,thickness,k,contact}:Values) {
 }
 export function heatLoss(v:Values,T:number) {
   const air=convection(v.h,area(v.fins),T,v.ambient),rays=rad(v,T)
-  return {air,rays,net:v.power-air-rays}
+  return {air,rays,net:nonnegative(v.power)-air-rays}
 }
 /** Exact linear step or a step-doubled fourth-order integration of nonlinear radiation.
  * Restrict integration to the lab's 300 s experiment and compare order-four estimates.
@@ -30,7 +32,9 @@ export function advanceThermal(v:Values,T:number,seconds:number) {
   nonnegative(seconds)
   if(seconds>300)throw new RangeError('Maximum thermal run is 300 seconds.')
   const UA=positive(v.h)*area(v.fins)
-  if(!v.emissivity)return cooling(T,v.ambient+v.power/UA,seconds,C/UA)
+  positive(T+273.15)
+  positive(v.ambient+273.15)
+  if(range(v.emissivity)===0)return cooling(T,v.ambient+nonnegative(v.power)/UA,seconds,C/UA)
   const rate=(x:number)=>heatLoss(v,x).net/C
   const step=(x:number,h:number)=>{
     const a=rate(x),b=rate(x+h*a/2),c=rate(x+h*b/2),d=rate(x+h*c)
@@ -46,6 +50,7 @@ export function advanceThermal(v:Values,T:number,seconds:number) {
   return value
 }
 export function heatTrace(v:Values):Point[] {
+  range(v.duration,0,300)
   const points:Point[]=[[0,v.start]]
   let temp=v.start
   for(let i=1;i<=60;i++){
@@ -62,14 +67,14 @@ function fitError(estimate:Point[],reference:Point[]) {
 const conduction=rig({
   id:'11-01',assembly:true,title:'The cooler with a hot seam',
   question:'Would twice the conductivity cut the temperature rise in half if the joint is poorly seated?',
-  instruction:'Reduce contact resistance first. Then improve the pad. Read the two drops separately at the same heat rate.',
+  instruction:'Reduce joint resistance from 0.50 K/W to zero. Compare the joint and pad temperature drops. Where does the remaining rise come from?',
   controls:[control('contact','Joint resistance','K/W',0,1.5,.05),control('thickness','Pad thickness','mm',.5,5,.1),control('k','Pad conductivity','W/(m·K)',.5,10,.1),control('area','Contact area','cm²',50,200,5),power,control('sink','Sink base','°C',10,60,1)],
   defaults:{contact:.5,thickness:2,k:.8,area:100,power:20,sink:35},
   presets:[preset('Poor fit',{contact:1.2}),preset('Perfect contact',{contact:0}),preset('Twice k',{k:1.6})],
   assumptions:'One-dimensional steady conduction from electronics through a pad and a lumped interface to a fixed sink. All heat takes this path. The joint value is total K/W at the selected area. The layer thickness is exaggerated.',
   limit:'A small chip on a large plate has spreading resistance. Contact pressure, roughness and area can change the actual contact resistance.',
   sign:'Power is positive toward the sink. Drops are upstream minus downstream. Each frame is a separate steady power setting, not a transient.',
-  sources:[heatRef,thermal,source('Wright State, conduction and thermal contact resistance','https://www.cecs.wright.edu/~sthomas/htchapter03.pdf#page=13')],
+  sources:[heatRef,thermal,sinkRef],
   formula:eq`T_s-T_b=\dot Q\left(\frac{L}{kA}+R_c\right)`,
   symbols:'Tₛ is source temperature and Tᵦ sink base in °C. Heat rate Q̇ is in W. L is thickness in m, A in m², conductivity k in W/(m·K) and joint R꜀ in K/W.',
   derive:'The same watts cross each layer at steady state. Multiply the heat rate by each thermal resistance to get its temperature drop, then add the drops along the path.',
@@ -91,7 +96,7 @@ const conduction=rig({
 const convectionRig=rig({
   id:'11-02',assembly:true,title:'A quiet cooling fan',
   question:'Can extra fin area replace a stronger airflow? Count how much surface really participates.',
-  instruction:'Change the heat transfer coefficient h, then add fins. Lower their efficiency to account for cooler tips.',
+  instruction:'Double the film coefficient from 20 to 40 W/(m²·K). Compare the base temperature and its rise above air. Which reading falls by half?',
   controls:[coefficient,extraArea,control('efficiency','Fin efficiency','',.1,1,.05),power,air],
   defaults:{h:20,fins:500,efficiency:.8,power:20,ambient:25},
   presets:[preset('Bare panel',{fins:0}),preset('Double airflow coefficient',{h:40}),preset('Lossy fins',{efficiency:.4})],
@@ -120,14 +125,14 @@ const convectionRig=rig({
 const radiating=rig({
   id:'11-03',assembly:true,title:'The finish that trades heat',
   question:'A black camera faces a hotter wall. Does a high-emissivity coating still cool it?',
-  instruction:'Raise the surroundings above the case temperature. Compare the outgoing and absorbed rates. Then turn down emissivity.',
+  instruction:'Change emissivity from 0.90 to 0.30. Read emitted and absorbed power separately. What determines the sign of net outward power?',
   controls:[finish,control('surface','Case temperature','°C',0,140,1),control('surroundings','Wall temperature','°C',-25,120,1),control('area','Exposed area','cm²',50,500,10)],
   defaults:{emissivity:.9,surface:80,surroundings:25,area:200},
   presets:[preset('Polished surface',{emissivity:.1}),preset('Hot wall',{surroundings:105}),preset('Equilibrium',{surface:25})],
   assumptions:'A diffuse gray surface sees a much larger black enclosure with view factor 1. Thermal absorptivity equals emissivity. Prescribed uniform temperatures. Playback sweeps the case from wall temperature to the setpoint.',
   limit:'Two small facing plates need view factors and reflections. Visible color alone does not specify infrared emissivity.',
   sign:'Net positive means heat leaves the case. The fourth powers use absolute kelvin temperatures. Incoming power here means absorbed radiation.',
-  sources:[heatRef,thermal],
+  sources:[heatRef,source('MIT Unified Engineering, ideal radiators','https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node134.html'),emissivityRef],
   formula:eq`\dot Q=\varepsilon\sigma A(T_s^4-T_w^4)`,
   symbols:'ε is emissivity. σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴). Area A in m². Surface Tₛ and wall T𝓌 in K are each entered in °C plus 273.15. Heat rate in W.',
   derive:'Subtract two exchanges. The case emits in proportion to its absolute temperature to the fourth power. It absorbs the same fraction of black enclosure radiation at the wall temperature. Equal temperatures cancel exactly.',
@@ -153,14 +158,14 @@ const radiating=rig({
 const coolingRig=rig({
   id:'11-04',assembly:true,title:'The cooldown fingerprint',
   question:'After one time constant, has the camera lost half its temperature excess, all of it, or something else?',
-  instruction:'Compare the case to the air at 60 s. Switch on the simulated reference and tune h until the curves agree. Add power and surface radiation for a new run.',
+  instruction:'Run once with h = 20 and once with h = 40 W/(m²·K). At 60 s compare the remaining temperature excess above 20 °C air and the convection time.',
   controls:[coefficient,extraArea,finish,power,air,control('start','Initial case','°C',10,120,1),control('duration','Record length','s',10,300,5),select('trace','Simulated reference','Hidden','Show fit target')],
   defaults:{h:20,fins:375,emissivity:0,power:0,ambient:20,start:80,duration:60,trace:0},duration:7,
   presets:[preset('One time constant',{}),preset('Fit the decay',{trace:1,h:12}),preset('Warm studio',{start:35,ambient:35,duration:180,power:20,h:12,fins:375,emissivity:.1}),preset('Zero excess',{start:20})],
-  assumptions:'One uniform thermal node, C = 60 J/K, constant power, h and surroundings. The 200 cm² case radiates to a large black enclosure at air temperature. Convection also sees fins at efficiency 0.80. Neglect fin heat capacity and radiation. The optional target is a simulation with a hidden h.',
+  assumptions:'One uniform thermal node, C = 60 J/K, constant power, h and surroundings. The 200 cm² case radiates to a large black enclosure at air temperature. Convection also sees fins at efficiency 0.80. Omit heat storage and radiation by the fins alone. The simulated fit target uses a hidden h. Changing any other test input regenerates both traces at the new settings.',
   limit:'Internal temperature gradients or changing flow can defeat this fit. Check a small Biot number, often below 0.1 for a lumped estimate. Radiation makes the exact decay nonlinear.',
   sign:'Heat losses are positive outward. Stored power is input minus both losses. The quoted time constant includes convection only. Fit error is the root-mean-square difference at 61 sample times.',
-  sources:[heatRef,finRef,thermal,source('FIU, transient lumped capacitance and Biot number','https://web.eng.fiu.edu/LEVY/images/Stanford-ME%20Courses/Summary%20notes%20Heat%20Transfer.pdf#page=2')],
+  sources:[heatRef,finRef,emissivityRef,source('BYU ME 340, lumped capacitance and Biot number','https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf')],
   formula:eq`C\frac{dT}{dt}=P-hA_{\rm eff}(T-T_a)-\varepsilon\sigma A_b(T^4-T_a^4),\quad \tau_c=\frac{C}{h A_{\rm eff}}`,
   symbols:'C in J/K, input P in W, t in s, h in W/(m²·K), Aₑff = Aᵦ + 0.8 A𝒻 in m². Use K for radiation. σ is the Stefan–Boltzmann constant. With no power or radiation, T = Tₐ + (T₀ − Tₐ) exp(−t/τ꜀).',
   derive:'Energy stored changes by net power times a small interval. With only convection, the slope of excess temperature is proportional to its negative value. Each time constant leaves 1/e of the excess. For radiation we integrate the balance and check against smaller time steps.',
@@ -169,11 +174,21 @@ const coolingRig=rig({
     const seconds=t*v.duration,temp=advanceThermal(v,v.start,seconds),loss=heatLoss(v,temp)
     const estimate=heatTrace(v),reference=v.trace?heatTrace({...v,h:simulatedH}):null
     const tauC=C/(v.h*area(v.fins)),error=reference?fitError(estimate,reference):0
+    const rate=Math.abs(loss.net)
+    const storage=rate===0?'Stored energy is steady at this instant.':
+      `Stored energy is ${loss.net>0?'increasing':'decreasing'} at ${rate<.005?'less than 0.005':fmt(rate)} W.`
     return {
       metrics:[metric('T','Temperature','°C',temp),metric('time','Elapsed','s',seconds),metric('tau','Convection time','s',tauC),metric('air','Convection out','W',loss.air),metric('radiation','Radiation out','W',loss.rays),metric('net','Stored power','W',loss.net),...(reference?[metric('error','Fit error','K',error,3)]:[])],
       plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),pointSeries('Ambient',[[0,v.ambient],[v.duration,v.ambient]])],seconds)],
-      description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C with ${fmt(loss.net)} W going into storage. ${reference?'The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
-      feedback:!v.power&&v.start===v.ambient?'There is no driving difference. Try a hotter start before fitting h.':reference?error<=.5?'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.':'Compare the steepness early in the trace. A slow cooldown suggests raising h if all other properties are known.':v.emissivity?'The radiative term changes with absolute temperature. The convection time alone no longer predicts the whole curve.':v.power?'A powered node approaches air temperature plus P divided by hA. It can warm or cool toward that value.':`After ${fmt(tauC)} s, about 37% of the original temperature difference remains.`
+      description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C. ${storage}${reference?' The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
+      feedback:!v.power&&v.start===v.ambient?'The case stays at air temperature for every h. Start warmer or cooler before fitting the coefficient.':
+        reference&&transitionGap(error,.5,Math.max(Math.abs(v.start),Math.abs(v.ambient)))<=0?'The full curve fits within 0.50 K RMS. Check that area and heat capacity were independently known.':
+        reference&&v.start===v.ambient?'Both curves start at the same heating rate, P/C. Compare their later temperatures. A larger h limits the rise.':
+        reference&&v.start<v.ambient?'Air initially heats the colder case. A larger h makes the first rise steeper. Compare the first samples with the target.':
+        reference?'The warm case initially loses heat to air. A larger h sends more power out and reduces the initial temperature slope.':
+        v.emissivity?'The radiative term changes with absolute temperature. The convection time alone no longer predicts the whole curve.':
+        v.power?'A powered node approaches air temperature plus P divided by hA. It can warm or cool toward that value.':
+        `After ${fmt(tauC)} s, about 37% of the original temperature difference remains.`
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -189,12 +204,14 @@ const coolingRig=rig({
     answer:{h:24,trace:1},
     alternate:{h:15,fins:500,emissivity:.9,power:20,ambient:35,start:35,duration:180},
     review:'A fitted h of 24 W/(m²·K) reproduces the target with known area and capacity. In the studio I use 500 cm² of fins, h = 15 and ε = 0.90. The computed case reaches 53.54 °C after 180 s. That passes a timed test only. I would check internal gradients and run to steady operation.',
+    tradeoff:'A coefficient of 23.5 W/(m²·K) also fits the first record, with 0.376 K RMS error. The tolerance admits several estimates. In the studio, using the full 16 W/(m²·K) lowers the 180 s reading to 52.66 °C and leaves no further increase available under the brief.',
     check:(v,twist)=>{
       if(!twist) {
         if(!v.trace||v.start!==80||v.ambient!==20||v.duration!==60||v.fins!==375||v.emissivity||v.power)
           return {pass:false,reason:'Choose “Fit the decay” and vary only h.'}
         const error=fitError(heatTrace(v),heatTrace({...v,h:simulatedH}))
-        return {pass:error<=.5,reason:error<=.5?`The 61 samples differ by ${fmt(error,3)} K RMS.`:'Focus on the early slope. Does your model remove too much heat or too little?'}
+        const pass=transitionGap(error,.5,80)<=0
+        return {pass,reason:pass?`The 61 samples differ by ${fmt(error,3)} K RMS.`:'Focus on the early slope. Does your model remove too much heat or too little?'}
       }
       if(v.start!==35||v.ambient!==35||v.duration!==180||v.power!==20)
         return {pass:false,reason:'Restore “Warm studio” with a 35 °C start and air, 20 W input and 180 s duration.'}

@@ -74,6 +74,8 @@ const episode:Episode={
         'The cable never crosses this smaller boundary.',
         'Now isolate the sled. The instrument pushes back and down.',
         'These two opposite contact forces belong on different diagrams.',
+        say('Add the two horizontal net forces. About 15 N plus 3 N recovers our 18 N.', 'Add the two horizontal net forces. About fifteen newtons plus three newtons recovers our eighteen newtons.'),
+        'That closes the force balance across both bodies.',
       ],
     },
     {
@@ -87,6 +89,8 @@ const episode:Episode={
         'Its horizontal force now points left.',
         'Loosen the mount and the case might slip.',
         'Which step in our calculation would you lose first?',
+        'We could no longer give the instrument the same acceleration as the sled.',
+        'We’d need a separate account of the contact during sliding.',
       ],
     },
   ],

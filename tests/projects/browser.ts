@@ -1,24 +1,28 @@
 /** Run with node --import tsx tests/projects/browser.ts against a local development or preview server. */
 import assert from 'node:assert/strict'
-import { chromium } from 'playwright'
+import { base, isolatedPage, launchLocal } from '../rigs/local'
 import { cases } from '../../src/projects/review'
 import type { ProjectKey } from '../../src/projects/types'
 
-const base = new URL(process.env.MM_TEST_URL ?? 'http://127.0.0.1:5274')
-assert.ok(['localhost', '127.0.0.1'].includes(base.hostname))
-const browser = await chromium.launch({ headless: true, channel: process.env.MM_BROWSER_CHANNEL || 'chrome' })
+const browser = await launchLocal()
 const errors: string[] = []
-const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
-page.setDefaultTimeout(6000)
-await page.route('**/*', (route) =>
-  new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort(),
-)
-page.on('pageerror', (e) => errors.push(e.message))
+const page = await isolatedPage(browser, errors)
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 const heading = (name: string) => page.getByRole('heading', { name, exact: true })
 const verifyWidth = async () => {
   const [screen, width] = await page.evaluate(() => [window.innerWidth, document.body.scrollWidth])
   assert.ok(width <= screen + 1, `${page.url()} body scroll width ${width} exceeds ${screen}`)
+}
+const auditAccessibility = async () => {
+  if (process.env.MM_PROJECT_AXE !== '1') return
+  const { AxeBuilder } = await import('@axe-core/playwright')
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  assert.deepEqual(
+    result.violations.map((v) => ({ id: v.id, selectors: v.nodes.map((n) => n.target) })),
+    [],
+  )
 }
 const casesToTry: ProjectKey[] = ['rover', 'ghost', 'cooling']
 const saved: string[] = []
@@ -57,7 +61,18 @@ try {
         }
       }
       const form = page.locator('form').filter({ has: heading('Defend your choice') })
-      const check = c.run(option.values).test
+      const report = c.run(option.values)
+      const sensitivity = report.tables.at(-1)!
+      const fold = page.locator('summary').filter({ hasText: sensitivity.title })
+      await fold.click()
+      const table = page.getByRole('region', { name: sensitivity.title })
+      await table.waitFor()
+      assert.equal(await table.locator('tbody tr').count(), 3)
+      await page.getByText(/Ungraded sensitivity test/).waitFor()
+      await verifyWidth()
+      await auditAccessibility()
+      await fold.click()
+      const check = report.test
       await form.getByRole('radio').nth(check.answer).check()
       await form.locator('input[maxlength="100"]').fill(String(check.target) + ' ' + check.unit)
       await form
@@ -76,6 +91,7 @@ try {
       await button('Inspect ' + option.name.toLowerCase()).click()
       await heading(option.name).last().waitFor()
       await verifyWidth()
+      await auditAccessibility()
       if (!changed) {
         await button('Try the changed brief').click()
         await heading('Defend your choice').waitFor()

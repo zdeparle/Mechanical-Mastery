@@ -2,8 +2,8 @@ import {useState,useRef,useEffect,useLayoutEffect} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {vault,useVault,usePrefs,useReduced} from '../core/vault'
 import {Link,go,readable,safeRoute} from '../core/route'
-import {amend,edit,submit,getReport,openSheet,probe,assist,gradePractice,markExplanation,variant} from '../core/cards'
-import {duplicates,expired,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate} from '../core/sheets'
+import {amend,edit,submit,getReport,openSheet,probe,assist,gradePractice,markExplanation,variant,repairTarget} from '../core/cards'
+import {duplicates,expired,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate,questionId} from '../core/sheets'
 import type {Sheet,Response} from '../core/sheets'
 import {useBook,useJourney,historyRows} from '../core/shelf'
 import {attempted,calendarLabel,first} from '../core/study'
@@ -15,6 +15,7 @@ import {ConfidenceSelect,stamp} from '../ui/controls'
 import {EvidenceFigure,Fields,ReviewItem,Solution,statusText} from '../ui/problem'
 
 const address=(s:Sheet)=>'/session/'+s.id
+const backToLab=(path:string)=>safeRoute(path)&&/^\/(lab|challenge)\//.test(path)
 const labels={lesson:'Lesson quiz',review:'Recall',transfer:'Application',placement:'Starting point',chapter:'Chapter test',cumulative:'Cumulative exam',repair:'Check the repair',mix:'Practice'}
 export function Session({id}:{id:string}){
   useVault()
@@ -68,7 +69,7 @@ function Desk({s}:{s:Sheet}){
   const graded=!!q.graded||q.reveal
   return <div className="page flow problem">
     <div className="between marks">
-      <Back href="/practice">Save & leave</Back>
+      <Back href={s.returnTo.startsWith('/today/session?')&&safeRoute(s.returnTo)?s.returnTo:'/practice'}>Save & leave</Back>
       <div className="row">
         <span className="mini">{labels[s.kind]}{testMode(s.kind)?' / Form '+s.form:''}</span>
         {s.deadline!==0&&<span className={'mono '+(remaining<60?'oxide':'')} role="timer">{stamp(remaining)} left</span>}
@@ -107,7 +108,7 @@ function Desk({s}:{s:Sheet}){
         </div>
       </section>
       <aside className="notes stack">
-        <h3>{s.title}</h3>
+        <h2 className="subhead">{s.title}</h2>
         {quiet?<><div className="marker-grid">
           {s.questions.map((k,j)=><button className="marker" key={j} aria-current={j===i?'step':undefined}
             aria-label={'Question '+(j+1)+(hasResponse(k)?', answered':', unanswered')+(k.flag?', flagged':'')} onClick={()=>jump(j)}>
@@ -121,6 +122,7 @@ function Desk({s}:{s:Sheet}){
           <small>{it.tools.join(' · ')} · About {Math.ceil(it.seconds/60)} min</small>
           <Link href={'/lesson/'+it.skill+'?step=explain'} onClick={()=>{if(!graded)assist(s,false)}}>Review the lesson with help</Link>
         </>}
+        {!quiet&&backToLab(s.returnTo)&&<Link href={s.returnTo}>Return to my setup</Link>}
         <Fold title="Scratch paper"><label className="field">Working notes<textarea maxLength={1800} rows={5} value={q.notes} onChange={e=>patch({notes:e.target.value})}/></label><small>Only the answer fields are scored.</small></Fold>
       </aside>
     </div>}
@@ -139,17 +141,17 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
   const known=a&&e.firsts.some(r=>r.id===a.id)
   const signal=a?.grade.pattern
   const repeated=signal&&e.patterns.includes(signal)
-  const revealedElsewhere=duplicates(q.item,historyRows().filter(r=>r.question!==s.id+'-'+s.index))
+  const revealedElsewhere=duplicates(q.item,historyRows().filter(r=>r.question!==questionId(s)))
   return <div className="stack">
     {revealedElsewhere&&<small>This problem has appeared before. It can refresh your memory, but it can’t add fresh evidence.</small>}
     {a&&<div className="stack-tight inkline" role="status">
-      <h3>{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h3><p>{a.grade.feedback}</p>
+      <h2 className="subhead">{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h2><p>{a.grade.feedback}</p>
       <small>{known&&a.confidence!=='guess'?'First independent attempt':a.confidence==='guess'?'Marked as a guess':'Practice with support or a repeated case'}</small>
       {a.grade.correct&&a.confidence==='guess'&&<label className="field">What decides which model fits here?<textarea rows={2} value={q.reasoning} onChange={e=>patch({reasoning:e.target.value})} maxLength={1200}/></label>}
     </div>}
     {a&&!a.grade.correct&&!q.reveal&&<div className="actions">
       <button className="secondary" onClick={()=>patch({graded:null,confidence:''})}>Revise my answer</button>
-      <Link href={'/repair/'+a.item.skill+'?back='+encodeURIComponent(address(s))}>{repeated?'Check the prerequisite':'Try a short repair'}</Link>
+      <Link href={'/repair/'+a.item.skill+'?back='+encodeURIComponent(repairTarget(s))}>{repeated?'Check the prerequisite':'Try a short repair'}</Link>
     </div>}
     {repeated&&!a?.grade.correct&&<p>This response and one on a different problem fit the same possible error. Try a prerequisite check or continue here.</p>}
     {!a?.grade.correct&&!q.reveal&&<div className="stack-tight coach">
@@ -171,9 +173,10 @@ function PracticeSummary({s}:{s:Sheet}){
   const back=s.returnTo&&safeRoute(s.returnTo)?s.returnTo:''
   const resume=async()=>{
     try{
-      const id=back.split('/')[2],prior=openSheet(id)
-      if(prior)await variant(id,prior.index)
-      go(back)
+      const target=new URL(back,location.origin)
+      const id=target.pathname.split('/')[2],prior=openSheet(id)
+      if(prior)await variant(id,Number(target.searchParams.get('question')??prior.index),Number(target.searchParams.get('case')??0))
+      go(target.pathname)
     }catch{say('The fresh problem didn’t load. Your original question is still saved.')}
   }
   return <div className="page narrow flow problem">
@@ -185,7 +188,7 @@ function PracticeSummary({s}:{s:Sheet}){
       {q.reasoning&&<p>{q.reasoning}</p>}
       <p>{book[q.item.skill].state}{book[q.item.skill].dueDay!==undefined?' · Next check '+calendarLabel(book[q.item.skill].dueDay!):''}</p>
     </Fold>)}</div>
-    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Return with a fresh version</button>:back?<Action href={back}>Return to the repair</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
+    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?'Continue the session':backToLab(back)?'Return to my setup':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
       {book[id].repair&&<Link href={'/repair/'+id}>Check the step I missed</Link>}
       <Link href="/practice">Choose more practice</Link>
     </div>

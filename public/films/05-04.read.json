@@ -1,6 +1,6 @@
 {
   "id": "05-04",
-  "version": "8105ddd936c083c4",
+  "version": "3c2e5c4a85820cd7",
   "title": "Two shafts of equal mass",
   "chapters": [
     {
@@ -10,6 +10,8 @@
         "Line up the marks at both ends of the shaft.",
         "Apply torque slowly. The input mark moves ahead of the output mark.",
         "The coupling can tolerate just two degrees of lag.",
+        "Start with a solid 20 mm shaft, 1 m long, carrying 90 N·m.",
+        "The shear modulus is 80 GPa.",
         "Could you cut the twist in half with the same length and mass of metal?"
       ],
       "decision": {
@@ -37,7 +39,7 @@
         "That clears our 65 MPa limit. What about the alignment?"
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "outer": 20,
           "bore": 0,
@@ -53,7 +55,7 @@
       "description": "For uniform torque the angular lag grows in direct proportion to length. Twist in radians equals torque times length divided by shear modulus and polar second moment of area.",
       "lines": [
         "Each short length adds a little more rotation.",
-        "Multiply torque by length. Divide by the shear modulus and polar moment of area.",
+        "First multiply torque by length. Divide by shear modulus, then by polar moment.",
         "That gives the twist in radians.",
         "Convert to degrees and we find 4.10° over one meter.",
         "The shaft meets the stress limit and misses the alignment requirement."
@@ -108,13 +110,24 @@
       "figure": {
         "camera": "diagram",
         "preset": {
-          "outer": 25,
-          "bore": 60,
+          "outer": 20,
+          "bore": 0,
           "torque": 90,
           "length": 1,
           "modulus": 80
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Solid",
+          "second": "Tube",
+          "preset": {
+            "outer": 25,
+            "bore": 60,
+            "torque": 90,
+            "length": 1,
+            "modulus": 80
+          }
+        }
       }
     },
     {
@@ -126,7 +139,8 @@
         "Both checks pass for this uniform tube.",
         "Open the bore one more step and watch the index marks.",
         "The angular lag exceeds the limit again.",
-        "If the coupling needs a keyway, where would you investigate local stress?"
+        "If the coupling needs a keyway, where would you investigate local stress?",
+        "Start at the root of the slot. The uniform round-shaft model ends there."
       ],
       "figure": {
         "camera": "machine",

@@ -1,5 +1,5 @@
 import {drawConveyor} from './conveyor'
-import { gravity, nonnegative, positive, projectileY, radians } from './physics'
+import { gravity, nonnegative, positive, projectileY, radians, transitionGap } from './physics'
 import {cap,control,eq,fmt,metric,plot,pointSeries,preset,rig,round,select,series,source} from './factory'
 import {accent,copper,dark,ink,part,gold,iris,light,mint,muted,paper,slate} from './plate'
 import type {Plate} from './plate'
@@ -11,8 +11,9 @@ const route=[control('reverse','Time of reversal','s',1,4,.1),control('out','Out
 /** Ideal piecewise-constant tray speeds. At a reversal, v is the right-hand value. */
 export function conveyor({reverse,out,back}:Values,t:number) {
   nonnegative(t)
-  const turn=positive(reverse),outbound=positive(out)*Math.min(t,turn),returning=positive(back)*Math.max(t-turn,0)
-  return {x:outbound-returning,distance:outbound+returning,v:t<turn?out:-back,outbound,returning}
+  const turn=positive(reverse),elapsed=transitionGap(t,turn)
+  const outbound=positive(out)*(elapsed<0?t:turn),returning=positive(back)*Math.max(elapsed,0)
+  return {x:transitionGap(outbound,returning),distance:outbound+returning,v:elapsed<0?out:-back,outbound,returning}
 }
 const station=2.75
 export function drop(v:Values) {
@@ -55,7 +56,7 @@ function tracks(v:Values,seconds:number,now:number) {
 const units=rig({
   id:'01-01',assembly:true,title:'The impossible delivery',
   question:'Watch one parcel cross the bench. Which reading would you trust to place the stop?',
-  instruction:'Estimate how far the belt travels in one second. Compare the tape and the encoder, the sensor that counts the drive roller’s turns.',
+  instruction:'Run the belt at 0.6 m/s, then at half that speed. Which reading agrees with your estimate from speed and elapsed time?',
   controls:[control('speed','Belt speed','m/s',.1,1.2,.1),control('seconds','Run time','s',1,5,.5),select('sensor','Encoder display','Raw count as m','Convert to m','Raw count as mm')],
   defaults:{speed:.6,seconds:3,sensor:0},duration:4,
   presets:[preset('Bad scale',{}),preset('One meter check',{speed:.5,seconds:2,sensor:1}),preset('Read in mm',{sensor:2})],
@@ -104,7 +105,7 @@ const units=rig({
 const vector=rig({
   id:'01-02',title:'The diagonal sorter',
   question:'A gate tracks only eastward motion. Which heading makes a moving parcel look stationary to that gate?',
-  instruction:'Turn the sorter while keeping its speed fixed. Watch the horizontal leg of the triangle as the belt turns past north.',
+  instruction:'Turn the heading from 30° through 90° to 150°. Watch the sign of east velocity while the belt keeps moving.',
   controls:[control('angle','Heading from east','°',-180,180,5),control('speed','Belt speed','m/s',.2,2,.1),control('seconds','Time','s',1,4,.5)],
   defaults:{angle:30,speed:1.2,seconds:2},
   presets:[preset('Along the aisle',{angle:0}),preset('North',{angle:90}),preset('Northwest',{angle:150}),preset('Southeast',{angle:-45})],
@@ -173,7 +174,7 @@ const vector=rig({
 const returning=rig({
   id:'01-03',assembly:true,title:'The returning tray',
   question:'The tray passes the same bolt twice. Which counter gives the same reading both times?',
-  instruction:'Move the reversal earlier and replay the return. Watch the ruler and the distance counter as the tray approaches home.',
+  instruction:'Move the reversal from 3 s to 2 s. Replay the return. Compare distance with displacement when the cycle ends.',
   controls:[...route,control('seconds','Cycle time','s',4,8,.5)],
   defaults:{reverse:3,out:1,back:.5,seconds:5},
   presets:[preset('Out and back',{reverse:2,seconds:6}),preset('Beyond home',{reverse:1,back:1}),preset('No return yet',{reverse:4,seconds:4})],
@@ -191,7 +192,9 @@ const returning=rig({
       metrics:[metric('x','Displacement','m',r.x),metric('distance','Distance','m',r.distance),metric('velocity','Velocity now','m/s',r.v),metric('avgV','Cycle mean velocity','m/s',last.x/v.seconds,3),metric('avgS','Cycle mean speed','m/s',last.distance/v.seconds,3)],
       plots:[tracks(v,v.seconds,s),plot('Sign at the reversal','Elapsed time','s','Velocity','m/s',[pointSeries('Velocity',[[0,v.out],[v.reverse,v.out],[v.reverse,-v.back],[v.seconds,-v.back]])],s)],
       description:`At ${fmt(s)} seconds the tray is at ${fmt(r.x)} m and has traveled ${fmt(r.distance)} m. It moves ${r.v>0?'right':'left'} at ${fmt(Math.abs(r.v))} m/s.`,
-      feedback:r.returning<=0?'So far the two counters agree. Track the next ten centimeters after the reversal.':Math.abs(r.x)<1e-8?`The tray reached home. Its mean velocity so far is zero, even after ${fmt(r.distance)} m of travel.`:`On the way back, each meter adds one to distance and subtracts one from displacement. The readings now differ by ${fmt(2*r.returning)} m.`
+      feedback:v.seconds===v.reverse?'The record ends at the turn. Extend the cycle to include some return travel.':
+        r.returning<=0?'So far the two counters agree. Watch the first part of the return.':
+        r.x===0?`The tray reached home. Its mean velocity so far is zero, even after ${fmt(r.distance)} m of travel.`:`On the way back, each meter adds one to distance and subtracts one from displacement. The readings now differ by ${fmt(2*r.returning)} m.`
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -225,7 +228,7 @@ const returning=rig({
 const catchRig=rig({
   id:'01-04',assembly:true,title:'Catch it on the way back',
   question:'The tray is returning to the chute. When should you release the parcel so they meet?',
-  instruction:'Adjust the gate delay. When the parcel reaches the tray plane, compare the ruler and the sensor. The chute stays at 2.75 m.',
+  instruction:'Try releasing at 3.50 s and at 3.00 s. Check tray error when the parcel reaches the catch plane. The chute stays at 2.75 m.',
   controls:[control('release','Gate release','s',0,4,.05),control('height','Drop height','m',.25,2.5,.00125),...route,
     select('sensor','Position channel','Path counter','Signed encoder')],
   defaults:{reverse:3,out:1,back:.5,release:3,height:1.22625,sensor:0},duration:5,
@@ -240,10 +243,10 @@ const catchRig=rig({
   counterexample:'A package pushed downward leaves with initial velocity. Its velocity plot is a trapezoid, so the from-rest drop time is too long.',
   solve:(v,t)=>{
     const r=drop(v),s=t*r.arrival,a=conveyor(v,s),flight=Math.max(0,s-v.release)
-    const y=Math.max(0,projectileY(v.height,0,flight))
+    const y=t===1?0:Math.max(0,projectileY(v.height,0,flight))
     return {
       metrics:[metric('miss','Tray error at arrival','m',r.miss,3),metric('arrival','Arrival time','s',r.arrival,3),metric('fall','Flight time','s',r.fall,3),metric('speed','Impact speed','m/s',r.impactSpeed,3),metric('x','Tray now','m',a.x,3),metric('reading','Sensor now','m',v.sensor?a.x:a.distance,3),metric('gap','Current drop gap','m',y,3)],
-      plots:[tracks(v,r.arrival,s),plot('Parcel trajectory','Cycle time','s','Gap','m',[series('Height',0,r.arrival,z=>Math.max(0,projectileY(v.height,0,Math.max(0,z-v.release))),64)],s)],
+      plots:[tracks(v,r.arrival,s),plot('Parcel trajectory','Cycle time','s','Gap','m',[series('Height',0,r.arrival,z=>z===r.arrival?0:Math.max(0,projectileY(v.height,0,Math.max(0,z-v.release))),64)],s)],
       description:`At ${fmt(s)} s the tray is at ${fmt(a.x)} m. The parcel is ${fmt(y)} m above the catch plane. At arrival the tray is ${Math.abs(r.miss)<1e-8?'centered on the target':fmt(Math.abs(r.miss),3)+' m '+(r.miss<0?'left':'right')+' of the target'}. ${r.caught?'Within the ±0.10 m window.':'Outside the window.'}`,
       feedback:v.out*v.reverse<station-.1?'The tray turns around before entering the catch window. Move the reversal later or raise the outbound speed.':!r.caught?`At arrival the tray is too far ${r.miss>0?'right':'left'}. Find a time when its position lies within 0.10 m of the chute. Subtract the flight time to set the release.`:!v.sensor?'The parcel lines up. The selected channel keeps counting forward after the tray reverses. Can it report position?':r.arrival<=v.reverse?'Aligned on the outbound leg. Can you make another catch after reversal?':`The tray arrives at ${fmt(r.tray.x,3)} m. The signed encoder follows it back under the chute.`,
       warning:!v.sensor&&a.returning>0?'The position channel is displaying path length.':undefined
@@ -289,6 +292,7 @@ const catchRig=rig({
     twist:'Raise the chute to 2.00 m. Keep the belt cycle and catch on the return again. Verify the channel still reads signed position.',
     answer:{release:3,sensor:1},alternate:{height:2,release:2.85,sensor:1},
     review:'The tray crosses 2.75 m again at 3.50 s. A 0.50 s flight calls for release at 3.00 s. With the higher chute, flight takes 0.639 s and release near 2.86 s still works. After reversal the path counter rises as position falls. I would check release delay against the ±0.10 m window.',
+    tradeoff:'Opening the gate at 2.95 s puts the returning tray 25 mm to the right of the chute at contact. That leaves room for a late release. With the higher chute, a 2.90 s release puts the tray about 19 mm to the left. A further delay increases that miss.',
     check:(v,twist)=>{
       if(Math.abs(v.height-(twist?2:1.22625))>1e-8||v.reverse!==3||v.out!==1||v.back!==.5)
         return {pass:false,reason:`Restore a ${twist?'2.00':'1.22625'} m drop and a reversal at 3 s with speeds 1.00 and 0.50 m/s.`}

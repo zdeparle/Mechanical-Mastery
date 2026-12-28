@@ -63,6 +63,8 @@ const episode:Episode={
         'Multiply each component by the same two seconds.',
         say('The offsets are about 2.08 m east and 1.20 m north.', 'The offsets are about two point zero eight meters east and one point two meters north.',.93),
         'Square the offsets and add. The square root gives the diagonal trip.',
+        say('Use both offsets. Adding them as lengths gives 3.28 m.', 'Use both offsets. Adding them as lengths gives three point two eight meters.'),
+        'That would trace two sides of the triangle instead of the actual belt.',
       ],
     },
     {
@@ -88,6 +90,7 @@ const episode:Episode={
         say('Compare positive 30° with negative 30°.', 'Compare positive thirty degrees with negative thirty degrees.'),
         'The gate reads the same east offset for two different drop zones.',
         'What else would you measure to tell those routes apart?',
+        say('Read the north coordinate. Its sign switches between +1.20 m and −1.20 m.', 'Read the north coordinate. Its sign switches between plus one point two meters and minus one point two meters.'),
       ],
     },
   ],

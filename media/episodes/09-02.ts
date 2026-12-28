@@ -23,8 +23,8 @@ const episode:Episode={
         'Pull the piston through the same stroke three times.',
         'Reset the gas to the same state before each run.',
         'Hold temperature steady on the first run and pressure steady on the second.',
-        'Insulate the cylinder for the last run.',
-        'Which gas pushes hardest through the whole stroke?',
+        'For the last run, insulate the cylinder and let it expand reversibly.',
+        'Which path keeps the highest pressure after the piston starts moving?',
       ],decision:ask('predict','Which path delivers the greatest expansion work for the same increase in volume? Explain using pressure.',insulated),
     },
     {
@@ -37,6 +37,8 @@ const episode:Episode={
         'Multiply again by the small distance moved.',
         'Area times distance gives the increase in volume.',
         'On a pressure against volume plot, each thin strip represents work by the gas.',
+        'Assume a sealed charge of ideal gas and a slow stroke.',
+        'All three paths begin at the same pressure. Compare them at equal volumes.',
       ],
     },
     {
@@ -86,6 +88,7 @@ const episode:Episode={
         'The surroundings now supply the work.',
         'Our curves assume a slowly moving piston and a well defined gas pressure.',
         'Would they describe a sudden release into an empty chamber?',
+        'A free expansion into a vacuum does no work against an outside pressure.',
       ],
     },
   ],

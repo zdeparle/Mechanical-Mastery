@@ -20,7 +20,7 @@ export function InProgress(){
   useVault()
   const open=unfinished()
   if(!open.length)return null
-  return <div className="stack head-rule"><h3>In progress</h3>
+  return <div className="stack head-rule"><h2 className="subhead">In progress</h2>
     <div>{open.map(s=><Link key={s.id} className="ruled-row" href={routeOf(s)}>
       <span>{s.title}<small>{testMode(s.kind)?'Form '+s.form+' · ':''}Question {s.index+1}{s.kind==='placement'?'':' of '+s.questions.length}{s.deadline?' · Clock running':''}</small></span>
       <ArrowRight size={17}/></Link>)}</div>
@@ -28,7 +28,7 @@ export function InProgress(){
 }
 export function ResultList(){
   const reports=useVault().list<Submission>('submit:')
-  return <div className="stack head-rule"><h3>Test history</h3>
+  return <div className="stack head-rule"><h2 className="subhead">Test history</h2>
     {!reports.length?<p>No tests submitted yet. Your first report will show which problems you could do independently.</p>:<div>{reports.map(({value:s,at,key})=>s&&<Link key={key} className="ruled-row" href={'/session/'+s.id}>
       <span>{s.title}<small>{shortDate(at)} · {s.kind==='placement'?'Diagnostic':(s.timed?'Timed':'Untimed')+' · Form '+s.form}</small></span>
       <small>{score(s.rows).correct} of {s.rows.length} correct</small></Link>)}</div>}
@@ -68,7 +68,7 @@ function TestStart({chapter,placement=false}:{chapter?:string,placement?:boolean
     <Back href="/practice">Practice</Back>
     <Tag>{placement?'Placement / Optional':(chapter?'Chapter test':'Exam')+' / '+plan.items.length+' questions'}</Tag>
     <h1>{plan.title}</h1>
-    {open&&<div className="sheet stack"><h3>You have a sheet open.</h3>
+    {open&&<div className="sheet stack"><h2 className="subhead">You have a sheet open.</h2>
       <p>Continue at question {open.index+1}. {open.deadline?'The timer continues while you’re away.':'You can stop and return any time.'}</p>
       <Action href={routeOf(open)}>Resume</Action></div>}
     {placement?<><p className="lead">We’ll begin with motion. Your answers guide which problems come next. A short check can miss things you know, so you can start any lesson.</p>
@@ -78,12 +78,12 @@ function TestStart({chapter,placement=false}:{chapter?:string,placement?:boolean
       <Link href="/learn">Skip the check and choose a lesson</Link></>:<>
       <p className="lead">{chapter?'Two problems for each skill in the chapter.':'Two problems from each of the twelve chapters. Forms A and B sample different skills.'}</p>
       <div className="split">
-        <div className="stack"><h3>Conditions</h3>
+        <div className="stack"><h2 className="subhead">Conditions</h2>
           <Select label="Test form" value={form} set={select} options={[[ 'A','Form A'],['B','Form B']]}/>
           <Select label="Timing" value={timed} set={limit} options={[[0,'Untimed'],[1,plan.minutes+' minutes']]}/>
           <p>{timed?'The timer starts when you open the first question. Closing this page won’t pause it. At the deadline we submit your last saved answers.':'Leave when you need to. We save answers as you go.'}</p>
         </div>
-        <div className="stack"><h3>What to use</h3>
+        <div className="stack"><h2 className="subhead">What to use</h2>
           <p>Scratch paper and a scientific calculator. No formula sheet, lesson notes or outside help. Each problem includes its own assumptions.</p>
           <p>Flag questions for review. You’ll see scores, hints and worked solutions only after you hand in the test.</p>
         </div>
@@ -168,8 +168,10 @@ export function Practice(){
   if(section==='exam')return <TestStart/>
   if(section==='placement')return <TestStart placement/>
   if(section==='repair')return <Repair id={id}/>
-  if(section==='quiz')return <Start plan={quizPlan(id)} auto label="Try opening the quiz again"/>
-  if(section==='review')return <Start plan={recallPlan(id,book)} auto label="Try opening the review again"/>
+  const back=query.get('back')
+  const returnTo=safeRoute(back)&&['/lab/'+id,'/challenge/'+id].includes(back.split('?')[0])?back:''
+  if(section==='quiz')return <Start plan={{...quizPlan(id),returnTo}} auto label="Try opening the quiz again"/>
+  if(section==='review')return <Start plan={{...recallPlan(id,book),returnTo}} auto label="Try opening the review again"/>
   if(section==='mix')return <Start plan={mixPlan(book,5,(query.get('skills')??'').split('.'))} auto label="Open the set"/>
   return <Hub/>
 }

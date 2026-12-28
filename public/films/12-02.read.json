@@ -1,13 +1,13 @@
 {
   "id": "12-02",
-  "version": "e248e3f3a6bbaadb",
+  "version": "b307fa2940cfbf84",
   "title": "A drawing and a gauge disagree",
   "chapters": [
     {
       "title": "One reading near the limit",
       "description": "A gauge indicates 0.12 mm of total clearance on one slide at 20 °C. The permitted interval is 0.10 to 0.45 mm inclusive. Both the measurement and the dimensions have stated bounds.",
       "lines": [
-        "A gauge says this slide has 0.12 mm of clearance.",
+        "A simulated gauge says this slide has 0.12 mm of clearance.",
         "The lower limit is 0.10 mm.",
         "Would you accept the slide?",
         "Would you accept every slide built to this drawing?"
@@ -36,7 +36,10 @@
         "The frame sets a span of 52 mm.",
         "Two guide strips each take six millimeters from the opening.",
         "Subtract both strips and the printed tongue from the frame span.",
-        "At nominal dimensions we have 0.26 mm of clearance."
+        "At nominal dimensions we have 0.26 mm of clearance.",
+        "The printed tongue is 39.74 mm wide. Its bound is ±0.08 mm.",
+        "Allow ±0.04 mm on the frame and ±0.02 mm on each strip.",
+        "Our allowed range is 0.10 to 0.45 mm, including both endpoints."
       ],
       "figure": {
         "camera": "machine",
@@ -111,7 +114,8 @@
         "It could be as low as 0.09.",
         "The measurement alone leaves the decision open.",
         "A better gauge with half the error bound could resolve this case.",
-        "We would need evidence for that smaller bound."
+        "We would need evidence for that smaller bound.",
+        "With the smaller bound, the interval becomes 0.10 to 0.12 mm."
       ],
       "figure": {
         "camera": "diagram",
@@ -124,7 +128,20 @@
           "width": 39.74,
           "tolerance": 0.08
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Original gauge",
+          "second": "Tighter bound",
+          "preset": {
+            "reading": 0.12,
+            "bias": 0.01,
+            "uncertainty": 0.01,
+            "frame": 0.04,
+            "strip": 0.02,
+            "width": 39.74,
+            "tolerance": 0.08
+          }
+        }
       }
     },
     {
@@ -140,11 +157,11 @@
       "figure": {
         "camera": "diagram",
         "preset": {
-          "reading": 0.12,
+          "reading": 0.02,
           "bias": 0.01,
           "uncertainty": 0.02,
           "frame": 0.04,
-          "strip": 0.03,
+          "strip": 0.02,
           "width": 39.74,
           "tolerance": 0.08
         },

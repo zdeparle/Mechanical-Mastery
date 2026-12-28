@@ -1,3 +1,4 @@
+import {AccountPanel} from '../account/Panel'
 import {useState,useRef} from 'react'
 import {useVault,usePrefs,useSaved,defaults,vault} from '../core/vault'
 import type {Prefs} from '../core/vault'
@@ -62,19 +63,16 @@ export function Settings(){
     <div className="split">
       <section className="flow">
         <div className="head-rule stack"><h2>Workspace</h2>
-          <h4>Appearance</h4><div><Select label="Appearance" options={[[ 'paper','Paper'],['dark','Dark'],['system','Device']]} value={p.theme} set={theme=>update({theme})}/></div>
-          <h4>Motion</h4><div><Select label="Motion" options={[[ 'system','Device'],['reduced','Reduced']]} value={p.motion} set={motion=>update({motion})}/></div>
-          <h4>Graphics</h4><div><Select label="Graphics" options={[[ 'auto','Full'],['light','Light'],['diagram','Diagram']]} value={p.detail} set={detail=>update({detail})}/></div>
-          <h4>Controls on wide screens</h4><div><Select label="Side for controls" options={[[ 'left','Left'],['right','Right']]} value={p.hand} set={hand=>update({hand})}/></div>
+          <h3 className="minor">Appearance</h3><div><Select label="Appearance" options={[[ 'paper','Paper'],['dark','Dark'],['system','Device']]} value={p.theme} set={theme=>update({theme})}/></div>
+          <h3 className="minor">Motion</h3><div><Select label="Motion" options={[[ 'system','Device'],['reduced','Reduced']]} value={p.motion} set={motion=>update({motion})}/></div>
+          <h3 className="minor">Graphics</h3><div><Select label="Graphics" options={[[ 'auto','Full'],['light','Light'],['diagram','Diagram']]} value={p.detail} set={detail=>update({detail})}/></div>
+          <h3 className="minor">Controls on wide screens</h3><div><Select label="Side for controls" options={[[ 'left','Left'],['right','Right']]} value={p.hand} set={hand=>update({hand})}/></div>
           <div><label className="ruled-row">Mute film narration<input type="checkbox" checked={sound.muted} onChange={e=>setSound({...sound,muted:e.target.checked})}/></label>{toggles.map(([k,text])=><label key={k} className="ruled-row">{text}<input type="checkbox" checked={p[k]} onChange={e=>update({[k]:e.target.checked})}/></label>)}</div>
           <button className="link" onClick={()=>{update(defaults);setSound({muted:false,volume:1})}}>Restore default preferences</button>
         </div>
       </section>
       <div className="flow">
-        <section className="stack head-rule"><h2>Guest workspace</h2>
-          <p>This preview saves work in this browser. Private account sync is still in development. An export lets you carry your progress between browsers.</p>
-          <Link href="/about">Privacy and learning evidence</Link>
-        </section>
+        <AccountPanel/>
         <DataPanel/>
         <Link href="/status">Check this edition</Link>
       </div>

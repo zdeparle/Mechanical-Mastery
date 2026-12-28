@@ -20,7 +20,7 @@ const episode:Episode={
       description:'A gauge indicates 0.12 mm of total clearance on one slide at 20 °C. The permitted interval is 0.10 to 0.45 mm inclusive. Both the measurement and the dimensions have stated bounds.',
       shots:[machine(0,gauge),machine(3,gauge,.5,.5)],
       lines:[
-        say('A gauge says this slide has 0.12 mm of clearance.', 'A gauge says this slide has zero point one two millimeters of clearance.'),
+        say('A simulated gauge says this slide has 0.12 mm of clearance.', 'A simulated gauge says this slide has zero point one two millimeters of clearance.'),
         say('The lower limit is 0.10 mm.', 'The lower limit is zero point one millimeters.'),
         'Would you accept the slide?',
         'Would you accept every slide built to this drawing?',
@@ -36,6 +36,9 @@ const episode:Episode={
         'Two guide strips each take six millimeters from the opening.',
         'Subtract both strips and the printed tongue from the frame span.',
         say('At nominal dimensions we have 0.26 mm of clearance.', 'At nominal dimensions we have zero point two six millimeters of clearance.'),
+        say('The printed tongue is 39.74 mm wide. Its bound is ±0.08 mm.', 'The printed tongue is thirty nine point seven four millimeters wide. Its bound is plus or minus zero point zero eight millimeters.'),
+        say('Allow ±0.04 mm on the frame and ±0.02 mm on each strip.', 'Allow plus or minus zero point zero four millimeters on the frame and plus or minus zero point zero two millimeters on each strip.'),
+        say('Our allowed range is 0.10 to 0.45 mm, including both endpoints.', 'Our allowed range is zero point one to zero point four five millimeters, including both endpoints.'),
       ],
     },
     {
@@ -73,6 +76,7 @@ const episode:Episode={
         'The measurement alone leaves the decision open.',
         'A better gauge with half the error bound could resolve this case.',
         'We would need evidence for that smaller bound.',
+        say('With the smaller bound, the interval becomes 0.10 to 0.12 mm.', 'With the smaller bound, the interval becomes zero point one to zero point one two millimeters.'),
       ],
     },
     {

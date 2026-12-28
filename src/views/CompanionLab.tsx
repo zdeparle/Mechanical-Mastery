@@ -7,7 +7,7 @@ import {see} from '../core/shelf'
 import type {Rig,Values} from '../rigs'
 import {Fold,Loader,Modal,Slider,saveRun} from '../ui/base'
 import {useTransport} from '../ui/controls'
-import {Inputs,Instrument,MetricList,TableReadout,freshBench,useBench} from '../ui/rig'
+import {Inputs,Instrument,TableReadout,freshBench,useBench} from '../ui/rig'
 import {acknowledge,none,responseKey} from './companionState'
 import type {Figure,Prompt,ResponseRecord} from './companionState'
 import './rail.css'
@@ -22,15 +22,26 @@ const meters=(x:number)=>readable(x,4)+' mm'
 function Measurements({r,figure,values,fraction}:{r:Rig,figure:Figure,values:Values,fraction:number}){
   if(variableSection(r.id,figure.preset)){
     const old=restricted(figure.preset.height),run=restricted(values.height)
-    return <p>At {meters(old.h)} depth the reference bar sags {meters(old.model.sag)}. At your {meters(run.h)} depth it sags {meters(run.model.sag)}. The limit is 0.50 mm.</p>
+    return <>
+      <p>At {meters(old.h)} depth the reference bar sags {meters(old.model.sag)}. At your {meters(run.h)} depth it sags {meters(run.model.sag)}. The limit is 0.50 mm.</p>
+      <Fold title="Can any allowed rectangle pass?">
+        <p>At fixed area, increasing depth increases the second moment with the square of that depth. The stiffest allowed rectangle uses all 24 mm and still sags {meters(run.best.sag)}. A solid rectangle needs at least {meters(run.minH)} of depth to meet this limit.</p>
+      </Fold>
+    </>
   }
   try{
     const source=r.solve(figure.preset,figure.fraction??1),test=r.solve(values,fraction)
+    const comparison=figure.comparison
+    const alternate=comparison&&r.solve(comparison.preset,figure.fraction??1)
     return <div className="scroll"><table><caption>Readings at the selected instants</caption>
-      <thead><tr><th scope="col">Quantity</th><th scope="col">Example</th><th scope="col">Your run</th></tr></thead>
+      <thead><tr><th scope="col">Quantity</th><th scope="col">{comparison?.first??'Example'}</th>
+        {comparison&&<th scope="col">{comparison.second}</th>}<th scope="col">Your run</th></tr></thead>
       <tbody>{source.metrics.map(m=>{
         const value=test.metrics.find(t=>t.key===m.key)?.value
-        return <tr key={m.key}><th scope="row">{m.label} {m.unit}</th><td>{readable(m.value,m.digits)}</td><td>{value===undefined?'—':readable(value,m.digits)}</td></tr>
+        const second=alternate?.metrics.find(t=>t.key===m.key)?.value
+        return <tr key={m.key}><th scope="row">{m.label} {m.unit}</th><td>{readable(m.value,m.digits)}</td>
+          {alternate&&<td>{second===undefined?'—':readable(second,m.digits)}</td>}
+          <td>{value===undefined?'—':readable(value,m.digits)}</td></tr>
       })}</tbody>
     </table></div>
   }catch{return <p>Reopen the lab to compare the current model.</p>}
@@ -64,26 +75,31 @@ function CameraLab({r,figure,storage,capture,reset}:ActionProps){
   const setup={...original,stage:2 as const,position:tr.t,edge:!!v.edge,flip:!!v.flip,mag:v.magnification}
   return <div className="stack">
     <Suspense fallback={<Loader/>}><Studio s={setup} playback={tr} compare={false}/></Suspense>
-    <Slider label="Camera from A" min={.05} max={.95} unit="m" step={.01} value={Math.min(.95,Math.max(.05,tr.t))} set={v=>tr.seek(v)} edit/>
+    <Slider label="Camera from A" min={0} max={1} unit="m" step={.01} value={tr.t} set={v=>tr.seek(v)} edit/>
     <div className="actions">
       <button className="secondary" aria-pressed={!!v.edge} onClick={()=>update({edge:+!v.edge})}>Rail on edge</button>
       <button className="secondary" aria-pressed={!!v.flip} onClick={()=>update({flip:+!v.flip})}>Reverse ends</button>
       <button className="secondary" aria-pressed={v.magnification>1} onClick={()=>update({magnification:v.magnification>1?1:10})}>Show sag ×10</button>
     </div>
     <p>Orientation changes represent separate unloaded setups. The magnification changes the display only.</p>
-    <div className="actions"><button className="primary" disabled={tr.t<.05||tr.t>.95} onClick={()=>capture(values,1)}>Compare with example</button>
+    <div className="actions"><button className="primary" onClick={()=>capture(values,1)}>Compare with example</button>
       <button className="subtle" onClick={restore}><RotateCcw size={16}/> Restore example</button></div>
-    {(tr.t<.05||tr.t>.95)&&<p role="status">Move between 0.05 m and 0.95 m to capture a position clear of the supports.</p>}
     <p className="small">{r.assumptions}</p>
   </div>
 }
 function GeneralLab({r,figure,storage,capture}:ActionProps){
   const b=useBench(r,storage)
-  const restore=()=>b.apply(figure.preset,figure.fraction??1,{view:figure.camera==='diagram'?'diagram':'machine',baseline:null})
+  const pair=figure.comparison
+  const restore=(alternate=false)=>b.apply(alternate&&pair?pair.preset:figure.preset,figure.fraction??1,
+    {view:figure.camera==='diagram'?'diagram':'machine',baseline:null})
   const [table,show]=useState(false)
   return <div className="stack">
+    {pair&&<div className="actions" role="group" aria-label="Compared examples">
+      <button className="secondary" onClick={()=>restore()}>Use {pair.first}</button>
+      <button className="secondary" onClick={()=>restore(true)}>Use {pair.second}</button>
+    </div>}
     <div className="bench-layout"><Instrument b={b}/>
-      <div className="stack"><Inputs b={b} presets={false}/><button className="subtle" onClick={restore}><RotateCcw size={16}/> Restore this example</button></div>
+      <div className="stack"><Inputs b={b} presets={false}/>{!pair&&<button className="subtle" onClick={()=>restore()}><RotateCcw size={16}/> Restore this example</button>}</div>
     </div>
     <div className="actions"><button className="primary" onClick={()=>capture(b.values,b.playback.t)}>Compare with example</button>
       <button className="link" onClick={()=>show(!table)} aria-expanded={table}>{table?'Close data tables':'Inspect data tables'}</button></div>

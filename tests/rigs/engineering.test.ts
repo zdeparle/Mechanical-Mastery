@@ -101,11 +101,26 @@ test('Beams • camera benchmark on both principal axes and off center',async()=
   near(a[2].value,40000/12);near(b[2].value,640000/12)
   near(a[3].value,25);near(b[3].value,25)
   for(const r of [a,b]){near(r[4].value,50);near(r[5].value,50)}
-  for(const position of [.05,.3,.7,.95]) {
+  for(const position of [0,.01,.05,.3,.7,.95,.99,1]) {
     const r=rail.solve({position}).metrics
     near(r[0].value,100*position**2*(1-position)**2/(3*200e9*ix(.04,.01))*1000)
     near(r[4].value+r[5].value,100)
   }
+})
+test('Beams • both encounter endpoints round-trip through saved lab runs and keep the center requirement',async()=>{
+  const rail=await loadRig('06-03')
+  for(const position of [0,1])for(const edge of [0,1])for(const flip of [0,1])for(const magnification of [1,10]){
+    const saved={edge,flip,position,magnification}
+    assert.deepEqual(rail.normalize(saved),saved)
+    const report=rail.solve(saved)
+    const m=Object.fromEntries(report.metrics.map(item=>[item.key,item.value]))
+    near(m.left,100*(1-position));near(m.right,100*position)
+    near(m.sag,0);near(m.M,0);near(m.stress,0)
+    assert.ok(report.plots[1].series[0].points.every(([,d])=>d===0))
+    assert.ok(report.feedback.includes('0.50 m'))
+    assert.ok(!report.feedback.includes('passes'))
+  }
+  for(const position of [-.01,1.01])assert.throws(()=>rail.solve({position}),RangeError)
 })
 test('Heat • steady resistance and emission limits',async()=>{
   const pad=await loadRig('11-01'),fins=await loadRig('11-02'),rays=await loadRig('11-03')

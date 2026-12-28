@@ -38,6 +38,8 @@ const episode:Episode={
         'All the heat entering the gas increases its internal energy.',
         'Multiply the amount of gas by its constant volume heat capacity and temperature rise.',
         say('Here that gives about 156 joules.', 'Here that gives about a hundred and fifty six joules.'),
+        say('We used 0.050 mol and a molar heat capacity of 2.5 times the gas constant.', 'We used zero point zero five moles and a molar heat capacity of two point five times the gas constant.'),
+        say('The gas warmed from 300 to 450 K.', 'The gas warmed from three hundred to four hundred fifty kelvin.'),
       ],
     },
     {

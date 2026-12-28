@@ -2,6 +2,7 @@ import { ask, machine, pair, say, sweep, trace, type Episode } from '../storyboa
 
 const first={h:20,fins:375,emissivity:0,power:0,ambient:20,start:80,duration:60,trace:0}
 const next={...first,duration:120}
+const powered={...first,power:10}
 const guess={...first,trace:1,h:12}
 const fit={...guess,h:24}
 const flat={...fit,start:20}
@@ -11,6 +12,7 @@ const episode:Episode={
     {set:first,t:0,expect:{T:80,air:60,tau:60,net:-60}},
     {set:first,expect:{T:42.07276647,net:-22.07276647,time:60}},
     {set:next,expect:{T:28.120117,time:120}},
+    {set:powered,expect:{T:48.39397206,time:60,air:28.39397206,net:-18.39397206}},
     {set:guess,expect:{T:52.92869817,tau:100,error:11.016087}},
     {set:fit,expect:{T:38.071653,tau:50,error:0}},
     {set:flat,expect:{T:20,error:0,net:0}},
@@ -81,8 +83,8 @@ const episode:Episode={
     },
     {
       title:'When the fit tells you nothing',
-      description:'At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every candidate coefficient predicts the same flat line because there is no temperature difference.',
-      shots:[sweep(0,'h','error',12,24,guess),machine(2,fit),sweep(3,'h','error',24,5,flat)],
+      description:'At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every coefficient predicts the same flat line. Returning to the initial conditions with 10 W input changes the eventual case temperature to 30 °C.',
+      shots:[sweep(0,'h','error',12,24,guess),machine(2,fit),sweep(3,'h','error',24,5,flat),machine(6,powered)],
       lines:[
         'Raise the coefficient and compare the error across the whole run.',
         say('Both curves coincide at 24 W/(m²·K).', 'Both curves coincide at twenty four watts per square meter per kelvin.'),
@@ -90,6 +92,9 @@ const episode:Episode={
         {text:'Now start the test at room temperature.',pause:.66},
         'Every coefficient fits. The flat line can’t tell them apart.',
         'For another test, choose a warm start and check for hot spots in the case.',
+        'Return to the original airflow and leave ten watts running.',
+        say('Now the case approaches 30 °C, ten degrees above the air.', 'Now the case approaches thirty degrees Celsius, ten degrees above the air.'),
+        say('After 1 min we still read 48.4 °C.', 'After one minute we still read forty eight point four degrees Celsius.'),
       ],
     },
   ]

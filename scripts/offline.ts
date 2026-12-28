@@ -1,0 +1,34 @@
+import {readFile,writeFile,readdir} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+
+type Chunk={file:string,imports?:string[],css?:string[],assets?:string[]}
+export async function buildOffline(source:string){
+  const map:Record<string,Chunk>=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
+  const config=JSON.parse(await readFile('vercel.json','utf8'))
+  const policy=config.headers[0].headers.find((h:{key:string})=>h.key==='Content-Security-Policy').value
+  const required=new Set<string>(),visited=new Set<string>()
+  const include=(key:string)=>{
+    if(visited.has(key))return
+    visited.add(key)
+    const c=map[key]
+    if(!c)throw Error('Missing offline module '+key)
+    required.add('/'+c.file)
+    c.css?.forEach(s=>required.add('/'+s))
+    c.assets?.filter(f=>f.endsWith('.woff2')&&!f.includes('KaTeX')).forEach(s=>required.add('/'+s))
+    c.imports?.forEach(include)
+  }
+  // Saved tests include their exact question snapshots, so the exam UI can
+  // restart offline without prefetching all twelve banks or any movies.
+  for(const key of ['index.html','src/views/Practice.tsx','src/account/Panel.tsx','src/views/Settings.tsx'])include(key)
+  const files=(await readdir('dist/assets')).filter(p=>/\.(js|css|woff2)$/.test(p)).map(s=>'/assets/'+s)
+  const readers=(await readdir('dist/films')).filter(p=>/^\d\d-0[1-4]\.read\.json$/.test(p)).map(s=>'/films/'+s)
+  const core=await readFile('scripts/service-worker.js','utf8')
+  const hash=createHash('sha256').update(JSON.stringify(files)).update(core)
+  for(const f of readers)hash.update(await readFile('dist'+f))
+  hash.update(await readFile('dist/handbook.json')).update(policy).update(source)
+  const revision=hash.digest('hex').slice(0,16)
+  const shell=source.replace('<!--spread-->','<main class="page narrow"><p>Opening the workshop from this device…</p></main>')
+  const boot='const session='+JSON.stringify({revision,shell,policy,required:[...required],files:[...files,...readers,'/handbook.json','/mark.svg','/films/manifest.json']})+'\n'
+  await writeFile('dist/sw.js',boot+core)
+  console.log('Offline shell · '+required.size+' public assets. Private endpoints excluded.')
+}

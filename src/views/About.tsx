@@ -19,6 +19,8 @@ export function About(){
     </section>
     <section className="stack head-rule" id="privacy"><h2>Privacy</h2>
       <p>Guest work lives in this browser, including notes, settings, saved machine states and the questions and answers you tried. Clearing site data or closing a private session can erase it. The preview and public site have separate browser storage.</p>
+      <p>With an account, this browser caches work for use offline and syncs it to private storage when connected. Your username, protected password and recovery key verifiers, session records and study work are stored for access on other devices. There’s no email requirement. Keep credentials and the recovery key private.</p>
+      <p>Account sessions last up to 30 days. Use Sign out &amp; clear on a shared device. Delete an account through Settings to remove its cloud records and this device’s account copy. Remove downloads and offline copies on other devices separately. A guest copy is independent.</p>
       <p>The site calculates your progress here. It uses no advertising trackers and sends no answers to a tutor service. The hosting provider processes ordinary network requests and may keep technical logs. External references open on their own sites.</p>
       <p>Exports are readable files. Keep them private and remove copies from shared devices.</p>
       <Link href="/settings#data">Export, import or clear work</Link>

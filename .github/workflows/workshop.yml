@@ -1,0 +1,38 @@
+name: Workshop checks
+on:
+  push:
+    branches: [main, rebuild/workshop]
+  pull_request:
+    branches: [main, rebuild/workshop]
+permissions:
+  contents: read
+concurrency:
+  group: workshop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    # This project uses the free standard runner for a public repository.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --no-fund
+      - run: npm run audit:source
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run check:media
+      - name: Verify complete publication on main
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        run: npm run audit:release
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Three-engine guest and local-account journeys
+        run: npm run e2e

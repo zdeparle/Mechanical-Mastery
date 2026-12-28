@@ -11,7 +11,7 @@ import {useAsync} from '../ui/controls'
 import {ModelNote} from '../ui/rig'
 import {Player} from './CompanionPlayer'
 import {Workshop} from './CompanionLab'
-import {bookIndex,chapterIndex,order,positionKey,readEdition,readManuscript} from './companionState'
+import {bookIndex,chapterIndex,indexTitle,order,positionKey,readEdition,readManuscript,transcriptOf} from './companionState'
 import type {FilmPlace,VideoEdition} from './companionState'
 import type {FilmManifest,Manuscript} from '../../media/types'
 import './companion.css'
@@ -57,7 +57,9 @@ function Book({s}:{s:LessonRecord}){
   const [current,focus]=useState<number>()
   const id=s.id,video=edition.value
   const reader=choice==='text'||!video||failure||choice!=='film'&&query.get('mode')==='read'
-  const name=text.value?.title??video?.film.title??s.title
+  const transcript=!!(text.error&&video)
+  const written=text.value??(transcript&&video?transcriptOf(video.film):undefined)
+  const name=written?.title??video?.film.title??s.title
   useJourney({id,route:'/watch/'+id,name,detail:'Return to the explanation and try a setup.',minutes:4})
   useEffect(()=>{see(id,'entered')},[id])
   function showText(i:number){
@@ -80,10 +82,12 @@ function Book({s}:{s:LessonRecord}){
       <h1>{name}</h1>
     </header>
     {(failure||edition.error)&&<section className="stack-tight inkline" aria-label="Playback unavailable">
-      <p role="alert">The film couldn’t load. {text.value?'The written lesson and experiment controls are available below.':'Check your connection.'}</p>
+      <p role="alert">The film couldn’t load. {written?'The written explanation and experiment controls are available below.':'Check your connection.'}</p>
       <div className="actions"><button className="secondary" onClick={retry}>Retry film</button><Link href={'/lesson/'+id+'/text'}>Read the study guide</Link></div>
     </section>}
-    {reader?text.value?<Reader s={s} text={text.value} video={!failure&&video?video:undefined} query={query} first={current}
+    {reader&&transcript&&<p role="status">The separate reading file couldn’t load. You can use the film transcript here.
+      {' '}<button className="link" onClick={text.retry}>Retry reading file</button></p>}
+    {reader?written?<Reader s={s} text={written} video={!failure&&video?video:undefined} query={query} first={current}
       watch={n=>{begin(n);choose('film')}}/>:<Issue error={text.error} retry={text.retry}/>:
       <Player edition={video} query={query} begin={jump} r={s.rig} onRead={showText}
         onFail={i=>{focus(i);fail(true)}}/>}
@@ -132,7 +136,7 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
       <p className="caption">In this explanation</p>
       {chapters.map((c,i)=><div className="watch-index-entry" key={i}>
         <button onClick={()=>navigate(i)} aria-current={index===i?'step':undefined}>
-          <span className="mono">{order(i)}</span>{c.title}
+          <span className="mono">{order(i)}</span>{indexTitle(id,c.title,i,index)}
           {c.decision&&<span className="sr"> · includes a question</span>}
         </button></div>)}
     </nav>

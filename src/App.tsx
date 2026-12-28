@@ -6,6 +6,8 @@ import {skillFor,titleFor} from './course/catalog'
 import {Header,Footer,IndexList} from './ui/nav'
 import {Loader,Tag,Action} from './ui/base'
 import {Home} from './views/Home'
+import {useAccount} from './account/client'
+const Daily=lazy(()=>import('./views/Daily').then(m=>({default:m.Daily})))
 const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
 const Bracket=lazy(()=>import('./views/RailAnalysis').then(m=>({default:m.Bracket})))
 
@@ -22,6 +24,7 @@ const About=lazy(()=>import('./views/About').then(m=>({default:m.About})))
 const Status=lazy(()=>import('./views/Status').then(m=>({default:m.Status})))
 const Projects=lazy(()=>import('./projects').then(m=>({default:m.Projects})))
 const Companion=lazy(()=>import('./views/Companion').then(m=>({default:m.Companion})))
+const Account=lazy(()=>import('./account/Panel').then(m=>({default:m.Account})))
 class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   state={error:false}
   static getDerivedStateFromError(){return {error:true}}
@@ -31,13 +34,14 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   }
   render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
 }
-const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',challenge:'Design review'}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',challenge:'Design review'}
 export function Missing(){
   return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
 }
 function Page(){
   const {section,id,mode,query,path}=useRoute()
   if(path.split('/').length>4)return <Missing/>
+  if(section==='today'&&id==='session'&&!mode)return <Daily/>
   if(['','today','welcome'].includes(section)&&!id&&!mode)return <Home/>
   if(section==='lesson'&&id==='06-03'&&!mode&&!query.has('step'))return <Rail/>
   if(section==='harder'&&id==='06-03')return <Bracket/>
@@ -55,13 +59,14 @@ function Page(){
   if(section==='status'&&!id)return <Status/>
   if(section==='projects'&&['','rover','ghost','cooling'].includes(id)&&!mode)return <Projects id={id}/>
   if(section==='watch'&&skillFor(id)&&!mode)return <Companion id={id}/>
+  if(section==='account'&&!id)return <Account/>
   return <Missing/>
 }
 export function App(){
   const {section,id,path,url,hash}=useRoute()
   const [prefs]=usePrefs()
   const dark=useMedia('(prefers-color-scheme:dark)')
-  const db=useVault()
+  const db=useVault(),access=useAccount()
   const main=useRef<HTMLElement>(null)
   const previous=useRef('')
   useLayoutEffect(()=>{
@@ -85,6 +90,7 @@ export function App(){
     previous.current=url
   },[path,section,id,hash,url])
   useEffect(()=>{document.documentElement.lang='en'},[])
+  if(db.scope!=='guest'&&access.user?.id!==db.scope)return <main><Loader label="Opening your saved workspace…"/></main>
   return <>
     <Header/>
     {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}

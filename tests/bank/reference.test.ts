@@ -1,7 +1,7 @@
 import { strict as a } from 'node:assert'
 import { test } from 'node:test'
 import { getItem, grade, simulate } from '../../src/bank'
-import type { Answer, Slot } from '../../src/bank'
+import type { Answer, Item, Slot } from '../../src/bank'
 
 // A second path for arithmetic checks. Hand derivations at seed zero use
 // rounded engineer-facing values, independent of computed item keys and models.
@@ -41,7 +41,7 @@ test('06 • internal forces, section units, central load and one-mode elastic l
   await check('06-04','debug','1 kN')
   const item=await getItem('06-03','test2')
   a.ok(grade(item,['25']).correct)
-  a.ok(grade(item,['32']).correct)
+  a.ok(grade(item,['30']).correct)
   a.ok(!grade(item,['24']).correct)
   a.ok(Math.abs(simulate(item,['24'])[1].value-0.542535)<0.000001)
 })
@@ -55,7 +55,6 @@ test('11 • conduction, fin efficiency, radiative exchange and exponential deca
   await check('11-04','apply','42.07 °C')       // 20 + 60/e
   await check('11-04','exam','−15 K/min')       // −100 W and 400 J/K
 })
-
 
 test('02 • rate signs, tangent projection, area and binding speed limit',async()=>{
   await check('02-01','apply','−0.006 m/s') // fall of 18 mm in three seconds
@@ -76,7 +75,6 @@ test('03 • transferred contact, braking, cable work and rebound impulse',async
   await check('03-04','apply','−0.2 kN')  // remove 24 N·s over 120 ms
   await check('03-04','debug','−14 kg m/s')
 })
-
 
 test('05 • stress reference, elastic recovery, compatibility and shaft selection',async()=>{
   await check('05-01','apply',['120 N/mm²','1200 με']) // .12 mm over 100 mm
@@ -131,7 +129,7 @@ test('08 • fixed gear ratio, robust torque interval, load path and bolt amplit
     const mount=await getItem('08-03','test2',0,form)
     const valid=[]
     for(let p=8;p<=24;p++) if(grade(mount,[String(p)]).correct) valid.push(p)
-    a.deepEqual(valid,form==='A'?[13,14,15,16]:[16,17,18])
+    a.deepEqual(valid,form==='A'?[13,14,15,16]:[17,18])
   }
 })
 
@@ -198,5 +196,223 @@ test('chapter forms independently checked for changed readings and requirements'
     const formA=await getItem(skill,slot), formB=await getItem(skill,slot,0,'B')
     a.ok(grade(formA,x).correct && grade(formB,y).correct,skill+' '+slot)
     a.ok(!grade(formA,y).correct && !grade(formB,x).correct)
+  }
+})
+
+test('free-body diagrams name a recipient and present signed arrows in text',async()=>{
+  for (const form of ['A','B'] as const){
+    const sled=await getItem('03-01','test1',0,form)
+    a.ok(sled.kind==='fbd' && Array.isArray(sled.key))
+    const selected=sled.key.map(id=>sled.choices.find(c=>c.id===id)!)
+    const [weight,normal,tow]=selected
+    a.equal(weight.dy,-1)
+    a.equal(normal.dy,+1)
+    a.equal(Math.sign(tow.dx),form==='A'?1:-1)
+    a.ok(tow.dy>0)
+    a.ok(Math.abs(tow.dy/tow.dx-(form==='A'?1/Math.sqrt(3):-3/4))<1e-10)
+    a.match(tow.label,form==='A'?/30° above the rightward/:/36.87° above the leftward/)
+    const reaction=sled.choices.find(c=>c.dx===-tow.dx&&c.dy===-tow.dy)!
+    a.equal(grade(sled,[weight.id,normal.id,reaction.id]).pattern,'boundary')
+    const cart=await getItem('03-01','exit',0,form)
+    a.ok(cart.kind==='fbd')
+    const frictions=cart.choices.filter(c=>c.label.startsWith('Static friction'))
+    a.equal(frictions.length,2)
+    const correct=frictions.find(c=>cart.key.includes(c.id))!
+    a.equal(correct.dx,form==='A'?1:-1)
+    a.equal(grade(cart,[frictions.find(c=>c!==correct)!.id]).pattern,'sign')
+  }
+})
+
+function designLimits(item: Extract<Item,{kind:'design'}>, x:number):boolean {
+  const meters=simulate(item,[String(x)])
+  function verify(i:number,reference:number) {
+    a.ok(Math.abs(meters[i].value-reference)<1e-8,item.simulator+' at '+x+' for '+meters[i].label)
+  }
+  let expected:boolean
+  switch(item.simulator) {
+    case 'triangle': {
+      const [distance,speed]=item.params
+      verify(0,distance/(x/2))
+      verify(1,distance)
+      expected=x*speed>=2*distance && (x-1)*speed<2*distance
+      break
+    }
+    case 'shaft': {
+      const [T,L,G,deg,stress]=item.params
+      const angle=deg*Math.PI/180
+      const shearDiameter=Math.cbrt(16*T*1000/(stress*Math.PI))
+      const rotationDiameter=(32*T*1000*L*1000/(G*1000*Math.PI*angle))**.25
+      expected=x===Math.ceil(Math.max(shearDiameter,rotationDiameter))
+      verify(0,deg*(rotationDiameter/x)**4)
+      verify(1,stress*(shearDiameter/x)**3)
+      break
+    }
+    case 'rail': {
+      const [area,P,span,sag,stress,width]=item.params
+      const L=span*1000
+      const leastDepth=Math.max(Math.sqrt(P*L**3/(4*200000*area*sag)),1.5*P*L/(area*stress))
+      expected=x>=leastDepth && x*width<=area
+      verify(0,area/x)
+      verify(1,P*L**3/(4*200000*area*x*x))
+      verify(2,1.5*P*L/(area*x))
+      break
+    }
+    case 'mount': {
+      const [pull,C,error,clamp,limit]=item.params
+      const minimum=(clamp+(1-C)*pull)/(1-error)
+      const maximum=(limit-C*pull)/(1+error)
+      expected=x>=minimum && x<=maximum
+      verify(0,Math.max(0,x*(1-error)-(1-C)*pull))
+      verify(1,Math.max(pull,x*(1+error)+C*pull))
+      break
+    }
+    case 'pump': {
+      const [lift,rate,head]=item.params
+      const q2=10*(16*(x/100)**2-lift)
+      expected=q2>=rate**2 && q2<=(head-lift)/.06
+      verify(0,Math.sqrt(q2))
+      verify(1,16*(x/100)**2-.04*q2)
+      break
+    }
+    case 'film': {
+      const [Q,air,limit,area]=item.params
+      const capacity=area*(limit-air)
+      expected=x*capacity>=Q && (x-1)*capacity<Q
+      verify(0,air+Q/(x*area))
+      verify(1,x*area)
+      break
+    }
+    default:throw new RangeError(item.simulator)
+  }
+  return expected
+}
+
+test('each allowed design setting agrees with an independent limit calculation',async()=>{
+  const cases:[string,Slot][]=[
+    ['02-04','apply'],['05-04','exit'],['06-03','test2'],
+    ['08-03','test2'],['10-04','test2'],['11-02','test2'],
+  ]
+  // Keep these independent of the solver used to produce feedback. In the
+  // structural checks, lengths are mm and moduli are N/mm² throughout.
+  const seen=new Set<string>()
+  let settings=0
+  for(const [skill,slot] of cases) for(let seed=0;seed<20;seed++) {
+    const fine:number[][]=[]
+    for(const form of ['A','B'] as const) {
+      const item=await getItem(skill,slot,seed,form)
+      a.ok(item.kind==='design')
+      const {min,max,step}=item.controls[0]
+      const scenario=JSON.stringify([item.simulator,item.params])
+      const choices:number[]=[]
+      for(let x=min;x<=max;x+=step) {
+        const calculated:boolean=grade(item,[String(x)]).correct
+        if(calculated) choices.push(x)
+        if(seen.has(scenario)) continue
+        settings++
+        const expected=designLimits(item,x)
+        a.equal(calculated,expected,scenario+' at setting '+x)
+      }
+      seen.add(scenario)
+      a.ok(choices.length>0)
+      fine.push(choices)
+    }
+    if(slot==='test2') a.ok(fine[0].every(x=>!fine[1].includes(x)),skill+' A/B ranges overlap')
+  }
+  a.equal(seen.size,26)
+  a.equal(settings,592)
+})
+
+test('saved rail drawings without a width limit keep their original scoring rule',async()=>{
+  const example=await getItem('06-03','test2')
+  a.ok(example.kind==='design')
+  const previous={...example,version:1,params:[400,100,1,.5,25]}
+  a.equal(grade(previous,['32']).score,1)
+  a.equal(grade(example,['32']).score,2/3)
+  a.equal(grade(example,['25']).score,1)
+  a.equal(grade(example,['24']).status,'partial')
+})
+
+test('delayed transfer has an independently solved second setting in every skill',async()=>{
+  // Seed-zero B, or the second consecutive A prompt when the values also
+  // change. Numbers below follow directly from the givens, never from keys.
+  const expected:Record<string,Answer>={
+    '01-01':'0.16 m/s',                             // 80 mm³/s over .5 mm²
+    '01-02':['−88 mm','−22 mm'],                    // target (−18, 8) from (70, 30)
+    '01-03':'4 m', '01-04':'+4 m/s',              // 10 forward + 4 back; 0.4 s up
+    '02-01':'−0.1 K/s', '02-02':'4 s',            // drop 9 K in 90 s; slope 12−2t=4
+    '02-03':'360 J', '02-04':'50 mm',             // 6 s at 60 W; 20 × 20 × 5 cm
+    '03-02':'12 kg', '03-03':'84 J',              // 36/3; 180 J less 96 J
+    '03-04':'−1 m/s',                              // 6 kg moving left, 2 kg at +3 m/s
+    '04-01':'340 N', '04-02':'−60 N',             // 300 N extra; −72 N·m/1.2 m
+    '04-03':['300 N','400 N'], '04-04':'360 N',   // 180 + 320 N vertical; 108/.3
+    '05-01':'0.2%', '05-02':'144 mm',             // 160 μm over 80 mm; .18/.00125
+    '05-03':'12000 N/mm',
+    '05-04':String(32*37.5*1.2/(Math.PI*80e9*.018**4))+' rad', // mean torque at fixed GJ
+    '06-01':'50 N/m', '06-02':'16 mm',            // shear drop 100 N; centers 20 mm apart
+    '06-03':'32.968 mm', '06-04':'15.6325 mm',    // h³ ratio 2.592; d⁴ ratio 2.88
+    '07-01':'5 rev/s', '07-02':'1380 N mm',       // 72° per 40 ms; 1.08 + .30 N·m
+    '07-03':'15.9155 Hz', '07-04':'10%',          // 100 rad/s; displacement gain 5
+    '08-01':'−450', '08-02':'17.2 kN',            // −3/8 turn; stretch growth .020 mm
+    '08-03':'4', '08-04':'200 MPa',               // 30.4/8 rounds up; amplitude 100 MPa
+    '09-01':'0.006 kg', '09-02':'1.5 bar',        // 32 − 24 − 2; 1200 kPa·L over 8 L
+    '09-03':'260 J', '09-04':'150 J',             // 500 J in less 240 J out; 600 less 450
+    '10-01':'80 N', '10-02':'18 mL/s',            // area ratio 1/9; .90 × 20 mL/s
+    '10-03':'2 m', '10-04':'10 L/min',            // 19.62 kPa dissipated; each path at 5 L/min
+    '11-01':'2400 μm', '11-02':'30 W/(m²·K)',    // pad 1.5 K/W; 60 W over .1 m² and 20 K
+    '11-03':'40%', '11-04':'25.4777 °C',          // .6 × 100 + .4 × 25; 10 + 20/e + 60/e²
+    '12-01':'11.96 mm', '12-02':['90 μm','150 μm'], // radial allowances .02 + .04 mm
+    '12-03':'6.02 mm', '12-04':'8 μm',            // 10 − 3.98; 320 − 12 − 300
+  }
+  a.equal(Object.keys(expected).length,47)
+  for(const [id,answer] of Object.entries(expected)){
+    const item=await getItem(id,'transfer',0,'B')
+    a.equal(item.version,2)
+    a.ok(grade(item,answer).correct,id+' '+item.stem)
+  }
+  const boundary=await getItem('03-01','transfer',0,'B')
+  a.ok(boundary.kind==='multi')
+  const selection=boundary.choices.filter(c=>/^(Cable pulling right|Guide pushing up|Earth pulling down)/.test(c.label)).map(c=>c.id)
+  a.equal(selection.length,3)
+  a.ok(grade(boundary,selection).correct)
+})
+
+test('practice retakes use independent units, signs, reference levels and cycle counts',async()=>{
+  const expected:[string,Slot,string][]=[
+    ['01-01','debug','8 cm³'],       // (2 cm)³
+    ['02-01','debug','0.003 m/s'],   // (21 − 12) mm over 3 s
+    ['02-02','debug','24 mm/s'],     // x = 4t² at t = 3
+    ['02-03','debug','800 cm'],      // 12 m positive and 4 m negative
+    ['05-03','exit','3000 N'],       // 0.25 + 0.50 mm at 3 kN
+    ['07-04','debug','33.333%'],     // 9, 3, 1 in two complete cycles
+    ['02-04','transfer','50 mm'],    // box from a 30 cm square
+    ['03-03','transfer','84 J'],     // 12 × 10 × 1.5 − 6 × 4²
+  ]
+  for(const [id,slot,answer] of expected) {
+    const item=await getItem(id,slot,0,'B')
+    a.ok(grade(item,answer).correct,item.stem+' • '+answer)
+  }
+})
+
+test('rigidity supplies the missing compatibility in the three-spring repair',async()=>{
+  for(const form of ['A','B'] as const) {
+    const item=await getItem('04-02','concept',0,form)
+    a.ok(item.kind==='single')
+    const label=form==='A'?/^(No|Not|There is|More information)/:/^30 N$/
+    const matches=item.choices.filter(c=>label.test(c.label))
+    a.equal(matches.length,1)
+    a.ok(grade(item,matches[0].id).correct)
+  }
+})
+
+test('Biot retakes alternate the decision, including a passing case without a safety claim', async()=>{
+  // Independent dimensionless ratios from geometry in millimeters.
+  const ratios=[100*10/2000,150*20/60000,80*25/5000,120*12.5/25000]
+  for(const [seed,bi] of ratios.entries()) {
+    const item=await getItem('11-04','debug',seed)
+    a.ok(item.kind==='single')
+    const result=item.choices.find(c=>c.label.startsWith('Bi ≈ '+bi+'. '))
+    a.ok(result)
+    a.match(result.label,bi<.1?/passes this screen/:/Check internal gradients/)
+    a.ok(grade(item,result.id).correct)
   }
 })

@@ -1,6 +1,6 @@
 {
   "id": "07-03",
-  "version": "bc54e455d99a0da6",
+  "version": "4e815dd777218b0d",
   "title": "Read a vibration from the printed wall",
   "chapters": [
     {
@@ -37,7 +37,7 @@
         "On the graph, measure time from one positive peak to the next."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "mass": 0.2,
           "stiffness": 80,
@@ -45,7 +45,7 @@
           "amplitude": 0.4,
           "trace": 0
         },
-        "fraction": 0.105
+        "fraction": 1
       }
     },
     {
@@ -55,7 +55,9 @@
         "We find a period just under 10 milliseconds.",
         "One divided by that period in seconds gives cycles per second.",
         "That’s about 101 hertz.",
-        "At 100 mm/s, each cycle would mark nearly 1 mm of wall."
+        "At 100 mm/s, each cycle would mark nearly 1 mm of wall.",
+        "As a check, compare several crests over a longer stretch of wall.",
+        "Count the gaps. Five consecutive crests span four periods."
       ],
       "figure": {
         "camera": "machine",
@@ -119,14 +121,15 @@
       "title": "A convincing fit with the wrong mass",
       "description": "Doubling just the mass multiplies the period and ridge spacing by √2. Halving both stiffness and mass preserves the ratio, so the same damping ratio gives an indistinguishable free release.",
       "lines": [
-        "Double the mass alone and the period grows by the square root of two.",
+        "At fixed damping ratio and stiffness, doubling mass multiplies period by √2.",
         "The ridges spread out by that same factor.",
         "Now halve both the original mass and the original stiffness.",
         "The ratio stays fixed. At the same damping ratio, the entire trace matches again.",
-        "Which quantity would you measure independently before ordering a new spring?"
+        "Which quantity would you measure independently before ordering a new spring?",
+        "An independent mass measurement would let us recover stiffness from the period."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "mass": 0.2,
           "stiffness": 80,
@@ -134,7 +137,18 @@
           "amplitude": 0.4,
           "trace": 1
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Known mass",
+          "second": "Lighter model",
+          "preset": {
+            "mass": 0.1,
+            "stiffness": 40,
+            "damping": 0.02,
+            "amplitude": 0.4,
+            "trace": 1
+          }
+        }
       }
     }
   ],

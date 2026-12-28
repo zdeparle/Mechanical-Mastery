@@ -1,6 +1,6 @@
 {
   "id": "11-01",
-  "version": "911e548ec10cef2a",
+  "version": "2687f96dcb27c771",
   "title": "The cooler with a hot seam",
   "chapters": [
     {
@@ -15,7 +15,7 @@
       ],
       "decision": {
         "kind": "predict",
-        "prompt": "Double only the pad conductivity. What fraction of the original temperature rise will remain?",
+        "prompt": "Double only the pad conductivity. Will more, less or exactly half the original rise remain if the contact resistance is positive?",
         "preset": {
           "contact": 0.5,
           "thickness": 2,
@@ -36,7 +36,9 @@
         "The sloping part of the graph belongs to the pad.",
         "The sudden drop at the seam represents imperfect contact.",
         "Even apparently flat surfaces touch at small patches.",
-        "Here we put all that resistance into one interface of negligible thickness."
+        "Here we put all that resistance into one interface of negligible thickness.",
+        "The pad conductivity is 0.80 W/(m·K).",
+        "For the joint, we’ll use the specified temperature drop per watt directly."
       ],
       "figure": {
         "camera": "diagram",
@@ -82,10 +84,11 @@
         "The same 20 W crosses a joint with 0.50 K/W of resistance.",
         "That accounts for the other 10 K.",
         "Double the conductivity. Only the drop inside the pad halves.",
-        "The module still reaches 47.5 °C."
+        "The module still reaches 47.5 °C.",
+        "That leaves 12.5 K out of the original 15 K, or five sixths of the rise."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "contact": 0.5,
           "thickness": 2,
@@ -94,7 +97,19 @@
           "power": 20,
           "sink": 35
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Original pad",
+          "second": "Twice the conductivity",
+          "preset": {
+            "contact": 0.5,
+            "thickness": 2,
+            "k": 1.6,
+            "area": 100,
+            "power": 20,
+            "sink": 35
+          }
+        }
       }
     },
     {
@@ -128,10 +143,12 @@
         "Add that and the pad drop to 35 °C. The result is 42 °C.",
         "Reseating this joint made the bigger difference.",
         "Now imagine a metal screw carrying heat around the pad.",
-        "Would the full twenty watts still cross each layer?"
+        "Would the full twenty watts still cross each layer?",
+        "Heat now has two parallel paths between the same temperatures.",
+        "Add the heat rates. Only the share through the pad crosses that seam."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "contact": 0.1,
           "thickness": 2,
@@ -140,7 +157,19 @@
           "power": 20,
           "sink": 35
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Joint improved",
+          "second": "Both improved",
+          "preset": {
+            "contact": 0.1,
+            "thickness": 2,
+            "k": 1.6,
+            "area": 100,
+            "power": 20,
+            "sink": 35
+          }
+        }
       }
     }
   ],
@@ -151,12 +180,12 @@
       "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
     },
     {
-      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
-      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+      "label": "MIT Unified Engineering, thermal resistance circuits",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node118.html"
     },
     {
-      "label": "Wright State, conduction and thermal contact resistance",
-      "url": "https://www.cecs.wright.edu/~sthomas/htchapter03.pdf#page=13"
+      "label": "MIT 6.622, thermal modeling and heat sinking",
+      "url": "https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec16_hand.pdf"
     }
   ]
 }

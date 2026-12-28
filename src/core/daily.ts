@@ -1,0 +1,91 @@
+import {skills,skillFor,titleFor,chapterFor} from '../course/catalog'
+import {gaps,ready,reviewList} from './study'
+import type {Book,Journey,Mode} from './study'
+
+export type DailyTask={
+  kind:'recall'|'trial'|'quiz'|'mix'
+  skills:string[]
+  why:string
+  minutes:number
+  status:''|'done'|'skipped'
+  sheet:string
+}
+export type Today={
+  id:string
+  created:number
+  finished:number
+  minutes:5|15|30
+  goal:Mode
+  tasks:DailyTask[]
+  trial:{prediction:''|'a'|'b'|'?',opened:boolean,selected:number,seen:number[],interpret:boolean,note:string}
+}
+export const todayKey=(id:string)=>'agenda:'+id
+export const todayRoute=(id:string)=>'/today/session?plan='+id
+export const ongoing=(agenda:Today)=>agenda.tasks.findIndex(step=>!step.status)
+export function taskName(step:DailyTask){
+  const content=titleFor(step.skills[0])
+  switch(step.kind){
+    case 'recall':return 'Recall · '+content
+    case 'trial':return 'Investigate · '+chapterFor(step.skills[0]).machine
+    case 'quiz':return 'Quiz · '+content
+    case 'mix':return step.skills.length>1?'Mix two ideas':'Apply the idea'
+  }
+}
+function focus(book:Book,goal:Mode,last?:Journey){
+  // A saved exam has its own timer and rules. Never open an active test
+  // automatically or expose its next item in an untimed session.
+  const prior=last&&skillFor(last.id)
+  const work=prior&&/^\/(lesson|lab|challenge|harder|watch)\//.test(last.route)
+  if(work&&!ready(book,prior.id)){
+    const prereq=gaps(book,prior.id).find(p=>book[p].repair)
+    if(prereq&&goal!=='build')return {id:prereq,reason:'A recent miss here may explain where '+prior.title.toLowerCase()+' got difficult.'}
+    return {id:prior.id,reason:'Test one change on the machine you left open. Your original setup stays in place.'}
+  }
+  const misses=Object.values(book).filter(e=>e.repair).sort((a,b)=>b.repair!.at-a.repair!.at)
+  if(goal==='refresh'&&misses.length)return {id:misses[0].skill,reason:'Try the idea behind a recent miss on a machine before checking it again.'}
+  if(goal==='build'&&!ready(book,'06-03'))return {id:'06-03',reason:'Keep the camera steady with the steel already on set.'}
+  const linked=prior&&skills.find(s=>s.prerequisites.includes(prior.id)&&!ready(book,s.id)&&!gaps(book,s.id).length)
+  if(linked)return {id:linked.id,reason:'Put '+prior.title.toLowerCase()+' to work in the next decision.'}
+  const next=skills.find(s=>!ready(book,s.id)&&!gaps(book,s.id).length)
+  if(next)return {id:next.id,reason:next.prerequisites.length?'You’ve shown the skills this experiment builds on.':'Start with a measurement you can check by hand.'}
+  const least=Object.values(book).toSorted((a,b)=>(a.last??0)-(b.last??0))[0]
+  return {id:least.skill,reason:'Revisit the least recent experiment and check what you remember.'}
+}
+export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,reminders=true){
+  const minutes=duration===5?5:duration===30?30:15
+  const main=focus(book,goal,last)
+  const due=reminders?reviewList(book,minutes===5?1:minutes===15?2:3):[]
+  const entries:DailyTask[]=[]
+  const add=(kind:DailyTask['kind'],skills:string[],minutes:number,why:string)=>{
+    entries.push({kind,skills,minutes,why,sheet:'',status:''})
+  }
+  for(const e of due){
+    add('recall',[e.skill],2,e.repair?'Check a recent miss without reopening the solution.':e.needsApplication?
+      'Try a different application of an idea you used at least a week ago.':'Choose the model from memory before seeing any hints.')
+  }
+  const older=Object.values(book).filter(e=>e.skill!==main.id&&e.last&&!due.includes(e))
+    .sort((a,b)=>Number(!!b.repair)-Number(!!a.repair)||Number(b.skill.slice(0,2)===main.id.slice(0,2))-Number(a.skill.slice(0,2)===main.id.slice(0,2))||(a.last??0)-(b.last??0))
+  const mix=minutes===5?[]:older.length?[older[0].skill,main.id]:[main.id]
+  const left=minutes-due.length*2-(minutes===30?8:0)-mix.length*2
+  add('trial',[main.id],left,main.reason)
+  if(minutes===30)add('quiz',[main.id],8,'Try three short checks and a separate exit task. Answers save after each question.')
+  if(mix.length)add('mix',mix,2*mix.length,mix.length>1?'Compare '+titleFor(mix[0]).toLowerCase()+' with today’s idea. Choose the method yourself.':'Use today’s idea in a different problem, without a worked example.')
+  return entries
+}
+export function makeDay(id:string,tasks:DailyTask[],goal:Mode,created=Date.now()):Today{
+  const total=tasks.reduce((v,t)=>v+t.minutes,0)
+  if(total!==5&&total!==15&&total!==30)throw Error('Unknown duration')
+  return {id,created,goal,minutes:total,finished:0,tasks,trial:{prediction:'',opened:false,selected:0,seen:[],interpret:false,note:''}}
+}
+export function updateTask(plan:Today,i:number,patch:Partial<DailyTask>,now=Date.now()):Today{
+  if(i!==ongoing(plan)||i<0)return plan
+  const tasks=plan.tasks.map((t,j)=>j===i?{...t,...patch}:t)
+  return {...plan,tasks,finished:tasks.every(t=>t.status)?now:0}
+}
+export function dayLink(plan:Today):Journey{
+  const index=ongoing(plan)
+  const step=plan.tasks[index]??plan.tasks.find(t=>t.kind==='trial')!
+  return {id:step.skills[0],route:todayRoute(plan.id),name:plan.finished?'Session notes':taskName(step),
+    detail:plan.finished?'See the decisions you made today.':step.why,
+    minutes:index===-1?1:plan.tasks.slice(index).reduce((n,s)=>n+s.minutes,0)}
+}

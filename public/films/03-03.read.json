@@ -1,6 +1,6 @@
 {
   "id": "03-03",
-  "version": "576c08cb965ef167",
+  "version": "aafccc68aa49c479",
   "title": "How fast the brake takes energy",
   "chapters": [
     {
@@ -41,7 +41,7 @@
           "speed": 2,
           "mass": 12
         },
-        "fraction": 0
+        "fraction": 1
       }
     },
     {
@@ -55,9 +55,9 @@
         "Double the stroke and half that force does exactly the same work."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
-          "stroke": 0.8,
+          "stroke": 1.6,
           "speed": 2,
           "mass": 12
         },
@@ -104,7 +104,7 @@
           "speed": 2,
           "mass": 12
         },
-        "fraction": 0.5
+        "fraction": 1
       }
     },
     {
@@ -116,16 +116,27 @@
         "Four times the energy calls for four times the braking force.",
         "That force acts at twice the starting speed.",
         "Peak power rises eightfold.",
-        "For repeated deliveries, what cooling time would you allow between stops?"
+        "For repeated stops, track the rate at which the brake can shed heat.",
+        "If each 96 J stop repeats every 12 s, that’s 8 W on average.",
+        "The brake still has to handle the brief peak on every arrival."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "stroke": 0.8,
           "speed": 2,
           "mass": 12
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Original speed",
+          "second": "Twice the speed",
+          "preset": {
+            "stroke": 0.8,
+            "speed": 4,
+            "mass": 12
+          }
+        }
       }
     }
   ],

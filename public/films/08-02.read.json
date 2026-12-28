@@ -1,6 +1,6 @@
 {
   "id": "08-02",
-  "version": "739eba31523033c3",
+  "version": "55bb848fae0b685d",
   "title": "Why the wrench can click at two different loads",
   "chapters": [
     {
@@ -51,7 +51,7 @@
       "description": "An empirical nut factor K relates torque, nominal diameter and preload through T = K d F. A 10 mm diameter is 0.010 m. With K = 0.20, 24 N·m gives 12 kN.",
       "lines": [
         "Use a dimensionless nut factor to represent the turning conditions.",
-        "Divide torque by the nut factor and the nominal bolt diameter.",
+        "Divide torque by the product of the nut factor and nominal diameter.",
         "For this example, use 0.20 and a diameter of 0.010 m.",
         "At 24 N·m the estimate is 12 kN.",
         "A smaller factor in the denominator means more preload."
@@ -78,7 +78,7 @@
       ],
       "decision": {
         "kind": "calculate",
-        "prompt": "Evaluate 24 N·m divided by K times 0.010 m at both bounds of K. Which end gives the greater pull?",
+        "prompt": "Evaluate 24 N·m / (K × 0.010 m) with K = 0.16 and K = 0.24. Which end gives the greater pull?",
         "preset": {
           "torque": 24,
           "factor": 0.2,
@@ -96,7 +96,9 @@
         "The smaller factor gives 15 kN. The larger gives 10.",
         "That puts us three above nominal on one side and two below on the other.",
         "Taking the reciprocal made the limits asymmetric.",
-        "These are bounds. We have no information about how often either one occurs."
+        "These are bounds. We have no information about how often either one occurs.",
+        "For the stretch check use 58 square millimeters of tensile area.",
+        "The steel modulus is 200 GPa. The active bolt length here is 40 mm."
       ],
       "figure": {
         "camera": "diagram",
@@ -114,21 +116,32 @@
       "description": "At 12 kN the elastic extension is 41.38 µm over an active length of 40 mm, using 58 mm² tensile area and 200 GPa modulus. Doubling active length doubles stretch at fixed preload.",
       "lines": [
         "An independent measurement of bolt stretch could narrow the estimate.",
-        "Divide tension by effective tensile area and elastic modulus to find strain.",
+        "Divide tension by tensile area for stress, then by modulus for strain.",
         "Multiply by active length for extension.",
         "Our nominal bolt stretches about 41 micrometers.",
         "A bolt twice as long stretches twice as far under the same force.",
+        "If the faces settle afterward, the bolt can shorten and lose tension.",
         "A real installation needs its own verified tightening procedure."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "torque": 24,
           "factor": 0.2,
           "scatter": 20,
           "length": 40
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Short bolt",
+          "second": "Long bolt",
+          "preset": {
+            "torque": 24,
+            "factor": 0.2,
+            "scatter": 20,
+            "length": 80
+          }
+        }
       }
     }
   ],

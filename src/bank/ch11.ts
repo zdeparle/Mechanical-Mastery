@@ -1,14 +1,14 @@
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
 import { filmR, parallelR, slabR, timeToFraction } from './relations'
-import { book, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const circuits='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node118.html'
 const surfaces='https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer'
 const fins='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node128.html'
 const conduction=book(circuits,'Steady heat flow, constant properties, one-dimensional paths, no side losses or internal generation in the layers. Contact values are total resistance in K/W unless noted.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A ${b?'plastic':'metal'} sheet connects two fixed-temperature plates. Its thickness doubles at fixed area and conductivity. What happens to the heat rate?`,
     'It halves.',
     [['It doubles.','The same temperature drop is spread over twice the distance. The temperature change per meter is smaller.','gradient'],
@@ -16,8 +16,17 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
      ['It falls to one quarter.','Only the length of the heat path changed. Both dimensions of the conducting area stayed fixed.','dimension']],
     'Hold both temperatures fixed and compare slopes through the thickness.',
     'A slab has R = L/(kA) and carries Q̇ = ΔT/R.',
-    'Doubling the thickness doubles the thermal resistance. The same temperature difference therefore drives half the heat rate.'),
-  concept:({b})=>one(
+    'Doubling the thickness doubles the thermal resistance. The same temperature difference therefore drives half the heat rate.'), ()=>one(
+    'A test panel conducts heat between two plates at fixed, unequal temperatures. Its area doubles with the same material and thickness. How does its total steady heat rate change?',
+    'It doubles.',
+    [['It halves.','The thermal resistance halves. A fixed temperature difference then drives more heat per second.','resistance'],
+     ['It stays unchanged.','Heat flow per unit area stays fixed. The enlarged panel contains more area carrying that flux.','flux'],
+     ['It quadruples.','The stated factor already applies to area. Squaring it would treat it as a change to each edge length.','area']],
+    'Picture two identical panels side by side between the same plates.',
+    'Each half conducts kAΔT/L watts when its own area is A.',
+    'The two paths act in parallel. Each carries the original heat rate, so the new total is twice as large.',
+    {assumptions:'Steady one-dimensional conduction with constant conductivity. Perfect contact at both faces, no heat generation and insulated edges.'})),
+  concept:twoApplications(({b})=>one(
     `Two ${b?'ceramic tiles':'heat spreaders'} press together with finite contact resistance. Their temperature profile steps downward at the interface. Which statement describes steady energy transfer across that interface?`,
     'The total heat rate stays continuous.',
     [['Some heat disappears at the joint.','Unequal rates would require the joint to store or release energy over time. Its temperature is steady.','energy'],
@@ -25,7 +34,16 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
      ['The temperature must be continuous in this contact model.','A nonzero heat rate across a finite contact resistance needs a temperature difference between the faces.','contact']],
     'Draw a control surface around the contact layer alone.',
     'A temperature step can equal Q̇Rcontact while the incoming and outgoing rates agree.',
-    'Energy balance through an interface with no storage or generation requires equal rates. Contact resistance accounts for the temperature step that accompanies this flow.'),
+    'Energy balance through an interface with no storage or generation requires equal rates. Contact resistance accounts for the temperature step that accompanies this flow.'), ()=>one(
+    'Two solid layers in series carry the same steady heat rate. Layer B has three times the thermal resistance of A. What temperature drop appears across B?',
+    'Three times the drop across A.',
+    [['One third of the drop across A.','Greater resistance requires a larger temperature difference to pass the same rate.','inversion'],
+     ['The drops match.','The energy per second is shared along a series path. The resistance of each layer sets its own temperature drop.','heat-temperature'],
+     ['There is no drop in B.','A finite positive resistance carrying nonzero heat needs a nonzero temperature difference.','equilibrium']],
+    'Imagine maintaining one watt through both layers.',
+    'The drop across each layer is its resistance times the shared heat rate.',
+    'For a nonzero shared heat rate, the temperature-drop ratio equals the resistance ratio. Three times the resistance produces three times the drop.',
+    {assumptions:'One-dimensional steady conduction through passive layers. Nonzero heat rate, no internal generation or lateral losses.'})),
   apply:({pick})=>{
     const mm=pick(2,3,1.5,4), k=pick(2,3,5,4), cm2=pick(10,5,20,25), Q=pick(12,10,30,20)
     const R=slabR(mm/1000,k,cm2/1e4)
@@ -40,7 +58,7 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
       {min:0,label:'Temperature drop'})
   },
   debug:({pick})=>{
-    const r1=pick(.2,.5,.3), rc=pick(.6,.2,.4), r2=pick(.1,.15,.2), Q=pick(10,20,15)
+    const r1=pick(.2,.5,.3), rc=pick(.6,.2,.4), r2=pick(.1,.15,.2), Q=pick(10,20,18)
     return calc(
       `A chip delivers ${Q} W through a spreader (${r1} K/W), a joint (${rc} K/W) and a sink (${r2} K/W), in that order. A calculation omits the joint. By how much does it underpredict the chip temperature for fixed sink outlet temperature?`,
       'ΔK',rc*Q,[
@@ -64,7 +82,7 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
       `The drop is ${hot} − ${cold} = ${fmt(hot-cold)} K. Divide by ${Q} W to obtain ${r} K/W.`,
       {min:0,label:'Contact resistance'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const R=pick(2,3,4,6), d=pick(12,15,20,18)
     const total=parallelR(R,2*R)
     return calc(
@@ -76,7 +94,20 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
       'Each path sees the entire temperature difference. Add their powers.',
       `Heat enters at ${d}/${R} + ${d}/${2*R} = ${fmt(d/total)} W. The equivalent resistance ${fmt(total)} K/W is lower than either path alone.`,
       {min:0,label:'Heating rate'})
-  },
+  }, ({pick})=>{
+    const power=pick(15,20,24), total=pick(2,1.5,1.25), rest=pick(.5,.8,.65), k=pick(2,3,1.5)
+    const area=pick(8,12,15), thickness=(total-rest)*k*area/10
+    return calc(
+      `A chip rejects ${power} W through a pad of area ${area} cm² and conductivity ${k} W/(m·K). The other layers in series contribute ${rest} K/W. The total temperature drop must stay within ${power*total} K. Find the greatest pad thickness.`,
+      'mm',thickness,[
+        [total*k*area/10,'This uses the entire permitted drop across the pad. Other layers use some of the available resistance.','series'],
+        [thickness/1000,'That thickness is expressed in meters. The drawing asks for millimeters.','prefix'],
+        [thickness*100,'A square centimeter has two factors of length. Convert area to square meters before solving for thickness.','area-scale']],
+      'The same watts pass through every layer. Start with the largest allowed total resistance.',
+      'Subtract the other resistances. For the pad alone, thickness is its remaining resistance times conductivity and area.',
+      `The full path may have ${total} K/W. That leaves ${fmt(total-rest)} K/W for the pad. Multiplying by ${k} W/(m·K) and ${fmt(area/1e4)} m² gives ${fmt(thickness)} mm. A thicker pad would raise the drop.`,
+      {label:'Maximum thickness',min:0})
+  }),
   test1:({b,pick})=>{
     const Q=pick(8,9,12), T=b?28:30, r=b?[.3,.1,.6]:[.2,.4,.9]
     const R=r.reduce((a,c)=>a+c,0)
@@ -104,7 +135,7 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
       `The maximum total is ${fmt(d/Q)} K/W. Subtract ${R} K/W to leave ${fmt(d/Q-R)} K/W for the pad. Any higher value exceeds the temperature budget.`,
       {min:0,label:'Pad resistance',...(b?{figure:table(['Temperature rise limit','Other series resistance'],[['24 K','0.60 K/W']],'Source to sink budget.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A ${b?'ceramic substrate':'processor lid'} has a small bulk resistance and a contact resistance nine times larger. Which change lowers their combined resistance most?`,
     'Halve the contact resistance.',
     [['Double the bulk conductivity.','That halves only the smaller resistance. The contact still accounts for nine of the original ten resistance units.','budget'],
@@ -113,7 +144,16 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
     'Call the initial bulk resistance one unit.',
     'The stack starts at 10 units. Compare removing half of one unit with half of nine units.',
     'Reducing the contact term from 9 to 4.5 units leaves 5.5 total. Halving the bulk contribution leaves 9.5. The large thermal bottleneck offers the larger improvement.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A wall and a metal fastener form parallel heat paths. At equal temperature difference the fastener passes four times the heat rate of the wall. Which modification cuts the total heat leak most?',
+    'Double the fastener’s thermal resistance.',
+    [['Double the wall’s thermal resistance.','That halves only the smaller branch rate. Compare the watts saved in each branch.','parallel'],
+     ['Increase the fastener’s conductivity.','That lowers the resistance of the larger leak.','conductivity'],
+     ['Leave both paths unchanged and add thermal mass.','Thermal mass can delay a change in temperature. The steady leak still follows the path resistances.','transient']],
+    'Take the original wall rate as one unit. The fastener then carries four.',
+    'Doubling one path resistance halves that path rate when both endpoint temperatures are held.',
+    'With the same endpoint temperatures the original leak totals five units. Doubling fastener resistance reduces it to three. Doubling wall resistance leaves four and a half.',
+    {purpose:'model',assumptions:'Fixed hot and cold endpoint temperatures. Two independent steady paths. Change only the named property in each choice.'})),
   exam:({b})=>one(
     `A heated plate sends energy through a ${b?'joint and then a coating':'pad and then a spreader'}. A metal fastener links the same hot and cold surfaces directly. Which resistance model fits?`,
     'Two layer resistances in series, in parallel with the fastener.',
@@ -186,8 +226,8 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       `The housing has ${max-Ta} K available. It needs h ≥ ${P}/(${A} × ${max-Ta}) ≈ ${fmt(h)} W/(m²·K). Reducing h raises the equilibrium temperature.`,
       {min:0,label:'Minimum coefficient'})
   },
-  transfer:({b,pick})=>{
-    const q=pick(80,120,150,100), T=b?15:20, A=b?.8:.5, h=b?10:8
+  transfer:twoApplications(({b,pick})=>{
+    const q=pick(80,128,150,100), T=b?15:20, A=b?.8:.5, h=b?10:8
     return calc(
       `A printing platen should warm an air stream by delivering ${q} W from its exposed ${A} m² face. The air stays near ${T} °C along the platen and the measured coefficient is ${h} W/(m²·K). What face temperature provides that rate?`,
       '°C',T+q*filmR(h,A),[
@@ -197,20 +237,33 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       'The required rise is Q̇/(hA).',
       `The air-side conductance is ${h*A} W/K. The required surface rise is ${fmt(q/(h*A))} K, putting the face at ${fmt(T+q/(h*A))} °C.`,
       {label:'Platen setpoint',min:-273.15})
-  },
+  }, ({pick})=>{
+    const A=pick(.1,.08,.12), first=pick(10,15,12), second=pick(30,45,26), rise=pick(20,25,30)
+    const power=A*(first+second)*rise
+    return calc(
+      `An isothermal heater rejects ${fmt(power)} W from two faces of ${A} m² each into air at 20 °C. Both faces measure ${20+rise} °C. One face has h = ${first} W/(m²·K). Infer h on the other face.`,
+      'W/(m²·K)',second,[
+        [first+second,'This assigns all heater power to one face. The first face already carries some of it.','boundary'],
+        [(first+second)/2,'Dividing by both areas gives the surface average. The known face has its own coefficient.','average-local'],
+        [first,'Equal temperatures alone do not guarantee equal heat rates. Check that both rates add to the heater input.','symmetry']],
+      'Both faces have the same temperature difference. How many watts does the known face release?',
+      'Subtract h₁AΔT from the total power. Divide the remaining watts by the second face area and the common temperature difference.',
+      `The known face releases ${fmt(A*first*rise)} W. The other releases ${fmt(A*second*rise)} W across ${A} m² and ${rise} K, so its coefficient is ${second} W/(m²·K). The two rates add to ${fmt(power)} W.`,
+      {label:'Second coefficient',min:0})
+  }),
   test1:({b,pick})=>{
     const A=pick(.2,.1,.25), h=b?25:30
     const q1=convection(h,A,35,25), q2=convection(h,A,45,25)
     return calc(
-      b?`Use the air-test table to recover h for ${A} m² of exposed surface.`:
+      b?`A heater with ${A} m² of exposed surface supplies ${fmt(q1)} W at 35 °C and ${fmt(q2)} W at 45 °C. The air temperature and h stay fixed. Infer h from the two steady readings.`:
         `Use the slope of this power test to recover h for a ${A} m² plate.`,
       'W/(m²·K)',h,[
         [q1/10,'The slope is conductance hA. Divide out the exposed area.','area-scale'],
-        [q1/(35*A),'Use a temperature difference along the horizontal axis. The zero-power point sets the air reference.','reference']],
+        [q1/(35*A),'A surface reading in Celsius includes an offset. Compare two temperatures at the same air temperature to cancel that offset.','reference']],
       'Check how many additional watts cross the surface for a 10 K increase.',
       'Divide the change in power by the change in surface temperature, then by area.',
       `A 10 K increase raises the rate by ${fmt(q1)} W, giving ${fmt(q1/10)} W/K for the whole plate. Dividing by ${A} m² gives ${h} W/(m²·K).`,
-      {label:'Coefficient',min:0,purpose:'interpretation',figure:b?table(['Rise above air (K)','Heat rate (W)'],[[0,0],[10,fmt(q1)],[20,fmt(q2)]],'Constant air temperature and fixed area.'):plot('Surface temperature (°C)','Heat rate (W)',[[25,0],[35,q1],[45,q2]],'Heater power required at three surface temperatures.')})
+      {label:'Coefficient',min:0,purpose:'interpretation',figure:b?undefined:plot('Surface temperature (°C)','Heat rate (W)',[[25,0],[35,q1],[45,q2]],'Heater power required at three surface temperatures.')})
   },
   test2:({b,pick})=>{
     const P=pick(12,16,20), T=b?35:30, limit=b?60:55, A=b?.15:.10
@@ -226,7 +279,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       `At h = ${h} W/(m²·K), the equilibrium temperature is ${fmt(T+P/(h*A))} °C. At ${h-1} it reaches ${fmt(T+P/((h-1)*A))} °C, so the lower setting fails.`,
       b?{figure:table(['Air','Face limit','Area'],[['35 °C','60 °C','0.15 m²']],'Display cooling requirement.')}:{})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A ${b?'blower duct':'fan shroud'} changes shape. Which observations help determine the new average h under steady conditions? Select all inputs needed.`,
     ['Total power actually entering the air','Exposed area','Surface-to-air temperature difference'],
     [['Fan nameplate electric power alone','Fan input power includes losses and does not establish heat leaving the test surface.','boundary'],
@@ -234,7 +287,15 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
     'Write an energy balance around just the surface exposed to air.',
     'Isolate h in Q̇ = hAΔT.',
     'Measure heat flow into the stream and divide by the product of exposed area and surface-to-air temperature difference. Fan power and thermal mass do not supply those three quantities.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A replacement fan delivers less flow and the measured h declines. Which changes could independently restore the original convective heat rate at this lower h for a surface hotter than the air?',
+    ['Increase the exposed area while keeping the same temperature difference.','Lower the inlet air temperature while holding the surface temperature fixed.'],
+    [['Reduce the exposed area at the same temperatures.','A smaller area at lower h reduces the rate further.','area'],
+     ['Increase air and surface temperatures by the same amount.','The temperature difference is unchanged. Both readings rise together.','temperature-difference']],
+    'Keep the new value of h fixed and inspect the other factors.',
+    'The rate is hA(Tₛ − Tair). The product of area and temperature difference must rise enough to compensate.',
+    'More exposed area or a larger temperature difference can restore the old heat rate. Shifting both temperatures together leaves the driving difference unchanged.',
+    {purpose:'model',assumptions:'Steady convection only. Treat h as fixed at the lower value for this comparison. Assume the proposed area and temperature adjustments are available.'})),
   exam:({b})=>one(
     `Two equal-area plates share the same free-stream air temperature. Plate B’s convection coefficient is ${b?'three times':'twice'} that of A. Its surface temperature rise above the air is only ${b?'one third':'half'} as large. How do their heat rates compare?`,
     'They are equal.',
@@ -258,7 +319,7 @@ const glow=book(surfaces,enclosing,{
     'Use the thermodynamic temperature scale for emitted power.',
     'Convert the surface reading using T(K) = T(°C) + 273.15.',
     `The plate is at ${b?40:20} + 273.15 = ${b?313.15:293.15} K. Taking a fourth power before conversion distorts the result.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A ${b?'dark coating':'polished shield'} has nonzero emissivity and sits at the same temperature as the surrounding walls, well above absolute zero. What does a net heat-flow meter read for radiation?`,
     'Zero, because the incoming absorbed power equals the emitted power.',
     [['Zero, because the surface emits nothing.','A warm surface with nonzero emissivity still radiates into a room at its own temperature.','emission-net'],
@@ -266,7 +327,16 @@ const glow=book(surfaces,enclosing,{
      ['A negative rate because the walls are larger.','The part intercepts only a fraction of the walls’ total output. Compare temperatures.','area-scale']],
     'Separate two-way exchange from the net energy transfer.',
     'For this enclosure, the two terms are εσATₛ⁴ and εσATwall⁴.',
-    'Equal absolute temperatures make the fourth powers equal. Each side emits energy, but the two contributions to the part’s energy balance cancel.'),
+    'Equal absolute temperatures make the fourth powers equal. Each side emits energy, but the two contributions to the part’s energy balance cancel.'), ()=>one(
+    'A small plate sits below the temperature of the chamber walls. If its emissivity doubles with both temperatures fixed, what happens to the magnitude of net radiation into the plate?',
+    'It doubles.',
+    [['It halves.','At fixed temperatures the fourth-power difference stays the same. Check how emissivity multiplies it.','inversion'],
+     ['It remains fixed because the walls are unchanged.','The plate’s absorptivity also changes under the gray-surface model.','absorption'],
+     ['The net direction turns outward.','Both temperatures are fixed. Their ordering sets the direction of net heat transfer.','sign']],
+    'Write the signed radiative power leaving the plate first.',
+    'The fourth-power difference is negative. Multiplying by a larger positive emissivity increases its magnitude.',
+    'The colder plate absorbs more than it emits. Changing ε from 0.30 to 0.60 doubles the net inward transfer when all other terms are fixed.',
+    {assumptions:'Diffuse gray opaque plate, initially ε = 0.30, facing a large isothermal black enclosure. No change of area or temperature.'})),
   apply:({pick})=>{
     const eps=pick(.8,.6,.9,.5), A=pick(.1,.05,.08,.12), Ts=pick(350,400,360,380), Tw=300
     const Q=radiation(eps,A,Ts,Tw)
@@ -281,7 +351,7 @@ const glow=book(surfaces,enclosing,{
       `Q̇ = ${eps} × σ × ${A} × (${Ts}⁴ − 300⁴) ≈ ${fmt(Q)} W. The net rate falls to zero as the temperatures meet.`,
       {label:'Net radiation'})
   },
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `A cooling spreadsheet uses εσA(Tₛ − Tw)⁴. It predicts outward radiation when walls at ${b?340:320} K surround a part at 300 K. Which correction fixes both direction and magnitude?`,
     'Use εσA(Tₛ⁴ − Tw⁴).',
     [['Negate the fourth power of the temperature difference.','That fixes the sign in this run. The warmer surface radiates according to its own absolute temperature.','temperature-power'],
@@ -290,7 +360,16 @@ const glow=book(surfaces,enclosing,{
     'Check whether swapping surface and wall temperatures reverses the predicted rate.',
     'Write emission and absorption as separate powers before combining them.',
     'The exchange is emission minus absorption. Taking the difference of fourth powers produces a negative outward rate here, meaning the walls heat the part.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A worksheet uses 70⁴ − 20⁴ for the radiation temperature term because the thermocouples display 70 °C and 20 °C. Which replacement is physically consistent?',
+    '343.15⁴ − 293.15⁴',
+    [['(70 − 20)⁴','A fourth power of the difference would give the same sign if the hot and cold surfaces were exchanged.','temperature-power'],
+     ['70⁴ − 20⁴ + 273.15','Convert each temperature before evaluating a nonlinear power.','absolute-temperature'],
+     ['343.15⁴ + 293.15⁴','Radiation from the walls offsets part of the emission. Subtract the absorbed term.','emission-net']],
+    'Test the expression on a wall at 0 °C. The wall is still emitting.',
+    'The fourth powers require temperatures measured from absolute zero.',
+    'Add 273.15 to each Celsius reading before raising it to the fourth power. The signed difference of the two absolute-temperature powers sets net outward exchange.',
+    {purpose:'model'})),
   exit:({pick})=>{
     const Ts=pick(360,420,400), Tw=300, A=pick(.1,.08,.15), eps=pick(.65,.44,.85)
     const Q=Number(fmt(radiation(eps,A,Ts,Tw),6))
@@ -298,26 +377,39 @@ const glow=book(surfaces,enclosing,{
     return calc(
       `A vacuum test isolates ${Q} W of net outward radiation from a ${A} m² plate at ${Ts} K in a 300 K chamber. Infer the plate emissivity.`,
       '',result,[
-        [Q/radiation(1,A,Ts,0),'The chamber is warm. Compare the meter with a black plate’s net rate rather than emission alone.','emission-net'],
+        [Q/radiation(1,A,Ts,0),'The chamber walls also emit radiation. Compare the meter with a black plate’s net rate after absorption.','emission-net'],
         [result*A,'Compare rates for the same area. The measurement covers only the test plate.','area-scale']],
       'Calculate the largest permitted net radiation rate at these temperatures.',
       'Divide the observed net power by the ε = 1 prediction.',
       `An ideal black plate here would reject ${fmt(radiation(1,A,Ts,Tw))} W. The measured fraction is ${fmt(result)}. It lies between zero and one, as emissivity must.`,
       {label:'Emissivity',min:0,max:1})
   },
-  transfer:({b,pick})=>{
+  transfer:twoApplications(({b,pick})=>{
     const eps=b?.75:.85,A=pick(.12,.08,.15), Tw=b?270:250,Q=pick(50,40,65)
     const T=(Tw**4+Q/(eps*stefanBoltzmann*A))**.25
     return calc(
       `An instrument in a vacuum chamber releases ${Q} W continuously. Its ${A} m² exterior has emissivity ${eps} and faces a shroud at ${Tw} K. The supports are thermally isolated. Find its steady temperature.`,
       'K',T,[
-        [(Q/(eps*stefanBoltzmann*A))**.25,'This solution treats the shroud as if it were at absolute zero. It also sends energy toward the instrument.','emission-net'],
+        [(Q/(eps*stefanBoltzmann*A))**.25,'This result fits a shroud at absolute zero. The specified shroud emits radiation back toward the instrument.','emission-net'],
         [Tw+(Q/(eps*stefanBoltzmann*A))**.25,'The powers add before the fourth root. Temperatures cannot be added directly here.','temperature-power']],
       'Remove the gas and the support path from the energy balance. The instrument still needs to reject its internal power.',
       'Solve T⁴ = Tshroud⁴ + Q̇/(εσA), taking the positive fourth root.',
       `At steady state the exterior rejects ${Q} W. The fourth root of ${Tw}⁴ + ${Q}/(${eps} × σ × ${A}) gives ${fmt(T)} K, above the shroud temperature.`,
       {min:0,label:'Instrument temperature'})
-  },
+  }, ({pick})=>{
+    const original=.8, film=pick(.2,.3,.1), fraction=pick(.4,.64,.8), old=pick(100,150,200)
+    const target=old*(1-fraction*(1-film/original))
+    return calc(
+      `A heated panel radiates ${old} W net with ε = 0.80. A film changes ε to ${film} wherever it covers the panel. At unchanged panel and wall temperatures, what percentage of the area must be covered to reduce the net rate to ${fmt(target)} W?`,
+      '%',fraction*100,[
+        [(1-target/old)*100,'The fractional power reduction would equal coverage for a perfectly reflecting film. This film still emits and absorbs.','emissivity'],
+        [(1-fraction)*100,'This is the area left bare. The question asks for the coated fraction.','reference'],
+        [target/old*100,'A ratio of total powers measures the effective emissivity change. Coated and bare patches still contribute at different rates.','area-weight']],
+      'Estimate the power if the entire panel were covered. The required reduction falls between the two extremes.',
+      'The full coating would change the rate in proportion to emissivity. Divide the required reduction by the full possible reduction.',
+      `A full coating leaves ${fmt(old*film/original)} W. The target reduction is ${fmt(old-target)} W out of ${fmt(old*(1-film/original))} W possible. Cover ${fmt(100*fraction)}% of the area.`,
+      {label:'Coated fraction',min:0,max:100})
+  }),
   test1:({b,pick})=>{
     const P=pick(24,32,40), ratio=b?1.5:2
     return calc(
@@ -329,7 +421,7 @@ const glow=book(surfaces,enclosing,{
       'Take a ratio of rates with the same area and temperatures.',
       'Net radiation rate scales linearly with emissivity for this enclosure.',
       `Only ε changes. Multiply ${P} W by ${b?'0.90/0.60':'0.70/0.35'} = ${ratio} to get ${P*ratio} W.`,
-      b?{figure:table(['Quantity','Before','After'],[['Emissivity','0.60','0.90'],['Temperatures','Fixed','Fixed'],['Area','Same','Same']],'Coating change under matched conditions.')}:{})
+      {label:'New net heat rate',figure:b?table(['Quantity','Before','After'],[['Emissivity','0.60','0.90'],['Temperatures','Fixed','Fixed'],['Area','Same','Same']],'Coating change under matched conditions.'):undefined})
   },
   test2:({b,pick})=>{
     const T=b?320:300, A=b?pick(.06,.12,.05):pick(.04,.1,.08), Tw=T+40
@@ -345,7 +437,7 @@ const glow=book(surfaces,enclosing,{
       `The net heat flux is 0.80σ(${T}⁴ − ${Tw}⁴) ≈ ${fmt(q)} W/m². Dividing ${P} W by this signed flux gives ${fmt(P/q)} m².`,
       {label:'Exposed area',min:0,...(b?{figure:table(['Part','Walls','Emissivity'],[['320 K','360 K','0.80']],'Thermal chamber readings.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A ${b?'blackened':'matte'} hot surface exchanges heat with cooler walls. The chamber is evacuated without changing either surface temperature. Which heat path remains across the empty gap?`,
     'Radiation through the gap',
     [['Air convection at the same rate','A fan cannot carry the original heat away once its working fluid has been removed.','model-scope'],
@@ -354,7 +446,16 @@ const glow=book(surfaces,enclosing,{
     'Trace each proposed path from the hot surface to the wall.',
     'Convection and gas conduction require a material medium. Thermal radiation does not.',
     'The hot surface still emits and the walls still return radiation. At the specified temperatures their net exchange persists after evacuation.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A chamber holds a hot plate above wall temperature. If plate and wall temperatures both double in kelvins, how does the net radiation rate change with unchanged area and emissivity?',
+    'It becomes sixteen times as large.',
+    [['It doubles.','A linear temperature difference would have this scaling. Apply the radiation power law to both temperatures.','temperature-power'],
+     ['It becomes eight times as large.','Cubing a temperature factor is one power short for the net rate.','temperature-power'],
+     ['It stays unchanged because the temperature ratio is fixed.','The absolute magnitudes also enter each of the two emission terms.','absolute-temperature']],
+    'Factor the same multiplier out of both fourth powers.',
+    'Compare (2Tₛ)⁴ − (2Tw)⁴ with Tₛ⁴ − Tw⁴.',
+    'Each fourth power grows by 2⁴. Their difference grows by the same factor of sixteen. With fixed area and emissivity the net radiation rate does too.',
+    {purpose:'model'})),
   exam:({b,pick})=>{
     const T=pick(310,320,340), d=b?20:10
     return one(
@@ -381,7 +482,7 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
     'Look for the temperature at which cooling stops.',
     'The heat rate is proportional to T − Troom.',
     `At ${b?35:20} °C the difference vanishes. The camera approaches the studio temperature asymptotically.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A cooldown trace at constant ambient has a steep initial drop and a shallow tail. The ${b?'fan speed':'cooling conductance'} stays fixed. Why does the slope change?`,
     'The remaining temperature difference gets smaller.',
     [['The time constant doubles during each minute.','Constant heat capacity and conductance give one fixed ratio C/G.','time-constant'],
@@ -389,7 +490,14 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
      ['The air gets warmer as the module cools.','The measured ambient is held fixed. Inspect the changing side of the temperature difference.','boundary']],
     'Compare the remaining excess temperature at the start and near the end.',
     'The instantaneous slope is −(T − Tair)/τ.',
-    'A fixed conductance carries fewer watts as the temperature difference shrinks. With constant heat capacity, the temperature then changes more slowly.'),
+    'A fixed conductance carries fewer watts as the temperature difference shrinks. With constant heat capacity, the temperature then changes more slowly.'), ()=>one(
+    'Two unpowered probes start at different temperatures above the same bath. Their heat capacities and conductances are identical. Which takes longer to halve its own temperature excess?',
+    'They take equal time.',
+    [['The hotter one takes longer because it has more energy to lose.','It also loses energy faster. Compare fractional changes over equal times.','rate-state'],
+     ['The cooler one takes longer because its initial heat rate is smaller.','Its excess to be removed is smaller in the same proportion.','rate-state']],
+    'Normalize each temperature history by its own initial difference from the bath.',
+    'Both normalized excesses follow exp(−t/τ) with the same τ.',
+    'The larger temperature difference increases both stored excess energy and heat loss in proportion. Each probe reaches half its starting excess after τ ln 2.')),
   apply:({pick})=>{
     const initial=pick(80,90,65,70), room=pick(20,30,25,15), tau=pick(60,120,90,30)
     const T=cooling(initial,room,tau,tau)
@@ -405,16 +513,19 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
       {label:'Temperature',min:-273.15,rel:0,abs:.051})
   },
   debug:({pick})=>{
-    const h=pick(100,150,80,120), L=pick(.01,.02,.025,.0125), k=pick(2,3,5,3), Bi=h*L/k
+    const h=pick(100,150,80,120), L=pick(.01,.02,.025,.0125), k=pick(2,60,5,25), Bi=h*L/k
+    const pass=Bi<.10
     return one(
       `A modeler fits one temperature to a thick block. Use Bi = h(V/Aₛ)/k with h = ${h} W/(m²·K), V/Aₛ = ${fmt(L*1000)} mm and k = ${k} W/(m·K). The project screens for Bi < 0.10. Which review note is justified?`,
-      `Bi ≈ ${fmt(Bi)}. Check internal gradients before accepting the fit.`,
-      [[`Bi ≈ ${fmt(Bi/1000)}. The fit passes.`,'Length appears once. Convert the millimeter value to meters once.','scale'],
+      pass?`Bi ≈ ${fmt(Bi)}. A one-temperature trial passes this screen.`:`Bi ≈ ${fmt(Bi)}. Check internal gradients before accepting the fit.`,
+      [[pass?`Bi ≈ ${fmt(Bi*1000)}. The fit fails.`:`Bi ≈ ${fmt(Bi/1000)}. The fit passes.`,'Length appears once. Convert the millimeter value to meters once.','scale'],
        ['The cooling curve looks smooth, so the core and surface must agree.','A smooth surface trace cannot rule out a hotter core.','model-scope'],
-       ['A failed screen proves the part overheats.','The screen tests spatial uniformity. It contains no allowable temperature.','first-limit']],
+       [pass?'Passing the screen guarantees the block stays cool.':'A failed screen proves the part overheats.','The screen tests spatial uniformity. It contains no allowable temperature.','first-limit']],
       'Put V/Aₛ in meters and inspect the units in hL/k.',
       'A large ratio means internal gradients can matter compared with the surface-to-air drop.',
-      `Bi = ${h} × ${L}/${k} = ${fmt(Bi)}. This fails the stated screen. Compare a core sensor with a surface sensor or use spatial conduction before relying on one temperature.`,
+      `Bi = ${h} × ${L}/${k} = ${fmt(Bi)}. `+(pass
+        ?'The small ratio favors an approximately uniform block temperature. The stated screen allows that model for a first calculation. It sets no temperature limit.'
+        :'This fails the stated screen. Compare a core sensor with a surface sensor or use spatial conduction before relying on one temperature.'),
       {purpose:'model',assumptions:'The Biot number compares internal conduction resistance with external convection resistance. Use the stated screening threshold for this exercise.'})
   },
   exit:({pick})=>{
@@ -430,7 +541,7 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
       `G = ${h} × ${A} = ${fmt(h*A)} W/K. The time constant is C/G = ${fmt(tau)} s. Doubling the exposed area would halve this duration.`,
       {label:'Time constant',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const air=pick(20,25,30), hot=air+60, limit=air+15, tau=pick(80,45,120,150)
     const t=timeToFraction(tau,.25)
     return calc(
@@ -443,7 +554,21 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
       'Solve exp(−t/τ) = (Tlimit − Tair)/(Tinitial − Tair).',
       `The permitted excess is 15 K out of 60 K. The first crossing occurs at t = ${tau} ln 4 ≈ ${fmt(t)} s. Round upward when scheduling in whole seconds.`,
       {min:0,label:'Earliest time'})
-  },
+  }, ({pick})=>{
+    const initial=pick(90,75,80), first=pick(30,15,20), next=pick(10,5,35), tau=pick(60,45,40), duration=pick(60,90,20)
+    const mid=first+(initial-first)*Math.exp(-duration/tau)
+    const result=next+(mid-next)*Math.exp(-duration/tau)
+    return calc(
+      `A probe starts at ${initial} °C. It spends ${duration} s in a ${first} °C bath, then ${duration} s in a ${next} °C bath. Its time constant is ${tau} s in both. What temperature does the probe indicate at the end?`,
+      '°C',result,[
+        [next+(initial-next)*Math.exp(-2*duration/tau),'This places the probe in the second bath for both intervals. Find the temperature at the switch first.','boundary'],
+        [next+(initial-next)*Math.exp(-duration/tau),'The second interval starts with the probe already partway toward the first bath temperature.','initial-condition'],
+        [first+(initial-first)*Math.exp(-2*duration/tau),'This retains the first bath throughout. The asymptote changes at the transfer.','ambient']],
+      'A change in the surrounding bath can change the cooling rate immediately. The probe temperature itself is continuous.',
+      'Use Tfinal = Tbath + (Tstart − Tbath) exp(−t/τ) twice. The first result becomes the next starting temperature.',
+      `The first bath brings the probe to ${fmt(mid)} °C. Its excess above the second bath is now ${fmt(mid-next)} K. Multiplying by exp(−${duration}/${tau}) and adding ${next} °C gives ${fmt(result)} °C.`,
+      {label:'Final reading',min:-273.15,assumptions:'Uniform probe temperature. Both baths are well mixed and stay at their stated temperatures. Negligible time out of the liquid and no internal heating.'})
+  }),
   test1:({b,pick})=>{
     const t=b?pick(40,75,50,80):pick(30,60,45,90), room=b?20:30, start=room+40, end=room+20
     return calc(
@@ -471,14 +596,20 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
       `The sensor tends toward ${fmt(air+P/G)} °C with τ = ${t} s. After one τ the rise is (${P}/${G})(1 − e⁻¹) K, so T ≈ ${T.toFixed(2)} °C.`,
       {label:'Sensor temperature',min:-273.15,abs:.051,rel:0,assumptions:'Uniform sensor, constant power after switch-on, fixed ambient, constant heat capacity C and conductance G.',...(b?{figure:table(['Quantity','Value'],[['Room and initial sensor','20 °C'],['Power',P+' W'],['C',C+' J/K'],['G','2 W/K']],'Heater trial.')}: {})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `A ${b?'recorder':'lamp'} runs at fixed power and later cools with the power off. Pair each single modification with its effect on the powered steady rise and unpowered time constant.`,
     [['Double heat capacity','Same rise, double τ'],['Double conductance','Half rise, half τ'],['Double operating power','Double rise, same τ']],
     'Capacity sets how much energy is stored. Conductance sets how quickly energy leaves for each kelvin of excess temperature.',
     'For steady operation, balance heater input and heat loss.',
     'Compare the two ratios P/G and C/G.',
     'Only P and G set the final rise. Only C and G set the time constant. Increasing G reduces both quantities, while P and C affect separate readings.',
-    {assumptions:'Uniform body, steady power before cutoff and fixed air temperature. Properties stay constant in each run.'}),
+    {assumptions:'Uniform body, steady power before cutoff and fixed air temperature. Properties stay constant in each run.'}), ()=>match(
+    'A sensor starts at 60 °C in a 20 °C bath. Match the remaining fraction of its initial temperature excess to the absolute reading on the display.',
+    [['All of the original excess','60 °C'],['Half of the original excess','40 °C'],['One quarter of the original excess','30 °C']],
+    'Apply the fraction to the initial temperature difference. Then restore the bath temperature.',
+    'The initial excess is 40 K.',
+    'A remaining fraction f gives a reading of 20 + 40f in degrees Celsius.',
+    'The excess falls from 40 K to 20 K to 10 K. Adding the bath temperature gives 60, 40 and 30 °C. As the excess vanishes the reading tends to 20 °C.')),
   exam:({pick})=>{
     const T0=pick(70,80,65), Ta=pick(20,25,35), G=pick(2,3,1.5), C=pick(400,330,300)
     const rate=-G*(T0-Ta)/C

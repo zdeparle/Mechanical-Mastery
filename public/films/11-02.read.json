@@ -1,13 +1,13 @@
 {
   "id": "11-02",
-  "version": "3fa5208683058401",
+  "version": "a50404651e249293",
   "title": "A quiet cooling fan",
   "chapters": [
     {
       "title": "Leave the fan alone",
       "description": "A 200 cm² bare case dissipates 20 W into air held at 25 °C. With the convection coefficient fixed at 20 W/(m²·K), the base settles at 75 °C.",
       "lines": [
-        "The camera fan is already as loud as the sound crew will allow.",
+        "Suppose the camera fan is already as loud as the sound crew will allow.",
         "The bare case is dissipating 20 W.",
         "Its base sits 50 K above the studio air.",
         "We can add thin metal fins without changing the fan setting.",
@@ -56,7 +56,9 @@
         "Start with 200 cm² of exposed base.",
         "Add 500 cm² of fins at 80% efficiency.",
         "The fins count as 400 cm² at the base temperature.",
-        "That makes 600 cm² in total, or 0.060 m²."
+        "That makes 600 cm² in total, or 0.060 m².",
+        "At 40% efficiency those same fins count as just 200 square centimeters.",
+        "A cooler tip reduces the useful area even if all the metal stays in place."
       ],
       "figure": {
         "camera": "diagram",
@@ -84,12 +86,23 @@
         "camera": "machine",
         "preset": {
           "h": 20,
-          "fins": 500,
+          "fins": 0,
           "efficiency": 0.8,
           "power": 20,
           "ambient": 25
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Bare base",
+          "second": "With fins",
+          "preset": {
+            "h": 20,
+            "fins": 500,
+            "efficiency": 0.8,
+            "power": 20,
+            "ambient": 25
+          }
+        }
       }
     },
     {
@@ -123,7 +136,9 @@
         "The two base temperatures agree.",
         "That coefficient describes heat transfer. It doesn’t specify a fan speed.",
         "Packing fins closer can restrict airflow and change their efficiency.",
-        "What temperature and noise measurements would you make before choosing a fan?"
+        "What temperature and noise measurements would you make before choosing a fan?",
+        "Compare base and inlet temperatures at equal power.",
+        "Record sound level from the same microphone position in both tests."
       ],
       "figure": {
         "camera": "diagram",

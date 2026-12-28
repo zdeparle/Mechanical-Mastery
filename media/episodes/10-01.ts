@@ -48,6 +48,9 @@ const episode:Episode={
         say('Each meter of water adds 9.81 kPa.', 'Each meter of water adds nine point eight one kilopascals.'),
         say('Two meters gives us 19.62 kPa above room pressure.', 'Two meters gives us nineteen point six two kilopascals above room pressure.'),
         'A level indicator divides that pressure by the weight of water per cubic meter.',
+        say('For water, use 1,000 kilograms per cubic meter.', 'For water, use a thousand kilograms per cubic meter.'),
+        say('Multiply by gravity to get 9,810 newtons per cubic meter.', 'Multiply by gravity to get nine thousand eight hundred ten newtons per cubic meter.'),
+        'The downward weight per volume is the pressure rise for each meter of depth.',
       ],
     },
     {
@@ -82,6 +85,8 @@ const episode:Episode={
         'The two taps still remove the effect of the lid pressure.',
         'But a water calibration now reports too little depth.',
         'Which measurement would you need if the coolant had settled into layers?',
+        'Find the density and thickness of each layer, then add the pressure rises.',
+        'A single pressure difference cannot locate an unknown interface and surface.',
       ],
     },
   ],

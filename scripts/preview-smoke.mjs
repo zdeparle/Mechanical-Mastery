@@ -1,0 +1,217 @@
+/**
+ * Verify a protected deployment in two isolated browsers. No saved browser
+ * profile or authentication data is used. Pass the Vercel share URL over
+ * standard input only. The optional account check uses one disposable
+ * workspace and deletes it before the test exits.
+ */
+import {createInterface} from 'node:readline'
+import {randomUUID} from 'node:crypto'
+import {mkdir} from 'node:fs/promises'
+import {resolve,join} from 'node:path'
+import {chromium} from '@playwright/test'
+
+const allowed='https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
+const check=process.argv.includes('--account')
+const screenshots=process.env.MM_SHOTS
+const sha=process.env.MM_EXPECTED
+const io=createInterface({input:process.stdin,terminal:false})
+console.log('Waiting for preview access')
+const link=await new Promise(ok=>io.once('line',line=>ok(line.trim())))
+io.close()
+process.stdin.pause()
+if(new URL(link).origin!==allowed)throw Error('Unexpected preview address')
+const handle='preview_'+randomUUID().slice(0,16)
+const password=randomUUID()+randomUUID()
+const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+const accounts=[]
+const events=[]
+let stage='access',created=false,deleted=false
+const btn=(p,n)=>p.getByRole('button',{name:n,exact:true}).first()
+async function page(){
+  const ctx=await browser.newContext({baseURL:allowed,viewport:{width:1440,height:960},reducedMotion:'reduce',serviceWorkers:'allow'})
+  const p=await ctx.newPage()
+  p.setDefaultTimeout(16000)
+  p.on('pageerror',()=>events.push('page error'))
+  p.on('response',r=>{
+    if(new URL(r.url()).pathname==='/api/workspace')events.push(r.request().method()+' '+r.status())
+  })
+  const entry=await ctx.request.get(link,{maxRedirects:5,failOnStatusCode:false})
+  if(!entry.ok()||new URL(entry.url()).origin!==allowed)throw Error('access')
+  await p.goto('/status')
+  await p.getByText('480 / 480',{exact:true}).waitFor()
+  if(sha&&!await p.locator('main').innerText().then(t=>t.includes(sha.slice(0,8))))throw Error('different revision')
+  accounts.push(p)
+  return p
+}
+async function api(p,body){
+  return await p.evaluate(async body=>{
+    const r=await fetch('/api/workspace',{method:body?'POST':'GET',cache:'no-store',credentials:'same-origin',
+      ...(body?{headers:{'X-Workshop-Request':'1','Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+    const data=await r.json().catch(()=>({}))
+    return {ok:r.ok,status:r.status,code:data.code==='unavailable'?'unavailable':'',mode:data.mode,user:data.user?.id,
+      match:data.user?.handle,private:r.headers.get('cache-control')?.includes('no-store')}
+  },body)
+}
+async function identity(p,create=false){
+  await p.goto('/account')
+  if(create)await btn(p,'Create').click()
+  await p.getByLabel('Username',{exact:true}).fill(handle)
+  await p.getByLabel('Password',{exact:true}).fill(password)
+  const response=p.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'&&r.request().method()==='POST')
+  await p.getByRole('form').getByRole('button',{name:create?'Create account':'Sign in',exact:true}).click()
+  const result=await response
+  if(!result.ok())throw Error('identity')
+  if(create){
+    created=true
+    await btn(p,'I’ve saved it').click()
+  }
+  await p.getByText('Up to date',{exact:true}).waitFor()
+}
+async function checkArticle(){
+  const context=await browser.newContext({baseURL:allowed,viewport:{width:360,height:800},javaScriptEnabled:false})
+  try{
+    const gate=await context.request.get(link,{failOnStatusCode:false})
+    if(!gate.ok()||new URL(gate.url()).origin!==allowed)throw Error('access')
+    const p=await context.newPage()
+    p.setDefaultTimeout(13000)
+    const r=await p.goto('/lesson/07-01/text')
+    const article=p.locator('main article.reading')
+    if(r?.status()!==200||await article.locator('math').count()!==1)throw Error('article')
+    for(const title of ['Input values for each trial','Extra practice','Show solution']){
+      const summary=article.locator('summary').filter({hasText:title}).first()
+      await summary.focus()
+      await summary.press('Enter')
+      if(await summary.locator('..').getAttribute('open')===null)throw Error('disclosure')
+    }
+    console.log('Opened the complete printer lesson and solution without JavaScript')
+  }finally{await context.close()}
+}
+async function capture(p,slug){
+  if(!screenshots)return
+  await mkdir(screenshots,{recursive:true})
+  await p.evaluate(()=>document.fonts.ready)
+  await p.waitForTimeout(220)
+  await p.mouse.move(0,0)
+  await p.screenshot({path:resolve(join(screenshots,slug+'.png'))})
+}
+try{
+  const a=await page()
+  stage='inventory'
+  const d=await a.request.get('/inventory.json')
+  const v=await d.json()
+  if(!d.ok()||!v.counts||v.counts.lessons!==48||v.counts.families!==480||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
+  console.log('Confirmed edition',v.version,'and course inventory')
+  await capture(a,'log')
+  stage='public routes'
+  await a.goto('/')
+  await a.getByRole('link',{name:'Try a lesson',exact:true}).waitFor()
+  await capture(a,'welcome')
+  await a.goto('/lesson/06-03')
+  await btn(a,'Test prediction').waitFor()
+  await capture(a,'camera')
+  await a.getByLabel('At the center',{exact:true}).check()
+  await btn(a,'Test prediction').click()
+  await btn(a,'Adjust the rail').click()
+  await a.getByLabel('Rotate the rail',{exact:true}).check()
+  await btn(a,'Run the shot').click()
+  await btn(a,'Read the section').click()
+  await a.getByText(/Same mass. One sixteenth/).waitFor()
+  await a.goto('/today')
+  await a.getByText('Start this session',{exact:true}).waitFor()
+  await capture(a,'returning')
+  if(await btn(a,'Start this session').count()){
+    await btn(a,'5 minutes').click()
+    await btn(a,'Start this session').click()
+    await a.getByText('I don’t know yet',{exact:true}).click()
+    await btn(a,'Run the first case').click()
+    const cases=a.getByRole('group',{name:'Choose a case'})
+    await cases.getByRole('button').nth(1).click()
+    await btn(a,'Compare with my prediction').click()
+    await capture(a,'trial')
+  }
+  console.log('Verified the camera fix and the returning desk')
+  if(check){
+    stage='script-free reading'
+    await checkArticle()
+    stage='private endpoint'
+    const status=await api(a)
+    if(!status.ok||status.mode!=='private'||status.user||!status.private)throw Error('mode')
+    console.log('Guest gets private mode, no profile and no-store')
+    stage='temporary registration'
+    await identity(a,true)
+    stage='saved test'
+    await a.goto('/test/06')
+    await btn(a,'Start test · Form A').click()
+    await btn(a,'Flag for review').click()
+    await btn(a,'Next question').click()
+    await a.waitForFunction(()=>document.documentElement.dataset.offline==='ready'&&!!navigator.serviceWorker.controller)
+    await a.context().setOffline(true)
+    try{
+      await a.getByLabel('Centroid height').fill('19.5')
+      await a.reload({waitUntil:'domcontentloaded'})
+      if(await a.getByLabel('Centroid height').inputValue()!=='19.5')throw Error('offline')
+    }finally{await a.context().setOffline(false)}
+    const path=new URL(a.url()).pathname
+    stage='reconnect and synchronize'
+    await a.goto('/account')
+    await btn(a,'Sync now').click()
+    await a.getByText('Up to date',{exact:true}).waitFor()
+    const b=await page()
+    await b.goto(path)
+    await b.getByText(/isn’t on this device/).waitFor()
+    stage='second browser'
+    await identity(b)
+    await b.goto(path)
+    if(await b.getByLabel('Centroid height').inputValue()!=='19.5')throw Error('different answer')
+    await btn(b,'Question 1, unanswered, flagged').waitFor()
+    stage='hand-in'
+    await btn(b,'Review answers').click()
+    await btn(b,'Submit test').click()
+    await btn(b,'Submit now').click()
+    await b.getByText('Your answers',{exact:true}).waitFor()
+    await b.goto('/account')
+    await btn(b,'Sync now').click()
+    await b.getByText('Up to date',{exact:true}).waitFor()
+    await btn(a,'Sync now').click()
+    await a.getByText('Up to date',{exact:true}).waitFor()
+    await a.goto(path)
+    await a.getByText('Your answers',{exact:true}).waitFor()
+    await a.goto('/progress')
+    await a.locator('main a[href^="/session/"]').first().waitFor()
+    if(await a.locator('main a[href^="/session/"]').count()!==1)throw Error('unexpected number of attempts')
+    console.log('Verified offline reload, isolated profile, sync and one submitted report')
+  }
+}catch(e){
+  console.error('Hosted check interrupted during',stage,'·',e.name)
+  process.exitCode=1
+}finally{
+  if(created){
+    for(const p of accounts){
+      try{
+        await p.context().setOffline(false)
+        const status=await api(p)
+        if(status.match!==handle||!status.user)continue
+        const result=await api(p,{action:'delete',password,account:status.user})
+        if(result.ok){deleted=true;break}
+      }catch{/* Use the other isolated browser. */}
+    }
+    if(!deleted&&accounts.length){
+      const p=accounts[0]
+      try{
+        const u=await api(p,{action:'login',handle,password})
+        if(u.match===handle&&u.user)deleted=(await api(p,{action:'delete',password,account:u.user})).ok
+      }catch{/* Report cleanup failure without logging user data. */}
+    }
+    if(!deleted){console.error('Temporary account cleanup needs verification');process.exitCode=1}
+    else{
+      console.log('Temporary account deleted')
+      for(const p of accounts){
+        const s=await api(p).catch(()=>null)
+        if(!s?.ok||s.user){console.error('A browser still reports an active account');process.exitCode=1}
+      }
+    }
+  }
+  if(events.includes('page error'))process.exitCode=1
+  console.log('Workspace responses',events.join(', '))
+  await browser.close()
+}

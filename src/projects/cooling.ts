@@ -1,6 +1,6 @@
 import { cooling as oneNode, pumpIntersection, range } from '../rigs/physics'
 import { control, eq, fmt, metric, round, select, source } from '../rigs/factory'
-import { check, sample, table, validValues, type Case, type Values, type Report } from './types'
+import { bound, check, sample, table, validValues, type Case, type Values, type Report } from './types'
 
 const speeds = Array.from({ length: 21 }, (_, i) => 5 * i)
 const controls = [
@@ -91,6 +91,17 @@ export function cameraTest(input: Values, revised = false, free = false) {
     { ambient, heat } = fixed(revised)
   return model(revised, v.repair, v.speed, free ? v.testAmbient : ambient, free ? v.testW : heat)
 }
+/** At fixed airflow, steady temperature increases with all three independent inputs. */
+export function cameraBounds(input: Values, revised = false) {
+  const q = cameraTest(input, revised)
+  return ([-1, 0, 1] as const).map((side) => {
+    const dR = 0.02 * side,
+      ambient = q.ambient + 0.5 * side,
+      heat = q.heat + 0.5 * side
+    const z = transient(ambient, heat, q.R + dR, q.UA)
+    return { side, dR, ambient, heat, module: z.module, margin: limit - z.module }
+  })
+}
 export function fanTrials(revised = false) {
   const { ambient, heat } = fixed(revised)
   return [0, 1, 2].flatMap((repair) => speeds.map((_, level) => model(revised, repair, level, ambient, heat)))
@@ -168,7 +179,7 @@ function experiment(input: Values, revised: boolean): Report {
     ],
     events,
     live: (f) => {
-      const z = q.at(f * span)
+      const z = q.at(range(f) * span)
       return [
         metric('time', 'Power-on time', 'min', (f * span) / 60),
         metric('m', 'Module', '°C', z.module),
@@ -179,7 +190,7 @@ function experiment(input: Values, revised: boolean): Report {
       ]
     },
     caption: (f) => {
-      const z = q.at(f * span)
+      const z = q.at(range(f) * span)
       return (
         `The module is ${round(z.module - z.sink, 2)} K above the sink. ` +
         (z.module > limit
@@ -252,6 +263,26 @@ function experiment(input: Values, revised: boolean): Report {
         ]),
         'A separate, single-node module starts at 80 °C in a 20 °C room. With constant properties, no internal heating and a 60 s time constant its excess temperature decays exponentially.',
       ),
+      table(
+        'If studio conditions and contact vary',
+        [
+          'Case',
+          'Heat (W)',
+          'Room (°C)',
+          'Change in contact resistance (K/W)',
+          'Steady module (°C)',
+          'Margin (K)',
+        ],
+        cameraBounds(v, revised).map((z) => [
+          ['Coolest', 'Nominal', 'Warmest'][z.side + 1],
+          z.heat,
+          z.ambient,
+          round(z.dR),
+          bound(z.module, 3, z.side),
+          bound(z.margin, 3, z.side === 1 ? -1 : z.side === -1 ? 1 : 0),
+        ]),
+        'Ungraded sensitivity test. The room varies by ±0.5 K, input by ±0.5 W and interface resistance by ±0.02 K/W. Hold airflow fixed. All three increases warm the module, so the outer rows bound every combination. A negative margin means the module exceeds 55 °C. Bounds round outward.',
+      ),
     ],
     test: {
       question: 'Which fault best explains the full-speed inspection before service?',
@@ -281,6 +312,7 @@ function experiment(input: Values, revised: boolean): Report {
 export function coolingCase(revised = false): Case {
   const { ambient, heat } = fixed(revised)
   const best = quietest(revised)
+  const warm = (speed: number) => cameraBounds({ ...start(revised), repair: best.repair, speed }, revised)[2]
   const example = (name: string, repair: number, speed: number, why: string) => {
     const values = { ...start(revised), repair, speed }
     const q = cameraTest(values, revised)
@@ -371,6 +403,9 @@ export function coolingCase(revised = false): Case {
         : 'Both test units move 10 L/s. Across the as-found interface 24 W causes a 16.8 K temperature drop. Reseating restores the drop to 4.8 K.',
       `With the repaired unit at ${speeds[best.level]}%, the fan supplies ${round(best.flow * 1000, 2)} L/s at ${round(best.head, 3)} Pa. Its input is ${round(best.fanWatts, 5)} W. The air-side conductance is ${round(best.UA, 3)} W/K.`,
       `The sink approaches ${round(best.sink, 2)} °C. Add ${round(best.R * heat, 2)} K for the module. The next lower speed misses 55 °C. A scan of all 63 service and speed combinations confirms the minimum.`,
+      revised
+        ? `The extra sensitivity test changes the decision. Even at full speed the warmest case reaches ${round(warm(20).module, 3)} °C. Holding 55 °C throughout that wider range would require less heat, a cooler room or a better heat path.`
+        : `The separate warmest case reaches ${round(warm(best.level).module, 3)} °C at the minimum setting. If the crew needed to cover that wider range, 55% fan speed would hold it to ${round(warm(11).module, 3)} °C. The extra fan power buys margin.`,
     ],
     run: (v) => experiment(v, revised),
   }

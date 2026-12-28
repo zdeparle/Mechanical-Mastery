@@ -44,7 +44,7 @@ const episode:Episode={
       shots:[diagram(0,exact,1,1),trace(3,0,exact,false,[1]),machine(4,exact,1,1)],
       lines:[
         'Use a dimensionless nut factor to represent the turning conditions.',
-        'Divide torque by the nut factor and the nominal bolt diameter.',
+        'Divide torque by the product of the nut factor and nominal diameter.',
         say('For this example, use 0.20 and a diameter of 0.010 m.', 'For this example, use zero point two and a diameter of zero point zero one meters.'),
         say('At 24 N·m the estimate is 12 kN.', 'At twenty four newton meters the estimate is twelve kilonewtons.'),
         'A smaller factor in the denominator means more preload.',
@@ -59,7 +59,7 @@ const episode:Episode={
         say('That puts it between 0.16 and 0.24.', 'That puts it between zero point one six and zero point two four.'),
         'Keep torque and diameter fixed. Work out the preload at each end.',
         'Will those loads sit equally far from our original estimate?',
-      ],decision:ask('calculate','Evaluate 24 N·m divided by K times 0.010 m at both bounds of K. Which end gives the greater pull?',exact,'diagram'),
+      ],decision:ask('calculate','Evaluate 24 N·m / (K × 0.010 m) with K = 0.16 and K = 0.24. Which end gives the greater pull?',exact,'diagram'),
     },
     {
       title:'A wider interval on one side',
@@ -70,6 +70,8 @@ const episode:Episode={
         'That puts us three above nominal on one side and two below on the other.',
         'Taking the reciprocal made the limits asymmetric.',
         'These are bounds. We have no information about how often either one occurs.',
+        say('For the stretch check use 58 square millimeters of tensile area.', 'For the stretch check use fifty eight square millimeters of tensile area.'),
+        say('The steel modulus is 200 GPa. The active bolt length here is 40 mm.', 'The steel modulus is two hundred gigapascals. The active bolt length here is forty millimeters.'),
       ],
     },
     {
@@ -78,10 +80,11 @@ const episode:Episode={
       shots:[trace(0,1,joint),diagram(2,joint,1,1),pair(4,'extension','Short bolt',joint,'Long bolt',longer)],
       lines:[
         'An independent measurement of bolt stretch could narrow the estimate.',
-        'Divide tension by effective tensile area and elastic modulus to find strain.',
+        'Divide tension by tensile area for stress, then by modulus for strain.',
         'Multiply by active length for extension.',
         say('Our nominal bolt stretches about 41 micrometers.', 'Our nominal bolt stretches about forty one micrometers.'),
         'A bolt twice as long stretches twice as far under the same force.',
+        'If the faces settle afterward, the bolt can shorten and lose tension.',
         'A real installation needs its own verified tightening procedure.',
       ],
     },

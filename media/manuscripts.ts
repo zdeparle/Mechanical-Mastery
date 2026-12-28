@@ -5,7 +5,7 @@ import { loadRig } from '../src/rigs/index'
 import type { Rig,Values } from '../src/rigs/types'
 import { result,checkClaims } from './art/general'
 import { fractionAtCut,type Episode,type Shot } from './storyboard'
-import type { Manuscript } from './types'
+import type { CompanionFigure,Manuscript } from './types'
 import { available,captions,contentHash,ids,json,mediaRoot,save,screenplay } from './production'
 
 function checkShot(rig:Rig,shot:Shot){
@@ -50,6 +50,34 @@ function validatePreset(id:string,rig:Rig,values:Values){
   rig.solve(values)
 }
 
+/** A plot, comparison or parameter sweep can end a written chapter. Retain
+ * the illustrated values instead of reopening an earlier machine shot. */
+function closingFigure(lesson:Episode,rig:Rig,index:number):CompanionFigure{
+  if(lesson.id==='06-03'){
+    const camera=[1,3,7].includes(index)?'studio':'diagram'
+    return {camera,preset:rig.normalize({edge:+[3,7,8].includes(index)}),fraction:1}
+  }
+  const shots=lesson.scenes[index].shots
+  const shot=shots.at(-1)!
+  const cut=shot.cut
+  let preset=rig.normalize(shot.set??{})
+  if(cut.type==='compare'){
+    const other=rig.normalize(shot.alternate!)
+    return {camera:cut.view??'machine',preset,fraction:1,
+      comparison:{first:cut.a,second:cut.b,preset:other}}
+  }
+  if(cut.type==='sweep'){
+    const field=rig.controls.find(c=>c.key===cut.control)!
+    preset=rig.normalize({...preset,[cut.control]:cut.end??field.max})
+  }
+  if(cut.type==='detail'&&!Object.keys(shot.set??{}).length){
+    const prior=shots.findLast(s=>s.set&&Object.keys(s.set).length)
+    if(prior)preset=rig.normalize(prior.set!)
+  }
+  const fraction=cut.type==='machine'||cut.type==='diagram'?cut.end??1:1
+  return {camera:cut.type==='machine'||cut.type==='sweep'?'machine':'diagram',preset,fraction}
+}
+
 function textOnly(lesson:Episode,rig:Rig){
   const {id,title,scenes,poster}=lesson
   const pairs=scenes.filter(s=>s.decision)
@@ -87,14 +115,11 @@ function textOnly(lesson:Episode,rig:Rig){
       return text
     })
     if(!scene.decision){
-      const shot=scene.shots.findLast(s=>s.cut.type==='machine'||s.cut.type==='diagram')??scene.shots.at(-1)!
-      const cut=shot.cut, fromRig=cut.type==='machine'||cut.type==='diagram'
-      const rail=id==='06-03'
-      const camera=rail&&[1,3,7].includes(i)?'studio':fromRig?cut.type:'diagram'
-      const preset=rig.normalize(rail?{edge:+[3,7,8].includes(i)}:shot.set??{})
-      const fraction=fromRig?cut.end??1:1
-      rig.solve(preset,fraction)
-      return {title:scene.title,description:scene.description,lines,figure:{camera,preset,fraction}}
+      const figure=closingFigure(lesson,rig,i)
+      validatePreset(id,rig,figure.preset)
+      rig.solve(figure.preset,figure.fraction)
+      if(figure.comparison)validatePreset(id,rig,figure.comparison.preset)
+      return {title:scene.title,description:scene.description,lines,figure}
     }
     assert.ok(i<scenes.length-1||scene.decision.resume!==undefined,id+' needs a response after the final decision')
     const {kind,prompt,preset,camera}=scene.decision

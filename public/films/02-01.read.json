@@ -1,6 +1,6 @@
 {
   "id": "02-01",
-  "version": "ceda52977c443c0d",
+  "version": "d63e90799efe9da8",
   "title": "Two marks on a dolly track",
   "chapters": [
     {
@@ -36,10 +36,13 @@
         "Read the first frame too.",
         "Subtract the earlier position from the later position.",
         "Both tapes give a rise of 2 m over 4 s.",
-        "Either way, the average velocity is +0.50 m/s."
+        "Either way, the average velocity is +0.50 m/s.",
+        "The tempting shortcut gives 1.25 m/s.",
+        "That would beat the fastest part of the move.",
+        "A common offset cancels as soon as we subtract the two readings."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "origin": 0,
           "window": 0,
@@ -48,7 +51,19 @@
           "v3": 0.4,
           "duration": 4
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Start at zero",
+          "second": "Start at 3 m",
+          "preset": {
+            "origin": 3,
+            "window": 0,
+            "v1": 0.8,
+            "v2": 0.8,
+            "v3": 0.4,
+            "duration": 4
+          }
+        }
       }
     },
     {
@@ -105,19 +120,32 @@
         "Use 2 s. That’s the difference between the two times.",
         "The middle average is 0.70 m/s.",
         "Compare the first second with the last.",
-        "Each window has the same width, but the last one covers only half as much ground."
+        "Each window has the same width, but the last one covers only half as much ground.",
+        "In the first second we covered 0.40 m. In the last, just 0.20 m."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "origin": 3,
-          "window": 2,
+          "origin": 0,
+          "window": 1,
           "v1": 0.8,
           "v2": 0.8,
           "v3": 0.4,
           "duration": 4
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "First second",
+          "second": "Last second",
+          "preset": {
+            "origin": 0,
+            "window": 3,
+            "v1": 0.8,
+            "v2": 0.8,
+            "v3": 0.4,
+            "duration": 4
+          }
+        }
       }
     },
     {
@@ -128,7 +156,9 @@
         "Join the endpoints again.",
         "The line is horizontal. The average velocity is zero.",
         "The wheels still covered ground in both directions.",
-        "If you were choosing the motor, what part of the trace would you inspect next?"
+        "If you were choosing the motor, what part of the trace would you inspect next?",
+        "Read the highest speed in either direction, then check the steepest ramp.",
+        "To size the motor you also need the moving mass and resisting forces."
       ],
       "figure": {
         "camera": "diagram",

@@ -1,13 +1,13 @@
 {
   "id": "05-01",
-  "version": "0f4e65efb87996dc",
+  "version": "617d187c8e5272ff",
   "title": "Two marks on a strip",
   "chapters": [
     {
       "title": "Two numbers on a test sheet",
       "description": "A tensile test machine pulls on a narrow strip called a coupon. A simulated load cell reads force while the distance between two marks gives extension.",
       "lines": [
-        "A test sheet lands on your bench with two numbers.",
+        "The simulated tensile test gives you two readings.",
         "The pull was 6 kN.",
         "Two marks on a metal strip moved 0.12 mm farther apart.",
         "Another strip gives exactly those readings. It’s longer and thicker.",
@@ -66,7 +66,17 @@
           "area": 50,
           "force": 6
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Narrow section",
+          "second": "Double area",
+          "preset": {
+            "gauge": 100,
+            "extension": 0.12,
+            "area": 100,
+            "force": 6
+          }
+        }
       }
     },
     {
@@ -100,7 +110,9 @@
         "That’s 0.06%, or 600 microstrain.",
         "One microstrain means one part in a million.",
         "Now double the area too and read both channels again.",
-        "Each normalized value is half its original size."
+        "Each normalized value is half its original size.",
+        "One check is to work backward. Take 600 parts per million of 200 mm.",
+        "That recovers the measured change between our marks."
       ],
       "figure": {
         "camera": "diagram",
@@ -121,17 +133,29 @@
         "To match the strain, double the extension over the longer gauge.",
         "We can enter those readings independently here.",
         "Whether a real coupon produces that pair depends on its material response.",
-        "And if the strip necks down, where might this average conceal a high local stress?"
+        "And if the strip necks down, where might this average conceal a high local stress?",
+        "The narrowest section carries the same force through less metal.",
+        "We’d need its current area to estimate the local average there."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "gauge": 100,
           "extension": 0.12,
           "area": 50,
           "force": 6
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "First test",
+          "second": "Matched strain",
+          "preset": {
+            "gauge": 200,
+            "extension": 0.24,
+            "area": 100,
+            "force": 12
+          }
+        }
       }
     }
   ],

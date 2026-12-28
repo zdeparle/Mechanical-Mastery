@@ -5,7 +5,7 @@ export default [
   id:'09-01',
   objective:'Use a system boundary to decide whether gas inventory or pressure stays fixed during a piston stroke.',
   encounter:'The piston travels outward while a jacket holds the gas at 300 K. A valve on the cylinder head can connect to a regulated gas supply. The pressure gauge has a zero mark at room pressure.',
-  prediction:d('The gauge stays level as volume doubles at 300 K. What would you expect to find at the valve?','Gas entering the cylinder.','The valve shut on the original charge.','Holding both pressure and temperature fixed requires the same number of molecules in every liter. Twice the space needs twice the gas.','Picture the original liter of gas beside a second liter in the same state. Where did the extra molecules come from?'),
+  prediction:d('The gauge stays level as volume doubles at 300 K. Outside pressure stays fixed. What would you expect to find at the valve?','Gas entering the cylinder.','The valve shut on the original charge.','Holding both pressure and temperature fixed requires the same number of molecules in every liter. Twice the space needs twice the gas.','Picture the original liter of gas beside a second liter in the same state. Where did the extra molecules come from?'),
   investigate:'Start with “Sealed charge” at 2.40 L and 300 K. Record the moles and absolute pressure. Change only the boundary to “Pressure regulator”. Then vary outside pressure and see which instrument follows it.',
   explain:[
     'A system boundary is the line you choose for keeping track of mass and energy. Around a sealed charge it follows the piston. The space changes while the same molecules remain inside.',
@@ -37,7 +37,7 @@ export default [
   objective:'Distinguish isothermal, constant-pressure and reversible adiabatic strokes by the pressure path and energy change.',
   encounter:'Three piston runs begin with the same gas charge. Each ends against the same volume stop. The jacket can hold temperature constant, vary heat to hold pressure, or insulate the cylinder.',
   prediction:d('During outward travel, which gas should finish colder than it started?','The one expanding reversibly in the insulated cylinder.','The one kept at constant pressure.','The insulated gas does work without receiving replacement heat. Its internal energy falls. At constant pressure, a larger volume requires a higher absolute temperature for the same gas charge.','As the piston lifts a load, what energy supply could replace the work leaving the gas?'),
-  investigate:'Set the volume ratio to 2. Compare the three end temperatures and areas beneath the pressure curves. Next choose “Insulated compression” and follow the change in sign of work.',
+  investigate:'Set the volume ratio to 2. Compare the final gas temperature and “Work by gas” for all three paths. Choose “Insulated compression” and check the sign of work. In Explain, follow the pressure and volume samples in order.',
   explain:[
     'At fixed temperature the pressure falls as one over volume. The gas gives up work during expansion, and heat enters to hold its internal energy steady.',
     'At constant pressure the force on a piston of fixed area stays constant. The pressure–volume area is a rectangle. Expansion also raises the temperature, so heat must supply both work and a rise in stored energy.',

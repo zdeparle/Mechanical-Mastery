@@ -1,10 +1,10 @@
 import { torque, reactions } from '../rigs/physics'
-import { book, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const planar = 'Rigid planar parts. Counterclockwise moments and upward forces are positive. Ignore component weight unless stated.'
 const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
-  diagnostic: ({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `Which pull on a horizontal door lever gives zero moment about the hinge at its ${b?'right':'left'} end?`,
     'A pull along the lever’s centerline',
     [['An upward pull midway along it','The midpoint and hinge lie on different vertical lines. Trace the gap between them.','line-of-action'],
@@ -12,7 +12,15 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
      ['A pull at 45° to the lever at its free end','The component perpendicular to the lever still turns it. Resolve the inclined pull into two arrows.','projection']],
     'Extend each force arrow into a line.',
     'Look for the line whose perpendicular distance to the hinge is zero.',
-    'A force parallel to the lever and applied on its centerline passes through the hinge. Its shortest distance to the hinge is zero, so Fd = 0.'),
+    'A force parallel to the lever and applied on its centerline passes through the hinge. Its shortest distance to the hinge is zero, so Fd = 0.'), ()=>one(
+    'A horizontal balance arm extends left from its pivot. A test weight pulls straight down at the free end. What is the sign of the moment about the pivot?',
+    'Positive, counterclockwise.',
+    [['Negative, clockwise.','A downward force gives this sign when it acts to the right of the pivot. Check the side carrying the weight.','sign'],
+     ['Zero because the force is vertical.','The horizontal distance to this vertical line of action is nonzero.','arm'],
+     ['The sign depends on the weight.','Changing a positive weight scales the turning effect. It leaves the direction unchanged.','magnitude']],
+    'Imagine the loaded left end moving down just a little.',
+    'With right and up positive, x and the vertical force component are both negative.',
+    'Lowering the left end turns the arm counterclockwise. The moment xFᵧ is the product of two negative quantities and is positive.')),
   concept: ({b})=>one(
     `Two equal and opposite vertical forces act on a ${b?'steering wheel':'film spool'} along lines separated horizontally by 0.20 m. The right force points ${b?'down':'up'}. What remains when you sum the loads?`,
     `No net force and a ${b?'clockwise':'counterclockwise'} couple`,
@@ -23,7 +31,7 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
     'Take moments at the left contact. The other force has a 0.20 m arm.',
     `The forces cancel in translation. The right-hand force turns the part ${b?'clockwise':'counterclockwise'} with moment ${b?'−':'+'}0.20 F in newton meters for F in newtons. Every reference point gives the same couple.`),
   apply: ({pick})=>{
-    const r=pick(.30,.25,.4,.2,.35), F=pick(100,80,60,120,150), a=pick(30,60,45,30)
+    const r=pick(.30,.25,.4,.2,.35), F=pick(100,80,60,110,150), a=pick(30,60,45,40)
     const M=torque(r,F,a)
     const errors:[number,string,string][]=[
       [r*F,'That would work if the whole pull were perpendicular. Trace the line of the pull. How far does it pass from the pivot?','projection'],
@@ -69,7 +77,7 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       `The upward pull gives +${fmt(x*fy)} N·m. The rightward pull gives −${fmt(y*fx)} N·m. Their sum is ${fmt(M)} N·m, ${M>0?'counterclockwise':'clockwise'}.`,
       {label:'Signed moment'})
   },
-  transfer: ({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const d=pick(.12,.15,.2,.08), W=pick(90,160,120,110), arm=pick(.4,.35,.3,.32)
     const F=W*arm/d
     return calc(
@@ -82,7 +90,19 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       'The strut’s line-to-hinge distance is already perpendicular. Multiply by thrust.',
       `Take moments about the hinge. F × ${d} = ${W} × ${arm} N·m, giving F ≈ ${fmt(F)} N. The shorter strut arm amplifies the required force.`,
       {min:0,label:'Thrust'})
-  },
+  }, ({pick})=>{
+    const T=pick(45,54,84), r=pick(150,180,200), slack=pick(40,70,90), tight=T*1000/r+slack
+    return calc(
+      `Two vertical belt runs contact opposite sides of a pulley of radius ${r} mm. Both pull downward. The left run carries ${slack} N. What right-run tension produces a clockwise belt moment of ${T} N·m about the axle?`,
+      'N',tight,[
+        [T*1000/r,'That gives the tension difference. The left run still pulls on the pulley.','net-force'],
+        [T*1000/r-slack,'Pushing down on opposite sides produces opposite moments. The right run has to overcome the left run.','sign'],
+        [T*500/r+slack,'Each belt line lies one radius from the axle. A diameter spans both lines.','distance']],
+      'Cover the right run. Which way would the left run turn the pulley?',
+      `Using meters for radius, the belt moment is r(${slack} − Fᵣ). Clockwise makes the requested moment negative.`,
+      `The right side needs ${fmt(T*1000/r)} N more tension than the left. Its tension is ${fmt(tight)} N. Equal tensions would give zero belt moment despite a downward bearing load.`,
+      {label:'Right tension',min:0,assumptions:'Rigid pulley. Two tangent belt forces in its plane. Counterclockwise is positive. Consider only the moment supplied by the belt.'})
+  }),
   test1: ({b,pick})=>{
     const d=pick(.4,.6,.3,.5), F=pick(60,50,80,70), M=(b?-1:1)*d*F
     return calc(
@@ -96,7 +116,7 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       'Move the moment reference to one of the force lines.',
       'A pure couple has magnitude F times the perpendicular separation.',
       `The resultant force vanishes. The couple is independent of the chosen point. Use the force on the right times the separation to get ${b?'−':'+'}${F} × ${d} = ${fmt(M)} N·m.`,
-      b?{figure:table(['x (m)','Upward force (N)'],[[.1,F],[fmt(.1+d),-F]],'Two vertical force lines.')}: {})
+      {label:'Net couple',figure:b?table(['x (m)','Upward force (N)'],[[.1,F],[fmt(.1+d),-F]],'Two vertical force lines.'):undefined})
   },
   test2: ({b,pick})=>{
     const F=pick(150,120,80,90), x=pick(250,300,400,120), M=(b?1:-1)*x*F/1000
@@ -112,7 +132,7 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
       `Keep a vertical force of ${b?F:-F} N. The force moved to the datum now has no arm there. Add its old moment, ${x/1000} × (${b?F:-F}) = ${fmt(M)} N·m.`,
       b?{figure:table(['Offset right (mm)','Vertical force (N)'],[[x,F]],'Single vertical load.')}: {})
   },
-  mixed: ({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A pull acts diagonally on a rigid ${b?'hinged panel':'rocker arm'}. Which changes preserve its nonzero signed moment about the pivot? Select all that apply.`,
     ['Slide the point of application along the same force line.','Double the force and halve the perpendicular distance, preserving the turning sense.'],
     [
@@ -122,7 +142,15 @@ const lever = book('https://engineeringstatics.org/Chapter_04.html',planar,{
     'Think about signed perpendicular distance from pivot to force line.',
     'Compare the products of force and signed moment arm.',
     'Sliding along the force line leaves the perpendicular arm fixed. Doubling F and halving d also leaves Fd unchanged. A reversal changes sign, while a line through the pivot gives zero.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'An upward force acts to the right of a pivot. Which changes alone reverse the sign of its moment while preserving the magnitude?',
+    ['Reverse the force at its current location.','Keep the upward force and move its line the same distance left of the pivot.'],
+    [['Move the force farther up its current line.','Sliding a force along its line preserves both the perpendicular distance and the turning sense.','line-of-action'],
+     ['Reverse the force and move it to the matching point on the left.','Two sign reversals cancel in the product of horizontal offset and vertical force.','sign']],
+    'Sketch where the part would begin to turn in each case.',
+    'For a vertical force the signed moment is xFᵧ. Change exactly one factor’s sign and keep both magnitudes.',
+    'The original moment is positive. Reversing only the load or only its signed horizontal offset changes it to negative with the same magnitude. Reversing both restores the positive moment.',
+    {purpose:'model'})),
   exam: ({b})=>one(
     `A pedal carries a nonzero force perpendicular to its arm at the tip. A second pedal has ${b?'half':'twice'} the arm length and develops the same signed moment. Compare the perpendicular forces at the tips.`,
     b?'The second force is twice as large.':'The second force is half as large.',
@@ -146,7 +174,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
     'At smooth contact the reaction is normal to the surface.',
     `The contact can push only along the normal. That direction is ${b?'horizontal for a vertical wall':'vertical for a horizontal floor'}. Neither a tangential force nor a couple is available.`,
     {purpose:'model'}),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A rail bears on three vertical spring supports at its two ends and center. They start level with equal free heights. A ${b?120:90} N load is centered. The two outer springs are identical but stiffness data are missing. Can static force and moment balance alone fix the center reaction?`,
     'No. The end reactions are equal, but the split also depends on deformation.',
     [['Yes. Each spring always takes one third.','Reflection swaps the two ends but leaves the center in place. Try a much softer middle spring.','determinacy'],
@@ -155,7 +183,16 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
     'Count the independent vertical reaction components and the independent balances that contain them.',
     'The outer reactions are equal by moments about center. The force equation still contains two unknown magnitudes.',
     `For any admissible Rₘ, each end could carry (${b?120:90} − Rₘ)/2 N by equilibrium alone. Spring stiffnesses, rail flexibility and compatibility are needed to choose the physical split.`,
-    {purpose:'model',assumptions:'Symmetric geometry, linear springs in contact, small displacements and no rail weight. No rigid-rail or equal-spring assumption.'}),
+    {purpose:'model',assumptions:'Symmetric geometry, linear springs in contact, small displacements and no rail weight. No rigid-rail or equal-spring assumption.'}), ()=>one(
+    'A perfectly rigid horizontal rail is carried on three identical vertical springs at its ends and midpoint. They start level, with no preload. A centered 90 N downward force acts. What does the center spring carry?',
+    '30 N',
+    [['45 N','This assumes the middle spring takes as much as the two outer springs combined. Compare their shortenings.','compatibility'],
+     ['90 N','For the middle spring to shorten under a rigid rail, the end heights must also change.','rigidity'],
+     ['The reactions remain unknowable.','The added assumptions supply compatibility and the spring force law. Combine them with equilibrium.','determinacy']],
+    'Symmetry prevents rotation under a centered load.',
+    'A rigid rail moving straight down shortens the three identical springs equally.',
+    'Equal shortening and equal stiffness give equal reactions. The three forces must total 90 N, so each is 30 N. Replacing the middle spring with a softer one would change the split.',
+    {purpose:'model',assumptions:'Rigid rail with negligible weight, equal free spring heights and linear stiffnesses. All three springs contact the rail and remain in compression.'})),
   apply:({pick})=>{
     const L=pick(4,6,5,3), P=pick(240,300,500,180), x=pick(1,4,2,1)
     const r=reactions(P,L,x)
@@ -193,7 +230,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
       `The roller supplies no horizontal force. Force balance along x gives Rₓ = −${H} N at the pin. The vertical loading affects different components.`,
       {label:'Pin x reaction'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const W=pick(600,720,450,900), arm=pick(.35,.4,.3,.25), spacing=pick(.7,.9,.6,.75)
     const T=W*arm/spacing
     return calc(
@@ -205,7 +242,19 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
       'The upper tie’s arm is the vertical distance from the lower pin.',
       `Taking moments about the lower pin gives T × ${spacing} = ${W} × ${arm} N·m. Thus T = ${fmt(T)} N. The lower pin carries the vertical load and balances the tie’s horizontal force.`,
       {min:0,label:'Tie tension'})
-  },
+  }, ({pick})=>{
+    const span=pick(1.2,1.5,2), over=pick(.3,.5,.4), W=pick(240,300,500), hold=W*over/span
+    return calc(
+      `A display beam is pinned to the floor at A and rests on a roller at B, ${span} m to the right. A model weighing ${W} N hangs ${over} m beyond B. Find the signed vertical force on the beam at A.`,
+      'N',-hold,[
+        [hold,'The load tends to lift A. Which way must the pin act to prevent that motion?','sign'],
+        [W+hold,'This is the roller reaction at B. Include the pin force when balancing vertical forces.','support'],
+        [0,'A pin anchored to the floor can pull downward. Removing that reaction would leave an unbalanced moment about B.','boundary']],
+      'Imagine removing the pin and tipping the beam around the roller.',
+      'Use moments about B. The load acts through the overhang. The pin acts through the support spacing.',
+      `About B, −${span}Rₐ − ${W} × ${over} = 0. Hence Rₐ = −${fmt(hold)} N. The roller pushes up with ${fmt(W+hold)} N, balancing the hanging load and the downward hold at A.`,
+      {label:'Reaction at A'})
+  }),
   test1:({b,pick})=>{
     const L=pick(4,8,6,10), x=b?-.5:L+.5
     return one(
@@ -237,7 +286,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
     `A level beam is pinned on the left and supported by a floor roller on the right. A central force pulls down and a small horizontal force pulls ${b?'left':'right'} along its length. Construct the external force diagram. Choose each nonzero action once.`,
     'Beam',
     [['Center load',0,-1],['Axial pull',b?-1:1,0],['Pin vertical',0,1],['Pin horizontal',b?1:-1,0],['Roller reaction',0,1]],
-    [[['Roller horizontal',b?1:-1,0],'A frictionless floor roller can only push upward.'],[['Force exerted on floor',0,-1],'That arrow acts on the floor. The isolated beam receives the opposite force from its support.']],
+    [[['Roller horizontal',b?1:-1,0],'A frictionless floor roller can only push upward.','support'],[['Force exerted on floor',0,-1],'That arrow acts on the floor. The isolated beam receives the opposite force from its support.','boundary']],
     'Retain all applied forces, then replace each support by its allowed reactions.',
     'The pin can supply two components. The roller supplies only a normal force.',
     `The central load is balanced by two upward components. The pin also pushes ${b?'right':'left'} to balance the axial pull. No horizontal force comes from the roller.`,
@@ -259,7 +308,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
 
 
 const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight planar bars, frictionless pins, loads at joints only and negligible member weight unless a change is specified. Positive axial force denotes tension.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A weightless ${b?'brace':'tie'} slopes upward to the right and is pinned at its two ends with no other loads. If it carries force, what line must both end forces follow?`,
     'The line joining the two pins',
     [['Any two parallel lines','Separate parallel lines leave a couple. Neither pin can supply the opposing moment.','couple'],
@@ -267,8 +316,16 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
      ['The vertical through each pin regardless of slope','Gravity does not set the line of action for a weightless inclined two-force bar.','axis']],
     'Isolate the bar and take moments about either pin.',
     'There are only two forces and no external couple. The second force must pass through the first pin.',
-    'Force balance requires equal and opposite end forces. Moment balance also requires their lines to coincide, so both act on the line between pins.'),
-  concept:({b})=>one(
+    'Force balance requires equal and opposite end forces. Moment balance also requires their lines to coincide, so both act on the line between pins.'), ()=>one(
+    'A horizontal strut is in compression between two pins. Looking at the isolated strut, which way does the force from the left pin point?',
+    'Right, toward the other pin.',
+    [['Left, away from the other pin.','That would pull on the strut. A compressive force pushes inward.','tension'],
+     ['Upward, transverse to the strut.','A transverse end component would produce a moment about the other pin with no balancing couple.','line-of-action'],
+     ['The left pin exerts no force.','A compressed two-force member carries a nonzero force at both ends.','equilibrium']],
+    'Imagine squeezing the strut between two hands.',
+    'The end forces act along the pin centers. Under compression both point inward on the strut.',
+    'The left pin pushes right on the strut, and the right pin pushes left. The reaction drawn on the left pin itself would point left.')),
+  concept:twoApplications(({b})=>one(
     `An unloaded interior truss joint joins two ${b?'vertical':'horizontal'} collinear bars and a third diagonal. No support acts here. What follows for the diagonal in this load case?`,
     'It carries zero axial force.',
     [['It carries all force from the other bars.','Both aligned bars have zero force component across their shared line. The diagonal cannot leave a transverse force unbalanced.','projection'],
@@ -276,7 +333,15 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
      ['It can be removed for every loading.','Apply a small load across the aligned bars. The diagonal would then be needed for equilibrium.','model-scope']],
     'Resolve joint forces parallel and normal to the two aligned bars.',
     'Only the diagonal could supply a normal component. The normal balance requires zero.',
-    'The noncollinear member must be unloaded here. It may still be needed for stability, for another load case or to brace a compression member.'),
+    'The noncollinear member must be unloaded here. It may still be needed for stability, for another load case or to brace a compression member.'), ()=>one(
+    'An unloaded truss joint away from a support connects exactly two noncollinear pin-ended bars. What can their axial forces be for this load case?',
+    'Both are zero.',
+    [['They must be equal nonzero tensions.','Two pulls along different lines leave a resultant. Sketch their vector sum.','joint-equilibrium'],
+     ['One is in compression and one in tension of equal magnitude.','Reversing one arrow still leaves two noncollinear forces. They cannot close the force balance.','collinearity'],
+     ['Either bar can carry the full truss load.','The joint has no local external load to balance a lone bar force.','boundary']],
+    'Project the joint balance perpendicular to either bar.',
+    'Only the other bar can contribute on that perpendicular axis. Its force must vanish.',
+    'A pair of noncollinear forces can sum to zero only when both are zero. A support reaction or load at this joint would change that conclusion.')),
   apply:({pick})=>{
     const a=pick(30,45,60,40), W=pick(600,400,900,500)
     const T=W/(2*Math.sin(a*Math.PI/180))
@@ -316,7 +381,7 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
       `Vertical balance gives −3F/5 − ${P} = 0. Thus F = ${-P*5/3} N. The negative sign indicates compression, which pushes this joint upward.`,
       {label:'Brace force'})
   },
-  transfer:({b,pick})=>{
+  transfer:twoApplications(({b,pick})=>{
     const T=pick(80,120,90,160), W=b?T*.8:T*1.2
     const factor=W/(2*T)
     return calc(
@@ -328,7 +393,19 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
       'At the limiting angle, 2Tₘₐₓ sin θ = W.',
       `Each cord must lift ${W/2} N vertically. Thus sin θ ≥ ${fmt(factor)}. The smallest angle is approximately ${fmt(Math.asin(factor)*180/Math.PI)}°. Steeper symmetric cords also satisfy the ideal force bound.`,
       {label:'Minimum angle',min:0,max:90,assumptions:'Mirror-symmetric cords are massless and meet at the same support point. The microphone is stationary.'})
-  },
+  }, ({pick})=>{
+    const W=pick(500,650,800), left=.6*W,right=.8*W
+    return vector(
+      `Two cords meet at a ring supporting a lantern that weighs ${W} N. Read the measured directions from the ring toward the ceiling anchors. What tension does each cord carry?`,
+      [['Left tension','N',left,{min:0}],['Right tension','N',right,{min:0}]],[
+        [[right,left],'The shallower left cord delivers more sideways force per newton. It needs less tension to balance the right cord.','projection'],
+        [[W/2,W/2],'Equal tensions would leave a sideways imbalance because these cords leave at different angles.','symmetry'],
+        [[.36*W,.64*W],'Those are vertical components. The tension runs along the entire cord.','component']],
+      'Draw two pulls leaving the ring. Each direction triangle has a hypotenuse of five.',
+      'The horizontal balance is 4Tₗ = 3Tᵣ. Vertically, 3Tₗ/5 + 4Tᵣ/5 equals the lantern weight.',
+      `The horizontal balance gives a tension ratio of 3 to 4. The two tensions are ${left} N and ${right} N. Their vertical components add to ${fmt(.36*W)} + ${fmt(.64*W)} = ${W} N.`,
+      {figure:table(['Cord','Horizontal run (m)','Rise (m)'],[['Left','4 left',3],['Right','3 right',4]],'Directions from the ring to each anchor.'),assumptions:'The ring and two straight taut cords have negligible weight. The lantern and ring remain stationary.'})
+  }),
   test1:({b,pick})=>{
     const N=pick(150,240,300,450), a=b?60:30
     const F=N/Math.cos(a*Math.PI/180)
@@ -354,7 +431,7 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
     'The required point lies on both unwanted force lines and off the target line.',
     b?'At K the P and Q moments vanish, while R has a nonzero arm. One moment equation can therefore determine R.':'At J both A and B have zero arm. The force in C still has a moment there and follows from the known external moments.',
     {purpose:'model',...(b?{figure:table(['Member','Line information'],[['P','Passes K'],['Q','Intersects P only at K'],['R','Passes M and misses K']],'All applied actions on the cut body are known.')}:{})}),
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A pin-connected ${b?'roof brace':'camera boom'} currently acts as a two-force member. Which changes would require checking a more general member model? Select all that apply.`,
     ['Hang a transverse load at midlength.','Apply a nonzero end couple.'],
     [['Replace the bar by a longer straight bar with the same ideal end conditions and no intermediate loads.','A longer unloaded bar still has just two end actions. The equilibrium argument works at any length.','model-scope'],
@@ -362,7 +439,15 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
     'Count the external actions on the isolated bar.',
     'Two-force equilibrium assumes exactly two applied forces and no external couple.',
     'A transverse point load adds a third force. A couple also invalidates the collinear end-force argument. Either requires considering bending as well as axial force.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A straight link has one pin at each end and carries nonzero load. Which changes still permit a two-force model if nothing else is added?',
+    ['Change the link length while keeping two freely turning end pins.','Use a tapered cross section with the same two end contacts.'],
+    [['Attach a third taut brace at midlength.','An active brace adds a third external force. The old two-end model loses that load.','boundary'],
+     ['Lock one end so it transmits a nonzero reaction couple.','A pure force pair cannot account for an added end moment.','couple']],
+    'Count external interactions before worrying about stress inside the link.',
+    'Two end forces alone must act along the line joining the pins for equilibrium.',
+    'Length and section shape affect internal stresses and deformation. Two freely turning pins still leave two external forces. A loaded brace or an end couple changes the external actions.',
+    {purpose:'model'})),
   exam:({b})=>one(
     `A designer counts ${b?'9 bars and 6 joints':'7 bars and 5 joints'} in a planar pin truss with three independent support reactions. The count m + r = 2j holds. What must still be checked before trusting a unique force solution?`,
     'Joint and member geometry may still permit a mechanism.',
@@ -396,7 +481,7 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
     'At tipping the resultant acts through the edge on the side of the push.',
     `The floor reaction migrates toward the ${b?'left':'right'} edge. The opposite edge unloads because the floor cannot pull down.`),
   apply:({pick})=>{
-    const W=pick(400,300,600,800), mu=pick(.3,.5,.25,.4)
+    const W=pick(400,300,680,800), mu=pick(.3,.5,.25,.4)
     return calc(
       `A low test sled weighs ${W} N. Its push line is at floor level and μₛ = ${mu}. What horizontal force reaches impending slip?`,
       'N',W*mu,[
@@ -432,7 +517,7 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
       `Slip would require ${fmt(Fs)} N. Tipping would require ${fmt(Ft)} N. The first onset is ${b?'tipping':'sliding'} at ${fmt(Math.min(Fs,Ft))} N. Later motion needs a new model.`,
       {purpose:'model'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const B=pick(.8,.6,.5,.9), mu=pick(.4,.25,.5,.3), H=B/(2*mu)
     return calc(
       `An exhibit base is ${B} m long in the push direction. Its static coefficient is ${mu}. Find the push height at which the two possible first motions reach their limits together.`,
@@ -443,7 +528,20 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
       'At simultaneous onset, μₛW = WB/(2H). The weight cancels.',
       `H = ${B}/(2 × ${mu}) = ${fmt(H)} m. Above that height the overturning limit is lower. Below it the sliding limit is lower.`,
       {min:0,label:'Transition height'})
-  },
+  }, ({pick})=>{
+    const F=pick(120,160,90,100), H=pick(.9,.4,.6,1.2), mu=pick(.4,.5,.25,.3)
+    const slip=F/mu, tip=F*H/.3, limit=Math.max(slip,tip)
+    return calc(
+      `A test stand has a centered ballast tray and a base 0.60 m wide in the push direction. A horizontal force of ${F} N acts ${H} m above the floor. With μₛ = ${mu}, find the least total weight that can balance this load without sliding or tipping.`,
+      'N',limit,[
+        [Math.min(slip,tip),'Meeting one weight limit still leaves the other mode free to occur. Check both conditions.','constraint'],
+        [slip+tip,'The same downward weight resists both motions. A single setting can meet both inequalities.','double-count'],
+        [F*mu,'The coefficient multiplies normal force. Solve the inequality for the unknown weight.','inversion']],
+      'Use the floor force limit for sliding. For tipping, take moments about the leading edge.',
+      `The weight must satisfy ${mu}W ≥ ${F} and 0.30W ≥ ${F} × ${H}. Include equality at the threshold.`,
+      `Sliding requires W ≥ ${fmt(slip)} N and edge balance requires W ≥ ${fmt(tip)} N. The larger bound is ${fmt(limit)} N, where ${slip>tip?'sliding':'tipping'} is just imminent. This ideal threshold contains no reserve.`,
+      {label:'Minimum total weight',min:0,assumptions:'Level dry floor with unilateral contact. The combined weight remains centered. Quasi-static push. Equality at impending motion is allowed in this exercise.'})
+  }),
   test1:({b,pick})=>{
     const W=pick(600,800,400), P=b?W*.25:W*.2
     return calc(
@@ -470,7 +568,7 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
       `The normal force equals ${W} N. Its moment balances ${fmt(W*x)} N·m, so x = ${fmt(x)} m. This is inside the half-width ${B/2} m.`,
       {label:'Offset',min:0,max:B/2,...(b?{figure:table(['Base width','Weight','Push right','Height'],[[B+' m','600 N',fmt(W*x/2)+' N','2 m']],'Centered weight and horizontal push.')}:{})})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A stage riser tips before sliding under a high lateral push. Which modifications alone raise its theoretical tipping force, holding the ${b?'weight':'centered weight'} fixed? Select all that apply.`,
     ['Widen the support footprint in the push direction.','Move the same push point lower.'],
     [['Increase the floor friction coefficient.','Friction changes the slip threshold. Both arms about the tipping edge stay the same.','first-limit'],
@@ -478,7 +576,15 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
     'Inspect moments about the edge toward the push.',
     'For a centered load, the tipping threshold is WB/(2H).',
     'A wider base in the push direction increases the restoring arm. A lower push decreases the overturning arm. Friction still deserves a separate slip check.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A cabinet starts to slide before tipping. Which changes raise the force needed for sliding, whether or not tipping then occurs first?',
+    ['Increase the static friction coefficient.','Add centered ballast without changing the floor contact law.'],
+    [['Widen the footprint at fixed weight.','The ideal Coulomb limit uses total normal force. The footprint width instead enters the tipping balance.','friction-area'],
+     ['Lower the horizontal push point.','This shortens the overturning arm. It leaves the normal force unchanged.','moment-arm']],
+    'Isolate the limiting horizontal reaction at the floor.',
+    'A horizontal push leaves the normal force equal to weight. The slip threshold is μₛ times that force.',
+    'More friction or more weight raises μₛW. Check tipping again after either modification because the first event depends on both thresholds.',
+    {purpose:'model'})),
   exam:({pick})=>{
     const W=pick(900,800,1000), H=pick(1.5,1.2,1), F=pick(180,160,250)
     return calc(

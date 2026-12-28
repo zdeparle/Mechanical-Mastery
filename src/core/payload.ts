@@ -1,0 +1,122 @@
+/** The import and sync boundaries share a positive list of record types.
+ * Validate untrusted values before they can become application state. */
+type Dict=Record<string,unknown>
+const object=(x:unknown):x is Dict=>!!x&&typeof x==='object'&&!Array.isArray(x)
+const text=(v:unknown,max=20000):v is string=>typeof v==='string'&&v.length<=max
+const bool=(v:unknown)=>typeof v==='boolean'
+const num=(v:unknown,min=-Number.MAX_VALUE,max=Number.MAX_VALUE):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max
+const int=(v:unknown,min=0,max=Number.MAX_SAFE_INTEGER):v is number=>num(v,min,max)&&Number.isSafeInteger(v)
+const named=(v:unknown)=>text(v,156)&&/^[a-zA-Z0-9_.:-]+$/.test(v)
+const skill=(v:unknown)=>text(v,5)&&/^(0[1-9]|1[0-2])-0[1-4]$/.test(v)
+const route=(v:unknown)=>text(v,1400)&&/^\/(?!\/)[a-z0-9/?=&.%#:_~-]*$/i.test(v)&&!/%(0a|0d|5c)/i.test(v)
+const one=(v:unknown,...types:string[])=>typeof v==='string'&&types.includes(v)
+const list=(v:unknown,test:(value:unknown)=>boolean,min=0,max=128):v is unknown[]=>Array.isArray(v)&&v.length>=min&&v.length<=max&&v.every(test)
+const texts=(v:unknown)=>list(v,x=>text(x))
+const answer=(v:unknown)=>text(v,400)||list(v,x=>text(x,400),0,36)
+const settings=(v:unknown)=>object(v)&&Object.keys(v).length<=40&&Object.values(v).every(x=>num(x))
+const optional=(v:unknown,test:(w:unknown)=>boolean)=>v===undefined||test(v)
+const fields=(v:Dict,names:string[],test:(w:unknown)=>boolean)=>names.every(name=>test(v[name]))
+const times=(v:unknown)=>int(v,0,8e15)
+function quantity(v:unknown){
+  return object(v)&&text(v.label)&&text(v.unit)&&num(v.abs,0)&&num(v.rel,0)&&optional(v.max,num)&&optional(v.min,num)
+}
+function shape(f:unknown){
+  if(!object(f)||!text(f.alt))return false
+  if(f.kind==='wrench')return num(f.force,0,20000)&&num(f.length,0,100)&&num(f.angle,-360,360)
+  if(f.kind==='table')return texts(f.headers)&&list(f.rows,texts,1)
+  return f.kind==='plot'&&text(f.x)&&text(f.y)&&list(f.points,row=>list(row,x=>num(x),2,2),1)
+}
+function item(v:unknown):boolean{
+  if(!object(v)||!skill(v.skill)||!text(v.slot)||v.id!==v.skill+'-'+v.slot||!int(v.version,1)||!int(v.seed)||
+    !one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
+    !list(v.prerequisites,skill)||!bool(v.application)||!num(v.seconds,0)||!text(v.solution)||!answer(v.key)||
+    !optional(v.figure,shape)||!list(v.errors,o=>object(o)&&answer(o.answer)&&text(o.clue)&&optional(o.pattern,text)))return false
+  const option=(c:unknown)=>object(c)&&named(c.id)&&text(c.label)
+  switch(v.kind){
+    case 'number':return quantity(v.field)&&list(v.values,x=>num(x),1)
+    case 'multi':case 'single':case 'order':return list(v.choices,option,2,32)
+    case 'match':return texts(v.left)&&list(v.choices,option,2,32)
+    case 'fbd':return text(v.body)&&list(v.choices,o=>option(o)&&object(o)&&num(o.dx)&&num(o.dy),2,32)
+    case 'design':return named(v.simulator)&&list(v.params,x=>num(x))&&list(v.controls,c=>object(c)&&text(c.label)&&text(c.unit)&&num(c.min)&&num(c.max,c.min)&&num(c.step,Number.MIN_VALUE)&&num(c.initial,c.min,c.max),1,24)
+    case 'vector':return list(v.fields,quantity,2,24)&&list(v.values,x=>num(x),v.fields.length,v.fields.length)
+    case 'sketch':return quantity(v.field)&&text(v.xLabel)&&list(v.xs,x=>num(x),1,32)&&list(v.values,x=>num(x),v.xs.length,v.xs.length)
+    default:return false
+  }
+}
+const confidence=(v:unknown)=>one(v,'','guess','maybe','sure')
+const activity=(v:unknown)=>one(v,'lesson','review','mix','placement','chapter','cumulative','repair','transfer')
+function attempt(v:unknown):boolean{
+  if(!object(v)||!named(v.id)||!named(v.question)||!named(v.session)||!times(v.at)||!int(v.day,-1e8,1e8)||!activity(v.activity)||
+    !item(v.item)||!answer(v.answer)||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
+  const g=v.grade
+  return object(g)&&one(g.status,'unanswered','invalid','incorrect','partial','correct')&&bool(g.correct)&&num(g.score,0,1)&&text(g.feedback)&&optional(g.pattern,text)
+}
+function response(q:unknown){
+  return object(q)&&item(q.item)&&answer(q.answer)&&confidence(q.confidence)&&bool(q.flag)&&bool(q.unsure)&&int(q.tries)&&int(q.hints,0,10)&&bool(q.reveal)&&
+    (q.first===null||attempt(q.first))&&(q.graded===null||attempt(q.graded))&&text(q.reasoning)&&text(q.notes)&&optional(q.revision,x=>int(x,0,1e6))
+}
+function experiment(v:unknown){
+  return object(v)&&settings(v.values)&&num(v.t,0,1)&&one(v.view,'machine','diagram')&&(v.baseline===null||settings(v.baseline))&&text(v.baselineTitle)&&num(v.explode,0,1)&&num(v.azimuth,12,45)
+}
+function take(v:unknown){
+  return object(v)&&bool(v.edge)&&bool(v.flip)&&num(v.position,0,1)&&one(v.idea,'','turn','flip','move','own')
+}
+function pick(v:unknown){
+  return object(v)&&one(v.answer,'','a','b','?')&&bool(v.locked)&&bool(v.hint)&&int(v.tries)&&one(v.original,'','a','b','?')
+}
+function validValue(key:string,value:unknown):boolean{
+  const [type,id]=key.split(':')
+  const v=value
+  if(v===null)return !['submit','answer','seen'].includes(type)
+  switch(type){
+    case 'first-position':return num(v,0,1)
+    case 'rail-gap':return num(v,0,100)
+    case 'bracket-depth':return num(v,6,24)
+    case 'bracket-proof':case 'mistake-note':case 'reflection':return text(v,6500)
+    case 'bracket-decision':return one(v,'','none','build')
+    case 'bracket-limit':return v===.5||v===.55||v===.75
+    case 'resolved':case 'projectHelp':case 'twist':return bool(v)
+    case 'minutes':case 'practice-minutes':return v===5||v===15||v===30
+    case 'practice-level':return int(v,0,3)
+    case 'practice-topic':return v===''||skill(v)||text(v,2)&&/^(0[1-9]|1[0-2])$/.test(v)
+    case 'goal':return one(v,'foundations','refresh','build')
+    case 'scene':return experiment(v)||num(v,6,24)||settings(v)
+  }
+  if(!object(v))return false
+  switch(type){
+    case 'agenda':return named(id)&&v.id===id&&times(v.created)&&times(v.finished)&&(v.minutes===5||v.minutes===15||v.minutes===30)
+      &&one(v.goal,'foundations','refresh','build')&&object(v.trial)&&one(v.trial.prediction,'','a','b','?')
+      &&bool(v.trial.opened)&&int(v.trial.selected,0,20)&&list(v.trial.seen,x=>int(x,0,20),0,20)&&bool(v.trial.interpret)&&text(v.trial.note,2000)
+      &&list(v.tasks,t=>object(t)&&one(t.kind,'recall','trial','quiz','mix')&&list(t.skills,skill,1,2)
+        &&int(t.minutes,1,30)&&text(t.why,1600)&&one(t.status,'','done','skipped')&&(t.sheet===''||named(t.sheet)),1,6)
+      &&v.tasks.filter(t=>object(t)&&t.kind==='trial').length===1
+    case 'journey':return skill(v.id)&&route(v.route)&&text(v.name)&&text(v.detail)&&num(v.minutes,0,3600)
+    case 'preferences':return optional(v.theme,x=>one(x,'system','paper','dark'))&&optional(v.motion,x=>one(x,'reduced','system'))&&optional(v.detail,x=>one(x,'auto','light','diagram'))&&optional(v.hand,x=>one(x,'left','right'))&&optional(v.speed,x=>num(x,.25,4))&&['sound','captions','read','continuous','streaks','reminders','celebrate'].every(k=>optional(v[k],bool))
+    case 'note':return text(v.title)&&text(v.text,6000)&&named(v.id)&&v.id===id&&route(v.route)
+    case 'bookmark':return text(v.title)&&route(v.route)
+    case 'seen':return skill(v.skill)&&v.skill===id&&one(v.kind,'entered','worked','film','investigated','setup','explained')&&times(v.at)
+    case 'sheet':return v.id===id&&v.version===2&&named(id)&&text(v.title)&&activity(v.kind)&&one(v.form,'A','B')&&times(v.started)&&times(v.deadline)&&times(v.finished)&&
+      (v.origin===''||route(v.origin))&&(v.returnTo===''||route(v.returnTo))&&bool(v.review)&&list(v.questions,response,1,24)&&int(v.index,0,v.questions.length-1)
+    case 'submit':return v.id===id&&times(v.at)&&list(v.rows,attempt,1,24)&&text(v.title)&&one(v.kind,'placement','chapter','cumulative')&&one(v.form,'A','B')&&bool(v.timed)&&one(v.reason,'submitted','expired')&&num(v.seconds,0)
+    case 'answer':return v.id===id&&attempt(v)
+    case 'run':return v.id===id&&skill(v.skill)&&text(v.title)&&settings(v.values)&&optional(v.note,text)&&optional(v.route,route)&&optional(v.failed,text)&&optional(v.time,x=>num(x,0,1))
+    case 'film':return skill(id)&&int(v.chapter,0,400)&&num(v.time,0,86400)
+    case 'film-sound':return bool(v.muted)&&num(v.volume,0,1)
+    case 'clip':return v.id===id&&text(v.title)&&skill(v.skill)&&route(v.route)&&num(v.start,0)&&num(v.end,v.start)
+    case 'decision':return skill(id)&&text(v.answer)&&bool(v.responded)&&optional(v.values,settings)&&optional(v.original,text)&&optional(v.fraction,x=>num(x,0,1))
+    case 'take':case 'replay':case 'challenge':case 'lab':case 'calculator':case 'experiment':return skill(id)&&experiment(v)
+    case 'study':return skill(id)&&one(v.step,'predict','try','explain','worked','practice','quiz','reflect')&&confidence(v.confidence)&&fields(v,['prediction','reason','setup'],pick)&&
+      fields(v,['finish','reflect','reading'],text)&&fields(v,['expanded','finishHint','revealed','correct','solution'],bool)&&int(v.tries)
+    case 'design':return v.id===id&&skill(v.skill)&&named(v.run)&&bool(v.twist)&&bool(v.passed)&&text(v.title)&&fields(v,['decision','evidence','assumption','test'],text)
+    case 'draft-review':return skill(id)&&fields(v,['decision','evidence','assumption','test'],text)&&bool(v.checked)
+    case 'project':return one(id,'rover','ghost','cooling')&&text(v.edition)&&settings(v.values)&&bool(v.revised)&&num(v.t,0,1)&&text(v.defense)&&text(v.numeric)
+    case 'portfolio':return v.id===id&&one(v.project,'rover','ghost','cooling')&&route(v.route)&&text(v.title)&&text(v.summary)&&object(v.draft)&&object(v.score)&&bool(v.pass)
+    case 'rail-v2':return take(v)&&int(v.stage,1,4)&&confidence(v.confidence)&&one(v.view,'drawing','film')&&one(v.prediction,'','support','middle','unsure')&&
+      num(v.mag,1,12)&&int(v.hint,0,6)&&num(v.exploded,0,1)&&bool(v.section)&&num(v.probe,-1,1)&&list(v.previous,take,0,50)&&
+      (v.last===null||take(v.last))&&(v.firstTrial===null||take(v.firstTrial))&&text(v.explanation)&&bool(v.comparison)&&bool(v.showedWhy)&&text(v.reflection)
+    default:return false
+  }
+}
+export function validPayload(key:string,value:unknown){
+  try{return validValue(key,value)}catch{return false}
+}

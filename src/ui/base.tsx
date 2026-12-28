@@ -64,24 +64,25 @@ export function Canvas({draw,label,className='',style,quality=2}:{draw:CanvasDra
     ctx.clearRect(0,0,width,height);ctx.save()
     try{draw(ctx,width,height)}finally{ctx.restore()}
   },[width,height,draw,quality,ref])
-  return <canvas ref={ref} className={className} role="img" aria-label={label} style={style}>{label}</canvas>
+  return <canvas ref={ref} className={className} role="img" aria-label={label} style={style}/>
 }
 
 export function Slider({label,value,min,max,step=1,unit='',set,hideValue=false,compact=false,edit=false,disabled=false,format}:{label:string,value:number,min:number,max:number,step?:number,unit?:string,set:(v:number)=>void,hideValue?:boolean,compact?:boolean,edit?:boolean,disabled?:boolean,format?:(n:number)=>string}){
   const pct=(value-min)/(max-min)*100
-  const output=format?format(value):Number(value.toFixed(5))+' '+unit
+  const output=format?format(value):(edit?String(value):Number(value.toFixed(5)))+' '+unit
   const id=useId()
   const [draft,change]=useState<string>()
   const [error,fail]=useState('')
   const commit=()=>{
-    const parsed=Number(draft?.replace(',','.'))
+    const literal=draft?.trim().replace('−','-').replace(',','.')??''
+    const parsed=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(literal)?Number(literal):NaN
     if(draft!==undefined&&draft.trim()&&Number.isFinite(parsed)&&parsed>=min&&parsed<=max){set(parsed);fail('')}
     else if(draft!==undefined)fail('Enter '+min+' to '+max+' '+unit+'.')
     change(undefined)
   }
   return <div className={'slider'+(compact?' compact':'')}>
     <label htmlFor={id}>{label}</label>
-    {!hideValue&&(edit?<span className="manual"><input type="text" inputMode="decimal" aria-label={label+' value'} value={draft??Number(value.toFixed(5))} disabled={disabled} onFocus={e=>e.target.select()} onChange={e=>{change(e.target.value);fail('')}} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/>{unit}</span>:<output htmlFor={id}>{output}</output>)}
+    {!hideValue&&(edit?<span className="manual"><input type="text" inputMode={min<0?'text':'decimal'} maxLength={64} aria-label={label+' value'} value={draft??String(value)} disabled={disabled} onFocus={e=>e.target.select()} onChange={e=>{change(e.target.value);fail('')}} onBlur={commit} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/>{unit}</span>:<output htmlFor={id}>{output}</output>)}
     <input type="range" id={id} disabled={disabled} min={min} max={max} step={step} value={value} aria-valuetext={output.trim()} style={{'--pct':pct+'%'} as CSSProperties} onChange={e=>{fail('');set(e.target.valueAsNumber)}}/>
     {error&&<small role="alert">{error}</small>}
   </div>

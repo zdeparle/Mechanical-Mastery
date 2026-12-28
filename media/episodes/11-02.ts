@@ -21,7 +21,7 @@ const episode:Episode={
       description:'A 200 cm² bare case dissipates 20 W into air held at 25 °C. With the convection coefficient fixed at 20 W/(m²·K), the base settles at 75 °C.',
       shots:[machine(0,bare),diagram(2,bare,1,1)],
       lines:[
-        'The camera fan is already as loud as the sound crew will allow.',
+        'Suppose the camera fan is already as loud as the sound crew will allow.',
         say('The bare case is dissipating 20 W.', 'The bare case is dissipating twenty watts.'),
         say('Its base sits 50 K above the studio air.', 'Its base sits fifty kelvins above the studio air.'),
         'We can add thin metal fins without changing the fan setting.',
@@ -49,6 +49,8 @@ const episode:Episode={
         say('Add 500 cm² of fins at 80% efficiency.', 'Add five hundred square centimeters of fins at eighty percent efficiency.'),
         say('The fins count as 400 cm² at the base temperature.', 'The fins count as four hundred square centimeters at the base temperature.'),
         say('That makes 600 cm² in total, or 0.060 m².', 'That makes six hundred square centimeters in total, or six hundredths of a square meter.'),
+        say('At 40% efficiency those same fins count as just 200 square centimeters.', 'At forty percent efficiency those same fins count as just two hundred square centimeters.'),
+        'A cooler tip reduces the useful area even if all the metal stays in place.',
       ],
     },
     {
@@ -84,6 +86,8 @@ const episode:Episode={
         'That coefficient describes heat transfer. It doesn’t specify a fan speed.',
         'Packing fins closer can restrict airflow and change their efficiency.',
         'What temperature and noise measurements would you make before choosing a fan?',
+        'Compare base and inlet temperatures at equal power.',
+        'Record sound level from the same microphone position in both tests.',
       ],
     },
   ],

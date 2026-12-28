@@ -77,7 +77,7 @@ export default [
  ],
  reason:d('A technician doubles the straight-pipe length at the same bore and flow. Which value must double here?','The straight-pipe loss.','The total pump head.','The factor and speed are unchanged. The length multiplier doubles, while elevation and the unchanged fittings retain their original terms.','Separate the terms in the head equation before multiplying anything.'),
  example:{
-  brief:'Supply 1.5 L/min through 9 m of 18 mm bore pipe with fitting coefficient 5 and 0.8 m lift. Use water with density 1,000 kg/m³, kinematic viscosity 10⁻⁶ m²/s and g = 9.81 m/s².',
+  brief:'Supply 1.5 L/min through 9 m of 18 mm bore pipe with fitting coefficient 5 and 0.8 m lift. Both tank surfaces are vented. Use water with density 1,000 kg/m³, kinematic viscosity 10⁻⁶ m²/s and g = 9.81 m/s². Find the required head and hydraulic power.',
   estimate:'At about 0.1 m/s the velocity head is only half a millimeter. Expect static lift to dominate.',
   model:'Use the two free surfaces, neglect surface velocity and assume fully developed flow in the straight pipe. Hold the specified fitting coefficient fixed.',
   steps:[
@@ -100,7 +100,7 @@ export default [
  objective:'Find a pump operating point and test whether both parallel branches receive the flow they need.',
  encounter:'One coolant pump serves two loads. A service valve adds a return path around them. The pump meter rises when the valve opens, even as a branch flow alarm comes on.',
  prediction:d('With pump speed fixed, can opening a bypass increase total flow and reduce branch flow at once?','Yes. The pressure available across the loads can fall.','No. Every branch must receive a fixed fraction of the supply.','The bypass changes both the equivalent resistance and the split. A rising pump flow can accompany a smaller head across the two loads.','Locate the bypass relative to the total-flow meter.'),
- investigate:'Set A to 0.16 and B to 0.36 m/(L/min)². Set pump speed to 90% of rated. Open bypass conductance from 0% to 25% and then 100%. Watch where the pump and system curves cross. Read both cooler flows.',
+ investigate:'Set A to 0.16 and B to 0.36 m/(L/min)². Set pump speed to 90% of rated. Open bypass conductance from 0% to 25% and then 100%. Record Total flow and Pump head at each setting. This pair locates the crossing of the pump and system curves. Compare the two cooler flows as the bypass opens.',
  explain:[
   'The common pipe carries all the water. The cooler branches and bypass share the same two junctions, so their head drops match. For each quadratic branch ΔH = KQ², giving Q = √ΔH/√K.',
   'Add the three flows to find total Q. If the sum of the branch conductances is G, then Q = G√ΔH and ΔH = Q²/G². A partially open bypass contributes its selected fraction of full conductance.',
@@ -109,16 +109,16 @@ export default [
  ],
  reason:d('Why can both cooler flows fall in the same proportion after the bypass opens?','They still share one head drop and their own resistance ratio is fixed.','The new bypass makes their resistances equal.','The ratio of the cooler flows depends only on their resistance ratio here. The common pressure drop sets their scale.','Divide the two square-root flow expressions. Which factor cancels?'),
  example:{
-  brief:'At 90% rated speed use cooler resistances 0.16 and 0.36, common resistance 0.015 and full bypass resistance 0.18. Set bypass conductance to 25%. Find both cooler rates and input power.',
+  brief:'At 90% rated speed use cooler resistances 0.16 and 0.36, common resistance 0.015 and full bypass resistance 0.18, all in m/(L/min)². Set bypass conductance to 25%. Find both cooler rates and input power.',
   estimate:'Pump shutoff head is 12 × 0.90² = 9.72 m. The common line consumes some of the running head. A must carry 1.5 times the flow of B.',
   model:'Use meters of head and L/min for all pump and resistance curves. The pump supplies 12n² − 0.035Q² at speed fraction n. Water density is 1,000 kg/m³, g = 9.81 m/s² and overall efficiency is 65%.',
   steps:[
-   'Sum the branch conductances. G = 1/√0.16 + 1/√0.36 + 0.25/√0.18 ≈ 4.7559.',
+   'Sum the branch conductances. G = 1/√0.16 + 1/√0.36 + 0.25/√0.18 ≈ 4.7559 (L/min)/√m.',
    'Set pump head equal to system head. Solve 9.72 = (0.035 + 0.015 + 1/G²)Q² for Q ≈ 10.157 L/min.',
    'The branch drop is Q²/G² ≈ 4.561 m. Divide its square root by 0.4 and 0.6 to obtain 5.339 and 3.560 L/min. The bypass carries about 1.258 L/min.',
    'Pump head is about 6.109 m including the common loss. Input power is 1,000 × 9.81 × (10.157/60,000) × 6.109 / 0.65 ≈ 15.61 W.',
   ],
-  result:'The two coolers receive 5.34 and 3.56 L/min. The full 10.16 L/min pump reading includes the bypass.',
+  result:'The two coolers receive 5.34 and 3.56 L/min. The pump delivers 10.16 L/min including the bypass and draws about 15.61 W.',
   check:'Add the branch rates and compare with pump flow. Then verify 0.16Qₐ² and 0.36Qᵦ² agree before adding the common line loss.',
  },
  finish:{prompt:'At these same valve positions, the speed rises from 90% to 99% of rated. All losses are quadratic. What is the new total flow in L/min?',unit:'L/min',answer:11.173133,tolerance:.01,hint:'The equation for the crossing has n² on one side and a constant times Q² on the other. Flow scales with speed.',solution:'Multiply 10.1574 L/min by 99/90 to get 11.173 L/min. The speed change is 10% of the original setting.'},

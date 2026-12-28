@@ -1,4 +1,4 @@
-import { gravity as g, nonnegative, positive, pressure, pumpIntersection, range } from './physics'
+import { finite, gravity as g, nonnegative, positive, pressure, pumpIntersection, range, transitionGap } from './physics'
 import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, series, source } from './factory'
 import type { Values } from './types'
 
@@ -8,7 +8,7 @@ const continuity=source('OpenStax University Physics I, fluid dynamics',book+'14
 const bernoulli=source('OpenStax University Physics I, Bernoulli’s equation',book+'14-6-bernoullis-equation')
 const losses=source('Purdue ME 309, pipe systems and head losses','https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_PipeSystems_LectureNotes.pdf')
 const friction=source('Penn State ME 320, Moody chart and Colebrook equation','https://www.me.psu.edu/cimbala/me320web_Spring_2015/Lectures/Tablet_PC_notes/ME320_Lecture_21.pdf')
-const pump=source('Purdue ME 309, pump operating point','https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/Pumps_OperatingPoint_Reading.pdf')
+const pump=source('Purdue ME 308, pump operating point','https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf')
 const conversion=60000 // m³/s to L/min
 const rho=1000
 const flow=control('flow','Supply flow','L/min',0,24,.5)
@@ -17,14 +17,14 @@ const area=(mm:number)=>Math.PI*(positive(mm)/1000)**2/4
 export function depthProbe(v:Values,t=1){
   const depth=nonnegative(v.depth)*range(t)
   const column=pressure(v.density,g,depth)
-  const gauge=v.cover*1000+column,absolute=101325+gauge
+  const gauge=finite(v.cover)*1000+column,absolute=101325+gauge
   if(absolute<=0)throw new RangeError('The reservoir state would require nonpositive absolute pressure.')
   return {depth,column,gauge,absolute,head:gauge/(v.density*g)}
 }
 const reservoir=measurementRig({
   id:'10-01',title:'A pressure tap below the lid',
   question:'The tap reads 20 kPa above the room. Does that put it two meters below the surface?',
-  instruction:'Lower the tap, then pressurize the gas above the liquid. Compare the pressure added by depth with the full gauge reading.',
+  instruction:'Lower the tap from 1 to 2 m below the surface. Compare gauge pressure and the liquid contribution at each depth.',
   controls:[control('depth','Depth below surface','m',0,5,.05),control('cover','Cover gauge pressure','kPa',-10,40,.5),control('density','Liquid density','kg/m³',750,1200,5)],
   defaults:{depth:2,cover:0,density:1000},
   presets:[preset('Pressurized cover',{cover:10}),preset('Lower density',{density:800}),preset('Shallow vacuum',{cover:-10,depth:.2})],
@@ -58,7 +58,7 @@ export function flowSplit(v:Values,t=1){
 const manifold=measurementRig({
   id:'10-02',title:'Two hoses, one flow meter',
   question:'Two hoses receive equal flow. Must the coolant move at equal speed in each hose?',
-  instruction:'Keep the branch split at 50%. Double the bore of one hose and compare velocities. Then adjust the split until both speeds match.',
+  instruction:'Double the bore of hose A from 8 to 16 mm. Compare both flow rates and mean speeds before and after the change.',
   controls:[control('boreA','Hose A bore','mm',5,24,.5),control('boreB','Hose B bore','mm',5,24,.5),control('share','Metered share to A','%',0,100,1),flow],
   defaults:{boreA:8,boreB:16,share:50,flow:12},
   presets:[preset('Matched hoses',{boreB:8}),preset('Equal velocities',{share:20}),preset('B shut',{share:100})],
@@ -100,14 +100,15 @@ export function colebrook(Re:number,relativeRoughness:number) {
   return 1/z**2
 }
 export function pipeLeg(v:Values,t=1) {
-  const Q=nonnegative(v.flow)*range(t)/conversion
+  const length=positive(v.length),Q=nonnegative(v.flow)*range(t)/conversion
   const d=positive(v.bore)*1e-3,V=Q/area(v.bore),nu=1e-6
-  const reynolds=V*d/nu,e=range(v.roughness*1e-6/d,0,.05)
+  const computed=V*d/nu,e=range(v.roughness*1e-6/d,0,.05)
+  const reynolds=transitionGap(computed,2300)===0?2300:transitionGap(computed,4000)===0?4000:computed
   const transitional=reynolds>2300&&reynolds<4000
   const f=reynolds===0?null:reynolds<=2300?64/reynolds:reynolds>=4000?colebrook(reynolds,e):
     64/2300+(colebrook(4000,e)-64/2300)*(reynolds-2300)/1700
   const velocityHead=V**2/(2*g)
-  const major=f===null?0:f*positive(v.length)/d*velocityHead
+  const major=f===null?0:f*length/d*velocityHead
   const minor=nonnegative(v.fittings)*velocityHead
   const head=nonnegative(v.lift)+major+minor
   return {Q,V,reynolds,f,transitional,major,minor,head,power:rho*g*Q*head}
@@ -115,7 +116,7 @@ export function pipeLeg(v:Values,t=1) {
 const line=measurementRig({
   id:'10-03',title:'More head than the hill',
   question:'The upper tank sits 2 m above the lower one. Is 2 m of pump head enough to keep water moving?',
-  instruction:'Sweep the flow. Separate the static lift from the straight-pipe and fitting losses. Increase bore while holding flow fixed.',
+  instruction:'Try 0, 6 and 12 L/min of supply flow. Separate the head spent on straight pipe and fittings from the head needed to climb.',
   controls:[flow,control('bore','Internal diameter','mm',6,25,.5),control('length','Pipe length','m',3,12,.5),control('lift','Tank level difference','m',0,2.5,.1),control('roughness','Wall roughness','µm',0,120,5),control('fittings','Total loss coefficient','',1,12,.5)],
   defaults:{flow:12,bore:12,length:6,lift:2,roughness:15,fittings:3},
   presets:[preset('No through-flow',{flow:0}),preset('Wider pipe',{bore:18}),preset('Laminar test',{flow:.5}),preset('Transition',{flow:1.5})],
@@ -158,7 +159,7 @@ export function coolant(v:Values,t=1) {
 const network=measurementRig({
   id:'10-04',title:'More pump flow, less cooling',
   question:'The pump meter rises when the bypass opens. Do the two cooling branches also get more flow?',
-  instruction:'Open the bypass while keeping pump speed fixed. Compare total flow with the flow through each cooler. Find the new pump and system crossing.',
+  instruction:'Raise bypass conductance from zero to 50%. Compare total flow and each cooler flow at the same pump speed.',
   controls:[control('bypass','Bypass conductance','%',0,100,5),control('speed','Pump speed','% rated',50,110,1),control('lossA','Resistance A','m/(L/min)²',.08,.4,.01),control('lossB','Resistance B','m/(L/min)²',.12,.55,.01)],
   defaults:{speed:100,bypass:0,lossA:.12,lossB:.27},duration:6,
   presets:[preset('Wide open bypass',{bypass:100}),preset('Reduced speed',{speed:80}),preset('Restricted B',{lossB:.36,bypass:25})],
@@ -171,11 +172,11 @@ const network=measurementRig({
   derive:'Each branch flow is proportional to the square root of its head drop. Add those proportionality constants to get combined conductance. Its reciprocal squared is the equivalent branch resistance. Add the common pipe term and find the crossing with the falling pump curve by bisection.',
   counterexample:'A supply that holds branch pressure exactly constant would keep both cooler flows unchanged as a bypass opens. This pump loses head as total flow increases.',
   solve:(v,t)=>{
-    const z=coolant(v,t),max=Math.max(1,Math.sqrt(z.shutoff/z.fall)*conversion)
+    const z=coolant(v,t),max=Math.sqrt(z.shutoff/z.fall)*conversion
     const at=(bypass:number)=>coolant({...v,bypass},t)
     return {
       metrics:[metric('A','Cooler A','L/min',z.A*conversion,4),metric('B','Cooler B','L/min',z.B*conversion,4),metric('bypass','Bypass flow','L/min',z.diverted*conversion,4),metric('flow','Total flow','L/min',z.flow*conversion,4),metric('head','Pump head','m',z.head,5),metric('power','Input power','W',z.power,4),metric('branch','Branch drop','m',z.splitHead,5),metric('common','Common line drop','m',z.commonHead,5)],
-      plots:[plot('Pump and system crossing','Total flow','L/min','Head','m',[series('Pump',0,max,x=>z.shutoff-z.fall*(x/conversion)**2,80),series('System',0,max,x=>z.system*(x/conversion)**2,80)],z.flow*conversion),
+      plots:[plot('Pump and system crossing','Total flow','L/min','Head','m',[series('Pump',0,max,x=>Math.max(0,z.shutoff-z.fall*(x/conversion)**2),max?80:1),series('System',0,max,x=>z.system*(x/conversion)**2,max?80:1)],z.flow*conversion),
         plot('Where the flow goes','Bypass conductance','%','Flow','L/min',[series('A',0,100,b=>at(b).A*conversion),series('B',0,100,b=>at(b).B*conversion),series('Bypass',0,100,b=>at(b).diverted*conversion),series('Pump',0,100,b=>at(b).flow*conversion)],v.bypass)],
       description:`At ${fmt(v.speed*t,3)}% rated speed, pump flow ${fmt(z.flow*conversion,4)} L/min divides into A ${fmt(z.A*conversion,4)}, B ${fmt(z.B*conversion,4)} and bypass ${fmt(z.diverted*conversion,4)} L/min. The shared branch drop is ${fmt(z.splitHead,4)} m.`,
       feedback:!t?'The pump is stopped and there is no static lift. Advance the speed sweep to start circulation.':!v.bypass?'Every liter now passes through a cooler. Open the bypass and watch the branch head as the pump meter climbs.':'The bypass lowers system resistance. Total flow rises along the falling pump curve, and more head goes into the common pipe. Both coolers receive less pressure difference.'
@@ -188,13 +189,14 @@ const network=measurementRig({
     answer:{speed:95,bypass:25},
     alternate:{speed:109,bypass:25,lossB:.36},
     review:'I used 95% speed with 25% bypass conductance. The flows are 6.059, 4.039 and 1.237 L/min at 18.06 W. With the blockage, 109% speed restores 7.153, 4.130 and 1.460 L/min at 27.48 W. I would verify the actual pump curve and the flow through B before relying on the total meter.',
+    tradeoff:'One extra speed point on the original loop gives B 4.082 L/min at 18.63 W. With the blockage, easing back to 108% gives B 4.092 L/min at 26.73 W. That saves about 0.75 W and gives up some flow margin.',
     check:(v,twist)=>{
       if(Math.abs(v.lossA-.12)>1e-9||Math.abs(v.lossB-(twist?.36:.27))>1e-9)
         return {pass:false,reason:twist?'Use “Restricted B” and leave both cooler resistances fixed.':'Restore resistance A to 0.12 and B to 0.27.'}
       const z=coolant(v),a=z.A*conversion,b=z.B*conversion,c=z.diverted*conversion
-      if(c<1)return {pass:false,reason:'Reserve at least 1 L/min for the bypass. Raise its conductance and recheck both coolers.'}
-      if(a<6||b<4)return {pass:false,reason:`Cooler ${b<4?'B needs 4':'A needs 6'} L/min. Reduce excess bypass flow or raise pump speed within the power budget.`}
-      if(z.power>(twist?28:20))return {pass:false,reason:'The flows pass, but input power is too high. Trim speed while checking the least supplied path.'}
+      if(transitionGap(c,1)<0)return {pass:false,reason:'Reserve at least 1 L/min for the bypass. Raise its conductance and recheck both coolers.'}
+      if(transitionGap(a,6)<0||transitionGap(b,4)<0)return {pass:false,reason:`Cooler ${transitionGap(b,4)<0?'B needs 4':'A needs 6'} L/min. Reduce excess bypass flow or raise pump speed within the power budget.`}
+      if(transitionGap(z.power,twist?28:20)>0)return {pass:false,reason:'The flows pass, but input power is too high. Trim speed while checking the least supplied path.'}
       return {pass:true,reason:`A receives ${fmt(a,4)} L/min, B ${fmt(b,4)} L/min and bypass ${fmt(c,4)} L/min at ${fmt(z.power,4)} W.`}
     }
   }

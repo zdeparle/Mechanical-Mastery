@@ -13,6 +13,8 @@ const episode:Episode={
     {set:balanced,expect:{peak:.7,acceleration:.65,error:0,stop:2}},
     {set:alternate,expect:{peak:.7,acceleration:.7,error:0,stop:2}},
     {set:short,expect:{stop:1.5,capacity:1.3125}},
+    {set:{...balanced,v1:.66,v2:.67,v3:.67},expect:{stop:2,peak:.67,acceleration:.67}},
+    {set:{...balanced,v1:.66,v2:.66,v3:.66},expect:{stop:1.98,peak:.66}},
     {set:{...short,v1:.52,v2:.7,v3:.52},expect:{stop:1.305,acceleration:.69333333}},
   ],
   scenes:[
@@ -24,7 +26,7 @@ const episode:Episode={
         'The lens stops exactly on its mark. The controller still rejects the move.',
         'Look at the speed during the first half of the take.',
         say('The ceiling is 0.70 m/s.', 'The ceiling is zero point seven meters per second.'),
-        'There’s a second limit on how steeply velocity can change.',
+        say('The acceleration limit is 0.70 m/s².', 'The acceleration limit is zero point seven meters per second squared.'),
         'Can we respect both limits and still reach the mark on time?',
       ],decision:ask('predict','Can this four-second move cover two meters if it starts and stops at rest under both limits?',first,'diagram'),
     },
@@ -67,13 +69,17 @@ const episode:Episode={
     {
       title:'Two feasible programs',
       description:'Outer markers at 0.65 m/s and a center marker at 0.70 m/s give a two-meter stop. A second solution uses 0.60, 0.70 and 0.70 m/s. The first solution has smaller peak acceleration.',
-      shots:[diagram(0,balanced),trace(2,2,balanced),pair(3,'acceleration','Balanced',balanced,'Asymmetric',alternate,'diagram')],
+      shots:[diagram(0,balanced),trace(2,2,balanced),pair(3,'acceleration','Balanced',balanced,'Asymmetric',alternate,'diagram'),
+        pair(5,'stop','All at 0.66',{...balanced,v1:.66,v2:.66,v3:.66},'Lowest peak',{...balanced,v1:.66,v2:.67,v3:.67},'diagram')],
       lines:[
         say('Lower each outer marker by 0.05 m/s.', 'Lower each outer marker by zero point zero five meters per second.'),
         'That removes exactly the extra area.',
         say('The steepest ramp is now 0.65 m/s².', 'The steepest ramp is now zero point six five meters per second squared.'),
         'Taking the whole correction from the first marker also works.',
         'That version uses all the available braking acceleration.',
+        'To minimize peak speed, share the whole trip as evenly as possible.',
+        say('Three equal markers would need ⅔ m/s each.', 'Three equal markers would need two thirds of a meter per second each.'),
+        say('Try 0.66, 0.67 and 0.67 m/s. The sum still reaches two.', 'Try zero point six six, zero point six seven and zero point six seven meters per second. The sum still reaches two.'),
       ],
     },
     {
@@ -94,8 +100,8 @@ const episode:Episode={
       lines:[
         say('The outer velocities can reach at most 0.525 m/s.', 'The outer velocities can reach at most zero point five two five meters per second.'),
         say('Even with perfect adjustment, that gives just over 1.31 m.', 'Even with perfect adjustment, that gives just over one point three one meters.'),
-        'The dial steps trim that a little further.',
-        'Which requirement could you negotiate to get the shot back?',
+        'With the actual dial steps we stop a little shorter.',
+        'Ask for a longer take or bring the target closer.',
       ],
     },
   ],

@@ -1,4 +1,4 @@
-import {assemble,finish,expired,sealed,validate,initialAnswer,nextProbe,freshItem,response} from './sheets'
+import {assemble,finish,expired,sealed,validate,questionId,nextProbe,freshItem,response} from './sheets'
 import type {Sheet,Plan,Response} from './sheets'
 import {uid,vault,sessionId} from './vault'
 import {makeAttempt,record,historyRows} from './shelf'
@@ -35,7 +35,7 @@ export function amend(id:string,delta:Partial<Sheet>,now=Date.now()){
 }
 export function edit(s:Sheet,delta:Partial<Response>){
   const prior=openSheet(s.id)
-  if(!prior||prior.index!==s.index)return
+  if(!prior||prior.index!==s.index||questionId(prior)!==questionId(s))return
   const questions=prior.questions.map((v,i)=>i===s.index?{...v,...delta}:v)
   return amend(prior.id,{questions})
 }
@@ -46,13 +46,12 @@ export async function probe(s:Sheet){
   if(openSheet(s.id)?.questions.length!==s.questions.length)return false
   return amend(s.id,{questions:JSON.parse(JSON.stringify([...s.questions,response(q)])),index:s.questions.length})
 }
-function qid(s:Sheet){return s.id+'-'+s.index}
 export function gradePractice(s:Sheet){
   const q=s.questions[s.index]
   if(sealed(s.kind)||q.graded||q.reveal||s.finished)return
   const g=validate(q)
   if(g.status==='invalid'||g.status==='unanswered')return g.feedback
-  const n=q.tries+1,id=qid(s)
+  const n=q.tries+1,id=questionId(s)
   const a=makeAttempt(id,q.item,q.answer,g,s.kind,q.confidence,q.hints,false,n,undefined,id+'-try-'+n)
   if(edit(s,{tries:n,first:q.first??a,graded:a}))record(a)
 }
@@ -60,7 +59,7 @@ export function assist(s:Sheet,reveal:boolean){
   const q=s.questions[s.index]
   if(sealed(s.kind)||q.reveal||s.finished)return
   const hints=Math.min(2,q.hints+(reveal?0:1))
-  const id=qid(s)
+  const id=questionId(s)
   const event=makeAttempt(id,q.item,q.answer,{correct:false,score:0,status:'unanswered',feedback:reveal?'Opened the solution.':'Used a hint.'},s.kind,q.confidence,hints,reveal,q.tries+1,undefined,id+(reveal?'-solution':'-hint-'+hints))
   if(edit(s,{hints,reveal}))record(event)
 }
@@ -71,11 +70,20 @@ export function markExplanation(a:Attempt){
 export function expireAll(now=Date.now()){
   for(const s of unfinished())if(expired(s,now))submit(s.id,now)
 }
-export async function variant(id:string,index:number){
+export function repairTarget(s:Sheet){
+  return '/session/'+s.id+'?question='+s.index+'&case='+(s.questions[s.index].revision??0)
+}
+// A second device may finish the work or resume this repair first. In
+// either case leave the newer sheet intact. Only this one question changes.
+export async function variant(id:string,index:number,revision=0){
   const s=openSheet(id)
-  if(!s||sealed(s.kind)||s.finished)return false
+  if(!s||sealed(s.kind)||s.finished||!s.questions[index]||getReport(id))return false
   const q=s.questions[index]
+  if((q.revision??0)!==revision||!q.graded&&!q.reveal)return false
   const item=await freshItem(q.item,historyRows(),q.item.seed+1)
-  const questions=s.questions.map((v,i)=>i===index?JSON.parse(JSON.stringify(response(item))):v)
+  const latest=openSheet(id)
+  if(!latest||JSON.stringify(latest.questions[index])!==JSON.stringify(q))return false
+  const prompt:Response={...response(item),revision:revision+1}
+  const questions=latest.questions.map((v,i)=>i===index?JSON.parse(JSON.stringify(prompt)):v)
   return amend(id,{questions,index})
 }

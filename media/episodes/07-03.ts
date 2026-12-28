@@ -50,6 +50,8 @@ const episode:Episode={
         'One divided by that period in seconds gives cycles per second.',
         say('That’s about 101 hertz.', 'That’s about a hundred and one hertz.'),
         say('At 100 mm/s, each cycle would mark nearly 1 mm of wall.', 'At a hundred millimeters per second, each cycle would mark nearly one millimeter of wall.'),
+        'As a check, compare several crests over a longer stretch of wall.',
+        'Count the gaps. Five consecutive crests span four periods.',
       ],
     },
     {
@@ -81,11 +83,12 @@ const episode:Episode={
       description:'Doubling just the mass multiplies the period and ridge spacing by √2. Halving both stiffness and mass preserves the ratio, so the same damping ratio gives an indistinguishable free release.',
       shots:[pair(0,'period','Original head',release,'Double mass',heavy,'diagram'),trace(2,0,ambiguous,false,[0,1]),pair(4,'period','Known mass',fitted,'Lighter model',ambiguous)],
       lines:[
-        'Double the mass alone and the period grows by the square root of two.',
+        say('At fixed damping ratio and stiffness, doubling mass multiplies period by √2.', 'At fixed damping ratio and stiffness, doubling the mass multiplies the period by the square root of two.'),
         'The ridges spread out by that same factor.',
         'Now halve both the original mass and the original stiffness.',
         'The ratio stays fixed. At the same damping ratio, the entire trace matches again.',
         'Which quantity would you measure independently before ordering a new spring?',
+        'An independent mass measurement would let us recover stiffness from the period.',
       ],
     },
   ],

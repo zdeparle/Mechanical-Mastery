@@ -1,7 +1,7 @@
 {
   "id": "10-04",
-  "version": "540f606e236d636a",
-  "title": "More flow at the pump, less at both coolers",
+  "version": "cecd58666eceac77",
+  "title": "What does the pump meter miss?",
   "chapters": [
     {
       "title": "The meter at the wrong place",
@@ -33,7 +33,9 @@
         "The piping needs more head as flow rises.",
         "The two curves meet where the available head exactly covers the losses.",
         "With the bypass shut, we get about 11.35 liters per minute.",
-        "In this closed loop, every meter climbed on the way out comes back on the return."
+        "In this closed loop, every meter climbed on the way out comes back on the return.",
+        "The pump supplies 7.49 m of head at this crossing.",
+        "Subtract 1.93 m in the common pipe and 5.56 m remain."
       ],
       "figure": {
         "camera": "diagram",
@@ -80,7 +82,7 @@
         "Cooler B gets 4.54."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "bypass": 0,
           "speed": 100,
@@ -101,14 +103,24 @@
         "Both coolers lose flow."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "bypass": 100,
+          "bypass": 0,
           "speed": 100,
           "lossA": 0.12,
           "lossB": 0.27
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Bypass shut",
+          "second": "Bypass open",
+          "preset": {
+            "bypass": 100,
+            "speed": 100,
+            "lossA": 0.12,
+            "lossB": 0.27
+          }
+        }
       }
     },
     {
@@ -119,25 +131,37 @@
         "The remaining 4.32 liters per minute bypass both coolers.",
         "Add all three and we recover the reading at the pump.",
         "Where would you place a second meter to test this diagnosis?",
+        "Place it on the bypass. Subtract that reading from total flow.",
+        "The difference tells us how much water actually reaches the pair of coolers.",
         "We still need a heat transfer model to predict temperatures."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
-          "bypass": 100,
+          "bypass": 0,
           "speed": 100,
           "lossA": 0.12,
           "lossB": 0.27
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Bypass shut",
+          "second": "Bypass open",
+          "preset": {
+            "bypass": 100,
+            "speed": 100,
+            "lossA": 0.12,
+            "lossB": 0.27
+          }
+        }
       }
     }
   ],
   "credit": "Mechanical Mastery. Original explanation and examples. Numerical readings are model predictions.",
   "sources": [
     {
-      "label": "Purdue ME 309, pump operating point",
-      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/Pumps_OperatingPoint_Reading.pdf"
+      "label": "Purdue ME 308, pump operating point",
+      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf"
     },
     {
       "label": "Purdue ME 309, pipe systems and head losses",

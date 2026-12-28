@@ -1,5 +1,5 @@
 import {overhangDrawing,stageDrawing,trussDrawing,wrenchDrawing} from './stand'
-import { nonnegative, positive, radians, reactions, torque } from './physics'
+import { nonnegative, positive, radians, range, reactions, torque } from './physics'
 import { control, eq, fmt, metric, plot, pointSeries, preset, rig, select, series, source } from './factory'
 import { accent,copper,dark,ink,iris,light,mint,muted,paper,slate,tau } from './plate'
 import type { Values } from './types'
@@ -10,7 +10,7 @@ const equilibrium=reference('planar rigid body equilibrium','Chapter_05-2d-rigid
 const wrench=rig({
   id:'04-01',title:'Where the pull acts',
   question:'You have one hand on the end of the wrench. Which direction gives the most turning effect for the same pull?',
-  instruction:'Compare pulls at 30° and 150°. In the diagram, the line through the arrow shows where the force acts. Measure the shortest distance to the pivot.',
+  instruction:'Compare pulls at 30° and 150°. In the diagram, measure the shortest distance from the pivot to the line through the force arrow.',
   controls:[control('angle','Pull above handle','°',-90,180,1),control('force','Pull magnitude','N',0,150,5),control('length','Handle length','m',.15,.4,.01),control('couple','Added couple','N·m',-20,20,1)],
   defaults:{angle:30,force:100,length:.3,couple:0},duration:3,
   presets:[preset('Oblique pull',{}),preset('Same moment',{angle:150}),preset('Through pivot',{angle:0}),preset('Cancel with a couple',{couple:-15})],
@@ -79,7 +79,7 @@ const wrench=rig({
 const feet=rig({
   id:'04-02',assembly:true,title:'The overhanging light',
   question:'Slide the stage light past the roller. Which support now needs a hold-down?',
-  instruction:'Move the lamp along the 6 m track. When it crosses the roller, look at the sign of the pin reaction. Then widen the support spacing.',
+  instruction:'Move the lamp along the 6 m track until it is over the roller. Advance it a little farther. What happens to the sign of the pin reaction?',
   controls:[control('position','Lamp position','m',0,6,.1),control('load','Lamp weight','N',100,900,25),control('span','Support spacing','m',2,6,.1)],
   defaults:{position:3,load:600,span:4},duration:5,
   presets:[preset('Top of roller',{position:4}),preset('Overhang',{position:5}),preset('Centered',{position:3,span:6})],
@@ -130,7 +130,7 @@ export function triangle(load:number,span:number,height:number) {
 const truss=rig({
   id:'04-03',assembly:true,title:'A shallow roof under load',
   question:'Each foot carries half the lamp weight. Can either sloping bar carry more than the full weight?',
-  instruction:'Lower the top joint. Compare the force in a sloping bar, the rafter, with the pull in the bottom tie. Check the reactions in the diagram.',
+  instruction:'Lower the apex from 2.0 to 0.5 m. Compare the force in each sloping bar with the reaction at each foot. Which reading stays fixed?',
   controls:[control('height','Apex rise','m',.5,2.5,.1),control('span','Base span','m',2,6,.1),control('load','Apex weight','N',100,1000,25)],
   defaults:{height:1,span:4,load:600},duration:3,
   presets:[preset('Flat canopy',{height:.5}),preset('45° rafters',{height:2}),preset('Wide stage',{span:6})],
@@ -183,7 +183,8 @@ const truss=rig({
 
 /** Static contact ends at the first of friction saturation or lift-off. No extrapolation. */
 export function stage(v:Values,t=1) {
-  const total=200+v.load
+  range(t);range(v.position,0,4);positive(v.height);nonnegative(v.push);nonnegative(v.mu)
+  const total=200+nonnegative(v.load)
   const slide=v.mu*total,tip=(400+v.load*(4-v.position))/v.height
   const first=Math.min(tip,slide),requested=t*v.push,force=Math.min(first,requested)
   const left=Math.max(0,(400+v.load*(4-v.position)-v.height*force)/4)
@@ -194,7 +195,7 @@ const outcomes=['Sliding','Left foot lift','Simultaneous onset']
 const tipping=rig({
   id:'04-04',assembly:true,title:'The edge of the stage',
   question:'Move a spotlight right and push the stand to the right. Will it slide before the left foot lifts?',
-  instruction:'Position the lamp. Predict which limit comes first, then raise the push until the stand is about to move.',
+  instruction:'Move the lamp from 3.00 to 3.80 m from the left. Compare the slip and lift thresholds. Which event would occur first at each position?',
   controls:[control('position','Lamp from left','m',0,4,.05),control('push','Commanded push','N',0,650,10),control('mu','Static friction μ','',.15,.85,.05),control('height','Push height','m',1,3,.1),control('load','Lamp weight','N',200,1200,25),select('prediction','First limit as push rises','Make a prediction',...outcomes)],
   defaults:{position:3,push:100,mu:.4,height:2,load:600,prediction:0},
   presets:[preset('Full push',{push:500}),preset('Far edge',{position:4,push:400}),preset('Equal limits',{position:3.6,push:500}),preset('Smooth floor',{mu:.15,push:300})],
@@ -248,6 +249,7 @@ const tipping=rig({
     answer:{position:3.2,push:300,prediction:1},
     alternate:{position:3.2,push:300,prediction:2,height:2.5,mu:.55},
     review:'At 3.20 m, slip begins at 320 N and lift at 440 N. With new feet and a higher push, the two thresholds become 440 N and 352 N. The left foot lifts first on the new stage. Both clear 300 N. I would measure static friction on the actual surface.',
+    tradeoff:'An extra 50 mm of reach on the first stand lowers the lift threshold to 425 N. Slip still governs. On the taller stand, 3.30 m reach leaves only 17.5 N on the left foot at the specified push. Another 28 N of push lifts that foot.',
     check:(v,twist)=>{
       if(v.load!==600||v.push!==300||Math.abs(v.mu-(twist?.55:.4))>1e-7||Math.abs(v.height-(twist?2.5:2))>1e-7)
         return {pass:false,reason:`Set the lamp to 600 N, push to 300 N, μ to ${twist?'0.55':'0.40'} and height to ${twist?'2.50':'2.00'} m.`}

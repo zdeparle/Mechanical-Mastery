@@ -30,11 +30,12 @@ const episode:Episode={
       description:'A 40 × 5 mm flange rests above a 4 × 50 mm stem. Taking heights from the bottom of the stem puts the two part centers at 52.5 and 25 mm.',
       shots:[machine(0,tee),diagram(3,tee,25/55,52.5/55)],
       lines:[
-        'Take this T section and split it where the two rectangles meet.',
+        'The line moves up. For this example, narrow the stem as well.',
         say('The stem is 4 mm wide and 50 mm tall.', 'The stem is four millimeters wide and fifty millimeters tall.'),
         say('Above it sits a flange 40 mm wide and 5 mm thick.', 'Above it sits a flange forty millimeters wide and five millimeters thick.'),
         'Measure both centers from the bottom of the stem.',
         say('The stem center is at 25 mm. The flange center is at 52.5 mm.', 'The stem center is at twenty five millimeters. The flange center is at fifty two point five millimeters.'),
+        'End the stem at the underside of the flange to avoid counting any area twice.',
       ],
     },
     {
@@ -54,7 +55,7 @@ const episode:Episode={
       description:'Each local second moment is about its own center. The shift to the common parallel axis adds area times the square of 13.75 mm for each part. The tall stem makes the larger local contribution.',
       shots:[diagram(0,tee),machine(2,tee,25/55,38.75/55),trace(5,0,tee)],
       lines:[
-        'For bending stiffness, distance from that axis counts twice.',
+        'In the second moment of area, distance from the axis is squared.',
         'Start with the second moment of each rectangle about its own center.',
         'Then add its area times the square of the shift to the shared axis.',
         say('Both centers are 13.75 mm from the line.', 'Both centers are thirteen point seven five millimeters from the line.'),
@@ -69,7 +70,7 @@ const episode:Episode={
       lines:[
         'Suppose the stem gets twice as wide.',
         'Its center stays put. Its area doubles.',
-        'Count the stem height twice and the flange height once.',
+        'Count the stem’s center height twice and the flange’s center height once.',
         'Where should the new centroid be?',
       ],decision:ask('calculate','For an 8 mm stem, find the height of the centroid above the foot. Keep the original flange.',tee,'diagram'),
     },
@@ -83,6 +84,8 @@ const episode:Episode={
         'Every horizontal strip has half the area at the same height.',
         'The balance line stays put.',
         'What happens to bending stiffness if both sections use the same metal?',
+        'Each patch has half the area at the same lever arm.',
+        'The narrower section has half the second moment and half the bending stiffness.',
       ],
     },
   ],

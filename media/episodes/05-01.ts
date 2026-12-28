@@ -20,7 +20,7 @@ const episode:Episode={
       description:'A tensile test machine pulls on a narrow strip called a coupon. A simulated load cell reads force while the distance between two marks gives extension.',
       shots:[machine(0,coupon),machine(3,paired,1,1)],
       lines:[
-        'A test sheet lands on your bench with two numbers.',
+        'The simulated tensile test gives you two readings.',
         say('The pull was 6 kN.', 'The pull was six kilonewtons.'),
         say('Two marks on a metal strip moved 0.12 mm farther apart.', 'Two marks on a metal strip moved zero point one two millimeters farther apart.'),
         'Another strip gives exactly those readings. It’s longer and thicker.',
@@ -74,6 +74,8 @@ const episode:Episode={
         'One microstrain means one part in a million.',
         'Now double the area too and read both channels again.',
         'Each normalized value is half its original size.',
+        say('One check is to work backward. Take 600 parts per million of 200 mm.', 'One check is to work backward. Take six hundred parts per million of two hundred millimeters.'),
+        'That recovers the measured change between our marks.',
       ],
     },
     {
@@ -86,6 +88,8 @@ const episode:Episode={
         'We can enter those readings independently here.',
         'Whether a real coupon produces that pair depends on its material response.',
         'And if the strip necks down, where might this average conceal a high local stress?',
+        'The narrowest section carries the same force through less metal.',
+        'We’d need its current area to estimate the local average there.',
       ],
     },
   ],

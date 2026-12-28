@@ -1,6 +1,6 @@
 {
   "id": "12-04",
-  "version": "45df47a83c67c95e",
+  "version": "522debea4523010b",
   "title": "A model that gets the direction wrong",
   "chapters": [
     {
@@ -37,7 +37,7 @@
         "The program passes that check. The simulated observations still disagree."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "model": 0,
           "alpha": 80,
@@ -55,7 +55,7 @@
         "Subtract each simulated observation from the corresponding prediction.",
         "That difference is the residual.",
         "At 60 degrees Celsius the observed gap shrank by 91 micrometers.",
-        "Our prediction was just above zero.",
+        "Our prediction was +0.239 micrometers.",
         "Could a five micrometer error explain the discrepancy?"
       ],
       "decision": {
@@ -81,10 +81,11 @@
         "Let the printed material expand faster than the frame.",
         "Now even the largest residual is below two micrometers in magnitude.",
         "That shows consistency with these four simulated points.",
-        "We still owe the design a test with real parts."
+        "We still owe the design a test with real parts.",
+        "We used 80 parts per million per kelvin for the print and 23 for its frame."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "model": 1,
           "alpha": 80,
@@ -106,7 +107,7 @@
         "A slightly wider body would consume much of that margin."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "model": 1,
           "alpha": 80,
@@ -114,7 +115,18 @@
           "tolerance": 0.06,
           "hot": 55
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Original width",
+          "second": "Wider body",
+          "preset": {
+            "model": 1,
+            "alpha": 80,
+            "cad": 39.98,
+            "tolerance": 0.06,
+            "hot": 55
+          }
+        }
       }
     },
     {
@@ -125,7 +137,9 @@
         "The predicted minimum falls below our requirement.",
         "We’ve also gone beyond every comparison temperature.",
         "Set aside fresh parts and record the prediction before testing them.",
-        "Which result would make you abandon this model?"
+        "Which result would make you abandon this model?",
+        "A repeatable result outside the combined bounds would demand investigation.",
+        "Check the measuring setup and the material assumptions before tuning again."
       ],
       "figure": {
         "camera": "diagram",

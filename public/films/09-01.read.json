@@ -1,6 +1,6 @@
 {
   "id": "09-01",
-  "version": "09ef460e19300de2",
+  "version": "0b6e0c8ecbff426c",
   "title": "The pressure gauge barely moves",
   "chapters": [
     {
@@ -33,7 +33,9 @@
         "We have 0.050 mol at 300 kelvin in 1.20 liters.",
         "For an ideal gas, multiply the amount by the gas constant and absolute temperature.",
         "Divide by the volume to get absolute pressure.",
-        "That gives about 104 kPa."
+        "That gives about 104 kPa.",
+        "The gas constant is about 8.314 J per mole per kelvin.",
+        "Since a kilopascal times a liter equals a joule, we can use liters directly."
       ],
       "figure": {
         "camera": "diagram",
@@ -54,17 +56,28 @@
         "Subtract 100 kPa. The gauge reads only about 4.",
         "Use absolute pressure in the gas law.",
         "Change only the outside pressure and a gauge reading can change all by itself.",
-        "The actuator holds the piston where we put it."
+        "The actuator holds the piston where we put it.",
+        "At 80 kPa outside, the same trapped gas reads almost 24 kPa on the gauge."
       ],
       "figure": {
         "camera": "machine",
         "preset": {
           "valve": 0,
-          "volume": 2.4,
+          "volume": 1.2,
           "temperature": 300,
           "surroundings": 100
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Outside 100 kPa",
+          "second": "Outside 80 kPa",
+          "preset": {
+            "valve": 0,
+            "volume": 1.2,
+            "temperature": 300,
+            "surroundings": 80
+          }
+        }
       }
     },
     {
@@ -101,9 +114,9 @@
         "Gas had to enter through the valve."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "valve": 0,
+          "valve": 1,
           "volume": 2.4,
           "temperature": 300,
           "surroundings": 100
@@ -119,17 +132,28 @@
         "The amount inside follows volume divided by absolute temperature.",
         "So doubling both quantities together can leave the final amount unchanged.",
         "If gas does flow across the boundary, it carries energy with it.",
-        "Where would that energy enter your accounting?"
+        "Where would that energy enter your accounting?",
+        "Record an energy flow with each mass stream. The gas carries enthalpy across."
       ],
       "figure": {
         "camera": "machine",
         "preset": {
           "valve": 1,
-          "volume": 0.6,
+          "volume": 2.4,
           "temperature": 300,
           "surroundings": 100
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Cool expansion",
+          "second": "Warm expansion",
+          "preset": {
+            "valve": 1,
+            "volume": 2.4,
+            "temperature": 600,
+            "surroundings": 100
+          }
+        }
       }
     }
   ],

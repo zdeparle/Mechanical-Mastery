@@ -8,7 +8,7 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 ## Content and code checkpoint · 22:30 UTC
 
-The latest direction prioritizes content and coding. New illustration, audio and film production is paused. Retain the local proof and use the written companions. The only approved metered integration is private Blob on the existing free Hobby allowance for accounts. The protected preview branch is being refreshed hourly while development continues. The first update is due by 22:43 UTC. Continue to protect main until the production checks pass.
+The latest direction prioritizes content and coding. New illustration, audio and film production is paused. Retain the local proof and use the written companions. The only approved metered integration is private Blob on the existing free Hobby allowance for accounts. The protected preview branch is being refreshed hourly while development continues. Continue to protect main until the production checks pass.
 
 - Twelve chapters with 48 guided experiments, worked examples and two steps of fading support. Chapters end with a normal and a revised design brief. Three longer projects have their own solvers and saved design records.
 - The current bank contains 480 distinct family IDs. All 24 chapter forms and both cumulative forms are constructed from reserved pools. The bank checks 24,000 seeded instances. The build also checks a separate sample, solves presets, validates typesetting, traverses prerequisites and generates the inventory.
@@ -17,3 +17,14 @@ The latest direction prioritizes content and coding. New illustration, audio and
 - The first dependency audit found no known vulnerabilities. The first production-mode bundle and static pages built locally. The release audit still requires the completed film inventory. No claims of final approval, live learner data or physical qualification.
 
 See [the review path](docs/checkpoint.md) for concrete tests. Next work includes private account continuity, stronger offline coverage, accessibility checks and the documented final media gate.
+
+### First hosted work in progress · 22:34 UTC
+
+Committed `0f1beaeeed512af6f06b4ee67bca00ef54c7773e` after 245 passing tests. Deployed via GitHub on `rebuild/workshop` as `dpl_DW4QDnw21qo4FF5ejV8R3K9zVCA3`. The [stable preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/) and its [build log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) are Vercel protected. The inventory, home, lab, lesson, reader, practice, design project and static reading routes returned 200. Unknown path returned the custom 404. Main stayed at `1f2f00d8`. A clean remote browser fixed the rail and returned to the personalized desk. Continue hourly on this alias while implementation is under way.
+
+### Study sessions and sync · 23:20 UTC
+
+- Added resumable study plans, a technical index and 48 static articles with 154 replayable trials and 478 checked quantities. Added keyboard and precision checks at design thresholds. The camera quiz, prerequisite repair and delayed transfer now have browser coverage.
+- Implemented optional accounts, recovery, scoped IndexedDB saves, a local SQLite service and server-only private sync. Local tests cover offline exam reloads, submitting once on a second device, isolation, recovery, multi-tab sign-out and deletion. Read [continuity](docs/continuity.md) for the storage contract.
+- [Phone lab and costs](docs/performance.md) separates initial text from the first interactive control and models two levels of monthly usage. The browser checks simulate device sizes. A physical handset and assistive technology review are outstanding.
+- Next verify the checked build on the same protected alias. Check the inventory, an article with scripting disabled and a complete hosted account round trip with synthetic data. Confirm CI and preserve the production baseline. Run `npm run check`, `npm run check:media`, `npm run audit:source`, `npm run e2e` and `npm audit` for the candidate.

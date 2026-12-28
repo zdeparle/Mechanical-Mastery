@@ -24,12 +24,5 @@ export function Link({href,onClick,children,...rest}:AnchorHTMLAttributes<HTMLAn
     }
   }}>{children}</a>
 }
-/** Display rounding only. Guard floating point ties at a decimal half, e.g. 3.125 mm. */
-export function digits(n:number,places=2){
-  if(!Number.isFinite(n))return '—'
-  const step=10**places
-  const value=Math.round((Math.abs(n)+Number.EPSILON*Math.max(1,Math.abs(n))*2)*step)/step
-  return (n<0&&value?'−':'')+value.toFixed(places)
-}
-export const readable=(n:number,d=2)=>digits(n,d).replace(/(\.[0-9]*?)0+$/,'$1').replace(/\.$/,'')
+export {digits,readable} from '../rigs/format'
 export const shortDate=(at:number)=>new Date(at).toLocaleDateString(undefined,{month:'short',day:'numeric'})

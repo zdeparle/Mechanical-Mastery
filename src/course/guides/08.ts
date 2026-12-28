@@ -6,13 +6,13 @@ export default [
     objective:'Predict the direction, speed and available torque of an external gear train with and without an idler.',
     encounter:'The drive fits under the bench, but its output turns the feed roller backward. There is room for one more gear. The roller also needs enough torque to pull a loaded strip.',
     prediction:d(
-      'Insert a single gear on its own free shaft between the driver and output. At the same input speed, which output reading changes?',
+      'Insert a single gear on its own free shaft between the driver and output. At the same input speed, how does the output rotation change?',
       'Direction changes while the speed magnitude stays the same.',
       'Both direction and speed magnitude depend on the extra gear’s tooth count.',
       'The extra mesh adds one reversal. The intermediate gear receives and passes on the same number of teeth per second, so its tooth count cancels out of the speed ratio.',
       'Give the intermediate wheel a tooth count and write its role as a driven gear and then as a driver.'
     ),
-    investigate:'Select Lossless pair and compare Direct mesh with With idler. Watch the sign of Output speed. Now lower Efficiency per mesh to 0.90 and compare Delivered power for the two arrangements.',
+    investigate:'Select Lossless pair. Under Gear train, switch from Direct mesh to With idler. Watch the sign of Output speed. Lower Efficiency per mesh to 0.90 and compare Delivered power for the two arrangements.',
     explain:[
       'At an external mesh the teeth meet on opposite sides of two centers. Both pitch circles have the same local tangential speed, so the shafts rotate in opposite directions. A wheel with more teeth needs fewer turns to pass the same number of teeth.',
       'Call the intermediate tooth count I. With driver D and output O, the two speed ratios multiply to (−D/I)(−I/O) = D/O. The free wheel is an idler. Replacing it with two different gears locked to one shaft changes that calculation.',
@@ -20,7 +20,7 @@ export default [
       'A slower output can carry greater torque because the available power is divided by a smaller speed. The bearings and housing still have to react the forces at the teeth.'
     ],
     reason:d(
-      'The speed ratio is unchanged, yet the added idler leaves less output torque. Where did the missing power go?',
+      'The speed ratio has the same magnitude, yet the added idler leaves less output torque. Where did the missing power go?',
       'An additional mesh dissipates part of the power that reaches it.',
       'The idler stores that power continuously as rotational kinetic energy.',
       'The shaft speeds are steady, so rotational energy stays constant. Losses at the added mesh reduce the power left for the output.',
@@ -91,7 +91,7 @@ export default [
       model:'Treat the active section as one elastic bar. Use the specified nut-factor interval as a bound, without assigning probabilities. Ignore seating loss and temperature change.',
       steps:[
         'K runs from 0.20 × 0.75 = 0.15 to 0.20 × 1.25 = 0.25. The nominal tension is 29/(0.20 × 0.010) = 14,500 N.',
-        'The largest K gives 29/(0.25 × 0.010) = 11.60 kN. The smallest gives 29/(0.15 × 0.010) ≈ 19.33 kN.',
+        'The largest K gives 29/(0.25 × 0.010) = 11,600 N, or 11.60 kN. The smallest gives 29/(0.15 × 0.010) ≈ 19,333 N, or 19.33 kN.',
         'In millimeter units E = 200 kN/mm². The bolt stiffness is 200 × 58/50 = 232 kN/mm.',
         'Divide the force bounds by 232 kN/mm. The two extensions are 0.0500 mm and about 0.08333 mm.'
       ],
@@ -131,10 +131,10 @@ export default [
       'The bolt head pushes down on the upper plate. Both the external pull and the contact reaction push up. Bolt tension balances their sum.',
       'Isolate just the upper plate and draw the force from the lower plate on its underside.'
     ),
-    investigate:'Set Initial preload to 10 kN and Bolt load fraction C to 0.20. Move External pull through 5, 12.5 and 15 kN. Compare the slopes of the tension and clamp curves on either side of the first zero clamp reading.',
+    investigate:'Set Initial preload to 10 kN and Bolt load fraction C to 0.20. Move External pull through 5, 11.5, 12.5, 13.5 and 15 kN. At each setting record Bolt tension and Remaining clamp. Compare how much tension a further 1 kN of pull adds just before and just after the clamp reaches zero.',
     explain:[
       'At installation the bolt is stretched and the joint members are squeezed together. With no outside pull, tension and compression have equal magnitudes. Call that shared magnitude Fᵢ.',
-      'A small separation of the bearing surfaces stretches the bolt a little more and lets the compressed members recover by the same distance. Each force change is a stiffness times that distance.',
+      'While the mating faces stay together, the distance from the bolt head to the nut can still grow slightly. The bolt stretches and the compressed members recover by the same distance. Each force change is a stiffness times that distance.',
       'If the bolt and member stiffnesses are kᵦ and kₘ, the bolt receives the fraction C = kᵦ/(kᵦ + kₘ) of each added pull. The remaining fraction relieves compression.',
       'Compression reaches zero at Fᵢ/(1 − C). An ordinary contact cannot pull the plates back together. From that point the bolt carries the entire outside pull, so its force curve becomes steeper.'
     ],
@@ -191,7 +191,7 @@ export default [
       'The swing depends on the difference between the peak and the trough. The loose assembly starts lower, and its bolt takes every additional newton once the faces open.',
       'Compare the minimum and maximum bolt forces in each assembly before ranking their stress ranges.'
     ),
-    investigate:'Set Tightening torque to 21 N·m, Nut factor spread to ±20% and C to 0.25. Cycle the pull from 2 to 14 kN. Compare the low and high preload traces. Reduce the maximum pull until neither assembly opens.',
+    investigate:'Set 21 N·m, ±20% spread, C = 0.25 and a 2 to 14 kN pull. Record Low-end stress now and High-end stress now at 0% and 50% of the replay. Compare the stress swings. Lower Maximum pull in 0.5 kN steps until Minimum clamp becomes positive.',
     explain:[
       'Divide bolt tension by tensile area to get nominal axial stress. The middle of the stress range is the mean stress σₘ. The distance from that middle to either extreme is the alternating amplitude σₐ.',
       'While a joint stays closed, the alternating force depends on C and the outside pull range. Increasing preload shifts both extremes upward together. Once a joint opens partway through a cycle, the top of the force trace follows the steeper open-joint line.',
@@ -210,7 +210,7 @@ export default [
       estimate:'A closed joint would add just 3 kN across the cycle. The low end may open and exceed that swing. Compare it with the larger mean stress at the high end.',
       model:'Use T/(Kd) for preload and the elastic contact model at each extreme of the cycle. Use the given exercise strengths and nominal axial stress. Ignore local bending and plasticity.',
       steps:[
-        'The preload bounds are 21/(0.24 × 0.010) = 8.75 kN and 21/(0.16 × 0.010) = 13.125 kN. At peak pull, contact changes at a preload of 0.75 × 14 = 10.50 kN.',
+        'The preload bounds are 21/(0.24 × 0.010) = 8,750 N and 21/(0.16 × 0.010) = 13,125 N. Divide by 1,000 to get 8.75 and 13.125 kN. At peak pull, contact changes at a preload of 0.75 × 14 = 10.50 kN.',
         'At 8.75 kN preload the bolt runs from 9.25 to 14.00 kN. At the upper pull the faces have opened. The stress amplitude is 2375/58 ≈ 40.95 MPa and the mean is 11625/58 ≈ 200.43 MPa.',
         'This low-preload index is 40.95/100 + 200.43/800 ≈ 0.660. At the 10.50 kN transition, the force runs from 11 to 14 kN, giving an index of about 0.528.',
         'At 13.125 kN preload the bolt runs from 13.625 to 16.625 kN. The amplitude is 25.86 MPa and the mean is 260.78 MPa. The index is about 0.585.'

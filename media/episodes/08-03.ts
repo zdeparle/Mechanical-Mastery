@@ -76,6 +76,8 @@ const episode:Episode={
         'The faces can push against one another. They can’t pull each other back.',
         'Past that point, every extra unit of force goes into the bolt.',
         'We can identify separation here. We would need another model for the gap width.',
+        say('At 20 kN of pull, the bolt carries all 20 and the clamp reads zero.', 'At twenty kilonewtons of pull, the bolt carries all twenty and the clamp reads zero.'),
+        'Continuing the original straight line would give a fictitious tensile contact.',
       ],
     },
     {
@@ -87,6 +89,8 @@ const episode:Episode={
         'A larger share of the pull now goes into the bolt.',
         'That leaves more contact force at the same external load.',
         'What does that trade cost if the pull repeats thousands of times?',
+        'A larger share of every load change now reaches the bolt.',
+        'We should check the resulting stress range as well as the clamp.',
       ],
     },
   ],

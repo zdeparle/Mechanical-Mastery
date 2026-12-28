@@ -45,7 +45,7 @@ export default [
   ],
   reason:d('The corrected gauge interval sits completely outside the range allowed by the stack. Which action follows?','Recheck the datum, calibration and actual part sizes.','Average the centers of the two intervals and use that value.','No gap satisfies both descriptions. Averaging incompatible evidence conceals a violated assumption.','Is there any single clearance that belongs to both intervals?'),
   example:{
-    brief:'Frame spacing is 52.00 ± 0.03 mm. Two inward strips are each 6.000 ± 0.015 mm. The carriage is 39.77 ± 0.07 mm. Limits are 0.10–0.45 mm. The gauge indicates 0.115 mm with +0.005 mm bias and ±0.015 mm residual error.',
+    brief:'Frame spacing is 52.00 ± 0.03 mm. Two inward strips are each 6.000 ± 0.015 mm. The carriage is 39.77 ± 0.07 mm. Limits are 0.10–0.45 mm. The gauge indicates 0.115 mm with +0.005 mm bias and ±0.015 mm residual error. What can the drawing guarantee across production? What can this gauge establish for the inspected part?',
     estimate:'The nominal gap is a little under a quarter millimeter. A combined dimensional variation over a tenth of a millimeter may use nearly all the lower allowance.',
     model:'Use worst-case size limits for interchangeable parts. For the independent gauge decision use a bounded error interval after subtracting the known bias. All dimensions refer to 20 °C.',
     steps:[
@@ -54,7 +54,7 @@ export default [
       'The permitted range is 0.100 to 0.360 mm. Its lower endpoint lies exactly on the inclusive limit.',
       'Correct the indication. 0.115 − 0.005 = 0.110 mm. With residual error, this gauge supports 0.095 through 0.125 mm.'
     ],
-    result:'The size stack fits within the stated limits if every part conforms. The gauge alone cannot confirm this particular slide at the lower boundary. A finer inspection would resolve that question.',
+    result:'The size stack fits within the stated limits if every part conforms. The gauge alone cannot confirm this particular slide at the lower boundary. A smaller error bound may separate the inspected interval from the limit.',
     check:'Build the tight stack directly. 51.970 − 2 × 6.015 − 39.840 = 0.100 mm. Both strip errors count.'
   },
   finish:{prompt:'A gauge indicates 0.147 mm. Its known bias is +0.007 mm and the remaining error is bounded by ±0.012 mm. Find the smallest gap supported by the gauge.',unit:'mm',answer:.128,tolerance:.0005,hint:'Start at the corrected value, then move downward by the error bound.',solution:'0.147 − 0.007 = 0.140 mm corrected. The lower endpoint is 0.140 − 0.012 = 0.128 mm.'},
@@ -76,7 +76,7 @@ export default [
   ],
   reason:d('A wall has room for 3.96 of the specified fixed pitches. Can it satisfy a requirement for four complete paths at that pitch?','No. The four-path width exceeds the available wall.','Yes. The count rounds to four.','A continuous fourth path still needs its full width. A variable-width process would change the assumption and needs its own check.','Compare the length occupied by four full pitches with the available wall in millimeters.'),
   example:{
-    brief:'Print a 39.94 mm CAD body with 0.60% shrinkage and ±0.06 mm width variation. Allow a 36.10 mm centered pocket and four 0.44 mm pitches. Check clearance in a 40.00 ± 0.02 mm slot against 0.10–0.42 mm.',
+    brief:'Print a 39.94 mm CAD body with 0.60% shrinkage and ±0.06 mm width variation. Allow a 36.10 mm centered pocket and four 0.44 mm pitches. Check clearance in a 40.00 ± 0.02 mm slot against 0.10–0.42 mm. What wall margin remains on each side after all four paths?',
     estimate:'Shrinkage removes roughly 0.24 mm. A finished width near 39.7 mm leaves about 1.8 mm per wall, close to the four-path requirement.',
     model:'The finished pocket dimension is already its permitted maximum. Shrinkage applies to the CAD outside dimension. All checks use the same room temperature.',
     steps:[
@@ -103,14 +103,15 @@ export default [
   explain:[
     'Verification asks whether the code implements the intended equations. A zero-change check and a hand calculation are useful here. A correct implementation can still embody a poor physical assumption.',
     'The reference fixture uses known starting dimensions. A residual is predicted change minus observed change. Compare the magnitude at each temperature with the stated error bound. Positive and negative misses can cancel in a simple average.',
-    'Once the model is credible for the exercise, apply the production dimensions and their bounds. The fit check has a different purpose. It asks whether every allowed assembly can run across the service temperatures.',
+    'An error bound can leave several coefficients consistent with the data. For each reading, solve for the smallest and largest possible coefficient. Keep the overlap of those intervals. A larger temperature rise generally narrows an interval when the absolute error bound stays fixed.',
+    'The production check asks whether every allowed assembly can run across the service temperatures. It includes variation around your chosen coefficient. The separate sensitivity check also includes uncertainty about which coefficient the fixture supports.',
     'The reference data here are simulated. Agreement can detect an inconsistent model, but a release decision needs independent physical evidence. Using the same observations to tune and evaluate a coefficient weakens the check.'
   ],
   reason:d('The engineer chooses a coefficient using all four samples and then claims the same four points independently validated it. What additional evidence would help most?','A held-out carriage tested under a specified temperature program.','More decimal places in the fitted residuals.','A fresh trial tests a prediction whose inputs were fixed before seeing the result. Extra digits on the calibration data add no independent information.','Which evidence was unavailable when the coefficient was chosen?'),
   example:{
-    brief:'Test a candidate print rate of 78 µm/(m·K) against the four simulated observations. The 20 °C fixture is 40.00 mm by 39.74 mm and the frame rate is 23. Then check a new 39.91 mm CAD part at 60 °C.',
+    brief:'Test a printed part’s thermal expansion rate of 78 µm/(m·K) against four simulated observations. At 20 °C a 39.74 mm tongue slides in a 40.00 mm slot. The frame’s thermal expansion rate is 23 µm/(m·K). Can a new 39.91 mm CAD part keep at least 0.10 mm clearance at 60 °C?',
     estimate:'The tongue grows about 55 parts per million per kelvin faster than the frame. Over 40 K and almost 40 mm the gap should shrink by roughly 0.088 mm.',
-    model:'Use linear free expansion. Fixture changes at 30, 40, 50 and 60 °C are −0.023, −0.046, −0.069 and −0.091 mm, each with a ±0.005 mm bound. Production uses 0.50% shrinkage, ±0.08 mm print size, ±3 µm/(m·K) print rate and a 40.00 ± 0.02 mm slot.',
+    model:'Use linear free expansion. Fixture changes at 30, 40, 50 and 60 °C are −0.023, −0.046, −0.069 and −0.091 mm, each with a ±0.005 mm bound. Production uses 0.50% shrinkage, ±0.08 mm print size, ±3 µm/(m·K) expansion rate and a 40.00 ± 0.02 mm slot.',
     steps:[
       'Fixture change per kelvin = (40.00 × 23 − 39.74 × 78) × 10⁻⁶ = −0.00217972 mm/K.',
       'For temperature rises of 10, 20, 30 and 40 K, predicted changes are about −0.02180, −0.04359, −0.06539 and −0.08719 mm.',
@@ -119,7 +120,7 @@ export default [
       'At 60 °C the tight gap is 39.98 × 1.00092 − 39.79045 × 1.00324 ≈ 0.097411 mm.'
     ],
     result:'The fixture check passes. The proposed production part misses the 0.10 mm minimum by about 2.59 µm. The two decisions use different evidence.',
-    check:'At room temperature the tight gap was 0.18955 mm. Heating consumes about 0.09214 mm. The remaining gap agrees with the direct hot-size calculation.'
+    check:'At room temperature the tight gap was 0.18955 mm. Heating consumes about 0.09214 mm. The remaining gap agrees with the direct hot-size calculation. The last fixture reading also gives a useful reverse check. The allowed gap change of −0.096 to −0.086 mm over 40 K permits coefficients from about 77.25 to 83.54 µm/(m·K). A value of 78 fits, but it is only one of several possibilities.'
   },
   finish:{prompt:'At a held-out temperature a model predicts a gap change of −0.083 mm. The observed change is −0.090 mm. Give the signed residual, prediction minus observation.',unit:'mm',answer:.007,tolerance:.0001,hint:'Subtract the whole negative observation. A positive answer means the model left too much room.',solution:'−0.083 − (−0.090) = +0.007 mm. Its magnitude would exceed a ±0.005 mm bound.'},
   setup:d('The new service limit is 75 °C and the existing comparison data stop at 60 °C. What release check addresses the new risk directly?','Predict the tight clearance first, then hot-soak a separate tight pair to 75 °C and measure gap and running force.','Refit the model to the same 60 °C endpoint until its residual is exactly zero.','An extrapolation needs evidence in the new range. A hot test can reveal warping or changing material behavior missing from a linear coefficient.','Which test would expose a change that begins at 65 °C?'),

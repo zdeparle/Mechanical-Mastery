@@ -114,15 +114,15 @@ export function Bracket(){
     <p className="lead">The director has added a bracket. Your solid rectangular rail must fit under 24 mm of clearance. Keep all 400 mm² of steel. Can you hold center sag to 0.50 mm?</p>
     <div className="split head-rule">
       <div className="stack">
-        <h3>Choose a section</h3>
+        <h2 className="subhead">Choose a section</h2>
         <p>Keep the same 1 m span, two simple supports, 200 GPa steel and 100 N at midspan. Width follows from area divided by height.</p>
         <Slider label="Vertical height" min={6} max={24} step={.1} value={h} set={setHeight} unit="mm" edit/>
-        <div className="ledger"><div><dt>Width</dt><dd>{digits(r.b,3)} mm</dd></div><div><dt>Center sag</dt><dd>{digits(r.model.sag,4)} mm</dd></div><div><dt>Second moment</dt><dd>{digits(r.model.I)} mm⁴</dd></div></div>
+        <dl className="ledger"><div><dt>Width</dt><dd>{digits(r.b,3)} mm</dd></div><div><dt>Center sag</dt><dd>{digits(r.model.sag,4)} mm</dd></div><div><dt>Second moment</dt><dd>{digits(r.model.I)} mm⁴</dd></div></dl>
         <p>Choosing a height below 6 mm would leave even less depth. You can prove what happens for the entire range of positive heights from the formula.</p>
         <Equation value={String.raw`b=A/h,\qquad I=Ah^2/12`}/>
       </div>
       <div className="stack">
-        <h3>Defend your decision</h3>
+        <h2 className="subhead">Defend your decision</h2>
         <fieldset className="choices"><legend>Which order should the shop receive?</legend>
           {[['build','Cut the rectangle I selected'],['none','No feasible solid rectangle']].map(([v,l])=><label key={v}><input type="radio" name="decision" checked={verdict===v} onChange={()=>{vote(v);check(false)}}/>{l}</label>)}
         </fieldset>

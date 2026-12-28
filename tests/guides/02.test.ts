@@ -84,3 +84,40 @@ test('02 • all completion checks, equivalent units and signs',()=>{
     }
   }
 })
+test('02 • replay the four investigations from their public presets and controls',async()=>{
+  const whole=await at('02-01',{})
+  const cut=await at('02-01',{window:2})
+  const moved=await at('02-01',{window:2,origin:3})
+  near(whole.speed,.5)
+  near(cut.speed,.7)
+  near(moved.first,3.4)
+  near(moved.last,4.8)
+  near(moved.average,cut.average)
+  for(const interval of [200,10]){
+    const shutter=await at('02-02',{v1:.8,v2:.4,duration:4,shutter:25,interval})
+    near(shutter.local,.8)
+    near(shutter.before,.8-.4*interval/1000)
+    near(shutter.after,.8-.2*interval/1000)
+    near(shutter.aLeft,.8)
+    near(shutter.aRight,-.4)
+  }
+  const rig=await loadRig('02-03')
+  const equal=rig.presets.find(p=>p.name==='Equal lobes')!.values
+  const two=rig.presets.find(p=>p.name==='Two reversals')!.values
+  const turn=await at('02-03',equal,.5)
+  near(turn.displacement,.8)
+  near(turn.distance,.8)
+  const returned=await at('02-03',equal)
+  near(returned.displacement,0)
+  near(returned.distance,1.6)
+  // The slopes join velocities +1 and −1 in one second. Each zero is halfway along its ramp.
+  near((await at('02-03',two,.375)).negative,0)
+  near((await at('02-03',two,.625)).negative,.5)
+  near((await at('02-03',two,1)).negative,.5)
+  const ceiling=(await loadRig('02-04')).presets.find(p=>p.name==='At the speed ceiling')!.values
+  for(const [limit,accel,capacity] of [[.7,.70,2.1],[.70,.55,1.8],[.90,.55,2]]){
+    const trial=await at('02-04',{...ceiling,limit,accel})
+    near(trial.stop,2.1)
+    near(trial.capacity,capacity)
+  }
+})

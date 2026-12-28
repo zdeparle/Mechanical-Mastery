@@ -1,6 +1,6 @@
 {
   "id": "04-03",
-  "version": "e0b5f779134267c1",
+  "version": "5d69fdf0ebb22f83",
   "title": "A shallow roof under load",
   "chapters": [
     {
@@ -33,7 +33,7 @@
         "Ignore its weight and let each end turn freely on a pin.",
         "Those two pin forces have to be equal and opposite.",
         "If they acted along different lines, the bar would have a turning moment.",
-        "So both forces act along the bar. We call it a two force member."
+        "So both forces act along the bar. We call it a two-force member."
       ],
       "figure": {
         "camera": "diagram",
@@ -75,16 +75,27 @@
         "The force triangle has the same proportions.",
         "That gives 600 N horizontally and 300 N vertically.",
         "Combine those perpendicular components to get about 671 N.",
-        "One bar carries more force than the entire lamp weighs."
+        "One bar carries more force than the entire lamp weighs.",
+        "Compare the original 2 m rise. There the rafter was at 45°.",
+        "It needed only 424 N of compression to deliver the same upward push."
       ],
       "figure": {
         "camera": "diagram",
         "preset": {
-          "height": 1,
+          "height": 2,
           "span": 4,
           "load": 600
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Rise 2 m",
+          "second": "Rise 1 m",
+          "preset": {
+            "height": 1,
+            "span": 4,
+            "load": 600
+          }
+        }
       }
     },
     {

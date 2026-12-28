@@ -51,6 +51,8 @@ export interface Challenge {
   answer: Values
   alternate: Values
   review: string
+  /** Two other feasible choices and the cost of each within its own brief. */
+  tradeoff: string
   check(input: Values, twist?: boolean): { pass: boolean; reason: string }
 }
 export interface DrawOptions {

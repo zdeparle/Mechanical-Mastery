@@ -36,6 +36,8 @@ const episode:Episode={
         say('The position reads 2 m again.', 'The position reads two meters again.'),
         say('The trip counter now reads 4 m.', 'The trip counter now reads four meters.'),
         'Both readings are useful. They answer different questions.',
+        'For a pickup location you need the position.',
+        'For a wear estimate you need every millimeter that slid past the guide.',
       ],
     },
     {
@@ -87,6 +89,8 @@ const episode:Episode={
         'The final position is negative. The distance counter keeps climbing.',
         'That sharp corner in velocity hides the real motor turnaround.',
         'To estimate the force during reversal, what time interval would you need?',
+        'Measure how long it actually takes the tray to change velocity.',
+        'A shorter reversal gives a larger average force for the same change.',
       ],
     },
   ],

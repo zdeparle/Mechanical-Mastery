@@ -4,12 +4,12 @@ import { join } from 'node:path'
 import { createCanvas } from '@napi-rs/canvas'
 import {
   audioRoot, available, captions, contentHash, encode, encoder, FPS, inputs, inspect,
-  json, manifest, manifestPath, masterRoot, mediaRoot, metadata, save,
+  json, manifest, manifestPath, masterRoot, mediaRoot, metadata, proofMetadata, save,
   screenplay, sha, spaceCheck, voice, webRoot
 } from './production'
 import type { Episode, Timeline } from './storyboard'
 import type { FilmInventory } from './types'
-import { checkMetadata } from './checks'
+import { checkMetadata,checkNarration } from './checks'
 import { studio, type DrawFrame } from './art/canvas'
 import { predictionSeconds, stressSeconds } from './episodes/06-03'
 import { railFrame } from './art/rail'
@@ -72,11 +72,8 @@ async function run(id:string){
   }
   const episode=await screenplay(id)
   const timeline=voice(episode)
+  checkNarration(metadata(episode,timeline,'preflight'),episode)
   if(audition)return
-  const draft=metadata(episode,timeline,'preflight')
-  captions(draft.cues)
-  if(draft.duration<120||draft.duration>300)throw Error('Review film length: '+draft.duration)
-  if(draft.decisions.some(d=>draft.cues.some(c=>c.start<d.time&&c.end>d.time)))throw Error('Decision interrupts speech')
   const {draw,pose}=await schedule(episode,timeline)
   const {frame}=studio(draw)
   let capture:Capture|undefined
@@ -113,30 +110,46 @@ async function run(id:string){
     await encode({id,duration:timeline.duration,master,web,audio},makeFrame)
     const fpsInfo=inspect(web,timeline.duration)
     inspect(master,timeline.duration,encoder(),true)
-    if(testOnly){
-      mkdirSync('.renders/proofs',{recursive:true})
-      const path=join('.renders/proofs',id+'.mp4')
-      renameSync(web,path)
-      console.log('Proof only',path,fpsInfo)
-      return
-    }
     if(inputs(id)!==fingerprint)throw Error('Render inputs changed during production of '+id+'. Re-render the updated shot.')
     const sha256=sha(web), version=sha256.slice(0,16)
+    const posterImage=poster.toBuffer('image/webp',90)
+    if(testOnly){
+      mkdirSync('.renders/proofs',{recursive:true})
+      const local=join('.renders/proofs',id)
+      const view=proofMetadata(episode,timeline,version)
+      // Keep older proofs intact when replacing the local preview.
+      if(existsSync(local+'.mp4')){
+        const old=sha(local+'.mp4').slice(0,16)
+        const archive=join(local,'archive',old)
+        mkdirSync(archive,{recursive:true})
+        for(const ext of ['mp4','json','vtt','webp']){
+          const file=local+'.'+ext
+          if(existsSync(file)&&!existsSync(join(archive,id+'.'+ext)))renameSync(file,join(archive,id+'.'+ext))
+        }
+      }
+      renameSync(web,local+'.mp4')
+      save(local+'.webp',posterImage)
+      save(local+'.vtt',captions(view.cues))
+      save(local+'.json',json(view))
+      console.log('Proof only',local+'.mp4',fpsInfo)
+      return
+    }
     const film=metadata(episode,timeline,version)
-    const webVtt=captions(film.cues),posterImage=poster.toBuffer('image/webp',90),info=json(film)
+    const webVtt=captions(film.cues),info=json(film)
     const entry:FilmInventory={
       id,version,asset:film.asset,duration:timeline.duration,
       chapters:film.chapters.length,decisions:film.decisions.length,cues:film.cues.length,
       bytes:statSync(web).size,sha256,inputs:fingerprint,...fpsInfo,
       webVttSha256:contentHash(webVtt),posterSha256:contentHash(posterImage),metadataSha256:contentHash(info)
     }
-    const base=join(mediaRoot,id)
+    const base=join(work,id)
     save(base+'.vtt',webVtt)
     save(base+'.webp',posterImage)
     save(base+'.json',info)
-    await checkMetadata(entry)
-    renameSync(master,join(masterRoot,id+'.mp4'))
+    await checkMetadata(entry,work)
+    renameSync(master,join(masterRoot,film.asset))
     renameSync(web,join(webRoot,film.asset))
+    for(const ext of ['vtt','webp','json'])renameSync(base+'.'+ext,join(mediaRoot,id+'.'+ext))
     const index=manifest()
     index.films=index.films.filter(f=>f.id!==id).concat(entry).sort((a,b)=>a.id.localeCompare(b.id))
     save(manifestPath,json(index))

@@ -36,6 +36,7 @@ const episode:Episode={
         'Turn the section and its weak direction turns with it.',
         say('The smaller second moment stays near 3,333 mm⁴.', 'The smaller second moment stays near three thousand three hundred thirty three millimeters to the fourth.'),
         say('Both orientations reach the same threshold, about 1.64 kN.', 'Both orientations reach the same threshold, about one point six four kilonewtons.'),
+        say('Both pieces are 2 m long. Their steel has a modulus of 200 GPa.', 'Both pieces are two meters long. Their steel has a modulus of two hundred gigapascals.'),
       ],
     },
     {
@@ -49,6 +50,8 @@ const episode:Episode={
         'For the first pinned mode, the shape is half a sine wave.',
         'Balancing those moments gives Euler’s critical load.',
         'It scales with the weaker bending stiffness divided by length squared.',
+        'For the pinned case, multiply that ratio by the square of pi.',
+        'You can check its dimensions. Bending stiffness is force times length squared.',
       ],
     },
     {

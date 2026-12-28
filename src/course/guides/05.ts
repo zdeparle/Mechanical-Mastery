@@ -37,7 +37,7 @@ export default [
   objective:'Predict how much of a prescribed tensile extension remains after the load returns to zero.',
   encounter:'A drive coupling must line up again after a proof pull. The load cell has returned to zero. The technician is still waiting for the reading between two scribed marks.',
   prediction:d('In a test that carried the material beyond first yield, where will those marks finish after release?','Farther apart than before the pull.','At their original spacing as soon as the load reaches zero.','Once plastic strain has accumulated, the elastic portion can recover while a permanent length change remains.','Separate what a spring could give back from the extra stretch accumulated along a flat stress plateau.'),
-  investigate:'Run “First yield” and pause at the turn. Follow the unloading line all the way to zero stress. Keep E at 200 GPa and yield stress at 250 MPa, set maximum strain to 0.25%, then compare the two return points.',
+  investigate:'Choose “First yield” and replay to halfway. Note current stress and strain. At the end read strain again with stress at zero. Repeat at 0.25% maximum strain. In Explain, inspect the unloading samples for this run.',
   explain:[
     'During the first part of loading the ratio of stress to elastic strain is Young’s modulus E. A higher modulus means a steeper line on the stress–strain graph.',
     'At the yield stress this ideal material can keep stretching at constant stress. The testing machine controls extension, so the model knows how far along that plateau to go.',
@@ -68,7 +68,7 @@ export default [
   objective:'Find the load that engages a second tie and calculate the force in each tie after engagement.',
   encounter:'A backup tie hangs from a pin in a short slot. Both ties connect the same support and guided end plate, yet the backup strain gauge can stay quiet during the first part of the pull.',
   prediction:d('The plate moves 0.03 mm while the slot has 0.05 mm of free travel. How much of the applied pull does the backup tie carry?','None yet.','A share based on its stiffness from the start.','The free travel exceeds the plate motion. The pin has not reached the slot end, so no tension has developed in that tie.','Locate the end of the slot relative to the pin after the 0.03 mm movement.'),
-  investigate:'Load “Below engagement”. Raise the pull above 1.6 kN while leaving the 0.05 mm gap in place. Find the change in slope of the force in A. Use “Tight clevis” and compare the forces at 6 kN.',
+  investigate:'Choose “Below engagement”. Keep 0.05 mm slack and raise the pull through 1.6 kN. Record both tie forces at 1, 2 and 6 kN. Then choose “Tight clevis” and compare the two 6 kN readings.',
   explain:[
     'A tie of area A and active length L extends by FL/(EA). Its axial stiffness is the force needed per unit extension, EA/L.',
     'Equilibrium tells you that both tensile forces must add to the applied pull. That gives one equation for two forces. The guided plate supplies a second relationship because it cannot rotate.',
@@ -98,7 +98,7 @@ export default [
   id:'05-04',
   objective:'Decide whether a round drive shaft meets separate shear-stress and angular-lag limits.',
   encounter:'A mark on the drive motor reaches its commanded angle. A second mark on the far coupling still trails it under torque. The stress calculation is inside the workshop limit.',
-  prediction:d('Keep torque and cross section fixed. If the active shaft length doubles, which reading doubles in the elastic model?','Angular lag alone.','Both angular lag and peak shear stress.','Every short piece of shaft twists under the same torque. A longer drive accumulates more angle. A cut still has the same torque and geometry.','Compare a cut 50 mm from the motor on the two shafts. Which load has changed there?'),
+  prediction:d('Compare angular lag and peak shear stress in an elastic shaft. Keep torque, material and cross section fixed. Which of those readings doubles when the shaft length doubles?','Angular lag alone.','Both angular lag and peak shear stress.','Every short piece of shaft twists under the same torque. A longer drive accumulates more angle. A cut still has the same torque and geometry.','Compare a cut 50 mm from the motor on the two shafts. Which load has changed there?'),
   investigate:'At 100 N·m use the solid 20 mm shaft. Compare 0.40 m with 0.80 m. Restore 0.80 m, increase the outside diameter and open a bore. Watch the actual lag in degrees alongside the mass.',
   explain:[
     'A twisted section rotates through one angle. A point near the outside sweeps a larger arc than one near the axis. In a circular elastic shaft the shear strain and shear stress increase in direct proportion to radius.',

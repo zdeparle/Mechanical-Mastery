@@ -42,6 +42,8 @@ const episode:Episode={
         'The average speed over the fall is half the final speed.',
         'Multiply that average by the flight time.',
         'The distance fallen is half the gravitational acceleration times time squared.',
+        'Since the gate is fixed, the carton starts with no sideways speed.',
+        'A moving gate would give it a sideways velocity to carry through the fall.',
       ],
     },
     {
@@ -99,7 +101,7 @@ const episode:Episode={
       lines:[
         'A quarter of the height gives about half the flight time.',
         say('Try 3.25 s for the release.', 'Try three and a quarter seconds for the release.'),
-        'The centers line up. Whether the carton bounces out is a different experiment.',
+        'The centers nearly coincide. Whether the carton bounces out is another question.',
       ],
     },
   ],

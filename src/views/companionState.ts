@@ -17,6 +17,21 @@ export const clamp=(n:number,max:number)=>Math.min(max,Math.max(0,Number.isFinit
 export const chapterIndex=(items:{time:number}[],t:number)=>Math.max(0,items.findLastIndex(ch=>ch.time<=t))
 export const cueIndex=(film:Film,t:number)=>film.cues.findIndex(c=>c.start<=t&&t<c.end)
 export const decisionFor=(film:Film,index:number)=>film.decisions.find(d=>chapterIndex(film.chapters,d.time)===index)
+/** Show the result title only once the learner has reached the comparison. */
+export function indexTitle(id:string,title:string,i:number,place:number){
+  return id==='06-03'&&title==='The 90° Fix'&&i>place?'The second take':title
+}
+/** The local transcript is part of the same edition as the recording. If an
+ * independent reading file is unavailable, its chapter timing still works. */
+export function transcriptOf(f:Film):Manuscript {
+  return {id:f.id,title:f.title,version:f.version,credit:f.credit,sources:[],
+    chapters:f.chapters.map((c,i)=>{
+      const end=f.chapters[i+1]?.time??f.duration
+      const lines=f.cues.filter(q=>q.start>=c.time&&q.start<end).map(q=>q.text)
+      const decision=decisionFor(f,i)
+      return {title:c.title,description:c.description,lines,...(decision?{decision}:{})}
+    })}
+}
 export function acknowledge(old:ResponseRecord,values?:Record<string,number>,fraction?:number):ResponseRecord {
   const answer=old.answer.trim()
   return {...old,answer,responded:true,...(answer&&!old.original?{original:answer}:{}),
@@ -47,10 +62,25 @@ export function clipRoute(f:Film,start:number,end:number){
   if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b>f.duration||b<=a)throw RangeError('Select an end after the start within the film.')
   return '/watch/'+f.id+'?t='+a+'&end='+b+'&v='+f.version
 }
+function validPreset(v:Figure['preset']){
+  return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length>0&&Object.values(v).every(Number.isFinite)
+}
+function validFigure(f:Figure){
+  return !!f&&['machine','diagram','studio'].includes(f.camera)&&validPreset(f.preset)&&
+    (f.comparison===undefined||!!f.comparison&&typeof f.comparison.first==='string'&&typeof f.comparison.second==='string'&&
+      validPreset(f.comparison.preset))&&
+    (f.fraction===undefined||Number.isFinite(f.fraction)&&f.fraction>=0&&f.fraction<=1)
+}
+function validPrompt(d:Prompt){
+  return validFigure(d)&&['predict','calculate','design'].includes(d.kind)&&typeof d.prompt==='string'&&!!d.prompt.trim()
+}
 export function readManuscript(data:unknown,id:string):Manuscript {
   const item=data as Manuscript
-  if(item?.id!==id||!item.title||!Array.isArray(item.chapters)||!item.chapters.length||
-    !item.chapters.every(c=>typeof c.title==='string'&&typeof c.description==='string'&&Array.isArray(c.lines)&&c.lines.every(s=>typeof s==='string'))){
+  if(item?.id!==id||typeof item.title!=='string'||!item.title||typeof item.credit!=='string'||
+    !/^[a-f0-9]{16}$/.test(item.version??'')||!Array.isArray(item.chapters)||!item.chapters.length||
+    !item.chapters.every(c=>typeof c?.title==='string'&&typeof c.description==='string'&&Array.isArray(c.lines)&&
+      c.lines.length&&c.lines.every(s=>typeof s==='string'&&s.trim().length>0)&&
+      (c.decision?validPrompt(c.decision):!!c.figure&&validFigure(c.figure)))){
     throw Error('Missing written lesson')
   }
   return item
@@ -61,13 +91,18 @@ export function readEdition(data:unknown,id:string,base:string,expected?:{versio
   const proof=!expected
   const asset=proof?id+'.mp4':id+'-'+expected.version+'.mp4'
   const folder=proof?'/__proofs/':'/films/'
-  if(f?.id!==id||!/^\d\d-0[1-4]$/.test(id)||!(/^[a-f0-9]{8,64}$/i.test(f.version))||
+  if(f?.id!==id||!/^(?:0[1-9]|1[0-2])-0[1-4]$/.test(id)||!(/^[a-f0-9]{8,64}$/i.test(f.version))||
+    typeof f.title!=='string'||!f.title||typeof f.credit!=='string'||
     f.asset!==asset||expected&&(expected.version!==f.version||expected.asset!==f.asset)||
     f.captions!==folder+id+'.vtt'||!(typeof f.poster==='string'&&f.poster.startsWith(folder+id)&&/^[a-zA-Z0-9_./-]+\.webp$/.test(f.poster)&&!f.poster.includes('..'))||
     !Number.isFinite(f.duration)||f.duration<=0||!f.chapters?.length||!f.cues?.length||!f.decisions?.length||
-    f.chapters[0].time!==0||!f.chapters.every((c,i)=>c.time>=0&&c.time<f.duration&&(!i||c.time>f.chapters[i-1].time)&&typeof c.title==='string'&&typeof c.description==='string')||
-    !f.cues.every((c,i)=>c.start>=0&&c.end>c.start&&c.end<=f.duration+.01&&(!i||c.start>=f.cues[i-1].end)&&typeof c.text==='string')||
-    !f.decisions.every((d,i)=>d.time>0&&d.resume>=d.time&&d.resume<f.duration&&(!i||d.time>f.decisions[i-1].resume)&&d.preset&&typeof d.prompt==='string'&&typeof d.camera==='string')){
+    f.chapters[0].time!==0||!f.chapters.every((c,i)=>Number.isFinite(c.time)&&c.time>=0&&c.time<f.duration&&(!i||c.time>f.chapters[i-1].time)&&typeof c.title==='string'&&typeof c.description==='string')||
+    !f.cues.every((c,i)=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end>c.start&&c.end<=f.duration+.01&&(!i||c.start>=f.cues[i-1].end)&&typeof c.text==='string')||
+    !f.decisions.every((d,i)=>Number.isFinite(d.time)&&Number.isFinite(d.resume)&&d.time>0&&d.resume>=d.time&&
+      d.resume<f.duration&&(!i||d.time>f.decisions[i-1].resume)&&typeof d.id==='string'&&!!d.id&&validPrompt(d)&&
+      !f.cues.some(c=>c.start<d.resume&&c.end>d.time))||
+    new Set(f.decisions.map(d=>d.id)).size!==f.decisions.length||
+    new Set(f.decisions.map(d=>chapterIndex(f.chapters,d.time))).size!==f.decisions.length){
     throw Error('Film and release index disagree')
   }
   return {film:f,proof,source:base+asset}

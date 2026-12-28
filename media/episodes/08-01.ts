@@ -49,6 +49,8 @@ const episode:Episode={
         'In the first ratio, divide by the idler tooth count.',
         'In the next, multiply by that very same count.',
         'It cancels. We keep the three to one reduction.',
+        'The geometry still matters. If shafts stay in place, the idler has to fit.',
+        'A different tooth count can move the contact even when the ratio stays put.',
       ],
     },
     {
@@ -73,6 +75,8 @@ const episode:Episode={
         say('The first mesh leaves 96%.', 'The first mesh leaves ninety six percent.'),
         say('After two meshes, 92.16% gets through.', 'After two meshes, ninety two point one six percent gets through.'),
         say('That gives about 11.06 N·m.', 'That gives about eleven point zero six newton meters.'),
+        say('Compare a direct mesh. That version delivers 11.52 N·m.', 'Compare a direct mesh. That version delivers eleven point five two newton meters.'),
+        'The extra contact costs a little power each second.',
       ],
     },
     {
@@ -85,6 +89,7 @@ const episode:Episode={
         'Our idler used the same teeth at both contacts.',
         'What if two different gears shared that middle shaft?',
         'Write both ratios before you cancel anything.',
+        'Different tooth counts on the intermediate shaft would leave an extra factor.',
       ],
     },
   ],

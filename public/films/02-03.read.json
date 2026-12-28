@@ -1,6 +1,6 @@
 {
   "id": "02-03",
-  "version": "00672675750dc5af",
+  "version": "1eb135efc07bff94",
   "title": "The area below zero",
   "chapters": [
     {
@@ -56,7 +56,9 @@
         "Velocity falls from +0.80 to −0.40 m/s.",
         "Two thirds of that change brings it to zero.",
         "That gives the exact instant of reversal because the ramp is straight.",
-        "Split the area there. The first triangle adds to position, the second subtracts."
+        "Split the area there. The first triangle adds to position, the second subtracts.",
+        "The two triangle bases last ⅔ and ⅓ of a second.",
+        "They contribute about +0.267 m and −0.067 m."
       ],
       "figure": {
         "camera": "diagram",
@@ -103,14 +105,24 @@
         "Integrate velocity for displacement. Integrate speed for distance."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "v1": 0.8,
           "v2": 0.8,
-          "v3": -0.4,
+          "v3": 0.4,
           "duration": 4
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Always forward",
+          "second": "One reversal",
+          "preset": {
+            "v1": 0.8,
+            "v2": 0.8,
+            "v3": -0.4,
+            "duration": 4
+          }
+        }
       }
     },
     {
@@ -120,11 +132,11 @@
         "Try two equal triangles, one above zero and one below.",
         "Their signed areas cancel.",
         "The carriage returns to its starting mark.",
-        "For wheel wear, which total would you keep?",
+        "The wheel still rolls the full length of both legs.",
         "On a real controller, check the path between samples before treating it as straight."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "v1": 0.8,
           "v2": 0,

@@ -1,7 +1,7 @@
 {
   "id": "10-03",
-  "version": "de344667bda06c12",
-  "title": "Why the pump needs more than two meters",
+  "version": "630196b8591c8c46",
+  "title": "Can the pump reach the upper tank?",
   "chapters": [
     {
       "title": "The upper tank stays empty",
@@ -58,7 +58,10 @@
         "Flow divided by area gives a speed near 1.77 m/s.",
         "Multiply speed by diameter and divide by kinematic viscosity.",
         "The Reynolds number exceeds twenty thousand. This flow is turbulent.",
-        "Use that number and relative wall roughness to find the Darcy friction factor."
+        "Use that number and relative wall roughness to find the Darcy friction factor.",
+        "Our 6 m pipe has a roughness of 15 micrometers.",
+        "The Colebrook relation gives a Darcy factor close to 0.028.",
+        "Fittings have a combined loss coefficient of 3."
       ],
       "figure": {
         "camera": "diagram",
@@ -106,10 +109,11 @@
         "Multiply by the weight of water delivered each second.",
         "That gives about 9.26 watts delivered to the water.",
         "Widen the pipe four millimeters. The speed drops.",
-        "Both losses shrink, even though we deliver the same volume each minute."
+        "Both losses shrink, even though we deliver the same volume each minute.",
+        "At 16 mm bore we need only 2.70 m of head."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "flow": 12,
           "bore": 12,
@@ -118,7 +122,19 @@
           "roughness": 15,
           "fittings": 3
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Narrow pipe",
+          "second": "Wider pipe",
+          "preset": {
+            "flow": 12,
+            "bore": 16,
+            "length": 6,
+            "lift": 2,
+            "roughness": 15,
+            "fittings": 3
+          }
+        }
       }
     },
     {

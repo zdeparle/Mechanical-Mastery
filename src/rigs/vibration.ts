@@ -1,4 +1,4 @@
-import { angular, nonnegative, positive, range } from './physics'
+import { angular, choiceIndex, finite, nonnegative, positive, range, transitionGap } from './physics'
 import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
 import type { Point, Values } from './types'
 
@@ -7,7 +7,7 @@ const rotation=source('OpenStax University Physics I §10.2, angular acceleratio
 const inertia=source('OpenStax University Physics I §10.7, rotational dynamics',textbook+'10-7-newtons-second-law-for-rotation')
 const damping=source('OpenStax University Physics I §15.5, damped oscillations',textbook+'15-5-damped-oscillations')
 const forced=source('OpenStax University Physics I §15.6, forced oscillations',textbook+'15-6-forced-oscillations')
-const shaping=source('NASA NTRS 19930003764, input shaping and residual vibration','https://ntrs.nasa.gov/citations/19930003764')
+const shaping=source('NASA NTRS 19950024365, input shaping and residual vibration','https://ntrs.nasa.gov/citations/19950024365')
 const tau=2*Math.PI
 const radius=control('radius','Pulley pitch radius','mm',5,25,.5)
 const mass=control('mass','Toolhead mass','kg',.1,.5,.01)
@@ -18,14 +18,14 @@ const start={...nominal,amplitude:.4}
 /** Input speed and its rate use revolutions per minute. Time is seconds. */
 export function pulley(v:Values,t=1) {
   const time=positive(v.duration)*range(t),r=positive(v.radius)/1000
-  const start=v.speed*tau/60,alpha=v.rate*tau/60
-  const angle=start*time+alpha*time**2/2,omega=start+alpha*time
+  const start=finite(v.speed)*tau/60,alpha=finite(v.rate)*tau/60
+  const angle=time*transitionGap(start,-alpha*time/2),omega=transitionGap(start,-alpha*time)
   return {time,angle,omega,alpha,x:angle*r,velocity:omega*r,tangent:alpha*r,normal:omega**2*r}
 }
 const belt=measurementRig({
   id:'07-01',title:'From motor turns to print travel',
   question:'A larger pulley moves more belt per turn. Does it also change how fast the motor turns?',
-  instruction:'Keep the motor command fixed. Double the pitch radius and watch the belt travel. Try a negative speed ramp that reverses the motion.',
+  instruction:'Increase pulley pitch radius from 10 to 20 mm with the same motor command. Compare net turns and final belt position.',
   controls:[radius,control('speed','Initial speed','rpm',0,600,5),control('rate','Speed ramp','rpm/s',-1200,1200,10),control('duration','Ramp duration','s',.1,1,.05)],
   defaults:{radius:10,speed:300,rate:600,duration:.25},
   presets:[preset('Double the radius',{radius:20}),preset('Steady rotation',{rate:0}),preset('Turn back',{rate:-1200,duration:.5})],
@@ -34,16 +34,17 @@ const belt=measurementRig({
   limit:'The inward acceleration describes the point on the pulley. The toolhead travels on a straight guide. Slip, compliance and missing motor torque break the position mapping.',
   sources:[rotation],
   formula:eq`\theta=\omega_0t+\tfrac12\alpha t^2,\quad x=r\theta,\quad v=r\omega`,
-  symbols:'Pitch radius r in m, angle θ in rad, angular speed ω in rad/s and acceleration α in rad/s². Multiply rpm by 2π/60. Position x in m and velocity v in m/s.',
+  symbols:'Pitch radius r in m, angle θ in rad, angular velocity ω in rad/s and acceleration α in rad/s². Multiply rpm by 2π/60. Position x in m and velocity v in m/s.',
   derive:'Unwrap a small arc of the pitch circle. The belt advances by the arc length. For a fixed radius, differentiating the arc length gives belt velocity and a second derivative gives tangential acceleration.',
   counterexample:'At constant angular speed the belt can have zero tangential acceleration while a tooth still accelerates inward as its direction changes.',
   solve:(v,t)=>{
     const z=pulley(v,t)
     return {
       metrics:[metric('travel','Belt position','mm',z.x*1000,3),metric('omega','Angular velocity','rad/s',z.omega,3),metric('speed','Belt velocity','m/s',z.velocity,4),metric('turns','Net turns','rev',z.angle/tau,4),metric('tangent','Tangential acceleration','m/s²',z.tangent,3),metric('normal','Inward acceleration','m/s²',z.normal,3)],
-      plots:[plot('Belt travel','Time','s','Position','mm',[series('Toolhead',0,v.duration,s=>pulley(v,s/v.duration).x*1000)],z.time),plot('Commanded motor speed','Time','s','Speed','rpm',[pointSeries('Shaft',[[0,v.speed],[v.duration,v.speed+v.rate*v.duration]])],z.time)],
+      plots:[plot('Belt travel','Time','s','Position','mm',[series('Toolhead',0,v.duration,s=>pulley(v,s/v.duration).x*1000)],z.time),plot('Commanded motor rate','Time','s','Angular velocity','rpm',[pointSeries('Shaft',[[0,v.speed],[v.duration,transitionGap(v.speed,-v.rate*v.duration)]])],z.time)],
       description:`At ${fmt(z.time,4)} s the shaft has turned ${fmt(z.angle/tau,4)} revolutions net. The belt is at ${fmt(z.x*1000,3)} mm and travels at ${fmt(z.velocity,4)} m/s.`,
-      feedback:z.omega<0?'The motor is running backward now. Its signed angle can still be positive until the return erases the earlier motion.':!v.rate?'Only the direction of a rim point’s velocity changes. The straight belt run has fixed speed.':'The shaft follows the same speed command at either radius. Check the torque needed before choosing the larger pulley.'
+      feedback:z.omega===0?!v.rate?'The shaft is stationary. Choose a starting speed or a nonzero ramp.':'Velocity is zero at this instant. The tangential acceleration still acts, while the inward acceleration vanishes.':
+        z.omega<0?'The motor is running backward now. Its signed angle can still be positive until the return erases the earlier motion.':!v.rate?'Only the direction of a rim point’s velocity changes. The straight belt run has fixed speed.':'The shaft follows the same speed command at either radius. Check the torque needed before choosing the larger pulley.'
     }
   }
 })
@@ -60,7 +61,7 @@ export function rotorDrive(v:Values,t=1){
 const spool=measurementRig({
   id:'07-02',title:'The pulley that slows the head',
   question:'With the same motor torque, does a larger pulley always accelerate the print head faster?',
-  instruction:'Vary pitch radius from 5 to 25 mm. Find the maximum linear acceleration, then change the toolhead mass and find the peak again.',
+  instruction:'Try pulley radii of 5, 10 and 20 mm. Which gives the greatest head acceleration? Compare the reflected inertia at each radius.',
   controls:[radius,mass,control('rotor','Motor and pulley inertia','kg·mm²',5,80,1),control('torque','Drive torque','N·m',.04,.15,.005),control('drag','Opposing torque','N·m',0,.04,.005),control('duration','Torque pulse','ms',5,50,1)],
   defaults:{radius:10,mass:.2,rotor:20,torque:.08,drag:.02,duration:20},
   presets:[preset('Small pulley',{radius:5}),preset('Large pulley',{radius:20}),preset('Heavier toolhead',{mass:.4}),preset('Balanced torques',{torque:.04,drag:.04})],
@@ -110,7 +111,7 @@ export function releaseTrace(v:Values){
 const ringing=measurementRig({
   id:'07-03',title:'The echo behind the corner',
   question:'Double the toolhead mass. Will the spacing between ripples double too?',
-  instruction:'Compare the free vibration periods. Load the simulated trace, hold mass at 0.20 kg and fit stiffness from the peak spacing. Then fit damping from the shrinking peaks.',
+  instruction:'Change toolhead mass from 0.20 to 0.40 kg. Read natural frequency and damped period before and after, then compare the ratios.',
   controls:[mass,stiffness,control('damping','Damping ratio','',0,.25,.005),control('amplitude','Release offset','mm',.1,.8,.01),select('trace','Reference','Hidden','Simulated release')],
   defaults:{...start,trace:0},duration:6,
   presets:[preset('Double mass',{mass:.4}),preset('Fit the trace',{trace:1,stiffness:65,damping:.06}),preset('No damping',{damping:0}),preset('Same ratio',{mass:.25,stiffness:100,trace:1})],
@@ -139,6 +140,7 @@ const ringing=measurementRig({
  * also requires a delay equal to an odd half-period of the damped mode.
  */
 export function inputShape(v:Values) {
+  choiceIndex(v.profile,2)
   const q=printMode(v)
   if(!q.decay)throw new RangeError('The forced experiment requires positive damping at resonance.')
   const delay=v.profile===0?0:positive(v.delay)*1e-3
@@ -172,7 +174,7 @@ function amplitudeSweep(v:Values,q:ReturnType<typeof inputShape>):Point[] {
 const ghost=measurementRig({
   id:'07-04',title:'Cancel the corner echo',
   question:'Can a second command quiet the print head without slowing the whole print?',
-  instruction:'Compare an equal split with one corrected for damping. Adjust the delay to cancel the ringing after a 0.40 mm corner step. Check a separate repeating drive at the selected frequency.',
+  instruction:'Compare one command, two equal parts and a damping-compensated pair. Which leaves the smallest residual? Check what happens to command duration.',
   controls:[select('profile','Command shape','Single command','Two equal parts','Damping compensated'),control('delay','Split delay','ms',2,18,.01),control('frequency','Periodic drive','Hz',20,200,1),control('force','Harmonic force','N',.5,4,.1),mass,stiffness,control('damping','Damping ratio','',.01,.25,.005)],
   defaults:{...nominal,frequency:95,force:2,profile:0,delay:5},duration:6,
   presets:[preset('Equal parts',{profile:1}),preset('Compensate decay',{profile:2}),preset('Heavier head',{profile:2,mass:.25,frequency:90})],
@@ -181,7 +183,7 @@ const ghost=measurementRig({
   limit:'A second mode or drifting resonance spoils exact cancellation. The filter only acts on commanded forces. An external periodic disturbance enters downstream of it.',
   sources:[damping,forced,shaping],
   formula:eq`X=\frac{(F_0/k)|w_1+w_2e^{-i\omega d}|}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\quad r=\omega/\omega_n`,
-  symbols:'Force amplitude F₀ in N, k in N/m, drive angular frequency ω in rad/s and delay d in s. Split fractions w₁ + w₂ = 1. The magnitude of their complex sum accounts for relative phase. Steady amplitude X in m.',
+  symbols:'Force amplitude F₀ in N, k in N/m, drive angular frequency ω in rad/s and delay d in s. The damping ratio ζ is dimensionless. The undamped natural angular frequency ωₙ is in rad/s. Split fractions w₁ + w₂ = 1. The magnitude of their complex sum accounts for relative phase. Steady amplitude X in m.',
   derive:'The second step launches its own vibration. Half a damped period later the first oscillation points the other way and has shrunk by exp(−ζωₙd). Use that factor as the ratio of second to first step. For the separate periodic test, the two delayed forces add as vectors before the oscillator responds.',
   counterexample:'A pair that cancels a free release can leave a small forced oscillation. The forcing may have a different frequency, and unequal weights cannot cancel two steady sinusoids exactly.',
   solve:(v,t)=>{
@@ -203,13 +205,14 @@ const ghost=measurementRig({
     answer:{profile:2,delay:4.97},
     alternate:{mass:.25,frequency:90,profile:2,delay:5.55},
     review:'I used a decay-compensated pair 4.97 ms apart. The free residual bound is 0.00021 mm and the 95 Hz response is 0.02007 mm. With 0.25 kg I retuned to 5.55 ms. This leaves 0.00052 mm after the corner and 0.01964 mm at 90 Hz. I would check for another frame mode before using the result on a printer.',
+    tradeoff:'Advancing the second command by 0.01 ms saves only that much time. At 4.96 ms spacing the residual rises to 0.00102 mm. For the heavier head, 5.54 ms gives 0.00161 mm. Both pass, but the extra motion can matter to a finer print.',
     check:(v,twist)=>{
       if(Math.abs(v.mass-(twist?.25:.2))>1e-9||v.frequency!==(twist?90:95)||v.force!==2||v.stiffness!==80||Math.abs(v.damping-.02)>1e-9)
         return {pass:false,reason:twist?'Load “Heavier head” and adjust only the command shape and delay.':'Restore the 0.20 kg head, 80 kN/m, 0.02 damping ratio and 2 N at 95 Hz.'}
       const q=inputShape(v),X=1000*q.harmonic(v.frequency).amplitude
       if(1000*q.delay>(twist?5.8:5.2)+1e-9)return {pass:false,reason:'The second command arrives too late for this timing budget. Try the shortest cancelling delay.'}
-      if(q.residual>.000006)return {pass:false,reason:'The corner still rings. Check the phase between the two releases and the fraction lost to damping.'}
-      if(X>.025)return {pass:false,reason:'The corner passes. Check the periodic amplitude at the specified drive frequency.'}
+      if(transitionGap(q.residual,.000006,.0004)>0)return {pass:false,reason:'The corner still rings. Check the phase between the two releases and the fraction lost to damping.'}
+      if(transitionGap(X,.025)>0)return {pass:false,reason:'The corner passes. Check the periodic amplitude at the specified drive frequency.'}
       return {pass:true,reason:`The command takes ${fmt(80+1000*q.delay)} ms. The free residual is bounded by ${fmt(1000*q.residual,6)} mm and the periodic amplitude is ${fmt(X,5)} mm.`}
     }
   }

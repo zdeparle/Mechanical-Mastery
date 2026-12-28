@@ -13,14 +13,15 @@ function meter(label: string, value: number, unit: string): Readout {
 export function evaluate(name: string, params: number[], controls: number[]) {
   switch (name) {
     case 'rail': {
-      const [area,load,span,sagLimit,stressLimit] = params
+      const [area,load,span,sagLimit,stressLimit,minWidth] = params
       const [height] = controls
       const width = area/height
       const {sag,stress} = beam(width,height,span/2,load,span)
       return {
         meters:[meter('Width',width,'mm'),meter('Sag',sag,'mm'),meter('Peak stress',stress,'MPa')],
-        checks:[sag<=sagLimit,stress<=stressLimit],
-        clues:['Check the vertical error at the camera, even when the metal stays elastic.','Check outer-fiber stress separately from deflection.']
+        // Version 1 saved drawings predate the minimum seating width.
+        checks:[sag<=sagLimit,stress<=stressLimit,...(minWidth===undefined?[]:[width>=minWidth])],
+        clues:['Check the vertical error at the camera, even when the metal stays elastic.','Check outer-fiber stress separately from deflection.','The seating surface is too narrow. Reduce the depth so the same area covers more width.']
       }
     }
     case 'film': {

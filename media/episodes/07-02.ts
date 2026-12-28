@@ -24,6 +24,7 @@ const episode:Episode={
         'The large pulley moves more belt per turn.',
         'Now give the motor a fixed torque for just twenty milliseconds.',
         'It has to accelerate the pulley and the printer head from rest.',
+        say('The head is 0.20 kg. Hold motor and pulley inertia at 20 kg·mm².', 'The head is zero point two kilograms. Hold motor and pulley inertia at twenty kilogram square millimeters.'),
         'Does the largest pulley still give us the fastest head at the end of that pulse?',
       ],decision:ask('predict','Compare 5, 10 and 20 mm pitch radii under equal torque. Which will give the greatest final head speed?',large),
     },
@@ -61,6 +62,7 @@ const episode:Episode={
         'Divide the sum by a million to use meters throughout.',
         say('Net torque over total inertia gives 1,500 rad/s².', 'Net torque over total inertia gives fifteen hundred radians per second squared.'),
         say('Multiply by radius in meters. The head gains 15 m/s².', 'Multiply by radius in meters. The head gains fifteen meters per second squared.'),
+        say('At 20 mm the head alone contributes 80 kg·mm².', 'At twenty millimeters the head alone contributes eighty kilogram square millimeters.'),
       ],
     },
     {
@@ -73,6 +75,7 @@ const episode:Episode={
         'Halving the original radius wastes travel per turn.',
         say('Both alternatives give just 12 m/s².', 'Both alternatives give just twelve meters per second squared.'),
         'The middle pulley wins this sprint.',
+        say('Over 20 ms, compare 0.24 m/s with the winner’s 0.30 m/s.', 'Over twenty milliseconds, compare zero point two four meters per second with the winner’s zero point three meters per second.'),
       ],
     },
     {
@@ -84,7 +87,7 @@ const episode:Episode={
         'Fit a heavier tool and the balance point moves.',
         'For twice the mass, try a radius near seven millimeters.',
         'Our comparison kept the shaft inertia fixed.',
-        'For a real pulley swap, which other inertia would you recalculate?',
+        'A real swap changes the pulley’s own inertia. Recalculate that contribution too.',
       ],
     },
   ],

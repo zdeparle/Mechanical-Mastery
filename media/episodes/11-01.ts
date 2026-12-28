@@ -25,7 +25,7 @@ const episode:Episode={
         say('At 20 W the module settles at 50 °C.', 'At twenty watts the module settles at fifty degrees Celsius.'),
         say('The sink stays at 35 °C.', 'The sink stays at thirty five degrees.'),
         'Would a pad with twice the conductivity cut that temperature rise in half?',
-      ],decision:ask('predict','Double only the pad conductivity. What fraction of the original temperature rise will remain?',hot),
+      ],decision:ask('predict','Double only the pad conductivity. Will more, less or exactly half the original rise remain if the contact resistance is positive?',hot),
     },
     {
       title:'Read across the section',
@@ -37,6 +37,8 @@ const episode:Episode={
         'The sudden drop at the seam represents imperfect contact.',
         'Even apparently flat surfaces touch at small patches.',
         'Here we put all that resistance into one interface of negligible thickness.',
+        say('The pad conductivity is 0.80 W/(m·K).', 'The pad conductivity is zero point eight watts per meter per kelvin.'),
+        'For the joint, we’ll use the specified temperature drop per watt directly.',
       ],
     },
     {
@@ -61,6 +63,7 @@ const episode:Episode={
         say('That accounts for the other 10 K.', 'That accounts for the other ten kelvins.'),
         'Double the conductivity. Only the drop inside the pad halves.',
         say('The module still reaches 47.5 °C.', 'The module still reaches forty seven point five degrees.'),
+        say('That leaves 12.5 K out of the original 15 K, or five sixths of the rise.', 'That leaves twelve point five kelvin out of the original fifteen kelvin, or five sixths of the rise.'),
       ],
     },
     {
@@ -83,6 +86,8 @@ const episode:Episode={
         'Reseating this joint made the bigger difference.',
         'Now imagine a metal screw carrying heat around the pad.',
         'Would the full twenty watts still cross each layer?',
+        'Heat now has two parallel paths between the same temperatures.',
+        'Add the heat rates. Only the share through the pad crosses that seam.',
       ],
     },
   ],

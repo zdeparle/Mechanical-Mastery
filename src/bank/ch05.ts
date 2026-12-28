@@ -1,6 +1,6 @@
 
 import { axial, shaft } from '../rigs/physics'
-import { book, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -15,7 +15,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
     'Imagine dividing each face into one-square-millimeter patches.',
     'Average axial stress is F/A. Compare areas in the denominator.',
     `Strip A has ${b?'one third':'half'} the area and the same force, so its stress is ${b?'three':'two'} times as high.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `Two gauge marks on a uniformly stretched wire move apart by ${b?'0.20':'0.15'} mm. A second pair spans twice the original length. Which reading should match between pairs?`,
     'Engineering strain',
     [['Absolute extension','Twice as much wire at the same local stretch adds twice the total extension.','length'],
@@ -23,7 +23,14 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
      ['Distance from either mark to the test frame','Motion of the whole frame would change those distances without stretching the wire.','origin']],
     'Divide each extension by its own initial gauge length.',
     'Both the numerator and denominator double for the longer gauge.',
-    'Uniform deformation gives the same extension per original length. Each pair reports the same strain even though the displacement readings differ.'),
+    'Uniform deformation gives the same extension per original length. Each pair reports the same strain even though the displacement readings differ.'), ()=>one(
+    'Two extensometers both report 0.10 mm of extension. One spans 25 mm and the other 50 mm on different specimens. Which measured strain is larger?',
+    'The 25 mm measurement gives twice the strain.',
+    [['They agree because the extensions match.','The gauge lengths differ, so the same absolute extension represents different fractions.','reference'],
+     ['The 50 mm measurement gives twice the strain.','The initial gauge length is the denominator. Keep extension fixed while comparing.','inversion']],
+    'Imagine stretching a short and a long sample by the same amount.',
+    'Divide each 0.10 mm reading by its own original length.',
+    'The short span gives 0.004 and the long span gives 0.002. Equal extension produces twice the strain over half the original length.')),
   apply:({pick})=>{
     const F=pick(6,8,4.5), A=pick(50,80,30), L=pick(100,200,150), d=pick(.12,.24,.09)
     return vector(
@@ -48,7 +55,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
       {purpose:'interpretation',label:'Engineering stress'})
   },
   exit:({pick})=>{
-    const L=pick(80,100,120), d=pick(.04,.08,.06)
+    const L=pick(80,100,120), d=pick(.04,.08,.09)
     return calc(
       `A compression specimen shortens from ${L} to ${fmt(L-d)} mm. Find its signed strain in microstrain.`,
       'με',-d/L*1e6,[
@@ -59,7 +66,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
       `The length change is −${d} mm, so the strain is −${d}/${L} = ${fmt(-d/L*1e6)} με.`,
       {label:'Axial strain'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const eps=pick(450,300,500,250), L=pick(2,3,1.5,4)
     return calc(
       `A foil gauge on a uniformly stretched conveyor belt reports +${eps} με. Two printed alignment marks were ${L} m apart before loading. How much farther apart are they now?`,
@@ -70,7 +77,20 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
       'Multiply the gauge reading by the span in meters, then convert micrometers to millimeters.',
       `The extra length is ${eps} × ${L} = ${eps*L} μm, or ${fmt(eps*L/1000)} mm. This extrapolation relies on uniform stretch over the marks.`,
       {min:0,label:'Extra spacing'})
-  },
+  }, ({pick})=>{
+    const L=pick(80,75,100), total=pick(.21,.16,.32), grip=pick(.05,.04,.07)
+    const strain=(total-grip)*1e6/L
+    return calc(
+      `A tensile tester reports ${total} mm total travel under load. A rigid calibration bar shows the grips alone move ${grip} mm under that same force. Find the specimen strain in microstrain for original gauge length ${L} mm.`,
+      'με',strain,[
+        [total*1e6/L,'The total travel includes the grip motion. Isolate the extension between the specimen marks.','boundary'],
+        [(total+grip)*1e6/L,'Grip compliance adds to the measured travel. Subtract that contribution to recover the specimen reading.','sign'],
+        [strain/1e6,'The strain fraction is correct in mm/mm. The requested scale counts millionths.','prefix']],
+      'List the two extensions between the fixed machine base and the moving head.',
+      'Use the calibrated grip movement to correct total travel before dividing by original gauge length.',
+      `The specimen extends ${fmt(total-grip)} mm. Dividing by ${L} mm and multiplying by 10⁶ gives ${fmt(strain)} με. A perfectly rigid specimen would leave only the grip reading.`,
+      {label:'Specimen strain',assumptions:'The uniform gauge section and the grips contribute all axial motion. Grip compliance repeats at equal force. The calibration bar has negligible extension.'})
+  }),
   test1:({b,pick})=>{
     const w=pick(12,16,20), t=b?4:3, F=pick(3.6,4.8,6)
     return calc(
@@ -97,7 +117,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
       `A ≥ ${F*1000}/${stress} = ${A} mm². A larger area reduces nominal stress. This screen says nothing about holes or local notches.`,
       {label:'Minimum area',min:0,...(b?{figure:table(['Axial force','Average axial stress limit'],[[F+' kN','75 MPa']],'Single link in tension.')}:{})})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A lab measures the ${b?'extension':'compression'} of an unmarked coupon. Which additional records are needed for an engineering stress–strain plot if load and gauge-length change are already known?`,
     ['Original area normal to the load','Original gauge length'],
     [['Current area at every point','A changing area would support a true-stress calculation. Check the requested convention.','reference'],
@@ -105,7 +125,15 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
     'Name the denominator for each plotted axis.',
     'Use F/A₀ and ΔL/L₀ for the engineering definitions.',
     'Initial area converts measured force to engineering stress. Initial gauge length converts the recorded change to engineering strain.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A load frame reports stress and strain magnitudes for a specimen that shortened under compression. Which signed quantities should be negative under the course convention?',
+    ['Engineering strain','Average axial normal stress'],
+    [['Original gauge length','A reference length is a positive size. Its change can be negative.','reference'],
+     ['Magnitude of the compressive force','A magnitude is nonnegative. Its signed axial component carries the compression sign.','magnitude']],
+    'Check how the course represents compression and shortening.',
+    'Divide a negative axial force and a negative length change by positive reference dimensions.',
+    'Compression gives negative normal stress and shortening gives negative strain. The original gauge length and the force magnitude stay positive.',
+    {purpose:'model',assumptions:'Straight uniform specimen compressed axially from its unloaded reference length. Tension and extension are positive.'})),
   exam:({pick})=>{
     const n=pick(10,12,8), d=pick(20,16,25), F=pick(24,18,30)
     return calc(
@@ -122,7 +150,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
 
 
 const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a linear initial elastic region and unloading at the initial modulus. Ignore time-dependent strain.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `After a ${b?'wire':'metal coupon'} is unloaded, the marks remain farther apart than they started. Which observation most directly supports plastic deformation?`,
     'A permanent extension at zero load',
     [['A steep initial stress–strain slope','The initial slope measures stiffness. Inspect the spacing after the load is removed.','strength-stiffness'],
@@ -131,8 +159,17 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
     'Compare the same gauge at zero force before and after the cycle.',
     'An elastic length change vanishes on unloading. Permanent set remains.',
     'The remaining extension is the permanent part of the deformation. The recovered part of the peak extension was elastic.',
-    {purpose:'interpretation'}),
-  concept:({b})=>one(
+    {purpose:'interpretation'}), ()=>one(
+    'An alloy stretches under a small pull. The extension doubles when the force doubles. After unloading, the original length returns. Which description best fits these observations over the tested range?',
+    'A linear elastic response.',
+    [['A permanent plastic set.','A permanent set would leave a residual extension at zero force.','plasticity'],
+     ['A loss of stiffness at the larger force.','Doubling force and extension together preserves the measured ratio of force to extension.','stiffness'],
+     ['A measured value for the yield stress.','These observations do not locate the onset of irreversible deformation. A stress value would also require an area.','yield']],
+    'Separate what happens during loading from what remains after unloading.',
+    'Proportional extension suggests linearity. Recovery of the original length indicates reversibility.',
+    'The two observations support linear elastic behavior over this range. A higher load could still leave a permanent extension.',
+    {purpose:'interpretation'})),
+  concept:twoApplications(({b})=>one(
     `Two alloys have the same initial elastic modulus. Alloy B begins to yield at ${b?'three':'two'} times the stress of A. Under the same uniaxial stress well below either yield point, which one strains more?`,
     'Neither. Their elastic strains match.',
     [['A strains more because it yields sooner.','Yield stress sets a boundary. Use the slope of the part of the curve being sampled.','strength-stiffness'],
@@ -140,7 +177,15 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
      ['The comparison requires their gauge lengths.','Strain already normalizes extension by length. The material relation uses stress and modulus.','length']],
     'Draw the same horizontal stress line across the common straight part of both curves.',
     'Below yield the strain is σ/E.',
-    'With the same elastic slope and applied stress, both curves reach the same strain. The higher yield stress matters if the loading continues.'),
+    'With the same elastic slope and applied stress, both curves reach the same strain. The higher yield stress matters if the loading continues.'), ()=>one(
+    'Two alloys have the same yield stress. Alloy A has twice the initial elastic modulus of B. Which reaches first yield at the larger strain?',
+    'B reaches yield at twice the strain of A.',
+    [['They reach yield at the same strain.','They share a stress threshold. Their elastic slopes differ.','strength-stiffness'],
+     ['A reaches yield at twice the strain of B.','On the steeper line, the same height is reached in less horizontal travel.','inversion']],
+    'Draw two straight loading lines from zero to the same stress level.',
+    'At first yield, strain is yield stress divided by the elastic modulus.',
+    'The smaller slope of B requires twice the strain to reach the common yield stress. This comparison assumes linear response all the way to first yield.',
+    {assumptions:'Uniform uniaxial loading. Both alloys follow a straight stress–strain line from zero to first yield.'})),
   apply:({pick})=>{
     const E=pick(200,70,100), e=pick(.0006,.001,.0012), s=E*1000*e
     return calc(
@@ -178,7 +223,7 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
       `F = ${sigmaY} × ${A} = ${sigmaY*A} N, or ${fmt(sigmaY*A/1000)} kN. The onset of permanent strain is different from rupture.`,
       {min:0,label:'First-yield load'})
   },
-  transfer:({b})=>one(
+  transfer:twoApplications(({b})=>one(
     `A spring contact must return to its original position after a ${b?'0.40':'0.30'}% imposed uniaxial strain. Which strip remains below first yield?`,
     'Strip B',
     [['Strip A','Its higher yield stress comes with a much steeper elastic slope. Check the stress generated by the imposed motion.','strength-stiffness'],
@@ -187,7 +232,20 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
     'The fixture prescribes a movement. Equal strain can generate different stresses in the two materials.',
     'Use the yield strain σᵧ/E with both quantities in MPa.',
     `A reaches yield at 400/200000 = 0.20%. B reaches yield at 250/50000 = 0.50%. Only B stays elastic at the requested ${b?'0.40':'0.30'}%.`,
-    {purpose:'model',figure:table(['Strip','Modulus (GPa)','Yield (MPa)'],[['A',200,400],['B',50,250]],'Fictional material cards for two straight strips.')}),
+    {purpose:'model',figure:table(['Strip','Modulus (GPa)','Yield (MPa)'],[['A',200,400],['B',50,250]],'Fictional material cards for two straight strips.')}), ({pick})=>{
+    const E=pick(200,70,120,100), yieldStress=pick(250,140,300,200), motion=pick(.18,.25,.30,.16)
+    const L=motion*E*1000/yieldStress
+    return calc(
+      `An elastic pull strip must take up ${motion} mm of travel. Its modulus is ${E} GPa and its first yield stress is ${yieldStress} MPa. What original length puts the strip exactly at first yield at full travel?`,
+      'mm',L,[
+        [L/1000,'The modulus is in gigapascals and first yield is in megapascals. Bring both to one stress unit before dividing.','scale'],
+        [motion*yieldStress/(1000*E),'For a fixed extension, a lower allowed strain requires a longer strip. Check which way the ratio acts.','inversion'],
+        [L+motion,'The engineering strain uses the unloaded length. The size at full travel includes an extra extension.','reference']],
+      'Find the strain at the end of the initial elastic line.',
+      'Set motion divided by original length equal to yield stress divided by the elastic modulus.',
+      `First yield occurs at ${fmt(yieldStress/(10*E))}% strain. Spreading ${motion} mm over ${fmt(L)} mm produces that strain. A longer strip would stay below first yield under the same travel.`,
+      {purpose:'model',label:'Original length',min:0,abs:.01,rel:0,assumptions:'Uniform axial strip loaded from zero. Linear elastic response up to the stated yield stress. No compliance elsewhere. The question asks for the threshold only.'})
+  }),
   test1:({b,pick})=>{
     const stress=pick(100,150,80), E=b?100:200
     return calc(
@@ -204,7 +262,7 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
   test2:({b,pick})=>{
     const y=b?pick(280,300,220):pick(240,320,180), e=b?.15:.2
     return one(
-      b?'Which stress marks the first departure from the initial elastic line as the coupon begins its yield plateau?':
+      b?`In a tensile test, stress rises linearly from zero through ${y/2} MPa at ${e/2}% strain to ${y} MPa at ${e}%. It holds steady to 0.8% strain, then rises to ${y+30} MPa. At what stress does yielding begin?`:
         'The trace has a distinct plateau. Read the stress where yielding starts.',
       `${y} MPa`,
       [[`${y/2} MPa`,'At this reading the slope still agrees with the initial straight segment.','slope'],
@@ -212,18 +270,27 @@ const yieldPoint=book(base+'12-4-elasticity-and-plasticity',tension+' Assume a l
       'Follow the initial line up from zero and mark where it first levels off.',
       'At yield onset the strain starts to grow with almost no additional stress on this specimen.',
       `The plateau begins at ${e}% strain and ${y} MPa. The later rise to ${y+30} MPa occurs after yielding.`,
-      {purpose:'interpretation',figure:b?table(['Strain (%)','Stress (MPa)'],[[0,0],[e/2,y/2],[e,y],[.8,y],[1,y+30]],'Straight segments between listed readings.'):plot('Strain (%)','Stress (MPa)',[[0,0],[e/2,y/2],[e,y],[.8,y],[1,y+30]],'Tensile test with a horizontal yield segment.')})
+      {purpose:'interpretation',figure:b?undefined:plot('Strain (%)','Stress (MPa)',[[0,0],[e/2,y/2],[e,y],[.8,y],[1,y+30]],'Tensile test with a horizontal yield segment.')})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A ${b?'leaf clip':'test strip'} has a smooth transition into plastic flow. A report specifies a 0.2% offset proof stress. How should it be located?`,
-    'Intersect the curve with a line parallel to the initial elastic slope through 0.2% strain at zero stress.',
+    'Shift the elastic line right by 0.2% strain and read its intersection.',
     [['Read the stress directly above 0.2% total strain.','Part of the extension is elastic. The offset refers to the intercept of the reference line.','offset'],
      ['Take 0.2% of the highest stress recorded.','The percentage is a strain offset on the horizontal axis.','dimension'],
      ['Read the point where the stress is largest.','Peak engineering stress and offset yield stress mark different parts of a tensile test.','yield-ultimate']],
     'Mark 0.002 on the fractional strain axis at zero stress.',
     'Slide the initial elastic line right by that strain without changing its slope.',
     'Read stress where the shifted elastic line crosses the measured loading curve. This defines a repeatable proof stress when there is no sharp yield point.',
-    {purpose:'model',source:'https://www.ae.msstate.edu/vlsm/materials/strength_chars/yield.htm'}),
+    {purpose:'model',source:'https://www.ae.msstate.edu/vlsm/materials/strength_chars/yield.htm'}), ()=>one(
+    'Two unloaded coupons retain the same total extension after testing. Their original gauge lengths differ. Which comparison would establish whether the permanent strains match?',
+    'Divide each residual extension by its own original gauge length.',
+    [['Compare only the maximum applied forces.','Peak load leaves out the original size and how much elastic recovery occurred.','yield'],
+     ['Divide each extension by the final unloaded length.','Use the reference length before the test for engineering strain.','reference'],
+     ['Compare the initial elastic slopes.','The slope controls recoverable strain per unit stress. The permanent extension also depends on loading history.','strength-stiffness']],
+    'Read the remaining extension at zero force.',
+    'Use the same denominator as for the original engineering strain.',
+    'The residual reading is the permanent extension after recovery. Normalizing it by the original gauge length lets different specimens be compared.',
+    {purpose:'model'})),
   exam:({b,pick})=>{
     const actual=pick(30,45,70), initial=100
     return one(
@@ -250,7 +317,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
     'Imagine the original tie divided into equal pieces, each carrying the same tensile load.',
     'Use k = EA/L. Only the denominator changes.',
     `The shorter member stretches ${b?'one third':'half'} as much per newton. Its stiffness is therefore ${b?'three':'two'} times as large.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `Bars A and B connect the same two rigid plates. Their stiffnesses differ. The plates move apart by ${b?0.3:0.2} mm without rotating. What must the two bars share?`,
     'Equal extension',
     [['Equal force','The same movement requires more force from the stiffer member.','compatibility'],
@@ -258,7 +325,15 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
      ['Equal increase in stiffness','Linear elastic stiffness remains fixed during this motion. The plates impose a displacement.','stiffness']],
     'Mark the ends of each bar on the two plates.',
     'Each moving end advances with the same rigid plate. Neither end slides in its mount.',
-    `Both bars lengthen by ${b?0.3:0.2} mm. That geometric requirement is compatibility. Each force then follows from that bar’s own stiffness.`),
+    `Both bars lengthen by ${b?0.3:0.2} mm. That geometric requirement is compatibility. Each force then follows from that bar’s own stiffness.`), ()=>one(
+    'Two unlike straight bars are joined end to end. A pull stretches the pair slowly. No load acts at the joint. Which quantity has the same magnitude in both segments?',
+    'Axial force',
+    [['Elastic extension','Each extension depends on that segment’s stiffness. Equal force can stretch the softer bar farther.','compatibility'],
+     ['Average stress regardless of area','Dividing the transmitted force by different areas gives different stresses.','area'],
+     ['Elastic strain regardless of material','The modulus and cross section both enter the strain.','stiffness']],
+    'Isolate the unloaded connection.',
+    'The two axial actions at the connection must balance.',
+    'The common force passes through both sections. Different stiffnesses change how the overall extension is shared.')),
   apply:({pick})=>{
     const L=pick(.5,.8,1.2), A=pick(50,80,100), E=pick(200,70,100), F=pick(5,4,6)
     const d=F*1e6/axial(E*1e9,A*1e-6,L)
@@ -284,7 +359,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
       `A common travel of ${fmt(F/(3*k))} mm gives ${F/3} kN in the softer bar and ${2*F/3} kN in the stiffer bar. The guide prevents rotation.`,
       {purpose:'interpretation'})
   },
-  exit:({pick})=>{
+  exit:twoApplications(({pick})=>{
     const k=pick(12,18,24), F=pick(4,6,8)
     return calc(
       `Two straight tie segments join end to end. Their stiffnesses are ${k} and ${k/2} kN/mm. Under ${F} kN axial tension, find the total extension.`,
@@ -295,8 +370,20 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
       'Add the two contributions F/k₁ and F/k₂.',
       `The segments extend ${fmt(F/k)} and ${fmt(2*F/k)} mm. Their sum is ${fmt(3*F/k)} mm, greater than either alone.`,
       {label:'Total extension',min:0})
-  },
-  transfer:({pick})=>{
+  }, ({pick})=>{
+    const k1=pick(12,16,18), k2=pick(6,8,12), extension=pick(.75,.6,1.2)
+    const load=extension/(1/k1+1/k2)
+    return calc(
+      `Two elastic ties with stiffnesses ${k1} and ${k2} kN/mm are joined end to end. A screw imposes ${extension} mm of total extension. What tension does the joint transmit?`,
+      'kN',load,[
+        [extension*(k1+k2),'Adding stiffnesses would suit ties stretched equally in parallel. Here the two extensions sum to the screw motion.','series-parallel'],
+        [extension*k2,'This assigns the entire extension to the softer tie. The stiffer tie also stretches.','compatibility']],
+      'Both ties carry the same force. Express each extension using that shared force.',
+      `Solve F/${k1} + F/${k2} = ${extension} with F in kN.`,
+      `The common tension is ${fmt(load)} kN. The two extensions are ${fmt(load/k1)} and ${fmt(load/k2)} mm. Their sum recovers ${extension} mm.`,
+      {label:'Joint tension',min:0})
+  }),
+  transfer:twoApplications(({pick})=>{
     const a=pick(12,10,16), d=pick(30,50,25), E=pick(200,70,100)
     const s=-E*1e3*a*1e-6*d
     return calc(
@@ -308,7 +395,19 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
       'Total strain is zero, so mechanical strain equals the negative of the free thermal strain.',
       `The free strain would be ${a*d} με. Restoring the original length requires −${a*d} με mechanically, so the stress is ${fmt(s)} MPa in compression.`,
       {label:'Rod stress',assumptions:'Uniform heating, fixed separation, constant modulus and thermal expansion coefficient. Ignore buckling, yielding and fixture compliance.'})
-  },
+  }, ({pick})=>{
+    const rig=pick(24,15,20), total=pick(8,10,15), bar=rig*total/(rig-total)
+    return calc(
+      `A load frame and a tie deform in series. The measured stiffness at the crosshead is ${total} kN/mm. With a rigid replacement tie, the machine alone measures ${rig} kN/mm. Infer the actual tie stiffness.`,
+      'kN/mm',bar,[
+        [rig-total,'The same force passes through both components. Their extensions add. Work in extension per unit force.','series-parallel'],
+        [total,'A finite frame stiffness makes the installed pair softer than the tie by itself.','boundary'],
+        [rig*total/(rig+total),'That result would make the tie softer than the pair. Take the frame deformation out of the measured total.','sign']],
+      'Imagine applying 1 kN and compare how far the crosshead travels in the two tests.',
+      `Tie extension per kilonewton equals 1/${total} − 1/${rig} mm. Convert that compliance back to stiffness.`,
+      `Removing the machine compliance gives ${fmt(1/bar)} mm/kN. The reciprocal is ${fmt(bar)} kN/mm. Combining this tie with the frame would reduce the assembly stiffness to ${total} kN/mm.`,
+      {label:'Tie stiffness',min:0,assumptions:'One axial force passes through a linear elastic frame and tie. The replacement has negligible extension. Both runs use identical connections without slip.'})
+  }),
   test1:({b,pick})=>{
     const F=pick(4,8,12), d=b?.4:.2
     return calc(
@@ -336,13 +435,19 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
       `Total force = ${k} × ${fmt(d)} + ${2*k} × ${fmt(d-gap)} = ${fmt(F)} kN. The stiffness changes once the gap closes.`,
       {label:'Total force',min:0,assumptions:'A rigid guided platen travels without rotation. Springs are linear and carry compression only. Neglect friction.',...(b?{figure:table(['Spring','Gap (mm)','Stiffness (kN/mm)'],[['A',0,k],['B',gap,2*k]],'Springs beneath one platen.')}:{})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `A ${b?'fixture':'test head'} uses three distinct load paths. Match each arrangement to its geometric or force constraint.`,
     [['Bars end to end without an intermediate load','Equal axial force'],['Parallel ties between translating plates','Equal extension'],['Heated bar between fixed stops','Zero net extension']],
     'The junction between series bars is free to move. Two parallel ties share the end motion.',
     'Follow the force through a series chain. Follow the displacement across a pair of plates.',
     'The fixed stops prevent a total length change even when free thermal strain is nonzero.',
-    'Series force follows equilibrium at the joint. Parallel extension follows the plate motion. Fixed stops constrain the sum of elastic and thermal length changes.'),
+    'Series force follows equilibrium at the joint. Parallel extension follows the plate motion. Fixed stops constrain the sum of elastic and thermal length changes.'), ()=>match(
+    'Three separate changes are made to one uniform elastic tie. Match each change to the resulting axial stiffness.',
+    [['Double only the area','Twice the original stiffness'],['Double only the length','Half the original stiffness'],['Double both area and length','Original stiffness']],
+    'The area and length enter opposite sides of the ratio. Keep the material fixed.',
+    'Write stiffness as EA/L and compare each modified expression with the original.',
+    'The last modification changes numerator and denominator by the same factor.',
+    'Doubling the area doubles force per unit extension. Doubling the length halves it. Applying both changes restores the original ratio.')),
   exam:({b})=>one(
     `Two identical tension links connect rigid guided plates. A third identical link is installed alongside them without slack. The same total force is applied again. What happens to the plate movement?`,
     'It falls to two thirds of its old value.',
@@ -357,7 +462,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
 
 
 const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform solid circular shaft under pure elastic torque. Saint-Venant torsion away from load introduction. Ignore keyways, shoulders and warping restraint. Use magnitudes unless a direction is specified.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A ${b?'brass':'steel'} drive shaft carries torque. Where is the torsional shear stress largest on a cross section?`,
     'At the outside radius',
     [['At the centerline','Material at the center has zero radius. Follow the circumferential displacement as radius grows.','radius'],
@@ -365,10 +470,21 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
      ['Uniform over the whole section','The material near the axis and the outer surface travel different arcs for the same twist.','distribution']],
     'Mark two points on one radius and turn the next section by a small angle.',
     'Local shear stress is proportional to radius at a given torque and polar moment.',
-    'A longer radius sweeps a longer arc. In elastic circular torsion τ = Tr/J, so the outer surface has the largest stress.'),
+    'A longer radius sweeps a longer arc. In elastic circular torsion τ = Tr/J, so the outer surface has the largest stress.'), ({pick})=>{
+    const stress=pick(30,40,60)
+    return one(
+      `A solid circular shaft carries pure torque. The shear stress magnitude at the surface is ${stress} MPa. What is it halfway from the center to the surface?`,
+      `${stress/2} MPa`,
+      [[`${stress} MPa`,'The torque is common to the whole section. The shear stress varies with radius.','uniform'],
+       [`${stress/4} MPa`,'The stress varies linearly with distance from the shaft axis. Squaring the radius ratio overcorrects it.','exponent'],
+       ['0 MPa','The center has zero radius. This point sits a finite distance from the axis.','axis']],
+      'The stress is zero on the shaft axis.',
+      'At fixed torque and section, τ = Tr/J is proportional to r.',
+      `The local radius is half the outer radius, so the shear stress magnitude is ${stress}/2 = ${stress/2} MPa.`)
+  }),
   concept:({b})=>one(
     `A shaft is lengthened by a factor of ${b?3:2} with the same diameter, material and transmitted torque. What changes?`,
-    `Its end twist grows by ${b?3:2}× while peak shear stress stays fixed.`,
+    `Twist grows ${b?3:2}× and peak stress stays fixed.`,
     [['Stress and twist both grow with length.','The same torque crosses each cut. More length adds rotation between cuts without changing their local stress.','stress-twist'],
      ['Stress rises and twist stays fixed.','Compare the angle accumulated by each extra centimeter of shaft.','stress-twist'],
      ['Both readings stay fixed.','Check whether the angle is reported per meter or across the full shaft.','length']],
@@ -417,7 +533,7 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
       `At ${d} mm, twist is ${fmt(m.twist*180/Math.PI)}° and shear is ${fmt(m.stress/1e6)} MPa. A ${d-1} mm shaft twists ${fmt(prev.twist*180/Math.PI)}°, above the limit. Diameter ${d} mm is the first pass.`,
       {purpose:'model',difficulty:3})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const phi=pick(.45,.6,.35), r=pick(100,80,150)
     const error=phi*Math.PI/180*r
     return calc(
@@ -429,7 +545,21 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
       'The arc spans the fraction φ/360° of a circumference 2πr.',
       `The lost travel is 2π × ${r} × ${phi}/360 ≈ ${fmt(error)} mm. A modest phase error can move a printed registration mark visibly.`,
       {label:'Lost travel',min:0,assumptions:'The drum is rigid and the angular lag is due to elastic shaft twist. The label follows the circular working surface without slip.'})
-  },
+  }, ({pick})=>{
+    const diameter=pick(18,22,25), drive=pick(45,60,80), extraction=pick(15,20,25), L=pick(.6,.4,.5)
+    const upstream=shaft(drive,L,80e9,diameter/1000).twist, downstream=shaft(drive-extraction,L,80e9,diameter/1000).twist
+    const degrees=180/Math.PI
+    return calc(
+      `A drive supplies ${drive} N·m to a shaft of diameter ${diameter} mm and total length ${2*L} m. A pulley at midlength takes ${extraction} N·m. A second pulley at the far end takes the balance. Find the total elastic twist between the motor and far pulley for G = 80 GPa.`,
+      '°',(upstream+downstream)*degrees,[
+        [2*upstream*degrees,'This sends full motor torque through both halves. The first pulley removes some torque.','cut'],
+        [2*downstream*degrees,'The motor-side half supplies both pulleys. Only the far half carries the smaller torque.','cut'],
+        [upstream+downstream,'The shaft law returns radians. Convert the accumulated angle to degrees.','angle']],
+      'Cut the shaft once in each half. Which loads lie beyond each cut?',
+      'Calculate TL/(GJ) for each segment using its own transmitted torque, then add the two angles.',
+      `The near half carries ${drive} N·m and the far half carries ${drive-extraction} N·m. Their twists are ${fmt(upstream*degrees)}° and ${fmt(downstream*degrees)}°, adding to ${fmt((upstream+downstream)*degrees)}°. Moving both takeoffs to the far end would restore full torque along both halves.`,
+      {label:'Total twist',min:0,assumptions:'Steady rotation, negligible losses, same resisting sense at each pulley. Uniform solid circular elastic shaft. Ignore bending and local keyway stresses.'})
+  }),
   test1:({b,pick})=>{
     const d=pick(20,16,24), tau=b?45:60, T=tau*Math.PI*d**3/16000
     return calc(
@@ -457,7 +587,7 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
       `The diameter ratio is ${r}. Torsional stiffness grows by ${r}⁴ = ${fmt(r**4)}. At fixed torque the twist falls by that factor.`,
       {label:'Stiffness ratio',min:0,...(b?{figure:table(['Shaft','Diameter (mm)'],[['Original',a],['Replacement',r*a]],'No change of alloy or span.')}:{})})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A ${b?'servo':'drum'} shaft passes its shear limit but twists too far. Which changes alone reduce twist at the same torque without increasing shear stress?`,
     ['Shorten the unsupported torque path.','Use a higher shear modulus with the same geometry.','Increase the solid diameter.'],
     [['Use a higher yield strength with unchanged shear modulus and dimensions.','Strength changes the stress margin. Inspect the properties in TL/(GJ).','strength-stiffness'],
@@ -465,10 +595,18 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
     'Check torque, length, shear modulus and polar moment one at a time.',
     'Shear follows Tc/J. Twist follows TL/(GJ). Check which quantities appear in both.',
     'Shortening the torque path or increasing G reduces twist without affecting stress. Increasing diameter lowers both readings.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A constant torque passes through a solid circular shaft. Which individual changes lower the largest torsional shear stress?',
+    ['Increase the shaft diameter.','Divide the torque equally between two identical shafts of the original diameter.'],
+    [['Shorten the shaft without changing diameter.','Length alters the accumulated twist. Each cross section still transmits the same torque.','stress-twist'],
+     ['Raise the shear modulus while holding the geometry and torque fixed.','A higher modulus reduces the strain needed to carry a given stress. The stress follows torque and geometry.','strength-stiffness']],
+    'Compare torque per shaft and the radius dependence of the circular stress formula.',
+    'For each shaft, peak shear is 16T/(πd³).',
+    'Increasing d lowers peak shear. Two shafts sharing the total torque equally each carry half of it, which halves their individual peak stress.',
+    {purpose:'model'})),
   exam:({b})=>one(
     `A ${b?'hexagonal':'rectangular'} drive extension replaces a round shaft. A worksheet uses the new polar second moment in the circular formula τ = Tr/J. What should the analyst do?`,
-    'Use a torsion solution for the actual noncircular shape, including its warping behavior.',
+    'Use the torsional stress field for the actual shape.',
     [['Use the distance to the farthest corner as r.','The linear radial stress law depends on the circular section. A corner is not generally the peak shear location.','model-scope'],
      ['Keep the round-shaft result whenever the areas match.','Equal area alone does not preserve torsional rigidity or the shear distribution.','mass-geometry'],
      ['Replace J by the weak-axis bending moment of area.','One bending axis cannot represent torsion of a general section.','section-property']],

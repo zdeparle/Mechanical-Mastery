@@ -1,6 +1,6 @@
 {
   "id": "10-01",
-  "version": "ef92da2d5232a142",
+  "version": "b115f3d0e28bd2a4",
   "title": "How deep does the gauge think we are?",
   "chapters": [
     {
@@ -52,7 +52,10 @@
         "Gauge pressure at the surface is zero.",
         "Each meter of water adds 9.81 kPa.",
         "Two meters gives us 19.62 kPa above room pressure.",
-        "A level indicator divides that pressure by the weight of water per cubic meter."
+        "A level indicator divides that pressure by the weight of water per cubic meter.",
+        "For water, use 1,000 kilograms per cubic meter.",
+        "Multiply by gravity to get 9,810 newtons per cubic meter.",
+        "The downward weight per volume is the pressure rise for each meter of depth."
       ],
       "figure": {
         "camera": "machine",
@@ -96,7 +99,7 @@
         "The difference isolates the weight of the liquid column again."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "depth": 2,
           "cover": 10,
@@ -112,7 +115,9 @@
         "Replace the water with a lighter coolant.",
         "The two taps still remove the effect of the lid pressure.",
         "But a water calibration now reports too little depth.",
-        "Which measurement would you need if the coolant had settled into layers?"
+        "Which measurement would you need if the coolant had settled into layers?",
+        "Find the density and thickness of each layer, then add the pressure rises.",
+        "A single pressure difference cannot locate an unknown interface and surface."
       ],
       "figure": {
         "camera": "diagram",

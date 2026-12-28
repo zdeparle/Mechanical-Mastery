@@ -70,7 +70,7 @@ export function available(){
 
 /** The app's renderer and solver are part of the film source.
  * Deliberately hash the imported modules, not the rest of the app. */
-export function inputs(id:string){
+export function productionFiles(id:string){
   assertId(id)
   const chapter=['motion','calculus','forces','statics','materials','beams','vibration','machine','thermo','fluids','heat','judgment'][Number(id.slice(0,2))-1]
   const files=new Set<string>()
@@ -87,7 +87,10 @@ export function inputs(id:string){
       include(name)
     }
   }
-  for(const path of ['media/voice.py','media/art/canvas.ts','media/production.ts',
+  // The runner chooses a renderer by ID. Include its timeline logic without
+  // importing the optional camera studio into every exercise's dependency set.
+  files.add('media/render.ts')
+  for(const path of ['media/voice.py','media/art/canvas.ts','media/production.ts','media/storyboard.ts',
     'media/episodes/'+id+'.ts','media/requirements.txt'])include(path)
   if(id==='06-03'){
     for(const path of ['media/art/rail.ts','media/bridge.ts','media/bridge.html','src/rail/draw.ts','src/studio/rail.ts'])include(path)
@@ -95,8 +98,11 @@ export function inputs(id:string){
     include('media/art/general.ts')
     include('src/rigs/'+chapter+'.ts')
   }
+  return [...files].sort()
+}
+export function inputs(id:string){
   const hash=createHash('sha256')
-  for(const f of [...files].sort())hash.update(f+'\0'+sha(f)+'\n')
+  for(const f of productionFiles(id))hash.update(f+'\0'+sha(f)+'\n')
   const deps=readJson<{packages:Record<string,{version:string}>}>('package-lock.json').packages
   for(const dependency of ['@napi-rs/canvas','@fontsource-variable/inter','@fontsource-variable/source-serif-4','@fontsource/ibm-plex-mono',...(id==='06-03'?['three']:[])]){
     hash.update(dependency+'\0'+deps['node_modules/'+dependency].version+'\n')
@@ -129,19 +135,26 @@ const stamp=(t:number)=>{
   return n(ms/3600000)+':'+n((ms/60000)%60)+':'+n((ms/1000)%60)+'.'+n(ms%1000,3)
 }
 function wrap(text:string){
+  if(!text.trim()||/[\r\n<>]/.test(text))throw Error('Use one plain-text caption per line.')
   const s=text.split(' ')
-  if(text.length<=42)return text
+  if(text.length<=42||s.length===1&&text.length<=46)return text
   let score=Infinity, chosen=''
   for(let i=1;i<s.length;i++){
     const l=s.slice(0,i).join(' '), r=s.slice(i).join(' ')
     const cost=Math.abs(l.length-r.length)+(/[,?.!]$/.test(l)?-10:0)+100*Math.max(0,l.length-44,r.length-44)
     if(cost<score){ score=cost; chosen=l+'\n'+r }
   }
-  if(chosen.split('\n').some(line=>line.length>46))throw Error('Shorten the spoken cue: '+text)
+  if(!chosen||chosen.split('\n').some(line=>line.length>46))throw Error('Shorten the spoken cue: '+text)
   return chosen
 }
 export function captions(cues:Cue[]){
-  return 'WEBVTT\n\n'+cues.map(c=>stamp(c.start)+' --> '+stamp(c.end)+'\n'+wrap(c.text)+'\n').join('\n')
+  let previous=0
+  return 'WEBVTT\n\n'+cues.map(c=>{
+    if(!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<previous||
+      Math.round(1000*c.end)<=Math.round(1000*c.start))throw Error('Invalid WebVTT timing at '+c.start)
+    previous=c.end
+    return stamp(c.start)+' --> '+stamp(c.end)+'\n'+wrap(c.text).replaceAll('&','&amp;')+'\n'
+  }).join('\n')
 }
 export function metadata(e:Episode, timeline:Timeline,version:string):Film{
   const decisions:Decision[]=[]
@@ -166,6 +179,11 @@ export function metadata(e:Episode, timeline:Timeline,version:string):Film{
     cues:timeline.cues, decisions,
     credit:'Mechanical Mastery. Original script, animation and models. Synthetic narration by Kokoro 1.0 Heart (Apache 2.0), rendered locally with sherpa-onnx.',
   }
+}
+export function proofMetadata(e:Episode,timeline:Timeline,version:string):Film{
+  const film=metadata(e,timeline,version)
+  const local='/__proofs/'+film.id
+  return {...film,asset:film.id+'.mp4',poster:local+'.webp',captions:local+'.vtt'}
 }
 
 /** One 1080p stream, two encodes. Neither frames nor uncompressed video go to disk. */
@@ -196,6 +214,10 @@ export async function encode(
       if(err)throw err
       if(!proc.stdin.write(canvas.data()))await once(proc.stdin,'drain')
       if(i>0&&i%(FPS*15)===0){
+        const usage=diskUsage()
+        if(usage.free<9*GiB||usage.cache>=4_880_000_000){
+          throw Error('Paused at the film storage allowance. Completed editions are untouched.')
+        }
         const elapsed=(performance.now()-start)/1000
         console.log(id,(i/FPS)+' / '+duration+' s, '+(i/elapsed).toFixed(1)+' fps render')
       }

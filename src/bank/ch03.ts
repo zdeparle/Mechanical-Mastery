@@ -1,39 +1,55 @@
 
-import { book, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
 const floor='Use the shop floor as an inertial frame with right and up positive. Ignore air resistance. Only the contacts and drives named in the question act, in addition to gravity.'
 const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
-  diagnostic:({b})=>one(
-    `The diagram isolates a cart pulled ${b?'left':'right'} by a cord. Which force belongs on the cart drawing?`,
+  diagnostic:twoApplications(({b})=>one(
+    `You are sketching a cart pulled ${b?'left':'right'} by a cord. Which force belongs on the isolated cart?`,
     'The cord’s pull on the cart',
     [['The cart’s pull on the cord','The force label ends with the body receiving the force. This one belongs on the cord.','boundary'],
      ['The cart’s push on the track','Draw that contact on the track when the track is the isolated body.','boundary'],
      ['The cart’s speed in the pull direction','Speed describes motion. A force arrow must identify an interaction acting on the cart.','state-force']],
     'Circle the cart and keep the cord and floor outside your circle.',
     'For a contact crossing the boundary, keep the force exerted by the outside part on the inside part.',
-    'The cord pulls the cart. The cart also pulls the cord, but that partner belongs on a separate cord diagram.'),
-  concept:({b})=>one(
-    `A loose test mass rides inside a cart. As the combined assembly ${b?'brakes':'speeds up'}, why can the mass-to-cart contact disappear from its combined free-body diagram?`,
+    'The cord pulls the cart. The cart also pulls the cord, but that partner belongs on a separate cord diagram.'), ()=>one(
+    'A ceiling hook supports a hanging scale. A bag hangs from the scale. Which force points downward on the isolated hook because of its connection to the scale?',
+    'The scale pulling on the hook.',
+    [['The hook pulling on the scale.','This is the partner force on the scale. Its arrow belongs on a different body.','action-reaction'],
+     ['The bag pulling on the scale.','The bag attaches to the scale. This force has no point of application on the hook.','boundary'],
+     ['The ceiling pulling up on the hook.','This force does act on the hook, but it comes from the ceiling and points upward.','direction']],
+    'Draw a boundary around the hook alone.',
+    'For the lower connection, name the object on the other side and then the object receiving its force.',
+    'The scale pulls down on the hook. The hook pulls up on the scale. Only the first force acts on the isolated hook at this connection.')),
+  concept:twoApplications(({b})=>one(
+    `A test mass rides inside a cart without slipping. As the combined assembly ${b?'brakes':'speeds up'}, why can the mass-to-cart contact disappear from its combined free-body diagram?`,
     'Both sides of that interaction are inside the chosen boundary.',
     [['The contact force vanishes during acceleration.','The mass needs a force to accelerate with the cart. Inspect what touches the mass.','state-force'],
      ['Contact forces never count in a force balance.','The rail still pushes the assembly from outside.','boundary'],
      ['Its direction matches the acceleration.','A matching direction does not remove an external force. Follow the boundary around both parts.','axis']],
     'Draw the assembly as a box containing both bodies.',
     'Add the two individual balances. The cart-on-mass and mass-on-cart terms cancel.',
-    'The contact transfers momentum between parts inside the boundary. Its equal and opposite actions cancel from the total balance even when each is nonzero.'),
+    'The contact transfers momentum between parts inside the boundary. Its equal and opposite actions cancel from the total balance even when each is nonzero.'), ()=>one(
+    'A rider stands on a force plate. You isolate the rider alone. Why must the plate reaction now appear in the balance?',
+    'The plate is outside the rider’s boundary and touches the rider.',
+    [['The reaction always equals the rider’s weight.','The plate reading changes when the rider accelerates vertically. Membership depends on contact and the chosen boundary.','support'],
+     ['The rider’s push and the plate’s push both act on the rider.','The rider pushes on the plate. Only the plate’s action has the rider as recipient.','boundary'],
+     ['The reaction appears only when the rider moves.','A stationary rider also needs vertical support.','rest']],
+    'Draw a loop around the rider’s shoes and body, excluding the plate.',
+    'Locate the interaction at the sole. Which side of the contact is inside?',
+    'The plate exerts an external contact force on the rider. Choosing rider and plate together would place that interaction inside the system.')),
   apply:({b})=>fbd(
     `A block slides ${b?'left':'right'} across a rough horizontal track after a push has ended. Build the force diagram for the moving block. Include each nonzero force once.`,
     'Block',
     [['Track normal',0,1],['Weight',0,-1],['Sliding friction',b?1:-1,0]],
-    [[['Continuing hand force',b?-1:1,0],'The hand is no longer touching the block. Its previous push set the speed.'],
-     [['Block pressing on track',0,-1],'This arrow belongs to the track. Include the reaction acting on the block.'],
-     [['Force of motion',b?-1:1,0],'Motion can persist without a driving force. Friction changes the speed.']],
+    [[['Continuing hand force',b?-1:1,0],'The hand is no longer touching the block. Its earlier push set the block moving.','boundary'],
+     [['Block pressing on track',0,-1],'This arrow acts on the track. Include the reaction acting on the block.','boundary'],
+     [['Force of motion',b?-1:1,0],'Motion can persist without a driving force. Friction changes the speed.','state-force']],
     'Begin at the contact patch. The track can push normally and rub tangentially.',
     'Sliding friction opposes the block’s motion relative to the track. Weight points downward.',
     `The diagram needs weight, an upward normal and friction pointing ${b?'right':'left'}. The hand has released the block, so no hand force remains.`),
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `A free-body sketch for a ${b?'hanging sensor':'suspended lamp'} shows the cord tension upward, weight downward and a second downward arrow labeled “pull on the cord.” Which edit fixes the sketch?`,
     'Move the object’s pull on the cord to the cord diagram.',
     [['Remove weight instead.','Earth attracts the hanging part even while the support is taut.','boundary'],
@@ -42,34 +58,55 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
     'Read every force as “source acting on target.”',
     'The isolated body is the hanging object. Both the cord and Earth act on it.',
     'Only weight and the force from the cord belong on the object. The opposite contact arrow acts on the cord and is needed when you isolate the cord.',
-    {purpose:'interpretation'}),
+    {purpose:'interpretation'}), ()=>one(
+    'A cart coasts right on a smooth floor after the hand pushing it has left. Its force diagram still shows a rightward arrow labeled “motion.” Which edit repairs the model?',
+    'Remove that arrow and show velocity separately.',
+    [['Keep it until the cart stops.','A continuing push would require an interaction still acting on the cart.','force-motion'],
+     ['Add an equal leftward arrow called inertia.','Inertia is a property of the cart. It supplies no extra contact force in this floor frame.','inertia'],
+     ['Replace it with friction to the left.','The floor is smooth in this model. Find a horizontal interaction before adding an arrow.','friction']],
+    'Name the external object responsible for each proposed force.',
+    'With no push and a smooth floor, only vertical forces remain.',
+    'The hand has left and the floor supplies only the normal force. Weight and normal balance. The cart can retain horizontal velocity with zero horizontal acceleration.',
+    {purpose:'interpretation'})),
   exit:({b})=>fbd(
     `A parcel sits on the horizontal bed of a cart accelerating ${b?'left':'right'}. The parcel stays fixed relative to the bed. No wall touches it. Select all force arrows on the parcel.`,
     'Parcel',
     [['Weight',0,-1],['Normal from bed',0,1],['Static friction from bed',b?-1:1,0]],
-    [[['Friction against acceleration',b?1:-1,0],'Without friction the parcel would lag behind the bed. The actual friction carries it along.'],
-     [['Opposite inertial push',b?1:-1,0],'The diagram is in the floor frame. No object supplies this extra push.'],
-     [['Motor thrust on parcel',b?-1:1,0],'The motor drives the cart. Follow the force through the only surface touching the parcel.']],
+    [[['Static friction from bed',b?1:-1,0],'Without friction the parcel would lag behind the accelerating bed. The friction on the parcel carries it along with the cart.','sign'],
+     [['Opposite inertial push',b?1:-1,0],'The floor frame is inertial. No object supplies this extra push.','state-force'],
+     [['Motor thrust on parcel',b?-1:1,0],'The motor drives the cart. Follow the force through the only surface touching the parcel.','boundary']],
     'In the floor frame the parcel also accelerates. Locate the horizontal contact that can make it follow the cart.',
     'The bed supplies both an upward normal and static friction along the acceleration.',
     `Weight and the bed normal balance vertically. Static friction points ${b?'left':'right'} to accelerate the parcel with the cart. No relative slip is needed.`),
-  transfer:({b})=>many(
-    `A ${b?'lift platform':'weighing tray'} hangs from a single cable with a motor resting on top. Draw one boundary around the platform and motor together. Which actions cross it?`,
+  transfer:twoApplications(({b})=>many(
+    `A ${b?'lift platform':'weighing platform'} hangs from a single cable with a motor resting on top. Draw one boundary around the platform and motor together. Which actions cross it?`,
     ['Earth pulling on the motor','Earth pulling on the platform','Cable pulling upward on the platform'],
     [['Motor pressing on platform','The motor and its contact surface lie inside this combined system.','boundary'],
      ['Platform pushing on motor','A separate motor-only diagram would show this contact. The combined system includes both bodies.','boundary']],
     'Trace the outside of the platform and motor as one object.',
     'The cable and Earth lie outside. The interface under the motor lies inside.',
     'Both weights cross the boundary, as does the cable tension. The two interface forces cancel in the combined balance.',
-    {purpose:'model'}),
+    {purpose:'model'}), ({pick})=>{
+    const drive=pick('right','left','toward the loading dock','away from the loading dock')
+    return many(
+      `A motor on a trolley winds a cable anchored to a wall. The cable pulls the trolley ${drive} on a smooth level guide. Draw a boundary around the motor and trolley, leaving the cable and guide outside. Which forces belong in the balance?`,
+      [`Cable pulling ${drive} on the drum`,'Guide pushing up on the trolley','Earth pulling down on the motor and trolley'],[
+        ['Mounting bolts pulling the motor against the trolley','Both ends of each bolt attach to parts inside the boundary. Its forces cancel in the combined balance.','boundary'],
+        ['Wall pulling on the cable','That load acts on a cable outside the chosen boundary. Follow the tension to the drum.','boundary'],
+        ['Drum pulling on the cable','That is the partner force applied by the drum to a body outside the boundary.','action-reaction']],
+      'Trace each proposed force to the body that receives it.',
+      'The drum is inside the moving assembly. The cable is outside. Treat the motor mount as part of the assembly.',
+      'The external forces are the cable pull, guide reaction and combined weight. The motor mount carries load between two parts of the same assembly. Including its force on just one part would spoil the balance.',
+      {purpose:'model',assumptions:'The motor includes its winding drum. Horizontal cable, smooth guide, no other contacts or drives. Battery aboard. Neglect air resistance.'})
+  }),
   test1:({b})=>fbd(
-    b?'Use this contact record to isolate the small test sled. Draw one arrow per external action.':
-      'A test sled moves on a smooth horizontal floor. Its only tow rope rises up and to the right, pulling at 30° above horizontal. Include one arrow per force on the sled.',
+    b?'Use the contact record to isolate the moving sled. Select one arrow per external action.':
+      'A test sled stays in contact with a smooth horizontal floor. A taut tow rope pulls up and to the right at 30° above horizontal. Include one arrow per force on the sled.',
     'Sled',
     [['Weight',0,-1],['Floor normal',0,1],['Rope tension',b?-.8:Math.sqrt(3)/2,b?.6:.5]],
-    [[['Sliding resistance',b?1:-1,0],'The contact is modeled as smooth. No horizontal floor force is available.'],
-     [['Downward rope reaction',b?.8:-Math.sqrt(3)/2,b?-.6:-.5],'The sled exerts that reaction on the rope. Reverse it for the force from the rope.'],
-     [['Extra vertical tension component',0,1],'A diagonal arrow already contains that component. Drawing it again counts the same action twice.']],
+    [[['Sliding resistance',b?1:-1,0],'The floor is smooth. It can press upward on the sled, with no horizontal resistance.','support'],
+     [['Rope tension',b?.8:-Math.sqrt(3)/2,b?-.6:-.5],'That direction represents the sled pulling on the rope. Reverse the arrow for the force on the sled.','boundary'],
+     [['Vertical component of rope tension',0,1],'A diagonal arrow already contains that component. Drawing it again counts the same action twice.','projection']],
     'The rope pulls along itself. A smooth floor supplies a single normal force.',
     'Use one tension arrow in the stated direction and two vertical arrows from the floor and Earth.',
     `The only diagonal load is rope tension upward and ${b?'left':'right'}. The floor normal is upward and the weight is downward. A smooth floor supplies no friction.`,
@@ -82,19 +119,26 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
       'N',b?W+F:W-F,[
         [W,'The normal equals weight only when the other vertical forces sum to zero. Include the strap.','support'],
         [b?W-F:W+F,'Draw the strap force on the instrument. Its direction determines whether it relieves or increases the tray reaction.','sign']],
-      'Isolate the instrument. The tray reading is a contact force, not the weight of everything in sight.',
+      'Isolate the instrument. The tray reports a contact force. Include the strap as a separate action.',
       'Balance the three vertical arrows with zero vertical acceleration.',
       b?`The strap adds ${F} N downward, so the tray pushes up with ${W} + ${F} = ${W+F} N.`:
         `The strap carries ${F} N of the weight. The tray supplies ${W} − ${F} = ${W-F} N.`,
-      {label:'Normal force',min:0,...(b?{figure:table(['Instrument action','Vertical force'],[['Weight',W+' N down'],['Strap',F+' N down'],['Acceleration','Zero']],'Instrument resting on a horizontal tray.')}:{})})
+      {label:'Normal force',min:0,...(b?{figure:table(['Instrument record','Reading'],[['Weight',W+' N down'],['Strap',F+' N down'],['Acceleration','Zero']],'Instrument resting on a horizontal tray.')}:{})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `A ${b?'guide wheel':'slider'} contacts a rail and is pulled by a spring. Match each force on the part to its interaction partner.`,
     [['Rail on part','Part on rail'],['Spring on part','Part on spring'],['Earth on part','Part on Earth']],
     'Pair forces at the same interface. Exchanging a spring for a rail changes the interaction.',
     'Reverse the source and target of each named action.',
     'An interaction pair always involves the same two bodies. The partner of weight acts on Earth.',
-    'At each interface the actions are equal in magnitude and opposite in direction. Only the action received by the isolated part appears in its own force balance.'),
+    'At each interface the actions are equal in magnitude and opposite in direction. Only the action received by the isolated part appears in its own force balance.'), ()=>match(
+    'A load rests in an elevator suspended from a cable. Match each boundary to the upward external contact or tension force in its vertical balance.',
+    [['Load alone','Floor pushing on load'],['Car and load together','Cable pulling on car'],['Cable alone','Winch pulling on cable']],
+    'A force belongs to the balance only if its recipient lies inside the chosen boundary.',
+    'Keep the physical system fixed while changing the enclosure you draw.',
+    'The floor contact becomes internal when both load and car enter the boundary.',
+    'The floor supports the load. The cable supports the combined car and load. The winch pulls upward on the cable. A boundary change moves the external contact from one interface to the next.',
+    {assumptions:'Vertical cable, no counterweight, no vertical guide forces. The load stays in contact with the car floor.'})),
   exam:({b})=>one(
     `Two crates touching end to end accelerate together when the ${b?'rear':'left'} crate is pushed. You need the compression force at their interface. Which boundary makes it an external unknown while omitting the drive force?`,
     'Isolate the crate that never touches the drive.',
@@ -109,7 +153,7 @@ const diagram=book(physics+'5-7-drawing-free-body-diagrams',floor,{
 
 
 const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant throughout each observation.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A cart moves ${b?'left':'right'} at a steady speed along a straight level track. What is its net horizontal force?`,
     'Zero',
     [[b?'Leftward':'Rightward','A cart can coast with the drive off. Look for a change in velocity to determine net force.','state-force'],
@@ -117,19 +161,35 @@ const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant t
      ['Impossible to tell without the cart’s mass','The acceleration is zero. Multiplying zero by any finite mass gives the same result.','equilibrium']],
     'Pick two times and compare the signed velocities.',
     'Zero change in velocity over each time interval means zero acceleration.',
-    'The cart has a fixed velocity. Its horizontal force sum is ma = 0, even if a motor is actively balancing resistance.'),
-  concept:({b})=>one(
+    'The cart has a fixed velocity. Its horizontal force sum is ma = 0, even if a motor is actively balancing resistance.'), ()=>one(
+    'A test sled is moving left along a straight track. It slows continuously under a constant horizontal braking force. Which way does its net horizontal force point during braking?',
+    'To the right.',
+    [['To the left.','A leftward force would increase the magnitude of the leftward velocity.','velocity-force'],
+     ['The net force is zero.','A zero net force would leave the velocity unchanged. The sled is slowing.','equilibrium'],
+     ['The direction depends on the sled’s mass.','A positive mass scales the force required. It cannot reverse the direction of acceleration.','mass']],
+    'Compare a velocity of −5 m/s with a later value of −3 m/s.',
+    'The velocity becomes less negative. Use the sign of its change for the acceleration.',
+    'The acceleration points right as the leftward speed falls. A positive mass requires the net force to point right too.')),
+  concept:twoApplications(({b})=>one(
     `A light cart collides with a cart ${b?'four':'three'} times as massive. While the bumpers touch, which statement describes their interaction?`,
-    'The contact forces are equal and opposite. The lighter cart gets the larger acceleration from contact.',
+    'Equal and opposite forces give the lighter cart more acceleration.',
     [['The heavier cart exerts the larger contact force.','Both bumper forces belong to one interaction. Compare their effects on the two different masses.','interaction'],
      ['The force magnitudes and acceleration magnitudes must both match.','Divide the same force by each cart’s mass.','mass'],
      ['The forces cancel on each cart separately.','Draw a boundary around one cart. Only one side of the contact pair crosses it.','boundary']],
     'Separate the force the bumpers exchange from the motion that follows.',
     'Each cart receives one force of the same magnitude. Contact acceleration scales as 1/m.',
     `Newton’s third law gives matching force magnitudes. The lighter cart has ${b?'four':'three'} times the acceleration magnitude due to that force.`,
-    {source:physics+'5-5-newtons-third-law'}),
+    {source:physics+'5-5-newtons-third-law'}), ()=>one(
+    'Two identical carts are pushed along smooth horizontal rails by different constant forces. From rest, cart B reaches twice the speed in the same time. What does that imply?',
+    'B has twice the net force.',
+    [['B has four times the net force.','Kinetic energy scales with speed squared. Here the comparison uses velocity change over equal times.','energy-force'],
+     ['The net forces match because the masses match.','Equal mass ties the force ratio to the acceleration ratio. The accelerations differ.','mass'],
+     ['B has half the net force.','A larger velocity change over the same time needs a larger acceleration.','inversion']],
+    'Compare velocity changes over the shared interval.',
+    'Constant acceleration from rest is final velocity divided by elapsed time.',
+    'Cart B gains twice as much velocity in the same time. Its acceleration doubles. Equal masses then require a force ratio of two.')),
   apply:({pick})=>{
-    const m=pick(12,8,15,20), drive=pick(48,40,60,90), f=pick(12,16,30,10)
+    const m=pick(12,8,15,20), drive=pick(48,56,60,90), f=pick(12,16,30,10)
     return calc(
       `A cart of mass ${m} kg has a drive force of ${drive} N to the right and brake drag of ${f} N to the left. Find the signed acceleration.`,
       'm/s²',(drive-f)/m,[
@@ -142,7 +202,7 @@ const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant t
       {label:'Acceleration'})
   },
   debug:({b,pick})=>{
-    const m=pick(4,6,8,5), a=b?-2:2, g=10
+    const m=pick(4,7,8,5), a=b?-2:2, g=10
     return calc(
       `An instrument of mass ${m} kg rides on a lift accelerating ${b?'down':'up'} at 2 m/s². A calculation sets the normal force equal to weight throughout the ride. Correct the scale reading in newtons. Use g = 10 m/s².`,
       'N',m*(g+a),[
@@ -167,7 +227,7 @@ const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant t
       `The sled needs ${u/t} m/s² of deceleration or ${m*u/t} N of total resistance. The brake supplies ${m*u/t} − ${f} = ${brake} N.`,
       {label:'Added brake force',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const a=pick(2,4,3), F=pick(100,180,120), m=pick(12,15,8)
     return calc(
       `A linear motor delivers at most ${F} N after all losses. Its moving table alone has mass ${m} kg. What payload can the table carry at most if every move must reach at least ${a} m/s² of horizontal acceleration?`,
@@ -178,19 +238,31 @@ const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant t
       'The required net force is (mtable + mpayload)a. Set it equal to the available force at the limit.',
       `Total moving mass may reach ${F}/${a} = ${F/a} kg. After accounting for ${m} kg of table, ${F/a-m} kg remains for the payload.`,
       {label:'Payload limit',min:0})
-  },
+  }, ({pick})=>{
+    const m=pick(12,18,25), resistance=pick(6,9,20), a=pick(3,4,2)
+    return calc(
+      'A sled crosses the same timing gate twice at the same rightward speed. The drive setting changes between runs. Use the log to infer the mass of the moving assembly.',
+      'kg',m,[
+        [(m*a+resistance)/a,'Dividing the second drive force by acceleration treats the drive as the net force. Check the steady-speed run.','net-force'],
+        [resistance/a,'At steady speed the drive balances drag. The accelerating run has a different unbalanced force.','boundary'],
+        [1/m,'Force per unit acceleration has the dimensions of mass. Check which change goes in the numerator.','inversion']],
+      'In one run the drive works without changing the sled’s speed. What balances that force?',
+      'At the same speed the resisting force repeats. Subtract the two horizontal force balances to eliminate it.',
+      `The steady run establishes ${resistance} N of drag. The accelerating run supplies ${m*a} N beyond that drag. A net ${m*a} N at ${a} m/s² implies ${m} kg.`,
+      {label:'Moving mass',min:0,figure:table(['Run','Drive right (N)','Acceleration right (m/s²)'],[['Steady',resistance,0],['Accelerating',m*a+resistance,a]],'Two passes through the same gate.'),assumptions:'Same moving mass on both runs. The only resistance acts left and depends on speed alone. The gate is fixed to the level floor.'})
+  }),
   test1:({b,pick})=>{
     const m=pick(10,12,8), a=b?-3:2, t=b?2:4, u=b?9:1
     return calc(
       b?`The cart in this velocity record has a mass of ${m} kg. Find the signed net horizontal force.`:
-        `Find the signed net horizontal force on the ${m} kg carriage using the velocity samples. Acceleration is constant.`,
+        `A carriage of mass ${m} kg accelerates uniformly from +${u} to +${u+a*t} m/s in ${t} s. Find the signed net horizontal force.`,
       'N',m*a,[
         [m*(u+a*t)/t,'The initial velocity is nonzero. Work with the difference of readings.','initial-condition'],
         [m*a*t,'This is the momentum change. Spread it over the duration of the recorded segment.','dimension']],
       'Read acceleration as the change in velocity per second.',
       'Multiply the signed slope by the recorded mass.',
       `Acceleration is (${u+a*t} − ${u})/${t} = ${a} m/s². The net force is ${m} × (${a}) = ${m*a} N.`,
-      {label:'Net force',figure:b?plot('Time (s)','Velocity (m/s)',[[0,u],[t,u+a*t]],'A uniform braking interval.'):table(['Time (s)','Velocity (m/s)'],[[0,u],[t,u+a*t]],'Start and end readings.')})
+      {label:'Net force',figure:b?plot('Time (s)','Velocity (m/s)',[[0,u],[t,u+a*t]],'A uniform braking interval.'):undefined})
   },
   test2:({b,pick})=>{
     const m1=pick(3,5,6), m2=pick(7,4,9), F=(m1+m2)*(b?3:2)
@@ -229,7 +301,7 @@ const second=book(physics+'5-3-newtons-second-law',floor+' Mass stays constant t
 
 
 const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and count work that adds kinetic energy as positive. Neglect losses and rotating inertia unless specified.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A smooth horizontal track supports a ${b?'moving cart':'sliding package'}. How much work does its upward normal force do over the horizontal travel?`,
     'Zero, since the normal is perpendicular to the displacement.',
     [['Positive work because the force points up.','A vertical arrow has no component along the horizontal path.','projection'],
@@ -237,7 +309,15 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
      ['Work equals the normal force times the distance.','That product requires a force parallel to travel.','projection']],
     'Project the normal force onto the direction of motion.',
     'Work for a constant force is Fd cos θ. The angle here is 90°.',
-    'The normal holds the carriage up. Its vertical point of application has no vertical motion, so it transfers zero work over this segment.'),
+    'The normal holds the carriage up. Its vertical point of application has no vertical motion, so it transfers zero work over this segment.'), ()=>one(
+    'A lift lowers a crate at constant speed. The crate stays on the platform. What is the sign of the work done on the crate by the platform during the descent?',
+    'Negative. The support force opposes travel.',
+    [['Zero. The speed is constant.','Constant speed makes total work zero. Separate the work done by gravity and by the platform.','net-work'],
+     ['Positive. The platform supports the weight.','The force points up and the displacement points down. A positive upward force need not do positive work.','sign'],
+     ['Zero. A normal force cannot do work.','The contact surface moves. The upward force and downward displacement are collinear.','moving-support']],
+    'Follow the contact point on the crate in the floor frame.',
+    'The platform pushes up during a downward displacement. The angle between the two vectors is 180°.',
+    'Support work is negative because the force opposes the displacement. Gravity does equal positive work, so the speed stays constant.')),
   concept:({b})=>one(
     `A brake system is tested twice on the same cart. The starting speed ${b?'triples':'doubles'} before the second stop. Both stops end at rest. What happens to the energy that must be removed?`,
     b?'It grows ninefold.':'It grows fourfold.',
@@ -285,7 +365,7 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
       `The cart starts with ${W} J. A brake working through ${d} m must provide ${W}/${d} = ${fmt(W/d)} N against the motion.`,
       {min:0,label:'Brake force'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const m=pick(18,25,30), h=pick(2,1.2,1.5), t=pick(3,4,5), eta=pick(.75,.8,.6)
     const P=m*10*h/t/eta
     return calc(
@@ -297,7 +377,20 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
       'Power at the cable is mgh/t. Divide by the fraction of input that reaches the prop.',
       `The prop gains ${m*10*h} J. Cable output is ${fmt(P*eta)} W. The electrical input is ${fmt(P*eta)}/${eta} = ${fmt(P)} W.`,
       {source:physics+'7-4-power',label:'Input power',min:0,assumptions:'The stated drive efficiency includes all conversion losses. Steady lift on Earth for this exercise.'})
-  },
+  }, ({pick})=>{
+    const m=pick(12,24,16), h=pick(1.5,2,1.2), v=pick(4,5,3)
+    const supplied=m*10*h, final=m*v*v/2
+    return calc(
+      `A parcel of mass ${m} kg starts from rest on a chute and drops ${h} m vertically. It leaves at ${v} m/s. How much mechanical energy was dissipated in the slide?`,
+      'J',supplied-final,[
+        [supplied,'This is the work supplied by gravity. The parcel leaves with some of that energy in motion.','energy-balance'],
+        [final,'That is the kinetic energy remaining at the outlet. Compare it with the available drop energy.','energy-balance'],
+        [supplied+final,'The parcel trades gravitational energy for both motion and heating. Both come out of the same supply.','sign']],
+      'Compare the actual exit with an ideal slide that converts the entire loss in height into motion.',
+      'Gravity supplies mgh. At the bottom, ½mv² remains as kinetic energy. The rest was dissipated.',
+      `The drop supplies ${supplied} J. The parcel leaves with ${fmt(final)} J of kinetic energy, so ${fmt(supplied-final)} J was dissipated. A perfectly smooth chute would give zero loss.`,
+      {label:'Dissipated energy',min:0,assumptions:'Use g = 10 m/s². The parcel slides without rotating. Friction is the only dissipative force. The chute is stationary.'})
+  }),
   test1:({b,pick})=>{
     const m=pick(10,20,30), start=b?5:2, end=b?2:4
     const W=m*(end**2-start**2)/2
@@ -315,7 +408,7 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
   test2:({b,pick})=>{
     const x=b?.3:.2, F=pick(200,300,400)
     return calc(
-      b?'A spring load increases linearly with compression. Use the test points to find the work supplied to the spring.':
+      b?`A press compresses an initially unloaded spring through ${x} m. The force rises linearly to ${F} N. How much work does the press supply to the spring?`:
         'Use the force versus compression trace to find the work supplied to the spring over this stroke.',
       'J',F*x/2,[
         [F*x,'The spring starts unloaded. A rectangle at final force doubles the actual area.','integration'],
@@ -323,16 +416,22 @@ const energy=book(physics+'7-3-work-energy-theorem','Use the floor frame and cou
       'Estimate the typical force over the stroke before multiplying by distance.',
       'The triangle area is half the final force times the final compression.',
       `A linear increase from zero to ${F} N gives a mean force of ${F/2} N. Over ${x} m the input work is ${fmt(F*x/2)} J.`,
-      {purpose:'interpretation',label:'Work supplied',figure:b?table(['Compression (m)','Force (N)'],[[0,0],[x/2,F/2],[x,F]],'Quasi-static compression test.'):plot('Compression (m)','Force (N)',[[0,0],[x,F]],'Linear loading stroke.')})
+      {purpose:'interpretation',label:'Work supplied',figure:b?undefined:plot('Compression (m)','Force (N)',[[0,0],[x,F]],'Linear loading stroke.')})
   },
-  mixed:({b})=>match(
-    `A ${b?'brake test':'drive test'} plots three records. Pair each operation with the mechanical quantity it yields. All traces use the same line of motion.`,
-    [['Area under force vs. distance','Work'],['Force times instantaneous velocity','Power'],['Area under force vs. time','Impulse']],
+  mixed:twoApplications(({b})=>match(
+    `A ${b?'brake test':'drive test'} plots three records. Pair each operation with the mechanical quantity it yields. The cart moves in the +x direction throughout. Force means the signed x component.`,
+    [['Signed area under force vs. position','Work'],['Force times instantaneous velocity','Power'],['Signed area under force vs. time','Impulse']],
     'A distance axis gives newton meters when multiplied by force. An instantaneous speed gives newton meters per second.',
     'Multiply the vertical and horizontal units to identify each area.',
     'Joules measure work. Watts measure how quickly a force transfers that work. Newton seconds measure momentum transfer.',
     'An area in N·m is work, a product in N·m/s is power, and an area in N·s is impulse. Check the horizontal axis before using an integral.',
-    {source:physics+'7-4-power'}),
+    {source:physics+'7-4-power'}), ()=>match(
+    'A winch lifts a load steadily, holds it fixed, then lowers it steadily. Match each phase to the work done by cable tension on the load.',
+    [['Lifting','Positive work'],['Holding','Zero work'],['Lowering','Negative work']],
+    'A taut cable still exerts tension when a load stands still. Work also requires displacement.',
+    'The cable tension on the load points upward throughout.',
+    'Compare the direction of each displacement with tension.',
+    'Tension helps the upward displacement, acts through zero distance during the hold and opposes the downward displacement. The net work during steady motion is zero because gravity also acts.')),
   exam:({b,pick})=>{
     const P=pick(400,800,600), d=b?4:2
     return one(
@@ -361,7 +460,7 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
     `The cart loses its original ${b?'leftward':'rightward'} momentum. The net impulse therefore points ${b?'right':'left'}.`),
   concept:({b})=>one(
     `A soft bumper stretches the stop to ${b?'three':'two'} times its original duration. The same cart enters at the same speed and still comes to rest without bounce. What is guaranteed?`,
-    `Average force magnitude falls to ${b?'one third':'one half'} of the former value.`,
+    `The magnitude of the mean force falls to ${b?'one third':'one half'} of the former value.`,
     [[`Peak force falls to ${b?'one third':'one half'} of its former value regardless of pulse shape.`,'A narrow spike can sit on a long, low pulse. Duration and area alone cannot set its peak.','peak-average'],
      ['Stopping impulse decreases by that same factor.','The two runs have the same start and end momentum.','force-impulse'],
      ['Average force stays fixed because the same energy is lost.','A time average depends on momentum change divided by elapsed time.','energy-momentum']],
@@ -408,7 +507,7 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
       `The pulse area is ${fmt(t*F/2)} N·s. Starting at rest, the cart reaches ${fmt(t*F/2)}/${m} = ${fmt(v)} m/s.`,
       {label:'Exit velocity',figure:plot('Time (s)','Net force (N)',[[0,0],[t/2,F],[t,0]],'A triangular push.')})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const m=pick(12,8,9), p=pick(3,2,6), v=pick(5,6,4)
     return calc(
       `A mail trolley of mass ${m} kg rolls at +${v} m/s beneath a chute. A sack of mass ${p} kg drops vertically into the trolley and stays aboard. The wheels roll freely. Find the common horizontal speed immediately afterward.`,
@@ -418,8 +517,21 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
       'Draw a boundary around sack and trolley during the catch. The chute supplies no horizontal push.',
       'Initial horizontal momentum is mv. After the catch both masses travel together.',
       `The trolley brings ${m*v} kg·m/s. Share this between ${m+p} kg to get ${fmt(m*v/(m+p))} m/s. Kinetic energy can decrease in the catch.`,
-      {source:physics+'9-3-conservation-of-linear-momentum',min:0,label:'Combined speed',assumptions:'Negligible external horizontal impulse during the catch. Vertical motion can transfer momentum to the track.'})
-  },
+      {source:physics+'9-3-conservation-of-linear-momentum',min:0,label:'Combined speed',assumptions:'Neglect wheel inertia and external horizontal impulse during the catch. Vertical motion can transfer momentum to the track.'})
+  }, ({pick})=>{
+    const mass=pick(6,8,10), other=pick(2,3,4), relative=pick(4,5.5,7)
+    const left=-other*relative/(mass+other)
+    return calc(
+      `A latch releases two test carts initially at rest together. The left cart has mass ${mass} kg and the right one ${other} kg. Their separation grows at ${relative} m/s. Find the left cart’s signed velocity.`,
+      'm/s',left,[
+        [-left,'The left cart moves away from the right cart in the negative direction.','sign'],
+        [-other*relative/mass,'The sensor gives the rate at which the gap grows. Both cart motions contribute to that reading.','relative-motion'],
+        [-relative/2,'Equal speed magnitudes would conserve momentum here only if the two masses were equal.','mass-ratio']],
+      'The carts have opposite momenta. Their speeds add to the measured separation rate.',
+      `Write ${mass}vₗ + ${other}vᵣ = 0 and vᵣ − vₗ = ${relative}. Eliminate the rightward velocity.`,
+      `Substituting vᵣ = vₗ + ${relative} gives vₗ = −${other} × ${relative}/${mass+other} = ${fmt(left)} m/s. The lighter cart goes right at ${fmt(relative+left)} m/s.`,
+      {label:'Left velocity',source:physics+'9-3-conservation-of-linear-momentum',assumptions:'Right is positive. A light spring inside the pair drives separation. Neglect horizontal external impulse and wheel inertia.'})
+  }),
   test1:({b,pick})=>{
     const J=pick(20,30,18), t=b?.2:.1
     return calc(
@@ -447,7 +559,7 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
       `The momentum history in kg·m/s is ${sign*J}, ${-sign*J/2}, then ${-sign*J/4}. The final sign points ${b?'right':'left'}. The latch reduces the rebound without arresting it.`,
       {purpose:'interpretation',...(b?{figure:table(['Stage','Signed impulse (N·s)'],[['Bumper',1.5*J],['Latch',-J/4]],'Horizontal pulse record, in time order.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A brief ${b?'bumper impact':'latch engagement'} has an irregular force history. The logger stores only the total impulse and contact duration. Which additional result can be recovered exactly?`,
     'Signed average force over contact',
     [['Peak contact force','Many differently shaped pulses fit the same duration and area. A narrow spike can change the peak.','peak-average'],
@@ -456,7 +568,16 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
     'Inspect the available dimensions. Dividing impulse by time leaves units of force.',
     'The constant force giving the same impulse over the same contact interval is the mean.',
     'Average force equals total signed impulse divided by contact duration. The peak and its timestamp require information about the waveform.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A force sensor stores the peak and duration of a latch pulse but loses its shape. Which additional record would let you recover the exact signed impulse?',
+    'The signed mean force over that pulse.',
+    [['The time of the highest peak.','Moving the peak does not fix the area on either side of it.','peak-average'],
+     ['The largest speed seen at any instant.','A single speed omits mass and the two endpoint velocities needed for a momentum change.','momentum'],
+     ['The force reading immediately before contact.','That value lies outside the lost interval. It gives no measure of its area.','interval']],
+    'Compare a rectangular pulse and a triangular pulse with the same peak and width.',
+    'Find a quantity that, multiplied by contact duration, gives the full signed area.',
+    'The mean force is the signed pulse area divided by duration. Multiplying that mean by the known duration recovers impulse even if the original pulse contained several peaks.',
+    {purpose:'model'})),
   exam:({b})=>one(
     `Two isolated carts latch together. The heavier cart was initially ${b?'moving left':'at rest'}. Which statement must hold through their horizontal collision?`,
     'The pair’s total horizontal momentum is unchanged.',

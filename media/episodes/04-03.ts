@@ -33,7 +33,7 @@ const episode:Episode={
         'Ignore its weight and let each end turn freely on a pin.',
         'Those two pin forces have to be equal and opposite.',
         'If they acted along different lines, the bar would have a turning moment.',
-        'So both forces act along the bar. We call it a two force member.',
+        'So both forces act along the bar. We call it a two-force member.',
       ],
     },
     {
@@ -60,6 +60,8 @@ const episode:Episode={
         say('That gives 600 N horizontally and 300 N vertically.', 'That gives six hundred newtons horizontally and three hundred newtons vertically.'),
         say('Combine those perpendicular components to get about 671 N.', 'Combine those perpendicular components to get about six hundred seventy one newtons.'),
         'One bar carries more force than the entire lamp weighs.',
+        say('Compare the original 2 m rise. There the rafter was at 45°.', 'Compare the original two meter rise. There the rafter was at forty five degrees.'),
+        say('It needed only 424 N of compression to deliver the same upward push.', 'It needed only four hundred twenty four newtons of compression to deliver the same upward push.'),
       ],
     },
     {

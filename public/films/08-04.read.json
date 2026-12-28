@@ -1,6 +1,6 @@
 {
   "id": "08-04",
-  "version": "b38be04afab37593",
+  "version": "94d91bb331738899",
   "title": "A joint at the two ends of the wrench range",
   "chapters": [
     {
@@ -78,8 +78,10 @@
         "The amplitude is about 17 MPa. The mean is about 193.",
         "In a modified Goodman check, divide amplitude by endurance strength.",
         "Divide mean stress by ultimate strength.",
+        "Our teaching values are 100 MPa for endurance and 800 MPa for ultimate.",
         "Together these fractions add up to about 0.41.",
-        "Increasing preload while contact holds raises the mean and leaves the range alone."
+        "Increasing preload while contact holds raises the mean and leaves the range alone.",
+        "These strengths apply only to the example."
       ],
       "figure": {
         "camera": "diagram",
@@ -126,18 +128,19 @@
         "More torque pushes the mean too high for this exercise.",
         "Go far enough the other way and separation makes the alternating stress jump.",
         "Now the weakest tightening governs both checks.",
-        "This screen cannot tell us how many cycles a threaded bolt will survive."
+        "This screen cannot tell us how many cycles a threaded bolt will survive.",
+        "A real assessment also needs thread geometry and the loading history."
       ],
       "figure": {
         "camera": "diagram",
         "preset": {
-          "torque": 22,
+          "torque": 14,
           "scatter": 20,
           "fraction": 0.2,
           "minimum": 1,
           "maximum": 11
         },
-        "fraction": 0.5
+        "fraction": 1
       }
     }
   ],
@@ -153,7 +156,7 @@
     },
     {
       "label": "Fairfield University ME 311, fluctuating stress fatigue",
-      "url": "https://www.faculty.fairfield.edu/wdornfeld/ME311/FluctuatingFatigue.pdf"
+      "url": "https://faculty.fairfield.edu/wdornfeld/ME311/FluctuatingFatigue.pdf#page=2"
     }
   ]
 }

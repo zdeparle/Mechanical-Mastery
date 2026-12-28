@@ -1,12 +1,12 @@
 
 import { axial, joint, gearPair, preloadBounds } from '../rigs/physics'
 import { goodman, stressCycle } from './relations'
-import { book, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
+import { book, twoApplications, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const pair='External spur gears with fixed parallel shafts and no tooth skipping. View both shafts from the same side. Counterclockwise is positive. Use speed and torque magnitudes in power calculations.'
 const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A wheel with ${b?48:36} teeth turns clockwise and directly drives a pinion with ${b?24:18} teeth. How does the pinion turn?`,
     'Counterclockwise at twice the speed',
     [['Clockwise at twice the speed','The teeth push on opposite sides of the two shaft centers. Trace the motion at the mesh.','sign'],
@@ -14,15 +14,34 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
      ['Counterclockwise at the same speed','The two pitch circles share a tangential speed. Their radii differ.','radius']],
     'Follow the tooth leaving the contact point on each wheel.',
     'Each turn of the driver feeds two full pinions’ worth of teeth through one external mesh.',
-    'The pinion turns counterclockwise because there is one external mesh. A full pass of the large wheel carries twice the pinion’s tooth count.'),
-  concept:({pick})=>many(
+    'The pinion turns counterclockwise because there is one external mesh. A full pass of the large wheel carries twice the pinion’s tooth count.'), ({pick})=>{
+    const n=pick(18,20,24), factor=pick(3,2,4), fraction=pick('third','half','quarter'), turns=pick('Three','Two','Four')
+    return one(
+      `A pinion with ${n} teeth turns counterclockwise through one full turn. It meshes directly with a wheel of ${factor*n} teeth. What rotation does the wheel complete?`,
+      `One ${fraction} of a turn clockwise.`,
+      [[`One ${fraction} of a turn counterclockwise.`,'One external mesh reverses direction when both gears are viewed from the same side.','direction'],
+       [`${turns} turns clockwise.`,'A larger wheel has more teeth to move past the mesh per revolution. The pinion advances only a fraction of that count.','ratio'],
+       ['One full turn clockwise.','Equal turns would require equal tooth counts. Count teeth passing the contact on each wheel.','tooth-count']],
+      'Follow the passage of teeth through one mesh.',
+      `One input turn advances ${n} teeth on each gear. Divide by the output tooth count.`,
+      `${n} of the wheel’s ${factor*n} teeth pass the contact. That is one ${fraction} of a turn, clockwise because the external mesh reverses rotation.`)
+  }),
+  concept:twoApplications(({pick})=>many(
     `The input shaft is speed controlled and delivers constant torque. The same gear pair warms up and its efficiency falls from 96% to ${pick(91,88,90)}%. Which readings change at steady state?`,
     ['Output torque falls','Power lost in the drive rises'],
     [['Output speed falls','Each input turn still advances the same number of teeth. The shafts remain engaged.','power-speed'],
      ['Input power rises','The motor is delivering the same torque at the same speed. Multiply the two.','boundary']],
     'Separate the measurements set by the mesh from those set by power flow.',
     'At fixed ratio and input speed, lower delivered power means less output torque.',
-    'Each revolution still advances the same teeth. With fixed input power and output speed, a larger share of the power becomes loss and less torque reaches the load.'),
+    'Each revolution still advances the same teeth. With fixed input power and output speed, a larger share of the power becomes loss and less torque reaches the load.'), ()=>many(
+    'A technician inserts one external idler between a motor pinion and an output gear. Both end gears, input speed and input torque stay fixed. Each mesh passes 95% of its incoming power. Which changes follow?',
+    ['The output reverses relative to its old direction.','The output torque magnitude falls.'],
+    [['The output speed magnitude falls by 5%.','Power loss enters torque at a fixed kinematic speed ratio. Tooth counts still determine speed.','loss-speed'],
+     ['The idler tooth count now sets the overall ratio.','Its tooth count appears once above and once below the line when the two ratios are multiplied.','idler'],
+     ['The output power stays unchanged.','The second mesh passes only 95% of the power remaining after the first.','efficiency']],
+    'First count the external meshes. Then track one unit of input power through them.',
+    'The end-to-end speed magnitude ratio stays fixed. Efficiency changes from 0.95 to 0.95².',
+    'Two meshes give the same sense as the input, reversing the previous output. Less power at the same speed magnitude gives less delivered torque.')),
   apply:({pick})=>{
     const z=pick(18,20,24), r=pick(3,4,2), w=pick(90,120,100), T=pick(4,3,6), eta=pick(.9,.85,.8)
     const out=gearPair({driver:z,driven:z*r,speed:w*30/Math.PI,torque:T,efficiency:eta,idler:0})
@@ -62,7 +81,7 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       `The intermediate shaft turns at ${speed/3} rpm. Its pinion has half as many teeth as the final wheel, giving ${speed/6} rpm.`,
       {label:'Final speed',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const d=pick(80,60,100), force=pick(180,240,200), eta=pick(.9,.8,.85)
     const demand=force*d/2000
     return calc(
@@ -75,7 +94,20 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       'The pinion torque is five times the motor torque times efficiency.',
       `The pinion needs ${force} × ${d/2000} = ${fmt(demand)} N·m. The corresponding motor torque is ${fmt(demand)}/(5 × ${eta}) ≈ ${fmt(demand/(5*eta))} N·m.`,
       {min:0,label:'Motor torque',assumptions:'Steady motion. The reducer efficiency includes all drive losses upstream of an ideal rack and pinion.'})
-  },
+  }, ({pick})=>{
+    const driver=pick(20,18,24), wheel=pick(60,72,84), ticks=pick(1200,1600,2000), angle=pick(45,36,54)
+    const command= -ticks*angle*wheel/(360*driver)
+    return calc(
+      `A rotary table must index +${angle}°. Its ${wheel}-tooth wheel meshes directly with a motor pinion of ${driver} teeth. The motor encoder gives ${ticks} counts per turn. What signed motor count commands this move?`,
+      'count',command,[
+        [-command,'One external mesh reverses the rotation. The pinion must turn clockwise for this table move.','sign'],
+        [-ticks*angle/360,'That is the encoder count for an equal-angle motor turn. The larger output gear moves through a smaller angle.','ratio'],
+        [command*(driver/wheel)**2,'One turn of the small pinion only advances the large gear partway. The motor sweeps the greater angle.','inversion']],
+      'Compare tooth travel around the two pitch circles. The same number of teeth must pass the contact.',
+      'Motor turns equal the negative table turns multiplied by wheel teeth over pinion teeth. Then apply the counts per motor turn.',
+      `The table rotates ${angle}/360 of a turn. The motor must turn −${wheel}/${driver} times that amount, giving ${fmt(command)} counts. Efficiency changes the needed torque while the tooth counts set this command.`,
+      {label:'Motor command',abs:0,rel:0,assumptions:'One external gear mesh without backlash. View both shafts from the same side. Counterclockwise is positive. The encoder counts directly on the motor shaft.'})
+  }),
   test1:({b,pick})=>{
     const r=b?3:4, T=pick(2,4,6), eta=b?.8:.9, t=Number(fmt(T*r*eta))
     return calc(
@@ -105,7 +137,7 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       {purpose:'model',...(b?{figure:table(['Stock (teeth)','Input','Efficiency','Required output'],[[options.map(x=>x*z).join(', '),'3 N·m at 1600 rpm','90%','≥ 10 N·m and ≥ 370 rpm']],'Candidate driven wheels and minimum torque and speed.')}:{})})
   },
   mixed:({pick})=>{
-    const P=pick(2,3,1.5), t=pick(3,2,5)
+    const P=pick(2,3,1.5), t=pick(3,4,5)
     return calc(
       `Two successive stages pass 90% and 80% of the power entering each. A motor feeds ${P} kW for ${t} minutes. How much energy does the gearbox dissipate?`,
       'kJ',P*t*60*.28,[
@@ -143,7 +175,7 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
       `${F} kN divided by ${k} kN/mm gives ${fmt(F/k)} mm of elastic stretch.`,
       {min:0,label:'Stretch'})
   },
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `Two nominally identical bolts reach the same final torque. One had ${b?'a different washer finish':'a lubricant on the threads'}. Why can their measured stretches differ?`,
     'The change can alter friction and the torque needed for a given preload.',
     [['Final torque fixes the stored elastic energy regardless of friction.','The wrench also does work against thread and seating friction. Final torque is only one point on the tightening curve.','friction'],
@@ -151,7 +183,16 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
      ['The bolt with less friction must develop less axial force.','At fixed T and d, lowering K increases T/(Kd).','inversion']],
     'Trace where the wrench work goes at the sliding surfaces.',
     'For fixed diameter, a change in K alters the ratio of torque to bolt tension.',
-    'Thread and bearing friction affect how much torque produces a given tension. Even at the same setting, the two bolts can stretch by different amounts.'),
+    'Thread and bearing friction affect how much torque produces a given tension. Even at the same setting, the two bolts can stretch by different amounts.'), ()=>one(
+    'Two bolts of the same material and effective section reach the same measured tension. One has twice the elastic length. How do their elastic extensions compare?',
+    'The longer bolt extends twice as far.',
+    [['They extend equally because the tensions match.','Equal tension over equal area gives equal stress and strain. Extension also uses the original length.','strain-extension'],
+     ['The longer bolt extends half as far.','Lengthening the same section makes it more compliant. Compare changes in length under equal load.','inversion'],
+     ['The shorter bolt must have greater stress.','The two cross sections and applied forces match. Length does not enter average axial stress.','stress']],
+    'Imagine two short sections connected end to end.',
+    'Each section stretches by FL/(EA) under the same force.',
+    'Doubling the elastic length doubles extension at a given tension. Stretch measurements must be interpreted with the correct elastic length.',
+    {source:'https://mechref.engr.illinois.edu/sol/axial.html'})),
   apply:({pick})=>{
     const T=pick(24,32,30), d=pick(10,8,12), K=pick(.2,.25,.16)
     const load=preloadBounds(T,K,0,d/1000).nominal/1000
@@ -193,7 +234,7 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
       `The axial stiffness is ${fmt(k/1e6)} kN/mm. A stretch of ${x} mm therefore corresponds to ${fmt(F)} kN.`,
       {min:0,label:'Bolt tension',assumptions:'A uniform elastic section represents the whole measured length. The temperature is fixed and the elongation is tensile.'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const k=pick(180,250,150), F=pick(15,18,12), settlement=pick(12,20,16)
     const loss=k*settlement/1000
     return calc(
@@ -206,7 +247,20 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
       `The rod contracts by ${settlement/1000} mm. Multiply this by its stiffness for the force lost.`,
       `Settlement removes ${fmt(loss)} kN. The remaining tension is ${F} − ${fmt(loss)} = ${fmt(F-loss)} kN.`,
       {min:0,label:'Remaining tension',assumptions:'The blocks and seated coating are rigid except for the specified permanent thickness loss. Temperature is constant and the faces stay in contact.'})
-  },
+  }, ({pick})=>{
+    const initial=pick(14,10,18), growth=pick(32,45,24), bolt=pick(12,18,9), k=pick(160,150,200)
+    const add=k*(growth-bolt)/1000
+    return calc(
+      `A preloaded bolt starts at ${initial} kN tension. During warmup the clamped stack grows ${growth} μm, while a free bolt would grow ${bolt} μm. Its axial stiffness is ${k} kN/mm. Find the new tension.`,
+      'kN',initial+add,[
+        [initial+k*growth/1000,'Some of the extra length comes from stress-free expansion of the bolt itself. Only the difference creates extra elastic strain.','thermal-strain'],
+        [initial-add,'The stack grows more than the free bolt. Holding the ends against the stack stretches the bolt farther.','sign'],
+        [add,'That is the tension increase. The initial tension still acts.','initial-condition']],
+      'Compare the new head-to-nut distance with the length the heated bolt would choose without load.',
+      'Deduct the free bolt growth from the imposed stack growth. Convert the remaining extension to millimeters before using stiffness.',
+      `The additional elastic extension is ${growth-bolt} μm, giving ${fmt(add)} kN more tension. The total becomes ${fmt(initial+add)} kN. Equal free thermal growths would leave the preload unchanged.`,
+      {label:'Warm tension',min:0,assumptions:'The stack imposes its thermal growth without elastic compression. Fixed nut, constant bolt stiffness, closed faces and no relaxation. All readings describe a teaching fixture.'})
+  }),
   test1:({b,pick})=>{
     const k=pick(150,180,200), d=b?8:10, T=b?24:30, minimum=b?10:12, K=.2
     const initial=preloadBounds(T,K,0,d/1000).nominal/1000
@@ -237,7 +291,7 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
       `T ≥ ${high} × ${Fmin} × ${d} = ${fmt(a)} N·m and T ≤ ${low} × ${Fmax} × ${d} = ${fmt(z)} N·m. The overlap covers both extremes.`,
       {purpose:'model',...(b?{figure:table(['Diameter','K range','Required tension'],[[d+' mm','0.18–0.25','10–16 kN']],'Installation limits for the classroom fixture.')}:{})})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `An operator wants to transfer a torque calibration to a new batch of ${b?'coated washers':'plated screws'}. Which observations would directly check the resulting preload?`,
     ['A calibrated force washer in a representative test stack','Elastic stretch measured over a section of known stiffness'],
     [['Another torque wrench reads the same final torque.','Two agreeing wrenches can share the same unknown conversion from torque to tension.','friction'],
@@ -245,7 +299,15 @@ const stretch=book(hardware,'Elastic axial loading with the empirical nut-factor
     'Seek an independent measurement along the bolt axis.',
     'One instrument measures force. The other gives force after multiplying deformation by stiffness.',
     'A representative force measurement and a calibrated stretch measurement each test the tension estimate. Matching torque or size alone cannot check the new friction conditions.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>many(
+    'A torque-controlled fixture must hit the same nominal tension after a hardware change. Which changes alone increase the torque predicted by T = KFd?',
+    ['A larger measured nut factor K','A larger nominal thread diameter d'],
+    [['A longer elastic length at the same K and d','That increases extension at a given force. Length does not enter this empirical torque estimate.','stiffness'],
+     ['A lower K after a coating change','The torque scales directly with K at the specified tension.','inversion']],
+    'Hold F fixed and compare each product with the original one.',
+    'Compare the ratios Knew/Kold and dnew/dold one at a time.',
+    'Increasing K or d raises the predicted torque for fixed tension. The estimate still needs calibration if the coating or hardware changes.',
+    {purpose:'model'})),
   exam:({pick})=>{
     const d=pick(10,8,12), F=pick(14,16,12), K=pick(.18,.22,.16), T=K*d*F
     return calc(
@@ -329,7 +391,7 @@ const contact=book(bolted,axialJoint,{
       `F = ${P}/${fmt(1-C)} = ${fmt(F)} kN. At that point the bolt tension also equals ${fmt(F)} kN.`,
       {min:0,label:'Opening load'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const A=pick(5000,8000,10000), C=pick(.2,.25,.3), P=pick(8,10,12), needed=2
     const p=(P-needed)*1000/((1-C)*A)
     return calc(
@@ -342,7 +404,20 @@ const contact=book(bolted,axialJoint,{
       `The seal can lose ${P-needed} kN of squeeze. Set (1 − C)pA equal to that loss in newtons.`,
       `The allowed thrust is ${P-needed}/${fmt(1-C)} = ${fmt((P-needed)/(1-C))} kN. Over ${A} mm² this gives ${fmt(p)} MPa gauge. The model omits leakage and local lid bending.`,
       {min:0,label:'Gauge pressure',assumptions:'Classroom model of a rigid lid with uniform pressure, a central load path and a specified spring fraction. Atmospheric pressure acts outside. The seal criterion is fictional.'})
-  },
+  }, ({pick})=>{
+    const pull=pick(38,60,48), initial=pick(10,12,8), C=pick(.2,.25,.3), keep=pick(2,3,2)
+    const n=Math.ceil((1-C)*pull/(initial-keep))
+    return calc(
+      `A rigid flange uses identical bolts at ${initial} kN preload each. A central pull of ${pull} kN divides equally among them. With C = ${C}, what is the fewest bolts that leave at least ${keep} kN of clamp per bolt?`,
+      'count',n,[
+        [n-1,'This arrangement gives each bolt a larger share of the pull. Check the remaining clamp per bolt against the stated minimum.','rounding'],
+        [Math.ceil(pull/(initial-keep)),'Only part of each external load share relieves compression. The remainder increases bolt tension.','load-share'],
+        [Math.ceil(C*pull/(initial-keep)),'C is the bolt’s share of each added load. Use the complementary share for the loss of compression.','load-share']],
+      'Divide the central pull equally among n bolts before evaluating one joint region.',
+      `Require ${initial} − (1 − ${C}) × ${pull}/n ≥ ${keep}. Find the first whole count that meets this condition.`,
+      `Each bolt may lose at most ${initial-keep} kN of clamp. The pull relieves ${fmt((1-C)*pull)} kN in total before separation. Dividing and rounding upward gives ${n} bolts, each with ${fmt(initial-(1-C)*pull/n)} kN left. With ${n-1}, the model misses the required minimum.`,
+      {label:'Bolt count',min:1,rel:0,abs:0,assumptions:'Ideal equal-load spring model, no eccentricity or prying. C is the fraction of each pull share that increases bolt tension while closed. Only residual compression enters this exercise.'})
+  }),
   test1:({b,pick})=>{
     const P=pick(10,12,14), F=b?10:8, C=b?.3:.25
     return calc(
@@ -357,17 +432,17 @@ const contact=book(bolted,axialJoint,{
       {label:'Load fraction',min:0,max:1,...(b?{figure:table(['External pull (kN)','Bolt reading (kN)'],[[0,P],[F,P+C*F]],'Closed joint with a load cell in series with the bolt.')}:{})})
   },
   test2:({b})=>{
-    const load=b?16:12, limit=b?24:21, feasible=b?17:14
+    const load=b?16:12, limit=b?24:21, minimum=b?3:2, feasible=b?17:14
     return design(
       b?'Set a nominal preload that meets both limits across the full scatter band on this fixture.':
         'Select a preload for a 12 kN pull and C = 0.25. Actual preload can differ from nominal by ±10%. Keep at least 2 kN of compression and at most 21 kN of bolt tension.',
-      'mount',[load,.25,.1,2,limit],[slider('Nominal preload','kN',8,24,1,10)],[feasible],[
+      'mount',[load,.25,.1,minimum,limit],[slider('Nominal preload','kN',8,24,1,10)],[feasible],[
         [[10],'The preload at the low end of the band can let the joint lose too much compression.','uncertainty'],
         [[20],'Check the high end of the installation range against the bolt tension limit.','constraint']],
       'Check the least compression at low preload and the greatest bolt tension at high preload.',
-      `For nominal setting P, require 0.90P − ${load*.75} ≥ 2 and 1.10P + ${load*.25} ≤ ${limit}, in kN.`,
-      `Any whole setting from ${b?'16 through 18':'13 through 16'} kN works. At ${feasible} kN nominal, minimum squeeze is ${fmt(.9*feasible-.75*load)} kN and maximum bolt tension is ${fmt(1.1*feasible+.25*load)} kN.`,
-      {...(b?{figure:table(['Pull','C','Scatter','Least clamp','Bolt limit'],[['16 kN','0.25','±10%','2 kN','24 kN']],'Symmetric scatter around the nominal setting.')}:{})})
+      `For nominal setting P, require 0.90P − ${load*.75} ≥ ${minimum} and 1.10P + ${load*.25} ≤ ${limit}, in kN.`,
+      `Any whole setting from ${b?'17 through 18':'13 through 16'} kN works. At ${feasible} kN nominal, minimum squeeze is ${fmt(.9*feasible-.75*load)} kN and maximum bolt tension is ${fmt(1.1*feasible+.25*load)} kN.`,
+      {version:2,...(b?{figure:table(['Pull','C','Scatter','Least clamp','Bolt limit'],[['16 kN','0.25','±10%','3 kN','24 kN']],'Symmetric scatter around the nominal setting.')}:{})})
   },
   mixed:({pick})=>{
     const P=pick(9,12,15), step=P/1.5
@@ -444,7 +519,7 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
       {purpose:'interpretation'})
   },
   exit:({pick})=>{
-    const A=pick(40,50,60), preload=pick(10,12,14), lo=pick(2,4,2), hi=pick(10,12,14), C=.25
+    const A=pick(40,50,60), preload=pick(10,12,14), lo=pick(2,4,2), hi=pick(10,12,16), C=.25
     const a=joint(preload*1000,C,lo*1000), z=joint(preload*1000,C,hi*1000)
     return calc(
       `A mount stays clamped at ${preload} kN initial preload. The pull cycles from ${lo} to ${hi} kN. C = 0.25 and bolt area is ${A} mm². Find the nominal alternating bolt stress.`,
@@ -457,7 +532,7 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
       `Bolt force moves from ${fmt(a.bolt/1000)} to ${fmt(z.bolt/1000)} kN. The half-range is ${(z.bolt-a.bolt)/2} N. Over ${A} mm² that gives ${fmt((z.bolt-a.bolt)/(2*A))} MPa.`,
       {label:'Alternating stress',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const a=pick(110,90,100), offset=pick(40,25,35), Su=pick(480,540,600)
     return calc(
       `A flexure sees ±${a} MPa before assembly. A constant installation bend adds ${offset} MPa tensile stress. In a linear Goodman comparison with Sᵤ = ${Su} MPa, how much does the dimensionless sum increase?`,
@@ -469,7 +544,20 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
       'The amplitude cancels in the difference. Only the change in σₘ/Sᵤ remains.',
       `The new extremes are ${offset-a} and ${offset+a} MPa. Amplitude remains ${a} MPa, while mean rises by ${offset} MPa. The sum increases by ${offset}/${Su} ≈ ${fmt(offset/Su)}.`,
       {label:'Increase',min:0})
-  },
+  }, ({pick})=>{
+    const mean=pick(120,180,150), Su=pick(600,720,500), Se=pick(200,240,160), limit=pick(.7,.8,.75)
+    const amplitude=Se*(limit-mean/Su)
+    return calc(
+      `A leaf spring carries mean stress ${mean} MPa. For this comparison, fatigue strength is ${Se} MPa and ultimate strength ${Su} MPa. The team limits σₐ/Sₑ + σₘ/Sᵤ to ${limit}. What is the largest full stress range it permits?`,
+      'MPa',2*amplitude,[
+        [amplitude,'This is the distance from the mean to one peak. The specified range extends from minimum to maximum.','range-amplitude'],
+        [2*Se*limit,'The tensile mean already uses some of the comparison limit. Subtract its contribution before sizing the range.','mean-stress'],
+        [2*Se*(1-mean/Su),'This reaches a sum of one. The exercise specifies a lower target.','constraint']],
+      'Determine the portion of the allowed index already consumed by the tensile mean.',
+      'Multiply the remaining index by the fatigue strength to obtain amplitude. The full range is twice the amplitude.',
+      `The mean term is ${fmt(mean/Su)}. That leaves ${fmt(limit-mean/Su)} for the alternating term, or ${fmt(amplitude)} MPa amplitude. The corresponding full range is ${fmt(2*amplitude)} MPa, centered at ${mean} MPa.`,
+      {label:'Full stress range',min:0})
+  }),
   test1:({b,pick})=>{
     const s=pick(180,160,200), m=b?180:120, u=b?600:480
     return calc(

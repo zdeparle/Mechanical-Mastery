@@ -1,6 +1,6 @@
 {
   "id": "01-02",
-  "version": "d1c979c92b31e18c",
+  "version": "801d697bfdc18870",
   "title": "The diagonal sorter",
   "chapters": [
     {
@@ -74,7 +74,9 @@
         "For north, the sine gives 0.60 m/s.",
         "Multiply each component by the same two seconds.",
         "The offsets are about 2.08 m east and 1.20 m north.",
-        "Square the offsets and add. The square root gives the diagonal trip."
+        "Square the offsets and add. The square root gives the diagonal trip.",
+        "Use both offsets. Adding them as lengths gives 3.28 m.",
+        "That would trace two sides of the triangle instead of the actual belt."
       ],
       "figure": {
         "camera": "machine",
@@ -116,7 +118,8 @@
         "Now reflect across the other axis.",
         "Compare positive 30° with negative 30°.",
         "The gate reads the same east offset for two different drop zones.",
-        "What else would you measure to tell those routes apart?"
+        "What else would you measure to tell those routes apart?",
+        "Read the north coordinate. Its sign switches between +1.20 m and −1.20 m."
       ],
       "figure": {
         "camera": "diagram",
@@ -125,7 +128,16 @@
           "speed": 1.2,
           "seconds": 2
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "30°",
+          "second": "−30°",
+          "preset": {
+            "angle": -30,
+            "speed": 1.2,
+            "seconds": 2
+          }
+        }
       }
     }
   ],

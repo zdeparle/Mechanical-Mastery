@@ -51,6 +51,8 @@ const episode:Episode={
         'Raise each temperature to the fourth power before subtracting.',
         'Multiply by the Stefan–Boltzmann constant, emissivity and exposed area.',
         say('Use 0.020 m² for this panel.', 'Use two hundredths of a square meter for this panel.'),
+        say('The constant in SI units is about 5.67 × 10⁻⁸.', 'The constant in S I units is about five point six seven times ten to the negative eighth.'),
+        'Fourth powers of the Celsius readings would even spoil the ratio of the rates.',
       ],
     },
     {
@@ -74,7 +76,7 @@ const episode:Episode={
         say('Now imagine the nearby wall is at 100 °C.', 'Now imagine the nearby wall is at a hundred degrees Celsius.'),
         'Before you move that setting, choose a finish to reduce heat entering the case.',
         'Which sign do you expect on the net power reading?',
-      ],decision:ask('design','At a wall temperature of 100 °C, choose the finish that admits less radiative heat.',cool,'diagram'),
+      ],decision:ask('design','At a wall temperature of 100 °C, would emissivity 0.30 or 0.90 admit less net radiative heat?',cool,'diagram'),
     },
     {
       title:'When the heat flows inward',
@@ -86,6 +88,8 @@ const episode:Episode={
         say('The lower emissivity reduces that gain to 1.30 W.', 'The lower emissivity reduces that gain to one point three watts.'),
         'For a real coating, look up its thermal infrared properties.',
         'Two finishes that look equally black to your eye can behave quite differently here.',
+        'A useful check is to swap the two temperatures.',
+        'The signed rate reverses with exactly the same magnitude.',
       ],
     },
   ],

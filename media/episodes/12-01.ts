@@ -59,6 +59,7 @@ const episode:Episode={
         'Those ideal shapes overlap. We call that interference.',
         'Other allowed pairs have room to slide.',
         'A successful sample on the bench tells us very little about the tightest combination.',
+        say('At the tight end, the gap is −0.05 mm. At the loose end we have +0.15 mm.', 'At the tight end, the gap is minus zero point zero five millimeters. At the loose end we have plus zero point one five millimeters.'),
       ],
     },
     {
@@ -71,6 +72,8 @@ const episode:Episode={
         'Even the opening in a freely expanding frame gets wider.',
         'But the printed tongue grows more than three times as much here.',
         'Its extra growth consumes the starting gap and then some.',
+        say('Take a 40 K rise. Frame and tongue expand by 23 and 80 parts per million per K.', 'Take a forty kelvin rise. Frame and tongue expand by twenty three and eighty parts per million per kelvin.'),
+        say('The slot gains about 37 micrometers. The tongue gains about 128.', 'The slot gains about thirty seven micrometers. The tongue gains about a hundred and twenty eight.'),
       ],
     },
     {
@@ -83,6 +86,7 @@ const episode:Episode={
         say('At 60 degrees Celsius, barely 9 micrometers remain.', 'At sixty degrees Celsius, barely nine micrometers remain.'),
         'Surface texture or a slight alignment error could use up that margin.',
         'What would you measure before promising a smooth slide?',
+        'Check the tightest gap along the full guide at the intended temperature.',
       ],
     },
   ],

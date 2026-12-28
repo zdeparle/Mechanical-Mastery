@@ -39,7 +39,7 @@ export function MetricList({result,baseline}:{result:Result,baseline?:Result|nul
     {result.metrics.map(m=>{
       const old=baseline?.metrics.find(v=>v.key===m.key)
       return <div key={m.key}><dt>{m.label}</dt><dd>{digits(m.value,m.digits)} <span className="mini">{m.unit}</span></dd>
-        {old&&<small>Before {digits(old.value,m.digits)} {old.unit}</small>}</div>
+        {old&&<dd style={{font:'inherit',letterSpacing:'inherit'}}><small>Before {digits(old.value,m.digits)} {old.unit}</small></dd>}</div>
     })}
   </dl>
 }
@@ -110,7 +110,7 @@ export function TableReadout({plot}:{plot:Plot}){
   const row=Math.min(cursor,size-1)
   const value=(n:number)=>Math.abs(n)<.00001&&n!==0||Math.abs(n)>1e6?n.toExponential(3):readable(n,6)
   return <div className="stack-tight">
-    <h4>{plot.title}</h4>
+    <h3 className="minor">{plot.title}</h3>
     <p className="caption">{plot.xLabel} {plot.xUnit} · {plot.yLabel} {plot.yUnit}</p>
     {size>1&&<Slider label="Sample" min={1} max={size} step={1} value={row+1} set={v=>set(v-1)}/>}
     <div className="scroll"><table><thead><tr><th>Trace</th><th>{plot.xLabel}</th><th>{plot.yLabel}</th></tr></thead>
@@ -130,7 +130,7 @@ export function TableReadout({plot}:{plot:Plot}){
 }
 export function ModelNote({r,links=true}:{r:Rig,links?:boolean}){
   return <div className="stack">
-    <h3>Inside the calculation</h3>
+    <h2 className="subhead">Inside the calculation</h2>
     <Equation value={r.formula}/>
     <p>{r.symbols}</p><p>{r.derive}</p>
     <div className="folds">

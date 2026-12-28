@@ -1,8 +1,9 @@
 import {ArrowRight,ArrowUpRight,Check} from 'lucide-react'
 import {useEffect,useState} from 'react'
-import {Link,useRoute} from '../core/route'
-import {useSaved,useVault,usePrefs} from '../core/vault'
-import {lastVisit,useBook} from '../core/shelf'
+import {Link,useRoute,go} from '../core/route'
+import {uid,useSaved,useVault,usePrefs} from '../core/vault'
+import {lastVisit,useBook,remember} from '../core/shelf'
+import {dayLink,dayPlan,makeDay,ongoing,taskName,todayKey,todayRoute,type Today} from '../core/daily'
 import {reviewList,schedule,dayAt,attempted,type Mode} from '../core/study'
 import {chapterFor,titleFor} from '../course/catalog'
 import {drawCamera} from '../rigs/camera'
@@ -22,22 +23,30 @@ export function Home(){
   const rail=db.get<Setup>('rail-v2')
   const [prefs]=usePrefs()
   const plan=schedule(book,minutes,goal,last)
-  const {start,mix}=plan,reviews=prefs.reminders?plan.reviews:[],reason=prefs.reminders?plan.reason:'Choose where to begin. You can find due checks in Practice.'
+  const {start}=plan,reviews=prefs.reminders?plan.reviews:[]
+  const active=db.list<Today>('agenda:').map(r=>r.value!).find(a=>!a.finished)
+  const proposal=dayPlan(book,minutes,goal,last,prefs.reminders)
+  const begin=()=>{
+    const a=makeDay(uid(),proposal,goal)
+    db.put(todayKey(a.id),a)
+    remember(dayLink(a))
+    go(todayRoute(a.id))
+  }
   const days=new Set(Object.values(book).flatMap(e=>e.rows.filter(attempted).map(a=>a.day)))
   const today=dayAt(Date.now())
   let streak=0
   while(days.has(today-streak))streak++
   const night=!returning||start.id==='06-03'&&['Night shoot','Bending stress and deflection'].includes(start.name)
   const [position,set]=useState(rail?.position??.5)
-  const [active,interact]=useState(false)
-  useEffect(()=>{if(!active)set(rail?.position??.5)},[rail?.position,active])
+  const [adjusting,interact]=useState(false)
+  useEffect(()=>{if(!adjusting)set(rail?.position??.5)},[rail?.position,adjusting])
   const visit=returning&&!!last
   const title=returning?visit?night?<>Night <em>shoot</em></>:start.name:'Choose a starting point':<>How machines <em>work.</em></>
   const desc=visit?start.detail:returning?'Start with a short challenge on a camera rail, or choose a path through the lessons.':'Take a machine apart. Predict what happens when you change one thing. Then put it to the test.'
   const target=visit?start.route:returning?'/learn':'/lesson/06-03'
   const chapter=chapterFor(start.id)
   const click=()=>{
-    if(active&&(!visit||night)){
+    if(adjusting&&(!visit||night)){
       const now=db.get<Setup>('rail-v2')
       if(now)db.put('rail-v2',{...now,position})
       else db.put('first-position',position)
@@ -48,7 +57,7 @@ export function Home(){
       <div className="home-copy">
         {returning&&<Tag>{visit?'Continue learning':'Today'}</Tag>}
         <h1>{title}</h1><p>{desc}</p>
-        <div className="actions"><Link className="primary" onClick={click} href={target}>{visit?'Resume '+(target.startsWith('/lab/')?'experiment':target.startsWith('/session/')?'practice':'lesson'):returning?'Choose a path':'Try a lesson'} <ArrowRight/></Link>
+        <div className="actions"><Link className="primary" onClick={click} href={target}>{visit?(target.startsWith('/today/session')?(active?'Resume session':'Read session notes'):'Resume '+(target.startsWith('/lab/')?'experiment':target.startsWith('/session/')?'practice':target.startsWith('/projects/')?'project':'lesson')):returning?'Choose a path':'Try a lesson'} <ArrowRight/></Link>
           {!returning&&<Link className="link" href="/learn">Browse lessons</Link>}
         </div>
         {returning&&<div className="mono">{visit?start.id.replace('-','.')+'  /  '+chapter.name+' · '+start.minutes+' min':'A short session can start with just five minutes.'}</div>}
@@ -69,20 +78,23 @@ export function Home(){
     </section>
     {returning&&<section className="page split head-rule">
       <div className="stack">
-        <Tag>Plan this session</Tag><h2>How long do you have?</h2>
+        {active&&<div className="sheet stack-tight">
+          <Tag>Session in progress</Tag>
+          <h2 className="subhead">{taskName(active.tasks[ongoing(active)])}</h2>
+          <p>Step {ongoing(active)+1} of {active.tasks.length} · About {dayLink(active).minutes} min left</p>
+          <Link className="link" href={todayRoute(active.id)}>Pick up here <ArrowRight size={17}/></Link>
+        </div>}
+        <Tag>{active?'Make a separate plan':'Plan this session'}</Tag><h2>How long do you have?</h2>
         <Select label="Choose a session length" options={[[5,'5 minutes'],[15,'15 minutes'],[30,'30 minutes']]} value={minutes} set={duration}/>
-        <p>{reason}</p>
-        <div>
-          {reviews.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}>Recall · {titleFor(r.skill)}<ArrowUpRight/></Link>)}
-          <Link className="ruled-row" href={start.route}>{minutes===5?'One decision':'Investigate'} · {start.name}<ArrowUpRight/></Link>
-          {mix.length>0&&<Link className="ruled-row" href={'/mix?skills='+mix.map(r=>r.skill).join('.')}>Mix in {mix.map(e=>titleFor(e.skill)).join(' and ')}<ArrowUpRight/></Link>}
-        </div>
-        <Action href={reviews.length?'/review/'+reviews[0].skill:start.route}>Start this session</Action>
+        <div>{proposal.map((t,i)=><div key={i} className="ruled-row"><span>{taskName(t)}<small>{t.why}</small></span><small className="mono counter">{t.minutes} min</small></div>)}</div>
+        <button className="primary" onClick={begin}>Start this session <ArrowRight size={18}/></button>
+        <small>Use the times as a guide. Pause or skip any step.</small>
       </div><div className="stack">
         {prefs.streaks&&<p className="mini">Consecutive practice days · {streak}</p>}
         {prefs.reminders&&<><Tag>Review queue</Tag>
         <h2>{reviewList(book,48).length||'Nothing'} due today</h2>
         <p>{reviews.length?'A few reviews are enough for this sitting. Later work will stay in the queue.':'The first follow-up appears after independent work. An unassisted answer to two different kinds of question, including an application, starts the schedule.'}</p>
+        {reviews.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}>{titleFor(r.skill)}<ArrowUpRight/></Link>)}
         </>}<div className="actions"><Link href="/practice">Choose practice</Link><Link href="/progress">See my evidence</Link></div>
       </div>
     </section>}

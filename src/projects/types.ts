@@ -1,5 +1,6 @@
 import type { Control, Metric, Values, Source } from '../rigs/types'
 import { range } from '../rigs/physics'
+import { fixed } from '../rigs/format'
 
 export type ProjectKey = 'rover' | 'ghost' | 'cooling'
 export type RowCell = number | string
@@ -58,14 +59,29 @@ export interface Case {
 }
 export const check = (name: string, pass: boolean, detail: string): Limit => ({ name, pass, detail })
 export function validValues(controls: Control[], values: Values): Values {
+  if (!values || typeof values !== 'object' || Array.isArray(values))
+    throw new RangeError('Supply the settings for this brief.')
   return Object.fromEntries(
     controls.map(({ key, label, min, max, options, integer }) => {
+      if (!Object.hasOwn(values, key)) throw new RangeError('Choose a value for ' + label.toLowerCase() + '.')
       const value = range(values[key], min, max)
       if ((options || integer) && !Number.isInteger(value))
         throw new RangeError(`Choose a whole number for ${label.toLowerCase()}.`)
       return [key, value]
     }),
   )
+}
+/** Round interval edges outwards so displayed bounds still enclose the prediction. */
+export function bound(value: number, places: number, side: -1 | 0 | 1) {
+  if (!Number.isFinite(value)) throw new RangeError('Finite interval endpoints are required.')
+  const scale = 10 ** places
+  const scaled = value * scale
+  // A conversion from seconds may leave an exact 18.570 ms endpoint one
+  // representable number below its decimal value. Remove only that noise.
+  const epsilon = Math.min(1e-9, 2 * Number.EPSILON * Math.abs(scaled))
+  const rounded =
+    side < 0 ? Math.floor(scaled + epsilon) / scale : side > 0 ? Math.ceil(scaled - epsilon) / scale : value
+  return fixed(rounded, places)
 }
 export const table = (title: string, headers: string[], rows: RowCell[][], note?: string): Table => ({
   title,

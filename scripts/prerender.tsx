@@ -1,19 +1,23 @@
+import {buildOffline} from './offline'
+import {publicEntry} from './entry'
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises'
 import {dirname} from 'node:path'
 import {renderToStaticMarkup as html} from 'react-dom/server'
 import type {ReactNode} from 'react'
-import katex from 'katex'
-import {skills,chapters,chapterFor} from '../src/course/catalog'
+import {skills,chapters} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
-import type {LessonRecord} from '../src/course/book'
+import {article,parseHandbook,type Index} from '../src/course/handbook'
+import {Written} from './reading'
 import type {Manuscript} from '../media/types'
 
 const origin='https://mechanical-mastery.vercel.app'
+const preload=await publicEntry()
 const built=new Date().toISOString()
 const version=process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,8)||'local'
 const source=await readFile('dist/index.html','utf-8')
 const inventory=JSON.parse(await readFile('.cache/inventory.json','utf8'))
 const urls:string[]=[]
+const handbook:Index=[]
 const escape=(text:string)=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 async function page(path:string,title:string,description:string,children:ReactNode,canonical=path){
   const address=origin+canonical
@@ -26,6 +30,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
+    preload(path),
     path==='/404'?'<meta name="robots" content="noindex">':''
   ].join('\n  ')
   const content=html(<div className="page narrow flow">
@@ -38,26 +43,6 @@ async function page(path:string,title:string,description:string,children:ReactNo
   const file=path==='/'?'dist/index.html':'dist'+path+'.html'
   await mkdir(dirname(file),{recursive:true})
   await writeFile(file,body)
-}
-function Written({l}:{l:LessonRecord}){
-  const g=l.guide!,r=l.rig
-  return <article className="stack">
-    <p className="mono">{l.id.replace('-','.')} · {chapterFor(l.id).machine}</p>
-    <h1>{r.title}</h1>
-    <p className="lead">{g.encounter}</p>
-    <h2>{g.prediction.prompt}</h2><p>{g.prediction.why}</p>
-    <h3>Experiment</h3><p>{g.investigate}</p><p>{l.alt}</p>
-    <h3>{l.title}</h3>{g.explain.map((p,i)=><p key={i}>{p}</p>)}
-    <div className="scroll" dangerouslySetInnerHTML={{__html:katex.renderToString(r.formula,{trust:false,throwOnError:true,strict:'error',output:'mathml',displayMode:true})}}/>
-    <p>{r.symbols}</p><p>{r.derive}</p><p>{r.assumptions}</p><p>{r.sign}</p>
-    <h3>Where the model fails</h3><p>{r.limit}</p><p>{r.counterexample}</p>
-    <h3>Worked example</h3><p>{g.example.brief}</p><p>{g.example.estimate}</p><p>{g.example.model}</p>
-    <ol>{g.example.steps.map((s,i)=><li key={i}>{s}</li>)}</ol><p>{g.example.result}</p><p>{g.example.check}</p>
-    <details><summary>{g.finish.prompt}</summary><p>{g.finish.solution}</p></details>
-    <p>{g.takeaway}</p>
-    <h3>Sources</h3><ul>{r.sources.map(a=><li key={a.url}><a href={a.url}>{a.label}</a></li>)}</ul>
-    <a href={'/watch/'+l.id}>Follow the scenes</a>
-  </article>
 }
 await page('/','How machines work','Explore a mechanical engineering workshop. Try a camera rail, a robot carriage and ten other machines.',<>
   <h1>How machines work.</h1><p className="lead">Take a machine apart. Predict what happens when you change one thing. Test your idea.</p>
@@ -74,6 +59,7 @@ for(const key of ['learn','lab','reference'] as const){
 }
 for(const s of skills){
   const l=await getLesson(s.id)
+  handbook.push(article(l))
   const path='/lesson/'+s.id
   const name=s.id==='06-03'?'Night shoot':l.rig.title
   await page(path,name+' · '+l.title,l.objective,<Written l={l}/>)
@@ -89,6 +75,8 @@ for(const s of skills){
   </>)
 }
 await page('/404','Page not found','This page is not in this edition.',<><h1>Page not found</h1><a href="/learn">Find a lesson</a></>)
+await writeFile('dist/handbook.json',JSON.stringify(parseHandbook(handbook)))
+await buildOffline(source)
 const resources={...inventory,built,version}
 await writeFile('dist/inventory.json',JSON.stringify(resources,null,2))
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(v=>'<url><loc>'+origin+v+'</loc></url>').join('\n')+'\n</urlset>\n')

@@ -1,7 +1,7 @@
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
 import { boreArea, darcyLoss, head } from './relations'
-import { book, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
+import { book, twoApplications, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -10,7 +10,7 @@ const pipeRef='https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAn
 const pumpRef='https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=74'
 const still='Liquids at rest. Water density is 1000 kg/m³ and g = 9.81 m/s². Gauge pressure is relative to the surrounding air. Ignore surface tension and gas density.'
 const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A narrow tube and a wide vessel share an open connection near the bottom. The same liquid rests at a common free surface. Compare the pressures at two taps ${b?30:20} cm below that surface.`,
     'The pressures agree.',
     [['The wider vessel has greater pressure because it holds more liquid.','A larger area also spreads the weight. Compare the vertical columns over equal patches.','area'],
@@ -18,8 +18,16 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
      ['The pressure difference depends on the connecting tube length.','A long passage can lose pressure during flow. The liquid is at rest.','loss']],
     'Follow a horizontal path through one connected liquid at rest.',
     'Both taps have the same surface pressure and the same vertical depth.',
-    'The hydrostatic increment ρgh depends on density and depth. The free surface and both depths agree, so the pressures agree.'),
-  concept:({pick})=>{
+    'The hydrostatic increment ρgh depends on density and depth. The free surface and both depths agree, so the pressures agree.'), ()=>one(
+    'Two taps in an open water tank sit 0.5 m and 1.5 m below the free surface. Compare the gauge pressure at the deeper tap with the shallower reading.',
+    'Three times as large.',
+    [['Twice as large.','The pressure increase equals twice the shallower reading. The final reading includes the original pressure too.','change'],
+     ['One third as large.','More liquid above the lower tap raises the gauge pressure there. Check the order of the ratio.','ratio'],
+     ['Equal at both taps.','Pressure matches along a horizontal level in this water. The taps lie at different depths.','depth']],
+    'Imagine a vertical water column above each tap.',
+    'Gauge pressure starts at zero at the free surface. A uniform liquid adds the same pressure per meter.',
+    'The same density and gravity apply at both taps. Their gauge pressures scale with depth, giving 1.5/0.5 = 3.')),
+  concept:twoApplications(({pick})=>{
     const rho=pick(800,850,900)
     return one(
       `A column of oil at ${rho} kg/m³ and a column of water produce the same gauge pressure at their bases. Both are open to air. Which liquid stands higher?`,
@@ -30,7 +38,15 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
       'Compare the pressure each liquid gains over one meter of depth.',
       'For a specified gauge pressure, h = p/(ρg).',
       `Oil needs ${fmt(1000/rho)} times the water height for the same pressure. A height quoted as pressure head depends on the reference liquid.`)
-  },
+  }, ()=>one(
+    'Two open tanks have the same depth and bottom area. One widens toward the top and holds more water. How do the gauge pressures at the bottoms compare?',
+    'They are equal.',
+    [['The wider tank has higher pressure.','The sloping walls support a vertical component of the water load. The entire water weight need not act on the bottom.','weight-pressure'],
+     ['The narrower tank has higher pressure.','Narrowing the tank does not change the vertical depth of liquid above a bottom point.','area'],
+     ['The pressures depend on the bottom material.','The surface pressure and the liquid column determine the static reading.','boundary']],
+    'Imagine a thin vertical water column ending at each pressure tap.',
+    'Compare the two surface pressures and the two values of ρgh.',
+    'Both columns start at room pressure, contain water and descend the same distance. The gauge pressures agree even though the total stored water masses differ.')),
   apply:({pick})=>{
     const h=pick(2.5,1.2,3), cover=pick(16,12,20)
     const column=pressure(1000,g,h)/1000
@@ -71,7 +87,7 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
       `The oil contributes ${fmt(p1)} kPa and the water adds ${fmt(p2)} kPa. Together they give ${fmt(p1+p2)} kPa.`,
       {label:'Bottom pressure',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const A=pick(12,16,20), h=pick(1.5,2,2.5)
     const N=pressure(1000,g,h)*A/1e4
     return calc(
@@ -84,7 +100,20 @@ const reservoir=book(base+'14-1-fluids-density-and-pressure',still,{
       'Take the pressure difference across the diaphragm and multiply by area in square meters.',
       `The pressure difference is ${fmt(g*h)} kPa. Acting over ${A/1e4} m² it gives ${fmt(N)} N toward the dry side.`,
       {label:'Net force',min:0})
-  },
+  }, ({pick})=>{
+    const small=pick(20,25,16), large=pick(60,50,64), load=pick(720,600,960)
+    const push=load*(small/large)**2
+    return calc(
+      `Two vertical pistons share a liquid at rest. Their lower faces are level. The large piston of diameter ${large} mm supports ${load} N. What downward input force holds the piston of diameter ${small} mm in balance?`,
+      'N',push,[
+        [load*small/large,'Pressure acts over the full disk. Compare the areas of the pistons, including both powers of diameter.','area-scale'],
+        [load,'The pressure agrees at a common depth. The resultant forces differ because the loaded areas differ.','force-pressure'],
+        [load*(large/small)**2,'At equal pressure the smaller piston carries less force. Check the area ratio.','inversion']],
+      'Compare the liquid pressure just below each piston. The room pressure acts on both top faces.',
+      'The gauge pressure beneath a piston is the applied force divided by its face area. Equal pressures give a force ratio equal to the squared diameter ratio.',
+      `The small face has ${fmt((small/large)**2)} times the large area. Multiplying ${load} N by that ratio gives ${fmt(push)} N. A lower face at a different elevation would require a pressure correction.`,
+      {label:'Input force',min:0,source:base+'14-3-pascals-principle-and-hydraulics',assumptions:'Connected static liquid. Pistons have negligible weight and friction. Their tops see the same room pressure. Both applied forces act centrally.'})
+  }),
   test1:({b,pick})=>{
     const h=b?pick(2,1.8,2.4):pick(1.5,2.5,3), rho=b?800:1000, basePressure=b?20:0
     const p=basePressure+pressure(rho,g,h)/1000
@@ -151,7 +180,7 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
     'Compare the volume entering and leaving a short length of full hose each second.',
     'The two products of area and mean speed must agree.',
     `The smaller passage carries the same flow through ${b?'a third':'half'} the area, so mean speed increases by a factor of ${b?3:2}.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A ${b?'Y-fitting':'header'} sends water through two parallel outlets with different diameters. The inlet rate is known. What further information would settle the split?`,
     'A measured flow in either outlet',
     [['The inlet pressure alone','The two outlet pressures and resistance laws would still be unknown.','boundary'],
@@ -160,7 +189,16 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
     'Name the two unknown rates and count the independent balance equations.',
     'The inlet sets the sum. One branch reading determines the other by subtraction.',
     'Conservation supplies one equation for two unknown rates. An independent outlet measurement closes it. Predicting both from pressure instead requires branch conditions and loss laws.',
-    {purpose:'model'}),
+    {purpose:'model'}), ()=>one(
+    'A supply line divides into two full hoses. Both outlet volume rates are equal, but B has twice the bore of A. Which relation holds for mean speed?',
+    'B runs at one quarter of A’s speed.',
+    [['B runs at half the speed.','The bore is a diameter. Compare the two circular areas.','area-scale'],
+     ['The speeds agree.','Equal volume rates mean that equal volumes pass each second. They can pass through different areas at different speeds.','flow-speed'],
+     ['B runs four times faster.','For a fixed flow, spreading it across more area lowers the mean speed.','inversion']],
+    'Imagine the length of hose filled by one second of flow.',
+    'For equal rates the speed ratio is the reciprocal area ratio.',
+    'B has four times the flow area. Each second the same volume travels one quarter as far down B as it travels down A.',
+    {purpose:'model'})),
   apply:({pick})=>{
     const q=pick(12,18,9), d=pick(10,12,8), v=q/60000/boreArea(d/1000)
     return calc(
@@ -199,7 +237,7 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       `The smaller tube takes 1/(1 + ${ratio**2}) of the supply, or ${fmt(share)}%. The two controllers impose that split.`,
       {label:'Smaller hose share',min:0,max:100})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const rho=pick(850,900,800), rate=pick(12,15,18), a=pick(40,50,60)
     const mass=rho*rate/60000, seconds=a/mass
     return calc(
@@ -212,7 +250,20 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       'Multiply density by the volume rate in m³/s. Divide the target mass by this mass rate.',
       `Each second supplies ${fmt(mass)} kg. Reaching ${a} kg takes ${fmt(seconds)} s, ignoring valve transients.`,
       {min:0,label:'Fill duration'})
-  },
+  }, ({pick})=>{
+    const strokes=pick(30,45,60), A=pick(400,500,360), travel=pick(100,80,120), fraction=pick(.1,.2,.25)
+    const pumped=strokes*A*travel/1e6
+    return calc(
+      `A dosing pump makes ${strokes} delivery strokes per minute. Piston area is ${A} mm² and travel is ${travel} mm per stroke. A return line diverts ${100*fraction}% of the displaced liquid to the tank. Find the net rate reaching the process.`,
+      'L/min',pumped*(1-fraction),[
+        [pumped,'This is total swept volume per minute. Follow the return line to see what bypasses the process.','boundary'],
+        [pumped*fraction,'That is the flow back to the tank. The process receives the remaining fraction.','reference'],
+        [pumped*(1-fraction)*1000,'This value is in milliliters per minute. A liter contains one million cubic millimeters.','volume-scale']],
+      'Picture the swept cylinder on a single delivery stroke.',
+      'Multiply piston area by travel and delivery strokes per minute. Take out the fraction returned to the tank.',
+      `One delivery stroke displaces ${fmt(A*travel/1000)} mL. The pump displaces ${fmt(pumped)} L/min in total, of which ${fmt(pumped*(1-fraction))} L/min reaches the process.`,
+      {label:'Net delivery',min:0,assumptions:'Incompressible liquid. The chamber fills completely each cycle. Neglect leakage and storage. Use the mean over many cycles.'})
+  }),
   test1:({b,pick})=>{
     const A=pick(120,200,150), v=b?1.5:2,rho=b?850:1000
     const Q=A*1e-6*v
@@ -271,7 +322,7 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
 
 const liquid='Steady incompressible water flow. Use ρ = 1000 kg/m³, g = 9.81 m/s² and a kinetic energy correction factor of one. Compare pressure readings on the same gauge reference. Include only the stated pumps and losses.'
 const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
-  diagnostic:({pick})=>one(
+  diagnostic:twoApplications(({pick})=>one(
     `A level nozzle raises water speed from 1 to ${pick(2,3,4)} m/s. With negligible loss and no shaft work, how does the static pressure change?`,
     'It falls.',
     [['It rises because more momentum passes the outlet.','The fluid needs a forward pressure force to accelerate. Compare the pressure head consumed by the speed increase.','pressure-speed'],
@@ -279,8 +330,16 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
      ['It falls to zero in every nozzle.','Energy balance fixes a pressure difference. The downstream boundary fixes the actual pressure level.','reference']],
     'The flow gains kinetic energy along a horizontal path.',
     'With fixed elevation and no loss, p + ρv²/2 stays constant along a streamline.',
-    'Part of the upstream pressure head becomes velocity head. Static pressure therefore falls as speed increases.'),
-  concept:({b})=>many(
+    'Part of the upstream pressure head becomes velocity head. Static pressure therefore falls as speed increases.'), ()=>one(
+    'Water descends a vertical pipe of constant bore. No pump, turbine or losses intervene. How does the pressure at the bottom compare with the pressure at the top?',
+    'It is higher at the bottom.',
+    [['It is lower at the bottom.','A lossless section can recover pressure as water descends. A pressure drop along the flow is not automatic.','direction'],
+     ['It is unchanged because the speed is fixed.','The kinetic term cancels, but the elevation term changes. Check the remaining two heads.','elevation'],
+     ['The outlet speed must be known first.','The two speeds are equal by continuity. Their head difference vanishes at any steady rate.','speed']],
+    'Trace where the gravitational energy goes during the descent.',
+    'Continuity fixes the same speed at each end. The pressure and elevation heads must sum to the same value.',
+    'The lower elevation leaves more head in the pressure term. The pressure rise is ρg times the vertical drop.')),
+  concept:twoApplications(({b})=>many(
     `Two taps straddle a partly closed valve in a level, constant-bore water line. There is no pump between them and ${b?'the rate is held steady':'the same steady rate passes both taps'}. Which statements fit the readings?`,
     ['Mean speeds at the taps agree.','Total mechanical head is lower downstream.','Downstream static pressure is lower.'],
     [['The valve consumes some of the mass flow.','Steady water flow has no sink at a closed pipe wall. The loss removes mechanical energy from the flow.','mass'],
@@ -288,7 +347,14 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
     'Check the mass balance before the mechanical energy balance.',
     'At equal elevation and mean speed, a positive head loss comes entirely from the pressure difference.',
     'Continuity fixes equal mean speeds at the taps. The valve dissipates mechanical energy, so pressure head and total head fall together.',
-    {source:pipeRef}),
+    {source:pipeRef}), ()=>many(
+    'A smooth level diffuser gradually widens. Steady water slows through it. In the lossless model with no shaft work, what changes between inlet and outlet?',
+    ['Static pressure rises.','Kinetic head decreases.'],
+    [['Total mechanical head increases.','There is no mechanical input to raise total head. The diffuser trades one head term for another.','conservation'],
+     ['Outlet volume flow falls.','Every unit of water entering must leave in steady flow. The wider area accommodates it at lower speed.','continuity']],
+    'Separate the speed, pressure and elevation terms.',
+    'The elevation is fixed and the speed head drops. Total head is conserved in this model.',
+    'The growing area lowers the mean speed. The lost kinetic head appears as a rise in pressure head. Real losses would reduce that recovery.')),
   apply:({pick})=>{
     const upstream=pick(180,200,140), v=pick(2,3,1), u=pick(6,5,4), dz=pick(3,4,2)
     const p=upstream+(v*v-u*u)/2-g*dz
@@ -318,7 +384,7 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       {label:'Friction head',min:0,source:pipeRef,purpose:'interpretation'})
   },
   exit:({pick})=>{
-    const dz=pick(2,1,3), dp=pick(49.05,39.24,68.67), loss=head(dp*1e3,1000,g)-dz
+    const dz=pick(2,1,3), dp=pick(49.05,29.43,68.67), loss=head(dp*1e3,1000,g)-dz
     return calc(
       `Water rises ${dz} m through a constant-bore pipe. A pressure drop of ${dp} kPa occurs between the taps. With no pump, find the dissipated head.`,
       'm',loss,[
@@ -329,7 +395,7 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       `The pressure falls by ${fmt(dp/g)} m of water head. Subtract the ${dz} m rise to recover ${fmt(loss)} m lost to dissipation.`,
       {label:'Head lost',min:0,source:pipeRef})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const dp=pick(1.8,3.2,7.2), air=pick(1.2,1.25,1.2)
     const v=Math.sqrt(2*dp/air)
     return calc(
@@ -342,7 +408,20 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       'With negligible height change and loss, the extra pressure equals ρv²/2.',
       `The stopped air has converted its local kinetic energy to pressure. The incoming speed is √(2 × ${dp}/${air}) ≈ ${fmt(v)} m/s.`,
       {label:'Air speed',min:0,assumptions:'Steady low-speed air with effectively constant density. The taps sample the same undisturbed stream and the forward tube brings it to rest without loss.'})
-  },
+  }, ({pick})=>{
+    const fast=pick(4,6,5), slow=pick(2,3,1), loss=pick(2,3,1.5)
+    const drop=pressure(1000,g,loss)/1e3+(fast**2-slow**2)/2
+    return calc(
+      `A level water line passes through a reducer. The speed rises from ${slow} to ${fast} m/s and static pressure drops ${fmt(drop)} kPa. How much mechanical head is dissipated between the taps?`,
+      'm',loss,[
+        [drop/g,'Part of the pressure drop increases kinetic energy. Take out that increase before assigning the rest to loss.','velocity-head'],
+        [(drop+(fast**2-slow**2)/2)/g,'The outlet has more kinetic head than the inlet. Subtract the increase from the available pressure head.','sign'],
+        [(fast**2-slow**2)/(2*g),'This is the increase in kinetic head. Compare it with the total pressure head spent.','loss']],
+      'Imagine a frictionless reducer first. Some pressure drop is needed even in that limit.',
+      'Use pressure drop divided by ρg, then subtract the change in speed squared divided by 2g.',
+      `The pressure drop supplies ${fmt(drop/g)} m of head. Faster flow takes ${fmt((fast**2-slow**2)/(2*g))} m. The remaining ${loss} m is dissipated. Both taps are level.`,
+      {label:'Dissipated head',min:0})
+  }),
   test1:({b,pick})=>{
     const rise=pick(5,7,4), loss=b?3:2
     return calc(
@@ -364,14 +443,14 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       'W',power,[
         [power*eta,'That power reaches the water. The electrical input must also supply the pump losses.','efficiency'],
         [power*eta*eta,'Work backward through efficiency to infer input from output. Divide hydraulic power by efficiency.','inversion'],
-        [power*60,'Flow is per minute. Express it in cubic meters per second to obtain watts.','time']],
+        [b?power*1000:power*60,b?'The meter reports liters per second. One cubic meter holds a thousand liters.':'Flow is per minute. Express it in cubic meters per second to obtain watts.',b?'volume':'time']],
       'Head gives mechanical energy added per unit weight of water.',
       'Multiply ρgQH for hydraulic power and divide by the overall efficiency.',
       `The flow is ${q/60000} m³/s. Water receives ${fmt(power*eta)} W. Electrical input is ${fmt(power*eta)}/${eta} ≈ ${fmt(power)} W.`,
-      {label:'Input power',min:0,source:pumpRef,...(b?{figure:table(['Flow (L/s)','Head (m)','Overall efficiency'],[[q/60,H,'75%']],'Electrical input to hydraulic output at steady flow.')}:{})})
+      {label:'Input power',min:0,source:'https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf#page=22',...(b?{figure:table(['Flow (L/s)','Head (m)','Overall efficiency'],[[q/60,H,'75%']],'Electrical input to hydraulic output at steady flow.')}:{})})
   },
   mixed:({pick})=>{
-    const height=pick(2.5,3,4), h=pick(.5,1,.8), v=Math.sqrt(2*g*(height-h))
+    const height=pick(2.5,3,4), h=pick(.5,.75,.8), v=Math.sqrt(2*g*(height-h))
     return calc(
       `A jet issues into room air from a large open tank. The water surface is ${height} m above the outlet. The measured loss at this flow is ${h} m. Estimate jet speed.`,
       'm/s',v,[
@@ -397,7 +476,7 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
 
 const curveRule='Steady forward flow. Each stated curve uses head H in meters and Q in L/min. Coefficients apply only to this exercise. Ignore cavitation, pump speed drift and pressure-dependent valve motion.'
 const network=book(pumpRef,curveRule,{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A pump and a ${b?'cooling loop':'filter circuit'} have head curves drawn against the same flow axis. Which condition identifies steady operation?`,
     'The pump supplies exactly the head the circuit needs at one common flow.',
     [['The pump operates at its greatest head.','The maximum head can occur at zero flow. The load still determines the actual operating point.','shutoff'],
@@ -405,8 +484,16 @@ const network=book(pumpRef,curveRule,{
      ['The pump curve has the same slope as the circuit curve.','Compare vertical coordinates at one rate. A falling curve and a rising curve can intersect with opposite slopes.','slope']],
     'At steady flow the pump cannot keep supplying a surplus of mechanical head.',
     'Read the height of both curves at the same horizontal position.',
-    'The operating point is their intersection. Pump head and required head agree there, and both curves describe the same flow.'),
-  concept:({b})=>many(
+    'The operating point is their intersection. Pump head and required head agree there, and both curves describe the same flow.'), ()=>one(
+    'A test pump supplies 9 m of head at a chosen flow. The pipe circuit requires 12 m at that same flow. Which statement follows about this proposed steady operating point?',
+    'The available head falls short by 3 m.',
+    [['There are 3 m of head to spare.','Compare pump supply minus circuit demand. Here the demand is larger.','sign'],
+     ['The common flow makes the point feasible.','The two curves also need matching head at that flow.','intersection'],
+     ['The pump supplies 21 m after adding both readings.','The circuit reading measures the head this flow needs. Subtract it from the head supplied.','balance']],
+    'Compare the two curve heights at the stated horizontal coordinate.',
+    'An operating point requires zero residual when demand is subtracted from supply.',
+    'The pump supplies 9 − 12 = −3 m relative to demand. This flow cannot persist as a steady operating point in this circuit.')),
+  concept:twoApplications(({b})=>many(
     `Two unequal ${b?'radiators':'cooling plates'} connect in parallel between the same two header nodes. Which relations must hold at steady flow?`,
     ['The branch flow rates add to the common supply.','The head difference between branch endpoints is the same for both.'],
     [['Both branches carry the same flow.','The branches can need different flow rates to lose the same head.','parallel'],
@@ -415,7 +502,15 @@ const network=book(pumpRef,curveRule,{
     'Draw a control surface around the inlet junction. Then compare the start and end nodes of each branch.',
     'Conserve volume at the split and compare the head of the shared nodes.',
     'Flow divides and then recombines. Both paths start at one head and end at the same lower head. Each branch’s resistance determines the rate compatible with that drop.',
-    {source:pipeRef}),
+    {source:pipeRef}), ()=>many(
+    'An oil cooler and a filter sit in series on an unbranched supply line. Both dissipate mechanical energy. Which relations hold at steady incompressible flow?',
+    ['The same volume rate passes both devices.','Their head losses add along the flow path.'],
+    [['They each lose the same amount of head.','Their resistance laws can differ at the same volume rate.','series-parallel'],
+     ['Each device carries half the inlet flow.','There is no junction where the stream can divide.','continuity']],
+    'Follow a small parcel through the two devices.',
+    'The outlet of the first becomes the inlet of the second. Add the decreases in mechanical head.',
+    'The whole stream crosses each device. The losses accumulate in sequence. Equal flow can coexist with very different head drops.',
+    {source:pipeRef})),
   apply:({pick})=>{
     const H=pick(12,17,18), rise=pick(2,3,5), k=pick(.06,.11,.04), a=pick(.04,.04,.06)
     const {flow,head:Hout}=pumpIntersection(H,a,rise,k)
@@ -455,7 +550,7 @@ const network=book(pumpRef,curveRule,{
       `The pump adds ${fmt(req)} m. The first restriction uses 3 m, leaving ${fmt(req-3)} m for the second.`,
       {min:0,label:'Second loss',source:pipeRef})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const old=pick(12,15,18), added=pick(2,3,4)
     return calc(
       `A fume hood needs the same air volume rate after a filter change. At that rate the old fan delivered ${old} m of air head. The new filter requires ${added} m more. If fan shutoff head is S and the curve is H = S − 0.02Q², by how much must S rise?`,
@@ -466,7 +561,20 @@ const network=book(pumpRef,curveRule,{
       'Since the flow is fixed, subtracting the two head equations cancels the quadratic term.',
       `The operating head must rise from ${old} to ${old+added} m. At fixed Q the entire rise comes from the intercept, so ΔS = ${added} m.`,
       {min:0,label:'Rise in S',assumptions:'Low-speed air at constant density. Both fan settings have the same quadratic coefficient in the stated units. All other flow paths and losses are unchanged.'})
-  },
+  }, ({pick})=>{
+    const S=pick(10,18,16), lift=pick(2,3,4), a=pick(.04,.05,.03), branch=pick(.16,.2,.12)
+    const all=pumpIntersection(S,a,lift,branch/4).flow
+    return calc(
+      `A pump with H = ${S} − ${a}Q² feeds two identical radiator branches in parallel. The common static lift is ${lift} m. Each branch loses ${branch}q² m at its own flow q. Find the total pump flow Q.`,
+      'L/min',all,[
+        [all/2,'This is the rate through one radiator. Both return streams meet at the pump.','branch'],
+        [Math.sqrt((S-lift)/(a+branch)),'Each branch sees only half the total flow. Substitute that half before squaring the branch rate.','parallel'],
+        [Math.sqrt((S-lift)/(a+2*branch)),'Adding both head losses would describe successive restrictions. The radiators connect across the same pair of headers.','series-parallel']],
+      'With identical parallel paths, the branch flows match. Both also have the same head difference.',
+      `Use q = Q/2 in one branch law. Equate the pump head to ${lift} + ${branch}(Q/2)².`,
+      `The effective quadratic coefficient is ${fmt(branch/4)} for the two radiators together. The crossing gives ${fmt(all)} L/min at the pump and ${fmt(all/2)} L/min per branch. Each branch has the same head drop.`,
+      {label:'Pump flow',min:0,assumptions:curveRule+' Identical open branches, negligible header losses and one common static lift. Lowercase q also uses L/min.'})
+  }),
   test1:({b,pick})=>{
     const q=pick(8,10,12), H=b?10:8, off=b?3:2
     return calc(
@@ -494,7 +602,7 @@ const network=book(pumpRef,curveRule,{
       `At ${choice}% the operating point is about ${fmt(flow)} L/min and ${fmt(h)} m. All whole settings from ${b?'84 through 90':'73 through 80'}% meet both requirements.`,
       {...(b?{figure:table(['Quantity','Requirement or curve'],[['Flow','≥ 9 L/min'],['Head','≤ 9 m'],['Pump','16n² − 0.04Q²'],['System','3 + 0.06Q²'],['n','Speed as a fraction']],'Pump curve and circuit head demand in meters.')}:{})})
   },
-  mixed:({pick})=>{
+  mixed:twoApplications(({pick})=>{
     const lift=pick(12,14,10), H=pick(10,11,8)
     return one(
       `A pump’s highest forward-flow head is ${H} m. The receiving reservoir stands ${lift} m above the source. Both are open and a check valve prevents reverse flow. Which outcome follows?`,
@@ -506,7 +614,16 @@ const network=book(pumpRef,curveRule,{
       `The static lift exceeds available head by ${lift-H} m before any friction loss appears.`,
       `The pump cannot supply the ${lift} m lift even at its ${H} m maximum. Opening a valve reduces loss but cannot make up that elevation difference.`,
       {purpose:'model'})
-  },
+  }, ()=>one(
+    'A filter slowly clogs in a loop with a fixed-speed pump. The pump head decreases with increasing flow. At each positive rate the system now requires more head. What happens at the new positive-flow intersection?',
+    'Flow falls and pump head rises.',
+    [['Flow and pump head both rise.','The stated pump supplies less head at higher flow. Check the slope of its curve.','pump-curve'],
+     ['Flow and pump head both fall.','Lower flow moves the operating point up the falling pump curve.','pump-curve'],
+     ['Flow stays fixed and only pressure changes.','The pump supplies one head at the old flow. Extra resistance prevents a balance at that rate.','intersection']],
+    'At the former flow, compare the available head with the new required head.',
+    'To close the shortage, move toward lower rates on the decreasing pump curve and increasing system curve.',
+    'At the old rate the clogged system demands too much head. The intersection moves toward lower flow, where the pump can supply higher head.',
+    {purpose:'model',assumptions:'Continuous falling pump curve and strictly increasing system curves. Both intersections are unique and at positive rates. The pump speed is fixed.'})),
   exam:({b})=>one(
     `An ideal pressure regulator holds a fixed head difference across two ${b?'heat exchangers':'cooling branches'} in parallel. A bypass opens between the same nodes. The regulator remains within capacity. What changes?`,
     'Total supply rises while the original branch rates stay fixed.',

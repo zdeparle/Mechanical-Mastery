@@ -1,7 +1,7 @@
 import { beam } from '../rail/model'
 import { eq, fmt, metric, round, select, source } from '../rigs/factory'
 import { range } from '../rigs/physics'
-import { check, sample, table, validValues, type Case, type Report, type Values } from './types'
+import { bound, check, sample, table, validValues, type Case, type Report, type Values } from './types'
 
 export const sections = [
   [20, 140],
@@ -21,15 +21,19 @@ const L = 3,
 /** One second from rest with constant jerk 2 m/s³. The repeat take is at constant speed. */
 export function lift(section: number, revised = false, t = 1) {
   range(t)
+  const a = revised ? 0 : 2 * t,
+    v = revised ? 1 : t * t,
+    travel = revised ? t : t ** 3 / 3
+  const z = loadCase(section, prop, a)
+  return { ...z, v, travel, power: (z.tension * v) / efficiency }
+}
+function loadCase(section: number, payload: number, a: number) {
   if (!Number.isInteger(section) || !Object.hasOwn(sections, section))
     throw new RangeError('Choose a listed rail.')
   const [b, h] = sections[section]
   const mass = rho * L * (b / 1000) * (h / 1000),
     w = (mass * g) / L
-  const a = revised ? 0 : 2 * t,
-    v = revised ? 1 : t * t,
-    travel = revised ? t : t ** 3 / 3
-  const tension = prop * (g + a),
+  const tension = payload * (g + a),
     P = tension + trolley * g
   const center = beam(b, h, L / 2, P, L, E),
     I = center.I * 1e-12
@@ -38,19 +42,16 @@ export function lift(section: number, revised = false, t = 1) {
   const stress = (moment * (h / 2000)) / I / 1e6
   const ownSag = ((5 * w * L ** 4) / (384 * E * I)) * 1000,
     sag = center.sag + ownSag
-  const power = (tension * v) / efficiency,
-    stressOk = stress <= 30,
+  const stressOk = stress <= 30,
     sagOk = sag <= 2
   return {
     a,
-    v,
-    travel,
+    payload,
     mass,
-    total: mass + trolley + prop,
+    total: mass + trolley + payload,
     w,
     tension,
     P,
-    power,
     reaction,
     moment,
     I,
@@ -62,8 +63,15 @@ export function lift(section: number, revised = false, t = 1) {
     feasible: stressOk && sagOk,
   }
 }
+/** At the design instant both stress and sag rise monotonically with line pull. */
+export function liftBounds(section: number, revised = false) {
+  return ([-1, 0, 1] as const).map((side) => ({
+    side,
+    ...loadCase(section, prop + 2 * side, (revised ? 0 : 2) + 0.1 * side),
+  }))
+}
 
-const status = (r: ReturnType<typeof lift>) =>
+const status = (r: ReturnType<typeof loadCase>) =>
   r.feasible ? 'Within both limits' : !r.stressOk ? 'Stress over 30 MPa' : 'Sag over 2.00 mm'
 export function ranking(revised = false) {
   return sections.map((_, section) => ({ section, ...lift(section, revised) })).sort((a, b) => a.mass - b.mass)
@@ -128,7 +136,7 @@ function experiment(input: Values, revised: boolean): Report {
       return (
         `The prop has risen ${round(z.travel * 1000, 1)} mm. ${status(z)}. ` +
         (!z.sagOk
-          ? 'The shot would miss its alignment target. The calculation predicts deflection, not fracture.'
+          ? 'The shot would miss its alignment target. The bending calculation alone cannot predict fracture.'
           : !z.stressOk
             ? 'This is the production team’s stress cutoff. Material failure requires a different check.'
             : revised
@@ -174,6 +182,20 @@ function experiment(input: Values, revised: boolean): Report {
         sections.map(([b, h], i) => [String.fromCharCode(65 + i), b, h, round(lift(i).mass)]),
         'Assume solid rectangular stock and a 3 m cut. The trolley and prop add 200 kg to every choice.',
       ),
+      table(
+        'If the load or acceleration varies',
+        ['Line pull', 'Prop (kg)', 'Acceleration (m/s²)', 'Tension (N)', 'Stress (MPa)', 'Sag (mm)', 'Result'],
+        liftBounds(section, revised).map((z) => [
+          ['Lowest', 'Nominal', 'Highest'][z.side + 1],
+          z.payload,
+          round(z.a, 2),
+          round(z.tension, 1),
+          bound(z.stress, 3, z.side),
+          bound(z.sag, 3, z.side),
+          status(z),
+        ]),
+        'Ungraded sensitivity test. Suppose the prop mass can vary by ±2 kg and acceleration by ±0.10 m/s² at the design instant. Raising either one increases line pull, so the outer rows bound every combination. The middle row uses the brief. Bounds round outward.',
+      ),
     ],
     test: {
       question: revised
@@ -210,6 +232,7 @@ function experiment(input: Values, revised: boolean): Report {
 
 export function rover(revised = false): Case {
   const winner = ranking(revised).find((z) => z.feasible)!
+  const upper = liftBounds(winner.section, revised)[2]
   return {
     id: 'rover',
     number: 'A',
@@ -286,6 +309,7 @@ export function rover(revised = false): Case {
       revised
         ? 'With no acceleration the 20 × 140 mm rail clears the stress limit. Its extra depth is valuable even with its narrow width.'
         : 'The tallest, narrowest cut misses stress by a fraction of a megapascal. The 35 × 110 mm rail meets stress and still sags too far. Mass alone ranks neither bending margin nor stiffness.',
+      `At the upper end of the separate load test, the 152 kg prop produces ${round(upper.tension, 1)} N line pull. Stress reaches ${bound(upper.stress, 3, 1)} MPa and sag reaches ${bound(upper.sag, 3, 1)} mm. Both still clear the fictional limits. The extra check leaves the same idealizations in place.`,
     ],
     run: (v) => experiment(v, revised),
   }

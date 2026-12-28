@@ -54,7 +54,7 @@ export function Rail(){
   }
   function observe(prediction=s.prediction||'unsure'){
     see('06-03','investigated')
-    transition({prediction,stage:2,view:'film',section:false,exploded:0})
+    transition({prediction,stage:2,view:'film',section:false,exploded:0,position:.5})
   }
   const adjust=()=>transition({stage:3,view:'drawing',section:false,exploded:0})
   function modify(idea:Idea,manual?:Partial<Setup>){
@@ -103,10 +103,11 @@ export function Rail(){
     initial?'Think about what the supports prevent the bar from doing at each end.':s.stage===2?'Start the carriage at the left support. Through the lens, watch the near roof. It rises as the level camera drops.':
     s.hint<2?'Look straight at the cut end. What changes when the broad face becomes the side?':s.hint===2?'Turn the rail about its long axis. Keep the camera over the center mark.':'Choose Rotate the rail and run the shot at 500 mm. Compare the heights of the two sections.'
   const dial=<Slider compact hideValue label="Camera position" min={0} max={1} value={x} step={.01} disabled={!!motion} format={v=>digits(v*1000,0)+' mm from A'} set={v=>tr.seek(v)}/>
+  const timeLabel=tr.playing?'0:'+String(Math.floor(tr.t*12)).padStart(2,'0'):'0:12'
   const drawing=<Canvas label={textLabel} draw={(c,w,h)=>drawCamera(c,w,h,options)}/>
   return <article className="night-shoot" ref={top} tabIndex={-1} aria-label={name}>
     <div className="folio">
-      <Link href={session?'/watch/06-03':'/today'} className="back-link" aria-label={session?'Back to film':'Back to Today'}><ArrowLeft size={22}/> <span>06.03 <span className="folio-divider">/</span> Night shoot</span></Link>
+      <Link href={session?'/watch/06-03':'/today'} className="back-link" aria-label={'06.03 / Night shoot · '+(session?'Back to film':'Back to Today')}><ArrowLeft size={22}/> <span>06.03 <span className="folio-divider">/</span> Night shoot</span></Link>
       <nav aria-label="Lesson view"><button aria-pressed={!film} onClick={()=>view('drawing')}>Drawing</button><button disabled={!!motion} aria-pressed={film} onClick={()=>view('film')}>Film</button></nav>
     </div>
     {film?<div className="take-screen">
@@ -120,12 +121,12 @@ export function Rail(){
     </div>:<div className={'experiment-grid'+(!initial?' deeper':'')}>
       <div className="experiment-head"><Tag>{initial?'Prediction':caption}</Tag><h1>{leftTitle}</h1></div>
       <div className="apparatus">
-        <button className="plate surface" onClick={()=>zoom(true)} aria-label="Enlarge camera and rail drawing">{drawing}<span className="enlarge"><Maximize2 size={18}/></span></button>
-        <div className="camera-travel">{dial}</div>
+        <button className="plate surface" onClick={()=>zoom(true)} aria-label="Enlarge camera and rail drawing" aria-describedby="description-rail">{drawing}<span className="enlarge"><Maximize2 size={18}/></span></button>
+        <span className="sr" id="description-rail">{textLabel}</span><div className="camera-travel">{dial}</div>
       </div>
       <div className="experiment-question">
-        {initial?<><button className="roof-inset" aria-label={tr.playing?'Pause the shot':'Play the 12-second shot'} onClick={()=>tr.playing?tr.pause():tr.play(true)}>
-          <Roof x={x}/><span className="inset-caption">{tr.playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}<span>{tr.playing?'0:'+String(Math.floor(tr.t*12)).padStart(2,'0'):'0:12'}</span></span>
+        {initial?<><button className="roof-inset" aria-label={(tr.playing?'Pause the shot':'Play the 12-second shot')+' · '+timeLabel} onClick={()=>tr.playing?tr.pause():tr.play(true)}>
+          <Roof x={x}/><span className="inset-caption" aria-hidden="true">{tr.playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}<span>{timeLabel}</span></span>
         </button>
         <fieldset className="prediction-options"><legend className="sr">Where is the largest drop?</legend>
           {answers.map(([id,text])=><label key={id}><input type="radio" name="predict" checked={s.prediction===id} onChange={()=>patch({prediction:id})}/><span>{text}</span></label>)}
@@ -177,11 +178,11 @@ export function Rail(){
         </Fold>
       </section>}
       {!initial&&!film&&<div className="split head-rule">
-        <div className="stack-tight"><h3>Follow the load</h3><p>The camera bolts to a leveling head above the carriage. The wheels bear on the steel rail. In this calculation the two contacts act as one force under the camera.</p>
+        <div className="stack-tight"><h2 className="subhead">Follow the load</h2><p>The camera bolts to a leveling head above the carriage. The wheels bear on the steel rail. In this calculation the two contacts act as one force under the camera.</p>
           {s.exploded>0&&<p className="mono">1 Camera · 2 Carriage · 3 Rail</p>}
           <Slider label="Separate the assembly" min={0} max={1} step={.01} value={s.exploded} format={v=>v===0?'Assembled':v===1?'Exploded':digits(v*100,0)+'%'} set={exploded=>patch({exploded,section:false})}/>
         </div><div className="stack-tight">
-          <h3>Read the bar</h3><p>Cut the rail beneath the camera to trace the stress from one face to the other.</p>
+          <h2 className="subhead">Read the bar</h2><p>Cut the rail beneath the camera to trace the stress from one face to the other.</p>
           <button className="secondary" aria-pressed={s.section} onClick={()=>patch({section:!s.section,exploded:0})}>{s.section?'Hide section':'Show section'}</button>
         </div>
       </div>}
@@ -194,7 +195,8 @@ export function Rail(){
         <div className="actions">
           <Link href="/lesson/06-03/text">Read the worked lesson</Link>
           <Link href="/watch/06-03">Follow the demonstration</Link>
-          <Link href={labQuery}>Open full workshop</Link>
+          <Link href={labQuery} onClick={()=>vault.put('take:06-03',{values:{edge:+s.edge,flip:+s.flip,position:x,magnification:s.mag},
+            t:1,view:'machine',baseline:null,baselineTitle:'',explode:s.exploded,azimuth:24})}>Open full workshop</Link>
           <Link href="/quiz/06-03">Take the quiz</Link>
           {session&&<Link href="/watch/06-03">Return to the film</Link>}
         </div>

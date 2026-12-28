@@ -19,10 +19,10 @@ const episode:Episode={
   scenes:[
     {
       title:'The report gives one number',
-      description:'The brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant.',
+      description:'The simulated brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant.',
       shots:[machine(0,steady),diagram(3,steady,1,1)],
       lines:[
-        'The test report says the sled came to rest in four tenths of a second.',
+        'The simulated sled comes to rest in four tenths of a second.',
         say('Average braking force, 60 N.', 'Average braking force, sixty newtons.'),
         say('For this instrument, the sled force must stay below 100 N.', 'For this instrument, the sled force must stay below a hundred newtons.'),
         'Would you accept that stop from the average alone?',
@@ -66,15 +66,15 @@ const episode:Episode={
     },
     {
       title:'Two ways to lower the peak',
-      description:'A longer triangular stop would consume 0.60 m. At the original duration a half sine spreads the impulse more evenly while starting and ending at zero.',
-      shots:[machine(0,stretched),trace(2,0,halfSine,true,[0]),diagram(4,halfSine,1,1)],
+      description:'A longer triangular stop would consume 0.60 m. At the original duration the peak would exceed the limit. A different pulse shape could spread the impulse more evenly.',
+      shots:[machine(0,stretched),trace(2,0,triangle,true,[0]),diagram(4,triangle,1,1)],
       lines:[
         'Stretch the triangle to six tenths of a second and the peak falls.',
         say('That uses 0.60 m of track. We only have 0.45 m.', 'That uses zero point six meters of track. We only have zero point four five meters.'),
-        'Return to the original duration. Try half a sine wave.',
-        'Its rounded shoulders give more area at the same height.',
+        'Return to the original duration and consider a change of shape.',
+        'We need more area than a triangle can give at the allowed height.',
         'Can you meet both limits while starting and ending at zero force?',
-      ],decision:ask('design','Choose a pulse that fits 0.45 m of track, stays under 100 N and starts and ends at zero force.',halfSine,'diagram'),
+      ],decision:ask('design','Choose a pulse that fits 0.45 m of track, stays under 100 N and starts and ends at zero force.',triangle,'diagram'),
     },
     {
       title:'What the graph can settle',
@@ -88,6 +88,8 @@ const episode:Episode={
         'We lose more speed early, so there’s less area under the speed graph.',
         'A flexible mount could amplify the shock.',
         'I’d measure acceleration at the instrument before relying on this result.',
+        'Remember the area argument. Any stop here needs the same momentum change.',
+        'To predict a collision with another moving body, include its momentum too.',
       ],
     },
   ],

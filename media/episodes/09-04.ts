@@ -58,6 +58,8 @@ const episode:Episode={
         'During cooling, store some of the heat that the gas gives up.',
         'Return it during the next heating step.',
         'This store is called a regenerator. Include it inside the engine boundary.',
+        say('Without recovery, about 294 J leave for the cooler each cycle.', 'Without recovery, about two hundred ninety four joules leave for the cooler each cycle.'),
+        'Subtract that from the external heat input to check our work estimate.',
       ],
     },
     {
@@ -84,6 +86,7 @@ const episode:Episode={
         'Only in the perfect limit does total entropy generation reach zero here.',
         'A real engine also needs time to exchange heat.',
         'Work per cycle alone can’t tell us power.',
+        'An efficiency above that ceiling would require negative entropy generation.',
       ],
     },
   ],

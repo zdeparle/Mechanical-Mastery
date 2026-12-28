@@ -9,7 +9,7 @@ import {FullScreen,stamp} from '../ui/controls'
 import type {Decision,Film} from '../../media/types'
 import type {Rig} from '../rigs'
 import {
-  acknowledge,chapterIndex,clamp,clipRoute,crossed,cueIndex,decisionFor,enterFilm,
+  acknowledge,chapterIndex,clamp,clipRoute,crossed,cueIndex,decisionFor,enterFilm,indexTitle,
   none,order,positionKey,replayAt,responseKey,sec
 } from './companionState'
 import type {FilmClip,FilmPlace,ResponseRecord,VideoEdition} from './companionState'
@@ -76,6 +76,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
   const skipped=useRef(new Set<string>())
   const gateOpen=useRef(false)
   const area=useRef<HTMLDivElement>(null),movie=useRef<HTMLVideoElement>(null)
+  const transcript=useRef<HTMLDivElement>(null)
   const ch=chapterIndex(f.chapters,time),current=f.chapters[ch],point=decisionFor(f,ch)
   const spoken=cueIndex(f,time)
   const rates=[.5,.75,1,1.25,1.5,1.75,2]
@@ -107,7 +108,10 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
     const el=movie.current
     if(explicit){
       const items=crossed(f,at.current,t,answered)
-      review(items)
+      // A drag fires many successive changes. Moving the handle a little
+      // beyond the pause must not erase the opportunity to revisit it.
+      if(t<at.current)review([])
+      else if(items.length)review(previous=>Array.from(new Set([...previous,...items])))
       if(segment&&(t<segment.start||t>=segment.end))limit(undefined)
     }
     update(t)
@@ -220,6 +224,15 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
   }
   function read(){pause();onRead(ch)}
   function jump(t:number){goTo(t);focusMovie()}
+  function findLine(){
+    const index=Math.max(0,f.cues.findLastIndex(c=>c.start<=at.current))
+    search('')
+    requestAnimationFrame(()=>{
+      const line=transcript.current?.querySelector<HTMLButtonElement>('[data-line="'+index+'"]')
+      line?.focus({preventScroll:true})
+      line?.scrollIntoView({block:'nearest'})
+    })
+  }
   const toggleLabel=playing?'Pause film':segment&&time>=segment.end?'Replay clip':time>=f.duration-.03?'Replay film':'Play film'
   const muteLabel=sound.muted||!volume?'Unmute':'Mute'
   const filter=find.trim().toLocaleLowerCase()
@@ -254,7 +267,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
           <track kind="captions" src={f.captions} srcLang="en" label="English"/>
         </video>
         {!playing&&time===0&&<button className="watch-start" aria-label="Start playback" onClick={()=>void play()}><Play fill="currentColor" size={24}/> Play</button>}
-        {prefs.captions&&spoken>=0&&<div aria-hidden="true" className="watch-captions"><span>{f.cues[spoken].text}</span></div>}
+        {prefs.captions&&<div aria-hidden="true" className="watch-captions">{spoken>=0&&<span>{f.cues[spoken].text}</span>}</div>}
       </div>
       <div className="watch-strip">
         <input type="range" min={0} max={f.duration} step=".05" aria-label="Seek through film" value={time}
@@ -289,7 +302,7 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
       <button className="subtle" onClick={()=>review([])}>Dismiss</button></div>}
     <div className="watch-content">
       <nav className="watch-toc" aria-label="Film chapters">{f.chapters.map((item,i)=><div key={item.time} className="watch-index-entry">
-        <button aria-current={ch===i?'step':undefined} onClick={()=>jump(item.time)}><span className="mono">{stamp(item.time)}</span>{item.title}</button>
+        <button aria-current={ch===i?'step':undefined} onClick={()=>jump(item.time)}><span className="mono">{stamp(item.time)}</span>{indexTitle(id,item.title,i,ch)}</button>
         {decisionFor(f,i)&&<button className="watch-review" onClick={()=>askNow(decisionFor(f,i)!)} aria-label={'Open question for '+item.title}>Question</button>}
       </div>)}</nav>
       <div className="stack">
@@ -299,10 +312,11 @@ export function Player({edition,r,query,onRead,onFail,begin}:PlayerProps){
         <h2>{current.title}</h2>
         <p>{current.description}</p>
         {point&&<button className="link" onClick={()=>askNow(point)}>Visit the question at {stamp(point.time)}</button>}
-        <Fold title="Time-coded transcript" open={true}>
+        <Fold title="Time-coded transcript" open={id!=='06-03'}>
           <label className="field">Search narration<input type="search" value={find} onChange={e=>search(e.target.value)} placeholder="Find a word or phrase"/></label>
-          {matches.length===0?<p role="status">No matching lines.</p>:<div className="watch-transcript" role="region" aria-label="Transcript. Select a line to seek." tabIndex={0}>
-            {matches.map(({cue,i})=><button key={i} aria-current={spoken===i?'time':undefined} onClick={()=>jump(cue.start)}>
+          <button className="link" onClick={findLine}>Find current line</button>
+          {matches.length===0?<p role="status">No matching lines.</p>:<div className="watch-transcript" role="region" ref={transcript} aria-label="Transcript. Select a line to seek." tabIndex={0}>
+            {matches.map(({cue,i})=><button key={i} data-line={i} aria-current={spoken===i?'time':undefined} onClick={()=>jump(cue.start)}>
               <span className="mono">{stamp(cue.start)}</span><span>{cue.text}</span></button>)}
           </div>}
         </Fold>

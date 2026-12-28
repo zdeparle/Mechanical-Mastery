@@ -2,13 +2,12 @@ import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } f
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
-type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'>>
+type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'|'version'>>
 type Draft = Content & Body<Item> & Settings
 type Distractor<T> = [response: T, clue: string, pattern?: string]
 type Numeric = Settings & Partial<Field> & { also?: number[] }
 export type Context = {
   b: boolean
-  seed: number
   /** First entry on seed 0. Use the same sequence for all coupled data. */
   pick<T>(...entries: T[]): T
 }
@@ -37,6 +36,14 @@ const stretch: Record<string,Slot> = {
 export function book(source: string, assumptions: string, families: Book['families']): Book {
   return { source, assumptions, families }
 }
+/** A retake should still ask for a decision after the learner has
+ * seen the first application. Both settings share one evidence family. The
+ * original branch keeps its own signed/directional data variants. */
+export function twoApplications(first: Family, next: Family): Family {
+  return context=> context.b
+    ? {...next(context),version:2}
+    : first({...context,b:context.pick(false,true)})
+}
 export function fmt(n: number, digits=5) {
   if (!Number.isFinite(n)) throw new RangeError('Non-finite answer')
   return String(Number(n.toPrecision(digits)))
@@ -64,28 +71,37 @@ export function many(stem: string, right: string[], wrong: Distractor<string>[],
     hints:[h1,h2],solution,...options}
 }
 type Arrow = [label:string, dx:number, dy:number]
-export function fbd(stem: string, body: string, right: Arrow[], wrong: [Arrow,string][], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+function describeDirection(dx:number,dy:number) {
+  const horizontal=dx>0?'right':'left'
+  if(!dy)return horizontal
+  if(!dx)return dy>0?'up':'down'
+  const angle=Math.atan2(Math.abs(dy),Math.abs(dx))*180/Math.PI
+  return fmt(angle)+'° '+(dy>0?'above':'below')+' the '+horizontal+'ward horizontal'
+}
+export function fbd(stem: string, body: string, right: Arrow[], wrong: Distractor<Arrow>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
   const vectors = [...right,...wrong.map(w=>w[0])]
   return {kind:'fbd',body,stem,key:right.map((_,i)=>String(i)),
-    choices:vectors.map(([label,dx,dy],i)=>({label,dx,dy,id:String(i)})),
-    errors:wrong.map(([,clue],i)=>({answer:[String(right.length+i)],clue})),
-    hints:[h1,h2],solution,...options}
+    choices:vectors.map(([name,dx,dy],i)=>({label:name+' ('+describeDirection(dx,dy)+')',dx,dy,id:String(i)})),
+    errors:wrong.map(([,clue,pattern],i)=>({answer:[String(right.length+i)],clue,pattern})),
+    hints:[h1,h2],solution,purpose:'model',...options}
 }
 export function calc(stem: string, unit: string, value: number, wrong: Distractor<number>[], h1: string, h2: string, solution: string, options: Numeric={}): Draft {
   const {label='Answer',abs=1e-8,rel=.005,min,max,also=[],...rest} = options
-  return {kind:'number',stem,field:field(label,unit,{abs,rel,min,max}),key:fmt(value,12),values:[value,...also],
+  // Six significant figures keep the displayed result legible. Grade against
+  // the original calculation and test that every displayed key passes.
+  return {kind:'number',stem,field:field(label,unit,{abs,rel,min,max}),key:fmt(value,6),values:[value,...also],
     errors:wrong.map(([n,clue,pattern])=>({answer:fmt(n,12),clue,pattern})),
     hints:[h1,h2],solution,purpose:'calculation',...rest}
 }
 export function vector(stem: string, fields: [label:string,unit:string,value:number,bounds?:Partial<Field>][], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
   const values = fields.map(f=>f[2])
-  return {kind:'vector',stem,fields:fields.map(([label,unit,,bounds])=>field(label,unit,bounds)),values,key:values.map(n=>fmt(n,12)),
+  return {kind:'vector',stem,fields:fields.map(([label,unit,,bounds])=>field(label,unit,bounds)),values,key:values.map(n=>fmt(n,6)),
     errors:wrong.map(([ns,clue,pattern])=>({answer:ns.map(n=>fmt(n,12)),clue,pattern})),
     hints:[h1,h2],solution,purpose:'calculation',...options}
 }
 export function sketch(stem: string, xLabel: string, xs: number[], yLabel: string, unit: string, values: number[], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings & Pick<Field,'min'|'max'>={}): Draft {
   const {min,max,...rest}=options
-  return {kind:'sketch',stem,xLabel,xs,field:field(yLabel,unit,{min,max}),values,key:values.map(n=>fmt(n,12)),
+  return {kind:'sketch',stem,xLabel,xs,field:field(yLabel,unit,{min,max}),values,key:values.map(n=>fmt(n,6)),
     errors:wrong.map(([ns,clue,pattern])=>({answer:ns.map(n=>fmt(n,12)),clue,pattern})),
     hints:[h1,h2],solution,purpose:'interpretation',...rest}
 }
@@ -148,7 +164,6 @@ export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, f
   const chapterTest = slot==='test1' || slot==='test2'
   const draft = book.families[slot]({
     b: chapterTest ? form==='B' : (seed%2===1)!==(form==='B'),
-    seed,
     pick: <T>(...entries:T[])=> entries[seed%entries.length],
   })
   arrange(draft,seed,id,form)

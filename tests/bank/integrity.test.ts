@@ -2,15 +2,18 @@ import { strict as a } from 'node:assert'
 import { test } from 'node:test'
 import { readdirSync } from 'node:fs'
 import { skills, prerequisites } from '../../src/course/catalog'
-import { slots, getItem, grade, answerText, parseQuantity, simulate } from '../../src/bank'
+import { slots, getItem, grade, answerText, parseQuantity, scenarioId, simulate } from '../../src/bank'
 import type { Item } from '../../src/bank'
+import type { Chapter } from '../../src/bank/author'
 
 const found = new Set<string>()
+const books: Chapter={}
 for (const file of readdirSync(new URL('../../src/bank/',import.meta.url)).filter(f=>/^ch\d\d\.ts$/.test(f))) {
   const module = await import('../../src/bank/'+file)
   for (const id of Object.keys(module.default)) {
     a.ok(!found.has(id), 'duplicate skill '+id)
     found.add(id)
+    books[id]=module.default[id]
   }
 }
 const all = skills.map(s=>s.id)
@@ -47,8 +50,10 @@ function checkFields(item: Item) {
       a.deepEqual(mistakes.sort(),item.errors.map(e=>String(e.answer)).sort(),'each wrong choice has a specific correction')
       a.equal(new Set(item.errors.map(e=>e.clue)).size,mistakes.length,'each alternative receives distinct feedback')
     }
-    if (item.kind==='fbd') for(const {dx,dy} of item.choices) {
+    if (item.kind==='fbd') for(const {label,dx,dy} of item.choices) {
       a.ok(Number.isFinite(dx) && Number.isFinite(dy) && Math.hypot(dx,dy)>0)
+      if (dx!==0) a.match(label,dx>0?/right/:/left/)
+      if (dy!==0) a.match(label,dy>0?/up|above/:/down|below/)
     }
     if (item.kind==='match') {
       a.equal(item.left.length,item.choices.length)
@@ -81,31 +86,63 @@ function checkFields(item: Item) {
 
 const instances = new Set<string>()
 const families = new Map<string,string>()
+const scenarios = new Set<string>()
+const regular = new Set(['concept','apply','debug','mixed','exit'])
+const exposure = {regular:new Set<string>(),diagnostic:new Set<string>(),transfer:new Set<string>()}
+let errorCount=0
+const representations={table:0,plot:0,wrench:0}
 const examCounts = [new Map<string,number>(),new Map<string,number>()]
-const seeds = Array.from({length:20},(_,i)=>i).concat([101,259,12762,811631,2147483647])
+const consecutive=20
+// Include the wrap from 19 to 20 before probing larger saved-session seeds.
+const seeds = Array.from({length:consecutive+1},(_,i)=>i).concat([259,12762,811631,2147483647])
+test('consecutive seeds cover all authored data combinations in both branches',()=>{
+  // pick() indexes its list by seed modulo length. Coupled lists repeat at
+  // their least common multiple. Testing both forms visits both b branches
+  // at every seed, including families that alternate branch on odd seeds.
+  function gcd(x:number,y:number):number {return y?gcd(y,x%y):x}
+  for(const skill of all) for(const slot of slots) for(const b of [false,true]) {
+    let period=1
+    for (let index=0; index<period; index++) {
+      books[skill].families[slot]({b,pick:<T>(...entries:T[])=>{
+        a.ok(entries.length)
+        period=period*entries.length/gcd(period,entries.length)
+        a.ok(period<=consecutive,skill+' '+slot+' requires '+period+' consecutive seeds')
+        return entries[index%entries.length]
+      }})
+    }
+  }
+})
 for (const skill of [...found].sort()) test('bank '+skill,async()=>{
   a.ok(all.includes(skill))
   const practiceLevels = new Set<number>()
   for(const slot of slots) {
     const defaultA = await getItem(skill,slot)
-    if (['concept','apply','debug','mixed','exit'].includes(slot)) practiceLevels.add(defaultA.difficulty)
+    if (regular.has(slot)) practiceLevels.add(defaultA.difficulty)
     a.equal(defaultA.skill,skill)
     a.equal(defaultA.slot,slot)
     a.equal(defaultA.id,skill+'-'+slot)
     a.deepEqual(defaultA.prerequisites,prerequisites(skill))
     a.ok(!instances.has(defaultA.id))
     instances.add(defaultA.id)
+    errorCount+=defaultA.errors.length
     if (slot==='exam') {
       const counts=examCounts[Number(skill.slice(-1))%2]
       counts.set(defaultA.purpose,(counts.get(defaultA.purpose)??0)+1)
     }
     const stems = new Set<string>()
+    const distinctAnswers=new Set<string>()
+    const contexts=new Set<string>()
+    const mode=regular.has(slot)?'regular':slot==='diagnostic'||slot==='transfer'?slot:undefined
+    const last=new Map<string,Item>()
+    let pairedA = defaultA
     for(const seed of seeds) for(const form of ['A','B'] as const) {
       const item = await getItem(skill,slot,seed,form)
       try {
         a.equal(item.id,defaultA.id)
         a.equal(item.seed,seed)
         a.equal(item.form,form)
+        a.equal(item.purpose,defaultA.purpose)
+        a.equal(item.difficulty,defaultA.difficulty)
         a.ok(item.version>0)
         a.ok(item.seconds>0 && item.tools.length>0)
         a.match(item.source,/^https:\/\//)
@@ -119,6 +156,22 @@ for (const skill of [...found].sort()) test('bank '+skill,async()=>{
         a.ok(!families.has(item.stem) || families.get(item.stem)===item.id,'duplicate stem with '+families.get(item.stem))
         families.set(item.stem,item.id)
         stems.add(item.stem+JSON.stringify(item.figure))
+        distinctAnswers.add(answerText(item,item.key))
+        contexts.add(item.stem.replace(/[0-9]+(?:\.[0-9]+)?/g,'#'))
+        scenarios.add(scenarioId(item))
+        if (mode) {
+          exposure[mode].add(scenarioId(item))
+          const previous=last.get(form)
+          // Compare adjacent prompts on each delivery form. Require a new
+          // response even when units change and the learner enters only digits.
+          if (previous && seed===previous.seed+1) {
+            a.notEqual(answerText(item,item.key),answerText(previous,previous.key),'same adjacent answer')
+            if ('values' in item && previous.kind===item.kind) {
+              a.ok(!grade(item,previous.key).correct,'previous numerical key passes retake')
+            }
+          }
+          last.set(form,item)
+        }
         const result=grade(item,item.key)
         a.equal(result.score,1,JSON.stringify(result))
         a.equal(result.status,'correct')
@@ -134,11 +187,23 @@ for (const skill of [...found].sort()) test('bank '+skill,async()=>{
           a.equal(wrong.feedback,error.clue,'distractor selects wrong feedback branch')
         }
         checkFields(item)
-        if(seed===0) {
-          a.deepEqual(item,await getItem(skill,slot,seed,form),'seed replay')
-          if ((slot==='test1'||slot==='test2') && form==='B') {
-            a.equal(item.difficulty,defaultA.difficulty)
-            a.notEqual(item.stem,defaultA.stem,'alternate test stem')
+        if(seed===0) a.deepEqual(item,await getItem(skill,slot,seed,form),'seed replay')
+        if (slot==='test1'||slot==='test2') {
+          if (form==='A') pairedA=item
+          else {
+            a.equal(item.seed,pairedA.seed)
+            a.equal(item.difficulty,pairedA.difficulty)
+            a.equal(item.purpose,pairedA.purpose)
+            a.equal(item.kind,pairedA.kind)
+            a.notEqual(item.stem,pairedA.stem,'alternate test stem')
+            a.notEqual(Boolean(item.figure),Boolean(pairedA.figure),'one narrative and one data representation')
+            const data=item.figure??pairedA.figure
+            if (seed===0 && data) representations[data.kind]++
+            a.notEqual(answerText(item,item.key),answerText(pairedA,pairedA.key),'do not repeat the worked answer')
+            if ('values' in item) {
+              a.ok(!grade(item,pairedA.key).correct,'A answer passes B')
+              a.ok(!grade(pairedA,item.key).correct,'B answer passes A')
+            }
           }
         }
       } catch(error) {
@@ -146,12 +211,21 @@ for (const skill of [...found].sort()) test('bank '+skill,async()=>{
       }
     }
     a.ok(stems.size>1,defaultA.id+' needs an alternate scenario')
+    if (mode) a.ok(distinctAnswers.size>=2, defaultA.id+' needs two different worked answers')
+    if(slot==='transfer'){
+      a.ok(stems.size>=6,defaultA.id+' needs six data settings')
+      a.ok(contexts.size>=2,defaultA.id+' needs two different applications')
+      a.ok(distinctAnswers.size>=4,defaultA.id+' needs at least four solutions across retakes')
+    }
   }
   a.deepEqual([...practiceLevels].sort(),[1,2,3])
 })
 
-test('A/B exams cover every purpose equally',()=>{
+test('A/B exams cover every purpose equally',(t)=>{
   for(const counts of examCounts) a.deepEqual(Object.fromEntries(counts),{calculation:6,concept:6,interpretation:6,model:6})
+  a.equal(Object.values(representations).reduce((a,b)=>a+b),96)
+  t.diagnostic(`${exposure.regular.size} practice scenarios, ${exposure.diagnostic.size} diagnostic scenarios and ${exposure.transfer.size} transfer scenarios.`)
+  t.diagnostic(`${instances.size} authored families, ${scenarios.size} delivered scenarios, ${errorCount} specified errors on A at seed zero. The paired forms use ${representations.table} data tables, ${representations.plot} traces and ${representations.wrench} wrench diagrams.`)
 })
 
 test('numeric grammar is closed, dimension-aware and supports equivalent SI units',()=>{
@@ -186,7 +260,7 @@ test('unit products preserve operators, prefixes, energy and torque conventions'
     a.ok('value' in result && Math.abs(result.value-wanted)<1e-8,input+' → '+unit)
   }
   for(const [input,unit] of [['2 N**m','N·m'],['2 m^^2','m²'],['2 k g','kg'],['1 m)(','m'],
-      ['1 e--3 m','m'],['1e-400','mm'],['3 N⋅','N'],['3.0 ()','ratio'],['5 W/(m²·K','W/(m²·K)']]){
+      ['1 e--3 m','m'],['1e-400','mm'],['1e-323 cm','m'],['3 N⋅','N'],['3.0 ()','ratio'],['5 W/(m²·K','W/(m²·K)']]){
     a.ok('error' in parseQuantity(input,unit),input)
   }
   const moment=await getItem('04-01','apply')
@@ -213,5 +287,37 @@ test('mixed evidence and incomplete answers do not count as correct',async()=>{
   a.deepEqual(simulate(design,['12.5']),[])
   a.equal(grade(design,['12.5']).status,'invalid')
   a.equal(grade(design,['-10']).status,'invalid')
-  a.ok(grade(design,['32']).correct)
+  a.equal(grade(design,['32']).status,'partial')
+})
+
+test('shop units convert at the boundary and preserve force, mass and moment',async()=>{
+  // Independent decimal values from NIST SP 811 Appendix B.8, with the
+  // precision of the published table. Additional exact identity checks below.
+  const rows:[string,string,number][]=[
+    ['1 lb','kg',.4535924],['1 lbf','N',4.448222],['1 kip','kN',4.448222],
+    ['1 ft-lbf','N·m',1.355818],['1 lbf·in','N·m',.1129848],
+    ['1 psi','Pa',6894.757],['1 lbf/in','N/m',175.1268],['1 ft⁴','m⁴',.008630975],
+    ['1 hp','W',745.6999],['1 US gal','L',3.785412],['1 US gal/min','L/s',.0630902],
+  ]
+  for (const [input,unit,wanted] of rows) {
+    const result=parseQuantity(input,unit)
+    a.ok('value' in result && Math.abs(result.value/wanted-1)<5e-7,input+' to '+unit)
+  }
+  const identities:[string,string,number][]=[
+    ['1 US gal','in³',231],['1 ft','in',12],['1 in^4','mm⁴',416231.4256],
+    ['540 °R','K',300],['1 ksi','psi',1000],['1 lbm','oz',16],['1 hp','ft·lbf/s',550],
+    ['1 cfm','ft³/s',1/60],['1 kgf','N',9.80665],['1 atm','kPa',101.325],
+    ['1 mN m','N mm',1],['1 N μm','N mm',.001],['1 ft lbf','J',1.3558179483314],
+  ]
+  for(const [input,unit,wanted] of identities) {
+    const result=parseQuantity(input,unit)
+    a.ok('value' in result && Math.abs(result.value/wanted-1)<1e-12,input+' to '+unit)
+  }
+  for(const [input,unit] of [['1 lb','N'],['1 lbf','kg'],['1 ft-lb','N·m'],['1 gal','L'],['1 gpm','L/s']]){
+    const result=parseQuantity(input,unit)
+    a.ok('error' in result && result.pattern==='unit',input)
+  }
+  const wrench=await getItem('04-01','apply')
+  a.equal(grade(wrench,'11.0634 ft·lbf').status,'correct')
+  a.equal(grade(wrench,'11.0634 ft·lb').status,'invalid')
 })

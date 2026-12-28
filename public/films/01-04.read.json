@@ -1,6 +1,6 @@
 {
   "id": "01-04",
-  "version": "ee16cae894dc6808",
+  "version": "0c57f529aefbb802",
   "title": "Catch it on the way back",
   "chapters": [
     {
@@ -37,7 +37,9 @@
         "Gravity adds 9.81 m/s of downward speed every second.",
         "The average speed over the fall is half the final speed.",
         "Multiply that average by the flight time.",
-        "The distance fallen is half the gravitational acceleration times time squared."
+        "The distance fallen is half the gravitational acceleration times time squared.",
+        "Since the gate is fixed, the carton starts with no sideways speed.",
+        "A moving gate would give it a sideways velocity to carry through the fall."
       ],
       "figure": {
         "camera": "diagram",
@@ -152,7 +154,7 @@
       "lines": [
         "A quarter of the height gives about half the flight time.",
         "Try 3.25 s for the release.",
-        "The centers line up. Whether the carton bounces out is a different experiment."
+        "The centers nearly coincide. Whether the carton bounces out is another question."
       ],
       "figure": {
         "camera": "diagram",

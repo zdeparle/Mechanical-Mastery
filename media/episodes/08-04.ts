@@ -57,8 +57,10 @@ const episode:Episode={
         say('The amplitude is about 17 MPa. The mean is about 193.', 'The amplitude is about seventeen megapascals. The mean is about a hundred and ninety three.'),
         'In a modified Goodman check, divide amplitude by endurance strength.',
         'Divide mean stress by ultimate strength.',
+        say('Our teaching values are 100 MPa for endurance and 800 MPa for ultimate.', 'Our teaching values are one hundred megapascals for endurance and eight hundred megapascals for ultimate.'),
         say('Together these fractions add up to about 0.41.', 'Together these fractions add up to about zero point four one.'),
         'Increasing preload while contact holds raises the mean and leaves the range alone.',
+        'These strengths apply only to the example.',
       ],
     },
     {
@@ -84,6 +86,7 @@ const episode:Episode={
         'Go far enough the other way and separation makes the alternating stress jump.',
         'Now the weakest tightening governs both checks.',
         'This screen cannot tell us how many cycles a threaded bolt will survive.',
+        'A real assessment also needs thread geometry and the loading history.',
       ],
     },
   ],

@@ -1,3 +1,4 @@
+import {localWorkspace} from './server/dev.ts'
 import {defineConfig} from 'vite'
 import type {Plugin} from 'vite'
 import {createReadStream,statSync} from 'node:fs'
@@ -28,8 +29,8 @@ function screeningRoom():Plugin{
   }}
 }
 export default defineConfig({
-  plugins:[screeningRoom()],
-  server:{host:'127.0.0.1',watch:{ignored:['**/.renders/**','**/.cache/**','**/.server/**']}},
-  build:{target:'es2022',assetsInlineLimit:1500},
+  plugins:[screeningRoom(),localWorkspace()],
+  server:{host:'127.0.0.1',fs:{deny:['.env','.env.*','*.{crt,pem,key,sqlite,sqlite-journal,db}','**/.git/**','**/.server/**','**/.renders/**','**/.cache/**']},watch:{ignored:['**/.renders/**','**/.cache/**','**/.server/**']}},
+  build:{manifest:true,target:'es2022',assetsInlineLimit:1500},
   define:{'__BUILD__':JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,8)||'local')}
 })

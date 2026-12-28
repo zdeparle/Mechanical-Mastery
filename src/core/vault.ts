@@ -56,7 +56,8 @@ export class Vault{
   initialize(){return this.start??=this.init()}
   private async init(){
     try{this.db=await openDb();this.db.onversionchange=()=>this.db?.close()}catch{/* The small synchronous journal also supports private browser sessions. */}
-    this.scope=storage.get(scopeKey)||'guest'
+    const remembered=storage.get(scopeKey)
+    this.scope=remembered&&/^[a-f0-9]{32}$/.test(remembered)?remembered:'guest'
     await this.load(this.scope)
     if(!this.db&&!storage.set(scopeKey,this.scope))this.problem='Your browser has blocked storage. Export your work before closing this tab.'
     if(typeof BroadcastChannel!=='undefined'){
@@ -98,19 +99,26 @@ export class Vault{
     if(!/^(guest|[A-Za-z0-9_-]{10,80})$/.test(scope))throw Error('Invalid profile')
     await this.flush()
     const prev=this.scope
-    if(forgetPrevious&&prev!=='guest')await this.clear(prev)
+    if(forgetPrevious&&prev!=='guest')await this.clear(prev,false)
     this.scope=scope;storage.set(scopeKey,scope);await this.load(scope)
     this.channel?.postMessage({id:this.id,switch:true});this.notify()
   }
-  async clear(scope=this.scope){
+  async clear(scope=this.scope,announce=true){
     await this.flush()
     const prefix=scope+'/'
     if(this.db){
       const tx=this.db.transaction('entries','readwrite')
-      await req(tx.objectStore('entries').delete(IDBKeyRange.bound(prefix,prefix+'\uffff')))
+      await new Promise<void>((resolve,reject)=>{
+        tx.oncomplete=()=>resolve()
+        tx.onabort=tx.onerror=()=>reject(tx.error)
+        tx.objectStore('entries').delete(IDBKeyRange.bound(prefix,prefix+'\uffff'))
+      })
     }
     for(const key of storage.scan(fallback+prefix))storage.remove(key)
-    if(scope===this.scope){this.records.clear();this.pending.clear();this.notify();this.channel?.postMessage({id:this.id,switch:true})}
+    if(scope===this.scope){
+      this.records.clear();this.pending.clear()
+      if(announce){this.notify();this.channel?.postMessage({id:this.id,switch:true})}
+    }
   }
   private accept(e:Entry,pending:boolean,authoritative=false){
     const old=this.records.get(e.key)

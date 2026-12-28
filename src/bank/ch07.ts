@@ -1,6 +1,6 @@
 
 import { angular } from '../rigs/physics'
-import { book, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -15,7 +15,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'Follow the witness mark all the way around the rim.',
     'One full revolution sweeps 360° or 2π radians.',
     `The angular displacement is ${b?'−':'+'}2π rad. The mark returns to its original angular position modulo a full turn.`),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A dot on the rim is ${b?3:2} times as far from the axle as a second dot on the same rotating disk. What do both dots share?`,
     'Angular velocity',
     [['Tangential speed','During one revolution the rim dot covers a longer circumference in the same time.','radius'],
@@ -24,7 +24,15 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'Draw a radial spoke passing through both marks.',
     'A rigid spoke sweeps one common angle in a given time.',
     `The angular velocity is shared. Tangential speed v = rω is ${b?3:2} times as large at the outer mark.`,
-    {source:physics+'10-3-relating-angular-and-translational-quantities'}),
+    {source:physics+'10-3-relating-angular-and-translational-quantities'}), ()=>one(
+    'A turntable rotates steadily. Dot B sits twice as far from the center as dot A. How do their linear speed magnitudes compare?',
+    'B moves twice as fast.',
+    [['The linear speeds match.','Both points complete a turn together, but their paths have different circumferences.','angular-linear'],
+     ['B moves four times as fast.','The path length for one turn scales with the first power of radius.','distance-power'],
+     ['A moves twice as fast.','Compare the distances covered in the same time. A follows the shorter path.','inversion']],
+    'Measure how far each dot would travel in one full turn.',
+    'The rotation period is common and a circumference is 2πr.',
+    'During one period B covers a circle of twice the circumference. Linear speed doubles at the same angular velocity.')),
   apply:({b,pick})=>{
     const rpm=pick(600,450,900,1200), w=(b?-1:1)*rpm*Math.PI/30
     return calc(
@@ -38,7 +46,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
       `The rotation rate is ${rpm/60} turns per second. Applying the direction gives ${fmt(w)} rad/s.`,
       {label:'Angular velocity'})
   },
-  debug:({b})=>one(
+  debug:twoApplications(({b})=>one(
     `A roller spins at a constant nonzero rate. A report sets the acceleration of its ${b?'encoder tab':'rim marker'} to zero because the angular speed is steady. Which component did it miss?`,
     'Inward acceleration ω²r',
     [['Tangential acceleration αr','The angular velocity is constant. The tangential speed stays fixed.','derivative-order'],
@@ -47,7 +55,16 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'Draw two neighboring tangential velocity arrows and compare their directions.',
     'The speed is constant but the velocity vector changes direction. Its inward rate of change is v²/r.',
     'With v = rω, the inward acceleration is ω²r. Only the tangential component vanishes at constant angular velocity.',
-    {source:physics+'10-3-relating-angular-and-translational-quantities',purpose:'interpretation'}),
+    {source:physics+'10-3-relating-angular-and-translational-quantities',purpose:'interpretation'}), ()=>one(
+    'A rotor starts from rest under positive angular acceleration. A report sets the acceleration of the rim marker to zero at startup because ω = 0. Which component survives at that instant?',
+    'Tangential acceleration αr',
+    [['Inward acceleration ω²r','This term depends on speed squared and vanishes at the stated instant.','radial'],
+     ['An outward acceleration ω²r','At startup ω is zero. In the fixed frame the normal component points inward once the speed grows.','frame'],
+     ['Neither component','The marker begins gaining speed. A nonzero speed change can occur even at zero instantaneous speed.','velocity-acceleration']],
+    'Separate changes of speed from changes of travel direction.',
+    'The angular acceleration is nonzero and the marker is away from the axis.',
+    'At the first instant, αr changes the speed along the tangent. The radial term ω²r starts at zero and grows as the rotation speeds up.',
+    {purpose:'interpretation'})),
   exit:({pick})=>{
     const w=pick(6,12,10), alpha=pick(4,2,3), t=pick(3,4,2)
     const theta=w*t+alpha*t*t/2
@@ -61,7 +78,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
       `The rate grows from ${w} to ${w+alpha*t} rad/s. The mean is ${w+alpha*t/2} rad/s, so the pulley turns through ${theta} rad.`,
       {source:physics+'10-2-rotation-with-constant-angular-acceleration',label:'Angle swept'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const d=pick(40,60,25), n=pick(800,1200,640), m=pick(300,450,160)
     const x=Math.PI*d*m/n
     return calc(
@@ -73,7 +90,20 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
       'Each tick advances the belt by one circumference divided by the full tick count.',
       `One turn carries the belt ${fmt(Math.PI*d)} mm. The advance is ${m}/${n} of that distance, or ${fmt(x)} mm.`,
       {min:0,label:'Belt travel',source:physics+'10-3-relating-angular-and-translational-quantities',assumptions:'No slip, fixed pitch radius and full counts without backlash.'})
-  },
+  }, ({pick})=>{
+    const first=pick(300,320,315), last=pick(12,50,75), ms=pick(40,60,50)
+    const sweep=360-first+last, speed=sweep/360*60000/ms
+    return calc(
+      `An inspection camera sees a single mark at ${first}° and, ${ms} ms later, at ${last}°. The shaft rotates counterclockwise at a steady rate and travels less than one turn between photos. What signed speed does the drive report in rpm?`,
+      'rpm',speed,[
+        [(last-first)/360*60000/ms,'This path goes clockwise. Follow the mark through the zero line in the stated direction.','wrap'],
+        [speed/60,'That number counts turns per second. Convert to a minute of steady running.','time-base'],
+        [speed+60000/ms,'The mark would reach the same position after an extra revolution. The measured speed bound excludes that path.','wrap']],
+      'Track the mark to 360° before adding the part of the turn after zero.',
+      'Convert the swept angle to a fraction of one revolution. Divide by the interval expressed in minutes.',
+      `The mark sweeps +${sweep}°. In ${ms} ms that is ${sweep}/360 of a turn. Multiplying by 60000/${ms} gives +${fmt(speed)} rpm. The one-turn bound removes the ambiguity between successive photos.`,
+      {label:'Shaft speed'})
+  }),
   test1:({b,pick})=>{
     const a=pick(12,16,20), t=b?4:2, u=b?-a:a
     return calc(
@@ -100,14 +130,20 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
       `With r = ${R} m the tangential component is ${fmt(R*alpha)} m/s². The inward component is ${fmt(R*w*w)} m/s² and would persist at constant speed.`,
       {source:physics+'10-3-relating-angular-and-translational-quantities',...(b?{figure:table(['Radius','Angular speed','Angular acceleration'],[[R*1000+' mm','15 rad/s','5 rad/s²']],'Roller at one instant.')}:{})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `A circular ${b?'drive roller':'feed roller'} has a mark at radius r. Pair each angular quantity with the corresponding path quantity.`,
-    [['Angular displacement θ','Arc length rθ'],['Angular speed ω','Tangential speed rω'],['Angular acceleration α','Tangential acceleration rα']],
+    [['Angular displacement θ','Signed arc displacement rθ'],['Angular speed ω','Tangential speed rω'],['Angular acceleration α','Tangential acceleration rα']],
     'An arc is a displacement. Its rate of advance has an extra factor of inverse time.',
     'Write the length of an arc for an angle in radians.',
     'Differentiate s = rθ once for speed along the path and again for tangential acceleration, with r fixed.',
     'Multiplying angular displacement, speed or acceleration by the same fixed radius gives arc displacement, speed along the arc or tangential acceleration.',
-    {source:physics+'10-3-relating-angular-and-translational-quantities'}),
+    {source:physics+'10-3-relating-angular-and-translational-quantities'}), ()=>match(
+    'A test roller has a mark on its rim. Match each instant to the nonzero acceleration components in the fixed frame.',
+    [['Starting from rest with α positive','Tangential only'],['Steady nonzero speed','Inward only'],['Spinning and speeding up','Tangential and inward']],
+    'A change in speed and a change in direction contribute along perpendicular axes.',
+    'Check whether ω and α vanish separately.',
+    'Tangential acceleration has magnitude |α|r and inward acceleration has magnitude ω²r.',
+    'From rest only the tangential term survives. At steady speed only the inward term survives. A spinning roller gaining speed has both contributions.')),
   exam:({b})=>one(
     `A roll of film unwinds onto a printer at fixed belt speed. Its working radius ${b?'falls as film leaves':'shrinks to half'}. Which speed command keeps the film taut without slip?`,
     'Raise angular speed in inverse proportion to radius.',
@@ -132,15 +168,23 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
     'For one point mass, I = mr².',
     `The radius factor ${b?3:2} enters twice. The inertia contribution grows by ${b?9:4} while the mass itself stays fixed.`,
     {source:physics+'10-4-moment-of-inertia-and-rotational-kinetic-energy'}),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A motor holds a flywheel at ${b?600:900} rpm while the bearing exerts a resisting torque. What does steady speed imply about motor torque?`,
     'It balances the bearing torque in magnitude.',
     [['It must be zero.','Zero angular acceleration requires zero net torque. The bearing is still exerting a torque.','net-force'],
      ['It exceeds the bearing torque by the flywheel inertia.','Inertia has different units from torque. An excess torque would change angular speed.','dimension'],
-     ['It must act in the same direction as bearing resistance.','Torques in the same sense would add rather than balance.','sign']],
+     ['It must act in the same direction as bearing resistance.','Torques in the same sense add and change the rotor’s speed.','sign']],
     'Draw the motor and bearing as separate torque arrows on the same shaft.',
     'At constant angular velocity, Στ = Iα = 0.',
-    'The drive replaces the torque lost to the bearing. It supplies nonzero mechanical power even though rotational kinetic energy stays constant.'),
+    'The drive replaces the torque lost to the bearing. It supplies nonzero mechanical power even though rotational kinetic energy stays constant.'), ()=>one(
+    'A rotor still spins counterclockwise when its drive is disconnected. Its only remaining torque comes from a resisting brake. What signs describe the rotor before it stops?',
+    'Positive angular velocity and negative angular acceleration.',
+    [['Both positive.','An acceleration in the direction of rotation would increase the speed.','sign'],
+     ['Both negative.','A negative torque can slow a positive rotation before any reversal.','velocity-acceleration'],
+     ['Positive angular velocity and zero acceleration.','The brake applies a nonzero net torque. A steady rate would require another balancing torque.','net-torque']],
+    'Name the sense of the present rotation and that of the brake separately.',
+    'Angular acceleration shares the sign of the net torque because inertia is positive.',
+    'Counterclockwise rotation gives positive ω. A resisting torque is clockwise and therefore gives negative α. The speed falls until the rotor stops.')),
   apply:({pick})=>{
     const I=pick(.04,.08,.12), M=pick(2,3,4), drag=pick(.4,.6,1)
     const alpha=(M-drag)/I
@@ -179,7 +223,7 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
       `The acceleration is ${fmt(w/t)} rad/s². The motor supplies ${fmt(I*w/t)} N·m for acceleration and ${drag} N·m against friction, totaling ${fmt(M)} N·m.`,
       {label:'Drive torque'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const m=pick(2,4,3), r=pick(.05,.04,.08)
     return calc(
       `A belt drive pulls a ${m} kg carriage without slip at a fixed pulley radius of ${r*1000} mm. Ignore belt and pulley mass. What rotational inertia at the pulley would require the same drive torque for the same angular acceleration?`,
@@ -190,7 +234,20 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
       'F = m(rα). The force acts at radius r, so τ = mr²α.',
       `The effective inertia is ${m} × ${r}² = ${fmt(m*r*r)} kg·m². The same result follows by equating ½mv² with ½Iω².`,
       {label:'Reflected inertia',min:0})
-  },
+  }, ({pick})=>{
+    const inertia=pick(.06,.08,.12), coast=pick(5,4,3), run=pick(18,12,9)
+    const drive=inertia*(coast+run)
+    return calc(
+      `A mixer rotor has inertia ${inertia} kg·m². The log records two tests at the same positive speed. Bearing drag is unchanged. Find the motor torque with the drive switched on.`,
+      'N·m',drive,[
+        [inertia*run,'This is the accelerating torque left over after friction. The motor also supplies the bearing loss.','net-torque'],
+        [inertia*(run-coast),'The coasting acceleration is negative. Subtract its signed contribution when solving for motor torque.','sign'],
+        [inertia*coast,'The coast test gives the torque required to hold speed against friction. The powered run accelerates as well.','resistance']],
+      'Without drive, angular acceleration reveals the bearing torque.',
+      'Write one torque balance for each run. Subtract the coast balance from the powered balance.',
+      `The drag torque is −${fmt(inertia*coast)} N·m. Supplying ${fmt(inertia*run)} N·m of net torque therefore takes ${fmt(drive)} N·m from the motor.`,
+      {label:'Motor torque',figure:table(['Drive','Angular acceleration (rad/s²)'],[['Off',-coast],['On',run]],'Signed acceleration of the same mixer rotor.')})
+  }),
   test1:({b,pick})=>{
     const r=pick(.15,.2,.1), m=b?2:3, n=b?2:4
     return calc(
@@ -208,24 +265,32 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
     const I=b?pick(.08,.12,.15):pick(.05,.1,.2), drag=b?.3:.2
     const inputs=[10,20,30].map(a=>[a,Number(fmt(I*a+drag))] as [number,number])
     return calc(
-      b?'A shaft test records drive torque at three accelerations. Separate constant friction from the inertia and report the inertia.':
+      b?`Increasing motor torque from ${inputs[0][1]} to ${inputs[2][1]} N·m raises the shaft acceleration from 10 to 30 rad/s². The resisting torque stays constant. Find the shaft inertia.`:
         'A motor accelerates a rotor against constant drag. Use the torque measurements to determine the rotor inertia.',
       'kg·m²',I,[
         [I+drag/10,'Dividing one torque by its acceleration includes friction. Use a change between two readings.','intercept'],
-        [1/I,'The vertical axis is torque. Divide the change in torque by the change in angular acceleration.','inversion']],
+        [1/I,'Divide the change in torque by the change in angular acceleration. Check that the result has units of kg·m².','inversion']],
       'Constant resistance adds the same amount to each drive reading.',
       'Subtract the first motor torque from the last and divide by the change in angular acceleration.',
       `Motor torque follows Iα + τfriction. Its slope is (${inputs[2][1]} − ${inputs[0][1]})/20 = ${I} kg·m². The remaining ${drag} N·m is resistance.`,
-      {label:'Inertia',min:0,purpose:'interpretation',figure:b?table(['Acceleration (rad/s²)','Torque (N·m)'],inputs,'Drive readings with the same resisting torque.'):plot('Angular acceleration (rad/s²)','Torque (N·m)',inputs,'Motor response above constant drag.')})
+      {label:'Inertia',min:0,purpose:'interpretation',figure:b?undefined:plot('Angular acceleration (rad/s²)','Torque (N·m)',inputs,'Motor response above constant drag.')})
   },
-  mixed:({b})=>many(
+  mixed:twoApplications(({b})=>many(
     `A drive needs a shorter ${b?'spin-up':'speed ramp'} at unchanged load torque and the same start and end speeds. Which changes could shorten it?`,
     ['Increase available drive torque.','Move adjustable balance masses closer to the axle.'],
     [['Move the same masses outward.','Increasing inertia lowers angular acceleration at a given net torque.','radius'],
-     ['Run the same torque for longer.','That changes final speed instead of shortening the specified speed change.','objective']],
+     ['Run the same torque for longer.','That extends the ramp and changes the final speed.','objective']],
     'A shorter ramp requires larger angular acceleration for the same change in speed.',
     'Compare net torque divided by inertia before and after each change.',
-    'Extra drive torque raises the numerator of α = Στ/I. Moving mass inward reduces the denominator. Both shorten the commanded speed change when the motor can hold its torque.'),
+    'Extra drive torque raises the numerator of α = Στ/I. Moving mass inward reduces the denominator. Both shorten the commanded speed change when the motor can hold its torque.'), ()=>many(
+    'A motor must follow the same positive angular acceleration command after a redesign. Which independent changes increase the required drive torque?',
+    ['Move two balance masses outward by equal distances.','Raise the resisting torque at the shaft.'],
+    [['Lighten the rim while leaving the axle unchanged.','Removing mass far from the axis reduces the inertia term.','inertia'],
+     ['Change the initial speed while keeping inertia, acceleration and resistance fixed.','With constant resistance, the torque balance has no independent speed term.','velocity-acceleration']],
+    'Separate the torque spent overcoming the load from the torque producing acceleration.',
+    'Motor torque equals Iα plus the magnitude of the resisting torque.',
+    'Moving masses outward raises I. Increasing resistance adds directly to the required drive torque. Both demand more torque to maintain the same acceleration.',
+    {assumptions:axis+' Positive rotation throughout. Constant prescribed acceleration, rigid rotor and speed-independent resisting torque.'})),
   exam:({b,pick})=>{
     const ratio=b?3:2, M=pick(1.2,1.8,2.4), a=pick(30,60,90)
     return one(
@@ -243,7 +308,7 @@ const rotation=book(physics+'10-7-newtons-second-law-for-rotation',axis+' Includ
 
 const vibration='One translational mode with effective mass m and positive linear stiffness k. Small motions about static equilibrium. Use the undamped free response unless damping is specified.'
 const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A printer is parked with its motors idle. A tap makes the carriage ring at ${b?40:32} cycles per second. What does that reading describe in the undamped model?`,
     'A natural frequency of the carriage and support',
     [['The command frequency of the idle motor','A single tap starts the free response. No periodic command is present.','forcing'],
@@ -251,8 +316,19 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
      ['The travel speed of the carriage','A speed needs a length per time. These measurements count cycles.','dimension']],
     'The tap ends before the cycles are counted.',
     'Mass and stiffness select the frequency of free oscillation.',
-    `The carriage rings freely at ${b?40:32} Hz in this model. An ongoing periodic drive would introduce a separate forcing frequency.`),
-  concept:({b})=>one(
+    `The carriage rings freely at ${b?40:32} Hz in this model. An ongoing periodic drive would introduce a separate forcing frequency.`), ({pick})=>{
+    const n=pick(4,5,8), T=1/n
+    return one(
+      `A tapped carriage completes ${n} full cycles in one second. What is the time between successive positive displacement peaks?`,
+      `${T} s`,
+      [[`${T/2} s`,'This interval takes the carriage from a positive peak to a negative one. The next positive peak takes a full cycle.','half-period'],
+       [`${n} s`,'A higher cycle count in one second means less time per cycle. Taking the reciprocal converts hertz to seconds.','reciprocal'],
+       [`${2*T} s`,'There is one positive displacement peak in every cycle. This interval skips an entire crest.','cycle-count']],
+      'Count a full cycle from a crest to the next crest.',
+      'Divide one second by the number of complete cycles in that second.',
+      `At ${n} Hz, T = 1/f = 1/${n} s = ${T} s. The negative trough occurs halfway between positive crests.`)
+  }),
+  concept:twoApplications(({b})=>one(
     `The ${b?'extruder':'toolhead'} mass doubles while its mounting stiffness stays fixed. How does the undamped natural frequency change?`,
     'Divide by √2.',
     [['Divide by 2.','Mass enters the squared frequency. Apply the square root after taking the mass ratio.','root'],
@@ -260,9 +336,17 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
      ['No change because the spring is the same.','The spring sets force per displacement. Mass controls the acceleration produced by that force.','mass']],
     'Imagine displacing each carriage by the same amount. The force on the heavier one is unchanged at release.',
     'Use fₙ = √(k/m)/(2π). Only m changes.',
-    'Doubling mass halves k/m. Taking the square root gives f₂/f₁ = 1/√2 ≈ 0.707.'),
+    'Doubling mass halves k/m. Taking the square root gives f₂/f₁ = 1/√2 ≈ 0.707.'), ()=>one(
+    'A flexure is redesigned with four times its former stiffness. Its moving mass stays fixed. What happens to the free-oscillation period?',
+    'It halves.',
+    [['It falls to one quarter.','The stiffness ratio enters the frequency through a square root.','root'],
+     ['It doubles.','A stiffer support makes each cycle faster. The period is time per cycle.','frequency-period'],
+     ['It stays fixed.','At the same displacement the new spring supplies a greater restoring acceleration.','stiffness']],
+    'Compare how rapidly the mass returns toward equilibrium after equal displacements.',
+    'Period is proportional to √(m/k).',
+    'Four times the stiffness gives twice the natural frequency. Twice as many cycles fit into each second, so one cycle takes half as long.')),
   apply:({pick})=>{
-    const m=pick(.4,.5,.25), k=pick(16000,12500,10000)
+    const m=pick(.4,.5,.25), k=pick(16000,12500,9000)
     const w=angular(k,m), f=w/(2*Math.PI)
     return calc(
       `A print head has effective mass ${m} kg and mount stiffness ${k/1000} kN/m. Find the undamped natural frequency in hertz.`,
@@ -300,7 +384,7 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
       `The boundary stiffness is ${m} × (2π × ${f})² ≈ ${fmt(k*1000)} N/m, or ${fmt(k)} kN/m.`,
       {label:'Stiffness',min:0})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const g=9.81, d=pick(4,6,8), f=angular(g,d/1000)/(2*Math.PI)
     return calc(
       `An instrument hangs from a light vertical spring. Its own weight stretches the spring ${d} mm from the unloaded length. Estimate the number of small up-and-down cycles per second after release. Use g = 9.81 m/s².`,
@@ -311,7 +395,19 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
       'At equilibrium kδ = mg, so k/m = g/δ.',
       `The mass cancels. The cycle rate is √(9.81/${d/1000})/(2π) ≈ ${fmt(f)} Hz. A larger static extension would indicate a slower mode.`,
       {label:'Cycles per second',min:0})
-  },
+  }, ({pick})=>{
+    const mm=pick(3,5,2), a=pick(30,80,45), w=Math.sqrt(1000*a/mm)
+    return calc(
+      `A speaker diaphragm is held ${mm} mm away from equilibrium, then released. At release its acceleration toward equilibrium is ${a} m/s². Find the small-motion frequency in hertz.`,
+      'Hz',w/(2*Math.PI),[
+        [w,'That value is angular frequency. Each complete cycle uses 2π radians.','angular-frequency'],
+        [w/(Math.sqrt(1000)*2*Math.PI),'The acceleration reading uses meters. Express the displacement in meters too.','prefix'],
+        [w*w/(2*Math.PI),'Acceleration divided by displacement has units of inverse seconds squared. Recover a frequency before converting to cycles.','root']],
+      'At release the support is stretched. The restoring force divided by moving mass sets the acceleration.',
+      'The magnitude ratio |a|/|x| equals k/m. Its square root is the angular frequency.',
+      `The acceleration per meter of displacement is ${fmt(w*w)} s⁻². Its square root is ${fmt(w)} rad/s. Dividing by 2π gives ${fmt(w/(2*Math.PI))} Hz. The inward acceleration has the restoring sign.`,
+      {label:'Frequency',min:0})
+  }),
   test1:({b,pick})=>{
     const k=pick(6000,8000,12000), w=b?100:200
     return calc(
@@ -339,14 +435,22 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
       `Total stiffness is ${k1+k2} N/m. The frequency is √(${k1+k2}/${m})/(2π) ≈ ${fmt(f)} Hz.`,
       {label:'Frequency',min:0,...(b?{figure:table(['Guide','Stiffness (N/m)'],[['A',k1],['B',k2]],'Stiffness measured separately for each guide.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A carriage and its support both change during a redesign. The mass and stiffness are each multiplied by ${b?'1.5':'2'}. What happens to the free-oscillation period?`,
     'It stays the same.',
     [['It gets longer because mass increased.','Account for the increase in restoring force at the same displacement.','mass'],
      ['It gets shorter because stiffness increased.','The new mount also has more mass to accelerate.','stiffness']],
     'Compare m/k before and after the redesign.',
     'The period is 2π√(m/k).',
-    'The common factor cancels between mass and stiffness. The free period stays fixed even though static flexibility changes.'),
+    'The common factor cancels between mass and stiffness. The free period stays fixed even though static flexibility changes.'), ()=>one(
+    'A payload change triples the moving mass. Which mounting change restores the original free-oscillation period?',
+    'Triple the stiffness.',
+    [['Reduce stiffness to one third.','More mass already lengthens the period. A softer support would lengthen it further.','inversion'],
+     ['Multiply stiffness by nine.','The period depends on the ratio before the square root. Match the two changes inside that ratio.','root'],
+     ['Keep stiffness unchanged and halve the release distance.','The small-motion period of a linear oscillator is independent of release amplitude.','amplitude']],
+    'Identify the ratio that sets the time scale.',
+    'A fixed period requires constant m/k.',
+    'Tripling both m and k leaves the ratio unchanged. Reducing the initial displacement changes the amplitude while the period stays set by that ratio.')),
   exam:({b,pick})=>{
     const f=pick(30,45,60), target=b?f*2/3:f/2, ratio=(f/target)**2
     return one(
@@ -365,7 +469,7 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
 const chapter='https://web.eng.fiu.edu/LEVY/images/EML4220/Mechanical%20Vibration%20CH%20'
 const harmonic=chapter+'3%20Harmonically%20excited%20systems.pdf'
 const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pdf','One linear mode with viscous damping and damping ratio ζ. Free traces have no continuing drive. Forced response refers to displacement under a harmonic force of fixed amplitude after transients have decayed.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `The drive is switched off after a ${b?'step move':'short tap'}. Successive peaks shrink while their spacing stays almost constant. Which measurement describes the decay most directly?`,
     'The ratio of successive peaks on the same side of equilibrium',
     [['The distance in time between successive peaks alone','Peak spacing measures a period. Check the peak heights to measure decay.','frequency-decay'],
@@ -373,8 +477,16 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
      ['The drive’s previous command rate','A former command does not determine how fast vibration energy leaks from the unpowered system.','forcing']],
     'Compare the height of the first crest with the one a full cycle later.',
     'For viscous underdamped motion, same-side peak magnitudes form a geometric sequence.',
-    'A consistent peak ratio describes how much amplitude survives each cycle. Peak spacing measures the period of the damped oscillation.'),
-  concept:({b})=>one(
+    'A consistent peak ratio describes how much amplitude survives each cycle. Peak spacing measures the period of the damped oscillation.'), ()=>one(
+    'A carriage starts away from equilibrium and is released from rest. Its free response crosses equilibrium repeatedly at a fixed amplitude. Which damping ratio fits the ideal trace?',
+    'ζ = 0',
+    [['0 < ζ < 1','This range permits repeated crossings, but each successive peak would be smaller.','decay'],
+     ['ζ = 1','Critical damping returns this release toward equilibrium without overshoot.','critical'],
+     ['ζ > 1','An overdamped release from rest approaches equilibrium without repeated crossings.','overdamped']],
+    'Repeated crossings rule out two regimes. Inspect the peak heights to distinguish the others.',
+    'Positive viscous damping removes mechanical energy whenever the carriage moves.',
+    'A constant free amplitude requires the oscillator to recover the same energy every cycle. With no continuing drive, the ideal viscous damping ratio is zero.')),
+  concept:twoApplications(({b})=>one(
     `A force-driven stage has damping ratio ${b?'0.25':'0.15'}. On a slow frequency sweep, does the displacement peak occur at exactly the undamped natural frequency?`,
     'No. The peak is slightly below the undamped natural frequency.',
     [['Yes. The two frequencies are always identical.','For a viscously damped force-driven system the maximum displacement shifts with damping.','resonance'],
@@ -383,7 +495,15 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
     'Distinguish the peak during an ongoing drive from a ring-down after the drive stops.',
     'For ζ below 1/√2, the force-driven displacement peak occurs at fₙ√(1−2ζ²).',
     'Viscous damping shifts the force-driven displacement peak below fₙ. The free oscillation instead uses fₙ√(1−ζ²). Different response quantities can peak elsewhere.',
-    {source:harmonic}),
+    {source:harmonic}), ()=>one(
+    'Two mounts have equal undamped frequency. After a tap, A has ζ = 0.20 and B has ζ = 0.60. Which has the greater interval between positive crests?',
+    'B has a longer interval.',
+    [['A has a longer interval.','Lower damping leaves the oscillation rate closer to the higher undamped rate.','inversion'],
+     ['The intervals match.','Equal undamped frequencies still allow different free frequencies when the damping ratios differ.','frequency-decay'],
+     ['B cannot oscillate.','A damping ratio of 0.60 remains below the critical value of one.','critical-damping']],
+    'Both ratios are below one, so both mounts ring after release.',
+    'The free angular frequency is ωₙ√(1 − ζ²). A longer period belongs to a smaller frequency.',
+    'B rings at 0.80 times the undamped frequency. A rings at about 0.98 times that frequency. The slower cycles of B have wider crest spacing.')),
   apply:({pick})=>{
     const fn=pick(50,40,25), z=pick(.6,.3,.4), fd=fn*Math.sqrt(1-z*z)
     return calc(
@@ -396,10 +516,10 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
       `The ringing frequency is ${fn}√(1 − ${z}²) ≈ ${fmt(fd)} Hz. The envelope decays at a separate rate set by ζ and the undamped angular frequency.`,
       {label:'Ring-down frequency',min:0})
   },
-  debug:({pick})=>{
+  debug:twoApplications(({pick})=>{
     const n=pick(3,4,2), ratio=2**n
     return calc(
-      `The first positive crest measures ${ratio} mm. Crest ${n+1} measures 1 mm. A log reports ln(${ratio}) as the logarithmic decrement per cycle. Correct it.`,
+      `The first positive crest is ${ratio} mm above equilibrium. Positive crest ${n+1} is 1 mm above it. A log reports ln(${ratio}) as the logarithmic decrement per cycle. Correct it.`,
       '',Math.log(2),[
         [Math.log(ratio),'The log ratio covers the entire record. Divide it by the number of complete cycles.','interval-count'],
         [Math.log(ratio)/(n+1),'There is one fewer complete interval than recorded crests.','interval-count'],
@@ -408,9 +528,21 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
       `The per-cycle decrement is ln(Afirst/Alast) divided by ${n}.`,
       `The peaks are ${n} cycles apart. The decrement is ln(${ratio})/${n} ≈ 0.693. Each cycle leaves half the previous peak amplitude.`,
       {purpose:'interpretation',label:'Logarithmic decrement',min:0})
-  },
+  }, ({pick})=>{
+    const first=pick(9,12,16), last=pick(1,3,4), periods=pick(2,3,4)
+    const ratio=Math.pow(last/first,1/periods)
+    return calc(
+      `An accelerometer record has a first positive peak of ${first} m/s² and a positive peak ${periods} full cycles later of ${last} m/s². The report calls the full ratio the per-cycle ratio. What fraction remains after one cycle?`,
+      '',ratio,[
+        [last/first,'The two readings span several cycles. A fixed fraction applies once per cycle.','interval-count'],
+        [1-ratio,'This is the fraction lost in one cycle. The question asks for the fraction retained.','reference']],
+      'Repeated decay by the same factor is a product of equal factors.',
+      `If r is the retained fraction, r raised to the power ${periods} equals ${last}/${first}.`,
+      `Taking the ${periods===2?'square':periods===3?'cube':'fourth'} root gives r ≈ ${fmt(ratio)}. Multiplying the original peak by this factor ${periods} times recovers ${last} m/s².`,
+      {purpose:'interpretation',label:'Cycle ratio',min:0,max:1,assumptions:'One underdamped mode in free motion with viscous damping. Use positive acceleration peaks above the equilibrium reading.'})
+  }),
   exit:({pick})=>{
-    const z=pick(.1,.2,.25), F=pick(8,12,6), k=pick(20,30,12)
+    const z=pick(.1,.2,.25), F=pick(8,12,9), k=pick(20,30,12)
     const x=F/(2*z*k)
     return calc(
       `A force of amplitude ${F} N drives a mount of stiffness ${k} kN/m exactly at its undamped natural frequency. With ζ = ${z}, find the steady displacement amplitude.`,
@@ -419,10 +551,10 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
         [2*x,'The viscous term at frequency ratio one contains 2ζ. Keep the factor of two.','coefficient']],
       'Use the forced displacement response. At frequency ratio one, the elastic and inertial terms cancel.',
       'The remaining magnification is 1/(2ζ). Multiply it by F₀/k.',
-      `The static displacement is ${fmt(F/k)} mm. At ω = ωₙ the amplitude becomes ${fmt(F/k)}/(2 × ${z}) = ${fmt(x)} mm. This is the response at the specified frequency, not necessarily the peak.`,
+      `The static displacement is ${fmt(F/k)} mm. At ω = ωₙ the amplitude becomes ${fmt(F/k)}/(2 × ${z}) = ${fmt(x)} mm. A frequency sweep would locate the true displacement peak.`,
       {label:'Amplitude',min:0,source:harmonic})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const v=pick(100,120,150), pitch=pick(2,3,2.5)
     return calc(
       `A print head travels at ${v} mm/s after a corner. Under raking light, successive raised ripple crests are ${pitch} mm apart along the travel. Estimate the oscillation frequency recorded by the plastic.`,
@@ -433,7 +565,19 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
       'Divide the crest spacing by the travel speed to get the time between crests.',
       `One crest repeats every ${fmt(pitch/v)} s. The recorded oscillation frequency is ${v}/${pitch} = ${fmt(v/pitch)} Hz. A separate test would be needed to locate the forced-response peak.`,
       {label:'Ripple frequency',min:0,assumptions:'Constant commanded speed along the straight segment. One small lateral vibration cycle produces one ripple, with no unrelated extrusion periodicity.'})
-  },
+  }, ({pick})=>{
+    const stat=pick(.4,.6,.45), peak=pick(2,1.5,1.25), z=stat/(2*peak)
+    return calc(
+      `A lens mount deflects ${stat} mm under a constant test force. A sinusoid with that same force amplitude drives it at its undamped natural frequency. The steady displacement swings from −${peak} to +${peak} mm. Estimate the damping ratio.`,
+      '',z,[
+        [2*z,'This is the static-to-dynamic displacement ratio. At this particular drive frequency that ratio equals twice the damping ratio.','factor-two'],
+        [z/2,'The stated extremes are a full swing apart. Dynamic amplitude runs from the center to one extreme.','range-amplitude'],
+        [1/(2*z),'This is the displacement gain. Larger gain at this frequency corresponds to smaller damping.','inversion']],
+      'Use the static deflection as the displacement scale for that same force amplitude.',
+      'At the undamped natural frequency, dynamic amplitude divided by static deflection is 1/(2ζ).',
+      `The dynamic amplitude is ${peak} mm. Dividing ${stat} mm by twice that value gives ζ = ${fmt(z)}. This uses the known drive frequency. The largest response on a sweep may occur at a different frequency.`,
+      {label:'Damping ratio',min:0,source:harmonic})
+  }),
   test1:({b,pick})=>{
     const m=pick(.5,.25,1), w=b?160:100,z=pick(.1,.2,.15)
     const c=2*m*w*z
@@ -461,14 +605,20 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
       `The limiting time is ln(${factor})/${rate} ≈ ${fmt(Math.log(factor)/rate)} s. An earlier zero crossing of displacement would not guarantee small subsequent peaks.`,
       {label:'Envelope time',min:0,...(b?{figure:table(['Fit term','Value'],[['Initial amplitude','4 mm'],['Decay rate',rate+' s⁻¹'],['Allowed envelope','1 mm']],'Fit A(t) = A₀ exp(−rate × t).')}:{})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `A ${b?'belt carriage':'lens stage'} has a lightly damped mode. Match each test result to its frequency definition.`,
-    [['Calculated from k/m with damping set to zero','Undamped natural frequency'],['Crest spacing after a tap','Damped free frequency'],['Largest sustained displacement on a force sweep','Displacement peak frequency']],
+    [['Calculated from k/m with damping set to zero','Undamped natural frequency'],['Reciprocal of crest spacing in time after a tap','Damped free frequency'],['Largest sustained displacement on a force sweep','Displacement peak frequency']],
     'After a tap, damping still acts even though the drive has stopped. The k/m calculation removes damping.',
     'Identify which measurement requires a continuing periodic force.',
     'The free trace and driven sweep have different formulas. Compare √(1−ζ²) with √(1−2ζ²).',
     'The undamped value sets a reference. Free oscillations ring below it, while the lightly damped force-driven displacement response peaks lower still.',
-    {source:harmonic}),
+    {source:harmonic}), ()=>match(
+    'Three carriages are released from a positive displacement at zero speed. Match each ideal damping ratio to its free response.',
+    [['ζ = 0','Repeats at fixed amplitude'],['ζ = 0.25','Crosses equilibrium with shrinking peaks'],['ζ = 1','Returns without crossing at critical damping']],
+    'A decaying oscillation can cross equilibrium many times. Check which damping ratio removes oscillation entirely.',
+    'Separate zero damping, positive damping below one and critical damping.',
+    'At ζ = 1 the ideal response from rest approaches equilibrium on its original side.',
+    'With no damping, stored energy cycles without loss. At 0.25 some energy leaves each cycle. Critical damping removes the repeated crossings for this release condition.')),
   exam:({pick})=>{
     const a=pick(.05,.08,.1), b=2*a
     return calc(

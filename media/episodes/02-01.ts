@@ -39,6 +39,9 @@ const episode:Episode={
         'Subtract the earlier position from the later position.',
         say('Both tapes give a rise of 2 m over 4 s.', 'Both tapes give a rise of two meters over four seconds.'),
         say('Either way, the average velocity is +0.50 m/s.', 'Either way, the average velocity is positive half a meter per second.'),
+        say('The tempting shortcut gives 1.25 m/s.', 'The tempting shortcut gives one point two five meters per second.'),
+        'That would beat the fastest part of the move.',
+        'A common offset cancels as soon as we subtract the two readings.',
       ],
     },
     {
@@ -73,6 +76,7 @@ const episode:Episode={
         say('The middle average is 0.70 m/s.', 'The middle average is zero point seven meters per second.'),
         'Compare the first second with the last.',
         'Each window has the same width, but the last one covers only half as much ground.',
+        say('In the first second we covered 0.40 m. In the last, just 0.20 m.', 'In the first second we covered zero point four meters. In the last, just zero point two meters.'),
       ],
     },
     {
@@ -85,6 +89,8 @@ const episode:Episode={
         'The line is horizontal. The average velocity is zero.',
         'The wheels still covered ground in both directions.',
         'If you were choosing the motor, what part of the trace would you inspect next?',
+        'Read the highest speed in either direction, then check the steepest ramp.',
+        'To size the motor you also need the moving mass and resisting forces.',
       ],
     },
   ],

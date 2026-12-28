@@ -2,6 +2,7 @@ import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyb
 
 const sealed={valve:0,volume:2.4,temperature:300,surroundings:100}
 const regulated={...sealed,valve:1}
+const held={...sealed,volume:1.2}
 const outside={...sealed,surroundings:80}
 const compressed={...regulated,volume:.6}
 const warm={...regulated,temperature:600}
@@ -10,6 +11,7 @@ const episode:Episode={
   checks:[
     {set:sealed,t:0,expect:{n:.05,p:103.9307827,gauge:3.9307827,volume:1.2}},
     {set:sealed,expect:{p:51.96539136,gauge:-48.03460864,n:.05,change:0}},
+    {set:{...held,surroundings:80},expect:{p:103.9307827,gauge:23.9307827}},
     {set:outside,expect:{p:51.96539136,gauge:-28.03460864}},
     {set:regulated,expect:{p:103.9307827,n:.10,change:.05}},
     {set:compressed,expect:{n:.025,change:-.025}},
@@ -37,18 +39,21 @@ const episode:Episode={
         'For an ideal gas, multiply the amount by the gas constant and absolute temperature.',
         'Divide by the volume to get absolute pressure.',
         say('That gives about 104 kPa.', 'That gives about a hundred and four kilopascals.'),
+        say('The gas constant is about 8.314 J per mole per kelvin.', 'The gas constant is about eight point three one four joules per mole per kelvin.'),
+        'Since a kilopascal times a liter equals a joule, we can use liters directly.',
       ],
     },
     {
       title:'Choose the pressure reference',
       description:'An absolute pressure of 103.93 kPa is just 3.93 kPa above the surroundings. Gauge pressure subtracts the local outside pressure. Changing that reference leaves the sealed gas state unchanged.',
-      shots:[diagram(0,sealed,0,0),machine(3,sealed,0,1),pair(4,'gauge','Outside 100 kPa',sealed,'Outside 80 kPa',outside)],
+      shots:[diagram(0,sealed,0,0),machine(3,held,1,1),pair(4,'gauge','Outside 100 kPa',held,'Outside 80 kPa',{...held,surroundings:80})],
       lines:[
         'A gauge often measures the difference from the pressure outside.',
         say('Subtract 100 kPa. The gauge reads only about 4.', 'Subtract a hundred kilopascals. The gauge reads only about four.'),
         'Use absolute pressure in the gas law.',
         'Change only the outside pressure and a gauge reading can change all by itself.',
         'The actuator holds the piston where we put it.',
+        say('At 80 kPa outside, the same trapped gas reads almost 24 kPa on the gauge.', 'At eighty kilopascals outside, the same trapped gas reads almost twenty four kilopascals on the gauge.'),
       ],
     },
     {
@@ -85,6 +90,7 @@ const episode:Episode={
         'So doubling both quantities together can leave the final amount unchanged.',
         'If gas does flow across the boundary, it carries energy with it.',
         'Where would that energy enter your accounting?',
+        'Record an energy flow with each mass stream. The gas carries enthalpy across.',
       ],
     },
   ],

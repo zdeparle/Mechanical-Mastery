@@ -118,9 +118,11 @@ function Metrics({ now, base }: { now: Metric[]; base?: Metric[] }) {
               {digits(m.value, m.digits)} <span className="mini">{m.unit}</span>
             </dd>
             {old && (
-              <small>
-                Baseline {digits(old.value, old.digits)} {m.unit}
-              </small>
+              <dd style={{ font: 'inherit', letterSpacing: 'inherit' }}>
+                <small>
+                  Baseline {digits(old.value, old.digits)} {m.unit}
+                </small>
+              </dd>
             )}
           </div>
         )

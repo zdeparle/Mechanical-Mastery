@@ -23,6 +23,9 @@ test('Motor work over the short pulse equals kinetic energy of shaft and carriag
  const w=r.speed/.015
  near(.09*w*.015/2,.5*24e-6*w**2+.5*.16*r.speed**2)
  near(.16*guides[1].finish.answer**2,24)
+ const sweep=await Promise.all([11.5,12,12.5,13].map(radius=>read(2,{mass:.16,radius,rotor:24,torque:.11,drag:.02,duration:15})))
+ near(sweep[1].a,sweep[2].a,1e-10)
+ assert.ok(sweep[0].a<sweep[1].a&&sweep[2].a>sweep[3].a)
 })
 test('Successive positive release peaks obey the free-decay envelope',async()=>{
  const v={mass:.18,stiffness:45,damping:.05,amplitude:.6}

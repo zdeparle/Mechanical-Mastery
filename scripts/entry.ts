@@ -1,0 +1,34 @@
+import {readFile} from 'node:fs/promises'
+type Chunk={name?:string,file:string,css?:string[],imports?:string[]}
+const rigs=['motion','calculus','forces','statics','materials','beams','vibration','machine','thermo','fluids','heat','judgment']
+
+/** Direct links already tell us the required chapter. Avoid a serial
+ * entry -> lesson shell -> subject -> chapter dependency discovery chain.
+ * Only preload modules the given public route will immediately execute. */
+export async function publicEntry(){
+  const chunks:Record<string,Chunk>=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
+  return (path:string)=>{
+    const [,type,id,mode]=path.split('/')
+    if(type!=='lesson'&&type!=='watch')return ''
+    const camera=type==='lesson'&&id==='06-03'&&!mode
+    const section=id.slice(0,2)
+    const modules=new Set<string>(),css=new Set<string>()
+    const include=(key:string)=>{
+      const mod=chunks[key]
+      if(key==='index.html'||!mod||modules.has(mod.file))return
+      modules.add(mod.file)
+      mod.css?.forEach(s=>css.add(s))
+      mod.imports?.forEach(include)
+    }
+    include('src/views/'+(type==='watch'?'Companion':camera?'Rail':'Lesson')+'.tsx')
+    if(!camera){
+      include('src/course/guides/'+section+'.ts')
+      const rig=rigs[Number(section)-1]
+      include('src/rigs/'+rig+'.ts')
+      const shared=Object.keys(chunks).find(k=>chunks[k].name===rig)
+      if(shared)include(shared)
+    }
+    return [...modules].map(s=>'<link rel="modulepreload" crossorigin href="/'+s+'">')
+      .concat([...css].map(s=>'<link rel="stylesheet" crossorigin href="/'+s+'">')).join('\n  ')
+  }
+}

@@ -103,6 +103,8 @@ const wrench:Episode={
         {text:'That pair is a couple.',pause:.64},
         say('A couple of minus 15 N·m cancels our original turning effect.', 'A couple of minus fifteen newton meters cancels our original turning effect.'),
         'The hand still pulls. What force must the socket supply to hold the wrench?',
+        say('The socket still opposes the full 100 N along the line of the hand force.', 'The socket still opposes the full hundred newtons along the line of the hand force.'),
+        'Moment balance and force balance are separate checks.',
       ],
     }
   ],

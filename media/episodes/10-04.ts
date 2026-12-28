@@ -5,7 +5,7 @@ const open={...closed,bypass:100}
 const mid={...closed,bypass:50}
 const slow={...open,speed:80}
 const episode:Episode={
-  id:'10-04',title:'More flow at the pump, less at both coolers',poster:[0,.63],
+  id:'10-04',title:'What does the pump meter miss?',poster:[0,.63],
   checks:[
     {set:closed,t:0,expect:{flow:0,head:0,power:0}},
     {set:closed,expect:{A:6.80822527,B:4.538816847,flow:11.34704212,branch:5.56223176,common:1.931330472}},
@@ -35,6 +35,8 @@ const episode:Episode={
         'The two curves meet where the available head exactly covers the losses.',
         say('With the bypass shut, we get about 11.35 liters per minute.', 'With the bypass shut, we get about eleven point three five liters per minute.'),
         'In this closed loop, every meter climbed on the way out comes back on the return.',
+        say('The pump supplies 7.49 m of head at this crossing.', 'The pump supplies seven point four nine meters of head at this crossing.'),
+        say('Subtract 1.93 m in the common pipe and 5.56 m remain.', 'Subtract one point nine three meters in the common pipe and five point five six meters remain.'),
       ],
     },
     {
@@ -82,6 +84,8 @@ const episode:Episode={
         say('The remaining 4.32 liters per minute bypass both coolers.', 'The remaining four point three two liters per minute bypass both coolers.'),
         'Add all three and we recover the reading at the pump.',
         'Where would you place a second meter to test this diagnosis?',
+        'Place it on the bypass. Subtract that reading from total flow.',
+        'The difference tells us how much water actually reaches the pair of coolers.',
         'We still need a heat transfer model to predict temperatures.',
       ],
     },

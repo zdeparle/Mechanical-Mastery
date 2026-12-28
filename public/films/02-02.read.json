@@ -1,6 +1,6 @@
 {
   "id": "02-02",
-  "version": "fe3db8121a051303",
+  "version": "3280818d0fdeca28",
   "title": "How fast at the shutter click?",
   "chapters": [
     {
@@ -129,13 +129,16 @@
         "They close in on 0.40 m/s.",
         "These simulated positions are exact.",
         "With real frames even a small reading error gets divided by that tiny time interval.",
-        "Check the camera resolution before trusting your shortest interval."
+        "Check the camera resolution before trusting your shortest interval.",
+        "Suppose a single frame is off by 1 mm.",
+        "Over 200 ms that shifts our slope by just 0.005 m/s.",
+        "Over 1 ms the same error shifts it by a whole meter per second."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "shutter": 75,
-          "interval": 200,
+          "interval": 1,
           "v1": 0.8,
           "v2": 0.8,
           "v3": 0.4,

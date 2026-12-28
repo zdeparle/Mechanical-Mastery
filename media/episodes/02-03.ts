@@ -49,6 +49,8 @@ const episode:Episode={
         'Two thirds of that change brings it to zero.',
         'That gives the exact instant of reversal because the ramp is straight.',
         'Split the area there. The first triangle adds to position, the second subtracts.',
+        say('The two triangle bases last ⅔ and ⅓ of a second.', 'The two triangle bases last two thirds and one third of a second.'),
+        say('They contribute about +0.267 m and −0.067 m.', 'They contribute about plus zero point two six seven meters and minus zero point zero six seven meters.'),
       ],
     },
     {
@@ -83,7 +85,7 @@ const episode:Episode={
         'Try two equal triangles, one above zero and one below.',
         'Their signed areas cancel.',
         'The carriage returns to its starting mark.',
-        'For wheel wear, which total would you keep?',
+        'The wheel still rolls the full length of both legs.',
         'On a real controller, check the path between samples before treating it as straight.',
       ],
     },

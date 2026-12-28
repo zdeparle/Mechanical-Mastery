@@ -23,8 +23,8 @@ const episode:Episode={
         'Two hoses fill equal buckets in exactly the same time.',
         'One hose has twice the inside diameter of the other.',
         'The valves hold each flow steady.',
-        'Imagine a spot of dye just inside each hose.',
-        'Which spot would you expect to travel farther in the next second?',
+        'Imagine collecting one second’s flow inside a length of each hose.',
+        'Which hose would need the longer length to hold it?',
       ],decision:ask('predict','Compare the mean water velocities when the same volume passes through each hose every second.',hoses),
     },
     {
@@ -49,6 +49,9 @@ const episode:Episode={
         'Divide volume by area. The resulting length tells you how far the mean flow travels.',
         'Double the diameter and that circular area grows by a factor of four.',
         'The same volume now occupies a quarter of the length.',
+        say('Use 8 mm for the small bore and 16 mm for the large one.', 'Use eight millimeters for the small bore and sixteen millimeters for the large one.'),
+        'A dye speck might run faster at the center or slower near a wall.',
+        'Our calculation averages across the entire circular opening.',
       ],
     },
     {
@@ -85,6 +88,7 @@ const episode:Episode={
         'Both choices satisfy the junction balance.',
         'Remove the flow controllers and we have no way to select one from continuity alone.',
         'What pressure information would let us predict the split?',
+        'We’d need the end pressures and a loss relation for each branch.',
       ],
     },
   ],

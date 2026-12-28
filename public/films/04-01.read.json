@@ -1,6 +1,6 @@
 {
   "id": "04-01",
-  "version": "a7fa816945433f45",
+  "version": "cc9746fab94f4fa3",
   "title": "Where the pull acts",
   "chapters": [
     {
@@ -126,7 +126,7 @@
       "figure": {
         "camera": "diagram",
         "preset": {
-          "angle": -30,
+          "angle": 30,
           "force": 100,
           "length": 0.3,
           "couple": 0
@@ -142,7 +142,9 @@
         "They cancel as forces, but both turn the wrench clockwise.",
         "That pair is a couple.",
         "A couple of minus 15 N·m cancels our original turning effect.",
-        "The hand still pulls. What force must the socket supply to hold the wrench?"
+        "The hand still pulls. What force must the socket supply to hold the wrench?",
+        "The socket still opposes the full 100 N along the line of the hand force.",
+        "Moment balance and force balance are separate checks."
       ],
       "figure": {
         "camera": "machine",

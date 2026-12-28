@@ -1,8 +1,8 @@
 import { ask, diagram, machine, pair, say, trace, type Episode } from '../storyboard'
 
-const single={profile:0,delay:6.08,frequency:82,force:2,mass:.3,stiffness:80,damping:.02}
-const split={...single,profile:1}
-const corrected={...single,profile:2}
+const single={profile:0,delay:5,frequency:82,force:2,mass:.3,stiffness:80,damping:.02}
+const split={...single,profile:1,delay:6.08}
+const corrected={...single,profile:2,delay:6.08}
 const changed={...corrected,mass:.24}
 const retuned={...changed,delay:5.44}
 const episode:Episode={
@@ -60,7 +60,7 @@ const episode:Episode={
         'Make the first step slightly larger and the second slightly smaller.',
         'Together they must still give the full displacement.',
         say('Here about 51.6% goes into the first step.', 'Here about fifty one point six percent goes into the first step.'),
-        'That nearly erases the ripple in our single mode model.',
+        'That nearly erases the ripple in our single-mode model.',
       ],
     },
     {
@@ -74,6 +74,7 @@ const episode:Episode={
         'Delayed copies of this repeating force nearly cancel.',
         'Here the equal split actually gives the smaller steady response.',
         'Which split would you choose if both corner error and steady shaking mattered?',
+        'We’d need separate limits on both readings to make that choice.',
       ],
     },
     {
@@ -96,6 +97,7 @@ const episode:Episode={
         say('Our new half period rounds to 5.44 milliseconds.', 'Our new half period rounds to five point four four milliseconds.'),
         'That brings the corner error back down.',
         'The steady motion increases, but it still fits the limit.',
+        say('Here the corner bound is 0.00028 mm and the steady amplitude is 0.0207 mm.', 'Here the corner bound is zero point zero zero zero two eight millimeters and the steady amplitude is zero point zero two zero seven millimeters.'),
         'A second vibration mode could spoil the cancellation.',
         'And a shake coming from the table bypasses our command filter entirely.',
       ],

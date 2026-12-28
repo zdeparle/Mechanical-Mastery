@@ -1,6 +1,6 @@
 import { beam } from '../rail/model'
 import { drawRail } from '../rail/draw'
-import { euler, ix, reactions } from './physics'
+import { choiceIndex, euler, ix, nonnegative, positive, range, reactions, transitionGap } from './physics'
 import {
   cap,control,eq,fmt,lerp,metric,plot,pointSeries,preset,rig,select,series,source
 } from './factory'
@@ -12,34 +12,35 @@ const secondMoment=source('Engineering Statics, parallel axis theorem','https://
 
 /** Cut immediately to the right of a possible point load. Distances in m. */
 export function beamCut(load:number,a:number,x:number) {
-  const {left,right}=reactions(load,1,a)
+  range(a);range(x)
+  const {left,right}=reactions(nonnegative(load),1,a)
   return {left,right,V:x<a ? left : -right,M:left*x-load*Math.max(0,x-a),peak:left*a}
 }
 const cutting=rig({
   id:'06-01',title:'A cut through the track',
-  question:'When the cut crosses the carriage, which jumps abruptly, shear or moment?',
-  instruction:'Slide the section past the wheel. Then move the wheel toward a support. Track the two limits beside the load.',
+  question:'As a cut passes the carriage load, does shear jump, bending moment jump or both?',
+  instruction:'Set the cut just left of the carriage center, then just right of it. Compare cut shear and moment. At the center the reading uses the right side.',
   controls:[control('cut','Cut from left','m',.01,.99,.01),control('position','Carriage from left','m',.05,.95,.01),control('load','Carriage weight','N',0,200,5)],
   defaults:{cut:.75,position:.5,load:100},
-  presets:[preset('Before the wheel',{cut:.49}),preset('At the wheel',{cut:.5}),preset('Near the right foot',{position:.85,cut:.8})],
-  assumptions:'A weightless, 1 m straight rail has a pin at A and roller at B. The carriage applies one static vertical force. A coincident cut reads just to the right.',
-  limit:'A second contact patch or an applied couple needs another term. A real wheel distributes pressure over a finite length.',
+  presets:[preset('Before the carriage',{cut:.49}),preset('At the carriage',{cut:.5}),preset('Near the right foot',{position:.85,cut:.8})],
+  assumptions:'A weightless, 1 m straight rail has a pin at A and roller at B. Represent the carriage contacts by a single static vertical force at the carriage center. A coincident cut reads just to the right.',
+  limit:'The single resultant predicts overall support loads. A cut between real wheels needs their individual forces. An applied couple would add a separate moment term.',
   sign:'x runs right. On the exposed right face of the left piece, positive shear points down and positive bending moment is counterclockwise.',
   sources:[source('Engineering Statics, shear and bending diagrams','https://engineeringstatics.org/graphical_method.html')],
   formula:eq`V=R_A-P\,\mathbf{1}_{x\ge a},\quad M=R_A x-P\max(0,x-a)`,
   symbols:'P is the downward load in N. a and cut x are in m. Rₐ is the upward left reaction in N. The indicator turns on at a. V is in N and M is in N·m.',
-  derive:'Isolate the left part. The load enters the vertical balance as the cut crosses a, but its lever arm starts at zero. The two straight moment segments meet under the wheel. Their slopes equal shear.',
+  derive:'Isolate the left part. The load enters the vertical balance as the cut crosses a, but its lever arm starts at zero. The two straight moment segments meet under the load. Their slopes equal shear.',
   counterexample:'Apply a pure couple there instead. Its finite torque makes the moment diagram jump without changing shear locally.',
   solve:({load,position:a,cut},t)=>{
     const x=cut*t, {left,right,V,M,peak}=beamCut(load,a,x)
     return {
       metrics:[metric('V','Cut shear','N',V),metric('M','Cut moment','N·m',M,3),metric('peak','Peak moment','N·m',peak),metric('x','Cut position','m',x,3),metric('left','A reaction','N',left),metric('right','B reaction','N',right)],
       plots:[
-        plot('Shear jumps at the wheel','Cut x','m','V','N',[pointSeries('Shear',[[0,left],[a,left],[a,-right],[1,-right]])],x),
+        plot('Shear across the load','Cut x','m','V','N',[pointSeries('Shear',[[0,left],[a,left],[a,-right],[1,-right]])],x),
         plot('Moment changes slope','Cut x','m','M','N·m',[pointSeries('Moment',[[0,0],[a,peak],[1,0]])],x)
       ],
-      description:`The wheel is at ${fmt(a)} m. At ${fmt(x,3)} m on the rail, shear is ${fmt(V)} N and sagging moment is ${fmt(M,3)} N·m.`,
-      feedback:load===0?'The load is off. No self-weight is included, so all reactions and cut actions vanish.':x<a?'Only support A sits on your piece. Each step right adds the same amount of moment per meter.':x===a?'Here the shear has dropped by the full load. The wheel has zero arm about this cut, so moment stays continuous at its peak.':'Both A and the wheel act on this piece. Their resultant points down and the moment falls toward zero at B.'
+      description:`The carriage load acts at ${fmt(a)} m. At ${fmt(x,3)} m on the rail, shear is ${fmt(V)} N and sagging moment is ${fmt(M,3)} N·m.`,
+      feedback:load===0?'The load is off. No self-weight is included, so all reactions and cut actions vanish.':x<a?'Only support A sits on your piece. Each step right adds the same amount of moment per meter.':x===a?'Here the shear has dropped by the full load. The load has zero lever arm about this cut, so moment stays continuous at its peak.':'Both A and the carriage load act on this piece. Their resultant points down and the moment falls toward zero at B.'
     }
   },
   paint:(p,{load,position:a,cut},t,{baseline})=>{
@@ -99,7 +100,7 @@ export function tee({flange,thickness,depth,web}:Values) {
 const centroid=rig({
   id:'06-02',title:'The balance line',
   question:'The top flange and stem have equal area. Is the neutral axis halfway up the whole T?',
-  instruction:'Widen the top flange. Follow both part centers and locate the line at which their first moments cancel.',
+  instruction:'Increase the top flange width from 40 to 60 mm. Compare the part areas and follow the centroid measured up from the foot.',
   controls:[control('flange','Top flange width','mm',10,75,1),control('thickness','Flange thickness','mm',2,12,1),control('depth','Stem height','mm',20,60,1),control('web','Stem width','mm',2,10,1)],
   defaults:{flange:40,thickness:5,depth:50,web:4},
   presets:[preset('Equal area',{}),preset('Broad flange',{flange:70}),preset('Plain rectangle',{flange:10,web:10})],
@@ -118,7 +119,7 @@ const centroid=rig({
       metrics:[metric('y','Centroid from foot','mm',y*1e3),metric('I','Centroidal I','mm⁴',I*1e12,1),metric('Af','Flange area','mm²',Af*1e6),metric('Aw','Stem area','mm²',Aw*1e6),metric('If','Flange part of I','mm⁴',If*1e12,1),metric('Iw','Stem part of I','mm⁴',Iw*1e12,1)],
       plots:[plot('Sweep a parallel reference axis','Height from foot','mm','I about line','mm⁴',[series('Whole T',0,v.depth+v.thickness,s=>(I+(Af+Aw)*(s/1e3-y)**2)*1e12)],offset)],
       description:`The axis is ${fmt(y*1e3)} mm above the base of the ${fmt(v.depth+v.thickness)} mm T. The moving reference line is at ${fmt(offset)} mm.`,
-      feedback:v.flange===v.web?'The sides now line up. The pieces form one rectangle, with the balance line halfway up.':Math.abs(Af-Aw)<1e-12?'Equal areas put the axis midway between the two part centers. Look at their heights before averaging.':`The ${Af>Aw?'flange':'stem'} has more area and pulls the balance line toward its own center. The purple axis minimizes I among parallel axes.`
+      feedback:v.flange===v.web?'The sides now line up. The pieces form one rectangle, with the balance line halfway up.':Math.abs(Af-Aw)<1e-12?'Equal areas put the axis midway between the two part centers. Look at their heights before averaging.':`The ${Af>Aw?'flange':'stem'} has more area and pulls the balance line toward its own center. The centroidal axis minimizes I among parallel axes.`
     }
   },
   paint:(p,v,t,{baseline})=>{
@@ -158,29 +159,29 @@ const centroid=rig({
 })
 
 const rail=rig({
-  id:'06-03',title:'The 90° Fix',
-  question:'Can a quarter-turn rescue the shot without adding a gram?',
-  instruction:'Run flat and on edge. The camera must stop at the middle. Separate changes in sag, bending stress and support reactions.',
-  controls:[select('edge','Orientation','Flat','On edge'),control('position','Final camera position','m',.05,.95,.01),control('magnification','Sag magnification','×',1,12,1),select('flip','End order','Original','Reversed')],
+  id:'06-03',title:'Why does the shot drift?',
+  question:'The carriage reaches midspan. Which change could keep camera sag within 0.50 mm using the same rail?',
+  instruction:'Compare the flat and on-edge orientations at the 0.50 m mark. Track sag at the camera, peak stress and both support reactions.',
+  controls:[select('edge','Orientation','Flat','On edge'),control('position','Final camera position','m',0,1,.01),control('magnification','Sag magnification','×',1,12,1),select('flip','End order','Original','Reversed')],
   defaults:{edge:0,position:.5,magnification:10,flip:0},duration:4,
-  presets:[preset('First take',{}),preset('Quarter-turn',{edge:1}),preset('True scale',{magnification:1}),preset('Near a support',{position:.13})],
-  assumptions:'A 1 m pin-and-roller rail, 40 × 10 mm solid steel section, E = 200 GPa, one slowly moving 100 N force. Ignore self-weight, shear deformation, torsion and transients. Rotate only when unloaded.',
+  presets:[preset('First take',{}),preset('Quarter-turn',{edge:1}),preset('True scale',{magnification:1}),preset('Near a support',{position:.13}),preset('Over the roller',{position:1})],
+  assumptions:'A 1 m pin-and-roller rail, 40 × 10 mm solid steel section, E = 200 GPa, one slowly moving 100 N force at the carriage center. Ignore self-weight, shear deformation, torsion and transients. Rotate only when unloaded.',
   limit:'A channel loaded away from its shear center can twist. A short, deep beam may also deflect significantly in shear.',
-  sign:'Downward sag under the wheel is positive. Reactions are positive upward. Stress reports the extreme-fiber magnitude. Height h is vertical.',
+  sign:'Downward sag under the carriage load is positive. Reactions are positive upward. Stress reports the extreme-fiber magnitude. Height h is vertical.',
   sources:[beamTables,source('Purdue ME 323, Craig superposition tables','https://www.purdue.edu/freeform/me323/wp-content/uploads/sites/2/2024/02/ME-323-Craig-Superposition-Tables.pdf'),secondMoment],
   formula:eq`I=\frac{bh^3}{12},\quad \delta_{a}=\frac{Pa^2(L-a)^2}{3EIL},\quad |\sigma|=\frac{M_{\max}h}{2I}`,
-  symbols:'P in N at distance a from the pin. L is span, b width, h height, all in m. E in Pa. I in m⁴. M in N·m. δ is local sag, equal to PL³/(48EI) at center.',
+  symbols:'P in N at distance a from the pin. L is span, b width, h height, all in m. E in Pa. I in m⁴. M in N·m. The bending stress magnitude σ is in Pa and displayed in MPa. δ is local sag, equal to PL³/(48EI) at center.',
   derive:'Integrate bending moment over EI twice on each side and match slope and height at the force. With a = L/2 the distance product gives L⁴/16. Rotating multiplies h³ by 64 while b falls to a quarter.',
   counterexample:'A concentric square tube with identical walls maps onto itself after a 90° turn. Its bending stiffness stays the same.',
   solve:({edge,position},t)=>{
     const a=position*t,b=edge?10:40,h=edge?40:10
     const r=beam(b,h,a)
     return {
-      metrics:[metric('sag','Sag at wheel','mm',r.sag,3),metric('stress','Peak bending stress','MPa',r.stress,3),metric('I','Section I','mm⁴',r.I,2),metric('M','Peak moment','N·m',r.M),metric('left','Pin reaction','N',r.left),metric('right','Roller reaction','N',r.right)],
-      plots:[plot('Sag under a moving load','Wheel position','m','Sag','mm',[series('Flat',0,1,x=>beam(40,10,x).sag),series('On edge',0,1,x=>beam(10,40,x).sag),pointSeries('Limit',[[0,.5],[1,.5]])],a),
+      metrics:[metric('sag','Sag at camera','mm',r.sag,3),metric('stress','Peak bending stress','MPa',r.stress,3),metric('I','Section I','mm⁴',r.I,2),metric('M','Peak moment','N·m',r.M),metric('left','Pin reaction','N',r.left),metric('right','Roller reaction','N',r.right)],
+      plots:[plot('Sag under a moving load','Camera position','m','Sag','mm',[series('Flat',0,1,x=>beam(40,10,x).sag),series('On edge',0,1,x=>beam(10,40,x).sag),pointSeries('Limit',[[0,.5],[1,.5]])],a),
         plot('Deflection along the rail','Station','m','Sag','mm',[series('Current shape',0,1,r.deflection)],a)],
       description:`The ${b} by ${h} mm section sags ${fmt(r.sag,4)} mm at the camera, ${fmt(a,3)} m from the pin. The pin and roller carry ${fmt(r.left)} and ${fmt(r.right)} N.`,
-      feedback:t<1?'Observe how the sag evolves as the carriage approaches its mark.':Math.abs(a-.5)>1e-9?'The camera is off its mark. Repeat the measurement at 0.50 m.':r.sag>.5?'Still outside 0.50 mm. Reversing the two ends preserves the vertical depth.':'The shot passes. Relative to flat, sag is one sixteenth and peak stress one quarter. The reactions are unchanged.'
+      feedback:a===0||a===1?'At the support the ideal point load has zero lever arm. The support carries all 100 N. The shot still needs the camera at 0.50 m.':t<1?'Track camera sag as the carriage approaches its mark.':Math.abs(a-.5)>1e-9?'The camera is off its mark. Repeat the measurement at 0.50 m.':r.sag>.5?'Still outside 0.50 mm. Reversing the two ends preserves the vertical depth.':'The shot passes. Relative to flat, sag is one sixteenth and peak stress one quarter. The reactions are unchanged.'
     }
   },
   paint:(p,v,t,o)=>{
@@ -191,7 +192,8 @@ const rail=rig({
 
 /** Ideal prismatic column. Inertia about the weak principal axis governs. */
 export function mast({height,length,load,ends}:Values) {
-  const h=height/1000,b=.0004/h
+  choiceIndex(ends,1);nonnegative(load)
+  const h=positive(height)/1000,b=.0004/h
   const I=Math.min(ix(b,h),ix(h,b)),K=ends?2:1
   const critical=euler(200e9,I,length,K)
   return {h,b,K,I,critical,ratio:load*1000/critical}
@@ -199,7 +201,7 @@ export function mast({height,length,load,ends}:Values) {
 const column=rig({
   id:'06-04',title:'Stand the rail on end',
   question:'The rail is stiff on edge. Will that orientation also keep an unbraced mast straight?',
-  instruction:'Test 10, 20 and 40 mm at fixed area. Then change end restraint. The bow is a mode shape with arbitrary amplitude.',
+  instruction:'Test 10, 20 and 40 mm section heights at fixed area. Compare the weak-axis second moment with the Euler threshold. The bow shows only a mode shape.',
   controls:[control('height','Section height','mm',10,40,.5),control('length','Mast length','m',1.5,3.5,.1),control('load','Axial load','kN',.5,8,.1),select('ends','End restraint','Pin and pin','Fixed and free')],
   defaults:{height:10,length:2,load:3,ends:0},
   presets:[preset('Original rail',{}),preset('Quarter-turn',{height:40}),preset('Square',{height:20}),preset('Free tip',{height:20,ends:1})],
@@ -263,11 +265,12 @@ const column=rig({
     answer:{height:18,length:2,load:3,ends:0},
     alternate:{height:20,length:2,load:1,ends:1},
     review:'At 18 mm height and 22.22 mm width the weak-axis threshold is 5.33 kN, above 4.50 kN. With no top guide, a 20 mm square gives 1.645 kN against the new 1.50 kN requirement. Both directions matter. I would measure end restraint and initial bow before trusting an elastic prediction.',
+    tradeoff:'For a shallower envelope, 17.5 mm height still gives a 5.038 kN threshold. The width grows to 22.86 mm because area is fixed. Without the guide, 19.5 mm height gives 1.564 kN. Losing half a millimeter from the square costs about 5% of its critical load.',
     check:(v,twist)=>{
       const {critical}=mast(v)
       if(Math.abs(v.length-2)>1e-7||Math.abs(v.load-(twist?1:3))>1e-7||v.ends!==Number(twist))
         return {pass:false,reason:twist?'Set 2 m, 1 kN and a fixed base with a free tip.':'Start with both pins, 2 m and 3 kN. Change the section only.'}
-      const pass=critical>=v.load*1500
+      const pass=transitionGap(critical,v.load*1500)>=0
       return {pass,reason:pass?`The weaker direction gives ${fmt(critical/1000,3)} kN. That clears the ${fmt(v.load*1.5)} kN exercise target.`:'Compare both section dimensions. Can you raise the smaller one while holding area fixed?'}
     }
   }

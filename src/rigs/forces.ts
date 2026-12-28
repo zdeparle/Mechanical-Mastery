@@ -1,5 +1,5 @@
 import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
-import { gravity, nonnegative, positive, radians, range } from './physics'
+import { choiceIndex, gravity, nonnegative, positive, radians, range, transitionGap } from './physics'
 import type { Point, Values } from './types'
 
 const book='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -15,6 +15,7 @@ const speed=control('speed','Incoming speed','m/s',.5,4,.1)
  * horizontal resistance while sliding right, independent of normal force.
  */
 export function sledBoundary(v:Values,loadFraction=1) {
+  choiceIndex(v.boundary,2)
   const m=positive(v.mass),mi=2
   if(m<=mi)throw new RangeError('The loaded mass must include a sled in addition to the instrument.')
   const force=nonnegative(v.pull)*range(loadFraction),a=radians(v.angle)
@@ -37,7 +38,7 @@ export function sledBoundary(v:Values,loadFraction=1) {
 const boundary=measurementRig({
   id:'03-01',title:'Where the mount force goes',
   question:'Pull the cart to the right. Does the cable pull directly on the instrument?',
-  instruction:'Change the boundary from the loaded sled to the instrument. Find the force that carries the instrument along, then isolate the empty sled.',
+  instruction:'Isolate the loaded sled, then the instrument alone. Compare the horizontal force sums and the accelerations. Finally isolate the sled without the instrument.',
   controls:[select('boundary','Isolate','Loaded sled','Instrument only','Sled without instrument'),control('pull','Cable tension','N',0,60,1),control('angle','Cable above horizontal','°',-30,60,1),control('drag','Floor resistance','N',0,25,1),mass],
   defaults:{boundary:0,pull:30,angle:30,drag:8,mass:12},
   presets:[preset('On the instrument',{boundary:1}),preset('On the sled alone',{boundary:2}),preset('Coasting with drag',{pull:0,boundary:1})],
@@ -46,7 +47,7 @@ const boundary=measurementRig({
   limit:'A loose mount can slip or oscillate. Then the instrument and the sled can accelerate differently and need separate equations.',
   sources:[freeBody,newton],
   formula:eq`\sum F_x=m_{\rm body}a_x,\qquad \sum F_y=0`,
-  symbols:'Forces in N act on the isolated mass in kg. Acceleration aₓ is in m/s². The cable contributes F cos θ horizontally and F sin θ vertically.',
+  symbols:'Forces in N act on the isolated mass in kg. Acceleration aₓ is in m/s². The cable angle θ is measured in degrees above the horizontal. The cable contributes F cos θ horizontally and F sin θ vertically.',
   derive:'Draw one boundary around the load and sled. The two mount forces cancel inside it. Solve for their shared acceleration, then draw a boundary around the instrument alone. Its only horizontal force comes from the mount.',
   counterexample:'A sled still moving to the right can slow down. With the cable slack, the mount must pull the instrument left to keep it on board.',
   solve:(v,t)=>{
@@ -66,15 +67,16 @@ const boundary=measurementRig({
  */
 export function constantStop(mass:number,speed:number,brake:number,seconds:number) {
   const m=positive(mass),v=positive(speed),F=positive(brake),t=nonnegative(seconds)
-  const decel=F/m,stop=v/decel,u=Math.min(t,stop)
-  const final=t>=stop?0:Math.max(0,v-decel*t)
+  const decel=F/m,stop=m*v/F,stopped=transitionGap(t,stop)>=0
+  const u=stopped?stop:t
+  const final=stopped?0:Math.max(0,v-decel*t)
   const x=(v+final)*u/2
-  return {decel,stop,x,final,acceleration:t>=stop?0:-decel,stroke:v*stop/2}
+  return {decel,stop,stopped,x,final,acceleration:stopped?0:-decel,stroke:v*stop/2}
 }
 const braking=measurementRig({
   id:'03-02',title:'A brake that lets go',
-  question:'Would adding a second instrument halve the braking force or change the time to rest?',
-  instruction:'Keep the brake force fixed and increase loaded mass. Compare the two velocity slopes and the distances they take to reach zero.',
+  question:'The brake applies the same force to a heavier sled. Does the time to rest change?',
+  instruction:'Take the loaded mass from 12 to 24 kg while the brake setting stays fixed. Compare time to rest and stopping distance.',
   controls:[mass,control('brake','Brake force','N',10,120,1),speed,control('record','Observation time','s',.5,10,.1)],
   defaults:{mass:12,brake:36,speed:2,record:2},
   presets:[preset('Double mass',{mass:24}),preset('Double force',{brake:72}),preset('Record ends early',{record:.5})],
@@ -90,12 +92,12 @@ const braking=measurementRig({
     const time=t*v.record,at=(s:number)=>constantStop(v.mass,v.speed,v.brake,s)
     const q=at(time)
     const velocity:Point[]=[[0,v.speed],[Math.min(q.stop,v.record),at(v.record).final]]
-    if(q.stop<v.record)velocity.push([v.record,0])
+    if(transitionGap(v.record,q.stop)>0)velocity.push([v.record,0])
     return {
       metrics:[metric('speed','Velocity','m/s',q.final,4),metric('a','Acceleration','m/s²',q.acceleration,4),metric('x','Position','m',q.x,4),metric('stop','Time to rest','s',q.stop,4),metric('stroke','Stopping stroke','m',q.stroke,4),metric('decel','Braking magnitude','m/s²',q.decel,4)],
       plots:[plot('Braking and release','Time','s','Velocity','m/s',[pointSeries('Velocity',velocity)],time),plot('Position along the track','Time','s','Position','m',[series('Position',0,v.record,z=>at(z).x,60)],time)],
       description:`After ${fmt(time)} s the cart is ${fmt(q.x,4)} m down the track and moves at ${fmt(q.final,4)} m/s. At this brake setting it takes ${fmt(q.stop,4)} s to stop.`,
-      feedback:time>=q.stop?'The brake has released. Extending the sloping velocity line past zero would add a force that the controller has already switched off.':v.record<q.stop?'The recording ends before the stop. Extend it to include the rest of the velocity triangle.':`The brake removes ${fmt(q.decel,3)} m/s of speed each second until rest. A heavier load reduces that rate at the same force.`
+      feedback:q.stopped?'The brake has released. Extending the sloping velocity line past zero would add a force that the controller has already switched off.':transitionGap(v.record,q.stop)<0?'The recording ends before the stop. Extend it to include the rest of the velocity triangle.':`The brake removes ${fmt(q.decel,3)} m/s of speed each second until rest. A heavier load reduces that rate at the same force.`
     }
   }
 })
@@ -110,7 +112,7 @@ export function brakeWork(mass:number,speed:number,stroke:number,u:number) {
 const work=measurementRig({
   id:'03-03',title:'Where the kinetic energy goes',
   question:'Give the brake twice as much track. Will it need to absorb less energy?',
-  instruction:'Lengthen the stopping stroke. Compare the total energy absorbed with the fastest rate at which it arrives.',
+  instruction:'Increase stopping stroke from 0.80 to 1.60 m. At the end compare energy absorbed and peak absorption for the two stops.',
   controls:[control('stroke','Stopping stroke','m',.2,2,.05),speed,mass],
   defaults:{stroke:.8,mass:12,speed:2},
   presets:[preset('Longer track',{stroke:1.6}),preset('Double speed',{speed:4}),preset('Short buffer',{stroke:.3})],
@@ -165,7 +167,7 @@ export function stopPulse(v:Values,u=1) {
 const impulse=measurementRig({
   id:'03-04',title:'A fragile load at the stop',
   question:'The average force is within the instrument limit. Can the force peak still ruin the stop?',
-  instruction:'Keep mass, speed and time fixed. Try a triangular pulse and a half sine. Then move more of the braking impulse to the start.',
+  instruction:'Choose a triangle, then a half sine. Compare peak and mean forces. Try the front-loaded ramp and check how much track it uses.',
   controls:[select('profile','Force history','Constant','Triangle','Half sine','Front-loaded ramp'),control('duration','Stopping time','s',.1,1.5,.01),mass,speed],
   defaults:{profile:1,duration:.5,mass:12,speed:2},duration:4,
   presets:[preset('Constant brake',{profile:0}),preset('Smooth pulse',{profile:2}),preset('Early braking',{profile:3}),preset('Heavier instrument',{profile:2,mass:15})],
@@ -193,6 +195,7 @@ const impulse=measurementRig({
     answer:{profile:2,duration:.5},
     alternate:{mass:15,profile:2,duration:.54},
     review:'The half sine delivers 24 N·s in 0.50 s with 75.40 N peak over 0.50 m. At 15 kg I lengthen the half sine to 0.54 s. It starts and ends at zero, peaks at 87.27 N and takes 0.54 m. I would measure acceleration at the instrument because a flexible mounting can amplify a smooth input.',
+    tradeoff:'Allowing a 0.51 s half sine reduces the peak to 73.92 N but leaves just 10 mm of stroke. With the heavier sled, shortening the pulse to 0.53 s leaves 20 mm of stroke. The peak then rises to 88.91 N, close to the new limit.',
     check:(v,twist)=>{
       if(v.speed!==2||v.mass!==(twist?15:12))return {pass:false,reason:twist?'Use 15 kg and 2 m/s for the revised mount.':'Keep the loaded sled at 12 kg and its approach at 2 m/s.'}
       if(twist&&(pulse(v.profile,0).f!==0||pulse(v.profile,1).f!==0))return {pass:false,reason:'Inspect both ends of the force trace. The revised mount needs zero force at both.'}

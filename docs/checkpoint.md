@@ -2,7 +2,7 @@
 
 Use the branch preview on the existing Vercel project. The footer links to `/status` with the build stamp, inventory and useful entry points. Each new deployment replaces the alias. Refresh the tab when a new build appears. To preserve a guest workspace, stay on the same origin or make an export from Settings before switching to a different URL.
 
-The personal workspace is local to this browser in the first preview. Nothing in a sample exercise represents a real learner's record.
+The first preview saves work in this browser. Later builds also support [account sync](continuity.md) when private storage is configured. Use a throwaway identity when testing and delete it afterward.
 
 ## Suggested paths
 
@@ -12,6 +12,8 @@ The personal workspace is local to this browser in the first preview. Nothing in
 4. Start beam test A at `/test/06`. Flag one problem, fill a value on the next, and reload. Switch to the design problem with the keyboard. Submit once and inspect the report.
 5. Open `/projects`. The original and revised briefs have separate checks. Compare candidate designs and take a saved decision back to the project shelf.
 6. Open any equation from `/reference`, then read its conventions, change one control and inspect the result in the matching experiment.
+7. Open `/today`, start a five-minute session and save a comparison in the notebook. Reload and resume the unfinished step. Check a pair of calculated values against `/lesson/06-03/text` with JavaScript off.
+8. In two separate browser profiles, sign into one test account. Start an untimed chapter test in the first. Go offline, edit an answer and reload. Reconnect, sync on both devices and submit from the second. Refresh the first and verify that both profiles show the same single result.
 
 ## What to distinguish
 

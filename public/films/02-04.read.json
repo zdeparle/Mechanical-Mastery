@@ -1,6 +1,6 @@
 {
   "id": "02-04",
-  "version": "0e8d6b62d4195bed",
+  "version": "a21c05f114f9c4f7",
   "title": "A move the motor can follow",
   "chapters": [
     {
@@ -10,7 +10,7 @@
         "The lens stops exactly on its mark. The controller still rejects the move.",
         "Look at the speed during the first half of the take.",
         "The ceiling is 0.70 m/s.",
-        "There’s a second limit on how steeply velocity can change.",
+        "The acceleration limit is 0.70 m/s².",
         "Can we respect both limits and still reach the mark on time?"
       ],
       "decision": {
@@ -107,19 +107,34 @@
         "That removes exactly the extra area.",
         "The steepest ramp is now 0.65 m/s².",
         "Taking the whole correction from the first marker also works.",
-        "That version uses all the available braking acceleration."
+        "That version uses all the available braking acceleration.",
+        "To minimize peak speed, share the whole trip as evenly as possible.",
+        "Three equal markers would need ⅔ m/s each.",
+        "Try 0.66, 0.67 and 0.67 m/s. The sum still reaches two."
       ],
       "figure": {
         "camera": "diagram",
         "preset": {
-          "v1": 0.65,
-          "v2": 0.7,
-          "v3": 0.65,
+          "v1": 0.66,
+          "v2": 0.66,
+          "v3": 0.66,
           "duration": 4,
           "limit": 0.7,
           "accel": 0.7
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "All at 0.66",
+          "second": "Lowest peak",
+          "preset": {
+            "v1": 0.66,
+            "v2": 0.67,
+            "v3": 0.67,
+            "duration": 4,
+            "limit": 0.7,
+            "accel": 0.7
+          }
+        }
       }
     },
     {
@@ -152,8 +167,8 @@
       "lines": [
         "The outer velocities can reach at most 0.525 m/s.",
         "Even with perfect adjustment, that gives just over 1.31 m.",
-        "The dial steps trim that a little further.",
-        "Which requirement could you negotiate to get the shot back?"
+        "With the actual dial steps we stop a little shorter.",
+        "Ask for a longer take or bring the target closer."
       ],
       "figure": {
         "camera": "machine",

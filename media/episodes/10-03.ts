@@ -6,7 +6,7 @@ const broad={...pipe,bore:16}
 const fast={...pipe,flow:18}
 const longer={...pipe,length:12}
 const episode:Episode={
-  id:'10-03',title:'Why the pump needs more than two meters',poster:[0,.52],
+  id:'10-03',title:'Can the pump reach the upper tank?',poster:[0,.52],
   checks:[
     {set:stopped,expect:{head:2,major:0,minor:0,power:0}},
     {set:pipe,expect:{Re:21220.65908,f:.02812091424,major:2.24107134,minor:.478164683,head:4.719236023,power:9.259141077}},
@@ -49,6 +49,9 @@ const episode:Episode={
         'Multiply speed by diameter and divide by kinematic viscosity.',
         'The Reynolds number exceeds twenty thousand. This flow is turbulent.',
         'Use that number and relative wall roughness to find the Darcy friction factor.',
+        say('Our 6 m pipe has a roughness of 15 micrometers.', 'Our six meter pipe has a roughness of fifteen micrometers.'),
+        say('The Colebrook relation gives a Darcy factor close to 0.028.', 'The Colebrook relation gives a Darcy factor close to zero point zero two eight.'),
+        say('Fittings have a combined loss coefficient of 3.', 'Fittings have a combined loss coefficient of three.'),
       ],
     },
     {
@@ -73,6 +76,7 @@ const episode:Episode={
         say('That gives about 9.26 watts delivered to the water.', 'That gives about nine point two six watts delivered to the water.'),
         'Widen the pipe four millimeters. The speed drops.',
         'Both losses shrink, even though we deliver the same volume each minute.',
+        say('At 16 mm bore we need only 2.70 m of head.', 'At sixteen millimeters bore we need only two point seven meters of head.'),
       ],
     },
     {

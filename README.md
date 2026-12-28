@@ -1,6 +1,6 @@
 # Mechanical Mastery
 
-A hands-on mechanical engineering course. Start at [Night shoot](https://mechanical-mastery.vercel.app/lesson/06-03) after release, or run the current branch locally. The workshop edition is under review. The established production site remains on main until release approval.
+A hands-on mechanical engineering course. Try [Night shoot on the protected branch preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/lesson/06-03) or run the current branch locally. See [the build log](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) for the current inventory. The workshop edition is under review. The established production site remains on main until release approval.
 
 ## Run the workshop
 
@@ -17,14 +17,15 @@ Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/01-01`, `/lab/04-01`
 
 ```sh
 npm run check
-node --import tsx media/manuscripts.ts --check --all
-npx tsc -p media/tsconfig.json --noEmit
+npm run check:media
+npm run audit:source
 npx playwright install chromium-headless-shell firefox webkit
 npm run e2e
+npm run profile:mobile
 npm audit
 ```
 
-`npm run check` runs TypeScript, numerical and state tests, the content audit, Vite and static rendering. Browser tests start a production preview on loopback port 5275. Set `MM_TEST_URL` to test another isolated origin you control. The browser projects use throwaway profiles. No user progress or login is required.
+`npm run check` runs TypeScript, numerical and state tests, the content audit, Vite and static rendering. `npm run audit:source` examines the staged Git index. Browser tests start a production preview on loopback port 5275. Set `MM_TEST_URL` to test another isolated origin you control. The browser projects use throwaway profiles. No user progress or login is required.
 
 `npm run audit:release` applies the full publication gate, including 48 separate film editions. It intentionally fails on text-first builds. Keep the branch on preview while any release requirement remains open. See [release and recovery](docs/release.md), [build log](STATUS.md) and [coverage](docs/coverage.json).
 
@@ -36,12 +37,15 @@ npm audit
 | `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
 | `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |
+| `api`, `server` and `src/account` | [Account storage and recovery](docs/continuity.md), local SQLite, private sync and deletion |
 | `src/projects` | Film-set rail, motion control and thermal design projects |
 | `src/views` and `src/ui` | Pages and common controls |
 | `media` | Scene manuscripts, voice and movie build tools |
 | `public/films` | Publishable written companions and verified media inventory |
 | `scripts` | Content checks and static lesson pages |
 | `tests` | Model, course, browser and state checks |
+
+See [authoring and the annotated camera example](docs/authoring.md) to preview or update a lesson. See the [reading workflow](docs/reading.md) for text lessons and the [performance report](docs/performance.md) for mobile measurements and usage estimates.
 
 The guest workspace uses IndexedDB and a small write journal. A guest export is private learner data. Keep it out of source control. Review the exact readings, load cases, units and limits of a model before interpreting its output. These lessons support self-study and formative assessment.
 

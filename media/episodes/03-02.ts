@@ -22,7 +22,7 @@ const episode:Episode={
       lines:[
         'Watch the space between the sled and the end of the track.',
         'The sled stops well short of the end.',
-        'We have enough space for a second delivery. This one weighs twice as much.',
+        'The next loaded sled has twice the mass.',
         'Keep the same approach speed and braking force.',
         'How much more track should we clear?',
       ],decision:ask('predict','If the loaded mass doubles, how will the stopping time and distance change at the same brake setting?',sled),
@@ -49,6 +49,8 @@ const episode:Episode={
         'The slope takes us to zero in two thirds of a second.',
         'At that instant the brake releases.',
         'Extend the diagonal past zero and you’ve invented a force that drives us backward.',
+        say('At 0.50 s, we’ve only covered 0.625 m and still have speed left.', 'At half a second, we’ve only covered zero point six two five meters and still have speed left.'),
+        'End the recording here and you’d miss the last part of the stop.',
       ],
     },
     {
@@ -73,7 +75,9 @@ const episode:Episode={
         'The stopping time doubles. So does the area.',
         'We need a meter and a third of clear track in this model.',
         'Doubling the brake force would restore the original acceleration.',
-        'What load would that pass through the instrument mount?',
+        'What happens to a small instrument bolted to that sled?',
+        say('An instrument of mass 2 kg needs 6 N leftward.', 'An instrument of mass two kilograms needs six newtons leftward.'),
+        'The mount has to transmit that force for as long as the brake acts.',
       ],
     },
     {

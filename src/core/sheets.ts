@@ -8,7 +8,7 @@ export type Plan={kind:Activity,title:string,minutes:number,form:Form,items:Requ
 export type Response={
   item:Item,answer:Answer,confidence:Confidence,flag:boolean,unsure:boolean,
   hints:number,reveal:boolean,tries:number,graded:Attempt|null,first:Attempt|null,
-  reasoning:string,notes:string
+  reasoning:string,notes:string,revision?:number
 }
 export type Sheet={
   id:string,version:2,title:string,kind:Activity,form:Form,
@@ -73,6 +73,11 @@ export function nextProbe(qs:Response[]):string|undefined{
 }
 export const initialAnswer=(item:Item):Answer=>item.kind==='number'||item.kind==='single'?'':[]
 export const response=(item:Item):Response=>({item,answer:initialAnswer(item),confidence:'',flag:false,unsure:false,hints:0,reveal:false,tries:0,graded:null,first:null,reasoning:'',notes:''})
+// An issued problem retains its identity through edits, hints and retries.
+export const questionId=(s:Sheet,i=s.index)=>{
+  const revision=s.questions[i].revision??0
+  return s.id+'-'+i+(revision?'-v'+revision:'')
+}
 export const hasResponse=(q:Response)=>q.unsure||!!(Array.isArray(q.answer)?q.answer.some(v=>v.trim()):q.answer.trim())
 export const validate=(q:Response):Grade=>grade(q.item,q.unsure?initialAnswer(q.item):q.answer)
 export function duplicates(item:Item,history:Attempt[]){
@@ -80,13 +85,27 @@ export function duplicates(item:Item,history:Attempt[]){
 }
 export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false){
   const rows=history.filter(a=>a.item.skill===spec.skill&&a.item.slot===spec.slot)
-  const used=new Set(rows.filter(a=>attempted(a)||a.hints||a.reveal).map(a=>scenarioId(a.item)))
-  const form=spec.form??'A'
-  for(let j=0;j<12;j++){
-    const item=await getItem(spec.skill,spec.slot,start+j,strictForm||j<6?form:form==='A'?'B':'A')
-    if(!used.has(scenarioId(item)))return item
+  const used=new Map<string,number>()
+  for(const a of rows){
+    if(!attempted(a)&&!a.hints&&!a.reveal)continue
+    const key=scenarioId(a.item)
+    used.set(key,Math.max(used.get(key)??0,a.at))
   }
-  return getItem(spec.skill,spec.slot,start,form)
+  const form=spec.form??'A'
+  // The authoring audit bounds each complete seed cycle at twenty. Keep a
+  // fixed test form, and search both forms for ordinary learning activities.
+  const forms:Form[]=strictForm?[form]:[form,form==='A'?'B':'A']
+  let oldest:Item|undefined,stamp=Infinity
+  for(const f of forms)for(let j=0;j<20;j++){
+    const item=await getItem(spec.skill,spec.slot,start+j,f)
+    const seen=used.get(scenarioId(item))
+    if(seen===undefined)return item
+    if(seen<stamp){oldest=item;stamp=seen}
+  }
+  // Exhausted pools return the least recently seen case. The evidence
+  // calculation will continue to treat it as practice.
+  if(!oldest)throw RangeError('No cases available for this question.')
+  return oldest
 }
 export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.now()){
   const sealedTest=testMode(plan.kind)

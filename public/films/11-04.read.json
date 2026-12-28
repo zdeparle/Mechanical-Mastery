@@ -1,6 +1,6 @@
 {
   "id": "11-04",
-  "version": "955080bdbb3d0c55",
+  "version": "68bd65322a0db521",
   "title": "The cooldown fingerprint",
   "chapters": [
     {
@@ -103,7 +103,21 @@
           "duration": 60,
           "trace": 0
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "One minute",
+          "second": "Two minutes",
+          "preset": {
+            "h": 20,
+            "fins": 375,
+            "emissivity": 0,
+            "power": 0,
+            "ambient": 20,
+            "start": 80,
+            "duration": 120,
+            "trace": 0
+          }
+        }
       }
     },
     {
@@ -134,26 +148,29 @@
     },
     {
       "title": "When the fit tells you nothing",
-      "description": "At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every candidate coefficient predicts the same flat line because there is no temperature difference.",
+      "description": "At h = 24 W/(m²·K) both curves coincide. A new test starts at room temperature. Every coefficient predicts the same flat line. Returning to the initial conditions with 10 W input changes the eventual case temperature to 30 °C.",
       "lines": [
         "Raise the coefficient and compare the error across the whole run.",
         "Both curves coincide at 24 W/(m²·K).",
         "That fit depends on knowing the area and heat capacity independently.",
         "Now start the test at room temperature.",
         "Every coefficient fits. The flat line can’t tell them apart.",
-        "For another test, choose a warm start and check for hot spots in the case."
+        "For another test, choose a warm start and check for hot spots in the case.",
+        "Return to the original airflow and leave ten watts running.",
+        "Now the case approaches 30 °C, ten degrees above the air.",
+        "After 1 min we still read 48.4 °C."
       ],
       "figure": {
         "camera": "machine",
         "preset": {
-          "h": 24,
+          "h": 20,
           "fins": 375,
           "emissivity": 0,
-          "power": 0,
+          "power": 10,
           "ambient": 20,
           "start": 80,
           "duration": 60,
-          "trace": 1
+          "trace": 0
         },
         "fraction": 1
       }
@@ -170,12 +187,12 @@
       "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html"
     },
     {
-      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
-      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+      "label": "MIT Unified Engineering, Kirchhoff’s law and real bodies",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node135.html"
     },
     {
-      "label": "FIU, transient lumped capacitance and Biot number",
-      "url": "https://web.eng.fiu.edu/LEVY/images/Stanford-ME%20Courses/Summary%20notes%20Heat%20Transfer.pdf#page=2"
+      "label": "BYU ME 340, lumped capacitance and Biot number",
+      "url": "https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf"
     }
   ]
 }

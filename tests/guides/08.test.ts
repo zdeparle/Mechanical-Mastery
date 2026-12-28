@@ -52,7 +52,7 @@ test('08-02 • force and extension bounds independently checked by stiffness an
 })
 
 test('08-03 • bolt and member spring compatibility, opening, and post-opening equilibrium',async()=>{
-  for(const [load,tension,compression] of [[5,11,6],[12.5,12.5,0],[15,15,0]]){
+  for(const [load,tension,compression] of [[5,11,6],[11.5,12.3,.8],[12.5,12.5,0],[13.5,13.5,0],[15,15,0]]){
     const trial=await at('08-03',{preload:10,fraction:.20,load})
     near(trial.bolt,tension)
     near(trial.clamp,compression)
@@ -95,4 +95,29 @@ test('08 • all four completion steps, signed unit conversions and dimensionles
       near(measured.value,expected[i])
     }
   }
+})
+test('08 • investigation readings across a full gear change, bolt stretch and a full pull cycle',async()=>{
+  const pair=(await loadRig('08-01')).presets.find(p=>p.name==='Lossless pair')!.values
+  for(const efficiency of [1,.9]){
+    const direct=await at('08-01',{...pair,efficiency,idler:0})
+    const idler=await at('08-01',{...pair,efficiency,idler:1})
+    near(idler.speed,-direct.speed)
+    near(idler.power,direct.power*efficiency)
+  }
+  const bolt=(await loadRig('08-02')).presets.find(p=>p.name==='No scatter')!.values
+  const short=await at('08-02',{...bolt,scatter:25})
+  const longer=await at('08-02',{...bolt,scatter:25,length:80})
+  near(short.low,9.6)
+  near(short.high,16)
+  near(longer.highStretch,2*short.highStretch)
+  near(longer.lowStretch,2*short.lowStretch)
+  const rig=await loadRig('08-04')
+  const inputs={torque:21,scatter:20,fraction:.25,minimum:2,maximum:14}
+  const stress=(progress:number,key:string)=>rig.solve(inputs,progress).metrics.find(m=>m.key===key)!.value
+  near(stress(.5,'current'),14)
+  near(stress(0,'current'),2)
+  near(stress(.5,'weak')-stress(0,'weak'),4750/58)
+  near(stress(.5,'strong')-stress(0,'strong'),3000/58)
+  near((await at('08-04',{...inputs,maximum:12})).clamp,0)
+  near((await at('08-04',{...inputs,maximum:11.5})).clamp,.125)
 })

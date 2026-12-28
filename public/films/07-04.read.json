@@ -1,6 +1,6 @@
 {
   "id": "07-04",
-  "version": "701900493b211214",
+  "version": "a85cb2415d6a2ef1",
   "title": "A second command to quiet the corner",
   "chapters": [
     {
@@ -17,7 +17,7 @@
         "prompt": "Would you space two smaller steps a half cycle or a full cycle apart to cancel the ringing?",
         "preset": {
           "profile": 0,
-          "delay": 6.08,
+          "delay": 5,
           "frequency": 82,
           "force": 2,
           "mass": 0.3,
@@ -42,14 +42,14 @@
         "camera": "diagram",
         "preset": {
           "profile": 0,
-          "delay": 6.08,
+          "delay": 5,
           "frequency": 82,
           "force": 2,
           "mass": 0.3,
           "stiffness": 80,
           "damping": 0.02
         },
-        "fraction": 0.12
+        "fraction": 1
       }
     },
     {
@@ -66,7 +66,7 @@
         "prompt": "Find the half-period delay to the nearest 0.01 ms. Try it with two equal steps.",
         "preset": {
           "profile": 0,
-          "delay": 6.08,
+          "delay": 5,
           "frequency": 82,
           "force": 2,
           "mass": 0.3,
@@ -86,7 +86,7 @@
         "Make the first step slightly larger and the second slightly smaller.",
         "Together they must still give the full displacement.",
         "Here about 51.6% goes into the first step.",
-        "That nearly erases the ripple in our single mode model."
+        "That nearly erases the ripple in our single-mode model."
       ],
       "figure": {
         "camera": "diagram",
@@ -99,7 +99,20 @@
           "stiffness": 80,
           "damping": 0.02
         },
-        "fraction": 0.35
+        "fraction": 1,
+        "comparison": {
+          "first": "Equal steps",
+          "second": "Compensated",
+          "preset": {
+            "profile": 2,
+            "delay": 6.08,
+            "frequency": 82,
+            "force": 2,
+            "mass": 0.3,
+            "stiffness": 80,
+            "damping": 0.02
+          }
+        }
       }
     },
     {
@@ -111,7 +124,8 @@
         "At 82 hertz the steady motion exceeds 0.60 mm in amplitude.",
         "Delayed copies of this repeating force nearly cancel.",
         "Here the equal split actually gives the smaller steady response.",
-        "Which split would you choose if both corner error and steady shaking mattered?"
+        "Which split would you choose if both corner error and steady shaking mattered?",
+        "We’d need separate limits on both readings to make that choice."
       ],
       "figure": {
         "camera": "diagram",
@@ -124,7 +138,20 @@
           "stiffness": 80,
           "damping": 0.02
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Equal steps",
+          "second": "Compensated",
+          "preset": {
+            "profile": 2,
+            "delay": 6.08,
+            "frequency": 82,
+            "force": 2,
+            "mass": 0.3,
+            "stiffness": 80,
+            "damping": 0.02
+          }
+        }
       }
     },
     {
@@ -160,6 +187,7 @@
         "Our new half period rounds to 5.44 milliseconds.",
         "That brings the corner error back down.",
         "The steady motion increases, but it still fits the limit.",
+        "Here the corner bound is 0.00028 mm and the steady amplitude is 0.0207 mm.",
         "A second vibration mode could spoil the cancellation.",
         "And a shake coming from the table bypasses our command filter entirely."
       ],
@@ -189,8 +217,8 @@
       "url": "https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations"
     },
     {
-      "label": "NASA NTRS 19930003764, input shaping and residual vibration",
-      "url": "https://ntrs.nasa.gov/citations/19930003764"
+      "label": "NASA NTRS 19950024365, input shaping and residual vibration",
+      "url": "https://ntrs.nasa.gov/citations/19950024365"
     }
   ]
 }

@@ -36,10 +36,17 @@ function checkResult(r:Rig,v:Values,t:number) {
     assert.ok(chart.title&&chart.xLabel&&chart.yLabel)
     if(chart.cursor!==undefined)assert.ok(Number.isFinite(chart.cursor))
     assert.ok(chart.series.length)
+    let lower=Infinity,upper=-Infinity
     for(const s of chart.series) {
       assert.ok(s.label&&s.points.length>=2)
-      for(const [x,y] of s.points)assert.ok(Number.isFinite(x)&&Number.isFinite(y),r.id+' '+chart.title)
+      for(const [x,y] of s.points){
+        assert.ok(Number.isFinite(x)&&Number.isFinite(y),r.id+' '+chart.title)
+        lower=Math.min(lower,x)
+        upper=Math.max(upper,x)
+      }
     }
+    if(chart.cursor!==undefined)
+      assert.ok(chart.cursor>=lower-1e-9&&chart.cursor<=upper+1e-9,r.id+' cursor outside '+chart.title)
   }
 }
 for(const chapter of chapters)for(let lesson=1;lesson<=4;lesson++){
@@ -67,6 +74,14 @@ for(const chapter of chapters)for(let lesson=1;lesson<=4;lesson++){
       assert.deepEqual(v,before)
     }
     for(let i=0;i<96;i++)checkResult(r,input(r,'random'),random())
+    // Opposite ends of different controls can interact. Exercise every
+    // endpoint combination with every categorical state, including options
+    // that are neither the initial nor the final item in their menu.
+    const combinations=r.controls.reduce<Values[]>((rows,c)=>{
+      const levels=c.options?c.options.map((_,i)=>i):[c.min,c.max]
+      return rows.flatMap(v=>levels.map(n=>({...v,[c.key]:n})))
+    },[{}])
+    for(const values of combinations)for(const t of [0,.37,1])checkResult(r,values,t)
     const canvas=createCanvas(486,276),c=canvas.getContext('2d') as unknown as CanvasRenderingContext2D
     for(const v of [lo,r.defaults,hi])for(const view of ['machine','diagram'] as const) {
       const t=v===lo?0:v===hi?.49:1

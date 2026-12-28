@@ -100,3 +100,30 @@ test('03 • completion steps, independently reconstructed and converted',async(
     }
   }
 })
+test('03 • live readings distinguish mount forces, shutter time, absorbed energy and impulse timing',async()=>{
+  const sled=await loadRig('03-01')
+  const coasting=sled.presets.find(p=>p.name==='Coasting with drag')!.values
+  const instrument=await at('03-01',coasting)
+  const frame=await at('03-01',{...coasting,boundary:2})
+  const whole=await at('03-01',{...coasting,boundary:0})
+  near(instrument.sumX,-8/6)
+  near(frame.sumX+8,-instrument.sumX)
+  near(whole.sumX,-8)
+  const brake=await loadRig('03-02')
+  const short=brake.presets.find(p=>p.name==='Record ends early')!.values
+  const heavy=brake.presets.find(p=>p.name==='Double mass')!.values
+  near((await at('03-02',short)).speed,.5)
+  near((await at('03-02',{...short,record:1})).a,0)
+  near((await at('03-02',heavy)).stroke,4/3)
+  const standard=await at('03-03',{stroke:.8})
+  const long=await at('03-03',{stroke:1.6})
+  near(standard.absorbed,long.absorbed)
+  near(standard.peak,2*long.peak)
+  near((await at('03-03',{stroke:.8},0)).power,-standard.peak)
+  const symmetric=await at('03-04',{profile:1},.5)
+  const front=await at('03-04',{profile:3},.5)
+  near(symmetric.peak,front.peak)
+  near(symmetric.impulse,-12)
+  near(front.impulse,-18)
+  near(front.stroke/symmetric.stroke,2/3)
+})

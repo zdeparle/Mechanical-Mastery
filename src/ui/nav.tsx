@@ -1,8 +1,10 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,ChevronRight,Menu,Search,UserRound,X} from 'lucide-react'
 import {Link,useRoute} from '../core/route'
-import {skills,chapterFor} from '../course/catalog'
+import {hits,subjects} from '../course/handbook'
+import {useHandbook} from '../course/useHandbook'
 import {Modal} from './base'
+import {accounts,useAccount} from '../account/client'
 import {useVault} from '../core/vault'
 
 export function Logo(){
@@ -14,15 +16,20 @@ export const primary=[['today','Today'],['learn','Lessons'],['lab','Workshop'],[
 export const more=[['reference','Equations & calculators'],['reference/glossary','Glossary'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
 export function IndexList({close}:{close?:()=>void}){
   const [term,set]=useState('')
-  const query=term.trim().toLowerCase().replace(/^(\d\d)\./,'$1-')
-  const hits=(s:string)=>query.split(/\s+/).every(w=>s.toLowerCase().includes(w))
-  const matches=skills.filter(s=>hits([s.title,s.id,chapterFor(s.id).name,chapterFor(s.id).machine,chapterFor(s.id).build,s.id==='06-03'?'night shoot why does the shot drift':''].join(' ')))
-  const links=primary.concat(more).filter(([,label])=>hits(label))
+  const query=term.trim()
+  const {value,error:indexError}=useHandbook(!!query)
+  const matches=subjects(query,value)
+  const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
+    ['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
+  const links=primary.concat(more,query?tools:[]).filter(([,label])=>hits(label,query))
+  const termMatch=value?.some(a=>a.terms.some(([t])=>hits(t,query)))
   return <>
-    <label className="line-search"><Search size={22}/><input type="search" aria-label="Find lessons, rigs and tools" autoFocus={!!close} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
+    <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" autoFocus={!!close} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
+    {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{indexError?' · Searching titles and subjects only':''}</small>}
     <div className="search-results">
+      {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
       {links.map(([path,name])=><Link href={'/'+path} key={path} onClick={close}>{name}<ChevronRight size={17}/></Link>)}
-      {matches.map(s=><div key={s.id}><Link href={'/lesson/'+s.id} onClick={close}><small>{s.id.replace('-','.')}</small> {s.title}</Link><Link href={'/lab/'+s.id} onClick={close} aria-label={'Open '+s.title+' rig'}>Lab</Link></div>)}
+      {matches.map(s=><div key={s.id}><Link href={'/lesson/'+s.id} onClick={close}><small>{s.id.replace('-','.')}</small> <span>{s.title}</span></Link>{query&&<Link className="mini" href={'/reference/'+s.id} onClick={close} aria-label={'Formula · '+s.title}>Formula</Link>}<Link href={'/lab/'+s.id} onClick={close} aria-label={'Lab · '+s.title}>Lab</Link></div>)}
       {!matches.length&&!links.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
     </div>
   </>
@@ -31,7 +38,8 @@ export function Header(){
   const {section,url}=useRoute()
   const [search,setSearch]=useState(false),[menu,setMenu]=useState(false)
   const db=useVault()
-  const initials=db.get<{initials:string}>('profile')?.initials
+  const access=useAccount()
+  const initials=access.user?.handle.slice(0,2).toUpperCase()
   const menuRef=useRef<HTMLDivElement>(null)
   const trigger=useRef<HTMLButtonElement>(null)
   useEffect(()=>{setSearch(false);setMenu(false)},[url])
@@ -54,11 +62,11 @@ export function Header(){
       <button onClick={()=>setSearch(true)} aria-haspopup="dialog" title="Search the index (/)">Index</button>
     </nav>
     <div className="utilities" ref={menuRef}>
-      <button ref={trigger} className="profile" title="Account and workshop menu" aria-label="Account and workshop menu" aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
+      <button ref={trigger} className="profile" title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
         {menu?<X size={23}/>:<><span className="mobile-menu"><Menu/></span>
         {section===''&&!db.get('journey')&&db.scope==='guest'?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
       </button>
-      {menu&&<nav className="nav-drawer" aria-label="All areas"><button onClick={()=>{setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
+      {menu&&<nav className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button onClick={()=>{setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
     </div>
     {search&&<Modal title="Index" close={()=>setSearch(false)}><IndexList close={()=>setSearch(false)}/></Modal>}
   </header>

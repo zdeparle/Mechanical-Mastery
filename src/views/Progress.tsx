@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import {taskName,todayRoute,type Today} from '../core/daily'
 import {ArrowRight,Check} from 'lucide-react'
 import {Link,go,shortDate,safeRoute} from '../core/route'
 import {useVault,useSaved,vault} from '../core/vault'
@@ -153,6 +154,7 @@ export function Notebook(){
   const match=(...s:string[])=>s.join(' ').toLowerCase().includes(q.toLowerCase().trim())
   const notes=db.list<Note>('note:').filter(s=>s.value?.text?.trim()&&match(s.value.title,s.value.text))
   const reflections=db.list<string>('reflection:').filter(s=>s.value?.trim()&&match(s.value,titleFor(s.key.split(':')[1])))
+  const sessions=db.list<Today>('agenda:').map(e=>e.value!).filter(p=>match(p.trial.note,...p.tasks.map(taskName)))
   const clips=db.list<Bookmark>('clip:').concat(db.list<Bookmark>('bookmark:')).filter(s=>s.value&&match(s.value.title))
   return <div className="page flow"><Tag>Notebook</Tag><h1>Notes & clips</h1>
     <label className="line-search"><input type="search" placeholder="Look through your notes" aria-label="Filter your notes" value={q} onChange={e=>set(e.target.value)}/></label>
@@ -164,6 +166,12 @@ export function Notebook(){
           {safeRoute(v.route)&&<Link href={v.route}>Open the original page</Link>}</Fold>)}
         {reflections.map(({key,value:v})=><Fold key={key} title={'Reflection · '+titleFor(key.split(':')[1])}><p>{v}</p><Link href={'/lesson/'+key.split(':')[1]+'?step=reflect'}>Return to the experiment</Link></Fold>)}
         <Link href="/mistakes">Open the mistake notebook</Link>
+        {sessions.length>0&&<section className="head-rule stack"><h2>Study sessions</h2>
+          <div>{sessions.map(p=><Link key={p.id} className="ruled-row" href={todayRoute(p.id)}><span>
+            <small>{shortDate(p.created)} · {p.minutes} min · {p.finished?'Review':'Continue'}</small>
+            {titleFor(p.tasks.find(t=>t.kind==='trial')!.skills[0])}
+            {p.trial.note&&<small>{p.trial.note}</small>}</span><ArrowRight size={16}/></Link>)}</div>
+        </section>}
       </section>
       <div className="flow"><section className="stack head-rule"><h2>Clips & bookmarks</h2>
         {!clips.length&&<p>{q?'No matches.':'Bookmark a page to return here, or save a scene from a film.'}</p>}

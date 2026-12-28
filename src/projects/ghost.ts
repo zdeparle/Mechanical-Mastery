@@ -1,7 +1,7 @@
-import { joint, range } from '../rigs/physics'
+import { joint, range, transitionGap } from '../rigs/physics'
 import { inputShape, printMode, toolheadResponse } from '../rigs/vibration'
 import { control, eq, fmt, metric, round, select, source } from '../rigs/factory'
-import { check, sample, table, validValues, type Case, type Report, type Values } from './types'
+import { bound, check, sample, table, validValues, type Case, type Report, type Values } from './types'
 
 const controls = [
   control('fitHz', 'Fit natural frequency', 'Hz', 65, 140, 0.1),
@@ -33,8 +33,32 @@ export function fitRelease(fitHz: number, fitZ: number) {
   return { rms, samples, ...printMode(model) }
 }
 export function mount(loadKN: number) {
-  const q = joint(12000, 0.25, range(loadKN, 0, 20) * 1000)
+  return installed(12000, loadKN)
+}
+function installed(preloadN: number, loadKN: number) {
+  const q = joint(preloadN, 0.25, range(loadKN, 0, 20) * 1000)
   return { ...q, bolt: q.bolt / 1000, clamp: q.clamp / 1000, threshold: q.threshold / 1000 }
+}
+const settlingTime = (duration: number, residual: number, decay: number) =>
+  duration + Math.max(0, Math.log(Math.max(residual, 0.02) / 0.02) / decay)
+
+/** The number field permits settings finer than a slider step. Make a missed
+ * limit visible even if the rounded reading looks equal to the threshold.
+ */
+function upperLimit(
+  name: string,
+  value: number,
+  limit: number,
+  unit: 'mm' | 'mm RMS' | 'ms',
+  pass: boolean,
+) {
+  const places = unit === 'ms' ? 2 : 5
+  const reading = round(value, places)
+  const extra =
+    !pass && Number(reading) === limit
+      ? `. The unrounded value exceeds the limit by less than ${round(10 ** -places, places)} ${unit}.`
+      : ''
+  return check(name, pass, `${reading} ${unit} against ${limit} ${unit === 'mm RMS' ? 'mm' : unit}${extra}`)
 }
 
 /** A 0.4 mm rise, followed in the narrow stroke by the same command with reversed sign.
@@ -47,10 +71,10 @@ export function printRun(input: Values, revised = false) {
   const gap = revised ? 0.013 : 0
   const ratio = Math.exp(-q.decay * gap),
     angle = q.wd * gap
-  const residual =
-    q.residual * (revised ? Math.hypot(ratio * Math.cos(angle) - 1, ratio * Math.sin(angle)) : 1) * 1000
+  const phaseFactor = revised ? Math.hypot(ratio * Math.cos(angle) - 1, ratio * Math.sin(angle)) : 1
+  const residual = q.residual * phaseFactor * 1000
   const duration = gap + q.delay
-  const settle = duration + Math.max(0, Math.log(Math.max(residual, 0.02) / 0.02) / q.decay)
+  const settle = settlingTime(duration, residual, q.decay)
   const edge = (time: number) => {
     range(time, 0, 0.3)
     const returning = revised && time >= gap
@@ -59,7 +83,32 @@ export function printRun(input: Values, revised = false) {
     return { height, error, actual: height + error, distance: 100 * time }
   }
   const fixed = mount(revised ? 14 : 8)
-  return { ...q, edge, duration, settle, residual, gap, load, fixed, probe: mount(v.probe) }
+  return { ...q, edge, duration, settle, residual, gap, load, phaseFactor, fixed, probe: mount(v.probe) }
+}
+
+/** Bound one common spacing error with the two commanded step weights fixed.
+ * For λ = −α + iωd, the derivative of the first term A exp(λd)
+ * has magnitude Aωn exp(−αd), largest at the shortest spacing.
+ * A gap between opposite edges multiplies both terms by the same factor.
+ */
+export function printBounds(input: Values, revised = false) {
+  const q = printRun(input, revised)
+  const dt = q.delay ? 0.00005 : 0
+  const sensitivity =
+    ((0.4 * q.omega) / q.wd) * q.phaseFactor * q.first * q.omega * Math.exp(-q.decay * (q.delay - dt))
+  return ([-1, 0, 1] as const).map((side) => {
+    const duration = q.duration + side * dt
+    const residual = Math.max(0, q.residual + side * sensitivity * dt)
+    const preload = 12 + 0.6 * side
+    return {
+      side,
+      duration,
+      residual,
+      settle: settlingTime(duration, residual, q.decay),
+      preload,
+      ...installed(preload * 1000, revised ? 14 : 8),
+    }
+  })
 }
 
 function report(input: Values, revised: boolean): Report {
@@ -69,6 +118,12 @@ function report(input: Values, revised: boolean): Report {
   const lastTime = 0.12,
     maxCommand = q.gap * 1000 + 6,
     maxSettle = q.gap * 1000 + 8
+  // Check the envelope directly at the deadline. Inverting the exponential
+  // amplifies tiny phase errors in the nearly cancelling step responses.
+  const remaining = transitionGap(maxSettle, 1000 * q.duration) / 1000
+  const meetsBand =
+    remaining >= 0 &&
+    transitionGap(q.residual * Math.exp(-q.decay * remaining), 0.02, original.amplitude) <= 0
   const single = printRun({ ...v, profile: 0 }, revised)
   const events: [number, string][] = [
     [0, 'Leading edge'],
@@ -95,18 +150,28 @@ function report(input: Values, revised: boolean): Report {
       metric('clamp', 'Clamp in the print', 'kN', q.fixed.clamp),
     ],
     limits: [
-      check('Release fit', fit.rms <= 0.008, `${round(fit.rms, 5)} mm RMS against 0.008 mm`),
-      check('Residual motion', q.residual <= 0.008, `${round(q.residual, 5)} mm against 0.008 mm`),
-      check(
+      upperLimit(
+        'Release fit',
+        fit.rms,
+        0.008,
+        'mm RMS',
+        transitionGap(fit.rms, 0.008, original.amplitude) <= 0,
+      ),
+      upperLimit(
+        'Residual motion',
+        q.residual,
+        0.008,
+        'mm',
+        transitionGap(q.residual, 0.008, original.amplitude) <= 0,
+      ),
+      upperLimit(
         'Command duration',
-        q.duration * 1000 <= maxCommand + 1e-10,
-        `${round(q.duration * 1000)} ms against ${maxCommand} ms`,
+        q.duration * 1000,
+        maxCommand,
+        'ms',
+        transitionGap(q.duration * 1000, maxCommand) <= 0,
       ),
-      check(
-        'Settling time',
-        q.settle * 1000 <= maxSettle,
-        `${round(q.settle * 1000)} ms against ${maxSettle} ms`,
-      ),
+      upperLimit('Settling time', q.settle * 1000, maxSettle, 'ms', meetsBand),
       check(
         'Clamp at service load',
         !q.fixed.separated,
@@ -115,7 +180,7 @@ function report(input: Values, revised: boolean): Report {
     ],
     events,
     live: (f) => {
-      const p = q.edge(f * lastTime)
+      const p = q.edge(range(f) * lastTime)
       return [
         metric('time', 'After leading edge', 'ms', f * 120),
         metric('distance', 'Across the stroke', 'mm', p.distance, 3),
@@ -126,7 +191,7 @@ function report(input: Values, revised: boolean): Report {
       ]
     },
     caption: (f) => {
-      const p = q.edge(f * lastTime)
+      const p = q.edge(range(f) * lastTime)
       const where = revised && f * lastTime >= q.gap ? 'beyond the trailing edge' : 'across the raised face'
       return (
         `${round(p.distance, 2)} mm ${revised && f * lastTime >= q.gap ? 'from the start, ' : ''}${where}. ` +
@@ -135,7 +200,7 @@ function report(input: Values, revised: boolean): Report {
           : f * lastTime >= q.settle
             ? 'Every later peak stays within the ±0.020 mm settling band.'
             : Math.abs(p.error) > 0.02
-              ? 'The tool leaves a visible ridge or hollow here.'
+              ? 'This part of the simulated profile exceeds the settling band.'
               : 'This sample is within the band. A later peak could still leave it.')
       )
     },
@@ -204,6 +269,28 @@ function report(input: Values, revised: boolean): Report {
         ]),
         'The RMS check uses all 241 samples at 0.5 ms intervals, including the release.',
       ),
+      table(
+        'If timing and preload vary',
+        [
+          'Bound',
+          'Residual (mm)',
+          'Command (ms)',
+          'Settled by (ms)',
+          'Preload (kN)',
+          'Bolt (kN)',
+          'Clamp (kN)',
+        ],
+        printBounds(v, revised).map((z) => [
+          ['Lower', 'Nominal', 'Upper'][z.side + 1],
+          bound(z.residual, 5, z.side),
+          bound(z.duration * 1000, 3, z.side),
+          bound(z.settle * 1000, 3, z.side),
+          round(z.preload, 1),
+          round(z.bolt, 1),
+          round(z.clamp, 1),
+        ]),
+        'Ungraded sensitivity test. Allow a common ±0.05 ms error in step spacing and ±5% preload. A single step has no spacing error. Each column gives a separate bound. The largest residual need not occur with the longest command. Bounds round outward.',
+      ),
     ],
     test: {
       question: revised
@@ -257,6 +344,7 @@ function tuned(revised: boolean, mass: number, stiffness: number) {
 export function ghost(revised = false): Case {
   const trial = tuned(revised, 0.2, revised ? 100 : 80),
     fitted = printRun(trial, revised)
+  const [lower, , upper] = printBounds(trial, revised)
   const other = tuned(revised, 0.18, 110)
   const comparison = (name: string, values: Values, detail: string) => {
     const q = printRun(values, revised)
@@ -309,6 +397,7 @@ export function ghost(revised = false): Case {
         ? 'Subtract the same rise response shifted by 13 ms for the second edge. Keep the surviving phase of the first edge when combining the two responses.'
         : 'After the last command, combine the decaying sine and cosine coefficients. Their Euclidean length is the residual envelope at that instant.',
       'The envelope decays exponentially. Report the earliest time at or after the last command for which this bound is within 0.020 mm. An instantaneous ideal step has zero command duration.',
+      'For the timing test, hold the two step weights fixed. The first step has longer to decay when the second step arrives late. Bound the change in the final envelope by the largest rate of change over the spacing interval times 0.05 ms. The shortest spacing gives that rate bound. Combine the largest envelope with the latest command for a conservative settling time.',
       'In the mount model Fᵢ is preload, C is bolt load fraction and F is external separating force. The two-spring equations hold only while clamp F_c is positive. Once open, F_c = 0 and the bolt takes F.',
     ],
     exceptions: [
@@ -320,7 +409,7 @@ export function ghost(revised = false): Case {
         'OpenStax University Physics I, damped oscillations',
         'https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations',
       ),
-      source('NASA, input shaping for vibration reduction', 'https://ntrs.nasa.gov/citations/19930003764'),
+      source('NASA, input shaping for vibration reduction', 'https://ntrs.nasa.gov/citations/19950024365'),
       source('NASA, preloaded joint analysis', 'https://ntrs.nasa.gov/citations/19930003224'),
     ],
     lessons: [
@@ -349,6 +438,7 @@ export function ghost(revised = false): Case {
         ? 'The original timing cannot absorb the extra mass. Raising stiffness shortens the half-period. The trailing edge sees the small residual of the first transition.'
         : 'The unshaped command is over immediately, yet the cut keeps ringing. A short wait between two steps can shorten the total time to a clean surface.',
       `At ${revised ? 14 : 8} kN the bolt carries ${fmt(fitted.fixed.bolt)} kN. The remaining clamp is ${fmt(fitted.fixed.clamp)} kN. The service joint stays closed.`,
+      `A common spacing error of up to 0.05 ms gives a conservative residual bound of ${bound(upper.residual, 5, 1)} mm for this setting. At 5% less preload, clamp falls to ${round(lower.clamp, 1)} kN. Independent jitter on successive edges would need a different timing check.`,
     ],
     run: (v) => report(v, revised),
   }

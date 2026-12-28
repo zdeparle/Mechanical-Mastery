@@ -60,8 +60,8 @@
  .watch-strip{padding-inline:0}
  .watch-strip>.between,.watch-strip .row{gap:0}
  .watch-start{inset:auto auto auto}
- .watch-captions{position:static;width:100%;padding:.5rem}
- .watch-stage:fullscreen .watch-captions,.watch-stage.focus-frame .watch-captions{position:absolute}
+ .watch-captions{position:static;display:grid;place-items:center;width:100%;min-height:calc(4.35em + 1rem);padding:.5rem}
+ .watch-stage:fullscreen .watch-captions,.watch-stage.focus-frame .watch-captions{position:absolute;width:auto;min-height:0}
  .watch-next{gap:1rem}
  .watch-next .primary{font-size:1rem}
 }

@@ -12,7 +12,7 @@ export default [
       'The average uses only the distance and elapsed time in the selected cut. A different pair of frames can give a different rate.',
       'Compare the first quarter, when the camera starts from rest, with the middle of the run.'
     ),
-    investigate:'Keep the four-second move. Switch Measure over from Whole move to Middle half. Find the two positions joined by the straight line. Shift Starting mark by 3 m and read those positions again.',
+    investigate:'Reset the four-second move. Compare Average speed over Whole move and Middle half. With Middle half selected, write down First mark and Last mark. Set Starting mark to 3 m. Compare the new pair and the average velocity.',
     explain:[
       'Each dot on the position trace locates the lens at a particular time. Join two dots. The slope of that straight line gives the constant velocity that would connect the same marks in the same time. The line is called a secant.',
       'Subtract the earlier position from the later one, keeping both signs. Divide that change by elapsed time. A negative slope means the lens finished farther left than it started.',
@@ -69,11 +69,11 @@ export default [
       'The drive can join two straight velocity segments at a common height while changing their slope. The lens keeps moving through the switch.',
       'Trace the height of the velocity command as you approach the join from each side.'
     ),
-    investigate:'Set Shutter time to 25% on the 4 s command. Compare the Earlier slope and Later slope at 200 ms. Change Time to each frame to 10 ms. Keep an eye on both acceleration readings.',
+    investigate:'Use a 4 s move with the shutter at 25%. Set velocity at ¼ time to 0.80 m/s and at ½ time to 0.40 m/s. Compare Earlier slope and Later slope. Change Time to each frame from 200 ms to 10 ms. Check both acceleration readings.',
     explain:[
-      'A short exposure gives a local question. Use a frame just before the click to estimate the incoming velocity. Use a frame just after it to estimate the outgoing velocity.',
+      'For the incoming velocity, compare the lens position just before the click with its position at the click. For the outgoing velocity, use the click and a later frame. Each estimate still covers an interval.',
       'Move the frames closer. When both position slopes approach one value, that value is the instantaneous velocity, written dx/dt. It is the slope of the tangent to the position curve.',
-      'Now read the velocity plot. Its slope is acceleration, dv/dt. A corner there can have two distinct slopes even while the position curve has one smooth tangent.',
+      'Read the velocity samples in time order. The slope of velocity against time is acceleration, dv/dt. A corner there can have two distinct slopes even while the position curve has one smooth tangent.',
       'Inside a smooth ramp you can calculate the limit directly. For x = ct², expanding x(t + h) − x(t) gives 2cth + ch². Divide by h. As h shrinks to zero, the remaining velocity is 2ct.'
     ],
     reason:d(
@@ -127,7 +127,7 @@ export default [
       'Position records where the lens ended. A wheel counter that accumulates distance counts each pass across the track.',
       'Count the motion out to the farthest point and back as two trips.'
     ),
-    investigate:'Select Equal lobes. Watch the two position-plot traces as the velocity goes negative. Try Two reversals and locate the zero crossings between markers. Compare the distance and displacement at the end.',
+    investigate:'Load Equal lobes. Pause at 50% and compare Displacement with Distance. Move to the end and check which reading has fallen. Now load Two reversals. Track Leftward travel as you move slowly from 25% to 75%. Record when that counter starts and stops.',
     explain:[
       'Over a short interval the lens moves by roughly velocity times time. Add those signed changes over the take. The limiting sum as the intervals shrink is the integral of velocity.',
       'The graph gives each product an area. Horizontal width is seconds and vertical height is meters per second, so an area has units of meters. A straight ramp gives an exact trapezoid using the average of its endpoint velocities.',
@@ -186,15 +186,15 @@ export default [
       'For a fixed symmetric acceleration bound, a drive that accelerates as hard as possible to halfway and brakes as hard as possible afterward already has the greatest attainable velocity at every instant.',
       'Trace the fastest permitted start forward and the fastest permitted stop backward. Look at where they meet.'
     ),
-    investigate:'Choose At the speed ceiling. Keep the three markers fixed while reducing the acceleration limit from 0.70 to 0.55 m/s². Compare Final position with Farthest stop. Then raise just the speed limit to 0.90 m/s.',
+    investigate:'Load At the speed ceiling. Keep the three markers fixed. Reduce the acceleration limit from 0.70 to 0.55 m/s² and compare Final position with Farthest stop. Now raise only the speed limit to 0.90 m/s. Check which reading follows the limits.',
     explain:[
       'The objective says what to improve. Here it is the peak speed. The stop mark, time and maximum acceleration are constraints. A command is feasible only if it satisfies all of them.',
-      'With four equal intervals each inside marker belongs to two trapezoids. Its two half contributions add to one interval width times its velocity. The end velocities are zero.',
+      'With four equal intervals, each interior marker belongs to two trapezoids. Its two half contributions add to one interval width times its velocity. The end velocities are zero.',
       'Acceleration limits how far the first marker can rise from rest. The last marker must leave enough time to brake. Even a large speed allowance cannot raise either marker beyond that one-step change.',
       'At a smooth interior optimum the derivative of an objective can vanish. A constrained optimum can also sit on a boundary. Here the first and last ramps run up against their limits before the center reaches the speed required for the shot.'
     ],
     reason:d(
-      'The trace reaches 2 m but the rig reports a smaller Farthest stop. How can those two results coexist?',
+      'At an acceleration limit of 0.55 m/s² the proposed command reaches 2.10 m while Farthest stop is smaller. How can those readings coexist?',
       'The proposed trace violates a drive limit.',
       'The integral must have omitted a full interval.',
       'Final position is the area of the proposed command. Farthest stop uses only commands the stated drive can execute. An infeasible proposal can reach beyond that bound on paper.',
@@ -214,7 +214,7 @@ export default [
       check:'The trapezoids add to 0.275 + 0.725 + 0.725 + 0.275 = 2.000 m. If a 10 mm undershoot is acceptable, a middle marker of 0.89 m/s reaches that edge of the band.'
     },
     finish:{
-      prompt:'A 4 s move must hit 1.80 m exactly. The outer markers are each fixed at 0.50 m/s. With an acceleration allowance of 0.50 m/s², find the required middle velocity.',
+      prompt:'A 4 s move starts and ends at rest. It must cover 1.80 m using four equal linear ramps. The outer markers are each fixed at 0.50 m/s. Take limits of 0.50 m/s² and 0.90 m/s. Find the required middle velocity.',
       unit:'m/s',answer:.8,tolerance:.001,
       hint:'Each marker contributes one second times its velocity. Subtract the two fixed contributions.',
       solution:'The outer pair contributes 1.00 m. The center supplies 0.80 m in its one-second share, so set 0.80 m/s. Both inner ramps need just 0.30 m/s².'

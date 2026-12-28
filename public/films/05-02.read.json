@@ -1,6 +1,6 @@
 {
   "id": "05-02",
-  "version": "d19d3cdcc1eb1ef7",
+  "version": "e9925734b1b49ab8",
   "title": "Will the marks come back together?",
   "chapters": [
     {
@@ -98,15 +98,18 @@
         "That’s half of the peak strain in this run.",
         "The other 0.125% remains as plastic strain.",
         "Our witness lines finish 0.125 mm apart.",
-        "Stop exactly at first yield and the lines still meet on release."
+        "Stop exactly at first yield and the lines still meet on release.",
+        "Release from 0.40% over a 200 mm gauge instead.",
+        "Subtract 0.125% and multiply the remaining fraction by the gauge length.",
+        "That leaves 0.55 mm."
       ],
       "figure": {
         "camera": "machine",
         "preset": {
-          "peak": 0.25,
+          "peak": 0.4,
           "yield": 250,
           "modulus": 200,
-          "length": 100
+          "length": 200
         },
         "fraction": 1
       }
@@ -115,11 +118,12 @@
       "title": "A different yield level",
       "description": "Raising yield stress to 300 MPa at the same modulus changes the recoverable strain to 0.15% and leaves a 0.10 mm permanent extension at the original peak strain.",
       "lines": [
-        "Give the material a higher yield stress and keep the same elastic slope.",
+        "Return to the original test. Raise the yield stress at the same elastic slope.",
         "Now more of the total strain can recover.",
         "At 300 MPa yield, the final gap shrinks to 0.10 mm.",
         "Real metals can harden as they deform.",
-        "If the curve kept rising after first yield, which stress would start the unload?"
+        "If the curve kept rising after first yield, which stress would start the unload?",
+        "Start at the actual peak stress and follow the unloading slope from there."
       ],
       "figure": {
         "camera": "machine",

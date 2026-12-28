@@ -1,13 +1,13 @@
 import {useState} from 'react'
 import {ArrowRight,Search} from 'lucide-react'
 import {Link,useRoute} from '../core/route'
-import {skills,chapterFor,titleFor} from '../course/catalog'
-import {getLesson} from '../course/book'
+import {chapterFor,titleFor} from '../course/catalog'
+import {hits,subjects} from '../course/handbook'
+import {useHandbook} from '../course/useHandbook'
 import type {LessonRecord} from '../course/book'
 import {useBench,Inputs,ModelNote,MetricList} from '../ui/rig'
 import {Action,Back,Fold,Mark,Journal,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
-import {useAsync} from '../ui/controls'
 import {Equation} from '../ui/math'
 import './learn.css'
 function Calculator({l}:{l:LessonRecord}){
@@ -39,24 +39,24 @@ function Calculator({l}:{l:LessonRecord}){
   </div>
 }
 function ReferenceIndex({glossary}:{glossary:boolean}){
-  const {value,error,retry}=useAsync('index',async()=>Promise.all(skills.map(s=>getLesson(s.id))))
+  const {value,error,retry}=useHandbook()
   const {query}=useRoute()
   const [q,set]=useState(query.get('q')??'')
   if(!value)return <Issue error={error} retry={retry}/>
-  const match=(...s:string[])=>q.toLowerCase().trim().split(/\s+/).every(w=>s.join(' ').toLowerCase().includes(w))
-  const terms=value.flatMap(v=>(v.guide?.glossary??[]).map(([t,d])=>({id:v.id,t,d}))).filter(s=>match(s.t,s.d,titleFor(s.id))).sort((a,b)=>a.t.localeCompare(b.t))
-  const results=value.filter(v=>match(v.title,v.id,v.rig.title,v.rig.symbols,v.model,chapterFor(v.id).name,chapterFor(v.id).machine))
+  const match=(...s:string[])=>hits(s.join(' '),q)
+  const terms=value.flatMap(v=>v.terms.map(([t,d])=>({id:v.id,t,d}))).filter(s=>match(s.t,s.d,titleFor(s.id))).sort((a,b)=>a.t.localeCompare(b.t))
+  const results=subjects(q,value).map(s=>value.find(v=>v.id===s.id)!)
   return <div className="page narrow flow">
     <Tag>Handbook</Tag>
     <h1>{glossary?'Glossary':'Equations & calculators'}</h1>
     <div className="actions"><Link href={glossary?'/reference':'/reference/glossary'}>{glossary?'Use the calculators':'Look up a term'}</Link><Link href="/learn">Course guide</Link></div>
     <label className="line-search"><Search size={20}/><input type="search" aria-label={glossary?'Search glossary':'Find equations'} value={q} onChange={e=>set(e.target.value)} placeholder="Moment, heat, force…"/></label>
     {(glossary?!terms.length:!results.length)&&<p>No entries match. <button className="link" onClick={()=>set('')}>Clear search</button></p>}
-    {glossary?<dl className="term-list">{terms.map(({id,t,d},index)=><div className="ruled-row" key={id+t+index}>
-      <div className="stack-tight"><dt><h3>{t}</h3></dt><dd>{d}</dd><dd><Link href={'/reference/'+id}>{titleFor(id)}</Link></dd></div>
+    {glossary?<dl className="term-list flow">{terms.map(({id,t,d},index)=><div className="stack-tight head-rule" key={id+t+index}>
+      <dt className="subhead title">{t}</dt><dd>{d}</dd><dd><Link href={'/reference/'+id}>{titleFor(id)}</Link></dd>
     </div>)}</dl>:results.map(v=><article key={v.id} className="head-rule stack">
-      <Tag>{v.id.replace('-','.')} / {v.rig.title}</Tag><h2><Link href={'/reference/'+v.id}>{v.title}</Link></h2>
-      <Equation value={v.model}/><p>{v.rig.symbols}</p>
+      <Tag>{v.id.replace('-','.')} / {v.machine}</Tag><h2><Link href={'/reference/'+v.id}>{v.title}</Link></h2>
+      <Equation value={v.model}/><p>{v.symbols}</p>
       <Link href={'/reference/'+v.id} className="subtle">Assumptions, derivation and calculator <ArrowRight size={17}/></Link>
     </article>)}
   </div>

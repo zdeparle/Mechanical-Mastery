@@ -4,7 +4,7 @@ export default [
   {
     id:'03-01',
     objective:'Draw the forces on the instrument and on its sled, then use the two diagrams to recover the mount load.',
-    encounter:'A tow cable hooks into the nose of a test sled. A small instrument rides on a bracket well behind the hook. When the cable goes slack, the sled coasts to the right and the bracket starts pushing the instrument left.',
+    encounter:'A tow cable hooks into the nose of a test sled. A small instrument rides on a bracket well behind the hook. The cable goes slack. Floor resistance slows the rightward slide. A sensor in the bracket still registers a horizontal force.',
     prediction:d(
       'With the cable slack and floor resistance still acting, which way does the instrument push on the sled?',
       'To the right',
@@ -12,7 +12,7 @@ export default [
       'The mount has to slow the instrument. Its force on the instrument points left, so the instrument pushes back on the sled to the right.',
       'Pick one receiver for the arrow. The instrument and the sled feel opposite sides of the same interaction.'
     ),
-    investigate:'Choose Coasting with drag. In Isolate, switch from Instrument only to Sled without instrument. Follow the horizontal component of the contact force. Switch to Loaded sled and find which external force remains along the track.',
+    investigate:'Choose Coasting with drag. Under Isolate, switch from Instrument only to Sled without instrument. Find Mount in the first force list and Instrument in the second. Compare the horizontal components. Select Loaded sled and check which external force still slows it.',
     explain:[
       'A free-body diagram shows the forces exerted on one chosen body by everything outside it. Name the receiver before drawing the first arrow. A cable force belongs on the body with the hook.',
       'Draw the instrument alone. Earth pulls down and the mount supports it. The horizontal component of the mount force is the only thing changing the instrument’s velocity along the track.',
@@ -20,7 +20,7 @@ export default [
       'That cancellation makes the combined body useful for finding acceleration. The rigid attachment then gives the instrument the same acceleration, so its own diagram tells you what the mount carries.'
     ],
     reason:d(
-      'The floor reaction is shown as a slanted arrow. You replace it with a vertical support and a horizontal resistance. Should the slanted arrow stay in the sum?',
+      'On paper, draw the floor reaction as a slanted arrow. Replace it with a vertical support and a horizontal resistance. Should the slanted arrow stay in the force sum?',
       'No, the components already represent the entire reaction.',
       'Yes, the slanted arrow is a separate force from its components.',
       'The slanted arrow is the vector sum of the two components. Including all three would count the floor twice.',
@@ -63,7 +63,7 @@ export default [
   {
     id:'03-02',
     objective:'Predict when a braking sled will stop and determine which part of its velocity trace the brake actually controls.',
-    encounter:'The speed trace ends while the sled is still rolling. The test recorder timed out. The brake controller, on the other hand, stays on until the wheels stop, then releases.',
+    encounter:'The speed trace ends while the sled is still rolling. The test recorder timed out. The brake controller stays on until the wheels stop, then releases.',
     prediction:d(
       'If you extend only the recording time, what happens to the physical stopping mark?',
       'It stays at the same place.',
@@ -86,7 +86,7 @@ export default [
       'Split the area under the sloping velocity line with a vertical line at half the stop time.'
     ),
     example:{
-      brief:'An 18 kg sled arrives at +3.0 m/s. A 45 N constant brake acts until the sled stops. The recorder captures only the first 0.80 s. Find the speed at cutoff and how much track remains before rest.',
+      brief:'An 18 kg sled arrives at +3.0 m/s. A constant braking force of 45 N acts until the sled stops. The recorder captures only the first 0.80 s. Find the speed when recording ends and how much farther the sled travels before rest.',
       estimate:'The force removes a little less than 3 m/s each second. The cart should still be moving when the record ends.',
       model:'Neglect rolling resistance. The brake is the only horizontal force. Use a constant acceleration up to rest, then release the brake.',
       steps:[
@@ -122,7 +122,7 @@ export default [
   {
     id:'03-03',
     objective:'Size a constant brake from the energy it must absorb and check its peak power separately.',
-    encounter:'Two buffers can absorb the same number of joules. Only one has enough track to spread the stop out. The shorter stop sends energy into its brake much faster at first.',
+    encounter:'Two brakes can each absorb the energy of a full stop. A new enclosure leaves one of them only half as much travel. The drive technician wants to keep the same power rating.',
     prediction:d(
       'Keep the sled and incoming speed fixed. If you double the allowed stroke and resize the constant brake to use all of it, what happens to peak absorption power?',
       'It falls by half.',
@@ -181,7 +181,7 @@ export default [
   {
     id:'03-04',
     objective:'Compare braking pulses by their impulse, peak force and stopping distance.',
-    encounter:'The end stop has little spare travel. Two force records have the same peak and the same area. In one record the force peaks halfway through. In the other it peaks as soon as the cart arrives.',
+    encounter:'The end stop has little spare travel. Two triangular force records have the same peak and the same area. In one record the force peaks halfway through. In the other it peaks as soon as the cart arrives.',
     prediction:d(
       'With the same entry speed, mass and stop time, which pulse leaves the sled closer to the start of the buffer?',
       'The pulse that removes more momentum early',
@@ -191,7 +191,7 @@ export default [
     ),
     investigate:'Keep Stopping time fixed. Compare Triangle with Front-loaded ramp. Check Peak magnitude and Required stroke. Replay each history to halfway, then inspect the impulse accumulated by that instant.',
     explain:[
-      'Momentum is mass times signed velocity. Integrating net force over time gives impulse, the change of momentum. The area below the force axis is negative because the brake removes rightward momentum.',
+      'Momentum is mass times signed velocity. Integrating net force over time gives impulse, the change of momentum. On a force–time plot, area below the time axis counts as negative impulse. The brake removes rightward momentum.',
       'A complete stop fixes that area at −mv₀. Dividing by duration gives the signed mean force. A peak rating calls for the largest force magnitude reached anywhere in the pulse.',
       'For either triangle the magnitude of impulse is half the peak times the duration. Moving the triangle’s highest point changes when the impulse arrives. Use the impulse accumulated so far to update velocity at each instant.',
       'Integrating that velocity gives the stroke. The rigid sled model estimates how much buffer length the cart needs. A flexible sensor mount can respond differently to an abrupt start and a smooth rise.'

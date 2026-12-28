@@ -1,4 +1,5 @@
 import { finite, positive, range } from './physics'
+import { fixed } from './format'
 import { Plate } from './plate'
 import type { Control, DrawOptions, Metric, Plot, Point, Preset, Rig, Series, Source, Values } from './types'
 
@@ -23,8 +24,8 @@ export function plot(title:string,xLabel:string,xUnit:string,yLabel:string,yUnit
   return {title,xLabel,xUnit,yLabel,yUnit,series,cursor}
 }
 export const source = (label:string,url:string):Source=>({label,url})
-export const round = (x:number,digits=2) => (Math.abs(x)<.5*10**(-digits)?0:x).toFixed(digits)
-export const fmt = (x:number,digits=2) => String(Number(round(x,digits)))
+export const round = fixed
+export const fmt = (x:number,digits=2) => Number.isFinite(x)?String(Number(round(x,digits))):'—'
 export const pct = (x:number,digits=1)=>fmt(x*100,digits)+'%'
 export const lerp = (a:number,b:number,t:number) => a+(b-a)*t
 export const cap = (x:number,low=0,high=1) => Math.min(high,Math.max(low,x))

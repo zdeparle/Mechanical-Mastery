@@ -1,6 +1,6 @@
 {
   "id": "07-02",
-  "version": "bd4b2a12a6b6d4e8",
+  "version": "74f367265bb26d2a",
   "title": "Which pulley wins a short sprint?",
   "chapters": [
     {
@@ -10,6 +10,7 @@
         "The large pulley moves more belt per turn.",
         "Now give the motor a fixed torque for just twenty milliseconds.",
         "It has to accelerate the pulley and the printer head from rest.",
+        "The head is 0.20 kg. Hold motor and pulley inertia at 20 kg·mm².",
         "Does the largest pulley still give us the fastest head at the end of that pulse?"
       ],
       "decision": {
@@ -83,7 +84,8 @@
         "The motor and pulley contribute the same amount again.",
         "Divide the sum by a million to use meters throughout.",
         "Net torque over total inertia gives 1,500 rad/s².",
-        "Multiply by radius in meters. The head gains 15 m/s²."
+        "Multiply by radius in meters. The head gains 15 m/s².",
+        "At 20 mm the head alone contributes 80 kg·mm²."
       ],
       "figure": {
         "camera": "machine",
@@ -106,12 +108,13 @@
         "The motor spins up too slowly to recover the advantage of a larger circumference.",
         "Halving the original radius wastes travel per turn.",
         "Both alternatives give just 12 m/s².",
-        "The middle pulley wins this sprint."
+        "The middle pulley wins this sprint.",
+        "Over 20 ms, compare 0.24 m/s with the winner’s 0.30 m/s."
       ],
       "figure": {
         "camera": "diagram",
         "preset": {
-          "radius": 20,
+          "radius": 10,
           "mass": 0.2,
           "rotor": 20,
           "torque": 0.08,
@@ -129,7 +132,7 @@
         "Fit a heavier tool and the balance point moves.",
         "For twice the mass, try a radius near seven millimeters.",
         "Our comparison kept the shaft inertia fixed.",
-        "For a real pulley swap, which other inertia would you recalculate?"
+        "A real swap changes the pulley’s own inertia. Recalculate that contribution too."
       ],
       "figure": {
         "camera": "machine",

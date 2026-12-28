@@ -50,7 +50,7 @@ for(const entry of set){
     assert.equal(sha(path),entry.sha256)
     const stats=inspect(path,film.duration,encoder())
     for(const k of Object.keys(stats) as (keyof typeof stats)[])assert.equal(entry[k],stats[k])
-    if(flags.includes('--masters'))inspect(join(masterRoot,id+'.mp4'),film.duration,encoder(),true)
+    if(flags.includes('--masters'))inspect(join(masterRoot,entry.asset),film.duration,encoder(),true)
   }
   bytes+=entry.bytes
   seconds+=entry.duration

@@ -1,7 +1,7 @@
 
 import { ideal, gasConstant } from '../rigs/physics'
 import { carnot, entropyGain, linearWork, stored } from './relations'
-import { book, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
+import { book, twoApplications, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -10,7 +10,7 @@ const workRef=base+'3-2-work-heat-and-internal-energy'
 const gasRef=base+'2-1-molecular-model-of-an-ideal-gas'
 const processes=base+'3-4-thermodynamic-processes'
 const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the chosen boundary. Assume no leaks unless a flow path is specified. A stated equilibrium reading represents the whole sample.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A sealed ${b?'bellows':'syringe'} warms in a bath and its moving end slides outward. Classify the enclosed gas while it expands.`,
     'Closed system with a moving boundary',
     [['Open system because the volume grows','Track molecules crossing the wall. The gas can occupy more space without gaining any matter.','boundary'],
@@ -18,8 +18,16 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
      ['Fixed-volume system because the mass stays constant','The moving end changes the enclosed space. Mass and volume can behave differently.','state']],
     'Follow the original gas molecules as the end moves.',
     'A closed system keeps its matter. An isolated system would also exclude all energy transfer.',
-    'The same gas stays inside. Heat crosses the wall, and the moving boundary allows the gas to push on the mechanism.'),
-  concept:({b})=>many(
+    'The same gas stays inside. Heat crosses the wall, and the moving boundary allows the gas to push on the mechanism.'), ()=>one(
+    'A compressed-air receiver fills through an open inlet. Use a fixed boundary just inside the shell that cuts across the inlet. Which description applies while the tank fills?',
+    'An open system accumulating mass.',
+    [['A closed system at changing pressure.','The receiver volume is fixed, but gas crosses the selected inlet plane. That crossing determines the system type.','boundary'],
+     ['An open system at steady mass.','Gas is entering with no outlet flow. Mass inside this boundary changes with time.','storage'],
+     ['An isolated system because the shell is rigid.','Rigidity constrains volume change. It places no barrier across the open inlet.','isolation']],
+    'Trace what an incoming parcel crosses.',
+    'A fixed volume can store changing mass. Compare the flow into this volume with the flow out.',
+    'Air crosses the inlet, making the system open. No air leaves, so the mass inside the receiver increases.')),
+  concept:twoApplications(({b})=>many(
     `A ${b?'compressor test cell':'cylinder controller'} stores an equilibrium snapshot and a separate record of transfers during the stroke. Which quantities belong to the gas at the instant of the snapshot?`,
     ['Pressure','Temperature','Internal energy'],
     [['Heat received during the stroke','Heat describes energy crossing the boundary during a process. Different paths can deliver different amounts.','path'],
@@ -27,7 +35,15 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
     'Imagine reaching the same final state through two different operating sequences.',
     'A state property has a value at the endpoint regardless of the path.',
     'Pressure, temperature and internal energy describe the present state. To recover the heat and work separately, the controller needs the process record.',
-    {source:workRef}),
+    {source:workRef}), ()=>many(
+    'A piston returns to exactly the same equilibrium state after a complete cycle. Which quantities must have zero net change for the same sealed gas?',
+    ['Internal energy','Gas volume','Gas temperature'],
+    [['Net heat received during the cycle','A cycle can take in net heat while sending out the same amount as work.','state-path'],
+     ['Net work delivered during the cycle','A closed loop in the pressure–volume plane can enclose nonzero area.','state-path']],
+    'Separate properties that belong to one state from quantities accumulated along a path.',
+    'Compare a complete set of gas readings at the start and end.',
+    'State properties return to their original values. A cycle can still transfer energy from one place to another through heat and work.',
+    {source:'https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy'})),
   apply:({pick})=>{
     const area=pick(40,30,50), stroke=pick(60,80,50), dead=pick(35,25,40)
     const added=area*stroke/10
@@ -65,7 +81,7 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       `v = ${V/1000} m³ / ${m/1000} kg ≈ ${fmt(V/m)} m³/kg. Its reciprocal gives density.`,
       {min:0,label:'Specific volume',source:mech+'14-1-fluids-density-and-pressure'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const a=pick(200,250,300), z=pick(150,190,250), duration=pick(12,10,8)
     return calc(
       `An air receiver feeds a tool while a compressor refills it. For ${duration} s the inlet carries ${a} g/s and the outlet carries ${z} g/s. Find the signed change of mass inside the receiver.`,
@@ -77,40 +93,81 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       'For steady rates, multiply inlet minus outlet by the duration.',
       `The net inflow is ${a-z} g/s. Over ${duration} s, mass inside grows by ${(a-z)*duration} g = ${fmt((a-z)*duration/1000)} kg.`,
       {label:'Mass change',assumptions:'The tank and its two ports form the control volume. Rates remain constant, with no other leak or stream.'})
-  },
+  }, ({pick})=>{
+    const initial=pick(32,45,28), remaining=pick(24,30,19), released=pick(2,4,3)
+    const uptake=initial-remaining-released
+    return calc(
+      `A sealed test jar starts with ${initial} g of vapor. After cooling, ${remaining} g remains airborne and ${released} g has condensed on the wall. A dry insert is the only other place this material can go. How much mass did the insert gain?`,
+      'g',uptake,[
+        [initial-remaining,'The loss from the gas includes the liquid visible on the wall. Account for that material before sizing the insert uptake.','boundary'],
+        [initial-remaining+released,'Liquid on the wall belongs to the final inventory. More liquid leaves less material for the insert.','sign'],
+        [0,'The sealed jar keeps its total mass. A smaller system inside the jar can still take up material.','boundary']],
+      'Draw one boundary around the whole jar and another around the insert.',
+      'The starting vapor must appear in the final gas, on the wall or in the insert. Sum the three final locations.',
+      `The airborne mass falls by ${initial-remaining} g. After assigning ${released} g to the wall, ${uptake} g remains for the insert. The total inside the jar still equals ${initial} g of the tracked material.`,
+      {label:'Insert mass gain',min:0,assumptions:'No leaks or reactions. Initially the wall and insert hold none of the tracked vapor. All final liquid outside the insert is on the wall.'})
+  }),
   test1:({b,pick})=>{
     const n=pick(2,3,4)
+    if(b) return many(
+      `A manifold connects the identical chambers in the record. Which quantities for the combined gas equal ${n} times the corresponding value in one chamber?`,
+      ['Gas mass','Gas volume'],[
+        ['Temperature','Connecting chambers in thermal equilibrium introduces no temperature difference or heat input.','intensive'],
+        ['Pressure','Each chamber contributes both gas and space. The amount of gas per unit volume stays fixed.','intensive'],
+        ['Density','The additional volume grows by the same factor as the mass. Divide the totals.','intensive']],
+      'Distinguish what each compartment adds to the inventory from the readings at a single point.',
+      'Compare the total occupied space and number of gas molecules before and after connecting the manifold.',
+      `The ${n} gas samples together have ${n} times the mass and occupy ${n} times the volume. The density remains 1.35 kg/m³. All chambers already share the same pressure and temperature.`,
+      {purpose:'interpretation',figure:table(['Chambers','Contents','Temperature','Pressure','Density'],[[n,'Same gas, equal volume','310 K','120 kPa','1.35 kg/m³']],'Negligible manifold volume. The chambers start in mutual equilibrium.')})
     return many(
-      b?'A manifold connects identical chambers in the states shown. Which properties of the combined sample equal those of one chamber?':
-        `A partition separates ${n} equal compartments of the same gas, each at the same temperature, pressure and density. Remove the partitions without a disturbance. Which properties keep their single-compartment values?`,
+      `A tank has ${n} equal compartments of the same gas, each at the same temperature, pressure and density. Remove the partitions without a disturbance. Which properties keep their single-compartment values?`,
       ['Temperature','Density','Pressure'],[
         ['Gas mass','Every compartment contributes its own molecules to the combined system.','extensive'],
         ['Gas volume','Count the spaces occupied by all the original samples.','extensive']],
       'Compare one compartment with a collection of identical copies.',
       'A sum such as mass scales with the number of copies. A ratio such as mass per volume can stay fixed.',
       `The combined mass and volume are each ${n} times the original. Their ratio is unchanged. The identical pressures and temperatures also remain unchanged.`,
-      {purpose:'interpretation',...(b?{figure:table(['Chambers','Gas in each','Temperature','Pressure','Density'],[[n,'Same gas, equal volume','310 K','120 kPa','1.35 kg/m³']],'The manifold adds negligible volume. The chambers are already in mutual equilibrium.')}:{})})
+      {purpose:'interpretation'})
   },
-  test2:({b})=>one(
-    b?'A sealed chamber stirs hot and cool gas. The technician wants one temperature for the whole gas. Which action fits the probe record?':
-      'A trapped gas reads 330 K near the heater and 290 K near the piston at the same instant. Both probes are calibrated. What belongs in the equilibrium state record?',
-    'Keep the local temperatures and wait for spatial agreement before assigning one equilibrium temperature.',
-    [['Use the arithmetic mean as the equilibrium temperature.','Two local values do not establish a uniform state or a mass-weighted mean.','equilibrium'],
-     ['Use the warmer value because energy goes from hot to cold.','The direction of heat transfer does not make the warm probe representative of the whole volume.','reference'],
-     ['Use the temperature nearest the moving surface throughout the chamber.','The boundary temperature can differ from the temperature of the interior gas.','boundary']],
-    'Compare measurements taken at different positions at one instant.',
-    'One equilibrium temperature requires the gas to have no internal temperature differences.',
-    'The simultaneous readings reveal a gradient. Record both positions and times. A single equilibrium temperature becomes meaningful once the readings stabilize and agree within uncertainty.',
-    {purpose:'model',...(b?{figure:table(['Position','Time (s)','Temperature (K)'],[['Upper',6,318],['Lower',6,282]],'Two calibrated gas probes at the same instant.')}:{})}),
-  mixed:({b})=>match(
+  test2:({b,pick})=>{
+    const high=pick(330,320,345)
+    if(b) return one(
+      'Two calibrated gas probes report the temperatures in opposite ends of a sealed chamber. A technician wants one steady temperature for this entire interval. Which entry is supported?',
+      'Keep both time stamps. The probes agree while the gas warms.',
+      [['Use the average of all four readings as the steady temperature.','A time average can describe a changing record without matching either endpoint.','equilibrium'],
+       ['Use the last reading throughout because both probes agree at the end.','A shared final value does not describe the earlier, colder state.','reference'],
+       ['Record a persistent difference between the two ends of the chamber.','Compare the two probes within each row before comparing different times.','axis']],
+      'Read across each time stamp before following a single probe through time.',
+      'A uniform value at one instant and a constant value over an entire run are different claims.',
+      `The probes agree at both ends of the chamber at each recorded time. Both rise from ${high-30} to ${high} K. A single unchanging temperature would erase that 30 K rise.`,
+      {purpose:'model',figure:table(['Time (s)','West probe (K)','East probe (K)'],[[0,high-30,high-30],[8,high,high]],'Readings from opposite ends of the same vessel.')})
+    return one(
+      `A trapped gas reads ${high} K near the heater and ${high-40} K near the piston at the same instant. Both probes are calibrated. What belongs in the equilibrium state record?`,
+      'Keep both local readings and defer the equilibrium entry.',
+      [['Use the arithmetic mean as the equilibrium temperature.','Two local values do not establish a uniform state or a mass-weighted mean.','equilibrium'],
+       ['Use the warmer value because energy goes from hot to cold.','The direction of heat transfer does not make the warm probe representative of the whole volume.','reference'],
+       ['Use the temperature nearest the piston throughout the chamber.','The temperature at a boundary can differ from the temperature of the interior gas.','boundary']],
+      'Compare measurements taken at different positions at one instant.',
+      'One equilibrium temperature requires the gas to have no internal temperature differences.',
+      'The simultaneous readings reveal a gradient. Record both positions and times. A single equilibrium temperature becomes meaningful once the readings stabilize and agree within uncertainty.',
+      {purpose:'model'})
+  },
+  mixed:twoApplications(({b})=>match(
     `For a ${b?'pneumatic line':'gas compressor'}, match each chosen system to what crosses its boundary.`,
     [['Gas in a sealed rigid tank warmed by a bath','Heat only'],['Gas in an insulated sealed bellows pushed inward','Work only'],['Fixed region cut by a steady gas stream','Matter carried through the ports']],
     'A rigid wall can conduct heat while preventing any surface motion.',
     'Check first for a mass port, then for a moving boundary and a thermal path.',
      'The fixed region sees gas stream through it. For the other two cases, the moving wall distinguishes the work transfer.', 'The warmed tank admits heat. Compressing the insulated bellows transfers energy mechanically. The fixed flow region exchanges matter even if its stored mass stays constant.',
-    {assumptions:'No shaft, electrical input or radiation in these three setups. The through-flow region is insulated and has fixed walls.'}),
+    {assumptions:'No shaft, electrical input or radiation in these three setups. The through-flow region is insulated and has fixed walls.'}), ()=>match(
+    'A valve connects two rigid receivers. During a short test 30 g of gas leaves A. Receiver B gains 24 g and the remainder stays in the connecting line. Match each fixed boundary to its signed mass change.',
+    [['Receiver A alone','−30 g'],['Receiver B and the line together','+30 g'],['Both receivers, excluding the line','−6 g']],
+    'A boundary around both receivers can still exclude gas stored in the line. Trace every crossing.',
+    'First account for all the gas leaving receiver A.',
+    'The line stores 30 − 24 = 6 g. Include that amount only if the line lies inside the chosen boundary.',
+    'The line and B together gain everything A loses. The two receivers alone lose 6 g between them. The mass of the complete sealed rig remains constant.',
+    {assumptions:'No external leakage. Gas can accumulate in the line. An increase of mass inside a chosen boundary is positive.'})),
   exam:({b})=>one(
-    `A heater wire sits inside an insulated, rigid ${b?'test vessel':'calibration bomb'} and warms a gas. The system includes both gas and wire. Which interaction brings energy across its boundary?`,
+    `A battery outside an insulated, rigid ${b?'test vessel':'calibration bomb'} supplies a heater wire in the gas inside. The system includes both gas and wire. Which interaction brings energy across its boundary?`,
     'Electrical work through the power leads',
     [['Heat from the wire into the gas','That interaction occurs between two parts already inside the chosen system.','boundary'],
      ['Boundary work at the vessel wall','The wall is fixed. Its force acts through zero displacement.','work'],
@@ -135,7 +192,7 @@ const gas=book(gasRef,gasRule,{
       'At constant volume, p₂/p₁ = T₂/T₁. Convert each reading to kelvins before dividing.',
       `The gas warms from ${fmt(T+273.15)} K to ${fmt(2*T+273.15)} K. Its pressure ratio is ${fmt((2*T+273.15)/(T+273.15))}, far below two.`)
   },
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A sealed piston slowly compresses gas in a constant-temperature bath until its volume is ${b?'one third':'one half'} of the original. What happens to pV after the gas returns to bath temperature?`,
     'It returns to its starting value.',
     [[`It falls to ${b?'one third':'one half'} of its starting value.`,'That would require constant pressure. The same amount of gas now occupies less space at the original temperature.','process'],
@@ -144,7 +201,16 @@ const gas=book(gasRef,gasRule,{
     'Write pV as a product involving amount and temperature.',
     'Compare nRT before compression and after thermal equilibrium returns.',
     `Pressure rises by a factor of ${b?3:2}. Volume falls by that same factor. The final product is again nRT.`,
-    {source:processes}),
+    {source:processes}), ()=>one(
+    'A small leak removes half the molecules in a rigid vessel. The remaining ideal gas reaches twice its original absolute temperature. How does final absolute pressure compare with the initial pressure?',
+    'It is unchanged.',
+    [['It doubles.','The temperature increase raises pressure at a given amount. The vessel has also lost half its molecules.','amount'],
+     ['It halves.','The gas remaining inside is hotter. Include its higher absolute temperature.','temperature'],
+     ['It falls to one quarter.','Temperature enters the numerator of pressure at fixed volume.','inversion']],
+    'Write the amount of gas and the temperature as ratios to the starting values.',
+    'At fixed volume, pressure scales with the product nT.',
+    'The amount ratio 1/2 and the temperature ratio 2 multiply to one. Identical pressure readings can conceal a leak when temperature changes.',
+    {assumptions:'Uniform ideal gas before and after the leak. Volume stays fixed. Temperatures and pressures are absolute.'})),
   apply:({pick})=>{
     const n=pick(.4,.25,.5), T=pick(300,320,350), V=pick(8,5,12)
     const p=ideal(n,T,V/1000)/1000
@@ -186,7 +252,7 @@ const gas=book(gasRef,gasRule,{
       `Pressure scales by (${T}/300) × (${V}/${fmt(V*ratio)}). The volume increase wins over the warming, leaving ${fmt(pressure)} kPa.`,
       {min:0,label:'Final pressure'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const start=pick(400,500,300), end=pick(300,400,250), T=pick(270,280,285)
     const retained=end/start*300/T
     return calc(
@@ -199,7 +265,20 @@ const gas=book(gasRef,gasRule,{
       'At fixed volume, n₂/n₁ = (p₂/p₁)(T₁/T₂). The loss fraction is one minus that ratio.',
       `The cartridge retains ${fmt(100*retained)}% after correcting for temperature. It lost ${fmt(100*(1-retained))}% of its original gas.`,
       {min:0,max:100,label:'Gas lost',assumptions:gasRule+' Gas can leak out. Ignore condensation and changes in the cartridge volume.'})
-  },
+  }, ({pick})=>{
+    const large=pick(6,8,10), small=pick(2,4,5), hi=pick(300,450,360), low=pick(100,90,120)
+    const final=(hi*small+low*large)/(small+large)
+    return calc(
+      `A gas sample of ${small} L at ${hi} kPa is connected to a second sample of ${large} L at ${low} kPa. Both rigid vessels contain the same gas at room temperature. What pressure remains after the valve opens and both vessels return to room temperature?`,
+      'kPa',final,[
+        [(hi+low)/2,'An arithmetic mean gives equal weight to both vessels. Their volumes differ.','volume-weight'],
+        [hi*small/(small+large),'The second vessel already contains gas. Include its original amount before distributing the total.','initial-condition'],
+        [hi+low,'Opening the valve changes the volume available to both samples. Their original pressures cannot simply be added.','boundary']],
+      'At the same temperature, the amount in each vessel is proportional to its pressure times its volume.',
+      'Add the initial pV products and divide by the total connected volume. The common RT cancels.',
+      `The initial products add to ${hi*small+low*large} kPa·L. Sharing that amount over ${small+large} L gives ${fmt(final)} kPa. The larger vessel started at lower pressure, so the result lies below the simple average.`,
+      {label:'Final absolute pressure',min:0,assumptions:gasRule+' The two vessels together are sealed. Ignore valve and line volume.'})
+  }),
   test1:({b,pick})=>{
     const V=pick(5,10,8), slope=b?.6:.4, n=V*slope/gasConstant
     return calc(
@@ -226,14 +305,20 @@ const gas=book(gasRef,gasRule,{
       `Divide ${p*V} by each volume. The readings are ${p}, ${p/2}, ${fmt(p/3)} and ${p/4} kPa. The drop is steepest near the small-volume end.`,
       {source:processes,min:0,...(b?{figure:table(['Initial volume','Initial pressure','Bath'],[['3 L',p+' kPa absolute','300 K']],'Gas and bath begin in thermal equilibrium.')}:{})})
   },
-  mixed:({b})=>match(
+  mixed:twoApplications(({b})=>match(
     `The log shows three separate ${b?'bellows tests':'piston runs'} on a fixed amount of ideal gas. Match each path to the property held fixed.`,
     [['V doubles and p halves throughout a pV = constant run','Temperature'],['p and T rise together at constant p/T','Volume'],['V and T rise together at constant V/T','Pressure']],
     'When pV stays fixed, consider what can still change on the nRT side.',
     'Leave out the constant nR and inspect the ratios in pV/T.',
     'The products pV, p/T and V/T are proportional to T, 1/V and 1/p, respectively.',
     'Holding pV fixes temperature. Holding p/T fixes volume. Holding V/T fixes pressure. All three inferences rely on a sealed amount of ideal gas.',
-    {source:processes}),
+    {source:processes}), ()=>match(
+    'Three sealed samples of ideal gas start at the same pressure. Match each change to its final pressure relative to its own starting pressure.',
+    [['Double absolute temperature at fixed volume','Twice the starting pressure'],['Double volume at fixed temperature','Half the starting pressure'],['Double both temperature and volume','Original pressure']],
+    'Temperature and volume enter the pressure ratio on opposite sides of the fraction.',
+    'Hold nR fixed in p = nRT/V.',
+    'Use p₂/p₁ = (T₂/T₁)/(V₂/V₁).',
+    'Heating alone doubles pressure. Expansion alone halves it. Doubling both gives a factor of 2/2, leaving pressure unchanged.')),
   exam:({b})=>one(
     `A partition inside a rigid ${b?'chamber':'tank'} ruptures. Gas rushes into a vacuum and then settles. Which model can relate the two uniform endpoint states without inventing a pressure for the moving front?`,
     'Apply pV = nRT at each equilibrium endpoint and use a separate energy balance.',
@@ -258,7 +343,7 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
     'Draw separate arrows for thermal and mechanical energy transfer.',
     'Heat entering the gas is positive. Pushing the piston outward gives positive work by the gas.',
     b?'Heat enters, so Q is positive. Compression transfers mechanical energy to the gas, so W is negative.':'Heat leaves, so Q is negative. Expansion transfers mechanical energy to the piston, so W is positive.'),
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A ${b?'compressed-air actuator':'piston demonstrator'} expands against a positive load with insulated walls. There is no shaft or electrical connection. What happens to the internal energy?`,
     'It decreases as the gas does work.',
     [['It stays fixed because heat cannot cross the insulation.','The piston is moving. Insulation leaves the mechanical transfer available.','adiabatic'],
@@ -266,7 +351,15 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
      ['Its change cannot be signed without the gas temperature.','The heat transfer is zero and the gas delivers positive work. Those signs fix the direction of change.','balance']],
     'Identify the route through which energy leaves.',
     'Set Q = 0 in ΔU = Q − W and keep the sign of the expansion work.',
-    'The gas moves the load. With no heat coming in, internal energy falls by exactly the work delivered.'),
+    'The gas moves the load. With no heat coming in, internal energy falls by exactly the work delivered.'), ()=>one(
+    'A sealed rigid cylinder gives heat to a cooling jacket. A shaft simultaneously supplies the same amount of work to the contents. What is the net internal-energy change?',
+    'Zero.',
+    [['Positive because work enters.','Cooling removes the same amount of energy during the interval.','heat'],
+     ['Negative because heat leaves.','The shaft crosses the boundary and supplies energy even though the outer walls are fixed.','work'],
+     ['It equals twice the heat lost.','Both signs are negative under the course convention. The balance subtracts work by the system.','sign']],
+    'Trace which way energy crosses through the wall and through the shaft.',
+    'Heat into the system and work by the system have equal negative values here.',
+    'Heat loss gives Q < 0 and shaft input gives W < 0. With equal magnitudes, ΔU = Q − W vanishes even though energy crosses the boundary twice.')),
   apply:({pick})=>{
     const work=pick(180,220,150), loss=pick(40,70,55)
     return calc(
@@ -308,7 +401,7 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
       `The gas delivers ${fmt(a*p)} ln(${factor}) ≈ ${fmt(W)} J. Because ΔU = 0, the bath must supply +${fmt(W)} J to the gas.`,
       {label:'Heat into gas',source:processes})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const P=pick(35,24,40), t=pick(90,120,60), loss=pick(300,450,250)
     return calc(
       `A shaft stirs a sealed rigid vessel, delivering ${P} W to its contents for ${t} s. The contents lose ${loss} J to the room. Find their internal-energy change once motion dies out.`,
@@ -320,7 +413,20 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
       'The input work is power times elapsed time. Subtract the heat lost from that input.',
       `The shaft supplies ${P*t} J. After ${loss} J escapes, ${P*t-loss} J remains, a rise of ${fmt((P*t-loss)/1000)} kJ.`,
       {label:'Internal-energy change'})
-  },
+  }, ({pick})=>{
+    const watt=pick(25,30,42), time=pick(20,35,15), p=pick(120,150,100), liters=pick(2,3,1)
+    const electrical=watt*time, boundary=p*liters
+    return calc(
+      `An insulated piston cylinder contains a gas and an electric element. Leads supply ${watt} W for ${time} s. The piston expands by ${liters} L against a constant external pressure of ${p} kPa. Find the combined change in internal energy of the gas and element.`,
+      'J',stored(0,boundary-electrical),[
+        [electrical,'Electrical work enters through the leads. The piston also sends some energy out through the moving boundary.','boundary'],
+        [electrical+boundary,'Expansion delivers work to the surroundings. Use the opposite signs of the two work transfers.','sign'],
+        [-boundary,'Insulation prevents heat exchange. Electrical power can still cross the boundary through the leads.','heat']],
+      'Include the element inside the gas system. Follow the electrical input and the mechanical output separately.',
+      'The electrical supply gives power times duration. Boundary work uses external pressure times volume increase. One kPa·L is one joule.',
+      `Electrical input is ${electrical} J and expansion delivers ${boundary} J. With Q = 0, net work by the combined system is ${boundary-electrical} J. The internal energy therefore rises by ${electrical-boundary} J.`,
+      {label:'Internal-energy change'})
+  }),
   test1:({b,pick})=>{
     const low=pick(90,100,120), high=pick(240,300,280), a=b?2:1, d=b?3:2
     const W=(high-low)*d*(b?-1:1)
@@ -379,7 +485,7 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
 
 const carnotRef=base+'4-5-the-carnot-cycle'
 const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, constant and absolute. Engines complete whole cycles. Treat heat supplied, heat rejected and useful work as positive magnitudes unless a signed quantity is requested.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `Two large reservoirs at ${b?320:350} K and 290 K exchange a small amount of heat through a copper strip. No machine drives the transfer. What happens to the total entropy of the reservoirs?`,
     'It rises.',
     [['It stays fixed because the energy lost by one equals the energy gained by the other.','Equal heat amounts at different temperatures give unequal entropy changes.','entropy'],
@@ -387,8 +493,16 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
      ['Its sign depends on the strip’s conductivity.','Conductivity changes how much energy moves in a given time. The temperature difference sets the direction here.','rate']],
     'The hot side loses each joule the cold side gains.',
     'Divide the heat gained by each reservoir by its own temperature. The cooler side gains more entropy per joule.',
-    'The hot reservoir loses Q/Thot. The cooler reservoir gains Q/Tcold. Since Tcold is smaller, the gain exceeds the loss.'),
-  concept:({b})=>many(
+    'The hot reservoir loses Q/Thot. The cooler reservoir gains Q/Tcold. Since Tcold is smaller, the gain exceeds the loss.'), ()=>one(
+    'A heater transfers 600 J to a large reservoir maintained at 300 K. What is the entropy change of the reservoir alone?',
+    '+2 J/K',
+    [['−2 J/K','The heater gives up energy. Follow the heat from the receiving reservoir’s point of view.','sign'],
+     ['0 J/K','A reservoir can absorb heat with negligible temperature change. Entropy still enters with the heat.','temperature'],
+     ['+300 J/K','The reservoir temperature sets the divisor in the heat-to-entropy conversion. It does not measure entropy by itself.','dimension']],
+    'Choose the receiving reservoir as the system.',
+    'Use the heat entering that reservoir and its constant absolute temperature.',
+    'The reservoir gains 600 J at 300 K. Its change in entropy is 600/300 = +2 J/K. Assessing the complete process would also require the heater’s entropy change.')),
+  concept:twoApplications(({b})=>many(
     `An irreversible ${b?'closed-cycle engine':'refrigeration machine'} returns its working fluid to exactly the initial state. Which statements hold over the complete cycle?`,
     ['The working fluid has zero net entropy change.','The combined entropy of the fluid and surroundings increases.'],
     [['No entropy was generated anywhere.','Generated entropy can leave a cyclic device with heat. The working fluid can return to its starting state.','cycle'],
@@ -396,7 +510,14 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
      ['Net heat must be zero.','A cycle can transfer net heat and an equal amount of net work.','balance']],
     'Distinguish the fluid’s state at the endpoints from the effect of operating the device.',
     'The fluid returns to its initial entropy. Irreversibility still generates entropy in the total system.',
-    'Entropy and internal energy are state properties. Their cycle changes vanish for the working fluid. The surroundings retain a net entropy gain from irreversible operation.'),
+    'Entropy and internal energy are state properties. Their cycle changes vanish for the working fluid. The surroundings retain a net entropy gain from irreversible operation.'), ()=>many(
+    'A reversible heat engine cycles between two reservoirs. Which statements describe entropy over one complete cycle?',
+    ['The working fluid returns to its original entropy.','The cold reservoir gains the entropy the hot reservoir loses.'],
+    [['The hot reservoir loses no entropy because its temperature stays fixed.','A reservoir can give up heat at constant temperature. Its change is the signed heat divided by its temperature.','reservoir'],
+     ['The two reservoirs exchange equal heat magnitudes.','At different temperatures, equal entropy-transfer magnitudes correspond to different heat quantities.','heat-entropy']],
+    'Start with the working fluid’s end state. Then apply reversibility to the combined system.',
+    'The two reservoir entropy changes have opposite signs and sum to zero.',
+    'The fluid completes a cycle. Reversibility also requires zero total entropy generation. Thus Qhot/Thot = Qcold/Tcold, even though the engine delivers net work.')),
   apply:({pick})=>{
     const Q=pick(2.4,3.6,4.5), T=pick(400,450,500)
     return calc(
@@ -436,8 +557,8 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       `The two reservoirs change by ${fmt(-hot/H)} and +${fmt(cold/C)} J/K. The combined increase is ${fmt(gen)} J/K per cycle.`,
       {label:'Total change',min:0})
   },
-  transfer:({pick})=>{
-    const cold=pick(270,260,250), hot=pick(300,310,300), Q=pick(900,1040,750)
+  transfer:twoApplications(({pick})=>{
+    const cold=pick(270,260,250), hot=pick(300,310,300), Q=pick(900,1040,850)
     const idealCOP=cold/(hot-cold)
     return calc(
       `A refrigerator must remove ${Q} J from a space at ${cold} K and reject heat into a room at ${hot} K. What is the least work input allowed by the two reservoir temperatures?`,
@@ -449,7 +570,20 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       'Use Qhot/Thot = Qcold/Tcold. The work input supplies the difference between those two heat amounts.',
       `The room receives ${fmt(Q*hot/cold)} J in the reversible limit. Subtract the ${Q} J removed from the cold space for a minimum input of ${fmt(Q/idealCOP)} J.`,
       {label:'Minimum work',min:0,source:carnotRef})
-  },
+  }, ({pick})=>{
+    const hot=pick(500,625,450), cold=300, Q=pick(1500,1600,1800), W=pick(450,600,330)
+    const best=Q*carnot(hot,cold)
+    return calc(
+      `A waste-heat engine takes ${Q} J per cycle from a ${hot} K source, rejects heat to a ${cold} K sink and delivers ${W} J of work. How much additional work could a reversible engine deliver per cycle using the same heat input?`,
+      'J',best-W,[
+        [best,'That is the total reversible work. The existing engine already delivers part of it.','reference'],
+        [Q-W,'Even a reversible engine rejects some heat to the sink. The full rejected amount cannot become extra work.','energy-limit'],
+        [Q*cold/hot,'That is the minimum possible rejected heat. Compare the two work outputs to find the improvement.','reference']],
+      'First find the upper bound on the fraction of source heat that becomes work.',
+      'Multiply the reversible efficiency 1 − Tcold/Thot by the supplied heat, then subtract the measured work.',
+      `At best, ${fmt(best)} J becomes work. Relative to ${W} J this leaves ${fmt(best-W)} J of possible improvement. The reversible engine must still reject ${fmt(Q-best)} J per cycle.`,
+      {label:'Additional work',min:0,source:carnotRef})
+  }),
   test1:({b,pick})=>{
     const C=pick(300,280,320), eta=b?.45:.4, hot=C/(1-eta)
     return calc(

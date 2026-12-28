@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {ArrowRight,Copy,Play,Save} from 'lucide-react'
 import {Link,useRoute,shortDate,readable} from '../core/route'
+import {surfaceFor} from '../core/surfaces'
 import {useSaved,uid,useVault,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import type {SavedRun,BuildReview} from '../core/shelf'
@@ -43,7 +44,9 @@ function Workshops(){
 }
 function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const {query}=useRoute()
-  const b=useBench(r),{state:s,values:v,result}=b
+  const [changed]=useSaved('twist:'+r.id,false)
+  const surface=surfaceFor(r.id,query,challenge?'challenge':'lab')
+  const b=useBench(r,surface.key),{state:s,values:v,result}=b
   const title=r.title,id=r.id,c=chapterFor(id)
   const db=useVault()
   const runs=db.list<SavedRun>('run:').filter(row=>row.value?.skill===id)
@@ -55,14 +58,16 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   }
   useEffect(()=>{
     see(id,'investigated')
-    const stored=runs.find(row=>row.value?.id===query.get('run'))?.value
-    if(stored)open(stored,true)
-    if(id==='06-03'&&query.get('from')==='rail'){
+    const stored=runs.find(row=>row.value?.id===surface.replay)?.value
+    if(surface.source==='replay'&&!stored)say('This saved run isn’t on this desk. Check your account or try a preset.')
+    if(db.entry(surface.key))return
+    if(stored&&surface.source==='replay')open(stored,!b.playback.reduced)
+    if(surface.source==='rail'){
       const x=db.get<{edge:boolean,flip:boolean,position:number,mag:number}>('rail-v2')
       if(x)b.apply({edge:+x.edge,flip:+x.flip,position:x.position,magnification:x.mag})
     }
   },[id])
-  useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:(challenge?'/challenge/':'/lab/')+id})
+  useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:surface.workshop})
   function save(){
     const label=name.trim()||title+' · '+(runs.length+1)
     saveRun(id,label,v,{time:b.playback.t})
@@ -70,7 +75,9 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   }
   return <div className="page flow">
     <div className="between"><Back href="/lab">Workshop</Back><div className="row tools"><Mark id={'lab-'+id} title={title}/><Journal id={id} title={title}/></div></div>
-    <header className="rig-head stack-tight"><Tag>{c.machine} / {id.replace('-','.')} {challenge?' / Design review':''}</Tag><h1>{challenge?r.challenge?.title:title}</h1><p className="lead">{challenge?r.challenge?.brief:r.question}</p></header>
+    <header className="rig-head stack-tight"><Tag>{c.machine} / {id.replace('-','.')} {challenge?' / Design review':''}</Tag><h1>{challenge?r.challenge?.title:title}</h1><p className="lead">{challenge?changed?r.challenge?.twist:r.challenge?.brief:r.question}</p></header>
+    {surface.source==='lesson'&&<p className="inkline">You’re editing the lesson experiment. Your free-play setup stays separate.</p>}
+    {surface.source==='rail'&&<p className="inkline">This is a copy of the shot. The camera lesson keeps the original take.</p>}
     <div className="bench-layout">
       <div className="flow">
         <Instrument b={b}/>
@@ -82,10 +89,10 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
           </div>
           {s.baseline&&<div><small>Comparing with {s.baselineTitle} at the same run position</small><p className="caption">{settings(r,s.baseline)}</p></div>}
         </div>
-        {result.plots.length>0&&<section className="stack head-rule"><h3>Read the data</h3>{result.plots.map((p,i)=><TableReadout key={i} plot={p}/>)}</section>}
+        {result.plots.length>0&&<section className="stack head-rule"><h2 className="subhead">Read the data</h2>{result.plots.map((p,i)=><TableReadout key={i} plot={p}/>)}</section>}
       </div>
       <aside className="side-form">
-        <div className="stack-tight"><h3>Controls</h3><p>{r.instruction}</p></div>
+        <div className="stack-tight"><h2 className="subhead">Controls</h2><p>{r.instruction}</p></div>
         <Inputs b={b}/>
         <form className="stack-tight sub-rule" onSubmit={e=>{e.preventDefault();save()}}>
           <label className="field">Run name<input maxLength={80} placeholder={'Run '+(runs.length+1)} value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -94,7 +101,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
         </form>
         {runs.length>0&&<Fold title={'My runs ('+runs.length+')'} open={!!query.get('run')}>
           {runs.map(({value:r0})=>r0&&<div key={r0.id} className="stack-tight sub-rule">
-            <h4>{r0.title}</h4><small>{settings(r,r0.values)}</small>{r0.failed&&<p>{r0.failed}</p>}
+            <h3 className="minor">{r0.title}</h3><small>{settings(r,r0.values)}</small>{r0.failed&&<p>{r0.failed}</p>}
             <div className="actions">
               <button className="link" onClick={()=>open(r0)}>Load</button>
               <button className="link" onClick={()=>open(r0,true)}>Replay</button>
@@ -107,8 +114,12 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
           </div>)}
         </Fold>}
         <div className="stack-tight sub-rule">
-          <Link href={id==='06-03'?'/lesson/06-03':'/lesson/'+id+'?step=explain'}>Explain this reading</Link>
-          <Link href={'/review/'+id}>Test this idea on a new problem</Link>
+          <Link href={surface.guided('explain')} onClick={()=>b.playback.pause()}>Explain this reading</Link>
+          {surface.source==='rail'&&<Link href="/lesson/06-03">Return to the original take</Link>}
+          {surface.source==='lesson'&&<Link href={surface.guided('try')} onClick={()=>b.playback.pause()}>Return with these settings</Link>}
+          {surface.source!=='lab'&&<Link href={'/lab/'+id}>Open my free-play setup</Link>}
+          <Link href={'/review/'+id+'?back='+encodeURIComponent(surface.workshop)} onClick={()=>b.playback.pause()}>Test this idea on a new problem</Link>
+          <Link href={'/quiz/'+id+'?back='+encodeURIComponent(surface.workshop)} onClick={()=>b.playback.pause()}>Take the four-question check</Link>
           {!challenge&&<Link href={'/challenge/'+c.id+'-04'}>Take the {c.machine.toLowerCase()} challenge</Link>}
         </div>
       </aside>
@@ -154,9 +165,10 @@ function DesignReview({b}:{b:Bench}){
       <Link href="/progress">View project shelf</Link></div>
     {message&&<p role="status" className="inkline">{message}</p>}
     <p>Best designs meet {Number(met)+Number(extra)}/2 briefs. Tradeoff {notes.checked?'reviewed by you':'awaiting your review'}.</p>
-    <Fold title="Review criteria and two possible designs">
+    <Fold title="Review criteria and example designs">
       <p>{task.review}</p>
       <p><b>Initial</b> · {settings(r,task.answer)}</p><p><b>Revised</b> · {settings(r,task.alternate)}</p>
+      {task.tradeoff&&<p>{task.tradeoff}</p>}
       <label className="row"><input type="checkbox" disabled={!ready} checked={notes.checked} onChange={e=>set({...notes,checked:e.target.checked})}/>My explanation compares at least two designs, cites evidence and identifies a test that could overturn my decision.</label>
       {!ready&&<small>Fill in each part of the review before checking your reasoning.</small>}
     </Fold>

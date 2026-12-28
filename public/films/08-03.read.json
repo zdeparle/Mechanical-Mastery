@@ -1,6 +1,6 @@
 {
   "id": "08-03",
-  "version": "96416b60937822ff",
+  "version": "6c4cf3a56485aaaf",
   "title": "What keeps the faces together?",
   "chapters": [
     {
@@ -56,7 +56,7 @@
         "It picks up a quarter of the applied pull."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "load": 8,
           "preload": 12,
@@ -96,7 +96,9 @@
         "At 16 kN, compression runs out.",
         "The faces can push against one another. They can’t pull each other back.",
         "Past that point, every extra unit of force goes into the bolt.",
-        "We can identify separation here. We would need another model for the gap width."
+        "We can identify separation here. We would need another model for the gap width.",
+        "At 20 kN of pull, the bolt carries all 20 and the clamp reads zero.",
+        "Continuing the original straight line would give a fictitious tensile contact."
       ],
       "figure": {
         "camera": "machine",
@@ -115,7 +117,9 @@
         "Increase the bolt’s stiffness relative to the members.",
         "A larger share of the pull now goes into the bolt.",
         "That leaves more contact force at the same external load.",
-        "What does that trade cost if the pull repeats thousands of times?"
+        "What does that trade cost if the pull repeats thousands of times?",
+        "A larger share of every load change now reaches the bolt.",
+        "We should check the resulting stress range as well as the clamp."
       ],
       "figure": {
         "camera": "diagram",
@@ -124,7 +128,16 @@
           "preload": 12,
           "fraction": 0.25
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Quarter share",
+          "second": "Half share",
+          "preset": {
+            "load": 16,
+            "preload": 12,
+            "fraction": 0.5
+          }
+        }
       }
     }
   ],

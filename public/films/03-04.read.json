@@ -1,13 +1,13 @@
 {
   "id": "03-04",
-  "version": "ff544a038f49cd13",
+  "version": "adf6dcf103d443a6",
   "title": "A damaging peak in a gentle average",
   "chapters": [
     {
       "title": "The report gives one number",
-      "description": "The brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant.",
+      "description": "The simulated brake report for a 0.40 s stop lists a mean braking magnitude of 60 N. The instrument has an equivalent sled force limit of 100 N at every instant.",
       "lines": [
-        "The test report says the sled came to rest in four tenths of a second.",
+        "The simulated sled comes to rest in four tenths of a second.",
         "Average braking force, 60 N.",
         "For this instrument, the sled force must stay below 100 N.",
         "Would you accept that stop from the average alone?"
@@ -37,14 +37,14 @@
         "Impulse is the signed area under the force history."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "profile": 1,
+          "profile": 0,
           "duration": 0.4,
           "mass": 12,
           "speed": 2
         },
-        "fraction": 0.35
+        "fraction": 1
       }
     },
     {
@@ -80,31 +80,41 @@
         "The average is exactly the one in our report. The peak breaks the limit."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "profile": 1,
+          "profile": 0,
           "duration": 0.4,
           "mass": 12,
           "speed": 2
         },
-        "fraction": 0.5
+        "fraction": 1,
+        "comparison": {
+          "first": "Flat force",
+          "second": "Triangle",
+          "preset": {
+            "profile": 1,
+            "duration": 0.4,
+            "mass": 12,
+            "speed": 2
+          }
+        }
       }
     },
     {
       "title": "Two ways to lower the peak",
-      "description": "A longer triangular stop would consume 0.60 m. At the original duration a half sine spreads the impulse more evenly while starting and ending at zero.",
+      "description": "A longer triangular stop would consume 0.60 m. At the original duration the peak would exceed the limit. A different pulse shape could spread the impulse more evenly.",
       "lines": [
         "Stretch the triangle to six tenths of a second and the peak falls.",
         "That uses 0.60 m of track. We only have 0.45 m.",
-        "Return to the original duration. Try half a sine wave.",
-        "Its rounded shoulders give more area at the same height.",
+        "Return to the original duration and consider a change of shape.",
+        "We need more area than a triangle can give at the allowed height.",
         "Can you meet both limits while starting and ending at zero force?"
       ],
       "decision": {
         "kind": "design",
         "prompt": "Choose a pulse that fits 0.45 m of track, stays under 100 N and starts and ends at zero force.",
         "preset": {
-          "profile": 2,
+          "profile": 1,
           "duration": 0.4,
           "mass": 12,
           "speed": 2
@@ -123,12 +133,14 @@
         "Move a triangular peak to the very beginning and the distance shrinks.",
         "We lose more speed early, so there’s less area under the speed graph.",
         "A flexible mount could amplify the shock.",
-        "I’d measure acceleration at the instrument before relying on this result."
+        "I’d measure acceleration at the instrument before relying on this result.",
+        "Remember the area argument. Any stop here needs the same momentum change.",
+        "To predict a collision with another moving body, include its momentum too."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "profile": 2,
+          "profile": 3,
           "duration": 0.4,
           "mass": 12,
           "speed": 2

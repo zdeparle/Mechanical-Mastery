@@ -1,6 +1,6 @@
 {
   "id": "07-01",
-  "version": "9f194afb9b7eaf08",
+  "version": "5b4606e795530786",
   "title": "A pulley turn becomes a line of print",
   "chapters": [
     {
@@ -33,7 +33,9 @@
         "With no slip, each full turn feeds one circumference onto the straight run.",
         "A 10 mm radius gives just under 63 mm per turn.",
         "For part of a turn, multiply the angle in radians by the radius.",
-        "One radian feeds exactly one radius of belt."
+        "One radian feeds exactly one radius of belt.",
+        "An encoder that counts 500 ticks per turn assigns 1/500 turn to each tick.",
+        "Here each tick stands for about 0.126 mm of belt travel."
       ],
       "figure": {
         "camera": "machine",
@@ -86,7 +88,17 @@
           "rate": 600,
           "duration": 0.25
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Small pulley",
+          "second": "Large pulley",
+          "preset": {
+            "radius": 20,
+            "speed": 300,
+            "rate": 600,
+            "duration": 0.25
+          }
+        }
       }
     },
     {
@@ -107,7 +119,7 @@
           "rate": 0,
           "duration": 0.25
         },
-        "fraction": 0.8
+        "fraction": 1
       }
     },
     {
@@ -119,10 +131,12 @@
         "The head first moves right, then comes all the way back.",
         "Our belt mark is home. The motor is still turning backward.",
         "Would you send that command if the next line had to start from rest?",
-        "Check final speed as well as final position."
+        "Check final speed as well as final position.",
+        "Halfway through, speed is zero but the head is still 39.3 mm from home.",
+        "A sensor that reports only “home” would miss the backward motion."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "radius": 10,
           "speed": 300,

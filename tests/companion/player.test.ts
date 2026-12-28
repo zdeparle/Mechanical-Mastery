@@ -4,10 +4,14 @@ import {readFileSync} from 'node:fs'
 import type {Film} from '../../media/types'
 import {
  acknowledge,bookIndex,chapterIndex,clipRoute,crossed,cueIndex,enterFilm,none,
- readEdition,readManuscript,replayAt,responseKey
+ indexTitle,positionKey,readEdition,readManuscript,replayAt,responseKey,transcriptOf
 } from '../../src/views/companionState'
 import {loadRig} from '../../src/rigs'
 import {skills} from '../../src/course/catalog'
+import {getLesson} from '../../src/course/book'
+import {getItem} from '../../src/bank'
+import {parseArchive} from '../../src/core/records'
+import {progress,type Exposure} from '../../src/core/study'
 
 const film:Film={
  id:'06-03',version:'abcdef1234567890',asset:'06-03-abcdef1234567890.mp4',title:'Timing test',
@@ -80,5 +84,55 @@ test('A released edition must match the catalog identity, asset and caption boun
  assert.throws(()=>parse({...film,asset:'../unexpected.mp4'}))
  assert.throws(()=>parse({...film,cues:[{start:1,end:.99,text:'Invalid'}]}))
  assert.throws(()=>parse({...film,decisions:[{...film.decisions[0],resume:30}]}))
+ assert.throws(()=>parse({...film,decisions:[{...film.decisions[0],fraction:1.01}]}))
+ assert.throws(()=>parse({...film,decisions:[{...film.decisions[0],time:.5}]}))
+ assert.throws(()=>parse({...film,decisions:[{...film.decisions[0],preset:{position:NaN}}]}))
  assert.throws(()=>readManuscript({id:'00-00'},'01-01'))
+})
+test('The backup transcript keeps all words, time grouping and original decision points',()=>{
+ const m=transcriptOf(film)
+ assert.deepEqual(m.chapters.flatMap(s=>s.lines),film.cues.map(s=>s.text))
+ assert.deepEqual(m.chapters.map(c=>c.decision),film.decisions)
+ assert.equal(indexTitle('06-03','The 90° Fix',7,6),'The second take')
+ assert.equal(indexTitle('06-03','The 90° Fix',7,7),'The 90° Fix')
+})
+test('A saved clip, sound preferences, chapter positions and lab responses survive the progress export boundary',()=>{
+ const id=film.id,version=film.version,slot=responseKey(id,version,0)
+ const content:Record<string,unknown>={
+  ['clip:xyz']:{id:'xyz',title:'The first prediction',version,skill:id,start:1,end:9,route:clipRoute(film,1,9)},
+  ['bookmark:scene-'+id+'-0']:{title:'Question',route:'/watch/'+id+'?chapter=1&mode=read'},
+  ['film-sound']:{volume:.55,muted:true},
+  [positionKey(id,version)]:{time:4.8,chapter:0},
+  [positionKey(id,'read-'+version)]:{time:0,chapter:1},
+  [slot]:acknowledge({...none,answer:'The deflection increases.'},{position:.37,edge:0},1),
+  ['scene:'+slot]:{position:.37,magnification:10,edge:0,flip:0},
+  ['scene:'+responseKey(id,version,9)]:24,
+  ['scene:'+responseKey('07-01',version,1)]:{values:{speed:250},t:.4,view:'diagram',baseline:null,baselineTitle:'',explode:0,azimuth:24}
+ }
+ const entries=Object.entries(content).map(([key,value],i)=>({key,value,at:i+1,rev:'r'+i}))
+ const archive=JSON.stringify({app:'mechanical-mastery',schema:2,entries})
+ assert.deepEqual(parseArchive(archive),entries)
+ assert.ok(!Object.keys(content).some(k=>/^(answer|submit):/.test(k)))
+})
+test('Every companion belongs to the same lesson as its guide and independently assessed transfer task',async()=>{
+ for(const {id} of skills){
+  const s=await getLesson(id)
+  const m=readManuscript(JSON.parse(readFileSync('public'+s.media.companion,'utf8')),id)
+  const transfer=await getItem(id,'transfer')
+  assert.equal(s.guide?.id,id)
+  assert.deepEqual(m.sources,s.sources)
+  assert.ok(s.families.includes(transfer.id))
+  const questions=m.chapters.flatMap(c=>c.decision?[c.decision]:[])
+  assert.equal(questions[0].kind,'predict')
+  for(const d of questions){
+    assert.notEqual(d.prompt,transfer.stem)
+    assert.notEqual(d.prompt,s.guide?.finish.prompt)
+  }
+  const exposure:Exposure[]=(['entered','film','investigated'] as const).map((kind,at)=>({skill:id,kind,at}))
+  const evidence=progress(id,[],exposure)
+  assert.equal(evidence.state,'In progress')
+  assert.deepEqual(evidence.eligible,[])
+  assert.equal(evidence.transfer,undefined)
+  assert.equal(evidence.due,false)
+ }
 })

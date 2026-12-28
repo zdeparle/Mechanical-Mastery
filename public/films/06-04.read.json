@@ -1,6 +1,6 @@
 {
   "id": "06-04",
-  "version": "522d4a7d22738792",
+  "version": "99cbfdd703462479",
   "title": "Stand the rail on end",
   "chapters": [
     {
@@ -34,7 +34,8 @@
         "An unbraced mast has another direction available.",
         "Turn the section and its weak direction turns with it.",
         "The smaller second moment stays near 3,333 mm⁴.",
-        "Both orientations reach the same threshold, about 1.64 kN."
+        "Both orientations reach the same threshold, about 1.64 kN.",
+        "Both pieces are 2 m long. Their steel has a modulus of 200 GPa."
       ],
       "figure": {
         "camera": "diagram",
@@ -56,7 +57,9 @@
         "That extra moment tends to increase the bow. Elastic bending resists it.",
         "For the first pinned mode, the shape is half a sine wave.",
         "Balancing those moments gives Euler’s critical load.",
-        "It scales with the weaker bending stiffness divided by length squared."
+        "It scales with the weaker bending stiffness divided by length squared.",
+        "For the pinned case, multiply that ratio by the square of pi.",
+        "You can check its dimensions. Bending stiffness is force times length squared."
       ],
       "figure": {
         "camera": "diagram",

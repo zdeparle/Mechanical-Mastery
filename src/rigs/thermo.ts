@@ -1,4 +1,4 @@
-import { gasConstant as R, ideal, positive, range } from './physics'
+import { choiceIndex, gasConstant as R, ideal, positive, range, transitionGap } from './physics'
 import { control, eq, fmt, lerp, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
 import type { Point, Values } from './types'
 
@@ -18,6 +18,17 @@ const signs='Absolute pressure in the state equation. Heat into the gas and work
 
 interface GasState {V:number; T:number; p:number}
 interface Account extends GasState {W:number; Q:number; U:number}
+/** The ledger retains signed values. The spoken description names the
+ * direction of each net transfer so a negative amount cannot sound like
+ * heat supplied to the gas or mechanical output from the gas. */
+function transfers({Q,W}:Account){
+  const magnitude=(x:number)=>Math.abs(x)<.00005?Math.abs(x).toExponential(2):fmt(Math.abs(x),4)
+  const heat=Q===0?'Net heat transfer is zero.':
+    `Net heat ${Q>0?'into':'out of'} the gas is ${magnitude(Q)} J.`
+  const work=W===0?'Net boundary work is zero.':
+    `Net work done ${W>0?'by':'on'} the gas is ${magnitude(W)} J.`
+  return heat+' '+work
+}
 function pv(samples:GasState[],point:GasState,other?:GasState[]) {
   const pairs=(s:GasState[])=>s.map((z):Point=>[z.V*1000,z.p/1000])
   return plot('Pressure–volume path','Volume','L','Absolute pressure','kPa',[
@@ -42,6 +53,7 @@ function readings(z:Account){
  * exchange in pressure-controlled mode supplies the required mole change.
  */
 export function cylinder(v:Values,t=1) {
+  choiceIndex(v.valve,1)
   range(t)
   const V=lerp(V0,positive(v.volume)*1e-3,t),T=lerp(T0,positive(v.temperature),t)
   const n=v.valve?ideal(N,T0,V0)*V/(R*T):N
@@ -51,16 +63,16 @@ export function cylinder(v:Values,t=1) {
 const piston=measurementRig({
   id:'09-01',title:'What stays inside the cylinder?',
   question:'Push the piston out to twice the volume at the same temperature. Must pressure fall by half?',
-  instruction:'Compare a sealed charge with a pressure regulator that can add or remove gas. Read the final number of moles in each case.',
+  instruction:'Switch the boundary from “Sealed charge” to “Pressure regulator”. Compare absolute pressure and the amount of gas after the same piston travel.',
   controls:[select('valve','Boundary','Sealed charge','Pressure regulator'),control('volume','Final volume','L',.6,2.4,.05),temperature,control('surroundings','Outside pressure','kPa',80,120,1)],
   defaults:{valve:0,volume:2.4,temperature:300,surroundings:100},
   presets:[preset('Regulated expansion',{valve:1}),preset('Double both',{temperature:600}),preset('Locked piston',{volume:1.2,temperature:450})],
-  assumptions:'Initially 0.050 mol occupies 1.20 L at 300 K. A reversible-direction regulator can hold the initial absolute pressure by exchanging gas. The actuator prescribes volume. Temperature is imposed. Each state is uniform. The regulator model reports inventory only.',
+  assumptions:'Initially 0.050 mol occupies 1.20 L at 300 K. An ideal regulator can add or remove gas to hold the initial absolute pressure. The actuator prescribes volume. Temperature is imposed. Each state is uniform. The regulator model reports inventory only.',
   sign:'Pressure in pV = nRT is absolute. Gauge pressure is the difference from the outside pressure. Positive change in moles means gas entered.',
   limit:'A real fill transient can have temperature gradients. An energy balance for the regulated cylinder must include the enthalpy carried with the exchanged mass.',
   sources:[gas,law],
   formula:eq`pV=nRT,\qquad p_g=p-p_{\rm out}`,
-  symbols:'p is absolute pressure in Pa, V in m³, n in mol and T in K. R ≈ 8.31446 J/(mol·K). One liter is 0.001 m³. Gauge pressure p꜀ can be negative.',
+  symbols:'p is absolute pressure in Pa, V in m³, n in mol and T in K. R ≈ 8.31446 J/(mol·K). One liter is 0.001 m³. Gauge pressure p_g can be negative.',
   derive:'First evaluate the initial pressure from the known charge. With the valve shut, keep the amount fixed and solve for pressure. With the regulator active, keep pressure fixed and solve for the amount present at each new volume and temperature.',
   counterexample:'A larger cylinder can have unchanged pressure even with its valve shut. Doubling absolute temperature and volume together keeps their ratio unchanged.',
   solve:(v,t)=>{
@@ -78,6 +90,7 @@ const piston=measurementRig({
  * Stable logarithm for near-zero strokes. All state and account fields in SI.
  */
 export function gasProcess(v:Values,t=1):Account {
+  choiceIndex(v.process,2)
   const ratio=1+(positive(v.ratio)-1)*range(t),V=V0*ratio
   const logarithm=Math.log1p(ratio-1)
   const T=v.process===0?T0:v.process===1?T0*ratio:T0*Math.exp((1-gamma)*logarithm)
@@ -88,7 +101,7 @@ export function gasProcess(v:Values,t=1):Account {
 const paths=measurementRig({
   id:'09-02',title:'Three ways to move one piston',
   question:'The piston reaches the same volume on three runs. Which run cools the gas as it expands?',
-  instruction:'Try fixed temperature, fixed pressure and insulated reversible motion from the same initial state. Compare the area under each pressure curve.',
+  instruction:'Run all three processes to the same volume. Compare the final gas temperatures and work by the gas. Which run cools during expansion?',
   controls:[select('process','Process','Isothermal','Constant pressure','Reversible adiabatic'),ratio],
   defaults:{process:0,ratio:2},
   presets:[preset('Constant pressure',{process:1}),preset('Insulated expansion',{process:2}),preset('Insulated compression',{process:2,ratio:.7}),preset('No stroke',{ratio:1})],
@@ -97,7 +110,7 @@ const paths=measurementRig({
   limit:'Insulation alone does not make a process reversible. A free expansion into a vacuum has no piston work and does not follow this adiabatic curve.',
   sources:[gas,adiabatic,law],
   formula:eq`W=\int_{V_1}^{V_2}p\,dV,\quad W_T=nRT\ln(V_2/V_1),\quad pV^\gamma=\mathrm{constant}\ \text{(reversible adiabatic)}`,
-  symbols:'Boundary work W in J, pressure p in Pa and V in m³. Gas amount n in mol and T in K. The logarithm uses a dimensionless volume ratio. Heat capacity ratio γ = 1.40.',
+  symbols:'Boundary work W in J, pressure p in Pa and V in m³. Gas amount n in mol and T in K. Use R ≈ 8.31446 J/(mol·K). The logarithm uses a dimensionless volume ratio. Heat capacity ratio γ = 1.40.',
   derive:'At fixed temperature, substitute nRT/V into the work integral. Fixed pressure instead gives a rectangle of height p. On the insulated reversible path the internal energy supplies the expansion work, so temperature falls.',
   counterexample:'At fixed pressure an expanding ideal gas must warm. The extra energy entering as heat supplies both expansion work and a rise in stored energy.',
   solve:(v,t)=>{
@@ -109,7 +122,7 @@ const paths=measurementRig({
     return {
       metrics:readings(z),
       plots:[plot('Three pressure paths','Volume','L','Pressure','kPa',curves,z.V*1000),account(states(u=>gasProcess(v,u)),t)],
-      description:`${labels[v.process]} motion to ${fmt(z.V*1000,4)} L leaves the gas at ${fmt(z.T,3)} K. It does ${fmt(z.W,4)} J of work and receives ${fmt(z.Q,4)} J of signed heat.`,
+      description:`${labels[v.process]} path. The gas occupies ${fmt(z.V*1000,4)} L at ${fmt(z.T,3)} K. ${transfers(z)}`,
       feedback:Math.abs(z.V-V0)<1e-12?'All three paths begin at the same point. Increase or reduce the volume to separate them.':v.process===2?z.W>0?'With no incoming heat, expansion work comes from stored energy. The gas cools.':'Compression raises stored energy by the work supplied to the insulated gas.':v.process===0?'At constant temperature, an ideal gas keeps its internal energy. Its signed heat and work are equal.':'Pressure stays constant. The signed work equals the rectangular area, and the gas temperature tracks the volume.'
     }
   }
@@ -119,6 +132,7 @@ const paths=measurementRig({
  * Each leg occupies half of the replay, not necessarily half of real time.
  */
 export function twoLeg(v:Values,t=1):Account {
+  choiceIndex(v.order,1)
   const u=Math.min(1,2*range(t)),z=Math.max(0,2*t-1)
   const T=lerp(T0,positive(v.temperature),v.order?z:u)
   const V=V0*(1+(positive(v.ratio)-1)*(v.order?u:z))
@@ -129,7 +143,7 @@ export function twoLeg(v:Values,t=1):Account {
 const books=measurementRig({
   id:'09-03',title:'One destination, two heat bills',
   question:'Two runs end at the same pressure, volume and temperature. Did they need the same heat input?',
-  instruction:'Change the order of the two legs. Compare stored energy at the endpoints. Match the extra work to the extra heat.',
+  instruction:'Try “Temperature first” and then “Volume first”. Compare work by the gas, heat input and change in stored energy at the end of both runs.',
   controls:[select('order','First change','Temperature first','Volume first'),temperature,ratio],
   defaults:{order:0,temperature:450,ratio:1.5},
   presets:[preset('Volume first',{order:1}),preset('Compression',{ratio:.7}),preset('Isothermal limit',{temperature:300})],
@@ -147,7 +161,7 @@ const books=measurementRig({
     return {
       metrics:[...readings(z),metric('difference','Final work difference','J',delta,4)],
       plots:[pv(samples,z,states(u=>twoLeg(other,u))),account(samples,t)],
-      description:`The selected path has received ${fmt(z.Q,4)} J of heat and done ${fmt(z.W,4)} J of work. Stored energy has changed by ${fmt(z.U,4)} J. The completed path does ${fmt(delta,4)} J more signed work than the other path.`,
+      description:`${transfers(z)} Stored energy has changed by ${fmt(z.U,4)} J. The final work difference, selected path minus the other path, is ${fmt(delta,4)} J.`,
       feedback:t<1?((t<.5)!==Boolean(v.order)?'Volume stays fixed in this leg. Every joule of heat goes into the change of stored energy.':'Temperature stays fixed in this leg. The heat and work increments match.'):Math.abs(delta)<1e-9?'One leg has zero length, so changing the order leaves the same path.':`The two stored energy changes agree. The heat difference is ${fmt(delta,4)} J, exactly the difference in work.`
     }
   }
@@ -181,7 +195,7 @@ export function pistonCycle(v:Values,t=1) {
 const cycle=measurementRig({
   id:'09-04',title:'Closing the engine loop',
   question:'Could the same piston loop deliver the same work with less heat from the burner?',
-  instruction:'Trace the four legs. Raise heat recovery while holding both reservoir temperatures and the volume ratio fixed. Compare cycle work, heat input and entropy generation.',
+  instruction:'Raise heat recovery from 0% to 90%. Read the net work per cycle and heat supplied by the hot side. Which changes more?',
   controls:[control('recovery','Heat recovered','%',0,100,5),control('hot','Hot reservoir','K',450,700,5),control('cold','Cold reservoir','K',250,400,5),control('ratio','Maximum / minimum volume','',1.1,3,.05)],
   defaults:{hot:600,cold:300,ratio:2,recovery:0},duration:8,
   presets:[preset('Partial recovery',{recovery:80}),preset('Perfect recovery',{recovery:100}),preset('Warmer sink',{cold:350})],
@@ -190,7 +204,7 @@ const cycle=measurementRig({
   limit:'Perfect recovery and reversible isothermal exchange are limiting cases. Real heat exchangers require time and finite temperature differences. This ideal loop cannot establish the output rate of an engine.',
   sources:[engine,carnot,entropy,law],
   formula:eq`W=nR(T_h-T_c)\ln r,\quad \eta=W/Q_h,\quad S_{\rm gen}=Q_c/T_c-Q_h/T_h`,
-  symbols:'Hot and cold reservoir temperatures Tₕ, T꜀ in K. Volume ratio r. Heat magnitudes Qₕ and Q꜀ and net work W in J per cycle. Entropy generated in J/K per cycle. Efficiency η is bounded by 1 − T꜀/Tₕ.',
+  symbols:'Hot and cold reservoir temperatures Tₕ, T꜀ in K. Volume ratio r is dimensionless. Use R ≈ 8.31446 J/(mol·K). Heat magnitudes Qₕ and Q꜀ and net work W in J per cycle. Entropy generated in J/K per cycle. Efficiency η is bounded by 1 − T꜀/Tₕ.',
   derive:'Only the two isotherms do work. Their difference is the loop area. Recovery reduces external heat input and rejection equally, leaving the loop unchanged. Gas and store return to their initial states. The reservoir entropy changes therefore sum to total entropy generation.',
   counterexample:'Perfect recovery can bring this ideal Stirling cycle to the Carnot ceiling while rejecting heat to the colder reservoir. Zero net change in gas entropy does not imply zero rejected heat.',
   solve:(v,t)=>{
@@ -211,14 +225,15 @@ const cycle=measurementRig({
     answer:{recovery:90},
     alternate:{hot:625,cold:350,ratio:2.25,recovery:95},
     review:'At 600 K with a 2 to 1 expansion and 90% recovery, I get 86.45 J, 42.36% efficiency and 207.86 kPa peak. With the warmer sink I choose 625 K, ratio 2.25 and 95% recovery. That gives 92.71 J, 41.21% and 216.52 kPa. I would test how much heat the store actually returns at operating speed.',
+    tradeoff:'Lowering the first hot side to 595 K brings peak pressure down to 206.13 kPa. Efficiency just clears the target at 42.06%. With the warm sink, raising the hot side to 630 K gives 94.39 J per cycle, but peak pressure reaches 218.25 kPa.',
     check:(v,twist)=>{
       if(v.cold!==(twist?350:300))return {pass:false,reason:twist?'Use the 350 K sink.':'Restore the 300 K sink.'}
       if(v.ratio>(twist?2.25:2)+1e-9)return {pass:false,reason:'Multiply the minimum 1.20 L by the expansion ratio and check the stroke allowance.'}
       if(v.recovery>95)return {pass:false,reason:'The available regenerator recovers no more than 95% of the constant-volume heat.'}
       const z=pistonCycle({...v,recovery:v.recovery/100})
-      if(z.peak>220e3)return {pass:false,reason:'The hot gas reaches its highest pressure before expansion begins. Lower the hot temperature.'}
-      if(z.work<(twist?90:80))return {pass:false,reason:'The loop area is too small. Recovery alone leaves that area unchanged.'}
-      if(z.efficiency<(twist?.41:.42))return {pass:false,reason:'The work target is met. Compare the hot-side heat demand with the amount returned from storage.'}
+      if(transitionGap(z.peak,220e3)>0)return {pass:false,reason:'The hot gas reaches its highest pressure before expansion begins. Lower the hot temperature.'}
+      if(transitionGap(z.work,twist?90:80)<0)return {pass:false,reason:'The loop area is too small. Recovery alone leaves that area unchanged.'}
+      if(transitionGap(z.efficiency,twist?.41:.42)<0)return {pass:false,reason:'The work target is met. Compare the hot-side heat demand with the amount returned from storage.'}
       return {pass:true,reason:`Net work is ${fmt(z.work,4)} J per cycle at ${fmt(100*z.efficiency,4)}% efficiency. Peak pressure is ${fmt(z.peak/1000,3)} kPa absolute.`}
     }
   }

@@ -20,6 +20,9 @@
     "types": "npm run typecheck",
     "browser": "npm run e2e",
     "release": "npm run audit:release",
+    "stagedFiles": "npm run audit:source",
+    "readings": "npm run check:media",
+    "phoneLab": "npm run profile:mobile",
     "previewInventory": "/inventory.json"
   },
   "gates": {
@@ -29,10 +32,10 @@
     "art": "16 drawings in use, additional visual production paused",
     "films": "one local narrated proof, no films published",
     "technical": "model and guide checks in tests",
-    "assessment": "five unit tests and three-engine learner journeys",
-    "accounts": "guest import and export tested, private sync pending",
-    "accessibility": "representative keyboard and motion paths tested, AA review pending",
-    "devices": "three browser engines on Mac, physical phone checks pending",
+    "assessment": "three-engine learner journeys, answer keys and 24,000 seeded variants",
+    "accounts": "guest replay, offline test handoff, recovery and account isolation verified against local SQLite",
+    "accessibility": "keyboard and motion paths, automated accessibility checks on 29 routes, manual review in progress",
+    "devices": "three browser engines on Mac and a throttled phone profile, physical devices unverified",
     "production": "preserved original, pending release checks"
   }
 }

@@ -100,6 +100,7 @@ const unit:Episode={
         {text:'Suppose the roller spins against a jammed belt.',pause:.4},
         'The encoder can keep counting while the carton stands still.',
         'If you saw that, where would you put a second sensor?',
+        'Mount a light gate at the delivery point. A carton must cross it to count.',
       ],
     },
   ],

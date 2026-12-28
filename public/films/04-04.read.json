@@ -1,6 +1,6 @@
 {
   "id": "04-04",
-  "version": "ed34cb86f1dda745",
+  "version": "d0fa4a1853e695f3",
   "title": "The edge of the stage",
   "chapters": [
     {
@@ -11,6 +11,9 @@
         "The load on that foot falls.",
         "On this stage the feet simply rest on the floor.",
         "They can lose their grip, and either one can lift clear.",
+        "The frame weighs 200 N, centered between feet 4 m apart.",
+        "A 600 N lamp sits 1 m in from the right foot.",
+        "Push to the right at 2 m high. Static friction coefficient, 0.40.",
         "As the push grows, which limit do you expect to reach first?"
       ],
       "decision": {
@@ -110,16 +113,28 @@
         "The calculation stops there. It doesn’t tell us what happens during motion."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "position": 4,
+          "position": 3,
           "push": 500,
           "mu": 0.4,
           "height": 2,
           "load": 600,
           "prediction": 0
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Lamp at 3 m",
+          "second": "Lamp at 4 m",
+          "preset": {
+            "position": 4,
+            "push": 500,
+            "mu": 0.4,
+            "height": 2,
+            "load": 600,
+            "prediction": 0
+          }
+        }
       }
     },
     {
@@ -151,15 +166,17 @@
       "lines": [
         "At 3.60 m, both thresholds are 320 N.",
         "Try the lamp at the edge again, this time pushing lower.",
-        "Which line on the graph moved? Explain it using the arm of the push."
+        "Which line on the graph moved? Explain it using the arm of the push.",
+        "Halving the push height doubles the lift threshold to 400 N.",
+        "Grip is unchanged, so sliding now comes first."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "position": 3.6,
+          "position": 4,
           "push": 500,
           "mu": 0.4,
-          "height": 2,
+          "height": 1,
           "load": 600,
           "prediction": 0
         },

@@ -69,6 +69,10 @@ export interface FilmManifest {
   films: FilmInventory[]
 }
 
+export type CompanionFigure = Pick<Decision,'preset'|'camera'|'fraction'> & {
+  comparison?: {first:string;second:string;preset:Record<string,number>}
+}
+
 /** The written companion is independently usable before and after film production. */
 export interface Manuscript {
   id: string
@@ -78,7 +82,7 @@ export interface Manuscript {
     title: string
     description: string
     lines: string[]
-    figure?: Pick<Decision,'preset'|'camera'|'fraction'>
+    figure?: CompanionFigure
     decision?: Pick<Decision,'kind'|'prompt'|'preset'|'camera'|'fraction'>
   }[]
   credit: string

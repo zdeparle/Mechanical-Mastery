@@ -1,4 +1,4 @@
-import { axial, gearPair, joint, preloadBounds } from './physics'
+import { axial, gearPair, joint, preloadBounds, transitionGap } from './physics'
 import { control, count, eq, fmt, measurementRig, metric, plot, pointSeries, preset, select, series, source } from './factory'
 import type { Point, Values } from './types'
 
@@ -7,7 +7,7 @@ export { gearPair, preloadBounds } from './physics'
 const gears=source('UMass Amherst, gears for motors','https://make.cs.umass.edu/uc/gears.html')
 const fasteners=source('NASA RP-1228, Fastener Design Manual','https://ntrs.nasa.gov/citations/19900009424')
 const springs=source('NASA, The Mechanism of Bolt Loading','https://ntrs.nasa.gov/citations/19930003224')
-const fatigue=source('Fairfield University ME 311, fluctuating stress fatigue','https://www.faculty.fairfield.edu/wdornfeld/ME311/FluctuatingFatigue.pdf')
+const fatigue=source('Fairfield University ME 311, fluctuating stress fatigue','https://faculty.fairfield.edu/wdornfeld/ME311/FluctuatingFatigue.pdf#page=2')
 const fraction=control('fraction','Bolt load fraction C','',.1,.5,.025)
 const torque=control('torque','Tightening torque','N·m',10,36,.5)
 const scatter=control('scatter','Nut factor spread, ±','%',0,30,5)
@@ -16,7 +16,7 @@ const tensileArea=58e-6
 const reduction=measurementRig({
   id:'08-01',title:'An extra gear for direction',
   question:'The output turns the wrong way. Can an idler reverse it without changing the speed ratio?',
-  instruction:'Add the idler and read both output speed and torque. Then set mesh efficiency to one to separate geometry from power loss.',
+  instruction:'Insert an idler. Read the new output speed with its sign and compare the delivered torque and total efficiency.',
   controls:[select('idler','Gear train','Direct mesh','With idler'),count('driver','Driver teeth','teeth',18,60),count('driven','Output teeth','teeth',18,90),control('efficiency','Efficiency per mesh','',.8,1,.005),control('speed','Input speed','rpm',300,3000,50),control('torque','Input torque','N·m',1,10,.5)],
   defaults:{idler:0,driver:18,driven:54,efficiency:.96,speed:1200,torque:4},
   presets:[preset('Idler added',{idler:1}),preset('Lossless pair',{efficiency:1}),preset('Speed increase',{driver:54,driven:18})],
@@ -25,7 +25,7 @@ const reduction=measurementRig({
   limit:'A compound pair locked to one intermediate shaft can alter the ratio. Backlash and tooth bending also affect a real reversal.',
   sources:[gears],
   formula:eq`\omega_o=(-1)^n\omega_i\frac{N_i}{N_o},\qquad |T_o|=T_i\frac{N_o}{N_i}\eta^n`,
-  symbols:'N counts teeth and n counts meshes. Angular speeds ω in rad/s, torques T in N·m. Per-mesh efficiency η is a fraction. Use P = Tω in SI for watts.',
+  symbols:'N counts teeth and n counts meshes. Angular velocities ω in rad/s include the direction. The displayed torque is a magnitude in N·m. Per-mesh efficiency η is a fraction. Delivered power magnitude |P| = |T| |ω| in W.',
   derive:'Each mesh pairs equal tangential pitch speeds and reverses direction. Multiply the two ratios in an idler train. Its tooth count cancels. Its extra mesh still consumes power, reducing the delivered torque.',
   counterexample:'A three-to-one speed reduction at 96% efficiency supplies 2.88 times the torque. Output power is still only 96% of input.',
   solve:(v,t)=>{
@@ -43,7 +43,7 @@ const reduction=measurementRig({
 const preload=measurementRig({
   id:'08-02',title:'One wrench setting, two stretches',
   question:'Two bolts reach the same torque. Which stretches farther if one has a lower nut factor?',
-  instruction:'Set a spread around the nominal nut factor K. Compare both ends of the preload interval. Then lengthen the active bolt and watch the stretch.',
+  instruction:'Raise tightening torque from 12 to 24 N·m. Compare the lowest and highest preloads with nominal stretch. Which end of the interval changes most?',
   controls:[torque,control('factor','Nominal nut factor K','',.15,.3,.005),scatter,control('length','Active bolt length','mm',25,100,5)],
   defaults:{torque:24,factor:.2,scatter:20,length:40},
   presets:[preset('No scatter',{scatter:0}),preset('Longer bolt',{length:80}),preset('Lower nut factor',{factor:.16})],
@@ -72,7 +72,7 @@ const preload=measurementRig({
 const opening=measurementRig({
   id:'08-03',title:'The moment clamp disappears',
   question:'An external pull reaches 8 kN. How much of it adds to bolt tension while the joint is closed?',
-  instruction:'Start at 12 kN of preload. Increase the pull through 16 kN and follow the change of slope. Then change the bolt’s share of load.',
+  instruction:'Try an external pull of 8, 16 and 20 kN. At each setting read bolt tension and remaining clamp. How is the extra pull carried?',
   controls:[control('load','External pull','kN',0,32,.5),control('preload','Initial preload','kN',0,22,.5),fraction],
   defaults:{load:8,preload:12,fraction:.25},
   presets:[preset('Just open',{load:16}),preset('Separated',{load:22}),preset('Flexible bolt',{fraction:.1})],
@@ -126,7 +126,7 @@ export function mountSweep(v:Values) {
 const fatigueRig=measurementRig({
   id:'08-04',title:'The bolt that sees every cycle',
   question:'Can more preload keep the mount shut and still make a fatigue check worse?',
-  instruction:'Compare the weakest and strongest tightenings over one load cycle. Increase torque until both joints stay closed, then inspect the alternating stress and mean stress separately.',
+  instruction:'Increase tightening torque from 20 to 24 and then 30 N·m. Compare minimum clamp and the worst fatigue index. Which reading first becomes a concern?',
   controls:[torque,scatter,fraction,control('minimum','Minimum pull','kN',0,5,.5),control('maximum','Maximum pull','kN',8,20,.5)],
   defaults:{torque:20,scatter:20,fraction:.25,minimum:2,maximum:12},
   presets:[preset('Narrow scatter',{scatter:10}),preset('High preload',{torque:34}),preset('Revised load',{maximum:16})],
@@ -149,8 +149,8 @@ const fatigueRig=measurementRig({
       metrics:[metric('clamp','Minimum clamp','kN',z.weak.remaining/1000,4),metric('peak','Highest peak','MPa',z.strong.peak/1e6,3),metric('index','Worst fatigue index','',z.worst.index,5),metric('amplitude','Amplitude at worst U','MPa',z.worst.amplitude/1e6,3),metric('mean','Mean at worst U','MPa',z.worst.mean/1e6,3),metric('critical','Preload at worst U','kN',z.worst.preload/1e3,4),metric('current','Current external pull','kN',ext(t)/1000,4),metric('weak','Low-end stress now','MPa',stress(z.loads.low,t),3),metric('strong','High-end stress now','MPa',stress(z.loads.high,t),3)],
       plots:[plot('Different tightenings over one cycle','Cycle','%','Tensile stress','MPa',[weak,strong],100*t),plot('Contact over the cycle','Cycle','%','Clamp','kN',[series('Low preload',0,100,x=>c(z.loads.low,x),100),series('High preload',0,100,x=>c(z.loads.high,x),100)],100*t)],
       description:`The preload interval is ${fmt(z.loads.low/1e3,4)} to ${fmt(z.loads.high/1e3,4)} kN. Minimum clamp is ${fmt(z.weak.remaining/1e3,4)} kN. The highest trial stress is ${fmt(z.strong.peak/1e6,3)} MPa and the worst index is ${fmt(z.worst.index,5)}.`,
-      feedback:z.weak.opens?'The low-preload joint opens at the upper pull. Compare the steeper part of its stress trace with the joint that stays closed.':`Every tightening stays closed. The alternating stress is ${fmt(z.weak.amplitude/1e6,3)} MPa across the interval. The highest preload also has the highest mean.`,
-      warning:z.weak.opens?'At least one possible tightening loses clamp. The bolt carries the entire pull there.':z.strong.peak>360e6?'The high-preload end exceeds the 360 MPa exercise bound.':undefined
+      feedback:z.strong.opens?'Even the highest preload loses clamp at the upper pull. Once open, the bolt carries the entire pull at either tightening.':z.weak.opens?'The low-preload joint opens at the upper pull. Compare the steeper part of its stress trace with the joint that stays closed.':`Every tightening stays closed. The alternating stress is ${fmt(z.weak.amplitude/1e6,3)} MPa across the interval. The highest preload also has the highest mean.`,
+      warning:z.weak.opens?'At least one possible tightening loses clamp. The bolt carries the entire pull there.':transitionGap(z.strong.peak,360e6)>0?'The high-preload end exceeds the 360 MPa exercise bound.':undefined
     }
   },
   challenge:{
@@ -160,13 +160,14 @@ const fatigueRig=measurementRig({
     answer:{torque:24,fraction:.25},
     alternate:{maximum:16,torque:28,scatter:10,fraction:.25},
     review:'At 24 N·m and C = 0.25 the preload spans 10–15 kN. Minimum clamp is 1 kN, peak stress 310.34 MPa and worst U is 0.577. For 16 kN I tighten to 28 N·m with ±10% scatter. Minimum clamp becomes 0.727 kN, peak stress 337.16 MPa and worst U is 0.685. I would measure installed stretch and check for prying.',
+    tradeoff:'Backing off to 23.5 N·m reduces peak stress to 304.96 MPa and leaves 0.792 kN clamp. In the revised setup, 27.5 N·m brings peak stress down to 332.38 MPa. Clamp lands exactly at 0.50 kN, leaving no room for further preload loss.',
     check:(v,twist)=>{
       if(v.minimum!==2||v.maximum!==(twist?16:12))return {pass:false,reason:twist?'Restore a 2–16 kN load cycle.':'Keep the load between 2 and 12 kN.'}
       if(twist?v.scatter<10||v.scatter>20:v.scatter!==20)return {pass:false,reason:twist?'Use a nut factor spread of ±10% through ±20%.':'Keep the original ±20% nut factor spread.'}
       const z=mountSweep(v)
       if(z.weak.remaining<500-1e-8)return {pass:false,reason:'The low-preload end leaves too little clamp. Compare a higher tightening torque with a different load fraction.'}
-      if(z.strong.peak>360e6)return {pass:false,reason:'Peak tensile stress is too high at the strongest tightening. Check the nut factor spread before increasing torque.'}
-      if(z.worst.index>.7)return {pass:false,reason:'The fatigue index is too high. Decide whether the mean or amplitude consumes the larger share.'}
+      if(transitionGap(z.strong.peak,360e6)>0)return {pass:false,reason:'Peak tensile stress is too high at the strongest tightening. Check the nut factor spread before increasing torque.'}
+      if(transitionGap(z.worst.index,.7)>0)return {pass:false,reason:'The fatigue index is too high. Decide whether the mean or amplitude consumes the larger share.'}
       return {pass:true,reason:`Across the interval, minimum clamp is ${fmt(z.weak.remaining/1000,4)} kN, peak stress ${fmt(z.strong.peak/1e6,3)} MPa and worst U ${fmt(z.worst.index,5)}.`}
     }
   }

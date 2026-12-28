@@ -1,0 +1,64 @@
+import type {Entry} from '../src/core/records.js'
+import {newer,transferable} from '../src/core/records.js'
+import type {SyncResult} from '../src/account/protocol.js'
+import {batchLimit} from '../src/account/protocol.js'
+
+export class Failure extends Error{
+  constructor(public status:number,message:string,public code:string='invalid'){super(message)}
+}
+export type Journal={id:string,revision:number,entries:{revision:number,entry:Entry}[]}
+export type SyncRequest={account:string,cursor:number,changes:Entry[]}
+export const conflict=()=>new Failure(409,'This workspace changed during the request. Check the active account before retrying.','account-changed')
+export function validateBatch(payload:Record<string,unknown>):SyncRequest{
+  const {account,cursor,changes}=payload
+  if(typeof account!=='string'||!Number.isSafeInteger(cursor)||Number(cursor)<0||!Array.isArray(changes)||
+    changes.length>batchLimit||!changes.every(transferable)||new Set(changes.map(e=>e.key)).size!==changes.length){
+    throw new Failure(400,'Some changes couldn’t be verified. Export the local copy before retrying.','invalid-changes')
+  }
+  return {account,cursor:Number(cursor),changes}
+}
+/** The first submission accepted by the store wins. For the other keys,
+ * the latest edit time wins with a stable revision tie break. Each saved
+ * event has its own key. Pagination is by server revision, never device time. */
+export function synchronize(db:Journal,request:SyncRequest):{changed:boolean,result:SyncResult}{
+  if(request.account!==db.id||request.cursor>db.revision)throw conflict()
+  const initial=db.revision
+  const rows=new Map(db.entries.map(row=>[row.entry.key,row]))
+  const acknowledged:SyncResult['acknowledged']=[]
+  const conflicts=new Map<string,Entry>()
+  for(const entry of request.changes){
+    const old=rows.get(entry.key)?.entry
+    if(old&&old.rev===entry.rev){
+      acknowledged.push({key:entry.key,rev:entry.rev})
+      continue
+    }
+    if(old&&(old.key.startsWith('submit:')||!newer(entry,old))){
+      conflicts.set(old.key,old)
+      continue
+    }
+    const revision=++db.revision
+    rows.set(entry.key,{revision,entry})
+    acknowledged.push({key:entry.key,rev:entry.rev})
+  }
+  const changed=initial!==db.revision
+  if(changed)db.entries=[...rows.values()].sort((a,b)=>a.revision-b.revision)
+  const accepted=new Map(acknowledged.map(a=>[a.key,a.rev]))
+  const outgoing:Entry[]=[]
+  let size=0,cursor=request.cursor,more=false
+  // Include acknowledged copies that lost a race even if the client has
+  // advanced beyond them, e.g. when an offline device resubmits a test.
+  for(const e of conflicts.values()){
+    const n=Buffer.byteLength(JSON.stringify(e))
+    if(size+n>2_600_000){more=true;break}
+    size+=n;outgoing.push(e)
+  }
+  for(const {revision,entry} of db.entries){
+    if(revision<=cursor)continue
+    if(accepted.get(entry.key)===entry.rev||conflicts.has(entry.key)){cursor=revision;continue}
+    const n=Buffer.byteLength(JSON.stringify(entry))
+    if(outgoing.length>=batchLimit||size+n>2_600_000){more=true;break}
+    outgoing.push(entry);size+=n;cursor=revision
+  }
+  if(!more)cursor=db.revision
+  return {changed,result:{account:db.id,cursor,more,changes:outgoing,acknowledged}}
+}

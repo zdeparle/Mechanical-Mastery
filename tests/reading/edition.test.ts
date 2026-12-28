@@ -1,0 +1,35 @@
+import {test} from 'node:test'
+import {strict as assert} from 'node:assert'
+import {access} from 'node:fs/promises'
+import {skills} from '../../src/course/catalog'
+import {edition} from '../../scripts/edition'
+
+test('every instructor edition joins the guide, lab, signed model conventions, sources, misconceptions, scenes and reserved forms',async()=>{
+  const versions=new Set<string>()
+  for(const {id,prerequisites} of skills){
+    const e=await edition(id)
+    assert.equal(e.approval.humanReviewer,null)
+    assert.equal(e.id,id)
+    assert.equal(e.assessment.length,10)
+    assert.equal(e.assessment.filter(row=>row.forms.length===2).length,10)
+    assert.equal(new Set(e.errors.map(row=>row.family)).size,10)
+    assert.deepEqual(e.prerequisites,prerequisites)
+    assert(e.model.states.every(s=>s.description))
+    assert(e.model.sign&&e.model.limits&&e.model.readings.rows.length>=2)
+    assert(e.media.chapters.every(c=>c.description&&c.lines.length))
+    const p=e.provenance
+    for(const f of [p.guideSource,p.questionSource,p.scriptSource,...p.numericalTests])await access(f)
+    assert(!versions.has(e.revision))
+    versions.add(e.revision)
+  }
+  assert.equal(versions.size,48)
+})
+test('the annotated rail lesson is reproducible and contains both evidence and a counterexample',async()=>{
+  const a=await edition('06-03'),b=await edition('06-03')
+  assert.deepEqual(JSON.parse(JSON.stringify(a)),JSON.parse(JSON.stringify(b)))
+  assert(a.errors.some(c=>c.possiblePattern==='fixed-width'))
+  assert(a.model.counterexample.includes('square tube'))
+  assert.equal(a.guide.finish.answer,.125)
+  assert.deepEqual(a.reviewDays,[1,3,7,14,30])
+  await assert.rejects(edition('../06-03'))
+})

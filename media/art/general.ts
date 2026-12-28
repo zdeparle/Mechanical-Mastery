@@ -23,7 +23,9 @@ export function checkClaims(episode:Episode,rig:Rig){
   for (const row of episode.checks??[]){
     for(const [key,target] of Object.entries(row.expect)){
       const got=result(rig,row.set,key,row.t).value
-      if(Math.abs(got-target)>(row.tolerance??.001)){
+      const tolerance=row.tolerance??Math.min(.001,Math.max(1e-8,Math.abs(target)*.001))
+      if(!Number.isFinite(got)||!Number.isFinite(target)||!(tolerance>=0&&Number.isFinite(tolerance))||
+        Math.abs(got-target)>tolerance){
         throw Error(episode.id+' '+key+' expected '+target+', rig returned '+got)
       }
     }

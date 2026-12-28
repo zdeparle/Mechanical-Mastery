@@ -1,6 +1,6 @@
 {
   "id": "10-02",
-  "version": "2c7fd8944508b999",
+  "version": "1d594a7351599d65",
   "title": "The same bucket fills at two speeds",
   "chapters": [
     {
@@ -10,8 +10,8 @@
         "Two hoses fill equal buckets in exactly the same time.",
         "One hose has twice the inside diameter of the other.",
         "The valves hold each flow steady.",
-        "Imagine a spot of dye just inside each hose.",
-        "Which spot would you expect to travel farther in the next second?"
+        "Imagine collecting one second’s flow inside a length of each hose.",
+        "Which hose would need the longer length to hold it?"
       ],
       "decision": {
         "kind": "predict",
@@ -55,7 +55,10 @@
         "Spread it across the bore as a short cylinder.",
         "Divide volume by area. The resulting length tells you how far the mean flow travels.",
         "Double the diameter and that circular area grows by a factor of four.",
-        "The same volume now occupies a quarter of the length."
+        "The same volume now occupies a quarter of the length.",
+        "Use 8 mm for the small bore and 16 mm for the large one.",
+        "A dye speck might run faster at the center or slower near a wall.",
+        "Our calculation averages across the entire circular opening."
       ],
       "figure": {
         "camera": "machine",
@@ -120,17 +123,28 @@
         "Send most of the supply through the small branch instead.",
         "Both choices satisfy the junction balance.",
         "Remove the flow controllers and we have no way to select one from continuity alone.",
-        "What pressure information would let us predict the split?"
+        "What pressure information would let us predict the split?",
+        "We’d need the end pressures and a loss relation for each branch."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "boreA": 8,
           "boreB": 16,
           "share": 0,
           "flow": 12
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "All to B",
+          "second": "Mostly A",
+          "preset": {
+            "boreA": 8,
+            "boreB": 16,
+            "share": 80,
+            "flow": 12
+          }
+        }
       }
     }
   ],

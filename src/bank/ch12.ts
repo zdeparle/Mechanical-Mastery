@@ -1,6 +1,6 @@
 
 import { fitLimits } from '../rigs/physics'
-import { book, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const fitsRef='https://www.tce.edu/sites/default/files/PDF/Mech-Assembly-Engineering.pdf#page=24'
@@ -76,7 +76,7 @@ const fits=book(fitsRef,fitRule,{
       `The slot can shrink to ${fmt(S-ts)} mm. The tongue must stay at or below ${fmt(S-ts-required)} mm. Its nominal width can be at most ${fmt(nominal)} mm.`,
       {label:'Maximum nominal',min:0,source:stackRef,...toHalfMicron})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const S=pick(40,50,60), D=S-.1,T=pick(70,60,55), alpha=75
     const {nominal,opening,width}=fitLimits(S/1000,0,D/1000,0,T,alpha*1e-6)
     const gap=nominal*1e6
@@ -90,21 +90,42 @@ const fits=book(fitsRef,fitRule,{
       'Calculate each final width as original width times (1 + αΔT), then subtract guide from opening. Keep extra digits.',
       `The frame opens to ${fmt(opening*1000,9)} mm. The guide grows to ${fmt(width*1000,9)} mm. Their difference is ${fmt(gap,7)} μm, a small interference in this free-expansion model.`,
       {label:'Hot clearance',source:thermal,...microns,assumptions:fitRule+' Both parts expand freely and uniformly with constant coefficients. Ignore contact forces and thermal gradients.'})
-  },
+  }, ({pick})=>{
+    const D1=pick(12,20,16), extra=pick(.04,.06,.08), offset=pick(.06,.1,.08), D2=D1+extra
+    const maximum=(D1+D2)/2-offset
+    return calc(
+      `A straight pin must pass through two plates with parallel round bores of ${D1.toFixed(3)} and ${D2.toFixed(3)} mm. Their axes are offset by ${offset} mm. The pin axis can shift sideways but must stay parallel to both bores. What is the largest pin diameter that fits?`,
+      'mm',maximum,[
+        [D1,'A pin filling the smaller bore cannot shift sideways. Compare the offset with the remaining radial room in the larger bore.','alignment'],
+        [D1-2*offset,'This centers the pin in the larger bore. Sharing the offset across both bores permits a larger pin.','constraint'],
+        [D1-offset,'That would fit two equal bores. The larger bore gives extra room to share the offset.','geometry']],
+      'Look down the pin axis. The pin center must lie inside two allowable disks, one for each bore.',
+      'With pin diameter d, the allowed center offsets are (D₁ − d)/2 and (D₂ − d)/2. Their sum must reach the distance between the bore centers.',
+      `At the largest diameter the two allowed center offsets add to ${offset} mm. Solving gives d = (${D1} + ${fmt(D2,6)})/2 − ${offset} = ${fmt(maximum,6)} mm. This leaves ${fmt((D1-maximum)/2)} mm of radial room in the smaller bore and ${fmt((D2-maximum)/2)} mm in the larger.`,
+      {label:'Pin diameter',min:0,...toHalfMicron,assumptions:'Rigid circular profiles in a common transverse view. Plates stay fixed, the pin can translate, and tangency counts as a geometric fit. No chamfers, tilt or deformation.'})
+  }),
   test1:({b,pick})=>{
-    const low=b?10:15, shift=pick(0,5,10)
-    const A=20+shift, B=30+shift, upper=b?60:65
+    const shift=pick(0,5,10), A=20+shift, B=30+shift
+    if (b) return one(
+      'The inspection card gives diameter deviations from one shared basic size. Which conclusion holds for every permissible combination?',
+      'Every permitted pair clears.',[
+        ['Some pairs clear and others interfere.','The largest shaft and smallest hole make the tightest pair. Compare their deviations directly.','extremes'],
+        ['Every permitted pair interferes.','The hole has the larger positive deviation. Check the subtraction order for clearance.','sign'],
+        ['The basic diameter is needed before the fit can be classified.','Both dimensions include the same basic diameter. Write both in full and subtract.','reference']],
+      'Identify the smallest hole and largest shaft.',
+      'Express each diameter as the shared basic size plus the tabulated deviation.',
+      `The tightest clearance is 45 − ${B} = ${45-B} μm and the loosest is 70 − ${A} = ${70-A} μm. Even the tightest permitted fit has positive clearance before deformation.`,
+      {purpose:'interpretation',figure:table(['Part','Lower (μm)','Upper (μm)'],[['Hole',45,70],['Shaft',A,B]],'Both rows use the same diameter reference.')})
     return one(
-      b?'Use these deviations from a shared basic size. Which conclusion holds over the full range?':
-        `A hole ranges from ${(20+low/1000).toFixed(3)} to ${(20+upper/1000).toFixed(3)} mm. A shaft ranges from ${(20+A/1000).toFixed(3)} to ${(20+B/1000).toFixed(3)} mm. Which conclusion holds before deformation?`,
+      `A hole ranges from 20.015 to 20.065 mm. A shaft ranges from ${(20+A/1000).toFixed(3)} to ${(20+B/1000).toFixed(3)} mm. Which conclusion holds before deformation?`,
       'Some pairs clear and others interfere.',[
         ['Every permitted pair clears.','The widest shaft exceeds the smallest opening. Check that combination first.','extremes'],
         ['Every permitted pair interferes.','The largest opening leaves room around the smallest shaft.','extremes'],
         ['The assembly can only touch at one limiting pair.','The negative extreme extends past zero into interference.','sign']],
       'Compare extreme mating sizes on opposite ends of the two intervals.',
-      `Compute the two differences ${low} − ${B} and ${upper} − ${A} in micrometers.`,
-      `The full interval runs from ${low-B} to +${upper-A} μm. Zero lies inside, so these size limits alone cannot guarantee a sliding fit.`,
-      {purpose:'interpretation',...(b?{figure:table(['Part','Lower (μm)','Upper (μm)'],[['Hole',low,upper],['Shaft',A,B]],'Both diameter deviations use the same basic size.')}:{})})
+      `Compute the two differences 15 − ${B} and 65 − ${A} in micrometers.`,
+      `The full interval runs from ${15-B} to +${65-A} μm. Zero lies inside, so these size limits alone cannot guarantee a sliding fit.`,
+      {purpose:'interpretation'})
   },
   test2:({b,pick})=>{
     const rate=b?3:2, start=pick(90,120,150), stop=20+start/rate
@@ -161,7 +182,7 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       `The limits are ${fmt(d-t)} and ${fmt(d+t)} mm. The distance between them is ${fmt(2*t)} mm = ${fmt(2000*t)} μm.`,
       {min:0,label:'Interval width',...microns})
   },
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A ${b?'rail':'spacer'} drawing defines the free gap as G = frame width − left pad − right pad − slide width. Which combination gives the smallest gap?`,
     'Narrow frame, both pads thick, wide slide',
     [['All four dimensions at their lower limits','Thinner pads and a narrower slide release space even though the frame shrinks.','extremes'],
@@ -169,7 +190,15 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
      ['Wide frame, thin pads, narrow slide','This maximizes the free space. Reverse the size choices for the tight case.','sign']],
     'Grow one component at a time and ask which way the free space moves.',
     'The frame adds to the gap. Every subtracted width consumes it.',
-    'The worst tight stack joins the smallest frame to the thickest pads and widest slide. Each deviation then drives the gap in the same direction.'),
+    'The worst tight stack joins the smallest frame to the thickest pads and widest slide. Each deviation then drives the gap in the same direction.'), ()=>one(
+    'A stack of three spacers fills a fixed opening. All three thickness tolerances are hard independent bounds. Which arrangement produces the largest empty gap?',
+    'All three at minimum thickness.',
+    [['One thin, one thick and one nominal.','Opposite deviations can cancel. The largest gap requires the smallest total spacer thickness.','cancellation'],
+     ['All three at maximum thickness.','Thicker parts occupy more of the opening. Check the sign of each term in the gap.','sign'],
+     ['All three nominal because thickness errors average out.','A worst-case bound includes simultaneous deviations in one direction.','worst-case']],
+    'Write the opening as occupied length plus empty gap.',
+    'Increasing any spacer thickness decreases the empty gap by that same amount.',
+    'The opening is fixed. Choosing the smallest permitted value for each spacer minimizes occupied length and maximizes the free gap.')),
   apply:({pick})=>{
     const n=pick(3,4,5), d=pick(7,6,4), limit=pick(.015,.02,.01), frame=n*d+.3
     const worst=.3-.04-n*limit
@@ -211,7 +240,7 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       `The two pads may contribute at most ${2*pad} μm together. A common ±${pad} μm specification reaches the limit exactly.`,
       {min:0,label:'Pad half-width',...microns})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const A=pick(15,20,24), B=pick(26,32,40), shared=pick(10,15,20), local=pick(3,5,4)
     return calc(
       `A stage reads two edges at ${A} and ${B} mm without resetting. Both positions share one unknown zero shift bounded by ±${shared} μm. Each also has its own reading error bounded by ±${local} μm. Find the worst absolute error in edge spacing.`,
@@ -223,7 +252,19 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       'In (B + z + e₂) − (A + z + e₁), the z terms cancel. Bound e₂ − e₁.',
       `The indicated spacing is ${B-A} mm. The common zero shift disappears on subtraction. Local errors of +${local} and −${local} μm leave a maximum spacing error of ${2*local} μm.`,
       {label:'Maximum error',min:0,...microns,assumptions:'The common zero shift does not drift between readings. Separate local errors may reach either bound. Ignore scale and cosine error.'})
-  },
+  }, ({pick})=>{
+    const lo=pick(80,120,90), hi=pick(160,200,145), err=pick(10,15,8)
+    return vector(
+      `A latch gap must lie between ${lo} and ${hi} μm, inclusive. The corrected gauge reading can differ from the actual gap by up to ${err} μm either way. Give the widest interval of readings that guarantees compliance.`,
+      [['Lowest reading','μm',lo+err,microns],['Highest reading','μm',hi-err,microns]],[
+        [[lo-err,hi+err],'Widening the interval admits readings that could hide a gap beyond either limit. Check the actual sizes compatible with each reading.','uncertainty'],
+        [[lo,hi],'At either drawing limit, an error of the unfavorable sign could conceal a violation.','measurement'],
+        [[lo+2*err,hi-2*err],'This leaves extra room. The bound applies once to each reading. Find the widest interval that still protects both limits.','double-count']],
+      'Start at the smallest reading you might accept. How much smaller could the actual gap be?',
+      `Subtract ${err} μm from the low reading and add ${err} μm to the high reading. Both actual endpoints must stay inside the drawing limits.`,
+      `The lower reading must reach ${lo+err} μm. The upper reading may reach ${hi-err} μm. At these endpoints the possible actual sizes just touch the specification limits. Readings outside this interval may require a more precise check.`,
+      {source:stackRef,assumptions:'Hard symmetric error bound after calibration. The actual gap is fixed. A reading passes only if every compatible gap meets the requirements.'})
+  }),
   test1:({b,pick})=>{
     const length=b?48:60, x=pick(12,18,15), y=pick(28,20,26), dx=b?.02:.03, dy=b?.04:.025
     const value=length-x-y, bound=.05+dx+dy
@@ -253,16 +294,25 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       `u = √(${a}² + ${z}²) ≈ ${fmt(Math.hypot(a,z))} μm. This characterizes spread under the stated assumptions and cannot guarantee a hard limit.`,
       {source:uncertainty,label:'Standard uncertainty',min:0,assumptions:'Uncorrelated standard uncertainties with unit sensitivity magnitudes. The inputs describe estimated standard deviations.',...(b?{figure:table(['Reading','Standard uncertainty'],[['Frame',a+' μm'],['Slide','12 μm']],'Two corrected indications with no common error term.')}:{})})
   },
-  mixed:({b})=>one(
+  mixed:twoApplications(({b})=>one(
     `A finished ${b?'carriage':'gauge block'} misses its upper limit by 0.04 mm. Repeating the measurement ten times gives the same indication to 0.001 mm. Which check would best expose a constant instrument offset?`,
-    'Measure a traceable reference near the working dimension using the same setup.',
+    'Measure a calibrated reference of similar size in the same setup.',
     [['Take a hundred more readings of the same part.','A repeatable bias can persist through every reading.','bias'],
      ['Report the mean with two extra decimal places.','Extra digits change presentation. They do not establish accuracy.','resolution'],
      ['Change the drawing limit to the repeated value.','The specification describes function. The question concerns the measurement system.','boundary']],
     'A repeatable error is invisible when the true size is unknown.',
     'Compare the indication against a reference whose dimension and uncertainty are already known.',
     'A nearby calibrated reference tests local bias under the same conditions. Repetition on one unknown part shows repeatability but cannot isolate a constant offset.',
-    {source:biasRef,purpose:'model'}),
+    {source:biasRef,purpose:'model'}), ()=>one(
+    'A gauge reads a calibrated reference accurately on average. Individual readings scatter when the operator removes and reseats the part. Which next comparison best isolates the extra variation from reseating?',
+    'Compare repeated readings with and without reseating the same part.',
+    [['Average all seated and reseated readings together.','One pooled average conceals the variation within each condition.','spread'],
+     ['Switch to a different part for every reading.','True part differences would be mixed with the setup variation.','confounding'],
+     ['Subtract one common offset from every reading.','A constant correction shifts the center but leaves the spread unchanged.','bias']],
+    'Keep the part, gauge and operator fixed. Change only the suspect action.',
+    'Compare the spread within a fixed setup with the spread across independent reseatings.',
+    'A wider spread after reseating points to an additional setup contribution. The two groups separate this effect from ordinary repeated readings. More trials may be needed to estimate it reliably.',
+    {purpose:'model',source:biasRef})),
   exam:({pick})=>{
     const x=pick(.112,.117,.12), r=pick(.018,.025,.03)
     return one(
@@ -292,7 +342,7 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
       `The geometric lower limit is ${D/2} mm. A larger design radius can also give the tool center room to turn without stopping.`,
       {min:0,label:'Minimum radius',source:cutter})
   },
-  concept:({b})=>one(
+  concept:twoApplications(({b})=>one(
     `A printed ${b?'cable guide':'carriage'} has a sliding face that must stay smooth. Support contact leaves a rough patch in this process. Which proposed change directly addresses the risk?`,
     'Reorient the part so the sliding face builds without support contact, then inspect it.',
     [['Specify a smaller dimensional tolerance but keep the support arrangement.','A tighter number on the drawing does not change the surface the supports touch.','process'],
@@ -300,7 +350,16 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
      ['Increase infill density alone.','Internal fill alone cannot remove marks from external support contact.','surface']],
     'Locate the surface that must carry sliding contact after support removal.',
     'Choose an orientation that moves the breakaway interface off that surface.',
-    'Avoiding support contact removes this source of surface damage. Check the new orientation for layer strength, overhangs and flatness before accepting it.'),
+    'Avoiding support contact removes this source of surface damage. Check the new orientation for layer strength, overhangs and flatness before accepting it.'), ()=>one(
+    'A milled pocket must accept a square-cornered insert without changing its locating faces. The available end mill leaves rounded internal corners. Which drawing change directly creates room at the insert corners?',
+    'Add local corner relief outside the locating faces.',
+    [['Tighten the tolerance on overall depth.','That controls a dimension perpendicular to the corner conflict in plan view.','axis'],
+     ['Choose a larger cutter at the same path limits.','A larger cutter increases the smallest possible inside radius.','tool-radius'],
+     ['Polish the floor while leaving the side geometry intact.','The interference lies at the corners between the sidewalls.','location']],
+    'Look straight down the tool axis. Mark where the insert would overlap the pocket material.',
+    'Preserve the flat locating surfaces while removing material locally at the obstructing corners.',
+    'A corner relief gives the sharp insert edge room beyond the tangent points of the cutter. The remaining flats can still locate the insert. Check available wall thickness and tool access separately.',
+    {source:cutter,assumptions:'Cylindrical end mill approaching from above. The part allows local relief beyond the ends of the locating faces.'})),
   apply:({pick})=>{
     const n=pick(4,3,5), pitch=pick(.45,.5,.42), pocket=pick(20,28,30)
     return calc(
@@ -339,7 +398,7 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
       `The Ø${2*radius-1} mm tool has a ${radius-.5} mm radius and reaches 2 mm beyond the floor. The other tools fail one of these checks. Chatter and holder clearance still require review.`,
       {source:cutter,purpose:'model'})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const kerf=pick(.18,.24,.15), target=pick(12,16,20)
     return calc(
       `Two parallel laser passes leave a tab between them. The cut is ${kerf} mm wide, centered on each commanded path. No automatic compensation is active. For a finished ${target} mm tab, how far apart should the path centers be?`,
@@ -351,7 +410,20 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
       'The two inner half-widths together remove one full kerf from the centerline spacing.',
       `The remaining tab is center spacing minus ${kerf} mm. Set the path centers ${fmt(target+kerf)} mm apart.`,
       {min:0,label:'Path spacing',...toHalfMicron,source:'https://maker-hub.georgefox.edu/w/images/8/81/FabCreator_Manual_2.2.0.XX.pdf#page=25'})
-  },
+  }, ({pick})=>{
+    const bore=pick(20,32,28), tool=pick(8,12,10), wear=pick(.04,.06,.08)
+    const r=(bore-tool+wear)/2
+    return calc(
+      `A circular pocket needs diameter ${bore} mm. A nominal ${tool} mm end mill now measures ${(tool-wear).toFixed(2)} mm across its cutting edges. What orbital radius should the tool center follow on the finish pass?`,
+      'mm',r,[
+        [(bore-tool)/2,'This uses the catalog diameter. The worn edge reaches a shorter distance from the spindle center.','reference'],
+        [(bore-tool)/2+wear,'A diameter change moves the cutting edge by half as much relative to the spindle axis.','diameter'],
+        [(bore+tool-wear)/2,'Adding the cutter radius puts the tool outside a boss. Here the cut follows the inside of a pocket.','boundary']],
+      'At the outermost cut, line up the pocket center, tool center and far cutting edge.',
+      'The sum of the center-path radius and the measured cutter radius equals the finished pocket radius.',
+      `The edge reaches ${fmt((tool-wear)/2)} mm beyond the tool center. Subtracting that reach from ${bore/2} mm gives an orbital radius of ${fmt(r)} mm. This increases the nominal path radius by ${fmt(wear/2)} mm.`,
+      {label:'Orbital radius',min:0,...toHalfMicron,source:cutter,assumptions:'The finishing tool cuts a true cylinder with the measured diameter. Ignore runout, deflection and thermal changes. No automatic cutter compensation is active.'})
+  }),
   test1:({b,pick})=>{
     const W=pick(36,42,40), P=W-5, off=b?.45:.35, allowance=b?.2:.3
     return calc(
@@ -380,17 +452,24 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
       `At least ${fmt(target+2*cut)} mm of rough stock must remain at the low limit. Adding the total-width deviation gives ${fmt(raw)} mm nominal.`,
       {label:'Rough nominal',min:0,...toHalfMicron,source:stackRef,...(b?{figure:table(['Finish width','Stock per face','Blank variation'],[[target+' mm','0.25 mm','±0.15 mm total']],'Blank and final profile share a center plane.')}:{})})
   },
-  mixed:({b})=>order(
+  mixed:twoApplications(({b})=>order(
     `The shop will use a ${b?'thin-wall bracket':'sensor carrier'} coupon to correct size for a new filament. Put this calibration and independent confirmation in order.`,
     ['Print the original coupon at the intended settings','Measure the cooled original against its drawing','Fit a scale correction from the measured discrepancy','Print a separate coupon using that correction','Check the corrected coupon against the target'],
     'A corrected coupon can test only a correction derived before that coupon was printed.',
     'Separate the first specimen used to set the process from the second specimen used to test the setting.',
     'Measure the first cooled part before fitting a correction. Use that correction to make the next part before checking it.',
     'The first print supplies the calibration data. A second print provides an independent size check at the corrected setting. Multiple builds would be needed to characterize variation.',
-    {source:verification}),
+    {source:verification}), ()=>order(
+    'A shop wants a through-pocket corner that also clears a square insert. Order this drawing-to-inspection sequence using one available cutter.',
+    ['Identify the insert envelope and the flats that must locate it.','Choose relief geometry that clears this envelope while preserving those flats.','Verify that the cutter path reaches the chosen relief without cutting the locating flats away.','Machine one sample using the verified path.','Inspect the sample and check how the insert seats.'],
+    'A seating test needs a real sample. The cutter path has to respect the previously chosen functional surfaces.',
+    'Begin with what the mating part needs from the pocket.',
+    'The path is checked against the proposed geometry before the trial cut.',
+    'Define the required contacts, then give the insert corner clearance. Check the tool route before machining the sample. The seating trial checks whether the intended contacts survived the process.',
+    {source:cutter})),
   exam:({b})=>one(
     `A ${b?'printed manifold':'printed inspection housing'} contains a closed cavity. This process needs temporary support inside the cavity, removed mechanically after printing. The design has no access port. What change addresses the conflict?`,
-    'Split the housing across the cavity so both halves can be cleaned before joining.',
+    'Print two open halves and clean them before joining.',
     [['Increase the thickness of the outside walls.','More wall material leaves the trapped support with the same removal problem.','tool-access'],
      ['Specify a finer height for every printed layer.','The process still requires support and the finished shell still blocks access.','process'],
      ['Increase the cavity volume without adding an opening.','More internal space does not create a route for the tool or debris.','tool-access']],
@@ -401,7 +480,7 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
 
 
 const validation=book(verification,'The data describe fictional verification and comparison exercises. Separate model predictions from the comparison records. Each stated error bound is a hard limit unless expressed as a standard uncertainty. A check applies only over the tested conditions.',{
-  diagnostic:({b})=>one(
+  diagnostic:twoApplications(({b})=>one(
     `A ${b?'beam':'flow'} solver reproduces a hand solution of its governing equations. Which claim does that comparison support?`,
     'The implementation reproduces that reference case.',
     [['The equations describe the physical machine at every operating point.','Both calculations can agree while sharing the same omitted physical effect.','validation'],
@@ -409,15 +488,30 @@ const validation=book(verification,'The data describe fictional verification and
      ['All discretization error vanishes on every mesh.','The comparison covers the tested case and numerical settings. Other resolutions still need checks.','convergence']],
     'Name the two things being compared. Neither is a reading from a machine.',
     'A hand solution tests whether the computation solves the stated equations for one known case.',
-    'This comparison supplies verification evidence for the case exercised. Physical validation also needs independent observations of the real system under relevant conditions.'),
-  concept:({b})=>many(
+    'This comparison supplies verification evidence for the case exercised. Physical validation also needs independent observations of the real system under relevant conditions.'), ()=>one(
+    'A torque model has passed its analytical checks. Which record most directly tests the model’s predictions against physical behavior on a new motor?',
+    'An independent shaft test with uncertainty bounds.',
+    [['A rerun on a second computer with the same inputs.','Reproducing a number checks whether the calculation is repeatable. Both computers still use the same physical assumptions.','repeatability'],
+     ['Agreement after doubling the number of mesh cells.','A refined mesh addresses discretization error. It cannot tell whether important physical effects are missing.','convergence'],
+     ['A second implementation of the same equations.','Independent code can expose implementation errors. Both programs could still omit the same bearing losses.','verification']],
+    'Identify which record comes from the motor itself.',
+    'The new decision concerns actual shaft torque under a defined motor load. Look for a measured output under matching conditions.',
+    'An independent shaft test compares the prediction with a physical observation. The stated uncertainty helps judge the discrepancy over the tested load range.')),
+  concept:twoApplications(({b})=>many(
     `A team adjusts two material constants until a simulation follows the first ${b?'heating ramp':'loading cycle'}. Which steps would give stronger evidence for the next prediction?`,
     ['Freeze the constants before collecting a new comparison record.','Test a separate run near the intended use conditions.','Record sensor uncertainty with each comparison.'],
     [['Tune the constants again on every comparison point.','Changing the constants after seeing the result turns that run into additional fitting data.','leakage'],
      ['Report only the condition with the smallest discrepancy.','A selected best case can hide systematic departures elsewhere.','selection']],
     'Separate the measurements used to choose model parameters from those used to check predictions.',
     'Keep the fitted model fixed, choose relevant test conditions and document the quality of the reference data.',
-    'A held-out run tests a prediction made before seeing its outcome. Known sensor uncertainty helps judge the size of any disagreement.'),
+    'A held-out run tests a prediction made before seeing its outcome. Known sensor uncertainty helps judge the size of any disagreement.'), ()=>many(
+    'A solver gives the wrong answer for a case with a known analytical solution. Which checks directly investigate the calculation itself?',
+    ['Compare the implemented boundary conditions with the reference problem.','Repeat the calculation at finer resolution and compare errors with the known result.'],
+    [['Adjust material constants until a bench test agrees.','A fit to a physical result can conceal an error in the numerical reference case.','calibration'],
+     ['Repeat only the physical test with a second operator.','This can reveal experimental variation. It leaves the disagreement between the two calculations unresolved.','verification']],
+    'Identify which pair of results disagrees before choosing a comparison.',
+    'Check whether the solver and hand solution describe identical mathematical problems. Then inspect the numerical error.',
+    'The analytical answer supplies a reference for the equations. Matching inputs and boundary conditions isolates implementation differences. A resolution study tests whether numerical error shrinks.')),
   apply:({pick})=>{
     const measured=pick(1.2,1.5,2), predicted=pick(1.05,1.68,1.8), residual=predicted-measured
     return vector(
@@ -430,7 +524,7 @@ const validation=book(verification,'The data describe fictional verification and
       'Use r = prediction − reference and relative residual = 100r/reference.',
       `The difference is ${fmt(residual)} mm, or ${fmt(100*residual/measured)}% of the reading. The model predicts ${residual<0?'less':'more'} deflection than this fixture shows.`)
   },
-  debug:({pick})=>{
+  debug:twoApplications(({pick})=>{
     const prediction=pick(.22,.18,.26), ref=prediction-.05
     return one(
       `A simulation predicts ${fmt(prediction)} mm clearance at both tested temperatures. A comparison fixture gives ${fmt(prediction)} mm at 20 °C and ${fmt(ref)} mm at 50 °C, each bounded by ±0.005 mm. Which feature should be investigated first?`,
@@ -442,7 +536,16 @@ const validation=book(verification,'The data describe fictional verification and
       'A constant offset cancels when comparing two temperatures. The simulation has zero slope, while the fixture loses clearance.',
       'The discrepancy grows by 0.05 mm over 30 K. Even opposing endpoint errors account for at most 0.010 mm of change. Check expansion coefficients and thermal boundary conditions before assigning a cause.',
       {purpose:'interpretation'})
-  },
+  }, ()=>one(
+    'A displacement model agrees with a fixture at zero load. The fixture gives 0.10 mm at 50 N and 0.20 mm at 100 N. The model gives 0.12 and 0.24 mm. Which feature should be checked first?',
+    'The modeled compliance and the load scale.',
+    [['A constant zero offset alone.','A fixed offset would also appear at zero and would have equal size at both loaded points.','offset'],
+     ['A reversal of the displacement sign.','Both predictions move in the observed direction. Reversing the sign would increase the discrepancy.','sign'],
+     ['A sudden transition at 100 N.','The same fractional discrepancy is already present at 50 N.','nonlinearity']],
+    'Compare the residual at each load with the size of the load.',
+    'Calculate displacement per newton for each record.',
+    'The fixture gives 0.002 mm/N and the model 0.0024 mm/N. The model slope is 20% higher. Check both the predicted flexibility and the applied-load calibration before attributing the difference to one cause.',
+    {purpose:'interpretation'})),
   exit:({pick})=>{
     const difference=pick(45,58,35), model=pick(12,16,8), sensor=pick(8,12,9)
     return calc(
@@ -456,7 +559,7 @@ const validation=book(verification,'The data describe fictional verification and
       `The intervals can close by ${model+sensor} μm. The minimum residual gap is ${difference-model-sensor} μm. This warrants further investigation without identifying a unique cause.`,
       {label:'Unexplained difference',min:0,...microns})
   },
-  transfer:({pick})=>{
+  transfer:twoApplications(({pick})=>{
     const load=pick(180,240,300), max=pick(2.8,3.3,4.1), min=pick(2.2,2.5,3.1), delta=pick(15,20,25)
     const slope=(max-min)/(2*delta)
     return calc(
@@ -469,7 +572,19 @@ const validation=book(verification,'The data describe fictional verification and
       'Use the difference in the two predicted displacements divided by the difference in applied loads, then multiply by 3 N.',
       `The centered slope is ${fmt(max-min)}/${2*delta} = ${fmt(slope)} mm/N. A 3 N error contributes about ${fmt(3*slope)} mm near the simulated operating point.`,
       {label:'Error magnitude',min:0,source:uncertainty,assumptions:'Local linear sensitivity is a useful approximation near the center load. Hold every other model parameter fixed.'})
-  },
+  }, ({pick})=>{
+    const first=pick(120,170,200), bias=pick(12,9,15), check=pick(300,350,480), error=pick(20,5,28)
+    return calc(
+      'A team fits one constant additive correction to the model using the calibration run. With that correction frozen, what signed residual remains on the independent run? Use corrected prediction minus reference.',
+      'μm',error-bias,[
+        [0,'Only the calibration row was fitted. A constant correction cannot force both residuals to zero when their original differences differ.','leakage'],
+        [error,'This is the second residual before applying the calibration. Carry the same correction to the independent run.','calibration'],
+        [error+bias,'The model starts high on the calibration row. The correction must bring that prediction down.','sign']],
+      'Calculate the change that would make the first predicted value equal the first reference.',
+      'Apply that signed change to the second prediction. Then subtract the second reference.',
+      `The calibration row requires a correction of −${bias} μm. Applying it to the independent prediction gives ${check+error-bias} μm. Against ${check} μm, the residual is ${error-bias} μm. Refitting on this run would consume the independent check.`,
+      {label:'Independent residual',...microns,figure:table(['Run','Prediction (μm)','Reference (μm)'],[['Calibration',first+bias,first],['Independent',check+error,check]],'Two runs at different loads before applying the correction.')})
+  }),
   test1:({b,pick})=>{
     const x=pick(10,14,20), u=b?2:1, v=b?3:2
     const d=b?6:4
@@ -486,21 +601,21 @@ const validation=book(verification,'The data describe fictional verification and
       {label:'Scaled difference',source:uncertainty,min:0,...(b?{figure:table(['Source','Motion (μm)','Standard uncertainty (μm)'],[['Prediction',x,u],['Reference',x+d,v]],'Independent standard uncertainty estimates.')}:{})})
   },
   test2:({b,pick})=>{
-    const ref=pick(2,4,6), delta=b?.03:.02
-    const ys=[ref+16*delta,ref+4*delta,ref+delta]
+    const ref=pick(2,4,6), delta=b?.06:.02, ratio=b?2:4
+    const ys=[ref+ratio**2*delta,ref+ratio*delta,ref+delta]
     return one(
       b?'Each refinement halves the grid spacing. Compare successive changes in the selected output. What is supported by these runs?':
         `A solver predicts ${fmt(ys[0])}, ${fmt(ys[1])} and ${fmt(ys[2])} mm as the grid spacing is halved twice. What does this sequence support?`,
-      'The change falls by a factor of four, consistent with second-order convergence here.',[
+      b?'The change halves, consistent with first-order convergence here.':'The change falls by a factor of four, consistent with second-order convergence here.',[
         ['The finest prediction must equal the physical measurement.','The calculation has no independent machine reading. A convergent model can still miss a physical effect.','validation'],
-        ['Each refinement halves the output change.','Compute both successive differences before using the ratio of the grid spacings.','convergence'],
+        [b?'The change falls to one quarter, consistent with second-order convergence.':'Each refinement halves the output change.','Compute both successive differences before using the ratio of the grid spacings.','convergence'],
         ['The finest result has zero numerical error.','A smaller change is evidence of convergence. It does not establish an exact value.','certainty']],
       'Subtract neighboring outputs and compare the magnitudes of those two changes.',
-      'For an error proportional to grid spacing squared, halving the spacing cuts successive differences by a factor of four.',
-      `The changes are ${fmt(12*delta)} and ${fmt(3*delta)} mm. Their ratio is 4. This is consistent with second-order behavior over the tested grids. Physical agreement still needs a comparison run.`,
-      {purpose:'interpretation',...(b?{figure:table(['Grid spacing (mm)','Predicted motion (mm)'],[[4,fmt(ys[0])],[2,fmt(ys[1])],[1,fmt(ys[2])]],'Three simulations using the same geometry and loads.')}:{})})
+      'For an error proportional to grid spacing raised to power p, successive changes shrink by a factor of 2ᵖ when spacing halves.',
+      `The changes are ${fmt(ys[0]-ys[1])} and ${fmt(ys[1]-ys[2])} mm. Their ratio is ${ratio}. This is consistent with ${b?'first':'second'}-order behavior over the tested grids. Physical agreement still needs a comparison run.`,
+      {purpose:'interpretation',source:'https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html',...(b?{figure:table(['Grid spacing (mm)','Predicted motion (mm)'],[[4,fmt(ys[0])],[2,fmt(ys[1])],[1,fmt(ys[2])]],'Three simulations using the same geometry and loads.')}:{})})
   },
-  mixed:({pick})=>{
+  mixed:twoApplications(({pick})=>{
     const load=pick(125,160,200)
     return one(
       `A support model agrees with a fixture between 20 and 100 N. The team wants to predict ${load} N, where a stop could make contact. Which next comparison would be most informative?`,
@@ -512,7 +627,16 @@ const validation=book(verification,'The data describe fictional verification and
       'The load–deflection slope can change when the stop closes. Measure near that transition and beyond it.',
       'The higher load may activate a second load path. Measurements bracketing contact can test its onset and the response afterward, with separate checks on load and displacement uncertainty.',
       {purpose:'model'})
-  },
+  }, ()=>one(
+    'A beam model predicts tip deflection accurately over its intended load range. The next decision depends on peak stress beside a hole. Which comparison addresses the new decision most directly?',
+    'Compare local strain near the hole with a prediction over the same gauge footprint.',
+    [['Repeat only the previous tip-displacement test at more loads.','That expands the global response record while the local strain field remains untested.','quantity'],
+     ['Choose the mesh giving the closest original tip reading.','A stable global response can coexist with an unresolved stress concentration.','convergence'],
+     ['Remove the hole from both specimens.','A comparison without the hole cannot test the concentration beside it.','geometry']],
+    'Identify where the new quantity matters and which observation samples that region.',
+    'Match geometry, gauge location and the length over which the instrument averages strain.',
+    'Local strain provides evidence near the stress concentration. Compare the same spatial average, resolve the local mesh and check the material law before using that evidence to infer peak stress.',
+    {purpose:'model',assumptions:'Small elastic response with a known material model, smooth machined hole and an accessible surface for a local strain gauge.'})),
   exam:({b})=>one(
     `A ${b?'pump casing':'bearing housing'} simulation predicts a peak at a perfectly sharp reentrant corner. Each mesh refinement increases the peak, while remote displacements stabilize. The part has a visible fillet. Which model change best supports judging local stress?`,
     'Measure the fillet, model its radius and check local mesh convergence again.',

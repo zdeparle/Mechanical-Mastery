@@ -17,7 +17,24 @@ export function range(value: number, min = 0, max = 1) {
   if (finite(value) < min || value > max) throw new RangeError(`Expected a value between ${min} and ${max}.`)
   return value
 }
+/** Zero-based selector index. A fractional or missing choice is never a physical state. */
+export function choiceIndex(value:number,last:number) {
+  if(!Number.isInteger(value))throw new RangeError('Choose one of the listed options.')
+  return range(value,0,last)
+}
 export const nonnegative = (value: number) => range(value, 0, Infinity)
+
+/** Signed difference at a physical transition after a few arithmetic operations.
+ * Suppress only cancellation at machine precision, relative to the operands'
+ * own scale. Display digits and the learner's grading tolerance are unrelated.
+ */
+export function transitionGap(value:number,threshold:number,operandScale=0){
+  const difference=finite(value)-finite(threshold)
+  // For a difference of nearly cancelling waves or temperatures, include
+  // the scale of the original terms in the same units as the result.
+  const noise=8*Number.EPSILON*Math.max(Math.abs(value),Math.abs(threshold),Math.abs(finite(operandScale)))
+  return Math.abs(difference)<=noise?0:difference
+}
 
 /** Signed out-of-plane moment, angle counterclockwise from the handle in degrees. */
 export function torque(length: number, force: number, angleDegrees: number) {
@@ -38,19 +55,20 @@ export const angular = (k: number, m: number) => Math.sqrt(positive(k) / positiv
 export const axial = (E: number, A: number, L: number) => positive(E) * positive(A) / positive(L)
 /** Solid circular shaft. Signed shear at the outer radius, angle in radians. */
 export function shaft(T: number, L: number, G: number, d: number) {
-  const J = Math.PI * positive(d)**4 / 32
+  const J = positive(Math.PI * positive(d)**4 / 32)
   return { J, twist: finite(T) * nonnegative(L) / (positive(G) * J), stress: T * d / (2 * J) }
 }
 /** Concentric, elastic joint. Once the interface opens, the bolt takes all the load. */
 export function joint(preload: number, C: number, F: number) {
   range(C)
   if (C === 1) throw new RangeError('The clamped members must have positive stiffness.')
-  const threshold = nonnegative(preload) / (1 - C)
-  const separated = nonnegative(F) >= threshold
+  const threshold = finite(nonnegative(preload) / (1 - C))
+  const remaining = transitionGap(preload,(1-C)*nonnegative(F))
+  const separated = remaining <= 0
+  const clamp = Math.max(0,remaining)
   return {
-    separated, threshold,
-    clamp: separated ? 0 : preload - (1 - C) * F,
-    bolt: separated ? F : preload + C * F,
+    separated, threshold, clamp,
+    bolt: F + clamp,
   }
 }
 /** Hydrostatic gauge contribution. Depth is positive below the datum. */
@@ -68,6 +86,7 @@ export const cooling = (T0: number, Tamb: number, t: number, tau: number) =>
 
 /** External gears with either one mesh or an idler and two meshes. */
 export function gearPair(v:Values,t=1) {
+  choiceIndex(v.idler,1)
   if(!Number.isInteger(v.driver)||!Number.isInteger(v.driven))throw new RangeError('Gear teeth must be whole.')
   const ratio=positive(v.driven)/positive(v.driver),eta=range(v.efficiency)**(1+v.idler)
   const input=positive(v.speed)*Math.PI/30,T=nonnegative(v.torque)*range(t)
@@ -111,6 +130,7 @@ export function pumpIntersection(shutoff:number,fall:number,lift:number,rise:num
  * constant coefficients. Intervals are deterministic dimensional limits.
  */
 export function fitLimits(slot:number,slotBound:number,tongue:number,tongueBound:number,temperature:number,alpha=80e-6){
+  positive(temperature+273.15)
   const dT=temperature-20
   const S=positive(1+23e-6*dT),D=positive(1+positive(alpha)*dT)
   if(nonnegative(slotBound)>=positive(slot)||nonnegative(tongueBound)>=positive(tongue))

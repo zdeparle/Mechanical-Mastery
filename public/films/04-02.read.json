@@ -1,6 +1,6 @@
 {
   "id": "04-02",
-  "version": "16ec4b26f0c0238b",
+  "version": "8fc2c23eda329bdb",
   "title": "The overhanging light",
   "chapters": [
     {
@@ -53,7 +53,9 @@
         "The lamp gives 1,800 N·m clockwise.",
         "The roller produces the opposing moment with a four meter arm.",
         "Divide by 4 m to get 450 N upward.",
-        "That leaves 150 N for the pin."
+        "That leaves 150 N for the pin.",
+        "Check about the roller. The lamp acts 1 m to its left.",
+        "Its 600 N·m moment balances 150 N at the pin, 4 m away."
       ],
       "figure": {
         "camera": "machine",
@@ -97,7 +99,7 @@
         "A loose foot at that end would lose contact as the lamp crossed the roller."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "position": 5,
           "load": 600,
@@ -114,8 +116,10 @@
         "The roller now has a longer arm.",
         "The pin pushes up again, this time with 100 N.",
         "What if we kept both rollers and the pin?",
-        "Three vertical forces share the load. To split them, we’d need the support heights.",
-        "We’d also need to know how the track and supports deform."
+        "For three contacts, we’d need to know the support heights.",
+        "We’d also need to know how the track and supports deform.",
+        "Vertical force balance and one moment balance give only two equations.",
+        "Taking moments about a different point just combines those equations."
       ],
       "figure": {
         "camera": "diagram",
@@ -124,7 +128,16 @@
           "load": 600,
           "span": 4
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Spacing 4 m",
+          "second": "Spacing 6 m",
+          "preset": {
+            "position": 5,
+            "load": 600,
+            "span": 6
+          }
+        }
       }
     }
   ],

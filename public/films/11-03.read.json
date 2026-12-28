@@ -1,6 +1,6 @@
 {
   "id": "11-03",
-  "version": "5ab95bfb5dfdd3db",
+  "version": "eddf996a17955606",
   "title": "The finish that trades heat",
   "chapters": [
     {
@@ -56,7 +56,9 @@
         "The wall is at 298.15 K.",
         "Raise each temperature to the fourth power before subtracting.",
         "Multiply by the Stefan–Boltzmann constant, emissivity and exposed area.",
-        "Use 0.020 m² for this panel."
+        "Use 0.020 m² for this panel.",
+        "The constant in SI units is about 5.67 × 10⁻⁸.",
+        "Fourth powers of the Celsius readings would even spoil the ratio of the rates."
       ],
       "figure": {
         "camera": "diagram",
@@ -87,7 +89,17 @@
           "surroundings": 25,
           "area": 200
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Emissivity 0.90",
+          "second": "Emissivity 0.30",
+          "preset": {
+            "emissivity": 0.3,
+            "surface": 80,
+            "surroundings": 25,
+            "area": 200
+          }
+        }
       }
     },
     {
@@ -101,7 +113,7 @@
       ],
       "decision": {
         "kind": "design",
-        "prompt": "At a wall temperature of 100 °C, choose the finish that admits less radiative heat.",
+        "prompt": "At a wall temperature of 100 °C, would emissivity 0.30 or 0.90 admit less net radiative heat?",
         "preset": {
           "emissivity": 0.9,
           "surface": 80,
@@ -120,17 +132,29 @@
         "The original finish now gains about 3.91 W.",
         "The lower emissivity reduces that gain to 1.30 W.",
         "For a real coating, look up its thermal infrared properties.",
-        "Two finishes that look equally black to your eye can behave quite differently here."
+        "Two finishes that look equally black to your eye can behave quite differently here.",
+        "A useful check is to swap the two temperatures.",
+        "The signed rate reverses with exactly the same magnitude."
       ],
       "figure": {
-        "camera": "diagram",
+        "camera": "machine",
         "preset": {
           "emissivity": 0.9,
           "surface": 80,
           "surroundings": 100,
           "area": 200
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Emissivity 0.90",
+          "second": "Emissivity 0.30",
+          "preset": {
+            "emissivity": 0.3,
+            "surface": 80,
+            "surroundings": 100,
+            "area": 200
+          }
+        }
       }
     }
   ],
@@ -141,8 +165,12 @@
       "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
     },
     {
-      "label": "Lienhard & Lienhard, A Heat Transfer Textbook, §§1.3 and 2.3",
-      "url": "https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf"
+      "label": "MIT Unified Engineering, ideal radiators",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node134.html"
+    },
+    {
+      "label": "MIT Unified Engineering, Kirchhoff’s law and real bodies",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node135.html"
     }
   ]
 }

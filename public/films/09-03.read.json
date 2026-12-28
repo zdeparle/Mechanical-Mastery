@@ -1,6 +1,6 @@
 {
   "id": "09-03",
-  "version": "6ce1b30b51467f75",
+  "version": "8b402f6f9fdbd392",
   "title": "The price of moving the piston first",
   "chapters": [
     {
@@ -34,7 +34,9 @@
         "That vertical line on the pressure plot has no width, so there’s no piston work.",
         "All the heat entering the gas increases its internal energy.",
         "Multiply the amount of gas by its constant volume heat capacity and temperature rise.",
-        "Here that gives about 156 joules."
+        "Here that gives about 156 joules.",
+        "We used 0.050 mol and a molar heat capacity of 2.5 times the gas constant.",
+        "The gas warmed from 300 to 450 K."
       ],
       "figure": {
         "camera": "diagram",
@@ -99,13 +101,22 @@
         "Exactly that much less work comes out."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
-          "order": 1,
+          "order": 0,
           "temperature": 450,
           "ratio": 1.5
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Heat first",
+          "second": "Move first",
+          "preset": {
+            "order": 1,
+            "temperature": 450,
+            "ratio": 1.5
+          }
+        }
       }
     },
     {
@@ -119,7 +130,7 @@
         "We need the route to divide the transfer between heat and work."
       ],
       "figure": {
-        "camera": "machine",
+        "camera": "diagram",
         "preset": {
           "order": 0,
           "temperature": 450,

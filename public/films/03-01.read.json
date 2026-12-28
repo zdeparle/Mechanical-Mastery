@@ -1,6 +1,6 @@
 {
   "id": "03-01",
-  "version": "a443fd516ab9be71",
+  "version": "80d97e9ef4fdc322",
   "title": "What pulls the instrument?",
   "chapters": [
     {
@@ -104,18 +104,31 @@
         "The mount supplies all of it. It also carries the instrument’s weight.",
         "The cable never crosses this smaller boundary.",
         "Now isolate the sled. The instrument pushes back and down.",
-        "These two opposite contact forces belong on different diagrams."
+        "These two opposite contact forces belong on different diagrams.",
+        "Add the two horizontal net forces. About 15 N plus 3 N recovers our 18 N.",
+        "That closes the force balance across both bodies."
       ],
       "figure": {
         "camera": "diagram",
         "preset": {
-          "boundary": 2,
+          "boundary": 1,
           "pull": 30,
           "angle": 30,
           "drag": 8,
           "mass": 12
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Instrument",
+          "second": "Bare sled",
+          "preset": {
+            "boundary": 2,
+            "pull": 30,
+            "angle": 30,
+            "drag": 8,
+            "mass": 12
+          }
+        }
       }
     },
     {
@@ -127,7 +140,9 @@
         "Drag slows the sled. The mount has to slow the instrument too.",
         "Its horizontal force now points left.",
         "Loosen the mount and the case might slip.",
-        "Which step in our calculation would you lose first?"
+        "Which step in our calculation would you lose first?",
+        "We could no longer give the instrument the same acceleration as the sled.",
+        "We’d need a separate account of the contact during sliding."
       ],
       "figure": {
         "camera": "diagram",

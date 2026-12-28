@@ -26,7 +26,7 @@ export function cameraPath(v:Values) {
     const index=Math.round(seconds/h)
     const joint=Math.abs(seconds-index*h)<1e-12*h
     const i=Math.min(3,joint?index:Math.floor(seconds/h))
-    const velocity=knots[i]+slopes[i]*(seconds-i*h)
+    const velocity=joint?knots[index]:knots[i]+slopes[i]*(seconds-i*h)
     const aRight=slopes[i],aLeft=joint&&index>0&&index<4?slopes[index-1]:aRight
     let x=0,distance=0
     for(let j=0;j<=i;j++){
@@ -64,7 +64,7 @@ function plots(q:ReturnType<typeof cameraPath>,time:number,offset=0,limits?:Valu
 const average=measurementRig({
   id:'02-01',title:'Two marks on a dolly track',
   question:'The operator resets the tape to start at 3 m. Does the carriage need a faster motor?',
-  instruction:'Set a new starting mark and compare the two endpoint readings. Then measure the rate over just the middle half of the move.',
+  instruction:'Move the starting mark from 0 to 3 m. Compare both endpoint readings and the average velocity before and after the shift.',
   controls:[control('origin','Starting mark','m',-5,5,.1),select('window','Measure over','Whole move','First quarter','Middle half','Last quarter'),...path],
   defaults:{...trace,origin:0,window:0},
   presets:[preset('Shift the tape',{origin:3}),preset('Middle half',{window:2}),preset('Back to the start',back)],
@@ -73,7 +73,7 @@ const average=measurementRig({
   formula:eq`\bar v=\frac{x(t_2)-x(t_1)}{t_2-t_1}`,
   symbols:'The marks x are in meters, t₂ is later than t₁ in seconds and the signed average velocity is in m/s.',
   derive:'Draw the straight line between the two positions on a position–time graph. Its rise is the change in the tape reading. Its run is the elapsed time. Sliding the tape adds the same offset at both ends.',
-  counterexample:'A carriage returns to the first mark at the end of a take. The endpoint slope is zero even if the lens moved throughout most of the take.',
+  counterexample:'A carriage returns to the first mark at the end of a take. The line joining its endpoint positions has zero slope even if the lens moved throughout most of the take.',
   sources:[rates],
   solve:(v,t)=>{
     const q=cameraPath(v)
@@ -95,7 +95,7 @@ const average=measurementRig({
 const derivative=measurementRig({
   id:'02-02',title:'How fast at the shutter click?',
   question:'Two frames span a change of acceleration. Which velocity should the shutter record at the join?',
-  instruction:'Set the shutter time. Shorten the interval between frames and watch the two slope estimates converge. Compare the acceleration on each side.',
+  instruction:'Set the shutter to 25% of the move, then to 30%. Compare the earlier and later slope estimates with local velocity at each instant.',
   controls:[control('shutter','Shutter time','% of move',10,90,1),control('interval','Time to each frame','ms',1,200,1),...path],
   defaults:{...trace,shutter:25,interval:200},
   presets:[preset('One millisecond',{interval:1}),preset('Inside a ramp',{shutter:62}),preset('Reverse at halfway',{...back,shutter:50})],
@@ -127,7 +127,7 @@ const derivative=measurementRig({
 const accumulation=measurementRig({
   id:'02-03',title:'The area below zero',
   question:'The carriage crosses the same mark twice. Which area tells you where it stops?',
-  instruction:'Set the third velocity below zero. Compare the distance the wheels roll with the signed change in camera position.',
+  instruction:'Reverse the first velocity marker from +0.80 to −0.80 m/s. Compare displacement with distance. How much of the trip now runs left?',
   controls:path,defaults:{...trace,v3:-.4},
   presets:[preset('Forward only',trace),preset('Equal lobes',back),preset('Two reversals',{v1:1,v2:-1,v3:1})],
   assumptions:boundaries+' The tape starts at zero. Area is integrated exactly, including any zero crossing between marks.',
@@ -147,7 +147,11 @@ const accumulation=measurementRig({
       metrics:[metric('displacement','Displacement','m',z.x,4),metric('distance','Distance','m',z.distance,4),metric('positive','Rightward travel','m',forward,4),metric('negative','Leftward travel','m',reverse,4),metric('time','Elapsed','s',time,3)],
       plots:[charts[1],charts[0]],
       description:`After ${fmt(time,3)} s the wheel has rolled ${fmt(z.distance,4)} m. The camera is at ${fmt(z.x,4)} m from the zero mark on the signed tape.`,
-      feedback:reverse>1e-10&&forward>1e-10?`The return adds ${fmt(reverse,4)} m of wheel travel and subtracts the same amount from rightward displacement.`:reverse>1e-10?'The motion so far is leftward. Distance is positive while the signed tape reading falls.':'The two readings agree while the camera moves only to the right. Give the final command a negative sign.'
+      feedback:!z.distance?'No travel has accumulated. A negative velocity will decrease the tape reading while increasing distance.':
+        reverse>1e-10&&forward>1e-10?`Leftward motion adds ${fmt(reverse,4)} m to wheel travel and subtracts the same amount from displacement.`:
+        reverse>1e-10?'The motion so far is leftward. Distance is positive while the signed tape reading falls.':
+        q.end.distance>q.end.x+1e-10?'The readings agree so far. Continue until the first leftward motion and watch them separate.':
+        'The two readings agree while the camera moves only to the right. Give the final command a negative sign.'
     }
   }
 })
@@ -158,7 +162,7 @@ export function moveCheck(v:Values) {
   const error=q.end.x-2
   const pass=Math.abs(error)<=.01+1e-10&&q.peak<=v.limit+1e-10&&q.acceleration<=v.accel+1e-10
   const reason=capacity<1.99-1e-10?`The greatest possible travel is ${fmt(capacity,4)} m. Increase the move time or relax a bound.`:
-    q.peak>v.limit+1e-10?`The drive reaches ${fmt(q.peak)} m/s. Lower the highest speed and recover area at a quieter part of the move.`:
+    q.peak>v.limit+1e-10?`The drive reaches ${fmt(q.peak)} m/s. Lower the largest speed and restore area on a slower part of the move.`:
     q.acceleration>v.accel+1e-10?`A ramp asks for ${fmt(q.acceleration,3)} m/s². Spread that change across more time or make the adjacent velocities closer.`:
     !pass?`The stop is ${fmt(Math.abs(error),4)} m ${error<0?'short of':'beyond'} the mark. ${error<0?'Add':'Remove'} signed area under the velocity trace.`:
     `The stop is at ${fmt(q.end.x,4)} m. Both speed and acceleration stay inside the drive limits.`
@@ -167,7 +171,7 @@ export function moveCheck(v:Values) {
 const optimum=measurementRig({
   id:'02-04',title:'A move the motor can follow',
   question:'Can the lens travel 2 m in four seconds and still respect a 0.70 m/s speed limit?',
-  instruction:'Shape the three velocity markers. Aim for a stop within 10 mm of the 2 m mark while respecting both limits. Test a shorter take.',
+  instruction:'Lower the first marker from 0.80 to 0.65 m/s. Read peak speed and the new stopping error. Open all controls to adjust the remaining markers.',
   controls:[...path,control('limit','Speed limit','m/s',.2,1.5,.05),control('accel','Acceleration limit','m/s²',.2,2,.05)],
   defaults:{...trace,limit:.7,accel:.7},
   presets:[preset('At the speed ceiling',{v1:.7,v2:.7,v3:.7}),preset('Too little time',{duration:3}),preset('Shorter take',{duration:3.6,limit:.85,accel:.85})],
@@ -198,6 +202,7 @@ const optimum=measurementRig({
     answer:{v1:.65,v2:.7,v3:.65},
     alternate:{duration:3.6,limit:.85,accel:.85,v1:.71,v2:.8,v3:.71},
     review:'I set 0.65, 0.70 and 0.65 m/s. Each marker contributes one second times its velocity, giving 2 m. The largest ramp is 0.65 m/s². For the shorter take, 0.71, 0.80 and 0.71 m/s give 1.998 m. A real motor rounds the joins. I would compare its encoder trace with the requested area.',
+    tradeoff:'Keep the other markers fixed and lower the first to 0.64 m/s. The move ends exactly 10 mm short, leaving no margin for undershoot. On the shorter take, raising the first marker to 0.72 m/s sends the lens 7 mm past the mark.',
     check:(v,twist)=>{
       const limit=twist?.85:.7
       if(Math.abs(v.duration-(twist?3.6:4))>1e-8||Math.abs(v.accel-limit)>1e-8||Math.abs(v.limit-limit)>1e-8)

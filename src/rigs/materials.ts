@@ -1,4 +1,4 @@
-import { axial, nonnegative, positive, range, shaft } from './physics'
+import { axial, nonnegative, positive, range, shaft, transitionGap } from './physics'
 import { control, eq, fmt, measurementRig, metric, plot, pointSeries, preset, series, source } from './factory'
 import type { Point, Values } from './types'
 
@@ -14,7 +14,7 @@ export function tensileReadings(force:number,area:number,delta:number,length:num
 const coupon=measurementRig({
   id:'05-01',title:'Marks on a tensile coupon',
   question:'Two coupons lengthen by the same 0.12 mm. Did the material stretch by the same fraction?',
-  instruction:'Keep the extension fixed and double the original gauge length. Then change only the area used to interpret the load cell.',
+  instruction:'Double the original gauge length from 100 to 200 mm. Read engineering strain and stress at both lengths with the same extension and pull.',
   controls:[control('gauge','Original gauge length','mm',50,250,5),control('extension','Gauge extension','mm',.01,.6,.01),control('area','Original area','mm²',20,200,5),control('force','Load cell','kN',1,12,.5)],
   defaults:{gauge:100,extension:.12,area:50,force:6},
   presets:[preset('Longer gauge',{gauge:200}),preset('Wider coupon',{area:100}),preset('Same strain',{gauge:200,extension:.24})],
@@ -53,7 +53,7 @@ export function tensileCycle(E:number,yieldStress:number,peak:number,t:number) {
 const recovery=measurementRig({
   id:'05-02',title:'The mark that stays behind',
   question:'The load cell reads zero again. Are the gauge marks back where they started?',
-  instruction:'Run one stretch and release. Lower the peak strain until the return line meets the origin. Compare the unloading slopes.',
+  instruction:'Set maximum strain to 0.08%, then to 0.25%. Replay each pull. At zero stress compare the remaining strain and final gauge length.',
   controls:[control('peak','Maximum strain','%',.01,.8,.005),control('yield','Yield stress','MPa',100,500,5),control('modulus','Young’s modulus','GPa',50,220,5),control('length','Original length','mm',50,300,10)],
   defaults:{peak:.25,yield:250,modulus:200,length:100},
   presets:[preset('Elastic return',{peak:.08}),preset('First yield',{peak:.125}),preset('Higher yield stress',{yield:400})],
@@ -62,7 +62,7 @@ const recovery=measurementRig({
   limit:'Real metals can work-harden. Prescribing a force above this ideal plastic plateau would leave no static solution in this model.',
   sources:[tension,plasticity],
   formula:eq`\sigma_{\max}=\min(E\epsilon_{\max},\sigma_y),\quad \epsilon_p=\epsilon_{\max}-\frac{\sigma_{\max}}E`,
-  symbols:'Young’s modulus E and yield stress σᵧ enter in Pa. Peak and permanent strain εₚ are fractions in the equations. Readouts show percent.',
+  symbols:'Young’s modulus E and yield stress σᵧ enter in Pa. Peak strain εₘₐₓ and permanent strain εₚ are fractions in the equations. Readouts show percent.',
   derive:'An elastic line of slope E reaches the yield stress at σᵧ/E. Further extension adds plastic strain without increasing stress in this model. On the way back only the elastic part returns. Subtract its length on the strain axis.',
   counterexample:'A spring with a low modulus can deflect farther than a stiffer spring yet fully recover. The yield strain decides whether a permanent set remains.',
   solve:(v,t)=>{
@@ -86,15 +86,17 @@ export function tiePair(v:Values,t=1) {
   const length=positive(v.length)/1000
   const kA=axial(200e9,positive(v.areaA)*1e-6,length),kB=axial(70e9,positive(v.areaB)*1e-6,length)
   const gap=nonnegative(v.slack)/1000,F=nonnegative(v.load)*1000*range(t)
-  const threshold=kA*gap,engaged=F>threshold
-  const delta=engaged?(F+kB*gap)/(kA+kB):F/kA
-  const a=kA*delta,b=engaged?kB*(delta-gap):0
-  return {kA,kB,threshold,engaged,delta,a,b}
+  const threshold=kA*gap,excess=transitionGap(F,threshold),engaged=excess>0
+  // Split the additional load directly. Subtracting two nearly equal
+  // extensions can otherwise give a tiny compression in a tension-only tie.
+  const b=engaged?excess*kB/(kA+kB):0
+  const a=F-b,delta=a/kA
+  return {kA,kB,threshold,engaged,excess,delta,a,b}
 }
 const pair=measurementRig({
   id:'05-03',title:'The tie that takes up slack',
   question:'Two rods hold one guided end plate. When does the second rod start to carry load?',
-  instruction:'Increase the pull and watch both rod forces. Close the gap at the second clevis, then compare the force split at the same total load.',
+  instruction:'Hold the total pull fixed. Reduce slack at B from 0.05 mm to zero. How much force moves from A to B when the free travel disappears?',
   controls:[control('slack','Slack at B','mm',0,.4,.01),control('load','Total pull','kN',0,10,.1),control('areaA','Area of A','mm²',60,200,5),control('areaB','Area of B','mm²',60,240,5),control('length','Active rod length','mm',300,800,10)],
   defaults:{slack:.05,load:6,areaA:80,areaB:160,length:500},
   presets:[preset('Tight clevis',{slack:0}),preset('Below engagement',{load:1}),preset('Matched stiffnesses',{slack:0,areaA:70,areaB:200})],
@@ -114,7 +116,10 @@ const pair=measurementRig({
       metrics:[metric('A','Force in A','kN',z.a/1000,4),metric('B','Force in B','kN',z.b/1000,4),metric('extension','Plate travel','mm',z.delta*1000,5),metric('threshold','Engagement pull','kN',z.threshold/1000,4),metric('kA','Stiffness A','kN/mm',z.kA/1e6,3),metric('kB','Stiffness B','kN/mm',z.kB/1e6,3)],
       plots:[plot('Load shared by two ties','Total pull','kN','Tie force','kN',[pointSeries('A',line('a')),pointSeries('B',line('b'))],current)],
       description:`At ${fmt(current,4)} kN total pull the plate moves ${fmt(z.delta*1000,5)} mm. Rod A carries ${fmt(z.a/1000,4)} kN and B carries ${fmt(z.b/1000,4)} kN.`,
-      feedback:!z.engaged?'The pin has taken up at most the free travel. Only A can carry a nonzero force here.':v.slack?`Rod B stretches only ${fmt(z.delta*1000-v.slack,5)} mm. A has been stretching since the pull began.`:'Both rods extend equally. Their force ratio now equals the stiffness ratio.'
+      feedback:!current&&!v.slack?'Both ties are just taut at zero force. They share the first increase in pull according to stiffness.':
+        z.excess===0?'The pin just reaches the end of the slot. B still carries zero force. Both ties share the next increase in pull.':
+        !z.engaged?'The pin still has free travel. Only A can carry force until the slot runs out.':
+        v.slack?`Rod B stretches only ${fmt(z.b/z.kB*1000,5)} mm. A has been stretching since the pull began.`:'Both rods extend equally. Their force ratio now equals the stiffness ratio.'
     }
   }
 })
@@ -134,8 +139,8 @@ export function driveShaft(v:Values,t=1) {
 }
 const twist=measurementRig({
   id:'05-04',title:'The coupling misses its index',
-  question:'The shaft passes its shear check. Can the far coupling still turn too little under load?',
-  instruction:'Increase outside diameter until the twist stays under 2°. Then bore the center to reduce mass. Keep peak shear below 65 MPa.',
+  question:'The shaft passes its shear check. Can the far coupling still lag the motor by more than 2°?',
+  instruction:'Compare outside diameters of 20 and 24 mm. For each one, check peak shear against 65 MPa and angular lag against 2°.',
   controls:[control('outer','Outside diameter','mm',14,32,.5),control('bore','Bore as share of OD','%',0,80,5),control('torque','Applied torque','N·m',0,160,5),control('length','Shaft length','m',.4,1.2,.05),control('modulus','Shear modulus','GPa',60,90,1)],
   defaults:{outer:20,bore:0,torque:100,length:.8,modulus:80},
   presets:[preset('Thin wall',{outer:28,bore:75}),preset('Shorter shaft',{length:.4}),preset('Longer drive',{length:1.1,torque:140,outer:30,bore:75})],
@@ -153,8 +158,8 @@ const twist=measurementRig({
       metrics:[metric('stress','Peak shear','MPa',stress,3),metric('twist','Angular lag','°',z.degrees,4),metric('mass','Shaft mass','kg',z.mass,4),metric('wall','Wall thickness','mm',z.wall*1000,3),metric('inner','Bore','mm',z.inner*1000,3),metric('J','Polar moment','mm⁴',z.J*1e12,2)],
       plots:[plot('Separate design limits','Outside diameter','mm','Fraction of limit','',[series('Shear',14,32,d=>rate(d).stress/65e6),series('Twist',14,32,d=>rate(d).degrees/2),pointSeries('Limit',[[14,1],[32,1]])],v.outer),plot('Twist along the shaft','Station','m','Angle','°',[pointSeries('Angular lag',[[0,0],[v.length,z.degrees]])])],
       description:`At ${fmt(v.torque*t)} N·m, peak shear is ${fmt(stress,3)} MPa and angular lag is ${fmt(z.degrees,4)}°. The ${fmt(v.outer)} mm shaft weighs ${fmt(z.mass,4)} kg.`,
-      feedback:!v.torque||!t?'With no torque the coupling has no angular lag. Advance the load to compare the two limits.':stress>65?'The section is over the shear criterion. Shortening it cannot lower this stress. Increase polar moment or reduce torque.':z.degrees>2?'The shear check passes. The coupling still lags too far. Compare a larger diameter with a shorter unsupported drive length.':'Both elastic criteria pass at this torque. Check the mass before removing more material.',
-      warning:stress>65?'Elastic trial above the 65 MPa exercise limit. No failure or permanent deformation is predicted here.':undefined
+      feedback:!v.torque||!t?'With no torque the coupling has no angular lag. Advance the load to compare the two limits.':transitionGap(stress,65)>0?'The section is over the shear criterion. Shortening it cannot lower this stress. Increase polar moment or reduce torque.':transitionGap(z.degrees,2)>0?'The shear check passes. The coupling still lags too far. Test a larger diameter at the required shaft length.':'Both elastic criteria pass at this torque. Check the mass before removing more material.',
+      warning:transitionGap(stress,65)>0?'Elastic trial above the 65 MPa exercise limit. No failure or permanent deformation is predicted here.':undefined
     }
   },
   challenge:{
@@ -164,14 +169,15 @@ const twist=measurementRig({
     answer:{outer:24,bore:0},
     alternate:{outer:32,bore:80,length:1.1,torque:140},
     review:'A solid 24 mm drive gives 36.84 MPa and 1.759° at 2.823 kg. For the longer drive I keep a 32 mm envelope and bore it to 25.6 mm. That gives 36.86 MPa and 1.815° at 2.484 kg. I would check the wall at the coupling and measure lag under torque before accepting the design.',
+    tradeoff:'A 23.5 mm solid shaft weighs 2.707 kg and twists 1.914°. On the longer drive, keeping the 80% bore ratio and trimming the outside to 31.5 mm cuts mass to 2.407 kg. Twist rises to 1.933°, leaving little allowance for further softening.',
     check:(v,twist)=>{
       if(v.modulus!==80||Math.abs(v.length-(twist?1.1:.8))>1e-9||v.torque!==(twist?140:100))
         return {pass:false,reason:twist?'Set 140 N·m over 1.10 m and restore G to 80 GPa.':'Use 100 N·m, 0.80 m and G = 80 GPa.'}
       if(!twist&&v.outer>26)return {pass:false,reason:'The original housing limits the outside diameter to 26 mm.'}
       const q=driveShaft(v)
-      if(q.stress>65e6)return {pass:false,reason:'The outside fiber exceeds 65 MPa. Increase the material’s moment arm.'}
-      if(q.degrees>2)return {pass:false,reason:`Shear passes but lag reaches ${fmt(q.degrees,4)}°. Increase polar moment without changing the required length.`}
-      if(q.mass>(twist?2.7:3))return {pass:false,reason:'The shaft is too heavy. A larger bore removes material close to the axis first.'}
+      if(transitionGap(q.stress,65e6)>0)return {pass:false,reason:'The outside fiber exceeds 65 MPa. Increase the material’s moment arm.'}
+      if(transitionGap(q.degrees,2)>0)return {pass:false,reason:`Shear passes but lag reaches ${fmt(q.degrees,4)}°. Increase polar moment without changing the required length.`}
+      if(transitionGap(q.mass,twist?2.7:3)>0)return {pass:false,reason:'The shaft is too heavy. A larger bore removes material close to the axis first.'}
       return {pass:true,reason:`The design gives ${fmt(q.stress/1e6,3)} MPa, ${fmt(q.degrees,4)}° and ${fmt(q.mass,4)} kg. Each is within its exercise limit.`}
     }
   }

@@ -1,6 +1,6 @@
 {
   "id": "01-01",
-  "version": "019c734be34d2689",
+  "version": "d36daf57f3582216",
   "title": "The impossible delivery",
   "chapters": [
     {
@@ -43,7 +43,7 @@
           "seconds": 3,
           "sensor": 0
         },
-        "fraction": 0.3333333333333333
+        "fraction": 1
       }
     },
     {
@@ -105,7 +105,16 @@
           "seconds": 3,
           "sensor": 2
         },
-        "fraction": 1
+        "fraction": 1,
+        "comparison": {
+          "first": "Millimeters",
+          "second": "Meters",
+          "preset": {
+            "speed": 0.6,
+            "seconds": 3,
+            "sensor": 1
+          }
+        }
       }
     },
     {
@@ -137,7 +146,8 @@
         "A mark on the belt gives you an independent check.",
         "Suppose the roller spins against a jammed belt.",
         "The encoder can keep counting while the carton stands still.",
-        "If you saw that, where would you put a second sensor?"
+        "If you saw that, where would you put a second sensor?",
+        "Mount a light gate at the delivery point. A carton must cross it to count."
       ],
       "figure": {
         "camera": "diagram",

@@ -15,7 +15,7 @@ export default [
  ],
  reason:d('At fixed heat rate, a stronger spring clip lowers only the contact resistance. What happens to the drop within the unchanged pad?','It stays the same.','It grows to keep the temperature difference across the full stack fixed.','The problem fixes sink temperature and power. The source temperature is free to fall when the contact improves.','Which two factors multiply to give the drop through the pad alone?'),
  example:{
-  brief:'A 28 W module sits on an 80 cm² pad, 1.8 mm thick, with conductivity 1.5 W/(m·K). A joint adds 0.35 K/W. The heat sink base stays at 39 °C. Find module temperature and compare two improvements.',
+  brief:'A 28 W module sits on an 80 cm² pad, 1.8 mm thick, with conductivity 1.5 W/(m·K). A joint adds 0.35 K/W. The heat sink base stays at 39 °C. Find module temperature. Compare doubling the pad conductivity with cutting the joint resistance to 0.20 K/W.',
   estimate:'The joint alone costs nearly 10 degrees at this heat rate. Even a perfect pad would leave the module near 49 °C.',
   model:'Use one-dimensional steady conduction. All 28 W reaches the fixed-temperature sink. Treat the stated joint resistance as the combined interface value.',
   steps:[
@@ -72,7 +72,7 @@ export default [
  investigate:'Set the case to 45 °C and the walls to 92 °C. Use 350 cm² and emissivity 0.75. Compare the emitted, absorbed and net rates. Lower emissivity to 0.30 and then lower the walls below 45 °C.',
  explain:[
   'Surfaces above absolute zero emit radiation. Our case sees a much larger black enclosure in every outward direction. The incoming irradiation is set by wall temperature, even if the nearby air is cooler.',
-  'Use absolute temperature in both fourth powers. The difference is Tₛ⁴ − Tᵥ⁴, where the second temperature belongs to the enclosure. Raising the temperature difference itself to the fourth power would discard the direction of heat flow.',
+  'Use absolute temperature in both fourth powers. The difference is Tₛ⁴ − T𝓌⁴, where the second temperature belongs to the enclosure wall. Raising the temperature difference itself to the fourth power would discard the direction of heat flow.',
   'For this diffuse gray surface, thermal absorptivity equals emissivity. A single factor multiplies the difference between the outgoing and incoming blackbody rates.',
   'When only part of a hot object is visible, geometry and reflections matter. Visible color alone cannot supply an infrared emissivity.',
  ],
@@ -100,7 +100,7 @@ export default [
  objective:'Predict a powered cooldown and decide whether a single exponential can explain a temperature record.',
  encounter:'A camera leaves a hot stage and enters a cooler room. Recording stops, but its electronics still draw power. The case cools rapidly and then seems to settle above room temperature.',
  prediction:d('With a steady internal heat load and no radiation, can this case cool all the way to room temperature?','No. At room temperature convection would remove none of the continuing heat input.','Yes. A long enough cooldown always reaches air temperature.','The final temperature must let the surface reject the ongoing power. A positive heat rate needs a positive rise above air.','Set the case equal to the air and evaluate the heat loss at that instant.'),
- investigate:'Use 500 cm² fins, h = 25 W/(m²·K), emissivity 0, power 12 W, air 24 °C and initial case 72 °C. Compare the remaining excess temperature at 40, 80 and 120 s. Then set power to zero and compare the eventual temperature.',
+ investigate:'Use 500 cm² fins, h = 25 W/(m²·K), emissivity 0, power 12 W, air 24 °C and initial case 72 °C. Set Record length to 120 s. Compare the case temperature at 40, 80 and 120 s. Repeat at zero power. How does each last reading differ from the temperature the case will eventually reach?',
  explain:[
   'One temperature represents the whole body. Thermal capacity C tells how many joules raise that temperature by a kelvin. The rate of stored energy change equals power in minus convection and radiation out.',
   'With radiation off, the conductance G = hA is constant. The balance is C dT/dt = P − G(T − Tₐ). Set the derivative to zero to find equilibrium T∞ = Tₐ + P/G.',
@@ -109,7 +109,7 @@ export default [
  ],
  reason:d('The same fan and surface cool a case with twice the thermal capacity at constant power. What changes?','The time constant doubles while equilibrium stays fixed.','Equilibrium doubles while the time constant stays fixed.','Thermal capacity affects how much energy a change of temperature takes. At equilibrium there is no net storage rate.','Set dT/dt to zero. Does C remain in the balance?'),
  example:{
-  brief:'A 60 J/K camera starts at 72 °C in 24 °C air and dissipates 12 W. It exposes 200 cm² of base plus 500 cm² of fins at 80% efficiency. With h = 25 W/(m²·K), estimate case temperature after 80 s.',
+  brief:'A camera with thermal capacity 60 J/K starts at 72 °C in 24 °C air. Its electronics still supply 12 W. It exposes 200 cm² of base plus 500 cm² of fins at 80% efficiency. With h = 25 W/(m²·K), estimate case temperature after 80 s.',
   estimate:'The initial loss exceeds the power supply. The case should cool toward a limit above 24 °C. Check how many time constants fit into the record.',
   model:'Use one temperature, constant properties and steady air conditions. Neglect radiation and fin thermal mass. Use the given effective area throughout the cooling interval.',
   steps:[
