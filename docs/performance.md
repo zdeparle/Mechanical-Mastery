@@ -25,7 +25,7 @@ Use decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and
 
 ## Private sync budget
 
-For a separate sizing exercise, suppose every learner uses an account, averages one 100 kB compressed document, makes 20 uncached reads and commits 10 writes a month, including sign-ins. Assume one simple operation per read and one advanced operation per upload. The actual count depends on sessions, retries, contention and edit frequency. Each committed change rewrites the account document. Account traffic through the function and other platform resources also have limits.
+For a separate sizing exercise, suppose every learner uses an account, averages one 100 kB compressed document, makes 20 uncached reads and commits 10 writes a month, including sign-ins. Assume one simple operation per read and one advanced operation per upload. The actual count depends on sessions, retries, contention and edit frequency. A weak HTTP validator can add one metadata read per attempted change. If all ten uploads need that check, the simple-operation totals below rise to 3,000 and 30,000 respectively. Each committed change rewrites the account document. Account traffic through the function and other platform resources also have limits.
 
 | Monthly accounts | Stored | Blob downloads | Simple operations | Advanced operations |
 | ---: | ---: | ---: | ---: | ---: |
