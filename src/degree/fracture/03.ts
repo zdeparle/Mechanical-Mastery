@@ -47,9 +47,9 @@ export default {
         {text:'The result is 180√(π × 0.003) ≈ 17.475 MPa·√m.'},
       ],check:'A crack of twice the total length would raise intensity to about 24.71 MPa·√m.'},
     {kind:'choice',correct:2,options:[
-        {text:'Using a peak stress always gives a precise conservative bound.',feedback:'Double counting a geometric effect gives no controlled estimate of the intended solution.'},
-        {text:'The dimensions of Y must change from length to stress.',feedback:'Y is dimensionless for the stated formulation.'},
-        {text:'The reference stress has changed and a concentration may have been counted twice.',feedback:'The geometry solution is tied to a particular loading and normalization.'},
+        {text:'The peak stress gives a precise upper bound.',feedback:'Double counting a geometric effect gives no controlled estimate of the intended solution.'},
+        {text:'The revised Y has units of stress.',feedback:'Y is dimensionless for the stated formulation.'},
+        {text:'The concentration may have been counted twice.',feedback:'The geometry solution is tied to a particular loading and normalization.'},
       ],prompt:'A handbook gives a Y factor based on remote gross-section tension. A report instead uses peak stress at the same modeled hole and multiplies by that Y. What is the main concern?',hint:'Check what geometric influence is already built into the calibrated factor.',
       solution:[
         {text:'Recover the stress definition used for the given crack and hole geometry.'},

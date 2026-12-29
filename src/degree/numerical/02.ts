@@ -198,19 +198,19 @@ print(j, row)`,
     {
       kind: 'choice',
       prompt:
-        'A nonsingular system has a relative residual of 10⁻⁹ and a compatible norm condition number 10¹². What does the simple relative bound prove?',
+        'For Ax = b with A nonsingular and b nonzero, a candidate y gives ‖b − Ay‖/‖b‖ = 10⁻⁹. The corresponding norm condition number is 10¹². What follows for ‖x − y‖/‖x‖?',
       hint: 'A bound can be much larger than the actual error.',
       options: [
         {
-          text: 'The forward error must be tiny.',
+          text: 'It is bounded above by 10⁻⁹.',
           feedback: 'The condition factor can overwhelm the small residual.',
         },
         {
-          text: 'The relative forward error is exactly 1000.',
+          text: 'It is exactly 1000.',
           feedback: 'Multiplication gives an upper bound. Equality depends on direction.',
         },
         {
-          text: 'The bound is 1000 and does not certify a small relative error.',
+          text: 'It is at most 1000.',
           feedback: 'A sharper calculation is required to assess this solution.',
         },
       ],

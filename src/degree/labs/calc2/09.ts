@@ -86,15 +86,15 @@ export default {
       'What conclusion about the scan is supported?',
       [
         [
-          'The coarse model is adequate because the first and last readings match.',
+          'Accept both areas because the end points coincide.',
           'A repeated endpoint checks closure while supplying no new interior information.',
         ],
         [
-          'Eight measured directions guarantee the minimum physical area for every possible profile.',
+          'Treat the eight rays as a lower bound for the area of the physical profile.',
           'An unobserved indentation could lie between rays.',
         ],
         [
-          'The coarse interpolation fails its check. The refined area supports the threshold under the specified model.',
+          'Accept just the refined area for the modeled profile.',
           'The residual criterion and the modeled area answer different questions.',
         ],
       ],

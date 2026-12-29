@@ -48,7 +48,7 @@ export default {
       ],check:'The same answer follows from the cosine law at q₂ = π radians.'},
     {kind:'choice',correct:1,options:[
         {text:'Yes, because the task uses one planar rigid body.',feedback:'A planar body still has three independent pose coordinates.'},
-        {text:'No, a third independent task direction generally needs more mobility or a relaxed requirement.',feedback:'Two independent joint rates can generate at most two independent output directions at an instant.'},
+        {text:'No, because two angles cannot span three task directions.',feedback:'Two independent joint rates can generate at most two independent output directions at an instant.'},
         {text:'Yes, if the motors are sufficiently powerful.',feedback:'Torque capability cannot add a missing kinematic direction.'},
       ],prompt:'A two-revolute planar arm has a rigid tool fixed to its second link. A task asks for arbitrary x, y and heading in a neighborhood. Can this arm generally control all three independently?',hint:'Compare the local number of joint directions with the independent output directions.',
       solution:[

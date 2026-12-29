@@ -28,7 +28,7 @@ export default {
       correct:1,
       options:[
         {text:'Y is undetermined even with exact readings because the two rows are proportional.',feedback:'The coefficient difference 0.001 is nonzero. In exact arithmetic it makes the equations independent.'},
-        {text:'Exact readings determine Y, but the stated reading errors can change its inferred value by as much as 40 N.',feedback:'Subtracting the rows leaves 0.001Y. The right-side difference can move by 0.040 N before division.'},
+        {text:'Exact readings fix Y, but the errors can shift it by 40 N.',feedback:'Subtracting the rows leaves 0.001Y. The right-side difference can move by 0.040 N before division.'},
         {text:'The worst error in Y is 0.040 N because the two input errors add.',feedback:'That is the uncertainty in b₂ − b₁. The slope converting this signal to Y is a thousand.'},
         {text:'The two errors cancel because subtracting the equations removes X.',feedback:'Opposite-signed reading errors reinforce under subtraction. A common identical offset would be a different assumption.'},
       ],
@@ -73,12 +73,12 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'An integration method is tested on an exact smooth benchmark. The absolute errors for 40, 80 and 160 equally spaced subintervals are 0.032, 0.008 and 0.002 J respectively. Which inference is supported by this evidence?',
+      prompt:'A smooth benchmark is integrated over a fixed interval with 40, 80 and 160 equal subintervals. Absolute errors are 0.032, 0.008 and 0.002 J respectively. Which inference is supported?',
       correct:0,
       options:[
-        {text:'Across these refinements the observed error scales like the square of interval width. A different input still needs testing.',feedback:'Each halving of width reduces the error by a factor of four, consistent with order two in this range.'},
-        {text:'The method must be exact for every quadratic function.',feedback:'Observed convergence on one smooth test cannot establish polynomial exactness for every input.'},
-        {text:'The error falls linearly with width because each refinement doubles the number of intervals.',feedback:'First-order behavior would halve error as width halves. Here it falls fourfold.'},
+        {text:'The observed error scales with the square of the subinterval width.',feedback:'Each halving of width reduces the error by a factor of four, consistent with order two in this range.'},
+        {text:'The method integrates quadratic functions exactly.',feedback:'Observed convergence on one smooth test cannot establish polynomial exactness for every input.'},
+        {text:'Halving the interval width approximately halves the observed error.',feedback:'First-order behavior would halve error as width halves. Here it falls fourfold.'},
         {text:'A noisy experiment with 320 intervals is guaranteed to have error 0.0005 J.',feedback:'That extrapolation assumes the same dominant error and data quality. Noise or nonsmooth behavior can change the pattern.'},
       ],
       hint:'Compare successive errors as a ratio. Match that ratio to the effect of halving width on a power of h.',
@@ -126,10 +126,10 @@ export default {
       prompt:'A straight-line fit with a free intercept gives residuals, measured minus fitted, of +2, −1, −2, −1 and +2 N at five equally spaced settings in increasing order. Repeat sweeps in both directions reproduce the pattern. What is the strongest next step supported by these observations?',
       correct:3,
       options:[
-        {text:'Accept the line because the residuals add to zero.',feedback:'Unweighted least squares with a free intercept enforces a zero residual sum even when the shape is poorly modeled.'},
+        {text:'Accept the line on the strength of a zero residual sum.',feedback:'Unweighted least squares with a free intercept enforces a zero residual sum even when the shape is poorly modeled.'},
         {text:'Add a constant offset of 2 N so both endpoint errors vanish.',feedback:'The same shift would worsen the negative middle residuals and would destroy the fitted zero mean.'},
         {text:'Fit separate loading and unloading lines immediately.',feedback:'The pattern repeats in both directions. The observations do not yet indicate a direction-dependent bias.'},
-        {text:'Investigate curvature and compare a physically justified alternative on independent settings.',feedback:'Repeated positive ends and a negative middle suggest a systematic shape error that a zero mean can hide.'},
+        {text:'Test a curved fit on independent reference settings.',feedback:'Repeated positive ends and a negative middle suggest a systematic shape error that a zero mean can hide.'},
       ],
       hint:'Compare residual signs across the range and across sweep directions. Which proposed remedy targets the observed structure?',
       solution:[
@@ -191,7 +191,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'An automated check in meters accepts two lengths when their difference is no larger than the greater of an absolute tolerance of 2 × 10⁻⁶ m and a relative tolerance of 0.003 times the larger magnitude. The code now stores both lengths in micrometers. Which tolerance pair preserves the numerical comparison in exact arithmetic, including near zero?',
+      prompt:'A program in meters accepts two lengths when the absolute difference is at most the greater of 2 × 10⁻⁶ m and 0.003 times the larger length magnitude. The program now stores both lengths in micrometers. Which absolute and relative tolerances preserve the comparison in exact arithmetic, including near zero?',
       correct:1,
       options:[
         {text:'Absolute 2 in micrometers, relative 3000.',feedback:'A relative tolerance is a fraction. Scaling it with the lengths would relax the test by another factor of one million.'},
@@ -242,9 +242,9 @@ export default {
       prompt:'A program samples the continuous residual r(x) = (x − 2)²(x − 5) over the interval [0, 6]. It detects opposite endpoint signs and passes that interval to ordinary bisection. Which conclusion is justified about finding all roots?',
       correct:0,
       options:[
-        {text:'The bracket confirms at least one root. A sign-change search alone can miss the root at x = 2.',feedback:'A double factor gives zero without changing sign there. The sign-changing root is x = 5.'},
+        {text:'Bisection can skip x = 2 despite a valid starting bracket.',feedback:'A double factor gives zero without changing sign there. The sign-changing root is x = 5.'},
         {text:'Exactly one root exists since opposite endpoint signs imply uniqueness.',feedback:'Continuity with opposite signs guarantees existence. Multiple roots can still lie in the interval.'},
-        {text:'Bisection must find x = 2 first because it is the smaller root.',feedback:'The first midpoint is 3. Its sign is the same as the left endpoint, so the left portion can be discarded immediately.'},
+        {text:'Bisection reaches x = 2 first as the smaller root.',feedback:'The first midpoint is 3. Its sign is the same as the left endpoint, so the left portion can be discarded immediately.'},
         {text:'There is no valid bracket because one root has even multiplicity.',feedback:'The sign change at x = 5 provides a valid bracket for one root even though another only touches zero.'},
       ],
       hint:'Evaluate the residual immediately on either side of each factor’s zero, and identify what an endpoint sign test can see.',
@@ -296,7 +296,7 @@ export default {
         {text:'Discard the second reading at 0.10 s because the shorter file restores the expected format.',feedback:'This silently selects one value even though the record supplies no reason to prefer it.'},
         {text:'Average the duplicate force readings because the two time stamps match.',feedback:'Averaging presumes replicate measurements of one state. The file does not establish that interpretation.'},
         {text:'Ignore the conflict because the duplicate interval has zero width.',feedback:'The duplicate readings can affect the slopes and areas of both adjacent nonzero intervals.'},
-        {text:'Preserve both conflicting rows, flag the file and obtain a documented resolution before treating the impulse as unique.',feedback:'A timestamp conflict violates the given contract. Resolve whether it represents a duplicate, a true jump or a clock problem before selecting the integration rule.'},
+        {text:'Require a documented resolution with both original rows preserved.',feedback:'A timestamp conflict violates the given contract. Resolve whether it represents a duplicate, a true jump or a clock problem before selecting the integration rule.'},
       ],
       hint:'Compare the impulse obtained from each possible single reading at 0.10 s. A zero-width interval does not settle its neighboring segments.',
       solution:[

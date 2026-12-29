@@ -40,7 +40,7 @@ export default {
     num('A log has 45 attempts. Exactly 80% pass every check. How many accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
       t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),
     decide('An operator suggests buying a faster motor because a job feels slow. Which record most directly tests the proposed explanation?',[
-      ['The largest motor speed in a catalog.','A catalog misses other parts of the job.'],['Start and finish times for motion, review, retries and file handling on the same jobs.','Matched events show how much of the occupied interval the motor could change.'],['The number of folders waiting at noon.','A queue alone cannot identify its cause.']],1,'Find the fraction of time exposed to the proposed change.',[
+      ['The highest motor speed available for this carriage.','A catalog misses other parts of the job.'],['Per-job times from carriage travel through file review.','Matched events show how much of the occupied interval the motor could change.'],['A daily count of jobs still waiting at noon.','A queue alone cannot identify its cause.']],1,'Find the fraction of time exposed to the proposed change.',[
       t('Observe the handoffs before attributing the delay to a component.')],'Keep unusually slow jobs in the record.'),
     num('A serial station currently averages 120 s per accepted sheet. How many minutes must be removed from a batch of 36 to reach 90 s per accepted sheet?','Batch reduction','min',18,.001,'Sum the time saved on all sheets.',[
       t('36 × (120 − 90) = 1,080 s = 18 min.')],'The batch would fall from 72 to 54 min.')

@@ -57,8 +57,8 @@ export default {
       correct:1,
       options:[
         {text:'It equals the axial stress because the plane normal is parallel to the load.',feedback:'The first projection is one, but the direction of slip lies perpendicular to the load.'},
-        {text:'It is zero because the traction is normal to the plane.',feedback:'The slip direction is perpendicular to the plane normal. With the load along that normal the tangential component vanishes.'},
-        {text:'It is half the axial stress because every admissible slip direction gives the maximum Schmid factor.',feedback:'The maximum value requires a special pair of projections. A valid in-plane direction can still receive zero shear.'},
+        {text:'It vanishes because the plane carries normal traction with no tangential component.',feedback:'The slip direction is perpendicular to the plane normal. With the load along that normal the tangential component vanishes.'},
+        {text:'It equals half the axial stress because this direction maximizes the Schmid factor.',feedback:'The maximum value requires a special pair of projections. A valid in-plane direction can still receive zero shear.'},
         {text:'The calculation is invalid because the slip direction is outside the plane.',feedback:'The direction dot product with [1, 1, 1] is 1 − 1 + 0 = 0. It lies in the plane.'},
       ],
       hint:'Check the slip direction against the plane normal. Then project the applied uniaxial stress onto both directions.',
@@ -104,10 +104,10 @@ export default {
       prompt:'A transformation chart records 5% and 95% transformed at 2 and 18 s during an isothermal hold at 570 °C. A different trace passes through 570 °C six seconds after continuous cooling starts at the same initial austenite condition. Which conclusion follows from these data alone?',
       correct:0,
       options:[
-        {text:'The continuous trace needs a matching cooling record or a kinetic model.',feedback:'The fraction depends on the temperature history. A time measured at a fixed temperature does not describe that path.'},
+        {text:'The hold data leave the continuously cooled fraction undetermined.',feedback:'The fraction depends on the temperature history. A time measured at a fixed temperature does not describe that path.'},
         {text:'The continuous trace is 50% transformed at that point.',feedback:'Six seconds is the log-time midpoint of this hold interval. That position does not determine the transformed fraction even during a hold.'},
-        {text:'The continuous trace must lie between 5% and 95% there.',feedback:'Those limits describe a specimen held at 570 °C, whereas the other specimen reaches the temperature at six seconds.'},
-        {text:'Transformation must begin two seconds after crossing 570 °C.',feedback:'The specimen continues to cool after the crossing. The induction time recorded at constant temperature need not apply.'},
+        {text:'The continuous trace lies between 5% and 95% there.',feedback:'Those limits describe a specimen held at 570 °C, whereas the other specimen reaches the temperature at six seconds.'},
+        {text:'Transformation begins two seconds after the trace crosses 570 °C.',feedback:'The specimen continues to cool after the crossing. The induction time recorded at constant temperature need not apply.'},
       ],
       hint:'Identify what starts each clock and what happens to temperature after it starts.',
       solution:[
@@ -138,7 +138,7 @@ export default {
       options:[
         {text:'The lattice spacing fell along the scattering direction.',feedback:'The decrease in angle reduces its sine. The spacing must increase at fixed order and wavelength.'},
         {text:'The axial stress must have increased in tension.',feedback:'A thermal expansion could also increase the spacing. The measurement direction and reference state matter.'},
-        {text:'The spacing of the sampled planes increased, with its causes unresolved.',feedback:'Bragg’s relation fixes the direction of change. A stress-free spacing at the same temperature would help separate the contributions.'},
+        {text:'The sampled spacing increased for a still undetermined reason.',feedback:'Bragg’s relation fixes the direction of change. A stress-free spacing at the same temperature would help separate the contributions.'},
         {text:'The cubic unit cell grew equally along all three axes.',feedback:'One spacing is a directional observation. Applied load can distort a previously cubic lattice.'},
       ],
       hint:'Compare the sines of the two Bragg angles. Then identify everything that might change the spacing.',

@@ -120,11 +120,11 @@ export default {
           'Its wrong links and missing marks prevent acceptance under the stated rule.',
         ],
         [
-          'Advance method 2 to the reserved challenge and retain the block results.',
+          'Advance method 2 because it wins per accepted job.',
           'It clears the routine criteria, though the time benefit varies by block.',
         ],
         [
-          'Declare that confirmation saves time for every operator.',
+          'Conclude that confirmation saves time for each operator.',
           'It costs more time per usable file in two blocks. These synthetic records cannot establish a universal effect.',
         ],
       ],

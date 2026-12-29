@@ -52,7 +52,7 @@ export default {
       [0.02222222,'That allows one reading error per corrected force. Each corrected force is itself a difference.']
     ]),
     decide('How should the three matched Reynolds numbers be classified under this equivalence rule?',[
-      ['All three match because the Reynolds numbers were controlled.','Matching one similarity parameter does not force the balance results to agree. Support interference can also differ.'],
+      ['The low, middle and high pairs all pass.','Matching one similarity parameter does not force the balance results to agree. Support interference can also differ.'],
       ['16000 is unresolved, 24000 passes and 32000 fails.','The middle gap remains below tolerance at either error extreme. Even the smallest high-pair discrepancy is too large.'],
       ['The low and middle pairs both pass, and the high pair is unresolved.','The low nominal gap overlooks uncertainty. The high gap cannot be removed by the stated reading errors.']
     ],1,

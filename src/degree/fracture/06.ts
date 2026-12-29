@@ -55,7 +55,7 @@ export default {
       ],check:'Substituting 5000 cycles reproduces the supplied plastic amplitude.'},
     {kind:'choice',correct:1,options:[
         {text:'The sum predicts greater damage when overloads occur first.',feedback:'The equation has no sequence-dependent state to represent that effect.'},
-        {text:'The predicted sum is identical, although physical lives can differ.',feedback:'Reordering the same terms preserves the sum. Actual material response can retain history.'},
+        {text:'The predicted damage sum stays the same.',feedback:'Reordering the same terms preserves the sum. Actual material response can retain history.'},
         {text:'The sum can no longer be evaluated for the second history.',feedback:'Both histories supply all required histogram counts and corresponding life data.'},
       ],prompt:'Two tests use the same cycle counts, ranges and means in different orders. Under a linear damage sum with fixed life data, what changes?',hint:'Consider whether the order of terms changes their arithmetic sum.',
       solution:[

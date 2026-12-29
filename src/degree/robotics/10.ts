@@ -59,13 +59,13 @@ print(round(v, 5), round(a, 4))`,output:'1.40625 2.7063',explain:'Speed scales i
     {kind:'choice',correct:2,options:[
         {text:'Double the travel duration and keep the hold pose.',feedback:'This lowers motion-related demand but leaves the stationary moment unchanged.'},
         {text:'Use a smoother endpoint polynomial only.',feedback:'Smoothness cannot supply static support torque.'},
-        {text:'Reduce the gravity moment arm or provide a verified counterbalance.',feedback:'Either changes the torque needed at the required hold, subject to reviewing the rest of the motion.'},
+        {text:'Reduce the required holding torque by counterbalancing.',feedback:'Either changes the torque needed at the required hold, subject to reviewing the rest of the motion.'},
       ],prompt:'At a mandatory stationary hold, gravity torque alone is 14 N·m while the sustained joint rating is 10 N·m. Which proposed change addresses the deficit in this model?',hint:'At a stationary hold both velocity and acceleration vanish.',
       solution:[
         {text:'The stationary demand is the gravity and any other sustained load contribution.'},
         {text:'The stated rating is exceeded by 4 N·m. A viable remedy changes that demand or the available sustained capacity.'},
       ],check:'After introducing a counterbalance, check the opposite poses and braking states for changed demands.'},
-    {kind:'number',label:'Largest admissible path acceleration in s⁻²',unit:'',value:3,abs:0.005,slips:[
+    {kind:'number',label:'Largest admissible path acceleration',unit:'s⁻²',value:3,abs:0.005,slips:[
         {value:-2,feedback:'This is the smallest admissible acceleration, attained at the upper torque bound.'},
       ],prompt:'At one fixed path state joint torque in N·m equals −2s̈ + 4. Allowed torque lies between −2 and +8 N·m. Find the largest permitted s̈ in inverse seconds squared.',hint:'As path acceleration increases the torque decreases. The lower torque bound sets the maximum acceleration.',
       solution:[

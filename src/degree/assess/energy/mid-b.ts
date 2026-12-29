@@ -12,7 +12,7 @@ export default {
         {text:'Rank the listed coefficients without adjustment.',feedback:'The denominators include different electrical loads.'},
         {text:'Use the larger rated cooling capacity as a proxy for lower daily energy.',feedback:'Capacity is a rate limit. It does not describe how efficient the machine is at the imposed loads.'},
         {text:'Average the two coefficients and divide peak cooling by the result.',feedback:'A shared coefficient cannot distinguish the alternatives and a peak hour does not specify a day.'},
-        {text:'Evaluate the same cooling profile with common electrical boundaries, counting all required auxiliaries and idle loads.',feedback:'The delivered service is held fixed and each complete electrical total can then be compared.'},
+        {text:'Compare all electrical loads over the same cooling schedule.',feedback:'The delivered service is held fixed and each complete electrical total can then be compared.'},
       ],
       hint:'Mark the service point and the purchase meter on a sketch of each installation.',
       solution:[
@@ -46,6 +46,7 @@ export default {
       ],
       hint:'Use the entropy drop of the stream to determine the minimum heat rejection.',
       solution:[
+        {text:'A kelvin of cooling at 420 K supplies the same heat as a kelvin near 330 K. The colder step carries more entropy per joule. Integrate heat divided by the local absolute temperature to find the entropy the environment must receive.',math:String.raw`-\Delta\dot S_{\rm liquid}=\int_{330}^{420}\frac{8}{T}\,dT=8\ln(420/330)\ \mathrm{kW/K}`},
         {text:'The ideal device rejects heat at 300 K to balance the stream entropy change.',math:String.raw`\dot Q_0=300(8)\ln(420/330)`},
         {text:'Subtract reversible rejection from the source cooling.',math:String.raw`\dot W_{\max}=8[90-300\ln(420/330)]\approx141.2\ \mathrm{kW}`},
       ],
@@ -57,7 +58,7 @@ export default {
       correct:1,
       options:[
         {text:'The polynomial proves the operating point is stable at 78%.',feedback:'A smooth fitted value is not independent low-flow evidence.'},
-        {text:'The prediction is outside the supported map. Obtain low-flow performance and stability information before accepting it.',feedback:'Both efficiency and operation at the point are unconfirmed by the specified data.'},
+        {text:'The fit cannot validate either performance or stability at 1.8 kg/s.',feedback:'Both efficiency and operation at the point are unconfirmed by the specified data.'},
         {text:'The point is proved unstable because it is outside the measured interval.',feedback:'Missing data alone do not establish where instability begins.'},
         {text:'Use the 2.0 kg/s efficiency unchanged because the speed matches.',feedback:'Efficiency can vary along a speed line. Clamping the coordinate hides the extrapolation.'},
       ],
@@ -94,13 +95,14 @@ export default {
       hint:'Write the pump outlet enthalpy and list the two heat additions and two work outputs.',
       solution:[
         {text:'Net work is the sum of the stage drops less pump input.',math:String.raw`w=(3420-2850)+(3500-2420)-20=1630\ \mathrm{kJ/kg}`},
+        {text:'Trace where heat enters the working fluid. The pump has already supplied 20 kJ/kg by shaft work when the fluid reaches the boiler. The second heat input starts at the first turbine exit.',math:String.raw`q_{\rm in}=\underbrace{3420-(160+20)}_{\rm boiler}+\underbrace{3500-2850}_{\rm reheat}=3890\ \mathrm{kJ/kg}`},
         {text:'Boiler feed h is 180 kJ/kg. Include reheat.',math:String.raw`\eta=100\frac{1630}{3420-180+3500-2850}=41.90\%`},
       ],
       check:'The condenser rejects 2260 kJ/kg. The difference between 3890 supplied and 2260 rejected equals the net 1630 kJ/kg.',
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'In an unfired combined plant the gas turbine burns fuel, a recovery exchanger transfers exhaust heat to a steam loop and the steam loop produces additional shaft work. Both cycles and the exchanger are inside the efficiency boundary. Which energy input belongs in the denominator of overall fuel-to-net-electric efficiency?',
+      prompt:'A combined plant burns fuel in a gas turbine. An unfired heat recovery unit transfers exhaust heat to a steam loop that produces additional shaft work. Both cycles and the recovery unit lie inside the efficiency boundary. Which input belongs in the denominator of overall fuel-to-net-electric efficiency?',
       correct:2,
       options:[
         {text:'Fuel energy plus heat transferred to steam.',feedback:'Heat passed between the two included cycles is already part of the fuel energy ledger.'},
@@ -151,10 +153,10 @@ export default {
       prompt:'A regenerative gas-turbine study predicts turbine exhaust at 630 K and compressor discharge at 670 K before heat exchange. No external heat or work is supplied to a proposed passive recuperator. Can it preheat the compressor discharge using this exhaust?',
       correct:0,
       options:[
-        {text:'No. The exhaust is colder at the inlets, so the intended preheating direction is unavailable.',feedback:'A passive exchanger cannot deliver heat from the colder inlet stream to the hotter inlet stream in this two-stream setting.'},
+        {text:'No. The exhaust enters colder than the compressed air.',feedback:'A passive exchanger cannot deliver heat from the colder inlet stream to the hotter inlet stream in this two-stream setting.'},
         {text:'Yes. A large enough area permits a temperature reversal.',feedback:'Greater area approaches the passive exchanger limit. It cannot reverse the sign of the driving temperature difference.'},
         {text:'Yes. The large exhaust heat capacity alone guarantees useful preheat.',feedback:'Capacity rate limits the amount transferred after the direction is established.'},
-        {text:'No. Recuperation always requires both streams at the same pressure.',feedback:'A separating wall permits heat transfer at different pressures. The temperature ordering is the issue.'},
+        {text:'No. The streams would have to be at equal pressure.',feedback:'A separating wall permits heat transfer at different pressures. The temperature ordering is the issue.'},
       ],
       hint:'Compare inlet temperatures before using an effectiveness relation.',
       solution:[

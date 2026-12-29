@@ -47,10 +47,10 @@ export default {
         {text:'The intact area is 120(0.35) = 42 mm².'},
       ],check:'Adding 42 and 78 mm² recovers the mapped original area.'},
     {kind:'choice',correct:0,options:[
-        {text:'Progressive cyclic growth followed by ductile tearing of the final ligament is plausible.',feedback:'Different regions can record different stages of the same event.'},
-        {text:'Every visible line records one complete machine startup.',feedback:'Cycle-to-mark correspondence requires independent evidence about scale and loading.'},
-        {text:'The entire fracture must have occurred at once because dimples are present.',feedback:'Ductile surface features can form during final separation after substantial prior damage.'},
-      ],prompt:'A field of microscopic striations leads into a small dimpled area. Which interpretation fits both observations while preserving uncertainty?',hint:'Compare an earlier growth mechanism with the final loading of the remaining section.',
+        {text:'Cyclic growth may have preceded final ductile tearing.',feedback:'Different regions can record different stages of the same event.'},
+        {text:'Each line records a complete machine start.',feedback:'Cycle-to-mark correspondence requires independent evidence about scale and loading.'},
+        {text:'Dimples establish that the entire break occurred at once.',feedback:'Ductile surface features can form during final separation after substantial prior damage.'},
+      ],prompt:'A field of microscopic striations leads into a small dimpled area. What sequence best accounts for both observations?',hint:'Compare an earlier growth mechanism with the final loading of the remaining section.',
       solution:[
         {text:'Connect the progressive region to its likely origin and examine whether the observed front geometry is consistent with the load direction.'},
         {text:'Test the remaining-section demand and compare with the duty history and material state.'},

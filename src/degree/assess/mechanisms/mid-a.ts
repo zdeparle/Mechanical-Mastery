@@ -131,13 +131,13 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'An ideal in-line slider-crank has finite rod length exceeding its crank radius. At an outer dead center the rod and crank are collinear. For a finite axial slider force and a quasistatic model with no friction or inertia, what follows about the instantaneous drive torque associated with that force?',
+      prompt:'An in-line slider-crank has a connecting rod longer than the crank radius. At outer dead center the links are collinear and a finite nonzero axial force acts on the slider. Under ideal frictionless quasistatic conditions, what torque is associated with that force?',
       correct:1,
       options:[
         {text:'It reaches its largest magnitude because the slider is farthest from the pivot.',feedback:'A long radial distance alone supplies no moment. The line of action passes through the pivot.'},
-        {text:'It is zero at that pose, even though the rod can carry a finite force.',feedback:'The slider displacement derivative vanishes. Virtual work gives zero torque contribution for a finite axial force.'},
+        {text:'It vanishes because the rod force passes through the crank pivot.',feedback:'The slider displacement derivative vanishes. Virtual work gives zero torque contribution for a finite axial force.'},
         {text:'A finite torque there establishes an unlimited output load capacity.',feedback:'The inverse force calculation divides by a vanishing velocity ratio. The singular model cannot establish load capacity.'},
-        {text:'The axial rod force must also vanish.',feedback:'A collinear force can transmit axial load with zero moment about the crank center.'},
+        {text:'Zero torque requires the axial rod force to vanish too.',feedback:'A collinear force can transmit axial load with zero moment about the crank center.'},
       ],
       hint:'Evaluate the slider displacement derivative at the collinear pose before trying to invert the mechanical advantage.',
       solution:[

@@ -45,7 +45,7 @@ export default {
       t('Divide 3800 by 5000 and convert to 76%.')],
       'The electric yield alone is 40%.',[[40,'Include heat delivered to the useful process.']]),
     decide('A report credits all recoverable heat to production even during hours when the process is shut down. What correction is needed for an annual useful-energy calculation?',[
-      ['Use the installed heat exchanger rating for every hour.','Rated capability alone does not establish useful delivery.'],['Integrate actual useful heat delivery over operating time, accounting for any storage.','The credited service must reach a load and should be counted once.'],['Discard the power exported during those hours.','Electricity can remain a delivered service when heat demand falls.']],1,'Trace heat to the recipient over time.',[
+      ['Use the installed heat exchanger rating for every hour.','Rated capability alone does not establish useful delivery.'],['Count useful heat when delivered, including stored heat.','The credited service must reach a load and should be counted once.'],['Discard the power exported during those hours.','Electricity can remain a delivered service when heat demand falls.']],1,'Trace heat to the recipient over time.',[
       t('Use metered useful delivery and account for changes in stored energy over the reporting period. Heat dumped to the sink belongs with rejection.')],
       'Separate design capability from realized operation.')
   ],

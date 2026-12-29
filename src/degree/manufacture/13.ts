@@ -41,7 +41,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
       ],check:'The difference between visits and new units is the retest load of about 10.9 per hour. Retests recover good parts while consuming bench time.'},
   ],
   practice:[
-    {kind:'number',label:'Good parts per hour',unit:'',value:54,abs:0.01,slips:[
+    {kind:'number',label:'Good part rate',unit:'parts/h',value:54,abs:0.01,slips:[
         {value:63,feedback:'That rate needs 70 arrivals per hour, more than the first stage can supply.'},
         {value:60,feedback:'This counts the units reaching stage two before its rejects leave.'},
       ],prompt:'A first stage accepts 75 starts per hour at most, of which 80 percent advance. Stage two can accept 70 per hour and passes 90 percent. No rework or other loss occurs. Find maximum long-run good output per hour.',hint:'Determine how many arrivals stage two can actually receive.',
@@ -59,7 +59,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
     {kind:'choice',correct:2,options:[
         {text:'Multiply by availability twice to represent startup losses.',feedback:'No separate startup loss estimate follows from the single availability figure.'},
         {text:'Divide the scheduled-hour rate by availability and call it scheduled output.',feedback:'This might estimate a running-hour rate if the underlying time definitions agree.'},
-        {text:'Use the logged scheduled-hour rate directly for comparable future conditions.',feedback:'It already includes the time lost to the recorded stops.'},
+        {text:'Apply the logged rate directly under comparable conditions.',feedback:'It already includes the time lost to the recorded stops.'},
       ],prompt:'A supervisor multiplies a supplier’s logged average rate per scheduled hour by machine availability. The log already counts stopped minutes in its denominator. Which correction is justified?',hint:'Trace the units and time basis before applying a loss factor.',
       solution:[
         {text:'A rate per running hour can be converted to a scheduled-hour rate using the fraction of time running.'},

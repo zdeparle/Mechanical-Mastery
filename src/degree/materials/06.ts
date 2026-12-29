@@ -13,10 +13,10 @@ export default {
       t('An endpoint answers what is in a phase. The position of the overall composition between the endpoints tells us how much of each phase is present. A second solid may appear on cooling across a solvus as the solubility in the first falls.')),
     s('Derive the inverse lever rule',
       t('Suppose α and β coexist with compositions Cα and Cβ, with Cα less than Cβ. Name the fractions fα and fβ on a mass basis. Total mass and mass of B give two independent equations.',String.raw`f_\alpha+f_\beta=1,\qquad C_0=f_\alpha C_\alpha+f_\beta C_\beta`),
-      t('Eliminate one fraction. Each fraction uses the distance from the overall composition to the opposite endpoint. If the alloy composition approaches Cα, the α fraction approaches one.',String.raw`f_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha},\qquad f_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`),
-      t('The same algebra on a mole-fraction axis returns molar amounts on that chosen basis. To obtain volume fractions from mass fractions, divide each mass by its phase density and normalize. Do not identify a micrograph area fraction directly with a mass fraction.')),
+      t('Substitute fα = 1 − fβ in the B balance. The result C₀ − Cα = fβ(Cβ − Cα) gives fβ directly. The numerator measures distance to the opposite endpoint. If the alloy composition approaches Cα, the α fraction approaches one.',String.raw`f_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha},\qquad f_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`),
+      t('On a mole-fraction axis, the same algebra returns fractions of the total moles on that basis. Multiply by the total amount to find moles in each phase. To obtain volume fractions from mass fractions, divide each mass by its phase density and normalize. Do not identify a micrograph area fraction directly with a mass fraction.')),
     s('Track a packet of liquid across a eutectic',
-      t('In a simple eutectic system a liquid at the eutectic composition can transform into two solid phases at one temperature under equilibrium conditions. For an alloy on the α-rich side, primary α forms before the remaining liquid reaches the eutectic composition.'),
+      t('In a simple eutectic system a liquid at the eutectic composition can transform into two solid phases at one temperature under equilibrium conditions. For an overall composition between the α endpoint at the reaction temperature and the eutectic composition, primary α forms first. The remaining liquid then reaches the eutectic composition. Farther to the α-rich side the last liquid can disappear above the reaction temperature.'),
       t('Immediately above the reaction, find the fractions of primary α and remaining liquid. In an idealized microstructure with no redistribution afterward, that remaining liquid becomes the eutectic constituent. It contains both α and β. Immediately below, use the α–β tie line to recover total fractions of each solid.'),
       t('Equilibrium assumes sufficient redistribution. During rapid solidification, diffusion through an earlier solid may be too slow and its composition can vary from core to edge. A phase diagram supplies a reference for the direction of change. It supplies no grain size or cooling time.'))
   ],
@@ -28,7 +28,7 @@ export default {
     ex('Identify the striped constituent','Use a hypothetical eutectic with Cα = 10, Cₑ = 60 and Cβ = 90 wt% B. An alloy has C₀ = 30. Neglect further solid-state changes.',[
       t('Above the eutectic, the residual liquid fraction is (30 − 10)/(60 − 10) = 0.40. The other 0.60 is primary α.'),
       t('Below the eutectic, the total β fraction is (30 − 10)/(90 − 10) = 0.25. The eutectic contains this 0.25 β plus 0.15 α on the whole-specimen basis.')],
-      'The β fraction inside the striped material is 0.25/0.40 = 0.625.'),
+      'The β fraction inside the striped material is 0.25/0.40 = 0.625. The tie line applied to the last liquid alone gives (60 − 10)/(90 − 10) = 0.625 as an independent check.'),
     ex('Change the reporting basis','A solid contains 50 mass% of each phase. Densities are 4.0 and 8.0 g/cm³. Find the volume fraction of the denser phase, assuming additive phase volumes and no voids.',[
       t('Choose 8.0 g of each phase. Their volumes are 2.0 and 1.0 cm³.'),
       t('The denser phase occupies 1.0/3.0 = 0.333 of the volume.')],
@@ -38,8 +38,8 @@ export default {
     num('A two-phase alloy has C₀ = 42 wt% B. The α and β endpoints are 30 and 70 wt% B. Find mass percent β.','β fraction','%',30,.05,'Use the lever arm from α to the overall composition.',[
       t('The ratio is (42 − 30)/(70 − 30) = 0.30, giving 30%.')],
       'Most of the alloy is α because C₀ is closer to the α endpoint.',[[70,'That is the α fraction.']]),
-    decide('At a fixed temperature inside one α + β field, the bulk composition moves toward the β endpoint. What changes in equilibrium at this pressure?',[
-      ['The β amount increases while both phase compositions stay at their endpoints.','The same tie line now carries different weights.'],['Both phases must become equally richer in B.','At this temperature the boundary intersections have not changed.'],['The phase fractions stay fixed.','Then the original composition balance would still apply.']],0,'Hold the horizontal tie line fixed.',[
+    decide('At fixed temperature and pressure, a binary alloy remains in the α + β region. As bulk composition moves toward the β end of the tie line, what changes?',[
+      ['The β fraction rises at fixed phase compositions.','The same tie line now carries different weights.'],['Both phases gain the same fraction of solute.','At this temperature the boundary intersections have not changed.'],['The proportions of α and β stay fixed.','Then the original composition balance would still apply.']],0,'Hold the horizontal tie line fixed.',[
       t('The endpoints fix the phase compositions. A larger fraction of the B-rich phase is required to raise the average.')],
       'This argument holds until the edge of the two-phase field.'),
     num('A 3.00 kg alloy just above a eutectic has primary α at 5 wt% B and liquid at 45 wt% B. The alloy contains 15 wt% B. How much liquid remains?','Liquid mass','kg',.75,.001,'Compute its fraction before multiplying by mass.',[
@@ -53,6 +53,6 @@ export default {
     ['Sketch the two tie lines and label the primary and eutectic mass fractions.','Find the total mass fraction of β and independently reconstruct the bulk B composition.','A representative random metallographic section gives 18% β area. Compare to an appropriate prediction and discuss sampling.'],
     [t('Above the reaction, (28 − 8)/(48 − 8) gives 0.500 liquid. Half the specimen is primary α and the rest becomes eutectic in this model.'),
      t('Below, the β mass fraction is (28 − 8)/(88 − 8) = 0.250. The reconstructed composition is 0.75 × 8 + 0.25 × 88 = 28 wt% B.'),
-     t('The β volume fraction is (0.25/6)/(0.75/4 + 0.25/6) = 0.1818. The 18% area estimate agrees closely with this expectation for representative sections. Compare multiple fields and section locations before claiming a precise match.')]),
+     t('The β volume fraction is (0.25/6)/(0.75/4 + 0.25/6) = 0.1818. Across randomly positioned sections, integrating the β areas through the thickness recovers the β volume. For equal-area fields this makes the expected area fraction 18.18%, close to the measured 18%. Compare multiple fields and section locations before claiming a precise match.')]),
   readings:[reading("DoITPoMS · Phase Diagrams and Solidification","https://www.doitpoms.ac.uk/tlplib/phase-diagrams/index.php",'Follow a cooling path through a two-phase field and locate the tie lines.'),reading("MIT OpenCourseWare · 35. Binary Phase Diagrams: Limited Solubility","https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/solid-solutions/35-binary-phase-diagrams-limited-solubility/",'Distinguish an invariant reaction from the adjoining two-phase regions.'),reading("DoITPoMS · Solidification of Alloys","https://www.doitpoms.ac.uk/tlplib/solidification_alloys/index.php",'Identify where diffusion in the growing solid can change the observed composition profile.')]
 } satisfies Week

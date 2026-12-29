@@ -39,7 +39,7 @@ export default {
       prompt:'A vertical rectangular inspection cover is completely below the surface of a static liquid of constant density. Initially the gas over the liquid and the dry side of the cover are at the same pressure. Raise only the gas pressure over the liquid, holding the free-surface elevation fixed. How does the resultant net pressure force change?',
       correct:3,
       options:[
-        {text:'The force is unchanged because the depth profile stays linear.',feedback:'The slope stays constant, but there is a new uniform term on one side.'},
+        {text:'The force stays unchanged under the linear depth profile.',feedback:'The slope stays constant, but there is a new uniform term on one side.'},
         {text:'The force increases and its line moves deeper.',feedback:'Adding the same increment everywhere gives proportionately more weight to the shallower end.'},
         {text:'The force increases through the original center of pressure.',feedback:'Uniform pressure has its own line of action at the area centroid.'},
         {text:'The force increases and its line moves toward the area centroid.',feedback:'The added component acts above the old resultant, at the centroid itself.'},
@@ -168,7 +168,7 @@ export default {
       correct:1,
       options:[
         {text:'The outlet tangential speed is unchanged because torque vanishes.',feedback:'The moment arm of tangential momentum also changes.'},
-        {text:'The outlet tangential speed doubles with unchanged specific angular momentum.',feedback:'The angular momentum flux is mass flow times radius times tangential speed.'},
+        {text:'Tangential speed doubles at fixed angular momentum per unit mass.',feedback:'The angular momentum flux is mass flow times radius times tangential speed.'},
         {text:'The outlet tangential speed halves to preserve angular velocity.',feedback:'The channel does not impose solid-body rotation.'},
         {text:'The outlet tangential speed vanishes because there are no vanes.',feedback:'Existing angular momentum can pass through a vaneless channel.'},
       ],

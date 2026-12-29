@@ -22,13 +22,13 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'Two vectors u and v are linearly independent. A proposed replacement stores only a = u + v and b = u − v. What happens to the set of reachable linear combinations and to uniqueness of their coefficients?',
+      prompt:'Two real vectors u and v are linearly independent. A proposed replacement stores a = u + v and b = u − v. How does this affect their span and the uniqueness of coefficients?',
       correct:3,
       options:[
         {text:'The span loses one direction because both replacements contain u.',feedback:'Sharing a nonzero component does not establish dependence. The sign difference on v matters.'},
         {text:'The span is unchanged, but some targets in the span have several coefficient pairs in a and b.',feedback:'A redundant pair would have a nontrivial zero combination. Recovering u and v from two vectors still requires two independent directions.'},
         {text:'The span gains a third direction because b contains a subtraction.',feedback:'Every sum or difference of u and v is already in their span. No third independent direction is created.'},
-        {text:'The span is unchanged, and every vector in it has a unique coefficient pair in the new vectors.',feedback:'Adding and subtracting the stored vectors recovers twice u and twice v. Their independence is preserved.'},
+        {text:'The span stays fixed with a unique coefficient pair for each target in it.',feedback:'Adding and subtracting the stored vectors recovers twice u and twice v. Their independence is preserved.'},
       ],
       hint:'Recover u and v from a and b. Then test a general zero combination of the replacement vectors.',
       solution:[
@@ -74,9 +74,9 @@ export default {
       prompt:'A nonzero row vector a imposes the constraint ax = 1 on real input vectors. Assume one solution x₀ is known. What exactly describes the reachable set of all solutions?',
       correct:0,
       options:[
-        {text:'It is x₀ plus the nullspace of a. Differences of solutions form a subspace.',feedback:'Adding any homogeneous solution preserves ax = 1. Subtracting x₀ from any solution produces a homogeneous solution.'},
+        {text:'It is the translate x₀ + null(a).',feedback:'Adding any homogeneous solution preserves ax = 1. Subtracting x₀ from any solution produces a homogeneous solution.'},
         {text:'It is the nullspace of a itself.',feedback:'Every null vector produces zero on the right. The specified right side is one.'},
-        {text:'It is a subspace because every solution can be written using a fixed point and direction vectors.',feedback:'The set excludes the zero vector and is not closed under multiplication by zero.'},
+        {text:'A fixed offset plus a span defines a subspace.',feedback:'The set excludes the zero vector and is not closed under multiplication by zero.'},
         {text:'It is the span of x₀ together with the nullspace of a.',feedback:'Arbitrary multiples of x₀ change the right-hand side. Its coefficient has to remain one.'},
       ],
       hint:'Subtract a particular solution from another solution and inspect the right-hand side of the new equation.',
@@ -125,7 +125,7 @@ export default {
       correct:1,
       options:[
         {text:'The system has one free parameter since column three lacks a pivot.',feedback:'A parameter count describes the solution family only after consistency has been established.'},
-        {text:'The system is inconsistent. The last row requires zero to equal one.',feedback:'The augmented column contains a pivot unsupported by the coefficient columns. No assignments can satisfy that row.'},
+        {text:'There is no solution because the last row requires 0 = 1.',feedback:'The augmented column contains a pivot unsupported by the coefficient columns. No assignments can satisfy that row.'},
         {text:'There is a unique solution because every row has a pivot.',feedback:'The last pivot belongs to the augmented column. Read the last equation before counting variables.'},
         {text:'The zero vector satisfies every row because all leading coefficient rows have zero right-hand sides.',feedback:'The zero vector still produces zero in the last row, where the required value is one.'},
       ],
@@ -173,9 +173,9 @@ export default {
       prompt:'A real matrix A has five rows and three columns and has rank two. Two independent left-null vectors u and v both satisfy uᵀb = vᵀb = 0 for a measured b in five dimensions. Does this guarantee that Ax = b is consistent?',
       correct:2,
       options:[
-        {text:'Yes. Two checks suffice because the matrix rank is two.',feedback:'Rank counts attainable output directions. The number of independent forbidden output directions is the row count minus rank.'},
+        {text:'Yes. Rank two calls for two checks.',feedback:'Rank counts attainable output directions. The number of independent forbidden output directions is the row count minus rank.'},
         {text:'Yes. The left nullspace has dimension one, so either check would suffice.',feedback:'Three minus two gives the input nullity. The left nullspace belongs to the five-dimensional output space.'},
-        {text:'No. One further independent left-null condition is needed for a general consistency test.',feedback:'The left nullspace has dimension three. Orthogonality to just two of its independent directions can miss another incompatible output component.'},
+        {text:'No. A third independent left-null test is missing.',feedback:'The left nullspace has dimension three. Orthogonality to just two of its independent directions can miss another incompatible output component.'},
         {text:'No. A rank-two matrix cannot attain any nonzero five-component vector.',feedback:'The column space contains a plane of attainable outputs. Some nonzero measurements lie in it.'},
       ],
       hint:'Place b in output space. Compute the dimension of the orthogonal complement of the column space before counting consistency checks.',

@@ -56,7 +56,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'The ring absorbs all the power lost by the sun.',feedback:'Ring speed is zero, so its mechanical power is zero regardless of its torque.'},
         {text:'The mounting requires no strength check.',feedback:'A zero-speed mount can still transmit a substantial reaction torque.'},
-        {text:'The ring transfers torque to the housing at zero mechanical power.',feedback:'The rigid housing has no angular displacement through which that torque can do work.'},
+        {text:'The support carries torque at zero power.',feedback:'The rigid housing has no angular displacement through which that torque can do work.'},
       ],prompt:'An ideal planetary gearset has a stationary ring with a measured nonzero reaction torque. What does this mean for the ring support?',hint:'Use torque times the absolute angular velocity in the laboratory frame.',
       solution:[
         {text:'The support moment is an essential term in the external torque balance.'},

@@ -38,8 +38,8 @@ export default {
     num('A two-dimensional streamfunction is ψ = 2xy, with coordinates in meters and the factor 2 in s⁻¹. Using u = ∂ψ/∂y, find u at x = 2 m and y = 3 m.','Horizontal speed','m/s',4,.001,'Hold x fixed while differentiating with respect to y.',[
       t('Differentiation yields 2x. At x = 2 m this is 4 m/s.')],
       'The horizontal speed is constant along this vertical line.',[[6,'That is the magnitude of the other component here.']]),
-    decide('Which condition on the cylinder determines the doublet strength in the inviscid solution?',[
-      ['Zero tangential velocity everywhere.','That would impose no slip, which this solution does not enforce.'],['Zero radial velocity everywhere on the surface.','The wall admits no through-flow.'],['Zero radial velocity everywhere in the fluid.','The upstream uniform stream has a radial component at most locations.']],1,'Use the component normal to the solid boundary.',[
+    decide('Which condition fixes doublet strength for ideal potential flow past a stationary circular cylinder in a uniform stream?',[
+      ['Zero tangential velocity everywhere.','That would impose no slip, which this solution does not enforce.'],['Zero radial speed at the wall.','The wall admits no through-flow.'],['Zero radial velocity everywhere in the fluid.','The upstream uniform stream has a radial component at most locations.']],1,'Use the component normal to the solid boundary.',[
       t('At r = a require U − B/a² = 0. This gives B = Ua².')],
       'The tangential velocity remains finite and nonzero over most of the surface.'),
     num('In the noncirculating cylinder solution, free-stream speed is 12 m/s. Find the magnitude of velocity at the surface point θ = 90°.','Outer speed','m/s',24,.001,'At the wall the normal component vanishes and the tangential component doubles at the top.',[

@@ -54,8 +54,8 @@ print(replay([(1,0),(0,1)]), replay([(1,1),(0,0)]))`,output:'Referenced Fault',e
         {text:'Subtract 0.300 mm from 2.000 mm to obtain 1.700 mm.'},
       ],check:'Returning to count 500 would restore the assigned coordinate of 2.00 mm.'},
     {kind:'choice',correct:1,options:[
-        {text:'Latch the index because the pulse is shorter than the timeout signal.',feedback:'Pulse duration does not supersede the specified priority.'},
-        {text:'Enter Fault without accepting a new coordinate.',feedback:'This preserves the priority rule and avoids publishing an unverified reference.'},
+        {text:'Latch the brief index pulse before processing timeout.',feedback:'Pulse duration does not supersede the specified priority.'},
+        {text:'Enter Fault and leave the new coordinate invalid.',feedback:'This preserves the priority rule and avoids publishing an unverified reference.'},
         {text:'Latch a valid coordinate and silently clear the timeout.',feedback:'The record gives no evidence that the index arrived strictly before expiry.'},
       ],prompt:'A simulated stage is Armed. A fresh index and a timeout are reported on the same snapshot. The task specification gives timeout priority and clears validity on fault. Which result conforms?',hint:'Resolve conflicting guards before executing any ordinary transition action.',
       solution:[

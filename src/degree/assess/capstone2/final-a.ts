@@ -40,7 +40,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A sorter is tested with light and heavy blocks at low and high feed rates. Correctly routed fractions are 0.99 and 0.96 at low rate, and 0.95 and 0.83 at high rate, in light then heavy order. Find the signed change, high rate minus low rate, in the heavy-minus-light effect. Give percentage points.',
-      label:'Interaction in percentage points', unit:'', value:-9, abs:0.02,
+      label:'Interaction', unit:'percentage points', value:-9, abs:0.02,
       slips:[
         {value:9,feedback:'Keep the heavy-minus-light effect in that order at both rates.'},
         {value:-12,feedback:'The high-rate difference includes the weight effect already present at low rate.'},
@@ -72,7 +72,7 @@ export default {
       prompt:'Two sorter records carry the same assembly drawing revision. Test photographs show a metal gate in one series and a polymer gate in the other. The proposed claim concerns stopping distance. Which record must be resolved before pooling results?',
       correct:0,
       options:[
-        {text:'The installed gate identity, mass, drive settings and resulting test configuration for each series.',feedback:'These define the inertial load and commanded motion behind a stopping-distance result.'},
+        {text:'Installed gate, mass and drive settings in each series.',feedback:'These define the inertial load and commanded motion behind a stopping-distance result.'},
         {text:'Only the time at which each copy of the drawing was printed.',feedback:'A print date does not identify installed hardware.'},
         {text:'The block colors and bin names listed on the demonstration schedule.',feedback:'Classification labels cannot establish the gate dynamics.'},
         {text:'The number of supervisors who observed each series.',feedback:'Observation count cannot replace the missing article identity.'},
@@ -94,6 +94,7 @@ export default {
       ],
       hint:'Use the design labels to orient both paired differences.',
       solution:[
+        {text:'Let p be the extra time in the second period and Δ the revision saving. In the original-first order the revised trial carries p. In the reverse order the original trial carries p. Compare original minus revised in both groups.',math:String.raw`d_{OR}=\Delta-p,\qquad d_{RO}=\Delta+p`},
         {text:'The two original-minus-revised estimates contain opposite period contributions.',math:String.raw`d_{OR}=74-58=16,\qquad d_{RO}=70-62=8`},
         {text:'Equal weighting cancels the period term.',math:String.raw`\Delta=(16+8)/2=12\ \mathrm s`},
       ],
@@ -116,13 +117,13 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'The sorter needs a new gate after a jam. The service plan permits a same-part replacement only after routing and recovery checks. Which evidence entry would allow another team to reconstruct the return to service?',
+      prompt:'A sorter gate needs replacement after a jam. After a like-for-like replacement, the service plan requires routing and recovery checks before the unit may return to service. Which entry would allow another team to reconstruct that decision?',
       correct:3,
       options:[
         {text:'The new catalog number and the latest passing demonstration video.',feedback:'These omit the installed identity, failure and recovery evidence.'},
         {text:'The old run count and a statement that the gate feels smoother.',feedback:'A tactile comparison does not exercise routing and recovery.'},
         {text:'A revised drawing with the jam record removed after the repair.',feedback:'The failure and original configuration are part of the service history.'},
-        {text:'The affected unit, both gate IDs, the failure record, repair, required check traces and disposition.',feedback:'That chain links the physical change to the exact evidence supporting renewed service.'},
+        {text:'Unit and gate IDs, jam, repair, check records and decision.',feedback:'That chain links the physical change to the exact evidence supporting renewed service.'},
       ],
       hint:'Follow the failure record to the decision that returned the same unit to use.',
       solution:[
@@ -151,8 +152,8 @@ export default {
       prompt:'Three mandatory sorter checks are frozen. Routing and recovery pass on the target build. The guarded clearance interval straddles its minimum, and no concession is allowed. Which release conclusion follows?',
       correct:1,
       options:[
-        {text:'Approve because most required checks passed.',feedback:'The three conditions form a conjunction, so votes have no meaning here.'},
-        {text:'Hold release with clearance unresolved and obtain a tighter measurement or change the design.',feedback:'The covered evidence allows values on either side of the required minimum.'},
+        {text:'Release on the two successful checks.',feedback:'The three conditions form a conjunction, so votes have no meaning here.'},
+        {text:'Hold release pending evidence that clearance meets its limit.',feedback:'The covered evidence allows values on either side of the required minimum.'},
         {text:'Report a confirmed clearance failure and discard the passing records.',feedback:'The interval still contains acceptable values. Keep the independent valid evidence.'},
         {text:'Restrict use to the best observed clearance while retaining the original claim.',feedback:'An observed value cannot replace a minimum bound across the stated scope.'},
       ],
@@ -183,7 +184,7 @@ export default {
       prompt:'A team uses repeated readings with a block clamped once to certify repeatability after students replace the block. The true requirement concerns replacement. Which revision best isolates the additional variation caused by reseating?',
       correct:0,
       options:[
-        {text:'Repeat readings within each of several independent reseatings at the same target and retain their grouping.',feedback:'Within-seat scatter and changes of seat means can be compared separately.'},
+        {text:'Group repeat readings by independent seating at one target.',feedback:'Within-seat scatter and changes of seat means can be compared separately.'},
         {text:'Increase the number of readings from the original clamp position.',feedback:'A single seat cannot reveal variation among different seats.'},
         {text:'Use one new seat per different field position and combine all readings.',feedback:'Position and reseating effects would be inseparable.'},
         {text:'Replace the block repeatedly and store only the largest absolute error.',feedback:'A maximum cannot decompose within-seat and between-seat variation.'},
@@ -212,8 +213,8 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A classroom sorter makes 180 primary attempts at 1.3 s each. Twelve of the blocks also require a 2.1 s retry and three of those retries fail. Include 38 s of setup and 20 s of cleanup. There is no overlap. Find accepted blocks per minute over the complete service interval.',
-      label:'Accepted blocks per minute', unit:'', value:177*60/(180*1.3+12*2.1+58), abs:0.015,
+      prompt:'A classroom sorter makes 180 primary attempts at 1.3 s each. Exactly twelve of the blocks require a 2.1 s retry. The other blocks pass on the first attempt. Three retries fail and those blocks are rejected. Include 38 s of setup and 20 s of cleanup. There is no overlap. Find accepted blocks per minute over the complete service interval.',
+      label:'Accepted block rate', unit:'blocks/min', value:177*60/(180*1.3+12*2.1+58), abs:0.015,
       slips:[
         {value:180*60/(180*1.3+12*2.1+58),feedback:'Three blocks still lack an accepted outcome after the retries.'},
         {value:177*60/(180*1.3+12*2.1),feedback:'Setup and cleanup occupy the station as well as the block attempts.'},
@@ -221,19 +222,20 @@ export default {
       hint:'Count distinct completed blocks and charge all occupied time, including failed efforts.',
       solution:[
         {text:'Sum time spent on the entire batch.',math:String.raw`T=180(1.3)+12(2.1)+38+20=317.2\ \mathrm s`},
+        {text:'Count delivered blocks and attempts in different columns. Of 180 blocks, 168 pass immediately and nine more pass on retry. Three rejected blocks still consume service time. Their failed attempts stay in the denominator.',math:String.raw`N_{\rm accepted}=(180-12)+(12-3)=177`},
         {text:'Convert the accepted count to a rate.',math:String.raw`q=60(180-3)/317.2=33.48\ \mathrm{min}^{-1}`},
       ],
       check:'A successful retry restores a block to the accepted set. It never creates a second accepted block.',
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'The sorter enters a hold while a block is between bins. The saved request is valid, but the sensor cannot say whether that block fell into a bin during the hold. The system must never record two accepted outcomes for one block. Which recovery rule is defensible?',
+      prompt:'The sorter pauses with a block between bins. A saved request is valid, but the sensor cannot say whether the block fell into a bin during the hold. Recovery must account for that block, verify any accepted delivery and prevent duplicate acceptance. Which rule meets all three conditions?',
       correct:3,
       options:[
-        {text:'Always resend the gate command and count the next completion.',feedback:'A completed action could be repeated with a later block present.'},
+        {text:'Resend the gate command and count the next completion.',feedback:'A completed action could be repeated with a later block present.'},
         {text:'Mark the request accepted whenever a prior gate command exists.',feedback:'A command establishes intent. It supplies no evidence of actual delivery.'},
         {text:'Reset the counter and discard the unresolved identifier.',feedback:'Discarding identity prevents detection of duplicate or missing outcomes.'},
-        {text:'Retain the pending ID, reconcile physical delivery and the durable log, then permit at most one verified commit.',feedback:'Physical evidence and a unique commit rule address both delivery and duplication.'},
+        {text:'Reconcile the pending ID with the bin and log before accepting once.',feedback:'Physical evidence and a unique commit rule address both delivery and duplication.'},
       ],
       hint:'Consider a power interruption immediately after physical delivery but before recording it.',
       solution:[
@@ -253,6 +255,7 @@ export default {
       hint:'Find the signed interaction and add the four mean variances.',
       solution:[
         {text:'The heavy penalty grows with rate.',math:String.raw`D=(0.29-0.16)-(0.14-0.10)=0.09\ \mathrm{mm}`},
+        {text:'One mean has standard deviation 0.04/√4 = 0.02 mm. The four means enter the contrast with signs +1 or −1. Those signs set the direction of the effect, but their squares are all one in the independent variance sum.',math:String.raw`\operatorname{Var}(D)=\sum_{i=1}^{4}a_i^2\operatorname{Var}(\bar y_i),\qquad a_i=\pm1`},
         {text:'Each signed mean contributes the same variance.',math:String.raw`u_D=\sqrt{4(0.04^2/4)}=0.04\ \mathrm{mm},\qquad D/u_D=2.25`},
       ],
       check:'The standardized contrast alone cannot identify the mechanism behind the observed change.',
@@ -278,7 +281,7 @@ export default {
       correct:1,
       options:[
         {text:'Repeat six runs on the combined change and attribute any improvement to stiffness.',feedback:'Both candidate causes still change together.'},
-        {text:'Cross both plate versions with both speeds under matched loads, measuring deflection and missed bins with replication.',feedback:'The separate and joint interventions can test the predicted mechanism and its consequence.'},
+        {text:'Repeat all four plate and speed combinations under matched loads.',feedback:'The separate and joint interventions can test the predicted mechanism and its consequence.'},
         {text:'Retire the original assembly and compare the new results with the design target.',feedback:'Performance against a target cannot isolate which intervention mattered.'},
         {text:'Measure free vibration of the new plate alone and infer the earlier missed-bin count.',feedback:'An isolated mode measurement cannot establish routing under the original conditions.'},
       ],
@@ -292,7 +295,7 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A sorter retains raw records for 30 operating days. Each day has 720 jobs. All keep 12 kB of summary data. Exactly 5% also keep a 1.8 MB trace. There are two complete copies including the original. Find the steady storage load in decimal GB, excluding indexes and compression.',
-      label:'Storage in decimal GB', unit:'', value:4.4064, abs:0.0001,
+      label:'Storage', unit:'GB', value:4.4064, abs:0.0001,
       slips:[
         {value:2.2032,feedback:'Account for both complete copies of the retained records.'},
         {value:3.888,feedback:'Summary data are retained for successful and traced jobs alike.'},
@@ -316,6 +319,7 @@ export default {
       solution:[
         {text:'Error limits the upper endpoint.',math:String.raw`v\le(0.24-0.04)/0.005=40`},
         {text:'Service time limits the lower endpoint.',math:String.raw`v\ge120/(4.2-0.8)=35.294\ldots,\quad n=40-36+1=5`},
+        {text:'Test the adjacent excluded settings. At 35 mm/s the time is about 4.23 s, just over its limit. At 41 mm/s the error reaches 0.245 mm. The integer endpoints 36 and 40 both count, including equality at the error limit.'},
       ],
       check:'The evidence covers speeds 36 through 40 mm/s only within the stated model and operating domain.',
     }},

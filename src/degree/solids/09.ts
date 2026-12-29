@@ -14,10 +14,10 @@ export default {
     {title:'Ask for the displacement at one point',steps:[
       {text:'Introduce a trial force Q at the point and in the direction of the desired displacement. For bending let M₀ be the moment from real loads and m the bending diagram per unit Q. Use the same supports and sign convention in both problems.',math:String.raw`M=M_0+Qm,\qquad \left.\frac{\partial U}{\partial Q}\right|_{Q=0}=\int\frac{M_0 m}{EI}\,dx`},
       {text:'This form of Castigliano’s theorem gives displacement along the trial force. Differentiate before removing a dummy force. To find a rotation use a dummy couple. Retain any axial or torsional contributions when those actions are significant.'},
-      {text:'The product M₀m can be negative. A negative result means motion opposite the trial direction, even though stored energy is nonnegative. Interchanging the real and unit load locations leaves the product unchanged. This reciprocity is a useful check for a linear structure with unchanged supports.'},
+      {text:'The product M₀m can be negative. A negative result means motion opposite the trial direction, even though stored energy is nonnegative. Put unit forces at A and B in turn, with fixed directions. The two flexibility coefficients for the displacement at B caused by A and the displacement at A caused by B have the same product integral. This reciprocity checks a linear elastic structure with unchanged supports.'},
     ]},
     {title:'Release a reaction and put back its displacement condition',steps:[
-      {text:'Remove one redundant constraint while retaining a stable structure. Compute its displacement δ₀ in the direction of the external load and flexibility f in that direction. For bending, the flexibility is the integral of m²/EI and has units of length per force.'},
+      {text:'Remove one redundant constraint while retaining a stable structure. Measure the released displacement δ₀ at the restraint along the direction that closes the gap. Apply a unit load there in that same direction to obtain the flexibility f. For bending, the flexibility is the integral of m²/EI and has units of length per force.'},
       {text:'Choose an opposing support reaction R positive. A rigid support reached after a gap g requires δ₀ − fR = g. A linear spring contacted after the gap can settle another R/k. Solve the assumed contact state first.',math:String.raw`\delta_0-fR=g+\frac Rk,\qquad R=\frac{\delta_0-g}{f+1/k}`},
       {text:'A compression-only stop cannot pull the beam. If the computed force is negative, release it and verify the free displacement stays below the gap. At equality the beam just touches with zero force. Multiple contacts require a consistent set of engaged supports.'},
     ]},
@@ -28,17 +28,17 @@ export default {
       {text:'Only the common interval contributes. Expand the two linear factors and integrate.',math:String.raw`\delta_a=\frac{P}{EI}\int_0^a(L-x)(a-x)\,dx=\frac{Pa^2(3L-a)}{6EI}`},
       {text:'With P = 300 N, L = 1.0 m, a = 0.50 m and EI = 25000 N·m², the result is 1.25 mm downward.'},
     ],check:'Setting a = L recovers PL³/(3EI). A load at a produces the same tip displacement per unit force by reciprocity.'},
-    {title:'Find a prop force without tabulated reactions',prompt:'A cantilever with uniform downward load w over span L also has a rigid vertical prop at its tip with zero gap. Neglect shear deformation. Find the upward prop reaction.',steps:[
+    {title:'Find a prop force without tabulated reactions',prompt:'A cantilever of constant EI carries a uniform downward load w over span L. Its tip has a rigid vertical prop with zero gap and no settlement. Neglect shear deformation. Find the upward prop reaction.',steps:[
       {text:'Release the prop. The moment from the distributed load is −w(L − x)²/2 and the moment per downward trial force is −(L − x).'},
       {text:'The product integral gives δ₀ = wL⁴/(8EI). Integrating the squared trial diagram gives flexibility f = L³/(3EI).'},
       {text:'Set δ₀ − fR = 0. The required upward force is 3wL/8, leaving 5wL/8 vertical reaction at the clamp.'},
-    ],check:'The stiffness cancels only because both deflection contributions use the same constant EI and the target settlement is zero.'},
+    ],check:'The common factor 1/EI cancels when settlement is zero. Multiplying every section stiffness by the same factor also leaves the prop force unchanged. Moving stiffness from one part of the beam to another can change the ratio of the two integrals.'},
   ],
   practice:[
     {kind:'number',label:'Stored energy',unit:'J',value:1.8,abs:.002,prompt:'A linear elastic tie extends 1.20 mm as its force increases slowly from zero to 3.00 kN. Find stored energy with no losses.',
       hint:'Use the area below the force–extension line. One kN·mm is one joule.',slips:[{value:3.6,feedback:'The full force acts only at the final extension. Integrate over the loading path.'}],
       solution:[{text:'The mean force during extension is 1.50 kN.'},{text:'Multiply by 1.20 mm for 1.80 J of elastic work.'}],check:'Differentiating U = kδ²/2 with respect to δ recovers the final force.'},
-    {kind:'number',label:'Flexibility in mm/kN',unit:'',value:4.5,abs:.005,prompt:'A released cantilever has L = 0.90 m and EI = 54000 N·m². Find its tip displacement per downward tip force in millimeters per kilonewton.',
+    {kind:'number',label:'Flexibility',unit:'mm/kN',value:4.5,abs:.005,prompt:'A released cantilever has L = 0.90 m and EI = 54000 N·m². Find its tip displacement per downward tip force in millimeters per kilonewton.',
       hint:'Integrate the squared moment per unit tip load, then convert both numerator and denominator units.',slips:[{value:.0045,feedback:'That number is in mm per N. Each kilonewton contains 1000 N.'}],
       solution:[{text:'The flexibility is 0.9³/(3 × 54000) = 4.50 × 10⁻⁶ m/N.'},{text:'Multiplying by 1000 mm/m and 1000 N/kN gives 4.50 mm/kN.'}],check:'A 2 kN tip force would produce 9 mm under the same linear model.'},
     {kind:'choice',prompt:'A cantilever would move 2 mm downward without a stop. A compression-only stop lies 3 mm below the original tip. A compatibility calculation predicts a negative upward reaction. What is the physical state?',
@@ -47,7 +47,7 @@ export default {
       solution:[{text:'The supported solution would require tension, violating the contact law.'},{text:'Set R to zero. The beam ends 1 mm clear of the support, consistent with no force.'}],check:'Raising the stop by exactly 1 mm would cause first touch at zero reaction.'},
     {kind:'number',label:'Upward reaction',unit:'kN',value:1.5,abs:.003,prompt:'A released support point would move 8 mm downward. The structure has flexibility 3 mm/kN there. A stop with stiffness 1 kN/mm acts after 2 mm of travel. Find its upward reaction.',
       hint:'The motion left after closing the gap is shared between beam recovery and stop compression.',slips:[{value:2,feedback:'This corresponds to a rigid stop. Include the compliance of the spring.'}],
-      solution:[{text:'The 6 mm excess displacement equals R times 3 + 1 mm/kN.'},{text:'Dividing by the total 4 mm/kN gives 1.50 kN.'}],check:'The beam moves 8 − 4.5 = 3.5 mm. The stop surface moves to 2 + 1.5 = 3.5 mm.'},
+      solution:[{text:'The 6 mm excess displacement is R × (3 + 1) mm/kN, where R is expressed in kN.'},{text:'Dividing by the total 4 mm/kN gives 1.50 kN.'}],check:'The beam moves 8 − 4.5 = 3.5 mm. The stop surface moves to 2 + 1.5 = 3.5 mm.'},
   ],
   assignment:{title:'Specify a spring beneath a loaded shelf',brief:'A 2.0 m cantilever with constant EI = 40000 N·m² carries 600 N/m downward over its full length. An upward spring of stiffness 30 N/mm sits below the tip with a 6 mm gap. The spring can only push. Ignore shear deformation. Use downward displacement as positive.',
     deliverables:['Derive the free tip travel and flexibility using moment diagrams. Determine the load intensity at first contact.','Find the engaged reaction, travel and clamp reactions. Verify compatible displacements on each side of the contact.','A revised specification permits only 12 mm of tip motion at full load. Find the minimum spring stiffness at the original gap and explain why changing stiffness cannot cause earlier first touch.'],
@@ -55,7 +55,7 @@ export default {
       {text:'The released tip motion is wL⁴/(8EI) = 30 mm and f = L³/(3EI) = 0.066667 mm/N. Free travel first reaches 6 mm at 120 N/m.'},
       {text:'The engaged reaction is 24/(0.066667 + 1/30) = 240 N. Beam displacement is 30 − 16 = 14 mm. The contact surface reaches 6 + 8 = 14 mm.'},
       {text:'The clamp supplies 960 N upward and a counterclockwise couple of 1200(1) − 240(2) = 720 N·m for a beam extending rightward.'},
-      {text:'To reach 12 mm requires at least 270 N at 6 mm spring compression, so k must be at least 45 N/mm. Before first contact, stiffness contributes no force regardless of its value.'},
+      {text:'At the 12 mm limit the beam must recover 30 − 12 = 18 mm. This requires R = 18/f = 270 N. The spring compresses by 12 − 6 = 6 mm, so k must be at least 270/6 = 45 N/mm. Before first contact, stiffness contributes no force regardless of its value.'},
     ]},
   readings:[
     {title:'MIT 2.001, energy methods',url:'https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec24/',lookFor:'Watch how a trial force selects a displacement through a partial derivative.'},

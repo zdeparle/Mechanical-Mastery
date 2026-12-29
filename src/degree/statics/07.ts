@@ -25,7 +25,7 @@ export default {
     ]},
     {title:'Cut across the panel of interest',steps:[
       {text:'A section exposes the axial forces where it crosses each member. Retain whichever side has simpler external loading. Draw each positive cut force pulling the retained part toward the removed part.'},
-      {text:'Three independent plane balances can usually resolve three unknown cuts. Take moments at the intersection of two cut-force lines to remove both. If two members are parallel, a force balance perpendicular to them can isolate the third.'},
+      {text:'A planar cut gives at most three independent equations. For example, retain the left piece and let two cut members meet on the lower chord at P. The only other load is a support reaction R acting upward a distance d to the left of P. If the third member lies a height h above P and pulls horizontally right with tension T, moment balance gives −Rd − Th = 0. Thus this upper member is in compression when R > 0. Take moments at the intersection of two cut-force lines to remove both. If two members are parallel, a force balance perpendicular to them can isolate the third.'},
       {text:'Three concurrent unknown lines provide no independent moment about their common intersection. A cut through more than three unknowns can still yield one useful force if a projection or moment removes all the others. Choose the cut for the unknown you need.'},
     ]},
   ],
@@ -50,11 +50,11 @@ export default {
         {text:'With both member forces assumed tensile, vertical balance gives 4 + 0.8S = 0 in kN.'},
         {text:'The result S = −5.00 kN means compression. Its horizontal component acts 3 kN left.'},
       ],check:'A 3 kN tensile horizontal member completes the force balance.'},
-    {kind:'choice',prompt:'An unloaded joint has two horizontal members, one each way, and a single inclined member. It also sits on a roller with a known nonzero upward force. Which conclusion follows?',
+    {kind:'choice',prompt:'At an ideal truss joint two horizontal members extend in opposite directions and a diagonal slopes at 40° to horizontal. A roller pushes upward with a known nonzero force. No other load acts at the joint. Which result follows?',
       options:[
-        {text:'The inclined member carries zero because the other two are collinear.',feedback:'The support applies a vertical force at this joint. The zero-force rule requires the perpendicular external component to vanish.'},
-        {text:'The inclined member supplies a downward component.',feedback:'Neither horizontal member can balance the upward support reaction.'},
-        {text:'Both horizontal members carry equal force.',feedback:'The inclined member can supply a horizontal component, so the collinear member forces need not match.'},
+        {text:'The diagonal is a zero-force member.',feedback:'The support applies a vertical force at this joint. The zero-force rule requires the perpendicular external component to vanish.'},
+        {text:'The diagonal supplies a downward component.',feedback:'Neither horizontal member can balance the upward support reaction.'},
+        {text:'Both horizontal members have the same signed tension.',feedback:'Equal signed forces in the horizontal members would cancel. The loaded diagonal also has a horizontal component to balance.'},
       ],correct:1,hint:'Treat the roller force as part of the isolated joint. Look only at vertical equilibrium.',
       solution:[
         {text:'The upward support force must be balanced by a downward component of the inclined member. Its sign as an axial force depends on whether the member rises or falls away from the joint.'},
@@ -85,9 +85,9 @@ export default {
       'Check the zero-force case by a joint balance. Decide whether a tension-only replacement for DC could preserve the entire allowed interval.',
     ],
     review:[
-      {text:'With Q and forces in kN, moments about A give Fᵧ = 2 + 2Q/3. The remaining vertical reaction is 4 + Q/3. At C the cut diagonal points left and up with direction (−0.8, 0.6).'},
-      {text:'Vertical force balance gives the diagonal. Moments about C isolate the upper chord, whose tensile direction is left. Horizontal balance then gives the bottom chord.',math:String.raw`\begin{aligned}T_{DC}&=(Q-F_y)/0.6=(Q-6)/1.8\\ T_{DE}&=-2F_y/1.5\\ T_{BC}&=-0.8T_{DC}-T_{DE}\end{aligned}`},
-      {text:'DC is unloaded at Q = 6. Its asymmetric bounds allow 4.20 ≤ Q ≤ 9.60. The DE limit requires Fᵧ ≤ 7.50 kN, or Q ≤ 8.25 kN. Together these allow 4.20 through 8.25 kN.'},
+      {text:'The nine bars and three reactions match the twelve joint equations. Triangles ABD, BCD, CDE and CEF brace the shape. In kN and meters the whole-truss moment equation about A is 6Fᵧ = 6(2) + 4Q. Thus Fᵧ = 2 + 2Q/3, Aᵧ = 4 + Q/3 and Aₓ = 0. At C the cut diagonal points left and up with direction (−0.8, 0.6).'},
+      {text:'Vertical force balance gives the diagonal. Taking moments about C removes both DC and BC. The support is 2 m to the right and the upper chord pulls left at a height of 1.5 m, so 2Fᵧ + 1.5T = 0 for chord tension T. Horizontal balance then gives the bottom chord.',math:String.raw`\begin{aligned}T_{DC}&=(Q-F_y)/0.6=(Q-6)/1.8\\ T_{DE}&=-2F_y/1.5\\ T_{BC}&=-0.8T_{DC}-T_{DE}\end{aligned}`},
+      {text:'DC is unloaded at Q = 6. Impose −1 ≤ (Q − 6)/1.8 ≤ 2 for the diagonal. This gives 4.20 ≤ Q ≤ 9.60. At the lower endpoint the diagonal reaches its compression limit. The DE limit requires Fᵧ ≤ 7.50 kN, or Q ≤ 8.25 kN. Together these allow 4.20 through 8.25 kN.'},
       {text:'At Q = 6, the right support carries 6 kN. Joint F gives EF in 10 kN compression and CF in 8 kN tension. The vertical component at E requires CE in 6 kN tension. At C this balances the load, leaving DC unloaded. Below 6 kN the diagonal must push, which a tension-only substitute cannot do.'},
     ],
   },

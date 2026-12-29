@@ -54,9 +54,9 @@ export default {
         {text:'Its square root is 5.00 mm.'},
       ],check:'Subtracting the mean before processing would answer a different vibration-only question.'},
     {kind:'choice',correct:2,options:[
-        {text:'The two lines must now be resolved.',feedback:'The added entries contain no new measured motion. Finite-record broadening remains.'},
+        {text:'The two lines are now resolved.',feedback:'The added entries contain no new measured motion. Finite-record broadening remains.'},
         {text:'The analog Nyquist frequency has increased.',feedback:'The physical sampling interval is unchanged.'},
-        {text:'The same finite-record spectrum is sampled at more frequency points.',feedback:'A denser frequency grid can improve interpolation without adding observation time.'},
+        {text:'The existing spectrum has a finer grid.',feedback:'A denser frequency grid can improve interpolation without adding observation time.'},
       ],prompt:'A 0.50 s sampled record contains two closely spaced speed-related components. Padding it with zeros produces a denser plot of their spectrum. What has changed?',hint:'Consider how many additional independent observations of the actual motion were acquired.',
       solution:[
         {text:'Zero padding changes the length of the transformed array and therefore the displayed frequency grid.'},

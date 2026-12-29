@@ -27,7 +27,7 @@ export default {
         {text:'1204 N from combining the two component maxima',feedback:'The two maximum components occur in different states. Their combination would be an added hypothetical load case.'},
         {text:'894 N because the sum of components is higher in B',feedback:'Use the vector norm at each state. The sum of magnitudes is not a resultant.'},
         {text:'900 N because the largest measured component is horizontal',feedback:'The vertical component in state A also contributes.'},
-        {text:'About 922 N from state A',feedback:'The vector norm for A is slightly larger than the norm for B.'},
+        {text:'About 922 N from the two simultaneous readings in A',feedback:'The vector norm for A is slightly larger than the norm for B.'},
       ],
       hint:'Keep each pair of simultaneous measurements together until the force magnitude has been calculated.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A clamped joint is represented by a tensile bolt spring of stiffness kb and a compressive member spring of stiffness km. A fixed nut advance after snug creates preload without any external force. Which equivalent stiffness relates advance to preload in the elastic model?',
       correct:0,
       options:[
-        {text:'kbkm/(kb + km), since bolt extension and stack compression add for a common preload',feedback:'The displacement budget is the sum of the two positive spring deformations.'},
-        {text:'kb + km, since the bolt and stack share the same tightening displacement',feedback:'Their loaded ends move differently during tightening. The prescribed advance includes both deformations.'},
-        {text:'kb/(kb + km), the fraction of external separating force added to the bolt',feedback:'This dimensionless load fraction describes a different experiment. It cannot relate displacement directly to force.'},
-        {text:'The larger of kb and km because the stiffer part controls displacement',feedback:'The more compliant spring accommodates more of the advance under a common force.'},
+        {text:'kbkm/(kb + km) from the common preload',feedback:'The displacement budget is the sum of the two positive spring deformations.'},
+        {text:'kb + km from a common tightening displacement',feedback:'Their loaded ends move differently during tightening. The prescribed advance includes both deformations.'},
+        {text:'kb²/(kb + km) from applying the load fraction to kb',feedback:'The external load fraction controls an added separating force after assembly. The nut advance instead accommodates both bolt extension and member shortening.'},
+        {text:'The larger stiffness since it controls advance',feedback:'The more compliant spring accommodates more of the advance under a common force.'},
       ],
       hint:'Write the advance as the sum of extension and shortening magnitudes at the same preload.',
       solution:[
@@ -123,8 +123,8 @@ export default {
       options:[
         {text:'A wins for every plausible weighting.',feedback:'At w = 0.40, B has higher total benefit.'},
         {text:'B wins for every plausible weighting.',feedback:'At w = 0.70, A has higher total benefit.'},
-        {text:'There is a tie at w = 0.50 and the ranking reverses within the stated range.',feedback:'A leads for higher service-access weights and B leads for lower weights.'},
-        {text:'The criteria cannot be combined because one concerns mass.',feedback:'The specified scores already share a normalized higher-is-better direction.'},
+        {text:'The ranking reverses at w = 0.50.',feedback:'A leads for higher service-access weights and B leads for lower weights.'},
+        {text:'The mass criterion precludes using a combined score.',feedback:'The specified scores already share a normalized higher-is-better direction.'},
       ],
       hint:'Subtract the two weighted scores before evaluating individual scenarios.',
       solution:[
@@ -154,9 +154,9 @@ export default {
       correct:1,
       options:[
         {text:'The alternating stress rises and mean stress stays fixed.',feedback:'Both endpoints move together. Their difference stays fixed.'},
-        {text:'Mean stress rises while alternating stress stays fixed, consuming more of the mean-stress allowance.',feedback:'Equal shifts of both endpoints move the midpoint without changing the half-range.'},
+        {text:'Mean stress rises at fixed alternating stress, leaving less margin.',feedback:'Equal shifts of both endpoints move the midpoint without changing the half-range.'},
         {text:'Alternating stress falls because the spring operates at a higher positive preload.',feedback:'The unchanged deflection range and linear rate keep the force range fixed.'},
-        {text:'The stress screen is unchanged because only the force range matters.',feedback:'The stated screen includes a term for mean stress as well as amplitude.'},
+        {text:'The unchanged force range preserves the original stress margin.',feedback:'The stated screen includes a term for mean stress as well as amplitude.'},
       ],
       hint:'Track the two endpoints and form their sum and difference separately.',
       solution:[

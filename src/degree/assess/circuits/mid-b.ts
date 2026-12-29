@@ -151,8 +151,8 @@ export default {
       correct:2,
       options:[
         {text:'The capacitor voltage jumps directly to 5 V.',feedback:'The series resistor limits current. An instantaneous finite voltage change would require an impulse of charge.'},
-        {text:'The capacitor initially draws zero current because it already holds charge.',feedback:'Its initial voltage differs from the source voltage, so the resistor has a nonzero initial drop.'},
-        {text:'The initial resistor drop from source to capacitor is 3 V, and the capacitor voltage begins to rise.',feedback:'The capacitor retains 2 V at the switching instant. The source therefore drives positive current through the resistor.'},
+        {text:'Existing charge makes the initial capacitor current zero.',feedback:'Its initial voltage differs from the source voltage, so the resistor has a nonzero initial drop.'},
+        {text:'Capacitor voltage starts rising because the resistor initially drops 3 V.',feedback:'The capacitor retains 2 V at the switching instant. The source therefore drives positive current through the resistor.'},
         {text:'The capacitor acts as a short circuit for the first instant regardless of initial charge.',feedback:'A zero-voltage representation at the first instant applies only when the initial capacitor voltage is zero.'},
       ],
       hint:'Use the initial voltage as a state constraint before calculating the new branch current.',

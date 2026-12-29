@@ -53,10 +53,10 @@ export default {
         {text:'The motor therefore reaches 3(30) = 90 rad/s.'},
       ],check:'At that speed, dividing by three and multiplying by 20 mm recovers 600 mm/s.'},
     {kind:'choice',correct:1,options:[
-        {text:'Check the encoder count again without measuring the output.',feedback:'A repeated motor count already coexists with a downstream shift.'},
-        {text:'Measure relative tangential displacement and retained clamp while varying the reversal load at fixed temperature.',feedback:'This tests whether the shift starts near a load-dependent friction threshold.'},
-        {text:'Measure unloaded motor winding resistance only.',feedback:'It provides limited evidence about a localized mechanical shift at the mount.'},
-      ],prompt:'A stage repeats the same commanded stops with changed payload. Motor angle is repeatable, but an indicator across a mounting joint shows a permanent shift after reversal. Which test best investigates a possible cause?',hint:'A repeatable encoder constrains only one point in the load path.',
+        {text:'Repeat the encoder counts over the same reversal cycles.',feedback:'A repeated motor count already coexists with a downstream shift.'},
+        {text:'Vary reversal load and track joint slip and clamp force.',feedback:'This tests whether the shift starts near a load-dependent friction threshold.'},
+        {text:'Compare winding resistance with and without the payload.',feedback:'It provides limited evidence about a localized mechanical shift at the mount.'},
+      ],prompt:'A stage repeats commanded stops with a changed payload at fixed temperature. Motor angle repeats, but an indicator across a mounting joint shows a permanent shift after reversal. Which test best investigates a possible cause?',hint:'A repeatable encoder constrains only one point in the load path.',
       solution:[
         {text:'A permanent offset across the joint is consistent with local slip or seating. Recoverable bending alone would vanish after unloading.'},
         {text:'Independent interface and output readings under controlled force can distinguish a local event from an instrument change.'},

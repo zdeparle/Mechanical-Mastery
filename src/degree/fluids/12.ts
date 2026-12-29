@@ -41,8 +41,8 @@ export default {
     num('A large tank has surface pressure 105 kPa absolute and vapor pressure 5 kPa. The pump inlet datum is 3 m above the water. Suction loss is 1 m. Use ρ = 1000 kg/m³ and g = 10 m/s². Find NPSH available.','Available head','m',6,.001,'Convert the difference of absolute pressures into head before subtracting lift and loss.',[
       t('The pressure difference gives 10 m. The lift and losses reduce that by 3 + 1 m to 6 m.')],
       'Higher suction loss lowers available head.',[[7,'Include the suction-line loss as well as the static lift.']]),
-    decide('Two passive branches join the same upstream and downstream junctions. The branches have different lengths and diameters. What must agree at steady incompressible operation?',[
-      ['Mean speeds in the branches.','Different areas generally lead to different speeds.'],['Volume flows in the branches.','The branch flows add to the total and may differ.'],['The total head change between the two common nodes.','Both paths begin and end at the same nodal heads.']],2,'Label the upstream and downstream nodal heads once.',[
+    decide('Two passive branches with different lengths and diameters run between the same two junctions. Model each junction with one nodal head and include entry and exit losses in each path. What must agree at steady incompressible operation?',[
+      ['Mean speeds in the branches.','Different areas generally lead to different speeds.'],['Volume flows in the branches.','The branch flows add to the total and may differ.'],['Head change from node to node.','Both paths begin and end at the same nodal heads.']],2,'Label the upstream and downstream nodal heads once.',[
       t('Each path must account for the same head difference. The resistance model determines the flow in each path.')],
       'A branch pump would contribute a head rise to that path’s accounting.'),
     num('At corresponding points for a geometrically unchanged pump, assume the speed affinity laws hold. Speed increases by 20%. Find the ratio of new to old pump head.','Head ratio','',1.44,.001,'At corresponding conditions head scales with speed squared.',[

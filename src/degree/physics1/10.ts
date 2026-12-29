@@ -67,12 +67,12 @@ export default {
         {text:'The triangular load totals 600 N. Its centroid lies 2.00 m from the zero-intensity end. The point force adds 90 N·m to the clockwise moment.'},
         {text:'Take moments about the left pin and divide by the 3.00 m span.',math:String.raw`R_R=\frac{600(2)+180(0.5)}{3}\,\mathrm N=430\,\mathrm N`},
       ],check:'The left support carries 350 N, giving the correct 780 N total.'},
-    {kind:'choice',prompt:'Three initially taut vertical elastic hangers support a rigid light horizontal beam at its two ends and midpoint. A centered downward load is added. The top anchors are fixed. Which extra fact helps determine the three tension increments?',
+    {kind:'choice',prompt:'Three taut vertical hangers of known axial stiffness support a light rigid horizontal beam at its ends and midpoint. A small centered load is added. Top anchors stay fixed. After vertical force balance and one moment balance, which relation closes the incremental system?',
       options:[
-        {text:'The moment sum about a third point vanishes.',feedback:'With force balance and one moment balance satisfied, changing the moment origin supplies no new independent condition.'},
-        {text:'Each hanger must supply a third of the load.',feedback:'That would require appropriate stiffness and extension conditions. A stiffer central member could take more.'},
-        {text:'The midpoint moves by the average of the end movements, and each hanger has a known axial stiffness.',feedback:'Straightness gives compatibility. Stiffness converts those related movements into tension increments.'},
-        {text:'The total vertical reaction equals the load.',feedback:'That is the force equilibrium already used. A third independent relation is still needed.'},
+        {text:'The sum of moments about another point vanishes.',feedback:'With force balance and one moment balance satisfied, changing the moment origin supplies no new independent condition.'},
+        {text:'Each hanger takes one third of the added load.',feedback:'That would require appropriate stiffness and extension conditions. A stiffer central member could take more.'},
+        {text:'Midpoint deflection equals the mean end deflection.',feedback:'Straightness gives compatibility. Stiffness converts those related movements into tension increments.'},
+        {text:'The three tension increments sum to the added load.',feedback:'That is the force equilibrium already used. A third independent relation is still needed.'},
       ],correct:2,hint:'Ask what the rigid beam requires of the three vertical movements. Then connect those movements to forces.',
       solution:[
         {text:'All external forces are vertical to first order, so only two scalar equilibrium equations are available for the three unknown tension changes.'},
@@ -95,7 +95,7 @@ export default {
         {text:'Multiplying by the initial volume yields approximately −18.0 mL. This first-order model uses the initial volume in the denominator.'},
       ],check:'An estimate of 1482 mL for the final volume is consistent with a 1.2% compression.'},
     {kind:'number',label:'Required area',unit:'mm²',value:75,abs:0.1,
-      prompt:'A straight tie must extend by at most 0.200 mm under a centered 5.00 kN tension over a 600 mm length. Assume linear elasticity with E = 200 GPa. What minimum area satisfies this displacement criterion alone?',
+      prompt:'A straight tie of uniform cross section must extend by at most 0.200 mm under a centered 5.00 kN tension over a 600 mm length. Assume linear elasticity with E = 200 GPa. What minimum area satisfies this displacement criterion alone?',
       hint:'Rearrange the axial extension relation. The modulus is 200000 N/mm².',
       slips:[{value:15,feedback:'This equals FL/E in cubic millimeters. Divide by the allowed extension to get area.'}],
       solution:[

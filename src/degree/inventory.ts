@@ -1,3 +1,4 @@
+import {readiness} from './readiness'
 import {weeks} from './editions'
 import {investigations} from './investigations'
 import {extended} from './extended'
@@ -13,6 +14,10 @@ export function courseInventory(){
     plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
     weeklyUnits:weeks.length,courseProblems:weeks.reduce((n,row)=>n+row.problems.length,0),
     courseExamples:weeks.reduce((n,row)=>n+row.examples,0),
+    subjectsWithChecks:readiness.length,entrySkills:readiness.reduce((n,r)=>n+r.skills.length,0),
+    entryQuestions:readiness.reduce((n,r)=>n+2*r.skills.length,0),
+    stagedInvestigations:investigations.filter(r=>r.trials>0).length,
+    comparisonTrials:investigations.reduce((n,r)=>n+r.trials,0),reservedReadings:investigations.reduce((n,r)=>n+r.reserved,0),
     courseInvestigations:investigations.length,investigationSubjects:new Set(investigations.map(r=>r.course)).size,
     investigationTasks:investigations.reduce((n,r)=>n+r.tasks,0),investigationRows:investigations.reduce((n,r)=>n+r.rows,0),
     extendedCases:extended.length,caseSubjects:new Set(extended.map(r=>r.course)).size,

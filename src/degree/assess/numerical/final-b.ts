@@ -40,13 +40,13 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A computed lateral reaction should vanish by exact symmetry. The load scale is 20 kN, and the numerical result is 0.004 N. Which comparison provides a well-defined accuracy measure at this symmetry condition?',
+      prompt:'Exact symmetry requires zero lateral reaction. At a load scale of 20 kN a calculation gives 0.004 N. Which accuracy measure remains meaningful for this result and for an exactly zero computed reaction?',
       correct:3,
       options:[
         {text:'Divide the absolute error by the exact lateral reaction.',feedback:'The reference reaction vanishes. This relative error is undefined.'},
         {text:'Divide the residual by the computed lateral reaction and require a value below one.',feedback:'Using the nonzero artifact as its own scale makes any nonzero symmetry defect look like a unit-sized relative error.'},
         {text:'Increase printed precision until the reported reaction is exactly zero.',feedback:'Printed digits cannot repair a numerical or modeling error. They only change how the number is displayed.'},
-        {text:'Compare the absolute defect with a declared force tolerance or normalize it by the nonzero load scale.',feedback:'Both comparisons remain defined at exact symmetry and have a clear physical scale.'},
+        {text:'Compare the absolute imbalance with a force tolerance.',feedback:'Both comparisons remain defined at exact symmetry and have a clear physical scale.'},
       ],
       hint:'Choose a denominator that remains meaningful when the reference quantity crosses zero.',
       solution:[
@@ -137,7 +137,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'Two adjacent cells inside an insulated enclosure exchange a single computed heat rate q from the first cell to the second. The heat capacities C₁ and C₂ are unequal and constant. There are no other transfers. Which simultaneous update conserves total thermal energy for every step size?',
+      prompt:'Two cells exchange a nonzero heat rate q, computed from the initial temperature difference. Their constant positive heat capacities C₁ and C₂ differ. No other heat enters or leaves. Which simultaneous update conserves energy for any rate law and step size?',
       correct:0,
       options:[
         {text:'Subtract qΔt/C₁ from the first temperature and add qΔt/C₂ to the second.',feedback:'The two energy changes are equal and opposite because each temperature change uses its own heat capacity.'},
@@ -206,10 +206,10 @@ export default {
       prompt:'A derivative study gives successive estimates 4.10, 3.90, 4.04 and 3.91 when the spacing is halved repeatedly. A proposed summary applies the usual second-order Richardson formula to the last two values and labels the result verified to six digits. What is the strongest response?',
       correct:1,
       options:[
-        {text:'The claim is justified because any centered formula has exact second-order error at every spacing.',feedback:'Formal order is an asymptotic statement under regularity and resolution assumptions. It does not guarantee an error ratio at finite steps.'},
-        {text:'The changes alternate in sign and contract weakly. Check sample noise and convergence before claiming digits.',feedback:'A single leading term proportional to positive h² would give successive changes of consistent sign and a factor near four.'},
+        {text:'The claim follows because the leading error of a centered rule scales with the square of spacing.',feedback:'Formal order is an asymptotic statement under regularity and resolution assumptions. It does not guarantee an error ratio at finite steps.'},
+        {text:'Test for noise because the changes alternate with little reduction.',feedback:'A single leading term proportional to positive h² would give successive changes of consistent sign and a factor near four.'},
         {text:'The oscillation proves that the exact derivative is the mean of the last two estimates.',feedback:'Alternating errors need not have equal magnitudes or a common center. The mean has no such guarantee.'},
-        {text:'Halving again must improve the estimate because truncation error decreases.',feedback:'Noise and roundoff can grow after division by a smaller step. The observed trend already warrants caution.'},
+        {text:'Halving the grid spacing again improves the estimate.',feedback:'Noise and roundoff can grow after division by a smaller step. The observed trend already warrants caution.'},
       ],
       hint:'Compute the three signed changes. Compare their pattern with what a single leading term proportional to h² would imply.',
       solution:[
@@ -255,9 +255,9 @@ export default {
       prompt:'A smooth calibration table is interpolated locally by straight lines and separately by a natural cubic spline. Every sample is matched exactly by both functions. A simulation also requires a continuous derivative at the interior knots. What follows?',
       correct:0,
       options:[
-        {text:'The cubic spline supplies a continuous derivative. The linear interpolant needs equal adjacent slopes to do so.',feedback:'Matching values alone ensures continuity of value. Cubic spline joining conditions also enforce continuity of first and second derivatives.'},
+        {text:'The spline qualifies, while linear pieces need matching adjacent slopes.',feedback:'Matching values alone ensures continuity of value. Cubic spline joining conditions also enforce continuity of first and second derivatives.'},
         {text:'Both derivatives are continuous because the sampled values are the same.',feedback:'A corner in a piecewise-linear curve can occur exactly at a matched sample.'},
-        {text:'The natural spline must have a zero first derivative at each endpoint and knot.',feedback:'Natural end conditions set endpoint second derivatives to zero. Interior slopes are shared and generally nonzero.'},
+        {text:'The natural spline has zero slope at its endpoints and knots.',feedback:'Natural end conditions set endpoint second derivatives to zero. Interior slopes are shared and generally nonzero.'},
         {text:'Only the linear interpolant has a continuous derivative because its slope is constant on each segment.',feedback:'A constant derivative on one open interval need not match the derivative on the adjacent one.'},
       ],
       hint:'Compare the derivative from the left and from the right at one interior knot.',
@@ -319,7 +319,7 @@ export default {
       prompt:'A solver minimizes a smooth scalar cost on the closed interval [2, 6]. It reports an interior stationary point z = 4 with zero derivative. The cost is strictly concave throughout the interval. What verification is decisive for the global minimum?',
       correct:2,
       options:[
-        {text:'Accept the stationary point because its gradient vanishes.',feedback:'For a strictly concave cost, an interior stationary point is a maximum.'},
+        {text:'Accept on the zero-gradient test.',feedback:'For a strictly concave cost, an interior stationary point is a maximum.'},
         {text:'Take one smaller Newton step from the stationary point and stop if it is unchanged.',feedback:'At zero gradient the unconstrained Newton step can be zero at a maximum. That stopping test cannot classify it.'},
         {text:'Evaluate the two endpoints and choose the smaller cost, retaining both if tied.',feedback:'A strictly concave function lies above its endpoint chord at every interior point. An endpoint therefore minimizes it.'},
         {text:'Choose the endpoint closest to the stationary point in parameter distance.',feedback:'Both endpoints here are equally distant and the cost need not be symmetric. Cost values establish the ranking.'},

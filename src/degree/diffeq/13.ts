@@ -68,7 +68,7 @@ export default {
           text: 'When either boundary fixes the temperature, the rod can exchange heat there. The spatial mean can change. A pointwise rise is compatible with net cooling if heat arrives locally faster than it leaves.',
         },
         {
-          text: 'For fixed zero temperature departures or insulated boundaries, integration by parts also gives a nonincreasing squared spatial norm. Decay of this integrated quantity is a different statement from monotone decay at each location.',
+          text: 'For fixed zero departures or insulated ends, multiply uₜ = αuₓₓ by u and integrate by parts. The endpoint products uuₓ vanish, leaving ½ d(∫u² dx)/dt = −α∫uₓ² dx ≤ 0. Decay of this integrated quantity is a different statement from monotone decay at each location.',
         },
       ],
     },
@@ -98,7 +98,7 @@ export default {
         'Both ends are insulated. Initially the temperature in °C is 40 + 12 cos(πx/L) − 4 cos(2πx/L). Find the long-time state and compare the decay rates.',
       steps: [
         {
-          text: 'The average of each cosine over the rod is zero. The initial mean is 40 °C. Both derivatives vanish at the endpoints.',
+          text: 'The average of each cosine over the rod is zero. The initial mean is 40 °C. The first spatial derivative of each cosine vanishes at both endpoints. The second derivatives can be nonzero there, allowing each tip temperature to change.',
         },
         {
           text: 'The first nonconstant coefficient becomes 12 exp(−απ²t/L²). The second becomes −4 exp(−4απ²t/L²). Its decay rate is four times greater.',
@@ -151,19 +151,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A zero-flux endpoint has Tₓ = 0. In a smooth transient with positive diffusivity, what determines whether its temperature rises initially?',
+        'A uniform rod with positive diffusivity obeys the one-dimensional heat equation without a source. At a zero-flux endpoint, which statement about a smooth initial profile is correct?',
       hint: 'Look at the spatial derivative in the evolution equation itself.',
       options: [
         {
-          text: 'Zero slope alone fixes its temperature.',
+          text: 'Zero slope fixes the endpoint temperature.',
           feedback: 'An insulated end can exchange heat with adjacent material.',
         },
         {
-          text: 'Positive curvature Tₓₓ gives a positive local time derivative.',
+          text: 'Positive spatial curvature gives initial warming.',
           feedback: 'The heat equation gives Tₜ = αTₓₓ wherever the smooth solution extends to the endpoint.',
         },
         {
-          text: 'A rising temperature requires positive outward heat flux.',
+          text: 'Warming requires outward heat flow at the end.',
           feedback:
             'An insulated end has zero outward flux. Interior conduction can still change its temperature.',
         },
@@ -248,7 +248,7 @@ export default {
         text: 'Both modes vanish at zero and have zero slope at L. Their tip values have opposite sign. With τ = 4L²/(απ²) ≈ 40.528 s the tip excess is 30 exp(−t/τ) − 10 exp(−9t/τ) K.',
       },
       {
-        text: 'The derivative vanishes when exp(8t/τ) = 3, so the peak occurs at τ ln(3)/8 ≈ 5.566 s. The derivative changes from positive to negative there. Peak excess is about 23.245 K.',
+        text: 'Multiplying the time derivative by τ gives −30 exp(−t/τ) + 90 exp(−9t/τ). The derivative vanishes when exp(8t/τ) = 3, so the peak occurs at τ ln(3)/8 ≈ 5.566 s. The derivative changes from positive to negative there. Peak excess is about 23.245 K.',
       },
       {
         text: 'The initial value is 20 K and the 40 s value is about 11.180 K. Both readings miss the flagged event.',

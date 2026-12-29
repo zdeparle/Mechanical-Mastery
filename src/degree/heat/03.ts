@@ -44,8 +44,8 @@ export default {
     num('An interior node on a uniform one-dimensional grid has neighbors at 60 and 80 °C. The spacing is 0.010 m, k = 10 W/(m·K) and generation is 1.0 × 10⁶ W/m³. Find its steady temperature.','Temperature','°C',75,.01,'Add the positive source correction to the neighbor average.',[
       t('The average is 70 °C. The source contribution is 10⁶ × 0.010²/(2 × 10) = 5 K. The result is 75 °C.')],
       'The local second difference is negative as required.',[[70,'The neighbor average alone solves the equation without generation.']]),
-    decide('Two materials meet at a perfect plane contact with steady nonzero normal heat flux. The conductivity doubles across the interface. What happens to the normal temperature gradient magnitude?',[
-      ['It doubles.','This would quadruple the heat flux.'],['It halves.','The product k times gradient magnitude must stay constant.'],['It is unchanged because temperature is continuous.','A continuous field can have unequal slopes on either side.']],1,'Set the normal Fourier fluxes equal.',[
+    decide('Heat flows steadily across a perfect plane contact with no surface generation. Conductivity doubles across the interface. What happens to the magnitude of the nonzero normal temperature gradient?',[
+      ['It doubles.','This would quadruple the heat flux.'],['It halves.','The product k times gradient magnitude must stay constant.'],['It stays fixed.','A continuous field can have unequal slopes on either side.']],1,'Set the normal Fourier fluxes equal.',[
       t('At equal flux magnitude, the temperature gradient is inversely proportional to conductivity.')],
       'A contact resistance would add a temperature jump to this picture.')
   ],

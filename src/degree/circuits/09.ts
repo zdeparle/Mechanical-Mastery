@@ -42,7 +42,7 @@ export default {
       t('The magnitude is 1/√(1 + 2²) = 0.4472.')],
       'The high-frequency asymptote of 0.50 is still approximate here.'),
     decide('An acquisition system must resolve the phase of a slow oscillation and suppress a nearby harmonic. Which evidence is needed to defend an RC filter choice?',[
-      ['Only the DC meter reading.','A static reading gives no phase or rejection information.'],['The gain and phase at the signal and attenuation at the harmonic with the actual load connected.','These quantities test signal fidelity and disturbance rejection under use.'],['Only the resistor value.','Capacitance, source and input impedance affect the response.']],1,'State both the passband objective and the disturbance constraint.',[
+      ['A DC voltage reading with the actual load connected.','A static reading gives no phase or rejection information.'],['Gain and phase under load at both frequencies.','These quantities test signal fidelity and disturbance rejection under use.'],['Resistance and capacitance with the source removed.','Capacitance, source and input impedance affect the response.']],1,'State both the passband objective and the disturbance constraint.',[
       t('Evaluate the loaded response at both frequencies. Compare phase lag against the timing budget as well as comparing magnitudes.')],
       'A smooth trace can still be a poor timing reference.'),
     num('For an ideal RC low-pass at its corner, find output phase relative to input in degrees using the principal phase.','Phase','°',-45,.02,'Take the negative arctangent of the frequency ratio.',[

@@ -12,7 +12,7 @@ export default {
         {text:'The plane remains at its initial temperature.',feedback:'Its temperature can evolve with the energy balance even when no heat crosses it.'},
         {text:'The normal temperature gradient vanishes at all times.',feedback:'The two mirror halves have equal temperatures at equal distances, giving zero slope at the plane.'},
         {text:'The plane receives the same convection law as each exposed face.',feedback:'The center plane is an internal symmetry cut without contact with ambient.'},
-        {text:'Generation must vanish on the plane.',feedback:'A nonzero symmetric source is compatible with zero local heat flux across the cut.'},
+        {text:'Generation is zero on the plane.',feedback:'A nonzero symmetric source is compatible with zero local heat flux across the cut.'},
       ],
       hint:'Imagine reflecting the temperature field through the central plane at a fixed time.',
       solution:[
@@ -26,11 +26,12 @@ export default {
       prompt:'A straight insulated line of length 2.0 m has measured inner and outer insulation surface temperatures 90 and 30 °C. The insulation spans radius 10 to 35 mm and has constant conductivity 0.055 W/(m·K). Assume steady radial conduction with negligible end loss and no generation. Find heat loss through this length.',
       label:'Heat loss', unit:'W', value:2*Math.PI*2*.055*60/Math.log(3.5), abs:0.02,
       slips:[
-        {value:2*Math.PI*.055*60/Math.log(3.5),feedback:'That gives heat loss per meter. Apply the stated length.'},
-        {value:.055*2*Math.PI*.010*2*60/.025,feedback:'Inner area alone is not constant through the insulation. Integrate the changing circumference.'},
+        {value:2*Math.PI*.055*60/Math.log(3.5),feedback:'Two different estimates fall near 16.57. A rate per metre still needs the line length. A flat-wall estimate using the inner area misses the increasing circumference. Check both steps.'},
+        {value:.055*2*Math.PI*.010*2*60/.025,feedback:'The inner circumference gives the smallest area on the path. As radius grows, the same heat rate crosses more area and the temperature gradient relaxes.'},
       ],
       hint:'At radius r the conduction area is 2πrL. Integrate the radial gradient at constant heat rate.',
       solution:[
+        {text:'Take heat flow outward as positive. With no internal heat source or end loss, every coaxial shell carries the same watts. The area of a shell at radius r grows with r.',math:String.raw`\dot Q=-k(2\pi rL)\frac{dT}{dr}\quad\Longrightarrow\quad -dT=\frac{\dot Q}{2\pi kL}\frac{dr}{r}`},
         {text:'Fourier’s law gives the same total rate at every radius in this steady annulus.',math:String.raw`T_i-T_o=\frac{\dot Q}{2\pi k L}\ln(r_o/r_i)`},
         {text:'Use the ratio of radii and the measured surface-to-surface temperature difference.',math:String.raw`\dot Q=\frac{2\pi(0.055)(2.0)(60)}{\ln(3.5)}=33.10\ \mathrm W`},
       ],
@@ -53,13 +54,13 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'Two straight fins use the same stock, cross section, base temperature and convection coefficient. Each has an insulated tip and positive temperature excess at the base. The second fin is twice as long. With the stated model, how do heat rate and efficiency compare?',
+      prompt:'Two straight fins have the same material, cross section, ambient temperature, convection coefficient and positive base temperature excess. Both tips are insulated. The second fin is twice as long. Under the displayed law, how do heat rate and efficiency change?',
       math:String.raw`\dot Q=M\tanh(mL),\qquad \eta_f=\tanh(mL)/(mL),\qquad m,M>0`,
       correct:2,
       options:[
         {text:'Heat rate doubles and efficiency stays fixed.',feedback:'The temperature excess falls along the added length, so it does not perform as an isothermal extension.'},
         {text:'Heat rate and efficiency both decrease.',feedback:'The hyperbolic tangent increases with length for positive m.'},
-        {text:'Heat rate increases by less than a factor of two, while efficiency decreases.',feedback:'The rate approaches M while isothermal reference area keeps growing.'},
+        {text:'Heat rate rises by less than double and efficiency falls.',feedback:'The rate approaches M while isothermal reference area keeps growing.'},
         {text:'Heat rate stays fixed and efficiency halves exactly.',feedback:'The infinite-fin limit is approached gradually. For finite positive length the added area still increases heat transfer.'},
       ],
       hint:'Use the double-angle identity for the hyperbolic tangent.',
@@ -89,9 +90,9 @@ export default {
       prompt:'A 6 mm thick wall is initially uniform. At t = 0 the front face is stepped to a new temperature while the back face is insulated. For the requested time, the diffusion scale 2√(αt) is 15 mm. What concern applies to using a semi-infinite solid solution?',
       correct:0,
       options:[
-        {text:'The diffusion scale exceeds the thickness, so the insulated back boundary can affect the computed temperature.',feedback:'A finite-wall treatment is needed unless a separate error estimate justifies the approximation.'},
-        {text:'The back face is insulated, so the semi-infinite solution is exact at every time.',feedback:'The unbounded medium permits heat penetration beyond the location where this wall imposes zero flux.'},
-        {text:'The large diffusion scale guarantees the wall remains at its initial temperature.',feedback:'A longer diffusion scale increases the region influenced by the front boundary.'},
+        {text:'Heat diffuses far enough for the insulated back face to affect this estimate.',feedback:'A finite-wall treatment is needed unless a separate error estimate justifies the approximation.'},
+        {text:'The insulated back face makes a semi-infinite solution exact here.',feedback:'The unbounded medium permits heat penetration beyond the location where this wall imposes zero flux.'},
+        {text:'With such a large diffusion scale the wall retains its initial temperature.',feedback:'A longer diffusion scale increases the region influenced by the front boundary.'},
         {text:'A short wall makes the semi-infinite assumption more accurate at fixed time.',feedback:'Moving the back boundary closer increases its potential influence.'},
       ],
       hint:'Compare the distance over which the boundary change diffuses to the distance to the back face.',
@@ -122,10 +123,10 @@ export default {
       prompt:'An insulated cylindrical cable has a fixed inner surface temperature above ambient. Its external insulation radius r is initially below k/h, where k is insulation conductivity and h is a constant outer convection coefficient. For a small increase in r that stays below k/h, what happens to steady heat loss per length in this ideal model?',
       correct:3,
       options:[
-        {text:'It falls because every added layer increases total resistance.',feedback:'The additional area decreases the convection term. Evaluate the net change.'},
-        {text:'It is unchanged because the conduction and convection terms always compensate.',feedback:'They balance in the derivative at only one critical radius.'},
+        {text:'It falls because added thickness raises total resistance.',feedback:'The additional area decreases the convection term. Evaluate the net change.'},
+        {text:'It is unchanged because the two resistance changes cancel.',feedback:'They balance in the derivative at only one critical radius.'},
         {text:'It falls because the outer area increases.',feedback:'Increasing area reduces the exterior convection resistance at fixed h.'},
-        {text:'It rises because the drop in outer convection resistance exceeds the added radial conduction resistance.',feedback:'The total resistance has negative derivative on this side of its minimum.'},
+        {text:'It rises as convection resistance falls more than conduction resistance grows.',feedback:'The total resistance has negative derivative on this side of its minimum.'},
       ],
       hint:'Differentiate total resistance per length with respect to outer radius.',
       solution:[
@@ -183,7 +184,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A 10 mm thick plate generates heat uniformly at 1.2 MW/m³ in steady one-dimensional operation. The left surface rejects 4.0 kW/m². Conductivity is 40 W/(m·K). With x directed left to right and no other source, find the signed temperature gradient at the right surface inside the solid in K/m.',
-      label:'Temperature gradient in K/m', unit:'', value:-200, abs:0.1,
+      label:'Temperature gradient', unit:'K/m', value:-200, abs:0.1,
       slips:[
         {value:200,feedback:'Rightward heat flux is positive. Fourier’s law makes the corresponding temperature gradient negative.'},
         {value:-300,feedback:'Part of the generated heat leaves from the left. Use only the rightward exit flux at the right surface.'},

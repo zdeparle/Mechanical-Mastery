@@ -61,7 +61,7 @@ export default {
     ]),
     decide('For this sample, retain an estimator if every pass 2 interval falls within 2 percent of the full-cycle speed. Which interpretation is supported?',[
       ['The calibrated phases pass the transfer check for steady forward motion.','All four corrected estimates agree with the whole-pitch speed in the new pass.'],
-      ['The true stage must accelerate at every short phase.','Independent reference motion was steady and the inferred phase distances repeat across speeds.'],
+      ['The stage accelerated during the short phases.','Independent reference motion was steady and the inferred phase distances repeat across speeds.'],
       ['These data prove the correction works through reversal.','The record lacks reverse travel. Reversing can change which transition occurs next and how it is detected.']
     ],0,
       'Check whether the time fractions repeat across the separate passes.',[

@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Establish the change in angle per decoded count before using the reference pair.',
       solution:[
+        {text:'One head turn needs fifteen motor turns. Multiply by counts per motor turn to get the counts per head turn. The head angle decreases as the counter rises.',math:String.raw`15\ \frac{\mathrm{motor\ rev}}{\mathrm{head\ rev}}\cdot2400\ \frac{\mathrm{counts}}{\mathrm{motor\ rev}}=36\,000\ \frac{\mathrm{counts}}{\mathrm{head\ rev}}`},
         {text:'Find the signed scale at the head.',math:String.raw`s=-360^\circ/(15\cdot2400)=-0.010^\circ/\mathrm{count}`},
         {text:'Apply it only to the count difference.',math:String.raw`\theta=23^\circ+s(21100-18400)=-4^\circ`},
       ],
@@ -30,6 +31,7 @@ export default {
       hint:'Write the event period in ticks of the divided clock.',
       solution:[
         {text:'Convert clock cycles to counter ticks.',math:String.raw`f_t=48\,000\,000/12=4\,000\,000\ \mathrm{Hz}`},
+        {text:'A 2.5 kHz restart period lasts 400 μs. At four ticks per microsecond, that permits 1600 timer states. Count state zero as one of them, just as a short timer visiting 0, 1, 2 would spend three ticks per cycle.'},
         {text:'Allow one interval per displayed state.',math:String.raw`\mathrm{TOP}+1=4\,000\,000/2500=1600`},
       ],
       check:'The divided tick lasts 0.25 microseconds and 1600 intervals last 400 microseconds.',
@@ -42,7 +44,7 @@ export default {
         {text:'Record +2 because the transition ends at 01.',feedback:'The same end code is reached by the negative path through 00.'},
         {text:'Record −2 because both input bits changed.',feedback:'The path through 11 is equally compatible with the two observations.'},
         {text:'Record zero because the channels disagree.',feedback:'The start and end states differ. Zero would silently discard evidence of motion or input error.'},
-        {text:'Flag an ambiguous increment and retain the two observations.',feedback:'Two valid transitions in either direction give the observed pair.'},
+        {text:'Record the two counts as an unresolved increment.',feedback:'Two valid transitions in either direction give the observed pair.'},
       ],
       hint:'List all paths allowed by the bound from the observed start to the observed finish.',
       solution:[
@@ -53,7 +55,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A multiplexed converter input changes from 2.9 to 0.5 V. Model the sample capacitor as a single RC with total resistance 15 kΩ and capacitance 40 pF. Find the minimum continuous acquisition time to reduce the absolute error to 1.2 mV. Ignore quantization and charge injection.',
+      prompt:'A multiplexed converter input steps from 2.9 to 0.5 V and then holds. The sample capacitor is initially settled at 2.9 V. Model the sample capacitor as a single RC with total resistance 15 kΩ and capacitance 40 pF. Find the minimum continuous acquisition time to reduce the absolute error to 1.2 mV. Ignore quantization and charge injection.',
       label:'Acquisition time', unit:'μs', value:.6*Math.log(2000), abs:0.005,
       slips:[
         {value:0.6,feedback:'One time constant still leaves about 37% of the original step.'},
@@ -62,6 +64,7 @@ export default {
       hint:'Find the residual fraction of the original step that the tolerance allows.',
       solution:[
         {text:'Compute the time constant and initial error.',math:String.raw`\tau=15\,000(40\cdot10^{-12})=0.6\ \mu\mathrm s,\quad e_0=2.4\ \mathrm V`},
+        {text:'With a constant new input the capacitor error decays exponentially. Put the initial error and limit in the same units before taking their ratio. The required decay factor is 2000.',math:String.raw`\frac{|e(t)|}{|e_0|}=e^{-t/\tau}\le\frac{1.2\ \mathrm{mV}}{2400\ \mathrm{mV}}=\frac{1}{2000}`},
         {text:'Solve the exponential inequality at equality.',math:String.raw`t=\tau\ln(e_0/e_{\rm lim})=0.6\ln(2.4/0.0012)=4.561\ \mu\mathrm s`},
       ],
       check:'A discrete acquisition register would need rounding upward to the next available time.',
@@ -72,7 +75,7 @@ export default {
       correct:1,
       options:[
         {text:'A running packet number and a longer queue.',feedback:'Sequence reveals ordering and losses. It does not identify when the sampled angle was captured.'},
-        {text:'A capture timestamp and an actuation timestamp on a common bounded clock basis.',feedback:'These events bracket transport, queue residence and the wait for the applying update.'},
+        {text:'Capture and actuation times on one synchronized clock.',feedback:'These events bracket transport, queue residence and the wait for the applying update.'},
         {text:'A record of the payload size and the peak wire speed.',feedback:'Wire duration excludes time waiting before serialization and after receipt.'},
         {text:'A transmit checksum together with the original transmit timestamp.',feedback:'Integrity and departure time do not bound earlier sampling delay.'},
       ],
@@ -120,7 +123,7 @@ export default {
       options:[
         {text:'Increase the number of displayed digits in the motor-angle log.',feedback:'More display precision does not observe motion beyond the reducer.'},
         {text:'Repeat a motor-side calibration while approaching from one side.',feedback:'A one-sided motor check cannot resolve direction-dependent lost motion at the output.'},
-        {text:'Measure the output with an independent angular reference during approaches from both directions.',feedback:'The observation is at the required coordinate and exercises the direction change.'},
+        {text:'Check both approaches with an independent output angle sensor.',feedback:'The observation is at the required coordinate and exercises the direction change.'},
         {text:'Integrate commanded motor velocity and compare it with the motor encoder.',feedback:'Both quantities concern the input side and can agree even when the output has not moved.'},
       ],
       hint:'Identify the mechanical interfaces between the feedback point and the acceptance coordinate.',
@@ -132,7 +135,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A 12-bit unsigned count register wraps modulo 4096. Consecutive readings 27 and 4071 are 25 ms apart. Fewer than 200 signed counts of net motion are possible in that interval. With 2600 decoded counts per revolution, find the signed mean rotational speed.',
+      prompt:'A 12-bit unsigned count register wraps modulo 4096. Consecutive readings 27 and 4071 are 25 ms apart. The magnitude of the net motion is less than 200 counts in that interval. With 2600 decoded counts per revolution, find the signed mean rotational speed.',
       label:'Mean speed', unit:'rpm', value:-48, abs:0.05,
       slips:[
         {value:48,feedback:'The short path crosses zero toward lower counts. Preserve the signed direction.'},
@@ -140,6 +143,7 @@ export default {
       ],
       hint:'Find the unique difference within the allowed interval before converting to speed.',
       solution:[
+        {text:'The register reports a remainder. Subtracting the two readings yields one possible increment, and every other candidate differs by a whole register range. Test the absolute motion bound before converting counts to speed.',math:String.raw`\Delta c=4044+4096j,\qquad j\in\mathbb Z,\qquad |\Delta c|<200`},
         {text:'Subtract the modulus once.',math:String.raw`\Delta c=4071-27-4096=-52`},
         {text:'Convert the fraction of a revolution to revolutions per minute.',math:String.raw`\bar n=(-52/2600)(60/0.025)=-48\ \mathrm{rpm}`},
       ],
@@ -162,10 +166,10 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A motor at positive speed has a steady current of −2 A, back emf +8 V and terminal voltage +6 V. Use the passive sign convention with current entering the positive terminal. Winding resistance is 1 Ω and mechanical losses are neglected. Which power statement is consistent?',
+      prompt:'A motor turns at constant positive speed with steady current −2 A, back emf +8 V and terminal voltage +6 V. Count current entering the positive terminal as positive. Winding resistance is 1 Ω and mechanical losses are negligible. Which power statement is consistent?',
       correct:0,
       options:[
-        {text:'The shaft supplies 16 W, of which 4 W heats the winding and 12 W leaves the terminals.',feedback:'Back emf times current is −16 W and electrical input is −12 W. The positive loss closes the balance.'},
+        {text:'The shaft supplies 16 W and the terminals export 12 W.',feedback:'Back emf times current is −16 W and electrical input is −12 W. The positive loss closes the balance.'},
         {text:'The terminals supply 12 W and the shaft receives 8 W after copper loss.',feedback:'The current leaves the positive terminal. Terminal power enters with a negative sign.'},
         {text:'The shaft supplies 12 W and the terminals export 16 W.',feedback:'This would require the copper resistance to generate power.'},
         {text:'The winding stores all 16 W of braking power in its magnetic field.',feedback:'Steady current means constant stored magnetic energy.'},
@@ -187,6 +191,7 @@ export default {
       ],
       hint:'Determine the voltage across the inductance and the duration of one rising segment.',
       solution:[
+        {text:'The 12 V drop persists in both switch states. Subtract it from the applied voltage before using the inductance law. The slopes have opposite signs because the two inductor voltages have opposite signs.',math:String.raw`L\frac{di}{dt}=v_{\rm applied}-12\ \mathrm V=\begin{cases}+18\ \mathrm V&\text{on}\\-12\ \mathrm V&\text{off}\end{cases}`},
         {text:'Compute the active interval and rising slope.',math:String.raw`t_+=0.4/(20\,000)=20\ \mu\mathrm s,\quad \dot i_+=(30-12)/0.0015`},
         {text:'Apply the slope for that interval.',math:String.raw`\Delta i_{\rm pp}=12\,000(20\cdot10^{-6})=0.24\ \mathrm A`},
       ],

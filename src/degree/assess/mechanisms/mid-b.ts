@@ -24,7 +24,7 @@ export default {
       prompt:'A four-bar has fixed ground pivots 100 mm apart, a 35 mm input link, a 70 mm coupler and a 60 mm output rocker. All joints are ideal and links have negligible thickness. Can the input complete a full turn while maintaining position closure?',
       correct:0,
       options:[
-        {text:'No. The greatest required pin separation exceeds the sum of the coupler and rocker lengths.',feedback:'The input pin can reach 135 mm from the rocker pivot. The two connecting links span at most 130 mm.'},
+        {text:'No. At maximum separation the two closing links fall short.',feedback:'The input pin can reach 135 mm from the rocker pivot. The two connecting links span at most 130 mm.'},
         {text:'Yes. The minimum pin separation exceeds the difference of the coupler and rocker lengths.',feedback:'The lower closure bound passes, but the upper bound must also hold for every crank angle.'},
         {text:'Yes. The input link is the shortest of the four lengths.',feedback:'Shortest-link status alone does not guarantee a complete rotation for these dimensions.'},
         {text:'No. The smallest required separation is below the difference of the connecting lengths.',feedback:'The minimum separation is 65 mm, well above the 10 mm inner closure limit.'},
@@ -123,9 +123,9 @@ export default {
       correct:3,
       options:[
         {text:'Two isolated positions exist and the two gradients are independent.',feedback:'Two positions occur at strict interior spacing between the difference and sum of the radii. The circles touch here.'},
-        {text:'Every point on the segment AB is feasible because the radii sum to its length.',feedback:'Each individual distance is fixed. Only one point of the segment lies 50 mm from A and 30 mm from B.'},
+        {text:'Any point on the segment AB satisfies both distances.',feedback:'Each individual distance is fixed. Only one point of the segment lies 50 mm from A and 30 mm from B.'},
         {text:'There is one position and the linearized constraints forbid every instantaneous velocity.',feedback:'Both gradients point along the same line at external tangency. They do not constrain the first-order transverse component.'},
-        {text:'There is one position, and the first-order constraints admit a transverse velocity that cannot continue as finite motion.',feedback:'The two circles touch at one point. The constraint gradients there are collinear, so first-order rank alone overstates finite mobility.'},
+        {text:'There is one position with a transverse freedom only in the linearized model.',feedback:'The two circles touch at one point. The constraint gradients there are collinear, so first-order rank alone overstates finite mobility.'},
       ],
       hint:'Check circle intersection first. Then examine the directions of the two radius vectors at the intersection.',
       solution:[

@@ -53,9 +53,9 @@ export default {
         {text:'At 20 rad/s the viscous share is 0.04 N·m, leaving 0.05 N·m for the sliding friction term.'},
       ],check:'The fitted intercept is an extrapolation of the sliding law. Static breakaway may require a different torque.'},
     {kind:'choice',correct:2,options:[
-        {text:'Only a constant position zero shift.',feedback:'A fixed zero cannot explain force-dependent separation or a reversal gap.'},
-        {text:'Only an increase in encoder resolution.',feedback:'Finer counts may reveal motion but cannot represent elastic deflection by themselves.'},
-        {text:'Separate candidate terms for lost motion and elastic compliance.',feedback:'These mechanisms can be tested independently with reversals and loaded one-direction trials.'},
+        {text:'A fixed offset and an unchanged scale.',feedback:'A fixed zero cannot explain force-dependent separation or a reversal gap.'},
+        {text:'A finer encoder quantization step.',feedback:'Finer counts may reveal motion but cannot represent elastic deflection by themselves.'},
+        {text:'Lost motion and elastic compliance.',feedback:'These mechanisms can be tested independently with reversals and loaded one-direction trials.'},
       ],prompt:'A light and a heavy payload show the same reversal gap in motor-referred travel, yet their steady one-direction motor-to-carriage offsets differ in proportion to force. What should the next model include?',hint:'One feature depends on direction history and another depends on load.',
       solution:[
         {text:'An approximately common gap after reversal suggests a direction-history effect. A force-dependent offset suggests elastic deformation.'},

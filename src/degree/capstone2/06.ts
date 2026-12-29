@@ -39,8 +39,8 @@ export default {
       t('Worst delay is 3 × 2 + 4 + 6 = 16 ms.')],'This assumes no separate age threshold.',[[14,'The fault can begin just after a poll.']]),
     num('A head travels at constant 50 mm/s throughout a 16 ms monitoring delay. Find the distance traveled in that interval.','Delay travel','mm',.8,.0001,'Convert milliseconds to seconds.',[
       t('50 × 0.016 = 0.80 mm.')],'No later braking motion is included.'),
-    decide('A write request times out. The service might already have saved the image. Which simulated recovery avoids registering a second accepted copy?',[
-      ['Send it again with a fresh unrelated sheet ID.','This can create a second record for one sheet.'],['Declare success on timeout.','The file might never have arrived.'],['Query the original job and attempt, then reconcile or repeat the same identified operation.','The receiver can recognize an already completed operation.']],2,'Consider both possible outcomes of the first request.',[
+    decide('A timed-out write may already have saved the image. The simulated service remembers completed operations by job and attempt ID. Which recovery can confirm one accepted copy without creating a duplicate?',[
+      ['Resend under a fresh ID and wait for confirmation.','This can create a second record for one sheet.'],['Treat the original write as successful on timeout.','The file might never have arrived.'],['Query the original ID and retry under it if needed.','The receiver can recognize an already completed operation.']],2,'Consider both possible outcomes of the first request.',[
       t('Persist the requested identity and require a matching completion record before acceptance.')],'Exercise both delivery histories in the replay.'),
     num('A line stream at 500 Hz must retain 40 ms of pre-event history and 20 ms from the event onward. Use consecutive half-open intervals aligned with line times. How many samples are required?','Samples','',30,0,'Combine the intervals and count the event time once.',[
       t('The total is 0.060 s × 500 = 30 samples.')],'A closed interval at both outer ends would change the count.')

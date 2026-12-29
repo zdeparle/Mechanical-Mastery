@@ -44,8 +44,8 @@ export default {
     num('In a thin-section model two normal coefficient contributions are 0.4 at 0.125 chord and 0.2 at 0.625 chord. With nose-up positive, find the leading-edge moment coefficient.','Moment coefficient','',-.175,.0001,'Each positive load aft of the leading edge is nose-down.',[
       t('Moment coefficient is −0.4 × 0.125 − 0.2 × 0.625 = −0.175.')],
       'Dividing the first moment by normal coefficient would instead locate the resultant.',[[.175,'Apply the nose-up sign convention.']]),
-    decide('Two distributions produce equal integrals of ΔCp. The second moves some positive load from the front to the rear with no other change. What does the thin-section model predict?',[
-      ['An unchanged moment about every point.','Equal total force need not have the same lever arm.'],['A more positive leading-edge moment.','Positive load farther aft tends to lift the tail.'],['A more negative leading-edge moment.','The positive first moment of the load increases, making the nose-up moment more negative.']],2,'Compare the first moments of the areas.',[
+    decide('Two pressure profiles have equal ΔCp integrals. One shifts positive upward load aft with no other change. With nose-up moment positive, what does the thin-section model predict?',[
+      ['An unchanged leading-edge moment.','Equal total force need not have the same lever arm.'],['A more positive leading-edge moment.','Positive load farther aft tends to lift the tail.'],['A more negative leading-edge moment.','The positive first moment of the load increases, making the nose-up moment more negative.']],2,'Compare the first moments of the areas.',[
       t('Moving a positive area A through a positive distance Δξ changes the moment coefficient by −A Δξ.')],
       'A total-force check alone cannot validate the location of the load.')
   ],

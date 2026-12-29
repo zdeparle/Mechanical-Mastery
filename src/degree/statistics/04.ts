@@ -205,7 +205,7 @@ print([round(x, 6) for x in for_shape])`,
       options: [
         { text: 'It stays constant at all ages.', feedback: 'That memoryless property holds at shape one.' },
         {
-          text: 'It increases because older items have survived more tests.',
+          text: 'It rises with increasing age.',
           feedback: 'This model specifies an increasing hazard at positive ages.',
         },
         {

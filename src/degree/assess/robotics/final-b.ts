@@ -9,7 +9,7 @@ export default {
       prompt:'An analyst shifts a planar wrench from the tip of a tool to its wrist. The desired force is along the straight line passing through both points. The wrench also includes a nonzero free couple. What must happen to the moment about the wrist?',
       correct:1,
       options:[
-        {text:'It must vanish because the force line passes through the wrist.',feedback:'The force has no moment arm here, but the free couple persists.'},
+        {text:'The wrist moment vanishes with the moment of the force.',feedback:'The force has no moment arm here, but the free couple persists.'},
         {text:'It equals the original free couple because the added force moment is zero.',feedback:'The displacement vector is parallel to the force, so its cross product with that force vanishes.'},
         {text:'It increases by the force magnitude times the wrist-to-tip distance.',feedback:'That expression assumes perpendicular directions. The stated force has zero perpendicular arm.'},
         {text:'Its sign changes because the reference point moved from distal to proximal.',feedback:'Shifting a free couple does not change its sign. A reversal would require a change in convention or in the acting body.'},
@@ -32,6 +32,7 @@ export default {
       ],
       hint:'Expand kinetic energy using the sum of the two Jacobian columns times their joint rates.',
       solution:[
+        {text:'Substitute the payload velocity into the kinetic energy and compare it with the joint-space quadratic form. The dot product of the columns sets the mixed term. Negative coupling can occur when the two joint motions partly oppose each other.',math:String.raw`T=\tfrac12m\|J\dot q\|^2=\tfrac12\dot q^\mathsf T(mJ^\mathsf T J)\dot q`},
         {text:'For a point mass the matrix is m times the Gram matrix of the columns.',math:String.raw`M_{12}=m\,\mathbf j_1^T\mathbf j_2`},
         {text:'Keep the signed contributions from both rows.',math:String.raw`M_{12}=2.5[0.4(-0.2)+0.3(0.1)]=-0.125\ \mathrm{kg\,m^2}`},
       ],
@@ -56,7 +57,7 @@ export default {
       kind:'number',
       prompt:'At one point on a parameterized trajectory two required actuator torques are given as functions of progress acceleration a, in s⁻². The torque magnitudes must stay at or below 6 and 4 N·m respectively. Find the largest feasible nonnegative progress acceleration at this state.',
       math:String.raw`\tau_1=2a+1,\qquad \tau_2=-3a+2\qquad [\tau]=\mathrm{N\,m}`,
-      label:'Progress acceleration (per second squared)', unit:'', value:2, abs:0.001,
+      label:'Progress acceleration', unit:'s⁻²', value:2, abs:0.001,
       slips:[
         {value:2.5,feedback:'This uses only the first actuator. At this acceleration the second torque is −5.5 N·m.'},
         {value:2/3,feedback:'This value makes the second torque vanish. The allowed interval extends into negative torque.'},
@@ -70,12 +71,12 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A search for a collision-free path in a sampled configuration graph returns no route between two valid poses. Edges have been checked continuously, but the graph includes only a finite subset of the allowed continuous configurations. What can the result establish without a completeness argument?',
+      prompt:'An exhaustive search finds no route in a sampled configuration graph between two valid poses. Edges were checked continuously, but the graph includes a finite subset of the allowed configurations. What can be concluded without a completeness argument for the sampling method?',
       correct:2,
       options:[
-        {text:'The endpoint is unreachable by any continuous motion.',feedback:'Graph connectivity may miss a narrow passage or a continuous path between unsampled configurations.'},
+        {text:'The endpoint is unreachable in continuous configuration space.',feedback:'Graph connectivity may miss a narrow passage or a continuous path between unsampled configurations.'},
         {text:'Relaxing the clearance requirement is necessary for a path to exist.',feedback:'The failure may come from sparse sampling or missing connections. The current evidence cannot establish necessity.'},
-        {text:'No connected route was found in the tested graph. Investigate resolution, connections and geometry before making a global claim.',feedback:'Feasible edges in the graph certify returned paths, while sparse coverage limits what an unsuccessful search proves.'},
+        {text:'The graph is disconnected between the poses, leaving other paths open to study.',feedback:'Feasible edges in the graph certify returned paths, while sparse coverage limits what an unsuccessful search proves.'},
         {text:'A route would exist if the arm followed the same graph slowly enough.',feedback:'Retiming changes speed and acceleration. It does not create a missing geometric edge.'},
       ],
       hint:'Identify the domain searched by the algorithm and compare it with the set in the claim.',
@@ -118,14 +119,14 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A virtual revolute axis has unit direction s and passes through a known point q. A colleague substitutes q + 0.4s for q while keeping the pitch h and axis direction fixed. How does the normalized spatial screw vector change?',
+      prompt:'A screw axis with unit direction s passes through q and misses the base origin. A colleague substitutes q + 0.4s for q, keeping pitch h and direction fixed. How does the normalized spatial screw vector change?',
       math:String.raw`S=(s,\,-s\times q+h s)`,
       correct:0,
       options:[
         {text:'It is unchanged, since the substitution moves only along the same axis.',feedback:'The additional term is a scalar multiple of the cross product of s with itself.'},
         {text:'The linear part gains 0.4s of additional pitch.',feedback:'The point locating the axis and the pitch are independent quantities in the formula.'},
         {text:'The angular part changes to −s because the axis point has moved.',feedback:'A translation along the axis preserves its chosen unit direction.'},
-        {text:'The linear term vanishes because the point is now parallel to the axis.',feedback:'Adding an axial component leaves q’s perpendicular offset unchanged.'},
+        {text:'The linear term vanishes because shifting q removes its offset.',feedback:'Adding an axial component leaves q’s perpendicular offset unchanged.'},
       ],
       hint:'Expand the cross product linearly and simplify the extra term.',
       solution:[
@@ -157,7 +158,7 @@ export default {
         {text:'Stretch time until the acceleration passes and certify the route.',feedback:'A confirmed collision is unchanged by any reparameterization of the same geometric path.'},
         {text:'Check the endpoints at the slower speed instead of revisiting the interior.',feedback:'The reported problems occur away from the endpoints. Endpoint checks cannot replace the interior constraints.'},
         {text:'Increase speed through the collision point to reduce time spent there.',feedback:'A shorter duration of geometric overlap is still a collision and can worsen the acceleration demand.'},
-        {text:'Change the geometry to remove the collision, then recompute timing and dynamic checks for the new path.',feedback:'Geometry determines static-scene overlap. The revised derivatives and loads determine feasible timing.'},
+        {text:'Reroute to clear the obstacle and recheck the new motion limits.',feedback:'Geometry determines static-scene overlap. The revised derivatives and loads determine feasible timing.'},
       ],
       hint:'List which quantities depend on the path alone and which depend on traversal time.',
       solution:[
@@ -198,13 +199,13 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'Along a continuous planar tip path, a two-link arm has exactly two nonsingular inverse solutions at every point. At the start the elbow is positive. At the end only the negative-elbow solution meets a new joint limit. The links cannot fold or straighten anywhere on the path. Can a continuous joint motion switch between the two branches while preserving every tip point?',
+      prompt:'Each point on a planar tip path has two nonsingular inverse solutions for a two-link arm. They differ in the sign of sin q₂, where q₂ is the elbow angle. The arm starts on the positive branch. A joint limit permits just the negative branch at the end. Can a continuous motion switch branches while following this path exactly?',
       correct:2,
       options:[
         {text:'Yes. Numerical inversion can select the other branch halfway through the path.',feedback:'Changing the chosen solution in a table does not connect the two distinct physical configurations.'},
         {text:'Yes. Add 360° to the negative elbow representation at the last point.',feedback:'Adding a full turn preserves the physical elbow and the sign of its sine. It cannot join distinct branches.'},
-        {text:'No. A change in the sign of sin q₂ would require a straight or folded configuration on the path.',feedback:'Continuity would force the sine to pass through zero, which the nonsingular path excludes.'},
-        {text:'No. An arm with two inverse solutions can never change branches on any path.',feedback:'Paths through a branch-merging configuration can permit a change. The obstruction here is the specified nonsingular path.'},
+        {text:'No. The sine would have to vanish at a straight or folded pose.',feedback:'Continuity would force the sine to pass through zero, which the nonsingular path excludes.'},
+        {text:'No. Two-link arms cannot switch branches even through a straight pose.',feedback:'Paths through a branch-merging configuration can permit a change. The obstruction here is the specified nonsingular path.'},
       ],
       hint:'Find a continuous quantity with opposite signs on the two inverse branches.',
       solution:[
@@ -280,10 +281,10 @@ export default {
       prompt:'A student includes all kinetic-energy terms for a rigid link and its payload in a joint-space mass matrix. The same payload acceleration force is then added again as an external load at the tip. No other interaction acts at the tip. What correction preserves a consistent model?',
       correct:3,
       options:[
-        {text:'Keep both terms because one represents motion and the other inertia.',feedback:'They represent the same payload acceleration and would double its contribution.'},
+        {text:'Keep separate terms for transmitted force and payload inertia.',feedback:'They represent the same payload acceleration and would double its contribution.'},
         {text:'Drop the payload from both force and inertia calculations.',feedback:'The payload is moving and requires kinetic energy and corresponding joint effort.'},
         {text:'Keep both terms and halve every joint torque after solving.',feedback:'That would incorrectly halve the reactions from other links, gravity and independent loads.'},
-        {text:'Retain the payload in the dynamics and remove the duplicate external acceleration load.',feedback:'A single system boundary can include the payload or treat its complete action as external, but must count its inertia once.'},
+        {text:'Keep payload inertia and drop the external acceleration load.',feedback:'A single system boundary can include the payload or treat its complete action as external, but must count its inertia once.'},
       ],
       hint:'Choose a boundary including the payload and identify interactions that actually cross it.',
       solution:[
@@ -303,13 +304,14 @@ export default {
       hint:'Bound travel for the full edge, then determine the largest parameter distance to the closer sampled endpoint.',
       solution:[
         {text:'Sum the two maximum arc lengths using absolute joint changes.',math:String.raw`D\le600(0.06)+250(0.08)=56\ \mathrm{mm}`},
+        {text:'The path is linear in its parameter, so every joint has completed the same fraction of its angle change. At any location use the closer endpoint in parameter space. A point cannot lose more clearance than the distance it travels.',math:String.raw`c(s)\ge46-56\min(s,1-s)\quad\text{in mm},\qquad 0\le s\le1`},
         {text:'Each point on the interpolation lies within half the parameter interval of one endpoint.',math:String.raw`c\ge46-56/2=18\ \mathrm{mm}`},
       ],
       check:'A requirement of 19 mm would remain unresolved by this bound. The estimate does not claim the path actually reaches 18 mm.',
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'At a reviewed pose of a simulated arm, gravity requires +2.0 N·m, viscous friction +0.8 N·m and inertia plus velocity-product terms +4.0 N·m on one joint at the original timing. The complete path duration is increased by a factor of 1.6 without changing its shape. Assume linear viscous friction, no other effects and the same pose and direction. Find revised signed torque.',
+      prompt:'At a reviewed pose of a simulated arm, gravity requires +2.0 N·m, viscous friction +0.8 N·m and inertia plus velocity-product terms +4.0 N·m on one joint at the original timing. The same path is traversed with every time interval stretched uniformly by a factor of 1.6. Assume linear viscous friction, no other effects and the same pose and direction. Find revised signed torque.',
       label:'Revised torque', unit:'N·m', value:4.0625, abs:0.002,
       slips:[
         {value:6.8/1.6**2,feedback:'Gravity does not change on a fixed path and viscous friction scales with speed, not acceleration.'},
@@ -317,6 +319,7 @@ export default {
       ],
       hint:'Classify each load by the power of speed or acceleration on which it depends.',
       solution:[
+        {text:'Let k multiply every time interval. The new motion is q(t/k), so joint speed is divided by k and acceleration by k². Products of two joint rates acquire the same factor as acceleration. The gravitational term depends only on pose.',math:String.raw`\frac{d}{dt}q(t/k)=\frac1k\dot q(t/k),\qquad\frac{d^2}{dt^2}q(t/k)=\frac1{k^2}\ddot q(t/k)`},
         {text:'Gravity is unchanged, viscous friction scales with 1/k and the dynamic terms with 1/k².',math:String.raw`\tau(k)=2.0+0.8/k+4.0/k^2`},
         {text:'Evaluate at the new duration multiplier.',math:String.raw`\tau(1.6)=2+0.5+1.5625=4.0625\ \mathrm{N\,m}`},
       ],

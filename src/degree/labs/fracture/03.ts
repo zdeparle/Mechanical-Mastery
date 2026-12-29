@@ -51,8 +51,8 @@ export default {
       [12.82209,'The nearest station gives a smaller apparent intensity than the fitted mean.']
     ]),
     decide('Accept the candidate region for this exercise only if its spread is at most 0.40 MPa·√m and its mean differs from the geometry estimate by no more than 2 percent relative to that estimate. What follows?',[
-      ['Reject the candidate interval because the first station in the table disagrees.','The first station is outside the proposed field region. Its departure limits extrapolation toward the tip.'],
-      ['Accept the middle interval for the stated comparison only.','Its spread is within 0.40 and its mean differs from the independent estimate by about 0.90 percent.'],
+      ['Reject the fit on the first tabulated station alone.','The first station is outside the proposed field region. Its departure limits extrapolation toward the tip.'],
+      ['Accept the proposed interval for this comparison.','Its spread is within 0.40 and its mean differs from the independent estimate by about 0.90 percent.'],
       ['The entire radial field and structural integrity are verified.','Only a limited field relation has been tested. Material resistance and physical validity remain separate.']
     ],1,
       'Evaluate the independent geometry model with the stated definition of a.',[

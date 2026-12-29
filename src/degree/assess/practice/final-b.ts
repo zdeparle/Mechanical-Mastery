@@ -71,7 +71,7 @@ export default {
       prompt:'Two acceptable classroom filtration options have measured inventory indicators per identical service unit. A requires 2 kg CO₂e and 70 L of water. B requires 3 kg CO₂e and 40 L. No weighting or priority rule is specified. What conclusion follows?',
       correct:0,
       options:[
-        {text:'A has the lower climate indicator and B has lower water use. Neither dominates both indicators.',feedback:'Ranking these opposing differences needs an explicit preference, limit or decision rule.'},
+        {text:'No overall winner, since each leads on a different indicator.',feedback:'Ranking these opposing differences needs an explicit preference, limit or decision rule.'},
         {text:'A is best overall because climate is stated first in the report.',feedback:'The order of indicators is not a weighting rule.'},
         {text:'B is best overall because 3 + 40 is below 2 + 70.',feedback:'Adding liters and kilograms of CO₂e without a common scoring rule has no assigned meaning.'},
         {text:'The alternatives are equivalent because each leads in one category.',feedback:'A one-category lead says nothing about the value placed on the other difference.'},
@@ -101,7 +101,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A project begins with independent tasks A and B of 3 and 5 days. A single specialist must do both without interruption or overlap. C takes 5 days after A and D takes 1 day after B, each with a separate team. A final two-day review starts only after both C and D finish. All links are finish-to-start with no lag. Find the minimum project duration.',
-      label:'Minimum duration (days)', unit:'', value:11, abs:0,
+      label:'Minimum duration', unit:'day', value:11, abs:0,
       slips:[
         {value:15,feedback:'That is the duration with B first. Try releasing the longer downstream task earlier.'},
         {value:10,feedback:'That finish assumes A and B start together, which would double-book their shared specialist.'},
@@ -152,8 +152,8 @@ export default {
       correct:1,
       options:[
         {text:'Approve the lowest annual cost and update its acoustic result later.',feedback:'An unverified mandatory performance requirement remains open. Cost ranking cannot supply the witnessed check.'},
-        {text:'Preserve the provisional ranking, document the changed fan and affected users, and refer the final witnessed result and revised cost record to the panel.',feedback:'This keeps the evidence gap visible and routes authorization through the named decision authority.'},
-        {text:'Discard the favorable cost data because they are unrelated to the missing acoustic measurement.',feedback:'Useful economic evidence can remain identified as provisional while the technical question is tested.'},
+        {text:'Give the panel a provisional ranking pending a witnessed check of the new fan.',feedback:'This keeps the evidence gap visible and routes authorization through the named decision authority.'},
+        {text:'Set the cost analysis aside as unrelated to the new fan’s noise.',feedback:'Useful economic evidence can remain identified as provisional while the technical question is tested.'},
         {text:'Use the earlier acoustic number as a conservative bound for the new fan.',feedback:'There is no evidence that the old fan bounds the revised sound output.'},
       ],
       hint:'Identify the missing mandatory evidence and who has authority to act on it.',
@@ -198,7 +198,7 @@ export default {
       prompt:'A fictional upgrade has signed incremental cash flows of −100, +230 and −132 thousand USD at years 0, 1 and 2. A reviewer reports a 20% return and proposes approval at a 15% required rate. What does the actual dated comparison show?',
       correct:0,
       options:[
-        {text:'There are roots at both 10% and 20%. Present worth at 15% is slightly positive and should be evaluated directly.',feedback:'The two sign changes permit two roots. The worth at the specified rate determines the monetary comparison.'},
+        {text:'Both 10% and 20% are roots, with positive present worth at 15%.',feedback:'The two sign changes permit two roots. The worth at the specified rate determines the monetary comparison.'},
         {text:'The 20% root is unique and proves all smaller rates give positive worth.',feedback:'At a zero rate the three amounts sum to −2 thousand USD. A lower root also exists.'},
         {text:'The 10% root is unique and proves a 15% hurdle fails.',feedback:'The quadratic has two admissible roots and worth can be positive between them.'},
         {text:'A late negative flow prevents calculation of present worth.',feedback:'All three dated cash flows can be discounted normally at 15%.'},
@@ -279,7 +279,7 @@ export default {
       options:[
         {text:'Accept the negative number as the unavoidable cost of uncertain signals.',feedback:'A decision maker can ignore the signal and recover the original payoff before paying any study price.'},
         {text:'Force each signal to trigger a different decision to justify observing it.',feedback:'Different signals can rationally lead to the same optimal action. Mandatory changes would alter the decision set.'},
-        {text:'Check the conditional maximizations and remove any study fee from the gross information value.',feedback:'Holding the prior-optimal action under all signals supplies a feasible lower bound on the informed payoff.'},
+        {text:'Recalculate gross value from the best action after each signal.',feedback:'Holding the prior-optimal action under all signals supplies a feasible lower bound on the informed payoff.'},
         {text:'Replace all imperfect conditional probabilities by perfect predictions.',feedback:'This changes the value being estimated and usually overstates what the study can supply.'},
       ],
       hint:'Consider what happens if the decision maker observes the signal and still uses the original best decision.',
@@ -307,7 +307,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A tested ventilation retrofit saves 3.2 kW during verified active hours. Purchased energy is valued at an assigned 0.15 USD per kW·h and added annual service costs 480 USD. The approved annual equivalent capital cost is 1200 USD. Assume constant prices, no other changes and technically eligible performance. Find the annual active hours at which annual savings just cover all added costs.',
-      label:'Annual active hours (h per year)', unit:'', value:3500, abs:0.5,
+      label:'Active time in one year', unit:'h', value:3500, abs:0.5,
       slips:[
         {value:2500,feedback:'This covers capital alone. Include the added annual service cost.'},
         {value:1500,feedback:'The annual service expense increases the required saving. It cannot be subtracted from the capital charge.'},

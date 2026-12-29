@@ -69,7 +69,10 @@ export default {
           math: String.raw`t=\frac{\mathbf n\cdot(\mathbf A-\mathbf P)}{\mathbf n\cdot\mathbf d}`,
         },
         {
-          text: 'A zero denominator means motion parallel to the plane. If the numerator also vanishes, the whole line lies in the plane. Otherwise no intersection exists. The perpendicular distance from P is the absolute numerator divided by the normal length.',
+          text: 'For a finite triangular face also test the hit X in the plane. Solve X − A = α(B − A) + β(C − A). The three vertex weights 1 − α − β, α and β sum to one. Requiring all three to be nonnegative places X on or inside the triangle. One zero weight puts the point on the opposite edge if the other two are nonnegative.',
+        },
+        {
+          text: 'In the line-intersection formula, a zero denominator means motion parallel to the plane. If the numerator also vanishes, the whole line lies in the plane. Otherwise no intersection exists. For a normal pointing along n, the signed distance of P from the plane is n · (P − A)/‖n‖. Its magnitude is the ordinary perpendicular distance. The order P − A matters for the signed value.',
         },
       ],
     },
@@ -80,7 +83,7 @@ export default {
           text: 'In space two nonparallel lines can miss one another. Give each its own parameter, solve two independent component equations and check the third. A common parameter would instead ask about simultaneous arrival if the parameter represented time.',
         },
         {
-          text: 'For nonparallel directions d and e, their cross product gives a common perpendicular. Project the separation of any two starting points onto that direction. Its magnitude gives the shortest distance between the infinite lines.',
+          text: 'For nonparallel directions d and e, their cross product gives a common perpendicular. The separation of two moving points is Q − P + s e − t d. Its projection on the common perpendicular stays constant because both variable terms project to zero. Since d and e span the perpendicular’s normal plane, choose s and t to cancel the rest of the separation. The fixed projection magnitude is the shortest distance between the infinite lines.',
           math: String.raw`D=\frac{|(\mathbf Q-\mathbf P)\cdot(\mathbf d\times\mathbf e)|}{\|\mathbf d\times\mathbf e\|}`,
         },
         {
@@ -169,19 +172,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A pair of nonzero, nonparallel edge vectors defining a plane are exchanged. Which quantity changes sign?',
+        'Swap two nonparallel edge vectors of a triangle, reversing the cross-product normal to its plane. Take a fixed point off that plane. Which quantity changes sign?',
       options: [
         {
-          text: 'The signed distance to a fixed point off the plane using the induced unit normal.',
+          text: 'Its signed distance along the unit normal.',
           feedback:
             'The cross product reverses, and so does a scalar projection onto the resulting oriented normal.',
         },
         {
-          text: 'The triangle area.',
+          text: 'The ordinary area of the triangle.',
           feedback: 'Area uses the magnitude of the cross product. Swapping the factors preserves it.',
         },
         {
-          text: 'The ordinary shortest distance from the point to the plane.',
+          text: 'Its shortest distance to the plane.',
           feedback: 'Shortest distance uses an absolute value. It remains nonnegative and unchanged.',
         },
       ],
@@ -214,7 +217,7 @@ export default {
       hint: 'Use the y and z components for a moment around x.',
       solution: [
         {
-          text: 'The vertical force at positive y and the positive y force at positive z both give a negative x moment.',
+          text: 'The negative z force at positive y and the positive y force at positive z both give a negative x moment.',
           math: String.raw`M_x=r_y F_z-r_z F_y=0.04(-20)-0.03(50)=-2.30\ \mathrm{N\cdot m}`,
         },
       ],
@@ -251,12 +254,12 @@ export default {
         'A line passes through P and has direction d. A plane through A has nonzero normal n. Both n · d and n · (P − A) are zero. How many intersection points exist?',
       options: [
         {
-          text: 'None, because the line is parallel to the plane.',
+          text: 'No points of the line.',
           feedback:
             'Its direction lies parallel to the plane, but its initial point already lies in the plane.',
         },
         {
-          text: 'Every point of the line.',
+          text: 'The entire line.',
           feedback: 'Both the constant and parameter-dependent terms in the plane equation vanish.',
         },
         {
@@ -295,7 +298,7 @@ export default {
         text: 'On the line the left side equals 140 − 6t. Solving gives t = 50/3 in the chosen coordinates. Actual travel is 50√5/3 ≈ 37.268 mm. The hit is (25/3, 40, 95/3) mm.',
       },
       {
-        text: 'The x and z components give α = 5/18 and β = 7/12. Their sum is 31/36. All three weights are positive, placing the point strictly inside the pad.',
+        text: 'The x component gives 30α = 25/3, so α = 5/18. The z component gives 20β = 95/3 − 20, so β = 7/12. The y check is 60α + 40β = 40. The third weight is 1 − 31/36 = 5/36. All three weights are positive, placing the point strictly inside the pad.',
       },
       {
         text: 'The 38 mm stroke reaches the pad. The 35 mm stroke stops short. A complete test needs a forward hit, enough physical travel and membership in the finite face.',

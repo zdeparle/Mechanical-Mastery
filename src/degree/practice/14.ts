@@ -152,12 +152,12 @@ print(max(eligible))`,
       hint: 'Distinguish funding an investigation from authorizing purchase.',
       options: [
         {
-          text: 'Treat the missing result as a pass because the forecast saving is positive.',
+          text: 'Accept the proposed savings as evidence of qualification.',
           feedback: 'A monetary benefit supplies no residue measurement.',
         },
         {
-          text: 'Record the qualification as unresolved, retain a feasible fallback and evaluate the value of a separate verification step.',
-          feedback: 'The purchase gate stays intact while the team considers the value of better evidence.',
+          text: 'Hold qualification open pending independent verification.',
+          feedback: 'Keep a feasible fallback while evaluating a separate verification step. A saving supplies no evidence about residue.',
         },
         {
           text: 'Declare a confirmed technical failure without a test.',
@@ -200,7 +200,7 @@ print(max(eligible))`,
       hint: 'Agreement in arithmetic does not independently confirm a shared input.',
       options: [
         {
-          text: 'Check committed orders and observed utilization, then test a lower-volume scenario.',
+          text: 'Test a volume below the current booked quantity.',
           feedback: 'Independent demand evidence and a stress case test the shared assumption.',
         },
         {

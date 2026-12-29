@@ -240,6 +240,49 @@ add('volume per time',[gallon/60,'US gallon/min|US gallons/min'],
   [imperialGallon/60,'imp gpm|UK gpm|imperial gpm|imperial gallon/min|imperial gallons/min'])
 add('pressure or stress',[1,'pascal|pascals'],[1e3,'kilopascal|kilopascals'],[1e6,'megapascal|megapascals'])
 
+// Course measurements include products, inverse units and ratios with
+// specialized meanings. Match complete unit strings. SI factors are per unit.
+const litersPerMinute=1e-3/60
+add('capacitance per length',[1,'F/m'],[1e-9,'pF/mm|nF/m'],[1e-12,'pF/m'])
+add('mass per length',[1,'kg/m|g/mm'],[1e-3,'g/m|mg/mm'],[1e-6,'mg/m'])
+add('length slope',[1e-3,'μm/mm|mm/m'],[1e-6,'μm/m'])
+add('temperature gradient',[1,'K/m|°C/m|ΔK/m|Δ°C/m'],[1e3,'K/mm|°C/mm'],[100,'K/cm|°C/cm'])
+add('power per squared flow rate',[1,'W/(m³/s)²'],[1/litersPerMinute**2,'W/(L/min)²'],[1e6,'W/(L/s)²'])
+add('voltage per force',[1,'V/N|mV/mN'],[1e-3,'mV/N|V/kN'],[1e-6,'μV/N'])
+add('angular energy curvature',[1,'J/rad²|N·m/rad²'],[1e-3,'mJ/rad²'])
+add('reciprocal area',[1,'m⁻²|1/m²'],[1e6,'mm⁻²|1/mm²'],[1e4,'cm⁻²|1/cm²'])
+add('reciprocal length',[1,'m⁻¹|1/m|m²/m³'],[1e3,'mm⁻¹|1/mm|mm²/mm³'],[100,'cm⁻¹|1/cm|cm²/cm³'])
+add('pressure per cubed flow rate',[1,'Pa/(m³/s)³'],[1e3/litersPerMinute**3,'kPa/(L/min)³'],[1/litersPerMinute**3,'Pa/(L/min)³'],[1e9,'Pa/(L/s)³'])
+add('squared force',[1,'N²'],[1e6,'kN²'],[1e-6,'mN²'])
+add('area',[1e-12,'μm²'])
+add('resistance per squared current',[1,'Ω/A²|ohm/A²'],[1e6,'Ω/mA²|ohm/mA²'])
+add('energy per length',[1,'J/m|mJ/mm'],[1e3,'J/mm|kJ/m'])
+add('time per area',[1,'s/m²'],[1e4,'s/cm²'],[1e6,'s/mm²'])
+add('thermal resistance times area',[1,'m²·K/W|K·m²/W|m²·°C/W'],[1e-4,'cm²·K/W'],[1e-6,'mm²·K/W'])
+add('displacement per mass moment',[1,'μm/(g·mm)|m/(kg·m)|mm/(kg·mm)'],[1e3,'mm/(g·mm)'])
+add('inverse time squared',[1,'s⁻²|1/s²'],[1/3600,'min⁻²|1/min²'],[1e6,'ms⁻²|1/ms²'])
+add('logarithmic gain',[1,'dB|decibels|decibel'])
+add('torque per angular speed',[1,'N·m·s/rad|N·m/(rad/s)'],[.001,'N·mm·s/rad'])
+add('change in current per time',[1,'A/s|mA/ms'],[.001,'mA/s'],[1000,'A/ms'])
+add('squared displacement per squared angle',[1,'m²/rad²'],[1e-6,'mm²/rad²'],[1e-4,'cm²/rad²'])
+add('displacement per angle',[1,'m/rad'],[1e-3,'mm/rad'],[1e-6,'μm/rad'])
+add('pressure gradient',[1,'Pa/m'],[1e3,'kPa/m|Pa/mm'],[1e6,'MPa/m|kPa/mm'])
+add('processing time per part',[1,'s/part|s/piece'],[60,'min/part'],[1e-3,'ms/part'])
+add('part rate',[1,'parts/s|pieces/s'],[1/60,'parts/min|pieces/min'],[1/3600,'parts/h|pieces/h|parts/hr'])
+add('start rate',[1,'starts/s'],[1/60,'starts/min'],[1/3600,'starts/h|starts/hr'])
+add('block rate',[1,'blocks/s'],[1/60,'blocks/min'],[1/3600,'blocks/h'])
+// Track bits per second and storage bits separately. NIST distinguishes
+// decimal and binary prefixes at https://physics.nist.gov/cuu/Units/binary.html
+add('data size',[1,'bit|bits'],[8,'byte|bytes|B'],[8e3,'kB'],[8e6,'MB'],[8e9,'GB'],
+  [8*2**10,'KiB'],[8*2**20,'MiB'],[8*2**30,'GiB'],[1e3,'kbit'],[1e6,'Mbit'],[1e9,'Gbit'])
+add('data rate',[1,'bit/s|bits/s|bps'],[8,'B/s|byte/s|bytes/s'],[1e3,'kbit/s|kbps'],[1e6,'Mbit/s|Mbps'],[1e9,'Gbit/s|Gbps'],
+  [8e3,'kB/s'],[8e6,'MB/s'],[8e9,'GB/s'],[8*2**10,'KiB/s'],[8*2**20,'MiB/s'],[8*2**30,'GiB/s'])
+add('voltage gain',[1,'V/V|mV/mV'],[.001,'mV/V'])
+add('percentage point change',[.01,'percentage points|percentage point|pp'])
+add('command integral',[1,'command-seconds|command-second|command·s'],[.001,'command·ms'])
+add('carbon dioxide equivalent',[1,'kg CO₂e|kg CO₂eq'],[.001,'g CO₂e|g CO₂eq'],[1e3,'t CO₂e'])
+add('labor time per day',[60/86400,'person-minutes/day|person-min/day'],[3600/86400,'person-hours/day|person-h/day'])
+
 // Keep the menus short. Spelling variants belong in the input vocabulary.
 // The requested unit always stays first, including the empty ratio unit.
 const menus:Record<string,string[]> = {
@@ -418,6 +461,10 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
+  if(target.dimension==='length slope'&&from?.dimension==='ratio'&&['m/m','mm/mm','ratio','%','percent'].includes(normalize(suffix)))
+    from={...from,dimension:target.dimension}
+  if(target.dimension==='voltage gain'&&from?.dimension==='ratio'&&['ratio','%','percent'].includes(suffix))
+    from={...from,dimension:target.dimension}
   if(target.dimension==='electric charge'&&suffix==='C')from=convert.get('coulomb')
   if(target.dimension==='capacitance'&&suffix==='F')from=convert.get('farad')
   if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target

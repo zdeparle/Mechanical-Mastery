@@ -49,8 +49,8 @@ export default {
       [0.44,'This is the returned energy in joules. The sector spans more than one radian.']
     ]),
     decide('Can the endpoint agreement alone clear a requirement that every test sector have absolute residual at most 0.050 J?',[
-      ['No. Two substantial residuals cancel in the sum.','The sector test detects local energy exchange hidden by final speed.'],
-      ['Yes. A closed total energy balance implies a closed balance on every subinterval.','An intermediate store can take and return energy within the observed run.'],
+      ['No. Two large sector errors cancel in the total.','The sector test detects local energy exchange hidden by final speed.'],
+      ['Yes. Energy balance for the move implies sector balance.','An intermediate store can take and return energy within the observed run.'],
       ['Yes. Raising constant drag slightly clears both residuals.','Extra constant drag shifts all modeled work in the same direction and cannot explain this sign change.']
     ],0,
       'Compare the sum of signed errors with the maximum absolute error.',[

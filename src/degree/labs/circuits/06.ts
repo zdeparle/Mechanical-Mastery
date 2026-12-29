@@ -91,11 +91,11 @@ export default {
       'What does the record establish for the power-up requirement?',
       [
         [
-          'The current design passes because the limiting voltage pair qualifies.',
+          'Accept the design on the limiting voltage pair alone.',
           'The first two high endpoints fall short even though the eventual periodic response qualifies.',
         ],
         [
-          'The first valid cycle is the third. The design misses the stated start-up requirement.',
+          'The first valid cycle comes too late, on cycle three.',
           'The first two high endpoints are 2.0 and 2.5 V. Later highs increase while lows stay below 1.40 V.',
         ],
         [

@@ -116,7 +116,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'A linearly polarized beam passes through two ideal linear analyzers. Their axes are 30° and 60° from the original polarization, respectively. With the 30° analyzer first, what fraction of the incident intensity leaves the second analyzer?',
+      prompt:'A linearly polarized beam passes through two ideal linear analyzers. Measured counterclockwise from the original polarization in the same view, their axes are +30° and +60° in that order. What fraction of incident intensity leaves the second analyzer?',
       correct:0,
       options:[
         {text:'9/16',feedback:'Each analyzer is 30° from the polarization entering it. The two intensity factors are both 3/4.'},
@@ -154,8 +154,8 @@ export default {
       options:[
         {text:'Both statements follow from the number of counts per period.',feedback:'A count interval alone gives no optical contrast or calibration evidence.'},
         {text:'Only the optical-resolution statement follows.',feedback:'The electronics can interpolate a periodic waveform without imaging an isolated feature that small.'},
-        {text:'The nominal increment is 5 μm. Optical contrast and absolute error both need independent evidence.',feedback:'Counts quantify nominal displacement per event. Aperture, contrast, scale errors and calibration affect the other claims.'},
-        {text:'Only the absolute-error claim follows because quantization error cannot exceed one count.',feedback:'Even if quantization were the sole rounding uncertainty, the stated data do not exclude scale factor, interpolation or alignment errors.'},
+        {text:'The 5 μm count increment establishes neither claim.',feedback:'Counts quantify nominal displacement per event. Aperture, contrast, scale errors and calibration affect the other claims.'},
+        {text:'One count bounds the absolute error alone.',feedback:'Even if quantization were the sole rounding uncertainty, the stated data do not exclude scale factor, interpolation or alignment errors.'},
       ],
       hint:'Separate three questions. How much travel generates one counted edge? What image contrast remains? What links counts to actual position?',
       solution:[
@@ -182,7 +182,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'Two long straight wires cross the page perpendicularly at different points. Their steady currents are equal and opposite. A closed path encloses both wires and no other currents. What does the magnetostatic circulation law alone establish on that path?',
+      prompt:'Two straight wires pierce the page carrying equal and opposite steady currents in vacuum. A simple closed curve in the page encloses both wires and no other current. What does the magnetostatic circulation law alone establish about the magnetic field B?',
       correct:1,
       options:[
         {text:'The magnetic field vanishes at every point of the path.',feedback:'Zero net circulation permits local fields that differ in magnitude and direction around the path.'},

@@ -16,8 +16,8 @@ export default {
       t('Taking a ratio at constant temperature removes A and the exponential. The slope on a log-rate versus log-stress plot gives n. Form ratios in consistent units so the logarithms act on dimensionless numbers.',String.raw`n=\frac{\ln(\dot\varepsilon_2/\dot\varepsilon_1)}{\ln(\sigma_2/\sigma_1)}`),
       t('A second temperature at fixed stress can similarly estimate Q if the mechanism and structure are unchanged. Boundaries, diffusion paths and recovery can change the controlling mechanism. Validate a fitted range before extending it to a new duty.')),
     s('Resolve the simplest relaxation model',
-      t('In the uniaxial Maxwell model a spring of modulus E and a dashpot of viscosity η act in series. Stress is common and strains add. The spring rate is the stress rate divided by E. The dashpot strain rate is stress divided by η.',String.raw`\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\sigma}{\eta}`),
-      t('Impose a rapid strain step and then fix the total strain. As the dashpot extends, the spring must unload. The equation becomes a first-order decay with time constant η/E.',String.raw`\sigma(t)=\sigma_0e^{-t/\tau},\qquad \tau=\frac{\eta}{E}`),
+      t('In the uniaxial Maxwell model a spring of modulus E and a dashpot of viscosity η act in series. Stress is common and strains add. The spring strain rate is the stress rate divided by E. The dashpot strain rate is stress divided by η.',String.raw`\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\sigma}{\eta}`),
+      t('Impose a rapid strain step and then fix the total strain. As the dashpot extends, the spring must unload. Set the total strain rate to zero after the step. Rearranging gives dσ/dt = −(E/η)σ. Over a time interval t, the stress ratio is therefore exp(−Et/η). The time constant is η/E.',String.raw`\sigma(t)=\sigma_0e^{-t/\tau},\qquad \tau=\frac{\eta}{E}`),
       t('Holding a stress step instead leaves an immediate elastic strain σ/E plus a linear creep term σt/η. The simple model relaxes to zero stress and creeps without bound. A nonzero long-time elastic plateau or bounded creep requires a different arrangement.'))
   ],
   worked:[
@@ -29,7 +29,7 @@ export default {
       t('Divide the viscosity by 2.0 × 10⁹ Pa for a time constant of 120 s.'),
       t('After one time constant the stress is 12/e = 4.41 MPa. The total strain has remained fixed.')],
       'A time constant leaves about 36.8% of the original stress.'),
-    ex('Run the other boundary condition','Hold the same element at 12 MPa instead. Estimate strain immediately and after 120 s with zero strain before loading.',[
+    ex('Run the other boundary condition','Impose a stress step of 12 MPa on a relaxed Maxwell element with E = 2.0 GPa and η = 2.4 × 10¹¹ Pa·s. Hold that stress fixed. Estimate strain immediately and after 120 s, starting from zero strain.',[
       t('The spring contributes 12/2000 = 0.006. The dashpot rate is 12 × 10⁶/(2.4 × 10¹¹) = 5.0 × 10⁻⁵ per second.'),
       t('Over 120 s the dashpot adds 0.006. Total strain becomes 0.012 or 1.2%.')],
       'The same material constants produced rising strain in one experiment and falling stress in the other.')
@@ -53,6 +53,6 @@ export default {
     ['Infer the time constant from the first two records and predict force at 240 s.','Quantify the residual and infer a time constant from the second interval alone.','Give a competing model and one observation that separates a material effect from movement of the fixture.'],
     [t('The first ratio is 0.60, giving τ = −120/ln(0.60) = 234.9 s. A further interval gives 96 × 0.60 = 57.6 N.'),
      t('The measured residual is +12.4 N. The second ratio is 70/96, giving about 380 s. A single time constant cannot fit all three values exactly.'),
-     t('Multiple relaxation times or an elastic parallel branch can change the late slope. Check actual insert displacement independently throughout the hold and record temperature. Movement of a compliant fixture would violate the assumed strain condition.')]),
+     t('An elastic spring in parallel with a Maxwell branch gives F(t) = F∞ + (160 − F∞) exp(−t/τ). A positive F∞ permits successively smaller fractional losses. With three readings and three fitted parameters, this model needs a new reading for an independent test. Check actual insert displacement independently throughout the hold and record temperature. Movement of a compliant fixture would violate the assumed strain condition.')]),
   readings:[reading("DoITPoMS · Creep Deformation of Metals","https://www.doitpoms.ac.uk/tlplib/creep/index.php",'Separate primary, secondary and tertiary regions on a creep record.'),reading("MIT OpenCourseWare · Engineering viscoelasticity","https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/d173f95347f59d59dd9b7387ab4303e7_MIT3_11F99_visco.pdf",'Derive the series-element equation and compare the step-stress and step-strain responses.')]
 } satisfies Week

@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
 import {weeks} from '../../src/degree/editions'
 import {investigations} from '../../src/degree/investigations'
+import {sequence} from '../../src/degree/labs/sequence'
 import {labUrl} from '../../src/degree/labs/record'
 import {extended} from '../../src/degree/extended'
 import {caseUrl} from '../../src/degree/cases/record'
@@ -41,8 +42,12 @@ test.describe('Public engineering coursework without JavaScript',()=>{
     await expect(p.locator('#record table')).toBeHidden()
     await p.locator('summary').filter({hasText:'Open the model'}).press('Enter')
     await expect(p.locator('#record table tbody tr')).toHaveCount(8)
-    await p.locator('#report > details > summary').press('Enter')
-    await expect(p.locator('#report > details p').first()).toBeVisible()
+    await expect(p.locator('#record .lab-missing')).toHaveCount(1)
+    await expect(p.getByText('Review my reasoning',{exact:true})).toBeHidden()
+    await p.locator('summary').filter({hasText:'Reveal Final counter word'}).press('Enter')
+    const review=p.getByText('Review my reasoning',{exact:true})
+    await review.press('Enter')
+    await expect(review.locator('..').locator('p').first()).toBeVisible()
     expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
   })
   test('the two-part study problem includes separate folded solutions and a writing checklist',async({page:p})=>{
@@ -102,7 +107,8 @@ test.describe('Public engineering coursework without JavaScript',()=>{
         expect(sources.filter(s=>cases.has(s)||exams.has(s)||own.has(s)),path).toEqual([])
         expect(body,path).toContain('rel="canonical" href="'+canonical+'"')
         expect(body.match(/<summary>Show solution/g)?.length,path).toBe(row.tasks)
-        expect(body.match(/<tr/g)?.length,path).toBe(row.rows+1)
+        const tables=1+sequence(row).filter(t=>t.cells.length).length
+        expect(body.match(/<tr/g)?.length,path).toBe((row.rows+1)*tables)
         expect(body,path).toContain('id="prediction"')
         expect(body,path).toContain('id="report"')
         expect(body,path).toContain('id="readings"')

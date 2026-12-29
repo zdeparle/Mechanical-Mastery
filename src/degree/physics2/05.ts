@@ -24,7 +24,7 @@ export default {
           text: 'Choose a positive direction through a cross section. Current is the rate at which signed charge crosses in that direction. Conventional positive current can arise from positive carriers moving forward or negative carriers moving backward.',
         },
         {
-          text: 'For a mobile carrier density n, signed charge q and average drift velocity v, the current density is nqv. Integrate its normal component to find the current.',
+          text: 'For one mobile species with number density n, signed charge q and mean drift velocity v, the current density is nqv. For several species, add their vector contributions. The density n counts carriers per volume and the bold normal in the flux integral sets the direction of positive crossing. Integrate its normal component to find the current.',
           math: String.raw`\mathbf J=nq\mathbf v,\qquad I=\int_A\mathbf J\cdot\mathbf n\,dA,\qquad \Delta Q=\int_{t_1}^{t_2}I(t)\,dt`,
         },
         {
@@ -112,7 +112,7 @@ export default {
           text: 'The electrical power is (0.002)²·200 = 0.0008 W. Multiplying by 250 K/W gives an estimated rise of 0.20 K.',
         },
         {
-          text: 'The fractional resistance change at that rise is 0.004·0.20 = 0.0008. Closing the linear feedback equation gives ΔT = 0.20(1 + 0.004ΔT), or about 0.20016 K.',
+          text: 'The fractional resistance change at that rise is 0.004·0.20 = 0.0008. Use the warmer resistance in I²R to obtain ΔT = 0.20(1 + 0.004ΔT), with ΔT in kelvins. Moving the feedback term to the left gives (1 − 0.0008)ΔT = 0.20, or about 0.20016 K.',
         },
       ],
       check:
@@ -141,7 +141,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'An electron-conducting wire narrows smoothly from area A to A/2. Current is steady, and the mobile electron number density stays uniform. How does the magnitude of average drift velocity change?',
+        'An unbranched electron-conducting wire narrows smoothly from area A to A/2. It carries a steady nonzero current, and the mobile electron number density stays uniform. How does the magnitude of average axial drift velocity change?',
       hint: 'Keep the total charge rate fixed as the cross section changes.',
       options: [
         {
@@ -202,7 +202,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A resistor with a positive temperature coefficient warms while held at a fixed voltage. Which immediate change follows from the electrical model?',
+        'A resistor with a positive temperature coefficient warms while held at a fixed nonzero voltage. Which immediate change follows from the electrical model?',
       hint: 'Keep voltage constant in the expression for absorbed power.',
       options: [
         { text: 'Power rises because resistance rises.', feedback: 'That would follow for fixed current.' },
@@ -235,10 +235,10 @@ export default {
     ],
     review: [
       {
-        text: 'Write A = RθI²·100 Ω in kelvins. The fixed point is ΔT = A/(1 − 0.00385A). At 0.50 mA the rise is about 0.02500 K. At 1.00 mA it is about 0.10004 K.',
+        text: 'Write A = RθI²·100 Ω in kelvins. The steady equation ΔT = A(1 + 0.00385ΔT) gives ΔT = A/(1 − 0.00385A). Both proposed currents give 0.00385A < 1 with A in kelvins. A zero or negative denominator would invalidate a finite positive rise in this linear model. At 0.50 mA the rise is about 0.02500 K. At 1.00 mA it is about 0.10004 K.',
       },
       {
-        text: 'The voltage slope is I·0.385 Ω/K. The two sensitivities are 0.1925 and 0.385 mV/K. Both satisfy the slope condition but only the lower current satisfies the heating condition.',
+        text: 'At fixed current, dV/dT = I dR/dT = I·0.385 Ω/K. Here T is the element temperature, so the sensitivity refers to the sensing material itself. The two sensitivities are 0.1925 and 0.385 mV/K. Both satisfy the slope condition but only the lower current satisfies the heating condition.',
       },
       {
         text: 'At 0.50 mA and ΔT = 0.080 K, the model gives Rθ = 0.080/[I²·100(1 + 0.00385·0.080)] ≈ 3199 K/W. Changes in mounting or airflow can affect that thermal path.',

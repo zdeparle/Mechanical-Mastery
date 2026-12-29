@@ -55,7 +55,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'Add both magnitudes and choose a larger motor.',feedback:'A larger drive cannot resolve a duplicated load in the model.'},
         {text:'Apply a smaller factor to each term.',feedback:'Changing factors can disguise a duplicated action while leaving the equilibrium error.'},
-        {text:'Isolate the support and identify the actual interface forces.',feedback:'The weight acts on the pallet. A transmitted contact force can already include that weight.'},
+        {text:'Isolate the support and its contact forces.',feedback:'The weight acts on the pallet. A transmitted contact force can already include that weight.'},
       ],prompt:'The weight of a stationary pallet and the vertical force inferred from that same weight are modeled as two independent peak loads on one support. What review should come first?',hint:'Trace each force to the body on which it acts.',
       solution:[
         {text:'The pallet reacts against the support. Its weight and the contact on the support belong to different free bodies.'},

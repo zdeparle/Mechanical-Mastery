@@ -153,15 +153,15 @@ print(mid, max(gap))`,
       hint: 'Ask which factor distinguishes the two nominally identical reference levels.',
       options: [
         {
-          text: 'Both indications with their approach directions, timing and reference values.',
+          text: 'Both values with direction, time and reference.',
           feedback: 'These records permit separate checks of directional history, settling and drift.',
         },
         {
-          text: 'Only the mean of the upward and downward readings.',
+          text: 'Average of rising and falling readings at each pressure.',
           feedback: 'The mean erases the separation between approaches.',
         },
         {
-          text: 'Only the larger value at each input.',
+          text: 'The higher indication at each pressure.',
           feedback: 'Selecting maxima changes the calibration and hides the lower branch.',
         },
       ],
@@ -203,11 +203,11 @@ print(mid, max(gap))`,
           feedback: 'Exactly equal indications can still occur at distinct inputs.',
         },
         {
-          text: 'An independent branch indicator or a restriction to an appropriate monotone interval.',
+          text: 'Evidence for which monotone branch is in use.',
           feedback: 'The additional information selects which part of the response curve applies.',
         },
         {
-          text: 'A new equation subtracting the same constant from every indication.',
+          text: 'A constant zero correction to all readings.',
           feedback: 'Shifting the output does not make the two input values distinguishable.',
         },
       ],

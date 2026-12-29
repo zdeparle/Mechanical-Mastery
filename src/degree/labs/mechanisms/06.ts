@@ -50,8 +50,8 @@ export default {
     ]),
     decide('With an allowed residual magnitude of 2 rpm in every withheld state, what conclusion survives?',[
       ['The residual proves a 12 percent gear efficiency loss.','Speed compatibility supplies no measured torque or power balance.'],
-      ['The offset model fails the last check. Repeat the negative-speed cases with an independent carrier reference.','An operating-point-dependent channel error or an incorrect speed state remains possible.'],
-      ['The tooth ratio must be changed only in reverse.','A fixed simple planetary set retains the same tooth counts under reversal.']
+      ['The last check rules out a single offset.','An operating-point-dependent channel error or a wrong speed state remains possible. Repeat the negative-speed cases with an independent carrier reference.'],
+      ['Use a different tooth ratio in reverse.','A fixed simple planetary set retains the same tooth counts under reversal.']
     ],1,
       'Separate a kinematic mismatch from a statement about power loss.',[
       t('The first two withheld residuals vanish. The final one exceeds the threshold by 10 rpm.'),

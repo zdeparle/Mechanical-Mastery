@@ -53,9 +53,9 @@ export default {
     ],'The 140 ms residual exceeds this threshold by more than 5.8 N even after allowing the most unfavorable rounding.',[
       [0.1025,'A separate bound on the two terms is conservative but overlooks their shared center reading.']
     ]),
-    decide('Which statement does the complete interior replay support?',[
+    decide('Using each group of three adjacent positions, what does the interior force check show?',[
       ['A single 8 N command should move from 60 to 80 ms.','Both positive command rows already match their own reconstructed forces.'],
-      ['The 140 ms record alone violates the single-triple rounding screen.','All other interior residual magnitudes are at most 0.040 N.'],
+      ['Only the 140 ms entry fails the rounding check.','All other interior residual magnitudes are at most 0.040 N.'],
       ['The final 200 ms force is confirmed by the same calculation.','A centered reconstruction at the endpoint needs one further position sample.']
     ],1,
       'Keep the row timing fixed and apply the rounding bound to every reconstructed force.',[

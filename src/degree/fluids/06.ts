@@ -41,8 +41,8 @@ export default {
     num('A steady free jet turns from +x to +y in a stationary vane at unchanged speed 5 m/s and mass flow 2 kg/s. Neglect pressure differences and weight. Find the signed x component of the vane force on the fluid.','Force on fluid','N',-10,.01,'In the x direction the outlet velocity vanishes.',[
       t('The x momentum balance gives 2(0 − 5) = −10 N.')],
       'The fluid pushes the vane toward +x.',[[10,'That is the reaction on the vane. The requested force acts on the fluid.'],[0,'Speed is constant while the velocity vector turns.']]),
-    decide('A uniform 80 kPa gauge pressure acts on an outlet whose outward normal points along +y. Which direction does its pressure traction on the control volume point?',[
-      ['Along +y.','The outward normal is opposite the compressive pressure traction.'],['Along −y.','Pressure pushes into the control volume.'],['It vanishes at every outlet.','Only an outlet at the chosen zero gauge pressure would have a zero pressure contribution.']],1,'Imagine the fluid just beyond the cut pressing inward.',[
+    decide('An outlet has outward normal +y and uniform gauge pressure 80 kPa. In a gauge-pressure balance, which way does the pressure traction act on the control volume?',[
+      ['Along +y.','The outward normal is opposite the compressive pressure traction.'],['Along −y.','Pressure pushes into the control volume.'],['It is zero.','Only an outlet at the chosen zero gauge pressure would have a zero pressure contribution.']],1,'Imagine the fluid just beyond the cut pressing inward.',[
       t('The pressure force on a uniform section is −pA n. A positive p and n along +y give a negative y component.')],
       'Use a separate arrow for outgoing momentum flux.'),
     num('A rotor carries 4 kg/s from zero inlet swirl to an outlet at radius 0.25 m and positive tangential velocity 12 m/s. With no other external axial moment, find the positive torque delivered to the fluid.','Torque','N·m',12,.01,'Multiply flow rate by the change in rVθ.',[

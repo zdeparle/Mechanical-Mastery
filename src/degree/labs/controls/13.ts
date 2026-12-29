@@ -5,7 +5,7 @@ export default {
   question:
     'A metrology stage shows a persistent 6 Hz tone. The feedback encoder and an independent displacement probe disagree. Would reducing the mechanical disturbance alone bring both operating cases within tolerance?',
   predict:
-    'Suppose a corrupt encoder reading makes the controller move a stationary stage. Predict whether the independent probe can then record a real vibration even if no external force is acting.',
+    'At zero command a faulty encoder reports a periodic error. Can an independent probe see real vibration when no mechanical disturbance acts on the stage apart from the drive? Trace the feedback path.',
   context: [
     t(
       'At zero command a stable negative feedback loop has nominal loop value L = 1 − 2i at 6 Hz. The independent probe measures true position y. The feedback encoder reads m = y + n with additive sensor error n. An external disturbance contributes displacement d at the plant output.',
@@ -85,15 +85,15 @@ export default {
       [[Math.sqrt(10) / 2, 'Halving the whole motion assumes that both source phasors scale together.']],
     ),
     decide(
-      'Which tested fix clears the limit in both operating cases?',
+      'At the same loop response, which change meets the limit in both operating cases?',
       [
         [
-          'Halve only the mechanical displacement.',
+          'Halve only the external disturbance d.',
           'Trial 5 still exceeds the 2.00 μm bound and trial 6 loses some cancellation.',
         ],
-        ['Halve only the sensor error.', 'Trial 5 would give 0.5 + 2.5i μm, still above the peak limit.'],
+        ['Halve only the encoder error n.', 'Trial 5 would give 0.5 + 2.5i μm, still above the peak limit.'],
         [
-          'Halve both sources while retaining the loop response.',
+          'Halve d and n together.',
           'Both phasors scale together. The two true peaks become about 1.581 and 1.000 μm.',
         ],
       ],

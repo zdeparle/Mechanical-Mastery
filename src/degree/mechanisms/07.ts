@@ -55,10 +55,10 @@ export default {
         {text:'Its reciprocal is 6.0 mm.'},
       ],check:'The effective radius is smaller than either positive radius in this external contact.'},
     {kind:'choice',correct:2,options:[
-        {text:'Both calculated stresses quadruple.',feedback:'The line-contact pressure varies as the square root of load per unit length.'},
-        {text:'Both calculated stresses double.',feedback:'The root stress has a first-power dependence on inverse width.'},
+        {text:'Root stress and peak pressure both quadruple.',feedback:'The line-contact pressure varies as the square root of load per unit length.'},
+        {text:'Root stress and peak pressure both double.',feedback:'The root stress has a first-power dependence on inverse width.'},
         {text:'Root stress quadruples and peak pressure doubles.',feedback:'The bending area falls to a quarter. Line load grows fourfold under the pressure square root.'},
-      ],prompt:'At fixed module, geometry and total force, effective face width falls to one quarter of the assumed value. What happens in the two stated screening models?',hint:'Track the width exponent in each formula with all other terms fixed.',
+      ],prompt:'Effective tooth face width drops to one quarter. Keep total force, module, tooth shape and materials fixed. What happens to the root bending stress and peak line-contact pressure?',hint:'Track the width exponent in each formula with all other terms fixed.',
       solution:[
         {text:'The root estimate scales as 1/b and the contact pressure as 1/√b.'},
         {text:'Replacing b by b/4 gives the two stated multipliers.'},

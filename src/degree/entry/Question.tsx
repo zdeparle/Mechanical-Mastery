@@ -1,0 +1,92 @@
+import {useId,useState} from 'react'
+import {Link} from '../../core/route'
+import {useSaved,useVault} from '../../core/vault'
+import {Fold} from '../../ui/base'
+import {Equation} from '../../ui/formula'
+import {Steps} from '../WeekReader'
+import {evaluate,studyNumber} from '../mark'
+import {displayed} from '../choices'
+import type {Exercise} from '../types'
+import {blank,descriptions,entryKey,formatAnswer,outcome,recordResponse,
+  type Draft,type Response,type Stage,type SubjectCheck} from './record'
+import type {Entry} from './types'
+
+function Result({task,reply}:{task:Exercise,reply:Response}){
+  const state=outcome(task,reply)
+  const result=evaluate(task,reply.entry)
+  const generic=task.kind==='number'&&result.state==='miss'&&result.note.startsWith('Check the givens')
+  return <>
+    <div className="inkline stack-tight" tabIndex={-1} id="response">
+      <h3>{descriptions[state]}</h3>
+      {!reply.skipped&&<p className="entry-answer">Your answer · {formatAnswer(task,reply)}</p>}
+      {(reply.helped||reply.confidence)&&<small>{[reply.helped?'Hint opened':'',reply.confidence==='sure'?'Felt sure':reply.confidence==='unsure'?'Felt unsure':''].filter(Boolean).join(' · ')}</small>}
+      {state==='skip'?<p>Start with the example below. This skip stays in your study record.</p>:
+        <p>{generic?task.hint:result.note}</p>}
+    </div>
+    <Fold title="Worked solution">
+      <Steps rows={task.solution}/>
+      {result.note!==task.check&&<p className="caption">{task.check}</p>}
+    </Fold>
+  </>
+}
+
+export function Question({row,i,entry,stage,reply}:{row:SubjectCheck,i:number,entry:Entry,stage:Stage,reply?:Response}){
+  const id=useId(),db=useVault()
+  const task=entry.checks[stage==='initial'?0:1]
+  const key=(part:'draft'|'hint'|'answer')=>entryKey(row,i,stage,part)
+  const [draft,save]=useSaved<Draft>(key('draft'),blank)
+  const [helped,hint]=useSaved(key('hint'),false)
+  const [warning,warn]=useState('')
+  function change(patch:Partial<Draft>){
+    warn('')
+    save(prev=>({...prev,...patch}))
+  }
+  function check(skip:boolean){
+    const answer=recordResponse(task,draft,helped,skip)
+    if(!answer){warn(evaluate(task,draft.entry).note);return}
+    if(!db.put(key('answer'),answer)){
+      warn('Couldn’t record this response. Return to the skill list to check for an earlier answer.')
+      return
+    }
+    requestAnimationFrame(()=>document.getElementById('response')?.focus())
+  }
+  return <>
+    <p id={id} className="entry-prompt">{task.prompt}</p>
+    {task.math&&<Equation value={task.math}/>}
+    {reply?<Result task={task} reply={reply}/>:<form className="stack" onSubmit={e=>{e.preventDefault();check(false)}}>
+      {task.kind==='number'?<div className="stack-tight">
+        <label htmlFor={id+'-value'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
+        <input id={id+'-value'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
+          value={draft.entry} onChange={e=>change({entry:e.target.value})} autoComplete="off"
+          aria-invalid={warning?true:undefined} aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
+        <small id={id+'-range'}>Tolerance ±{studyNumber(task.abs,6)}{task.unit?' '+task.unit:''}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}.{task.unit?' A bare value uses '+task.unit+'.':''}</small>
+      </div>:<fieldset className="choices" aria-labelledby={id}>
+        {displayed(task).map(({option,index})=><label key={index}><input type="radio" name={id} value={String(index)}
+          checked={draft.entry===String(index)} onChange={()=>change({entry:String(index)})}/><span>{option.text}</span></label>)}
+      </fieldset>}
+      <label className="field entry-confidence">How sure are you?
+        <select value={draft.confidence} onChange={e=>change({confidence:e.target.value as Draft['confidence']})}>
+          <option value="">Leave blank</option><option value="sure">I’m sure</option><option value="unsure">I’m unsure</option>
+        </select>
+      </label>
+      {helped&&<p className="inkline" role="status"><strong>Hint. </strong>{task.hint}</p>}
+      <small>Checking or skipping saves your first response. A hint marks it as guided.</small>
+      {warning&&<p role="alert" className="oxide" id={id+'-error'}>{warning}</p>}
+      <div className="actions">
+        <button type="submit" className="primary">Check answer</button>
+        {!helped&&<button type="button" className="link" onClick={()=>hint(true)}>Get a hint</button>}
+        <button type="button" className="link" onClick={()=>check(true)}>Skip and review</button>
+      </div>
+    </form>}
+  </>
+}
+
+export function Refresher({repair}:{repair:Entry['repair']}){
+  return <section className="sheet stack">
+    <span className="mini">Worked refresher</span>
+    <h3>{repair.title}</h3>
+    <p>{repair.why}</p>
+    <Steps rows={repair.steps}/>
+    <Link href={repair.url}>Study the underlying idea</Link>
+  </section>
+}

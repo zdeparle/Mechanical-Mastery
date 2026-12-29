@@ -33,7 +33,7 @@ export default {
       [216,'This uses only the horizontal component of one edge and the vertical component of the other.'],
       [254.55844,'The product of edge lengths ignores the included angle.']
     ]),
-    num('What overall mean thickness does volume conservation predict across the six deformed patches?',
+    num('What mean thickness does volume conservation predict over the total deformed area of all six patches?',
       'Area-weighted mean thickness','mm',0.910624,0.001,
       'Add volumes and divide by the sum of the actual final patch areas.',[
       t('The six final areas are 144, 150, 172, 180, 240 and 300 mm². Their sum is 1,186 mm².'),
@@ -52,7 +52,7 @@ export default {
     decide('A drawing requires every marked patch to have mean thickness at least 0.70 mm. Which review follows?',[
       ['Accept because the area-weighted mean exceeds 0.70 mm.','An overall material balance cannot impose a local lower bound.'],
       ['Accept because a positive corner discrepancy makes the prediction conservative.','Even the upper endpoint of the gauge interval is below the required value.'],
-      ['Reject the observed corner under this rule and investigate why its material balance fails.','The maximum gauge-consistent value is 0.67 mm, while the simple local model predicts only 0.60 mm.']
+      ['Reject because the corner misses even with gauge error included.','The maximum gauge-consistent value is 0.67 mm, while the simple local model predicts only 0.60 mm.']
     ],2,
       'Check the smallest observed patch independently of the overall area-weighted result.',[
       t('The fourth patch illustrates a purely geometric calculation error that vanishes when skew is included.'),

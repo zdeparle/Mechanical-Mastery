@@ -49,7 +49,7 @@ export default {
     ]),
     decide('Which candidate should represent an undisturbed slow loading from zero to 192 N?',[
       ['Run three, because its residual is exactly zero.','This equilibrium has negative tangent under the specified dead load.'],
-      ['Run two, because it passes the force and tangent screens on the original rising branch.','Its displacement remains below the first limit point at a load that can be reached continuously.'],
+      ['Run two, on the original stable branch.','Its displacement remains below the first limit point at a load that can be reached continuously.'],
       ['Run five, because its tangent is largest.','It lies on a different stable branch. A local tangent alone provides no transition history.']
     ],1,
       'Check residual, local stability and continuity with the initial state as three separate conditions.',[

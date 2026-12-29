@@ -14,7 +14,7 @@ export default {
     {title:'What exactly is being averaged?',steps:[
       {text:'A balance point is a coordinate weighted by something physical. For a plane area, use each small piece of area. For a mass center, use its mass. For a weight center in parallel gravity, use its weight. Uniform thickness, density and gravity make the three locations coincide for a flat plate.'},
       {text:'The first moment of area about the y axis weights each piece by its x distance. Divide by total area to recover a length. The discrete form uses centroids of familiar component shapes.',math:String.raw`\bar x=\frac{\int x\,dA}{\int dA}=\frac{\sum_i x_i A_i}{\sum_i A_i}`},
-      {text:'For a hole, subtract its area and subtract its first moment in the same coordinate system. If a hole lies at negative x, subtracting its negative first moment moves the remaining centroid right. A centroid can lie outside the material of a concave shape.'},
+      {text:'For a hole, subtract its area and subtract its first moment in the same coordinate system. Removing a hole shifts the centroid away from the hole center, relative to the original centroid. For example, if the original centroid is at −40 mm and the hole center is at −10 mm, the remaining centroid moves left even though both coordinates are negative. A centroid can lie outside the material of a concave shape.'},
       {text:'With variable thickness t and density ρ, the appropriate mass element is ρt dA. A heavy insert and a hole of the same outline can move the balance point in opposite directions.'},
     ]},
     {title:'Replace the load for a particular calculation',steps:[
@@ -24,7 +24,7 @@ export default {
     ]},
     {title:'Hydrostatic pressure is another distribution',steps:[
       {text:'In stationary liquid of constant specific weight γ, pressure increases by γ times vertical depth below a free surface. If the same atmosphere acts on both sides of a gate, use the pressure difference. A horizontal strip of width b and vertical thickness dz on a vertical gate contributes the following force.',math:String.raw`dF=\gamma(h-z)b(z)\,dz,\qquad 0\leq z\leq h`},
-      {text:'Here z increases upward from the bottom and h locates the free surface. Multiply by z for the moment about a bottom hinge. The ratio of first pressure moment to total force locates the center of pressure.'},
+      {text:'Here z increases upward from the bottom and h locates the free surface. Multiply by z for the moment about a bottom hinge. Dividing the moment about the horizontal bottom hinge by the total force gives the height of the pressure center. For a gate symmetric about a vertical line, the pressure center lies on that line. Otherwise its lateral coordinate also needs a first moment.'},
       {text:'For an inclined plane, pressure still depends on vertical depth. The area element and moment arm may involve distance measured along the plane. Write each distance explicitly before integrating.'},
     ]},
   ],
@@ -55,7 +55,7 @@ export default {
         {text:'For length L the force is CL³/3 and its first moment is CL⁴/4.'},
         {text:'Dividing gives 3L/4, or 3.00 m from the left edge.'},
       ],check:'The location lies farther right than the two-thirds point for a linear ramp.'},
-    {kind:'choice',prompt:'A light horizontal rail carries 100 N/m downward over its first meter and 100 N/m upward over the next meter. What single external load system is equivalent?',
+    {kind:'choice',prompt:'A light horizontal rail carries 100 N/m downward on the first meter from its left end and 100 N/m upward on the next meter to the right. What single external load system is equivalent?',
       options:[
         {text:'A 100 N·m counterclockwise couple',feedback:'The two opposing 100 N forces act a meter apart, with the right-hand force upward.'},
         {text:'No force and no moment',feedback:'The forces cancel as vectors. Their lines do not coincide.'},
@@ -76,7 +76,7 @@ export default {
   ],
   assignment:{
     title:'Limit the liquid level behind a widening gate',
-    brief:'A vertical gate is 2.00 m tall with a horizontal hinge along its bottom. Its width in meters is b = 0.800 + 0.400z, where z is height in meters above the hinge. Water of specific weight 9.81 kN/m³ stands to height h between 1.20 and 1.60 m. A horizontal latch force at the top opposes the water. The atmosphere acts on both sides. Gate weight passes through the hinge line. Assume symmetry across the gate and limit the latch force to 3.50 kN.',
+    brief:'A vertical gate is 2.00 m tall. Its horizontal bottom hinge can exert a force but no moment about its own axis. Its width in meters is b = 0.800 + 0.400z, where z is height in meters above the hinge. Water of specific weight 9.81 kN/m³ stands to height h between 1.20 and 1.60 m. A horizontal latch force normal to the gate at the top center opposes the water. The free surface and the entire dry side are exposed to the same atmosphere. Gate weight passes through the hinge line. Assume symmetry across the gate and limit the latch force to 3.50 kN.',
     deliverables:[
       'Derive the horizontal water force and moment magnitude about the hinge, using only the wetted area.',
       'At h = 1.50 m, find the pressure center height, latch force and horizontal hinge reaction. Compare with the center of pressure for a constant width.',
@@ -86,7 +86,7 @@ export default {
       {text:'Use a strip at height z. Integrate γ(h − z)(b₀ + sz) and the same force density times z from 0 to h. Here b₀ = 0.800 m and s = 0.400.',math:String.raw`\begin{aligned}F&=\gamma(b_0h^2/2+sh^3/6)\\M&=\gamma(b_0h^3/6+sh^4/12)\end{aligned}`},
       {text:'At 1.50 m, F = 11.03625 kN and M ≈ 6.06994 kN·m. Their ratio is 0.550 m above the hinge, higher than the 0.500 m for a constant-width gate because the upper strips are wider.'},
       {text:'The latch at a 2.00 m arm supplies 3.035 kN and the hinge supplies 8.001 kN, both against the water. At h = 1.60 m the latch demand rises to 3.7503 kN.'},
-      {text:'Both terms in M increase with positive h. A bracketed solution of M = 7.00 kN·m gives h ≈ 1.56669 m. The last whole-centimeter setting is 1.56 m with demand about 3.4512 kN. Any level measurement error would need its own allowance.'},
+      {text:'Both terms in M increase with positive h. At 1.56 m the required latch force is about 3.4512 kN. At 1.57 m it is about 3.5243 kN. The monotonicity therefore makes 1.56 m the largest admissible whole-centimeter setting. Halving this bracket repeatedly to solve M = 7.00 kN·m gives h ≈ 1.56669 m. Any level measurement error would need its own allowance.'},
     ],
   },
   readings:[

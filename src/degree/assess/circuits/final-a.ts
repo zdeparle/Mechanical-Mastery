@@ -21,12 +21,12 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A capacitor branch connects directly between a source and the return node. Under passive references its current averages to zero over one periodic steady-state cycle. A colleague concludes that zero average current proves zero average power for any two-terminal load. Which explanation is sound?',
+      prompt:'An ideal capacitor is in periodic steady state. Its signed current averages to zero across a cycle. A colleague argues that zero average current implies zero average power for any two-terminal load. Which explanation is sound?',
       correct:2,
       options:[
-        {text:'A periodic voltage always makes the mean power vanish.',feedback:'A resistor with sinusoidal voltage has positive mean square voltage and dissipates energy every cycle.'},
-        {text:'The product of average voltage and average current always equals average power.',feedback:'Instantaneous voltage and current can be correlated. Their product must be averaged over time.'},
-        {text:'An ideal capacitor returns to the same energy each cycle, while a resistor can dissipate power at zero mean current.',feedback:'The capacitor conclusion comes from energy storage. A resistor dissipates according to the mean squared current.'},
+        {text:'Periodicity alone forces zero mean power in any two-terminal load.',feedback:'A resistor with sinusoidal voltage has positive mean square voltage and dissipates energy every cycle.'},
+        {text:'Mean power in a load equals mean voltage times mean current.',feedback:'Instantaneous voltage and current can be correlated. Their product must be averaged over time.'},
+        {text:'The capacitor gives back its stored energy each cycle, unlike a resistor.',feedback:'The capacitor conclusion comes from energy storage. A resistor dissipates according to the mean squared current.'},
         {text:'A capacitor can absorb positive net energy indefinitely at a periodic terminal voltage.',feedback:'With fixed capacitance its stored energy is determined by voltage squared and repeats with voltage.'},
       ],
       hint:'Compare the integral of instantaneous power in an ideal storage element with that of a positive resistor under a zero-mean sinusoidal current.',
@@ -165,10 +165,10 @@ export default {
       prompt:'A bridge transducer gives a differential signal within ±4 mV. At one operating condition its leads both sit near 4.5 V above instrument ground. A candidate amplifier has adequate differential gain and a predicted output in range, but its guaranteed input common-mode interval at the chosen supply is 0.40 to 3.60 V. What conclusion is warranted?',
       correct:3,
       options:[
-        {text:'The design is qualified because the differential input is small.',feedback:'Small differential voltage does not put either input within the allowed common-mode interval.'},
+        {text:'A small differential signal establishes compliance.',feedback:'Small differential voltage does not put either input within the allowed common-mode interval.'},
         {text:'Reducing differential gain alone guarantees linear operation.',feedback:'The common-mode level is set by the source and references. Lowering output gain does not establish a valid input operating point.'},
         {text:'Subtract the average digitally after conversion to meet the amplifier input requirement.',feedback:'Processing after the amplifier cannot repair loss of operation at its input.'},
-        {text:'The predicted output is unverified at this operating point. Shift the input operating level or choose a compatible front end.',feedback:'The actual mean of the two leads exceeds the guaranteed range. The linear gain equation alone is insufficient.'},
+        {text:'The operating point is outside the guaranteed input range.',feedback:'The mean input exceeds 3.60 V. Shift the input levels or choose a compatible front end before relying on the linear gain prediction.'},
       ],
       hint:'Check the average lead voltage at the amplifier pins separately from the small difference that carries the signal.',
       solution:[
@@ -276,9 +276,9 @@ export default {
       prompt:'An amplifier must produce a sinusoid of peak amplitude 2.0 V centered at 2.5 V at 4.0 kHz. Its allowed output range is 0.2 to 4.8 V and its slew limit is 0.040 V/μs. Input range and small-signal bandwidth are adequate. Which limitation follows?',
       correct:0,
       options:[
-        {text:'The requested swing fits, but the peak slope exceeds the slew limit.',feedback:'The waveform spans 0.5 to 4.5 V. Its peak slope is about 0.0503 V/μs.'},
-        {text:'The slew requirement is satisfied because the peak slope is only 0.008 V/μs.',feedback:'Multiplying frequency in cycles per second by peak amplitude omits the 2π conversion to angular frequency.'},
-        {text:'The requested waveform must clip at both supply ends.',feedback:'The lowest and highest requested voltages fit within the specified linear swing.'},
+        {text:'The design fails on required slope despite adequate voltage swing.',feedback:'The waveform spans 0.5 to 4.5 V. Its peak slope is about 0.0503 V/μs.'},
+        {text:'The required slope of 0.008 V/μs meets the limit.',feedback:'Multiplying frequency in cycles per second by peak amplitude omits the 2π conversion to angular frequency.'},
+        {text:'The requested waveform clips at both supply rails.',feedback:'The lowest and highest requested voltages fit within the specified linear swing.'},
         {text:'Both checks pass once the 2.5 V bias is included in peak slope.',feedback:'A constant bias has zero derivative. It affects headroom but leaves the sinusoidal slope unchanged.'},
       ],
       hint:'Evaluate the two extrema for headroom. Separately differentiate the sinusoid and compare its maximum slope in volts per microsecond.',

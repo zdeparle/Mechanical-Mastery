@@ -139,7 +139,7 @@ print(a, b)`,
       hint: 'Inspect the domain before applying a sign theorem.',
       options: [
         {
-          text: 'Yes, a sign change alone always guarantees a root.',
+          text: 'Yes, the two endpoint signs suffice.',
           feedback: 'The intermediate value theorem requires continuity over the entire interval.',
         },
         {
@@ -147,7 +147,7 @@ print(a, b)`,
           feedback: 'At the midpoint the denominator vanishes and the residual is undefined.',
         },
         {
-          text: 'No, a pole separates the signs and the function has no zero.',
+          text: 'No, the sign change crosses a pole.',
           feedback: 'The numerator stays equal to one. No defined input gives zero.',
         },
       ],

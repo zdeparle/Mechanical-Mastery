@@ -22,12 +22,12 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'An analyst uses the map shown to integrate a scalar field over its planar image. They integrate the field times the absolute Jacobian over the entire given parameter rectangle. How will this compare with the intended integral over the image counted once?',
+      prompt:'Integrate a continuous, strictly positive scalar field over the planar image once. Instead, an analyst integrates the field times the absolute Jacobian over the entire displayed parameter domain. How does the resulting value compare?',
       math:String.raw`x=u\cos(2v),\quad y=u\sin(2v),\quad 1\le u\le2,\quad 0\le v<2\pi`,
       correct:1,
       options:[
         {text:'It is correct since the Jacobian is positive throughout.',feedback:'Positive determinant gives local orientation. Two different parameter points can still map to the same location.'},
-        {text:'It gives twice the desired integral because the angular coordinate wraps twice.',feedback:'The points with v and v + π have the same image. Restricting v to one interval of length π removes the duplication.'},
+        {text:'It doubles since the angular coordinate wraps twice.',feedback:'The points with v and v + π have the same image. Restricting v to one interval of length π removes the duplication.'},
         {text:'It vanishes because the two passes have opposite orientations.',feedback:'The determinant remains positive. Neither pass reverses orientation or cancels the other.'},
         {text:'It gives half the desired integral because the angle runs twice as fast.',feedback:'Increasing angular speed increases the Jacobian. Integrating over both turns counts the annulus twice.'},
       ],
@@ -75,8 +75,8 @@ export default {
       prompt:'A smooth force field is defined on the entire plane except for a closed circular obstacle. Engineers measure 7 J of work on a closed path that circles the obstacle once. A calculation shows zero scalar curl at every accessible point. Which conclusion follows if both results are exact?',
       correct:0,
       options:[
-        {text:'The field has no single-valued global potential on the accessible region. Local zero curl is consistent with the measurement.',feedback:'Any global potential gives zero work around every closed path. A path enclosing the obstacle cannot be filled by a disk in the field’s domain.'},
-        {text:'The field must have a potential because zero curl suffices on every connected domain.',feedback:'Connectedness permits paths between points. It does not guarantee that every loop contracts within the domain.'},
+        {text:'Local zero curl is compatible with the lack of a global potential.',feedback:'Any global potential gives zero work around every closed path. A path enclosing the obstacle cannot be filled by a disk in the field’s domain.'},
+        {text:'On a connected domain zero curl suffices to guarantee a potential.',feedback:'Connectedness permits paths between points. It does not guarantee that every loop contracts within the domain.'},
         {text:'The circulation measurement must be wrong by Green’s theorem.',feedback:'Applying Green’s theorem to the entire enclosed disk would require the field inside the excluded obstacle.'},
         {text:'The work must change sign if the loop is shifted slightly without reversing its direction.',feedback:'Nearby loops enclosing the same obstacle in the same orientation bound an accessible band. Zero curl on the band preserves circulation.'},
       ],
@@ -254,7 +254,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'Near the origin a planar velocity field is modeled by the given linear law, with numerical coordinates in meters and velocity in meters per second. What are the instantaneous fractional area change rate of a small material patch and the local rigid rotation rate of the flow? Use positive angular speed for counterclockwise rotation.',
+      prompt:'A local velocity field has coordinates in meters and velocities in meters per second. Find the instantaneous fractional area change rate of a small material patch and the local rigid rotation rate. Take counterclockwise angular velocity as positive.',
       math:String.raw`\mathbf v=(2x-5y,\ 3x-2y)`,
       correct:1,
       options:[

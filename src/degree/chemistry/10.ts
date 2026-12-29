@@ -18,10 +18,10 @@ export default {
     s('Constrain the algebra by the inventory',
       t('In a constant-volume dilute solution, use an extent per litre x. Begin with initial concentrations, add signed stoichiometric changes and write every final concentration in terms of x. Determine the feasible interval before solving.'),
       t('For A ⇌ B + C starting with only c₀ of A, the products each reach x and A falls to c₀ − x. The concentration standard c° makes the quotient dimensionless.',String.raw`K=\frac{x^2}{(c_0-x)c^\circ},\qquad 0\le x\le c_0`),
-      t('Substitute each candidate into the concentrations. A negative concentration rules out a root even if it solves the polynomial. Then calculate Q from the surviving root as a check. For a small-change approximation, check the size of the ignored term afterward.'))
+      t('Substitute each candidate into the concentrations. A negative concentration rules out a root even if it solves the polynomial. Then calculate Q from the surviving root as a check. For a small-change approximation, check the size of the ignored term afterward. If c₀ − x was replaced by c₀, compare x/c₀ with the required accuracy and recalculate Q using the full concentrations. A denominator that changes appreciably can invalidate the approximation.'))
   ],
   worked:[
-    ex('Resolve a split','For A ⇌ B + C use c° = 1 mol/L, K = 0.50, initial A = 1.00 mol/L and zero products. Assume ideal dilute activities for this model.',[
+    ex('Resolve a split','In a fixed volume let A ⇌ B + C with c° = 1 mol/L and K = 0.50. Start with 1.00 mol/L A and no products. Use ideal concentration ratios for this model. Find all three equilibrium concentrations.',[
       t('With numerical concentrations in mol/L the equation is x² = 0.50(1 − x). Factoring gives (x − 0.50)(x + 1) = 0.'),
       t('Reject −1 because the products would be negative. The surviving concentrations are 0.50 mol/L for each species.')],
       'Substitution gives 0.50²/0.50 = 0.50.'),
@@ -29,9 +29,9 @@ export default {
       t('Reversal takes the reciprocal because reactants and products exchange places. Doubling both coefficients squares the quotient.'),
       t('The requested constant is (1/9)² = 1/81 ≈ 0.01235.')],
       'A small reverse constant is consistent with an original preference for B.'),
-    ex('Withdraw product','A ⇌ B has K = 4.00. Activities initially equal 0.10 for A and 0.40 for B. The activity of B is suddenly halved without changing A.',[
+    ex('Withdraw product','For A ⇌ B take K = 4.00 and ideal activities with c° = 1 mol/L. The equilibrium activities are 0.10 for A and 0.40 for B. Half of B is selectively withdrawn at unchanged volume and temperature. No A is removed. Find the immediate quotient, the direction of change and the new equilibrium concentrations.',[
       t('The immediate quotient falls from 4.00 to 0.20/0.10 = 2.00. Net forward change follows.'),
-      t('If the ideal concentrations sum to 0.30 mol/L after removal, the new balance is A + B = 0.30 and B = 4A. Thus A = 0.060 and B = 0.240 mol/L.')],
+      t('Immediately after removal the concentrations are 0.10 and 0.20 mol/L. The reaction interconverts one mole of A and one of B at fixed volume. The new balance is A + B = 0.30 in mol/L, with B = 4A at equilibrium. Thus A = 0.060 and B = 0.240 mol/L.')],
       'Some B returns but the original total inventory has changed.')
   ],
   practice:[
@@ -39,7 +39,7 @@ export default {
       t('Q = 0.030/(0.20 × 0.50) = 0.300.')],
       'All activities and the quotient are dimensionless.'),
     decide('An ideal A(g) ⇌ 2B(g) mixture is at equilibrium. A nonreacting ideal gas is added at fixed temperature and fixed volume. What follows?',[
-      ['Net change toward A','Total pressure alone cannot tell you the reacting partial pressures.'],['No immediate driving force for either direction','The reacting amounts, volume and temperature are unchanged.'],['Net change toward B','The reacting gases still occupy the same volume.']],1,'Write each reacting partial pressure as nRT/V.',[
+      ['Net change toward A','Total pressure alone cannot tell you the reacting partial pressures.'],['No net reaction shift','The reacting amounts, volume and temperature are unchanged.'],['Net change toward B','The reacting gases still occupy the same volume.']],1,'Write each reacting partial pressure as nRT/V.',[
       t('Neither reacting partial pressure changes. The quotient stays equal to K.')],
       'At fixed total pressure, adding gas can expand the volume and produce a different outcome.'),
     num('For ideal A ⇌ B, K = 3.00. The equilibrium concentrations sum to 0.800 mol/L. Find B.','Equilibrium B','mol/L',.6,.001,'Write B = 3A and combine with the sum.',[
@@ -49,10 +49,10 @@ export default {
       t('The reverse constant is 1/0.25 = 4.')],
       'Multiplying the two constants gives one.')
   ],
-  assignment:assignment('Predict the response to dilution','In a closed ideal solution A ⇌ B + C has K = 0.20 and c° = 1 mol/L. Initially 0.400 mol A and no products occupy 1.00 L. After equilibrium, pure solvent doubles the volume at the same temperature.',
+  assignment:assignment('Predict the response to dilution','For A ⇌ B + C take K = 0.20 and c° = 1 mol/L. Use ideal concentration ratios and a fixed volume during each equilibration. Initially 0.400 mol A and no products occupy 1.00 L. After the first equilibrium, pure solvent doubles the volume at the same temperature. Model mixing as complete before appreciable reaction occurs. No A, B or C enters or leaves.',
     ['Solve the first equilibrium and check its material balances.','Evaluate Q immediately after dilution.','Solve for the new concentration of B and compare its amount in moles with the earlier state.'],
     [t('Using numerical concentrations in mol/L gives x² = 0.20(0.400 − x). The feasible root is 0.200. Each species has 0.200 mol/L, with A + B and A + C both conserved at 0.400 mol.'),
      t('All concentrations immediately halve to 0.100 mol/L. Q = 0.100²/0.100 = 0.100, so the net change is forward.'),
-     t('After dilution the conserved concentration A + B is 0.200 mol/L and B = C. Solve y² = 0.20(0.200 − y) for y = 0.12361 mol/L. B now totals 0.24721 mol. Its concentration fell while its amount increased.')]),
+     t('After dilution the conserved concentration A + B is 0.200 mol/L and B = C. Let y be the new equilibrium concentration of B in mol/L. The equation y² = 0.20(0.200 − y) gives y = (−0.20 ± √0.20)/2. Reject the negative root. The positive root gives B = C ≈ 0.12361 and A ≈ 0.07639 mol/L. Using the unrounded value of y, B now totals 2y ≈ 0.24721 mol. Its concentration fell while its amount increased.')]),
   readings:[reading('OpenStax Chemistry 2e · Equilibrium constants','https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants','Check how reversing or scaling a reaction transforms K.'),reading('OpenStax Chemistry 2e · Shifting equilibria','https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle','Compare a volume change with addition of an inert gas at constant volume.')]
 } satisfies Week

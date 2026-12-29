@@ -148,7 +148,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
     {
       kind: 'choice',
       prompt:
-        'A sensor adds the same unknown fixed offset to every observation. What happens to this contribution when the number of independent random measurements quadruples?',
+        'A sensor adds the same unknown fixed offset to every observation. What happens to its contribution to the sample mean when the number of independent readings quadruples?',
       hint: 'Write the average of n copies of the same constant.',
       options: [
         { text: 'It is divided by four.', feedback: 'Only the independent error variance scales that way.' },
@@ -157,7 +157,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
           feedback: 'The independent component of the standard error halves.',
         },
         {
-          text: 'It remains as the same additive offset in the mean.',
+          text: 'It stays unchanged.',
           feedback: 'Every observation contains it, so averaging reproduces the offset exactly.',
         },
       ],
@@ -191,16 +191,16 @@ print(mean(means), pvariance(means)/pvariance(x))`,
       hint: 'Identify the records that can be treated as independent draws from the target population.',
       options: [
         {
-          text: 'Twenty whole valve records with replacement, preserving each set of repeats.',
+          text: 'Twenty complete valve records with replacement.',
           feedback:
             'This preserves the observed within-valve structure and represents variability from selecting valves.',
         },
         {
-          text: 'Two hundred single readings treated as independent valves.',
+          text: 'Two hundred individual readings with replacement.',
           feedback: 'This would give repeats the status of independently selected hardware.',
         },
         {
-          text: 'One mean replicated twenty times.',
+          text: 'Twenty copies of the original grand mean.',
           feedback: 'Repeated copies of a fixed mean have no sampling variation.',
         },
       ],

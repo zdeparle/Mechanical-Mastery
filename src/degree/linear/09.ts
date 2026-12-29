@@ -24,10 +24,10 @@ export default {
           text: 'Take reference loads as known. Put the measured output in b, one reading per row. To estimate an offset and a gain, put a column of ones and the reference loads in A. In this model the output-direction errors are comparable across readings.',
         },
         {
-          text: 'A least-squares estimate makes the squared Euclidean length of r = b − Ax as small as possible. The fitted vector lies in the column space. At the optimum, changing the fit along any column cannot decrease the error to first order.',
+          text: 'A least-squares estimate makes the squared Euclidean length of r = b − Ax as small as possible. The fitted vector lies in the column space. Change one coefficient by t. If its column is c, the squared error becomes ‖r − tc‖² = ‖r‖² − 2t cᵀr + t²‖c‖².',
         },
         {
-          text: 'Project the residual onto each column. The result must vanish, giving the normal equations.',
+          text: 'For a minimum at t = 0 the linear term must vanish, since either sign of t is allowed. Enforcing cᵀr = 0 for every column gives the normal equations. The projection argument from last week also proves sufficiency.',
           math: String.raw`A^T(b-A\hat x)=0\quad\Longrightarrow\quad A^TA\hat x=A^Tb`,
         },
         {
@@ -46,7 +46,7 @@ export default {
           math: String.raw`r_{ij}=q_i^Tv,\qquad v\leftarrow v-r_{ij}q_i,\qquad r_{jj}=\|v_{\rm final}\|`,
         },
         {
-          text: 'Set qⱼ = v divided by its final length. A zero final length in exact arithmetic reveals dependence. In exact arithmetic, A = QR with Q having orthonormal columns and R upper triangular. An m by n matrix with m ≥ n gives an m by n reduced Q and an n by n R.',
+          text: 'If the final length is positive, divide the remaining v by that length to get qⱼ. A zero length in exact arithmetic signals a dependent column. Stop this full-column-rank procedure before dividing. In floating-point arithmetic a very small remainder warrants a check of scaling and numerical rank. In exact arithmetic, A = QR with Q having orthonormal columns and R upper triangular. An m by n matrix with m ≥ n gives an m by n reduced Q and an n by n R.',
         },
         {
           text: 'The fitted vector is QQᵀb. Equate it to QRx and multiply by Qᵀ. Solve the triangular system by back substitution.',
@@ -98,7 +98,7 @@ export default {
           text: 'Normalize the first column to get q₁ = (1, 1, 0)/√2. The projection of column two along q₁ is (1/2, 1/2, 0). The remainder is (1/2, −1/2, 1), giving q₂ = (1, −1, 2)/√6.',
         },
         {
-          text: 'Record the projection coefficient and the two column lengths. Apply the same two unit vectors to b.',
+          text: 'Record the projection coefficient and the lengths of the first column and the orthogonal remainder. The second diagonal entry is the length of this remainder, √(3/2). Apply the same two unit vectors to b.',
           math: String.raw`R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&3/\sqrt6\end{bmatrix},\qquad Q^Tb=\begin{bmatrix}3/\sqrt2\\9/\sqrt6\end{bmatrix}`,
         },
         { text: 'The second row gives x₂ = 3. The first gives x₁ = 0. The fitted vector is (3, 0, 3).' },
@@ -125,8 +125,8 @@ export default {
   practice: [
     {
       kind: 'number',
-      label: 'Gain in mV per N',
-      unit: '',
+      label: 'Gain',
+      unit: 'mV/N',
       value: 2.2,
       abs: 0.0005,
       slips: [
@@ -216,7 +216,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'Two nominally independent sensors are always fed identical commands. A model includes one column for each command. Which change can make their separate gains identifiable?',
+        'One reading is the sum of two sensor responses, each with a separate gain and a known zero offset. The two command columns are identical. Which change can make the separate gains identifiable?',
       hint: 'Ask which intervention can raise the column rank.',
       options: [
         {
@@ -225,7 +225,7 @@ export default {
         },
         { text: 'Scale one column by a nonzero constant.', feedback: 'The columns remain proportional.' },
         {
-          text: 'Add separate nonzero trials with only one command active at a time.',
+          text: 'Test one nonzero command at a time.',
           feedback: 'These new rows form an independent two-column block.',
         },
       ],
@@ -253,7 +253,7 @@ export default {
         text: 'The coordinates sum to zero. The offset is the mean response 9 counts. The gain is (−10 − 7 + 11 + 28)/10 = 2.2 counts/mm.',
       },
       {
-        text: 'Predictions are 4.6, 6.8, 9, 11.2 and 13.4 counts. Residuals (0.4, 0.2, −1, −0.2, 0.6) sum to zero and their coordinate-weighted sum vanishes. Their squared sum is 1.60 counts².',
+        text: 'Predictions are 4.6, 6.8, 9, 11.2 and 13.4 counts. The residuals are (0.4, 0.2, −1, −0.2, 0.6) counts. They sum to zero. The coordinate-weighted check is −0.8 − 0.2 + 0 − 0.2 + 1.2 = 0 in count·mm. Their sum of squares is 1.60 counts².',
       },
       {
         text: 'The model predicts 15.6 counts at 3 mm, so the absolute error 2.4 counts exceeds the limit. The check lies outside the fitted range. Repeat it with intermediate points and reversed travel to test for curvature and dependence on approach direction.',

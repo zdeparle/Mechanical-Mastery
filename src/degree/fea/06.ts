@@ -49,7 +49,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'Both translations and the same rotation.',feedback:'A shared rotation models a rigid joint and can transfer moment between the beams.'},
         {text:'Both translations with each rotation fixed at zero.',feedback:'This adds two rotational restraints and creates reactions that the pin cannot supply.'},
-        {text:'Both translations, with independent end rotations and zero transmitted moment.',feedback:'The endpoint positions agree while the relative angle remains free.'},
+        {text:'Both translations with separate rotations.',feedback:'The endpoint positions agree while the relative angle remains free.'},
       ],prompt:'Two beams are joined by an ideal internal pin with no applied couple. What degrees of freedom should be shared in a planar bending-frame model?',hint:'The pin prevents separation of the member ends but permits a change of included angle.',
       solution:[
         {text:'The translational compatibility equations retain both components of joint force.'},

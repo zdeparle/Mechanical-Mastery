@@ -50,8 +50,13 @@ export function logRows(db:Storage){
     const work=db.entry<string>(workbookKey(w.course,w.week,'notes'))
     const prediction=w.lab?db.get<string>(labKey(w.lab,'prediction')):undefined
     const report=w.lab?db.get<string>(labKey(w.lab,'report')):undefined
+    const forecasts=w.lab?([1,2] as const).flatMap(i=>{
+      const locked=db.get<{text:string}>(labKey(w.lab!,`release${i}`))
+      const text=locked?.text??db.get<string>(labKey(w.lab!,`forecast${i}`))
+      return text?.trim()?[{label:(locked?'Forecast ':'Draft forecast ')+i,text}]:[]
+    }):[]
     const decision=entry?.value??noDecision
-    return {...w,decision,assignment:work?.value??'',prediction,report,
+    return {...w,decision,assignment:work?.value??'',prediction,forecasts,report,
       started:hasDecision(decision),at:entry?.at,notesAt:work?.at}
   })
 }
@@ -73,7 +78,7 @@ export function exportNotebook(db:Storage){
     'Student work · self-assessed. Each calculated comparison applies to the supplied observation only.',
     '','PROJECT LOG']
   for(const w of logRows(db)){
-    if(!w.started&&!w.assignment.trim()&&!w.prediction?.trim()&&!w.report?.trim())continue
+    if(!w.started&&!w.assignment.trim()&&!w.prediction?.trim()&&!w.forecasts.length&&!w.report?.trim())continue
     const d=w.decision
     lines.push('','Term '+w.term+' · Week '+w.week+' · '+w.title,w.path)
     if(w.assignment.trim())lines.push('Assignment · '+date(w.notesAt),w.assignment)
@@ -84,9 +89,10 @@ export function exportNotebook(db:Storage){
       if(tags.length)lines.push('Requirements · '+tags.join(', '))
       lines.push('Decision',d.decision,'Evidence and assumptions',d.basis,'Reopen if',d.next)
     }
-    if(w.lab&&(w.prediction?.trim()||w.report?.trim())){
+    if(w.lab&&(w.prediction?.trim()||w.forecasts.length>0||w.report?.trim())){
       lines.push('Separate investigation · '+w.lab.title)
       if(w.prediction?.trim())lines.push('Prediction',w.prediction)
+      for(const f of w.forecasts)lines.push(f.label,f.text)
       if(w.report?.trim())lines.push('Report',w.report)
     }
   }

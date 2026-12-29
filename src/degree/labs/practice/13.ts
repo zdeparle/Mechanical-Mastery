@@ -96,15 +96,15 @@ export default {
       'What should the reviewer do before a release recommendation?',
       [
         [
-          'Sign the original claim with an appendix listing the eight latch identifiers.',
+          'Keep the original claim and append the eight latch identifiers.',
           'The unsupported denominator changes the main conclusion. An appendix would leave the claim misleading.',
         ],
         [
-          'Report the eight observed passes, withdraw the unsupported population claim, disclose the incentive and seek an independent reviewer.',
-          'This preserves the result, corrects the inference and follows the stated policy for conflicts.',
+          'Limit the claim to eight passes, disclose the incentive and refer it for independent review.',
+          'Withdraw the unsupported population claim while preserving the eight observed passes. Disclose the incentive and seek an independent reviewer.',
         ],
         [
-          'Remove the dimensional record because the evidence misses the confidence target.',
+          'Withdraw the dimensions and report no evidence after the confidence test.',
           'The observed data still help a reviewer understand the study and plan additional evidence.',
         ],
       ],

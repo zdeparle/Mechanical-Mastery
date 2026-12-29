@@ -21,7 +21,7 @@ export default {
       title: 'Flux counts the normal component',
       steps: [
         {
-          text: 'A surface patch has an oriented area vector dA = n dA. Choose a side for an open surface. For a closed surface use the outward normal. Field entering the enclosed volume makes a negative contribution.',
+          text: 'Each patch has scalar area dA and a unit normal n. Its oriented area vector is the product n dA. Choose a side for an open surface. For a closed surface use the outward normal. Field entering the enclosed volume makes a negative contribution.',
         },
         {
           text: 'Flux adds the normal component over the surface. For an open flat patch in a uniform field the integral becomes EA cos θ with θ measured from its chosen normal.',
@@ -43,7 +43,7 @@ export default {
           text: 'Gauss’s law is always a constraint on the integral. To compute E from it, identify symmetries of the complete source arrangement. Choosing a spherical surface by itself cannot make an asymmetric field radial.',
         },
         {
-          text: 'For a spherically symmetric distribution the field is radial with a constant signed radial component on a sphere. For a uniformly charged infinite straight line, use a coaxial cylinder. Only its curved side contributes.',
+          text: 'For a spherically symmetric distribution the field is radial with a constant signed radial component on a sphere. For a uniformly charged infinite straight line, use a coaxial cylinder. The radial field is tangent to the end caps, so they contribute zero. Its signed normal component is constant over the curved side of area 2πrℓ.',
           math: String.raw`4\pi r^2 E_r=Q_{\rm enc}/\epsilon_0,\qquad 2\pi r\ell E_r=\lambda\ell/\epsilon_0`,
         },
         {
@@ -112,7 +112,7 @@ export default {
           text: 'In the metal, a closed surface surrounding the cavity has zero flux. The cavity wall therefore carries −7 nC in total.',
         },
         {
-          text: 'The metal still has net charge −2 nC. Its outside surface must carry +5 nC. Moving the enclosed charge changes the inner distribution while preserving both totals.',
+          text: 'The metal still has net charge −2 nC. Its outside surface must carry +5 nC. Compare electrostatic equilibria before and after moving the enclosed charge without contact. The inner distribution changes while both totals stay fixed.',
         },
         {
           text: 'If the outer shape is fixed and there are no external sources, the exterior electrostatic solution depends on that outer charge and the equipotential shape. In this ideal setting an exterior measurement cannot track the internal charge’s position.',
@@ -157,7 +157,7 @@ export default {
           feedback: 'Equal areas have opposite normals and the same field vector.',
         },
         {
-          text: 'Each face must have zero flux.',
+          text: 'The flux on each face is zero.',
           feedback: 'Any face with a nonzero field component normal to it contributes nonzero flux.',
         },
       ],
@@ -235,7 +235,7 @@ export default {
       correct: 2,
       solution: [
         {
-          text: 'Ground supplies the charge required on the cavity wall. Outside, both the metal and the far boundary are at zero potential, giving constant potential and zero field.',
+          text: 'The cavity wall must carry charge equal and opposite to the internal charge. Ground permits the conductor’s net charge to adjust. Outside, the metal and the far boundary are both at zero potential. The constant zero solution meets both conditions and uniqueness excludes any other field.',
         },
       ],
       check:

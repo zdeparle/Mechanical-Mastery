@@ -23,9 +23,9 @@ export default {
       {text:'For several loads, add the force vectors to obtain R. Add all point moments about O and all applied couples to obtain M at O. When reporting the system at another point P, carry the change of reference explicitly.',math:String.raw`\mathbf M_P=\mathbf M_O-\mathbf r_{OP}\times\mathbf R`},
     ]},
     {title:'Can one force reproduce everything?',steps:[
-      {text:'A zero resultant with a nonzero moment is a pure couple. A nonzero resultant in a plane can always reproduce its perpendicular moment by choosing the correct line. In space, any moment made by a single force must be perpendicular to that force.'},
+      {text:'When the resultant force is zero, a nonzero moment leaves a pure couple. If the moment also vanishes, the external system is in balance and no replacement load is needed. Test for zero force before dividing by its squared magnitude. A nonzero resultant in a plane can always reproduce its perpendicular moment by choosing the correct line. In space, any moment made by a single force must be perpendicular to that force.'},
       {text:'The dot product of the moment with R is unaffected by any shift of reference. For nonzero R, its parallel moment is therefore unavoidable. A zero parallel component permits reduction to one force.',math:String.raw`\mathbf M_\parallel=\frac{\mathbf M_O\cdot\mathbf R}{\mathbf R\cdot\mathbf R}\,\mathbf R`},
-      {text:'Choose the offset below. It is perpendicular to the force. Expanding its cross product with R gives the original moment minus the parallel component. Every point along a line through this offset parallel to R has the same residual couple.',math:String.raw`\mathbf r_0=\frac{\mathbf R\times\mathbf M_O}{\|\mathbf R\|^2},\qquad \mathbf r_0\times\mathbf R=\mathbf M_O-\mathbf M_\parallel`},
+      {text:'Seek the closest point on the force line, so its offset is perpendicular to R. Cross the required balance M = r × R + M∥ on the left with R. The parallel term vanishes. Expanding R × (r × R) gives r(R · R) − R(R · r), and the second term is zero. Division by the squared force magnitude gives the offset below. Every point along a line through this offset parallel to R has the same residual couple.',math:String.raw`\mathbf r_0=\frac{\mathbf R\times\mathbf M_O}{\|\mathbf R\|^2},\qquad \mathbf r_0\times\mathbf R=\mathbf M_O-\mathbf M_\parallel`},
       {text:'The offset has units of length. Reversing the cross-product order flips its sign. Check the proposed replacement by taking its moment back about O.'},
     ]},
   ],
@@ -82,12 +82,12 @@ export default {
     deliverables:[
       'Find the resultant force and moment about the origin. Decide whether any single force could reproduce both.',
       'Calculate the closest point of the required force line to the origin and locate the crossing of the plate. Test the window and couple capacity.',
-      'Reconstruct the moment about the origin from the plate coordinates and residual couple. Identify the smallest clearance to a window edge for a point-like actuator axis.',
+      'Reconstruct the moment about the origin from the plate coordinates and residual couple. At z = 0, identify the smallest in-plane distance from the actuator centerline crossing to a window edge. Treat the plate as having zero thickness.',
     ],
     review:[
       {text:'The force sum is (60, 80, 100) N. The three moments add to (15, 6, 20) N·m. Their dot product with the resultant is 3380 N²·m, so a force alone cannot suffice.'},
       {text:'The squared force magnitude is 20000 N². The residual couple is 0.169 m times the force, or (10.14, 13.52, 16.90) N·m. Its magnitude is about 23.90 N·m, inside the stated capacity.'},
-      {text:'The closest offset is (50, 15, −42) mm. Following the force direction by a 42 mm rise adds 25.2 and 33.6 mm to x and y. The crossing is (75.2, 48.6, 0) mm. The smallest edge clearance is only 1.4 mm.'},
+      {text:'The cross product of the resultant with the original moment is (1000, 300, −840) in N²·m. Divide by 20000 N² to get the closest offset (50, 15, −42) mm. Its dot product with the force is zero, as required. Following the force direction by a 42 mm rise adds 25.2 and 33.6 mm to x and y. The crossing is (75.2, 48.6, 0) mm. The smallest edge clearance is only 1.4 mm.'},
       {text:'The force through the crossing supplies (4.86, −7.52, 3.10) N·m about the origin. Adding the couple recovers the original moment. Clearance of the actual actuator body would require its external geometry and mounting tolerances.'},
     ],
   },

@@ -25,7 +25,7 @@ export default {
       correct:1,
       options:[
         {text:'The gross section exceeded the reference strength during the final reading.',feedback:'The gross stress is 12 000/80 = 150 MPa, below 350 MPa.'},
-        {text:'The remaining area exceeds the reference stress in this comparison, consistent with final overload after prior loss of section.',feedback:'The intact ligament average is 400 MPa while the original gross average is 150 MPa.'},
+        {text:'The average stress on the remaining ligament exceeds 350 MPa.',feedback:'The intact ligament average is 400 MPa while the original gross average is 150 MPa.'},
         {text:'The final load proves the precise mechanism that first created the crack.',feedback:'Final ligament loading does not reconstruct the earlier initiation conditions.'},
         {text:'The nominal stress is below strength, so final overload of the ligament is excluded.',feedback:'A reduced load-bearing area changes the average stress on the material that remains.'},
       ],
@@ -72,7 +72,7 @@ export default {
       prompt:'Two signed stress records at the same material point have extrema (−80,+160) MPa and (+20,+260) MPa. Which statement follows before applying any material-specific fatigue relation?',
       correct:0,
       options:[
-        {text:'Both amplitudes are 120 MPa. The mean rises from 40 to 140 MPa.',feedback:'Each range is 240 MPa and the second cycle is shifted upward by 100 MPa.'},
+        {text:'The mean rises from 40 to 140 MPa at a constant 120 MPa amplitude.',feedback:'Each range is 240 MPa and the second cycle is shifted upward by 100 MPa.'},
         {text:'Both means are 120 MPa because the ranges match.',feedback:'Half the range defines amplitude. The mean uses the sum of signed extrema.'},
         {text:'The second amplitude is 100 MPa larger because both extrema rise by 100 MPa.',feedback:'A translation of both extrema leaves the range unchanged.'},
         {text:'Equal stress ranges guarantee equal endpoint lives.',feedback:'A fatigue relation can also depend on the mean stress, load ratio and other matched conditions.'},
@@ -123,7 +123,7 @@ export default {
         {text:'Remove and remount the sensor, then use the new zero as the historical reference.',feedback:'Remounting changes the suspected bracket condition before it has been documented.'},
         {text:'Replace the specimen and infer the original mechanism from the next specimen’s outcome.',feedback:'A replacement changes specimen conditions and may disturb alignment at the same time.'},
         {text:'Smooth the historical trace until one event dominates the record.',feedback:'Smoothing can change apparent timing and does not establish which physical coordinate moved.'},
-        {text:'Preserve the raw trace and condition, then compare bracket and specimen locations independently against a stable datum.',feedback:'Separate records of both coordinates can discriminate sensor motion from specimen change while preserving the original configuration.'},
+        {text:'Check both locations against a stable datum before disassembly.',feedback:'Separate records of both coordinates can discriminate sensor motion from specimen change while preserving the original configuration.'},
       ],
       hint:'Identify the independent observations each proposed cause predicts.',
       solution:[
@@ -170,7 +170,7 @@ export default {
       options:[
         {text:'The high-first sequence must produce the larger calculated sum.',feedback:'The rule adds counts divided by matched lives without order-dependent weights.'},
         {text:'The low-first sequence must produce the larger calculated sum.',feedback:'Permuting the terms leaves the prescribed linear sum unchanged.'},
-        {text:'The calculated sums match. The model alone cannot establish that the physical sequence effect is zero.',feedback:'The summation discards order, while a physical process can retain load-history effects.'},
+        {text:'Equal sums leave physical sequence effects unresolved.',feedback:'The summation discards order, while a physical process can retain load-history effects.'},
         {text:'Equal sums establish identical crack lengths at all points in the block.',feedback:'The index is not a crack-length state and does not predict a complete progression record.'},
       ],
       hint:'Inspect whether the model contains a variable that remembers which amplitude occurred first.',

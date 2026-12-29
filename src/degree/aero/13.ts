@@ -41,8 +41,8 @@ export default {
     num('A linear branch has Cm = 0.035 − 0.070 CN over CN = 0.10 to 0.80. Find CN at pitch trim.','Trim coefficient','',.5,.0001,'Set the pitching moment to zero.',[
       t('The root is CN = 0.035/0.070 = 0.50.')],
       'The root lies within the stated branch.'),
-    decide('The moment curve crosses zero with positive slope versus angle of attack. A full steady balance is otherwise possible. What is the local conclusion at that crossing with controls fixed?',[
-      ['Trim and restoring static response.','The positive slope amplifies a positive perturbation.'],['Trim with a destabilizing static slope.','The moment vanishes at that angle but a small increase produces a nose-up tendency.'],['No trim because the slope is positive.','The slope describes perturbations around the root. It does not remove the root.']],1,'Evaluate the moment and its derivative separately.',[
+    decide('With controls fixed, nose-up pitching moment crosses zero with positive slope as angle of attack increases. All other steady balance conditions can be met. What follows locally?',[
+      ['Trim and restoring static response.','The positive slope amplifies a positive perturbation.'],['Trim with a destabilizing static slope.','The moment vanishes at that angle but a small increase produces a nose-up tendency.'],['A positive slope rules out trim.','The slope describes perturbations around the root. It does not remove the root.']],1,'Evaluate the moment and its derivative separately.',[
       t('A crossing is a moment equilibrium. A restoring slope would be negative in the convention used here.')],
       'Dynamic behavior requires additional information beyond the static curve.'),
     num('Cm at 0.20 chord is −0.050 when CN = 0.60. Shift the reference aft to 0.25 chord. Find the new coefficient.','Shifted moment','',-.02,.0001,'Add the aft shift multiplied by the normal coefficient.',[

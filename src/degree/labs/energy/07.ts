@@ -54,7 +54,7 @@ export default {
     decide('A proposed production valve restricts A to 1.05 through 1.35 kg/s. Which allocation maximizes the smaller approach while keeping each gap at least 20 K?',[
       ['Set A to 1.35 kg/s and B to 0.85 kg/s.','The unrestricted crossing lies just above the limit. The smaller gap grows up to this endpoint.'],
       ['Set A to 1.375 kg/s and B to 0.825 kg/s.','This would equalize the approaches but exceeds the proposed valve range.'],
-      ['Keep an equal split because it gives the same total recovery.','The equal split misses the local limit in B.']
+      ['Split the combined 2.20 kg/s equally between A and B.','The equal split misses the local limit in B.']
     ],0,
       'Determine which bank limits the approach all the way to the feasible upper endpoint. Check the reserved run.',[
       t('At the largest allowed A flow, the gas outlets in run 6 are 265 and 258.333 °C. The smaller gap is 58.333 K.'),

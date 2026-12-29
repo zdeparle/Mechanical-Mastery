@@ -45,7 +45,7 @@ export default {
       t('The apparent power is 48 VA. Its real component is 0.80 × 48 = 38.4 W.')],
       'For the stated lag, reactive power is positive under passive references.',[[48,'The voltage and current are out of phase. Account for their displacement.']]),
     decide('An ideal capacitor is driven by a nonzero sinusoidal voltage in steady state. Which statement describes its current and average power?',[
-      ['Current lags by 90° and heat is generated continuously.','For a capacitor the current is proportional to the voltage derivative.'],['Current leads by 90° and average absorbed power is zero.','Energy is alternately stored and released over each period.'],['Current vanishes at all times because the average power is zero.','Zero average power does not imply zero instantaneous current.']],1,'Differentiate a cosine voltage and compare phases.',[
+      ['Current lags by 90° and heat is generated continuously.','For a capacitor the current is proportional to the voltage derivative.'],['Current leads by 90° and average absorbed power is zero.','Energy is alternately stored and released over each period.'],['Current is zero and the average power vanishes.','Zero average power does not imply zero instantaneous current.']],1,'Differentiate a cosine voltage and compare phases.',[
       t('The derivative of cosine is a cosine advanced by 90°. The average power contains the factor cos 90° = 0.')],
       'Real devices can also have resistive losses.')
   ],

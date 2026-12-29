@@ -93,7 +93,7 @@ export default {
       'What conclusion does the last part of the record justify?',
       [
         [
-          'Accept the cumulative-force comparison only.',
+          'Accept the force prediction without assigning a measured edge peak.',
           'All three discrepancies are small while no measurement establishes a finite pressure right at the edge.',
         ],
         [
@@ -101,7 +101,7 @@ export default {
           'A pressure at a positive distance cannot establish a limiting value at the edge.',
         ],
         [
-          'Reject any finite total force because pressure diverges.',
+          'Treat both the pressure peak and total force as divergent.',
           'A singularity proportional to one over a square root is integrable here.',
         ],
       ],

@@ -83,15 +83,15 @@ export default {
       'How should you respond to the final three counter readings?',
       [
         [
-          'Approve because the instantaneous powers fit.',
+          'Approve the powers and accept the counter.',
           'The cumulative channel has a separate acceptance requirement.',
         ],
         [
-          'Flag disagreement and retain both records for diagnosis.',
+          'Flag the mismatch and retain the two records.',
           'The two later residuals exceed the allowance even after rounding.',
         ],
         [
-          'Declare a unique failure of the counter clock.',
+          'Blame the counter clock and reject its trace.',
           'Several timing, integration or model errors could produce a cumulative mismatch.',
         ],
       ],

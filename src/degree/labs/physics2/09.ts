@@ -5,7 +5,7 @@ export default {
   question:
     'A pickup coil returns to the same position in a static field. Integration of its raw voltage suggests that the linked flux changes on every trip. Should the motion model be revised?',
   predict:
-    'Predict the signed area under a full voltage cycle and explain whether unequal peak magnitudes alone would rule out a return to the starting flux.',
+    'Assume the flux returns exactly to its starting value. What signed area should the induced emf have over that cycle? Could unequal positive and negative peaks satisfy this condition? What if the recorder adds a constant offset?',
   context: [
     t(
       'The open-circuit coil has 80 identical turns. Choose the positive normal using the right-hand rule around the positive winding direction. The recorder displays the emf in this direction plus an unknown constant offset. Neglect lead pickup.',
@@ -92,15 +92,15 @@ export default {
       'Which statement belongs in the motion review?',
       [
         [
-          'The corrected record is consistent with equal endpoint flux, but equal flux alone cannot locate the mechanism.',
+          'The flux can return without a unique final position.',
           'Flux can repeat at different poses. The return check tests only this scalar integral.',
         ],
         [
-          'The smaller return peak rules out a closed trip.',
+          'The lower return peak rules out a closed trip.',
           'A broader voltage pulse can compensate for a smaller maximum.',
         ],
         [
-          'The raw drift identifies a permanent field change.',
+          'The drift proves a permanent field change.',
           'A recorder offset also creates a drift. The dwell supplies independent evidence for that offset.',
         ],
       ],

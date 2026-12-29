@@ -57,7 +57,7 @@ print(eligible[-1])`,output:'7',explain:'The range includes nine possible parts 
       ],check:'The exact circular arc gives about 4.010 μm, close to the requested approximation.'},
     {kind:'choice',correct:1,options:[
         {text:'Shorten the wear-life model to match the raw drift.',feedback:'Tool wear alone cannot move readings of a separate stable artifact.'},
-        {text:'Check the measurement system and thermal conditions against the standard.',feedback:'A shared reading shift is consistent with a gauge or environmental effect.'},
+        {text:'Investigate possible instrument drift or heating.',feedback:'A shared reading shift is consistent with a gauge or environmental effect.'},
         {text:'Double the feed to reduce the geometric crest height.',feedback:'The ideal crest height grows with feed squared and cannot explain the standard.'},
       ],prompt:'Two batches show a rising external diameter over time. A check standard measured between parts rises by the same amount as the batch readings. What should be investigated first?',hint:'The check standard never contacts the cutting tool.',
       solution:[

@@ -163,13 +163,13 @@ print(round(a, 3), round(b, 3))`,
     {
       kind: 'choice',
       prompt:
-        'A scalar search has c < d and J(c) < J(d). Under strict unimodality with the minimum in [a,b], what interval may be retained?',
+        'A strictly unimodal function J has its minimum in [a, b]. For a < c < d < b, the search finds J(c) < J(d). Which interval is guaranteed to retain the minimum?',
       hint: 'If the minimum were beyond d, would the cost be rising or falling from c to d?',
       options: [
-        { text: 'Only [d,b].', feedback: 'That interval is on the side excluded by the comparison.' },
-        { text: 'Only [c,d].', feedback: 'The minimum may lie to the left of both points.' },
+        { text: '[d, b].', feedback: 'That interval is on the side excluded by the comparison.' },
+        { text: '[c, d].', feedback: 'The minimum may lie to the left of both points.' },
         {
-          text: '[a,d].',
+          text: '[a, d].',
           feedback: 'Any minimum strictly beyond d would require J(c) > J(d) on the decreasing branch.',
         },
       ],
@@ -209,7 +209,7 @@ print(round(a, 3), round(b, 3))`,
       hint: 'Find the largest possible error in the difference.',
       options: [
         {
-          text: 'The computed ordering may reverse within the stated error bounds.',
+          text: 'The true ordering may reverse.',
           feedback:
             'The difference can shift by as much as 0.8 units if the individual errors have opposite signs.',
         },

@@ -12,7 +12,7 @@ export default {
       options:[
         {text:'Both decrease monotonically toward 2.',feedback:'The deviation after a numerical step has multiplier 1 − 5h. This is negative at the given step.'},
         {text:'Euler diverges while the exact response converges.',feedback:'The Euler multiplier has magnitude below one. Sign alternation alone does not imply divergence.'},
-        {text:'Euler alternates across 2 with shrinking error relative to equilibrium. The exact state stays above 2.',feedback:'Euler multiplies the deviation by −0.5. The exact deviation has a strictly positive exponential multiplier.'},
+        {text:'Euler alternates toward 2 while the exact state stays above 2.',feedback:'Euler multiplies the deviation by −0.5. The exact deviation has a strictly positive exponential multiplier.'},
         {text:'Euler reaches 2 in a finite number of steps and then remains there.',feedback:'The nonzero multiplier can leave a nonzero deviation arbitrarily small but cannot send it exactly to zero in finite exact arithmetic.'},
       ],
       hint:'Subtract the equilibrium from both the equation and the time-step rule. Compare the two amplification factors.',
@@ -56,12 +56,12 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'A homogeneous servo model has two distinct negative characteristic roots, −2 and −7. A report claims that every solution starting with positive displacement returns to zero without crossing it. Which assessment is correct?',
+      prompt:'A linear homogeneous second-order servo has constant coefficients and roots −2 and −7. A report claims that every solution starting at positive displacement returns to zero without crossing it. Which assessment is correct?',
       correct:0,
       options:[
-        {text:'The claim fails. A sufficiently negative initial velocity can give one crossing.',feedback:'A negative slow coefficient with larger positive fast coefficient starts above zero and eventually approaches zero from below.'},
+        {text:'The claim fails for sufficiently negative initial velocity.',feedback:'A negative slow coefficient with larger positive fast coefficient starts above zero and eventually approaches zero from below.'},
         {text:'The claim holds because both roots are real and negative.',feedback:'Real negative roots prevent repeated oscillation. A sum of exponentials with opposite coefficients can still change sign once.'},
-        {text:'The claim fails because the model must oscillate infinitely often.',feedback:'These real exponential basis functions have no periodic factor. At most one sign change can occur for a nonzero combination.'},
+        {text:'The claim fails because the response oscillates indefinitely.',feedback:'These real exponential basis functions have no periodic factor. At most one sign change can occur for a nonzero combination.'},
         {text:'The claim holds whenever the slow decay rate is smaller than the fast decay rate.',feedback:'The rates alone cannot set the signs of the modal coefficients. The velocity initial condition controls the combination.'},
       ],
       hint:'Try a solution with a negative coefficient on the slowly decaying mode and a larger positive coefficient on the fast mode.',
@@ -155,7 +155,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'Two computations use the same linear differential operator L. One gives y₁ for input f and the other y₂ for input g. Both use the same nonzero initial displacement and velocity. A third result y₀ solves the homogeneous equation using those same initial data. Which combination gives the response to f + g with the original initial data?',
+      prompt:'A linear second-order equation with a unique solution has responses y₁ and y₂ to f and g, both starting at the same nonzero displacement and velocity. The homogeneous response y₀ starts at those values too. Which expression gives the response to f + g from those data for every f and g?',
       correct:1,
       options:[
         {text:'y₁ + y₂',feedback:'The forcing adds correctly, but the initial data are counted twice.'},

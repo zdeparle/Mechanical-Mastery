@@ -54,7 +54,7 @@ export default {
       ],check:'Combining this with 1000 N tangentially gives a normal magnitude greater than 1000 N.'},
     {kind:'choice',correct:0,options:[
         {text:'The speed ratio stays fixed and working pressure angle rises.',feedback:'Tooth count fixes the speed ratio. Increasing center distance decreases the cosine of the working angle.'},
-        {text:'The speed ratio rises with the larger working radii.',feedback:'Both working radii grow in the same proportion, preserving their ratio.'},
+        {text:'Speed ratio and pressure angle both rise.',feedback:'Both working radii grow in the same proportion, preserving their ratio.'},
         {text:'The working pressure angle falls to maintain the original contact ratio.',feedback:'The active length generally decreases as the larger separation increases the tangent-point spacing.'},
       ],prompt:'The shafts of two involute spur gears are moved slightly farther apart while both gears and teeth remain unchanged and adequate involute engagement is maintained. What happens?',hint:'Keep the base radii fixed and inspect the cosine of the working pressure angle.',
       solution:[

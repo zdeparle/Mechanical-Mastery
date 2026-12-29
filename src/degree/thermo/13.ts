@@ -45,7 +45,7 @@ export default {
       t('The fractional distance from the liquid endpoint is (238 − 178)/200 = 0.30.')],
       'The remaining 70% by mass is liquid.'),
     decide('Why condense the exhaust to liquid before the pump of a simple Rankine plant?',[
-      ['It makes external heat rejection vanish.','The condenser rejects considerable energy.'],['The small liquid volume keeps the pressure-rise work modest.','An approximately incompressible liquid needs ideal work close to vΔp.'],['It makes pump work exactly zero.','Raising pressure even in liquid needs work.']],1,'Compare specific volumes at a common saturation pressure.',[
+      ['It makes external heat rejection vanish.','The condenser rejects considerable energy.'],['Low specific volume limits pump work.','An approximately incompressible liquid needs ideal work close to vΔp.'],['It makes pump work exactly zero.','Raising pressure even in liquid needs work.']],1,'Compare specific volumes at a common saturation pressure.',[
       t('A liquid pump can reach the boiler pressure at far smaller specific work than compressing the same mass as low-density vapor.')],
       'Include pump work even when it is a small fraction of gross power.')
   ],

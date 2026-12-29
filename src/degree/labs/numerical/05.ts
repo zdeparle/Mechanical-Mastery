@@ -15,7 +15,7 @@ export default {
       String.raw`q_{\rm trial}=q-\frac{a q+b q^3-12}{a+3b q^2}`,
     ),
     t(
-      'Stop the continuous search when the absolute pressure residual is below 0.010 kPa. Round the resulting flow to the nearest 0.01 L/min. Test that command against independent readings with an allowed absolute error of 0.025 kPa.',
+      'Stop the continuous search when the absolute pressure residual is below 0.010 kPa. Round the resulting flow to the nearest 0.01 L/min. Accept a command only if its independent pressure reading is within 0.025 kPa of the 12.000 kPa target. Report signed error as the reading minus the target.',
     ),
   ],
   record: {
@@ -37,8 +37,8 @@ export default {
   tasks: [
     num(
       'Determine the cubic coefficient b using the two lowest whole-number settings.',
-      'Cubic coefficient in kPa per (L/min)³',
-      '',
+      'Cubic coefficient',
+      'kPa/(L/min)³',
       0.25,
       0.0001,
       'Divide pressure by flow and take a slope against flow squared.',

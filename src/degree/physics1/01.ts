@@ -73,10 +73,10 @@ export default {
     {kind:'choice',prompt:'During a smooth motion the velocity is proportional to the square of the time difference from a marker pulse, with positive coefficient. The same law holds on both sides of the pulse. What does a position record do there?',
       math:String.raw`v(t)=c(t-t_p)^2,\qquad c>0`,
       options:[
-        {text:'Reach a local maximum',feedback:'A maximum with a reversal requires motion toward smaller x immediately afterward. Check the square for later times.'},
-        {text:'Keep increasing through a horizontal tangent',feedback:'The squared term is positive on each side. The instantaneous rest leaves the direction unchanged.'},
-        {text:'Stay flat over a finite interval',feedback:'The factor vanishes at exactly one instant. Pick any nearby time and evaluate the square.'},
-        {text:'Reach a local minimum',feedback:'Before a minimum the position would have to decrease on approach in this smooth model. Check the sign of v before the pulse.'},
+        {text:'Reverse at a local maximum',feedback:'A maximum with a reversal requires motion toward smaller x immediately afterward. Check the square for later times.'},
+        {text:'Continue through the pulse with increasing position',feedback:'The squared term is positive on each side. The instantaneous rest leaves the direction unchanged.'},
+        {text:'Stay flat for a finite time',feedback:'The factor vanishes at exactly one instant. Pick any nearby time and evaluate the square.'},
+        {text:'Reverse at a local minimum',feedback:'Before a minimum the position would have to decrease on approach in this smooth model. Check the sign of v before the pulse.'},
       ],correct:1,hint:'Take equal short times before and after the pulse. Compare the signs of the velocities.',
       solution:[
         {text:'The positions on either side follow from integrating the squared factor from the pulse. The resulting cubic changes sign relative to the position at the pulse.',math:String.raw`x(t)-x(t_p)=\tfrac{c}{3}(t-t_p)^3`},

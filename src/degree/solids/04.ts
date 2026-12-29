@@ -15,11 +15,11 @@ export default {
       {text:'A rigid plate held by several bars can satisfy force and moment balance for many different force distributions. To select the realized distribution, connect the displacements permitted by geometry to forces through each component’s stiffness.'},
       {text:'For an axial bar let δ be the relative movement of its attachment points measured along the bar, positive for extension. Let δ₀ be the length change it would choose at zero force relative to a common assembly datum. The elastic deformation is the difference.',math:String.raw`N=k(\delta-\delta_0),\qquad k=EA/L`},
       {text:'A bar manufactured short has negative δ₀ in this convention. If forced back to the datum length it carries tension. A heated bar with positive free growth can enter compression. Use the correct stress-free length when defining stiffness or state a small-mismatch approximation.'},
-      {text:'Bars in series with an unloaded junction carry the same axial force. Collinear parallel bars between plates that cannot rotate have the same change of end separation. Different lengths can still give different strains.'},
+      {text:'Bars in series with an unloaded junction carry the same axial force. Side-by-side parallel bars joining fixed anchors to one translating plate share the same axial movement at the plate. If the anchors are at different heights the bars can have unequal lengths and therefore unequal strain increments.'},
     ]},
     {title:'A rigid plate can tilt',steps:[
       {text:'Consider three vertical hangers with fixed tops attached to a straight rigid spreader. For small motion define d as the downward movement at x = 0 and θ positive for a tilt that lowers the right side. Then each vertical end movement is an affine function of its signed horizontal coordinate.',math:String.raw`\delta_i=d+\theta x_i`},
-      {text:'A downward force P at x = a requires two scalar balances. Substitute the hanger force laws to solve directly for d and θ. The terms in x² show why a hanger far from the center is effective at restraining rotation.',math:String.raw`\sum_i N_i=P,\qquad\sum_i x_iN_i=Pa`},
+      {text:'A downward force P at x = a requires two scalar balances. Substitute Nᵢ = kᵢ(d + θxᵢ − δ₀ᵢ) in each balance. In the moment equation the coefficient on θ is Σkᵢxᵢ². The arm enters twice, first in the extension and then in the moment.',math:String.raw`\sum_i N_i=P,\qquad\sum_i x_iN_i=Pa`},
       {text:'A perfectly rigid spreader remains straight, but it need not stay level. Enforcing equal extension everywhere would silently add a restraint against rotation. Verify every tension sign if a member is a cable or a rod that can go slack.'},
     ]},
     {title:'Release a redundant reaction',steps:[
@@ -29,7 +29,7 @@ export default {
     ]},
   ],
   worked:[
-    {title:'Load the junction between two fixed ends',prompt:'A straight horizontal bar is held between rigid walls. The left portion has axial stiffness 30 kN/mm and the right portion 20 kN/mm. A 10 kN force pulls the junction right. Find the junction movement and axial force in each portion.',steps:[
+    {title:'Load the junction between two fixed ends',prompt:'A straight horizontal bar is held between rigid walls. The left portion has axial stiffness 30 kN/mm and the right portion 20 kN/mm. Both portions start stress-free. A 10 kN force pulls the junction right. Find the junction movement and axial force in each portion.',steps:[
       {text:'A rightward movement u lengthens the left part by u and shortens the right part by u. Both parts exert leftward forces on the junction.'},
       {text:'The restoring stiffnesses add at the moving node. With force in kN and u in mm, solve 30u + 20u = 10. The node moves 0.200 mm right.'},
       {text:'Axial force in the left part is +6.00 kN and in the right part −4.00 kN. Their signed length changes sum to zero.'},
@@ -56,10 +56,10 @@ export default {
         {text:'The prescribed separation change is zero from the nominal datum, but the free change is −0.0600 mm.'},
         {text:'Their difference gives +0.0600 mm of extension and therefore +3.00 kN.'},
       ],check:'The two supports feel equal and opposite forces before any service load is added.'},
-    {kind:'choice',prompt:'Two rods have different original lengths and connect a fixed support system to one rigid plate. Both are vertical. The plate can translate vertically but cannot rotate. What must agree after a small vertical translation?',
+    {kind:'choice',prompt:'Two vertical rods of different lengths hang from fixed upper anchors. Both lower ends attach to the same rigid plate, which can translate vertically but cannot rotate. What must agree after a small downward translation?',
       options:[
         {text:'Each rod’s axial strain',feedback:'Strain divides the length change by each original length. Those lengths differ.'},
-        {text:'The change in separation of each rod’s attachment points',feedback:'Vertical translation moves both lower ends by the same amount and the upper ends stay fixed.'},
+        {text:'Each rod’s extension',feedback:'Vertical translation moves both lower ends by the same amount and the upper ends stay fixed.'},
         {text:'The stress in each rod',feedback:'Stress depends on strain, material and any free length change. Kinematics alone cannot enforce equal stress.'},
       ],correct:1,hint:'Write the movement of the two lower points on the plate before using either material law.',
       solution:[
@@ -87,7 +87,7 @@ export default {
       {text:'With d in mm and θ positive when the right end descends, the outer forces in kN are 100(d − 500θ) and 100(d + 500θ). The central force is 80(d + 0.0200). Before loading, symmetry gives zero tilt and d = −1.60/280 mm. Each outer rod has −0.57143 kN and the middle one +1.14286 kN.'},
       {text:'The applied force changes d to (36 − 1.60)/280 = 0.122857 mm. Moment balance gives the tilt below.',math:String.raw`\theta=\frac{36a}{2(100)(500)^2}`},
       {text:'At a = 100 mm, θ = 0.000072 rad. The forces from left to right are 8.6857, 11.4286 and 15.8857 kN. Their sum is 36 kN. The outer force difference times 500 mm gives 3600 kN·mm.'},
-      {text:'The larger outer force is 12.285714 + 36|a|/1000 kN. Thus |a| ≤ 103.1746 mm approximately. The middle force stays within its limit. Tension-only outer links could not carry the predicted unloaded compression. The initial contact set and possible slack would need to be solved anew.'},
+      {text:'The outer forces are 86/7 ± 36a/1000 kN with a in mm. Their largest absolute value is 86/7 + 36|a|/1000 kN. Requiring this to be at most 16 gives |a| ≤ 6500/63 mm, about 103.1746 mm. The middle force stays within its limit. Tension-only outer links could not carry the predicted unloaded compression. The initial contact set and possible slack would need to be solved anew.'},
     ],
   },
   readings:[

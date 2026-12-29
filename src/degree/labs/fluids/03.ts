@@ -57,7 +57,7 @@ export default {
     ]),
     decide('The simulation accepts a payload-only explanation if predicted and inferred GM differ by at most 5 mm. What can the reviewer conclude?',[
       ['Accept the explanation because draft is unchanged.','Draft reflects displaced volume. Transverse restoring response also depends on mass distribution.'],
-      ['Reject the payload-only model and test the effect of internal liquid motion.','The remaining loss is four times the tolerance. The data identify an effective stiffness change.'],
+      ['Reject that model because restoring response differs too much.','The remaining loss is four times the tolerance. The data identify an effective stiffness change.'],
       ['Report an additional 20 mm physical rise of the payload.','The inferred reduction in effective GM is neither a direct mass measurement nor a measured payload displacement.']
     ],1,
       'Distinguish a measurement of restoring response from a measurement of the center of gravity itself.',[

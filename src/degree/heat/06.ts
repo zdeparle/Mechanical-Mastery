@@ -44,8 +44,8 @@ export default {
     num('An interior grid node is at 20 °C. Its left and right neighbors are at 30 and 50 °C. With r = 0.10, take one explicit one-dimensional diffusion step.','New temperature','°C',24,.001,'Use only old temperatures in the second difference.',[
       t('The increment is 0.10(30 − 40 + 50) = 4 K. The new temperature is 24 °C.')],
       'Both neighbors are warmer, so the node warms.',[[40,'The neighbor average would correspond to r = 0.50.']]),
-    decide('A stable explicit one-dimensional calculation uses r = 0.40. The grid spacing is halved with the same time step. What happens?',[
-      ['The ratio becomes 0.20.','Spacing is squared in the denominator.'],['The ratio becomes 1.60 and violates the interior stability condition.','Divide the old time step by four to recover the original ratio.'],['The ratio stays at 0.40 because material properties are unchanged.','The ratio also depends on space and time increments.']],1,'Compare the new Δx² with the original value.',[
+    decide('A one-dimensional heat equation uses a forward time step and centered spatial differences with r = αΔt/(Δx)² = 0.40. Halve the grid spacing at the same time step and diffusivity. What happens to the interior stability check?',[
+      ['r becomes 0.20 and passes.','Spacing is squared in the denominator.'],['r becomes 1.60 and fails.','Divide the old time step by four to recover the original ratio.'],['r stays at 0.40 and passes.','The ratio also depends on space and time increments.']],1,'Compare the new Δx² with the original value.',[
       t('The denominator falls to a quarter. The central coefficient 1 − 2r becomes negative and high-frequency errors can grow.')],
       'Check the boundary-node scheme before choosing the final time step.')
   ],

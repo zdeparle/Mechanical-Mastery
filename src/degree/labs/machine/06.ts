@@ -50,7 +50,7 @@ export default {
       [2.55,'This calculation credits the entire 15 kN bolt force as available clamping force.'],
       [0.45,'The demand exceeds capacity, so available minus required is negative.']
     ]),
-    decide('What is the first listed state with insufficient friction, allowing equality as the limiting static condition?',[
+    decide('In the load table, what is the lowest axial force with insufficient friction? Count equality as the limiting static condition.',[
       ['12 kN axial force.','At 8 kN friction is exactly at its limit. The next listed state has a negative margin.'],
       ['8 kN axial force.','This point has no positive reserve, but the stated rule permits equality.'],
       ['16 kN axial force.','That is the first zero-contact point. Friction capacity had already become inadequate.']

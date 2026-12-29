@@ -95,15 +95,15 @@ export default {
       'What does the pair of comparisons establish?',
       [
         [
-          'The field is verified because outward flux agrees.',
+          'Flux agreement verifies the whole velocity field.',
           'That integral is insensitive to tangential discrepancies on the upper edge.',
         ],
         [
-          'The record and the affine model disagree in a tangential measurement.',
+          'A tangential reading conflicts with the affine model.',
           'The circulation discrepancy is 0.9 m²/s while the outward-flux discrepancy is zero.',
         ],
         [
-          'Green’s theorem fails for rectangular paths with corners.',
+          'The corners invalidate the circulation identity.',
           'Piecewise smooth closed boundaries are permitted. The two reductions use different field information.',
         ],
       ],

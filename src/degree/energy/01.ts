@@ -44,7 +44,7 @@ export default {
     num('A 40 kW source follows three demand blocks of 60 kW for 2 h, 47 kW for 4 h and 35 kW for 3 h. Find the uncovered energy.','Uncovered energy','kWh',68,.01,'Add only the positive gaps times their durations.',[
       t('The first two gaps are 20 and 7 kW. Their combined energy is 40 + 28 = 68 kWh.')],
       'Unused capacity in the final block cannot travel back in time.'),
-    decide('Two chronological records give identical load-duration curves. Which quantity must they share?',[
+    decide('Two load histories over the same day have identical load-duration curves. What must they share?',[
       ['The number of starts above a fixed threshold.','A single long peak can be split into several shorter peaks.'],['Energy above a specified fixed capacity.','This is the same area between the duration curve and the capacity line.'],['The minimum storage capacity needed to shift load.','Consecutive high loads may empty a store before the next low interval.']],1,'Look for a quantity that survives reordering of time intervals.',[
       t('Summing positive load gaps multiplied by their durations does not depend on the order of addition.')],
       'The result assumes a fixed capacity with no ramp or minimum-run constraint.')

@@ -25,7 +25,7 @@ export default {
       correct:1,
       options:[
         {text:'All sizes up to 600 because the variable rate is lower.',feedback:'The fixed charge must be recovered through variable savings.'},
-        {text:'None. The first strictly cheaper size exceeds the capacity.',feedback:'The annual crossing is at 687.5 parts and the forming limit is 600.'},
+        {text:'No size, since breakeven lies beyond capacity.',feedback:'The annual crossing is at 687.5 parts and the forming limit is 600.'},
         {text:'Any size from 688 upward because the fixed charge is then covered.',feedback:'That inequality addresses cost but exceeds the forming capacity.'},
         {text:'Exactly 600 because the fixed cost is then spread over the largest feasible volume.',feedback:'Even at 600 the total cost is 7900 USD against 7200 USD purchased.'},
       ],
@@ -54,7 +54,7 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'For a simulated carbon inventory, an electric process uses 14 kW·h per start and 80% of starts are accepted. A separate finishing process uses 3 kW·h per accepted unit only. Grid intensity is assigned as 0.30 kg CO₂e per kW·h. Producing the material adds 1.2 kg CO₂e per start with no recycling credit. Find total kg CO₂e per accepted unit to two decimals.',
-      label:'Climate impact (kg CO₂e per accepted unit)', unit:'', value:7.65, abs:0.005,
+      label:'Climate impact per accepted unit', unit:'kg CO₂e', value:7.65, abs:0.005,
       slips:[
         {value:6.3,feedback:'This counts only one start for each accepted piece. Include the energy and material used on rejects.'},
         {value:7.875,feedback:'This charges finishing to rejected starts as well. The supplied boundary assigns it only to accepted output.'},
@@ -74,7 +74,7 @@ export default {
         {text:'The lower quoted price per dispatched kit.',feedback:'A dispatched kit may never become a usable installed kit.'},
         {text:'Only the installation effort for A.',feedback:'B also needs a route to accepted installation, including any extra starts or replacements.'},
         {text:'A ranking using identical numbers of warehouse shipments.',feedback:'Matching shipments still leaves quality and installation services unequal.'},
-        {text:'The resources and feasible schedule each route needs for 500 accepted installed kits at the school.',feedback:'A common delivered service captures inspection, losses, shipment and installation under the same boundary.'},
+        {text:'Cost and schedule for 500 accepted kits installed at school.',feedback:'A common delivered service captures inspection, losses, shipment and installation under the same boundary.'},
       ],
       hint:'Define the quantity a recipient can actually use and the date it must be available.',
       solution:[
@@ -86,7 +86,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'All tasks use finish-to-start links with no lag and unlimited resources. A takes 3 days and B takes 4 days, both starting as early as day zero. C takes 6 days after A. D takes 2 days after both A and B. E takes 3 days after both C and D. For the earliest possible project finish, find total float of task B.',
-      label:'Total float (days)', unit:'', value:3, abs:0,
+      label:'Total float', unit:'day', value:3, abs:0,
       slips:[
         {value:1,feedback:'The difference between initial task durations does not establish the latest allowable finish of B. Trace its path through D.'},
         {value:5,feedback:'D must finish before E. Reserve D’s own two days before finding B’s latest finish.'},
@@ -118,9 +118,9 @@ export default {
       prompt:'A supplier selection memo omits a failed repeatability check because the device passed after adjustment. The author also owns a financial interest in the supplier. The project charter requires an unconflicted reviewer and disclosure of material test changes. Which action best protects the decision record?',
       correct:0,
       options:[
-        {text:'Preserve both test records, describe the change, disclose the interest and route the decision to an independent qualified reviewer.',feedback:'The unaltered sequence, changed configuration and disclosed conflict allow an independent decision.'},
-        {text:'Retain only the adjusted run because it represents the desired final configuration.',feedback:'The failed record and adjustment remain material to reproducibility and the change history.'},
-        {text:'Disclose the financial interest after selection and sign the technical memo now.',feedback:'The charter requires an unconflicted review before selection. A later disclosure cannot supply that review.'},
+        {text:'Disclose the interest and send both trials and the change to independent review.',feedback:'The unaltered sequence, changed configuration and disclosed conflict allow an independent decision.'},
+        {text:'Disclose the interest but send the reviewer just the adjusted run as final evidence.',feedback:'The failed record and adjustment remain material to reproducibility and the change history.'},
+        {text:'Approve on the technical evidence now and disclose the interest after selection.',feedback:'The charter requires an unconflicted review before selection. A later disclosure cannot supply that review.'},
         {text:'Give both trials equal weight in a pooled result without identifying the adjustment.',feedback:'Pooling unlike configurations masks the conditions under which the outcome changed.'},
       ],
       hint:'Separate preservation of evidence, disclosure of interest and authority to approve.',
@@ -152,7 +152,7 @@ export default {
       options:[
         {text:'Approve because the pilot exceeded 300 starts.',feedback:'The service criterion counts accepted units after inspection.'},
         {text:'Reject any future revision because the old process failed.',feedback:'A new configuration could perform differently. A failed earlier run does not establish permanent infeasibility.'},
-        {text:'Withhold approval pending a representative final-configuration run and update the cost case using verified yield.',feedback:'The existing trial fails on accepted output and does not exercise the revised design.'},
+        {text:'Wait for a shift test of accepted output after the change.',feedback:'The existing trial fails on accepted output and does not exercise the revised design.'},
         {text:'Average 330 starts and 290 accepted units to estimate 310 delivered.',feedback:'Starts and accepted outcomes are linked counts with different meanings. Their average is not a service quantity.'},
       ],
       hint:'Separate the mandatory evidence gate from the ranking of options that satisfy it.',
@@ -182,9 +182,9 @@ export default {
       prompt:'A director wants to choose an economic replacement age by stopping at the first increase in equivalent annual cost. Five feasible ages are listed and all estimates are on the same repeatable service basis. The annual costs in age order are 6100, 5600, 5800, 5200 and 5500 USD. What is the defensible choice?',
       correct:0,
       options:[
-        {text:'Age 4 after comparing all feasible ages.',feedback:'The lowest annual cost is 5200 USD at age 4, below the earlier local minimum.'},
+        {text:'Age 4 because it has the lowest cost for equivalent service.',feedback:'The lowest annual cost is 5200 USD at age 4, below the earlier local minimum.'},
         {text:'Age 2 because the first increase occurs after that age.',feedback:'The later annual cost at age 4 is lower. The sequence has no proven single minimum.'},
-        {text:'Age 5 because the latest replacement always spreads capital cost most effectively.',feedback:'Rising operating costs and declining sale value can outweigh longer capital recovery.'},
+        {text:'Age 5 because the longest life spreads the investment furthest.',feedback:'Rising operating costs and declining sale value can outweigh longer capital recovery.'},
         {text:'Age 3 because it is the midpoint of the available lives.',feedback:'The age index itself does not measure equivalent service cost.'},
       ],
       hint:'Check whether any assumption guarantees the costs can only increase after the first rise.',
@@ -233,7 +233,7 @@ export default {
         {text:'Remove the supplier-specific escalation and keep the general inflation component.',feedback:'A tooling-specific change affects real resource prices. General inflation is the component needing consistency with the real rate.'},
         {text:'Apply general inflation again to convert the forecast to constant purchasing power.',feedback:'Removing index growth requires division by the price level, not an additional increase.'},
         {text:'Discount the unchanged future-price forecast using a zero rate.',feedback:'This leaves both timing preference and the money-price adjustment unresolved.'},
-        {text:'Deflate the payment by the general price index and apply the real rate to that constant-price amount.',feedback:'The supplier’s relative escalation survives the general index correction.'},
+        {text:'Deflate by the general price index before discounting at the real rate.',feedback:'The supplier’s relative escalation survives the general index correction.'},
       ],
       hint:'Separate the units of purchasing power from the item-specific price change.',
       solution:[
@@ -278,8 +278,8 @@ export default {
       correct:1,
       options:[
         {text:'Rank only factory emissions per device.',feedback:'The units provide different water volumes and require energy throughout operation.'},
-        {text:'Compare production, operation, replacements and disposal for the same volume meeting the stated quality, reporting other impact categories separately.',feedback:'The functional unit matches the service while the inventory includes unequal lives and use-phase energy.'},
-        {text:'Compare only the lifetime liters per device because the longer life dominates all impacts.',feedback:'Use-phase energy can reverse the manufacturing advantage, depending on the supplied factors.'},
+        {text:'Compare life-cycle impacts by category for equal volumes at the required quality.',feedback:'The functional unit matches the service while the inventory includes unequal lives and use-phase energy.'},
+        {text:'Rank by total liters treated per device over its service life.',feedback:'Use-phase energy can reverse the manufacturing advantage, depending on the supplied factors.'},
         {text:'Combine kilograms of emissions and liters of water by directly adding their numbers.',feedback:'Those are different quantities. A joint score would require an explicit weighting rule.'},
       ],
       hint:'Choose a functional unit that remains unchanged when the device lifetime changes.',

@@ -63,12 +63,12 @@ export default {
         {text:'At the observation point the center distance is 1.5R. Divide surface gravity by 1.5².'},
         {text:'The field magnitude is 4.00 m/s², directed inward.',math:String.raw`g(1.5R)=g(R)\left(\frac{R}{1.5R}\right)^2`},
       ],check:'Only the distance ratio is needed. The field weakens as expected above the surface.'},
-    {kind:'choice',prompt:'An astronaut floats freely beside an unpowered satellite in a circular orbit. Which observation best explains a scale reading of zero between them?',
+    {kind:'choice',prompt:'An astronaut floats beside an unpowered satellite in circular orbit. Neglect the variation of gravity across them. Why does a scale between them read zero?',
       options:[
-        {text:'Gravity has fallen to zero at orbital altitude.',feedback:'A circular path still requires inward acceleration. Which interaction supplies it?'},
-        {text:'Their nearly equal gravitational accelerations require no support force between them.',feedback:'They follow nearly the same free-fall path. The scale senses a contact force.'},
-        {text:'A second real outward force cancels gravity in an inertial frame.',feedback:'Zero net force would give a straight-line path in that frame. The orbit is curved.'},
-        {text:'The astronaut has no inertial mass in orbit.',feedback:'An applied push would still cause a finite acceleration. What does the scale physically measure?'},
+        {text:'Gravity vanishes at the orbital altitude.',feedback:'A circular path still requires inward acceleration. Which interaction supplies it?'},
+        {text:'Both bodies share the same free-fall acceleration.',feedback:'They follow nearly the same free-fall path. The scale senses a contact force.'},
+        {text:'A real outward force balances gravity in an inertial frame.',feedback:'Zero net force would give a straight-line path in that frame. The orbit is curved.'},
+        {text:'The astronaut loses inertial mass in orbit.',feedback:'An applied push would still cause a finite acceleration. What does the scale physically measure?'},
       ],correct:1,hint:'Imagine releasing a small object just beside the spacecraft. Compare its immediate acceleration with that of the hull.',
       solution:[
         {text:'Gravity supplies the inward acceleration of both astronaut and spacecraft. In a local free-fall approximation their relative acceleration vanishes without a support force.'},

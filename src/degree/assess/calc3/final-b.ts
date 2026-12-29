@@ -78,7 +78,7 @@ export default {
         {text:'a = 0 because the y component should have no x dependence.',feedback:'The x component depends on y. The other cross partial must match that dependence.'},
         {text:'a = 2 to copy the coefficient of xy.',feedback:'Differentiating x² introduces its own factor of two. Compare the cross partials after differentiation.'},
         {text:'No value since the exponential and cosine terms are different.',feedback:'The exponential depends only on x and the cosine only on y. Neither survives the relevant cross derivative.'},
-        {text:'a = 1 since then the field is the gradient of x²y + exp(x) + sin(y).',feedback:'Differentiating this scalar in x and y reproduces both force components with a = 1.'},
+        {text:'a = 1 because the required cross derivatives agree.',feedback:'Differentiating this scalar in x and y reproduces both force components with a = 1.'},
       ],
       hint:'Take the two cross partials and require equality at every point of the plane. Check the domain condition.',
       solution:[
@@ -105,10 +105,10 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'A detector lies at the intersection of two planes. Its readout assumes that the planes define a line. In which case is that assumption justified in three-dimensional space?',
+      prompt:'A detector uses two planes to define a line in three-dimensional space. Which pair has exactly one line of intersection?',
       correct:0,
       options:[
-        {text:'The normals are (1, 2, 3) and (1, 2, −3), with any two real plane constants.',feedback:'The normals are independent. Two independent affine equations in three coordinates leave a straight line of solutions.'},
+        {text:'The normals are (1, 2, 3) and (1, 2, −3), with right sides 1 and 2.',feedback:'The normals are independent. Two independent affine equations in three coordinates leave a straight line of solutions.'},
         {text:'The normals are (1, 2, 3) and (2, 4, 6), with right sides 1 and 2.',feedback:'Both equations describe the same plane. Every point of that plane belongs to the intersection.'},
         {text:'The normals are (1, 2, 3) and (2, 4, 6), with right sides 1 and 3.',feedback:'The second equation has a shifted offset relative to the first. The planes are parallel and distinct.'},
         {text:'The normals are (1, 2, 3) and (−1, −2, −3), both with right side 1.',feedback:'Reversing the normal of a plane also requires reversing its constant to preserve location. These planes are disjoint.'},
@@ -256,9 +256,9 @@ export default {
       math:String.raw`\mathbf v_1=(3x,-3y),\qquad \mathbf v_2=(-3y,3x)`,
       correct:0,
       options:[
-        {text:'Both have zero divergence. Only the second has nonzero curl.',feedback:'The first stretches one direction and contracts the other. The second generates a rotation with scalar curl six.'},
+        {text:'Both are divergence-free and the second alone has nonzero curl.',feedback:'The first stretches one direction and contracts the other. The second generates a rotation with scalar curl six.'},
         {text:'The first has positive divergence and the second has negative divergence.',feedback:'For the first, contraction exactly cancels expansion. The second has no diagonal terms.'},
-        {text:'Both have equal nonzero curl because both have coefficient magnitude three.',feedback:'Curl compares two signed off-diagonal derivatives. The first field has neither.'},
+        {text:'Identical coefficient magnitudes give equal nonzero curls.',feedback:'Curl compares two signed off-diagonal derivatives. The first field has neither.'},
         {text:'Both have zero divergence and zero curl since the velocity vanishes at the origin.',feedback:'A field value at a point does not determine derivatives in its neighborhood.'},
       ],
       hint:'For each field, compare the sum of the diagonal derivatives with the signed difference of the off-diagonal ones.',

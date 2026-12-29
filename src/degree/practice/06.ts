@@ -155,7 +155,7 @@ print([round(x) for x in real])`,
           feedback: 'The actual nominal payments are fixed.',
         },
         {
-          text: 'Decreasing when divided by the accumulated price index.',
+          text: 'Falling in base-year prices.',
           feedback: 'A fixed nominal payment represents less base purchasing power at later dates.',
         },
       ],

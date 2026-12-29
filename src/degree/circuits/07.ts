@@ -44,8 +44,8 @@ export default {
     num('A series circuit has total R = 100 Ω, L = 10 mH and C = 1 μF. Find the damping ratio.','Damping ratio','',.5,.001,'Divide actual series resistance by the critical resistance.',[
       t('Critical resistance is 200 Ω. The ratio is 100/200 = 0.50.')],
       'The two poles are complex with negative real parts.'),
-    decide('A series RLC has ζ = 0.80. Which observation is possible with appropriate initial conditions and a separate fixed-amplitude sine sweep?',[
-      ['A free ring-down and no nonzero-frequency peak in capacitor voltage gain.','The free response can oscillate below ζ = 1, while the voltage peak disappears above 1/√2.'],['No free oscillation because ζ exceeds 0.707.','That threshold refers to one forced response.'],['Every measured quantity peaks at the free oscillation frequency.','The transfer function numerator depends on the observed quantity.']],0,'Compare the discriminant of the characteristic equation with the peak condition for voltage gain.',[
+    decide('A series RLC circuit has damping ratio 0.80. Compare its free response with its steady capacitor voltage during a fixed-amplitude source-voltage sweep. What is possible?',[
+      ['Free oscillation with no positive-frequency gain peak.','The free response can oscillate below ζ = 1, while the voltage peak disappears above 1/√2.'],['No free oscillation at this damping ratio.','That threshold refers to one forced response.'],['A capacitor voltage peak at the free frequency.','The transfer function numerator depends on the observed quantity.']],0,'Compare the discriminant of the characteristic equation with the peak condition for voltage gain.',[
       t('The factor 1 − ζ² remains positive. The factor 1 − 2ζ² is negative. The two conditions therefore give different conclusions.')],
       'Name the output and whether the source is still driving.')
   ],

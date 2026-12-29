@@ -56,7 +56,7 @@ export default {
         {text:'It decreases to about 75% of its original value.',feedback:'That inverse-cube scaling applies when force is held fixed.'},
         {text:'It increases by 10%.',feedback:'The fourth power in force leaves one positive power of wire diameter after division by d cubed.'},
         {text:'It increases by about 46%.',feedback:'This is the change in force. Wire section resistance also increases.'},
-      ],prompt:'A stop imposes the same compression on two ideal springs of equal G, mean diameter and active count. Wire diameter increases by 10%. Ignoring the curvature correction, how does stress change?',hint:'Eliminate the unknown force using the rate expression before comparing diameters.',
+      ],prompt:'Compare two close-coiled springs with equal shear modulus, mean diameter, active count and imposed compression. Only wire diameter increases by 10%. What happens to nominal wire stress from torsion alone?',hint:'Eliminate the unknown force using the rate expression before comparing diameters.',
       solution:[
         {text:'With fixed compression, force scales as d⁴.'},
         {text:'Nominal stress scales as F/d³, leaving a factor of 1.10.'},

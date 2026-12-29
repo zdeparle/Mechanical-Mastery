@@ -240,7 +240,7 @@ export default {
     },
     {
       kind: 'choice',
-      prompt: 'Which first move gives the shortest direct substitution?',
+      prompt: 'Which substitution turns the integral into a constant times a single power of the new variable?',
       math: String.raw`\int_0^2\frac{x}{\sqrt{25-x^2}}\,dx`,
       options: [
         {

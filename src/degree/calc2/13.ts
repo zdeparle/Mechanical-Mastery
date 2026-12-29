@@ -193,7 +193,7 @@ export default {
           feedback: 'Distance three is strictly inside a known convergence distance of four.',
         },
         {
-          text: 'It converges at x = 4.',
+          text: 'It also converges at the opposite point x = 4.',
           feedback:
             'Four might be an endpoint. Convergence at the opposite endpoint alone cannot settle this one.',
         },
@@ -248,7 +248,7 @@ export default {
         'A series is formed by integrating the geometric series for 1/(1 − t) from 0 to x. What is the full interval of convergence of the resulting real power series?',
       options: [
         {
-          text: 'Only −1 < x < 1.',
+          text: '−1 < x < 1.',
           feedback:
             'The radius stays one, but integration introduces a denominator that can change the endpoints.',
         },

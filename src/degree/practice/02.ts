@@ -194,7 +194,7 @@ print([round(r, 3) for r in rates])`,
           feedback: 'Multiplying both values by a common positive factor preserves their order.',
         },
         {
-          text: 'The alternative with the earlier deposit always improves.',
+          text: 'The earlier deposit gains rank.',
           feedback: 'Its timing is already included in its year-zero equivalent.',
         },
         {

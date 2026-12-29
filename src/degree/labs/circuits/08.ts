@@ -92,7 +92,7 @@ export default {
           'In idle mode this gives a positive imaginary current and about 0.891 power factor.',
         ],
         [
-          'Use 47 μF for high load and no capacitor in idle.',
+          'Connect 47 μF during high load alone.',
           'High load then gives about 0.956 power factor. Idle without correction gives about 0.936. Both remain lagging.',
         ],
         [

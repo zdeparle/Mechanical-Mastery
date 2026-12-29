@@ -55,9 +55,9 @@ export default {
       ],check:'At the first peak velocity is zero but the net force is already opposing the motion that brought it there.'},
     {kind:'choice',correct:1,options:[
         {text:'There was no movement during the pulse.',feedback:'Half a period after loading, the displacement reached twice the static value.'},
-        {text:'It returns to zero displacement and velocity at release.',feedback:'Both the step displacement and its derivative vanish after a full period.'},
+        {text:'It returns to equilibrium at rest.',feedback:'Both the step displacement and its derivative vanish after a full period.'},
         {text:'It retains the full impulse approximation amplitude.',feedback:'A pulse lasting an entire period cannot be replaced by a single velocity jump here.'},
-      ],prompt:'An initially resting ideal undamped oscillator receives a constant pulse for exactly one natural period. Which statement follows when the pulse ends?',hint:'Evaluate both displacement and velocity of the step at a phase of 2π.',
+      ],prompt:'An ideal undamped oscillator starts at rest at equilibrium. A nonzero constant force acts for exactly one natural period and then stops. What does the motion show?',hint:'Evaluate both displacement and velocity of the step at a phase of 2π.',
       solution:[
         {text:'The step solution contains 1 − cos(2π) at release, which vanishes.'},
         {text:'The velocity contains sin(2π), also zero. With no future force, the ideal oscillator remains at rest.'},

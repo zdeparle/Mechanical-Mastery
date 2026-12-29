@@ -5,7 +5,7 @@ export default {
   question:
     'A ten-ply panel must meet two in-plane stiffness requirements. Does any symmetric 0° and 90° layup meet both, and how closely do the held coupons follow a scalar prediction?',
   predict:
-    'For identical plies, predict what rotating one mirrored pair from the long axis toward the short axis does to the two axial stiffnesses. Can both rise at the same time in an equal-strain model?',
+    'Assume each ply is stiffer along its fibers than across them. A mirrored pair turns from 0° to 90° in a model that averages the two axial moduli separately. What happens to the long-axis and short-axis stiffnesses? Could both rise?',
   context: [
     t(
       'All plies have the same thickness. A 0° ply points along x and a 90° ply points along y. Mirror the stack about its midplane, so the number n of 0° plies is even. The reference strips use ten identical plies pointing along x.',
@@ -102,15 +102,15 @@ export default {
       'What should the panel screening record say?',
       [
         [
-          'Six 0° plies and four 90° plies pass this stiffness screen. Strength and coupled response remain open.',
-          'The two observed slopes exceed the lower limits and both relative discrepancies are under 5%.',
+          'Six 0° plies plus four 90° plies pass the stiffness screen.',
+          'Both measured slopes clear the lower limits with relative discrepancies under 5%. Strength and coupled response remain open.',
         ],
         [
-          'The exact stacking order is uniquely determined by these tests.',
+          'The measured slopes determine the order of plies.',
           'The scalar sums depend on counts. They cannot distinguish mirrored stacks with identical counts but different layer order.',
         ],
         [
-          'Use the all-0° reference panel because its modulus is highest.',
+          'Use the all-0° panel for its higher modulus.',
           'The reference x modulus is high, but its y modulus of 10 GPa fails the transverse requirement.',
         ],
       ],

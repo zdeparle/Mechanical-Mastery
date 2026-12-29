@@ -59,8 +59,8 @@ export default {
       options:[
         {text:'The output jumps immediately to −2 and remains there.',feedback:'The transfer is strictly proper. Its negative leading coefficient sets initial slope, not a finite step.'},
         {text:'The output starts upward and settles at −1.',feedback:'The DC gain is positive, and the high-frequency numerator coefficient is negative.'},
-        {text:'The output starts downward and diverges because of the positive zero.',feedback:'The poles at −1 and −6 give a bounded decaying transient. A right-half-plane zero can instead cause inverse motion.'},
-        {text:'The output starts at zero with a negative slope and ultimately settles at +1.',feedback:'The initial slope is −2 in the chosen units, while static gain is +1.'},
+        {text:'A positive zero gives an initial fall followed by divergence.',feedback:'The poles at −1 and −6 give a bounded decaying transient. A right-half-plane zero can instead cause inverse motion.'},
+        {text:'It starts at zero, moves downward and settles at +1.',feedback:'The initial slope is −2 in the chosen units, while static gain is +1.'},
       ],
       hint:'For a unit step write Y = G/s. Use the initial slope and final value separately.',
       solution:[
@@ -94,7 +94,7 @@ export default {
         {text:'K = 4.5 is excluded because two denominator factors are negative.',feedback:'Two negative denominator factors give a positive product. The numerator is negative at this point.'},
         {text:'K = 0 places the pole because −3 lies between two open-loop poles.',feedback:'At zero gain the roots are 0, −2 and −6.'},
         {text:'K = 4.5 places the pole because the real loop value then equals −1.',feedback:'The negative numerator and positive denominator give the correct sign, and this gain fixes the magnitude.'},
-        {text:'Every positive gain works because the test point lies on a real-axis branch.',feedback:'A point on a root locus generally fixes a particular gain through magnitude.'},
+        {text:'The real-axis branch locates the pole independently of the positive gain.',feedback:'A point on a root locus generally fixes a particular gain through magnitude.'},
       ],
       hint:'Substitute the signed test point directly, including every pole and zero factor.',
       solution:[
@@ -139,7 +139,7 @@ export default {
       math:String.raw`G(s)=\frac{16}{s^2+16}`,
       correct:0,
       options:[
-        {text:'The step oscillates indefinitely. The DC gain does not give a settling value here.',feedback:'The undamped poles leave a nondecaying cosine in the response.'},
+        {text:'The output oscillates indefinitely around one.',feedback:'The undamped poles leave a nondecaying cosine in the response.'},
         {text:'The output settles to one because G(0) = 1.',feedback:'Check the poles of sY(s) before invoking the final value theorem.'},
         {text:'The output grows linearly because the step adds a pole at zero.',feedback:'A single zero-frequency step pole supplies a constant term. The other terms oscillate at 4 rad/s.'},
         {text:'The response is identically zero because there is no damping.',feedback:'The input drives the undamped oscillator even though no damping force acts.'},
@@ -170,7 +170,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'At the only phase crossover, a nominally stable loop has complex response L(iω) = −0.25. Assume increasing positive scalar gain first loses stability at this crossover and changes no pole or zero locations of the open-loop factors. Find gain margin in dB.',
-      label:'Gain margin in dB', unit:'', value:20*Math.log10(4), abs:0.005,
+      label:'Gain margin', unit:'dB', value:20*Math.log10(4), abs:0.005,
       slips:[
         {value:4,feedback:'That is the linear multiplier. Convert the amplitude ratio to decibels.'},
         {value:10*Math.log10(4),feedback:'Use the amplitude convention 20 log₁₀ for this transfer magnitude.'},

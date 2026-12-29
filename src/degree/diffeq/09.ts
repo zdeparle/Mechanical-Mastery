@@ -21,7 +21,7 @@ export default {
       title: 'Find where both state derivatives vanish',
       steps: [
         {
-          text: 'For an autonomous planar system x′ = f(x, y), y′ = g(x, y), a state remains fixed only where both right sides vanish. The curve f = 0 is the x nullcline. Away from an equilibrium, motion there is vertical. On g = 0, motion is horizontal.',
+          text: 'For an autonomous planar system x′ = f(x, y), y′ = g(x, y), a state remains fixed only where both right sides vanish. The set f = 0 is the x nullcline. At a point there with g ≠ 0 the velocity points vertically, so the state need not stay on that nullcline. On g = 0 with f ≠ 0, the velocity points horizontally.',
         },
         {
           text: 'Intersect the two curves before linearizing. A constant term in the local expansion disappears only at an equilibrium. Coordinates such as concentration or speed may also impose a physical domain that excludes some roots.',
@@ -63,7 +63,7 @@ export default {
           text: 'If V is positive away from the equilibrium and its rate is nonpositive nearby, sufficiently small enclosed sublevel sets cannot be left. A strictly negative rate away from the equilibrium gives a local asymptotic stability test.',
         },
         {
-          text: 'With a nonpositive rate, inspect the entire zero-rate set. A state can have zero speed at a turning point and immediately accelerate. In a compact invariant region, the lasting motions must lie in the largest invariant subset of the zero-rate set. This is the invariance principle.',
+          text: 'With a nonpositive rate, inspect the entire zero-rate set. A state can have zero speed at a turning point and immediately accelerate. In a compact region the trajectory cannot leave, with V̇ ≤ 0 throughout, the distance to the largest invariant subset of V̇ = 0 tends to zero. The trajectory need never enter that subset at finite time. This is the invariance principle.',
         },
       ],
     },
@@ -113,7 +113,7 @@ export default {
           text: 'All three have the same linear part, a pure rotation. Its eigenvalues are ±i. Compute the derivative of squared radius R = x² + y².',
         },
         {
-          text: 'The cross terms cancel, leaving R′ = 2aR². A negative a shrinks every nonzero radius toward zero. At a = 0 the radius is constant. A positive a grows any nonzero perturbation.',
+          text: 'The cross terms cancel, leaving R′ = 2aR². When a < 0 every nonzero radius shrinks toward zero, so the origin is asymptotically stable. When a = 0 each circular orbit retains its radius. The origin is stable without attraction. When a > 0 every nonzero radius grows, so the origin is unstable.',
         },
       ],
       check:
@@ -150,7 +150,7 @@ export default {
       hint: 'The determinant is the product of the two eigenvalues.',
       options: [
         {
-          text: 'A stable node because the trace is negative.',
+          text: 'A stable node.',
           feedback: 'The negative determinant forces one positive eigenvalue.',
         },
         {
@@ -186,19 +186,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'At an equilibrium of a smooth nonlinear system, the eigenvalues of the Jacobian are ±3i. What follows from these eigenvalues alone?',
+        'The Jacobian of a smooth planar nonlinear system has eigenvalues ±3i at an equilibrium. What follows about the nonlinear motion from the eigenvalues alone?',
       hint: 'Terms of order three can alter a radius even when the linear part preserves it.',
       options: [
         {
-          text: 'All sufficiently small nonlinear orbits are closed.',
+          text: 'Nearby nonlinear orbits close on themselves.',
           feedback: 'The linearized system has closed orbits. Higher-order terms may change their radius.',
         },
         {
-          text: 'The nonlinear equilibrium is unstable.',
+          text: 'The equilibrium repels nearby orbits.',
           feedback: 'Nonlinear damping could make it attracting.',
         },
         {
-          text: 'The linearized motion is oscillatory and nonlinear stability needs more information.',
+          text: 'The nonlinear stability remains undecided.',
           feedback: 'The missing real parts leave attraction and repulsion undecided.',
         },
       ],
@@ -244,7 +244,7 @@ export default {
         text: 'The fixed points are (0, 0) and (±1, 0). The lower-left Jacobian entry is 1 − 3x². At zero the determinant is −1, a saddle. At either well the determinant is 2 and trace −0.5, giving stable spirals.',
       },
       {
-        text: 'Total energy V = v²/2 + U decreases at rate −0.5v². The release has V = 0.18, below the barrier U(0) = 0.25. This motion remains on the positive side.',
+        text: 'Since U′(x) = x³ − x, the chain rule gives V̇ = vv′ + (x³ − x)v for V = v²/2 + U. The conservative terms cancel, leaving V̇ = −0.5v². The release has V = 0.18, below the barrier U(0) = 0.25. This motion remains on the positive side.',
       },
       {
         text: 'Initial kinetic energy alone must reach at least 0.25, requiring |v₀| ≥ √0.5 ≈ 0.7071. Any nontrivial travel dissipates energy, so equality cannot reach the barrier. Even a larger initial energy requires checking the trajectory and losses.',

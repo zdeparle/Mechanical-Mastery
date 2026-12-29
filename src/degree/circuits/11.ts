@@ -41,7 +41,7 @@ export default {
     num('An inverting stage uses a grounded reference, ±5 V supplies, Rin = 4 kΩ and Rf = 20 kΩ. A stiff source applies 0.30 V. Assume linear operation. Find the signed output.','Output','V',-1.5,.001,'The input current must leave the summing node through the feedback path.',[
       t('The current is 75 μA. Its feedback drop is 1.50 V from the zero-volt node toward the output. The output is −1.50 V.')],
       'A positive input causes a negative output shift.',[[1.5,'Mark which end of the feedback resistor is at the higher potential.']]),
-    decide('The linear prediction is 4.40 V. The device can deliver at most 3.90 V into this load. What assumption must be revisited?',[
+    decide('A negative-feedback op-amp circuit is predicted to give 4.40 V in linear operation. Under this load the amplifier can deliver at most 3.90 V. Which assumption must be revisited?',[
       ['The input voltages are nearly equal.','The feedback loop cannot produce the predicted output. The input difference can grow.'],['Kirchhoff’s current law holds.','The current balance still applies in saturation.'],['The feedback resistor has positive resistance.','The limiting behavior arises in the amplifier.']],0,'Ask what would have to change to reduce the input difference.',[
       t('Once the output reaches its upper limit it cannot push the feedback node any higher. Solve with the output constraint in place.')],
       'An input that keeps rising during an output plateau is evidence of clipping.'),

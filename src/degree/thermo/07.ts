@@ -41,8 +41,8 @@ export default {
     num('An adiabatic nozzle with negligible height change receives gas at 30 m/s. Enthalpy drops by 60 kJ/kg. Find outlet speed.','Exit speed','m/s',Math.sqrt(120900),.05,'Convert the drop to J/kg before adding the inlet speed squared.',[
       t('The squared exit speed is 900 + 120,000. Its square root gives 347.71 m/s.')],
       'The inlet kinetic energy is small but included.'),
-    decide('An ideal gas with positive cp passes through an insulated throttle with negligible changes in bulk speed and height. What can be inferred about temperature?',[
-      ['It must fall in proportion to pressure.','That would require constant specific volume.'],['It stays the same because h is conserved and depends only on temperature.','This result uses the ideal-gas model.'],['It must rise because of friction.','Dissipation alone does not set the endpoint temperature.']],1,'Use the steady-flow balance first and the property model second.',[
+    decide('A fixed-composition ideal gas with positive specific heat flows steadily through an insulated throttle with no shaft work. Neglect changes in speed and elevation. What happens to the temperature?',[
+      ['It falls in proportion to pressure.','That would require constant specific volume.'],['It stays constant at fixed enthalpy.','This result uses the ideal-gas model.'],['It rises during the throttle process.','Dissipation alone does not set the endpoint temperature.']],1,'Use the steady-flow balance first and the property model second.',[
       t('The throttle conserves enthalpy in this model. The ideal-gas h(T) relation then fixes the same temperature at both ports.')],
       'For a real gas the conclusion may change.'),
     num('A reversible adiabatic pump handles liquid of constant v = 0.0010 m³/kg through a pressure rise of 5.0 MPa. Ignore port kinetic and potential changes. Find ideal work input per kilogram.','Specific input','kJ/kg',5,.005,'Express pressure rise in kPa before multiplying by v.',[

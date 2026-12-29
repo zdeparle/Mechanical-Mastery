@@ -33,7 +33,7 @@ export default {
       {text:'The downward hand force at negative x makes a counterclockwise moment. The workpiece reaction balances it on the opposite side.',math:String.raw`70(120)-F(20)=0\quad\Rightarrow\quad F=420\,\mathrm N`},
       {text:'The jaw exerts 420 N upward on the workpiece. The lever receives a downward reaction of that magnitude. Both applied forces on the lever point down, so the pin must push up with 490 N.'},
     ],check:'A pin sized using only the 70 N hand force would miss most of its load. The isolated workpiece would show the opposite direction at this jaw.'},
-    {title:'Support a shelf with a diagonal link',prompt:'A light shelf is pinned at O = (0, 0) m. A link joins its tip (1.20, 0) to a second wall pin (0, −0.90) m. A 500 N downward load acts at (0.720, 0) m. Find the signed axial force in the link and the wall reaction at O. Use tension positive.',steps:[
+    {title:'Support a shelf with a diagonal link',prompt:'A light shelf is pinned at O = (0, 0) m. A light link with ideal pins joins the shelf tip (1.20, 0) to a second wall pin (0, −0.90) m. It carries no intermediate loads. A 500 N downward load acts at (0.720, 0) m. Find the signed axial force in the link and the wall reaction at O. Use tension positive.',steps:[
       {text:'From the shelf tip the link direction toward the wall is (−0.8, −0.6). The shelf needs an upward force at its tip to balance the load moment.',math:String.raw`1.20(-0.6T)-0.720(500)=0`},
       {text:'The result T = −500 N indicates compression. The link pushes the shelf with (400, 300) N. The pin at O supplies (−400, 200) N.'},
     ],check:'An ideal cable on the same lower route could not replace this strut. It would pull the tip down.'},
@@ -47,11 +47,11 @@ export default {
         {text:'The hand supplies 5400 N·mm. The jaw reaction must supply the same moment magnitude in reverse.'},
         {text:'Dividing by the 15 mm arm gives 360 N. The force on the workpiece has this magnitude and the opposite sense.'},
       ],check:'The lever ratio is six. The force gain has the same ratio.'},
-    {kind:'choice',prompt:'A curved, light bracket has ideal pin connections at A and B. No other force or couple acts on the bracket. What is known about the forces at its ends if both are nonzero?',
+    {kind:'choice',prompt:'A curved bracket in static equilibrium has distinct ideal pins at A and B. Neglect its weight. No other force or couple acts. If both end forces are nonzero, what follows?',
       options:[
-        {text:'Each follows the local tangent of the bracket.',feedback:'Those tangents may have different lines. Two separated noncollinear forces would leave an unbalanced moment.'},
-        {text:'Curvature allows an arbitrary couple at either pin.',feedback:'An ideal pin allows rotation. Curvature of the member does not change the joint model.'},
-        {text:'They lie along line AB with opposite senses and equal magnitudes.',feedback:'Force balance gives opposite vectors. Moment balance requires a common line through the two pins.'},
+        {text:'Each force follows the local tangent at its pin.',feedback:'Those tangents may have different lines. Two separated noncollinear forces would leave an unbalanced moment.'},
+        {text:'The curvature allows a force and couple at either pin.',feedback:'An ideal pin allows rotation. Curvature of the member does not change the joint model.'},
+        {text:'The forces are equal and opposite along AB.',feedback:'Force balance gives opposite vectors. Moment balance requires a common line through the two pins.'},
       ],correct:2,hint:'Take moments about A. Which direction must the force at B have?',
       solution:[
         {text:'The force through A cannot cancel any moment about A. The force at B must also pass through A, fixing its line.'},
@@ -83,9 +83,10 @@ export default {
       'Find the permitted part of the original interval and the largest symmetric ±H rating it would support. Verify the right half separately at H = 0.',
     ],
     review:[
-      {text:'With forces in kN, moments about A for the assembly give Bᵧ = 0.8 + 0.3H and vertical balance gives Aᵧ = 3.2 − 0.3H. On the left half alone, moments about K give 2Aₓ − 2Aᵧ + 4 = 0. Thus Aₓ = 1.2 − 0.3H and Bₓ = −1.2 − 0.7H.'},
+      {text:'Using kN and meters, the assembly moment balance about A is 5Bᵧ − 4(1) − 1.50H = 0. Thus Bᵧ = 0.8 + 0.3H and vertical balance gives Aᵧ = 3.2 − 0.3H. On the left half alone, moments about K give 2Aₓ − 2Aᵧ + 4 = 0. Thus Aₓ = 1.2 − 0.3H and Bₓ = −1.2 − 0.7H.'},
       {text:'The hinge on the left acts with components (−1.2 + 0.3H, 0.8 + 0.3H) kN. The squared force is convex, so its maximum over a closed interval occurs at an endpoint.',math:String.raw`|K|^2=2.08-0.24H+0.18H^2`},
-      {text:'The two endpoint magnitudes are 1.5451 kN at −0.800 and 1.4153 kN at +0.800. Solving the quadratic limit gives roughly −0.511845 ≤ H ≤ 1.84518 before intersecting with the original range. Keep −0.511845 through +0.800 kN to the shown precision. A conservative symmetric choice is ±0.511 kN.'},
+      {text:'The two endpoint magnitudes are 1.5451 kN at −0.800 and 1.4153 kN at +0.800. Require 0.18H² − 0.24H − 0.17 ≤ 0. The positive root exceeds +0.800 kN. The negative root sets the lower endpoint of the range.',math:String.raw`H_{\min}=\frac{0.24-\sqrt{0.24^2+4(0.18)(0.17)}}{0.36}\approx-0.51184464\ \mathrm{kN},\quad H_{\min}\le H\le0.800\ \mathrm{kN}`},
+      {text:'The largest symmetric range about zero has magnitude −Hₘᵢₙ at each end. In 0.001 kN increments choose ±0.511 kN. A setting of −0.512 kN already exceeds the hinge limit.'},
       {text:'At H = 0 the right half has a hinge force (1.2, −0.8) kN and a pin force (−1.2, 0.8) kN. They lie along KB, whose direction is (3, −2). This two-force check also verifies the sign reversal across the hinge.'},
     ],
   },

@@ -57,10 +57,10 @@ export default {
   practice:[
     {kind:'choice',prompt:'A block sits on a fixed incline with a rise of 4 m per 10 m of horizontal run. The coefficients are 0.50 static and 0.30 kinetic. How does release from rest compare with an initial downhill slide?',
       options:[
-        {text:'It accelerates downhill in both trials.',feedback:'Compare the required friction ratio to the static limit before assuming slip from rest.'},
-        {text:'It can stay at rest, but speeds up if already sliding down.',feedback:'The required ratio lies below the static limit and above the kinetic coefficient.'},
-        {text:'It stays at rest and slows if sliding down.',feedback:'Compare the downhill component of weight with kinetic friction for the sliding trial.'},
-        {text:'It slides at a constant speed whenever moving.',feedback:'Steady sliding requires the downhill and kinetic forces to balance exactly.'},
+        {text:'It accelerates downhill in either trial.',feedback:'Compare the required friction ratio to the static limit before assuming slip from rest.'},
+        {text:'It stays put from rest and speeds up in the slide.',feedback:'The required ratio lies below the static limit and above the kinetic coefficient.'},
+        {text:'It stays put from rest and slows in the slide.',feedback:'Compare the downhill component of weight with kinetic friction for the sliding trial.'},
+        {text:'It stays put from rest and slides at constant speed.',feedback:'Steady sliding requires the downhill and kinetic forces to balance exactly.'},
       ],correct:1,hint:'Divide the downslope weight component by the normal reaction. Which geometric slope does that ratio equal?',
       solution:[
         {text:'The ratio required for balance is tan θ = 4/10 = 0.40. Static friction can match it at rest.'},

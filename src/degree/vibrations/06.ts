@@ -54,7 +54,7 @@ export default {
         {text:'The limit is 200 × 10⁻⁶/8 m = 25 μm.'},
       ],check:'This limit belongs to a linear one-mode, constant-speed model. A real rotor can approach other modes.'},
     {kind:'choice',correct:2,options:[
-        {text:'The original rotor must have zero unbalance.',feedback:'The observation may be insensitive to this correction plane or direction.'},
+        {text:'The original rotor has zero unbalance.',feedback:'The observation may be insensitive to this correction plane or direction.'},
         {text:'The largest possible correction should be applied.',feedback:'Dividing by an uncertain near-zero influence coefficient produces an unreliable result.'},
         {text:'The test does not determine a reliable correction.',feedback:'The experiment needs a distinguishable response at a consistent reference and condition.'},
       ],prompt:'A simulated one-plane trial gives almost no change in the measured complex synchronous displacement, within the repeatability of the sensor. What can the test establish?',hint:'Inspect the denominator of the proposed correction when the trial response is indistinguishable from noise.',

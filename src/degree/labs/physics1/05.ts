@@ -49,9 +49,9 @@ export default {
       [7.63125,'This assumes none of the input energy is returned.']
     ]),
     decide('The design review limits mean heating to 1.90 W and requires a guarantee for all stated force errors. Which conclusion is supported?',[
-      ['Approve because the point estimate is below the limit.','Opposing branch biases can increase the inferred loop area.'],
-      ['Reject because the lowest possible rate exceeds the limit.','Even the nominal estimate is below the specified ceiling.'],
-      ['Keep the decision open because the permitted loop areas straddle the limit.','The two branches can contribute opposing errors of 0.040 J each.']
+      ['Accept on the nominal power estimate alone.','Opposing branch biases can increase the inferred loop area.'],
+      ['Reject because the whole range is above the limit.','Even the nominal estimate is below the specified ceiling.'],
+      ['Defer because the range straddles the limit.','The two branches can contribute opposing errors of 0.040 J each.']
     ],2,
       'A force error bounded uniformly along a branch changes work by at most that bound times total travel.',[
       t('Each branch can change by up to 0.5 N times 0.080 m, or 0.040 J. Combining the bounds leaves net work from 0.635 to 0.795 J.'),

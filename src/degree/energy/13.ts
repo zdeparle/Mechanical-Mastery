@@ -45,7 +45,7 @@ export default {
       t('Power scales with flow cubed. The remaining fraction is 1/8. Savings are 100 × (1 − 1/8) = 87.5%.')],
       'This estimate requires no fixed differential.',[[12.5,'This is the percentage still used.']]),
     decide('A tall building has a filled closed water circuit of nearly constant density. A report adds the entire elevation gain to the pump head for every circuit traversal. How should this term be reviewed?',[
-      ['Add elevation gain twice for the two risers.','One leg descends.'],['Cancel net elevation around the loop and check local absolute pressures separately.','The water returns to its starting elevation while local pressures can vary greatly.'],['Ignore all pressure changes in both vertical legs.','Friction and local static pressure differences remain.']],1,'Trace a complete path back to its starting point.',[
+      ['Add elevation gain twice for the two risers.','One leg descends.'],['Evaluate local pressure despite zero net elevation.','The water returns to its starting elevation while local pressures can vary greatly.'],['Ignore all pressure changes in both vertical legs.','Friction and local static pressure differences remain.']],1,'Trace a complete path back to its starting point.',[
       t('Potential energy is unchanged over a complete circuit. Include friction, equipment drops and required valve differentials. Verify local pressures separately.')],
       'The result would differ for transfer between open reservoirs at different elevations.')
   ],

@@ -9,10 +9,10 @@ export default {
       prompt:'A lab checks 12 features with 12 prespecified two-sided hypothesis tests. It wants a familywise false-rejection probability no larger than 0.05 under arbitrary dependence among the valid individual tests. Which thresholding rule gives that guarantee by the union bound?',
       correct:3,
       options:[
-        {text:'Run each test at 0.05 because all tests are two-sided.',feedback:'Sidedness determines how one test allocates its size. It does not control repeated testing across features.'},
+        {text:'Run the two-sided tests at 0.05 each.',feedback:'Sidedness determines how one test allocates its size. It does not control repeated testing across features.'},
         {text:'Use the per-test threshold 1 − (0.95)^(1/12).',feedback:'This calibration comes from independent tests. Arbitrary dependence requires a bound that does not use the product rule.'},
         {text:'Use 0.05 divided by the square root of 12.',feedback:'The sum of individual error probabilities could exceed 0.05 at that level.'},
-        {text:'Use 0.05 divided by 12 for each complete two-sided test.',feedback:'Adding the size bounds for the true nulls gives at most 0.05, even with dependence.'},
+        {text:'Use 0.05/12 per two-sided test.',feedback:'Adding the size bounds for the true nulls gives at most 0.05, even with dependence.'},
       ],
       hint:'Bound the probability of at least one false rejection by the sum of the individual false-rejection probabilities.',
       solution:[
@@ -57,8 +57,8 @@ export default {
       correct:1,
       options:[
         {text:'There is no concern once the number of warranty records becomes large.',feedback:'A large sample of early returns remains selected for early return. More similar cases cannot represent survivors.'},
-        {text:'The records select early returned units and omit longer-lived or unreported units.',feedback:'The observation mechanism depends on the outcome. A shipment cohort with service follow-up would address the target more directly.'},
-        {text:'The mean must be replaced by the median to remove selection bias.',feedback:'Changing the summary does not bring the missing units back into the study.'},
+        {text:'The early returns fail to represent the full shipment cohort.',feedback:'The observation mechanism depends on the outcome. A shipment cohort with service follow-up would address the target more directly.'},
+        {text:'Replacing the mean by the median removes selection bias.',feedback:'Changing the summary does not bring the missing units back into the study.'},
         {text:'Randomly reordering the return records would make the full population representative.',feedback:'Reordering observed cases does not change which cases are eligible to appear.'},
       ],
       hint:'Identify the population named in the claim. List the conditions a unit must satisfy to enter the data.',
@@ -100,13 +100,13 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'A multiple regression for deflection includes an intercept, load measured in newtons and that identical load converted exactly to kilonewtons. A solver outputs two separate load coefficients. Which interpretation follows?',
+      prompt:'A deflection regression has three columns, an intercept and two copies of the same load, one in newtons and the other in kilonewtons. Loads include at least two distinct levels. A solver reports two load coefficients. What follows?',
       correct:2,
       options:[
         {text:'The two coefficients independently estimate low-load and high-load sensitivity.',feedback:'Both predictors represent every observation on two scales. They do not separate load regimes.'},
-        {text:'Changing units has no effect because the columns are numerically different.',feedback:'The columns are exactly proportional. Distinct printed values do not imply independent information.'},
-        {text:'Only the combined load slope is identifiable. Remove one redundant column or impose a justified constraint.',feedback:'The design loses rank. Infinitely many coefficient pairs give the same predictions.'},
-        {text:'Collecting more observations in exactly the same two unit columns guarantees uniqueness.',feedback:'The same proportionality persists for any additional rows. Sample size cannot repair the algebraic identity.'},
+        {text:'The distinct numbers from two unit systems give independent load information.',feedback:'The two columns are proportional. Changing units adds no independent direction to the fit.'},
+        {text:'The data determine a combined slope, with its split unresolved.',feedback:'A proportional pair of columns leaves infinitely many coefficient pairs for the same slope. Drop a duplicate or impose an independently justified constraint.'},
+        {text:'A larger sample at the same unit scales will separate the coefficients.',feedback:'The same proportionality persists for any additional rows. Sample size cannot repair the algebraic identity.'},
       ],
       hint:'Write one predictor as a constant times the other. Substitute into the fitted equation and collect coefficients.',
       solution:[
@@ -309,9 +309,9 @@ export default {
       math:String.raw`\begin{array}{c|cc}&B_-&B_+\\\hline A_-&13&8\\A_+&9&12\end{array}`,
       correct:2,
       options:[
-        {text:'Raising A always saves time because 9 is smaller than 13.',feedback:'That reads only the low-B column. At high B the time increases from 8 to 12.'},
+        {text:'Increasing A saves 4 s at either level of B.',feedback:'That reads only the low-B column. At high B the time increases from 8 to 12.'},
         {text:'A has no role because its two marginal means equal 10.5 s.',feedback:'Equal marginal means can hide opposite effects in the two columns.'},
-        {text:'Raising A saves 4 s at low B but costs 4 s at high B. Confirm the joint setting of low A and high B independently.',feedback:'The effect reverses across B. The lowest sample mean of 8 s occurs at low A and high B.'},
+        {text:'Raising A saves 4 s at low B and adds 4 s at high B.',feedback:'The direction reverses between columns. The lowest mean is 8 s at low A and high B. Confirm that combination in new trials.'},
         {text:'Raise both factors because that setting has the highest combined factor level.',feedback:'The high-high mean is 12 s, above the best observed 8 s. Factor levels are not themselves performance measures.'},
       ],
       hint:'Compute the high-minus-low A effect within each B setting before averaging across B.',

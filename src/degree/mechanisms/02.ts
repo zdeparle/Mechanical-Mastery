@@ -47,9 +47,9 @@ export default {
         {text:'The maximum separation is 110 + 35 = 145 mm.'},
       ],check:'This poses a closure requirement on the other two links before full rotation can be claimed.'},
     {kind:'choice',correct:0,options:[
-        {text:'The coupler and output together are too short at the farthest input pose.',feedback:'They reach at most 145 mm while the farthest pose needs 150 mm.'},
-        {text:'The output must be longer than ground for any full rotation.',feedback:'Full rotation depends on the length combinations and choice of input, with no such universal condition.'},
-        {text:'Two mirror assemblies force a discontinuity at every input angle.',feedback:'Two distinct regular assemblies can each vary continuously over a range of angles.'},
+        {text:'The last two links fall short at the farthest pose.',feedback:'They reach at most 145 mm while the farthest pose needs 150 mm.'},
+        {text:'The short output alone blocks a complete turn.',feedback:'A short output alone does not rule out a full turn. The distance between the two pivots must lie within the range spanned by the moving links.'},
+        {text:'The two branches require a jump during the turn.',feedback:'Two distinct regular assemblies can each vary continuously over a range of angles.'},
       ],prompt:'The lengths in mm of a planar four-bar are ground 100, input 50, coupler 70 and output 75. What prevents the proposed input from turning through every angle?',hint:'Compare the largest separation between the input pin and fixed output pivot with the sum of the remaining links.',
       solution:[
         {text:'The center distance spans 50 to 150 mm. The other two links cover 5 to 145 mm.'},

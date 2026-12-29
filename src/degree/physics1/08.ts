@@ -82,16 +82,16 @@ export default {
       ],check:'The new value lies above the central inertia and below that for an end pivot.'},
     {kind:'choice',prompt:'A spinning disk has a fixed frictionless shaft. A force at the rim always points directly toward the shaft. Which statement about that force is correct?',
       options:[
-        {text:'It removes energy because it points inward.',feedback:'Compare the force direction with the instantaneous displacement of the application point.'},
-        {text:'It loads the shaft but supplies zero torque and power about the spin axis.',feedback:'The force line crosses the axis and the application point moves tangentially.'},
-        {text:'It produces the largest possible torque at that radius.',feedback:'At a fixed radius maximum torque requires a perpendicular force. Check the angle to the radius here.'},
+        {text:'It loads the shaft and does negative work.',feedback:'Compare the force direction with the instantaneous displacement of the application point.'},
+        {text:'It loads the shaft with no moment about its axis.',feedback:'The force line crosses the axis and the application point moves tangentially.'},
+        {text:'It loads the shaft and maximizes the torque.',feedback:'At a fixed radius maximum torque requires a perpendicular force. Check the angle to the radius here.'},
       ],correct:1,hint:'Find the perpendicular distance from the shaft to the force line.',
       solution:[
         {text:'The moment arm is zero because the line of action passes through the shaft axis. Torque and its contribution to angular acceleration are zero.'},
         {text:'The rim moves perpendicular to the applied force, giving zero power. A shaft reaction can still be required to hold the axis fixed.'},
       ],check:'Redirecting the same force tangent to the rim would maximize its torque magnitude.'},
     {kind:'number',label:'Net work delivered by the rotor',unit:'J',value:24,abs:0.05,
-      prompt:'The angular speed of a rotor with inertia 0.160 kg·m² falls from 20 rad/s to zero and then rises in the opposite direction to 10 rad/s. How much net work does the rotor do on all external loads, including its drive? Ignore internal losses.',
+      prompt:'A rigid rotor turns about a fixed axis with inertia 0.160 kg·m². It slows from 20 rad/s to rest and then reaches 10 rad/s in the opposite direction. How much net work does the rotor do on all external loads, including its drive? Ignore internal losses.',
       hint:'First find the work done on the rotor from its change of kinetic energy. Reverse the transfer direction for work delivered by the rotor.',
       slips:[{value:-24,feedback:'This is the work on the rotor. The prompt asks for the transfer from the rotor to the external loads.'},{value:40,feedback:'That adds the magnitudes on the two legs. The rotor receives energy again after the direction change.'}],
       solution:[

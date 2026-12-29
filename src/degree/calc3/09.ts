@@ -42,7 +42,7 @@ export default {
           text: 'A convenient sufficient setup is a continuously differentiable map from the interior of U onto the intended interior, one-to-one there with nonzero Jacobian. Boundary seams of zero area can be handled separately. Check hypotheses before applying the substitution.',
         },
         {
-          text: 'A nonzero Jacobian gives local invertibility but cannot rule out distant parameter pairs that map to the same point. A polar sweep from zero to four π covers each ordinary point of a disk twice.',
+          text: 'A nonzero Jacobian gives local invertibility but cannot rule out distant parameter pairs that map to the same point. For example, take 0 ≤ r ≤ 1 and 0 ≤ θ < 4π. Every noncentral point of the disk has two parameter pairs, at azimuths separated by 2π. Integrating the area factor r on that entire rectangle would give 2π for a disk of area π.',
         },
         {
           text: 'If you started from u(x,y) and v(x,y), the determinant you computed converts physical area to parameter area. Invert its magnitude before using it in the opposite direction, and express any remaining variables in the new coordinates.',
@@ -222,7 +222,7 @@ export default {
             'Both halves of the parameter rectangle cover the same physical square, so this doubles its area.',
         },
         {
-          text: 'Restrict to 0 ≤ u ≤ 1 and integrate 2u there.',
+          text: 'Integrate 2u over just the half with 0 ≤ u ≤ 1.',
           feedback:
             'The positive branch covers the square once. Its zero determinant lies only on a boundary.',
         },
@@ -269,17 +269,17 @@ export default {
     ],
     review: [
       {
-        text: 'The two derivative columns are (30, 0) and (10, 20) mm. Their determinant is 600 mm² and the map is invertible. Physical area is 600π mm².',
+        text: 'The two derivative columns are (30, 0) and (10, 20) mm. Their determinant is 600 mm². Here the map is linear, so this nonzero determinant also ensures global invertibility. With x and y entered in millimeters, recover v = y/20, then u = (x − 10v)/30. Physical area is 600π mm².',
       },
       {
         text: 'A parameter radius s supplies the polar factor s. Every pressure contribution also requires the physical area scale.',
         math: String.raw`F=600(1.2)\int_0^{2\pi}\int_0^1(1-s^2)s\,ds\,d\theta=360\pi\ \mathrm N`,
       },
       {
-        text: 'Total force is about 1130.97 N and mean pressure is 0.60 N/mm². Integrating only to s = 1/2 captures 7/16 of the force on 1/4 of the area.',
+        text: 'Total force is about 1130.97 N and mean pressure is 0.60 N/mm². Up to a parameter radius t, the radial integral is t²/2 − t⁴/4. Divide by its full-disk value 1/4 to obtain a force fraction 2t² − t⁴. At t = 1/2 this is 7/16 of the force on 1/4 of the area.',
       },
       {
-        text: 'The determinant remains 600 without the shear, and the pressure in the parameter disk is unchanged. Both patches carry the same total force. Their horizontal extent differs. For example, the parameter point (0, 1) moves from (0, 20) to (10, 20) mm.',
+        text: 'The determinant remains 600 without the shear, and the pressure in the parameter disk is unchanged. Both patches carry the same total force. Their horizontal extent differs. The largest x on the sheared disk is the maximum dot product of (30, 10) with a unit vector. It is √1000 ≈ 31.62 mm, up from 30 mm without the shear. The negative edge moves by the same amount in the opposite direction.',
       },
     ],
   },

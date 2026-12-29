@@ -151,15 +151,15 @@ print(fold)`,
       hint: 'How far does the phase advance between successive samples?',
       options: [
         {
-          text: 'Every sample is zero.',
+          text: 'All samples are zero.',
           feedback: 'The phase advances by π each time, reaching another zero crossing.',
         },
         {
-          text: 'The record alternates between the positive and negative peaks.',
+          text: 'Peaks alternate in sign.',
           feedback: 'Starting at a peak would produce that sequence.',
         },
         {
-          text: 'Each sample equals the positive RMS amplitude.',
+          text: 'All samples equal the RMS value.',
           feedback: 'A point sample need not equal an average over a period.',
         },
       ],
@@ -191,7 +191,7 @@ print(fold)`,
     {
       kind: 'choice',
       prompt:
-        'An analog spur has already folded onto the only desired spectral line. Only this sampled sequence remains. Which claim can be justified without additional assumptions?',
+        'An unwanted analog tone has folded onto the only desired spectral line. Only this recorded sequence remains. What follows without additional assumptions?',
       hint: 'Consider two ways the same cosine samples could have arisen.',
       options: [
         {
@@ -203,7 +203,7 @@ print(fold)`,
           feedback: 'The ambiguity exists even for exact samples.',
         },
         {
-          text: 'The separate amplitudes cannot be determined from this sequence alone.',
+          text: 'The original amplitudes cannot be separated uniquely.',
           feedback: 'Several analog inputs yield exactly the same sampled sum.',
         },
       ],

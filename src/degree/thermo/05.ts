@@ -41,8 +41,8 @@ export default {
     num('A quasistatic stroke follows pV¹·⁴ = constant. Endpoint products p₁V₁ and p₂V₂ are 60 and 48 kJ. Find signed work by the gas.','Work','kJ',30,.01,'Subtract initial pV from final pV and divide by 1 − n.',[
       t('Work is (48 − 60)/(1 − 1.4) = +30 kJ.')],
       'A decrease in pV for this exponent is consistent with expansion.',[[-30,'Use the same order for both endpoint differences.']]),
-    decide('A closed gas in a rigid tank receives electrical work through wires and loses heat through its walls. Does Q equal ΔU if bulk energy is unchanged?',[
-      ['Yes, because the volume is fixed.','Fixed volume removes boundary work only.'],['Yes, because the current ultimately heats the gas.','The crossing at the wire is electrical work.'],['No. Add electrical work input to signed heat to obtain ΔU.','The electrical transfer remains when the boundary is rigid.']],2,'List every interaction crossing the boundary.',[
+    decide('A rigid closed system receives electrical work through wires and loses heat through the walls. Changes in kinetic and potential energy are negligible. With heat input positive, is ΔU equal to Q?',[
+      ['Yes, because the volume is fixed.','Fixed volume removes boundary work only.'],['Yes, because the current ultimately heats the gas.','The crossing at the wire is electrical work.'],['No, the electrical input also contributes to ΔU.','The electrical transfer remains when the boundary is rigid.']],2,'List every interaction crossing the boundary.',[
       t('Electrical work input has negative sign as work by the system. It adds to signed heat when computing stored energy.')],
       'The result depends on where the wires cross the chosen boundary.'),
     num('A stationary closed ideal gas of mass 0.50 kg is heated through 100 K at constant pressure with only quasistatic boundary work. Take cv = 0.718 and R = 0.287 kJ/(kg·K). Find heat input.','Heat input','kJ',50.25,.01,'Combine the change in internal energy with the expansion work.',[

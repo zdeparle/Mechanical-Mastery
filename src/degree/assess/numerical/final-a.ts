@@ -93,7 +93,7 @@ export default {
       correct:1,
       options:[
         {text:'The magnitude grows because the step exceeds the explicit Euler limit.',feedback:'That limit applies to another integrator. Evaluate the supplied factor for the trapezoidal rule.'},
-        {text:'Values alternate in sign and decay far more slowly than the exact mode.',feedback:'The factor is −9/11. Its magnitude is smaller than one but much larger than exp(−20).'},
+        {text:'Sign alternates during a much slower decay than the exact mode.',feedback:'The factor is −9/11. Its magnitude is smaller than one but much larger than exp(−20).'},
         {text:'Values stay positive because the method is stable on decaying modes.',feedback:'Bounded amplification and sign preservation are different properties. The factor here is negative.'},
         {text:'The mode disappears to roundoff after the first step.',feedback:'The computed factor retains about 82% of the previous magnitude in each step.'},
       ],
@@ -127,7 +127,7 @@ export default {
       options:[
         {text:'Set the boundary value to zero.',feedback:'A zero value is a Dirichlet condition and differs from a zero derivative.'},
         {text:'Set the ghost value equal to the boundary value.',feedback:'This forces a zero one-sided difference between the boundary and ghost point. The centered stencil uses symmetric neighbors.'},
-        {text:'Set the ghost value equal to the interior neighbor one step from the boundary.',feedback:'The two symmetric values cancel in the centered derivative at the boundary node.'},
+        {text:'Use the first interior neighbor as the ghost value.',feedback:'The two symmetric values cancel in the centered derivative at the boundary node.'},
         {text:'Set the ghost value to the negative of the interior neighbor.',feedback:'An antisymmetric extension centers a zero value. A zero normal slope calls for symmetric values.'},
       ],
       hint:'Write the centered approximation at node N using one node to its left and one to its right.',
@@ -172,7 +172,7 @@ export default {
       prompt:'A smooth residual is f(x) = (x − 3)² on [2, 5]. An implementation refuses to search because the two endpoint signs agree. Which statement is accurate?',
       correct:0,
       options:[
-        {text:'The interval contains a double root. Ordinary Newton steps from nearby nonroots contract the error by one half.',feedback:'The even multiplicity prevents a sign reversal. The Newton correction is half the current offset.'},
+        {text:'Each Newton step from x ≠ 3 halves the current error.',feedback:'The even multiplicity prevents a sign reversal. The Newton correction is half the current offset.'},
         {text:'The residual has no root because the sign test failed.',feedback:'The sign test is sufficient for a continuous crossing. It cannot exclude a zero touched without crossing.'},
         {text:'Bisection with the ordinary sign rule retains the root in every half interval.',feedback:'Both sides of the root have the same sign. The usual sign rule cannot select the containing half.'},
         {text:'Ordinary Newton steps converge quadratically because this is a polynomial.',feedback:'The derivative is zero at the root, so the simple-root assumption for quadratic convergence fails.'},
@@ -206,8 +206,8 @@ export default {
       correct:1,
       options:[
         {text:'The line is physically correct because the residual mean is zero.',feedback:'The intercept normal equation enforces zero training mean. It does not establish the mechanism.'},
-        {text:'The line satisfies the normal equations. Independent data would help assess whether curvature improves prediction.',feedback:'The two orthogonality checks establish least-squares stationarity. Nested models can improve training error automatically.'},
-        {text:'The quadratic must predict new measurements more accurately.',feedback:'Extra flexibility cannot worsen the optimum training error. Prediction on unseen data is a separate comparison.'},
+        {text:'The normal equations support the fit without testing prediction.',feedback:'The two orthogonality checks establish least-squares stationarity. Nested models can improve training error automatically.'},
+        {text:'The quadratic predicts new readings more accurately.',feedback:'Extra flexibility cannot worsen the optimum training error. Prediction on unseen data is a separate comparison.'},
         {text:'Every observation lies exactly on the line because both dot products vanish.',feedback:'A nonzero vector can be perpendicular to both design columns when the number of observations exceeds their rank.'},
       ],
       hint:'Ask what the stationarity conditions force on residuals and what information remains outside those conditions.',
@@ -267,13 +267,13 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'One solver compares a full step with two half steps and obtains a tiny difference. Its right-hand side contains a narrow input pulse strictly between all stage times used by both calculations, and the force is zero outside that pulse. The pulse has nonzero impulse. What response is warranted?',
+      prompt:'A particle receives a narrow force pulse with known edges and nonzero impulse. All other forces vanish. Both a full step and two half steps miss the pulse at every stage and give nearly identical states. How should the solver be checked?',
       correct:3,
       options:[
-        {text:'Accept the solution because both discretizations agree.',feedback:'Both discretizations missed the same forcing. Their agreement supplies no evidence about its impulse.'},
+        {text:'Accept on agreement of the two discretizations.',feedback:'Both discretizations missed the same forcing. Their agreement supplies no evidence about its impulse.'},
         {text:'Use a higher formal order at the same unsampled times.',feedback:'Order theory requires a resolved smooth input. Reweighting the same zero samples still gives zero forcing.'},
         {text:'Reduce the reported error by the step-doubling factor once more.',feedback:'The missing pulse is shared bias, so rescaling a tiny difference cannot recover its contribution.'},
-        {text:'Resolve the pulse or split at its known edges, then test the momentum change.',feedback:'Include the forcing in the stage evaluations and compare the integrated impulse with an independent physical balance.'},
+        {text:'Check momentum change against the known impulse.',feedback:'Include the forcing in the stage evaluations and compare the integrated impulse with an independent physical balance.'},
       ],
       hint:'Ask what information is present in either discrete calculation. Could both estimates miss the same event?',
       solution:[

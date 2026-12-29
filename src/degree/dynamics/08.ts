@@ -53,10 +53,10 @@ export default {
         {text:'Taking the square root of 0.180/8 gives 0.150 m.'},
       ],check:'A point mass of 8 kg at this radius would have the same kinetic energy at that angular speed.'},
     {kind:'choice',correct:0,options:[
-        {text:'Static balance remains and inertial torque falls to one quarter.',feedback:'The first moments still cancel. Each second-moment contribution scales with the square of radius.'},
-        {text:'Static balance is lost and torque halves.',feedback:'The two new positions are still opposite at equal radii.'},
-        {text:'Static balance remains and torque is unchanged.',feedback:'Matching first moments says nothing about the second moment that sets inertial torque.'},
-      ],prompt:'Two equal point masses lie diametrically opposite at radius R on a light planar rotor. Both move inward to R/2 without changing mass. For a later identical angular acceleration, what changes?',hint:'Compare the signed first moment with the sum of squared radii.',
+        {text:'Balance remains and torque falls to one quarter.',feedback:'The first moments still cancel. Each second-moment contribution scales with the square of radius.'},
+        {text:'Balance is lost and torque falls to one half.',feedback:'The two new positions are still opposite at equal radii.'},
+        {text:'Balance remains and torque is unchanged.',feedback:'Matching first moments says nothing about the second moment that sets inertial torque.'},
+      ],prompt:'Two equal point masses are fixed diametrically opposite at radius R on a rotor of negligible inertia. In a second test they are fixed opposite each other at R/2. For the same nonzero angular acceleration, what changes?',hint:'Compare the signed first moment with the sum of squared radii.',
       solution:[
         {text:'The two position vectors sum to zero before and after.'},
         {text:'The inertia changes from 2mR² to 2m(R/2)². Torque for a fixed angular acceleration scales with this inertia.'},

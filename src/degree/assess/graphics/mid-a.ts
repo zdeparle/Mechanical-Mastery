@@ -6,13 +6,13 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'choice',
-      prompt:'A dial probe on a removable arm must measure a spindle shoulder without moving more than 0.030 mm under its own spring load. A team requests a stiffer arm. Which revision to the design brief would allow two reviewers to reproduce a meaningful static compliance test?',
+      prompt:'A probe on a removable arm must check a spindle shoulder. At a specified operating extension, its axial movement under the 8 N probe spring load must be at most 0.030 mm relative to the spindle seat. Which test in a revised brief would directly verify this static compliance requirement?',
       correct:1,
       options:[
-        {text:'Measure deflection of the loose arm at its center under a convenient load and require less than 0.030 mm.',feedback:'The installed attachment and probe point are both absent. A compliant joint could dominate the actual measurement.'},
-        {text:'Lock the base at the specified extension, apply the 8 N probe load along its contact axis, and compare loaded and unloaded probe-tip positions relative to the spindle seat after settling. Limit axial change to 0.030 mm.',feedback:'This specifies the installed boundary, load, observable, reference, settling condition and acceptance limit.'},
-        {text:'Measure spindle runout at operating speed and require its peak-to-peak value below 0.030 mm.',feedback:'This combines spindle motion, dynamics and the measurement chain. It cannot isolate the static movement requested in this brief.'},
-        {text:'Specify 0.030 mm flatness on the base and require the arm to be made of steel.',feedback:'Shape and material can influence the result but do not determine displacement under the installed load.'},
+        {text:'Measure midspan arm deflection without the base under 8 N and compare with 0.030 mm.',feedback:'The installed attachment and probe point are both absent. A compliant joint could dominate the actual measurement.'},
+        {text:'With the base locked, compare settled axial tip positions relative to the seat at zero and 8 N.',feedback:'This measures settled axial movement in the installed assembly. Compare that change with the stated 0.030 mm limit.'},
+        {text:'Measure spindle runout at operating speed and compare the range with 0.030 mm.',feedback:'This combines spindle motion, dynamics and the measurement chain. It cannot isolate the static movement requested in this brief.'},
+        {text:'Verify steel composition and the specified 0.030 mm mounting-face flatness.',feedback:'Shape and material can influence the result but do not determine displacement under the installed load.'},
       ],
       hint:'Trace the spring reaction from the tip through the arm and attachment to the machine. Identify the reference from which tip motion matters.',
       solution:[
@@ -68,12 +68,12 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'Three noncollinear bottom pads seat a rigid plate. A secondary side fence has two frictionless point contacts with parallel y normals. Both side points have the same x coordinate but different heights. A single x-normal end stop acts at y = 0. Contacts remain seated. In this geometry, what weakness is hidden by the count of six points?',
+      prompt:'A rigid plate stays seated against six frictionless contacts. Three bottom pads with z normals are noncollinear. Two side contacts have y normals, identical x coordinates and different heights. An end stop has an x normal at y = 0. What does this arrangement allow to first order?',
       correct:2,
       options:[
-        {text:'The two side points independently arrest yaw because their heights differ.',feedback:'Height separation affects a tilt already restrained by the base. Yaw needs separation in x for y-normal contacts.'},
+        {text:'The height separation gives the side points independent yaw constraints.',feedback:'Height separation affects a tilt already restrained by the base. Yaw needs separation in x for y-normal contacts.'},
         {text:'The base leaves vertical translation free until the end stop engages.',feedback:'The seated bottom pads already constrain vertical translation and both horizontal-axis rotations.'},
-        {text:'There is an in-plane rotation with compensating translation that preserves all normal gaps to first order.',feedback:'The two side constraints coincide for planar motion. The end stop supplies one additional scalar condition, leaving one freedom.'},
+        {text:'In-plane yaw with any necessary compensating translation.',feedback:'The two side constraints coincide for planar motion. The end stop supplies one additional scalar condition, leaving one freedom.'},
         {text:'The plate is overconstrained in every in-plane direction.',feedback:'Count independent equations after enforcing the base constraints. The nominal third planar condition duplicates one already present.'},
       ],
       hint:'After seating, describe the remaining small motion by translations u and v and yaw θ. Write the y displacement at each side contact.',
@@ -169,8 +169,8 @@ export default {
       options:[
         {text:'Keep both edge dimensions as they are and add a reference pitch of 50.00 mm.',feedback:'A reference value imposes no tighter pitch requirement. Independent edge tolerances allow a pitch error up to 0.30 mm.'},
         {text:'Keep both edge dimensions and make the pitch an additional independently toleranced dimension.',feedback:'That closes the same loop with three controlling dimensions. The requested scheme calls for an independent set.'},
-        {text:'Keep only the pitch and remove every dimension locating the pair relative to the edge.',feedback:'The pair could then move arbitrarily far along the part. The common position still matters.'},
-        {text:'Control the first center from the edge and the second by 50.00 ± 0.05 mm from the first. Show the resulting overall coordinate as reference if helpful.',feedback:'The first dimension locates the pair and the direct pitch controls the functional separation without a third independent constraint.'},
+        {text:'Control pitch at 50.00 ± 0.05 mm and omit the position relative to the edge.',feedback:'The pair could then move arbitrarily far along the part. The common position still matters.'},
+        {text:'Control the first center at 20.00 ± 0.15 mm and pitch at 50.00 ± 0.05 mm from it.',feedback:'The first dimension locates the pair and the direct pitch controls the functional separation without a third independent constraint.'},
       ],
       hint:'Separate translation of the pair from change in spacing. Decide which two independent distances determine both center coordinates.',
       solution:[

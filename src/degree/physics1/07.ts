@@ -95,7 +95,7 @@ export default {
         {text:'Initial kinetic energy is 4.80 J. After latching 1.20 J remains, so the loss is 3.60 J.'},
       ],check:'The mass factor for relative motion is 0.45 kg. Half that times the square of the 4 m/s approach speed gives 3.60 J.'},
     {kind:'number',label:'Gain in speed',unit:'m/s',value:2*Math.log(1.5),abs:0.002,
-      prompt:'A cart initially at rest ejects fine grains backward at 2.00 m/s relative to the cart. Its loaded mass falls continuously from 6.00 to 4.00 kg. Neglect horizontal resistance. How much forward speed does it gain?',
+      prompt:'A cart starts from rest on a level track. It ejects fine grains horizontally backward at 2.00 m/s relative to the cart as its loaded mass falls continuously from 6.00 to 4.00 kg. Neglect external horizontal forces. How much forward speed does it gain?',
       hint:'Over a small emission the cart accelerates in inverse proportion to its current loaded mass. Integrate over that changing mass.',
       slips:[{value:1,feedback:'This assigns the final, lightest mass to every increment of acceleration. Earlier increments involved a heavier cart.'}],
       solution:[

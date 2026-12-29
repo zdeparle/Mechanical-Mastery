@@ -17,7 +17,7 @@ export default {
       t('Line position is evidence for a transition. Line intensity also depends on how many emitters occupy the upper state, the path through the sample and the instrument response. Estimating concentration requires a calibrated measurement and attention to overlapping lines.')),
     s('Build back up to the periodic table',
       t('An orbital specifies a spatial state and holds at most two electrons of opposite spin. An s subshell has one orbital, a p subshell three and a d subshell five. Fill lower energy states first. In degenerate orbitals the ground state favors separate occupancy with parallel spins before pairing.'),
-      t('For neutral magnesium, Z = 12, fill 1s² 2s² 2p⁶ 3s². Removing the two outer electrons leaves a closed shell. Neutral oxygen, 1s² 2s² 2p⁴, has two vacancies in its outer p subshell. These configurations help explain a one-to-one ionic formula MgO.'),
+      t('Read 3s² as two electrons in the s subshell of the third shell. The superscripts give occupancies. For neutral magnesium, Z = 12, the configuration is 1s² 2s² 2p⁶ 3s². Removing the two outer electrons leaves a closed shell. Neutral oxygen, 1s² 2s² 2p⁴, has two vacancies in its outer p subshell. In an ionic description, Mg²⁺ has lost two electrons and O²⁻ has gained two. Their charges cancel in a one-to-one ratio, giving MgO. The configurations help explain the common ion charges. Charge balance then fixes the formula.'),
       t('Across a main-group period the outer electrons usually see increasing nuclear attraction because other electrons in the same shell shield imperfectly. Atomic radii generally contract. Down a group, additional shells usually enlarge the atom. Subshell energies and electron pairing create exceptions in ionization energies. Treat a trend as a basis for comparison, then check data.'))
   ],
   worked:[
@@ -29,10 +29,10 @@ export default {
       t('Convert to 5.00 × 10⁻⁷ m. The frequency is 6.00 × 10¹⁴ Hz and the photon energy is 3.9756 × 10⁻¹⁹ J.'),
       t('Multiply by 6.022 × 10²³ photons/mol and divide by 1000 J/kJ to obtain about 239 kJ/mol.')],
       'Expressing the same physics in kJ per mole changes the counting basis.'),
-    ex('Rank a set with ten electrons','Compare the radii of O²⁻, Na⁺ and Mg²⁺ as isolated ions under the same radius convention. Their nuclear charges are 8, 11 and 12.',[
+    ex('Rank a set with ten electrons','Rank the expected ionic radii of O²⁻, Na⁺ and Mg²⁺ under the isoelectronic model, which compares ions with the same number of electrons. Use a common ionic-radius convention and comparable coordination in crystals. Their nuclear charges are 8, 11 and 12.',[
       t('All three electron counts equal ten. The occupied shells therefore match.'),
       t('With the same number of electrons, the greatest nuclear charge draws the cloud in most strongly. Expect Mg²⁺ smallest, then Na⁺, then O²⁻ largest.')],
-      'For radii inferred from crystals, check the coordination environment as well.')
+      'These are ion sizes. Neutral atoms of the same elements have different electron counts, so the fixed-electron argument would no longer apply.')
   ],
   practice:[
     num('A hypothetical sample has atom fractions 0.25 at 62.0 and 0.75 at 64.0 g/mol. Find its mean molar mass.','Molar mass','g/mol',63.5,.01,'Weight each isotope by its number fraction.',[
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Read a line pair','A detector records peaks at vacuum wavelengths 400 and 600 nm with integrated counts 1800 and 900. A reference identifies two transitions to the same ground state. Use h = 6.626 × 10⁻³⁴ J·s and c = 3.00 × 10⁸ m/s.',
     ['Draw a three-level energy diagram with both downward transitions.','Find both photon energies and the upper-level separation.','Evaluate a claim that the count ratio proves a two-to-one ratio of atomic populations. Propose a calibration check.'],
-    [t('Place the ground state at zero. The shorter wavelength has frequency 7.50 × 10¹⁴ Hz and starts at 4.9695 × 10⁻¹⁹ J. The longer starts at 3.313 × 10⁻¹⁹ J. Draw both arrows to zero.'),
+    [t('Place the ground state at zero. Use ν = c/λ after multiplying each numerical wavelength in nm by 10⁻⁹ m/nm. The 400 nm transition has frequency 7.50 × 10¹⁴ Hz and upper energy 4.9695 × 10⁻¹⁹ J. At 600 nm the corresponding values are 5.00 × 10¹⁴ Hz and 3.313 × 10⁻¹⁹ J. Draw both arrows to zero.'),
      t('Subtract the two upper energies to get 1.6565 × 10⁻¹⁹ J. Adding this gap to the smaller energy recovers the larger.'),
-     t('The detector count ratio is 2. Transition probabilities and wavelength-dependent sensitivity can differ. Check the instrument with a source of known spectral output. Inferring populations also requires transition data and an optical model.')]),
+     t('The count ratio is 2. Even equal upper-state populations could give this ratio if the combined emission and detection factor at 400 nm were twice that at 600 nm. Transition probabilities and wavelength-dependent sensitivity both enter that factor. Check the instrument with a source of known spectral output. Inferring populations also requires transition data and an optical model.')]),
   readings:[reading('OpenStax Chemistry 2e · Development of quantum theory','https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory','Connect permitted states to the origin of discrete spectra.'),reading('OpenStax Chemistry 2e · Electron configurations','https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations','Sketch the three p orbitals and apply the occupancy rules.'),reading('OpenStax Chemistry 2e · Periodic variations','https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties','Find one exception to the general ionization energy trend and explain it.')]
 } satisfies Week

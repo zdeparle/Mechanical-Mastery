@@ -100,11 +100,11 @@ export default {
           'That would erase the contribution of the earlier passes to this job.',
         ],
         [
-          'Approve every patch of every sheet because the second pulse is below 2 K.',
+          'Approve the full sheet on the second pulse result.',
           'Two monitored points and one repeat count do not establish that claim.',
         ],
         [
-          'Keep 90 s as a candidate interval and challenge it with the reserved trial.',
+          'Challenge the proposed 90 s interval in the reserved trial.',
           'Both limiting predictions fit the preliminary rule. The independent observations can still expose a model discrepancy.',
         ],
       ],
@@ -123,7 +123,7 @@ export default {
   ],
   report: assignment(
     'Compare the prediction with a reserved rescan',
-    'Before reading trial 2, predict its two local peaks. Compare each unguarded prediction with the bounded observation. Use measurement bounds alone for this consistency check.',
+    'Compare your two predicted peaks for trial 2 with the reserved readings. If you skipped the forecast, reconstruct it from trial 1 alone and label it retrospective. Use measurement bounds alone for this consistency check.',
     [
       'Record the residual fraction and predicted second peak for each patch.',
       'Give signed observed-minus-predicted residuals and judge compatibility with the bounded readings.',

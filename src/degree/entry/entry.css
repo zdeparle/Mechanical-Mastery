@@ -1,0 +1,18 @@
+.readiness .entry-nav>a{display:grid;gap:.25rem;border-top:1px solid var(--rule);padding:.7rem .25rem .7rem 0;text-decoration:none;line-height:1.35}
+.readiness .entry-nav>a[aria-current]{border-left:3px solid var(--oxide);padding-left:.85rem}
+.readiness .entry-nav>a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+.readiness .entry-nav strong{font-weight:600}
+.readiness .entry-confidence{max-width:16rem}
+.readiness.reader .entry-prompt{font-size:1.14em;line-height:1.52}
+.readiness .entry-answer{overflow-wrap:anywhere}
+.readiness .fold>summary{gap:.75rem}
+.readiness #response:focus{outline-offset:6px}
+@media(max-width:840px){
+  .readiness.reader .degree-spread>aside nav.entry-nav{display:grid;grid-template-columns:minmax(0,1fr);padding-top:.75em}
+  .readiness.reader .degree-spread{gap:1.25rem}
+  .readiness.reader .degree-spread>aside{padding-top:0;border-top:none}
+}
+@media print{
+  .readiness-print>div+div{break-before:page}
+  .readiness-print .study-print-lines i{height:23pt}
+}

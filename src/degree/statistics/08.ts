@@ -146,16 +146,16 @@ print(size(2), size(1))`,
       hint: 'Identify the assumed reference distribution when computing a p-value.',
       options: [
         {
-          text: 'There is a 3% probability the null hypothesis is true.',
+          text: 'The null hypothesis has a 3% chance of being true.',
           feedback:
             'That is a probability for a hypothesis given data, requiring a different inferential model.',
         },
         {
-          text: 'Under the null reference, the probability of a statistic at least as extreme in either direction is 0.03.',
+          text: 'Under the null, outcomes at least as extreme have probability 3%.',
           feedback: 'The tail event is defined by the preplanned two-sided statistic.',
         },
         {
-          text: 'The shift is exactly 3% of the process mean.',
+          text: 'The mean has shifted by exactly 3% of the reference value.',
           feedback: 'A p-value is not a relative effect estimate.',
         },
       ],
@@ -195,11 +195,11 @@ print(size(2), size(1))`,
       hint: 'The engineering claim concerns how large an effect can still be consistent with the data.',
       options: [
         {
-          text: 'Use a preplanned equivalence procedure with meaningful lower and upper bounds.',
+          text: 'Show equivalence against two prespecified limits.',
           feedback: 'A suitable pair of one-sided tests can evaluate whether both tolerance limits are met.',
         },
         {
-          text: 'Declare exact equality because the original p-value exceeded 0.05.',
+          text: 'Treat p > 0.05 in the original test as equality.',
           feedback: 'The original study might have little power for important differences.',
         },
         {

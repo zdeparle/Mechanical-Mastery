@@ -39,9 +39,9 @@ export default {
   ],
   practice:[
     {kind:'choice',correct:1,options:[
-        {text:'Inspection lowers local cyclic stress automatically.',feedback:'A new observation alone does not change an operating stress concentration.'},
-        {text:'The inspection detects existing damage. A timely removal can prevent a later consequence.',feedback:'The combined action changes the path from an existing crack to service failure.'},
-        {text:'Inspection is irrelevant because it cannot alter fatigue initiation.',feedback:'Detection and effective intervention can reduce exposure to consequences even if initiation is unchanged.'},
+        {text:'Inspection changes the cyclic stress at the crack.',feedback:'A new observation alone does not change an operating stress concentration.'},
+        {text:'Detection can enable removal before service failure.',feedback:'The combined action changes the path from an existing crack to service failure.'},
+        {text:'Detection offers no benefit without changing crack initiation.',feedback:'Detection and effective intervention can reduce exposure to consequences even if initiation is unchanged.'},
       ],prompt:'A team labels an added crack inspection as a prevention action because fewer failed parts reach users. Which description best separates the mechanisms?',hint:'Ask whether the change alters initiation or changes the response after damage exists.',
       solution:[
         {text:'The initial defect mechanism remains unless a physical or process change addresses it.'},

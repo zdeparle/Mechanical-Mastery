@@ -16,11 +16,11 @@ export default {
       {text:'On the block, the upward normal points right of vertical by α. During impending lift the block tends to slide up and left relative to the wedge. Friction on the block points down and right. It tilts the resultant a further friction angle φ away from vertical, where tan φ is the upper friction coefficient.'},
       {text:'The guide supplies horizontal force only, so the vertical component of the wedge reaction is W. Its horizontal component on the block is W tan(α + φ). On the wedge this acts left. At the floor, the normal force is W + w. With floor coefficient μᵦ, the rightward force to initiate lift is',math:String.raw`P_{\rm lift}=W\tan(\alpha+\phi)+\mu_b(W+w)`},
       {text:'At impending lowering, both friction directions reverse. Continue to report the applied drive force positive to the right.',math:String.raw`P_{\rm lower}=W\tan(\alpha-\phi)-\mu_b(W+w)`},
-      {text:'A positive lower threshold means a rightward holding force is needed to prevent retreat. A negative value means the operator must pull left to initiate lowering. These formulas assume maintained contact, no tipping, no guide friction and α + φ below 90°.'},
+      {text:'The wedge can remain at rest for drives between the lower and upper thresholds, including equality in this ideal model. A positive lower threshold means a rightward holding force is needed to prevent retreat. A negative value means the operator must pull left to initiate lowering. These formulas assume maintained contact, no tipping, no guide friction and α + φ below 90°.'},
     ]},
     {title:'Unwrap a square thread',steps:[
       {text:'One revolution of a screw travels a circumference 2πr at the mean thread radius. Over that revolution the nut advances by the lead l. Unwrapping gives an incline of angle λ. For a multiple-start thread, lead equals pitch times the number of starts.',math:String.raw`\tan\lambda=\frac{l}{2\pi r}`},
-      {text:'Assume a square thread, centered axial load W, friction angle φ and negligible collar friction. The tangential force needed to raise the load follows the incline balance. Multiply by mean radius to find torque.',math:String.raw`T_{\rm raise}=Wr\tan(\lambda+\phi)`},
+      {text:'Assume a square thread, centered axial load W, friction angle φ and negligible collar friction. Call the circumferential force F. In the unwrapped view the thread normal is W cos λ + F sin λ. At impending ascent the uphill balance is F cos λ − W sin λ = tan φ (W cos λ + F sin λ). Solving gives F = W tan(λ + φ) for λ + φ below 90°. Multiply by the mean radius to find torque.',math:String.raw`T_{\rm raise}=Wr\tan(\lambda+\phi)`},
       {text:'Using positive torque in the lowering direction for this next expression, the torque required to initiate descent is',math:String.raw`T_{\rm down}=Wr\tan(\phi-\lambda)`},
       {text:'A positive Tdown means a drive must actively lower the load. A negative value calls for braking action in the opposite sense. At equality of lead and friction angle the ideal model has no reserve against backdriving. Thread flank angle, collars and differences between static and moving friction affect real screws.'},
     ]},
@@ -60,7 +60,7 @@ export default {
       ],check:'The diameter belongs inside π times diameter. Using 2π times diameter would halve the tangent.'},
     {kind:'choice',prompt:'A square-thread screw has a lead angle of 7° and a static friction angle of 5°. With no collar friction or external brake, what does the ideal model predict for an axial load tending to lower?',
       options:[
-        {text:'The load can backdrive the screw.',feedback:'The lead angle exceeds the friction angle, so friction cannot hold the load without an opposing torque.'},
+        {text:'The load can backdrive because lead exceeds friction angle.',feedback:'The lead angle exceeds the friction angle, so friction cannot hold the load without an opposing torque.'},
         {text:'The screw self-locks because raising torque is positive.',feedback:'A positive raising torque can occur on either side of the self-locking threshold. Examine the lowering direction.'},
         {text:'The screw is exactly at the self-locking threshold.',feedback:'The threshold requires the same value for both angles.'},
       ],correct:0,hint:'Evaluate the sign of tan(φ − λ) for a positive lowering drive convention.',
@@ -88,7 +88,7 @@ export default {
     review:[
       {text:'During lift the load’s friction on the wedge points up the slope to the left, and the floor friction points left. During lowering both reverse. The floor normal is 2100 N. With upper coefficient μ and base coefficient b, use the signed thresholds below.',math:String.raw`\begin{aligned}P_U&=2000\tan(12^\circ+\arctan\mu)+2100b\\P_L&=2000\tan(12^\circ-\arctan\mu)-2100b\end{aligned}`},
       {text:'For μ = 0.100 and b = 0.040 the lower threshold is +136.43 N. Releasing the drive here would allow retreat. At μ = 0.200 and b = 0.080 the lower threshold is −143.91 N. The wedge can hold at zero drive and needs an active pull to descend.'},
-      {text:'The upper threshold rises with both coefficients. The lower threshold falls with both. The worst pair for drive magnitude is therefore the high-friction corner. Lifting requires 1029.75 N and lowering may require 143.91 N leftward.'},
+      {text:'The upper threshold rises with both coefficients. The lower threshold falls with both. Its largest positive value, +136.43 N, is within the 1000 N rightward rating. Its most negative value sets the required leftward rating. The high-friction corner therefore controls both the maximum lifting push and the maximum lowering pull. Lifting requires 1029.75 N and lowering may require 143.91 N leftward.'},
       {text:'The available leftward drive covers onset, while the rightward drive falls short. The least whole-newton rightward value for the model is 1030 N. Motion and stopping require kinetic friction, inertia and control of the load when it tends to drive the wedge back.'},
     ],
   },

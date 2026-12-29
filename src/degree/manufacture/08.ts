@@ -46,10 +46,10 @@ export default {
         {text:'Divide 78.8 by 0.985 to find 80.0 mm.'},
       ],check:'The contraction is 1.2 mm, exactly 1.5 percent of the 80 mm cavity.'},
     {kind:'choice',correct:2,options:[
-        {text:'Increase the scale of every cavity dimension.',feedback:'A common size increase would also move the already correct spans.'},
-        {text:'Measure only the flatness under higher clamp force.',feedback:'Extra force can conceal free curvature.'},
-        {text:'Compare free-state shape after matched conditioning in two runs with different mold-side temperature balance.',feedback:'This tests a through-thickness thermal difference while retaining the relevant distortion.'},
-      ],prompt:'A cover meets both conditioned in-plane spans but lifts at opposite corners when free. A fixture pulls the cover flat. Which trial best probes differential cooling?',hint:'Select a measurement that retains the deformation after release.',
+        {text:'Increase the scale of every cavity dimension and check span.',feedback:'A common size increase would also move the already correct spans.'},
+        {text:'Increase the fixture force and compare clamped flatness.',feedback:'Extra force can conceal free curvature.'},
+        {text:'Vary the mold-side temperature balance and compare free shape.',feedback:'This tests a through-thickness thermal difference while retaining the relevant distortion.'},
+      ],prompt:'A molded cover meets both conditioned in-plane spans but lifts at opposite corners when free. A fixture pulls it flat. Compare two runs with the same conditioning. Which trial best probes differential cooling?',hint:'Select a measurement that retains the deformation after release.',
       solution:[
         {text:'A gradient in contraction can curve a wall even with a correct mean length.'},
         {text:'Vary temperature balance under controlled conditions and retain the full shape, mass and pitch records. A changed flatness with stable spans supports a thermal explanation.'},

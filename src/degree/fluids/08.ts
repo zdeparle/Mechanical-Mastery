@@ -42,7 +42,7 @@ export default {
       t('Wall stress is ΔpD/(4L) = 4000 × 0.008/16 = 2 Pa.')],
       'Pressure acts on a disk and shear acts around the perimeter.',[[4,'The form using 2L in the denominator requires the radius.']]),
     decide('Which fact removes the convective acceleration from the steady straight pipe model used here?',[
-      ['The fluid is incompressible.','Incompressible flow can accelerate in a contraction.'],['Velocity is purely axial and its axial derivative is zero.','The only nonzero component multiplies a vanishing directional derivative.'],['Viscosity is small.','The velocity field determines convective acceleration.']],1,'Write the directional derivative of axial speed along the velocity.',[
+      ['Density is constant throughout the pipe.','Incompressible flow can accelerate in a contraction.'],['Purely axial flow stays constant along each streamline.','The only nonzero component multiplies a vanishing directional derivative.'],['Viscosity is small compared with that of oil.','The velocity field determines convective acceleration.']],1,'Write the directional derivative of axial speed along the velocity.',[
       t('For velocity u(r) along x, the operator is u(r)∂/∂x. It gives zero on this developed profile.')],
       'The radial speed gradient remains available to transmit shear.'),
     num('A uniform circular capillary requires a 3.75 kPa pressure drop at a specified flow. Its radius is halved. Keep length, flow and viscosity fixed, and assume the developed laminar model remains valid. Find the new drop.','Pressure drop','kPa',60,.01,'Isolate pressure drop in the fourth-power flow law.',[

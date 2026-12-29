@@ -7,7 +7,7 @@ export default {
   predict:'Predict how rounding three successive results affects a ratio of their differences. Which mesh levels are most vulnerable if each refinement reduces the true change?',
   context:[
       t('The response is displacement at one fixed physical point under unchanged loading. Mesh spacing h halves between runs. Assume a leading error term proportional to a positive power p of h in an asymptotic range. For three successive results a, b and c in coarse-to-fine order, estimate p and extrapolate the limiting value.'),
-      t('Use the unrounded algebra on the selected displayed numbers. If either difference vanishes or the ratio is nonpositive, this real logarithmic estimate is unavailable.',String.raw`p=\frac{\ln[(b-a)/(c-b)]}{\ln 2},\qquad u_\infty\approx c+\frac{c-b}{2^p-1}`),
+      t('Use the unrounded algebra on the selected displayed numbers. If either difference vanishes or their ratio is nonpositive, the real logarithmic estimate is unavailable. A ratio of one gives p = 0 and no finite correction from this formula. Only p > 0 supports the assumed convergence model.',String.raw`p=\frac{\ln[(b-a)/(c-b)]}{\ln 2},\qquad u_\infty\approx c+\frac{c-b}{2^p-1}`),
       t('For the uncertainty check, treat each fine export as a rounded observation of a hidden solver value. A numerical trend tells us about this model and discretization. Independent physical validation requires another source of evidence.'),
     ],
   record:{

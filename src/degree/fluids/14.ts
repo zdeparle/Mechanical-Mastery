@@ -45,7 +45,7 @@ export default {
       t('The fluid receives 1000 × 10 × 0.001 × 6 = 60 W. Shaft input is 60/0.75 = 80 W.')],
       'Pump losses account for 20 W in this model.',[[60,'This is the useful power transferred to the fluid.']]),
     decide('A total-flow meter remains above its required minimum after one branch warms up unexpectedly. Which measurement best checks for maldistribution?',[
-      ['Repeat the same total-flow reading.','A total alone cannot separate the branches.'],['Measure each branch flow and the common differential head under the same load.','The split and available head can identify a change in one path’s resistance.'],['Record the maximum head at zero flow.','A shutoff measurement does not reveal the split at the operating point.']],1,'Count the independent branch unknowns before interpreting a single total.',[
+      ['Repeat the total-flow reading at the operating point.','A total alone cannot separate the branches.'],['Record each branch flow at a measured common head.','The split and available head can identify a change in one path’s resistance.'],['Record the pump shutoff head at zero delivery.','A shutoff measurement does not reveal the split at the operating point.']],1,'Count the independent branch unknowns before interpreting a single total.',[
       t('Using both branch rates gives a mass closure check. With the measured common head, compare h/qᵢ² against each clean baseline.')],
       'Also check load and inlet temperature if the symptom is a temperature rise.')
   ],

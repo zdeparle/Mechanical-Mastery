@@ -79,7 +79,7 @@ export default {
         {text:'There is exactly one solution because there are two endpoint conditions.',feedback:'A free multiple of the homogeneous sine satisfies both endpoint conditions and can be added to any particular solution.'},
         {text:'There is no solution because the homogeneous problem has a nonzero mode.',feedback:'A null mode prevents uniqueness but only obstructs forcing with a nonzero projection onto that mode.'},
         {text:'Every multiple of sin(2x) is a solution.',feedback:'Such a multiple gives zero under the operator. It cannot supply a nonzero right-hand side.'},
-        {text:'There are infinitely many solutions, each given by sin(3x)/5 plus a multiple of sin(2x).',feedback:'The forced mode has eigenvalue difference 9 − 4 = 5. Its particular solution already obeys both endpoints.'},
+        {text:'Solutions are sin(3x)/5 plus any multiple of sin(2x).',feedback:'The forced mode has eigenvalue difference 9 − 4 = 5. Its particular solution already obeys both endpoints.'},
       ],
       hint:'Apply the operator to the forcing shape itself. Then check whether adding the homogeneous sine changes either boundary value.',
       solution:[
@@ -126,7 +126,7 @@ export default {
       math:String.raw`y\,dx+2x\,dy=0`,
       correct:2,
       options:[
-        {text:'No change is needed because both coefficients are linear.',feedback:'The two cross derivatives are one and two. Linearity does not imply equality.'},
+        {text:'The coefficients are linear, so keep the original construction.',feedback:'The two cross derivatives are one and two. Linearity does not imply equality.'},
         {text:'Multiply by x and retain the same local solution set across x = 0.',feedback:'That factor vanishes at the reference point. It also gives cross derivatives x and 4x, which disagree nearby.'},
         {text:'Multiply by y to obtain the differential of xy².',feedback:'The factor is nonzero near y = 1. The transformed coefficients y² and 2xy are the gradient of xy².'},
         {text:'Multiply by 1/y to obtain the differential of x + 2 ln y.',feedback:'The transformed dy coefficient is 2x/y rather than 2/y. The residual x affects exactness.'},
@@ -156,13 +156,13 @@ export default {
     }},
     {week:'14',task:{
       kind:'choice',
-      prompt:'A string on the full real line has an initial displacement pulse supported in −1 ≤ x ≤ 1 and zero initial velocity. Wave speed is 2 m/s and x is in meters. The pulse is smooth and nonzero throughout the open support. Which statement describes a displacement sensor at x = 5 m for positive time?',
+      prompt:'A string on the full line has smooth initial displacement f supported on −1 ≤ x ≤ 1 and nonzero throughout the interior. Use meters for x and seconds for t. Initial velocity is zero and wave speed is 2 m/s. At x = 5, which sensor response occurs for t > 0?',
       correct:1,
       options:[
-        {text:'It reads a full-height copy of the original pulse only between 2 and 3 s.',feedback:'A zero initial velocity splits the initial displacement into two traveling waves of half amplitude.'},
-        {text:'It reads a half-height copy only between 2 and 3 s.',feedback:'The right-moving contribution samples f(5 − 2t) with factor one half. Its argument traverses the support in that time interval.'},
-        {text:'It reads a half-height copy only between 4 and 6 s.',feedback:'The distances to the two support endpoints are four and six meters. Divide by the wave speed.'},
-        {text:'It reads zero at all times because the initial velocity vanishes.',feedback:'Displacement data also generate waves. Zero initial velocity fixes the split between the two directions.'},
+        {text:'f(5 − 2t), nonzero for 2 < t < 3 s.',feedback:'A zero initial velocity splits the initial displacement into two traveling waves of half amplitude.'},
+        {text:'f(5 − 2t)/2, nonzero for 2 < t < 3 s.',feedback:'The right-moving contribution samples f(5 − 2t) with factor one half. Its argument traverses the support in that time interval.'},
+        {text:'f(5 − t)/2, nonzero for 4 < t < 6 s.',feedback:'The distances to the two support endpoints are four and six meters. Divide by the wave speed.'},
+        {text:'Zero at all positive times.',feedback:'Displacement data also generate waves. Zero initial velocity fixes the split between the two directions.'},
       ],
       hint:'Trace both backward characteristics from the sensor and find when each foot lies inside the original support.',
       solution:[
@@ -208,7 +208,7 @@ export default {
       prompt:'A single force drives two independent linear modes with positive mass and stiffness. The undamped mode has natural frequency 5 rad/s, and the other has positive damping. A persistent sinusoidal force at 5 rad/s has nonzero projection onto each mode. What can be said about the long-time modal responses in the ideal model?',
       correct:3,
       options:[
-        {text:'Both responses must remain bounded because the force is bounded.',feedback:'A bounded input at an undamped natural frequency can accumulate energy without limit in the ideal model.'},
+        {text:'Both responses stay bounded under bounded excitation.',feedback:'A bounded input at an undamped natural frequency can accumulate energy without limit in the ideal model.'},
         {text:'Both responses grow without bound because the same force drives them.',feedback:'The damped mode can dissipate energy. Its transient decays if its stiffness and mass are positive.'},
         {text:'The undamped response can be kept bounded indefinitely by a suitable initial phase.',feedback:'Bounded homogeneous sine and cosine terms cannot remove a term whose envelope grows linearly in time.'},
         {text:'The undamped mode develops a growing envelope and the stable damped mode remains bounded.',feedback:'Resonance produces a time factor in the undamped particular solution. Positive damping leaves a finite harmonic response for the stable second mode.'},

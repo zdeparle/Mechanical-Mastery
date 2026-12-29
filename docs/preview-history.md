@@ -152,3 +152,11 @@ Both the working build and clean archive passed 1,440 tests and all 207 Python e
 Both the working build and a clean archive passed 1,509 tests and all 208 Python examples. The staged audit covered 1,688 paths and the dependency check found no advisories. The three-engine compiled sample passed 105 checks with 12 intentional skips. Four blank worksheets were reviewed. Local and hosted browser checks covered assignment drafts, saved investigations, exam submission, offline work and a second browser. The temporary accounts were removed. All 936 hosted responses passed.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52518077414) passed the preview checks. The original site remains on the production domain.
+
+### Extended problems and the design notebook · 13:11 UTC
+
+[Commit f553f6c3](https://github.com/zdeparle/Mechanical-Mastery/commit/f553f6c3d98eed69bb440e817abdd8f41469b8cf) reached the protected preview at 13:11:35 UTC as `dpl_2QDW3W32vJkUj39dCSbFN3ydFjYK`. The 68 two-part problems ask 389 questions. The notebook connects 28 senior design assignments to decisions, evidence and a review of seven requirements. The first four courses received 185 edits to their explanations. Shuffled choices preserve the saved response to each option.
+
+The clean archive passed 1,589 tests. All 219 Python examples ran. The compiled browser sample passed 123 checks with 12 intentional skips. All 68 extended problems fit a 360 px screen and produced three-page blank worksheets. The hosted walkthrough verified 1,005 public responses and saved 53 screenshots. A disposable account carried the new work across two browsers. The account was then removed.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52527799266) passed the preview checks. The production site remains on the earlier release.

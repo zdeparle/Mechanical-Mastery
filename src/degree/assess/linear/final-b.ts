@@ -26,10 +26,10 @@ export default {
       math:String.raw`a_1=(1,1,0)^T,\quad a_2=(0,1,1)^T,\quad r=(2,-2,2)^T`,
       correct:0,
       options:[
-        {text:'This is a least-squares solution, and the coefficient vector is unique since the columns are independent.',feedback:'Both column dot products vanish. Every nonzero coefficient change adds a nonzero vector perpendicular to this residual.'},
+        {text:'The fit is optimal because the residual is orthogonal to independent columns.',feedback:'Both column dot products vanish. Every nonzero coefficient change adds a nonzero vector perpendicular to this residual.'},
         {text:'The fit cannot be optimal because the residual components do not sum to zero.',feedback:'A zero sum is required when the all-ones vector lies in the column space. The stated columns do not span it.'},
         {text:'A smaller residual follows by subtracting the same positive constant from both coefficients.',feedback:'Any nonzero change of the independent coefficients moves the prediction within the column space and increases squared error here.'},
-        {text:'There must be multiple coefficient solutions since there are more rows than columns.',feedback:'More observations than parameters permits a nonzero fit residual. Coefficient uniqueness follows from column independence.'},
+        {text:'More rows than columns imply several optimal coefficient vectors.',feedback:'More observations than parameters permits a nonzero fit residual. Coefficient uniqueness follows from column independence.'},
       ],
       hint:'Check the dot product of the residual with each actual model column. Then ask whether a nonzero coefficient change can leave the model prediction fixed.',
       solution:[
@@ -78,7 +78,7 @@ export default {
       options:[
         {text:'The equations contradict because the last right-hand entry is nonzero.',feedback:'At k = 4 the second row is twice the entire first equation, including the right side.'},
         {text:'There is a unique solution x = 1, y = 1 even at the excluded value.',feedback:'That pair is feasible, but the pivot used to establish uniqueness has vanished. Other pairs also work.'},
-        {text:'One free parameter remains. The second equation duplicates the first up to a factor of two.',feedback:'Subtracting twice the first row leaves zero equals zero at k = 4. The remaining single equation describes a line.'},
+        {text:'A free parameter remains since the second row doubles the first.',feedback:'Subtracting twice the first row leaves zero equals zero at k = 4. The remaining single equation describes a line.'},
         {text:'Both unknowns are free because the second equation reduces to zero.',feedback:'The first equation remains nontrivial and still ties x to y.'},
       ],
       hint:'Do the elimination without dividing by a parameter-dependent pivot. Substitute the exceptional parameter before deciding what survives.',
@@ -155,12 +155,12 @@ export default {
     }},
     {week:'14',task:{
       kind:'choice',
-      prompt:'A two-coordinate vibration model uses a symmetric stiffness matrix and positive definite mass matrix. Two proposed real mode shapes v and w correspond to distinct squared frequencies. Which statement correctly tests their orthogonality under this model?',
+      prompt:'A two-coordinate vibration model uses symmetric stiffness and the positive definite mass matrix M. Two proposed mode shapes v and w are claimed to correspond to distinct squared frequencies. What does an orthogonality check establish?',
       math:String.raw`M=\begin{bmatrix}2&0\\0&1\end{bmatrix},\qquad v=(1,1)^T,\qquad w=(1,-2)^T`,
       correct:1,
       options:[
         {text:'Reject them since vᵀw = −1 and every symmetric stiffness requires Euclidean orthogonality in physical coordinates.',feedback:'The equation is a generalized eigenproblem. The natural inner product here includes M.'},
-        {text:'They pass the mass-orthogonality test because vᵀMw = 0. The mode equations still need to be checked.',feedback:'The mass-weighted product is 2 − 2 = 0. Orthogonality is necessary here, but the supplied information does not specify the actual stiffness.'},
+        {text:'The pair passes the mass-weighted test since vᵀMw = 0.',feedback:'The mass-weighted product is 2 − 2 = 0. Orthogonality is necessary here, but the supplied information does not specify the actual stiffness.'},
         {text:'They fail the test because vᵀMv and wᵀMw are different.',feedback:'Mode shapes can be rescaled independently. Their individual mass norms need not match before normalization.'},
         {text:'They are proven modes for every symmetric stiffness because the two vectors form a basis.',feedback:'A basis need not diagonalize any particular stiffness. Test each vector in the actual eigenproblem.'},
       ],
@@ -194,7 +194,7 @@ export default {
       options:[
         {text:'Normalize the zero vector and retain it as the second basis direction.',feedback:'A zero vector has no unit direction. Normalization would divide by zero.'},
         {text:'Stop and report that the span has dimension one.',feedback:'The third vector has a nonzero last coordinate and can still contribute a new direction.'},
-        {text:'Skip the dependent second vector and orthogonalize the third against the first accepted unit vector.',feedback:'The second column contributes no new direction. The third has a nonzero orthogonal remainder after projection onto the first.'},
+        {text:'Skip a₂ and normalize the part of a₃ perpendicular to a₁.',feedback:'The second column contributes no new direction. The third has a nonzero orthogonal remainder after projection onto the first.'},
         {text:'Replace the zero residual by any perpendicular vector and stop.',feedback:'An arbitrary perpendicular vector might lie outside the original span. Preserve the span by orthogonalizing actual remaining inputs.'},
       ],
       hint:'Ask whether a dependent intermediate vector prevents a later input from adding a direction. Test the last coordinate.',
@@ -242,8 +242,8 @@ export default {
       options:[
         {text:'The claim is valid because eigenvectors of distinct eigenvalues only need to be independent.',feedback:'Independence is enough for part of the diagonalization argument. Real symmetry imposes orthogonality for distinct eigenvalues.'},
         {text:'Rescale one vector by a suitable nonzero scalar to make their dot product vanish.',feedback:'Multiplying a nonzero dot product by a nonzero scalar cannot make it zero.'},
-        {text:'The matrix must be singular because the dot product is nonzero.',feedback:'Singularity concerns a zero eigenvalue. The reported dot product alone says nothing about the determinant.'},
-        {text:'The two claims cannot both hold exactly for the stated symmetric matrix. Check the eigenvalues, vectors and model.',feedback:'For distinct ordinary eigenvalues of a real symmetric matrix, the dot product must vanish.'},
+        {text:'The nonzero dot product establishes singularity.',feedback:'Singularity concerns a zero eigenvalue. The reported dot product alone says nothing about the determinant.'},
+        {text:'The nonzero dot product contradicts the two exact eigenvector claims.',feedback:'For distinct ordinary eigenvalues of a real symmetric matrix, the dot product must vanish.'},
       ],
       hint:'Compute vᵀSw using the vector w first, then transpose S and use the vector v. Compare the two results.',
       solution:[
@@ -290,9 +290,9 @@ export default {
       prompt:'A real matrix A has five rows and three columns. A real matrix B has three rows and five columns. Which determinant statement is guaranteed for all such choices?',
       correct:1,
       options:[
-        {text:'Both det(AB) and det(BA) must be zero since the two factors are rectangular.',feedback:'A three-dimensional map BA can still be the identity if A embeds the input and B recovers its first three coordinates.'},
+        {text:'Both determinants vanish for products of rectangular factors.',feedback:'A three-dimensional map BA can still be the identity if A embeds the input and B recovers its first three coordinates.'},
         {text:'det(AB) must be zero, while det(BA) may be nonzero.',feedback:'AB maps five coordinates through an intermediate space of dimension three. It cannot retain five independent directions.'},
-        {text:'The two determinants must agree because factors may always be reordered inside a determinant.',feedback:'The standard multiplicative determinant rule requires square factors of compatible size. These products even have different orders.'},
+        {text:'Reversing two factors in a determinant preserves its value.',feedback:'The standard multiplicative determinant rule requires square factors of compatible size. These products even have different orders.'},
         {text:'det(BA) must be zero, while det(AB) may be nonzero.',feedback:'The five-dimensional product has the tighter restriction. Its range is contained in the span of three columns.'},
       ],
       hint:'Identify each square product’s order and the maximum possible rank through the intermediate coordinates.',

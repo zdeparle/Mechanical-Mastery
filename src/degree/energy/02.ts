@@ -44,7 +44,7 @@ export default {
     num('A boiler delivers 90% efficiency on an LHV basis. The specified LHV is 45 MJ/kg and HHV is 50 MJ/kg. Find efficiency as a percentage on the higher basis.','HHV efficiency','%',81,.005,'Keep the useful output and fuel mass fixed.',[
       t('The useful delivery per kilogram is 0.90 × 45 = 40.5 MJ. Divide by 50 MJ to get 81%.')],
       'The larger denominator lowers the percentage.'),
-    decide('A methane exhaust sample is dried before the analyzer reports an oxygen mole fraction. Which quantities belong in the denominator under the complete-reaction model with excess air?',[
+    decide('Burn methane completely with excess air modeled as O₂ and N₂ alone. After drying the exhaust, which species contribute to the denominator of the oxygen mole fraction?',[
       ['CO₂, O₂ and N₂.','Removing water leaves those three modeled gas species.'],['CO₂ and O₂ alone.','Nitrogen is present even though it does not react in this model.'],['CO₂, O₂, N₂ and all product water.','That expression gives a wet mole fraction.']],0,'Separate the list of reaction products from the species that reach the detector.',[
       t('For one mole of methane, the dry product total equals 1 + 2(λ − 1) + 7.52λ.')],
       'The dry oxygen fraction is larger than the wet value when both oxygen and water are present.')

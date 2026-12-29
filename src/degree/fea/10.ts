@@ -60,8 +60,8 @@ print(round(p, 2), round(limit, 3))`,output:'1.0 0.31',explain:'Each successive 
       ],check:'The medium and fine errors relative to this limit are −0.048 and −0.012 mm. Their magnitudes differ by four.'},
     {kind:'choice',correct:1,options:[
         {text:'Choose the coarsest mesh whose peak is below the allowable.',feedback:'That selects the result using the desired decision without establishing accuracy.'},
-        {text:'Obtain the manufactured radius and its bounds, then run separate refinement studies with those physical geometries.',feedback:'Resolving the real feature tests whether a finite local value can be established.'},
-        {text:'Average the colors across the corner until the displayed maximum stops changing.',feedback:'A display average can change the reported number without altering the underlying field.'},
+        {text:'Refine models at the measured bounds on corner radius.',feedback:'Resolving the real feature tests whether a finite local value can be established.'},
+        {text:'Average stresses from elements touching the sharp corner.',feedback:'Averaging over a changing patch cannot establish whether the physical radius gives a finite peak.'},
       ],prompt:'A local stress rises with refinement at a sharp modeled corner. Values a fixed 2 mm away are stable. Which next action best distinguishes physical concentration from an idealization artifact?',hint:'Investigate the actual geometry and the point at which the quantity is evaluated.',
       solution:[
         {text:'Stable offset stress suggests the problematic region is local. It does not by itself diagnose the cause.'},

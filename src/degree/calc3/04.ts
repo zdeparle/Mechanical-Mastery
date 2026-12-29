@@ -47,7 +47,7 @@ export default {
           math: String.raw`0<r=\sqrt{(x-a)^2+(y-b)^2}<\delta\quad\Rightarrow\quad|f(x,y)-L|<\varepsilon`,
         },
         {
-          text: 'For each positive output tolerance ε you need one positive distance δ that works for all directions and paths. Two paths with different limits disprove a shared limit. Matching finitely many paths cannot prove it.',
+          text: 'For each positive output tolerance ε you need one positive distance δ that works for all directions and paths. Two paths with different limits disprove a shared limit. Even matching every straight line can miss a family of curved approaches. A radius δ chosen separately for each line can shrink toward zero as the slope changes.',
         },
         {
           text: 'A bound that depends on r alone and tends to zero can provide the missing proof. In polar coordinates check that any angular factor stays bounded even when angle changes with radius.',
@@ -72,7 +72,7 @@ export default {
           text: 'If both mixed partials are continuous in a neighborhood, they agree there. Equality is safe for polynomials. At a piecewise junction the differentiability hypotheses deserve an explicit check.',
         },
         {
-          text: 'Two partial derivatives at a single point sample only two directions. Their existence alone cannot even guarantee continuity. A differentiable local plane requires stronger evidence.',
+          text: 'Two partial derivatives at a single point sample only two directions. Their existence alone cannot even guarantee continuity. For a smooth polynomial, multiplying each starting slope by its input change and adding gives a first-order estimate. Expanding the polynomial also shows the omitted terms, including any product of the two changes. The next lesson asks when such a plane is justified for a general surface.',
         },
       ],
     },
@@ -242,8 +242,8 @@ export default {
       kind: 'number',
       prompt:
         'A surface has height in micrometers given by h = 8 + 3x² − 0.6xy + 2y², with x and y entered in millimeters. By how much does the x-slope change when y increases by 5 mm at fixed x?',
-      label: 'Signed slope change in µm/mm',
-      unit: '',
+      label: 'Signed slope change',
+      unit: 'μm/mm',
       value: -3,
       abs: 0.001,
       slips: [
@@ -279,7 +279,7 @@ export default {
         text: 'The mixed derivative is −4/(50 × 30) µm/mm². Multiply it by the signed product of increments, −2 mm², to get an extra 0.005333 µm missed by the two separate exact moves.',
       },
       {
-        text: 'The remaining difference from the slope estimate consists of pure x and y quadratic terms. A model can pass both isolated axis checks while still missing a coupled move.',
+        text: 'The exact x-only change is 0.184 + 6/50² = 0.1864 µm. The exact y-only change is 0.760 + 9(2/30)² = 0.800 µm. Their sum, 0.9864 µm, misses only the mixed term. The slope estimate also omits 0.0024 + 0.040 µm from the two pure squares. A model can pass both isolated axis checks while still missing a coupled move.',
       },
     ],
   },

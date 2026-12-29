@@ -111,8 +111,8 @@ export default {
       correct:2,
       options:[
         {text:'Zip all four rows by index since both files have four entries.',feedback:'The third pair would match 20 ms to 30 ms, combining states from different instants.'},
-        {text:'Discard everything after 10 ms because the first gap makes future rows unusable.',feedback:'The clock was shared and did not reset. The observed rows at 40 ms still align.'},
-        {text:'Pair 0, 10 and 40 ms by timestamp. Preserve the unmatched 20 and 30 ms rows separately.',feedback:'Exact timestamp matching retains every observed pair without silently inventing the absent readings.'},
+        {text:'Stop after 10 ms at the first break in simultaneous readings.',feedback:'The clock was shared and did not reset. The observed rows at 40 ms still align.'},
+        {text:'Pair 0, 10 and 40 ms by timestamp, keeping 20 and 30 ms as unmatched rows.',feedback:'Exact timestamp matching retains every observed pair without silently inventing the absent readings.'},
         {text:'Fill each absent reading with its preceding value and mark the full set observed.',feedback:'A held value is a model of missing data. The calculation permits observed pairs only.'},
       ],
       hint:'Write the times side by side in increasing order and mark where both files contain an observation at exactly the same instant.',
@@ -161,8 +161,8 @@ export default {
       prompt:'A loop corrects a pressure estimate using p_new = p + α(target − p) with fixed target, exact arithmetic and nonzero initial error. The gain α equals 1.25. If the signed initial error is target − p = +16 kPa, what describes its subsequent behavior?',
       correct:0,
       options:[
-        {text:'The sign alternates while the magnitude falls by a factor of four per update.',feedback:'Subtract the update from the old error. The multiplier 1 − 1.25 is −0.25.'},
-        {text:'The sign stays positive while the magnitude falls by a factor of four.',feedback:'A gain above one overshoots the target on every update.'},
+        {text:'The sign alternates and magnitude drops to one quarter.',feedback:'Subtract the update from the old error. The multiplier 1 − 1.25 is −0.25.'},
+        {text:'The sign stays positive and magnitude drops to one quarter.',feedback:'A gain above one overshoots the target on every update.'},
         {text:'The error grows by a factor of 1.25 per step.',feedback:'The gain multiplies the correction added to p. The remaining error has a different multiplier.'},
         {text:'The error alternates between +16 and −16 kPa forever.',feedback:'That pattern requires a multiplier of −1, corresponding to gain two.'},
       ],

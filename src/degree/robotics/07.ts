@@ -51,9 +51,9 @@ print(first, print_value)`,output:'(10, 20) (10, 100)',explain:'Both steps achie
         {text:'The first increment is 0.015/0.5 = 0.030 rad.'},
       ],check:'Substitution gives about 0.014998 m, showing the small higher-order error of the linear approximation.'},
     {kind:'choice',correct:2,options:[
-        {text:'The target must lie outside the arm’s workspace.',feedback:'A bent configuration could shorten reach even though the current Jacobian lacks a horizontal direction.'},
+        {text:'Reject the target as beyond radial reach.',feedback:'A bent configuration could shorten reach even though the current Jacobian lacks a horizontal direction.'},
         {text:'Raise the maximum step at the same exact posture.',feedback:'A larger cap cannot change a zero projected step.'},
-        {text:'Try a physically allowed bent seed and recompute the local map.',feedback:'The initial straight-arm Jacobian cannot produce horizontal motion to first order.'},
+        {text:'Recompute from an admissible bent posture.',feedback:'The initial straight-arm Jacobian cannot produce horizontal motion to first order.'},
       ],prompt:'A two-link arm starts perfectly straight along +x and is commanded to shorten its reach slightly at the same y. A pseudoinverse iteration returns zero step. What should be checked first?',hint:'Identify whether the requested displacement lies in the instantaneous column space.',
       solution:[
         {text:'At full extension the requested radial error is perpendicular to the available tangential velocities.'},

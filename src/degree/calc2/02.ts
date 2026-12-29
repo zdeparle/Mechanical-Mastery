@@ -167,14 +167,14 @@ export default {
       math: String.raw`\int_0^{\pi/3}\sin^4 x\cos^3x\,dx`,
       options: [
         {
-          text: 'Use u = sin x and save one cosine.',
+          text: 'Set u = sin x, saving one cosine.',
           feedback: 'The saved cosine supplies du. The other two give 1 − u².',
         },
         {
-          text: 'Use u = cos x and save one sine.',
+          text: 'Set u = cos x, saving one sine.',
           feedback: 'Three sines would remain, leaving a square root after converting the pairs.',
         },
-        { text: 'Use u = 2x.', feedback: 'A change of frequency alone leaves both powers intact.' },
+        { text: 'Set u = 2x to change the frequency.', feedback: 'A change of frequency alone leaves both powers intact.' },
       ],
       correct: 0,
       hint: 'Which operation leaves only even powers of the factor supplying the differential?',

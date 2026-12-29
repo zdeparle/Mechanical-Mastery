@@ -51,9 +51,9 @@ export default {
       [40.656,'The largest lateral magnitude appears here, but the assembly also carries drive force.']
     ]),
     decide('All six midpoint resultants lie below a 45 N limit. Which decision is justified?',[
-      ['Approve because every midpoint passes.','The peak occurs at a speed extreme within a segment.'],
+      ['Approve because the sampled midpoints all pass.','The peak occurs at a speed extreme within a segment.'],
       ['Change only segment five because its radius is smallest.','The fourth segment already exceeds the limit before the tighter turn begins.'],
-      ['Revise the fourth segment or the shared boundary speed and recheck neighboring segments.','The outgoing curvature at the third-to-fourth boundary creates the controlling combination.']
+      ['Examine segment four at its shared boundary speed.','The outgoing curvature at the third-to-fourth boundary creates the controlling combination.']
     ],2,
       'The requirement applies along the path, including the one-sided values at transitions.',[
       t('The fourth midpoint combines to about 41.41 N while its entry reaches about 49.00 N.'),

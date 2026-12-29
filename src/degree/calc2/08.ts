@@ -284,15 +284,15 @@ export default {
         'A tool travels at strictly positive constant speed along a circle of fixed radius. Which quantity necessarily vanishes throughout the travel?',
       options: [
         {
-          text: 'The entire acceleration vector.',
+          text: 'The full acceleration vector.',
           feedback: 'Velocity changes direction along the circle even at constant speed.',
         },
         {
-          text: 'The inward component of acceleration.',
+          text: 'The inward normal acceleration.',
           feedback: 'It equals speed squared divided by radius, positive for the stated motion.',
         },
         {
-          text: 'The tangential component of acceleration.',
+          text: 'The tangential acceleration.',
           feedback:
             'A constant speed has zero time derivative. The remaining acceleration changes direction of travel.',
         },

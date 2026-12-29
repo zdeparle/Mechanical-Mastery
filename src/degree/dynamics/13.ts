@@ -53,9 +53,9 @@ export default {
         {text:'The coefficient multiplying q̇²/2 is 12 kg.'},
       ],check:'A reflected force would use one factor of the motion ratio. Inertia uses two.'},
     {kind:'choice',correct:2,options:[
-        {text:'Stable small harmonic oscillations.',feedback:'There is no positive linear restoring coefficient in the data.'},
-        {text:'Necessarily unstable.',feedback:'A positive fourth-power potential still has a minimum despite zero quadratic stiffness.'},
-        {text:'The second-derivative test is inconclusive.',feedback:'Higher-order terms can make the stationary point a minimum, maximum or neither.'},
+        {text:'Stable harmonic motion follows.',feedback:'There is no positive linear restoring coefficient in the data.'},
+        {text:'Instability follows.',feedback:'A positive fourth-power potential still has a minimum despite zero quadratic stiffness.'},
+        {text:'Stability is undecided.',feedback:'Higher-order terms can make the stationary point a minimum, maximum or neither.'},
       ],prompt:'At a stationary configuration a smooth potential has V′ = 0 and V″ = 0. Which stability conclusion follows from these two values alone?',hint:'Compare what would happen for a potential proportional to the fourth power with either sign.',
       solution:[
         {text:'Both +η⁴ and −η⁴ have zero first and second derivatives at zero.'},

@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'A simulated planar arm must apply a force (12,−20) N to a board through a tip at (0.35,0.10) m relative to the shoulder. It also applies a +1.2 N·m counterclockwise couple to the board. With no gravity or acceleration, find the signed actuator torque needed at the shoulder to produce this wrench. Take counterclockwise positive.',
+      prompt:'A simulated planar arm must apply a force (12,−20) N to a board through a tip at (0.35,0.10) m relative to the shoulder. It also applies a +1.2 N·m counterclockwise couple to the board. Assuming ideal joints, no gravity, no acceleration and no other applied loads, find the signed actuator torque needed at the shoulder to produce this wrench. Take counterclockwise positive.',
       label:'Shoulder torque', unit:'N·m', value:-7, abs:0.005,
       slips:[
         {value:-8.2,feedback:'That is the moment from force alone. The applied couple acts independently of the force location.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Shift the desired wrench on the board to the shoulder and distinguish it from the reaction on the arm.',
       solution:[
+        {text:'The specified wrench acts on the board. The board exerts the opposite force and couple on the arm. For equilibrium the shoulder actuator must balance that reaction, so its torque equals the signed moment of the specified wrench about the shoulder.',math:String.raw`\tau_1+[-(\mathbf r\times\mathbf F)_z-M]=0`},
         {text:'Find the force moment about the shoulder.',math:String.raw`M_F=xF_y-yF_x=0.35(-20)-0.10(12)=-8.2\ \mathrm{N\,m}`},
         {text:'Add the specified free couple.',math:String.raw`\tau_1=M_F+1.2=-7.0\ \mathrm{N\,m}`},
       ],
@@ -24,10 +25,10 @@ export default {
       prompt:'A translating point mass m is attached to a planar two-joint mechanism. Its velocity Jacobian has two nonzero columns that are orthogonal in Cartesian space at the current pose. What follows about that mass’s contribution to the joint-space inertia at this pose?',
       correct:0,
       options:[
-        {text:'The off-diagonal term vanishes and both diagonal terms are positive.',feedback:'Each diagonal is mass times the squared norm of a column. The coupling term is their dot product times mass.'},
+        {text:'Both diagonal terms are positive with zero coupling.',feedback:'Each diagonal is mass times the squared norm of a column. The coupling term is their dot product times mass.'},
         {text:'The off-diagonal term is negative because the velocities are perpendicular.',feedback:'Perpendicular columns have zero dot product. Negative coupling needs an obtuse angle between columns.'},
         {text:'Both diagonal terms equal m even if the column lengths differ.',feedback:'The column magnitudes determine speed per unit joint rate and enter the kinetic energy squared.'},
-        {text:'The mechanism must be singular because the coupling term vanishes.',feedback:'Two nonzero orthogonal velocity columns are linearly independent.'},
+        {text:'A zero coupling term implies a singular mechanism.',feedback:'Two nonzero orthogonal velocity columns are linearly independent.'},
       ],
       hint:'Express the kinetic energy as the square of a weighted sum of the two columns.',
       solution:[
@@ -74,7 +75,7 @@ export default {
         {text:'One rate, because the tip has no translational speed.',feedback:'Zero task speed imposes two homogeneous equations. Their null space can be trivial.'},
         {text:'Two rates, because the arm has two revolute joints.',feedback:'Both joint rates are needed to satisfy the two independent position constraints.'},
         {text:'Any heading rate if both joint rates are equal and opposite.',feedback:'That pattern holds the sum of joint angles fixed, and in this full-rank pose it generally moves the tip.'},
-        {text:'None. The only joint rate that holds the tip fixed is zero.',feedback:'An invertible position map has no nonzero null direction.'},
+        {text:'None, because fixed tip position forces zero joint rates.',feedback:'An invertible position map has no nonzero null direction.'},
       ],
       hint:'Find the null space of the two-coordinate position map before considering the heading.',
       solution:[
@@ -93,6 +94,7 @@ export default {
       ],
       hint:'The command is partitioned between servo deflection and pad compression in series.',
       solution:[
+        {text:'The command is measured from first contact. Some of that advance compresses the pad, and the rest appears as servo tracking error. With no inertia or preload each spring carries the same normal force.',math:String.raw`d_{\rm servo}=F/600,\qquad d_{\rm pad}=F/1500,\qquad d_{\rm servo}+d_{\rm pad}=0.007\ \mathrm m`},
         {text:'The same force acts through both compliant motions.',math:String.raw`0.007=F(1/600+1/1500)`},
         {text:'Solve for the common force.',math:String.raw`F=3.0\ \mathrm N`},
       ],
@@ -120,7 +122,7 @@ export default {
       options:[
         {text:'Set the wheel velocities equal and opposite to translate sideways.',feedback:'Opposite equal velocities turn the base about its midpoint.'},
         {text:'Set both wheels forward and interpret the path in the room frame.',feedback:'Forward motion still lies along the body heading. A coordinate change cannot produce sideways body motion.'},
-        {text:'The instantaneous request is infeasible. A sequence involving turns may achieve the net offset if space permits.',feedback:'No lateral slip imposes zero body-frame side velocity, though integrated trajectories can change lateral position.'},
+        {text:'Reject the sideways rate and consider a maneuver with turns.',feedback:'No lateral slip imposes zero body-frame side velocity, though integrated trajectories can change lateral position.'},
         {text:'Declare every endpoint with a lateral offset unreachable.',feedback:'Changing heading can produce a net lateral displacement over several intervals.'},
       ],
       hint:'Express wheel kinematics in body axes and distinguish instantaneous velocity from a change in final position.',
@@ -150,8 +152,8 @@ export default {
       prompt:'A simulated transfer plan has a required clearance of at least 8 mm throughout each segment. The minimum sampled value is 11 mm. A proved motion bound only guarantees that unsampled clearance is no more than 5 mm below the nearest sample. What is the appropriate decision from these data?',
       correct:1,
       options:[
-        {text:'Approve the path because every available sample exceeds 8 mm.',feedback:'There is still a possible reduction between samples.'},
-        {text:'The bound is inconclusive. Refine the segment or use a tighter continuous check.',feedback:'The guaranteed lower bound of 6 mm lies below the requirement, while no actual violation has been demonstrated.'},
+        {text:'Approve on the measured minimum of 11 mm.',feedback:'There is still a possible reduction between samples.'},
+        {text:'Withhold clearance approval until the check is tighter.',feedback:'The guaranteed lower bound of 6 mm lies below the requirement, while no actual violation has been demonstrated.'},
         {text:'Reject as a confirmed 6 mm near miss.',feedback:'The lower bound need not be attained. It does not identify an observed 6 mm position.'},
         {text:'Certify the geometry by stretching the same path to twice its duration.',feedback:'The static clearance along a geometric path remains the same under retiming.'},
       ],
@@ -179,13 +181,13 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'A symmetric two-pad grasp holds a vertical 30 N teaching block. Each horizontal normal force is limited to 40 N, with friction coefficient 0.30 at both contacts. Contact heights match, gravity acts centrally and no other support is present. What follows for quasistatic vertical equilibrium?',
+      prompt:'Two pads must support a vertical 30 N teaching block. Each horizontal normal force is limited to 40 N. Both contacts have a friction coefficient of 0.30. Contact heights match, gravity acts centrally and there is no other support. What follows for quasistatic vertical equilibrium?',
       correct:3,
       options:[
-        {text:'It is feasible with 15 N normal force on each pad.',feedback:'Each 15 N normal would permit only 4.5 N of vertical friction.'},
-        {text:'It is feasible because the two normal forces sum to 80 N.',feedback:'The normals act horizontally and cancel each other. Their friction limits set the vertical support.'},
-        {text:'It is feasible if all vertical support is assigned to one contact.',feedback:'One contact can supply at most 12 N upward and asymmetric support would also affect moment balance.'},
-        {text:'It is infeasible under these limits, because maximum total vertical friction is 24 N.',feedback:'Even both contacts at their normal limits fall 6 N short of the weight.'},
+        {text:'A 15 N normal force per pad supplies enough friction.',feedback:'Each 15 N normal would permit only 4.5 N of vertical friction.'},
+        {text:'The combined 80 N normal capacity can support 30 N.',feedback:'The normals act horizontally and cancel each other. Their friction limits set the vertical support.'},
+        {text:'One contact can supply the entire vertical force.',feedback:'One contact can supply at most 12 N upward and asymmetric support would also affect moment balance.'},
+        {text:'At most 24 N is available vertically, short of 30 N.',feedback:'Even both contacts at their normal limits fall 6 N short of the weight.'},
       ],
       hint:'Bound the sum of upward tangential forces before attempting a detailed moment balance.',
       solution:[
@@ -230,9 +232,9 @@ export default {
       prompt:'A two-link position Jacobian has determinant 0.03 m²/rad² at the requested configuration. Solving for the desired task velocity requires rates (0.4,2.8) rad/s, and each actuator is limited to 2.0 rad/s in magnitude. Which interpretation follows?',
       correct:1,
       options:[
-        {text:'The Jacobian is singular because an actuator rate is too large.',feedback:'Mathematical rank is determined by the mapping, while actuator limits restrict which rates can be used.'},
-        {text:'The unique instantaneous inverse exists but the command violates a speed limit. Scaling both desired velocity components by 0.70 would fit.',feedback:'The scaled rates are 0.28 and 1.96 rad/s and preserve the requested direction.'},
-        {text:'An exact null-space adjustment can always reduce the second rate.',feedback:'The square invertible Jacobian has a trivial null space.'},
+        {text:'An excessive actuator rate implies a singular Jacobian.',feedback:'Mathematical rank is determined by the mapping, while actuator limits restrict which rates can be used.'},
+        {text:'Reducing the task velocity to 70% resolves the rate violation.',feedback:'The scaled rates are 0.28 and 1.96 rad/s and preserve the requested direction.'},
+        {text:'A null-space adjustment can reduce the second rate.',feedback:'The square invertible Jacobian has a trivial null space.'},
         {text:'Clipping the second command at 2.0 preserves the entire desired task velocity.',feedback:'With an invertible Jacobian a different rate vector maps to a different task velocity.'},
       ],
       hint:'First test rank. Then check the actual inverse against every individual bound.',
@@ -253,6 +255,7 @@ export default {
       ],
       hint:'Differentiate the path with respect to time. Identify where each derivative has its largest magnitude.',
       solution:[
+        {text:'Each time derivative introduces a factor of 1/T because the path uses normalized time. The velocity is a parabola with its vertex at one half. The acceleration is linear, so its greatest magnitude occurs at an endpoint.',math:String.raw`\dot q=\frac{7.2}{T}u(1-u),\qquad\ddot q=\frac{7.2}{T^2}(1-2u)`},
         {text:'The speed peaks at u = 0.5 and acceleration magnitude peaks at the endpoints.',math:String.raw`|\dot q|_{\max}=1.8/T,\qquad|\ddot q|_{\max}=7.2/T^2`},
         {text:'Take the larger lower bound on duration.',math:String.raw`T_{\min}=\max(1.8/1.5,\sqrt{7.2/3.2})=1.50\ \mathrm s`},
       ],
@@ -279,7 +282,7 @@ export default {
       prompt:'An arm planner finds a low-cost graph route. Each vertex is collision free, but the graph was built without checking the straight joint-space interpolation between vertices. Which step directly addresses the remaining geometric risk?',
       correct:0,
       options:[
-        {text:'Check the swept geometry of every connecting edge, including all links and carried objects, before accepting the route.',feedback:'An intermediate configuration can intersect an obstacle even when both endpoint postures are clear.'},
+        {text:'Check all links and the payload throughout each connecting motion.',feedback:'An intermediate configuration can intersect an obstacle even when both endpoint postures are clear.'},
         {text:'Choose the route with the fewest vertices, since fewer postures reduce collision opportunities.',feedback:'A longer connecting edge can cross an obstacle that shorter edges avoid.'},
         {text:'Slow all segments until their average joint rates are low.',feedback:'Retiming does not move a static obstacle out of the geometric path.'},
         {text:'Check the tip at every vertex a second time and accept if both tests agree.',feedback:'A repeated vertex check still misses connecting geometry, including intermediate link and payload positions.'},
@@ -301,6 +304,7 @@ export default {
       ],
       hint:'Calculate signed heading change and signed midpoint radius, then integrate the rotating forward direction.',
       solution:[
+        {text:'The wheels trace concentric arcs. The difference in their arc lengths equals track width times the heading change. Averaging the two traveled lengths gives the midpoint arc length, which is longer than its projection onto the starting axes.',math:String.raw`\Delta\psi=\frac{s_R-s_L}{b},\qquad s_{\rm mid}=\frac{s_R+s_L}{2}=R\Delta\psi`},
         {text:'Midpoint travel is 0.45 m and heading change is 0.60 rad.',math:String.raw`R=\frac{(0.60+0.30)/2}{(0.60-0.30)/0.50}=0.75\ \mathrm m`},
         {text:'Use the arc projection in the initial frame.',math:String.raw`\Delta y=R(1-\cos0.60)=0.1310\ \mathrm m`},
       ],

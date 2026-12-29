@@ -52,7 +52,7 @@ export default {
       [515,'Convert the shares from percentages into fractions summing to one.']
     ]),
     decide('Advance to a confirmation trial if the smallest observed lot benefit reaches 2.5 µm and the projected benefit reaches 5.0 µm, allowing for rounding in both. What decision follows?',[
-      ['Stop because the raw pooled mean is higher for B.','The two pools represent different mixes and neither matches the proposed workload.'],
+      ['Stop on the evidence of the raw pooled mean.','The two pools represent different mixes and neither matches the proposed workload.'],
       ['Advance to a fresh trial using material lot as a block.','The observed differences clear both thresholds after allowing for display rounding.'],
       ['Release B and claim a proven increase in service life.','No individual variability, independent confirmation or service-life endpoint is available.']
     ],1,

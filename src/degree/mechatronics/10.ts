@@ -62,10 +62,10 @@ print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds 
         {text:'The request exceeds its upper endpoint, so the applied current is 1.25 A.'},
       ],check:'At a fixed 2.80 A request several updates are needed even to reach the 2 A ceiling.'},
     {kind:'choice',correct:2,options:[
-        {text:'Freeze at every limited update.',feedback:'This can trap a large positive integral contribution after the error changes sign.'},
-        {text:'Increase the stored contribution because the command is at the positive limit.',feedback:'The current error calls for a negative increment.'},
-        {text:'Allow the negative increment to reduce the stored contribution.',feedback:'The excess is positive and the increment negative, so their product is negative.'},
-      ],prompt:'A large positive stored contribution keeps the request above the upper limit even though the position error has just gone negative. Kᵢ is positive. Under the stated clamping rule, how should the integrator respond?',hint:'Determine the sign of the request excess and the sign of the proposed increment.',
+        {text:'Freeze the integral at its present value.',feedback:'This can trap a large positive integral contribution after the error changes sign.'},
+        {text:'Increase the integral contribution.',feedback:'The current error calls for a negative increment.'},
+        {text:'Accept the negative integral increment.',feedback:'The excess is positive and the increment negative, so their product is negative.'},
+      ],prompt:'A positive integral contribution keeps a request above its upper limit just as position error turns negative. Kᵢ is positive. Under directional conditional integration, what should happen at this update?',hint:'Determine the sign of the request excess and the sign of the proposed increment.',
       solution:[
         {text:'The controller requests more positive current than the drive can apply.'},
         {text:'The negative error contributes a negative state update. Accepting that change helps restore an attainable request.'},

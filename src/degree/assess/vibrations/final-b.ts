@@ -37,12 +37,12 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A power-law elastic restraint has restoring force f(x) = kx³ with positive k. It is unloaded at x = 0. A linear mass m is attached with no other restoring element. What does a first-order linearization at zero imply about small oscillations?',
+      prompt:'An unforced mass m > 0 satisfies m ẍ + kx³ = 0 with k > 0. What does a first-order linearization at x = 0 imply about small oscillations?',
       correct:2,
       options:[
-        {text:'The linear natural frequency is √(k/m), independent of amplitude.',feedback:'The cubic coefficient has units of force per length cubed. It does not supply a finite linear tangent at zero.'},
-        {text:'The zero equilibrium is unstable because linear stiffness vanishes.',feedback:'The potential energy kx⁴/4 has a local minimum. The linearization alone is inconclusive about this nonlinear restoring action.'},
-        {text:'Linear tangent stiffness is zero. A finite-amplitude oscillation requires retaining the nonlinear force.',feedback:'The linearized force vanishes even though the exact restoring force is nonzero away from the origin.'},
+        {text:'It predicts a fixed positive small-oscillation frequency.',feedback:'The tangent stiffness 3kx² is zero at equilibrium. The coefficient k has units of force per length cubed, so √(k/m) alone cannot be a frequency.'},
+        {text:'The vanished linear stiffness proves nonlinear instability.',feedback:'The potential energy kx⁴/4 has a local minimum. The linearization alone is inconclusive about this nonlinear restoring action.'},
+        {text:'Zero tangent stiffness leaves oscillations to the cubic term.',feedback:'The linearized force vanishes even though the exact restoring force is nonzero away from the origin.'},
         {text:'No finite starting displacement can return toward zero.',feedback:'The restoring acceleration opposes any nonzero displacement for k > 0.'},
       ],
       hint:'Evaluate both the force derivative and the stored energy near the unloaded equilibrium.',
@@ -54,10 +54,10 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'An undamped structure is projected onto one real mode for harmonic force F at a frequency away from resonance. The shape is replaced by 3φ without changing physical coordinates or force. The modal mass, stiffness and load are recomputed consistently. How does the physical displacement predicted from that mode change?',
+      prompt:'An undamped structure is projected onto one real mode for a harmonic load with nonzero modal force away from resonance. Rescale the shape to 3φ while holding physical force fixed. Recompute modal mass, stiffness and load consistently. How does the physical displacement from this mode change?',
       correct:0,
       options:[
-        {text:'It remains unchanged because modal amplitude falls by three while the shape grows by three.',feedback:'Quadratic mass and stiffness factors cancel with the two linear shape factors in physical response.'},
+        {text:'It stays fixed as the modal coordinate falls to one third.',feedback:'Quadratic mass and stiffness factors cancel with the two linear shape factors in physical response.'},
         {text:'It triples because the mode shape is three times as large.',feedback:'The modal equation changes its force and inertia with normalization too.'},
         {text:'It falls to one ninth because modal mass grows by nine.',feedback:'Both force projection and observation use the shape linearly.'},
         {text:'Its resonant frequency rises by three because modal stiffness grows by nine.',feedback:'Modal mass grows by the same factor, leaving the stiffness-to-mass ratio fixed.'},
@@ -154,9 +154,9 @@ export default {
       correct:1,
       options:[
         {text:'The same peak is guaranteed because the same speed is reached.',feedback:'The oscillator may not have time to settle at each frequency and has an initial transient.'},
-        {text:'It identifies a frequency of concern. A transient calculation or matched ramp measurement is needed to establish peak travel.',feedback:'The response also depends on the ramp rate, initial phase and motion history.'},
-        {text:'The ramp peak must be lower because the resonance is crossed faster.',feedback:'Initial vibration and previously built response can reinforce the drive. No bound follows from crossing speed alone.'},
-        {text:'A transient response is impossible once viscous damping is positive.',feedback:'Positive damping causes free motion to decay over time. It does not remove it instantly.'},
+        {text:'The sweep identifies a frequency to investigate during the ramp.',feedback:'The response also depends on the ramp rate, initial phase and motion history.'},
+        {text:'The shorter crossing time places the ramp peak below the steady peak.',feedback:'Initial vibration and previously built response can reinforce the drive. No bound follows from crossing speed alone.'},
+        {text:'Positive viscous damping eliminates the transient response.',feedback:'Positive damping causes free motion to decay over time. It does not remove it instantly.'},
       ],
       hint:'Ask how much of a steady forcing cycle and decay time the machine spends in each speed interval.',
       solution:[
@@ -263,11 +263,11 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'A short force record and a much longer force record both have positive net impulse J. Each acts on the same initially stationary undamped oscillator. The long record is a constant positive force lasting one complete natural period. The short record approaches an ideal impulse. What does equal impulse establish about the free motion after the inputs end?',
+      prompt:'An undamped oscillator of mass m starts at rest at equilibrium. Compare two excitations with the same impulse J > 0, an ideal impulse and a constant force lasting a full natural period. What follows about the subsequent free motion?',
       correct:1,
       options:[
         {text:'Both leave the same amplitude because the force integrals are equal.',feedback:'A finite-duration force acts while the spring can deliver its own impulse. The applied force integral alone is insufficient.'},
-        {text:'The ideal impulse leaves amplitude J/(mωₙ), while the one-period rectangular input leaves zero free amplitude.',feedback:'The short input changes velocity essentially at fixed position. The long one returns the oscillator to its original state at removal.'},
+        {text:'The amplitudes are J/(mωₙ) for the impulse and zero for the full-period force.',feedback:'The short input changes velocity essentially at fixed position. The long one returns the oscillator to its original state at removal.'},
         {text:'The long record leaves the larger free amplitude because it acts for more time.',feedback:'Duration matters through phase. A complete cycle cancels the residual in this idealization.'},
         {text:'Neither can produce motion because the oscillator has no damping.',feedback:'Damping dissipates energy. It is not required for the oscillator to respond to force.'},
       ],
@@ -280,13 +280,13 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'Two equal masses m are linked to each other by one spring k. They move on a line with no constraint to ground and no damping. Which statement about the linear normal modes is correct?',
+      prompt:'Two equal masses m > 0 move on a line, joined by a spring k > 0 with no grounding constraint or damping. Which statement describes the normal modes and angular frequencies?',
       correct:3,
       options:[
         {text:'Both have frequency √(k/m) because both masses touch the spring.',feedback:'The spring develops force only from relative deformation. Common translation carries no restoring energy.'},
         {text:'Only the in-phase motion has a positive frequency.',feedback:'The in-phase shape stretches the spring by zero.'},
         {text:'The frequency of opposite motion vanishes because total momentum can be zero.',feedback:'Center-of-mass momentum can vanish while the internal spring stores and releases energy.'},
-        {text:'Common translation has zero frequency and the relative mode has frequency √(2k/m).',feedback:'The spring changes length by twice either coordinate amplitude in opposite motion.'},
+        {text:'Common motion has zero frequency and relative motion has √(2k/m).',feedback:'The spring changes length by twice either coordinate amplitude in opposite motion.'},
       ],
       hint:'Add the equations to study the center coordinate and subtract to study separation.',
       solution:[

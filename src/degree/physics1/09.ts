@@ -75,9 +75,9 @@ export default {
         {text:'The required angular impulse is −1.80 kg·m²/s. The moment of the horizontal impulse is −(−0.600 m) times the horizontal impulse.'},
         {text:'Dividing by the positive arm gives −3.00 N·s, a leftward impulse.'},
       ],check:'The horizontal coordinate does not matter for a horizontal impulse. Zero final angular momentum still allows radial motion.'},
-    {kind:'choice',prompt:'A wheel rolls without slip on a stationary level floor. Its center moves right at constant speed V. At one instant, what are the velocity and acceleration of the material point touching the floor?',
+    {kind:'choice',prompt:'A rigid wheel of radius R rolls without slip on a stationary level floor. Its center moves right at constant speed V. In the floor frame, what are the velocity and acceleration of the material point touching the floor?',
       options:[
-        {text:'Zero velocity and upward acceleration of magnitude V²/R',feedback:'The translational velocity cancels the spin contribution. The radial acceleration points toward the center above the contact.'},
+        {text:'Zero velocity and upward acceleration V²/R',feedback:'The translational velocity cancels the spin contribution. The radial acceleration points toward the center above the contact.'},
         {text:'Zero velocity and zero acceleration',feedback:'Instantaneous rest does not keep the same material point on the floor. The radius to that point continues to turn.'},
         {text:'Rightward velocity V and zero acceleration',feedback:'Those describe the center. Include the contact point’s motion relative to it.'},
         {text:'Leftward velocity V and downward acceleration V²/R',feedback:'The relative velocity is only one part of the ground velocity. The inward direction points toward the wheel center.'},

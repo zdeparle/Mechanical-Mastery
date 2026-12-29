@@ -51,7 +51,7 @@ export default {
     decide('A review accepts a solution only when every free node balances within 0.01 kN. What does the global force sum establish?',[
       ['The displacement vector passes because total force vanishes.','That global sum cannot detect the offsetting residuals on nodes three and five.'],
       ['Only the restrained node fails because its residual is largest.','That residual supplies the required support reaction and the prescribed displacement is satisfied.'],
-      ['The support balances the net load, but the free-node residuals reject the solution.','Each of two free nodes exceeds its independent tolerance by 1.99 kN.']
+      ['Reject the vector because the free nodes are out of balance.','Each of two free nodes exceeds its independent tolerance by 1.99 kN.']
     ],2,
       'Check the fixed reaction and the sum of the applied loads before examining local equilibrium.',[
       t('The first element produces a −10 kN reaction. Listed applied forces total +10 kN.'),

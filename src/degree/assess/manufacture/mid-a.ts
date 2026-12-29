@@ -25,8 +25,8 @@ export default {
       math:String.raw`\begin{array}{c|cccc}\text{region}&\text{thin web}&\text{junction}&\text{neck}&\text{reservoir}\\\hline t_f\ (\mathrm s)&30&95&72&126\end{array}`,
       correct:1,
       options:[
-        {text:'The junction has guaranteed feeding because the reservoir lasts longer.',feedback:'A reservoir cannot feed through a blocked path.'},
-        {text:'The neck can isolate a still-freezing junction despite liquid remaining in the reservoir.',feedback:'The critical path closes 23 s before the junction finishes.'},
+        {text:'The longer-lived reservoir assures junction feeding.',feedback:'A reservoir cannot feed through a blocked path.'},
+        {text:'The frozen neck cuts off liquid feed while the junction is still freezing.',feedback:'The critical path closes 23 s before the junction finishes.'},
         {text:'The thin web can supply the junction through the final 65 seconds.',feedback:'The web finishes freezing at 30 s and is outside the specified feed path.'},
         {text:'A lower pouring mass would automatically restore the feed path.',feedback:'Changing mass alone supplies no revised evidence about the neck freezing time.'},
       ],
@@ -70,7 +70,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'During steady orthogonal cutting the chip width remains equal to the incoming width and density is unchanged. The chip thickness is twice the uncut thickness. Which relation between chip speed along the rake face and incoming cutting speed follows from conservation of mass?',
+      prompt:'In steady orthogonal cutting, use the tool frame for all speeds. Chip width and density equal their incoming values. Chip thickness is twice the uncut thickness. How does outgoing chip speed along the rake face compare with incoming speed?',
       correct:3,
       options:[
         {text:'Chip speed doubles because the chip is thicker.',feedback:'A thicker moving section transports more mass at the same speed.'},
@@ -120,7 +120,7 @@ export default {
       prompt:'A purchasing comparison uses fixed setup charges plus constant variable cost per accepted unit. Both routes satisfy the drawing. Route A has fixed cost 1800 and variable cost 18 per unit. Route B has fixed cost 6000 and variable cost 11 per unit. A firm order is for 520 units. A possible future order of 200 units could reuse the same setup at no extra charge. No probability or cancellation penalty is provided. Which conclusion follows?',
       correct:0,
       options:[
-        {text:'A costs less for the firm order, while B costs less if both orders use one setup.',feedback:'The crossover at 600 accepted units lies between 520 and 720.'},
+        {text:'A costs less at 520 units, B at 720 with one setup.',feedback:'The crossover at 600 accepted units lies between 520 and 720.'},
         {text:'A costs less at both quantities because setup is cheaper.',feedback:'The variable savings of B reach 5040 at 720 units, exceeding the setup difference.'},
         {text:'B costs less for the firm order because its variable cost is lower.',feedback:'At 520 units the savings have not yet recovered its higher setup charge.'},
         {text:'A probability-weighted choice is determined by the stated data.',feedback:'The second order is possible but its occurrence probability has not been specified.'},
@@ -155,7 +155,7 @@ export default {
         {text:'The first stroke requires greater forming work because its peak is higher.',feedback:'Peak force gives one ordinate. Energy requires integration over travel.'},
         {text:'Both strokes require the same work because geometry is identical.',feedback:'The measured curves may reflect different friction or deformation paths. Their stated areas differ.'},
         {text:'The first demands more peak force capacity and less work per stroke at the workpiece.',feedback:'Peak force and integrated work constrain different parts of the press performance.'},
-        {text:'The first necessarily has lower peak mechanical power.',feedback:'Peak power also depends on the instantaneous travel speed.'},
+        {text:'The first has lower peak mechanical power.',feedback:'Peak power also depends on the instantaneous travel speed.'},
       ],
       hint:'Identify the independent variable under each measured curve.',
       solution:[

@@ -22,7 +22,7 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'A steady guarded specimen of area 0.020 m² has two solid layers, 4 mm at 0.80 W/(m·K) and 3 mm at 0.30 W/(m·K). The outer solid surface temperatures differ by 42 K while a heater supplies 48 W through the layers. Ignore edge losses and internal generation. Infer the single area-specific contact resistance between the layers in m²·K/W.',
-      label:'Contact resistance in m²·K/W', unit:'', value:0.0025, abs:0.000003,
+      label:'Contact resistance', unit:'m²·K/W', value:0.0025, abs:0.000003,
       slips:[
         {value:0.125,feedback:'That is the contact resistance in K/W. Multiply by the active area to obtain the area-specific quantity.'},
         {value:0.0175,feedback:'That is the complete stack resistance per unit area. Remove both solid contributions.'},
@@ -119,12 +119,12 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'Two plane solids with positive conductivities kA and kB meet at a perfect stationary interface with no storage or generation there. Coordinate x increases from A to B. Which condition applies to steady one-dimensional transfer when the conductivities differ?',
+      prompt:'Two solids of distinct positive conductivities kA and kB meet at a perfect stationary plane interface without storage or generation. Coordinate x runs from A to B. Which condition holds for steady, nonzero one-dimensional heat flow?',
       correct:2,
       options:[
         {text:'The temperature jumps while each side has the same slope.',feedback:'A temperature jump at nonzero flux requires an interfacial resistance outside the perfect-contact assumption.'},
         {text:'Both slopes are zero whenever kA differs from kB.',feedback:'Different conductivities can carry a common nonzero flux by developing different gradients.'},
-        {text:'Temperature and heat flux are continuous. The slopes can differ.',feedback:'Perfect contact removes the jump while conservation balances conducted heat on both sides.'},
+        {text:'Temperature and heat flux match across the slope change.',feedback:'Perfect contact removes the jump while conservation balances conducted heat on both sides.'},
         {text:'The flux on B equals the flux on A multiplied by kB/kA.',feedback:'That assumes equal gradients. An unbalanced flux would require energy accumulation or a source at the interface.'},
       ],
       hint:'Draw a thin control volume straddling the boundary.',
@@ -151,11 +151,11 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'Two uniform parallel conduction paths of equal length span the same fixed temperature difference between isothermal faces. Material A has four times the conductivity of B and covers one quarter of the total area. B covers the rest. Assume insulated edges, no contact resistance and negligible lateral heat flow. What fraction of the total heat rate travels through A?',
+      prompt:'Two uniform parallel conduction paths of equal length carry heat between isothermal faces at different temperatures. A has four times the conductivity of B and one quarter of the area. B covers the rest. Neglect edge losses, contact resistance and lateral flow. What fraction of total heat rate passes through A?',
       correct:1,
       options:[
         {text:'One quarter because its area sets the flow fraction',feedback:'The conductivity of each path affects its conductance.'},
-        {text:'Four sevenths because the conductances are in the ratio four to three',feedback:'The conductivity advantage partially offsets the smaller area.'},
+        {text:'Four sevenths from a 4 to 3 conductance ratio',feedback:'The conductivity advantage partially offsets the smaller area.'},
         {text:'Four fifths because the conductivity ratio is four to one',feedback:'The two paths have unequal areas. Weight each conductivity by its active area.'},
         {text:'Three quarters because path B has the lower conductivity',feedback:'The fraction follows the ratio of parallel conductances to their sum.'},
       ],

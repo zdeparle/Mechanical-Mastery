@@ -37,8 +37,8 @@ export default {
   tasks: [
     num(
       'Use the endpoints of the calibration segment to determine K in square millimeters per second.',
-      'Area-coordinate rate in mm²/s',
-      '',
+      'Area-coordinate rate',
+      'mm²/s',
       40,
       0.005,
       'Subtract the squared radii and divide by the elapsed time. Report the positive loss rate.',
@@ -88,7 +88,7 @@ export default {
       'How should the time request be handled?',
       [
         [
-          'The radius checks pass but the scheduled interval misses the required reserve.',
+          'Decline the request because it leaves too little reserve.',
           'The late errors are small, while only half a second remains after a 52 s run.',
         ],
         [

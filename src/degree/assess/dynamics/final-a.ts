@@ -85,7 +85,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'An axisymmetric rotor spins steadily about a horizontal axis in the +x direction. Its support precesses at constant positive rate about fixed +z. At this instant the spin angular momentum points along +x. Ignore gravity and other torques. What direction and power describe the required net external torque on the rotor?',
+      prompt:'An axisymmetric rotor spins steadily about its horizontal symmetry axis through its fixed mass center. The axis precesses at constant positive rate about fixed +z. At this instant spin angular momentum points along +x. What direction and instantaneous power describe the net external torque on the rotor?',
       correct:0,
       options:[
         {text:'Along +y with zero instantaneous mechanical power',feedback:'The spin momentum turns toward +y. The torque is perpendicular to the spin and precession angular velocities.'},
@@ -276,13 +276,13 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'A wheel on a stationary horizontal surface is moving right while spinning clockwise fast enough that its lowest material point slides left. There are no other horizontal contacts. Under a kinetic friction model, what does the surface force do to the wheel at that instant?',
+      prompt:'A wheel moves right on a stationary horizontal surface and spins clockwise fast enough for its lowest point to slide left. The normal force and kinetic friction coefficient are positive. What does the friction force do to the wheel at that instant?',
       correct:1,
       options:[
         {text:'It acts left and increases the clockwise spin.',feedback:'Kinetic friction opposes the contact point’s slip relative to the ground. That slip is leftward.'},
-        {text:'It acts right and supplies a counterclockwise moment about the center.',feedback:'The bottom point slides left. Rightward friction there accelerates the center forward and opposes the excessive clockwise spin.'},
+        {text:'It acts right and gives a counterclockwise moment about the center.',feedback:'The bottom point slides left. Rightward friction there accelerates the center forward and opposes the excessive clockwise spin.'},
         {text:'It acts right and supplies a clockwise moment about the center.',feedback:'The lever arm points down from the center. Its cross product with a rightward force is counterclockwise.'},
-        {text:'It vanishes because the center translation and spin have opposite signs.',feedback:'The given contact point has a nonzero slip speed. A kinetic friction law uses the relative contact velocity.'},
+        {text:'It vanishes at this combination of translation and spin.',feedback:'The given contact point has a nonzero slip speed. A kinetic friction law uses the relative contact velocity.'},
       ],
       hint:'Sketch the velocity of the piece of tread touching the ground, then take the moment of the opposing force about the axle.',
       solution:[

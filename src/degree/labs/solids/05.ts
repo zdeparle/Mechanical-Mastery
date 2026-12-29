@@ -40,16 +40,16 @@ export default {
       [2500,'An 8 mrad jump belongs to the full 40 N·m load. Use the change of jump for a torque increment.']
     ]),
     num('At the withheld 60 N·m load, find measured coupling rotation minus the low-load prediction. Assume zero coupling rotation at zero torque.',
-      'Extra joint rotation in mrad','',4,0.01,
+      'Extra joint rotation','mrad',4,0.01,
       'Use only the two readings at x equal to 0.40 m for the observed rotation.',[
       t('The measured high-load jump is 52 minus 36, or 16 mrad. The fitted coupling predicts 60 divided by 5,000 rad, or 12 mrad.'),
       t('The positive residual is 4 mrad.'),
     ],'Both shaft spans still rotate 30 mrad over their own lengths. The excess is concentrated between the two joint readings.',[
       [16,'The observed jump still contains the rotation predicted by the linear coupling.']
     ]),
-    decide('If the allowed high-load joint-model residual is 1 mrad in magnitude, what should the review conclude?',[
+    decide('At high load the joint rotation must agree with the model within 1 mrad. What follows?',[
       ['Reduce the fitted shaft modulus to explain the entire endpoint angle.','A lower modulus would increase the twist gradient on both spans, contrary to the record.'],
-      ['Withhold the linear joint model at 60 N·m and investigate the relative rotation measurement.','The high-load jump exceeds prediction while the span gradients and support reading remain consistent.'],
+      ['Withhold acceptance pending a test of the joint rotation.','The high-load jump exceeds prediction while the span gradients and support reading remain consistent.'],
       ['Subtract the support rotation from the jump once more.','A common support rotation has already canceled between the two joint readings.']
     ],1,
       'Compare the distributed angle gradients with the localized jump before assigning a cause.',[

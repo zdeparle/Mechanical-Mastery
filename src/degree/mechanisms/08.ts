@@ -53,7 +53,7 @@ export default {
         {text:'The difference is 1.5 times the slack tension, giving 80 N.'},
       ],check:'The corresponding tight tension is 200 N. Their ratio is 2.5.'},
     {kind:'choice',correct:1,options:[
-        {text:'The screw must receive positive driving work to descend.',feedback:'A negative applied torque under this sign convention opposes descent.'},
+        {text:'The screw needs positive drive work for descent.',feedback:'A negative applied torque under this sign convention opposes descent.'},
         {text:'An opposing torque is required for steady descent.',feedback:'The ideal load would drive the motion faster if the opposing torque were absent.'},
         {text:'The screw cannot descend at any speed.',feedback:'The sign indicates a change of energy direction. A suitable restraint can control descent.'},
       ],prompt:'A square-thread model gives a negative torque for steady lowering, with positive torque defined to help descent. Which interpretation follows?',hint:'Compare the lead angle with the sliding friction angle.',

@@ -36,10 +36,10 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A straight bar of uniform material and section is initially free of stress. Its left end is fixed and its right end slides without axial resistance. Temperature rises linearly from zero change at the left end to 40 K of warming at the right. Each cross section has a uniform temperature. With no body or end loads, which one-dimensional prediction holds for a positive expansion coefficient?',
+      prompt:'A stress-free uniform straight bar has constant positive thermal expansion coefficient. The left end is fixed and the right slides without axial resistance. Cross sections warm uniformly, with temperature change rising linearly from zero on the left to 40 K on the right. With no axial loads, what does the one-dimensional model predict?',
       correct:1,
       options:[
-        {text:'A constant tensile stress appears because the right end moves.',feedback:'A free end with no end force requires zero axial resultant there. Equilibrium makes that resultant constant.'},
+        {text:'The moving end induces a uniform tensile stress.',feedback:'A free end with no end force requires zero axial resultant there. Equilibrium makes that resultant constant.'},
         {text:'Axial stress stays zero and displacement varies quadratically with distance.',feedback:'The local free thermal strain grows linearly. Its integral is quadratic and the left end fixes the translation.'},
         {text:'Displacement varies linearly and a compressive stress grows toward the right end.',feedback:'A varying axial stress in this uniform section would require a distributed axial load.'},
         {text:'The fixed end prevents all expansion and stress follows the local temperature.',feedback:'One restraint fixes only translation. There is no second end restraint to enforce zero elongation.'},
@@ -83,7 +83,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A narrow free-ended beam bends under end couples without axial force. Two longitudinal gauges lie on the same side face at heights 10 and 50 mm from the bottom. They read +300 and −100 microstrain respectively. Assume plane sections and no thermal strain. Which conclusion is justified even if the modulus varies with height?',
+      prompt:'A narrow beam in pure bending has gauges at heights 10 and 50 mm from the bottom. They read +300 and −100 microstrain, with tension positive. Assume plane sections, no thermal strain and linear elasticity. Which conclusion holds even with different unknown moduli at the two gauges?',
       correct:3,
       options:[
         {text:'The zero-strain line lies at 30 mm and the top gauge has the higher stress magnitude.',feedback:'A midpoint zero would need equal and opposite strains. Stress also depends on local modulus.'},
@@ -115,10 +115,10 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'A tension coupon traces a closed hysteresis loop over one stabilized load cycle. Gauge strain and nominal stress return to their original values. The specimen has uniform deformation and the same stored energy at both endpoints. What does the positive enclosed area on the stress–strain plot measure?',
+      prompt:'A tension coupon traces a closed cycle of nominal stress against engineering strain. Deformation is uniform and stored energy is the same at both endpoints. What does the positive area within the loop measure?',
       correct:0,
       options:[
-        {text:'Mechanical energy dissipated per unit original volume per cycle',feedback:'The closed integral of engineering stress against engineering strain gives net mechanical work per reference volume.'},
+        {text:'Cyclic energy loss per unit initial volume',feedback:'The closed integral of engineering stress against engineering strain gives net mechanical work per reference volume.'},
         {text:'Peak recoverable energy per unit original volume',feedback:'The area enclosed by the loop subtracts the work recovered. Peak recoverable energy depends on the return path.'},
         {text:'Total energy dissipated in the coupon per cycle',feedback:'The same loop can occur in a coupon twice as long. Total energy would also depend on its original volume.'},
         {text:'Residual engineering strain after a cycle',feedback:'Returning to the initial gauge strain leaves no cycle-to-cycle change in that strain. The area has stress units.'},
@@ -162,7 +162,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'For a homogeneous I-beam under vertical shear, compare two levels infinitesimally above and below the junction between a wide top flange and a narrow web. In the elementary section-average formula, what changes as the horizontal cut moves down into the web? Ignore local corner fields.',
+      prompt:'A homogeneous I-beam carries nonzero vertical shear. Compare levels just above and below the junction of a wide top flange and a narrow web. In the elementary section-average formula, what happens to magnitudes as the cut moves into the web? Ignore corner fields.',
       correct:2,
       options:[
         {text:'Shear flow falls in proportion to width. Average stress is unchanged.',feedback:'The upper cap loses no finite area at this boundary. Its first moment is continuous.'},

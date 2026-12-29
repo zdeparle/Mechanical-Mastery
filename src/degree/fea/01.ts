@@ -49,7 +49,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'Refine the same axial bar mesh until the edge shear stabilizes.',feedback:'Axial bar kinematics contain no local adhesive shear field to recover.'},
         {text:'Use average bar stress as the adhesive shear.',feedback:'The force transfer geometry and stress components differ.'},
-        {text:'Introduce a model that represents load transfer between the pad and substrate.',feedback:'The local field requires compatible geometry, constitutive behavior and boundary conditions for the interface.'},
+        {text:'Model shear transfer across the bond.',feedback:'The local field requires compatible geometry, constitutive behavior and boundary conditions for the interface.'},
       ],prompt:'An axial bar element reproduces the exact elongation of a uniform rod. A design question now asks for adhesive shear near one edge of a bonded pad. Which conclusion follows?',hint:'Identify the fields the original model can represent.',
       solution:[
         {text:'The axial model supplies a useful global load or displacement check.'},

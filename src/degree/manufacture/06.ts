@@ -59,7 +59,7 @@ print(records)`,output:'[(18.0, 0.08), (15.0, 0.08), (15.0, 0.06)]',explain:'All
     {kind:'choice',correct:0,options:[
         {text:'The full-diameter depth is short by the point height.',feedback:'The corners trail the tip, leaving a conical bottom within the required length.'},
         {text:'The full-diameter depth is exactly 18 mm.',feedback:'That would require the corners and tip to lie at the same depth.'},
-        {text:'The drill radius must be subtracted from the requested depth.',feedback:'Use the axial height of the point, which depends on its included angle.'},
+        {text:'The full-diameter depth is short by one radius.',feedback:'Use the axial height of the point, which depends on its included angle.'},
       ],prompt:'A blind-hole print requires 18 mm of full cylindrical depth. The proposed hole record stops a pointed drill tip 18 mm below the face. What can you conclude if no other process follows?',hint:'Locate the cutting corners relative to the deepest point.',
       solution:[
         {text:'The tip defines the deepest location but the outside corners define the end of the cylindrical wall.'},

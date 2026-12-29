@@ -159,11 +159,11 @@ print(effect(a), effect(b), effect(ab))`,
           feedback: 'Extra readings do not introduce any high-temperature Monday runs.',
         },
         {
-          text: 'Randomize both temperature levels within each day using independent treatment runs.',
+          text: 'Randomize both levels within each day on fresh runs.',
           feedback: 'With both levels present, day can be treated as a block under a suitable model.',
         },
         {
-          text: 'Ignore day labels to hide the ordering.',
+          text: 'Pool the observations without recording test day.',
           feedback: 'Removing the labels leaves the exact confounding in the physical design.',
         },
       ],
@@ -197,7 +197,7 @@ print(effect(a), effect(b), effect(ab))`,
     {
       kind: 'choice',
       prompt:
-        'A half-fraction uses only design rows for which the coded third factor C equals A times B. Which effects are indistinguishable from these runs alone?',
+        'A two-level design uses all four settings of A and B, coded ±1, with C = AB. Which effects have identical columns in these runs?',
       hint: 'Consider whether the C and AB regression columns differ on any observed run.',
       options: [
         {
@@ -205,9 +205,9 @@ print(effect(a), effect(b), effect(ab))`,
           feedback: 'The intercept is constant while the coded factor columns change sign.',
         },
         {
-          text: 'Every block and the response mean.',
+          text: 'The main effects of A and B.',
           feedback:
-            'The stated restriction involves factor signs and gives no such information about blocks.',
+            'All four combinations of A and B occur. Their individual columns differ on the two settings with opposite signs.',
         },
         {
           text: 'The C main effect and the AB interaction.',

@@ -41,8 +41,8 @@ export default {
     num('A measured gas state has p = 450 kPa absolute, v = 0.180 m³/kg, T = 300 K and R = 0.300 kJ/(kg·K). Find Z.','Compressibility factor','',.9,.0005,'Use measured pv in the numerator.',[
       t('The measured product is 81 kJ/kg. The ideal value is 90 kJ/kg. The ratio is 0.900.')],
       'At this state the measured density exceeds the ideal prediction.'),
-    decide('An ideal gas goes from 320 K to 500 K along two different paths. What guarantees equal specific internal-energy changes?',[
-      ['The ideal-gas internal energy is a function of temperature alone for fixed composition.','The temperature endpoints determine the integral of cv.'],['Both paths must receive the same heat.','Different paths can exchange different amounts of heat and work.'],['Both paths must stay at constant volume.','The property relation applies even when the volume varies.']],0,'Separate a state property from a boundary transfer.',[
+    decide('A fixed-composition ideal gas changes from 320 K to 500 K over two different paths. Why are its specific internal-energy changes equal?',[
+      ['Specific internal energy depends on temperature alone.','The temperature endpoints determine the integral of cv.'],['The two paths receive identical amounts of heat.','Different paths can exchange different amounts of heat and work.'],['The two paths follow the same constant volume.','The property relation applies even when the volume varies.']],0,'Separate a state property from a boundary transfer.',[
       t('Integrating cv(T) between the two temperatures gives the same Δu for either path.')],
       'Equal property changes can accompany different work transfers.'),
     num('An ideal gas warms from 300 to 500 K. Its cv in kJ/(kg·K) is 0.70 + 0.00050T with T in K. Find Δu.','Specific energy change','kJ/kg',180,.05,'Integrate cv or average the two endpoint values.',[

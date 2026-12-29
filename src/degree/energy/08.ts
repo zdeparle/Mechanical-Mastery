@@ -45,7 +45,7 @@ export default {
       t('Electricity requires 80 MWh fuel. Heat requires 40 MWh. Total input is 120 MWh.')],
       'The two equal services need different fuel inputs.'),
     decide('A process requires heat at a minimum temperature of 115 °C throughout. The recovery circuit can supply water only at 80 °C. No heat pump or separate preheat service is available. What heat credit should this circuit receive?',[
-      ['All the energy leaving the recovery exchanger.','The supply lacks the required temperature.'],['A fraction equal to 80/115.','A ratio of Celsius readings has no meaning as a service fraction.'],['Zero for this process under the stated conditions.','There is no eligible heat sink at the available temperature.']],2,'Check the thermal driving difference at the process.',[
+      ['All the energy leaving the recovery exchanger.','The supply lacks the required temperature.'],['A fraction equal to 80/115.','A ratio of Celsius readings has no meaning as a service fraction.'],['Zero useful heat credit.','There is no eligible heat sink at the available temperature.']],2,'Check the thermal driving difference at the process.',[
       t('Heat transfer from an 80 °C source cannot maintain a 115 °C process without additional work or a hotter source.')],
       'A verified lower-temperature use could earn a separate credit.')
   ],

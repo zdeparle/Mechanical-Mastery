@@ -152,7 +152,7 @@ print(hits, total)`,
       hint: 'Compare the probability of both with the product of their probabilities.',
       options: [
         {
-          text: 'No. The joint probability is zero while the product is positive.',
+          text: 'No. Their joint probability is below the product.',
           feedback: 'Mutually exclusive positive-probability events are dependent.',
         },
         {
@@ -194,15 +194,15 @@ print(hits, total)`,
       hint: 'Restrict attention to genuinely good parts.',
       options: [
         {
-          text: 'Both tests have the same sensitivity.',
+          text: 'Equal sensitivity on known defective parts.',
           feedback: 'Sensitivity describes faulty parts and does not characterize dependence on good ones.',
         },
         {
-          text: 'The tests have independent flag events conditional on a good part and the same false-positive rate.',
+          text: 'Independent flags at equal rates on good parts.',
           feedback: 'The conditional multiplication rule then yields the square of the common rate.',
         },
         {
-          text: 'The two instruments use the same light source.',
+          text: 'A shared light source for both inspections.',
           feedback: 'Shared lighting can create correlated false alarms.',
         },
       ],

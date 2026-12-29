@@ -52,8 +52,8 @@ export default {
     ),
     num(
       'Compute the shared boundary area per volume for population 1 in inverse millimetres.',
-      'Area density in mm² per mm³',
-      '',
+      'Area density',
+      'mm⁻¹',
       175,
       0.005,
       'One cube contributes 3d² to the unique area. Divide the entire area by the entire volume.',
@@ -68,8 +68,8 @@ export default {
     ),
     num(
       'What is the actual area density of the reserved population 3 under the shared-face model?',
-      'Reserved density in mm² per mm³',
-      '',
+      'Reserved density',
+      'mm⁻¹',
       125,
       0.005,
       'Recalculate the volume weights. The three classes no longer occupy equal volumes.',
@@ -95,11 +95,11 @@ export default {
           'The number-average shortcut obscures the large volume share of population 3’s coarse grain.',
         ],
         [
-          'Both qualify, and population 3 has less modeled interface per volume.',
+          'Both qualify, with less interface per volume in population 3.',
           'The uniform population has 150 mm⁻¹. The mixed population has 125 mm⁻¹, below it and the screening limit.',
         ],
         [
-          'Neither qualifies because grain shape always prevents area estimates.',
+          'Neither qualifies because grain shape prevents this estimate.',
           'The explicit cube model supports this conditional comparison. Its predictive limits should still be recorded.',
         ],
       ],
@@ -109,7 +109,7 @@ export default {
         t(
           'A 20 μm cube population gives 3/20 = 0.150 μm⁻¹. Both 150 and 125 mm⁻¹ meet the 155 mm⁻¹ criterion.',
         ),
-        t('Population 3 is preferred on this metric. Population 1 at 175 mm⁻¹ fails the stipulated gate.'),
+        t('For each grain, subtract its volume divided by 20 μm from its squared edge. The 10, 20 and 40 μm classes contribute +50, 0 and −1,600 μm² per grain. A negative sum beats the uniform block, so the small-to-large count ratio must be below 32. Population 3 has 16 per large grain. Population 1 at 175 mm⁻¹ fails the stipulated gate.'),
       ],
       'No interface diffusivity or boundary chemistry was measured. Area alone cannot establish a transport rate.',
     ),

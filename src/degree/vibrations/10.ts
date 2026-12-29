@@ -48,7 +48,7 @@ export default {
     {kind:'choice',correct:1,options:[
         {text:'Yes. A missing peak proves zero modal force.',feedback:'The sensor combination itself can eliminate a mode regardless of the input.'},
         {text:'No. The average is blind to this mode.',feedback:'Equal positive weights cancel the two shape components.'},
-        {text:'Yes. A larger force always makes the average show this mode.',feedback:'The observation factor stays zero at all amplitudes within the linear model.'},
+        {text:'Yes. A stronger force will reveal this mode in the average.',feedback:'The observation factor stays zero at all amplitudes within the linear model.'},
       ],prompt:'Two equal masses have an opposite-motion mode (1, −1). A pair of calibrated sensors reports their average displacement. Can that average confirm whether this mode was excited?',hint:'Project the sensor weights onto the given mode.',
       solution:[
         {text:'The output weights are (0.5, 0.5). Their product with (1, −1) vanishes.'},

@@ -49,10 +49,10 @@ print(bad, min(margins))`,output:'[3] -2',explain:'The first and last readings h
         {text:'The maximum age is 48 divided by 120, or 0.40 ms.'},
       ],check:'A scheduled interval of 0.40 ms would leave no extra age for a delayed measurement if the entire interval were spent holding it.'},
     {kind:'choice',correct:1,options:[
-        {text:'Accept the trial because zero motor error is a stronger result.',feedback:'Motor equality cannot establish tray position while the independent channel is absent.'},
-        {text:'Withhold acceptance and obtain a complete independent record.',feedback:'The required evidence is incomplete even though the inner loop appears consistent.'},
-        {text:'Declare that the carriage necessarily exceeded its tolerance.',feedback:'The missing samples do not establish the value of the actual error either.'},
-      ],prompt:'A positioning trace loses its independent reference for three required samples. Motor position and command remain exactly equal. The release rule requires valid independent observations throughout the window. Which disposition follows?',hint:'Does any retained signal observe the missing part of the load path?',
+        {text:'Accept on the zero motor error.',feedback:'Motor equality cannot establish tray position while the independent channel is absent.'},
+        {text:'Await a complete independent record.',feedback:'The required evidence is incomplete even though the inner loop appears consistent.'},
+        {text:'Report an established carriage error violation.',feedback:'The missing samples do not establish the value of the actual error either.'},
+      ],prompt:'A trace loses its independent position reference for three required samples. Motor position and command agree throughout. The rule requires valid independent observations across the window. How should the trial be judged?',hint:'Does any retained signal observe the missing part of the load path?',
       solution:[
         {text:'A valid test needs independent evidence at every specified observation.'},
         {text:'Investigate why the reference disappeared and repeat the entire trial under the prescribed conditions. Retain the failed test record with its time gap.'},

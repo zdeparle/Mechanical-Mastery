@@ -37,10 +37,10 @@ export default {
   practice:[
     num('A head travels at 50 mm/s. One line is requested every 0.100 mm. Find the nominal trigger rate.','Line rate','Hz',500,.01,'Divide distance per second by distance per line.',[
       t('50/0.100 = 500 lines per second.')],'The corresponding period is 2 ms.'),
-    num('Each of 500 lines per second contains 4,000 samples stored as two bytes each. Find the raw rate in millions of bytes per second.','Million bytes per second','',4,.0001,'Count bytes per line first.',[
+    num('Each of 500 lines per second contains 4,000 samples stored as two bytes each. Find the raw rate in millions of bytes per second.','Data rate','MB/s',4,.0001,'Count bytes per line first.',[
       t('Each line takes 8,000 bytes. The stream carries 4,000,000 bytes per second.')],'Header and retry traffic remain additional.'),
     decide('A camera rejects a trigger while busy. The system still writes a full-sized file by repeating the previous line. Which interface change makes the defect detectable?',[
-      ['Increase the nominal pixel count.','More pixels alone cannot identify a repeated line.'],['Record requested position, accepted exposure ID and file row, and reject incomplete correspondence.','Independent counts and associations expose the omission.'],['Check only the file length.','A repeated line can preserve the exact byte count.']],1,'Trace one request through all handoffs.',[
+      ['Raise the nominal count of pixels in each recorded line.','More pixels alone cannot identify a repeated line.'],['Trace each trigger through exposure to the saved row.','Independent counts and associations expose the omission.'],['Compare the byte count of each file with its target size.','A repeated line can preserve the exact byte count.']],1,'Trace one request through all handoffs.',[
       t('Compare the expected position list with actual exposures and their stored rows before the file receives an accepted status.')],'A reference scale image can then test the spatial mapping.'),
     num('Allocate an 80 µm worst-case X limit among datum 20, scale 15, timing 10 and structure 20 µm. What remains for all other terms?','Remaining allowance','μm',15,.001,'Subtract the sum of the magnitudes.',[
       t('The four terms total 65 µm. The balance is 15 µm.')],'Correlated errors can all point in the same direction.')

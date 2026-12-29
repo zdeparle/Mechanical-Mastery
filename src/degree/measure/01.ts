@@ -143,7 +143,7 @@ print(round(indication, 3), round(indication-zero, 3))`,
     {
       kind: 'choice',
       prompt:
-        'A shaft diameter varies along its length and the drawing calls for diameter at one specified cross-section. Which description targets that measurand?',
+        'A shaft diameter varies along its length. The drawing specifies diameter at section P under stated measurement conditions. With those conditions fixed, which measurement targets the specified quantity?',
       hint: 'A location requirement must survive the reduction from raw readings to a reported number.',
       options: [
         {
@@ -151,7 +151,7 @@ print(round(indication, 3), round(indication-zero, 3))`,
           feedback: 'That answers an envelope question rather than the stated section requirement.',
         },
         {
-          text: 'The diameter at the designated cross-section under the specified measurement conditions.',
+          text: 'The local diameter measured at section P.',
           feedback: 'The location and conditions define which quantity the result should represent.',
         },
         {
@@ -192,15 +192,15 @@ print(round(indication, 3), round(indication-zero, 3))`,
       hint: 'Ask how the numerical indication is connected to an identified reference.',
       options: [
         {
-          text: 'A high count of identical repeat indications alone.',
+          text: 'A series of repeated readings with no visible spread.',
           feedback: 'Repeats may support a repeatability estimate without revealing a shared offset.',
         },
         {
-          text: 'A display capable of showing another decimal place.',
+          text: 'A checking gauge that shows one more decimal place.',
           feedback: 'Display resolution does not document a reference chain.',
         },
         {
-          text: 'A documented calibration chain with applicable uncertainties and measurement conditions.',
+          text: 'A documented calibration chain with uncertainties.',
           feedback:
             'These records connect the reported result to a reference and show where uncertainty enters.',
         },

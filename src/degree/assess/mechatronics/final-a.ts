@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'A classroom camera slide of mass 3 kg is pulled by a drum of radius 20 mm through an ideal reduction of 4 motor revolutions per drum revolution. Motor inertia is 0.000060 kg·m². Neglect drum inertia and all losses. Find the motor torque for 2 m/s² forward acceleration on a level guide with no external load.',
+      prompt:'A classroom camera slide of mass 3 kg is pulled by a drum of radius 20 mm through an ideal reduction of 4 motor revolutions per drum revolution. Motor inertia is 0.000060 kg·m². Assume a taut, inextensible drive without slip. Neglect drum inertia and all losses. Find the motor torque for 2 m/s² forward acceleration on a level guide with no external load.',
       label:'Motor torque', unit:'N·m', value:0.054, abs:0.0002,
       slips:[
         {value:0.03,feedback:'This supplies acceleration of the slide alone. The motor rotor also gains speed.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Find the linear travel per motor radian and use it consistently for both reflected inertia and acceleration.',
       solution:[
+        {text:'One motor radian moves the slide by a quarter of the drum radius. Write the kinetic energy of the translating slide in terms of motor speed. Squaring the velocity ratio explains why the mass contribution carries the square of this distance.',math:String.raw`\frac12mv^2=\frac12m\left(\frac{r}{4}\right)^2\omega_m^2=\frac12J_{\rm slide}\omega_m^2`},
         {text:'The slide advances 0.005 m per motor radian.',math:String.raw`J_{\rm eq}=0.000060+3(0.020/4)^2=0.000135\ \mathrm{kg\,m^2}`},
         {text:'Map the commanded acceleration into rotor acceleration.',math:String.raw`\alpha=2/0.005=400\ \mathrm{rad/s^2},\quad \tau=J_{\rm eq}\alpha=0.054\ \mathrm{N\,m}`},
       ],
@@ -27,7 +28,7 @@ export default {
       options:[
         {text:'Repeat the three positive runs with higher torque resolution.',feedback:'At each positive speed both constant terms still have the same coefficient.'},
         {text:'Add more distinct positive steady speeds.',feedback:'Extra positive speeds can improve the slope estimate but leave the two constant terms inseparable.'},
-        {text:'Measure steady torque at matched negative speeds with the same applied bias.',feedback:'The direction-independent term stays fixed while the two odd terms change sign.'},
+        {text:'Repeat the torque measurements at opposite speeds with unchanged bias.',feedback:'The direction-independent term stays fixed while the two odd terms change sign.'},
         {text:'Take the highest positive speed as the zero-friction point.',feedback:'A high speed does not eliminate either the bias or the Coulomb contribution.'},
       ],
       hint:'Compare columns of the fitting equations for positive speeds alone.',
@@ -49,6 +50,7 @@ export default {
       hint:'Write three successive commands on paper before evaluating the state update.',
       solution:[
         {text:'Determine the raw, clipped and applied values in order.',math:String.raw`r=1.5(3)+2=6.5,\quad r_c=4,\quad u=1+1=2\ \mathrm A`},
+        {text:'The amplitude limit loses 2.5 A of demand. The rate limit removes another 2 A. Account for both in the tracking correction because the integrator sees the command that reached the drive.',math:String.raw`u-r=(2-4)+(4-6.5)=-4.5\ \mathrm A`},
         {text:'Use the actual applied value in the correction.',math:String.raw`I^+=2+0.2(3)+0.4(2-6.5)=0.8\ \mathrm A`},
       ],
       check:'The positive error would raise the state without correction. The actuator shortfall reverses that change.',
@@ -63,6 +65,7 @@ export default {
       ],
       hint:'Compute the total distance spent reaching and leaving the speed cap.',
       solution:[
+        {text:'Test the no-cruise profile first. A symmetric triangular velocity trace reaching speed v during each ramp would cover v²/a. Its required peak exceeds the allowed speed, so a constant-speed segment is necessary.',math:String.raw`v_{\rm triangular}=\sqrt{ad}=\sqrt{800(280)}\approx473\ \mathrm{mm/s}>400\ \mathrm{mm/s}`},
         {text:'With identical acceleration ramps, the combined ramp distance is the cap squared divided by acceleration.',math:String.raw`d_r=400^2/800=200\ \mathrm{mm}`},
         {text:'Add the cruise time for the remaining distance.',math:String.raw`t=2(400/800)+(280-200)/400=1.20\ \mathrm s`},
       ],
@@ -95,6 +98,7 @@ export default {
       ],
       hint:'Divide the post-latch motion into delay and braking intervals.',
       solution:[
+        {text:'The detector assigns the coordinate while the carriage is moving. The delay adds motion at full speed. During braking the speed averages half its initial value for the time required to reach zero.',math:String.raw`t_{\rm brake}=\frac{80}{2000}=0.040\ \mathrm s,\qquad d_{\rm brake}=\frac{80+0}{2}(0.040)=1.60\ \mathrm{mm}`},
         {text:'Accumulate forward travel.',math:String.raw`d=80(0.006)+80^2/(2\cdot2000)=0.48+1.60=2.08\ \mathrm{mm}`},
         {text:'Retain the assigned coordinate at the detection time.',math:String.raw`x_f=-2.00+2.08=+0.08\ \mathrm{mm}`},
       ],
@@ -153,7 +157,7 @@ export default {
       prompt:'During a simulated qualification move the drive power log and motor encoder pass their limits. A separate camera records a 0.18 mm peak payload deviation, with hard uncertainty ±0.02 mm and a valid synchronized reference. The limit is 0.12 mm throughout the move. What conclusion follows?',
       correct:0,
       options:[
-        {text:'The payload criterion fails even at the smallest compatible deviation. Additional tests must locate the cause.',feedback:'Subtracting the uncertainty still leaves 0.16 mm, above the stated limit.'},
+        {text:'Fail the payload criterion pending diagnosis of the cause.',feedback:'Subtracting the uncertainty still leaves 0.16 mm, above the stated limit.'},
         {text:'Approve the move because both internal channels agree with their targets.',feedback:'The physical payload has its own explicit acceptance criterion.'},
         {text:'Attribute the failure specifically to a slipping coupling.',feedback:'A single mismatch is also consistent with flexibility or other unobserved motion.'},
         {text:'Treat the payload result as inconclusive because the camera has nonzero uncertainty.',feedback:'The entire allowed interval lies above the permitted deviation.'},
@@ -186,7 +190,7 @@ export default {
       correct:1,
       options:[
         {text:'The highest winding temperature must be identical.',feedback:'Thermal storage responds to when heat is deposited. Same cycle energy can produce different peaks.'},
-        {text:'Mean copper loss is equal. The peak winding temperatures require a transient comparison.',feedback:'RMS determines cycle-average resistive heating. The heat-transfer dynamics govern the peaks.'},
+        {text:'Equal mean copper loss allows different peak temperatures.',feedback:'RMS determines cycle-average resistive heating. The heat-transfer dynamics govern the peaks.'},
         {text:'The average current must be identical because the RMS values match.',feedback:'The mean and the mean square are different statistics, particularly under reversals.'},
         {text:'The concentrated burst must give less total heat because it lasts less time.',feedback:'The matched RMS and period already fix the integral of squared current.'},
       ],
@@ -222,6 +226,7 @@ export default {
       ],
       hint:'Write the two torque balances with a common unknown resisting torque.',
       solution:[
+        {text:'At the same speed, call the common resisting torque B. Both acceleration signs belong in the equation, including the negative acceleration while the rotor is still moving forward.',math:String.raw`0.95=B+82J,\qquad0.35=B-38J`},
         {text:'Remove the shared load and friction term.',math:String.raw`0.95-0.35=J[82-(-38)]`},
         {text:'Divide by the signed acceleration difference.',math:String.raw`J=0.60/120=0.005\ \mathrm{kg\,m^2}`},
       ],
@@ -229,13 +234,13 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A DC motor rotates forward under steady positive torque. Supply voltage and speed remain fixed while winding resistance rises with temperature. Assume fixed magnetic constants and positive voltage headroom above back emf. What occurs without current regulation?',
+      prompt:'A DC motor starts at a steady forward speed with positive electromagnetic torque. A test stand holds speed fixed while the winding warms and its resistance rises. Supply voltage and magnetic constants stay fixed, with supply voltage greater than back emf. Without current regulation, how do the new steady readings compare with the initial ones?',
       correct:3,
       options:[
         {text:'Current rises in proportion to resistance.',feedback:'At fixed voltage headroom current is inversely proportional to resistance.'},
-        {text:'Current stays fixed because back emf alone determines it.',feedback:'Resistance divides the available voltage into a current.'},
+        {text:'A fixed back emf keeps current fixed.',feedback:'Resistance divides the available voltage into a current.'},
         {text:'Torque reverses once resistance increases.',feedback:'Positive voltage headroom and positive resistance imply positive current under these assumptions.'},
-        {text:'Current and electromagnetic torque both decrease.',feedback:'The resistive voltage headroom remains fixed, and the larger resistance carries less current.'},
+        {text:'Both current and electromagnetic torque fall.',feedback:'The resistive voltage headroom remains fixed, and the larger resistance carries less current.'},
       ],
       hint:'Use the steady motor balance and keep the stated fixed quantities visible.',
       solution:[
@@ -277,12 +282,12 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A rest-to-rest reference uses a piecewise constant acceleration with an instantaneous jump from zero to a finite positive value. The motor current is proportional to acceleration and the winding has finite inductance and a finite voltage bound. What issue arises if exact continuous tracking is required?',
+      prompt:'A rest-to-rest reference uses piecewise constant acceleration with an instantaneous jump from zero to a finite positive value. Required motor current is proportional to acceleration. The winding has positive inductance, and terminal voltage is bounded. What issue arises for exact tracking?',
       correct:2,
       options:[
-        {text:'The motor must exceed the speed cap at the jump.',feedback:'The integral of a finite acceleration jump leaves velocity continuous.'},
+        {text:'The motor exceeds the speed cap at the jump.',feedback:'The integral of a finite acceleration jump leaves velocity continuous.'},
         {text:'The change is feasible whenever the final current lies below the current cap.',feedback:'The current cap limits magnitude. Inductance and voltage also limit the rate of change.'},
-        {text:'An instantaneous current change is unavailable. Smooth the acceleration transition and check voltage headroom.',feedback:'Finite terminal voltage bounds the inductive rate during a current ramp.'},
+        {text:'The current would have to jump under a finite voltage.',feedback:'Finite terminal voltage bounds the inductive rate during a current ramp.'},
         {text:'The drive can remove the discontinuity by sampling the same reference faster.',feedback:'Shortening a command interval increases the rate required for the same current change.'},
       ],
       hint:'Write the term in the voltage equation that changes when the requested torque jumps.',
@@ -302,6 +307,7 @@ export default {
       ],
       hint:'Align the earlier coordinate to the later timestamp using the observed motion.',
       solution:[
+        {text:'A direct subtraction mixes position mismatch with motion between samples. The older observation belongs to the moving payload. Advance that observation by the elapsed time, keeping the positive direction of travel.',math:String.raw`\Delta t=(210-208)\ \mathrm{ms}=0.002\ \mathrm s,\qquad v\Delta t=+0.22\ \mathrm{mm}`},
         {text:'Compute the payload position at the shared time.',math:String.raw`x_p(210)=45.00+110(0.002)=45.22\ \mathrm{mm}`},
         {text:'Apply the signed comparison.',math:String.raw`r=45.30-45.22=0.08\ \mathrm{mm}`},
       ],
@@ -310,13 +316,14 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A drive review requires at least 1.5 V of positive terminal headroom when all adverse demands occur together. The 24 V source may fall to 22 V, the bridge can lose 1 V and back emf can reach 16 V. Winding resistance is at most 1.5 Ω. At a current demand of 2 A, find the maximum permitted positive current ramp for L = 2 mH.',
-      label:'Current ramp (A/s)', unit:'', value:250, abs:0.1,
+      label:'Current ramp', unit:'A/s', value:250, abs:0.1,
       slips:[
         {value:1000,feedback:'This uses all electrical headroom for the ramp without reserving 1.5 V.'},
         {value:1250,feedback:'Using nominal supply voltage overlooks the specified low-voltage condition.'},
       ],
       hint:'Start from the minimum delivered voltage. Subtract resistive, speed and reserve demands together.',
       solution:[
+        {text:'Start with the lowest voltage the bridge can deliver and set aside the required reserve. Back emf and winding resistance must share the rest with the voltage needed to raise current.',math:String.raw`k_e\omega+Ri+L\dot i\le (22-1)-1.5=19.5\ \mathrm V`},
         {text:'Identify the voltage available across the inductance.',math:String.raw`V_L=22-1-16-1.5(2)-1.5=0.5\ \mathrm V`},
         {text:'Divide by inductance.',math:String.raw`\dot i_{\max}=0.5/0.002=250\ \mathrm{A/s}`},
       ],

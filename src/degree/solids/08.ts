@@ -13,13 +13,13 @@ export default {
     ]},
     {title:'Make the constants satisfy the supports',steps:[
       {text:'A fixed end with no settlement imposes zero displacement and rotation. A simple end support imposes the specified displacement and permits rotation. At a free end, apply the actual force and couple to find the end shear and moment. Free motion supplies no prescribed displacement.'},
-      {text:'Across an intact section with a point force, displacement and rotation remain continuous. The shear jumps and the moment remains continuous. A point couple can jump the moment. A step in EI changes curvature even if the moment is continuous.'},
+      {text:'Across an intact section with a point force, displacement and rotation remain continuous. The shear jumps and the moment remains continuous. A point couple can jump the moment. A step in EI changes curvature if the moment is continuous and nonzero. At a point of zero moment, both one-sided curvatures vanish for finite positive rigidities.'},
       {text:'For an ideal internal hinge without an imposed hinge couple the transmitted moment vanishes. The two sides meet at a common displacement but may rotate differently. Imposing equal slopes there would accidentally add a restraint.'},
     ]},
     {title:'Search for the quantity actually limited',steps:[
       {text:'A local maximum or minimum of smooth displacement occurs where slope vanishes. Include endpoints and nonsmooth junctions in the search. Maximum bending stress involves moment and local section modulus. A different search is needed for stress.'},
       {text:'For a simply supported beam of span L with a downward point load P at x = a, set b = L − a. From equilibrium the left reaction is Pb/L. For constant rigidity D integrate each moment segment with zero support displacements and matching slopes.',math:String.raw`M(x)=\begin{cases}Pbx/L&x\le a\\Pa(L-x)/L&x\ge a\end{cases}`},
-      {text:'The right-hand displacement has a convenient expression in r = L − x. The left-hand expression follows by reflecting the beam, exchanging a and b and using x for r. Only use a root from the interval where its expression applies.',math:String.raw`v_R=-\frac{Pa\,r}{6DL}(L^2-a^2-r^2),\qquad 0\le r\le b`},
+      {text:'On the right, write r = L − x. The second derivative is unchanged by reversing the coordinate, so d²v/dr² = Par/(DL). Integrate twice and use the zero displacement at r = 0. This leaves Par³/(6DL) plus a term linear in r. Match displacement and slope at the force to find that term. Remember that dv/dx = −dv/dr. The left-hand expression follows by reflecting the beam, exchanging a and b and using x for r. Only use a root from the interval where its expression applies.',math:String.raw`v_R=-\frac{Pa\,r}{6DL}(L^2-a^2-r^2),\qquad 0\le r\le b`},
     ]},
   ],
   worked:[
@@ -52,10 +52,10 @@ export default {
   assignment:{title:'Decide where to put the displacement probe',brief:'A 1.20 m rail is simply supported at its ends. It carries a static 1200 N downward force at x = 0.40 m. Uniform EI is 25000 N·m². A guide permits at most 1.45 mm downward motion anywhere. Ignore rail weight, shear deformation and support movement.',
     deliverables:['Write the moment diagram and integrate or derive the displacement on each segment. Verify both end displacements and the slope match under the load.','Compare sag directly below the force with the largest sag and its location. Decide whether a probe at the force would detect the violation if one exists.','Find the minimum revised rigidity for this model, then identify an independent measurement that would test a neglected effect.'],
     review:[
-      {text:'The reactions are 800 and 400 N. Moments in N·m are 800x and 400(1.2 − x) with x in m. From the left, v = 800x³/(6EI) − 0.00426667x in m. The right expression above vanishes at r = 0.'},
+      {text:'The reactions are 800 and 400 N. Moments in N·m are 800x and 400(1.2 − x) with x in m. From the left, v = 800x³/(6EI) − 0.00426667x in m. On the right, v = −(400/6EI)r(1.28 − r²) with r = 1.2 − x. This vanishes at r = 0. Differentiating with respect to x gives v′ = (400/6EI)(1.28 − 3r²).'},
       {text:'Both branches give v = −1.3653 mm and slope −0.0017067 rad at x = 0.40 m. Both supports have zero displacement.'},
       {text:'The stationary point is at r = 0.6532 m or x = 0.5468 m. Maximum sag is 1.4864 mm. The probe under the load would pass a rail that misses the stated limit.'},
-      {text:'Sag scales inversely with uniform EI. The lower bound is about 25627.4 N·m² before rounding up. Measuring each support against an independent frame would test for settlement.'},
+      {text:'Sag scales inversely with uniform EI. Multiply the original EI by the ratio of the unrounded peak sag to 1.45 mm. The lower bound is about 25627.36 N·m². If specifying whole units, use at least 25628 N·m². Measuring each support against an independent frame would test for settlement.'},
     ]},
   readings:[
     {title:'MIT 2.001, moment and curvature',url:'https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec19/',lookFor:'Identify the curvature sign produced by a positive sagging moment.'},

@@ -9,10 +9,10 @@ export default {
       prompt:'Sorter S4 was tested with firmware 3.1. The approved 3.2 changes only the delay between recognizing a block and driving a gate. The team can trace both versions. Which disposition preserves the strongest defensible evidence for 3.2?',
       correct:2,
       options:[
-        {text:'Transfer every result because the mechanical assembly is identical.',feedback:'Recognition timing changes the gate position when a block arrives.'},
+        {text:'Transfer mechanical and dynamic evidence on the unchanged assembly.',feedback:'Recognition timing changes the gate position when a block arrives.'},
         {text:'Transfer the sorting rate after deleting runs with a recorded jam.',feedback:'The modified delay can affect jams. Deleting them would condition the result on success.'},
-        {text:'Retain independent pocket measurements and rerun timing, routing and jam checks on 3.2.',feedback:'Pocket geometry is independent of firmware. The other outcomes involve event timing.'},
-        {text:'Retire all records for S4, including its inspected pocket widths.',feedback:'Retaining versioned records allows an impact review of each measured property.'},
+        {text:'Keep pocket measurements and retest sorting and jams on 3.2.',feedback:'Pocket geometry is independent of firmware. The other outcomes involve event timing.'},
+        {text:'Retire the S4 records, including the inspected pocket widths.',feedback:'Retaining versioned records allows an impact review of each measured property.'},
       ],
       hint:'Trace one observation that could change if a gate command moved earlier.',
       solution:[
@@ -38,7 +38,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'In a block sorter, a queue holds three classification records at the start of a trace. During the trace the classifier creates 84 records, the gate acknowledges 73 unique records, five are explicitly rejected and six remain queued. Each record has exactly one destination and none are in transit. How many records lack a disposition?',
+      prompt:'In a block sorter, a queue holds three classification records at the start of a trace. During the trace the classifier creates 84 records, the gate acknowledges 73 unique records, five are explicitly rejected and six remain queued. These three logged groups are disjoint. Every record should appear once, and none are in transit. How many records lack a logged disposition?',
       label:'Missing records', unit:'', value:3, abs:0,
       slips:[
         {value:0,feedback:'Include the opening queue when accounting for every record handled in this interval.'},
@@ -46,6 +46,7 @@ export default {
       ],
       hint:'Balance opening stock and arrivals against all recorded exits and closing stock.',
       solution:[
+        {text:'An opening queue is inventory carried into this interval. New classifications add to it. A record acknowledged, rejected or still queued at the end is accounted for exactly once. Any remainder is a gap in the log.',math:String.raw`N_{\rm open}+N_{\rm created}=N_{\rm ack}+N_{\rm rejected}+N_{\rm close}+N_{\rm missing}`},
         {text:'Count records requiring an outcome.',math:String.raw`3+84=87`},
         {text:'Separate acknowledged, rejected and waiting records.',math:String.raw`87-(73+5+6)=3`},
       ],
@@ -53,10 +54,10 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'When a yellow block passes the sorter, the central log contains no gate acknowledgement. Which next test can distinguish an omitted electrical acknowledgement from a lost log entry on that same pass?',
+      prompt:'A central sorter log occasionally lacks a gate acknowledgement for a yellow block. Which test could distinguish a missing electrical pulse from a lost log entry the next time this happens?',
       correct:0,
       options:[
-        {text:'Capture the acknowledgement line independently and align both records to a unique block trigger.',feedback:'A pulse on the independent recorder can be compared to the matching log entry.'},
+        {text:'Match an independent line capture to the same block trigger.',feedback:'A pulse on the independent recorder can be compared to the matching log entry.'},
         {text:'Use a second dashboard that displays the same central event stream.',feedback:'Both displays depend on the disputed record.'},
         {text:'Check that the block eventually reached the yellow bin.',feedback:'Mechanical success cannot establish whether a digital pulse occurred.'},
         {text:'Increase the logging rate and compare the next batch’s total count.',feedback:'Another batch cannot pair the particular missing event with its boundary signal.'},
@@ -85,7 +86,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'Successive positive peaks in a freely decaying gate error follow one damped mode. The peak at 0.12 s is 2.40 mm and the peak four full cycles later at 0.92 s is 0.60 mm. Starting at the first peak, when does the fitted continuous envelope first reach 0.10 mm?',
+      prompt:'Successive positive peaks in a freely decaying gate error follow one damped mode. The peak at 0.12 s is 2.40 mm and the peak four full cycles later at 0.92 s is 0.60 mm. Fit a continuous exponential through those positive peak heights. How much time elapses from the first peak until this fitted curve reaches 0.10 mm?',
       label:'Elapsed time', unit:'s', value:.8*Math.log(24)/Math.log(4), abs:0.003,
       slips:[
         {value:1.6,feedback:'Two intervals reducing the amplitude by a factor of four leave 0.15 mm.'},
@@ -93,10 +94,11 @@ export default {
       ],
       hint:'Use the logarithm of the peak ratio per elapsed second. A continuous envelope can cross between peaks.',
       solution:[
+        {text:'Reset the time coordinate at the first peak. Dividing the later peak by the first removes the unknown scale factor. Four complete cycles occupy 0.80 s, so the logarithmic ratio gives decay per elapsed second.',math:String.raw`\frac{A(0.80)}{A(0)}=e^{-0.80\sigma}=\frac{0.60}{2.40}`},
         {text:'Fit the physical decay rate over the full interval.',math:String.raw`\sigma=\frac{\ln(2.40/0.60)}{0.92-0.12}=1.733\ \mathrm{s}^{-1}`},
         {text:'Solve the continuous threshold condition.',math:String.raw`2.40e^{-\sigma t}=0.10,\qquad t=\frac{\ln24}{\sigma}=1.834\ \mathrm s`},
       ],
-      check:'After another 0.8 s the predicted peak amplitude is 0.15 mm. More time is needed to reach 0.10 mm.',
+      check:'At 1.60 s after the first peak, two factors of one quarter leave 0.15 mm. At 2.40 s the fit gives 0.0375 mm. The fitted threshold time lies between them.',
     }},
     {week:'05',task:{
       kind:'choice',
@@ -141,6 +143,7 @@ export default {
       hint:'Differentiate the inverse relation with respect to each of the three uncertain inputs.',
       solution:[
         {text:'Infer position and evaluate the sensitivities.',math:String.raw`x=2.5\ \mathrm{mm},\quad (x_y,x_b,x_g)=(1/g,-1/g,-x/g)`},
+        {text:'Multiply each standard uncertainty by its own absolute sensitivity. The voltage offset enters with a minus sign, but an independent uncertainty contributes through its square. Keep the gain uncertainty in V/mm until applying its sensitivity.',math:String.raw`\left(\frac{0.006}{2},\frac{0.008}{2},\frac{2.5(0.004)}{2}\right)=(0.003,0.004,0.005)\ \mathrm{mm}`},
         {text:'The contributions in micrometres combine through their variances.',math:String.raw`u_x=\sqrt{3^2+4^2+5^2}=7.071\ \mu\mathrm m`},
       ],
       check:'The gain contribution grows with travel, so this uncertainty cannot be used at every offset without checking the range.',
@@ -151,7 +154,7 @@ export default {
       correct:1,
       options:[
         {text:'Qualify the readings after subtracting 0.11 mm from each.',feedback:'A single failed check does not validate a constant correction or identify the bracket.'},
-        {text:'Suspend the series, retain the affected trace and restore both the build record and the measurement check.',feedback:'Both entry conditions are open. Trace the affected interval and qualify only after documented recovery.'},
+        {text:'Pause until build identity and reference agreement are restored.',feedback:'Both entry conditions are open. Trace the affected interval and qualify only after documented recovery.'},
         {text:'Approve tests with errors below 0.08 mm and discard the rest.',feedback:'The 0.08 mm limit belongs to an independent check, not to outcome selection.'},
         {text:'Use the morning result until the day ends and note the exchange at closeout.',feedback:'The physical change invalidates the assumed continuity of that morning check.'},
       ],
@@ -179,7 +182,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'An entry rule requires the expanded positional uncertainty to be at most 0.060 mm. Use coverage factor 2. A reference contributes a standard uncertainty of 0.018 mm common to all trials. Random seating contributes 0.060 mm per independent trial. For a mean position, find the minimum trial count.',
+      prompt:'An entry rule requires the expanded positional uncertainty to be at most 0.060 mm. Use coverage factor 2. A reference contributes a standard uncertainty of 0.018 mm common to all trials. Seating contributes a standard uncertainty of 0.060 mm per trial, independent between trials and independent of the reference. For a mean position, find the minimum trial count.',
       label:'Trials', unit:'', value:7, abs:0,
       slips:[
         {value:4,feedback:'The common reference consumes part of the allowed variance and persists when trials are averaged.'},
@@ -187,6 +190,7 @@ export default {
       ],
       hint:'Divide the allowed expanded uncertainty by the coverage factor before allocating variance.',
       solution:[
+        {text:'Each seating gets a fresh random contribution, while every reading shares the same reference error. Averaging keeps that common error intact. First turn the expanded limit into a standard uncertainty, then budget what remains for seating.',math:String.raw`u_{\rm limit}=0.060/2=0.030\ \mathrm{mm},\quad u_{\rm seat,mean}^2\le0.030^2-0.018^2`},
         {text:'Write the variance budget for the mean.',math:String.raw`0.018^2+\frac{0.060^2}{n}\le(0.060/2)^2`},
         {text:'Solve before rounding to an attainable count.',math:String.raw`n\ge\frac{0.0036}{0.0009-0.000324}=6.25,\qquad n_{\min}=7`},
       ],

@@ -53,7 +53,7 @@ export default {
     ]),
     decide('The production team proposes continuing solely on the pooled mean chart. Which response follows from the replay?',[
       ['Approve because pooled means are within their prescribed limits.','A simultaneous opposite drift need not change the pooled center.'],
-      ['Keep cavity identity and investigate the divergence beginning by run five.','The difference series exposes an opposing change before the two separate means cross their own limits.'],
+      ['Investigate the run-five cavity difference.','The difference series exposes an opposing change before the two separate means cross their own limits.'],
       ['Declare all pieces from run five onward out of tolerance.','Chart limits for subgroup statistics are distinct from individual product limits. Individual values are absent.']
     ],1,
       'Identify the physical distinction that pooling discards.',[

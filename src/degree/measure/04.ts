@@ -152,7 +152,7 @@ print([round(v, 4) for v in tau])`,
       hint: 'A static calibration establishes the settled response only.',
       options: [
         {
-          text: 'Compare against a faster characterized reference across the expected frequency band.',
+          text: 'Compare to a faster calibrated probe across the band.',
           feedback:
             'Amplitude and phase comparisons over frequency test whether the probe follows the required changes.',
         },
@@ -199,16 +199,16 @@ print([round(v, 4) for v in tau])`,
       hint: 'Separate the reference stimulus time history from the instrument dynamics.',
       options: [
         {
-          text: 'Only the final value can ever be measured.',
+          text: 'The probe trace can establish only the final value.',
           feedback:
             'A transient is identifiable if the applied stimulus is recorded accurately and included in the model.',
         },
         {
-          text: 'The recorded rise includes the dynamics of both the source and the probe.',
+          text: 'The observed rise combines source dynamics with probe response.',
           feedback: 'An ideal-step fit can attribute the source’s delay to the sensor.',
         },
         {
-          text: 'The probe time constant must equal the sampling interval.',
+          text: 'The probe time constant equals the sampling interval.',
           feedback: 'A physical time constant is separate from the data recorder’s clock.',
         },
       ],

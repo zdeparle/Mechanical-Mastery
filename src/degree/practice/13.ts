@@ -156,15 +156,15 @@ print([round(p, 4) for p in lower])`,
       hint: 'Separate the final verified exposure from the unobserved target outcome.',
       options: [
         {
-          text: 'It passed because no failure was logged.',
+          text: 'It met the target with no recorded failure.',
           feedback: 'The remaining 40000 cycles were not observed.',
         },
         {
-          text: 'It was known intact through 60000 cycles and its target outcome is unresolved.',
+          text: 'It survived 60 000 cycles with the target open.',
           feedback: 'The statement records the evidence and the missing endpoint separately.',
         },
         {
-          text: 'It failed mechanically at exactly 60000 cycles.',
+          text: 'It failed mechanically at 60 000 cycles.',
           feedback: 'A logger fault does not establish a mechanical failure.',
         },
       ],
@@ -209,7 +209,7 @@ print([round(p, 4) for p in lower])`,
           feedback: 'The conflicted decision role remains unaddressed.',
         },
         {
-          text: 'Disclose the interest, transfer the decision to an independent reviewer and issue a traceable correction.',
+          text: 'Disclose, reassign the review and document the correction.',
           feedback: 'The personnel issue and the evidence problem both receive explicit treatment.',
         },
       ],

@@ -31,7 +31,7 @@ export default {
           text: 'This is a first-order ordinary differential equation because its highest derivative is first order and there is one independent variable, time. The equation and specified starting value make an initial value problem, or IVP.',
         },
         {
-          text: 'A time scale C/G, for positive G, has units of seconds. The single-temperature assumption is questionable if different parts of the body respond on comparable time scales. A valid mathematical solution can still describe the wrong physical model.',
+          text: 'A time scale C/G, for positive G, has units of seconds. Compare C/G with the time needed for heat to spread through the body. A single temperature is credible when internal differences decay much faster than the body exchanges heat with the bath. If those times are comparable, the probe location can matter. A valid mathematical solution can still describe the wrong physical model.',
         },
       ],
     },
@@ -64,7 +64,7 @@ export default {
           math: String.raw`y_{n+1}=y_n+h f(t_n,y_n),\qquad t_{n+1}=t_n+h`,
         },
         {
-          text: 'For a smooth solution with bounded second derivative, one step starting from the exact value misses a term of order h². With suitable local regularity, including a Lipschitz bound in y along a fixed interval, accumulated error is of order h as h tends to zero.',
+          text: 'For a smooth solution, Taylor’s formula gives the missed term as h²y″(ξ)/2 for some time ξ in the step. If |y″| stays bounded, halving h cuts this one-step error bound by four. Reaching the same final time then takes twice as many steps. With suitable local regularity, including a Lipschitz bound in y along a fixed interval, accumulated error is of order h as h tends to zero.',
         },
         {
           text: 'Repeat with half the step at the same final time. In the convergent first-order range a second halving should reduce the difference between successive approximations by about half. Two agreeing estimates can still share a model error.',
@@ -125,8 +125,8 @@ export default {
   practice: [
     {
       kind: 'number',
-      label: 'Initial rate in K/s',
-      unit: '',
+      label: 'Initial rate',
+      unit: 'K/s',
       value: -1.5,
       abs: 0.0005,
       slips: [
@@ -198,11 +198,11 @@ export default {
           feedback: 'Local smoothness alone does not control long-term growth.',
         },
         {
-          text: 'The slope is constant on a neighborhood.',
+          text: 'The slope is constant near the initial point.',
           feedback: 'A continuous function can vary throughout that neighborhood.',
         },
         {
-          text: 'One unique solution exists for some interval about zero.',
+          text: 'A unique solution exists near t = 0.',
           feedback: 'The local existence and uniqueness conditions are met.',
         },
       ],
@@ -252,7 +252,7 @@ export default {
         text: 'Each step multiplies the estimate by 1 − h/2 with h measured in seconds. Two, four and eight steps give 10, 12.65625 and about 13.744 rad/s. Absolute errors are about 4.715, 2.059 and 0.971 rad/s.',
       },
       {
-        text: 'Of these trials only 0.25 s qualifies. The speed curve is convex and its tangent lies below it. A step longer than 2 s changes the sign of the update factor and predicts a reversal absent from the continuous model.',
+        text: 'Of these trials only 0.25 s qualifies. The speed curve is convex and its tangent lies below it. At h = 2 s Euler predicts a stop in one step. For 2 s < h < 4 s the speed magnitude decays but the predicted direction flips each step. At h = 4 s it alternates at constant magnitude, and for larger steps it grows. The exact speed stays positive and decays.',
       },
     ],
   },

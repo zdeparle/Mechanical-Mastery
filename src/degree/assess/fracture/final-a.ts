@@ -25,7 +25,7 @@ export default {
       correct:1,
       options:[
         {text:'Only a more precise total mass and density.',feedback:'Those values improve the volume estimate. Many different groove shapes can have the same volume.'},
-        {text:'A spatial surface profile relative to an unworn datum, with sufficient coverage and resolution.',feedback:'Peak depth depends on how volume loss is distributed over the surface.'},
+        {text:'A resolved groove profile from the unworn surface.',feedback:'Peak depth depends on how volume loss is distributed over the surface.'},
         {text:'The average sliding speed and total number of cycles.',feedback:'Exposure data help interpret wear rate but cannot locate a local depth maximum.'},
         {text:'The total nominal contact area divided by the final mass loss.',feedback:'An average based on total area cannot recover a localized maximum and this ratio is dimensionally unsuitable.'},
       ],
@@ -121,8 +121,8 @@ export default {
       options:[
         {text:'The countermeasure has demonstrated a one-in-eight mission failure probability.',feedback:'A comparison of matched strain outcomes is not a count of mission failures.'},
         {text:'The countermeasure has no evidence because the eight results do not directly count fractures.',feedback:'The paired measurements can inform the proposed strain mechanism, even if they cannot establish mission reliability.'},
-        {text:'The one unfavorable pair must be removed because the design should reduce strain.',feedback:'An unfavorable comparison is part of the observed evidence and should be retained and investigated.'},
-        {text:'The paired results inform the strain mechanism. A separate representative mission trial is needed to estimate the fracture endpoint.',feedback:'The outcome, exposure and sampling plan must match the reliability claim.'},
+        {text:'Drop the unfavorable pair as inconsistent with the intended mechanism.',feedback:'An unfavorable comparison is part of the observed evidence and should be retained and investigated.'},
+        {text:'The pairs test strain reduction, while mission fracture risk remains unknown.',feedback:'The outcome, exposure and sampling plan must match the reliability claim.'},
       ],
       hint:'Name the measured response in the pair comparison and the event in the mission definition.',
       solution:[
@@ -153,7 +153,7 @@ export default {
       correct:1,
       options:[
         {text:'The transient proves the flexure was intact until that instant.',feedback:'A terminal record cannot exclude earlier progressive damage, especially given the mapped region.'},
-        {text:'The transient may explain final separation of a weakened section. Evidence about the origin and earlier growth must be evaluated separately.',feedback:'The surface and timing record can support different stages of the account without identifying one unique cause.'},
+        {text:'The peak could explain the final tear while leaving initiation open.',feedback:'The surface and timing record can support different stages of the account without identifying one unique cause.'},
         {text:'The progressive region proves the terminal transient had no effect.',feedback:'An earlier crack and a later triggering load are compatible. The terminal condition deserves its own check.'},
         {text:'Use the final force on the original gross area as a complete explanation.',feedback:'Gross-area stress omits the mapped reduction in load-bearing section.'},
       ],
@@ -186,8 +186,8 @@ export default {
       options:[
         {text:'1%, by multiplying the single-pass miss probabilities.',feedback:'The same inaccessible location affects both passes, so the misses are not conditionally independent under the stated population.'},
         {text:'20%, by adding the two individual miss probabilities.',feedback:'The inaccessible group is the same group in each pass. Adding it twice overcounts.'},
-        {text:'10%, because both passes miss exactly the same inaccessible subset.',feedback:'Repeating an identical coverage pattern adds no access to a previously hidden location.'},
-        {text:'0%, because at least one inspection must detect every existing flaw.',feedback:'The explicitly inaccessible subset remains hidden in both passes.'},
+        {text:'10%, because both passes miss the same flaw locations.',feedback:'Repeating an identical coverage pattern adds no access to a previously hidden location.'},
+        {text:'0%, because the second pass completes the coverage.',feedback:'The explicitly inaccessible subset remains hidden in both passes.'},
       ],
       hint:'Condition on whether the actual flaw location is accessible, then evaluate both passes.',
       solution:[

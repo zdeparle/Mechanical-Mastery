@@ -39,7 +39,7 @@ export default {
           math: String.raw`\lambda\int_0^L X^2\,dx=\int_0^L(X')^2\,dx`,
         },
         {
-          text: 'A nonzero mode therefore has λ ≥ 0. If λ = 0, X must be constant, hence zero under these conditions. For λ > 0 write k = √λ. The initial endpoint removes the cosine, and the far endpoint gives sin(kL) = 0.',
+          text: 'For a nonzero real mode the denominator ∫X² dx is positive. Dividing gives the Rayleigh quotient λ = ∫(X′)² dx / ∫X² dx, which is nonnegative and has units of inverse length squared. This quotient uses the vanished boundary product. Other endpoint conditions can leave a boundary contribution. If λ = 0, X must be constant, hence zero under these conditions. For λ > 0 write k = √λ. The initial endpoint removes the cosine, and the far endpoint gives sin(kL) = 0.',
         },
         {
           text: 'The nonzero modes are sin(nπx/L), with eigenvalues (nπ/L)² for positive integers n. The value n = 0 gives the zero function. A different endpoint condition changes the permitted wavelengths.',
@@ -57,7 +57,7 @@ export default {
           math: String.raw`-(pX')'+qX=\lambda wX`,
         },
         {
-          text: 'Multiply the equation for Xₙ by Xₘ and the other equation by Xₙ, subtract and integrate. The common q terms cancel. The endpoint expression vanishes because both modes satisfy the same separated conditions.',
+          text: 'Multiply the equation for Xₙ by Xₘ and the other equation by Xₙ, subtract and integrate. The common q terms cancel. At either end, each pair (X, pX′) lies on the same line through the origin fixed by that boundary condition. The determinant of the two pairs vanishes there, so the entire endpoint term is zero.',
           math: String.raw`(\lambda_n-\lambda_m)\int_a^b w X_nX_m\,dx=\left[p(X_nX_m'-X_mX_n')\right]_a^b`,
         },
         {
@@ -89,7 +89,7 @@ export default {
       prompt: 'Find the modes of −X″ = λX with X(0) = 0 and X′(L) = 0 for L > 0.',
       steps: [
         {
-          text: 'The integrated product XX′ vanishes at both ends. Negative eigenvalues are excluded and the near fixed value eliminates the constant mode.',
+          text: 'The boundary term XX′ vanishes because X(0) = 0 and X′(L) = 0. Negative eigenvalues are excluded and the near fixed value eliminates the constant mode.',
         },
         {
           text: 'With λ = k² > 0 the mode is A sin(kx). A zero derivative at L requires cos(kL) = 0.',
@@ -121,7 +121,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A uniform rod has zero heat flux at both ends and no internal source. Which spatial mode can represent a nonzero equilibrium temperature excess?',
+        'A uniform rod is insulated on its sides and has zero heat flux at both ends. There is no internal source. Which spatial mode can represent a nonzero equilibrium temperature excess?',
       hint: 'A steady uniform profile has zero first and second derivatives.',
       options: [
         { text: 'Only a sine with one half-wave.', feedback: 'Its derivatives at the ends are nonzero.' },
@@ -144,8 +144,8 @@ export default {
     },
     {
       kind: 'number',
-      label: 'Lowest eigenvalue in m⁻²',
-      unit: '',
+      label: 'Lowest eigenvalue',
+      unit: 'm⁻²',
       value: Math.PI ** 2 / 4,
       abs: 0.00055,
       slips: [
@@ -181,19 +181,19 @@ export default {
     },
     {
       kind: 'choice',
-      prompt: 'For −X″ = λX on [0, L] with X(0) = 0 and X′(L) = 0, why can the zero mode be discarded?',
+      prompt: 'For −X″ = λX on [0, L] with X(0) = 0 and X′(L) = 0, why is zero excluded as an eigenvalue?',
       hint: 'Solve the equation with λ exactly zero before using sines or cosines.',
       options: [
         {
-          text: 'Every second-order spatial eigenproblem excludes zero.',
+          text: 'The order of the equation rules out λ = 0.',
           feedback: 'Two zero-derivative boundaries permit a constant mode.',
         },
         {
-          text: 'The n = 0 term is always the zero function.',
+          text: 'Index zero designates the zero function.',
           feedback: 'Indexing varies. The mixed problem often numbers its first nonzero mode from zero.',
         },
         {
-          text: 'A linear profile with zero near-end value and zero far-end slope is identically zero.',
+          text: 'Both conditions force a linear profile to vanish.',
           feedback: 'Both the constant and linear coefficients vanish.',
         },
       ],

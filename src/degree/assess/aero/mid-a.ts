@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Sketch the downstream projection of the upward normal before summing the two instrument components.',
       solution:[
+        {text:'Use x downstream and y upward. The chord points right and slightly down. Rotate that direction 90° counterclockwise to get the upper normal, which points slightly downstream as well as up.',math:String.raw`\mathbf e_A=(\cos\alpha,-\sin\alpha),\qquad\mathbf e_N=(\sin\alpha,\cos\alpha),\qquad\alpha=6^\circ`},
         {text:'The chord and upper-normal unit directions have x components cos α and sin α respectively.',math:String.raw`D=A\cos\alpha+N\sin\alpha`},
         {text:'Apply the instrument signs.',math:String.raw`D=0.95\cos6^\circ+8.40\sin6^\circ=1.823\ \mathrm N`},
       ],
@@ -26,7 +27,7 @@ export default {
       options:[
         {text:'Yes. Set the model speed equal to the full-size speed.',feedback:'Mach then matches, but the smaller length reduces the Reynolds number to one third.'},
         {text:'Yes. Triple the speed to match the Reynolds number.',feedback:'The Reynolds numbers would agree and the Mach number would triple.'},
-        {text:'No. Reynolds similarity requires triple speed while Mach similarity requires equal speed.',feedback:'The fixed fluid properties leave conflicting nonzero speed requirements.'},
+        {text:'No. The two required speed ratios are 3 and 1.',feedback:'The fixed fluid properties leave conflicting nonzero speed requirements.'},
         {text:'No. Scaling the length alone necessarily changes sound speed.',feedback:'Sound speed is fixed by the stated test conditions. The conflict comes from the two similarity groups.'},
       ],
       hint:'Write each similarity group as a ratio of model to full scale.',
@@ -47,6 +48,7 @@ export default {
       ],
       hint:'Find the area and centroid of the triangular pressure jump before applying the moment sign.',
       solution:[
+        {text:'Each strip contributes its pressure jump times normalized width. Weight each strip by its chord coordinate for the first moment, then divide by total normal load. The pressure is largest near the leading edge.',math:String.raw`\bar\xi=\frac{\int_0^1\xi\,1.8(1-\xi)\,d\xi}{\int_0^1 1.8(1-\xi)\,d\xi}=\frac{0.30}{0.90}`},
         {text:'The resultant normal coefficient is 0.90 at one third chord.',math:String.raw`C_N=\tfrac12(1.8),\qquad \bar \xi=1/3`},
         {text:'An upward resultant aft of the reference gives negative moment.',math:String.raw`C_{m,1/4}=-(1/3-1/4)(0.90)=-0.075`},
       ],
@@ -73,7 +75,7 @@ export default {
       prompt:'An inviscid incompressible airfoil model satisfies no penetration and the same uniform far flow for a family of different circulations. What additional condition selects the usual attached-flow circulation for a sharp trailing edge?',
       correct:0,
       options:[
-        {text:'Require finite, smooth departure of the two surface streams at the trailing edge.',feedback:'The trailing-edge regularity condition selects the circulation in the attached sharp-edge model.'},
+        {text:'Require both surface streams to leave smoothly at finite speed.',feedback:'The trailing-edge regularity condition selects the circulation in the attached sharp-edge model.'},
         {text:'Require zero tangential speed at every surface point.',feedback:'No slip is not a condition of an inviscid potential-flow outer solution.'},
         {text:'Set circulation to zero whenever the exterior vorticity vanishes.',feedback:'A loop surrounding the excluded body need not bound a fluid-only region. Local irrotationality permits circulation.'},
         {text:'Set pressure equal at all upper and lower taps.',feedback:'That removes the pressure loading itself and generally fails to represent lifting flow.'},
@@ -96,7 +98,8 @@ export default {
       ],
       hint:'Expand the integrand and integrate the cosine and cosine-squared terms separately.',
       solution:[
-        {text:'The first term integrates to zero and the second has mean one half.',math:String.raw`\alpha_{L=0}=\frac{0.08}{\pi}(0-\pi/2)=-0.040\ \mathrm{rad}`},
+        {text:'Expand the slope times its weight. The positive and negative halves of cosine cancel, while its square is nonnegative and carries a minus sign.',math:String.raw`m(1-\cos\theta)=0.08(\cos\theta-\cos^2\theta),\qquad\cos^2\theta=\frac{1+\cos2\theta}{2}`},
+        {text:'Integrating the square leaves half the angular interval. The zero-lift angle must be negative.',math:String.raw`\alpha_{L=0}=\frac{0.08}{\pi}\left(0-\frac{\pi}{2}\right)=-0.040\ \mathrm{rad}`},
         {text:'Convert the angular unit.',math:String.raw`\alpha_{L=0}=-0.040(180/\pi)=-2.292^\circ`},
       ],
       check:'At zero geometric incidence the theoretical lift is positive because the zero-lift angle is negative.',
@@ -119,7 +122,7 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A tunnel report lists a fixed measured force and pitching moment. A new comparison doubles reference area and halves reference chord without changing dynamic pressure or the moment reference point. How do the force and moment coefficients change?',
+      prompt:'A tunnel report lists a nonzero measured force component and a nonzero pitching moment. A new comparison doubles reference area and halves reference chord without changing dynamic pressure or the moment reference point. How do the force and moment coefficients change?',
       correct:3,
       options:[
         {text:'Both halve.',feedback:'The moment denominator contains the reference chord as well as area.'},
@@ -136,7 +139,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A speed sensor reads exactly 2% high throughout a run. Force, density and reference area are unbiased. Drag coefficient is reduced using the indicated dynamic pressure from speed squared. Find signed percentage bias in reported coefficient relative to the true coefficient.',
+      prompt:'A speed sensor reads exactly 2% high throughout a run. Treat the force, density and reference area as exact. Drag coefficient is reduced using the indicated dynamic pressure from speed squared. Find signed percentage bias in reported coefficient relative to the true coefficient.',
       label:'Coefficient bias', unit:'%', value:100*(1/1.02**2-1), abs:0.005,
       slips:[
         {value:-4,feedback:'That is the first-order estimate. The requested exact bias uses the reciprocal of the squared speed ratio.'},
@@ -144,6 +147,7 @@ export default {
       ],
       hint:'Write the ratio of reported to true coefficients with identical numerators.',
       solution:[
+        {text:'Compare two reductions of the same force. A positive 2% speed error makes the indicated dynamic pressure 4.04% too large. Because that pressure divides the measured force, the coefficient bias must be negative.',math:String.raw`\frac{q_m}{q_t}=\left(\frac{U_m}{U_t}\right)^2=1.0404,\qquad C_D=\frac{D}{qS}`},
         {text:'Only speed changes in the denominator.',math:String.raw`\frac{C_{D,m}}{C_{D,t}}=\left(\frac{U_t}{U_m}\right)^2=1/(1.02)^2`},
         {text:'Subtract unity before converting to percent.',math:String.raw`100[(1.02)^{-2}-1]=-3.883\%`},
       ],
@@ -171,7 +175,7 @@ export default {
       correct:1,
       options:[
         {text:'Integrate only the upstream half because no pressure acts on the downstream half.',feedback:'The model specifies a pressure field all around the cylinder, including the rear stagnation point.'},
-        {text:'Integrate around the full cylinder. Equal fore and aft pressures have opposing streamwise projections and cancel.',feedback:'Reflection across the transverse diameter preserves pressure while reversing the streamwise normal.'},
+        {text:'Integrate around the cylinder because opposing projections cancel.',feedback:'Reflection across the transverse diameter preserves pressure while reversing the streamwise normal.'},
         {text:'Set every surface pressure to the freestream value because the fluid is inviscid.',feedback:'An inviscid fluid still supports pressure gradients and normal forces.'},
         {text:'Read the most negative pressure coefficient as a direct measure of drag.',feedback:'The local minimum contributes according to its area and normal direction. It is not a net force.'},
       ],

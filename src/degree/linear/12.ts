@@ -59,13 +59,13 @@ export default {
       title: 'Choose a definiteness test that matches the question',
       steps: [
         {
-          text: 'A symmetric matrix is positive definite when its form is positive on every nonzero vector. Positive semidefinite allows zero. Opposite signs in different directions make the form indefinite. Reverse the signs for negative definiteness.',
+          text: 'A symmetric matrix is positive definite when its form is positive on every nonzero vector. For positive semidefiniteness the form must be nonnegative on every vector, and it may vanish at nonzero vectors. Equivalently, all eigenvalues are nonnegative. Opposite signs in different directions make the form indefinite. Reverse the signs for negative definiteness.',
         },
         {
           text: 'All eigenvalues must be positive for positive definiteness. Equivalently, every leading principal determinant must be positive, using the top left k by k block for k from 1 through n. Allowing zeros in just these leading minors does not give a valid semidefinite test.',
         },
         {
-          text: 'For a potential Π = qᵀKq/2 − fᵀq, stationarity gives Kq = f. Positive definite K yields a unique minimum. If homogeneous constraints permit only q = Bz with independent columns of B, test BᵀKB on those coordinates.',
+          text: 'For a potential Π = qᵀKq/2 − fᵀq, stationarity gives Kq = f. Positive definite K yields a unique minimum. If homogeneous constraints permit only q = Bz with independent columns of B, substitute this expression into the energy. The result is zᵀ(BᵀKB)z/2. Test BᵀKB for definiteness. For stiffness per unit physical displacement, the squared length in the denominator becomes zᵀ(BᵀB)z.',
         },
         {
           text: 'A zero-energy direction is possible in an unsupported assembly. It can be a rigid motion. For a nonlinear energy with zero quadratic curvature, higher-order terms may decide stability.',
@@ -110,7 +110,7 @@ export default {
     {
       title: 'A support removes the zero mode',
       prompt:
-        'Two sliders on frictionless guides are connected only to each other by a 6 N/mm spring. Compare their free energy with the case where the first slider is held at zero.',
+        'Two sliders share a straight frictionless guide and are joined by one axial spring of stiffness 6 N/mm. Measure both displacements in the same direction from the relaxed configuration. Compare their free energy with the case where the first slider is held at zero.',
       steps: [
         {
           text: 'The stored energy is 3(q₂ − q₁)² N·mm when q is in mm. Equal translations store zero energy. The stiffness matrix has diagonal 6 and off-diagonal −6 in N/mm.',
@@ -147,7 +147,7 @@ export default {
           feedback: 'Along the second axis the form is strictly negative for nonzero input.',
         },
         {
-          text: 'Negative semidefinite but not negative definite.',
+          text: 'Negative semidefinite.',
           feedback: 'The form is −2y² and vanishes for an entire line of nonzero vectors.',
         },
         { text: 'Indefinite.', feedback: 'No input can produce a positive value.' },
@@ -236,13 +236,13 @@ export default {
     ],
     review: [
       {
-        text: 'Equal and opposite coordinate patterns have stiffnesses 6 and 14 N/mm, respectively. The leading minors 10 and 84 are positive in their corresponding units.',
+        text: 'Equal and opposite coordinate patterns have stiffnesses 6 and 14 N/mm, respectively. The leading minors are 10 N/mm and (10² − 4²) = 84 (N/mm)². Both are positive, independently confirming positive definiteness.',
       },
       {
         text: 'The load splits as 12(1, 1) + 6(1, −1) N. Dividing each coefficient by its stiffness gives (17/7, 11/7) mm. Its norm √410/7 ≈ 2.893 mm satisfies the limit.',
       },
       {
-        text: 'Half the dot product of applied load and displacement is 186/7 ≈ 26.57 N·mm. The weakest stiffness gives the worst deflection per unit load, so the all-direction guarantee is 6·3 = 18 N.',
+        text: 'Half the dot product of applied load and displacement is 186/7 ≈ 26.57 N·mm. Let a and b be force components along the two unit principal directions, in newtons. The squared displacement in mm² is (a/6)² + (b/14)² ≤ (a² + b²)/6². Equality occurs on the softer axis. Thus 6(3) = 18 N is the largest magnitude guaranteed to pass for every direction.',
       },
       {
         text: 'This specific load has magnitude √360 N, greater than 18 N. It passes because part of it acts along the stiffer direction.',

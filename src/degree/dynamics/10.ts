@@ -56,7 +56,7 @@ export default {
         {text:'Its full acceleration is zero.',feedback:'The point is changing its velocity direction relative to the center.'},
         {text:'It has zero velocity and upward acceleration.',feedback:'Translation cancels the instantaneous rotational velocity. The centripetal acceleration points toward the center.'},
         {text:'Both its velocity and acceleration point forward.',feedback:'No slip fixes the point velocity to that of the stationary track.'},
-      ],prompt:'A circular wheel rolls at constant nonzero speed on a straight stationary track. At the lowest point, which statement is correct for the material point currently touching?',hint:'Consider the tangential compatibility separately from the centripetal term.',
+      ],prompt:'A circular wheel rolls without slip at constant nonzero speed on a straight level track. In the track frame, what is true of the material point touching the track at that instant?',hint:'Consider the tangential compatibility separately from the centripetal term.',
       solution:[
         {text:'At contact v + Rω vanishes and the center height is fixed.'},
         {text:'The contact point acceleration has no tangential part at steady speed but has a normal component Rω² upward.'},

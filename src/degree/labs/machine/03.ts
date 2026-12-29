@@ -3,7 +3,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 
 export default {
   title:'Did a spring turn leave the active stack?',
-  question:'A return spring feels normal early in its travel but the mechanism runs out of force near the end. Can a change in active turns account for the load record?',
+  question:'A designer extrapolates the first few spring readings to size the drive for the full stroke. Can one spring rate explain the load record, or is there evidence of a change in active turns?',
   predict:'Predict what happens to spring rate if a closely wound turn touches its neighbor and stops contributing elastic travel. Would the spring force itself jump at first contact?',
   context:[
       t('The simulated compression spring has round wire of diameter d equal to 2.00 mm, outside diameter 22.00 mm and shear modulus G of 80,000 MPa. Let D be mean coil diameter and N the effective active turn count. Travel x begins at the preloaded installed position.'),
@@ -52,7 +52,7 @@ export default {
     ]),
     decide('A design note predicts compliance with a 500 MPa nominal screen over 14 mm. Which assessment follows?',[
       ['Approve because five initial readings fit exactly.','The extrapolated line underestimates final force by 6 N.'],
-      ['Withhold approval. The observed endpoint exceeds the stress screen and the slope change merits inspection.','A loss of effective active length is plausible, though other stiffness changes are possible.'],
+      ['Reject because final force implies excess stress.','The endpoint force implies nominal stress above 500 MPa. A shorter active wire length could account for the slope change. The readings do not locate a contact or a crack.'],
       ['The data prove a wire fracture at 8 mm.','A rise in stiffness does not establish a crack, and the count is inferred from a simplified model.']
     ],1,
       'Compare the fitted early line with the force actually reached at full travel.',[

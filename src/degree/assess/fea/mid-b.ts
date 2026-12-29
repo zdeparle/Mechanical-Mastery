@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Draw the two displacements along the common force path.',
       solution:[
+        {text:'The grips span two compliant parts. Both carry the same force in series, so displacements add. Only the travel left after subtracting the coupon stretch can be assigned to the rest of the load path.',math:String.raw`\frac{\delta_{\rm grip}}P=\frac{L}{EA}+\frac1{k_s}`},
         {text:'Predict the extension in the measured material.',math:String.raw`\delta_b=PL/(EA)=2(160)/(80\cdot40)=0.10\ \mathrm{mm}`},
         {text:'Assign the remaining travel to the series element.',math:String.raw`k_s=2/(0.16-0.10)=33.33\ \mathrm{kN/mm}`},
       ],
@@ -49,8 +50,9 @@ export default {
       solution:[
         {text:'Recover the constant tensile force.',math:String.raw`T=EA(u_2-u_1)/L=12\,000\ \mathrm N`},
         {text:'Take its work through the virtual change in length.',math:String.raw`\delta W_i=T(\delta u_2-\delta u_1)=12\,000(-0.05)=-600\ \mathrm{N\,mm}`},
+        {text:'The first calculation used millimetres for the virtual motion. Convert that product to joules by replacing each millimetre with one thousandth of a metre.',math:String.raw`-600\ \mathrm{N\,mm}=-600(10^{-3})\ \mathrm{N\,m}=-0.600\ \mathrm J`},
       ],
-      check:'A common virtual translation would do no internal work. The negative result here represents unloading.',
+      check:'A common virtual translation gives zero. This virtual motion shortens a bar in tension, so its internal virtual work is negative. The chosen test motion tells us nothing about the actual loading history.',
     }},
     {week:'04',task:{
       kind:'number',
@@ -69,13 +71,13 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'The analyst reverses both the connectivity and the local axis of a two-node elastic truss element. Global nodal coordinates, motions and material remain fixed. What happens after the new node numbers are scattered into the original global order?',
+      prompt:'Reverse both element connectivity and local axis direction for a two-node elastic truss member. Keep physical node locations, motions and material fixed. What changes when the results are assembled in the original global node order?',
       correct:1,
       options:[
         {text:'The signed elongation reverses while stiffness is unchanged.',feedback:'The nodal difference and its projection axis both reverse.'},
         {text:'Elongation, axial stress and assembled stiffness are unchanged.',feedback:'Both reversals cancel in the extension and the force is scattered to its original physical points.'},
         {text:'The stress stays fixed but the global coupling terms reverse.',feedback:'Each coupling term contains two direction factors, which reverse together.'},
-        {text:'Axial stiffness changes sign because the local length reverses.',feedback:'The length in the stiffness is a positive distance. Connectivity places the two ends.'},
+        {text:'Reversing local numbering produces negative axial stiffness.',feedback:'The length in the stiffness is a positive distance. Connectivity places the two ends.'},
       ],
       hint:'Write the scalar projection before and after changing both labels.',
       solution:[
@@ -95,6 +97,7 @@ export default {
       ],
       hint:'Reactions are residuals of the original equations at the constrained coordinates.',
       solution:[
+        {text:'The displacement term in a constrained row accounts for internal elastic forces. The distributed load also has a consistent force at that support. Recover the reaction from the original equilibrium row, including both.',math:String.raw`Kd=f+R,\qquad R_1=(Kd)_1-f_1`},
         {text:'Evaluate the displacement term.',math:String.raw`(K d)_1=\frac{6EI}{L^2}(\theta_i+\theta_j)=0`},
         {text:'Restore the applied element vector.',math:String.raw`R_1=(K d)_1-f_1=0-(-1.8)=1.8\ \mathrm{kN}`},
       ],
@@ -102,7 +105,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'A long prismatic solid is loaded uniformly along its length z. End restraints enforce zero longitudinal strain throughout the interior. Out-of-plane shears vanish. Which two-dimensional constitutive reduction represents the interior for a material with Poisson ratio 0.3?',
+      prompt:'A long isotropic elastic solid has uniform transverse loading along its length z. End restraints enforce zero longitudinal strain in the interior and out-of-plane shear strains vanish. What two-dimensional model applies for Poisson ratio 0.3?',
       correct:0,
       options:[
         {text:'Plane strain, allowing longitudinal normal stress.',feedback:'A longitudinal reaction stress can maintain the prescribed zero strain.'},
@@ -119,12 +122,12 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'An elastic mesh predicts the same end displacement as a closed-form beam expression to 0.1%. The measured displacement is 18% larger. Both the expression and the model use a fixed root. Which next comparison can isolate a specific physical cause of the discrepancy?',
+      prompt:'An elastic mesh predicts the same end displacement as a closed-form beam expression to 0.1%. The measured displacement is 18% larger. Both the expression and the model use a fixed root. Which next comparison would test a specific physical explanation for the discrepancy?',
       correct:2,
       options:[
         {text:'Tighten solver tolerance until the predicted value moves toward the test.',feedback:'Tolerance must control equation error. It is not a physical compliance parameter.'},
         {text:'Declare validation successful using the agreement with the expression.',feedback:'Both descriptions share a boundary assumption that the experiment might violate.'},
-        {text:'Measure root rotation and compare a model with that support compliance on a second load case.',feedback:'Independent support data and a separate prediction can test the missing-compliance hypothesis.'},
+        {text:'Measure root compliance and test it in a new load case.',feedback:'Independent support data and a separate prediction can test the missing-compliance hypothesis.'},
         {text:'Adjust the modulus to match this one record and call the new model verified.',feedback:'A fitted modulus could compensate for root flexibility and would need an independent check.'},
       ],
       hint:'Ask which measurement could distinguish a moving support from a flexible beam.',
@@ -176,6 +179,7 @@ export default {
       ],
       hint:'Find the bar forces in equilibrium first or keep the mixed terms of the joint stiffness.',
       solution:[
+        {text:'The given unit vectors point toward the joint. A bar in tension pulls the joint back toward its anchor. With positive tension, each bar therefore exerts a force opposite to its stated unit vector.',math:String.raw`-T_1(1,0)-T_2(0.6,0.8)+(0,4)=(0,0)\quad\text{in kN}`},
         {text:'Balance the vertical load and then the horizontal forces using tensile forces positive.',math:String.raw`0.8T_2=4,\qquad T_1=-0.6T_2=-3\ \mathrm{kN}`},
         {text:'The horizontal member measures the requested component directly.',math:String.raw`u_x=T_1/k=-3/10=-0.30\ \mathrm{mm}`},
       ],
@@ -192,6 +196,7 @@ export default {
       ],
       hint:'Track the angle change of two initially perpendicular sides.',
       solution:[
+        {text:'Two initially perpendicular material lines turn under the cross derivatives. Their loss of right angle is engineering shear strain. The shear component of the small-strain tensor is half that amount, so use the matching constitutive relation.',math:String.raw`\varepsilon_{xy}=\tfrac12(u_{,y}+v_{,x}),\qquad \tau_{xy}=2G\varepsilon_{xy}=G\gamma_{xy}`},
         {text:'Use the engineering convention.',math:String.raw`\gamma_{xy}=u_{,y}+v_{,x}=-0.0008+0.0014=0.0006`},
         {text:'Apply the shear modulus.',math:String.raw`\tau_{xy}=\frac{84\,000}{2(1+0.2)}(0.0006)=21\ \mathrm{MPa}`},
       ],

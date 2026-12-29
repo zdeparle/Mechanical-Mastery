@@ -28,7 +28,7 @@ export default {
         {text:'The events are disjoint because the union is below one.',feedback:'Disjoint events would have union probability 0.90. The supplied union is smaller because some orders contain both items.'},
         {text:'The events are negatively associated because the intersection is smaller than either marginal.',feedback:'Any intersection is at most each marginal. Dependence is tested by comparison with the product of the marginals.'},
         {text:'The events are independent and can occur together.',feedback:'The intersection is 0.18, exactly the product 0.60 × 0.30.'},
-        {text:'The events are independent only if every order contains at least one item.',feedback:'Independence concerns the intersection and the marginals. The union can be below one.'},
+        {text:'The events are dependent because some orders contain neither item.',feedback:'Independence concerns the intersection and the marginals. The union can be below one.'},
       ],
       hint:'Recover the joint occurrence probability using the union identity before testing independence.',
       solution:[
@@ -87,10 +87,10 @@ export default {
       prompt:'A technician samples 15 independently selected castings from a large production stream. Each casting is scanned 20 times without moving it. The goal is uncertainty of the mean across castings. A resampling analysis should retain the full within-casting correlation. Which procedure fits this goal?',
       correct:0,
       options:[
-        {text:'Draw 15 castings with replacement and retain all scans of each drawn casting.',feedback:'Whole-casting resampling preserves measurement clusters and reproduces the independent sampling level.'},
+        {text:'Resample 15 complete casting records with replacement.',feedback:'Whole-casting resampling preserves measurement clusters and reproduces the independent sampling level.'},
         {text:'Draw 300 individual scans with replacement from a common pool.',feedback:'This treats repeated readings on one casting as independent castings.'},
         {text:'Keep the 15 castings fixed and resample 20 scans within each.',feedback:'This can estimate repeat-reading variation conditional on those parts. It omits between-casting sampling variation.'},
-        {text:'Sort all scans before making groups of 20 adjacent values.',feedback:'Grouping by magnitude changes the physical correlation structure. The original casting labels carry the needed information.'},
+        {text:'Sort the scans by magnitude and group adjacent sets of 20.',feedback:'Grouping by magnitude changes the physical correlation structure. The original casting labels carry the needed information.'},
       ],
       hint:'Identify what was independently selected from production. Those selections define the units that a bootstrap should reproduce.',
       solution:[
@@ -183,7 +183,7 @@ export default {
       correct:1,
       options:[
         {text:'95% of future individual drag readings will be inside the interval.',feedback:'An interval for a mean excludes much of the variability of individual observations. Prediction intervals serve a different purpose.'},
-        {text:'Across repeated experiments the interval procedure covers the fixed population mean about 95% of the time.',feedback:'The random endpoints vary from experiment to experiment. Coverage refers to the full procedure.'},
+        {text:'About 95% of intervals from repeated tests would cover the fixed mean.',feedback:'The random endpoints vary from experiment to experiment. Coverage refers to the full procedure.'},
         {text:'There is a 95% posterior probability that the fixed mean lies in this observed interval.',feedback:'A posterior probability requires a prior and a Bayesian calculation. It is not supplied by frequentist coverage alone.'},
         {text:'The next sample mean is guaranteed to fall inside the reported interval.',feedback:'A future sample is random. Coverage of the population mean gives no such guarantee.'},
       ],

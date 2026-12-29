@@ -44,7 +44,7 @@ export default {
           text: 'A map from n input coordinates to m output coordinates uses an m by n matrix. If the input coordinates have physical units, a column describes output per unit of the corresponding input.',
         },
         {
-          text: 'A map is one-to-one when distinct inputs never give the same output. This requires a pivot in each column. A map is onto its full stated output space when every requested output is attainable. That requires a pivot in each row.',
+          text: 'A map is one-to-one when distinct inputs never give the same output. For a matrix this holds exactly when every column has a pivot, since two inputs agreeing in output differ by a solution of Ax = 0. A map is onto its full coordinate output space when every output is attainable. This holds exactly when every row has a pivot in the coefficient matrix, leaving no possible contradiction for any right side.',
         },
         {
           text: 'Changing the declared output space can change the onto statement. A two-input map into three-dimensional space can cover a particular plane while still missing the rest of space.',
@@ -143,7 +143,7 @@ export default {
       hint: 'Try the zero vector and then compare T(2x, 2y) with twice T(x, y).',
       solution: [
         {
-          text: 'A matrix with rows (3, −1) and (0, 2) gives the third map. Matrix multiplication distributes over addition and commutes with scalar multiplication.',
+          text: 'A matrix with rows (3, −1) and (0, 2) gives the map (x, y) ↦ (3x − y, 2y). Matrix multiplication distributes over addition and commutes with scalar multiplication.',
         },
       ],
       check: 'The test must hold for all real vectors and all real scalar factors.',
@@ -253,13 +253,13 @@ export default {
         math: String.raw`M=\begin{bmatrix}0&-1\\1&-0.1\end{bmatrix},\qquad d=(-0.1,-0.21)\ \mathrm{mm}`,
       },
       {
-        text: 'After zero correction the reading is (2, 3) mm. Shear then rotation gives (−3, 1.7) mm. Setting q equal to b in the original expression gives zero.',
+        text: 'After zero correction the reading is (2, 3) mm. The shear gives (1.7, 3) mm and rotation gives (−3, 1.7) mm. Check the expanded calibration at q = b. The product Mb = (0.1, 0.21) mm cancels d exactly.',
       },
       {
         text: 'Rotation first gives (−3, 2) mm. Applying S then produces (−3.2, 2) mm. The alternative minus the specified answer is (−0.2, 0.3) mm.',
       },
       {
-        text: 'Use b and the two offsets b + (1, 0) mm and b + (0, 1) mm. The baseline fixes one value. Subtracting it from the other responses gives both columns per millimeter. Matching those data fixes the entire affine map.',
+        text: 'Use b and the two offsets b + (1, 0) mm and b + (0, 1) mm. The expected values are (0, 0), (0, 1) and (−1, −0.1) mm. Subtract the first response from each of the other two and divide by the 1 mm steps to recover both columns. The baseline then fixes d as the baseline response minus Mb. Together these data determine the whole affine calibration.',
       },
     ],
   },

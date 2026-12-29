@@ -45,7 +45,7 @@ export default {
       t('The remaining fraction is 0.25. The time is −20 ln(0.25) = 27.73 s.')],
       'Reaching 75% takes longer than one time constant.',[[-20*Math.log(.75),'That time leaves 75% of the original gap.']]),
     decide('A single-temperature body initially at 25 °C generates 30 W in 25 °C air. Its constant loss conductance is 3 W/K. When will it reach 40 °C?',[
-      ['At one time constant.','That is only about 63% of the rise to equilibrium.'],['It cannot reach the target under this model.','Its equilibrium is 35 °C and the solution approaches it from below.'],['After a sufficiently long finite wait.','At 40 °C the modeled loss would exceed the supplied power.']],1,'Check equilibrium first.',[
+      ['At one time constant.','That is only about 63% of the rise to equilibrium.'],['At no time in this model.','Its equilibrium is 35 °C and the solution approaches it from below.'],['After many time constants.','At 40 °C the modeled loss would exceed the supplied power.']],1,'Check equilibrium first.',[
       t('At steady state P = H(Teq − T∞). The maximum limiting temperature is 25 + 30/3 = 35 °C.')],
       'A higher measured temperature would challenge at least one assumption.')
   ],

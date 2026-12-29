@@ -56,9 +56,9 @@ export default {
       ],check:'Relative rotations remain free unless another connection restrains them.'},
     {kind:'choice',correct:1,options:[
         {text:'Two. Each gear can rotate independently.',feedback:'That would ignore the engaged contact relating their pitch motions.'},
-        {text:'One. Prescribing either angle determines the other locally.',feedback:'The gear relation removes one independent rotation from the two supported bodies.'},
+        {text:'One. Either gear sets the other angle.',feedback:'The gear relation removes one independent rotation from the two supported bodies.'},
         {text:'Zero. The tooth contact acts as a pin.',feedback:'A tooth contact supplies a local normal constraint while allowing sliding along the profiles.'},
-      ],prompt:'Two moving rigid circles are mounted on fixed axes and touch through an ideal external toothed gear mesh. Tooth contact stays engaged, with no backlash in the kinematic model. How many independent input rotations does this pair have?',hint:'Count the two revolute joints, then the speed relation imposed by the mesh.',
+      ],prompt:'Two external gears rotate on fixed axes. Contact stays engaged with no backlash. How many independent input rotations does this pair have?',hint:'Count the two revolute joints, then the speed relation imposed by the mesh.',
       solution:[
         {text:'Ground and two gears give six moving coordinates. The two fixed axes remove four.'},
         {text:'The engaged mesh adds one independent relation, leaving one input rotation.'},

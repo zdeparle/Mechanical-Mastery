@@ -45,7 +45,7 @@ export default {
       t('The water receives 1000 × 9.81 × 0.005 × 6 = 294.3 W. Input is 294.3/0.75 = 392.4 W.')],
       'The difference between input and useful output is 98.1 W.',[[294.3,'That is the hydraulic output. Include pump losses.']]),
     decide('A horizontal passive diffuser slows a steady incompressible stream. Pressure rises while total mechanical head falls. Which account is consistent?',[
-      ['Pressure rise proves energy was added by a hidden pump.','Velocity head can supply a static gain.'],['Dissipation makes a static pressure rise impossible.','Dissipation reduces the available gain but need not eliminate it.'],['Some kinetic head becomes pressure head and the remainder is dissipated.','The balance allows pressure recovery with a positive loss.']],2,'Separate the two grade lines.',[
+      ['The pressure recovery requires a hidden pump.','Velocity head can supply a static gain.'],['Dissipation makes a static pressure rise impossible.','Dissipation reduces the available gain but need not eliminate it.'],['Kinetic head supplies pressure rise and dissipation.','The balance allows pressure recovery with a positive loss.']],2,'Separate the two grade lines.',[
       t('The loss equals the drop in velocity head less the increase in pressure head for equal elevations and uniform flow.')],
       'A measured pressure rise larger than the available kinetic drop would require further investigation.')
   ],

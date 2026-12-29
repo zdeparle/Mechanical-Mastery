@@ -42,7 +42,7 @@ export default {
       t('The nearest multiple is 800 Hz. The apparent frequency is |750 − 800| = 50 Hz.')],
       'An answer above 200 Hz needs another fold.',[[350,'Subtracting one sample rate still leaves a value above the first Nyquist interval.']]),
     decide('A 920 Hz interference tone and a wanted 80 Hz component reach a 1000 samples/s converter. Which change can attenuate the interference while retaining the wanted band?',[
-      ['Apply a digital low-pass filter at 100 Hz after conversion.','The interference has already folded to 80 Hz.'],['Increase bit depth at the same rate.','More bins give finer amplitude resolution. The sampled times are unchanged.'],['Use an analog low-pass filter before conversion with verified attenuation at 920 Hz.','The higher-frequency input can be rejected before it folds onto the wanted tone.']],2,'Determine where each frequency appears in the sampled record.',[
+      ['Use a digital low-pass at 100 Hz after sampling.','The interference has already folded to 80 Hz.'],['Increase converter resolution at 1000 samples/s.','More bins give finer amplitude resolution. The sampled times are unchanged.'],['Use an analog filter to suppress 920 Hz before sampling.','The higher-frequency input can be rejected before it folds onto the wanted tone.']],2,'Determine where each frequency appears in the sampled record.',[
       t('The alias is |920 − 1000| = 80 Hz. At the analog input the two frequencies are still distinct.')],
       'Verify the filter’s gain and phase over the intended mechanical band.'),
     num('An ideal 12-bit converter has 4096 equal bins from 0 to 3.072 V. Find one bin width.','Bin width','mV',.75,.00005,'Divide span by bin count.',[

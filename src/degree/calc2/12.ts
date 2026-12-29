@@ -167,7 +167,7 @@ export default {
             'Magnitudes decrease to zero, so the alternating sum converges. Their positive sum diverges.',
         },
         {
-          text: 'Divergent because the magnitude sum diverges.',
+          text: 'Divergent.',
           feedback: 'The magnitude series alone leaves the signed case undecided. Use the sign pattern next.',
         },
       ],

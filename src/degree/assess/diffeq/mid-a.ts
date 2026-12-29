@@ -29,7 +29,7 @@ export default {
         {text:'It increases through 2 and approaches 5.',feedback:'The double root at 2 is still an equilibrium. Smoothness makes trajectories through that point unique.'},
         {text:'It decreases away from 2 toward lower values.',feedback:'For y below 2 both factors on the right are positive.'},
         {text:'It reaches 2 at finite time and remains there.',feedback:'The smooth autonomous law is locally unique at 2. A solution arriving at finite time would coincide with the equilibrium solution locally backward as well.'},
-        {text:'It increases toward 2 from below and never reaches it at finite time.',feedback:'The rate is positive up to 2. Uniqueness blocks crossing, and a lower limiting state would have positive derivative.'},
+        {text:'It rises toward 2 without reaching it.',feedback:'The rate is positive up to 2. Uniqueness blocks crossing, and a lower limiting state would have positive derivative.'},
       ],
       hint:'Plot the direction between successive equilibrium values. Decide whether a smooth solution can pass through an equilibrium in finite time.',
       solution:[
@@ -76,7 +76,7 @@ export default {
       correct:1,
       options:[
         {text:'A linear polynomial times each of cos(3t) and sin(3t)',feedback:'The operator annihilates the constant-amplitude harmonic terms and lowers the degree of each surviving polynomial by one.'},
-        {text:'t times a linear polynomial on each of cos(3t) and sin(3t)',feedback:'The homogeneous roots ±3i have multiplicity one. Multiplication by t shifts the trial past the resonant harmonic.'},
+        {text:'t times a separate linear polynomial on cos(3t) and sin(3t)',feedback:'The homogeneous roots ±3i have multiplicity one. Multiplication by t shifts the trial past the resonant harmonic.'},
         {text:'Constant multiples of t cos(3t) and t sin(3t)',feedback:'Applying the oscillator operator to these terms generates only constant-amplitude harmonics. The factor t on the forcing remains unmatched.'},
         {text:'A quadratic polynomial in t with no harmonic factor',feedback:'A constant-coefficient differential operator cannot turn a pure polynomial into a cosine forcing.'},
       ],

@@ -45,7 +45,7 @@ export default {
       t('The blackbody difference is 992.25 W/m². Multiplying by 0.80 × 0.10 gives 79.38 W.')],
       'The large enclosure sends energy back to the surface.',[[116.1216,'That is the emitted power before allowing for absorbed irradiation.']]),
     decide('A polished metal target appears warmer when a hot lamp moves into the reflected line of sight, while a bonded reference probe stays steady. Which effect should be checked first?',[
-      ['A change in the value of the Stefan–Boltzmann constant.','That constant does not depend on the surface.'],['A change in reflected background radiation within the camera band.','A low-emissivity opaque surface can return a large reflected component.'],['A sudden increase in the target area.','The area change is unsupported by the reported geometry.']],1,'List all the contributions to radiation leaving an opaque surface.',[
+      ['A change in the value of the Stefan–Boltzmann constant.','That constant does not depend on the surface.'],['The reflected background in the camera band.','A low-emissivity opaque surface can return a large reflected component.'],['A sudden increase in the target area.','The area change is unsupported by the reported geometry.']],1,'List all the contributions to radiation leaving an opaque surface.',[
       t('The camera sees reflected as well as emitted energy. Control the background and compare with a surface of known band emissivity at a verified temperature.')],
       'A spectral instrument needs an appropriate spectral model.')
   ],

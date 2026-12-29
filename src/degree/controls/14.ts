@@ -165,15 +165,15 @@ print([round(v, 4) for v in x])`,
       hint: 'The controller acts on the measurement, while the requirement is written for physical position.',
       options: [
         {
-          text: 'The perturbed sensor record alone.',
+          text: 'The perturbed sensor position at the check times.',
           feedback: 'It can differ from true position by the injected error.',
         },
         {
-          text: 'The simulated true position at the required times, with the perturbed signal retained separately.',
+          text: 'The simulated true position at the check times.',
           feedback: 'This distinguishes actual modeled tracking from what the controller observed.',
         },
         {
-          text: 'Only the final controller command.',
+          text: 'The controller command at the final check time.',
           feedback: 'A small final command need not imply a small position error.',
         },
       ],
@@ -211,15 +211,15 @@ print([round(v, 4) for v in x])`,
       hint: 'Ask whether the failed case has now influenced the controller selection.',
       options: [
         {
-          text: 'Keep the failed record as design evidence and evaluate a newly reserved case after freezing the revision.',
-          feedback: 'The old case informed the new gain and can no longer serve as its independent check.',
+          text: 'Test the frozen revision on a fresh reserved case.',
+          feedback: 'Keep the failed run. Once used for tuning, that case is development evidence. A new reserved case can check the frozen revision independently.',
         },
         {
-          text: 'Delete the failed record because the controller was changed.',
+          text: 'Remove the failed trial from the revised report.',
           feedback: 'Preserving failed trials is important for explaining how the design evolved.',
         },
         {
-          text: 'Repeat the identical deterministic calculation with the same inputs until it is independent.',
+          text: 'Repeat the same deterministic run with the final gains.',
           feedback: 'Repeated evaluation of identical data creates no new independent evidence.',
         },
       ],

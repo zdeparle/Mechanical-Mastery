@@ -44,10 +44,10 @@ export default {
           math: String.raw`U=\frac{Q^2}{2C}=\frac12 QV=\frac12 CV^2`,
         },
         {
-          text: 'For an isolated charged capacitor, Q stays fixed. Increasing C lowers both voltage and stored energy. For an ideal voltage source held at fixed V, the same change draws more charge and raises stored energy.',
+          text: 'For an isolated charged capacitor, Q stays fixed. Increasing C lowers both the voltage magnitude and the stored energy. The energy released in a lossless change equals the work of electrical attraction on the moving parts. For an ideal voltage source held at fixed V, the same change draws more charge and raises stored energy.',
         },
         {
-          text: 'With fixed Q, the force in the direction of a displacement coordinate x equals −dU/dx. With fixed V, the source supplies V dQ = V² dC. The field energy increases by V² dC/2, leaving the other half for mechanical work in a lossless quasistatic change.',
+          text: 'With fixed Q, the field force along x is −dU/dx = [Q²/(2C²)] dC/dx. Thus it points toward increasing C. With fixed V, the source supplies V dQ = V² dC. The field energy increases by V² dC/2, leaving the other half for mechanical work in a lossless quasistatic change.',
           math: String.raw`F_x=\frac12 V^2\frac{dC}{dx}\quad\text{at fixed voltage}`,
         },
         {
@@ -147,7 +147,7 @@ export default {
           feedback: 'Work is required to separate the attracting plates.',
         },
         {
-          text: 'It doubles because Q stays fixed and C halves.',
+          text: 'It doubles because energy varies as 1/C at fixed Q.',
           feedback: 'The energy Q²/(2C) increases as the gap opens.',
         },
       ],
@@ -170,14 +170,14 @@ export default {
         {
           value: 180,
           feedback:
-            'Charging begins at zero voltage. The average voltage during charging is half the final value.',
+            'At fixed capacitance, voltage grows linearly with accumulated charge. Its average over charge from zero to the final value is half the final voltage, even if the current varies in time.',
         },
       ],
       prompt:
         'An ideal 5 pF capacitor reaches 6 V from an initially uncharged state. Find final stored energy in pJ.',
       hint: 'Use half the capacitance times voltage squared.',
       solution: [{ text: 'U = 0.5·5·36 = 90 pJ using pF and V.' }],
-      check: 'The final charge is 30 pC. Multiplying by the average charging voltage 3 V gives 90 pJ.',
+      check: 'The final charge is 30 pC. Multiplying by the voltage averaged over charge, 3 V, gives 90 pJ.',
     },
     {
       kind: 'number',
@@ -201,15 +201,15 @@ export default {
       hint: 'Compare V dQ with d(CV²/2) at fixed V.',
       options: [
         {
-          text: 'The source provides twice the increase in stored field energy. The balance can do mechanical work.',
+          text: 'Half of the source work increases stored field energy.',
           feedback: 'The source supplies V² dC and the field gains V² dC/2.',
         },
         {
-          text: 'The field loses energy, so no source work is required.',
+          text: 'The field supplies the change without source work.',
           feedback: 'At fixed voltage an increasing capacitance stores more energy.',
         },
         {
-          text: 'All added source work must remain stored.',
+          text: 'All source work increases the stored field energy.',
           feedback: 'This would leave no work available to the force in the moving coordinate.',
         },
       ],
@@ -237,7 +237,7 @@ export default {
         text: 'The gaps are 160 and 240 μm. Capacitances are 11.0625 and 7.375 pF. The difference divided by the sum is 0.2 and the ideal readout returns +40 μm.',
       },
       {
-        text: 'The added terms change only the sum. Measured difference 3.6875 pF divided by 22.4375 pF gives an indicated displacement about +32.87 μm and a bias about −7.13 μm. Subtract 2 pF from each raw reading before normalization.',
+        text: 'For a common stray capacitance Cₛ the signed numerator is unchanged, while the denominator grows by 2Cₛ. The indicated position is the true position times (C₊ + C₋)/(C₊ + C₋ + 2Cₛ). Measured difference 3.6875 pF divided by 22.4375 pF gives an indicated displacement about +32.87 μm and a bias about −7.13 μm. Subtract 2 pF from each raw reading before normalization.',
       },
       {
         text: 'Equal additive terms leave the zero-position numerator at zero. Test at a known finite displacement such as +40 μm, and reverse the position to check whether the error reverses as expected.',

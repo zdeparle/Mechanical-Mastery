@@ -271,16 +271,16 @@ export default {
       math: String.raw`\int_0^{\pi/2} x\sin x\,dx`,
       options: [
         {
-          text: 'Zero, since the boundary term vanished.',
+          text: 'Zero, since the boundary term vanishes.',
           feedback: 'The product is just one contribution. The derivative of x is nonzero.',
         },
         {
-          text: 'The negative of the cosine integral.',
+          text: 'The integral of −cos x from 0 to π/2.',
           feedback:
             'The antiderivative of sine is negative cosine. Combine that sign with the subtraction in the formula.',
         },
         {
-          text: 'The positive cosine integral.',
+          text: 'The integral of cos x from 0 to π/2.',
           feedback: 'The two minus signs cancel. The remaining integral gives all of the area.',
         },
       ],

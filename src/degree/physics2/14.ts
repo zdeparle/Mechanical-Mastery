@@ -24,11 +24,11 @@ export default {
           text: 'Consider a uniformly illuminated slit of width a with coherent monochromatic light at normal incidence. In the far field, the phase at angle θ varies linearly across the slit. A strip at transverse coordinate x contributes a factor exp(i2πx sin θ/λ).',
         },
         {
-          text: 'Integrate that complex amplitude from −a/2 to +a/2 and divide by its on-axis value. The result is sin β divided by β. Intensity is proportional to its squared magnitude.',
+          text: 'Integrate that complex amplitude from −a/2 to +a/2 and divide by its on-axis value. Opposite strips cancel the imaginary parts. Write q = 2π sin θ/λ. The real part is (1/a) times the integral of cos(qx), which gives 2 sin(qa/2)/(qa). With β = qa/2 this becomes sin β divided by β. Intensity is proportional to its squared magnitude.',
           math: String.raw`\beta=\frac{\pi a\sin\theta}{\lambda},\qquad \frac{I(\theta)}{I(0)}=\left(\frac{\sin\beta}{\beta}\right)^2`,
         },
         {
-          text: 'At the center use the limit one. Minima occur at a sin θ = mλ for nonzero integer m with an allowed sine. The central bright region spans the two first minima. A smaller opening produces a wider angular spread.',
+          text: 'At the center use the limit one. Minima occur at a sin θ = mλ for nonzero integer m with an allowed sine. When a ≥ λ, the first minima satisfy sin θ = ±λ/a and bound the central bright region. A smaller opening produces a wider angular spread. For a < λ the scalar formula has no first zero at a propagating angle.',
         },
         {
           text: 'For many equally spaced slits at pitch d, contributions from neighboring centers reinforce where d sin θ = mλ. This grating relation identifies principal directions. The single-slit envelope can suppress a nominal order if its direction coincides with a slit minimum.',
@@ -113,7 +113,7 @@ export default {
         },
       ],
       check:
-        'A reversal affects net displacement and total travel differently. Neither value establishes an absolute coordinate without an origin.',
+        'The counts represent edge crossings. A stage can reverse between edges, adding travel that no counter records. The two answers here describe the ideal count model. An origin is still needed for an absolute coordinate.',
     },
   ],
   practice: [
@@ -138,7 +138,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'An ideal circular exit pupil is reduced to half its diameter while wavelength and image distance remain fixed. How does the first-minimum radius change?',
+        'In a paraxial diffraction model an ideal circular exit pupil is reduced to half its diameter. Wavelength and image distance stay fixed. How does the first-minimum radius change?',
       hint: 'Use the inverse dependence of angular diffraction scale on aperture diameter.',
       options: [
         { text: 'It halves.', feedback: 'A smaller aperture spreads a point image farther.' },
@@ -147,7 +147,7 @@ export default {
           feedback: 'The radius is proportional to λz/D under the stated approximation.',
         },
         {
-          text: 'It stays unchanged because geometric focus is unchanged.',
+          text: 'It stays fixed.',
           feedback: 'A geometric focus alone does not determine the diffraction pattern.',
         },
       ],
@@ -187,11 +187,11 @@ export default {
           feedback: 'The concern is the detector sampling relative to the image phase.',
         },
         {
-          text: 'The detector must report twice the true modulation.',
+          text: 'The reading doubles the true modulation.',
           feedback: 'The sampled modulation depends on relative phase.',
         },
         {
-          text: 'A phase choice can put every sample at the mean signal.',
+          text: 'A phase choice places all samples at the mean.',
           feedback: 'At the two-sample limit successive samples can alternate between two zero crossings.',
         },
       ],
@@ -240,7 +240,7 @@ export default {
         text: 'Four-edge counting gives 10 μm per count. At 0.30 m/s, channel frequency is 7500 Hz and the total rate is 30000 edges/s, exceeding 25000.',
       },
       {
-        text: 'The ideal rate limit is 25000·10 μm/s = 0.25 m/s without margin. Compare signed counts against an independent displacement reference over repeated forward and reverse moves to assess scale errors, lost edges and repeatability.',
+        text: 'The ideal rate limit is 25000·10 μm/s = 0.25 m/s without margin. Traverse the same reference positions in both directions at several speeds within the rate limit. At each point record count-based displacement minus an independent reference reading. A repeatable error accumulating with distance suggests a scale factor. A complete count step appearing after faster motion warrants a check for dropped edges. Include reference uncertainty and repeated-run scatter.',
       },
     ],
   },

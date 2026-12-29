@@ -41,8 +41,8 @@ export default {
     num('An ideal gas changes from 300 K and 100 kPa absolute to 400 K and 200 kPa absolute. Use cp = 1.005 and R = 0.287 kJ/(kg·K). Compute Δs.','Specific entropy change','kJ/(kg·K)',1.005*Math.log(400/300)-.287*Math.log(2),.0002,'Subtract the pressure logarithm from the thermal term.',[
       t('Use 1.005 ln(400/300) − 0.287 ln(200/100) = 0.09019 kJ/(kg·K).')],
       'A separate heat balance is needed to isolate the generated part.'),
-    decide('An object cools, with a measured entropy change of −2 J/K. Which statement is justified?',[
-      ['The process violates the second law.','The object may export entropy by heat transfer.'],['Exactly 2 J/K must have been generated internally.','The heat and boundary temperatures have yet to be accounted for.'],['Assess the entropy transfer before judging the generation term.','A negative change of the object alone is compatible with positive generation.']],2,'Is the object an isolated system?',[
+    decide('A closed body cools with an entropy change of −2 J/K. Which statement is justified?',[
+      ['The process violates the second law.','The object may export entropy by heat transfer.'],['Internal generation is exactly 2 J/K.','The heat and boundary temperatures have yet to be accounted for.'],['The entropy transfer is needed to find generation.','A negative change of the object alone is compatible with positive generation.']],2,'Is the object an isolated system?',[
       t('For the object, subtract entropy transferred with heat from its entropy change to obtain generation. For an isolated combination, include the receiving surroundings.')],
       'Entropy change and entropy generation have different sign restrictions.'),
     num('An insulated steady device generates 0.120 kW/K of entropy. At reference environment 295 K, find the exergy destruction rate.','Exergy destruction','kW',35.4,.01,'Multiply by the reference temperature in kelvins.',[

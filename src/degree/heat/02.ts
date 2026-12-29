@@ -44,7 +44,7 @@ export default {
     num('A long cylindrical wire is coated with insulation of conductivity 0.060 W/(m·K). With constant external h = 20 W/(m²·K) and negligible radiation, find the critical outer radius.','Critical radius','mm',3,.002,'Set the derivative of cylindrical conduction plus outer convection resistance to zero.',[
       t('The critical radius is 0.060/20 = 0.003 m, or 3.0 mm.')],
       'This is an outer radius. Coating thickness depends on the bare radius.'),
-    decide('A cylindrical shell has no internal heat generation. Its steady radial heat flow crosses surfaces of radii r and 3r over equal lengths. How does the local flux magnitude at 3r compare?',[
+    decide('A cylindrical shell carries steady, purely radial heat flow with no internal generation. Over equal lengths, how does the mean heat flux magnitude at radius 3r compare with that at r?',[
       ['It is one third as large.','The same heat rate crosses three times the area.'],['It is the same.','Only the integrated rate stays constant.'],['It is one ninth as large.','The squared area ratio applies to a spherical surface.']],0,'Use the surface area perpendicular to heat flow.',[
       t('For the cylinder q″ = Q̇/(2πrL). Tripling the radius divides this flux by three.')],
       'The temperature slope falls in the same proportion when k is constant.')

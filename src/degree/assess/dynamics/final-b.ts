@@ -6,11 +6,11 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'A uniform planar annulus is cut from a single material. An analyst proposes finding the inertia about a parallel off-center axis by adding the full product of total mass and distance squared to the catalog inertia. The catalog axis is perpendicular to the annulus plane and passes through a point on the outer rim. What additional condition or step is essential?',
+      prompt:'A uniform planar annulus has a catalog inertia about a perpendicular axis through a point on its outer rim. A target axis parallel to it lies farther out on the same radius. An analyst adds mass times squared separation of the two axes to the catalog value. Which step is needed to find the target inertia?',
       correct:3,
       options:[
         {text:'The proposed shift is valid for any pair of parallel axes as long as the distance is perpendicular to both.',feedback:'The simple positive shift begins at a mass-center axis. The catalog value already contains an offset.'},
-        {text:'The proposed shift is always valid because an annulus has radial symmetry.',feedback:'Radial symmetry places the mass center at the geometric center. It does not move that center onto a rim axis.'},
+        {text:'Use radial symmetry to justify the proposed shift directly.',feedback:'Radial symmetry places the mass center at the geometric center. It does not move that center onto a rim axis.'},
         {text:'Subtract mass times the squared distance between the two axes for every shift toward the center.',feedback:'The difference of squared distances to the mass center is generally different from the squared distance between the axes.'},
         {text:'Recover the mass-center inertia, then add the shift from that axis to the target.',feedback:'Removing the old center offset and adding the new one preserves the correct reference for the parallel-axis theorem.'},
       ],
@@ -121,7 +121,7 @@ export default {
       options:[
         {text:'It is a circular orbit because tangential acceleration is zero.',feedback:'Tangential acceleration vanishes on a circular orbit but the required inward acceleration remains nonzero.'},
         {text:'It is a circular orbit if U has a local minimum there.',feedback:'The centrifugal term enters the effective radial potential when angular momentum is nonzero. A minimum of U alone cannot supply the needed force.'},
-        {text:'It is not a circular orbit because radial force vanishes while an inward force is required.',feedback:'For a nonzero transverse speed the centripetal acceleration cannot come from a vanishing radial potential gradient.'},
+        {text:'No circular orbit is possible with zero radial force.',feedback:'For a nonzero transverse speed the centripetal acceleration cannot come from a vanishing radial potential gradient.'},
         {text:'The answer depends on the choice of zero for potential energy.',feedback:'An additive energy constant has no effect on force or the derivative of the effective potential.'},
       ],
       hint:'Require zero radial coordinate acceleration and constant nonzero transverse speed. Compare the inward force needed with the derivative of U.',
@@ -153,7 +153,7 @@ export default {
       correct:1,
       options:[
         {text:'Shaft reaction and motor torque both vanish at dead center.',feedback:'The horizontal pin force remains nonzero. A balanced rotor needs a reaction to oppose it.'},
-        {text:'Motor torque is zero at that instant, but the shaft reaction is nonzero.',feedback:'The pin force line crosses the shaft and contributes no moment. Translational equilibrium of the balanced crank still requires a shaft force.'},
+        {text:'Motor torque vanishes and the shaft reaction balances the pin force.',feedback:'The pin force line crosses the shaft and contributes no moment. Translational equilibrium of the balanced crank still requires a shaft force.'},
         {text:'Motor torque equals pin force times full crank radius and the bearing reaction is zero.',feedback:'The full radius is not the perpendicular lever arm at dead center. The rotor center is stationary.'},
         {text:'The finite pin force requires finite drive power even with zero yoke speed.',feedback:'The pin velocity is perpendicular to its horizontal contact force at dead center. Instantaneous power from that contact vanishes.'},
       ],
@@ -199,7 +199,7 @@ export default {
       prompt:'A 12 kg cart moves right at 4 m/s. At one instant it receives material at 2 kg/s moving right at 7 m/s in the ground frame, and releases material at 2 kg/s moving left at 1 m/s in the same frame. There are no other external horizontal forces. Which instantaneous momentum statement is correct?',
       correct:0,
       options:[
-        {text:'Net momentum flux into the cart is +16 N, so acceleration is +4/3 m/s².',feedback:'Equal mass rates make cart mass constant, but the two stream velocities differ. Their signed momentum fluxes give 2(7) − 2(−1).'},
+        {text:'Acceleration is +4/3 m/s² because the net momentum influx is +16 N.',feedback:'Equal mass rates make cart mass constant, but the two stream velocities differ. Their signed momentum fluxes give 2(7) − 2(−1).'},
         {text:'Net momentum flux is zero because the incoming and outgoing mass rates agree.',feedback:'Mass conservation alone cannot cancel fluxes carrying different velocities.'},
         {text:'Net momentum flux is +12 N because the two speed magnitudes differ by 6 m/s.',feedback:'The departing velocity is negative. Keep that sign when subtracting outward momentum flux.'},
         {text:'Acceleration is zero because both streams are internal to the cart.',feedback:'The given velocities describe material crossing the cart boundary. Transfers therefore enter the cart momentum balance.'},
@@ -246,10 +246,10 @@ export default {
       prompt:'A rigid body rotates freely about its mass center with zero applied moment. Its principal inertias are unequal and its instantaneous angular velocity has components along more than one principal axis. Which conclusion is generally valid?',
       correct:3,
       options:[
-        {text:'Every angular velocity component remains constant in body axes.',feedback:'Euler’s transport term can be nonzero for a spin that mixes distinct principal directions.'},
-        {text:'The angular momentum vector turns in inertial space because the principal axes turn.',feedback:'The time derivative of angular momentum in inertial space equals the applied moment, which is zero.'},
+        {text:'Angular velocity stays fixed when expressed in body axes.',feedback:'Euler’s transport term can be nonzero for a spin that mixes distinct principal directions.'},
+        {text:'Angular momentum follows the principal axes as they turn in space.',feedback:'The time derivative of angular momentum in inertial space equals the applied moment, which is zero.'},
         {text:'Rotational kinetic energy decreases as the body seeks a principal axis.',feedback:'Without external moment or internal dissipation in this rigid model there is no mechanism to remove rotational energy.'},
-        {text:'Angular momentum stays fixed in inertial space while its body components may change.',feedback:'The body basis rotates. A vector fixed in inertial space can therefore have changing components along the body axes.'},
+        {text:'Inertial angular momentum stays fixed with changing body components.',feedback:'The body basis rotates. A vector fixed in inertial space can therefore have changing components along the body axes.'},
       ],
       hint:'Compare the inertial derivative of angular momentum with the derivative of its components seen in rotating axes.',
       solution:[
@@ -275,12 +275,12 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A planar rigid body translates and spins freely on a smooth horizontal table. A motor applies a pure couple of constant positive moment, with no net force in the plane. The body initially has clockwise spin and nonzero center speed. What occurs before its spin first reaches zero?',
+      prompt:'A rigid body spins clockwise and translates on a smooth horizontal table. A pure counterclockwise couple of constant nonzero magnitude is applied, with no net horizontal force. What happens before the initial spin reaches zero?',
       correct:2,
       options:[
         {text:'The center slows and the spin rate remains fixed.',feedback:'A pure couple contributes no net force but changes angular momentum about the mass center.'},
         {text:'Total kinetic energy increases because applied moment is positive.',feedback:'Mechanical power from a couple is moment times signed angular velocity. Here the product is negative initially.'},
-        {text:'Center velocity stays fixed and rotational kinetic energy decreases.',feedback:'The moment gives positive angular acceleration against clockwise spin, reducing its magnitude while translation is unchanged.'},
+        {text:'Center velocity is constant and spin energy decreases.',feedback:'The moment gives positive angular acceleration against clockwise spin, reducing its magnitude while translation is unchanged.'},
         {text:'The center follows a curved path because angular momentum changes.',feedback:'The acceleration of the mass center follows the resultant force. A pure couple changes rotation independently.'},
       ],
       hint:'Use separate mass-center and moment balances. Take the sign of angular velocity into account when evaluating power.',

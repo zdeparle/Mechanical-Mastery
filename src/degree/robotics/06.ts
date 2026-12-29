@@ -44,7 +44,7 @@ print(round((x(q+h)-x(q-h))/(2*h), 5))`,output:'-0.3',explain:'A positive elbow 
       ],check:'The centered derivative should approach the analytical value as h decreases until subtractive roundoff starts to dominate.'},
   ],
   practice:[
-    {kind:'number',label:'Jacobian determinant in m² per rad²',unit:'',value:0.06,abs:0.00005,slips:[
+    {kind:'number',label:'Jacobian determinant',unit:'m²/rad²',value:0.06,abs:0.00005,slips:[
         {value:0.12,feedback:'This would be the determinant at a right-angle elbow.'},
       ],prompt:'An ideal planar position task uses lengths 0.40 and 0.30 m at q₁ = 70° and q₂ = 30°. Find the signed determinant in m² per rad².',hint:'A rigid rotation of the entire posture preserves oriented area in the plane.',
       solution:[
@@ -55,7 +55,7 @@ print(round((x(q+h)-x(q-h))/(2*h), 5))`,output:'-0.3',explain:'A positive elbow 
         {text:'A nonzero purely horizontal velocity.',feedback:'Both columns have zero horizontal component at this posture.'},
         {text:'A small vertical velocity.',feedback:'Either revolute joint can generate a tangential vertical contribution.'},
         {text:'Zero velocity with both joints stationary.',feedback:'Stationary joints always give zero velocity for this fixed-base kinematic map.'},
-      ],prompt:'A straight horizontal arm has both revolute axes perpendicular to the plane. Which endpoint velocity is impossible at first order?',hint:'Each column is perpendicular to a radius from its own joint to the endpoint.',
+      ],prompt:'A fixed-base planar arm is fully extended horizontally in a vertical plane. Two revolute axes are normal to the plane. What velocity of the second link tip is impossible at first order?',hint:'Each column is perpendicular to a radius from its own joint to the endpoint.',
       solution:[
         {text:'At extension along x, each radius points along x.'},
         {text:'Both columns lie in the y direction, so no finite first-order joint-rate combination produces horizontal motion.'},

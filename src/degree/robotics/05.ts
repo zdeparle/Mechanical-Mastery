@@ -47,10 +47,10 @@ export default {
         {text:'The principal positive relative angle is 60°.'},
       ],check:'Two equal link vectors separated by 60° sum to a vector of magnitude √3 times either length.'},
     {kind:'choice',correct:2,options:[
-        {text:'Return q₂ = 0° and label the requested target reached.',feedback:'That projects the target onto the workspace boundary and hides the position error.'},
-        {text:'Select the negative elbow branch.',feedback:'The sine expression is non-real for both signs at the supplied D.'},
-        {text:'The given point is beyond the ideal arm’s radial reach.',feedback:'A value this far above one indicates a geometric mismatch in the checked data.'},
-      ],prompt:'For a requested target the computed D is 1.12 even after checking units and calibration. What should an inverse solver report?',hint:'A real elbow angle must have a cosine inside a bounded interval.',
+        {text:'It is reachable with q₂ = 0°.',feedback:'That projects the target onto the workspace boundary and hides the position error.'},
+        {text:'It needs the negative elbow branch.',feedback:'The sine expression is non-real for both signs at the supplied D.'},
+        {text:'It lies beyond full extension.',feedback:'A value this far above one indicates a geometric mismatch in the checked data.'},
+      ],prompt:'For a fixed-base planar two-link arm the cosine law gives D = cos(q₂) = 1.12 at the requested point, even after checking units and calibration. What should the solver report?',hint:'A real elbow angle must have a cosine inside a bounded interval.',
       solution:[
         {text:'The target radius exceeds a + b under the given geometry.'},
         {text:'A planner could separately propose a new base location or an explicitly relaxed target.'},

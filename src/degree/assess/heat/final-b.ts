@@ -24,7 +24,7 @@ export default {
       prompt:'A vertical surface warmer than still air produces an upward buoyant boundary layer. An externally driven parallel stream can be directed either upward or downward at the same speed. A screening calculation gives |Ri| near one for both. Which interpretation is justified?',
       correct:0,
       options:[
-        {text:'Upward and downward runs can differ because buoyancy assists one and opposes the other. Direction-sensitive evidence is needed.',feedback:'The magnitude only establishes comparable forcing scales. It does not encode the relative direction.'},
+        {text:'Buoyancy aids one flow and opposes the other, so rates may differ.',feedback:'The magnitude only establishes comparable forcing scales. It does not encode the relative direction.'},
         {text:'Both runs must have identical heat transfer because their Reynolds numbers agree.',feedback:'At comparable buoyant and forced scales the orientation relative to gravity matters.'},
         {text:'The downward run must have zero transfer because |Ri| equals one.',feedback:'The ratio compares scales. It is not an exact pointwise cancellation of velocity or heat flux.'},
         {text:'Natural convection alone suffices for both runs because the panel is vertical.',feedback:'The imposed stream has comparable strength according to the given screen.'},
@@ -213,12 +213,12 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'A small opaque diffuse gray sensor is inside a large isothermal black enclosure with no intervening surface. The sensor sees only the enclosure. The two surfaces have different areas. Which radiation statement is correct?',
+      prompt:'A small opaque diffuse gray sensor with emissivity between zero and one, excluding both endpoints, sees only a larger isothermal black enclosure. Assume a transparent gap. Which statement is correct?',
       correct:2,
       options:[
-        {text:'Both view factors must be one because these are the only two physical surfaces.',feedback:'The concave enclosure can see itself. Reciprocity also accounts for unequal areas.'},
+        {text:'Each factor equals one in the two-surface enclosure.',feedback:'The concave enclosure can see itself. Reciprocity also accounts for unequal areas.'},
         {text:'The sensor receives irradiation equal to its own emissivity times the enclosure’s blackbody emissive power.',feedback:'The incident irradiation is set by the enclosure. Sensor absorptivity acts after radiation arrives.'},
-        {text:'The sensor-to-enclosure view factor is one, and the reverse factor is the sensor area divided by enclosure area.',feedback:'This satisfies area-weighted reciprocity and leaves the remainder for enclosure self-view.'},
+        {text:'Sensor-to-wall factor is one and wall-to-sensor factor is sensor area over wall area.',feedback:'This satisfies area-weighted reciprocity and leaves the remainder for enclosure self-view.'},
         {text:'The smaller sensor sees only its own area fraction of the enclosure radiation.',feedback:'The sensor faces the full enclosing field. The small reverse view controls the fraction leaving the enclosure toward the sensor.'},
       ],
       hint:'Apply reciprocity with the view factor specified from the sensor side.',
@@ -261,11 +261,11 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'A report uses a local flat-plate relation Nuₓ = 0.332 Reₓ¹ᐟ² Pr¹ᐟ³ evaluated at x = L. It multiplies that coefficient converted to h by the whole area of one exposed face and a constant wall excess temperature. Assume the local laminar law is valid from the leading edge and properties are fixed. Which correction is appropriate?',
+      prompt:'A rectangular plate of constant width is heated uniformly in temperature. The local law Nuₓ = 0.332 Reₓ¹ᐟ² Pr¹ᐟ³ is valid from the leading edge with fixed properties. A report uses h at x = L for the entire exposed face at constant wall excess temperature. What correction is needed?',
       correct:0,
       options:[
-        {text:'Double the predicted heat rate because the mean h is twice the trailing-edge h.',feedback:'The local coefficient falls with x to the negative one-half power. Its integral gives the factor two.'},
-        {text:'Halve the rate because only one plate face is exposed.',feedback:'The given rate already uses the intended one-face area. The problem is spatial averaging.'},
+        {text:'Double the rate because mean h is twice h at L.',feedback:'The local coefficient falls with x to the negative one-half power. Its integral gives the factor two.'},
+        {text:'Halve the rate because the second plate face is shielded.',feedback:'The given rate already uses the intended one-face area. The problem is spatial averaging.'},
         {text:'Keep the rate because the trailing edge has the highest Nusselt number.',feedback:'The conversion from Nuₓ to hₓ divides by x. The trailing edge has the lowest h in this model.'},
         {text:'Multiply the rate by the length because the Nusselt number is dimensionless.',feedback:'The report has already converted to h. Multiplying power by another length changes its units.'},
       ],

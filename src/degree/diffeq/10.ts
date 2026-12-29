@@ -24,7 +24,7 @@ export default {
           text: 'Write a homogeneous linear equation in the form y″ + p(x)y′ + q(x)y = 0 wherever the leading coefficient is nonzero. Cancel any removable common factor when classifying the normalized coefficients and check the original equation at the point.',
         },
         {
-          text: 'An ordinary point a is one where both normalized coefficients are analytic. A power series in z = x − a can then represent the solution for either initial value. The two leading coefficients are y(a) and y′(a).',
+          text: 'An ordinary point a is one where both normalized coefficients are analytic. A power series in z = x − a then represents the unique local solution for each prescribed pair of initial values. The two leading coefficients are y(a) and y′(a).',
         },
         {
           text: 'A disk in the complex plane free of coefficient singularities about an ordinary point provides a guaranteed region of convergence for the solution series. A particular solution may extend farther. A real denominator that never vanishes on the real line can still have complex zeros limiting the guarantee.',
@@ -60,7 +60,7 @@ export default {
           text: 'At a singular point z = 0, inspect zp and z²q. When both extend analytically there, the singular point is regular. Otherwise the standard regular-singular argument does not apply.',
         },
         {
-          text: 'For positive z try a Frobenius series with nonzero leading coefficient. Set p₀ and q₀ to the limiting values of zp and z²q. The lowest-power equation determines the possible exponents.',
+          text: 'For positive z try a Frobenius series with nonzero leading coefficient. Set p₀ and q₀ to the limiting values of zp and z²q. Multiply the equation by z². For a leading term a₀zʳ, the three contributions to the coefficient of zʳ are a₀r(r − 1), p₀a₀r and q₀a₀. Their sum must vanish. Dividing by a₀ gives the indicial equation.',
           math: String.raw`y=z^r\sum_{n=0}^\infty a_n z^n,\qquad r(r-1)+p_0r+q_0=0`,
         },
         {
@@ -178,19 +178,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'The normalized coefficients of a linear homogeneous equation contain 1/(1 + x²) and are analytic elsewhere. What radius about zero is guaranteed by their nearest singularities?',
+        'One coefficient in a normalized linear equation is 1/(1 + x²). The others are analytic for every complex x. What radius of convergence about zero follows from the coefficient singularities alone?',
       hint: 'Look for zeros of the denominator over the complex numbers.',
       options: [
         {
-          text: 'Infinite, since there is no real zero.',
+          text: 'An infinite radius.',
           feedback: 'The complex zeros ±i are each one unit away.',
         },
         {
-          text: 'Zero, because there is a denominator.',
+          text: 'A radius of zero.',
           feedback: 'At zero the denominator is one and the coefficient is analytic.',
         },
         {
-          text: 'One, although a particular solution could extend farther.',
+          text: 'A radius of one.',
           feedback:
             'The open unit disk contains no coefficient singularities. Its boundary meets both complex poles.',
         },
@@ -229,7 +229,7 @@ export default {
     ],
     review: [
       {
-        text: 'Expanding gives (1 + x)y″ + y′ − y = 0. Combine x times the second derivative with the first derivative to get the middle term in the recurrence.',
+        text: 'Expanding gives (1 + x)y″ + y′ − y = 0. At degree n, xy″ contributes n(n + 1)aₙ₊₁ and y′ contributes (n + 1)aₙ₊₁. Their sum is (n + 1)²aₙ₊₁. This includes n = 0, where the first contribution vanishes.',
         math: String.raw`(n+2)(n+1)a_{n+2}+(n+1)^2a_{n+1}-a_n=0`,
       },
       {

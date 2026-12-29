@@ -42,7 +42,7 @@ export default {
           text: 'For an autonomous equation y′ = f(y), draw conclusions using the sign of f at each state. Mark its zeros and any boundaries of the physical domain. On intervals of positive rate the state increases, and on intervals of negative rate it decreases.',
         },
         {
-          text: 'If the directions point toward an isolated equilibrium on both sides, nearby trajectories approach it. If they point away, it is unstable. A state attracting from only one side can still be unstable to an arbitrarily small disturbance on the other side.',
+          text: 'For a continuous rate law, arrows pointing toward an isolated equilibrium from both sides indicate attraction. To see why, follow a nearby increasing trajectory below the equilibrium. If it leveled off short of the root, its limiting rate would still be positive, which prevents it from leveling off. If they point away, it is unstable. A state attracting from only one side can still be unstable to an arbitrarily small disturbance on the other side.',
         },
         {
           text: 'At a differentiable equilibrium y*, a small disturbance η obeys the following first-order approximation.',
@@ -94,7 +94,7 @@ export default {
         'A normalized occupied fraction y obeys y′ = 0.8y(1 − y) with time in minutes. Start at y = 0.2. Find the time to y = 0.8 and classify the two equilibria.',
       steps: [
         {
-          text: 'The roots are zero and one. For 0 < y < 1 the rate is positive. At nearby states just above one the rate would be negative. Zero repels positive disturbances and one attracts.',
+          text: 'The roots are zero and one. For 0 < y < 1 the rate is positive. Within the physical range from zero to one, small positive disturbances grow away from zero and solutions below one rise toward it. Extending the mathematical law just above one gives a negative rate, although occupancy there has no physical meaning.',
         },
         {
           text: 'Separate within the interval (0, 1). Partial fractions give the ratio of occupied to unoccupied fraction.',
@@ -199,13 +199,13 @@ export default {
       hint: 'Test one point on each side of the squared factor.',
       options: [
         {
-          text: 'The equilibrium attracts from below and repels from above.',
+          text: 'States approach from below and escape from above.',
           feedback:
             'The rate is positive on both sides. States below rise toward two and states above rise away.',
         },
-        { text: 'Both sides approach it.', feedback: 'An initial value just above two increases.' },
+        { text: 'States from below and above approach 2.', feedback: 'An initial value just above two increases.' },
         {
-          text: 'Every nearby state remains fixed.',
+          text: 'States below and above 2 stay fixed.',
           feedback: 'Only the zero of the squared factor has zero rate.',
         },
       ],
@@ -251,7 +251,7 @@ export default {
     ],
     review: [
       {
-        text: 'The initial slope gives a = 0.5 s⁻¹ and b = 1/24 rad⁻¹ with angle in radians. Separation yields ω = 12 exp(−t/2) for the first and ω = 12/(1 + t/2) for the second.',
+        text: 'The initial slope gives a = 0.5 s⁻¹ and b = 1/24 rad⁻¹ with angle in radians. For the linear law, d ln(ω/ω₀)/dt = −a, so ω = 12 exp(−t/2) in rad/s. For the quadratic law, d(1/ω)/dt = b. Thus 1/ω = 1/12 + t/24 and ω = 12/(1 + t/2) when t is in seconds.',
       },
       {
         text: 'At 2 s the predictions are about 4.415 and 6 rad/s. Only 6 lies in [5.9, 6.3] rad/s. This observation rules out the first fitted law under the stated assumptions, while more data are needed to validate the second over other speeds.',

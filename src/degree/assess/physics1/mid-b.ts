@@ -95,7 +95,7 @@ export default {
         {text:'At F/k, with zero net force.',feedback:'The force vanishes there, but the particle has gained speed on the way.'},
         {text:'At F/k, with net force to the left.',feedback:'At that position the spring force exactly balances the applied force.'},
         {text:'At 2F/k, with net force to the left.',feedback:'The work supplied equals the stored spring energy and the spring force has grown to twice the drive.'},
-        {text:'There is no turning point because the applied force stays on.',feedback:'The spring force grows with displacement. Its stored energy eventually grows faster than the applied work.'},
+        {text:'No turn, with a persistent force to the right.',feedback:'The spring force grows with displacement. Its stored energy eventually grows faster than the applied work.'},
       ],
       hint:'Compare the work of the constant force with the rise in spring energy. The kinetic energy vanishes at either turning point.',
       solution:[
@@ -125,10 +125,10 @@ export default {
       prompt:'A ball is thrown from an elevator platform that continues upward at a constant 3 m/s. The ball leaves at 8 m/s upward and 5 m/s east relative to that platform. Compare the time of maximum height above the moving platform with the time of maximum height above the ground. Ignore drag and take g = 10 m/s². Which statement holds?',
       correct:3,
       options:[
-        {text:'Both maxima occur at 0.8 s because gravity is the same in both frames.',feedback:'Equal accelerations do not imply equal initial velocities.'},
-        {text:'The ground observer sees the first maximum, at 0.8 s.',feedback:'The ground observer sees an additional upward velocity from the elevator.'},
-        {text:'Both maxima occur at 1.1 s because the elevator is moving uniformly.',feedback:'Maximum height relative to the elevator occurs when the ball and platform share a vertical velocity.'},
-        {text:'The relative maximum comes at 0.8 s, then the ground-frame maximum at 1.1 s.',feedback:'Each observer sets a different initial vertical velocity and measures the same gravitational acceleration.'},
+        {text:'Platform maximum at 0.8 s, ground maximum at 0.8 s.',feedback:'Equal accelerations do not imply equal initial velocities.'},
+        {text:'Platform maximum at 1.1 s, ground maximum at 0.8 s.',feedback:'The ground observer sees an additional upward velocity from the elevator.'},
+        {text:'Platform maximum at 1.1 s, ground maximum at 1.1 s.',feedback:'Maximum height relative to the elevator occurs when the ball and platform share a vertical velocity.'},
+        {text:'Platform maximum at 0.8 s, ground maximum at 1.1 s.',feedback:'Each observer sets a different initial vertical velocity and measures the same gravitational acceleration.'},
       ],
       hint:'Write the vertical velocity seen in each frame and find its zero. Horizontal speed does not set the time of maximum height.',
       solution:[

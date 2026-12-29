@@ -16,6 +16,7 @@ export default {
       solution:[
         {text:'With zero displacement at the origin, solve for two coefficients.',math:String.raw`u=ax+by,\qquad 40a+10b=0.075,\quad 10a+30b=0.005`},
         {text:'Eliminate b using the second equation.',math:String.raw`110a=0.220,\quad \varepsilon_x=a=0.002`},
+        {text:'The coefficient a is the x derivative at fixed y. It is a length ratio in mm/mm. Express it in microstrain by multiplying by one million.',math:String.raw`\varepsilon_x=0.002\ \mathrm{mm/mm}=2000\ \mu\varepsilon`},
       ],
       check:'The recovered y gradient is −0.0005. Substituting both gradients reproduces the displacement at each corner.',
     }},
@@ -38,7 +39,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'For a smooth elastic problem the computed strain energies are 4.62, 4.89 and 4.98 J on three similar meshes with successive size ratio 2. Assume the leading error is a single power of mesh size. Find the estimated magnitude of the remaining error on the finest mesh.',
+      prompt:'For a smooth elastic problem the computed strain energies are 4.62, 4.89 and 4.98 J on three similar meshes with sizes h, h/2 and h/4, respectively. Assume the leading error is a single power of mesh size. Find the estimated magnitude of the remaining error on the finest mesh.',
       label:'Estimated error', unit:'J', value:0.045, abs:0.0005,
       slips:[
         {value:0.09,feedback:'The last change includes the error removed between the last two meshes. Estimate the tail beyond the finest.'},
@@ -47,6 +48,7 @@ export default {
       hint:'Use the observed reduction factor in successive energy increments.',
       solution:[
         {text:'Infer the geometric decay from the two changes.',math:String.raw`r=(4.98-4.89)/(4.89-4.62)=1/3`},
+        {text:'If the same power law continues, each refinement adds one third as much as the last. The first unobserved change is 0.03 J. Sum the changes beyond the finest mesh to estimate the remaining error.',math:String.raw`E_\infty-E_f\approx0.03+0.01+\frac{0.01}{3}+\cdots\quad\text{in J}`},
         {text:'Sum the predicted changes after the last observation.',math:String.raw`e_f=0.09\,r/(1-r)=0.045\ \mathrm J`},
       ],
       check:'The extrapolated limit is 5.025 J. This estimate depends on maintaining the same dominant error law.',
@@ -71,7 +73,7 @@ export default {
       prompt:'A thin cantilever strip has a short patch of load adjacent to a free edge. A beam model already predicts total tip motion well. The new output is the transverse variation of surface strain beneath and beside the patch. Which next model can directly test this variation?',
       correct:0,
       options:[
-        {text:'A plate or shell with the patch footprint, resolving both surface coordinates.',feedback:'The requested quantity can vary across the width as well as along the span.'},
+        {text:'A plate or shell resolving the loaded patch',feedback:'The requested quantity can vary across the width as well as along the span.'},
         {text:'A single beam line refined only in the axial direction.',feedback:'Additional axial nodes do not create an independent transverse coordinate.'},
         {text:'A beam with a point load at the patch centroid.',feedback:'That reduction conserves a resultant while discarding the footprint.'},
         {text:'An axial spring sized to the measured tip compliance.',feedback:'Matching one global displacement does not identify a local strain field.'},
@@ -117,7 +119,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'A rigid stop limits displacement to u ≤ 0.8 mm. The elastic restoring force is 100u N when u is in mm. A positive 55 N load is applied from the unloaded state. An active-set iteration proposes u = 0.8 mm. What should happen?',
+      prompt:'A rigid stop limits displacement to u ≤ 0.8 mm. A linear spring exerts −100u N with u in mm. Apply +55 N from the unloaded state. A static active-set iteration proposes u = 0.8 mm. What should happen?',
       correct:2,
       options:[
         {text:'Retain contact with 25 N compressive reaction.',feedback:'A compressive upper stop opposes positive motion. At the stop another positive force would be needed.'},
@@ -153,7 +155,7 @@ export default {
       correct:1,
       options:[
         {text:'The 0.90 mm requirement is established by three passing meshes.',feedback:'All three share a support assumption that could bias total compliance.'},
-        {text:'The fixed-base prediction is stabilizing. Bound the extra support motion before accepting the installed assembly.',feedback:'The numerical trend and the support-model uncertainty answer different questions.'},
+        {text:'The mesh trend alone leaves installed support motion unresolved.',feedback:'The numerical trend and the support-model uncertainty answer different questions.'},
         {text:'An unmeasured support makes the mesh trend unusable for the fixed-base model.',feedback:'Refinement can still inform the numerical error under the specified restraint.'},
         {text:'The last mesh difference is the upper bound on added bolt motion.',feedback:'Numerical changes under a fixed constraint do not measure real support compliance.'},
       ],
@@ -187,7 +189,7 @@ export default {
         {text:'Prescribe the same displacement at every node and report the total energy.',feedback:'A rigid translation has zero strain and does not exercise a nonzero stress state.'},
         {text:'Prescribe an affine field at every node and print its strains.',feedback:'This tests interpolation but leaves no free interior equation for the solver.'},
         {text:'Apply a point load and require every triangle to have equal stress.',feedback:'A concentrated load generally produces a nonuniform field.'},
-        {text:'Prescribe an affine boundary field, solve free interior nodes without body force and compare displacements and stresses.',feedback:'Constant stress should balance along internal edges, leaving an affine interior solution.'},
+        {text:'Solve interior nodes from affine boundary data and check stresses.',feedback:'Constant stress should balance along internal edges, leaving an affine interior solution.'},
       ],
       hint:'Decide which coordinates the algorithm must predict rather than receive as data.',
       solution:[
@@ -214,7 +216,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A mapped quadrilateral uses dimensionless parent coordinates ξ and η. Its physical coordinates below are in mm. At ξ = 0.5, η = −0.5 find the positive Jacobian determinant converting parent area to physical area.',
+      prompt:'A mapped quadrilateral uses dimensionless parent coordinates ξ and η on the square [−1, 1] × [−1, 1]. Its physical coordinates below are in mm. At ξ = 0.5, η = −0.5 find the positive Jacobian determinant converting parent area to physical area.',
       math:String.raw`x=20+20\xi+4\xi\eta,\qquad y=10+10\eta+2\xi`,
       label:'Jacobian determinant', unit:'mm²', value:176, abs:0.05,
       slips:[
@@ -223,6 +225,7 @@ export default {
       ],
       hint:'Differentiate both physical coordinates with respect to both parent coordinates.',
       solution:[
+        {text:'A small step in ξ traces one physical edge vector. A step in η traces another. Their signed parallelogram area gives the factor multiplying the parent area. The off-diagonal entries matter because the mapping skews these directions.',math:String.raw`dA_{\rm signed}=(x_{,\xi}y_{,\eta}-x_{,\eta}y_{,\xi})\,d\xi\,d\eta`},
         {text:'Evaluate the derivative matrix.',math:String.raw`J=\begin{bmatrix}20+4\eta&4\xi\\2&10\end{bmatrix}=\begin{bmatrix}18&2\\2&10\end{bmatrix}`},
         {text:'Take its signed area multiplier.',math:String.raw`\det J=18(10)-2(2)=176\ \mathrm{mm^2}`},
       ],
@@ -230,12 +233,12 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'Each end of two planar frame members meets at one ideal pin with no applied couple. The adjoining members can rotate independently but have no translational slip. How should the joint be represented?',
+      prompt:'One end of each of two planar frame members meets at an ideal pin with no applied couple. The ends can rotate independently but cannot slip relative to each other. How should this joint be modeled?',
       correct:2,
       options:[
         {text:'Tie translations and prescribe both rotations to zero.',feedback:'Zero rotations make restraints that can supply reaction moments.'},
         {text:'Tie both translations and both rotations together.',feedback:'A shared rotation enforces a rigid connection and permits moment transfer.'},
-        {text:'Tie translations and release relative rotation using separate end rotations or equivalent condensation.',feedback:'The common point transmits forces while permitting independent slopes.'},
+        {text:'Tie both translations and keep separate end rotations.',feedback:'The common point transmits forces while permitting independent slopes.'},
         {text:'Separate both translations while tying only the rotations.',feedback:'This would permit the two endpoints to separate and would remove the required force transfer.'},
       ],
       hint:'List which virtual relative motions the physical pin permits.',
@@ -277,10 +280,10 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A uniform slab generates heat throughout. Both ends of the thickness coordinate are kept at 20 °C and the sides are insulated. One linear element spans the thickness and uses exact consistent heat loads. What can the solved model demonstrate?',
+      prompt:'A steady uniform slab generates heat at a positive constant volumetric rate. Both thickness faces are held at 20 °C and the sides are insulated. One linear element spans the thickness with exact consistent heat loads. What can the model show?',
       correct:0,
       options:[
-        {text:'The end heat reactions can balance generation exactly while the interpolation misses the internal temperature rise.',feedback:'The sum of the two consistent loads equals the generated heat, yet both nodal temperatures are fixed.'},
+        {text:'The end reactions can balance heat while missing the interior peak.',feedback:'The sum of the two consistent loads equals the generated heat, yet both nodal temperatures are fixed.'},
         {text:'Correct end heat reactions force the exact peak temperature.',feedback:'The interior depends on curvature, which a single linear temperature field cannot represent.'},
         {text:'Since the nodal temperatures agree, both recovered end heat reactions must vanish.',feedback:'Include the imposed heat-generation vector in each reaction. A flux from the element gradient alone misses it.'},
         {text:'One linear element must recover the exact parabolic field when quadrature is exact.',feedback:'Exact integration computes the equations for the selected field. It cannot add missing curvature.'},
@@ -303,7 +306,8 @@ export default {
       hint:'At first touch the ordinary spring already carries a part of the applied load.',
       solution:[
         {text:'Find the load above first touch.',math:String.raw`P_{\rm extra}=130-250(0.4)=30\ \mathrm N`},
-        {text:'Share the extra displacement between the two parallel stiffness contributions.',math:String.raw`p=30/(250+2750)=0.010\ \mathrm{mm}=10\ \mu\mathrm m`},
+        {text:'Once contact starts, an extra penetration p stretches the ordinary spring by p and compresses the penalty spring by p. The two stiffnesses see the same incremental motion and share the extra load.',math:String.raw`130=250(0.4+p)+2750p\quad\text{in N with }p\text{ in mm}`},
+        {text:'Solve for penetration and convert to micrometres.',math:String.raw`p=\frac{30}{250+2750}=0.010\ \mathrm{mm}=10\ \mu\mathrm m`},
       ],
       check:'The contact force is 27.5 N and the ordinary spring carries 102.5 N, for a total of 130 N.',
     }},
@@ -317,6 +321,7 @@ export default {
       ],
       hint:'Evaluate each final generalized force against its own signed displacement. Use the proportional loading path.',
       solution:[
+        {text:'Use counterclockwise as positive for both moment and rotation. The moment acts against the measured rotation, so that pair contributes negative work. Under proportional loading in a linear fixture, both generalized forces rise from zero to their final values.',math:String.raw`W=\int_0^1\lambda\,(Fu+M\theta)\,d\lambda=\tfrac12(Fu+M\theta)`},
         {text:'Include the opposing rotational contribution.',math:String.raw`W=\tfrac12[2000(0.0007)+40(-0.005)]=0.60\ \mathrm J`},
         {text:'Use the stated reference for the percentage.',math:String.raw`100|0.63-0.60|/0.60=5\%`},
       ],

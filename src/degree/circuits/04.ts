@@ -41,8 +41,8 @@ export default {
     num('An idealized Norton source injects 8 mA into a positive output node in parallel with 600 Ω to ground. Find the open-circuit Thévenin voltage.','Open-circuit voltage','V',4.8,.001,'At open output, all source current flows through the internal resistor.',[
       t('The output rises by 0.008 × 600 = 4.8 V relative to ground.')],
       'The equivalent series resistance remains 600 Ω.'),
-    decide('A sensing amplifier model contains a voltage-controlled current source. How should it be handled while computing the resistance seen at its port?',[
-      ['Always open it like an independent current source.','It can still respond to a test signal.'],['Retain the control law and evaluate voltage and current under a test excitation with independent sources set to zero.','The test excites feedback paths that affect the slope.'],['Set the control variable equal to its unloaded value.','Loading can change that variable.']],1,'Ask which terms of the linear equations remain when the independent excitation vanishes.',[
+    decide('A sensing amplifier model includes a voltage-controlled current source. For a port resistance calculation, independent sources are zeroed and a test excitation applied. How should the controlled source be treated?',[
+      ['Open it as for an independent current source.','It can still respond to a test signal.'],['Retain its dependence on the control voltage.','The test excites feedback paths that affect the slope.'],['Freeze its input at the unloaded voltage.','Loading can change that variable.']],1,'Ask which terms of the linear equations remain when the independent excitation vanishes.',[
       t('A dependent source is part of the equations relating unknown voltages and currents. Suppressing it may change the very resistance being measured.')],
       'Define the test current as entering the port for Vtest/Itest.'),
     num('An ideal 10 V Thévenin source with 50 Ω series resistance feeds an adjustable positive resistance. Find the maximum load power.','Maximum power','mW',500,.1,'At the maximum the load sees half the source voltage.',[

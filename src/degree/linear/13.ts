@@ -24,11 +24,11 @@ export default {
           text: 'A rectangular sensor map A can have different numbers of input and output coordinates. Its product AᵀA is square and symmetric. For any real v, the quadratic form vᵀAᵀAv equals the squared length of Av. The eigenvalues are therefore nonnegative.',
         },
         {
-          text: 'Choose orthonormal eigenvectors vᵢ of AᵀA. Take the positive square roots of the nonzero eigenvalues in descending order to obtain the singular values. Divide each corresponding output by its gain.',
+          text: 'Choose orthonormal eigenvectors vᵢ of AᵀA. Take the square roots of the positive eigenvalues in descending order to obtain the nonzero singular values. If the rank is smaller than the lesser of the row and column counts, complete the usual list to that length with zeros. Divide each corresponding output by its gain.',
           math: String.raw`A^TAv_i=\sigma_i^2v_i,\qquad u_i=\frac{Av_i}{\sigma_i}\quad(\sigma_i>0)`,
         },
         {
-          text: 'The resulting uᵢ are orthonormal because their inner products reduce to those of the vᵢ. Remaining input eigenvectors lie in the nullspace. A rank r map from n inputs to m outputs factors into three pieces.',
+          text: 'For positive gains, the dot product of uᵢ and uⱼ is vᵢᵀ(AᵀA)vⱼ divided by σᵢσⱼ. Substituting the eigenvalue equation gives (σⱼ/σᵢ)vᵢᵀvⱼ. This is one for i = j and zero otherwise. Remaining input eigenvectors lie in the nullspace. A rank r map from n inputs to m outputs factors into three pieces.',
           math: String.raw`A=U_r\Sigma_r V_r^T=\sum_{i=1}^r\sigma_i u_i v_i^T`,
         },
         {
@@ -58,11 +58,11 @@ export default {
       title: 'Retain a low-dimensional description',
       steps: [
         {
-          text: 'Keeping the k largest terms gives a best rank-at-most-k approximation in squared entrywise error. The Frobenius norm squares and sums the entries, so the discarded squared singular values give the remaining squared error.',
+          text: 'Keeping the k largest terms gives a best rank-at-most-k approximation in squared entrywise error. The Frobenius norm is the square root of the sum of the squared entries. Distinct unit outer products uᵢvᵢᵀ are perpendicular in the entrywise dot product because it factors into the two vector dot products. Thus the squared Frobenius error of truncation is the sum of the discarded squared singular values.',
           math: String.raw`\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2`,
         },
         {
-          text: 'For principal component analysis, arrange observations in rows, subtract each column mean and declare any standardization. The sample covariance of the centered matrix X with N observations is XᵀX divided by N − 1.',
+          text: 'For principal component analysis, use at least two observations for a sample covariance. Arrange observations in rows, subtract each column mean and declare any standardization. A constant column has zero sample spread and cannot be divided by its own standard deviation. The sample covariance of the centered matrix X with N observations is XᵀX divided by N − 1.',
         },
         {
           text: 'The right singular vectors are principal directions. Projecting each centered observation onto a direction gives its score. The associated sample variance is σᵢ²/(N − 1). Changing a direction’s sign flips its scores together and preserves the reconstruction.',
@@ -101,7 +101,7 @@ export default {
           text: 'The row direction is (1, 2)/√5 and its only positive singular value is √5. Multiplying that direction by 10/√5 gives (2, 4).',
         },
         {
-          text: 'All exact fits equal (2, 4) + t(−2, 1). The two displayed vectors are perpendicular. Their squared input norm is 20 + 5t², minimized at t = 0.',
+          text: 'All exact fits equal (2, 4) + t(−2, 1). The two displayed vectors are perpendicular. The squared length of the full input is 20 + 5t². Its minimum occurs at t = 0, so the least norm is √20 = 2√5, attained at (2, 4).',
         },
       ],
       check:
@@ -200,7 +200,7 @@ export default {
         },
       ],
       prompt:
-        'A matrix has singular values 12, 7, 4 and 3. Find the Frobenius norm of its error after a best rank-two approximation.',
+        'A matrix has singular values 12, 7, 4 and 3. Among matrices of rank at most two, minimize the Frobenius norm of the approximation error. What is that minimum norm?',
       hint: 'Square and add the discarded gains, then convert back to a norm.',
       solution: [{ text: 'Retain 12 and 7. The discarded terms give √(4² + 3²) = 5.' }],
       check:
@@ -221,7 +221,7 @@ export default {
           feedback: 'Subtracting the mean still leaves every displacement deviation multiplied by 1000.',
         },
         {
-          text: 'Principal directions can change unless the physical scaling is accounted for.',
+          text: 'Even the principal directions can change.',
           feedback: 'That column’s variance grows by a factor of one million in numerical units.',
         },
       ],
@@ -238,7 +238,7 @@ export default {
   assignment: {
     title: 'Set a reconstruction policy for a weak channel',
     brief:
-      'In orthonormal sensor coordinates the two positive gains are 4 and 0.05. The measured coordinates are 8 and 0.1. The respective absolute measurement errors are bounded by 0.04 and 0.15. Treat each bound as attainable and all quantities as dimensionless.',
+      'In the corresponding orthonormal input and output singular bases, the two channels obey b₁ = 4x₁ and b₂ = 0.05x₂. The measured output coordinates are 8 and 0.1. The respective absolute measurement errors are bounded by 0.04 and 0.15. Treat each bound as attainable and all quantities as dimensionless.',
     deliverables: [
       'Recover both input coordinates and give the allowed interval for each true coordinate.',
       'Compare with dropping the second singular direction. State the new prediction and output residual.',
@@ -252,7 +252,7 @@ export default {
         text: 'Dropping the weak direction gives input (2, 0), output (8, 0) and residual (0, 0.1). This residual fits the declared measurement tolerance. A true second coordinate of 5 would nevertheless be missed entirely.',
       },
       {
-        text: 'The sign is unresolved. At the same nominal second reading, a strict error bound smaller than 0.1 would make the lower true output positive. The gain is positive, so the corresponding input must also be positive.',
+        text: 'The sign is unresolved. An error bound of exactly 0.1 would still admit a zero true output. At the same nominal reading, a bound of 0.09 gives a true output of at least 0.01 and hence an input of at least 0.2. Any bound strictly below 0.1 resolves the sign. The gain is positive, so the corresponding input must also be positive.',
       },
     ],
   },

@@ -49,9 +49,9 @@ export default {
       ],check:'The two velocities have equal components along their vertical separation.'},
     {kind:'choice',correct:2,options:[
         {text:'The plate is at rest.',feedback:'Each of the stated velocities is nonzero.'},
-        {text:'The angular acceleration must vanish.',feedback:'The instantaneous velocities do not constrain the next change in angular speed.'},
+        {text:'The angular acceleration is zero.',feedback:'The instantaneous velocities do not constrain the next change in angular speed.'},
         {text:'The plate is in instantaneous translation.',feedback:'The only planar angular velocity producing zero relative speed across a finite separation is zero.'},
-      ],prompt:'At one instant two distinct material points on a planar plate both have velocity (0.4, −0.2) m/s. Which statement follows about the plate?',hint:'Consider the difference of the two velocities and the nonzero separation.',
+      ],prompt:'Two distinct material points of a rigid plate in planar motion have the same instantaneous velocity (0.4, −0.2) m/s. What follows about the plate?',hint:'Consider the difference of the two velocities and the nonzero separation.',
       solution:[
         {text:'The relative speed is the angular speed times the point separation.'},
         {text:'The separation is nonzero. Angular velocity is zero, so all points have the same velocity at this instant.'},

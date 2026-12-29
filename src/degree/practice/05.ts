@@ -148,19 +148,19 @@ print(round(100*(lo+hi)/2, 3))`,
     {
       kind: 'choice',
       prompt:
-        'An optional project has signed cash flows −900, +1100 and −300 USD at successive year-ends starting today. Why should a single numerical root search be treated cautiously?',
+        'At years 0, 1 and 2 an optional project has cash flows of −900, +1100 and −300 USD. Why treat a single numerical search for an internal rate of return cautiously?',
       hint: 'Determine whether every term after the initial outlay is nonnegative.',
       options: [
         {
-          text: 'Three cash-flow dates always produce two acceptable roots.',
+          text: 'Three dates imply two admissible rates.',
           feedback: 'The polynomial can also have no real roots or no admissible positive rates.',
         },
         {
-          text: 'The late outflow breaks the conventional monotonicity argument.',
+          text: 'The final outflow can turn the worth curve.',
           feedback: 'The worth curve can turn, so inspect its behavior and evaluate it at the decision rate.',
         },
         {
-          text: 'The year-two expense should be ignored to restore a conventional pattern.',
+          text: 'The final expense should be dropped before solving.',
           feedback: 'A required expense belongs in the economic comparison.',
         },
       ],
@@ -199,12 +199,12 @@ print(round(100*(lo+hi)/2, 3))`,
     {
       kind: 'choice',
       prompt:
-        'Two optional designs serve the same need and have a common horizon. Both are feasible. At the stated comparison rate their net present worths relative to doing nothing are −USD 80 and −USD 140. Retaining the baseline meets every requirement. What does maximizing worth select?',
+        'Two mutually exclusive upgrades are optional. Over a common horizon their net present worths relative to retaining the baseline are −USD 80 and −USD 140. All three choices meet the requirements. Which maximizes worth?',
       hint: 'Include the baseline as a feasible alternative with zero incremental worth.',
       options: [
         { text: 'Retain the baseline.', feedback: 'Zero exceeds both negative incremental values.' },
         {
-          text: 'Choose the design with −USD 80 automatically.',
+          text: 'Select the −USD 80 option.',
           feedback: 'That would maximize worth only if an upgrade had to be selected.',
         },
         {

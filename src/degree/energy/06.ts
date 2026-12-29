@@ -44,8 +44,8 @@ export default {
     num('An open heater mixes feedwater at 180 kJ/kg with steam at 2580 kJ/kg. The outlet is 780 kJ/kg. Find extracted steam as a percentage of total mixed flow.','Bleed fraction','%',25,.01,'Divide the required feedwater enthalpy increase by the span between inlets.',[
       t('The mixing fraction is 600/2400 = 0.25 or 25%.')],
       'The hotter stream contributes less mass.'),
-    decide('At a turbine outlet the supplied saturation enthalpies are 200 and 2600 kJ/kg. An actual outlet estimate is 2680 kJ/kg. How should it be classified?',[
-      ['Wet steam of quality 1.033.','Quality only applies inside the saturation interval.'],['Saturated vapor after clipping quality to one.','Clipping would discard the 80 kJ/kg excess over the vapor endpoint.'],['A superheated outlet requiring single-phase properties.','The estimated enthalpy exceeds the saturated vapor value at this pressure.']],2,'Compare the outlet enthalpy directly to the endpoints.',[
+    decide('At the turbine outlet pressure, a simplified steam table gives saturated liquid and vapor enthalpies of 200 and 2600 kJ/kg. The actual outlet estimate is 2680 kJ/kg. What is the state?',[
+      ['Wet steam of quality 1.033.','Quality only applies inside the saturation interval.'],['Saturated vapor after clipping quality to one.','Clipping would discard the 80 kJ/kg excess over the vapor endpoint.'],['Superheated vapor.','The estimated enthalpy exceeds the saturated vapor value at this pressure.']],2,'Compare the outlet enthalpy directly to the endpoints.',[
       t('The interpolation yields a number greater than one because the outlet lies beyond saturated vapor. Use pressure and enthalpy to determine its state.')],
       'Retain the original energy estimate when checking the property region.')
   ],

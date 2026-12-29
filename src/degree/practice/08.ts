@@ -154,7 +154,7 @@ print([round(x, 2) for x in averages])`,
           feedback: 'This would count the same sale opportunity twice.',
         },
         {
-          text: 'Include no additional charge for today’s forgone sale.',
+          text: 'Enter no second charge for the sale.',
           feedback:
             'The replacement credit already captures the difference between selling now and keeping the unit.',
         },
@@ -202,7 +202,7 @@ print([round(x, 2) for x in averages])`,
           feedback: 'That includes two years of unrequired service.',
         },
         {
-          text: 'Compare three-year present costs including each actual terminal value.',
+          text: 'Use three-year costs with actual terminal values.',
           feedback: 'The same three-year service boundary makes the comparison meaningful.',
         },
         {

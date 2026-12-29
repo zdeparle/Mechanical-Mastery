@@ -43,7 +43,7 @@ export default {
       [0.0036375,'This is the mean over the entire disturbed plate. Use only the final strip’s force and area.']
     ]),
     num('By what percentage does total one-face shear drag in B exceed A, using the displayed values?',
-      'Added plate drag in percent','',73.214286,0.03,
+      'Added plate drag','%',73.214286,0.03,
       'Sum all six forces for each run. Use A as the reference and keep the unchanged upstream strips.',[
       t('The A total is 15.12 mN, close to the full laminar prediction of 15.118 mN. The B total is 26.19 mN.'),
       t('The added 11.07 mN divided by 15.12 mN gives about 73.21 percent.'),
@@ -52,8 +52,8 @@ export default {
       [42.26804,'The requested percentage uses the smooth run in the denominator. Keep the reference fixed.']
     ]),
     decide('Mark the first strip whose B minus A excess exceeds 0.20 mN even after adverse force errors. What location and interpretation should be reported?',[
-      ['Flag 0.30 through 0.40 m and investigate a change in the boundary layer.','The displayed excess is 3.15 mN. Its lower bound of 3.09 mN still exceeds the threshold.'],
-      ['Flag the leading strip because its absolute force is largest.','The smooth model predicts high shear near the leading edge and the two leading observations agree.'],
+      ['Investigate a change in boundary layer over 0.30 to 0.40 m.','The displayed excess is 3.15 mN. Its lower bound of 3.09 mN still exceeds the threshold.'],
+      ['Start with the leading strip for its largest absolute force.','The smooth model predicts high shear near the leading edge and the two leading observations agree.'],
       ['Record an exact transition point at x = 0.300 m.','The interval contains an integrated force. The data cannot distinguish a sharp transition there from a gradual departure.']
     ],0,
       'Allow the two strip force readings to move in opposite directions. A strip average cannot locate an exact transition point.',[

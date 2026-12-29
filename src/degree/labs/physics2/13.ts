@@ -87,7 +87,7 @@ export default {
       'Which follow-up best tests the failed exposure prediction?',
       [
         [
-          'Rotate every encoder angle by a shared correction until the 120° residual vanishes.',
+          'Shift all angles by the same amount to remove the 120° residual.',
           'A constant angular offset cannot change the sum of two orthogonal powers.',
         ],
         [

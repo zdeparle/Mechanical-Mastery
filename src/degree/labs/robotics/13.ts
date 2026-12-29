@@ -4,7 +4,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'Is the wheel spacing wrong or is one wheel slipping?',
   question:'A mobile base turns slightly during straight commands and over-rotates on spins. Can fixed wheel scale factors and a single effective track width account for both faults and predict the next turn?',
-  predict:'Predict which quantity a symmetric spin can determine if both wheel distance scales are still unknown. What extra information would an external distance measurement supply?',
+  predict:'Command equal and opposite nominal wheel travel. Which combination of wheel scales and track width can the measured yaw identify? What would measuring the travel of the axle midpoint during an equal forward command add?',
   context:[
       t('Use a differential drive with positive wheel distance for forward motion and positive yaw counterclockwise. The encoder distances L and R use nominal wheel radii. True rolling distances in the candidate model are kₗL and kᵣR. The effective track width b is positive.'),
       t('A separate tracker supplies signed distance s along the axle midpoint path and signed, unwrapped yaw change. Assume planar rolling with negligible lateral skid for the model. Use path distance even on curved segments.',String.raw`s=\frac{k_L L+k_R R}{2},\qquad \Delta\theta=\frac{k_R R-k_L L}{b}`),

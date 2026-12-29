@@ -165,7 +165,7 @@ print(a, b)`,
           feedback: 'The ordinary relative error is undefined there.',
         },
         {
-          text: 'Use an absolute tolerance in displacement units tied to the decision.',
+          text: 'Use an absolute displacement tolerance.',
           feedback: 'A physical floor remains meaningful at zero.',
         },
         {

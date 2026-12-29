@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'number',
-      prompt:'A projector build log contains 42 synthetic qualification runs. An impact review marks 15 for a changed bearing, 13 for revised shutter firmware and 6 for both. All other runs are traceable and unaffected. How many may be carried forward unchanged under the review rule?',
+      prompt:'A projector build log contains 42 synthetic qualification runs. An impact review marks 15 for a changed bearing, 13 for revised shutter firmware and 6 for both. Only traceable runs unaffected by either change may carry forward unchanged. All unmarked runs meet those conditions. How many may be carried forward unchanged under the review rule?',
       label:'Carried runs', unit:'', value:20, abs:0,
       slips:[
         {value:14,feedback:'The two affected lists overlap. Remove a shared run only once.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Draw two intersecting lists and count each affected identifier once.',
       solution:[
+        {text:'Tag a run by what changed, keeping its identity fixed. A run affected by both changes needs a fresh decision but takes only one place in the set of affected records. Subtract its duplicate appearance once.',math:String.raw`|B\cup S|=|B|+|S|-|B\cap S|`},
         {text:'Find the number requiring a new disposition.',math:String.raw`n_{\rm changed}=15+13-6=22`},
         {text:'Take the complement within the logged runs.',math:String.raw`n_{\rm retained}=42-22=20`},
       ],
@@ -25,7 +26,7 @@ export default {
       correct:1,
       options:[
         {text:'Accept both limits because the measured assembly passes.',feedback:'A favorable mate can mask a discrepant hub.'},
-        {text:'Record the assembly result and hold the part disposition for better evidence or a formal decision.',feedback:'The bore interval crosses its upper limit and cannot yet resolve the part requirement.'},
+        {text:'Preserve the passing clearance result pending a bore decision.',feedback:'The bore interval crosses its upper limit and cannot yet resolve the part requirement.'},
         {text:'Confirm that the bore is oversize and discard it on that evidence.',feedback:'Values down to 18.012 mm are consistent with the reading.'},
         {text:'Accept the part because its uncertainty interval overlaps the allowable range.',feedback:'An overlap leaves some plausible true dimensions outside the limit.'},
       ],
@@ -74,7 +75,7 @@ export default {
         {text:'Confirm that the mean interval between completion timestamps is constant.',feedback:'Regular spacing can accompany repetition of the wrong pattern.'},
         {text:'Verify that the final displayed pattern matches the final request.',feedback:'The final state can hide earlier duplicates.'},
         {text:'Compare the sum of requested angles to the sum of encoder positions.',feedback:'Offsetting errors leave sums unchanged. An encoder position alone does not identify the visible pattern.'},
-        {text:'Match each request ID to an independent optical pattern observation and its unique completion.',feedback:'A per-request trace can reveal duplicate completions, dropped requests and wrong displays.'},
+        {text:'Verify one observed pattern and one matching completion per request.',feedback:'A per-request trace can reveal duplicate completions, dropped requests and wrong displays.'},
       ],
       hint:'Construct two different event lists with the same length.',
       solution:[
@@ -118,7 +119,7 @@ export default {
       prompt:'A projector restarts a sequence after a reset. Its first post-reset pattern request has the same sequence number as a delayed pre-reset completion. What change directly prevents that stale completion from advancing the new job?',
       correct:0,
       options:[
-        {text:'Tag every exchange with a distinct job identifier and accept one completion for the active job and pending request.',feedback:'Checking both identifiers and clearing the pending request prevents stale and repeated transitions.'},
+        {text:'Accept one completion matching the request in a newly identified job.',feedback:'Checking both identifiers and clearing the pending request prevents stale and repeated transitions.'},
         {text:'Reset the sequence counter to one after every recovery.',feedback:'A reused sequence number already caused the ambiguity.'},
         {text:'Wait one mean response time before enabling the next job.',feedback:'A mean supplies no upper bound on delayed completions.'},
         {text:'Store completions in arrival order until the next request appears.',feedback:'Arrival order cannot establish which job issued a delayed request.'},
@@ -132,7 +133,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A projector must darken within 46 ms of losing registration. Its state machine requires two consecutive failed samples with nominal spacing T. Each interval may stretch by 1.5 ms. Detection to dark takes at most 16 ms. What is the largest whole-millisecond nominal spacing that satisfies the limit at every sample phase?',
+      prompt:'A projector must darken within 46 ms of losing registration. Assume registration stays lost until darkness and every sample detects the loss while it persists. Its state machine requires two consecutive failed samples with nominal spacing T. Each interval may stretch by 1.5 ms. Detection to dark takes at most 16 ms. What is the largest whole-millisecond nominal spacing that satisfies the limit at every sample phase?',
       label:'Nominal interval', unit:'ms', value:13, abs:0.0001,
       slips:[
         {value:15,feedback:'The total available monitoring interval must also cover the stretch of each sample period.'},
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Count the possible wait to the first failed sample as well as the confirmation interval.',
       solution:[
+        {text:'Consider a loss just after a good sample. One full stretched interval can pass before the first failed sample and another before the second. Reserve the darkening delay separately. Both sample intervals may stretch in the same event.',math:String.raw`t_{\rm detect,max}=2(T+1.5)\ \mathrm{ms}\quad\text{for }T\text{ in ms}`},
         {text:'Use the latest possible sample times after a registration loss.',math:String.raw`2(T+1.5)+16\le 46`},
         {text:'Solve the inequality in milliseconds.',math:String.raw`T\le 13.5,\qquad T_{\max,\rm whole}=13\ \mathrm{ms}`},
       ],
@@ -167,8 +169,8 @@ export default {
       options:[
         {text:'Apply half the shift to every sample and report the original series.',feedback:'That correction assumes a time history the evidence cannot establish.'},
         {text:'Retain only the trials that met the limit with a large margin.',feedback:'Outcome-based selection can change the claimed performance.'},
-        {text:'Flag the bracketed interval, retain all outcomes, restore the reference and repeat under the approved rule.',feedback:'The failed bracket makes the affected interval uncertain. Both traces belong in the record.'},
-        {text:'Assign the shift to the last trial because the post-test measurement detected it.',feedback:'Detection time does not locate the onset of drift.'},
+        {text:'Flag the full interval, restore the reference and repeat the tests.',feedback:'The failed bracket makes the affected interval uncertain. Both traces belong in the record.'},
+        {text:'Date the shift to the last trial before the closing check.',feedback:'Detection time does not locate the onset of drift.'},
       ],
       hint:'Ask how early the reference could have moved.',
       solution:[

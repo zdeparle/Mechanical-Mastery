@@ -150,15 +150,15 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
       hint: 'Arrange treatment and time so that a treatment effect can be distinguished from a period effect.',
       options: [
         {
-          text: 'Increase the sampling rate on every existing run.',
+          text: 'Raise the sampling rate for both sets of runs.',
           feedback: 'More data at the same treatment times retain the confounding.',
         },
         {
-          text: 'Use comparable paired units in each period and randomize treatment assignment and test order within the pairs.',
+          text: 'Randomize A versus B order within pairs in each period.',
           feedback: 'Both treatments are then represented under each period’s conditions.',
         },
         {
-          text: 'Subtract one grand mean from all readings.',
+          text: 'Center both sets of runs on a common grand mean.',
           feedback: 'A common subtraction preserves the original treatment difference.',
         },
       ],
@@ -192,7 +192,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
       hint: 'An identifier collision gives no evidence for choosing either value.',
       options: [
         {
-          text: 'Average them as independent repeats.',
+          text: 'Average both readings as independent repeats.',
           feedback: 'The collision gives no evidence that two observations were actually taken.',
         },
         {
@@ -200,7 +200,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
           feedback: 'Selecting by response can introduce a systematic bias.',
         },
         {
-          text: 'Preserve both originals, flag the conflict and consult acquisition records before reduction.',
+          text: 'Trace both readings back to the acquisition log.',
           feedback:
             'A traceable correction must establish whether a revision, corruption or identifier error occurred.',
         },

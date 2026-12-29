@@ -75,10 +75,10 @@ export default {
       prompt:'A helper called rate(volume_l, time_s) must return mean flow in L/min using only its two arguments. Both arguments are finite numbers. Volume must be nonnegative and elapsed time must be positive. Invalid inputs must raise ValueError. Which suite of tests best distinguishes the intended behavior from a missing time conversion, an accidental ban on zero volume and acceptance of an invalid time?',
       correct:2,
       options:[
-        {text:'Check that rate(0, 30) returns 0 and rate(0, 60) returns 0.',feedback:'Zero volume cannot expose a factor-of-sixty error and these tests never exercise invalid time.'},
-        {text:'Check that rate(1, 60) returns 1 and rate(2, 120) returns 1.',feedback:'These valid cases check time conversion. Neither tests the zero-volume boundary or invalid duration.'},
-        {text:'Check rate(3, 30) = 6 and rate(0, 30) = 0. Require ValueError for rate(3, 0) and rate(3, −1).',feedback:'A nonzero rate exposes conversion, the zero case protects the allowed boundary and both invalid times test rejection.'},
-        {text:'Check that rate(0, 0) raises any exception and rate(1, 1) returns a positive number.',feedback:'An accidental division by zero would satisfy the first check. A positive rate in the wrong units would satisfy the second.'},
+        {text:'Check zero flow at (0, 30) and (0, 60), with neither call raising an exception.',feedback:'Zero volume cannot expose a factor-of-sixty error and these tests never exercise invalid time.'},
+        {text:'Check (1, 60) and (2, 120) for a return value of 1 L/min on each call.',feedback:'These valid cases check time conversion. Neither tests the zero-volume boundary or invalid duration.'},
+        {text:'Check (3, 30) → 6 and (0, 30) → 0, requiring ValueError at (3, 0) and (3, −1).',feedback:'A nonzero rate exposes conversion, the zero case protects the allowed boundary and both invalid times test rejection.'},
+        {text:'Check (0, 0) for any exception and (1, 1) for a positive return value.',feedback:'An accidental division by zero would satisfy the first check. A positive rate in the wrong units would satisfy the second.'},
       ],
       hint:'Choose examples where a missing conversion changes the result, where zero is legal and where the requested exception is the only correct outcome.',
       solution:[
@@ -122,13 +122,13 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'An engineer computes signed increments between adjacent positions in a Python list x of length n ≥ 2. A draft uses the expression x[i] − x[i−1] with i taken from range(n). It produces n values without raising an exception. How should the output be interpreted?',
+      prompt:'A Python list x contains n ≥ 2 positions. To obtain adjacent signed increments an engineer evaluates x[i] - x[i-1] for i in range(n). The code returns n values with no exception. What does this output represent?',
       correct:3,
       options:[
-        {text:'Every increment is correct because the code visits every recorded index.',feedback:'There are only n − 1 chronological intervals between n ordinary samples. The first evaluation needs inspection.'},
-        {text:'The final value is always zero because the last sample subtracts itself.',feedback:'At i = n − 1 the previous index is n − 2. Those are two distinct samples.'},
+        {text:'Each value is a recorded interval since every sample index is visited.',feedback:'There are only n − 1 chronological intervals between n ordinary samples. The first evaluation needs inspection.'},
+        {text:'The final increment subtracts the last position from itself, giving zero.',feedback:'At i = n − 1 the previous index is n − 2. Those are two distinct samples.'},
         {text:'The first subtraction uses an implicit zero before the start of the list.',feedback:'Python negative indices count back from the end of a nonempty list. No initial value is supplied.'},
-        {text:'The first value connects the final sample back to the first. Start i at 1 to retain just the recorded intervals.',feedback:'When i is zero, x[i−1] is x[−1]. That wraps the subtraction from the last sample to the first.'},
+        {text:'The first increment runs from the last sample back to the first.',feedback:'At i = 0, x[-1] is the final sample. Start at i = 1 to form the n − 1 observed increments.'},
       ],
       hint:'Evaluate the first subtraction by hand for three unequal positions. Compare the sum of increments with the measured endpoint change.',
       solution:[
@@ -159,7 +159,7 @@ export default {
       correct:1,
       options:[
         {text:'Converged, because the displacement is changing by less than the displayed precision.',feedback:'Display resolution is not the specified force tolerance. A tiny gain can hide a large imbalance.'},
-        {text:'Unresolved. Check the gain and progress while retaining a force-residual test and an iteration cap.',feedback:'The new force imbalance is far above the stated limit. A small step alone does not certify a solution.'},
+        {text:'Unresolved, since a tiny step can hide a substantial force residual.',feedback:'The new force imbalance is far above the stated limit. A small step alone does not certify a solution.'},
         {text:'Divergent, because the first step did not reach equilibrium.',feedback:'A large remaining residual after one step alone does not establish a diverging sequence. Compare successive values.'},
         {text:'Converged if α is reduced until the displacement change rounds to zero.',feedback:'That can freeze the state while the original force equation remains unsatisfied.'},
       ],

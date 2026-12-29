@@ -53,10 +53,10 @@ export default {
         {text:'Thus M₁ = −12 N·m.'},
       ],check:'Equal transverse inertias would eliminate this particular cross term.'},
     {kind:'choice',correct:1,options:[
-        {text:'Zero moment because the magnitude is fixed.',feedback:'A vector can change direction while retaining its magnitude.'},
+        {text:'No moment about the center.',feedback:'A vector can change direction while retaining its magnitude.'},
         {text:'A moment perpendicular to the momentum vector.',feedback:'The derivative is the turn-rate vector crossed with angular momentum.'},
         {text:'A moment parallel to angular momentum.',feedback:'A nonzero parallel component changes the magnitude of momentum.'},
-      ],prompt:'A rotor’s angular momentum vector has constant magnitude and rotates about a fixed axis perpendicular to it. What moment is required about the stationary center?',hint:'Differentiate the vector in inertial axes and identify the direction of the change.',
+      ],prompt:'A rotor’s angular momentum about its stationary center has constant nonzero magnitude and is changing direction at a nonzero rate. What moment is required about the center?',hint:'Differentiate the vector in inertial axes and identify the direction of the change.',
       solution:[
         {text:'Differentiate the constant squared magnitude to get twice H dotted with its derivative equal to zero.'},
         {text:'The derivative is the required external moment, so it is perpendicular to H.'},

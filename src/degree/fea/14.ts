@@ -63,9 +63,9 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
         {text:'Solving gives p₀ = 24000/(120π) ≈ 63.662 MPa.'},
       ],check:'The vertical resultant is zero because the matching vertical components have opposite signs.'},
     {kind:'choice',correct:2,options:[
-        {text:'Only whether the hole is circular.',feedback:'The shape matches while the loading and finite geometry may differ substantially.'},
-        {text:'Whether the mesh contains at least three elements around the hole.',feedback:'Element count cannot establish applicability of an analytical solution.'},
-        {text:'The hole traction, proximity of boundaries and definition of nominal stress.',feedback:'The infinite-sheet factor relates a traction-free hole to remote uniaxial stress, while a pin supplies contact loading.'},
+        {text:'Circularity and the drawing tolerance on shape.',feedback:'The shape matches while the loading and finite geometry may differ substantially.'},
+        {text:'Element count and local mesh spacing at the hole.',feedback:'Element count cannot establish applicability of an analytical solution.'},
+        {text:'Traction, boundary distances and nominal stress basis.',feedback:'The infinite-sheet factor relates a traction-free hole to remote uniaxial stress, while a pin supplies contact loading.'},
       ],prompt:'A reviewer proposes multiplying the lug net-section stress by three because a classical circular hole solution gives that factor. What should the analyst check?',hint:'Compare both the applied boundary traction on the hole and the stress used as the reference.',
       solution:[
         {text:'Nominal net-section stress is calculated over the remaining ligaments.'},

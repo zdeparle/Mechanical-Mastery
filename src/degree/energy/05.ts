@@ -45,7 +45,7 @@ export default {
       t('After compression the shaft has 480 − 340 = 140 kJ/kg available.')],
       'Only about 29% of gross turbine work remains.',[[480,'The compressor draws from the same shaft.']]),
     decide('A simple gas turbine has a compressor outlet at 710 K and a turbine exhaust at 680 K. Can a passive exhaust recuperator preheat this compressor discharge at the stated point?',[
-      ['Yes, because the exhaust is above ambient.','Heat flow depends on both streams at the exchanger.'],['No, the proposed source enters colder than the stream to be heated.','There is no positive temperature difference in the required direction at the inlets.'],['Only if the area becomes arbitrarily large.','More area cannot reverse the driving difference.']],1,'Identify the coldest temperature at which the compressed stream enters.',[
+      ['Yes, because the exhaust is above ambient.','Heat flow depends on both streams at the exchanger.'],['No, because the entering exhaust is cooler.','There is no positive temperature difference in the required direction at the inlets.'],['Only if the area becomes arbitrarily large.','More area cannot reverse the driving difference.']],1,'Identify the coldest temperature at which the compressed stream enters.',[
       t('A passive exchanger can approach the source inlet temperature in the appropriate limit. Here the compressed stream already exceeds it.')],
       'An exhaust stream can still serve a cooler external load.')
   ],

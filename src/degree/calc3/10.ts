@@ -22,7 +22,7 @@ export default {
       title: 'Select the measure that carries the mass',
       steps: [
         {
-          text: 'For a thin wire use mass per length λ. For a thin plate use mass per area σ. For a three-dimensional body use mass per volume ρ. The differentials must combine to produce a mass.',
+          text: 'For a thin wire use mass per length λ. If the wire follows a regular curve r(t), then ds = ‖r′(t)‖ dt. For example, a uniform semicircular wire of radius R has length πR and mass λπR. Sweeping its entire interior instead would use the wrong physical measure. For a thin plate use mass per area σ. For a three-dimensional body use mass per volume ρ. The differentials must combine to produce a mass.',
           math: String.raw`dm=\lambda\,ds,\qquad dm=\sigma\,dA,\qquad dm=\rho\,dV`,
         },
         {
@@ -113,7 +113,7 @@ export default {
     {
       title: 'Cut a hole and keep one common axis',
       prompt:
-        'A uniform disk of radius 0.10 m has initial mass 4 kg. A circular hole of radius 0.025 m is centered at x = 0.050 m, y = 0. Find the remaining center coordinate and spin inertia about the original z-axis.',
+        'A uniform disk of radius 0.10 m and initial mass 4 kg is centered at the origin in the xy-plane. A circular through-hole of radius 0.025 m is centered at x = 0.050 m, y = 0. Find the remaining center coordinate and spin inertia about the original z-axis.',
       steps: [
         {
           text: 'The hole’s mass fraction is the squared radius ratio, 1/16. Subtract 0.25 kg at x = 0.050 m from a disk centered at zero.',
@@ -272,17 +272,17 @@ export default {
     ],
     review: [
       {
-        text: 'Azimuthal symmetry sets both horizontal center coordinates to zero. Integrating the axial density gives a mean of 3750 kg/m³, so both masses are about 11.0270 kg.',
+        text: 'Azimuthal symmetry sets both horizontal center coordinates to zero. The density varies linearly from 2500 to 5000 kg/m³ over a constant cross section, so its volume mean is 3750 kg/m³. Both masses equal 3750π(0.080² − 0.050²)(0.240) kg, about 11.0270 kg.',
       },
       {
         text: 'The graded axial center is the ratio of two one-dimensional integrals. Write u = z/H. Uniform density instead gives H/2 = 0.120 m.',
         math: String.raw`\bar z=H\frac{\int_0^1 u(1+u)\,du}{\int_0^1(1+u)\,du}=\frac59 H\approx0.13333\ \mathrm m`,
       },
       {
-        text: 'The radial mass fraction at each radius is the same for the two rotors. With a and b the bore and outer radii, both spin inertias are m(a² + b²)/2 ≈ 0.049070 kg·m².',
+        text: 'Integrate the density over the full height at any fixed radius. Both rotors give the same areal mass, so corresponding annular strips have equal mass. For bore radius a and outer radius b, divide the integral of r³ by the integral of r over [a, b]. This gives (b⁴ − a⁴)/[2(b² − a²)] = (a² + b²)/2 for the mean squared radius. Multiplying by m gives 0.049070 kg·m² for either spin inertia.',
       },
       {
-        text: 'About the bottom x-axis the squared distance is y² + z². By rotational symmetry the y² contribution is half the spin inertia. The density-weighted mean of z² is 7H²/18.',
+        text: 'About the bottom x-axis the squared distance is y² + z². By rotational symmetry the y² contribution is half the spin inertia. For the mean of z² the normalized numerator uses u²(1 + u), which integrates from 0 to 1 to give 1/3 + 1/4. Divide by 1 + 1/2 for the density weight and restore H². The result is 7H²/18.',
         math: String.raw`I_{x,0}=\frac12 I_z+m\frac7{18}H^2\approx0.271540\ \mathrm{kg\cdot m^2}`,
       },
       {

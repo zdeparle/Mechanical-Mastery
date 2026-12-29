@@ -39,10 +39,10 @@ export default {
       prompt:'A machined cavity must be accessible to the proposed cutter. A drawing revision keeps the pocket opening unchanged but reduces an internal concave corner radius from 6 mm to 2 mm across the entire depth. The current route uses only an end mill of diameter 8 mm with its axis normal to the floor and simple planar contouring. What follows from geometry alone?',
       correct:2,
       options:[
-        {text:'The cutter still fits because its diameter is less than the opening width.',feedback:'Access through the opening is only one condition. The offset contour must also fit the corner.'},
+        {text:'The opening width provides enough room for the cutter.',feedback:'Access through the opening is only one condition. The offset contour must also fit the corner.'},
         {text:'A slower feed makes the current radius attainable.',feedback:'Changing speed does not reduce the swept radius of the cutter.'},
-        {text:'The cutter radius exceeds the required corner radius. A new route or an approved geometry change is needed.',feedback:'A cylindrical envelope of radius 4 mm cannot create the specified concave corner in the given orientation.'},
-        {text:'More cleanup stock guarantees the smaller corner without changing the cutter.',feedback:'Stock adds material for machining. It leaves the tool envelope unchanged.'},
+        {text:'The current cutter is too large for that corner.',feedback:'A cylindrical envelope of radius 4 mm cannot create the specified concave corner in the given orientation.'},
+        {text:'Increase cleanup stock to obtain the smaller corner with the same cutter.',feedback:'Stock adds material for machining. It leaves the tool envelope unchanged.'},
       ],
       hint:'Compare the required concave corner with the swept cutter envelope in a plane normal to the tool.',
       solution:[
@@ -54,7 +54,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A simulated seam energy log shows 18 kJ of electrical energy delivered over the first 60 mm and 27 kJ over the next 90 mm. Net fractions reaching the joint are 0.70 and 0.80 respectively. Use the reported intervals only. Find the length-weighted mean net heat input in J/mm.',
-      label:'Mean net heat in J/mm', unit:'', value:228, abs:0.1,
+      label:'Mean net heat', unit:'J/mm', value:228, abs:0.1,
       slips:[
         {value:300,feedback:'That is mean electrical energy per length before the two transfer factors.'},
         {value:225,feedback:'An unweighted average of segment heat per length gives the shorter and longer segments equal importance.'},
@@ -71,7 +71,7 @@ export default {
       prompt:'In a planar locating model a rigid plate has three free motions, two translations and rotation. Two maintained frictionless point contacts are separated along the lower straight edge and have parallel upward normals. A third point contacts a vertical edge with a horizontal normal. Assume small motion and an external clamp maintaining all contacts. Which statement describes the ideal locating constraints?',
       correct:0,
       options:[
-        {text:'The two lower points constrain vertical translation and rotation. The side point constrains horizontal translation.',feedback:'Separated normal contacts give independent conditions on a rotating body.'},
+        {text:'Lower points fix height and rotation, leaving lateral motion for the side point.',feedback:'Separated normal contacts give independent conditions on a rotating body.'},
         {text:'The lower points are redundant because their normals are parallel.',feedback:'A small rotation gives different normal motion at the two separated lower points.'},
         {text:'Each frictionless contact also constrains tangential motion.',feedback:'The model prescribes one normal condition per maintained contact.'},
         {text:'Horizontal translation remains free because the two lower points have vertical normals.',feedback:'The third point provides a separate horizontal constraint.'},
@@ -103,10 +103,10 @@ export default {
       prompt:'A production team calculates a large Cpk using the pooled within-group variation and the overall mean. A time plot of the group means shows a persistent shift after a fixture replacement, exceeding the established control rule. What should the team conclude about the pooled capability estimate?',
       correct:3,
       options:[
-        {text:'It establishes long-term performance because the within-group spread is small.',feedback:'A location shift can change future conformance even when each subgroup is internally tight.'},
+        {text:'The small within-group spread establishes long-run performance.',feedback:'A location shift can change future conformance even when each subgroup is internally tight.'},
         {text:'It proves the measurement system is stable.',feedback:'The part records alone do not isolate measurement variation from process changes.'},
-        {text:'Discard every subgroup after replacement and use the old index for future production.',feedback:'Future production uses the new configuration. The old regime may no longer apply.'},
-        {text:'Investigate the shift and assess the intended stable regime separately before forecasting capability.',feedback:'A single center and within-group spread can hide different process regimes.'},
+        {text:'Exclude post-change data and forecast future capability from the old index.',feedback:'Future production uses the new configuration. The old regime may no longer apply.'},
+        {text:'Investigate the shift before estimating capability for a verified stable regime.',feedback:'A single center and within-group spread can hide different process regimes.'},
       ],
       hint:'Ask whether the center used by the index describes future production after the intervention.',
       solution:[
@@ -133,7 +133,7 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A production line has a 60 starts/h forming station with 90% yield. All accepted pieces visit a finishing station with 65 visits/h capacity. Exactly 20% of the incoming pieces need one additional finishing visit. Each incoming piece eventually passes finishing and no other operations constrain output. Use long-run fractional rates. Find the greatest sustained good-output rate in pieces per hour.',
-      label:'Good pieces per hour', unit:'', value:54, abs:0.01,
+      label:'Good part rate', unit:'parts/h', value:54, abs:0.01,
       slips:[
         {value:65/1.2,feedback:'That is the finishing capacity in good pieces per hour. Check upstream supply before choosing the line rate.'},
         {value:60,feedback:'The first station rate is stated before yield loss.'},
@@ -151,7 +151,7 @@ export default {
       correct:1,
       options:[
         {text:'Inspect more consecutive parts from the same pilot setup to reduce the standard error.',feedback:'More parts on that one setup do not sample the missing operating conditions.'},
-        {text:'Run a prespecified qualification matrix covering suppliers, fixtures and tool ages, retaining actual condition identifiers and failures.',feedback:'The trial population then covers the service range stated in the release claim.'},
+        {text:'Test a planned range of suppliers, fixtures and tool ages by condition.',feedback:'The trial population then covers the service range stated in the release claim.'},
         {text:'Pool all measurements without supplier, fixture or tool-age identifiers.',feedback:'The test would lose the ability to find condition-specific failures.'},
         {text:'Use nominal drawing dimensions in place of additional process observations.',feedback:'Drawing values are requirements against which the trial is checked. They are not trial outcomes.'},
       ],
@@ -182,10 +182,10 @@ export default {
       prompt:'A process report gives shrinkage along the melt flow direction as 2.0% of cavity length and across it as 0.5%. A square cavity has sides aligned with those directions. Which geometric prediction follows for the conditioned part, assuming no warpage or change of flow direction?',
       correct:3,
       options:[
-        {text:'The part remains square because both percentages refer to the same tool.',feedback:'The retained length fractions differ between the two orthogonal directions.'},
+        {text:'A common tool preserves the square shape.',feedback:'The retained length fractions differ between the two orthogonal directions.'},
         {text:'The finished side along flow is longer than the cross-flow side.',feedback:'The larger contraction shortens the along-flow dimension more.'},
         {text:'One uniform scale factor on the cavity makes both finished dimensions equal to a common target.',feedback:'Uniform scaling preserves the unequal ratio of the two finished dimensions.'},
-        {text:'The finished side along flow is shorter, and reaching a square target needs a larger cavity dimension in that direction.',feedback:'The larger shrinkage requires the larger initial dimension at equal finished size.'},
+        {text:'The greater shrinkage along flow calls for a larger cavity length along flow.',feedback:'The larger shrinkage requires the larger initial dimension at equal finished size.'},
       ],
       hint:'Write one retained-length fraction in each direction.',
       solution:[
@@ -232,7 +232,7 @@ export default {
         {text:'Feed per tooth and ideal removal rate both halve.',feedback:'The same area advances at the same table speed, preserving volume per unit time.'},
         {text:'Feed per tooth halves and ideal removal rate stays fixed.',feedback:'Each revolution now divides the same advance among twice as many cutting edges.'},
         {text:'Feed per tooth stays fixed and removal rate doubles.',feedback:'That would require increasing the table speed with tooth count.'},
-        {text:'Cutting speed doubles because twice as many teeth pass a point.',feedback:'Circumferential speed depends on swept diameter and spindle rate. Tooth-passing frequency is a different quantity.'},
+        {text:'Twice the tooth passage rate doubles the cutting speed.',feedback:'Circumferential speed depends on swept diameter and spindle rate. Tooth-passing frequency is a different quantity.'},
       ],
       hint:'Use table feed per revolution as the common quantity for the two tools.',
       solution:[
@@ -261,10 +261,10 @@ export default {
       prompt:'A team fits a Taylor wear life relation to trials all ending at a specified flank-wear threshold. During a new test a required surface finish fails earlier, while measured flank wear remains below the threshold. Which interpretation is warranted?',
       correct:0,
       options:[
-        {text:'A separate finish limit constrains usable life. Record the finish failure and retain the distinct wear criterion.',feedback:'The wear law describes time to its fitted endpoint. The first quality failure may occur sooner.'},
-        {text:'Use the longer predicted wear life because the finish failure does not alter the fitted exponent.',feedback:'Product acceptance still requires adequate finish on each part.'},
+        {text:'Record the earlier finish failure as a separate limit on usable life.',feedback:'The wear law describes time to its fitted endpoint. The first quality failure may occur sooner.'},
+        {text:'Use the longer wear prediction on the strength of the unchanged exponent.',feedback:'Product acceptance still requires adequate finish on each part.'},
         {text:'Enter the finish failure as an exact observation of time to the specified flank wear.',feedback:'The stated wear threshold had not been reached at that time.'},
-        {text:'Conclude that a fresh edge would necessarily make the finish pass.',feedback:'The observation does not isolate wear from vibration, runout or other contributors.'},
+        {text:'Conclude that a fresh edge would bring the finish within specification.',feedback:'The observation does not isolate wear from vibration, runout or other contributors.'},
       ],
       hint:'Compare the event that ends a fitted wear trial with the event that ends usable production.',
       solution:[

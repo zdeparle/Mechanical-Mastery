@@ -150,15 +150,15 @@ print([round(r**3, 6) for r in factors])`,
       hint: 'Divide numerator and denominator by z.',
       options: [
         {
-          text: 'It vanishes immediately.',
+          text: 'The disturbance decays to zero.',
           feedback: 'Both leading terms have the same degree, so the ratio tends to a nonzero limit.',
         },
         {
-          text: 'It grows without bound.',
+          text: 'The magnitude grows without limit.',
           feedback: 'The denominator grows at the same rate as the numerator.',
         },
         {
-          text: 'It reverses sign with almost unchanged magnitude.',
+          text: 'The multiplier approaches −1.',
           feedback: 'The limiting ratio is −1, so a very fast physical component can persist numerically.',
         },
       ],
@@ -172,8 +172,8 @@ print([round(r**3, 6) for r in factors])`,
     },
     {
       kind: 'number',
-      label: 'Updated excess in kelvins',
-      unit: '',
+      label: 'Updated excess',
+      unit: 'ΔK',
       value: 6,
       abs: 0.0005,
       slips: [
@@ -196,15 +196,15 @@ print([round(r**3, 6) for r in factors])`,
       hint: 'Separate accuracy of the algebraic solve from the differential model.',
       options: [
         {
-          text: 'More iterations on the identical algebraic equation.',
+          text: 'Iterate the same algebraic solve to a tighter residual.',
           feedback: 'The discrete root has already been resolved to high precision.',
         },
         {
-          text: 'Compare the same physical output at common times after refining the time step.',
+          text: 'Compare matching times on a finer time grid.',
           feedback: 'Refinement changes the discretization while preserving the physical test.',
         },
         {
-          text: 'Report only that the method is A-stable.',
+          text: 'Verify A-stability of the time integration method.',
           feedback:
             'A-stability concerns amplification of a test equation and gives no endpoint accuracy guarantee.',
         },

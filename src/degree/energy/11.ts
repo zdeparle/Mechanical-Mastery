@@ -38,7 +38,7 @@ export default {
     num('Total pressure is 102 kPa and vapor partial pressure is 2 kPa. Use the molar mass ratio 0.622 to find humidity ratio per kilogram dry air.','Humidity ratio','kg/kg',.01244,.000002,'Dry air contributes the remaining partial pressure.',[
       t('The denominator is 102 − 2 = 100 kPa. The ratio is 0.622 × 2/100 = 0.01244 kg/kg.')],
       'This is also 12.44 g/kg.',[[.0121960784,'Use the dry-air pressure in the denominator.']]),
-    decide('A sealed parcel cools at constant total pressure above its dew point. No water enters or leaves. What happens?',[
+    decide('A sealed parcel of air with nonzero water vapor cools at constant total pressure while staying above its dew point. What happens?',[
       ['Both humidity ratio and relative humidity fall.','The mass of each gas stays fixed.'],['Humidity ratio rises and relative humidity stays constant.','The saturation pressure changes as the parcel cools.'],['Humidity ratio stays fixed and relative humidity increases.','At fixed composition and total pressure the vapor pressure stays fixed as saturation pressure falls.']],2,'Compare a ratio of masses with a ratio of pressures.',[
       t('The vapor and dry-air masses remain unchanged. With a lower saturation pressure, the same vapor pressure occupies a larger fraction of saturation.')],
       'At the dew point the assumptions must be reconsidered before further cooling.'),

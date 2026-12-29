@@ -37,8 +37,8 @@ export default {
   tasks: [
     num(
       'Estimate the common within-batch residual variance W.',
-      'Residual variance in μm²',
-      '',
+      'Residual variance',
+      'μm²',
       1,
       0.0005,
       'Use each row mean as the center when computing the residual sum of squares.',
@@ -51,8 +51,8 @@ export default {
     ),
     num(
       'Estimate the variance B attributable to batch effects alone.',
-      'Batch variance in μm²',
-      '',
+      'Batch variance',
+      'μm²',
       53 / 3,
       0.00055,
       'Subtract the contribution of averaged residuals from the sample variance of the row means.',
@@ -88,11 +88,11 @@ export default {
       'What is the defensible recommendation using the six calibration batches?',
       [
         [
-          'Choose plan A because three coupons make every batch mean more precise.',
+          'Choose A because it has three coupons per batch.',
           'A smaller within-batch contribution per mean comes with fewer independent batches.',
         ],
         [
-          'Choose plan B provisionally and recheck its variance assumptions as new batches arrive.',
+          'Choose B because more independent cures reduce the estimated standard error.',
           'Its estimated standard error meets the threshold while A gives 1.50 μm. The variance components are estimates.',
         ],
         [
@@ -127,7 +127,7 @@ export default {
         'At fixed B the revised variance is (53/3)/12 + 2.5/24 = 1.576389 μm², yielding 1.256 μm standard error. The planning choice survives.',
       ),
       t(
-        'Solving B/12 + W/24 ≤ 1.30² gives W ≤ 5.227 μm². Check for drift or shared cure conditions across successive batches. These two held batches alone do not establish a stable variance.',
+        'Solving B/12 + W/24 ≤ 1.30² gives W ≤ 392/75 μm², with a cutoff of about 5.227 μm². Check for drift or shared cure conditions across successive batches. These two held batches alone do not establish a stable variance.',
       ),
     ],
   ),

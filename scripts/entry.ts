@@ -23,7 +23,10 @@ export async function publicEntry(){
     if(type==='courses'){
       include('src/degree/Courses.tsx')
       if(id==='senior-design')include('src/degree/project/Notebook.tsx')
-      else if(id&&mode?.startsWith('lab-')){
+      else if(id&&mode==='readiness'){
+        include('src/degree/entry/Readiness.tsx')
+        include('src/degree/entry/'+id+'.ts')
+      }else if(id&&mode?.startsWith('lab-')){
         include('src/degree/labs/Investigation.tsx')
         include('src/degree/labs/'+id+'/'+mode.slice(4)+'.ts')
       }else if(id&&mode?.startsWith('case-')){

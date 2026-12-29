@@ -12,7 +12,7 @@ export default {
         {text:'A dimensioned section showing the closest installed surface 4 mm from the coupling.',feedback:'The installed gap describes only the initial configuration. Rotation can move another edge closer to the coupling or cable.'},
         {text:'A stress analysis of the installed studs under the cover weight.',feedback:'That addresses load transfer in service. It cannot establish access along the removal path.'},
         {text:'A rendering showing the cover in its installed and fully removed positions.',feedback:'Collision or loss of tool access can occur between two clear endpoints.'},
-        {text:'A checked removal sequence with the motor, shaft and cable fixed, including the swept cover and required tool clearances at the critical intermediate positions.',feedback:'This keeps the stated interfaces fixed while testing whether the complete service motion is possible.'},
+        {text:'Check swept cover and tool clearances through removal with all obstacles fixed.',feedback:'This keeps the stated interfaces fixed while testing whether the complete service motion is possible.'},
       ],
       hint:'Identify every body that moves during service and every body that must remain fixed. Compare the specified motion with the positions shown in each proposed check.',
       solution:[
@@ -41,10 +41,10 @@ export default {
       prompt:'A manifold contains two parallel vertical bores at different y coordinates. An offset section follows a stepped cutting path through both axes and displays their centerlines in one view. Their walls and shoulders are visible in true axial cuts. Which conclusion is supported by that section alone?',
       correct:0,
       options:[
-        {text:'Shoulder depths can be read from the common top face. The plan and cutting trace are needed to recover the bores’ y separation.',feedback:'Each axial cut retains its vertical dimensions. The offset path brings different depths in plan into one displayed section.'},
-        {text:'The bores lie in one physical vertical plane parallel to the image because their centers appear in the same section.',feedback:'The point of offsetting the cut is to reveal features at different depths in plan within a combined view.'},
+        {text:'The cut preserves shoulder depth from the top face without determining y separation.',feedback:'Each axial cut retains its vertical dimensions. The offset path brings different depths in plan into one displayed section.'},
+        {text:'The shared view places both bore axes in one plane parallel to the image.',feedback:'The point of offsetting the cut is to reveal features at different depths in plan within a combined view.'},
         {text:'The step between portions of the cutting path is a material ledge inside the manifold.',feedback:'The step belongs to the cutting path. A ledge requires independent evidence from the actual feature boundaries.'},
-        {text:'One bore must be behind uncut material, so the section cannot reveal its diameter even though the cut passes through its axis.',feedback:'Each cut segment crosses the corresponding bore axis. Such a segment can reveal its true axial profile.'},
+        {text:'The offset leaves one bore hidden behind solid material in the axial view.',feedback:'Each cut segment crosses the corresponding bore axis. Such a segment can reveal its true axial profile.'},
       ],
       hint:'Distinguish the material outline from the path taken by the imagined cutting plane. Identify which coordinate remains true in both local cuts.',
       solution:[
@@ -105,8 +105,8 @@ export default {
       options:[
         {text:'The surface fails because the least-squares fit has the smallest possible residual range.',feedback:'Least squares minimizes a squared-error objective. A differently oriented zone can have a smaller maximum-to-minimum spread.'},
         {text:'The surface passes because the average signed residual is zero.',feedback:'The residual mean is insensitive to positive and negative extremes that determine the enclosing zone.'},
-        {text:'The reported orientation does not fit. Evaluate the minimum enclosing zone for those samples and address coverage before claiming a full-surface pass.',feedback:'One failed enclosure does not exclude every orientation. Even a feasible sampled enclosure leaves unsampled material to check.'},
-        {text:'The face must be assessed parallel to the opposite face before any flatness result is possible.',feedback:'This single-surface flatness condition permits a freely oriented enclosure. A datum-relative requirement would add a different constraint.'},
+        {text:'The trial plane fails without ruling out a tighter enclosing pair.',feedback:'One failed enclosure does not exclude every orientation. Even a feasible sampled enclosure leaves unsampled material to check.'},
+        {text:'A flatness result requires a plane parallel to the opposite face.',feedback:'This single-surface flatness condition permits a freely oriented enclosure. A datum-relative requirement would add a different constraint.'},
       ],
       hint:'Identify the objective minimized by the supplied fit. Compare it with the minimum separation of two enclosing planes.',
       solution:[

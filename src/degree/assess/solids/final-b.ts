@@ -6,11 +6,11 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'An optical scan of a beam between two simple supports gives a smooth, single sagging deflection curve. With x from the left, the slope is negative up to x = 0.44L and positive beyond it. The flexural rigidity is constant. The bending moment is largest at x = 0.35L. Where does a horizontal obstruction beneath the span first contact the beam as proportional loading increases from zero? Assume equal support elevations and an initially straight beam.',
+      prompt:'A straight beam spans level simple supports. Under proportional loading its sag profile scales linearly. With x from the left and displacement positive upward, the slope is negative up to 0.44L and positive beyond. The largest bending moment occurs at 0.35L. Where is first contact with a horizontal obstruction beneath the full span?',
       correct:1,
       options:[
         {text:'At 0.35L, where the sagging moment is greatest',feedback:'The greatest sagging moment gives the largest positive curvature. A deflection extremum requires a slope condition.'},
-        {text:'At 0.44L, where the measured slope changes from negative to positive',feedback:'The change in slope sign locates the lowest point. Proportional loading scales the elastic shape until contact.'},
+        {text:'At 0.44L, where slope changes sign',feedback:'The change in slope sign locates the lowest point. Proportional loading scales the elastic shape until contact.'},
         {text:'At 0.50L, midway between the simple supports',feedback:'Equal support elevations do not guarantee symmetric loading or a symmetric deflection curve.'},
         {text:'At whichever support carries the greater reaction',feedback:'The ideal supports prevent vertical displacement there. The obstruction sits below the original span.'},
       ],
@@ -118,9 +118,9 @@ export default {
       prompt:'A straight tension tie spans two supports. During a uniform temperature rise, a positioning system increases the support separation by exactly the tie’s free thermal growth. The tie began stress-free and remains aligned. What happens to its total and mechanical axial strains? Assume small changes and a positive expansion coefficient.',
       correct:2,
       options:[
-        {text:'Both strains vanish because thermal growth is accommodated.',feedback:'The ends move apart. Their separation change gives a positive total engineering strain.'},
+        {text:'Free expansion makes both strains zero.',feedback:'The ends move apart. Their separation change gives a positive total engineering strain.'},
         {text:'Both strains equal the free thermal strain.',feedback:'Mechanical strain is only the part left after subtracting the free thermal contribution.'},
-        {text:'Total strain equals free thermal strain and mechanical strain vanishes.',feedback:'The supports prescribe precisely the unconstrained growth, so no elastic extension must be supplied.'},
+        {text:'Total strain equals free thermal strain with no mechanical strain.',feedback:'The supports prescribe precisely the unconstrained growth, so no elastic extension must be supplied.'},
         {text:'Mechanical strain is compressive and cancels the thermal growth.',feedback:'That cancellation would require fixed separation. The supports here move apart.'},
       ],
       hint:'Compare the actual change in support separation with the change that the released tie would undergo.',
@@ -150,10 +150,10 @@ export default {
       prompt:'A perfectly straight pin-ended column has Euler stress 110 MPa for its first mode. A proposal cuts its length in half without changing material or section. The material is linear elastic to 260 MPa. Local wall effects are excluded. Which conclusion survives the change?',
       correct:0,
       options:[
-        {text:'The elastic expression would give 440 MPa, beyond its material range. An inelastic analysis is needed.',feedback:'Halving length raises the elastic expression fourfold, past the stated proportional limit.'},
+        {text:'The 440 MPa elastic estimate lies outside the material model.',feedback:'Halving length raises the elastic expression fourfold, past the stated proportional limit.'},
         {text:'The new elastic instability stress is 220 MPa, inside the linear range.',feedback:'Euler stress varies inversely with length squared.'},
         {text:'The actual column first loses stability at precisely 260 MPa.',feedback:'The proportional limit says where the constant-modulus assumption fails. It gives no instability eigenvalue for the nonlinear response.'},
-        {text:'The new critical stress is 440 MPa because the column remains initially straight.',feedback:'Straightness removes an imperfection, but it does not maintain the elastic stress–strain relation beyond its stated range.'},
+        {text:'The initially straight column has a new critical stress of 440 MPa.',feedback:'Straightness removes an imperfection, but it does not maintain the elastic stress–strain relation beyond its stated range.'},
       ],
       hint:'Scale the ideal elastic result by the change in effective length. Compare the result with the constitutive range.',
       solution:[
@@ -194,7 +194,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A solid circular shaft in elastic torsion is redesigned with twice its diameter. Free length, shear modulus and relative end rotation are unchanged. What happens to the required torque and the maximum shear stress?',
+      prompt:'Double the diameter of a solid circular shaft in elastic torsion, keeping free length, shear modulus and nonzero relative end rotation fixed. How do the required torque and maximum shear stress magnitudes change?',
       correct:2,
       options:[
         {text:'Torque increases eightfold and shear stress stays fixed.',feedback:'A fixed stress limit would yield that scaling. Here the prescribed quantity is rotation.'},

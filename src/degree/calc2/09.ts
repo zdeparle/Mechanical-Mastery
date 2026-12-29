@@ -257,7 +257,7 @@ export default {
         'A radial scanner records r = 6/(1 + 0.5 cos θ) with distance in meters. What can you infer about the locus?',
       options: [
         {
-          text: 'It is a parabola because the denominator begins with one.',
+          text: 'It is a parabola with the pole at a focus.',
           feedback: 'The coefficient of cosine determines eccentricity in this normalized form.',
         },
         {

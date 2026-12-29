@@ -45,7 +45,7 @@ export default {
       t('The combined coefficient is 3 and the velocity head is 0.20 m. The result is 0.60 m.')],
       'A section change would require revisiting the reference speeds.'),
     decide('A line calculation gives Re = 3000. Pressure capacity is tight. What is the strongest defensible next step?',[
-      ['Report 64/Re as the exact factor.','The fully developed laminar assumption is uncertain here.'],['Interpolate across the transition and omit the uncertainty.','Disturbances can change the regime and pressure loss.'],['Bound the consequence of plausible regimes and seek data for the actual inlet and line.','A sensitive design decision needs evidence at the intended condition.']],2,'Consider what the Reynolds-number range implies for repeatability.',[
+      ['Use 64/Re as the exact Darcy factor in this line.','The fully developed laminar assumption is uncertain here.'],['Use a single interpolation across the transition.','Disturbances can change the regime and pressure loss.'],['Compare plausible regimes with line measurements.','A sensitive design decision needs evidence at the intended condition.']],2,'Consider what the Reynolds-number range implies for repeatability.',[
       t('Estimate the range of pressure losses and identify whether a change of regime alters acceptance. Measurements or a design outside transition can reduce ambiguity.')],
       'Carry the temperature dependence of viscosity into the regime check.')
   ],

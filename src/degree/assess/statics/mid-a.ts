@@ -71,7 +71,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A spatial instrument bracket is supported by a ball-and-socket joint at O and three slender links with spherical ends. At the shown configuration all link axes are parallel to z. Their attachment points project onto three noncollinear points in the xy plane. Under which load is static balance impossible, even if each link can push or pull?',
+      prompt:'A rigid bracket has a ball joint at O and three ideal two-force links parallel to z. Their attachment points project onto noncollinear points in the xy plane. Each link can push or pull. Neglect weight. Which load acting alone makes static balance impossible?',
       correct:0,
       options:[
         {text:'A nonzero couple about z acting alone.',feedback:'A vertical force at any offset has zero moment about z. The joint contributes no couple.'},
@@ -121,13 +121,13 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'A ring between two anchors at the same height supports a fixed load W downward. Two equal straight cables run upward symmetrically from the ring. As an adjustment moves the ring closer to anchor height, each cable makes a smaller positive angle θ with the horizontal. Which trend follows for the forces in this ideal static system?',
+      prompt:'A ring carrying W > 0 hangs from equal straight cables rising to two fixed anchors at equal height. Shorten both cables symmetrically so their angle θ above horizontal tends to zero. What follows under ideal static balance?',
       correct:3,
       options:[
         {text:'The tension approaches W/2 because there are two cables.',feedback:'Each cable always supplies W/2 vertically, but only part of its tension acts vertically.'},
         {text:'The tension tends to zero because the cables become horizontal.',feedback:'A smaller vertical fraction requires a larger tension to carry the same weight.'},
         {text:'The horizontal component of each pull tends to zero as the two cancel.',feedback:'The components are equal and opposite at every angle. Their individual magnitudes need separate evaluation.'},
-        {text:'Each vertical component stays W/2 while the tension grows without bound.',feedback:'Vertical equilibrium fixes each vertical component. The fraction of tension available vertically approaches zero.'},
+        {text:'Each vertical pull stays W/2 as tension grows without bound.',feedback:'Vertical equilibrium fixes each vertical component. The fraction of tension available vertically approaches zero.'},
       ],
       hint:'Resolve the two forces along and across the symmetry line. Consider what must stay fixed as the angle changes.',
       solution:[
@@ -170,13 +170,13 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'An inspection team replaces a distributed vertical clamp load by a single downward force. Its magnitude and position match the total load and the load’s first moment. The fixture rests on an ideal pin and a vertical roller at different x positions. For a rigid-body reaction calculation, what can the team conclude?',
+      prompt:'Replace a distributed downward load by a point force with the same total force and first moment on a rigid fixture. Its supports are a pin and a roller giving a vertical reaction at another x coordinate. What follows?',
       correct:1,
       options:[
         {text:'Every cut inside the loaded interval has the same shear as before.',feedback:'A cut can retain only part of a distributed load. A point force falls wholly on one side or the other.'},
-        {text:'The two support reactions are unchanged, but a cut within the loaded interval can carry a different internal force.',feedback:'The complete free body sees identical force and moment. A portion isolated by a cut need not.'},
+        {text:'Both reactions stay fixed but internal forces may change.',feedback:'The complete free body sees identical force and moment. A portion isolated by a cut need not.'},
         {text:'The support nearer the concentrated force now carries the whole load.',feedback:'The other support still contributes the moment required by the original load position.'},
-        {text:'Only the total upward reaction remains fixed. Its division between the supports is unspecified.',feedback:'The unchanged first moment fixes the division for the stated determinate supports.'},
+        {text:'The total reaction is fixed but its division is indeterminate.',feedback:'The unchanged first moment fixes the division for the stated determinate supports.'},
       ],
       hint:'Compare a free body of the complete fixture with a free body ending partway through the clamp.',
       solution:[

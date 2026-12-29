@@ -36,8 +36,8 @@ export default {
   tasks: [
     num(
       'Sum the first-order coefficients from all six patches. Report the slope of the expansion at zero in pF/mm.',
-      'Slope in pF/mm',
-      '',
+      'Slope',
+      'pF/mm',
       1.83,
       0.0005,
       'The linear term of a geometric series contains one power of the gap in the denominator.',
@@ -91,15 +91,15 @@ export default {
       'Which statement about the complete power series and the requested quadratic follows?',
       [
         [
-          'The largest capacitance sets a 2 mm convergence radius.',
+          'The larger capacitance gives the series a 2 mm radius.',
           'Even a small positive coefficient can carry a nearer singularity.',
         ],
         [
-          'The series converges for absolute travel below 0.50 mm, yet the quadratic misses the endpoint tolerance.',
+          'At 0.40 mm the series converges but the quadratic fails.',
           'Patch 1 fixes the nearest singularity and its geometric ratio is already 0.8 at the endpoint.',
         ],
         [
-          'At x = −0.50 mm every term is finite, so the power series must converge there.',
+          'Finite terms imply convergence at x = −0.50 mm.',
           'The first rational term is finite there, but its series terms alternate with constant magnitude.',
         ],
       ],

@@ -42,7 +42,7 @@ export default {
         {text:'0°, since the two reported cosines cancel.',feedback:'Direction cosines combine by the sum of their squares. Opposite signs on different axes do not cancel.'},
         {text:'60°, by symmetry between the three axes.',feedback:'Three components of magnitude one half would give a squared length of only three quarters.'},
         {text:'135°, since the y component is negative.',feedback:'The magnitude of the remaining component permits this branch, but the given z direction excludes it.'},
-        {text:'45°, since the remaining direction cosine is positive and equals 1/√2.',feedback:'Squaring the x and y direction cosines accounts for half the squared length. The sign of z picks the correct root.'},
+        {text:'45°, since the z cosine is +1/√2.',feedback:'Squaring the x and y direction cosines accounts for half the squared length. The sign of z picks the correct root.'},
       ],
       hint:'Interpret the cosines as components of a unit vector and use the sign of the missing component.',
       solution:[
@@ -73,8 +73,8 @@ export default {
       correct:2,
       options:[
         {text:'It stays at the static limit and points uphill throughout.',feedback:'At the starting tension the required uphill friction is only 0.200W. The static limit is larger.'},
-        {text:'It points downhill throughout because the rope always pulls uphill.',feedback:'At 0.300W the rope alone cannot balance the downhill component of gravity.'},
-        {text:'It reverses through zero at 0.500W, with no sliding needed over this interval.',feedback:'The force needed from friction changes sign, and its magnitude stays below 0.400W cos 30°.'},
+        {text:'It points downhill throughout since tension is uphill.',feedback:'At 0.300W the rope alone cannot balance the downhill component of gravity.'},
+        {text:'It reverses at 0.500W while the block remains at rest.',feedback:'The force needed from friction changes sign, and its magnitude stays below 0.400W cos 30°.'},
         {text:'It reaches the sliding limit exactly as the tension equals 0.500W.',feedback:'There the tension exactly supports the downslope weight component, leaving no friction demand.'},
       ],
       hint:'Let uphill friction be positive and solve for the friction required at each tension. Then test the inequality.',
@@ -168,7 +168,7 @@ export default {
       prompt:'A planar rigid boom is pinned at O. A single cable attaches at A and pulls along a known line. The only other load is a point weight through G. The cable line and the weight line intersect at Q, distinct from O, and are nonparallel. Assume static equilibrium with nonzero tension. What must be true of the pin reaction?',
       correct:1,
       options:[
-        {text:'Its direction lies along OA because A is the only structural attachment besides O.',feedback:'The applied weight supplies a third force. A two-force member argument does not apply to the entire boom.'},
+        {text:'Its line follows OA through the structural attachment.',feedback:'The applied weight supplies a third force. A two-force member argument does not apply to the entire boom.'},
         {text:'Its line of action passes through both O and Q.',feedback:'Taking moments about Q eliminates the cable and the weight. The pin force must have zero moment about Q.'},
         {text:'It acts vertically since the only applied load is a weight.',feedback:'The nonvertical cable also pulls horizontally and must be balanced.'},
         {text:'Its horizontal component can be chosen freely if the vertical component balances the weight.',feedback:'Both force components are fixed by equilibrium once the cable force is known.'},
@@ -188,7 +188,7 @@ export default {
         {text:'Both pin forces are directed along PQ.',feedback:'Collinear forces through the two pins have no moment about either pin and cannot balance the motor couple.'},
         {text:'The pin forces have different magnitudes to create the required moment.',feedback:'The applied couple has zero resultant force. The pin forces must sum to zero.'},
         {text:'One pin transmits the full motor moment and the other is unloaded.',feedback:'An ideal pin transmits force while allowing relative rotation. It cannot supply an independent reaction couple.'},
-        {text:'The pin forces are equal and opposite, with separated parallel lines that supply a counter-couple.',feedback:'A pure moment requires zero net force and a nonzero lever arm between the two balancing actions.'},
+        {text:'Equal and opposite pin forces form the balancing couple.',feedback:'A pure moment requires zero net force and a nonzero lever arm between the two balancing actions.'},
       ],
       hint:'Use the force equation first, then the moment equation about P. Keep the applied motor couple on the free body.',
       solution:[
@@ -220,7 +220,7 @@ export default {
         {text:'The shear jumps by 10 kN and the cut moment stays continuous.',feedback:'A couple has units of force times distance. It supplies no resultant force to cause a shear jump.'},
         {text:'The cut moment decreases by 10 kN·m and the cut force is continuous.',feedback:'Adding a clockwise external couple to the left body requires a counterclockwise increase in the balancing cut action.'},
         {text:'The cut moment increases by 10 kN·m and the cut force is continuous.',feedback:'The newly included clockwise couple contributes −10 kN·m. The exposed moment must change by +10 kN·m.'},
-        {text:'Both cut actions stay continuous because the loaded interval shrinks to zero.',feedback:'A point couple retains its full magnitude over an arbitrarily small interval containing it.'},
+        {text:'Both cut actions stay continuous as the loaded interval shrinks.',feedback:'A point couple retains its full magnitude over an arbitrarily small interval containing it.'},
       ],
       hint:'Compare the same side of both cuts in fixed coordinates. The only finite new action between them is the applied couple.',
       solution:[
@@ -280,9 +280,9 @@ export default {
       prompt:'A designer counts m bars, j joints and r external reaction components in a planar pin-jointed truss. The count satisfies m + r = 2j. An unloaded interior joint has exactly two attached bars and their axes are collinear. No support restrains this joint. What does this imply in first-order truss analysis?',
       correct:0,
       options:[
-        {text:'A transverse motion of the joint changes neither bar length to first order. The count misses an infinitesimal mechanism.',feedback:'The length change of each incident bar is the projection of the joint displacement on its own axis. Both projections vanish for a transverse motion.'},
+        {text:'A first-order mechanism remains since the joint can move transversely.',feedback:'The length change of each incident bar is the projection of the joint displacement on its own axis. Both projections vanish for a transverse motion.'},
         {text:'Every member force is unique because the count is exact.',feedback:'An equal equation and unknown count does not establish independence of the equations.'},
-        {text:'Both collinear bars must have zero axial force, which makes the remainder automatically stable.',feedback:'The bars may carry equal axial force. Equilibrium of this joint cannot test a transverse displacement.'},
+        {text:'Both collinear bars carry zero force, leaving a stable remainder.',feedback:'The bars may carry equal axial force. Equilibrium of this joint cannot test a transverse displacement.'},
         {text:'The joint can balance an arbitrary transverse test force because the neighboring members can change from tension to compression.',feedback:'Reversing an axial force on either bar leaves its transverse component zero.'},
       ],
       hint:'Imagine the neighbors held fixed. Give the suspect joint an infinitesimal displacement perpendicular to both bars.',
@@ -311,7 +311,7 @@ export default {
       kind:'number',
       prompt:'A massless 1.00 m arm with a 50 N weight at its tip pivots in a vertical plane. The angle θ is measured counterclockwise from straight down. A constant horizontal 80 N force acts right at the tip, and a linear torsional spring of stiffness k is relaxed at θ = 0. The arm is in equilibrium at 30°. Find the curvature of total potential energy there, including the spring. Enter the numerical value in joules per radian squared.',
       math:String.raw`x=(1.00\ \mathrm m)\sin\theta,\quad y=-(1.00\ \mathrm m)\cos\theta`,
-      label:'Energy curvature in J per radian squared', unit:'', value:6*(40*Math.sqrt(3)-25)/Math.PI+25*Math.sqrt(3)+40, abs:0.2,
+      label:'Energy curvature', unit:'J/rad²', value:6*(40*Math.sqrt(3)-25)/Math.PI+25*Math.sqrt(3)+40, abs:0.2,
       slips:[
         {value:6*(40*Math.sqrt(3)-25)/Math.PI,feedback:'This is the spring coefficient alone. The changes in both force moment arms also affect local stability.'},
         {value:25*Math.sqrt(3)+40,feedback:'This is the curvature from the two tip forces. Use equilibrium to infer the spring coefficient as well.'},

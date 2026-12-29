@@ -26,7 +26,7 @@ export default {
       options:[
         {text:'The 4s atom is harder to ionize because its nucleus contains more protons.',feedback:'The deeper filled core and larger valence shell also change the effective attraction felt by the outer electron.'},
         {text:'The 4s electron is generally easier to remove because it occupies a more distant, shielded shell.',feedback:'The outer occupation is similar. Extra layers of core electrons and larger typical distance weaken binding down this group.'},
-        {text:'The two energies must agree because each atom has one valence electron.',feedback:'The number of valence electrons leaves their occupied shell and binding energy unspecified.'},
+        {text:'One valence electron each gives equal ionization energies.',feedback:'The number of valence electrons leaves their occupied shell and binding energy unspecified.'},
         {text:'The 3s electron is easier to remove because a smaller atom has less core shielding.',feedback:'Weaker shielding at smaller distance generally strengthens attraction and increases removal energy.'},
       ],
       hint:'Compare the principal shell of the outer electron and the intervening core before using the proton count.',

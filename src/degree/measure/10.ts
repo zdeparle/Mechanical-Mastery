@@ -192,11 +192,11 @@ print(average_flow, round(flow_from_average, 3))`,
     {
       kind: 'choice',
       prompt:
-        'At a stable low flow the mean differential pressure is comparable to its possible zero offset. Why is a first-order fractional uncertainty estimate questionable?',
+        'At low forward flow, a meter uses Q = K√Δp with constant K > 0. The positive indicated Δp is comparable to its possible zero offset. Why question a first-order fractional uncertainty estimate for Q?',
       hint: 'Examine the derivative of the square root near zero.',
       options: [
         {
-          text: 'The sensitivity becomes large and plausible corrected pressures can cross zero.',
+          text: 'The plausible pressure interval may cross zero.',
           feedback: 'The local forward-flow approximation can fail over the plausible interval.',
         },
         {
@@ -204,7 +204,7 @@ print(average_flow, round(flow_from_average, 3))`,
           feedback: 'Its positive-side slope grows without bound as its argument approaches zero.',
         },
         {
-          text: 'The sign can be discarded without affecting direction information.',
+          text: 'Taking the magnitude preserves flow direction.',
           feedback: 'An absolute value removes evidence of a reversed port or offset.',
         },
       ],

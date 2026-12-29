@@ -1,7 +1,7 @@
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
-  title: 'Find where superposition stops working',
+  title: 'Can a bracket’s combined deflection be predicted from two loads?',
   question:
     'Two test loads deflect a bracket in two measured directions. Can a single linear compliance map predict combined loading after the instrument baseline is removed?',
   predict:
@@ -36,8 +36,8 @@ export default {
   tasks: [
     num(
       'Recover the horizontal displacement per newton of a pure vertical load. Enter the signed coefficient in μm/N.',
-      'Cross response in μm/N',
-      '',
+      'Cross response',
+      'μm/N',
       0.5,
       0.0005,
       'Subtract the two nonzero calibration responses. Their horizontal loads agree and their vertical loads differ by 20 N.',
@@ -105,15 +105,15 @@ export default {
       'Which statement should accompany the reconstructed map?',
       [
         [
-          'The three exact verification matches prove linear response at every load.',
+          'Extend the map to larger loads based on the three exact matches.',
           'An observed departure remains at the larger combined load.',
         ],
         [
-          'The large-load record establishes permanent structural damage.',
+          'Attribute the large-load residual to permanent damage.',
           'One residual cannot distinguish structural behavior from sensing, offset or setup changes.',
         ],
         [
-          'Use the map only for the demonstrated passing cases and investigate the last discrepancy.',
+          'Investigate the mismatch at the largest load.',
           'The final reserved response exceeds the per-channel limit.',
         ],
       ],

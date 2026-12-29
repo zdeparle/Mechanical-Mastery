@@ -87,18 +87,18 @@ export default {
       [[12, 'Scaling by the total thickness ratio alone treats both layers as one uniform material.']],
     ),
     decide(
-      'What action follows after checking the held interface reading?',
+      'What action follows after checking the reserved interface concentration?',
       [
         [
-          'Approve the thinner design because the interface still lies between the end concentrations.',
+          'Approve the thinner design from the intermediate concentration.',
           'A physically plausible concentration does not ensure compliance with the flux limit.',
         ],
         [
-          'Reject both profiles because the interface slope changes.',
+          'Reject both designs because the profile slope changes.',
           'A change of diffusivity can produce exactly this slope change while flux remains continuous.',
         ],
         [
-          'Keep design 1 for the stated limit. The revised profile supports the predicted increase beyond it.',
+          'Keep design 1 because the thinner option exceeds the flux limit.',
           'The revised interface concentration of 87.5 mol/m³ reproduces 12.5 μmol/(m²·s) through A.',
         ],
       ],

@@ -158,16 +158,16 @@ print(coarse, fine, (4*fine - coarse)/3)`,
       hint: 'Ask whether the same Taylor expansion applies on both sides.',
       options: [
         {
-          text: 'The result necessarily equals the post-impact velocity.',
+          text: 'It gives the outgoing velocity at the jump.',
           feedback: 'The estimate also includes motion before contact.',
         },
         {
-          text: 'The smoothness argument fails and a single derivative at the jump may not exist.',
+          text: 'The two-sided derivative fails at the jump.',
           feedback:
             'Separate one-sided limits are the relevant quantities at an ideal velocity discontinuity.',
         },
         {
-          text: 'Richardson extrapolation always restores fourth-order accuracy.',
+          text: 'Refinement restores fourth-order accuracy there.',
           feedback: 'The required smooth even-power error expansion may be absent.',
         },
       ],

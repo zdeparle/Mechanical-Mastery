@@ -44,8 +44,8 @@ export default {
     num('Relative to the same-composition environmental state, a flow has h − h₀ = 210 kJ/kg and s − s₀ = 0.50 kJ/(kg·K). Neglect speed and elevation and take T₀ = 300 K. Find the specific physical exergy.','Specific exergy','kJ/kg',60,.01,'Subtract T₀ times the entropy difference.',[
       t('The entropy term is 150 kJ/kg. The remainder is 60 kJ/kg.')],
       'At 1 kg/s this would carry 60 kW of physical exergy.'),
-    decide('An exhaust stream still above ambient leaves an adiabatic turbine with 35 kW of physical exergy. What belongs in the turbine balance?',[
-      ['35 kW of exergy destruction.','An outgoing stream can be used in a downstream process.'],['A 35 kW outgoing stream term.','The destruction term must be inferred separately from imbalance or entropy generation.'],['No term, because no heat crosses the wall.','Mass crosses the control volume with its own work potential.']],1,'Trace what actually passes the chosen boundary.',[
+    decide('Exhaust leaves an adiabatic turbine above ambient with a physical exergy flow rate of 35 kW. How does this 35 kW enter the turbine balance?',[
+      ['35 kW of exergy destruction.','An outgoing stream can be used in a downstream process.'],['A 35 kW outgoing stream term.','The destruction term must be inferred separately from imbalance or entropy generation.'],['No exhaust exergy term.','Mass crosses the control volume with its own work potential.']],1,'Trace what actually passes the chosen boundary.',[
       t('For one steady adiabatic stream, destruction equals the inlet exergy rate less outgoing exergy and net shaft power.')],
       'A heat recovery unit downstream could make use of part of that 35 kW.')
   ],

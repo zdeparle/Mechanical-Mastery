@@ -5,7 +5,7 @@ export default {
   question:
     'A scanner reports an ordinary average coating density on a widening strip. Does giving each scan station equal weight reproduce the mass measured over the actual coating area?',
   predict:
-    'The wide end receives a thinner coating. Predict whether the mean of equally spaced scan values will overestimate or underestimate the area-weighted density. Explain which stations represent the most material area.',
+    'The strip widens linearly along its length while the coating mass per unit area falls linearly. Which equal-length slices represent more area? Predict whether weighting scan densities equally will overestimate or underestimate the area-weighted mean.',
   context: [
     t(
       'A dimensionless scanner coordinate u advances along the strip and v runs from 0 to 1 across its width. The physical map in centimeters has x = au and y = 0.2u² + W(u)v. Infer a and the affine functions W and σ from the position, width and density columns. Density σ is uniform across v at fixed u.',
@@ -95,7 +95,7 @@ export default {
           'Equal axial spacing covers unequal areas as width changes.',
         ],
         [
-          'Use the Jacobian-weighted integral and keep the scale as a separate check.',
+          'Use the Jacobian because equal u steps span unequal areas.',
           'The determinant tracks the changing physical area and the check residuals meet the screen.',
         ],
         [

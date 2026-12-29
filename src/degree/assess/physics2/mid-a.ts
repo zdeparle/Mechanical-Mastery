@@ -84,7 +84,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A resistor R connects an ideal constant voltage source to a node. A capacitor C connects the node to ground. A voltmeter of resistance R is added from the node to ground before the source steps from zero to V. Neglect the meter’s capacitance. What changes relative to the same test with an ideal infinite-resistance meter?',
+      prompt:'A resistor R connects a DC source to a node, and a capacitor C connects that node to ground. A meter of resistance R is added from node to ground. The source steps from zero to V > 0. Neglect meter capacitance. Compared with an infinite-resistance meter, how do final voltage and time constant change?',
       correct:0,
       options:[
         {text:'The final voltage halves and the time constant halves.',feedback:'The equal resistors divide the supply in half. With the independent voltage source suppressed, they appear in parallel to C.'},

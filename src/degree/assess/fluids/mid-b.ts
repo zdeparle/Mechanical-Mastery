@@ -60,7 +60,7 @@ export default {
         {text:'Area rate +4 s⁻¹ and zero rotation',feedback:'The area rate uses the two direct derivatives. Cross derivatives enter shear and spin.'},
         {text:'Zero area rate and rotation +2 rad/s',feedback:'The equal cross derivatives cancel in the antisymmetric part of the gradient.'},
         {text:'Zero area rate and rotation +4 rad/s',feedback:'Four per second describes the engineering shear rate here.'},
-        {text:'Zero area rate and zero rotation despite a nonzero shear rate',feedback:'The symmetric off-diagonal gradient stretches the diagonal directions.'},
+        {text:'Zero area rate and zero rotation',feedback:'The symmetric off-diagonal gradient stretches the diagonal directions.'},
       ],
       hint:'Split the velocity gradient into its symmetric and antisymmetric parts.',
       solution:[
@@ -101,10 +101,10 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'Water rotates steadily as a rigid body about a vertical axis in an open vessel. Along any horizontal radius the speed is Ωr and the outward pressure gradient is ρΩ²r. Ignore viscosity in the interior and take density constant. What can be claimed about the Bernoulli sum p/ρ + V²/2 + gz?',
+      prompt:'Water rotates steadily at Ω > 0 as a rigid body in an open vessel about a vertical axis. Speed is Ωr and outward pressure gradient is ρΩ²r. Assume constant density and neglect interior viscosity. What follows for p/ρ + V²/2 + gz?',
       correct:0,
       options:[
-        {text:'It is constant around each circular streamline and increases between circles as r increases at fixed z.',feedback:'Both the pressure and kinetic terms grow outward.'},
+        {text:'It is constant on each circle and rises outward at fixed z.',feedback:'Both the pressure and kinetic terms grow outward.'},
         {text:'It is constant everywhere because interior viscous dissipation vanishes.',feedback:'Different streamlines in rotational flow can carry different Bernoulli constants.'},
         {text:'It falls outward because higher speed implies lower pressure.',feedback:'The radial pressure gradient supplied in the problem is positive.'},
         {text:'It rises continuously around each circle because the fluid accelerates inward.',feedback:'The centripetal acceleration is perpendicular to the tangential velocity.'},

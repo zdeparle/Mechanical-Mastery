@@ -199,19 +199,19 @@ print([error(h) for h in (.5, .25, .125)])`,
     {
       kind: 'choice',
       prompt:
-        'The interior discretization is second order. A first-order derivative condition at one end produces a leading boundary error. What is the soundest assessment of global accuracy?',
+        'Interior differences are second-order accurate. A boundary derivative is approximated with first-order accuracy and contributes a leading boundary error. How should global accuracy be assessed?',
       hint: 'Check how errors at an endpoint can affect an entire solution.',
       options: [
         {
-          text: 'Interior order always sets the global order.',
+          text: 'Assign the interior order to the full solution.',
           feedback: 'A boundary error can propagate through every interior value.',
         },
         {
-          text: 'Measure the output convergence and repeat with a consistent second-order boundary row.',
-          feedback: 'The comparison can distinguish a boundary limitation from an interior one.',
+          text: 'Compare two boundary methods over refined grids.',
+          feedback: 'Compare output convergence using first-order and consistent second-order boundary formulas. That isolates a possible boundary limitation.',
         },
         {
-          text: 'Solve the same first-order boundary row to more decimal places.',
+          text: 'Solve the same boundary equations to more digits.',
           feedback: 'Algebraic accuracy cannot change the boundary truncation order.',
         },
       ],

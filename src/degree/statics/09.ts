@@ -15,7 +15,7 @@ export default {
       {text:'A saw cut through a loaded member would change its motion. An analytical cut instead replaces all material on the removed side by the force and couple it exerted before removal. The retained piece must still balance.'},
       {text:'For a straight horizontal member use x right and y up. Keep the left piece. At its right cut face draw positive axial force N to the right, positive shear V downward and positive bending moment M counterclockwise. A positive axial force is tension and a positive bending moment is sagging.'},
       {text:'Keep the right piece instead and reverse all three arrows on its left cut face. The algebraic section values represent the same state. The two physical actions are opposite. Reversing both the arrows and the signs of the reported numbers would reverse them twice.'},
-      {text:'Take moments about the chosen point of the cut so N and V have no arm. Use the same reference line on either piece. A different reference shifts the reported couple whenever a force line is offset.'},
+      {text:'Take moments about the chosen point of the cut so N and V have no arm. Use the same reference line on either piece. Shifting the reference by a vector d changes the reported moment by −d × F, where F is the resultant force on that cut face. A shift parallel to F leaves the moment unchanged.'},
     ]},
     {title:'Choose the cheaper free body',steps:[
       {text:'Near a free end, the short end segment often avoids unknown reactions. On a simply supported span either side may require first balancing the entire member. Replace only the distributed load that remains on your chosen side.'},
@@ -26,7 +26,7 @@ export default {
     {title:'A station can have two answers',steps:[
       {text:'At the station a, use a⁻ for an approach from smaller x and a⁺ from larger x. A left-hand cut just before a excludes the concentrated action there. A cut just after includes it. Subtract the two balances.'},
       {text:'For a signed concentrated force (Px, Py) on the reference line and a counterclockwise-positive applied couple Cₐ, the right limit minus the left limit is',math:String.raw`\Delta N=-P_x,\qquad\Delta V=P_y,\qquad\Delta M=-C_a`},
-      {text:'An eccentric point force also contributes its moment about the reference line. A bounded distributed intensity, even one changing abruptly, puts vanishing total force into an interval whose length tends to zero. It cannot produce a finite shear jump by itself.'},
+      {text:'For a force applied at a signed height e above the beam reference line, add −ePₓ to the applied couple at that station. The resulting moment jump is −Cₐ + ePₓ. A vertical component at the same x has no lever about that point. A bounded distributed intensity, even one changing abruptly, puts vanishing total force into an interval whose length tends to zero. It cannot produce a finite shear jump by itself.'},
       {text:'A real attachment spreads its load over a finite region. The two one-sided values describe the neighboring beam sections in the concentrated-load model. Neither directly gives the peak stress around a fastener hole.'},
     ]},
   ],
@@ -60,9 +60,9 @@ export default {
       ],check:'Shear remains continuous at this pure couple. A force balance cannot contain an applied moment.'},
     {kind:'choice',prompt:'A downward line load changes abruptly from 2 to 5 kN/m at an interior station. No point force or couple acts there. Which statement follows in the beam model?',
       options:[
-        {text:'Shear jumps down by 3 kN.',feedback:'The specified change has force-per-length units. Integrate over a shrinking interval to find its total force.'},
-        {text:'Moment jumps and shear stays continuous.',feedback:'A moment jump would require a concentrated moment about the reference line.'},
-        {text:'Shear and moment are continuous, but the slope of shear changes.',feedback:'A finite intensity has zero resultant in the limit of a vanishing interval. It still sets the rate of shear change.'},
+        {text:'Shear drops by 3 kN and moment is continuous.',feedback:'The specified change has force-per-length units. Integrate over a shrinking interval to find its total force.'},
+        {text:'Moment jumps while shear remains continuous.',feedback:'A moment jump would require a concentrated moment about the reference line.'},
+        {text:'Both are continuous and the shear slope changes.',feedback:'A finite intensity has zero resultant in the limit of a vanishing interval. It still sets the rate of shear change.'},
       ],correct:2,hint:'Compare the load carried by the last 1 mm before the station and the first 1 mm after it. Now shrink both lengths.',
       solution:[
         {text:'Both segment forces tend to zero with interval length. Their moments about the station also vanish.'},
@@ -88,7 +88,7 @@ export default {
     review:[
       {text:'The right limit sees 0.600 kN of line load and the tip force. Its horizontal component has a +0.300 kN·m moment about the beam axis reference point at the cut. The vertical component supplies −0.960 kN·m and the distributed load −0.360 kN·m.'},
       {text:'The right triple is (−1.00 kN, +1.40 kN, −1.02 kN·m). Adding the bracket to this right piece gives the left triple (−0.400 kN, +2.90 kN, −1.42 kN·m). The right-minus-left jumps are −0.600 kN, −1.50 kN and +0.400 kN·m.'},
-      {text:'The clamp supplies (+0.400, +3.50) kN and +5.26 kN·m. On the left piece, the known moment about the cut is 5.26 − 3.50(1.20) + 0.600(0.600) = +1.42 kN·m. The section moment is its negative.'},
+      {text:'The applied forces total (−0.400, −3.50) kN, so the clamp supplies (+0.400, +3.50) kN. The clamp moment in kN·m must balance the line load, bracket and eccentric tip. It is 1.20(1.20) + 1.50(1.20) + 0.400 + 0.800(2.40) − 1.00(0.300) = +5.26. On the left piece, the known moment about the cut is 5.26 − 3.50(1.20) + 0.600(0.600) = +1.42 kN·m. The section moment is its negative. The same left piece gives N = −0.400 kN and V = 3.50 − 0.600 = 2.90 kN, completing the three-component check.'},
       {text:'Only the right side meets both stated criteria. Bolt forces and local bearing stresses need joint geometry, stiffness and a load-sharing model. Averaging the two section values would hide the failing side.'},
     ],
   },

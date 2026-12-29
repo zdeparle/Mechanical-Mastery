@@ -100,11 +100,11 @@ export default {
           'The transpose follows by associating the factors of the Cartesian dot product.',
         ],
         [
-          'Use B⁻¹F because matching coordinate labels always preserves dot products.',
+          'Use B⁻¹F because resolving both vectors in the slide basis preserves work.',
           'A Euclidean component dot product generally changes under an oblique basis.',
         ],
         [
-          'Use the magnitudes of the slide readings because physical work is always positive.',
+          'Use slide force magnitudes because reversing travel preserves work.',
           'A displacement opposite the force can produce negative work.',
         ],
       ],

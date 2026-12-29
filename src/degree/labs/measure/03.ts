@@ -95,7 +95,7 @@ export default {
       'How should the current inspection be classified?',
       [
         [
-          'Conformity is demonstrated because the point estimate exceeds 13.210 mm⁴.',
+          'The estimate above 13.210 mm⁴ demonstrates conformity.',
           'The stated rule evaluates the guarded lower value.',
         ],
         [
@@ -103,7 +103,7 @@ export default {
           'The guarded lower value misses the limit. The evidence also does not establish a deficient true section.',
         ],
         [
-          'The entire flexure is proven undersized.',
+          'This section is demonstrably undersized.',
           'The record concerns a single location and a guarded inference, with no evidence for every other section.',
         ],
       ],

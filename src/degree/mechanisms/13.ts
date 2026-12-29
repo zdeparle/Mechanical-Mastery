@@ -55,9 +55,9 @@ export default {
         {text:'The light-load interval also gives 48000 revolutions. Half the rolling exposure is at high load.'},
       ],check:'This does not imply equal fatigue damage because the loads differ.'},
     {kind:'choice',correct:1,options:[
-        {text:'Assign negative revolutions so the bearing can recover.',feedback:'The assumed damage sum has no recovery term.'},
-        {text:'Assign zero rolling revolutions and assess stationary loading separately.',feedback:'The nominal rolling calculation stops, while static and vibration-related damage can still occur.'},
-        {text:'Apply the high load for a full running shift at the highest recorded rpm as the only permissible calculation.',feedback:'That would invent cycles and would not independently check the actual stationary condition.'},
+        {text:'Subtract equivalent revolutions as recovery during the stop.',feedback:'The assumed damage sum has no recovery term.'},
+        {text:'Add no turns during the stop and screen static load.',feedback:'The nominal rolling calculation stops, while static and vibration-related damage can still occur.'},
+        {text:'Count the stop as running and use the highest speed.',feedback:'That would invent cycles and would not independently check the actual stationary condition.'},
       ],prompt:'A drive is stationary under a large load during half its scheduled shift. What should be done with the stopped interval?',hint:'Distinguish the cycle count in the rolling fatigue model from the force acting while stopped.',
       solution:[
         {text:'The speed during the stop is zero, so its rolling count is zero.'},

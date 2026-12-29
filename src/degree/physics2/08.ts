@@ -25,10 +25,10 @@ export default {
           math: String.raw`d\mathbf B=\frac{\mu_0 I}{4\pi}\frac{d\boldsymbol\ell\times\widehat{\mathbf R}}{R^2}`,
         },
         {
-          text: 'The cross product determines the direction. Along a straight wire with current in +z, the magnetic field at a point on the positive x axis points along +y. Reversing current reverses the entire field.',
+          text: 'The cross product determines the direction. For a straight wire on the z axis carrying current toward +z, consider a point on the positive x axis. Every element has a positive x separation from wire to point, so dℓ × R points along +y. Reversing current reverses the entire field.',
         },
         {
-          text: 'For a thin circular loop of radius a, collect the field on its axis at distance z from the center. All elements are equally far away. Transverse contributions cancel in pairs and the axial projection contributes a factor a/√(a² + z²).',
+          text: 'For a thin circular loop of radius a, collect the field on its axis at distance z from the center. All elements are equally far away. The tangent current element is perpendicular to R, so the cross-product magnitude with R̂ is dℓ. Transverse contributions cancel in pairs. The surviving axial projection contributes a factor a/√(a² + z²).',
         },
         {
           text: 'Integrate around the circumference and multiply by N for closely packed identical turns. Choose +z along the loop’s current-defined normal.',
@@ -47,7 +47,7 @@ export default {
           text: 'Around a very long straight wire, a concentric circle is tangent to B at constant field magnitude. The integral is 2πrB. Outside an ideal thin wire the field magnitude is μ₀|I|/(2πr).',
         },
         {
-          text: 'For an ideal long, tightly wound air-core solenoid the interior field is nearly axial and uniform far from its ends. A rectangular contour with one long side inside and one in the negligible exterior field gives B ≈ μ₀nI, where n is turns per length.',
+          text: 'For an ideal long, tightly wound air-core solenoid the interior field is nearly axial and uniform far from its ends. Take a rectangular contour of axial length ℓ with one long side inside and one outside. Neglect the exterior field. The two short sides are perpendicular to B. With n turns per unit length, nℓ turns pierce the contour, so Bℓ ≈ μ₀nℓI and B ≈ μ₀nI.',
         },
         {
           text: 'Zero current through a loop gives zero circulation under these assumptions. A nonzero local field can still be present. For time-dependent electric flux, a displacement-current term completes the law.',
@@ -138,7 +138,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A steady current points along +z in a straight wire. At a point on the negative x axis, which way does the magnetic field point?',
+        'A long straight wire lies on the z axis and carries steady current along +z. At a point on the negative x axis, which way does the wire’s magnetic field point?',
       hint: 'Use z crossed with the direction from the wire toward the point.',
       options: [
         {
@@ -178,7 +178,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A closed path in vacuum encloses zero signed steady current. There are nearby return leads outside the path. Which conclusion is guaranteed?',
+        'A simple closed path in vacuum encloses zero net current in a magnetostatic problem. Nearby return leads lie outside the path. What follows for the magnetic field B?',
       hint: 'Identify the quantity fixed by the magnetostatic circulation law.',
       options: [
         {
@@ -190,7 +190,7 @@ export default {
           feedback: 'External currents can produce a nonzero field with zero net circulation.',
         },
         {
-          text: 'The magnetic flux through the open spanning surface must vanish.',
+          text: 'Magnetic flux through the spanning surface vanishes.',
           feedback: 'The circulation and the flux use different field components and different integrals.',
         },
       ],
@@ -242,7 +242,7 @@ export default {
         text: 'The pair changes by about −0.0114%, satisfying the test. For the single coil, the normalized axial distance z/a = 0.1 gives a field ratio about 0.98519, a change of about −1.481%, outside the tolerance.',
       },
       {
-        text: 'Symmetry makes the pair’s first derivative vanish at zero. Differentiating the single-coil axial field twice gives a numerator proportional to 4z² − a². Both shifted contributions therefore have zero second derivative at the midpoint when their centers are at ±a/2.',
+        text: 'Symmetry makes the pair’s first derivative vanish at zero. Let r = √(a² + z²). Then dr/dz = z/r and the single-coil field is C/r³ for constant C. The first derivative is −3Cz/r⁵. The second is −3C/r⁵ + 15Cz²/r⁷ = 3C(4z² − a²)/r⁷. Both shifted contributions therefore have zero second derivative at the midpoint when their centers are at ±a/2. Odd powers vanish by symmetry, so the first variation near the center is of fourth order in axial offset.',
       },
       {
         text: 'The two checks are on the axis. Finite winding dimensions, current mismatch, transverse offsets and probe size can alter the field experienced by a real sensor.',

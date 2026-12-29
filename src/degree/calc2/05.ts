@@ -184,7 +184,7 @@ export default {
           feedback: 'The upper comparison has divergent integral. It gives no finite ceiling.',
         },
         {
-          text: 'It lies above 1/(√5 x), so its integral diverges.',
+          text: 'It is at least 1/(x√5), so its integral diverges.',
           feedback:
             'For x ≥ 1 the denominator is at most √5 times x. The smaller reciprocal already has infinite area.',
         },
@@ -265,7 +265,7 @@ export default {
     {
       kind: 'number',
       prompt:
-        'Use the composite Simpson error bound for x⁴ on [0, 1] with the exact fourth derivative. What is the smallest admissible panel count that guarantees error at most 0.0001?',
+        'Use the composite Simpson error bound for x⁴ on [0, 1] with the exact fourth derivative. Count each equal subinterval between adjacent grid points as one panel. What is the smallest admissible panel count that guarantees error at most 0.0001?',
       label: 'Panels',
       unit: 'count',
       value: 8,
@@ -295,15 +295,15 @@ export default {
         'A logger samples an unknown smooth power curve at one-second intervals. Which extra fact could justify a rigorous trapezoidal error bound over the full recorded interval?',
       options: [
         {
-          text: 'A verified upper bound on the magnitude of the second derivative between and at all samples.',
+          text: 'A bound on the magnitude of the second derivative of power throughout the run.',
           feedback: 'That supplies the curvature information needed by the composite bound.',
         },
         {
-          text: 'The largest slope between any two recorded values.',
+          text: 'The largest magnitude of a secant slope formed from any two sampled powers.',
           feedback: 'The curve can bend sharply between samples while retaining all those slopes.',
         },
         {
-          text: 'The percentage agreement after discarding every other sample.',
+          text: 'The change in the estimate after removing every other interior sample.',
           feedback: 'A narrow unsampled pulse could be missing from both grids.',
         },
       ],

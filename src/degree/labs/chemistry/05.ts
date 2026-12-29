@@ -85,15 +85,15 @@ export default {
       'What does the connector correction establish?',
       [
         [
-          'All six checks are consistent because both warm pressures exceed the cold pressure at the same stroke.',
+          'Both check 5 and check 6 support the correction.',
           'The expected pressure rise depends on the temperature ratio. Check 6 falls short of it.',
         ],
         [
-          'The connector explains the calibration trend and check 5. Investigate the discrepancy at check 6.',
+          'The correction fits check 5 and misses check 6.',
           'Check 5 agrees with 100 mmol while check 6 gives about 92 mmol. The latter fails the 1% gate.',
         ],
         [
-          'Check 6 proves that the connector leaked.',
+          'Check 6 specifically identifies a leaking connector.',
           'A temperature or volume discrepancy could change the inferred amount as well. The record cannot locate a leak.',
         ],
       ],

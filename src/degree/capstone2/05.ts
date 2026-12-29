@@ -39,8 +39,8 @@ export default {
       t('3/0.150 = 20 cycles per second.')],'Multiplying by 2π would give angular frequency.'),
     num('Positive maxima two complete cycles apart fall from 80 to 20 µm. Find the natural logarithm of the amplitude ratio per complete cycle.','Logarithmic decrement','',.69314718056,.0001,'Divide the total log ratio by two.',[
       t('ln(80/20)/2 = ln 2 ≈ 0.69315.')],'The peak amplitude halves each cycle under this model.'),
-    decide('A fitted decay predicts the next three maxima shrink steadily. A reserved trace instead falls, rises, then falls again well above instrument noise. What is justified?',[
-      ['Declare a permanent reduction in damping.','Beating and continuing excitation could also produce this pattern.'],['Reopen the single-mode model and examine forcing, modes and the measurement reference.','The reserved observation challenges the assumed envelope interpretation.'],['Delete the rising peak.','No instrument evidence supports deleting it.']],1,'Name mechanisms that can produce a local revival.',[
+    decide('A fitted single-mode decay predicts three successively smaller peak magnitudes. An independent trace falls, rises, then falls by amounts well above the noise. What follows?',[
+      ['The mounting has permanently lost damping.','Beating and continuing excitation could also produce this pattern.'],['Question the single-mode interpretation.','The reserved observation challenges the assumed envelope interpretation.'],['Exclude the rising peak from the record.','No instrument evidence supports deleting it.']],1,'Name mechanisms that can produce a local revival.',[
       t('Inspect a spectrum or independent trace and compare estimates across windows before relying on a settling guarantee.')],'Keep the discrepant window in the evidence record.'),
     num('A confirmed 100 µm initial envelope decays with σ = 5 s⁻¹. Find the time when the envelope first reaches 10 µm.','Settling delay','s',.4605170186,.0001,'Take the logarithm of the ratio before dividing by the decay rate.',[
       t('ln(100/10)/5 = 0.46052 s approximately.')],'Substitute to recover one tenth of the initial envelope.')

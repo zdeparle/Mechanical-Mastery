@@ -43,7 +43,7 @@ export default {
       [4931.25,'This uses the grid without the 5 kPa allowance for a terminal reading that is too high.']
     ]),
     num('What percentage of baseline pumping electricity does the branch-aware policy save over this demand history?',
-      'Electrical saving in percent','',26.204819,0.01,
+      'Electrical saving','%',26.204819,0.01,
       'Calculate baseline energy with the same flows, durations and efficiency at a constant 200 kPa.',[
       t('The sum of total flow times hours is 24900 L/s times hours. At 200 kPa the baseline uses 4980 kW·h of hydraulic energy, or about 6916.67 kW·h of electricity.'),
       t('The reduction is 1812.50 kW·h. Divide by baseline electricity and multiply by 100 for about 26.20 percent.'),
@@ -53,8 +53,8 @@ export default {
     ]),
     decide('A flow-only lookup must assign one protective setting per distinct total flow. Which weakness appears in these data?',[
       ['A single 175 kPa setting works whenever the total is 12 L/s.','In the second period this would leave only 24.6 kPa at terminal B under adverse reading error.'],
-      ['A total-flow lookup can never meet the terminal requirement.','It can meet the requirement by choosing the higher setting for each repeated flow.'],
-      ['A protective lookup is possible, but it uses extra power in some periods.','It needs 195 kPa at 12 L/s and 120 kPa at 6 L/s to cover both allocations.']
+      ['No flow-only setting can protect the required terminal.','It can meet the requirement by choosing the higher setting for each repeated flow.'],
+      ['Both terminals can be protected at the cost of extra pump work.','It needs 195 kPa at 12 L/s and 120 kPa at 6 L/s to cover both allocations.']
     ],2,
       'Check both repeated totals and use the more demanding setting whenever the controller cannot distinguish two rows.',[
       t('At 12 L/s the first period loses 20 kPa of potential reduction for 200 h. At 6 L/s the fifth loses 25 kPa for 1000 h.'),

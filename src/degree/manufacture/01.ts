@@ -49,7 +49,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'Another reading with the same clamps tightened further.',feedback:'Higher restraint can suppress the very distortion the test must reveal.'},
         {text:'A certificate that the plate is flat.',feedback:'This bounds the reference error while clamped. The free flange could still spring away.'},
-        {text:'A measurement after release under the specified inspection supports.',feedback:'This restores the boundary condition attached to the requirement.'},
+        {text:'A check on the prescribed supports after release.',feedback:'This restores the boundary condition attached to the requirement.'},
       ],prompt:'A supplier checks a thin flange for flatness only while three clamps hold it against a ground plate. The drawing requires free-state flatness. What evidence is missing?',hint:'Separate a manufactured surface from the temporary shape imposed by the fixture.',
       solution:[
         {text:'The clamps can store elastic energy and draw a bowed face into contact with the plate.'},

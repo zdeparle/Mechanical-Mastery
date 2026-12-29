@@ -28,7 +28,7 @@ export default {
           text: 'For piecewise continuous f of exponential order, the integral exists for sufficiently large real part of s. The convergence condition matters. For exp(at) the transform 1/(s − a) comes from an integral converging for Re(s) > a when a is real.',
         },
         {
-          text: 'Integration by parts moves a derivative to the exponential. When y and y′ are suitably regular and of exponential order, the upper boundary term vanishes for large enough Re(s). The lower endpoint contributes the initial state.',
+          text: 'Integration by parts moves a derivative to the exponential. For the first derivative, integrate to a finite upper limit R. The boundary contribution is exp(−sR)y(R) − y(0), and the integral contributes s times the truncated transform of y. For continuous y with piecewise continuous y′, both of exponential order, the upper term vanishes for sufficiently large Re(s). Apply the same argument to y′ for the second formula when y′ is continuous and y″ satisfies the corresponding conditions.',
           math: String.raw`\mathcal L\{y'\}=sY-y(0),\qquad\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)`,
         },
         {
@@ -60,7 +60,7 @@ export default {
           math: String.raw`\mathcal L\{H(t-a)f(t-a)\}=e^{-as}F(s)`,
         },
         {
-          text: 'For a delayed copy of a ramp, the slope starts at a and the ramp height there is zero. A gate applied to an existing ramp, H(t − a)t, turns on at height a. Rewrite t = (t − a) + a to keep the two cases distinct.',
+          text: 'A delayed unit ramp H(t − a)(t − a) starts at height zero at t = a. Its right-hand slope is one. A gate applied to an existing ramp, H(t − a)t, turns on at height a. Rewrite t = (t − a) + a to keep the two cases distinct.',
         },
         {
           text: 'A rectangular pulse is a step up followed by an equal step down. Subtract the delayed step responses. In a first-order storage model with finite input and nonsingular storage coefficient, the state is continuous across each step. Its derivative may change abruptly.',
@@ -207,8 +207,8 @@ export default {
     },
     {
       kind: 'number',
-      label: 'Pulse area in command-seconds',
-      unit: '',
+      label: 'Pulse area',
+      unit: 'command-seconds',
       value: 12,
       abs: 0.0005,
       slips: [{ value: 18, feedback: 'Exclude the two seconds before switch-on.' }],
@@ -236,7 +236,7 @@ export default {
         text: 'Subtract the step response beginning at 7 s from the one beginning at 2 s. Each starts at zero, ensuring continuity. The rising temperature peaks at 7 s with 10(1 − 1/e) ≈ 6.321 K.',
       },
       {
-        text: 'For another five seconds the excess decays freely, reaching about 2.325 K at 12 s. The heater supplied 100 J. Initial and final stored excess energy are zero over the infinite history, so the time integral of the 2θ heat-loss rate must also be 100 J.',
+        text: 'For another five seconds the excess decays freely, reaching about 2.325 K at 12 s. At switch-off, 10θ ≈ 63.21 J remains in the sensor. During heating, integrating 2θ gives 20[5 − 5(1 − 1/e)] ≈ 36.79 J lost to the bath. During cooling, integrating the decaying loss rate gives 2θ(7)·5 ≈ 63.21 J. Together the losses recover the full 100 J input.',
       },
     ],
   },

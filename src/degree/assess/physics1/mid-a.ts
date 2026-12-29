@@ -93,9 +93,9 @@ export default {
       correct:1,
       options:[
         {text:'Only the origin is an equilibrium. It is stable.',feedback:'A nonzero displacement can also make the slope vanish. Factor the derivative before dividing by x.'},
-        {text:'The origin is unstable. Both x = −a and x = a are stable.',feedback:'The central stationary point is a local maximum and both outer points are minima.'},
+        {text:'The origin is unstable. Both outer equilibria are stable.',feedback:'The central stationary point is a local maximum and both outer points are minima.'},
         {text:'The origin is stable. Both outer stationary points are unstable.',feedback:'A restoring force points toward a local minimum. Check the minus sign relating force and slope.'},
-        {text:'All three stationary points are neutral because the force vanishes there.',feedback:'A vanishing force identifies equilibrium. Its variation after a small displacement determines stability.'},
+        {text:'All three are equilibria. Each is neutral.',feedback:'A vanishing force identifies equilibrium. Its variation after a small displacement determines stability.'},
       ],
       hint:'Differentiate once to locate the stationary points and again to measure local curvature.',
       solution:[
@@ -126,10 +126,10 @@ export default {
       prompt:'Two autonomous carts approach the same floor crossing on perpendicular tracks at constant speeds. Cart A is 12 m west of the crossing traveling east at 4 m/s. Cart B is 3 m south traveling north at 3 m/s. Treat them as points and continue both paths through the crossing. When is their separation smallest?',
       correct:0,
       options:[
-        {text:'After 2.28 s, when relative position is perpendicular to relative velocity.',feedback:'At that instant the rate of change of squared separation vanishes and switches sign.'},
-        {text:'After 1 s, as B passes the track crossing.',feedback:'A is still 8 m from the crossing then. Relative motion continues to close the gap.'},
-        {text:'After 2 s, midway between their individual crossing times.',feedback:'The crossing times have different weights in the squared separation because the speeds differ.'},
-        {text:'After 3 s, as A passes the track crossing.',feedback:'B has already moved 6 m beyond the crossing. The carts are moving apart by then.'},
+        {text:'After 2.28 s.',feedback:'At that instant the rate of change of squared separation vanishes and switches sign.'},
+        {text:'After 1.00 s.',feedback:'A is still 8 m from the crossing then. Relative motion continues to close the gap.'},
+        {text:'After 2.00 s.',feedback:'The crossing times have different weights in the squared separation because the speeds differ.'},
+        {text:'After 3.00 s.',feedback:'B has already moved 6 m beyond the crossing. The carts are moving apart by then.'},
       ],
       hint:'Choose the crossing as origin. Minimize the squared relative distance to avoid differentiating a square root.',
       solution:[
@@ -173,9 +173,9 @@ export default {
       prompt:'A drive supplies constant positive mechanical power P to a cart on a level track. A constant resistance R opposes motion. The initial speed is positive and below P/R. Ignore drivetrain losses and rotational inertia. Which statement describes the continuing motion?',
       correct:2,
       options:[
-        {text:'The acceleration stays constant because the drive power stays constant.',feedback:'Constant acceleration would require constant net force. The drive force varies with speed.'},
+        {text:'The cart gains equal amounts of speed in equal time intervals.',feedback:'Constant acceleration would require constant net force. The drive force varies with speed.'},
         {text:'The kinetic energy increases at exactly P joules per second.',feedback:'The resistance removes mechanical energy at a rate that increases with speed.'},
-        {text:'The speed approaches P/R from below and the acceleration decreases toward zero.',feedback:'The available drive force falls with speed. It balances the resistance at the limiting speed.'},
+        {text:'Speed approaches P/R from below as acceleration tends to zero.',feedback:'The available drive force falls with speed. It balances the resistance at the limiting speed.'},
         {text:'The cart reaches P/R with positive acceleration and then overshoots.',feedback:'At P/R the drive force equals the resistance. The first-order speed equation gives no mechanism for overshoot.'},
       ],
       hint:'Write the power lost to resistance at the current speed. Which part of the supplied power can still raise kinetic energy?',

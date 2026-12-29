@@ -13,7 +13,7 @@ export default {
   sections:[
     {title:'Read the signs from a small element',steps:[
       {text:'Let x increase rightward and take the distributed intensity w as positive downward. On a retained left segment use positive shear downward and positive bending moment counterclockwise. Now isolate a short element between x and x + Δx. Its left face has the opposite arrows.'},
-      {text:'Vertical balance gives the change in shear. The left-face shear points up and the right-face shear points down. Moment balance gives the change in moment. The distributed load on the short element has a moment of order Δx² about its left end.',math:String.raw`\begin{aligned}V(x+\Delta x)-V(x)&\approx-w(x)\Delta x\\ M(x+\Delta x)-M(x)&\approx V(x)\Delta x\end{aligned}`},
+      {text:'Vertical balance gives the change in shear. The left-face shear points up and the right-face shear points down. Take moments about the left end. The right shear contributes −V(x + Δx)Δx, the left shear has zero arm and the end couples add to M(x + Δx) − M(x). The bounded distributed load contributes a moment of order Δx². On a smooth interval replacing the right shear by V(x) also changes the moment only by order Δx².',math:String.raw`\begin{aligned}V(x+\Delta x)-V(x)&\approx-w(x)\Delta x\\ M(x+\Delta x)-M(x)&\approx V(x)\Delta x\end{aligned}`},
       {text:'Divide by Δx and take the limit inside a smooth segment with no distributed couples.',math:String.raw`\frac{dV}{dx}=-w,\qquad \frac{dM}{dx}=V`},
       {text:'Shear has force units, its slope has force-per-length units and its signed area has moment units. An unloaded interval gives constant shear and linear moment. Uniform load produces linear shear and a quadratic moment.'},
     ]},
@@ -76,17 +76,17 @@ export default {
   ],
   assignment:{
     title:'Audit a span with a concentrated drive moment',
-    brief:'A light beam has simple supports at x = 0 and x = 6.00 m. With x in meters the full downward intensity is w = x kN/m. A 6.00 kN downward force acts at x = 2.00 m. A device at x = 4.00 m applies a clockwise 8.00 kN·m couple. Use sagging-positive moment and dM/dx = V between concentrated actions. The design criterion is |M| ≤ 19.8 kN·m.',
+    brief:'A light beam has a pin at x = 0 and a roller on a horizontal surface at x = 6.00 m. With x in meters the full downward intensity is w = x kN/m. A 6.00 kN downward force acts at x = 2.00 m. A device at x = 4.00 m applies a clockwise 8.00 kN·m couple. Use sagging-positive moment and dM/dx = V between concentrated actions. The design criterion is |M| ≤ 19.8 kN·m.',
     deliverables:[
       'Calculate the reactions and piecewise shear and moment. Show both one-sided values at the point force and the couple.',
       'Compare every candidate for maximum absolute bending and test the criterion. Explain why a search based only on V = 0 could give a wrong decision.',
       'Recalculate the peak with the applied couple removed and all other loads fixed. Verify the final moment at the right support in both configurations.',
     ],
     review:[
-      {text:'The ramp supplies 18 kN at x = 4 m. Taking moments about the left support yields 15⅓ kN on the right and 8⅔ kN on the left. For each expression below, include the bracketed correction only after its station. Use x in meters, V in kN and M in kN·m.',math:String.raw`\begin{aligned}V&=26/3-x^2/2-[6]_{x>2}\\M&=26x/3-x^3/6-[6(x-2)]_{x>2}+[8]_{x>4}\end{aligned}`},
+      {text:'The ramp supplies 18 kN at x = 4 m. Taking moments about the pin gives 6R = 18(4) + 6(2) + 8 in kN·m, so the roller carries 15⅓ kN upward. The pin carries 8⅔ kN upward and no horizontal force. For each expression below, include the bracketed correction only after its station. Use x in meters, V in kN and M in kN·m.',math:String.raw`\begin{aligned}V&=26/3-x^2/2-[6]_{x>2}\\M&=26x/3-x^3/6-[6(x-2)]_{x>2}+[8]_{x>4}\end{aligned}`},
       {text:'At x = 2 m, shear changes from +6⅔ to +⅔ kN while moment stays at +16 kN·m. At x = 4 m, shear is −5⅓ kN on both sides while moment jumps from +12 to +20 kN·m.'},
-      {text:'The smooth shear root at x ≈ 2.3094 m gives only 16.1056 kN·m. The right limit at the device governs at 20 kN·m, exceeding the criterion by 0.20 kN·m. All smooth portions are monotone between these candidates. Substitution at x = 6 gives zero moment.'},
-      {text:'Without the couple the left reaction rises to 10 kN and the right falls to 14 kN. The shear root moves to √8 m. Substituting it in the revised moment gives 19.5425 kN·m, now within the criterion. The final moment is 60 − 36 − 24 = 0 kN·m.'},
+      {text:'Shear remains positive up to x = 2 m. Beyond that station the equation 8/3 − x²/2 = 0 gives x = √(16/3) m, or about 2.3094 m. This smooth local maximum is only 16.1056 kN·m. The right limit at the device governs at 20 kN·m, exceeding the criterion by 0.20 kN·m. All smooth portions are monotone between these candidates. Substitution at x = 6 gives zero moment.'},
+      {text:'Without the couple the left reaction rises to 10 kN and the right falls to 14 kN. Beyond the point load the revised shear is 4 − x²/2. It falls through zero at √8 m, so this is the only maximum. Substitution in M = 4x − x³/6 + 12 gives 19.5425 kN·m, now within the criterion. The final moment is 60 − 36 − 24 = 0 kN·m.'},
     ],
   },
   readings:[

@@ -42,7 +42,7 @@ export default {
       t('The integral is 1/2 − 1/3 = 1/6. The momentum thickness is 12/6 = 2 mm.')],
       'The displacement thickness of this profile is 6 mm.',[[6,'This is the volume deficit thickness.']]),
     decide('A surface observation shows intermittent reversed flow over the last 5% of the upper surface. Lift has risen at every tested incidence. What conclusion follows?',[
-      ['A local reversal has been observed. The lift measurements have not yet demonstrated a peak.','Local flow direction and total lift answer different questions.'],['The angle of maximum lift has certainly been passed.','A small reversed region can coexist with rising lift.'],['The surface observation must be wrong.','There is no conflict between the two measurements.']],0,'Compare the area sampled by each measurement.',[
+      ['Local reversal precedes any demonstrated lift peak.','Local flow direction and total lift answer different questions.'],['The tested angles have passed the maximum lift.','A small reversed region can coexist with rising lift.'],['The flow reversal reading is erroneous.','There is no conflict between the two measurements.']],0,'Compare the area sampled by each measurement.',[
       t('Check neighboring stations, record the timing and measure the integrated loads over a wider set of angles. A short intermittent reversal alone cannot identify the maximum.')],
       'A steady two-dimensional separation criterion also needs care in an unsteady experiment.'),
     num('Mean lift coefficient falls from 1.20 to 1.08. Each reading has a hard error bound ±0.02, with either sign possible. Find the smallest guaranteed decrease.','Minimum drop','',.08,.0001,'Take the lower limit of the first reading and upper limit of the second.',[

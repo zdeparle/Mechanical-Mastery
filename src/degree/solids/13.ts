@@ -15,7 +15,7 @@ export default {
     {title:'Account for a sharp flaw',steps:[
       {text:'A smooth elastic notch can have a finite concentration factor defined against a specified nominal stress. The ideal sharp crack model instead characterizes the leading tensile opening field by a stress intensity K. Use the crack dimension and remote stress appropriate to the geometry factor Y.',math:String.raw`K_I=Y\sigma\sqrt{\pi a},\qquad a_c=\frac{1}{\pi}\left(\frac{K_c}{Y\sigma}\right)^2`},
       {text:'In the second expression Y is treated as constant. A center crack of total length 2a and an edge crack of depth a have different conventions. If K is in MPa√m and stress in MPa, use meters for a.'},
-      {text:'Compare against a toughness appropriate to thickness, loading mode, rate and environment. Linear elastic fracture mechanics assumes small-scale yielding relative to key dimensions. A toughness comparison at today’s flaw size gives no time for growth under repeated loading.'},
+      {text:'Compare against a toughness appropriate to thickness, loading mode, rate and environment. Linear elastic fracture mechanics assumes small-scale yielding relative to key dimensions. A toughness comparison at the current flaw size does not tell us how many cycles it takes to reach the critical size.'},
     ]},
     {title:'Separate the cycle from its peak',steps:[
       {text:'At one point on one material axis, recover the mean and half range of a repeated uniaxial stress. A constant positive stress has zero alternating part. A fully reversed history has zero mean.',math:String.raw`\sigma_m=\frac{\sigma_{\max}+\sigma_{\min}}2,\qquad \sigma_a=\frac{\sigma_{\max}-\sigma_{\min}}2`},
@@ -29,7 +29,7 @@ export default {
       {text:'Von Mises gives √3(130) = 225.2 MPa, below the same reference. The proportional multiplier to yield in that model is about 1.066.'},
       {text:'The disagreement is between assumed yield surfaces. Selecting whichever one passes after seeing the result would obscure that uncertainty.'},
     ],check:'Both criteria give 240 MPa equivalent for a uniaxial state of 240 MPa. That test alone cannot discriminate between them.'},
-    {title:'Screen a through crack',prompt:'A wide ideal plate has a central through crack of total length 8 mm under 150 MPa remote tension. Use Y = 1 and illustrative toughness 25 MPa√m. Assume small-scale yielding. Find the current intensity and the predicted critical total length.',steps:[
+    {title:'Screen a through crack',prompt:'A wide ideal plate has a central through crack of total length 8 mm. A uniform remote tension of 150 MPa acts perpendicular to the crack plane. Use Y = 1 and illustrative toughness 25 MPa√m. Assume small-scale yielding. Find the current intensity and the predicted critical total length.',steps:[
       {text:'The half-length is a = 0.004 m. The opening intensity is 150√(π × 0.004) = 16.81 MPa√m.'},
       {text:'Solving the equality gives a critical half-length of 0.00884 m, or about 17.68 mm total length.'},
       {text:'Doubling the applied stress would reduce the predicted critical length to one quarter if the geometry and elastic assumptions remained valid.'},
@@ -38,7 +38,7 @@ export default {
   practice:[
     {kind:'number',label:'Von Mises stress',unit:'MPa',value:120,abs:.02,prompt:'A plane stress state has σₓ = 120 MPa, σᵧ = 60 MPa and τₓᵧ = 20√3 MPa. Compute the von Mises equivalent stress.',
       hint:'In plane stress expand the squared equivalent stress as σₓ² − σₓσᵧ + σᵧ² + 3τ².',slips:[{value:103.923,feedback:'This accounts for the normal components alone. Include the applied shear in the squared measure.'}],
-      solution:[{text:'The normal terms give 14400 − 7200 + 3600 = 10800 MPa².'},{text:'The shear terms add 3600 MPa². The square root of 14400 MPa² is 120 MPa.'}],check:'Rotating to principal axes gives the same equivalent stress when the third principal value is retained.'},
+      solution:[{text:'For plane stress the principal pair is C ± R and the third value is zero. Substituting into the squared von Mises expression gives C² + 3R² = σₓ² − σₓσᵧ + σᵧ² + 3τ². The normal terms give 14400 − 7200 + 3600 = 10800 MPa².'},{text:'The shear terms add 3600 MPa². The square root of 14400 MPa² is 120 MPa.'}],check:'Rotating to principal axes gives the same equivalent stress when the third principal value is retained.'},
     {kind:'number',label:'Critical edge depth',unit:'mm',value:7.77124,abs:.01,prompt:'Use a constant edge geometry factor 1.12, a remote tension of 200 MPa and toughness 35 MPa√m under linear elastic opening. Find the predicted critical edge crack depth.',
       hint:'Solve for the crack depth in meters before converting to millimeters.',slips:[{value:.007771,feedback:'That is the numerical value in meters. The requested depth is in millimeters.'}],
       solution:[{text:'Divide 35 by 1.12(200), square and divide by π.'},{text:'The result is 0.007771 m, or 7.771 mm.'}],check:'Using the full depth as a for this edge crack follows the specified geometry convention.'},
@@ -53,7 +53,7 @@ export default {
     deliverables:['Check uniaxial first yield and the Goodman line for both histories, assuming a smooth tie.','Separately check opening intensity at maximum tension if the indication is a crack. Repeat using an upper depth estimate of 2.3 mm.','Explain which conclusions apply to a cracked tie and what evidence would be needed to estimate remaining cycles.'],
     review:[
       {text:'Peak stresses of 200 and 220 MPa remain below 300 MPa nominal yield. The first cycle has amplitude 60 and mean 140 MPa. Goodman utilization is 0.9467 initially and 1.0413 after the increase.'},
-      {text:'For a 2.0 mm flaw the intensities are about 17.76 and 19.53 MPa√m. At 2.3 mm the corresponding values are 19.04 and 20.945 MPa√m. The upper depth estimate changes the revised static fracture screen.'},
+      {text:'For a 2.0 mm flaw the intensities are about 17.76 and 19.53 MPa√m. At 2.3 mm the corresponding values are 19.04 and 20.945 MPa√m. At 220 MPa, solving for the edge depth at Kc gives (20/(1.12 × 220))²/π m, about 2.10 mm. The two estimates fall on opposite sides of this value. At 200 MPa the corresponding depth is about 2.54 mm and both estimates lie below it.'},
       {text:'The coupon screen cannot predict propagation of the indicated crack. A remaining-life analysis needs flaw confirmation and sizing, geometry evolution, crack-growth data for the environment and stress ratio, and the actual cycle history.'},
     ]},
   readings:[

@@ -152,21 +152,21 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
     {
       kind: 'choice',
       prompt:
-        'A reference calibration uncertainty is shared unchanged by every reading in a repeated measurement. What happens to this contribution when four times as many readings are averaged?',
+        'Every reading uses the same additive calibration correction. The sample size grows by a factor of four. What happens to the standard uncertainty contribution of that correction to the mean?',
       hint: 'Write the same additive reference term inside each observation.',
       options: [
         {
-          text: 'It remains unchanged in the mean.',
+          text: 'It stays the same.',
           feedback:
             'The same reference contribution appears once after averaging. More readings reduce only the independent repeat component.',
         },
         {
-          text: 'It always halves.',
+          text: 'It falls by half.',
           feedback:
             'That reduction applies to independently varying errors under the same sampling conditions.',
         },
         {
-          text: 'It vanishes if the repeated readings agree exactly.',
+          text: 'It vanishes if repeats agree.',
           feedback: 'Agreement within a set does not establish the accuracy of its shared reference.',
         },
       ],
@@ -204,15 +204,15 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
       hint: 'Write both readings explicitly as a true pressure plus the same offset b.',
       options: [
         {
-          text: 'Count the offset as two independent uncertainties.',
+          text: 'Treat both offsets as independent terms.',
           feedback: 'That would discard the known shared origin of the term.',
         },
         {
-          text: 'Cancel the common additive term algebraically before combining the remaining components.',
+          text: 'Remove the common offset in the difference.',
           feedback: 'Its coefficient in the difference is 1 − 1 = 0.',
         },
         {
-          text: 'Assume every source of uncertainty cancels.',
+          text: 'Remove all other uncertainty terms as well.',
           feedback: 'Independent repeat errors, scale changes and unequal sensitivities may remain.',
         },
       ],

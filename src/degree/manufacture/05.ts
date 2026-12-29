@@ -54,9 +54,9 @@ export default {
       ],check:'The angle lies below 45 degrees, consistent with a chip thicker than the incoming layer at zero rake.'},
     {kind:'choice',correct:2,options:[
         {text:'Cutting power rises in proportion to the total force magnitude.',feedback:'A perpendicular force contributes zero to the velocity projection.'},
-        {text:'Friction ratio decreases because the resultant is larger.',feedback:'At zero rake normal force stays at C while tangential contact force rises with T.'},
-        {text:'Net cutting power stays fixed while apparent face friction ratio rises.',feedback:'With zero rake the ratio is T over C. The power remains C times speed.'},
-      ],prompt:'At zero rake an orthogonal cut shows unchanged positive C and speed but a larger positive thrust T. The tool has no velocity along T. What follows?',hint:'Take a dot product for power and separately resolve contact forces.',
+        {text:'Power rises and friction ratio falls with the resultant.',feedback:'At zero rake normal force stays at C while tangential contact force rises with T.'},
+        {text:'Cutting power stays fixed and the face friction ratio rises.',feedback:'With zero rake the ratio is T over C. The power remains C times speed.'},
+      ],prompt:'An orthogonal cut at zero rake has constant positive cutting force C and speed. Positive thrust T rises. The tool has no velocity component along T. What follows?',hint:'Take a dot product for power and separately resolve contact forces.',
       solution:[
         {text:'At zero rake the measured components are also the normal and tangential contact magnitudes.'},
         {text:'Higher thrust raises the ratio, yet the measured power transfer remains unchanged. Changes in chip geometry or dissipation can redistribute that power.'},

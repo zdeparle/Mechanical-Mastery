@@ -101,7 +101,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'At an unloaded, unsupported pin of a planar truss, members JA and JB lie on a single straight line and extend in opposite directions. Member JC is at 40° to that line. These are the only bars meeting at J. What can you infer about their signed axial forces for this load case?',
+      prompt:'At an unloaded, unsupported joint J in a planar truss the only bars are JA, JB and JC. JA and JB are collinear and extend in opposite directions. JC is at 40° to that line. With tension positive in each bar, what must follow for the member forces?',
       correct:0,
       options:[
         {text:'JC has zero force. JA and JB have equal signed forces.',feedback:'Only JC can contribute transverse force. Equal signed forces in the opposite collinear bars balance along their common axis.'},
@@ -153,7 +153,7 @@ export default {
       options:[
         {text:'Every force and every couple since the ball joint fixes three translations.',feedback:'The three joint reactions have no moment arm. The links must account for all load moments.'},
         {text:'An arbitrary pure couple, but only forces in the plane of the links.',feedback:'The ball joint can balance any force resultant. Two independent link moments cannot span three moment directions.'},
-        {text:'Every force through the origin, plus load moments in the plane spanned by the two link moment vectors.',feedback:'Choose the link forces to cancel a moment in their span. The joint then cancels the remaining resultant force.'},
+        {text:'Forces through the origin and moments in the span of the link moment vectors.',feedback:'Choose the link forces to cancel a moment in their span. The joint then cancels the remaining resultant force.'},
         {text:'Forces through the origin only, since links with spherical ends transmit no couples.',feedback:'An individual link transmits an axial force that can have a nonzero moment about a distant point.'},
       ],
       hint:'First balance moments about the ball joint. Ask what combinations of the two moment vectors can occur.',

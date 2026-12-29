@@ -53,7 +53,7 @@ export default {
     decide('A shared model must predict every withheld amplitude to within 0.020 mm. Which conclusion follows?',[
       ['Use the same viscous decay because the periods match.','The recorded final magnitudes differ by far more than the error allowance.'],
       ['Use the same constant loss because the first decrement matches.','The arithmetic rule predicts only 3 mm for A where about 4.783 mm remains.'],
-      ['Keep separate provisional laws and test another starting amplitude.','The synthetic records distinguish proportional and constant losses over the withheld range.']
+      ['Test a new amplitude because the two decay histories differ.','The synthetic records distinguish proportional and constant losses over the withheld range.']
     ],2,
       'Compare both late trends, taking account of the calibrated zero.',[
       t('The ratio law predicts A to the displayed precision while the arithmetic law follows B. Either common law misses at least one final point.'),

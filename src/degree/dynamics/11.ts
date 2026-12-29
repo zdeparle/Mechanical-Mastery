@@ -53,7 +53,7 @@ export default {
         {text:'Dividing by the pivot inertia gives a change of −5.0 rad/s.'},
       ],check:'Any reaction impulse through the pin adds zero angular impulse about the pin.'},
     {kind:'choice',correct:0,options:[
-        {text:'The normal relative velocity of the striker and the rod contact point.',feedback:'Restitution links local separation and approach along the common normal.'},
+        {text:'The relative normal speed at the two contact points.',feedback:'Restitution links local separation and approach along the common normal.'},
         {text:'The relative velocity of the two mass centers regardless of impact site.',feedback:'The rod contact can move faster or slower than its center according to its radius.'},
         {text:'The striker speed relative to the hinge.',feedback:'The hinge can be stationary while the impacted point moves substantially.'},
       ],prompt:'A smooth striker rebounds from a pinned rod. Which relative velocity belongs in the restitution equation?',hint:'Consider the two material points that first meet and later separate.',

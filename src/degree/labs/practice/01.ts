@@ -96,7 +96,7 @@ export default {
           'Rental also consumes bench capacity with a specified alternative use.',
         ],
         [
-          'Use the service for six releases and consider renting if all eight are confirmed.',
+          'Use the service for six releases, rent for eight.',
           'The sign changes at the two stated scopes. Both remain feasible under the shift cap.',
         ],
         [

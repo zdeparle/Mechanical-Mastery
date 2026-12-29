@@ -181,19 +181,19 @@ print(w, round(mag, 3), round(phase, 3))`,
     {
       kind: 'choice',
       prompt:
-        'A lag network increases DC loop gain by ten but places an additional pole near the origin. Which follow-up best checks whether the change meets the overall requirement?',
+        'A lag network multiplies a finite DC loop gain by ten and adds a pole near the origin. What check addresses both steady accuracy and transient performance?',
       hint: 'Low-frequency error and transient response measure different properties.',
       options: [
         {
-          text: 'Confirm only that DC gain increased.',
+          text: 'Check low-frequency gain for a tenfold rise.',
           feedback: 'That leaves possible slower settling and reduced phase margin unchecked.',
         },
         {
-          text: 'Recalculate actual crossover, phase margin and settling behavior with the new pole and zero.',
+          text: 'Reassess steady error, phase margin and settling.',
           feedback: 'The improvement in steady accuracy comes with changed dynamics.',
         },
         {
-          text: 'Assume the phase remains unchanged because high-frequency gain is one.',
+          text: 'Assume unit high-frequency gain preserves phase.',
           feedback: 'Unity limiting magnitude does not make phase zero at a finite crossover.',
         },
       ],

@@ -119,3 +119,17 @@ test('malformed notebook records are rejected before import and synchronization'
   assert.equal(validPayload(decisionKey('capstone1','14'),{...noDecision,tags:'100111'}),false)
   assert.equal(validPayload(evidenceKey('own','review'),{...noDefense,objection:2}),false)
 })
+
+test('the design log finds isolated forecasts and keeps the text saved at reveal',()=>{
+  const study=timeline.find(r=>r.lab&&r.lab.trials)!
+  const lab=study.lab!
+  const draft=labKey(lab,'forecast1'),key=labKey(lab,'release1')
+  const edited=fake({[draft]:'Under 0.4 mm for both settings.'})
+  const row=logRows(edited).find(w=>w.step===study.step)!
+  assert.deepEqual(row.forecasts,[{label:'Draft forecast 1',text:'Under 0.4 mm for both settings.'}])
+  assert.match(exportNotebook(edited),/Draft forecast 1\nUnder 0.4 mm/)
+  const records=exportNotebook(fake({[draft]:'Later change',[key]:{text:'The second should be tighter.'}}))
+  assert.match(records,/Forecast 1\nThe second should be tighter\./)
+  assert.ok(!records.includes('Later change'))
+  assert.deepEqual(logRows(fake({[key]:{text:''},[draft]:'Late draft'})).flatMap(w=>w.forecasts),[])
+})

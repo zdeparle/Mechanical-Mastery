@@ -9,7 +9,7 @@ export default {
   sections:[
     s('Follow the carbon',
       t('In a simplified iron–cementite description of plain carbon steel, austenite is a face-centered cubic solid solution. Ferrite has a body-centered cubic structure and much lower carbon solubility near the eutectoid temperature. Cementite is the compound Fe₃C.'),
-      t('At the eutectoid reaction, one solid transforms into two other solids. Under suitable slow cooling, ferrite and cementite form neighboring plates in a constituent called pearlite. The short distance between growing plates allows redistribution of carbon. A steel below the eutectoid carbon composition can first form proeutectoid ferrite.'),
+      t('At the eutectoid reaction austenite transforms into ferrite and cementite. In the eutectic reaction studied earlier the parent was a liquid. Here the parent and products are all solids. Under suitable slow cooling, ferrite and cementite form neighboring plates in a constituent called pearlite. Growing ferrite rejects carbon. A neighboring cementite plate takes it up, so carbon needs to diffuse only a short distance as the pair grows. A steel below the eutectoid carbon composition can first form proeutectoid ferrite.'),
       t('With sufficient suppression of competing transformations, austenite can form martensite by a coordinated change of lattice without the long-range diffusion needed for pearlite. The carbon initially retained in the product and the defect structure contribute to high hardness. Tempering can change the carbide distribution, stresses, hardness and fracture resistance.')),
     s('Put time back into the diagram',
       t('An equilibrium diagram says which phases are favored after redistribution. A time–temperature–transformation diagram describes observations following a specified rapid change to an isothermal hold. Start and finish curves usually represent defined transformed fractions. Check the legend.'),
@@ -27,7 +27,7 @@ export default {
       'The total ferrite phase fraction exceeds the proeutectoid fraction.'),
     ex('Locate an unknown time','An isothermal teaching chart puts a 1% transformed line at 4 s and a 99% line at 100 s. Find the time at the visual midpoint on a log-time axis.',[
       t('The time ratios on either side must be equal, so t/4 = 100/t. The positive root is 20 s.'),
-      t('The chart says this point lies between 1% and 99%. A separate fraction curve or kinetic fit is required for a more precise value.')],
+      t('If the transformation fraction increases monotonically during that hold, the chart bounds this point between 1% and 99% transformed. A separate fraction curve or kinetic fit is required for a more precise value.')],
       'An arithmetic average of 52 s would lie closer to the finish line on this axis.'),
     ex('Interpolate a threshold','A measured curve reads 48 HRC at 12 mm and 40 HRC at 20 mm. Assume local linear interpolation. Where does the curve cross 45 HRC?',[
       t('The change is −8 HRC over 8 mm. A decrease of three scale points takes another 3 mm.'),
@@ -39,7 +39,7 @@ export default {
       t('The former austenite fraction is (0.205 − 0.020)/(0.760 − 0.020) = 0.25, giving 25%.')],
       'The other 75% is proeutectoid ferrite.'),
     decide('A and B reach 58 HRC at the cooled end under comparable tests. The first fall to 42 HRC occurs at 10 mm for A and 26 mm for B. Which statement follows?',[
-      ['The steels have equal hardenability.','The end values supply only one point on each curve.'],['B remains above the specified hardness over a greater distance.','The threshold is reached farther from the cooled end for B.'],['B has greater fracture toughness.','That requires a different property test.']],1,'Compare equal hardness levels rather than peak readings.',[
+      ['The steels have equal hardenability.','The end values supply only one point on each curve.'],['B holds above 42 HRC farther from the end.','The threshold is reached farther from the cooled end for B.'],['B has greater fracture toughness.','That requires a different property test.']],1,'Compare equal hardness levels rather than peak readings.',[
       t('The common criterion is maintained to 26 mm for B versus 10 mm for A under these test conditions.')],
       'An actual shaft still needs a mapping of cooling history.'),
     num('On a logarithmic time axis find the time halfway between 0.50 s and 32.0 s.','Time','s',4,.005,'Look for an equal ratio on both sides.',[
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Compare two candidate shaft records','The Jominy distances are 5, 15 and 25 mm. Hardness readings on one scale are 59, 47, 35 HRC for A and 56, 52, 43 HRC for B. A supplied cooling comparison maps the critical location of the proposed shaft to 18 ± 3 mm on the test specimens. Require at least 45 HRC at this stage. Use piecewise linear interpolation and ignore measurement error for the first pass.',
     ['Estimate hardness at the nominal mapped distance for each steel.','Check the worst endpoint of the mapped interval and find the distance to 45 HRC.','State a conditional recommendation and two unresolved finished-part requirements.'],
     [t('At 18 mm A gives 47 − 3 × 1.2 = 43.4 HRC. B gives 52 − 3 × 0.9 = 49.3 HRC.'),
-     t('Both decrease with distance. At 21 mm A gives 39.8 and B gives 46.6 HRC. A reaches 45 at 16.67 mm and B at 22.78 mm.'),
+     t('Both decrease with distance. At 21 mm A gives 39.8 and B gives 46.6 HRC. Within the 15–25 mm segment, solve for the extra distance that uses up the hardness above 45 HRC. For A this gives 15 + (47 − 45)/1.2 = 16.67 mm and for B, 15 + (52 − 45)/0.9 = 22.78 mm.'),
      t('B clears this provisional screen over the mapped interval. Verify the mapping and measurement uncertainty before relying on a 1.6-point worst-case margin. Check finished hardness and toughness after the complete process, along with distortion if alignment is critical.')]),
   readings:[reading("University of Cambridge · Isothermal transformation diagram for steel","https://www.phase-trans.msm.cam.ac.uk/2026/TTT.html",'Identify the time axis, transformation regions and martensite-start boundary.'),reading("DoITPoMS · The Jominy End Quench Test","https://www.doitpoms.ac.uk/tlplib/jominy/index.php",'Interpret a hardness traverse and compare steels at equal distance.'),reading("DoITPoMS · Production and recycling of steel","https://www.doitpoms.ac.uk/tlplib/steel/index.php",'Trace the production history that precedes the measured material condition.')]
 } satisfies Week

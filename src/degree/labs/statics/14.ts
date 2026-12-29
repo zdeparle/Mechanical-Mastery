@@ -51,9 +51,9 @@ export default {
       [1.25,'That is the largest displacement on one side of the central equilibrium.']
     ]),
     decide('A designer expects the unloaded drive to return the cam to exactly x equal to zero after any small displacement. What do the records and static bound support?',[
-      ['The ideal minimum is stable, but a displaced position inside the holding interval can remain at rest.','Positive curvature gives restoring force while static friction can oppose that force over a finite range.'],
-      ['Every point in the holding range is a minimum of gravitational potential.','Only the central point has zero lift slope in the fitted quadratic.'],
-      ['The reversal of measured drive sign makes the center unstable.','The drive balances a restoring load. The load acts oppositely to the reversible drive force.']
+      ['Friction can hold the cam away from its stable minimum.','Positive curvature gives restoring force while static friction can oppose that force over a finite range.'],
+      ['Every holding position minimizes gravitational potential.','Only the central point has zero lift slope in the fitted quadratic.'],
+      ['The measured sign reversal makes the center unstable.','The drive balances a restoring load. The load acts oppositely to the reversible drive force.']
     ],0,
       'Separate a potential-energy minimum from positions sustainable by friction.',[
       t('Positive slope of the reversible drive force implies positive curvature of potential energy.'),

@@ -12,7 +12,7 @@ export default {
   workshop:'06-03',
   sections:[
     {title:'Measure how far the material lies from an axis',steps:[
-      {text:'Two plates can have equal area and still differ greatly in bending response. Weight each element of area by the square of its perpendicular distance from the selected axis. A small patch moved twice as far contributes four times as much.'},
+      {text:'Two plates can have equal area and still differ greatly in bending response. Weight each element of area by the square of its perpendicular distance from the selected axis. An infinitesimal area element moved twice as far contributes four times as much. For a finite patch only its centroid-offset term scales this way. Its own centroidal moment remains when translated.'},
       {text:'For axes x and y in the section plane, define the product of inertia with a positive integral of xy. Some tensor conventions put a minus sign in an off-diagonal matrix entry. Keep the integral convention consistent here.',math:String.raw`I_x=\int y^2\,dA,\qquad I_y=\int x^2\,dA,\qquad I_{xy}=\int xy\,dA`},
       {text:'All three have units of length to the fourth power. A mass moment instead weights dm and has units of mass times length squared. The polar second moment about the perpendicular axis through the intersection is J = Iₓ + Iᵧ because r² = x² + y².'},
       {text:'For a rectangle of width b and vertical depth h, take a horizontal strip with area b dy. Integrate about the horizontal centerline. The depth is cubed, so turning the rectangle can radically change this value.',math:String.raw`I_x=b\int_{-h/2}^{h/2}y^2\,dy=\frac{bh^3}{12}`},
@@ -24,7 +24,7 @@ export default {
     ]},
     {title:'Rotate to the principal directions',steps:[
       {text:'Rotate the coordinate axes counterclockwise through θ while keeping the section fixed. A point’s new vertical coordinate is y cos θ − x sin θ. Square this expression and integrate to find the rotated moment.',math:String.raw`I_{x'}=\frac{I_x+I_y}{2}+\frac{I_x-I_y}{2}\cos2\theta-I_{xy}\sin2\theta`},
-      {text:'Set the derivative to zero. Equivalently, choose the rotation where the product of inertia vanishes. The following angle gives the maximum horizontal-axis moment under our convention. The minimum occurs 90° away.',math:String.raw`2\theta_{\max}=\operatorname{atan2}(-2I_{xy},I_x-I_y)`},
+      {text:'Differentiate with respect to θ in radians. The derivative is −(Iₓ − Iᵧ) sin 2θ − 2Iₓᵧ cos 2θ. This is −2 times the rotated product, as can be checked by multiplying x′ = x cos θ + y sin θ by y′ and integrating. Thus a stationary direction has zero product. The following angle gives the maximum horizontal-axis moment under our convention. The minimum occurs 90° away.',math:String.raw`2\theta_{\max}=\operatorname{atan2}(-2I_{xy},I_x-I_y)`},
       {text:'The two-argument arctangent takes the signed vertical component first and horizontal component second to preserve the quadrant. If both arguments vanish, every direction has the same moment. Otherwise the extremes are',math:String.raw`I_{\max,\min}=\frac{I_x+I_y}{2}\pm\sqrt{\left(\frac{I_x-I_y}{2}\right)^2+I_{xy}^2}`},
       {text:'The sum of principal moments equals the original polar moment. Neither principal area moment can be negative. A negative result suggests a unit, offset or subtraction error.'},
     ]},
@@ -59,9 +59,9 @@ export default {
       ],check:'Putting 800 mm² at a 15 mm distance gives 800 × 225 = 180000 mm⁴.'},
     {kind:'choice',prompt:'A section is symmetric under a 180° rotation about its centroid. Does that fact alone make its centroidal horizontal and vertical axes principal?',
       options:[
-        {text:'Yes, opposite area elements always cancel their products.',feedback:'The product (−x)(−y) equals xy, so a half-turn preserves each sign.'},
-        {text:'Yes, because first moments vanish at the centroid.',feedback:'First moments involve x or y individually. The product involves both together.'},
-        {text:'No. Opposite elements can contribute equal products with the same sign.',feedback:'Half-turn symmetry leaves the product unchanged. Reflection about an axis would reverse its sign.'},
+        {text:'Yes, opposite points cancel their products.',feedback:'The product (−x)(−y) equals xy, so a half-turn preserves each sign.'},
+        {text:'Yes, vanishing first moments suffice.',feedback:'First moments involve x or y individually. The product involves both together.'},
+        {text:'No, opposite points can contribute like signs.',feedback:'Half-turn symmetry leaves the product unchanged. Reflection about an axis would reverse its sign.'},
       ],correct:2,hint:'Compare xy with the product at the rotated point (−x, −y).',
       solution:[
         {text:'Products at opposite positions add. A tilted rectangle with unequal side lengths is a counterexample to the proposed rule.'},
@@ -87,7 +87,7 @@ export default {
     review:[
       {text:'The paired flanges have opposite first moments. Total area is 1800 mm². The web contributes (426666.67, 6666.67, 0) mm⁴. Each flange has central values (4166.67, 104166.67, 0) mm⁴ and offset terms (1012500, 200000, 450000) mm⁴.'},
       {text:'The sums are Iₓ = 2460000, Iᵧ = 615000 and Iₓᵧ = 900000 mm⁴. The mean and half-difference are 1537500 and 922500 mm⁴. The extreme values are approximately 2826300 and 248700 mm⁴.'},
-      {text:'The maximum axis is at −22.1463° or equivalently 157.8537°. The minimum axis is at 67.8537°. The corresponding radii are 39.63 and 11.75 mm. Use the unrounded angle to verify the vanishing product.',math:String.raw`I_{x'y'}=\tfrac12(I_x-I_y)\sin2\theta+I_{xy}\cos2\theta`},
+      {text:'The maximum axis is at −22.1463° or equivalently 157.8537°. The minimum axis is at 67.8537°. For each direction use the radius √(I/A) with A = 1800 mm². The radii are 39.63 and 11.75 mm. At the maximum, (cos 2θ, sin 2θ) is proportional to (922500, −900000). Substituting this pair after normalization makes the product cancel exactly. A further 90° reverses both terms and preserves the cancellation.',math:String.raw`I_{x'y'}=\tfrac12(I_x-I_y)\sin2\theta+I_{xy}\cos2\theta`},
       {text:'The sum of principal moments remains 3075000 mm⁴. Both drawing axes exceed the screen, but the actual minimum falls below 300000 mm⁴. The section fails an all-directions requirement.'},
     ],
   },

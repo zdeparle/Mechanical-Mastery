@@ -125,8 +125,8 @@ print(assigned)`,
   practice: [
     {
       kind: 'number',
-      label: 'Electricity per accepted part in kWh',
-      unit: '',
+      label: 'Electricity per accepted part',
+      unit: 'kWh',
       value: 2.5,
       abs: 0.0005,
       slips: [
@@ -149,7 +149,7 @@ print(assigned)`,
     {
       kind: 'choice',
       prompt:
-        'Two designs provide filtration. They have different replacement intervals but must deliver the same water quality. Which functional unit best supports a service comparison?',
+        'Compare filters with different replacement intervals. Fix inlet conditions and the required outlet quality. Which functional unit best compares delivered service?',
       hint: 'Specify the quantity and quality of output required from both alternatives.',
       options: [
         {
@@ -157,7 +157,7 @@ print(assigned)`,
           feedback: 'Housing mass is an input and says little about the water processed.',
         },
         {
-          text: 'One thousand liters meeting the same stated outlet quality under the same inlet conditions.',
+          text: '1,000 L of compliant water.',
           feedback: 'Both quantity and treatment performance are specified.',
         },
         {
@@ -175,8 +175,8 @@ print(assigned)`,
     },
     {
       kind: 'number',
-      label: 'Allocated climate indicator in kg CO₂e',
-      unit: '',
+      label: 'Allocated climate indicator',
+      unit: 'kg CO₂e',
       value: 12,
       abs: 0.005,
       slips: [
@@ -198,7 +198,7 @@ print(assigned)`,
       hint: 'Take the limit of the fixed contribution per trip as service count increases.',
       options: [
         {
-          text: 'It must eventually outperform the single-use alternative.',
+          text: 'It eventually falls below the single-use burden.',
           feedback: 'The recurring floor remains above the alternative.',
         },
         {
@@ -206,7 +206,7 @@ print(assigned)`,
           feedback: 'Cleaning still occurs once per use under the stated assumptions.',
         },
         {
-          text: 'It lowers average burden toward the recurring floor without crossing the alternative.',
+          text: 'It tends to the recurring burden per use from above.',
           feedback: 'Only the fixed contribution is spread across more trips.',
         },
       ],

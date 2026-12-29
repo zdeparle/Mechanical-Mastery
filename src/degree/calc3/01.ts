@@ -83,7 +83,7 @@ export default {
     {
       title: 'A cable pulls toward its anchor',
       prompt:
-        'A cable runs from a lug at (0.2, −0.3, 0.1) m to an anchor at (0.5, 0.1, 1.3) m. Its tension is 650 N. Find the force it applies to the lug and the angle it makes with positive z.',
+        'A straight cable with negligible weight runs from a lug at (0.2, −0.3, 0.1) m to an anchor at (0.5, 0.1, 1.3) m. Its tension is 650 N. Find the force it applies to the lug and the angle it makes with positive z.',
       steps: [
         {
           text: 'Subtract lug position from anchor position. A taut cable pulls the lug toward the anchor.',
@@ -163,19 +163,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A technician reverses the arrow defining the positive axis on a force probe. The physical force and the line of the axis stay fixed. Which statement holds?',
+        'A force probe reads a nonzero component along its positive axis. A technician reverses the positive arrow, keeping the force and axis line fixed. What happens to the reading and the projected force vector?',
       options: [
         {
-          text: 'Both the signed reading and the parallel force vector reverse.',
+          text: 'The reading and projected vector both reverse.',
           feedback:
             'The reading reverses, but the unit vector used to reconstruct the parallel force reverses too.',
         },
         {
-          text: 'The signed reading reverses and the parallel force vector stays fixed.',
+          text: 'The reading reverses and the projection stays fixed.',
           feedback: 'The product of the signed reading and the unit direction contains two sign changes.',
         },
         {
-          text: 'The reading stays fixed because the line is unchanged.',
+          text: 'The reading and projection both stay fixed.',
           feedback: 'A signed component depends on the positive direction assigned to the line.',
         },
       ],
@@ -247,18 +247,18 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A force has zero dot product with a nonzero displacement. Which conclusion follows without any additional information?',
+        'A constant force has zero dot product with a nonzero displacement. Which claim follows for every force satisfying this condition?',
       options: [
         {
-          text: 'The force must vanish.',
+          text: 'The force has zero magnitude.',
           feedback: 'A nonzero perpendicular force also gives a zero dot product.',
         },
         {
-          text: 'The angle between the force and displacement must be 90°.',
+          text: 'The force has a defined angle of 90° to the displacement.',
           feedback: 'That would follow for a known nonzero force. A zero force has no defined direction.',
         },
         {
-          text: 'If the force is constant over that move, its work is zero.',
+          text: 'The force does zero work over the move.',
           feedback:
             'Constant-force work equals the dot product. This holds even when the force itself is zero.',
         },
@@ -285,7 +285,7 @@ export default {
     ],
     review: [
       {
-        text: 'Length is 0.45 m. The positive unit vector is (2, −1, 2)/3. The signed reading is 200 N. Multiplying by the unit vector gives the parallel part.',
+        text: 'Length is 0.45 m. The positive unit vector is (2, −1, 2)/3. The signed reading is [120(2) + (−60)(−1) + 150(2)]/3 = 200 N. Multiplying by the unit vector gives the parallel part.',
         math: String.raw`\mathbf F_\parallel=(400,-200,400)/3\ \mathrm N`,
       },
       {
@@ -295,7 +295,7 @@ export default {
         text: 'Reaction magnitude is √500 ≈ 22.36 N, below the stated model limit. The reaction does zero work because the carriage moves along the guide.',
       },
       {
-        text: 'Applied work is 200 × 0.45 = 90 J. Direct component products give 36 + 9 + 45 = 90 J. Reversing actual travel reverses applied work. The same force would then remove 90 J of kinetic energy, requiring sufficient initial motion for that return.',
+        text: 'Applied work is 200 × 0.45 = 90 J. Direct component products give 36 + 9 + 45 = 90 J. If the carriage starts at B and moves toward A, the guide reaction remains the same. With the axis still defined from A to B, the reading stays +200 N and the signed displacement becomes −0.45 m. The force removes 90 J of kinetic energy. Under these loads alone, a carriage released from rest at B cannot make the return. Its initial velocity must point toward A and its initial kinetic energy must be at least 90 J.',
       },
     ],
   },

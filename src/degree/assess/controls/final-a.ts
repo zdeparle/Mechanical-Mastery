@@ -26,8 +26,8 @@ export default {
       correct:1,
       options:[
         {text:'An ideal derivative impulse appears from the new reference.',feedback:'The derivative operates on y alone. The reference derivative is absent.'},
-        {text:'The command jumps by Kp times the reference change without a derivative impulse.',feedback:'The proportional term changes while the stated integral and measurement contributions remain continuous.'},
-        {text:'The command stays continuous because the plant state is continuous.',feedback:'The direct proportional path sees the reference jump even before the plant moves.'},
+        {text:'A finite jump of Kp times the reference step occurs.',feedback:'The proportional term changes while the stated integral and measurement contributions remain continuous.'},
+        {text:'Continuity of plant state makes the command continuous.',feedback:'The direct proportional path sees the reference jump even before the plant moves.'},
         {text:'The integral state jumps enough to cancel the proportional term.',feedback:'With the given continuous state, the integral contribution can change slope at the step but cannot jump.'},
       ],
       hint:'Examine the input to each of the three terms at the instant of the step.',
@@ -75,9 +75,9 @@ export default {
       correct:3,
       options:[
         {text:'The continuous requirement is met with a 0.10 mm margin.',feedback:'The measured instants do not cover movement or measurement uncertainty between samples.'},
-        {text:'The continuous requirement must have failed because the samples are sparse.',feedback:'A gap in evidence is not evidence that a violation occurred.'},
+        {text:'Sparse sampling establishes a failure between readings.',feedback:'A gap in evidence is not evidence that a violation occurred.'},
         {text:'A straight line through the readings proves the physical position stayed in band.',feedback:'Linear interpolation would impose an extra assumption about actuator motion.'},
-        {text:'The recorded sample values meet the numerical band. A physical continuous-time claim needs additional evidence.',feedback:'A validated intersample bound and a measurement error budget could support the stronger claim.'},
+        {text:'The samples pass without settling the continuous requirement.',feedback:'A validated intersample bound and a measurement error budget could support the stronger claim.'},
       ],
       hint:'Separate the quantifier over time in the requirement from the finite set of measured instants.',
       solution:[
@@ -123,8 +123,8 @@ export default {
       correct:2,
       options:[
         {text:'The entire uncertainty family is certified stable by the 0.23 margin.',feedback:'A narrow peak can exceed the sampled maximum between checked frequencies.'},
-        {text:'The nominal loop must be unstable because the grid is finite.',feedback:'Nominal stability is given. The missing evidence concerns the complete uncertainty screen.'},
-        {text:'The grid passes at the sampled frequencies. A frequency-wide bound is still required for this certificate.',feedback:'The criterion contains an all-frequency condition that the finite grid alone cannot establish.'},
+        {text:'The finite grid establishes nominal instability.',feedback:'Nominal stability is given. The missing evidence concerns the complete uncertainty screen.'},
+        {text:'Sampled values pass without certifying the full frequency range.',feedback:'The criterion contains an all-frequency condition that the finite grid alone cannot establish.'},
         {text:'The survey proves an exact worst-case tracking error of 0.77.',feedback:'The product is a robustness quantity and the reported maximum covers only sampled points.'},
       ],
       hint:'Read the frequency quantifier in the sufficient condition. Consider a narrowly peaked transfer.',
@@ -154,10 +154,10 @@ export default {
       prompt:'A controller must satisfy separate peak position error, RMS current and terminal drift limits on a reserved move. Traces were used to select gains, and the same traces were then relabeled as acceptance runs. What is the best corrective review procedure?',
       correct:0,
       options:[
-        {text:'Freeze the candidate and all limits, then evaluate new independent moves with the specified load and retain each metric separately.',feedback:'This reinstates separation of gain selection and acceptance and preserves each physical constraint.'},
+        {text:'Freeze the controller and test each limit on new moves at the specified load.',feedback:'This reinstates separation of gain selection and acceptance and preserves each physical constraint.'},
         {text:'Use the average of normalized error, current and drift as a single score on the existing traces.',feedback:'A favorable average can hide violation of an individual limit and still reuses the tuning data.'},
         {text:'Remove the worst segment and recompute the result on the remainder of the move.',feedback:'The stated acceptance move includes the full prescribed interval. Removing a difficult segment changes the test.'},
-        {text:'Compare only commanded position with the reference because current and drift depend on disturbances.',feedback:'Command signals alone cannot establish achieved position, current or drift under the required load.'},
+        {text:'Retest command tracking without measuring current or drift.',feedback:'Command signals alone cannot establish achieved position, current or drift under the required load.'},
       ],
       hint:'Identify which observations influenced the candidate and which physical boundaries each requirement addresses.',
       solution:[
@@ -190,8 +190,8 @@ export default {
       options:[
         {text:'It supplies a tenfold high-frequency magnitude boost and positive phase.',feedback:'At high frequency the normalized ratio contributes 0.1, canceling the factor of ten.'},
         {text:'It leaves DC magnitude unchanged and adds a pole at the origin.',feedback:'The DC gain is ten and the pole is at −0.050, away from the origin.'},
-        {text:'It raises DC gain to ten, approaches unity magnitude at high frequency and introduces a small negative phase near 10 rad/s.',feedback:'The lower pole produces more phase lag than the higher zero restores at finite positive frequency.'},
-        {text:'Its finite-frequency phase is identically zero because gain tends to one.',feedback:'The two arctangent terms are unequal at finite frequency. Unity limiting magnitude alone cannot fix phase.'},
+        {text:'DC gain is 10, high-frequency gain tends to 1 and phase lags for ω > 0.',feedback:'The lower pole produces more phase lag than the higher zero restores at finite positive frequency.'},
+        {text:'The unity gain limit gives zero phase at finite frequencies.',feedback:'The two arctangent terms are unequal at finite frequency. Unity limiting magnitude alone cannot fix phase.'},
       ],
       hint:'Evaluate the low- and high-frequency limits and compare the two corner frequencies.',
       solution:[
@@ -234,11 +234,11 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A proposed unity-feedback design has L(s) = K/[s(s + 4)(s + 6)]. A report assigns a closed-loop pair −2 ± 3i by setting K from the magnitude of the pole product there. What does an independent check show?',
+      prompt:'A negative unity feedback design uses L(s) = K/[s(s + 4)(s + 6)] with a real gain. A report places a closed-loop pair at −2 ± 3i using the magnitude of the denominator there. What does a separate pole check show?',
       correct:1,
       options:[
         {text:'The pole pair is automatic because K can adjust both real and imaginary parts independently.',feedback:'A scalar real gain changes only the constant term in this characteristic.'},
-        {text:'No real K places that pair because the pole product has a nonzero imaginary part at the target.',feedback:'The magnitude test is necessary, and the angle test fails.'},
+        {text:'No real K works since the denominator has a nonzero imaginary part.',feedback:'The magnitude test is necessary, and the angle test fails.'},
         {text:'The pair is obtained at K = 0 because it is symmetric about the real axis.',feedback:'The zero-gain poles are 0, −4 and −6. Symmetry alone is insufficient.'},
         {text:'The pair is placed whenever K gives a stable third pole.',feedback:'Feasibility of the chosen pair must be checked before any residual-pole test.'},
       ],
@@ -287,8 +287,8 @@ export default {
       options:[
         {text:'Only −2 and −6 appear because the observer uses the same input.',feedback:'Estimation errors have their own initial conditions and dynamic modes.'},
         {text:'Only −8 and −10 appear because the observer is faster.',feedback:'A faster observer does not eliminate the plant feedback dynamics.'},
-        {text:'All four poles must move when the feedback gain changes at fixed observer gain.',feedback:'The ideal error matrix A − LC is independent of K for a matched applied input.'},
-        {text:'The coupled dynamics have the union of both pole sets by a block triangular representation.',feedback:'In coordinates x and e = x − x̂, the error drives the plant block without a reverse error coupling.'},
+        {text:'Changing feedback gain shifts all four poles at fixed observer gain.',feedback:'The ideal error matrix A − LC is independent of K for a matched applied input.'},
+        {text:'The combined state matrix has the poles of both subsystems.',feedback:'In coordinates x and e = x − x̂, the error drives the plant block without a reverse error coupling.'},
       ],
       hint:'Use x and estimation error e as coordinates and inspect the lower-left block.',
       solution:[

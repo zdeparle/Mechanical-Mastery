@@ -55,8 +55,8 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'The velocity of A vanishes.',feedback:'A point can be instantaneously still while accelerating transversely to the link.'},
         {text:'The angular speed of the link vanishes.',feedback:'The pivot acceleration can still contribute a moment even at zero speed.'},
-        {text:'The acceleration of A is parallel to the line from A to G.',feedback:'The cross product of the offset with the pivot acceleration then vanishes.'},
-      ],prompt:'A planar link is connected at material point A to a moving carriage. Which condition guarantees that the external moment about A equals Iₐα at that instant?',hint:'Inspect the direction of the extra moment in the moving-point equation.',
+        {text:'Acceleration at A lies along AG.',feedback:'The cross product of the offset with the pivot acceleration then vanishes.'},
+      ],prompt:'A rigid planar link is attached at A to a moving carriage. Its mass center G is distinct from A and Iₐ is the mass moment about the normal axis through A. Which condition guarantees that the external moment about A equals Iₐα?',hint:'Inspect the direction of the extra moment in the moving-point equation.',
       solution:[
         {text:'The correction is the moment of m times the pivot acceleration about the offset to G.'},
         {text:'A parallel or antiparallel acceleration makes that correction zero.'},

@@ -85,7 +85,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'An unloaded resistive divider uses two equal resistors across an ideal 10 V supply. A redesign doubles both resistance values and connects a new input that draws negligible current. Compared with the original unloaded divider, what happens to the midpoint voltage and total resistor dissipation?',
+      prompt:'An unloaded divider uses two equal resistors across an ideal 10 V supply. Both resistances are doubled and a new input is added. Model its current as zero. What happens to midpoint voltage and total divider dissipation?',
       correct:0,
       options:[
         {text:'The midpoint stays at 5 V and the dissipation halves.',feedback:'The ratio of the two resistances is unchanged. The total supply resistance doubles at fixed voltage.'},
@@ -136,7 +136,7 @@ export default {
       prompt:'A digital source guarantees a high output of at least 2.70 V and a low output no higher than 0.40 V. A receiver guarantees high at 2.10 V or above and low at 0.80 V or below. A ground shift can add any voltage from −0.45 to +0.45 V to the received signal. Assume no other disturbances and ignore input overvoltage limits for this logic-level calculation. What follows?',
       correct:1,
       options:[
-        {text:'Both levels remain guaranteed because the high-state margin is 0.60 V.',feedback:'The low-state margin must be checked separately and is only 0.40 V.'},
+        {text:'A 0.60 V high-state margin guarantees both levels.',feedback:'The low-state margin must be checked separately and is only 0.40 V.'},
         {text:'High remains guaranteed, but a low can enter the undefined interval.',feedback:'The worst high is 2.25 V. The worst low is 0.85 V, above the guaranteed low threshold.'},
         {text:'Low remains guaranteed, but high can enter the undefined interval.',feedback:'The high margin exceeds the adverse negative shift. The low margin is smaller than the possible positive shift.'},
         {text:'A worst-case low is guaranteed to be interpreted as high.',feedback:'Above the low guarantee and below the high guarantee, the actual state is unspecified. It need not be high.'},
@@ -212,13 +212,13 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'An initially uncharged capacitor is connected through a resistor to a constant ideal voltage source. A second design doubles the resistance and halves the capacitance. Source voltage and initial voltage are unchanged. What happens to the ideal capacitor-voltage response and the initial source current?',
+      prompt:'Connect an uncharged capacitor through a resistor to a constant positive voltage source. A second design doubles the resistance and halves the capacitance with the same source and initial conditions. How do capacitor voltage response and initial source current change?',
       correct:3,
       options:[
         {text:'The response becomes twice as fast and initial current halves.',feedback:'The smaller capacitance alone would speed up the response, but the larger resistance compensates for it.'},
         {text:'The response remains unchanged and so does initial current.',feedback:'Initial current depends on the resistor and initial voltage difference. Doubling resistance halves that current.'},
         {text:'The response slows by a factor of two and the initial current doubles.',feedback:'The RC product stays fixed. Under the same initial voltage, increasing resistance reduces current.'},
-        {text:'The voltage response stays unchanged and the initial source current halves.',feedback:'The time constant, initial voltage and final voltage match, but the current scale is inversely proportional to resistance.'},
+        {text:'The voltage follows the same curve with half the initial current.',feedback:'The time constant, initial voltage and final voltage match, but the current scale is inversely proportional to resistance.'},
       ],
       hint:'Compare the time constants and endpoints first. Then calculate current from the voltage across the resistor at the switching instant.',
       solution:[
@@ -247,7 +247,7 @@ export default {
       prompt:'Two source-free series RLC models have the same positive capacitance and identical total series resistance. In model B the inductance is four times the value in A. Model A is underdamped with damping ratio 0.60. How do the undamped natural frequency and the damping ratio of B compare with A?',
       correct:0,
       options:[
-        {text:'Both are half their values in A.',feedback:'The natural frequency and the series damping ratio both depend on the inverse square root of inductance when the resistance and capacitance stay fixed.'},
+        {text:'Natural frequency halves and the damping ratio halves.',feedback:'The natural frequency and the series damping ratio both depend on the inverse square root of inductance when the resistance and capacitance stay fixed.'},
         {text:'Natural frequency halves and the damping ratio stays unchanged.',feedback:'The decay rate R/(2L) falls faster than natural frequency. Their ratio therefore changes too.'},
         {text:'Natural frequency halves and the damping ratio doubles.',feedback:'That would make the damping ratio proportional to the square root of inductance. This series topology has the inverse relation.'},
         {text:'Both fall to one quarter of their values in A.',feedback:'The envelope decay rate falls by a factor of four. The natural frequency and the damping ratio each change by a square-root factor.'},
@@ -295,9 +295,9 @@ export default {
       correct:1,
       options:[
         {text:'A longer record at the same rate will separate the two frequencies.',feedback:'Their sampled sinusoids occupy the same frequency subspace at this rate. More samples on the same grid preserve that overlap.'},
-        {text:'The two amplitudes are not identifiable separately. Suppress the higher tone before sampling or change acquisition conditions.',feedback:'At this rate the unwanted tone folds onto 300 Hz. Digital filtering cannot separate arbitrary components at the same sampled frequency.'},
+        {text:'The amplitudes cannot be separated from this one record.',feedback:'The unwanted tone folds to 300 Hz. Suppress it before sampling or change the acquisition so the two sampled frequencies differ.'},
         {text:'An ideal digital low-pass at 500 Hz after sampling will preserve only the original 300 Hz tone.',feedback:'The folded interference is also at 300 Hz after sampling, so both terms remain.'},
-        {text:'The 1.70 kHz tone appears at 700 Hz because the Nyquist frequency is 1.00 kHz.',feedback:'Folding reflects across the Nyquist frequency. The alias is 2.00 − 1.70 = 0.30 kHz.'},
+        {text:'The 1.70 kHz tone folds to 700 Hz about the 1.00 kHz limit.',feedback:'Folding reflects across the Nyquist frequency. The alias is 2.00 − 1.70 = 0.30 kHz.'},
       ],
       hint:'Write the two sampled phase sequences at integer n. Subtract an integer number of cycles from the high-frequency sequence.',
       solution:[

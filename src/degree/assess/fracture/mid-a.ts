@@ -11,8 +11,8 @@ export default {
       options:[
         {text:'The stiffness loss occurred first because its midpoint is earlier.',feedback:'Interval midpoints are estimates. A spike at 12.7 s and loss at 12.9 s would reverse that order.'},
         {text:'The current spike caused the loss because both events overlap.',feedback:'Timing overlap establishes neither event order nor a causal mechanism.'},
-        {text:'Either event may have occurred first. Preserve both hypotheses and seek an observation with tighter timing.',feedback:'Both orderings fit the overlap between 12.7 and 12.9 s.'},
-        {text:'The events must be simultaneous because the two intervals intersect.',feedback:'Intersecting bounds permit equal times and unequal times.'},
+        {text:'Either event could occur first within these timing bounds.',feedback:'Both orderings fit the overlap between 12.7 and 12.9 s.'},
+        {text:'The overlap establishes that the events were simultaneous.',feedback:'Intersecting bounds permit equal times and unequal times.'},
       ],
       hint:'Construct one admissible pair of event times for each possible order.',
       solution:[
@@ -76,7 +76,7 @@ export default {
         {text:'The matching nominal gross-area amplitude, within the curve’s stated range.',feedback:'The geometry and finish effects are already in the measured relationship at this stress definition.'},
         {text:'The nominal amplitude multiplied again by a fatigue notch factor.',feedback:'That would apply an additional notch penalty to data already measured with this notch.'},
         {text:'The elastic peak stress at the notch root from a different area reference.',feedback:'Switching stress definitions changes the horizontal comparison with the calibration.'},
-        {text:'The full peak-to-peak nominal range because every cycle has two reversals.',feedback:'The reported curve uses half-range amplitude. Reversal count and stress range serve different roles.'},
+        {text:'The full nominal stress range from minimum to maximum.',feedback:'The reported curve uses half-range amplitude. Reversal count and stress range serve different roles.'},
       ],
       hint:'Match geometry, finish, load ratio, stress definition and endpoint to the calibration before applying any correction.',
       solution:[
@@ -138,7 +138,7 @@ export default {
         {text:'Each visible band represents exactly one cycle, so the service life equals the band count.',feedback:'Bands may reflect changes in growth conditions across many cycles. A one-to-one timing relation is unverified.'},
         {text:'The rough region proves that a single overload initiated all damage.',feedback:'Final tearing may occur after earlier growth has reduced the remaining ligament.'},
         {text:'The smooth region proves the exact original defect size at installation.',feedback:'A fracture surface alone need not identify the size or date of the earliest defect.'},
-        {text:'The features support progressive growth from a candidate origin and later final separation. Test this interpretation against independent evidence.',feedback:'This account distinguishes stages without assigning exact cycle timing or a unique initiating cause.'},
+        {text:'The corner is a possible origin for growth before the final tear.',feedback:'This account distinguishes stages without assigning exact cycle timing or a unique initiating cause.'},
       ],
       hint:'Separate observed surface features from proposed mechanisms and from a dated history.',
       solution:[
@@ -165,11 +165,11 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'Two nominally identical cracked elastic coupons start at the same load and displacement. Compliance increases with crack length. One is kept under constant applied force and the other at constant grip displacement. What is the immediate effect of a small increase in compliance on the second specimen?',
+      prompt:'Two identical cracked, linearly elastic coupons start at the same positive tensile force and grip displacement. Compliance increases with crack length. One is kept at fixed force and the other at fixed grip displacement. What does a small increase in compliance do to the specimen held at fixed displacement?',
       correct:1,
       options:[
         {text:'Its applied force increases because the grips must supply extra deformation.',feedback:'At fixed displacement a more compliant specimen requires a smaller applied force.'},
-        {text:'Its applied force falls, changing the subsequent energy-release history relative to force control.',feedback:'Force is imposed displacement divided by compliance. The histories diverge as compliance changes.'},
+        {text:'Its tensile force falls in inverse proportion to its compliance.',feedback:'Force is imposed displacement divided by compliance. The histories diverge as compliance changes.'},
         {text:'Its applied force remains fixed because the initial states were equal.',feedback:'Equal starting states do not impose both force and displacement along the growth path.'},
         {text:'Its energy release rate must be zero because no grip displacement occurs.',feedback:'Stored elastic energy can decrease and supply crack growth even without external motion.'},
       ],

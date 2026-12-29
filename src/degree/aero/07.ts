@@ -42,7 +42,7 @@ export default {
       t('Substitution gives 0.64/(6.4π) = 0.031831.')],
       'The coefficient stays positive when the lift direction is reversed in this symmetric model.',[[.02546479,'The ideal elliptical value omits the stated efficiency penalty.']]),
     decide('A designer adds chord while preserving span, lift, dynamic pressure and span efficiency. What happens to predicted dimensional induced drag?',[
-      ['It increases because aspect ratio falls.','The required lift coefficient falls too.'],['It decreases in direct proportion to lift coefficient.','The change in area also affects the reference force and aspect ratio.'],['It stays constant in this model.','The fixed-lift formula contains only lift, pressure, span and efficiency.']],2,'Eliminate both CL and AR from the dimensional drag expression.',[
+      ['It increases because aspect ratio falls.','The required lift coefficient falls too.'],['It decreases in direct proportion to lift coefficient.','The change in area also affects the reference force and aspect ratio.'],['It stays fixed because lift per unit span stays fixed.','The fixed-lift formula contains only lift, pressure, span and efficiency.']],2,'Eliminate both CL and AR from the dimensional drag expression.',[
       t('Substitution cancels both factors of area. Profile drag and the actual efficiency can still change.')],
       'State which variables are fixed before making the comparison.'),
     num('For ideal elliptical loading take CL = π²/10 and AR = 6. Using the small-angle lifting-line formula, report the induced angle in degrees.','Induced angle','°',3,.001,'Compute CL/(π AR) in radians first.',[

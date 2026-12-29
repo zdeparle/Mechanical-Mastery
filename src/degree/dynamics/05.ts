@@ -56,7 +56,7 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'It rises to keep hopper momentum constant.',feedback:'Departing grains carry away horizontal momentum. The hopper alone is an open system.'},
         {text:'It falls because the leak removes momentum.',feedback:'The grains also remove mass in the same proportion.'},
-        {text:'It stays constant.',feedback:'There is no horizontal relative ejection velocity and no external horizontal force.'},
+        {text:'It stays fixed because the outflow shares that speed.',feedback:'There is no horizontal relative ejection velocity and no external horizontal force.'},
       ],prompt:'A moving open hopper leaks grains vertically downward relative to itself. There are no horizontal external forces. What happens to its horizontal velocity?',hint:'Resolve the outgoing velocity relative to the hopper in the horizontal direction.',
       solution:[
         {text:'The outgoing horizontal velocity equals the hopper speed.'},

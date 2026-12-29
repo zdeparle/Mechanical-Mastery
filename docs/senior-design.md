@@ -6,6 +6,8 @@ Begin with [the project charter](https://mechanical-mastery-git-rebuild-785528-z
 
 ## Keep the design record
 
+Your original predictions, forecasts and reports are searchable in the notebook and included in the personal text download. A forecast can be a draft until you open the next trial. The notebook then uses the text from the time of the reveal, even if another device still has an older draft.
+
 Use **Log this decision** in an assignment or open [the project notebook](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/senior-design). **Your work** is the same draft in both places. Record the revision, decision, assumptions and the observation that would change your mind. Link the entry to every requirement it affects. Search the weekly log for a rejected idea or failed trial. The eight investigation weeks also bring in the prediction and report from that investigation.
 
 Choose D1, B1, B2, B3 or your alternative in **Configuration**. Open a requirement to enter the controlling observation, its source and the conditions it covers. Read the numerical check, then explain your judgment and identify any missing test. Only the current observation is shown in that row. Keep earlier trials in the weekly log. A supported measurement at one condition cannot establish complete coverage of a wider claim.

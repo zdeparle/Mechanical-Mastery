@@ -57,9 +57,9 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
         {text:'The first shape is 1 − 0.25 − 0.40 = 0.35.'},
       ],check:'All three are positive, placing the point inside the triangle.'},
     {kind:'choice',correct:1,options:[
-        {text:'The colors assigned to the result at the corners.',feedback:'The missing evidence concerns equilibrium and assembly, independent of a display.'},
-        {text:'Solving for an interior node from boundary values and checking its residual.',feedback:'The free equations expose errors that direct interpolation of prescribed data cannot reveal.'},
-        {text:'Making the triangle area vanish at the middle node.',feedback:'A zero-area element is degenerate and cannot perform a valid test.'},
+        {text:'Recover the imposed affine field at a different set of points.',feedback:'More interpolation samples still leave every degree of freedom prescribed.'},
+        {text:'Solve the interior equations with only the boundary prescribed.',feedback:'Check the free-node solution against the affine field and check its residual. This tests the assembled equilibrium equations.'},
+        {text:'Test each triangle with the same prescribed motions in isolation.',feedback:'The element calculation can pass even when the assembled connectivity is wrong.'},
       ],prompt:'A programmer prescribes exact affine motions at every node of a patch, then verifies that computed strains are constant. What important check is still missing?',hint:'A prescribed value is never obtained by solving its free equilibrium equation.',
       solution:[
         {text:'The current test exercises the strain calculation for known nodal inputs.'},

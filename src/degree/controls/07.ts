@@ -148,19 +148,19 @@ print(round(remaining, 3), round(radians(50)/wc, 5))`,
     {
       kind: 'choice',
       prompt:
-        'A pure time delay is inserted in an otherwise unchanged continuous loop. Which frequency-domain effect does the delay alone have?',
+        'A pure time delay is added to a continuous loop. How does this factor affect magnitude and unwrapped phase?',
       hint: 'Evaluate the magnitude and argument of exp(−iωτ).',
       options: [
         {
-          text: 'It changes the magnitude in direct proportion to frequency.',
+          text: 'Magnitude grows and phase stays fixed.',
           feedback: 'The magnitude of a complex exponential with purely imaginary exponent is one.',
         },
         {
-          text: 'It adds constant phase at every frequency.',
+          text: 'Magnitude stays fixed and phase is constant.',
           feedback: 'A fixed delay occupies a larger fraction of each cycle as frequency increases.',
         },
         {
-          text: 'It adds phase lag proportional to angular frequency without changing magnitude.',
+          text: 'Magnitude stays fixed and lag grows with frequency.',
           feedback: 'The magnitude is one and the unwrapped phase is −ωτ radians.',
         },
       ],

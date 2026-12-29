@@ -25,7 +25,7 @@ export default {
   },
   tasks:[
     num('How many revolutions contribute to rolling exposure during one full cycle?',
-      'Rolling revolutions per cycle','',3900,0.1,
+      'Rolling travel per cycle','rev',3900,0.1,
       'Multiply each speed magnitude by its own duration, including the return.',[
       t('The six contributions are 1,800, 300, 0, 1,200, 300 and 300 revolutions.'),
       t('They sum to 3,900 revolutions in six elapsed minutes.'),
@@ -49,8 +49,8 @@ export default {
       [1319.134,'This charges only five minutes per cycle and omits the time spent stationary.']
     ]),
     decide('A proposed fix extends the existing loaded dwell by two minutes without changing any rolling interval. Would a larger rating life in elapsed hours establish improved endurance per transfer?',[
-      ['Yes, more elapsed hours always means more transfers.','The cycle itself is longer and contains exactly the same rolling exposure.'],
-      ['No. The modeled cycles to the rating criterion stay constant.','The added stationary time changes the clock and may introduce separate dwell concerns.'],
+      ['Yes. Extra elapsed hours imply more transfers.','The cycle itself is longer and contains exactly the same rolling exposure.'],
+      ['No. The transfer count to rated life stays fixed.','The added stationary time changes the clock and may introduce separate dwell concerns.'],
       ['No. The extra minutes should be counted as reverse revolutions.','There is no relative rotation in the dwell under the stated model.']
     ],1,
       'Use one complete transfer as the unit of service.',[

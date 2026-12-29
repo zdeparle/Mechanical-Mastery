@@ -42,7 +42,7 @@ export default {
       title: 'Store the elimination multipliers',
       steps: [
         {
-          text: 'To remove an entry below a pivot, divide that entry by the pivot and subtract that multiple of the pivot row. The multiplier keeps its original sign when stored below the diagonal of L.',
+          text: 'Work in the current array after all previous elimination steps and swaps. To remove an entry below a pivot, divide that current entry by the current pivot and subtract that multiple of the pivot row. The multiplier keeps its original sign when stored below the diagonal of L.',
           math: String.raw`\ell_{ik}=a_{ik}/a_{kk},\qquad R_i\leftarrow R_i-\ell_{ik}R_k`,
         },
         {
@@ -103,7 +103,7 @@ export default {
           math: String.raw`L=\begin{bmatrix}1&0&0\\0&1&0\\1/2&0&1\end{bmatrix},\qquad U=\begin{bmatrix}2&2&1\\0&3&3\\0&0&3/2\end{bmatrix}`,
         },
         {
-          text: 'Permute the right side to (5, 3, 1). Forward substitution gives y = (5, 3, −1.5). Back substitution gives x = (1, 2, −1).',
+          text: 'Permute the right side to (5, 3, 1). Forward substitution gives y = (5, 3, −1.5). The final row gives 1.5x₃ = −1.5, so x₃ = −1. Next 3x₂ + 3x₃ = 3 gives x₂ = 2. Finally 2x₁ + 2x₂ + x₃ = 5 gives x₁ = 1.',
         },
       ],
       check:
@@ -256,14 +256,14 @@ export default {
         text: 'Move row two to the top. The elimination multipliers for the other original rows are 1/3 and zero. In the second column, −2 has larger magnitude than 5/3. The final original row order is 2, 3, 1.',
       },
       {
-        text: 'Move the first-column multiplier 1/3 to row three. The second multiplier there is −5/6. Multiplication of these factors must give the permuted matrix.',
+        text: 'Move the first-column multiplier 1/3 to row three. The second multiplier there is −5/6. For example, the last U entry is −1/3 − (−5/6)(4) = 3. In LU the last row is one third of row one of U minus five sixths of row two plus row three. That gives (1, 2, 0), the original first row as required.',
         math: String.raw`L=\begin{bmatrix}1&0&0\\0&1&0\\1/3&-5/6&1\end{bmatrix},\quad U=\begin{bmatrix}3&1&1\\0&-2&4\\0&0&3\end{bmatrix}`,
       },
       {
-        text: 'The permuted readings are (6, −6, 4) and (2, 8, 3). Forward solves give (6, −6, −3) and (2, 8, 9). Back substitution gives x₁ = (2, 1, −1) and x₂ = (−1, 2, 3).',
+        text: 'The permuted readings are (6, −6, 4) and (2, 8, 3). Forward solves give (6, −6, −3) and (2, 8, 9). Back substitution gives the two input vectors (2, 1, −1) and (−1, 2, 3). Applying the original channels gives (2 + 2, 6 + 1 − 1, −2 − 4) = (4, 6, −6) and (−1 + 4, −3 + 2 + 3, −4 + 12) = (3, 2, 8).',
       },
       {
-        text: 'For the perturbation, use PΔb = (0, 0.9, 0). The recovered change is (−0.10, 0.05, 0.25). Multiplying by A gives the original-order perturbation (0, 0, 0.9). Only right sides change, so both triangular factors remain reusable.',
+        text: 'For the perturbation, use PΔb = (0, 0.9, 0). Forward substitution gives (0, 0.9, 0.75) since the last component is 0 − (−5/6)(0.9). Back substitution gives (−0.10, 0.05, 0.25). Multiplying by A gives the original-order perturbation (0, 0, 0.9). Only right sides change, so both triangular factors remain reusable.',
       },
     ],
   },

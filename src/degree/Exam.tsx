@@ -13,7 +13,7 @@ import {weeks} from './editions'
 import {findCourse,href} from './catalog'
 import {papers} from './papers'
 import type {Exercise,Assessment} from './types'
-import {type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
+import {solutionFor,type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
 import {startPaper,handIn,revise,history} from './desk'
 import '../ui/problem.css'
 
@@ -259,7 +259,7 @@ function Review({p,exam}:{p:Script,exam:Assessment}){
               <Fold title="Worked solution">
                 <div className="stack">
                   <p><strong>{task.kind==='number'?studyNumber(task.value,8)+' '+task.unit:task.options[task.correct].text}</strong></p>
-                  <Steps rows={task.solution}/><p className="inkline">{task.check}</p>
+                  <Steps rows={solutionFor(p,i,task)}/><p className="inkline">{task.check}</p>
                 </div>
               </Fold>
               <Link href={href(p.course,week)}>Review week {week} · {weekTitle(p.course,week)}</Link>

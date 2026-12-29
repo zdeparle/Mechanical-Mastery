@@ -42,7 +42,7 @@ export default {
       [18,'The smallest region still takes a finite time to freeze after filling.']
     ]),
     num('Assuming the same lag and exponent, what common value of B describes the three finish-two regions?',
-      'Finish-two coefficient in s per cm²','',32,0.01,
+      'Finish-two coefficient','s/cm²',32,0.01,
       'Subtract the trigger offset from each clock time before dividing by squared modulus.',[
       t('The three new moduli are 1.5, 2.5 and 3 cm. Their post-fill times are 72, 200 and 288 s.'),
       t('Dividing by 2.25, 6.25 and 9 cm² respectively yields 32 seconds per square centimeter in every case.'),

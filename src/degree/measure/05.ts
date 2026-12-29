@@ -144,16 +144,16 @@ print(errors)`,
       hint: 'Compare the two signals after their individual measurement paths.',
       options: [
         {
-          text: 'Subtraction always doubles any shared signal.',
+          text: 'Subtracting two shared disturbances doubles their size.',
           feedback: 'Identical path responses would cancel a common component in ideal subtraction.',
         },
         {
-          text: 'A gain or phase mismatch turns the original common signal into a differential component.',
+          text: 'A phase mismatch leaves a residual sinusoid.',
           feedback: 'The two filtered waveforms no longer coincide at the subtraction point.',
         },
         {
-          text: 'Increasing the number of stored samples necessarily removes it.',
-          feedback: 'More samples can reveal a persistent mismatch without correcting it.',
+          text: 'The record is too short for exact cancellation.',
+          feedback: 'Taking more samples cannot correct a persistent mismatch between the two signal paths.',
         },
       ],
       correct: 1,
@@ -186,16 +186,16 @@ print(errors)`,
       hint: 'Separate a repeatable time offset from random variation of that offset.',
       options: [
         {
-          text: 'Quantization step.',
+          text: 'Amplitude quantization.',
           feedback:
             'Quantization describes the amplitude or time discretization of a reading, not this stable interchannel offset.',
         },
         {
-          text: 'Random aperture jitter alone.',
+          text: 'Random aperture jitter.',
           feedback: 'Jitter describes timing variation about an intended sampling instant.',
         },
         {
-          text: 'Deterministic interchannel skew.',
+          text: 'Interchannel sampling skew.',
           feedback: 'A stable separation acts as a phase bias that depends on signal frequency.',
         },
       ],

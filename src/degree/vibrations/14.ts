@@ -54,10 +54,10 @@ export default {
         {text:'The net modal force is +2.0 N.'},
       ],check:'Equal loads would cancel exactly in this projection.'},
     {kind:'choice',correct:2,options:[
-        {text:'The reported damping coefficient must be zero.',feedback:'A positive damper dissipates no power if both ends have the same velocity.'},
-        {text:'The damper must be so strong that it reverses the sign of all damping.',feedback:'A passive positive viscous coefficient removes energy when its ends move relative to one another.'},
-        {text:'The two attachment points may move together in this mode.',feedback:'The damper can be effective elsewhere while receiving almost no relative velocity here.'},
-      ],prompt:'An inter-support damper is added to an ideal symmetric pair. A test shows no reduction in its common-mode resonance. What should be checked first?',hint:'Consider the relative motion across the damper in the target mode.',
+        {text:'The damper coefficient is zero.',feedback:'A positive damper dissipates no power if both ends have the same velocity.'},
+        {text:'Large positive damping adds energy in this mode.',feedback:'Positive viscous damping cannot add energy. Its loss is proportional to the square of relative velocity.'},
+        {text:'The two attachment points move together.',feedback:'The damper can be effective elsewhere while receiving almost no relative velocity here.'},
+      ],prompt:'An ideal viscous damper connects two masses in a symmetric pair. There is no reduction in common-mode resonance. What could account for this with a functioning damper?',hint:'Consider the relative motion across the damper in the target mode.',
       solution:[
         {text:'The common-mode shape gives equal velocities at the two attachment points.'},
         {text:'The damper force and dissipated power from this mode vanish. A different attachment pattern is needed for direct damping.'},

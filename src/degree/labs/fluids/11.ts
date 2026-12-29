@@ -55,7 +55,7 @@ export default {
     ]),
     decide('A 26 kPa pressure budget applies to the full span at 3 m/s. A transferred prediction must also be within 1 kPa of the reserved loss. How should the analyst proceed?',[
       ['Reject the operating point because the measured loss is 28.65 kPa.','This retains the static pressure difference. The corrected loss is below the budget.'],
-      ['Keep the measured point within the exercise budget and revise the transfer model.','The 0.35 kPa pressure margin is small, while the fixed-coefficient prediction misses by 2.25 kPa.'],
+      ['Accept the measured point and reject the transferred model.','The 0.35 kPa pressure margin is small, while the fixed-coefficient prediction misses by 2.25 kPa.'],
       ['Accept both fitted coefficients because both speed columns contain straight pressure profiles.','Two straight gradients can have different dimensionless friction factors.']
     ],1,
       'Apply the pressure budget to the corrected data and the model tolerance to the absolute prediction error.',[

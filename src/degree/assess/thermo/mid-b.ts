@@ -89,8 +89,8 @@ export default {
       correct:0,
       options:[
         {text:'Mass can be balanced while the tank stores energy.',feedback:'At fixed mass the rise in temperature raises internal energy. Equal flow rates do not imply equal energy flow rates.'},
-        {text:'Steady operation is established because the inlet and outlet mass rates match.',feedback:'A steady state also requires the properties inside the boundary to be time independent.'},
-        {text:'Enthalpy per unit mass must be equal at the inlet and outlet.',feedback:'Equality of rates constrains mass. Enthalpy also depends on stream temperatures.'},
+        {text:'Matching mass rates establish steady operation.',feedback:'A steady state also requires the properties inside the boundary to be time independent.'},
+        {text:'The inlet and outlet enthalpies per unit mass are equal.',feedback:'Equality of rates constrains mass. Enthalpy also depends on stream temperatures.'},
         {text:'A rigid tank cannot change its internal energy.',feedback:'A fixed volume suppresses piston work, yet heat and energy carried by mass can cross.'},
       ],
       hint:'List the separate storage terms in the mass and energy balances. Use the temperature trend as an independent observation.',
@@ -105,12 +105,13 @@ export default {
       prompt:'A turbine receives 1.20 kg/s of vapor at 3160 kJ/kg and 50 m/s. It discharges at 2770 kJ/kg and 250 m/s. Heat escapes at 12 kW. A generator converts 92% of the shaft power to electrical output. Assume steady operation with negligible elevation change. What electric power reaches the terminals?',
       label:'Electrical power', unit:'kW', value:386.4, abs:0.3,
       slips:[
-        {value:420,feedback:'This is the shaft output before generator losses.'},
-        {value:.92*(1.2*390-12),feedback:'The faster exhaust retains kinetic energy. The enthalpy drop cannot all reach the shaft.'},
+        {value:420,feedback:'Two routes give about 420 kW. Look for both the kinetic energy carried away by the faster exhaust and the 8% loss between the shaft and the terminals.'},
+        {value:.92*(1.2*390-12),feedback:'Check the exhaust speed before applying generator efficiency. Each kilogram leaves with 30 kJ more kinetic energy than it brought in.'},
       ],
       hint:'Close the turbine balance including kinetic energy and heat. Apply the generator efficiency only to the shaft output.',
       solution:[
         {text:'The speed increase consumes part of the specific enthalpy drop.',math:String.raw`w_{\rm stream}=3160-2770+(50^2-250^2)/2000=360\ \mathrm{kJ/kg}`},
+        {text:'Dividing the speed-squared term by two gives J/kg. Divide by another thousand to add it to the enthalpies. The escaping heat is already a rate, so subtract it after multiplying by mass flow.',math:String.raw`\dot W_{\rm shaft}=(1.20\ \mathrm{kg/s})(360\ \mathrm{kJ/kg})-12\ \mathrm{kW}=420\ \mathrm{kW}`},
         {text:'Subtract heat loss from the available power before converting at the generator.',math:String.raw`\dot W_e=0.92[1.20(360)-12]=386.4\ \mathrm{kW}`},
       ],
       check:'The generator loss is 33.6 kW. Together with the 12 kW casing loss and 386.4 kW output this equals the available 432 kW.',
@@ -154,7 +155,7 @@ export default {
       options:[
         {text:'8 kJ out',feedback:'The electrical input offsets some of the shaft output. The work transfers point in opposite directions.'},
         {text:'4 kJ out',feedback:'Heat must replenish the net energy carried out by work.'},
-        {text:'Zero because all state properties return to their initial values',feedback:'Heat and work are path transfers. Either can have a nonzero cycle integral.'},
+        {text:'0 kJ',feedback:'Heat and work are path transfers. Either can have a nonzero cycle integral.'},
         {text:'4 kJ in',feedback:'The net work output is 6 minus 2 kJ. A cycle with no overall energy change requires equal net heat input.'},
       ],
       hint:'Use the cycle to eliminate the storage term, then sum the work transfers with their directions.',

@@ -194,19 +194,19 @@ print(new, sum(new))`,
     {
       kind: 'choice',
       prompt:
-        'A boundary temperature is prescribed at the physical end face. The first cell center is half a cell width away. What conductance connects that center to the boundary in a homogeneous material?',
+        'A uniform one-dimensional mesh has center spacing Δx, constant cross section and constant conductivity. The end face has a prescribed temperature and is Δx/2 from the first center. How does its thermal conductance compare with that between adjacent centers?',
       hint: 'Use the physical distance in kA divided by distance.',
       options: [
         {
-          text: 'Twice the ordinary center-to-center conductance.',
+          text: 'Twice the interior conductance.',
           feedback: 'The assumed gradient spans half the distance for the same temperature change.',
         },
         {
-          text: 'Half the ordinary conductance.',
+          text: 'Half the interior conductance.',
           feedback: 'Thermal resistance scales with distance and conductance is its reciprocal.',
         },
         {
-          text: 'Zero conductance because the endpoint is known.',
+          text: 'Zero conductance at that face.',
           feedback: 'A known temperature can exchange heat. Zero flux describes insulation.',
         },
       ],

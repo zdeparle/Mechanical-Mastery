@@ -88,14 +88,14 @@ export default {
       [[13, 'Rounding down leaves detection probability below the design requirement.']],
     ),
     decide(
-      'What can the report state after opening B?',
+      'What conclusion is supported after examining sample B?',
       [
         [
           'The original rule detected a shift because at least one sample crossed the threshold.',
           'That uses a second opportunity absent from the original fixed-sample rule.',
         ],
         [
-          'A did not trigger. B raises a separate concern worth a planned investigation.',
+          'Treat B as follow-up evidence after A missed the threshold.',
           'The sample roles stay intact and a failure to trigger does not establish zero shift.',
         ],
         [

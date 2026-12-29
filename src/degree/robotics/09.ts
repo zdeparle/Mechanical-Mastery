@@ -56,7 +56,7 @@ export default {
     {kind:'choice',correct:1,options:[
         {text:'Add Jᵣn times joint acceleration again.',feedback:'The rotor contribution has already passed through the joint torque calculation.'},
         {text:'Keep the divided torque without an extra rotor term.',feedback:'Dividing the referred term n²Jᵣ by n produces the required motor-side factor nJᵣ.'},
-        {text:'Delete all inertia terms because the transmission is ideal.',feedback:'A lossless transmission still changes kinetic energy when the rotor accelerates.'},
+        {text:'Remove inertia terms for the ideal transmission.',feedback:'A lossless transmission still changes kinetic energy when the rotor accelerates.'},
       ],prompt:'A joint model already includes n²Jᵣ in its mass matrix. After inverse dynamics the computed torque is divided by the ideal reduction n. What should be done with rotor acceleration torque?',hint:'Trace the kinetic energy of the rotor through the two coordinate choices.',
       solution:[
         {text:'The motor speed is n times joint speed. Referred kinetic energy therefore contains the square of n.'},

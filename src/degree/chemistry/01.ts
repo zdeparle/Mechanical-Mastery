@@ -16,13 +16,13 @@ export default {
       t('A subscript after parentheses multiplies every element inside. For Mg(OH)₂ each mole of formula units contributes two moles each of O and H. An external coefficient multiplies the whole formula. You may change the amount in a balance without changing the composition of a particular compound.',String.raw`M=\sum_i \nu_i M_i,\qquad w_i=\frac{\nu_i M_i}{M}`),
       t('The element mass fractions w sum to one because their numerators partition the formula mass. If they sum to 1.4, look for a group counted twice or a percentage entered as a fraction.')),
     s('Audit the sample boundary',
-      t('A wet cake includes retained water. A dried deposit can still include other solids. Report whether a composition is a fraction of the wet mass, dry mass or identified compound. Multiply successive fractions only when the denominator of each matches the numerator from the previous step.'),
-      t('If f is the mass fraction of a particular compound, only f times the sample mass enters its mole calculation. If another compound contains the same element, add its contribution separately.',String.raw`n_i=m_{\rm sample}\sum_j\frac{f_j\nu_{ij}}{M_j}`),
+      t('The solids retained on a filter form a cake. A wet cake includes retained water, and dissolved material can remain with the solids after drying. A dried deposit can still include other solids. Report whether a composition is a fraction of the wet mass, dry mass or identified compound. Multiply successive fractions only when the denominator of each matches the numerator from the previous step.'),
+      t('If f is the mass fraction of a particular compound, only f times the sample mass enters its mole calculation. If another compound contains the same element, add its contribution separately. For element i in compound j let νᵢⱼ count atoms per formula unit, fⱼ be the fraction of sample mass and Mⱼ the compound molar mass. The sum below yields moles of element i.',String.raw`n_i=m_{\rm sample}\sum_j\frac{f_j\nu_{ij}}{M_j}`),
       t('Pure CaCO₃ would put 40.08/100.09 of the filter gain into calcium. Without identification this is a conditional estimate. A composition measurement or independent elemental analysis can test it. Changing how many decimal places you write cannot resolve that uncertainty.'))
   ],
   worked:[
     ex('An inventory of scale','Treat the entire 5.00 g gain as CaCO₃. Use M = 100.09 g/mol and M of calcium = 40.08 g/mol. Find the amount and calcium mass.',[
-      t('Convert once to formula units on a molar basis. The amount is 5.00/100.09 = 0.049955 mol. Each unit supplies one calcium.'),
+      t('Divide by the formula molar mass. This gives 5.00/100.09 ≈ 0.049955 mol of CaCO₃. Multiplying by the Avogadro constant would give about 3.01 × 10²² formula units. Each unit supplies one calcium.'),
       t('Multiply by 40.08 g/mol to find 2.0022 g. Report 0.0500 mol of CaCO₃ and 2.00 g of Ca.')],
       'About three fifths of the gain is carbon and oxygen together.'),
     ex('Recover an empirical formula','An oxide contains only 5.40 g Al and 4.80 g O. Use 27.0 and 16.0 g/mol. Find the simplest atomic ratio.',[
@@ -49,10 +49,10 @@ export default {
       t('The deposit contains 40.0 g CaCO₃. Its calcium fraction is 40.0/100, so 16.0 g is Ca.')],
       'The overall calcium fraction is 0.32.',[[20,'Account for the other solids before converting to calcium.']])
   ],
-  assignment:assignment('Reconcile two filter records','A filter weighs 18.00 g empty, 26.00 g wet after use and 24.00 g after drying. The dry gain is 75.0% CaCO₃ by mass. The rest is calcium-free. Use 100.0 and 40.0 g/mol for CaCO₃ and Ca. Assume drying removes only liquid water and nothing passes through the filter during weighing.',
+  assignment:assignment('Reconcile two filter records','A filter weighs 18.00 g empty, 26.00 g wet after use and 24.00 g after drying. The dry gain is 75.0% CaCO₃ by mass. The rest is calcium-free. Use 100.0 and 40.0 g/mol for CaCO₃ and Ca. Assume the filter itself keeps its original dry mass. Drying removes all retained water and no other material. No solids are lost during handling.',
     ['Report the mass of retained water, dry gain and carbonate compound.','Find the calcium mass and its fraction of the wet gain.','A second record claims 2.40 g Ca. Identify a calculation that could explain the disagreement and a measurement that could settle it.'],
     [t('The wet gain is 8.00 g and the dry gain 6.00 g, leaving 2.00 g of water. Three quarters of 6.00 is 4.50 g CaCO₃.'),
      t('The amount of calcium is 0.0450 mol. Its mass is 1.80 g, or 22.5% of the wet gain. The dry residue also contains 2.70 g carbon and oxygen from the carbonate, plus 1.50 g other solids.'),
-     t('Treating all 6.00 g as carbonate gives 2.40 g Ca. Applying the dry fraction to 8.00 g wet also gives 2.40 g. An independent calcium assay tests the mass, while the worksheet is needed to tell which error occurred.')]),
+     t('Treating all 6.00 g as carbonate gives 2.40 g Ca. Applying the 75.0% dry-basis fraction directly to the 8.00 g wet gain also gives 8.00(0.750)(40.0/100.0) = 2.40 g. The duplicate result makes the numerical answer alone inconclusive. An independent calcium assay tests the mass, while the worksheet is needed to tell which error occurred.')]),
   readings:[reading('OpenStax Chemistry 2e · Chemical formulas','https://openstax.org/books/chemistry-2e/pages/2-4-chemical-formulas','Compare molecular and empirical formulas. Identify the meaning of a subscript outside parentheses.'),reading('OpenStax Chemistry 2e · Formula mass and the mole concept','https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept','Write the entity beside each conversion in a mass-to-count example.')]
 } satisfies Week

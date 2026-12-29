@@ -54,8 +54,8 @@ export default {
       ],check:'The remaining 24 kJ belongs outside the modeled workpiece boundary.'},
     {kind:'choice',correct:2,options:[
         {text:'The assembly has no residual stress after release.',feedback:'A released shape can still carry self-equilibrating residual stresses.'},
-        {text:'The entire rotation must come from the measurement instrument.',feedback:'A changed boundary condition also permits a real shape change.'},
-        {text:'The clamped check alone was insufficient for the free-state requirement.',feedback:'The observed response to release directly challenges the clamped acceptance method.'},
+        {text:'Instrument error explains the measured rotation.',feedback:'A changed boundary condition also permits a real shape change.'},
+        {text:'Clamped readings cannot establish free-state alignment.',feedback:'The observed response to release directly challenges the clamped acceptance method.'},
       ],prompt:'A joined assembly meets all dimensional checks while clamped. On release at the same temperature a flange rotates. What can the before-and-after record establish?',hint:'A fixture can carry reaction forces while holding the measured geometry fixed.',
       solution:[
         {text:'The fixture can resist deformation while the joint cools. Removing its reactions changes the mechanical equilibrium.'},

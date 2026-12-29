@@ -105,8 +105,8 @@ export default {
       options:[
         {text:'The capacitor energy decreases at every instant.',feedback:'Energy can transfer from the inductor back to the capacitor during a free response.'},
         {text:'Both stored energies are constant because the source is disconnected.',feedback:'The resistor dissipates power whenever current is nonzero.'},
-        {text:'The current must oscillate through zero because there are two storage elements.',feedback:'Sufficient series resistance yields critical or overdamped motion without repeated oscillation.'},
-        {text:'Total field energy cannot increase and its time derivative is −Ri².',feedback:'The storage elements exchange energy and the resistor removes it at a nonnegative rate.'},
+        {text:'Having two storage elements forces an oscillatory current.',feedback:'Sufficient series resistance yields critical or overdamped motion without repeated oscillation.'},
+        {text:'Field energy is nonincreasing because it changes at rate −Ri².',feedback:'The storage elements exchange energy and the resistor removes it at a nonnegative rate.'},
       ],
       hint:'Multiply the source-free loop voltage equation by loop current. Identify the derivatives of the two stored energies.',
       solution:[
@@ -121,7 +121,7 @@ export default {
       correct:2,
       options:[
         {text:'The resistors are in series and each carries 4 mA.',feedback:'Current can divide at their common nonreference node. Both opposite ends also meet at ground.'},
-        {text:'The points are distinct nodes because they have different labels.',feedback:'An ideal wire of zero resistance fixes the potentials equal. Connectivity determines the node count.'},
+        {text:'Different labels identify separate electrical nodes.',feedback:'An ideal wire of zero resistance fixes the potentials equal. Connectivity determines the node count.'},
         {text:'Both resistors share the same voltage and the source current divides between them.',feedback:'Their two terminal nodes are identical, so this is a parallel combination.'},
         {text:'The ideal wire bypasses both resistors and keeps their common voltage at zero.',feedback:'The wire joins the upper terminals only. It does not connect either upper terminal directly to ground.'},
       ],

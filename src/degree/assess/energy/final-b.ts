@@ -23,7 +23,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A vapor-compression unit has compressor inlet enthalpy 410 kJ/kg and ideal discharge enthalpy 440 kJ/kg. Compressor isentropic efficiency is 0.75 and motor efficiency is 0.90. Condenser liquid leaves at 260 kJ/kg and the expansion valve is isenthalpic. The compressor inlet is also the evaporator outlet. Find the cooling COP based on electrical input.',
+      prompt:'A vapor-compression unit has compressor inlet enthalpy 410 kJ/kg and ideal discharge enthalpy 440 kJ/kg. Compressor isentropic efficiency is 0.75 and motor efficiency is 0.90. Condenser liquid leaves at 260 kJ/kg and the expansion valve is isenthalpic. The compressor inlet is also the evaporator outlet. Assume steady flow, adiabatic compression, negligible speed and height changes, no line losses and no other electrical loads. Find the cooling COP based on electrical input.',
       label:'Cooling COP', unit:'', value:3.375, abs:0.002,
       slips:[
         {value:3.75,feedback:'This is the shaft-based COP. The motor draws more electricity than the compressor shaft input.'},
@@ -32,6 +32,7 @@ export default {
       hint:'Determine actual compressor input per kilogram and convert it to an electrical quantity.',
       solution:[
         {text:'Actual shaft work and useful cooling effect follow from enthalpy differences.',math:String.raw`w_c=(440-410)/0.75=40,\qquad q_L=410-260=150\ \mathrm{kJ/kg}`},
+        {text:'Follow the power through the motor. Supplying 40 kJ of shaft work for each kilogram requires more than 40 kJ from the electrical supply. The motor loss stays outside the refrigerant balance.',math:String.raw`w_e=w_c/\eta_m=40/0.90=44.44\ldots\ \mathrm{kJ/kg}`},
         {text:'Divide useful cooling by purchased power per unit flow.',math:String.raw`\mathrm{COP}_e=150/(40/0.90)=3.375`},
       ],
       check:'Discharge enthalpy is 450 kJ/kg. Condenser rejection of 190 kJ/kg equals cooling plus shaft work under these assumptions.',
@@ -46,6 +47,7 @@ export default {
       ],
       hint:'Take the positive excess above the primary limit before multiplying each interval by its hours.',
       solution:[
+        {text:'Imagine a one-hour slice. Unused heater capacity at 40 kW cannot help in a later hour at 175 kW. Subtract the available rate in each slice before adding the hours.',math:String.raw`\dot Q_{b,i}=\max(0,\dot Q_i-100\ \mathrm{kW}),\qquad E_b=\sum_i\dot Q_{b,i}\,\Delta t_i`},
         {text:'The two lower bins need no backup.',math:String.raw`E_b=5\max(120-100,0)+4\max(175-100,0)`},
         {text:'Accumulate the two deficits.',math:String.raw`E_b=100+300=400\ \mathrm{kW\,h}`},
       ],
@@ -72,10 +74,10 @@ export default {
       prompt:'Two moist-air streams arrive with equal total moist-air mass flow but different humidity ratios w₁ and w₂, each in kg water per kg dry air. No condensation occurs. How should their humidity ratios be weighted to obtain the outlet value?',
       correct:3,
       options:[
-        {text:'Equally, because the moist-air mass rates match.',feedback:'The ratios refer to dry-air mass. Equal moist flow does not mean equal dry flow.'},
+        {text:'Equally, using the total moist flow rates.',feedback:'The ratios refer to dry-air mass. Equal moist flow does not mean equal dry flow.'},
         {text:'In proportion to the two water-vapor mass rates.',feedback:'This counts the water content twice in the numerator and uses the wrong basis.'},
         {text:'Using the inlet relative humidities as weights.',feedback:'Relative humidity depends on saturation conditions and is not a mass flow.'},
-        {text:'In proportion to the common moist flow divided by 1 + w for each stream.',feedback:'The dry-air portion of each total stream supplies the correct weight.'},
+        {text:'In proportion to 1/(1 + w) for each stream.',feedback:'The dry-air portion of each total stream supplies the correct weight.'},
       ],
       hint:'Write each moist mass rate as dry air plus associated water vapor.',
       solution:[
@@ -87,7 +89,7 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'For a theoretical combustion ledger a blend contains 0.60 kmol methane and 0.40 kmol ethane. Assume complete oxidation to CO₂ and water with dry air at 21 mol% O₂. Supply 5% excess air. Find the feed quantity of dry air in kmol for this amount of blend.',
-      label:'Air feed (kmol)', unit:'', value:13, abs:0.005,
+      label:'Air feed', unit:'kmol', value:13, abs:0.005,
       slips:[
         {value:2.6/.21,feedback:'This is the stoichiometric air amount. Include the specified 5% excess.'},
         {value:2.73,feedback:'This is the oxygen feed. Dry air also carries the inert portion.'},
@@ -153,7 +155,7 @@ export default {
       options:[
         {text:'Record the peak compressor efficiency in one mild afternoon.',feedback:'A peak rating in a single condition cannot resolve seasonal defrost and auxiliary effects.'},
         {text:'Measure only annual input electricity at the whole building meter.',feedback:'Unrelated loads and differences in delivered heat prevent the required comparison.'},
-        {text:'Measure delivered heat and all system electricity in representative bins including defrost, then weight by the specified duty and report uncertainty.',feedback:'This tests the uncertain seasonal ratio on the service boundary used in the ranking.'},
+        {text:'Log delivered heat and all electricity by duty, including defrost.',feedback:'This tests the uncertain seasonal ratio on the service boundary used in the ranking.'},
         {text:'Replace the uncertain range with its midpoint and use more decimal places.',feedback:'Rounding and averaging add no evidence about which side of the boundary applies.'},
       ],
       hint:'Find the variable that changes the preferred alternative and choose measurements spanning its numerator and denominator.',
@@ -174,6 +176,7 @@ export default {
       ],
       hint:'Substitute the target flow into both curves while keeping the speed ratio unknown.',
       solution:[
+        {text:'The reference curve must be sampled at the corresponding flow q/r. Scaling the head by the square of speed then cancels the speed factors on the quadratic term. The system curve stays fixed.',math:String.raw`r^2\left[45-0.08\left(\frac{q}{r}\right)^2\right]=45r^2-0.08q^2`},
         {text:'Apply similarity before equating the heads.',math:String.raw`H_r(10)=45r^2-8,\qquad H_s(10)=15+4=19`},
         {text:'Choose the positive speed ratio.',math:String.raw`100r=100\sqrt{27/45}=77.46\%`},
       ],
@@ -196,10 +199,10 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A turbine calculation gives inlet h = 1280 kJ/kg and isentropic outlet h = 760 kJ/kg at the specified discharge pressure. Adiabatic turbine efficiency is 0.85. Which actual outlet state and interpretation are consistent with these data?',
+      prompt:'A steady adiabatic turbine has inlet h = 1280 kJ/kg and isentropic outlet h = 760 kJ/kg at the specified discharge pressure. Isentropic efficiency is 0.85 and changes in speed and height are negligible. Which actual outlet enthalpy and interpretation are consistent?',
       correct:1,
       options:[
-        {text:'668.2 kJ/kg, because the ideal drop must be divided by 0.85.',feedback:'For a turbine the actual drop is smaller than the ideal drop at the same outlet pressure.'},
+        {text:'668.2 kJ/kg, using the ideal drop divided by 0.85.',feedback:'For a turbine the actual drop is smaller than the ideal drop at the same outlet pressure.'},
         {text:'838 kJ/kg, because 85% of the ideal drop becomes shaft work.',feedback:'The actual work is 0.85 × 520 = 442 kJ/kg, leaving 838 kJ/kg at discharge.'},
         {text:'646 kJ/kg, because each outlet enthalpy scales with efficiency.',feedback:'Efficiency applies to differences of enthalpy and cannot depend on the chosen property datum.'},
         {text:'760 kJ/kg, because matching the discharge pressure fixes the enthalpy.',feedback:'At a common pressure the actual and ideal entropies and enthalpies may differ.'},
@@ -213,7 +216,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'During each representative cold hour a pump spends 50 minutes delivering 12 kW heat while drawing 4 kW electrical power. For 10 minutes it defrosts, drawing 3 kW and removing 3 kW of heat from the building. An ideal resistance heater balances the remaining hourly energy demand of 12 kW·h. Ignore peak capacity and storage effects within the hour. Find effective heating COP including backup.',
+      prompt:'During each representative cold hour a pump spends 50 minutes delivering 12 kW heat while drawing 4 kW electrical power. For 10 minutes it defrosts, drawing 3 kW and removing 3 kW of heat from the building. The building needs 12 kW·h of heat in total over the hour. An ideal resistance heater supplies whatever the pump does not deliver. Ignore peak capacity and storage effects within the hour. Find effective heating COP including backup.',
       label:'Effective COP', unit:'', value:12/(4*50/60+3*10/60+2.5), abs:0.005,
       slips:[
         {value:3,feedback:'That is the heating-mode rating only. The defrost interval costs electricity and removes heat.'},
@@ -221,6 +224,7 @@ export default {
       ],
       hint:'Use signed thermal energy and positive electrical demand for each operating segment.',
       solution:[
+        {text:'Take heat into the building as positive and count each electrical input as a draw. During defrost, the unit uses electricity and extracts heat from the building. They enter different ledgers.',math:String.raw`Q_{\rm pump}=12\left(\frac{50}{60}\right)-3\left(\frac{10}{60}\right),\qquad Q_{\rm backup}=12-Q_{\rm pump}`},
         {text:'Net heat from the heat pump is 10 − 0.5 = 9.5 kW·h. Backup supplies 2.5 kW·h.',math:String.raw`E_e=4(50/60)+3(10/60)+2.5=6.333\ \mathrm{kW\,h}`},
         {text:'Use the required heat over the entire hour.',math:String.raw`\mathrm{COP}=12/(19/3)=1.895`},
       ],

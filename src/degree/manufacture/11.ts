@@ -49,9 +49,9 @@ print(x, x-4, x+4)`,output:'25017.0 25013.0 25021.0',explain:'A positive calibra
         {text:'Multiplying by 300 mm gives 0.024 mm, equal to 24 μm.'},
       ],check:'Halving the feature distance would halve this rotational contribution.'},
     {kind:'choice',correct:1,options:[
-        {text:'Collect more readings on the last seating only.',feedback:'This estimates within-seating scatter again and leaves the new variability unsampled.'},
-        {text:'Collect several readings at each of several independent seatings in randomized trial order.',feedback:'Within-seat scatter and differences between seat means can now be estimated separately.'},
-        {text:'Measure a different production part in every seating.',feedback:'Part-to-part differences would be mixed with changes in seating.'},
+        {text:'Repeat readings on the last seating of the part.',feedback:'This estimates within-seating scatter again and leaves the new variability unsampled.'},
+        {text:'Repeat readings within several independent reseatings.',feedback:'Within-seat scatter and differences between seat means can now be estimated separately.'},
+        {text:'Use a different production part for each seating.',feedback:'Part-to-part differences would be mixed with changes in seating.'},
       ],prompt:'Repeated readings of one seated part agree within 1 μm. Removing and replacing the same part creates a spread of 18 μm. The check artifact remains stable. Which study best isolates the new source?',hint:'Contrast measurements within and between seatings while controlling the part and instrument.',
       solution:[
         {text:'The new spread appears after a change in the boundary conditions. Repeated groups on the same part provide a direct comparison.'},

@@ -250,7 +250,7 @@ export default {
     {
       kind: 'number',
       prompt:
-        'A rotating straight profile runs from radius 1 cm to radius 4 cm over an axial distance of 4 cm. Find only the swept lateral area. Report two decimal places in cm².',
+        'In a plane through the axis, a straight profile runs from radius 1 cm to radius 4 cm on the same side of the axis over an axial distance of 4 cm. Rotate it one full turn about the axis. Find only the swept lateral area. Report two decimal places in cm².',
       label: 'Lateral area',
       unit: 'cm²',
       value: 25 * Math.PI,

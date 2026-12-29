@@ -54,8 +54,8 @@ export default {
       ],check:'A pair of equal and opposite in-plane normal stresses would give zero out-of-plane stress under this law.'},
     {kind:'choice',correct:2,options:[
         {text:'Read the plane stress contour under the head as its through-thickness pressure.',feedback:'That component is set to zero in the plane stress assumption.'},
-        {text:'Use plane strain solely because it can return a nonzero third stress.',feedback:'A recovered Poisson stress does not represent an applied head contact pressure and a varying through-thickness field.'},
-        {text:'Use a suitable local contact model with through-thickness resolution and check force transfer against the larger model.',feedback:'The head and support faces can now be loaded differently in the third direction.'},
+        {text:'Use plane strain to obtain the third normal stress directly.',feedback:'A recovered Poisson stress does not represent an applied head contact pressure and a varying through-thickness field.'},
+        {text:'Resolve contact pressure through the thickness in a local model.',feedback:'The bolt introduces a local normal traction missing from plane stress. Check load transfer between the local model and the full bracket.'},
       ],prompt:'A flat web of a thin bracket is loaded in its plane. A separate review asks about the out-of-plane crushing field directly under a bolt head. Which model choice is defensible?',hint:'Identify whether the requested stress component exists in the assumed formulation.',
       solution:[
         {text:'A thin-web approximation can still be useful for global in-plane load transfer.'},

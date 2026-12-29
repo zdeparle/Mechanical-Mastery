@@ -54,7 +54,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'Two initially taut vertical wires support a rigid horizontal rail at different points. A frictionless guide allows vertical translation and prevents rotation. Wire A has twice the axial stiffness of B. A downward force acts at the midpoint between the wires. Both remain in tension. Which statement correctly accounts for the guide?',
+      prompt:'Two vertical linear-elastic wires support a rigid horizontal rail at different points. A frictionless guide allows vertical translation but prevents rotation. A is twice as stiff axially as B. Add a downward force midway between the wires, keeping both in tension. How is this added load balanced?',
       correct:0,
       options:[
         {text:'A carries two thirds of the load. The guide supplies a couple.',feedback:'Both wires extend equally. Their unequal forces have a resultant offset from the midpoint.'},
@@ -123,7 +123,7 @@ export default {
         {text:'Average shear halves and the local peak halves.',feedback:'The thicker tab also loses half its clear ligament length. The model makes no peak prediction.'},
         {text:'Average shear doubles and the local peak doubles.',feedback:'A smaller ligament acts together with increased thickness. Evaluate their product before drawing conclusions.'},
         {text:'Average shear and local peak both stay fixed.',feedback:'The average is fixed but the changed geometry can redistribute stress near the hole.'},
-        {text:'Average shear stays fixed. The local peak remains undetermined.',feedback:'The resisting area stays constant. A local field or concentration model would be needed for peak stress.'},
+        {text:'Average shear is fixed and peak shear is unknown.',feedback:'The resisting area stays constant. A local field or concentration model would be needed for peak stress.'},
       ],
       hint:'Write the resisting area in terms of clear length rather than center distance.',
       solution:[
@@ -166,11 +166,11 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A laminated strip bends elastically under a constant moment. The interface lies away from the neutral axis. Plane sections remain plane and the bond is perfect. Moving from a layer of modulus E to one of modulus 4E at that interface, what happens to the axial strain and stress immediately on either side?',
+      prompt:'An initially unstressed laminated strip bends under a nonzero constant moment. Plane sections remain plane, the bond is perfect and there is no free strain mismatch. At an interface away from the neutral axis, move from modulus E to 4E. What happens to axial strain and stress magnitude?',
       correct:1,
       options:[
         {text:'Stress stays continuous and strain falls to one quarter.',feedback:'Perfect bonding imposes continuity of longitudinal displacement and hence of axial strain along this interface.'},
-        {text:'Strain stays continuous and axial stress grows by a factor of four.',feedback:'The two sides share their distance from the neutral axis. Their axial stress follows the local modulus.'},
+        {text:'Strain is continuous and stress magnitude quadruples.',feedback:'The two sides share their distance from the neutral axis. Their axial stress follows the local modulus.'},
         {text:'Strain and stress both grow by a factor of four.',feedback:'The curvature and distance to the neutral axis prescribe a common axial strain at the interface.'},
         {text:'Strain and axial stress both stay continuous.',feedback:'The axial stress runs parallel to this interface. Interface traction continuity alone does not equate it across layers.'},
       ],

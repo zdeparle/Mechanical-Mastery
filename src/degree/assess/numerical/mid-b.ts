@@ -45,7 +45,7 @@ export default {
         {text:'Both components decay because their arithmetic mean has magnitude below one.',feedback:'Each eigencomponent evolves separately. An average cannot control a growing component.'},
         {text:'The second component alternates sign and grows in magnitude, eventually dominating.',feedback:'Its multiplier is negative and has magnitude above one. The first multiplier shrinks its component.'},
         {text:'The second component alternates sign while shrinking because its multiplier is negative.',feedback:'Sign alternation and magnitude decay are separate properties. The magnitude exceeds one here.'},
-        {text:'The iteration always converges after the two components cancel.',feedback:'The components point along independent axes. Opposite signs on distinct axes cannot give the zero vector.'},
+        {text:'The two components cancel, giving convergence.',feedback:'The components point along independent axes. Opposite signs on distinct axes cannot give the zero vector.'},
       ],
       hint:'Write each component after n sweeps and inspect the magnitude of each power.',
       solution:[
@@ -140,7 +140,7 @@ export default {
       math:String.raw`f(x)=\frac{1}{x-2}`,
       correct:0,
       options:[
-        {text:'There is no zero in the interval, and the sign change crosses a pole.',feedback:'The numerator cannot vanish and x = 2 is outside the domain. Continuity on the bracket fails.'},
+        {text:'The sign change gives no root because it crosses a pole.',feedback:'The numerator cannot vanish and x = 2 is outside the domain. Continuity on the bracket fails.'},
         {text:'A zero exists because both endpoint residuals are finite.',feedback:'Finite endpoints alone provide no continuity at interior points.'},
         {text:'The midpoint is the exact zero because the endpoint magnitudes match.',feedback:'At the midpoint the denominator is zero. The residual is undefined there.'},
         {text:'Bisection is valid if the midpoint is moved slightly off the pole.',feedback:'Changing one sample does not restore a continuous interval containing a sign change.'},

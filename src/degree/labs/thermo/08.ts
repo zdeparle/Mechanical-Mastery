@@ -52,7 +52,7 @@ export default {
     ]),
     decide('The insulation model is retained for charge 5 only if its combined residual is at most 0.10 kJ in magnitude. Which conclusion is defensible?',[
       ['Retain insulation because the gas ends hotter than the supply.','Flow work can raise the gas above the inlet temperature even with some heat leaving.'],
-      ['Flag the final charge and check the inlet and wall measurements independently.','The combined residual exceeds the criterion. The model attributes it to heat leaving, but other assumptions also need checking.'],
+      ['Recheck inlet and wall data before treating charge 5 as insulated.','The combined residual exceeds the criterion. The model attributes it to heat leaving, but other assumptions also need checking.'],
       ['Count the entire gas deficit as external heat loss.','A large portion is internally transferred to the warming wall.']
     ],1,
       'Separate evidence that the model misses the data from evidence about a specific physical cause.',[

@@ -60,7 +60,7 @@ export default {
           math: String.raw`\int_C\nabla\phi\cdot d\mathbf r=\phi(\mathbf r(b))-\phi(\mathbf r(a))`,
         },
         {
-          text: 'Consequently all routes with the same endpoints in that region give equal work. Every closed route gives zero. Conversely, zero circulation on every closed route in an open connected domain permits defining a potential by work from a fixed reference point.',
+          text: 'Consequently all routes with the same endpoints in that region give equal work. Every closed route gives zero. Conversely, suppose F is continuous on an open connected domain and every closed route has zero circulation. Define φ by integrating from a fixed reference point. Two routes give the same value because following one and reversing the other makes a closed loop. To find φₓ, append a short segment along x. Its work divided by the signed step tends to the local x component by continuity. The other components follow in the same way.',
         },
         {
           text: 'In mechanics one often defines potential energy U by F = −∇U. Then work is initial U minus final U. Identify the sign convention before comparing two endpoint values.',
@@ -78,7 +78,7 @@ export default {
         'A wire follows r(t) = (cos t, sin t, t) for 0 ≤ t ≤ 2π with coordinates in meters. Its density is 2 kg/m. A separate test moves a point along the same route in force field (−y, x, 3) N, using meter coordinates. Find wire mass and force work.',
       steps: [
         {
-          text: 'The tangent derivative is (−sin t, cos t, 1). Its norm is √2. Multiplying this arc factor by the line density gives the mass contribution.',
+          text: 'The derivative of the position is (−sin t, cos t, 1). Its norm is √2. Multiplying this arc factor by the line density gives the mass contribution.',
           math: String.raw`m=2\int_0^{2\pi}\sqrt2\,dt=4\pi\sqrt2\ \mathrm{kg}`,
         },
         {
@@ -95,7 +95,7 @@ export default {
         'Find a potential for F = (2xy + 3, x² + 2y) on the entire plane. Compute its work from (0, 1) to (2, 3) in dimensionless units.',
       steps: [
         {
-          text: 'The mixed derivatives are both 2x. Integrate the first component in x. A term depending only on y has zero x derivative and must be included.',
+          text: 'The derivative of the first component with respect to y and that of the second with respect to x both equal 2x. Integrate the first component in x. A term depending only on y has zero x derivative and must be included.',
           math: String.raw`\phi=x^2y+3x+g(y)`,
         },
         {
@@ -130,18 +130,18 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A line density is positive along a wire. A fixed spatial force field also acts on a point moving along it. Which pair of changes follows if the entire route is reversed?',
+        'A wire has positive line density. A fixed spatial force field does nonzero work on a point traveling along it. How do the wire mass and signed work change if the route is reversed?',
       options: [
         {
-          text: 'The wire mass is unchanged and the signed work is negated.',
+          text: 'Mass stays fixed and work changes sign.',
           feedback: 'Arc length uses the tangent magnitude. Work uses the signed tangent itself.',
         },
         {
-          text: 'Both integrals change sign.',
+          text: 'Mass and work both change sign.',
           feedback: 'A scalar density multiplies a positive arc element regardless of the order of travel.',
         },
         {
-          text: 'Both remain unchanged.',
+          text: 'Mass and work both stay fixed.',
           feedback: 'The force is fixed at each location, while the differential displacement reverses.',
         },
       ],
@@ -196,7 +196,7 @@ export default {
         {
           value: 1,
           feedback:
-            'That is the result along a different path moving horizontally first and then vertically. This field depends on the route.',
+            'That is the result along a different path moving horizontally first and then vertically. The work by this field depends on the route. At each point the field itself is fixed.',
         },
       ],
       hint: 'Use the force (2t², t) and the path derivative (1, 2t).',
@@ -274,10 +274,11 @@ export default {
     ],
     review: [
       {
-        text: 'The planar derivative condition gives a = 3. The plane is simply connected and the field is smooth. A potential for that case is x² + 3xy + y², giving 11 J along every route.',
+        text: 'The planar derivative condition gives a = 3. The plane is simply connected and the field is smooth. A potential for that case is x² + 3xy + y². Its derivatives are 2x + 3y and 3x + 2y, matching both force components. Its endpoint difference gives 11 J along every route.',
       },
       {
-        text: 'With a = 1, H contributes 4 J along the bottom and 7 J up the right edge. V contributes 1 J vertically and 6 J along the top. The totals are 11 J and 7 J.',
+        text: 'With a = 1, only the horizontal component contributes on a horizontal leg, and only the vertical component contributes on a vertical leg. The integrals below give work in joules.',
+        math: String.raw`\begin{aligned}W_H&=\int_0^2 2x\,dx+\int_0^1(6+2y)\,dy=4+7=11\\W_V&=\int_0^1 2y\,dy+\int_0^2(2x+1)\,dx=1+6=7\end{aligned}`,
       },
       {
         text: 'For D take (x, y) = (2t, t) with 0 ≤ t ≤ 1. The force becomes (5t, 8t) and the derivative is (2, 1), giving work of 9 J.',

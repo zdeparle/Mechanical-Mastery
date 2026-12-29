@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'A motor turns a display table through a fixed reduction G motor turns per table turn. Under the stated constant-speed motoring condition the reducer efficiency is η and the table resists with a constant torque T. Which pair gives the required motor torque and speed when the table must turn at Ω?',
+      prompt:'A motor drives a table through a fixed reduction of G motor turns per table turn. At constant speed in motoring operation the reducer efficiency is η. The table resists with torque magnitude T and must turn at speed Ω. What motor torque magnitude and speed are required?',
       correct:3,
       options:[
         {text:'Motor torque GT/η and speed Ω/G',feedback:'This interchanges the slow and fast shafts for the given definition of reduction.'},
@@ -120,7 +120,7 @@ export default {
       prompt:'A slow drive emits approximately one decoded edge per 300 ms. A 10 ms fixed-window count estimate is usually zero and occasionally very large. Which modification gives useful steady-speed estimates under smooth motion while avoiding a false continued reading at a stop?',
       correct:0,
       options:[
-        {text:'Estimate from time between valid edges and mark the estimate stale after a stated timeout.',feedback:'Event timing retains subwindow motion information, and explicit aging handles prolonged absence of an edge.'},
+        {text:'Use elapsed time between valid edges and flag stale readings at a set timeout.',feedback:'Event timing retains subwindow motion information, and explicit aging handles prolonged absence of an edge.'},
         {text:'Use a still shorter count window and retain every zero as evidence of rest.',feedback:'Shortening the window makes empty intervals more frequent. A quiet window does not imply no motion.'},
         {text:'Hold the last nonzero fixed-window value until a reversal arrives.',feedback:'That value can persist at rest indefinitely and retains the coarse window quantization.'},
         {text:'Multiply the displayed edge count by four after decoding all edges.',feedback:'Scaling an existing count cannot recover new event timing or independent resolution.'},
@@ -166,7 +166,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'An amplifier maps winding current linearly to the converter input. Calibrated outputs are 0.60 V at −4 A and 2.60 V at +6 A. An ideal 12-bit converter has a 4.096 V span and assigns code n to the bin from n to n + 1 mV. A code of 1875 is observed. Using the center of that bin, report the current in amperes to four decimal places.',
+      prompt:'An amplifier maps winding current to converter voltage with constant gain and a fixed offset. Calibrated outputs are 0.60 V at −4 A and 2.60 V at +6 A. An ideal 12-bit converter has a 4.096 V span and assigns code n to the bin from n to n + 1 mV. A code of 1875 is observed. Using the center of that bin, report the current in amperes to four decimal places.',
       label:'Estimated current', unit:'A', value:2.3775, abs:0.0003,
       slips:[
         {value:2.375,feedback:'That value corresponds to the lower edge of the bin. The question calls for its center.'},
@@ -175,6 +175,7 @@ export default {
       hint:'Fit a straight line through the two calibration points before inverting the measured bin.',
       solution:[
         {text:'Determine the gain and zero.',math:String.raw`G=(2.60-0.60)/(6+4)=0.20\ \mathrm{V/A},\quad V_0=0.60+4G=1.40\ \mathrm V`},
+        {text:'Code 1875 covers 1875 to 1876 mV. Select its midpoint in volts before removing the zero-current offset. Dividing by the positive gain then gives the signed current.',math:String.raw`V_c=(1875+0.5)\ \mathrm{mV}=1.8755\ \mathrm V,\qquad i=(V_c-V_0)/G`},
         {text:'Use the center of the measured interval.',math:String.raw`i=(1.8755-1.40)/0.20=2.3775\ \mathrm A`},
       ],
       check:'The inferred current bin extends from 2.375 to 2.380 A. The extra digits describe the bin center rather than physical accuracy.',
@@ -189,6 +190,7 @@ export default {
       ],
       hint:'At the periodic condition the next starting rise equals the previous starting rise.',
       solution:[
+        {text:'A repeatable cycle has equal starting and ending rises, yet its temperature varies within each cycle. Heating raises the temperature, so y is the peak. Cooling carries that peak into the next start.',math:String.raw`x_{\rm next}=0.5y=x,\qquad y=0.6x+24`},
         {text:'Eliminate the initial value using the cool-down map.',math:String.raw`y=0.6(0.5y)+24`},
         {text:'Solve the periodic peak equation.',math:String.raw`y=24/(1-0.30)=34.286\ \mathrm K`},
       ],
@@ -201,7 +203,7 @@ export default {
       options:[
         {text:'Use the deepest first-in, first-out queue that memory permits.',feedback:'A deep queue can preserve history while increasing the age of the sample actually used.'},
         {text:'Use the most recently started frame even if its final bytes are pending.',feedback:'An incomplete update can mix an old field with a new one.'},
-        {text:'Publish a complete validated frame atomically, replace older pending data and verify age at use.',feedback:'The latest complete record remains coherent and age is explicitly checked.'},
+        {text:'Publish the freshest complete capture atomically with its timestamp.',feedback:'The latest complete record remains coherent and age is explicitly checked.'},
         {text:'Time-stamp the oldest frame only when the consumer removes it.',feedback:'The dequeue time conceals prior waiting and cannot establish measurement freshness.'},
       ],
       hint:'Decide whether the consumer needs the history, an increment, or just one coherent current state.',
@@ -246,7 +248,7 @@ export default {
       prompt:'A simulated index-search supervisor has explicit priority. If a timeout and index edge are received in the same update, timeout takes priority, the reference is invalidated and a fault is latched. Clearing requires a separate reset update followed by a new search. A simultaneous record is followed by one valid index edge with no reset. What state should the second update leave?',
       correct:1,
       options:[
-        {text:'Referenced, because a later good edge supersedes the timeout.',feedback:'A latched fault requires a reset before another reference attempt.'},
+        {text:'Referenced after the later valid edge.',feedback:'A latched fault requires a reset before another reference attempt.'},
         {text:'Fault latched, with reference still invalid.',feedback:'The first simultaneous event takes the timeout branch. No reset has occurred before the next edge.'},
         {text:'Search active with the previous reference preserved.',feedback:'The timeout explicitly invalidates the existing reference and leaves search mode.'},
         {text:'Referenced at the earlier edge but with a warning.',feedback:'This processes the lower-priority edge despite the timeout branch.'},
@@ -278,10 +280,10 @@ export default {
       prompt:'At a reversal, an encoder upstream of a reducer reports movement while the output scale appears stationary. Both instruments have finite resolution. Which next experiment can distinguish geometric play from reversible elastic deflection more directly?',
       correct:0,
       options:[
-        {text:'Measure relative displacement and transmitted torque through slow bidirectional load cycles at several amplitudes, with sufficient resolution.',feedback:'The slope under load and the reversal interval at low transmitted torque separate the candidate contributions.'},
+        {text:'Track torque and relative angle over several slow reversals.',feedback:'The slope under load and the reversal interval at low transmitted torque separate the candidate contributions.'},
         {text:'Log only the maximum upstream motor angle on each repetition.',feedback:'A motor-only angle cannot separate deflection under load from motion across a gap.'},
-        {text:'Increase encoder interpolation and use the original unsynchronized output record.',feedback:'Improved input resolution alone does not align the two records or measure torque.'},
-        {text:'Treat the entire apparent delay as backlash at every speed.',feedback:'Elastic loading, measurement thresholds and timing can all contribute to an apparent delay.'},
+        {text:'Increase input resolution and retain the unsynchronized output record.',feedback:'Improved input resolution alone does not align the two records or measure torque.'},
+        {text:'Repeat at several speeds and assign all apparent delay to backlash.',feedback:'Elastic loading, measurement thresholds and timing can all contribute to an apparent delay.'},
       ],
       hint:'Identify a variable that changes the elastic part of relative displacement in a predictable way.',
       solution:[
@@ -315,6 +317,7 @@ export default {
       ],
       hint:'Form an upper bound on absolute error in each frame before calculating the minimum margin.',
       solution:[
+        {text:'For each frame choose the endpoint of its uncertainty interval farthest from zero. An uncertainty can worsen either sign. A requirement on every frame uses the smallest slack, even if the average error is near zero.',math:String.raw`m_i=80-\big(|e_i|+12\big)\quad\text{with all distances in }\mu\mathrm m`},
         {text:'The largest magnitude occurs in frame three.',math:String.raw`e_{\max}=0.067+0.012=0.079\ \mathrm{mm}`},
         {text:'Compute the remaining margin.',math:String.raw`m=1000(0.080-0.079)=+1\ \mu\mathrm m`},
       ],

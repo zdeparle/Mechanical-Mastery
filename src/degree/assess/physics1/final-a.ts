@@ -61,7 +61,7 @@ export default {
         {text:'Speed is greatest at the near point, acceleration at the far point and energy at the near point.',feedback:'The gravitational field weakens with distance. Total energy is conserved.'},
         {text:'Speed is greatest at the far point, acceleration at the near point and energy is equal.',feedback:'At the far point the larger moment arm accompanies smaller tangential speed for the same angular momentum.'},
         {text:'Both speed and acceleration are greatest at the near point, and total energy is also greatest there.',feedback:'The kinetic energy rise is accompanied by a drop in gravitational potential energy.'},
-        {text:'Both speed and acceleration are greatest at the near point. Total energy is equal at both.',feedback:'Angular momentum, the inverse-square field and conservative work give these three results.'},
+        {text:'Speed and acceleration peak at the near point while total energy stays the same.',feedback:'Angular momentum, the inverse-square field and conservative work give these three results.'},
       ],
       hint:'At each turning radius the velocity is tangential. Compare angular momentum, local gravitational field and energy separately.',
       solution:[
@@ -127,7 +127,7 @@ export default {
         {text:'It moves upward at a speed equal to c times the magnitude of the local slope.',feedback:'The time derivative at fixed x is minus the wave speed times the spatial derivative.'},
         {text:'It moves downward at a speed equal to c times the magnitude of the local slope.',feedback:'This sign corresponds to a profile translating to the left.'},
         {text:'It moves to the right at speed c.',feedback:'The disturbance propagates to the right while a marked particle moves transversely in this model.'},
-        {text:'It is momentarily stationary because the pulse shape is fixed.',feedback:'The profile keeps its shape in a translating frame. At the fixed material coordinate the transverse displacement changes.'},
+        {text:'It remains still as the pulse passes.',feedback:'The profile keeps its shape in a translating frame. At the fixed material coordinate the transverse displacement changes.'},
       ],
       hint:'Differentiate the same shape function once in x and once in time. Hold the other coordinate fixed in each derivative.',
       solution:[
@@ -221,9 +221,9 @@ export default {
       correct:3,
       options:[
         {text:'The remaining rotor speeds up because its moment of inertia has decreased.',feedback:'The escaping beads carry angular momentum. The rotor alone does not retain the original total.'},
-        {text:'The remaining rotor slows because it must give the beads tangential speed.',feedback:'Both beads already have their tangential speed before release. The clamps deliver no impulse.'},
+        {text:'The rotor slows as it gives the beads tangential speed at release.',feedback:'Both beads already have their tangential speed before release. The clamps deliver no impulse.'},
         {text:'Total angular momentum drops because free beads no longer follow circles.',feedback:'A freely translating particle can carry angular momentum about a fixed axis even on a straight path.'},
-        {text:'The remaining rotor keeps its angular speed. The departing beads carry their own angular momentum.',feedback:'Without an impulsive torque the rotor’s speed stays continuous. Each bead retains the instantaneous tangential velocity.'},
+        {text:'The rotor maintains speed as the beads carry away their angular momentum.',feedback:'Without an impulsive torque the rotor’s speed stays continuous. Each bead retains the instantaneous tangential velocity.'},
       ],
       hint:'Compare the rotor alone just before and just after release. Then compare the complete system, including both departing beads.',
       solution:[
@@ -282,12 +282,12 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'Two gliders stick together in an isolated horizontal collision. Their incoming lab velocities differ. Observer A uses the lab frame. Observer B travels at the constant velocity of the system center of mass. Which reported quantity must agree for the two observers?',
+      prompt:'Two gliders stick in an isolated horizontal collision. Their incoming velocities differ and their center of mass moves relative to the lab. One observer uses the lab frame and another moves with the center of mass. Which quantity agrees for both observers?',
       correct:2,
       options:[
         {text:'The total momentum vector before impact.',feedback:'In the center-of-mass frame the total momentum vanishes. In a general lab frame it can be nonzero.'},
         {text:'The total translational kinetic energy after impact.',feedback:'The stuck pair is stationary in the center-of-mass frame. It may move in the lab frame.'},
-        {text:'The decrease in total translational kinetic energy during impact.',feedback:'A common velocity shift leaves the relative velocity unchanged. The center-of-mass energy is constant through this collision in either frame.'},
+        {text:'The loss of translational kinetic energy in the collision.',feedback:'A common velocity shift leaves the relative velocity unchanged. The center-of-mass energy is constant through this collision in either frame.'},
         {text:'The velocity of the combined body immediately after impact.',feedback:'The reported velocity changes by the velocity of the observer.'},
       ],
       hint:'Decompose the kinetic energy into center-of-mass motion and relative motion. Decide which part changes during sticking.',

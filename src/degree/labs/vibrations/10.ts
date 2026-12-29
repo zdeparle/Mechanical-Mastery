@@ -53,7 +53,7 @@ export default {
     ]),
     decide('The maximum permitted withheld discrepancy is 0.050 mm. Which conclusion is supported?',[
       ['Ignore the last discrepancy because the antisymmetric mode is invisible at the center.','The end mean cancels that mode too. Its presence cannot explain the discrepancy.'],
-      ['Withhold the two-mode validation and investigate timing, another mode or sensor error.','One withheld residual exceeds the criterion. The cause is not uniquely identified.'],
+      ['Withhold the fit on the last center discrepancy.','One withheld residual exceeds the criterion. The cause is not uniquely identified.'],
       ['Increase the inferred 10 Hz amplitude until the center matches.','No amplitude of a zero center component contributes to the center prediction.']
     ],1,
       'Separate a mode that the center sensor cannot see from a failure of the relation between all three sensors.',[

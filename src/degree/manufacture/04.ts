@@ -55,7 +55,7 @@ export default {
     {kind:'choice',correct:1,options:[
         {text:'A higher springback correction for both batches.',feedback:'The released angles already match, so more angle correction changes an accepted feature.'},
         {text:'The bend line position relative to the blank edge.',feedback:'Moving the line transfers straight length between the legs at fixed arc length.'},
-        {text:'An equal increase in blank length for every part.',feedback:'An extra length cannot alone account for equal and opposite leg errors at constant total.'},
+        {text:'An increase in blank length on both batches.',feedback:'An extra length cannot alone account for equal and opposite leg errors at constant total.'},
       ],prompt:'Two batches have identical released bend angles and inside radii. One batch has a longer first leg and a shorter second leg by the same amount. The blanks have equal measured lengths. What should you inspect first?',hint:'Ask what can transfer length from one leg to the other without changing the total.',
       solution:[
         {text:'The common angle and radius leave the arc allowance approximately fixed for matching sheet and tooling.'},

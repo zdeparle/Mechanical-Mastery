@@ -1,9 +1,11 @@
 import {buildOffline} from './offline'
+import {readiness} from '../src/degree/readiness'
+import {entryPath} from '../src/degree/entry/record'
 import {extended} from '../src/degree/extended'
 import {caseUrl} from '../src/degree/cases/record'
 import {investigations} from '../src/degree/investigations'
 import {labUrl} from '../src/degree/labs/record'
-import {CatalogReading,CourseReading,WeekReading,LabReading,ExtendedReading,DesignReading} from './course-reading'
+import {CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -121,6 +123,10 @@ await page('/courses','Undergraduate coursework','Start with Calculus II and Phy
 for(const course of courses){
   const rows=weeks.filter(w=>w.course===course.id)
   if(!rows.length)continue
+  const check=readiness.find(r=>r.course===course.id)
+  if(check)await page(entryPath(course.id),'Prerequisite check · '+course.title,
+    'Sample three starting skills for '+course.title+' with worked examples and follow-up questions.',
+    <ReadinessReading course={course} entries={await check.read()}/>)
   await page(href(course.id),course.title,course.question,<CourseReading course={course} rows={rows}/>)
   for(const [i,row] of rows.entries()){
     const unit=await row.read()

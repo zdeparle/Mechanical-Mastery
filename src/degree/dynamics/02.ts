@@ -53,9 +53,9 @@ export default {
         {text:'Half gives −3.00 m/s² throughout this interval.'},
       ],check:'The velocity magnitude remains positive across the stated interval, so no reversal needs to be handled.'},
     {kind:'choice',correct:2,options:[
-        {text:'Double the speed.',feedback:'This multiplies the required force by four before the larger radius cuts it in half.'},
-        {text:'Keep the speed unchanged.',feedback:'The direction turns more slowly on the larger curve at the same speed.'},
-        {text:'Multiply the speed by the square root of two.',feedback:'The squared speed and radius then grow by the same factor.'},
+        {text:'Multiply speed by 2.',feedback:'This multiplies the required force by four before the larger radius cuts it in half.'},
+        {text:'Keep the original speed.',feedback:'The direction turns more slowly on the larger curve at the same speed.'},
+        {text:'Multiply speed by √2.',feedback:'The squared speed and radius then grow by the same factor.'},
       ],prompt:'A package travels at constant speed around a horizontal bend. Which change lets it follow twice the radius with exactly the same normal force from a smooth vertical sidewall? The sidewall provides the entire horizontal normal force.',hint:'Hold the ratio of speed squared to radius constant at fixed mass.',
       solution:[
         {text:'Equate mv₁²/ρ₁ and mv₂²/ρ₂.'},

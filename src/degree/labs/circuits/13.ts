@@ -102,18 +102,18 @@ export default {
       [[7, 'An off command at sample 1 leaves an already off indicator unchanged.']],
     ),
     decide(
-      'Which conclusion follows when the reference voltages are opened?',
+      'What decision follows after comparing the codes with the reserved reference voltages?',
       [
         [
           'Use code 130 for switching on because its ideal lower edge equals 1300 mV.',
           'Sample 3 shows a true signal of 1296 mV in code 130. That change would violate the rule.',
         ],
         [
-          'Use the two derived limits and preserve the prior state between them.',
+          'Keep the prior indication between the off and on thresholds.',
           'Reference readings at each transition meet the signal requirements, and worst-case error checks support both outer guarantees.',
         ],
         [
-          'Force the indicator off at every intermediate code.',
+          'Switch the indicator off at intermediate codes.',
           'At sample 6 code 130 occurs with true voltage 1308 mV. An off transition there would be unsupported.',
         ],
       ],

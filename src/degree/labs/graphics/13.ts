@@ -8,7 +8,7 @@ export default {
   context:[
       t('Measure positive height upward in a fixed coordinate frame. Land contacts lie at x equal to −12 and +12 mm. The recess is sampled at x equal to zero. Define local depth as interpolated land height minus center height. For this profile the reference is a straight line joining the lands.'),
       t('Each row is one independent reseating. Assume changes of fixture height and small linear tilt within a row affect all three readings together. The local depth estimate cancels both changes.',String.raw`d_j=(L_j+R_j)/2-C_j`),
-      t('Use the sample standard deviation s of the depths. A shared calibration contribution has standard uncertainty 1.40 μm independent of the repeat variation. Adopt coverage factor two and a whole-interval decision rule.',String.raw`s^2=\frac{\sum_j(d_j-\bar d)^2}{n-1},\qquad U=2\sqrt{s^2/n+1.40^2}\ \mathrm{\mu m}`),
+      t('Use the sample standard deviation s of the depths. The depth calibration has standard uncertainty 1.40 μm. Its error shifts every inferred depth by the same amount and is independent of repeat variation. An equal offset on all three height readings would cancel. Adopt coverage factor two and a whole-interval decision rule.',String.raw`s^2=\frac{\sum_j(d_j-\bar d)^2}{n-1},\qquad U=2\sqrt{s^2/n+1.40^2}\ \mathrm{\mu m}`),
     ],
   record:{
     title:'Profiles from six independent seatings',
@@ -50,8 +50,8 @@ export default {
     ]),
     decide('The local depth requirement is 76 through 84 μm inclusive. The contract accepts a result when the mean plus and minus U lies inside that interval. What can be accepted?',[
       ['This measured section clears the specified decision rule.','The interval from about 76.84 to 83.16 μm lies entirely inside the local limits.'],
-      ['The entire pad is guaranteed conforming at every point.','One profile cannot establish unsampled surface shape and the expanded uncertainty is a statistical quantity.'],
-      ['The section fails because the absolute fixture heights vary too much.','Common translation and tilt cancel in the defined local comparison.']
+      ['The result establishes conformance across the whole pad.','One profile cannot establish unsampled surface shape and the expanded uncertainty is a statistical quantity.'],
+      ['Variation in fixture height disqualifies this section.','Common translation and tilt cancel in the defined local comparison.']
     ],0,
       'The inspection definition identifies both a location and a decision rule.',[
       t('The distance from the mean to either limit is 4 μm, greater than the expanded half-width.'),

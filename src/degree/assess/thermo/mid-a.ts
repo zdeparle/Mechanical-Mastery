@@ -73,8 +73,8 @@ export default {
       prompt:'A fixed mass of ideal gas expands quasistatically from 400 kPa absolute and 0.12 m³ to 100 kPa absolute and 0.24 m³. A notebook labels the path both isothermal and polytropic with exponent 2. Which conclusion follows from the endpoints?',
       correct:1,
       options:[
-        {text:'Both labels fit because doubling the volume always quarters the pressure.',feedback:'That pressure change is consistent with an exponent of two only. An ideal isotherm would halve the pressure.'},
-        {text:'The endpoints permit exponent 2 and rule out an isothermal path.',feedback:'The pressure ratio is the square of the inverse volume ratio. The two pressure-volume products differ.'},
+        {text:'Quarter pressure at double volume supports both labels.',feedback:'That pressure change is consistent with an exponent of two only. An ideal isotherm would halve the pressure.'},
+        {text:'The endpoints allow exponent 2 with unequal temperatures.',feedback:'The pressure ratio is the square of the inverse volume ratio. The two pressure-volume products differ.'},
         {text:'Only the isothermal label fits because pressure decreases as volume rises.',feedback:'A falling pressure alone does not fix temperature. Compare the pressure-volume products.'},
         {text:'The record proves the entire path followed the exponent-2 law.',feedback:'Many curves join the same endpoints. Intermediate readings are needed to establish the path.'},
       ],
@@ -120,10 +120,10 @@ export default {
       prompt:'An insulated rigid vessel initially contains two equal masses of the same ideal gas in separate chambers at the same temperature but different pressures. The divider is removed without work. After complete equilibration, what must be true? Assume positive constant heat capacity and negligible kinetic and gravitational changes.',
       correct:2,
       options:[
-        {text:'The final specific volume is the arithmetic mean of the initial densities.',feedback:'Specific volume is measured in m³/kg. A density average has reciprocal units.'},
+        {text:'The final density equals the arithmetic mean of the initial densities.',feedback:'Equal masses make the final specific volume the arithmetic mean of the original specific volumes. Density is the reciprocal of that mean, not the arithmetic mean of the densities.'},
         {text:'The final pressure equals the arithmetic mean of the two initial pressures.',feedback:'Total volume adds. With equal masses at equal temperature, different pressures imply different volumes.'},
         {text:'The final temperature equals the common initial temperature.',feedback:'Internal energy is conserved and depends only on temperature for this ideal gas.'},
-        {text:'The total internal energy decreases because one chamber undergoes expansion.',feedback:'Work between regions is internal to the chosen whole vessel. No energy crosses its exterior.'},
+        {text:'The expansion in one chamber lowers the total internal energy.',feedback:'Work between regions is internal to the chosen whole vessel. No energy crosses its exterior.'},
       ],
       hint:'Place the system boundary around both chambers together and track the property that depends on temperature alone.',
       solution:[
@@ -164,7 +164,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'An insulated valve at steady flow has no shaft and negligible changes of velocity and elevation. The inlet is a single-phase real fluid. No outlet temperature or property table is supplied. What is determined after a measured drop in pressure?',
+      prompt:'An insulated valve in steady flow has no shaft work and negligible speed and elevation changes. A single-phase real fluid enters and pressure falls. Without outlet properties, which statement must follow?',
       correct:0,
       options:[
         {text:'The specific enthalpy remains the same.',feedback:'The steady energy balance equates the two enthalpies under the stated assumptions.'},

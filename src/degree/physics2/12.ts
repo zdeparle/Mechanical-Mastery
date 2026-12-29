@@ -24,7 +24,7 @@ export default {
           text: 'A ray follows the local direction of wave travel in a uniform isotropic transparent medium. The refractive index n is vacuum light speed divided by phase speed in the medium. A stationary boundary preserves frequency. The wavelength in the medium is λ₀/n, where λ₀ is the vacuum wavelength.',
         },
         {
-          text: 'Measure incident, reflected and transmitted angles from the surface normal. Reflection preserves the magnitude of the incidence angle. Matching phase along a flat interface requires the same tangential wavenumber on either side.',
+          text: 'Measure incident, reflected and transmitted angles from the surface normal. Reflection preserves the magnitude of the incidence angle. Matching phase along a flat interface requires the same tangential wavenumber on either side. Its magnitude is (2πn/λ₀) sin θ. The common vacuum wavelength cancels from the equality, leaving Snell’s law.',
           math: String.raw`\theta_r=\theta_1,\qquad n_1\sin\theta_1=n_2\sin\theta_2`,
         },
         {
@@ -157,7 +157,7 @@ export default {
       correct: 1,
       solution: [
         {
-          text: 'A time-independent interface preserves temporal frequency. For the transmitted wave the lower phase speed then gives a shorter wavelength.',
+          text: 'A time-independent interface preserves temporal frequency. Going from index 1.00 to 1.40 lowers the phase speed and shortens the wavelength. Reversing the path raises both for a transmitted ray. The frequency stays fixed in either direction.',
         },
       ],
       check:
@@ -238,7 +238,7 @@ export default {
         text: 'Image distance is 31.25 mm and magnification −0.25. The field spans 48 mm. A positive 100 μm target motion gives −25 μm at the detector, about −4.17 pitches of 6 μm. Both geometric limits pass.',
       },
       {
-        text: 'Coverage requires |m| ≤ 12/45. Sampling requires |m| ≥ 24/100 = 0.24. With dₒ = f(1 + 1/|m|), the acceptable object distances run from 118.75 mm to about 129.17 mm.',
+        text: 'Coverage requires |m| ≤ 12/45. Sampling requires |m| ≥ 24/100 = 0.24. A focused real image has dᵢ = |m|dₒ. Substituting in the lens equation gives dₒ = f(1 + 1/|m|). The largest magnification sets the nearest position at 118.75 mm. The smallest magnification sets the farthest at 129.166… mm. A setting of 129.17 mm would fall just short of four pitches if treated as exact.',
       },
       {
         text: 'The readout must account for image inversion. Test a known displacement and a representative contrast target at the center and edges before claiming usable resolution. Sample count alone misses defocus, diffraction and distortion.',

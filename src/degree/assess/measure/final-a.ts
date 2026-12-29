@@ -15,6 +15,7 @@ export default {
       hint:'Express each midpoint voltage as a fraction of excitation. Use the unstrained lower resistance in the left numerator.',
       solution:[
         {text:'The right midpoint is fixed at half the excitation. The left midpoint is the voltage across the lower resistor.',math:String.raw`e=V_o/V_s=\frac12-\frac{1}{2+2\epsilon}=0.0004`},
+        {text:'For positive strain the upper left resistance increases, pulling its midpoint down. The measured right-minus-left output must then be positive. Cross-multiply the divider equation before approximating any denominator.',math:String.raw`e=\frac{\epsilon}{2(1+\epsilon)}\quad\Longrightarrow\quad 2e=(1-2e)\epsilon`},
         {text:'Rearrange before rounding.',math:String.raw`\epsilon=\frac{2e}{1-2e}=0.0008006405=800.6\ \mathrm{\mu\varepsilon}`},
       ],
       check:'The exact strain is slightly larger than the linearized reading because the changed resistance also changes bridge current.',
@@ -68,13 +69,13 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A vibration acceptance report specifies velocity RMS over 10–500 Hz at the outboard bearing, radial horizontal direction, after warm-up at fixed speed. Which record is comparable without further assumptions?',
+      prompt:'An acceptance report specifies horizontal radial vibration velocity RMS over 10–500 Hz at the outboard bearing. All candidate readings come from the same warmed-up machine at the same fixed speed. Which record can be compared directly?',
       correct:3,
       options:[
         {text:'A peak velocity readout with unknown crest factor at the same location',feedback:'A conversion from peak to RMS requires waveform information.'},
         {text:'A velocity RMS from the same band at the inboard housing',feedback:'Changing the measurement point can change the modal response.'},
         {text:'An unfiltered horizontal acceleration RMS at the same point',feedback:'Velocity requires frequency-dependent integration and restriction to the specified band.'},
-        {text:'A calibrated radial horizontal velocity trace at the stated bearing and operating condition with the specified band and RMS reduction',feedback:'The point, direction, measured quantity and reduction all match.'},
+        {text:'Horizontal radial velocity RMS in that band at the outboard bearing',feedback:'The point, direction, measured quantity and reduction all match.'},
       ],
       hint:'Check point, direction, operating condition and signal processing against the stated measurand.',
       solution:[
@@ -94,6 +95,7 @@ export default {
       ],
       hint:'Find the mean-square difference that isolates the operator term.',
       solution:[
+        {text:'The residual and interaction contributions occur with identical coefficients in both expected mean squares. Subtract the interaction mean square so those contributions cancel. Subtracting the residual alone would leave interaction in the estimate.',math:String.raw`E[MS_O-MS_{PO}]=pr\sigma_O^2`},
         {text:'With p = 6 parts and r = 2 repetitions, the difference estimates 12 times the operator variance.',math:String.raw`\widehat\sigma_O^2=(26-8)/(6\cdot2)=1.50\ \mathrm{\mu m^2}`},
         {text:'Report the component in length units.',math:String.raw`\widehat\sigma_O=1.225\ \mathrm{\mu m}`},
       ],
@@ -153,7 +155,7 @@ export default {
       options:[
         {text:'Increase the polynomial degree until all fitting residuals are zero.',feedback:'Exact interpolation at fitted data provides no held-out comparison.'},
         {text:'Reprocess the same reference values using more displayed decimals.',feedback:'Additional rounding precision does not separate fitting from assessment.'},
-        {text:'Freeze the calibration and reduction rules, then compare with new independent reference measurements spanning the operating range.',feedback:'An untouched comparison tests prediction without response-dependent adjustment.'},
+        {text:'Test the frozen calibration across the range with fresh references.',feedback:'An untouched comparison tests prediction without response-dependent adjustment.'},
         {text:'Discard the most extreme fitting points and report residuals only at the center.',feedback:'This reduces the tested range and still reuses observations from the fitting process.'},
       ],
       hint:'Ask whether any data used to claim predictive accuracy influenced the fitted curve.',
@@ -174,6 +176,7 @@ export default {
       ],
       hint:'Derive a first-order equation for the error by substituting y = T + e.',
       solution:[
+        {text:'Define e = y − T. Then y = T + e and the indication slope is the true ramp slope plus the error slope. Insert both into the sensor law. The ramp terms in T cancel but its slope leaves a forcing term.',math:String.raw`\tau(\dot T+\dot e)+T+e=T,\qquad \dot T=4\ \mathrm{K/s}`},
         {text:'The ramp derivative is constant, so the error sees a constant forcing and starts at zero.',math:String.raw`\tau\dot e+e=-4\tau,\qquad e(0)=0`},
         {text:'Evaluate the step response of the error at two time constants.',math:String.raw`e=-4(0.15)(1-e^{-2})=-0.5188\ \mathrm K`},
       ],
@@ -207,6 +210,7 @@ export default {
       ],
       hint:'Determine the resistance seen by the capacitance with the ideal voltage source shorted.',
       solution:[
+        {text:'To find the time constant, hold the ideal voltage source at zero and look back from the capacitor terminals. The source resistor now leads to ground, as does the acquisition resistor. Their conductances add.',math:String.raw`\tau=R_{\rm th}C,\qquad R_{\rm th}^{-1}=R_s^{-1}+R_{\rm in}^{-1}`},
         {text:'Both resistors terminate at the reference node for the natural response.',math:String.raw`R_{\rm th}=4000\parallel16000=3200\ \Omega`},
         {text:'Use the measured pole relative to loaded DC gain.',math:String.raw`C=1/(2\pi f_c R_{\rm th})=24.868\ \mathrm{nF}`},
       ],
@@ -224,9 +228,10 @@ export default {
       hint:'Compensate the reference junction in the electrical domain before using the inverse calibration.',
       solution:[
         {text:'At 20 °C the reference produces 0.840 mV. Add that to the differential reading.',math:String.raw`E(T_h)=3.750+0.840=4.590\ \mathrm{mV}`},
+        {text:'The reference correction belongs in millivolts. Converting 3.750 mV to a temperature and then adding 20 °C would require constant sensitivity. Here the sensitivity increases with temperature.',math:String.raw`\frac{dE}{dT}=0.040+0.00020T\quad\text{in mV per }{}^\circ\mathrm C`},
         {text:'Take the positive root of the calibration quadratic. The slope stays positive over the stated interval.',math:String.raw`T_h=\frac{-0.040+\sqrt{0.040^2+4(0.00010)(4.590)}}{0.00020}=93.087^\circ\mathrm C`},
       ],
-      check:'The hot junction must exceed the 20 °C reference. Substitution into the differential equation recovers 3.750 mV.',
+      check:'At 93.087 °C the calibration gives about 4.590 mV relative to zero. Subtracting 0.840 mV for the reference junction recovers the observed 3.750 mV.',
     }},
     {week:'06',task:{
       kind:'choice',
@@ -234,8 +239,8 @@ export default {
       correct:1,
       options:[
         {text:'A larger number of samples on the same clock will recover the peak.',feedback:'Every sample has the same phase. Waiting longer under this lock leaves the phase coverage unchanged.'},
-        {text:'The amplitude is indeterminate because every sample contains the same phase contribution mixed with any DC offset.',feedback:'A constant sequence can arise from many tone amplitudes, phases and offsets.'},
-        {text:'The constant sample value must equal the tone RMS.',feedback:'The value depends on phase and offset. RMS requires waveform information.'},
+        {text:'Amplitude is unresolved because sampling repeats one phase.',feedback:'A constant sequence can arise from many tone amplitudes, phases and offsets.'},
+        {text:'The repeated reading equals the tone RMS.',feedback:'The value depends on phase and offset. RMS requires waveform information.'},
         {text:'Extra converter bits alone allow reconstruction of the missing phase.',feedback:'Improved vertical resolution supplies no additional sample phases.'},
       ],
       hint:'Substitute t = n/f into a sinusoid of frequency f plus an unknown offset.',
@@ -278,12 +283,12 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A housing displacement sensor and an accelerometer are mounted on the same rigid patch along the same positive axis. Both have flat calibrated response over a single dominant sinusoid at frequency f. After removing DC and synchronizing clocks, which consistency test applies to this harmonic?',
+      prompt:'A housing sensor measures displacement at the same point and along the same positive axis as an accelerometer. Both have calibrated flat responses at a dominant frequency f. After removing DC and synchronizing clocks, which relationship applies to this harmonic?',
       correct:0,
       options:[
-        {text:'Acceleration amplitude is (2πf)² times displacement amplitude and the signals are opposite in phase.',feedback:'Two time derivatives introduce the negative square of angular frequency.'},
+        {text:'Acceleration is (2πf)² times displacement in amplitude and opposite in phase.',feedback:'Two time derivatives introduce the negative square of angular frequency.'},
         {text:'Acceleration amplitude is 2πf times displacement amplitude and the signals are in quadrature.',feedback:'That compares velocity to displacement.'},
-        {text:'Acceleration amplitude equals displacement amplitude because the patch is rigid.',feedback:'The common point has related but dimensionally distinct displacement and acceleration.'},
+        {text:'The rigid patch gives equal acceleration and displacement amplitudes.',feedback:'The common point has related but dimensionally distinct displacement and acceleration.'},
         {text:'The amplitudes scale with f² and are exactly in phase.',feedback:'The second derivative contributes a minus sign and angular frequency includes 2π.'},
       ],
       hint:'Differentiate a sinusoidal displacement twice using the same positive axis.',
@@ -304,6 +309,7 @@ export default {
       hint:'Keep the test stand as the independent unit. Find the sample variance of the five differences.',
       solution:[
         {text:'The differences average 11 W. Squared deviations sum to 26 W².',math:String.raw`s_d^2=26/(5-1)=6.50\ \mathrm{W^2}`},
+        {text:'The independent units are test stands. Each stand gives one paired difference, so five differences contribute to the estimate. Divide their standard deviation by the square root of five to obtain the uncertainty of the sample mean.',math:String.raw`\mathrm{SE}(\bar d)=\sqrt{\frac{6.50}{5}}\ \mathrm W\approx1.140\ \mathrm W`},
         {text:'Use the supplied multiplier on the standard error.',math:String.raw`L=11-2.132\sqrt{6.50/5}=8.569\ \mathrm W`},
       ],
       check:'This lower bound supports a reduction above 8 W under the stated model. It would fall short of a 9 W lower-bound requirement.',
@@ -318,6 +324,7 @@ export default {
       ],
       hint:'Propagate relative uncertainties through the quotient and recover absolute efficiency uncertainty before applying the guard.',
       solution:[
+        {text:'The ratio rises with hydraulic power and falls with shaft power. In the first-order variance calculation their sensitivities enter squared. Zero correlation removes the cross term, leaving a sum of relative variances.',math:String.raw`\frac{d\eta}{\eta}=\frac{dP_h}{P_h}-\frac{dP_s}{P_s},\qquad \frac{u_\eta^2}{\eta^2}=u_r(P_h)^2+u_r(P_s)^2`},
         {text:'The central efficiency is 0.75 and the relative standard uncertainty is 0.020.',math:String.raw`u_\eta=0.75\sqrt{0.012^2+0.016^2}=0.015`},
         {text:'The rule subtracts two absolute standard uncertainties from the central ratio.',math:String.raw`100(0.75-2\cdot0.015)=72.0\%`},
       ],

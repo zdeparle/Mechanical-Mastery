@@ -58,9 +58,9 @@ print(round(x, 2), round(y, 2))`,output:'346.41 450.0',explain:'The second link 
         {text:'The second heading is zero, so its vertical contribution is zero. Total y is 0.40 m.'},
       ],check:'The x coordinate is 0.25 m because only the second link contributes horizontally.'},
     {kind:'choice',correct:0,options:[
-        {text:'Inspect M, units and the definitions of home and tool frames.',feedback:'At zero coordinates the product of all joint factors is identity.'},
+        {text:'Inspect the home transformation M.',feedback:'At zero coordinates the product of all joint factors is identity.'},
         {text:'Double the second screw’s linear term.',feedback:'Its exponential at zero would still be the identity.'},
-        {text:'Reverse joint order while keeping M unchanged.',feedback:'The order of identity matrices cannot affect the home pose.'},
+        {text:'Reverse joint order with M unchanged.',feedback:'The order of identity matrices cannot affect the home pose.'},
       ],prompt:'The product-of-exponentials model disagrees with the measured home pose even when every joint coordinate is exactly zero. Where should the first algebraic check be made?',hint:'Evaluate every exponential at zero before investigating its axis data.',
       solution:[
         {text:'For every screw, exponentiating a zero multiple of its generator gives identity.'},

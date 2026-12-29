@@ -13,7 +13,7 @@ export default {
   sections:[
     {title:'Read the connection, then draw the free body',steps:[
       {text:'An unconstrained rigid body in a plane has two translations and one rotation. Imagine moving it a tiny amount at each support. A smooth contact blocks penetration along its normal. A pin blocks both translations of its attachment but lets the body rotate. A clamp also restrains rotation.'},
-      {text:'A frictionless roller on a ramp supplies one force normal to the ramp, even when that force has two nonzero components in your axes. A short two-force link supplies one axial force. An ordinary cable can pull only. At a truly fixed connection include a reaction couple along with two force components.'},
+      {text:'A frictionless roller on a ramp supplies one force normal to the ramp, even when that force has two nonzero components in your axes. A straight link with ideal pins at both ends, negligible weight and no other load supplies one axial force. Balancing moments about either pin places the opposite force on the line through both pins. An ordinary cable can pull only. At a truly fixed connection include a reaction couple along with two force components.'},
       {text:'Remove the surroundings and put those reactions on the body. Mark each line of action, coordinate difference, applied load and free couple. Use the sign of the solution to test the proposed sense. A negative component at a pin is ordinary. A negative compressive reaction at a bare roller means the assumed contact cannot supply equilibrium.'},
     ]},
     {title:'Count independent restraints',steps:[
@@ -34,7 +34,7 @@ export default {
       {text:'B supplies (−225, 300) N. The pin must supply (+225, +100) N to balance the remaining components.'},
       {text:'The roller reaction is compressive and therefore admissible. Its upward component, 300 N, is smaller than the total reaction.'},
     ],check:'About B the pin contributes −200 N·m and the applied load +200 N·m. The horizontal pin component has zero moment about B.'},
-    {title:'What goes wrong with a third vertical foot?',prompt:'A rigid horizontal bench has smooth feet at x = 0, 1 and 2 m. A 900 N load acts down at x = 1 m. Find the vertical reactions that satisfy equilibrium and explain what is undetermined.',steps:[
+    {title:'What goes wrong with a third vertical foot?',prompt:'A rigid horizontal bench has three smooth feet at x = 0, 1 and 2 m on a level floor. Its entire downward load, including its own weight, is equivalent to 900 N at x = 1 m. Find the vertical reactions that satisfy equilibrium and explain what is undetermined.',steps:[
       {text:'By moments about the middle foot, the two end reactions are equal. Call each R. Vertical balance leaves the middle reaction as 900 N minus 2R.'},
       {text:'All three contacts can be nonnegative over an entire interval.',math:String.raw`0\leq R\leq450\,\mathrm N,\qquad R_{\rm mid}=900\,\mathrm N-2R`},
       {text:'Foot stiffnesses and installed heights could select a particular sharing. The idealized bench also lacks any horizontal restraint. A lateral load would expose that separate instability.'},
@@ -60,7 +60,7 @@ export default {
         {text:'A nonzero applied couple cannot satisfy the resulting equation. A different guide direction with a nonzero moment arm could remove this defect.'},
       ],check:'Making the guide force arbitrarily large leaves its moment arm zero.'},
     {kind:'number',label:'Support couple, counterclockwise positive',unit:'N·m',value:105,abs:0.1,
-      prompt:'A cantilever extends 0.750 m rightward from a clamp. At its tip a force of 180 N acts down and a separate 30 N·m couple acts counterclockwise. Find the signed reaction couple at the clamp.',
+      prompt:'A horizontal cantilever of negligible weight extends 0.750 m rightward from a clamp. At its tip a force of 180 N acts down and a separate 30 N·m couple acts counterclockwise. Find the signed reaction couple at the clamp.',
       hint:'Combine the signed moments of the applied loads before balancing them.',
       slips:[{value:135,feedback:'The tip force alone gives that demand. The applied couple partly offsets it.'},{value:165,feedback:'The two applied effects turn in opposite senses. Check the sign on the applied couple.'}],
       solution:[
@@ -81,12 +81,12 @@ export default {
     deliverables:[
       'Derive all reactions as functions of H and carriage position. Determine which load combinations give the peak and minimum roller forces.',
       'Find the furthest right stop position that meets every stated limit for all hose forces. Report the controlling reaction and check the other limit.',
-      'Repeat for a modified support at A with separate horizontal restraint but no ability to pull downward. Explain what a negative reaction would mean for that proposal.',
+      'Repeat with a compression-only vertical support at A. A separate horizontal restraint acts through A with no reaction couple. Explain what a negative reaction would mean for that proposal.',
     ],
     review:[
       {text:'Use kN and meters. A rightward hose force at positive height produces a clockwise moment. The horizontal pin reaction is −H.',math:String.raw`B_y=\frac{0.960+1.60x+H}{2.40},\qquad A_y=2.40-B_y`},
       {text:'Both x and H increase the roller force. The original endpoints give a minimum of 0.500 kN at x = 0.400 m with H = −0.400 kN, and a maximum of 2.700 kN at x = 3.20 m with H = +0.400 kN. The latter would require 0.300 kN downward at A.'},
-      {text:'The pin criterion requires Bᵧ ≤ 2.550 kN, stricter than the roller rating. Set the maximum hose force and solve for x ≤ 2.975 m. The roller has 0.050 kN margin at this mathematical limit.'},
+      {text:'The pin criterion requires Bᵧ ≤ 2.550 kN, stricter than the roller rating. For H = +0.400 kN the condition becomes 0.960 + 1.60x + 0.400 ≤ 2.40(2.550). It gives x ≤ 2.975 m. Using the roller rating alone would allow 3.050 m and overload the pin. The roller has 0.050 kN margin at this mathematical limit.'},
       {text:'Without hold-down, require Bᵧ ≤ 2.400 kN. The right stop must be at or before 2.750 m. At equality A is just unloaded vertically. Further travel under that hose force would require a pulling reaction the loose support cannot supply.'},
     ],
   },

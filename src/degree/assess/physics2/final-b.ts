@@ -11,7 +11,7 @@ export default {
       correct:1,
       options:[
         {text:'Both field and axial derivative vanish.',feedback:'The fields cancel at zero, but the slopes of the two signed contributions reinforce each other.'},
-        {text:'The field vanishes and its derivative with respect to z is positive.',feedback:'Moving slightly toward the positive-moment coil makes its contribution larger and the opposing contribution weaker.'},
+        {text:'The field vanishes and its derivative is positive.',feedback:'Moving slightly toward the positive-moment coil makes its contribution larger and the opposing contribution weaker.'},
         {text:'The field is positive and the derivative vanishes.',feedback:'That describes equal currents in the same sense. Here the moments oppose at equal distances.'},
         {text:'The field vanishes and its derivative is negative.',feedback:'The nearer loop for a small positive displacement has positive axial field. Differentiate the shifted arguments with their signs.'},
       ],
@@ -69,13 +69,13 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'An ideal plane wave in vacuum strikes two separate, equal-area targets normally under the same irradiance. One absorbs the beam completely, the other reflects it specularly with negligible loss. Ignore reradiation. Which comparison holds for time-averaged force and energy deposition?',
+      prompt:'A plane wave in vacuum strikes two equal-area targets normally under the same nonzero irradiance. One absorbs it completely and one reflects it specularly without loss. Ignore reradiation. How do time-averaged force and energy deposition compare?',
       correct:3,
       options:[
         {text:'Both experience the same force because both intercept the same power.',feedback:'The outgoing wave from the mirror carries momentum in the reverse direction. Its reversal changes the target force.'},
         {text:'The absorber experiences twice the force because it receives more energy.',feedback:'Net energy deposition and change in wave momentum need not be proportional when reflection reverses direction.'},
         {text:'The reflector experiences no force because it absorbs no power.',feedback:'A stationary mirror can reverse light momentum without requiring mechanical work through a displacement.'},
-        {text:'The reflector experiences twice the force while the absorber receives more energy.',feedback:'Absorption removes the incident momentum flux. Ideal reflection reverses it and deposits negligible energy in a stationary target.'},
+        {text:'The mirror feels twice the force while the absorber takes more energy.',feedback:'Absorption removes the incident momentum flux. Ideal reflection reverses it and deposits negligible energy in a stationary target.'},
       ],
       hint:'Compare incoming and outgoing momentum per unit time. Consider the target energy balance separately.',
       solution:[
@@ -116,10 +116,10 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'In a static two-dimensional model, a field measurement gives Ex = 4y and Ey = x, with positions expressed in meters and fields in V/m. The fit is claimed exact throughout a simply connected rectangle containing the origin and (1, 1). Is it compatible with a single-valued electrostatic potential?',
+      prompt:'A static planar field has Ex = 4y and Ey = x throughout 0 ≤ x ≤ 1 and 0 ≤ y ≤ 1, with positions in meters and fields in V/m. Is a single-valued electrostatic potential possible?',
       correct:0,
       options:[
-        {text:'No. Two coordinate paths between the specified points give different field integrals.',feedback:'Moving along x and then y gives 1 V of field integral. Reversing the path order gives 4 V.'},
+        {text:'No. Coordinate paths from (0, 0) to (1, 1) give different integrals.',feedback:'Moving along x and then y gives 1 V of field integral. Reversing the path order gives 4 V.'},
         {text:'Yes. Each component is linear, so integrating separately must give a common potential.',feedback:'The mixed derivative test fails. The derivative of Ex with respect to y differs from that of Ey with respect to x.'},
         {text:'Yes. Since the divergence vanishes, every closed circulation vanishes.',feedback:'Divergence addresses enclosed flux. Electrostatic path independence requires zero curl.'},
         {text:'No. An electric field must have nonzero divergence everywhere.',feedback:'Charge-free regions can support electrostatic fields with zero divergence. The problem lies in the circulation of this particular fit.'},
@@ -195,10 +195,10 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A uniform wire and a second wire of the same material and temperature have equal electrical resistance. The second wire has twice the length. Both carry the same steady current, with uniform current density in each section. What changes in the second wire?',
+      prompt:'Two uniform wires of the same material at the same temperature have equal resistance and carry equal nonzero current distributed uniformly across each cross section. The second wire is twice as long. How do area and volumetric heating compare in the second wire?',
       correct:0,
       options:[
-        {text:'Its cross section doubles and its heating power per unit volume falls to one quarter.',feedback:'Holding resistance fixed at twice the length requires twice the area. Current density halves, so local ρJ² heating falls fourfold.'},
+        {text:'Area doubles and heat generation per volume falls to a quarter.',feedback:'Holding resistance fixed at twice the length requires twice the area. Current density halves, so local ρJ² heating falls fourfold.'},
         {text:'Its cross section doubles and heating per volume stays fixed.',feedback:'The total electrical power stays fixed. The second wire has four times the material volume.'},
         {text:'Its cross section halves and heating per volume rises fourfold.',feedback:'A smaller area combined with greater length would raise resistance instead of preserving it.'},
         {text:'Its cross section quadruples and heating per volume falls to one sixteenth.',feedback:'Doubling diameter would quadruple area and halve the resistance for this length ratio. The specified resistance is unchanged.'},
@@ -275,11 +275,11 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A rigid rectangular wire loop translates at constant velocity entirely inside a static uniform magnetic field. Its area and orientation are fixed, and it remains in the uniform region throughout the observation. What can be concluded about the net motional emf around the loop?',
+      prompt:'A rigid rectangular wire loop translates at constant velocity entirely inside a uniform static magnetic field. Area and orientation stay fixed. Which statement about motional emf holds for every translation direction and loop orientation?',
       correct:1,
       options:[
-        {text:'It must be nonzero because every side moves through the field.',feedback:'Each side can contribute, but the circulation of a constant vector around a closed path vanishes.'},
-        {text:'It is zero, although individual sides can have nonzero motional contributions.',feedback:'The oriented flux is constant and opposite line elements cancel in the loop integral of v × B.'},
+        {text:'Motion of all four sides gives a nonzero loop emf.',feedback:'Each side can contribute, but the circulation of a constant vector around a closed path vanishes.'},
+        {text:'It is zero around the loop even if some sides contribute.',feedback:'The oriented flux is constant and opposite line elements cancel in the loop integral of v × B.'},
         {text:'It equals twice the motional emf of the leading edge.',feedback:'The trailing edge has the opposite oriented line element. Its contribution cancels the leading-edge term for uniform translation.'},
         {text:'It is zero only when velocity is parallel to the magnetic field.',feedback:'Parallel velocity is sufficient for every local contribution to vanish. Opposing contributions can also cancel for other orientations.'},
       ],

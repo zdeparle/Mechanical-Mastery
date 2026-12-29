@@ -45,7 +45,7 @@ export default {
       t('The average wall stress is 0.004 × 2000 = 8 Pa. Force is 8 × 1.5 = 12 N.')],
       'This calculation excludes any pressure drag.'),
     decide('A body has a large low-pressure wake. A modification increases measured wall friction slightly but delays separation. Can its total drag fall?',[
-      ['No, because drag consists entirely of wall shear.','Pressure tractions can supply much of the net drag.'],['Yes, if the reduction in pressure drag exceeds the added shear.','A narrower wake can accompany better pressure recovery.'],['Yes, for every possible change that increases shear.','The pressure response and area both matter.']],1,'Resolve the surface traction into pressure and viscous contributions.',[
+      ['No, since drag comes entirely from wall shear.','Pressure tractions can supply much of the net drag.'],['Yes, if pressure drag falls more than shear rises.','A narrower wake can accompany better pressure recovery.'],['Yes, whenever wall shear increases.','The pressure response and area both matter.']],1,'Resolve the surface traction into pressure and viscous contributions.',[
       t('The signed streamwise contributions add. Increasing one while decreasing the other leaves a comparison of magnitudes.')],
       'Use a force balance or a measured wake survey to test the net result.')
   ],

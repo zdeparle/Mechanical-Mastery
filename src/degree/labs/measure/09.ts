@@ -5,7 +5,7 @@ export default {
   question:
     'A resistance thermometer reads warmer when its excitation changes. Can the log separate a fixed voltage offset from heating and identify a usable current setting?',
   predict:
-    'Reverse the current while holding its magnitude fixed. Predict the signs of the resistive voltage and the unwanted junction voltage, then ask whether the dissipated power reverses.',
+    'Reverse the current while holding its magnitude and the junction temperatures fixed. Which voltage changes sign, the resistive drop or the junction offset? Does the dissipated power change sign?',
   context: [
     t(
       'The sensor uses separate current and voltage leads. It sits in a constant bath and has reached equilibrium at each current magnitude. A common voltage b from dissimilar junctions stays fixed when current reverses. Nominal current is exact here.',
@@ -51,8 +51,8 @@ export default {
     ),
     num(
       'Estimate the coefficient a in the resistance model.',
-      'Heating coefficient in Ω per mA²',
-      '',
+      'Heating coefficient',
+      'Ω/mA²',
       0.02,
       0.00005,
       'Subtract signed voltages in each pair, divide by twice the current magnitude and compare resistance against squared current.',

@@ -40,7 +40,7 @@ export default {
     num('Load increases error by 20 µm when cool and 32 µm when warm. Under equal weighting, find the average load effect.','Average effect','μm',26,.001,'Take the mean of the two conditional effects.',[
       t('(20 + 32)/2 = 26 µm.')],'Neither individual condition has that exact response.'),
     decide('All warm runs occur during the second half of the day, and a reference shifts steadily with time. What should the team do before attributing the difference to temperature?',[
-      ['Repeat in a different block order and revisit a common stable reference.','This makes time and temperature less confounded.'],['Fit a separate line through each single observation.','More parameters do not distinguish the sources.'],['Drop the early cold runs.','That removes the controlled comparison.']],0,'Identify a second variable changing in step with temperature.',[
+      ['Retest a stable reference in reordered blocks.','This makes time and temperature less confounded.'],['Fit a separate line through each single observation.','More parameters do not distinguish the sources.'],['Use the remaining record after removing early cold runs.','That removes the controlled comparison.']],0,'Identify a second variable changing in step with temperature.',[
       t('Plan condition changes and independent references that can separate drift from the intended factor.')],'Record actual thermal equilibrium at each block.'),
     num('An edge reports +74 µm with a ±7 µm comparison bound. By how much does the upper magnitude exceed an 80 µm limit?','Guarded excess','μm',1,.001,'Compare the adverse endpoint with the limit.',[
       t('74 + 7 − 80 = 1 µm.')],'The interval overlaps the limit, so the point is unresolved.')

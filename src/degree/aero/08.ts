@@ -45,7 +45,7 @@ export default {
       t('Total area is 0.40 m². Drag is 150 × 0.40 × 0.004 = 0.24 N.')],
       'Each face contributes 0.12 N.',[[.12,'That is only one exposed face.']]),
     decide('A laminar calculation and a tripped test disagree. What would help separate transition from the direct load on the trip itself?',[
-      ['Set the transition point at the trailing edge in all reductions.','That assumes away the mechanism being studied.'],['Compare only the local pressure at the plate center.','A single pressure cannot resolve distributed tangential shear.'],['Measure transition location, estimate the trip force separately and integrate shear downstream.','The observations constrain different parts of the drag budget.']],2,'Consider what the support balance measures in addition to wall shear.',[
+      ['Set the transition point at the trailing edge in all reductions.','That assumes away the mechanism being studied.'],['Compare only the local pressure at the plate center.','A single pressure cannot resolve distributed tangential shear.'],['Isolate the trip force at a measured transition location.','The observations constrain different parts of the drag budget.']],2,'Consider what the support balance measures in addition to wall shear.',[
       t('The balance sees the trip geometry as well as any change it causes downstream. Use an independent location indicator and compare integrated shear with total force.')],
       'A force increase alone cannot locate transition.')
   ],

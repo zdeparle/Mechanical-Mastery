@@ -48,8 +48,8 @@ print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'T
       ],check:'The point lies 50 mm from the camera origin in either description.'},
     {kind:'choice',correct:1,options:[
         {text:'The matrix is a valid 180° rotation.',feedback:'Any proper three-dimensional rotation, including a half turn, has determinant +1.'},
-        {text:'The map reverses handedness and needs an axis-convention check.',feedback:'Lengths are preserved but an orientation reversal has entered the mapping.'},
-        {text:'The camera translation must be zero.',feedback:'The rotation determinant does not constrain the location of the camera origin.'},
+        {text:'The map reverses handedness.',feedback:'A proper rotation preserves orientation. Check the defined axis directions for a reflection.'},
+        {text:'The camera translation is zero.',feedback:'The rotation determinant does not constrain the location of the camera origin.'},
       ],prompt:'A proposed three-dimensional calibration matrix has orthonormal columns and determinant −1. What does that indicate for a map between right-handed frames?',hint:'Consider what happens to the cross product of two basis axes.',
       solution:[
         {text:'A right-handed rotation preserves the oriented relation between the first two columns and the third.'},

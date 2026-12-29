@@ -55,9 +55,9 @@ export default {
       ],check:'An outward slide would give the opposite sign.'},
     {kind:'choice',correct:1,options:[
         {text:'The plate has constant angular speed.',feedback:'A point on a rolling wheel can have zero speed and nonzero acceleration at constant angular speed.'},
-        {text:'The point is held by an ideal stationary pivot throughout the motion.',feedback:'A fixed material point has constant position, so both derivatives vanish.'},
+        {text:'A stationary pin fixes that point.',feedback:'A fixed material point has constant position, so both derivatives vanish.'},
         {text:'The instantaneous center lies inside the plate.',feedback:'The location inside the material says nothing about the acceleration of the current center point.'},
-      ],prompt:'A material point on a plate has zero speed at a single instant. Which additional fact allows it to be used as a zero-acceleration reference at that instant?',hint:'Look for a constraint that fixes position throughout a time interval.',
+      ],prompt:'At the instant observed, a material point of a rigid plate has zero speed. Which additional fact guarantees its acceleration also vanishes then?',hint:'Look for a constraint that fixes position throughout a time interval.',
       solution:[
         {text:'Zero velocity is a first derivative condition only.'},
         {text:'A stationary pivot prescribes the position as a constant function of time. Its second derivative is also zero.'},

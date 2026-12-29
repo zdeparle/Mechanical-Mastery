@@ -56,3 +56,14 @@ export function resultFor(script:Script,exam:Assessment){
   return {marks,weeks,targets,right:marks.filter(r=>r.correct).length,empty:marks.filter(r=>r.mark.state==='empty').length,
     mistakes:marks.filter(r=>r.surprise).length,guesses:marks.filter(r=>r.uncertain).length}
 }
+
+// The first graphics final described the options by their authored positions.
+// Identify them by value in review so the explanation survives display order.
+// Keep the issued assessment and its grading unchanged.
+export function solutionFor(p:Pick<Script,'edition'>,index:number,task:Exercise){
+  if(p.edition!=='b262e14a777d7238'||index!==9)return task.solution
+  return [
+    {text:'The 0.09 mm movement exceeds the limit. A −0.01 mm fit margin indicates interference. Installed-only tool clearance leaves service motion untested.'},
+    {text:'The case with zero fit margin meets all three limits at equality.'}
+  ]
+}

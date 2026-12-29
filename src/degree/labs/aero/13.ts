@@ -43,7 +43,7 @@ export default {
       [0.52,'This is the zero for the original quarter-chord reference. The moment about the new position differs at that same load.'],
       [0.433333,'This result makes the slope more negative after moving aft. Check the sign of the translation.']
     ]),
-    num('Use only the two bracketing readings in the second moment column to locate the zero in degrees.',
+    num('Linearly interpolate the two readings that bracket zero moment at h = 0.27. At what angle in degrees does that line cross zero?',
       'Interpolated angle','°',5.625,0.005,
       'The angle fraction between the bracketing points is the positive moment divided by the full moment drop.',[
       t('At 4° the second moment coefficient is 0.0104. At 6° it is −0.0024. The fractional distance from 4° to the zero is 0.0104/0.0128 = 0.8125.'),
@@ -54,8 +54,8 @@ export default {
     ]),
     decide('The exercise requires a trimmed normal coefficient between 0.60 and 0.70 inclusive, a static margin of at least 0.07 chord and a measured bracket around trim. Which reference qualifies as a candidate center of gravity?',[
       ['Only h = 0.25 qualifies because it has a larger static margin.','Its margin is 0.10 chord, but the zero occurs at Cₙ of 0.52, below the specified range.'],
-      ['Only h = 0.27 qualifies within the sampled linear range.','Its margin is 0.08 chord and the measured sign change brackets the predicted trim load of 0.65.'],
-      ['Both qualify because each column crosses zero.','A zero moment can occur at a load outside the design interval.']
+      ['Only h = 0.27 because its bracketed trim load is in range.','Its margin is 0.08 chord and the measured sign change brackets the predicted trim load of 0.65.'],
+      ['Both qualify because both moment columns cross zero.','A zero moment can occur at a load outside the design interval.']
     ],1,
       'Evaluate trim load, restoring slope and static margin separately. A steeper restoring slope alone does not satisfy the load requirement.',[
       t('The 0.27 reference meets all three requirements. At 10° the linear model would predict Cₙ = 1.00 and a second moment coefficient of −0.028. The record gives 0.91 and −0.0338.'),

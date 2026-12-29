@@ -54,7 +54,7 @@ export default {
         {text:'The brake dissipates 16(50) = 800 J.'},
       ],check:'The drive contributes 4(50) = 200 J, closing the balance with the 600 J kinetic energy change.'},
     {kind:'choice',correct:0,options:[
-        {text:'The difference in their speeds, which is zero.',feedback:'A matched engagement transfers no energy through sliding in this idealization.'},
+        {text:'The difference in speeds.',feedback:'A matched engagement transfers no energy through sliding in this idealization.'},
         {text:'The sum of the two speeds.',feedback:'Using a sum for equal signed speeds predicts heating at a stationary contact in the rotating frame.'},
         {text:'The larger absolute speed alone.',feedback:'An assembly may rotate rapidly while the interfaces remain synchronized.'},
       ],prompt:'Two coaxial inertias rotate together at equal positive speed before a clutch closes. With no external torques and ideal matching, which speed governs frictional dissipation?',hint:'Ask whether the mating surfaces move relative to each other.',

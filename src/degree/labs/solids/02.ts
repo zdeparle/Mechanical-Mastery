@@ -7,7 +7,7 @@ export default {
   predict:'Predict what happens to the mean and half difference of two opposite-face readings when a small bending contribution reverses under the same tensile load.',
   context:[
       t('The simulated coupon has area 200 mm². Axial load is positive in tension. For this test assume a linear variation of longitudinal strain across the thickness, with gauges equally far from the center. A transverse gauge at mid-thickness senses the uniform uniaxial response there.'),
-      t('Subtract the zero-load reading of each channel before combining. Write a and b for corrected longitudinal strains and c for corrected transverse strain. Under the stated symmetry the mean isolates extension while the half difference measures the signed bending component at face A.',String.raw`\varepsilon_0=(a+b)/2,\qquad \varepsilon_b=(a-b)/2,\qquad E=\frac{P}{A\varepsilon_0},\quad \nu=-c/\varepsilon_0`),
+      t('Subtract the zero-load reading of each channel before combining. Write a and b for corrected longitudinal strains and c for corrected transverse strain. Under the stated symmetry the mean isolates axial strain while the half difference measures the signed bending strain at face A.',String.raw`\varepsilon_0=(a+b)/2,\qquad \varepsilon_b=(a-b)/2,\qquad E=\frac{P}{A\varepsilon_0},\quad \nu=-c/\varepsilon_0`),
     ],
   record:{
     title:'Strains across two grip alignments',
@@ -46,13 +46,13 @@ export default {
       'The half difference changes sign when the stronger longitudinal reading moves to the opposite face.',[
       t('Setup 1 has corrected strains 240 and 160 με, so bending contributes +40 με at A.'),
       t('Setup 2 has 160 and 240 με, giving −40 με at A. The change is −80 με.'),
-    ],'Both means remain 200 με. The applied force and estimated uniform extension agree across the two alignments.',[
+    ],'Both means remain 200 με. The two alignments give the same estimated uniform axial strain at this force.',[
       [-40,'This is the second bending component before subtracting the first.']
     ]),
-    decide('The protocol permits an absolute face bending component of at most 10 percent of the mean extension at each nonzero load. Which disposition follows?',[
+    decide('At each nonzero load, the magnitude of the bending strain at either face must be at most 10 percent of the mean axial strain. Which disposition follows?',[
       ['Accept setup 2 because A reads less after reseating.','That face reads less because the sign reverses. The magnitude remains large.'],
       ['Reject the elastic modulus because the two face slopes differ.','The prescribed opposing-face model explains unequal slopes with the same axial modulus.'],
-      ['Retain the modulus estimate for this model and reject both alignments for a uniform-tension test.','The average remains consistent while the bending component reaches 20 percent of the mean.']
+      ['Reject both for excessive face bending.','The average remains consistent while the bending component reaches 20 percent of the mean.']
     ],2,
       'Compute the relative contribution at paired loads in both setups.',[
       t('At 6 kN each setup has an absolute bending component of 30 με on a 150 με mean. At 8 kN the ratio is 40 over 200.'),

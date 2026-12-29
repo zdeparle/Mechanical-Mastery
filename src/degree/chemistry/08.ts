@@ -9,15 +9,15 @@ export default {
   sections:[
     s('Pick a denominator',
       t('A concentration report needs a numerator, a denominator and a species name. Molarity c counts solute moles per litre of final solution. Molality b counts solute moles per kilogram of solvent. The solute mass fraction w uses total solution mass.',String.raw`c=\frac{n_s}{V_{\rm solution}},\qquad b=\frac{n_s}{m_{\rm solvent}},\qquad w=\frac{m_s}{m_{\rm solution}}`),
-      t('Volumes change with temperature and can depart from additivity on mixing. A sealed solution can therefore change molarity as it warms while its molality remains fixed. Converting mass fraction to molarity needs the solution density at the stated temperature.'),
+      t('Volumes change with temperature and can depart from additivity on mixing. For a single liquid phase with fixed solute and solvent masses, thermal expansion can lower molarity while molality stays fixed. A closed vessel with a vapor space still needs a phase check because some solvent can leave the liquid. Converting mass fraction to molarity needs the solution density at the stated temperature.'),
       t('Take a basis of one litre. Its mass is density times that volume. Multiply by w and divide by molar mass. With density in g/L and M in g/mol, the result is in mol/L.',String.raw`c=\frac{w\rho_{\rm solution}}{M_s}`)),
     s('Follow the solute',
       t('Dilution with pure solvent keeps the solute amount fixed if it neither reacts nor escapes. The amount before and after is cV. Use the final solution volume, measured or supplied, in the second product.',String.raw`c_iV_i=c_fV_f`),
-      t('Evaporation of pure solvent reverses this trend. Withdrawing a sample from a well-mixed vessel removes both solvent and solute in the same proportion. Concentration immediately after such a withdrawal stays unchanged. Replacing the withdrawal with pure solvent then lowers it.'),
+      t('Evaporation of pure solvent raises molarity if the solution volume falls while all solute stays dissolved. Withdrawing a sample from a well-mixed vessel removes both solvent and solute in the same proportion. Concentration immediately after such a withdrawal stays unchanged. Replacing the withdrawal with pure solvent then lowers it.'),
       t('A deposit changes the inventory again. Track dissolved solute, precipitate and discharge separately. Conductivity can help monitor a trend but needs calibration for the mixture and temperature.')),
     s('Count dissolved particles',
-      t('Dissolved particles change the chemical potential of the liquid solvent. For a dilute solution with pure solid solvent forming, a first estimate of the positive freezing-point depression uses the solvent constant Kf and an effective particle factor i.',String.raw`T_{\rm pure}-T_{\rm solution}\simeq i K_f b`),
-      t('A nonionizing species has i near one in the dilute limit. An ideal salt giving two independent ions per formula unit approaches two. Ion interactions and incomplete dissociation can reduce the observed value.'),
+      t('Freezing starts at equilibrium when the solvent has the same chemical potential in the liquid and solid phases. Chemical potential measures the change in Gibbs energy per mole added at fixed temperature, pressure and amounts of the other species. In an ideal dilute solution, mixing lowers this quantity for the liquid solvent. If the solid is pure solvent, the balance is restored at a lower temperature. For a dilute solution with pure solid solvent forming, a first estimate of the positive freezing-point depression uses the solvent constant Kf and an effective particle factor i.',String.raw`T_{\rm pure}-T_{\rm solution}\simeq i K_f b`),
+      t('For a solute that neither ionizes nor clusters into larger particles, i is near one in the dilute limit. An ideal salt giving two independent ions per formula unit approaches two. Ion interactions and incomplete dissociation can reduce the observed value.'),
       t('Concentrated coolants require measured phase behavior. A linear dilute estimate says little about viscosity, corrosion or the fraction that freezes as temperature falls. Keep those design criteria separate.'))
   ],
   worked:[
@@ -25,7 +25,7 @@ export default {
       t('One litre weighs 1040 g and contains 52.0 g solute or 1.00 mol. Its molarity is 1.00 mol/L.'),
       t('Solvent mass is 1040 − 52.0 = 988 g. Divide by 0.988 kg to get 1.012 mol/kg.')],
       'The two numerical values are close because the solvent mass per litre happens to be close to a kilogram.'),
-    ex('Distinguish two losses','A 10.0 L loop at 0.020 mol/L ends at 8.00 L. Compare pure water loss with a well-mixed liquid leak. Assume no reaction or deposition.',[
+    ex('Distinguish two losses','A loop of aqueous solution starts at 10.0 L and 0.020 mol/L and ends at 8.00 L, with both volumes measured at the same temperature. Compare the final molarity after pure water loss with that after a well-mixed liquid leak. Assume no reaction or deposition.',[
       t('The initial inventory is 0.200 mol. Pure water loss leaves all of it, so the new concentration is 0.0250 mol/L.'),
       t('A mixed leak removes 2.00 × 0.020 = 0.040 mol. The remaining 0.160 mol in 8.00 L is still 0.0200 mol/L.')],
       'A level reading alone cannot distinguish these losses.'),
@@ -49,10 +49,10 @@ export default {
       t('The shift is 1.5 × 1.86 × 0.200 = 0.558 K.')],
       'Subtract this positive drop from the pure solvent freezing temperature.')
   ],
-  assignment:assignment('Diagnose a loss from two readings','A loop starts with 20.0 L at 0.100 mol/L and finishes at 16.0 L and 0.1125 mol/L. Assume a well-mixed leak occurred first and then pure solvent evaporated. There was no reaction, replenishment or precipitation. Treat volume losses as additive.',
+  assignment:assignment('Diagnose a loss from two readings','A loop starts with 20.0 L at 0.100 mol/L and finishes at 16.0 L and 0.1125 mol/L. Assume a well-mixed leak occurred first and then pure solvent evaporated. There was no reaction, replenishment or precipitation. Treat volume losses as additive at one reference temperature, and assume each withdrawal is representative of the whole solution at that instant.',
     ['Find the moles lost and infer each volume loss.','Predict concentration after restoring the initial volume with pure solvent.','Test whether reversing the sequence could explain the same readings.'],
     [t('Initial and final inventories are 2.00 and 1.80 mol. Losing 0.200 mol at 0.100 mol/L takes a 2.00 L leak. The remaining 2.00 L volume loss is evaporation.'),
      t('After pure solvent restores 20.0 L, the 1.80 mol gives 0.0900 mol/L.'),
-     t('If evaporation came first, the liquid at the leak would have the final concentration. The leak would be 0.200/0.1125 = 1.778 L and evaporation 2.222 L. The final readings alone cannot establish sequence.')]),
+     t('If evaporation came first, the liquid at the leak would have the final concentration. The leak would be 0.200/0.1125 = 1.778 L and evaporation 2.222 L. Immediately after the first loss the two histories predict different readings. With leakage first, the intermediate concentration stays 0.100 mol/L. With evaporation first, it rises to 0.1125 mol/L before any leakage. An intermediate sample could distinguish the histories, while the two endpoint readings alone cannot.')]),
   readings:[reading('OpenStax Chemistry 2e · Molarity','https://openstax.org/books/chemistry-2e/pages/3-3-molarity','Track the conserved amount through a dilution calculation.'),reading('OpenStax Chemistry 2e · Colligative properties','https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties','Identify where the mass of solvent and effective particle count enter a prediction.')]
 } satisfies Week

@@ -36,8 +36,8 @@ export default {
   tasks: [
     num(
       'Estimate the thermal diffusivity from the first-mode amplitude ratio at the prescribed calibration times. Report in mm²/s to two decimals.',
-      'Diffusivity in mm²/s',
-      '',
+      'Diffusivity',
+      'mm²/s',
       (4000 * Math.LN2) / Math.PI ** 2,
       0.0055,
       'The first cosine has opposite endpoint signs while the second has the same value at both ends.',
@@ -93,7 +93,7 @@ export default {
           'A common temperature change drops out of that difference.',
         ],
         [
-          'The shape decay agrees, but the constant-mean condition fails.',
+          'Reject insulation because the mean changes despite matching shape decay.',
           'The reserved records retain the modal rates while their shared level declines.',
         ],
         [

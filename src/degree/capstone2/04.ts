@@ -40,7 +40,7 @@ export default {
     num('A reserved mark at 250.000 mm reports 250.040 mm after correction. Give the signed residual, reported minus reference.','Residual','μm',40,.001,'Subtract in millimetres and convert.',[
       t('The residual is +0.040 mm = +40 µm.')],'A positive residual places the reported point farther along X.'),
     decide('Two distinct standards define a line exactly. Which observation most directly challenges its adequacy across the travel?',[
-      ['Compute the same two residuals again.','They are fixed by the fit.'],['Measure independent interior and edge standards in varied order.','New positions can reveal curvature and repeated checks can expose drift.'],['Print more digits of the slope.','Numerical display cannot expose model discrepancy.']],1,'Look for data absent from the parameter fit.',[
+      ['Recalculate the two fitted residuals at full precision.','They are fixed by the fit.'],['Retest fresh standards across the field in varied order.','New positions can reveal curvature and repeated checks can expose drift.'],['Retain extra slope digits when converting position.','Numerical display cannot expose model discrepancy.']],1,'Look for data absent from the parameter fit.',[
       t('Keep the coefficients fixed while observing additional references.')],'Retain the original order and timestamps.'),
     num('Two distinct bounded comparison contributions are 5 and 8 µm. Under worst-case addition, what measured error magnitude can still be accepted against 80 µm?','Measured limit','μm',67,.001,'Subtract both contributions from the outer limit.',[
       t('The combined bound is 13 µm. The central magnitude may reach 67 µm.')],'Both contributions must be distinct and in the same object coordinate.')

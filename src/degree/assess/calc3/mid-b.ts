@@ -58,7 +58,7 @@ export default {
       kind:'number',
       prompt:'A fitted dome has height h as shown. The numerical inputs x and y are coordinates in millimeters and h is in micrometers. Holding x fixed at 2 mm, find the signed slope with respect to y at y = 3 mm. Report the numerical value in micrometers per millimeter.',
       math:String.raw`h(x,y)=12\sqrt{1-x^2/16-y^2/36}`,
-      label:'Slope in μm per mm', unit:'', value:-Math.sqrt(2), abs:0.002,
+      label:'Slope', unit:'μm/mm', value:-Math.sqrt(2), abs:0.002,
       slips:[
         {value:Math.sqrt(2),feedback:'The height decreases as positive y moves outward from the center. Check the chain-rule sign.'},
         {value:-2*Math.sqrt(2),feedback:'The derivative of the square root includes a factor of one half.'},
@@ -175,9 +175,9 @@ export default {
       math:String.raw`f(x,y)=x,\qquad g(x,y)=x^2+y^2`,
       correct:2,
       options:[
-        {text:'The objective is unbounded below because x may be negative.',feedback:'Check whether a negative x can satisfy the constraint with a real y.'},
+        {text:'Negative x gives arbitrarily low feasible objective values.',feedback:'Check whether a negative x can satisfy the constraint with a real y.'},
         {text:'The minimum exists, and a zero multiplier satisfies both gradient equations.',feedback:'The objective gradient is (1, 0). A zero multiplier cannot produce that vector.'},
-        {text:'The unique feasible point is the minimum. Its constraint gradient vanishes, so the regular multiplier test can miss it.',feedback:'The feasible set consists of the origin alone. The standard nonzero-gradient condition fails at that point.'},
+        {text:'The origin minimizes f even though the constraint gradient vanishes.',feedback:'The feasible set consists of the origin alone. The standard nonzero-gradient condition fails at that point.'},
         {text:'There are infinitely many minimizers since the objective is independent of y.',feedback:'The feasible y values are restricted by the same sum of squares as x.'},
       ],
       hint:'Inspect the feasible set directly. At each feasible point check the hypothesis needed to use the multiplier equations.',

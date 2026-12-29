@@ -52,10 +52,10 @@ export default {
         {text:'Hence t = 1000√(−ln(0.90)) ≈ 324.59 h.'},
       ],check:'This low failure quantile is well below the 1000 h characteristic time.'},
     {kind:'choice',correct:0,options:[
-        {text:'The fitted model has increasing hazard. Investigate the lots and temperatures before attributing a mechanism.',feedback:'Data mixing and exposure differences can change a fitted slope.'},
-        {text:'The slope proves fatigue crack growth caused every event.',feedback:'A probability law by itself cannot identify a fracture mechanism.'},
+        {text:'Fitted hazard increases, with the cause unresolved.',feedback:'The fitted hazard varies as time to the power β − 1. Examine lot and temperature effects before attributing that trend to a mechanism.'},
+        {text:'The slope identifies fatigue as the cause of failure.',feedback:'A probability law by itself cannot identify a fracture mechanism.'},
         {text:'All surviving units will fail at the characteristic time.',feedback:'The lifetime model describes a distribution, with nonzero survival beyond that time.'},
-      ],prompt:'A fitted Weibull slope exceeds one, but the sample combines two material lots with different service temperatures. Which conclusion is justified?',hint:'Separate the fitted population trend from proof of a specific physical mechanism.',
+      ],prompt:'A Weibull lifetime fit gives shape parameter β > 1. The sample combines two lots operated at different temperatures. Which conclusion is justified?',hint:'Separate the fitted population trend from proof of a specific physical mechanism.',
       solution:[
         {text:'The sign of β − 1 determines the direction of change of the fitted hazard.'},
         {text:'Review failure definitions, histories, censored units and a stratified fit before linking that trend to an engineering cause.'},

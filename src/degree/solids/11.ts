@@ -10,7 +10,7 @@ export default {
       {text:'An ideal short gauge reports the fractional change of length along its grid. Assume each grid samples the same uniform small strain field. If the field varies appreciably across the rosette, different grids can average different states.'},
       {text:'Project the strain tensor onto a unit direction at θ counterclockwise from x. Its off-diagonal entry is half the engineering shear γₓᵧ. The two cross terms in the projection add.',math:String.raw`\varepsilon_\theta=\varepsilon_x\cos^2\theta+\varepsilon_y\sin^2\theta+\gamma_{xy}\sin\theta\cos\theta`},
       {text:'A rectangular rosette gives readings a, b and c at 0°, 45° and 90°. The diagonal grid senses both normal strains and shear. A fourth reading d at −45° would let us check a consistency identity.',math:String.raw`\varepsilon_x=a,\quad\varepsilon_y=c,\quad\gamma_{xy}=2b-a-c,\qquad b+d=a+c`},
-      {text:'Three distinct independent directions can recover three components. Two opposite grids along the same line report the same strain. Repeating a direction can improve precision but provides no independent component.'},
+      {text:'Three distinct grid orientations within a half turn provide three independent equations for the strain components. Two opposite grids along the same line report the same strain. Repeating a direction can improve precision but provides no independent component.'},
     ]},
     {title:'Find the directions of greatest extension and contraction',steps:[
       {text:'Rewrite the directional strain as a mean plus sine and cosine terms in 2θ. Their resultant amplitude gives the distance from mean to either in-plane principal strain.',math:String.raw`e=\frac{\varepsilon_x+\varepsilon_y}{2},\quad R=\frac12\sqrt{(\varepsilon_x-\varepsilon_y)^2+\gamma_{xy}^2},\quad\varepsilon_{1,2}=e\pm R`},
@@ -18,7 +18,7 @@ export default {
       {text:'An equal additive shift to all three readings changes e by that amount and leaves R and the directions unchanged. Closure with a fourth equally shifted gauge cannot detect the common shift. An independent reference is needed.'},
     ]},
     {title:'Identify the part that produces stress',steps:[
-      {text:'Suppose the data represent actual total strain after instrument effects are corrected. For isotropic free thermal expansion subtract αΔT from each measured normal strain to obtain mechanical strain. Constrained expansion can give nonzero mechanical strain even with zero total extension.'},
+      {text:'Suppose the data represent actual total strain after instrument effects are corrected. For an isotropic material the strain a free sample would develop is αΔT along each grid. Subtract this value from each total normal strain to recover mechanical strain, even when restraints prevent the free extension. Constrained expansion can give nonzero mechanical strain even with zero total extension.'},
       {text:'On a traction-free surface, take σ_z, τₓz and τᵧz as zero. For a homogeneous isotropic elastic material, invert the two coupled normal strain equations. Enter strains as ratios.',math:String.raw`\sigma_x=\frac{E(\varepsilon_x^m+\nu\varepsilon_y^m)}{1-\nu^2},\quad \sigma_y=\frac{E(\varepsilon_y^m+\nu\varepsilon_x^m)}{1-\nu^2},\quad \tau_{xy}=\frac{E\gamma_{xy}}{2(1+\nu)}`},
       {text:'Under plane stress, thickness strain is usually nonzero. A constrained interior region with zero out-of-plane strain instead requires a plane strain law. A gauge record alone cannot establish which three-dimensional constraint applies.'},
     ]},
@@ -32,7 +32,7 @@ export default {
     {title:'Do two tensile grid readings imply equal stresses?',prompt:'On a free isotropic plate surface, the principal mechanical strains are +500 and +100 microstrain. E = 70 GPa and ν = 0.25. Find the in-plane principal stresses.',steps:[
       {text:'In the principal basis shear vanishes. The coupled plane stress law still includes lateral contraction from the perpendicular tensile stress.'},
       {text:'The larger stress is 70000(500 + 25) × 10⁻⁶/0.9375 = 39.2 MPa. The smaller is 70000(100 + 125) × 10⁻⁶/0.9375 = 16.8 MPa.'},
-      {text:'The implied thickness strain is −ν(σ₁ + σ₂)/E = −200 microstrain. No thickness stress is needed.'},
+      {text:'The implied mechanical thickness strain is −ν(σ₁ + σ₂)/E = −200 microstrain. No thickness stress is needed.'},
     ],check:'The measured strain ratio is five, but the stress ratio is about 2.33. Poisson coupling matters even on principal axes.'},
   ],
   practice:[
@@ -42,8 +42,8 @@ export default {
     {kind:'number',label:'Greater in-plane strain',unit:'με',value:450,abs:.1,prompt:'A strain field has εₓ = 350, εᵧ = 50 and engineering shear γₓᵧ = 400, all in millionths. Find the greater in-plane principal strain.',
       hint:'Use half the shear and half the normal difference inside the square root.',slips:[{value:250,feedback:'The radius gives the difference from the mean. Add the mean strain to find the upper extreme.'}],
       solution:[{text:'The mean is 200. The radius is the hypotenuse of 150 and 200, or 250.'},{text:'The upper principal strain is 200 + 250 = 450 microstrain.'}],check:'Its partner is −50 microstrain. Together they preserve the trace of 400 microstrain.'},
-    {kind:'choice',prompt:'All three grids on a rectangular rosette receive the same unknown additive offset. Which quantity remains identifiable from the three readings alone?',
-      options:[{text:'Mean normal strain.',feedback:'The common shift transfers directly to the mean.'},{text:'Absolute largest principal strain.',feedback:'The center of the principal pair shifts, affecting its larger value.'},{text:'Engineering shear strain.',feedback:'The coefficients 2, −1 and −1 sum to zero, canceling the common offset.'}],correct:2,
+    {kind:'choice',prompt:'At a point in a plane, strain grids at 0°, 45° and 90° to the x axis all have the same unknown additive offset. Which quantity can be recovered from their readings alone?',
+      options:[{text:'Mean normal strain.',feedback:'The common shift transfers directly to the mean.'},{text:'The larger principal strain.',feedback:'The center of the principal pair shifts, affecting its larger value.'},{text:'Engineering shear strain in xy.',feedback:'The coefficients 2, −1 and −1 sum to zero, canceling the common offset.'}],correct:2,
       hint:'Insert an identical extra term into each reading and simplify.',
       solution:[{text:'The shear expression becomes 2(b + u) − (a + u) − (c + u). The u terms cancel.'},{text:'The mean changes by u. Its recovery requires a separate reference.'}],check:'Independent errors on each grid do not cancel in this way.'},
     {kind:'number',label:'Worst-case shear error',unit:'με',value:32,abs:.05,prompt:'Each of three rectangular rosette readings has an independently bounded error of ±8 microstrain. Find the largest possible absolute error in reconstructed engineering shear in millionths.',
@@ -53,7 +53,7 @@ export default {
   assignment:{title:'Check a heated instrument panel',brief:'Three grids at 0°, 45° and 90° report total strains of 620, 720 and 20 microstrain. The surface is traction-free. Use isotropic E = 200 GPa, ν = 0.30 and α = 12 microstrain/K. The uniform temperature rose 10 K. Instrument effects have been corrected. Assume small elastic strain.',
     deliverables:['Separate mechanical and thermal strain. Find the in-plane mechanical principal strains and the angle of greatest extension.','Report the three mechanical stress components on the x and y axes and predict total strain at −45°.','If the temperature rise is uncertain by ±2 K but the total strain readings are exact, bound the stress error and explain which outputs are unaffected.'],
     review:[
-      {text:'Subtract 120 microstrain from each grid to get 500, 600 and −100. Engineering shear is +800. Principal mechanical strains are 700 and −300 microstrain. The first lies at 26.565° from x.'},
+      {text:'Subtract 120 microstrain from each grid to get 500, 600 and −100. Engineering shear is 2(600) − 500 + 100 = +800 microstrain. The mean normal strain is 200 and the radius is √(300² + 400²) = 500 microstrain. Principal mechanical strains are 700 and −300 microstrain. The first lies at 26.565° from x.'},
       {text:'Plane stress gives σₓ = 103.30 MPa, σᵧ = 10.99 MPa and τₓᵧ = 61.54 MPa. A fourth grid at −45° should report total strain 620 + 20 − 720 = −80 microstrain.'},
       {text:'A common thermal correction error of 24 microstrain changes each normal stress by up to E(24 × 10⁻⁶)/(1 − ν) = 6.86 MPa. The shear, principal direction and spacing between the principal values stay fixed.'},
     ]},

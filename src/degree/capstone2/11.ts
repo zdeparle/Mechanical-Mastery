@@ -40,7 +40,7 @@ export default {
     num('The X residual is +87 µm at 150 mm offset. Hold all other terms and the +0.20 mrad rotation fixed. Predict the residual at 50 mm offset.','Revised residual','μm',67,.001,'Use new minus old offset.',[
       t('The change is −100 × 0.20 = −20 µm. Predicted residual is +67 µm.')],'Shortening the arm reduces this positive term.'),
     decide('A mount revision removes the observed warm-corner error. Which earlier test most clearly needs review before its evidence can be carried forward?',[
-      ['An unrelated arithmetic check of decimal byte units.','The unit definition is unchanged.'],['The old catalog of revision label names.','The names do not describe motion.'],['The ringdown and exposure-motion test using the previous mount.','A different mass distribution or stiffness can change dynamic performance.']],2,'Trace which result depends on physical geometry.',[
+      ['The calculation converting row counts to decimal megabytes.','The unit definition is unchanged.'],['The record of revision labels included in the chart set.','The names do not describe motion.'],['Old-mount motion during ring-down and exposure.','A different mass distribution or stiffness can change dynamic performance.']],2,'Trace which result depends on physical geometry.',[
       t('Compare the old dynamic model with measured or simulated B3 behavior under the same excitation.')],'Review neighboring interfaces before limiting the test scope.'),
     num('Matched central errors are +87 µm before revision and +68 µm after revision. Find the reduction in absolute error.','Reduction','μm',19,.001,'Subtract the two magnitudes, original first.',[
       t('87 − 68 = 19 µm.')],'Attach the uncertainty of each result before claiming the exact size of the effect.')

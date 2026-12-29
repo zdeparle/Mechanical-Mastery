@@ -35,12 +35,12 @@ export default {
       'The matching resolution specification alone cannot establish interchangeability.')
   ],
   practice:[
-    num('Store two full copies of 36 images at 48 MB each, without additional overhead. How many decimal GB are required?','Decimal GB','',3.456,.0001,'Use 1,000 MB per decimal GB.',[
+    num('Store two full copies of 36 images at 48 MB each, without additional overhead. How many decimal GB are required?','Storage','GB',3.456,.0001,'Use 1,000 MB per decimal GB.',[
       t('36 × 48 × 2 = 3,456 MB = 3.456 GB.')],'Add rejected attempts if the retention policy requires them.'),
     num('One observed 480 min window includes two nonoverlapping periods of unavailability lasting 18 and 12 min. Find observed availability as a percent.','Availability','%',93.75,.001,'Subtract the unavailable minutes before dividing.',[
       t('450/480 = 0.9375, or 93.75%.')],'This describes that observation window.'),
     decide('A replacement has the same connector and pixel count but a new exposure timing mode. What should the service record require?',[
-      ['Automatic approval based on the connector.','A compatible connector cannot establish event timing.'],['A new configuration entry, affected calibration review and targeted verification before return.','The changed interface affects evidence for several requirements.'],['Overwrite all prior files with new settings.','That would destroy reproducibility.']],1,'Trace the exposure midpoint into the registered coordinate.',[
+      ['Carry over signoff on the basis of connector fit.','A compatible connector cannot establish event timing.'],['Repeat timing and calibration for the logged change.','The changed interface affects evidence for several requirements.'],['Update exposure settings and discard prior records.','That would destroy reproducibility.']],1,'Trace the exposure midpoint into the registered coordinate.',[
       t('Review latency, position, exposure movement and the downstream effects of changed output.')],'Record the disposition of each affected claim.'),
     num('A 48 MB raw file transfers at a steady payload rate of 6 MB/s. Ignoring all setup and verification delays, how long does transfer take?','Transfer time','s',8,.001,'Divide payload by payload rate.',[
       t('48 MB divided by 6 MB/s gives 8 s.')],'Actual recovery can include several additional steps.')

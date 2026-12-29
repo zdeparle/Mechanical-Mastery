@@ -59,9 +59,9 @@ print(round(low,4), round(high,4))`,output:'1.85 2.15',explain:'Each half-cycle 
         {text:'The product of 10,000 per second and 0.001 H is 10 Ω. The estimated ripple is 0.30 A.'},
       ],check:'A duty of 0.75 gives the same ripple magnitude in this model while changing mean voltage.'},
     {kind:'choice',correct:1,options:[
-        {text:'The supply’s maximum forward output alone.',feedback:'A forward power rating cannot quantify how much reverse power the source accepts.'},
-        {text:'The reverse energy path, sink limits and energy storage during the event.',feedback:'These determine how much of the returned energy can accumulate on the bus.'},
-        {text:'Only the motor’s no-load speed.',feedback:'The motor speed alone cannot describe the electrical destination of the returned energy.'},
+        {text:'Forward motoring power and peak speed.',feedback:'A forward power rating cannot quantify how much reverse power the source accepts.'},
+        {text:'Reverse power limits and storage on the bus.',feedback:'These determine how much of the returned energy can accumulate on the bus.'},
+        {text:'The motor speed without mechanical load.',feedback:'The motor speed alone cannot describe the electrical destination of the returned energy.'},
       ],prompt:'A motor brakes and returns a measured amount of electrical energy to its drive. The DC supply specifies only how much power it can deliver. What is still missing for a bus-voltage check?',hint:'Follow the power in the actual direction during braking.',
       solution:[
         {text:'An energy balance must separate losses, energy taken by another load and energy retained in storage.'},

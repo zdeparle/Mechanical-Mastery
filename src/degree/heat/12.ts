@@ -44,8 +44,8 @@ export default {
     num('A counterflow device has UA = 2 kW/K and both streams have C = 1 kW/K. Hot and cold inlets are 90 and 30 °C. Find the hot outlet.','Hot outlet','°C',50,.01,'Use the equal-capacity limit.',[
       t('NTU is 2, so ε = 2/3. The 40 kW duty cools the hot stream by 40 K to 50 °C.')],
       'The cold outlet is 70 °C, at the opposite end.'),
-    decide('The hot stream loses 88 kW and the cold stream gains 99 kW. Assume steady conditions, negligible work and a room colder than both streams. Which conclusion fits?',[
-      ['The 11 kW mismatch is heat lost to the room.','Loss would reduce the cold-side gain below 88 kW.'],['Increasing UA will reconcile the two measured duties.','One internal exchange must appear with the same magnitude on both sides.'],['Recheck the records and system boundary before estimating UA.','A cold-side gain larger than the hot-side release calls for additional energy or a measurement discrepancy.']],2,'Draw the boundary around both streams together.',[
+    decide('In a steady two-stream exchanger the hot stream loses 88 kW of enthalpy rate and the cold stream gains 99 kW. Shaft work and changes in kinetic and potential energy are negligible. The room is colder than both streams. What follows?',[
+      ['The 11 kW mismatch is heat lost to the room.','Loss would reduce the cold-side gain below 88 kW.'],['Increasing UA will reconcile the two measured duties.','One internal exchange must appear with the same magnitude on both sides.'],['Reconcile both readings on one energy boundary.','A cold-side gain larger than the hot-side release calls for additional energy or a measurement discrepancy.']],2,'Draw the boundary around both streams together.',[
       t('The complete exchanger would need 11 kW entering through its boundary. Passive leakage to the stipulated room cannot supply it.')],
       'Include uncertainties and stored energy when assessing actual data.')
   ],

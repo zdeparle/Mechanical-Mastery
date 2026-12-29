@@ -40,7 +40,7 @@ export default {
       correct:2,
       options:[
         {text:'Both molecules are nonpolar since all outer atoms are identical.',feedback:'Identical bonds cancel only if their directions close as vectors. The missing fourth bond matters.'},
-        {text:'Both molecules are polar because each individual bond carries a dipole.',feedback:'Four equal dipoles along the four tetrahedral directions sum to zero.'},
+        {text:'Both molecules retain net dipoles from their polar bonds.',feedback:'Four equal dipoles along the four tetrahedral directions sum to zero.'},
         {text:'The four-bond case has zero net dipole and the three-bond case has a nonzero one.',feedback:'A complete regular tetrahedron cancels vectorially. The three bond directions form a pyramid and leave a component on its symmetry axis.'},
         {text:'The three-bond case is planar and cancels, while the four-bond case is polar.',feedback:'The central lone pair occupies a fourth domain, taking the three bonds out of a common plane through the center.'},
       ],
@@ -122,7 +122,7 @@ export default {
         {text:'X⁻, Y⁺, Z²⁺ because higher atomic number adds occupied shells',feedback:'The ions each have ten electrons. No new shell appears in this comparison.'},
         {text:'Y⁺, Z²⁺, X⁻ because a singly charged ion binds electrons most closely',feedback:'The magnitude of the net ionic charge alone does not determine the attraction on an electron. Compare nuclear charges at equal electron count.'},
         {text:'All three are equal because they have the same electron configuration',feedback:'Equal electron counts allow a useful comparison of nuclear attraction. Different proton counts still matter.'},
-        {text:'Z²⁺, Y⁺, X⁻ because ten electrons experience increasing nuclear attraction from X to Z',feedback:'Each ion contains ten electrons. The higher nuclear charge draws the comparable electron cloud inward.'},
+        {text:'Z²⁺, Y⁺, X⁻ because more protons attract the same ten electrons',feedback:'Each ion contains ten electrons. The higher nuclear charge draws the comparable electron cloud inward.'},
       ],
       hint:'Count electrons after ionization. Check whether shell occupation or nuclear charge changes across the set.',
       solution:[
@@ -148,11 +148,11 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'A model balance A + 2B → C begins with 0.50 mol A, 0.80 mol B and no C. The only reported output is 0.28 mol C recovered. Assume this is the only reaction and recovery cannot exceed complete collection. What can the report establish about the actual extent?',
+      prompt:'For A + 2B → C, start with 0.50 mol A, 0.80 mol B and no C. Only this reaction occurs. Recovery gives 0.28 mol C, with an unknown collection fraction of at most one. What is the full feasible range of reaction extent?',
       correct:1,
       options:[
         {text:'It is exactly 0.28 mol because product and extent have the same coefficient.',feedback:'That equality also requires complete collection of everything produced.'},
-        {text:'It lies between 0.28 and 0.40 mol inclusive.',feedback:'Recovery gives a lower bound. Initial B gives an upper bound on reaction extent.'},
+        {text:'It lies between 0.28 and 0.40 mol, including both endpoints.',feedback:'Recovery gives a lower bound. Initial B gives an upper bound on reaction extent.'},
         {text:'It is exactly 0.40 mol because the limiting reactant is known.',feedback:'The limiting inventory caps possible progress. It need not have been completely consumed.'},
         {text:'It lies between 0.28 and 0.50 mol inclusive, with both endpoints feasible.',feedback:'An extent of 0.50 mol would require a full mole of B, more than the initial supply.'},
       ],

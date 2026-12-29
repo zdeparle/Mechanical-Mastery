@@ -158,7 +158,7 @@ print(AB, det)`,
           feedback: 'The unreachable mode retains its eigenvalue.',
         },
         {
-          text: 'The reachable unstable mode can be stabilized while the unreachable mode stays at −6.',
+          text: 'Stability is possible with one pole fixed at −6 s⁻¹.',
           feedback:
             'This is the stabilizable case even though arbitrary assignment of both poles is unavailable.',
         },
@@ -193,7 +193,7 @@ print(AB, det)`,
     {
       kind: 'choice',
       prompt:
-        'For u = −Kx + Nr, changing a static reference factor N leaves A, B and K fixed. Which property is unchanged in the ideal linear model?',
+        'A stable single-input loop uses u = −Kx + Nr and has nonzero command-to-output DC gain. Change the scalar N while keeping A, B and K fixed. Which property stays the same?',
       hint: 'Identify which terms multiply the state vector.',
       options: [
         {
@@ -201,11 +201,11 @@ print(AB, det)`,
           feedback: 'Those poles come from A − BK, which does not contain N.',
         },
         {
-          text: 'The initial force request at a nonzero command step from zero state.',
+          text: 'Initial force for a step from rest.',
           feedback: 'That request is Nr and changes when N changes.',
         },
         {
-          text: 'The command-to-output DC gain in every case.',
+          text: 'The command-to-output DC gain.',
           feedback: 'For a nonzero channel the DC gain scales with N.',
         },
       ],

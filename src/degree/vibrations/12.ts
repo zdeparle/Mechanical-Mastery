@@ -54,10 +54,10 @@ export default {
         {text:'The second frequency is 4(18) = 72 Hz.'},
       ],check:'This exact ratio does not automatically apply to a cantilever or an instrumented beam.'},
     {kind:'choice',correct:1,options:[
-        {text:'The design could pass because an upper bound can never reject a candidate.',feedback:'An upper bound below the minimum excludes all feasible exact values.'},
-        {text:'The modeled candidate fails the minimum-frequency requirement.',feedback:'The exact lowest frequency can be no larger than the 44 Hz admissible estimate.'},
-        {text:'The exact frequency must equal 44 Hz.',feedback:'Equality requires a trial shape in the first eigenspace. An arbitrary admissible shape need not achieve it.'},
-      ],prompt:'A valid single-shape Rayleigh estimate gives a first frequency of 44 Hz. A requirement specifies the first frequency must be at least 45 Hz. The model is conservative and includes all relevant coordinates. What follows?',hint:'Decide on which side of the exact fundamental the Rayleigh estimate lies.',
+        {text:'An upper bound cannot rule out a pass.',feedback:'An upper bound below the minimum excludes all feasible exact values.'},
+        {text:'The system fails the required minimum.',feedback:'The exact lowest frequency can be no larger than the 44 Hz admissible estimate.'},
+        {text:'The exact first frequency equals 44 Hz.',feedback:'Equality requires a trial shape in the first eigenspace. An arbitrary admissible shape need not achieve it.'},
+      ],prompt:'A lossless model has symmetric positive definite mass and stiffness matrices. An admissible trial shape gives a first-frequency Rayleigh estimate of 44 Hz. The required minimum is 45 Hz. What follows for this model?',hint:'Decide on which side of the exact fundamental the Rayleigh estimate lies.',
       solution:[
         {text:'An admissible quotient bounds the lowest frequency from above.'},
         {text:'The actual modeled frequency is at most 44 Hz and therefore below the required minimum.'},

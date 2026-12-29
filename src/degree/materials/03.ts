@@ -13,11 +13,11 @@ export default {
       t('A grain boundary separates crystals of different orientation. Grain interiors can have the same composition and structure on both sides. The interrupted registry at the boundary influences slip transmission, transport and local chemistry.')),
     s('Count vacant sites on a proper basis',
       t('Making a vacancy generally has an energy cost. Distributing vacancies among many possible sites increases the number of microscopic arrangements. In a simple equilibrium model the vacant fraction f depends exponentially on the formation free energy and absolute temperature.',String.raw`\frac{f}{1-f}=\exp\left(-\frac{\Delta G_f}{k_B T}\right)`),
-      t('For a dilute population, replace 1 − f by one. If formation enthalpy and entropy are nearly constant, the entropy term becomes a prefactor A. Use kB with energy per site or R with energy per mole. Keep the units in the exponent dimensionless.',String.raw`f\simeq A\exp\left(-\frac{H_f}{k_B T}\right),\qquad A=\exp(S_f/k_B)`),
+      t('If z denotes the exponential term then f = z/(1 + z). For z much less than one, replacing f by z incurs a relative error z compared with the exact fraction. If formation enthalpy and entropy are nearly constant, the entropy term becomes a prefactor A. Use kB with energy per site or R with energy per mole. Keep the units in the exponent dimensionless.',String.raw`f\simeq A\exp\left(-\frac{H_f}{k_B T}\right),\qquad A=\exp(S_f/k_B)`),
       t('This estimate describes the equilibrium target. Rapid cooling can leave an excess population if diffusion to sinks becomes too slow. A value calculated from the final temperature alone need not describe a quenched material.')),
     s('Estimate the interface area',
       t('Imagine an interior region tiled by identical cubic grains of edge d. Six faces per grain contribute area 6d², but each belongs to two grains. Count the interface once. The number of grains per volume is 1/d³.',String.raw`S_V=\frac{6d^2}{2d^3}=\frac3d`),
-      t('Halving a characteristic grain dimension doubles this interface area per volume in the ideal geometry. Real grains vary in size and shape. A polished section intersects some grains near their edges and others near their centers. A two-dimensional trace is evidence about a distribution.'),
+      t('Halving a characteristic grain dimension doubles this interface area per volume in the ideal geometry. Real grains vary in size and shape. A polished section intersects some grains near their edges and others near their centers. A large grain intersected near its edge can leave a small profile. Larger grains are also more likely to be intersected. A mean profile diameter therefore needs a sampling model before it can be treated as a three-dimensional grain size.'),
       t('Many boundaries obstruct slip, while some provide fast diffusion paths. A reduced grain size can raise room-temperature yield stress and still be unhelpful for a high-temperature transport-controlled mechanism. Check the governing process.'))
   ],
   worked:[
@@ -39,7 +39,7 @@ export default {
       t('5000/(2.00 × 10⁸) = 2.50 × 10⁻⁵.')],
       'This corresponds to 25 parts per million.'),
     decide('Solute atoms replace some host atoms on the ordinary lattice. What kind of defect does this describe?',[
-      ['A vacancy','The site contains an atom.'],['A substitutional solute','The site remains occupied by a different species.'],['An interstitial solute','That would require a location between ordinary sites.']],1,'Decide whether the solute occupies an existing site.',[
+      ['A vacant lattice site','The site contains an atom.'],['A substitutional atom','The site remains occupied by a different species.'],['An interstitial atom','That would require a location between ordinary sites.']],1,'Decide whether the solute occupies an existing site.',[
       t('One solute takes the place of one host on the normal sublattice. It is substitutional.')],
       'Mass fraction alone cannot establish site occupancy.'),
     num('A dilute model has A = 1 and Hf/kB = 9000 K. Find equilibrium vacant fraction at 1000 K.','Vacant fraction','',Math.exp(-9),3e-7,'Use absolute temperature in the exponential.',[
@@ -49,10 +49,10 @@ export default {
       t('The ratio is (3/15)/(3/60) = 4.')],
       'Individual faces shrink as the number of faces grows.',[[64,'That is the ratio of grain counts. Include the face area change.']])
   ],
-  assignment:assignment('Compare two thermal histories','A fictitious metal has Hf/kB = 10,000 K and A = 1. The equilibrium states of interest are 1000 K and 500 K. Consider 10¹² normal sites. One sample cooled slowly and another cooled so fast that its vacancy count was approximately frozen at the hot value. Both are now at 500 K.',
+  assignment:assignment('Compare two thermal histories','A fictitious metal has Hf/kB = 10,000 K and A = 1. The equilibrium states of interest are 1000 K and 500 K. Consider 10¹² normal sites. Both samples begin in equilibrium at 1000 K. One cools slowly enough to stay near equilibrium throughout. The other cools so fast that its vacancy count remains approximately frozen at the hot value. Use the dilute vacancy model. Both are now at 500 K.',
     ['Estimate the equilibrium vacancy counts at both temperatures and their ratio.','Compare the two specimens immediately after cooling and after a long hold if equilibrium can be reached.','Explain why the same final thermometer reading and a polished grain image do not establish the vacancy population.'],
     [t('At 1000 K, exp(−10) × 10¹² ≈ 4.54 × 10⁷ vacant sites. At 500 K, exp(−20) × 10¹² ≈ 2061. The ratio is exp(10) ≈ 22,026.'),
-     t('Under the specified ideal histories the fast-cooled specimen has the larger initial excess. Given mobile vacancies, effective sinks and sufficient time, both approach the lower equilibrium target.'),
+     t('Immediately after cooling the slow sample has about 2061 vacancies. The fast sample still has roughly 45 million, almost all in excess of the 500 K equilibrium count. Given mobile vacancies, effective sinks and sufficient time, both approach the lower equilibrium target.'),
      t('Temperature sets a thermodynamic target but supplies no transport time. A conventional grain image resolves interfaces over much larger scales. A calibrated defect-sensitive measurement or independent kinetic evidence would be needed.')]),
   readings:[reading("MIT OpenCourseWare · 19. Point & Line Defects","https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/19-point-and-line-defects/",'Identify a vacancy and a substitutional solute in a lattice drawing.'),reading("MIT OpenCourseWare · 20. Line, Interface & Bulk Defects","https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/20-line-interface-and-bulk-defects/",'Explain the distinction between a line and a planar defect.'),reading("DoITPoMS · Solid Solutions","https://www.doitpoms.ac.uk/tlplib/solid-solutions/index.php",'Compare atomic and mass fractions for a substitutional alloy.')]
 } satisfies Week

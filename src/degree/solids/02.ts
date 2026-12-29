@@ -13,9 +13,9 @@ export default {
   sections:[
     {title:'Compare changes over a known gauge length',steps:[
       {text:'Mark two points on a specimen separated by an initial gauge length L₀. A rigid translation moves both marks equally and contributes no extension. Engineering normal strain measures their change of separation relative to the original separation.',math:String.raw`\varepsilon=\frac{L-L_0}{L_0},\qquad 1\,\mu\varepsilon=10^{-6}`},
-      {text:'In a nonuniform bar let u(x) be axial displacement. The local small axial strain is du/dx. A finite extensometer returns the average over its gauge length. A short highly strained zone and a longer gently strained region can generate the same reading.'},
+      {text:'In a nonuniform bar let u(x) be axial displacement. The local small axial strain is du/dx. Between marks at x₁ and x₂ the extension is u(x₂) − u(x₁) = ∫ du/dx dx over those marks. Dividing by x₂ − x₁ shows why an extensometer reports the average strain over its gauge length. A short highly strained zone and a longer gently strained region can generate the same reading.'},
       {text:'For two initially perpendicular material lines, engineering shear strain measures their small change of angle. For small in-plane displacements u along x and v along y, add the two line rotations that close the right angle.',math:String.raw`\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}`},
-      {text:'A rigid rotation has opposite displacement gradients and zero shear strain. The off-diagonal strain tensor component is half the engineering shear. Keeping those conventions separate is essential when rotating strain measurements.'},
+      {text:'For a small counterclockwise rigid rotation of angle θ, u = −θy and v = θx to first order. The cross derivatives are −θ and +θ, so they cancel in the shear strain. The off-diagonal strain tensor component is half the engineering shear. Keeping those conventions separate is essential when rotating strain measurements.'},
     ]},
     {title:'Choose the slope that answers the question',steps:[
       {text:'On a uniaxial test plot, engineering stress uses the original area. Engineering strain uses the original gauge length. Use the slope of a straight elastic interval for Young’s modulus. Away from a straight line, a tangent slope describes an incremental response and a secant connects two specified points.'},
@@ -25,7 +25,7 @@ export default {
     ]},
     {title:'Unload before calling the behavior elastic',steps:[
       {text:'A point on a curved loading record does not establish how far the material will recover. Measure unloading or state an unloading law. If unloading is linear with slope Eᵤ, subtract the elastic return from the peak strain.',math:String.raw`\varepsilon_{\rm residual}=\varepsilon_{\max}-\frac{\sigma_{\max}}{E_u}`},
-      {text:'With prescribed uniaxial loading, area under the engineering stress–strain curve equals work per initial gauge volume. The unloading area is energy returned to the loading device. For a linear unloading line it is a triangle.',math:String.raw`w_{\rm in}=\int\sigma\,d\varepsilon,\qquad w_{\rm return}=\frac{\sigma_{\max}^2}{2E_u}`},
+      {text:'For uniaxial loading, a small extension dL takes work F dL. Dividing by initial gauge volume A₀L₀ gives (F/A₀)(dL/L₀) = σ dε. Thus the area under the engineering stress–strain curve gives work per initial gauge volume. The unloading area is energy returned to the loading device. For a linear unloading line it is a triangle.',math:String.raw`w_{\rm in}=\int\sigma\,d\varepsilon,\qquad w_{\rm return}=\frac{\sigma_{\max}^2}{2E_u}`},
       {text:'A difference between input and returned work can include heat, stored changes in the material and time-dependent effects. A residual measured immediately after unloading may change with time. Specify when the measurement was made.'},
     ]},
   ],
@@ -61,7 +61,7 @@ export default {
     {kind:'choice',prompt:'Two tensile specimens have identical material and cross section but one has twice the free gauge length. Compare their elastic force versus extension slopes using ideal fixtures.',
       options:[
         {text:'The longer specimen has twice the slope.',feedback:'For a given strain the longer gauge extends farther while carrying the same force.'},
-        {text:'They have the same slope because the modulus matches.',feedback:'The material slopes match on stress versus strain axes. Force versus extension still depends on gauge length.'},
+        {text:'The longer specimen has the same slope.',feedback:'The material slopes match on stress versus strain axes. Force versus extension still depends on gauge length.'},
         {text:'The longer specimen has half the slope.',feedback:'The elastic stiffness is EA/L, so doubling length halves the force per unit extension.'},
       ],correct:2,hint:'Replace stress with force divided by area and strain with extension divided by initial length.',
       solution:[
@@ -86,7 +86,7 @@ export default {
       'Predict the residual gauge strain and integrate the measured loading record to estimate gauge work in, work returned and the difference. Explain what the final loading segment alone cannot establish.',
     ],
     review:[
-      {text:'At 8 kN the stress is 100 MPa and axial strain is 0.000500. Specimen stiffness is 320000 N/mm and E = 200 GPa. Width strain is −0.000150, giving ν = 0.300. The crosshead alone would imply about 76.92 GPa.'},
+      {text:'At 8 kN the stress is 100 MPa and axial strain is 0.000500. Specimen stiffness is 320000 N/mm and E = 200 GPa. Width strain is −0.000150, giving ν = 0.300. Using the crosshead travel as if it were gauge extension gives a strain of 0.0650/50 = 0.00130 at 8 kN. The apparent modulus 100/0.00130 MPa ≈ 76.92 GPa includes the extra compliance.'},
       {text:'Subtract the extensometer from the crosshead. The extra movement is 0.0200, 0.0400 and 0.0600 mm, respectively. A constant compliance of 0.00500 mm/kN fits all three points.'},
       {text:'Unloading returns 12000/320000 = 0.0375 mm. The residual extension is 0.0625 mm or 0.125% of gauge length. This uses the stipulated unloading slope.'},
       {text:'One kN·mm equals one joule. The gauge loading area is 4(0.0250) + 10(0.0750) = 0.850 J. The unloading triangle returns 6(0.0375) = 0.225 J, leaving 0.625 J unrecovered. The final loading slope alone could not prove permanent set or assign the unrecovered work entirely to heat.'},

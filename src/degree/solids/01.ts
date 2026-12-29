@@ -14,11 +14,11 @@ export default {
     {title:'From a section resultant to a stress field',steps:[
       {text:'Cut a tie across its axis and replace the removed material by its action on the cut. Statics supplies the net force and moment. Mechanics of materials asks how those resultants are distributed across the exposed area.'},
       {text:'Over a small patch, divide the transmitted force by patch area. In the continuum limit this gives a traction vector associated with a particular oriented plane. Its component along the outward normal is normal stress σ. The in-plane remainder is shear traction.',math:String.raw`\mathbf t=\lim_{\Delta A\to0}\frac{\Delta\mathbf F}{\Delta A},\quad \sigma_n=\mathbf t\cdot\hat{\mathbf n},\quad \boldsymbol\tau=\mathbf t-\sigma_n\hat{\mathbf n}`},
-      {text:'Integrating the normal stress recovers the axial resultant N. For a straight prismatic bar under centered tension, away from grips or abrupt changes of shape, uniform stress is often a good approximation. At a discontinuity the same quotient can be only an average.',math:String.raw`N=\int_A\sigma\,dA,\qquad \sigma_{\rm avg}=N/A`},
+      {text:'On a cut perpendicular to the bar axis, integrating the normal stress over the material recovers the axial resultant N. On an inclined cut, both the normal and tangential tractions can contribute to the axial force. For a straight prismatic bar under centered tension, away from grips or abrupt changes of shape, uniform stress is often a good approximation. At a discontinuity the same quotient can be only an average.',math:String.raw`N=\int_A\sigma\,dA,\qquad \sigma_{\rm avg}=N/A`},
       {text:'Use positive normal stress for tension and negative for compression. One N/mm² equals 1 MPa because 1 mm² is one millionth of a square meter.'},
     ]},
     {title:'Cut the joint several ways',steps:[
-      {text:'Follow the force through a pin joining a center tongue to two outer cheeks. A cut through the tongue across the hole sees only the net material. For plate width b, hole diameter dₕ and thickness t, a straight net section has area (b − dₕ)t.'},
+      {text:'Follow the force through a pin joining a center tongue to two outer cheeks. A cut across the hole through its center leaves two strips of material. For an unloaded hole in a tension member, these strips carry the axial load. At a loaded pin hole, using the full joint load over the net area is a nominal design check. Contact with the pin changes the local traction field. For plate width b, hole diameter dₕ and thickness t, a straight net section has area (b − dₕ)t.'},
       {text:'A pin between symmetric cheeks has two shear planes. If the two sides share load equally, each transmits half the applied load P. On a solid pin of diameter d, the corresponding shear average is',math:String.raw`\tau_{\rm pin}=\frac{P}{2(\pi d^2/4)}`},
       {text:'The tongue pushes on the rounded pin over a contact region. A conventional bearing estimate uses projected area dt and reports the compressive magnitude P/(dt). True contact pressure varies around the hole. An outer cheek that carries half the load uses P/2 and its own thickness.'},
       {text:'Near a free end the material can also shear out along two short paths. An elementary nominal model takes each ligament length as the edge distance from the hole center minus half the hole diameter. It requires positive remaining length and an explicit assumption about how the load shares.'},
@@ -51,18 +51,18 @@ export default {
         {text:'Their quotient is +80.0 N/mm², equivalent to +80.0 MPa.'},
       ],check:'In base SI units the same stress is 80000000 Pa.'},
     {kind:'number',label:'Average pin shear magnitude',unit:'MPa',value:500/Math.PI,abs:0.1,
-      prompt:'A 10.0 mm pin carries a total load of 25.0 kN across two equally loaded shear planes. What is the average shear stress on each plane?',
+      prompt:'A solid circular pin 10.0 mm in diameter carries a total load of 25.0 kN across two equally loaded shear planes. What is the average shear stress on each plane?',
       hint:'Count the number of cuts needed to release the loaded central member. Use the solid circular area at each cut.',
       slips:[{value:1000/Math.PI,feedback:'That assigns the full load to one plane. The two shear planes share it equally.'}],
       solution:[
         {text:'The area of one section is 25π mm². The force transmitted there is 12500 N.'},
         {text:'Shear magnitude is 500/π MPa, about 159.15 MPa.'},
       ],check:'Doubling pin diameter at the same load would reduce this average by a factor of four.'},
-    {kind:'choice',prompt:'An axial test coupon develops a narrow region of high strain at the edge of a through-hole. Which statement can a global force measurement alone support?',
+    {kind:'choice',prompt:'A tension coupon shows a narrow region of high strain beside a through-hole. The coupon is in static equilibrium with no body force. What can the applied axial force establish on a transverse cut through the hole?',
       options:[
-        {text:'Stress is uniform on every cut perpendicular to the load.',feedback:'Many nonuniform traction fields give the same resultant. A hole disrupts uniform flow of force.'},
-        {text:'The integral of normal stress over a full transverse material section equals the axial force there.',feedback:'The resultant follows from equilibrium even when the local distribution is unknown.'},
-        {text:'The peak is exactly the force divided by the smallest net area.',feedback:'Dividing by net area supplies an average. A localized peak can exceed it.'},
+        {text:'Normal stress is uniform throughout the material on the cut.',feedback:'Many nonuniform traction fields give the same resultant. A hole disrupts uniform flow of force.'},
+        {text:'The normal stress integral over the material equals the axial force.',feedback:'The resultant follows from equilibrium even when the local distribution is unknown.'},
+        {text:'Peak stress equals the force divided by the smallest net area.',feedback:'Dividing by net area supplies an average. A localized peak can exceed it.'},
       ],correct:1,hint:'Which quantity is preserved when a stress distribution is replaced by its sectional resultant?',
       solution:[
         {text:'For a transverse section carrying only the given axial resultant, equilibrium fixes the integral of normal stress.'},
@@ -79,7 +79,7 @@ export default {
   ],
   assignment:{
     title:'Choose between three pin sizes',
-    brief:'A flat tongue is 30.0 mm wide and 8.00 mm thick. It transfers 12.0 kN through a solid pin to two symmetric cheeks, each 5.00 mm thick. Candidate pin diameters are 10, 12 and 14 mm. The tongue hole is 0.300 mm larger than the chosen pin and its center lies 18.0 mm from the loaded free edge. Use these illustrative nominal limits in MPa, 55 for pin shear, 130 for projected bearing in any plate, 90 for tongue net tension and 68 for tongue shear-out. Use pin diameter for bearing and actual hole diameter for both tongue ligaments. Ignore bending and assume equal sharing.',
+    brief:'A flat tongue is 30.0 mm wide and 8.00 mm thick. It transfers 12.0 kN through a solid pin to two symmetric cheeks, each 5.00 mm thick. Candidate pin diameters are 10, 12 and 14 mm. The tongue hole is 0.300 mm larger than the chosen pin and its center lies 18.0 mm from the loaded free edge. Use these illustrative nominal limits in MPa, 55 for pin shear, 130 for projected bearing in any plate, 90 for tongue net tension and 68 for tongue shear-out. Use the pin diameter for projected bearing. Use the actual hole diameter for net tension and the two shear-out paths. For the nominal net-tension check take the full applied load over the remaining tongue section. Ignore bending and assume equal sharing.',
     deliverables:[
       'For each diameter, tabulate the pin shear, largest bearing demand, net tension and nominal shear-out stress over two equal rectangular ligaments.',
       'Identify the feasible candidates and compute the limiting load for each criterion on the selected pin. Which condition controls and how much load increase is available in this model?',
@@ -88,7 +88,7 @@ export default {
     review:[
       {text:'The tongue governs bearing since 8 mm is less than the combined 10 mm cheek thickness. For d in millimeters set dₕ = d + 0.300. With P in newtons, all four results below are in MPa.',math:String.raw`\begin{aligned}\tau_p&=\frac{2P}{\pi d^2},\quad p_b=\frac{P}{8d}\\\sigma_n&=\frac{P}{8(30-d_h)},\quad \tau_e=\frac{P}{16(18-d_h/2)}\end{aligned}`},
       {text:'For 10, 12 and 14 mm respectively, pin shear is 76.39, 53.05 and 38.98 MPa. Bearing demand is 150.00, 125.00 and 107.14 MPa. Net tension rises from 76.14 to 84.75 to 95.54 MPa. Shear-out rises from 58.37 to 63.29 to 69.12 MPa.'},
-      {text:'Only 12 mm satisfies every criterion. Its limiting loads for pin shear, tongue bearing, net tension and shear-out are about 12.441, 12.480, 12.744 and 12.893 kN. Pin shear controls at about 3.67% above the specified load.'},
+      {text:'Only 12 mm satisfies every criterion. Multiply each stress limit by its transmitting area. For d = 12 mm the areas for pin shear, tongue bearing, net tension and shear-out are 72π, 96, 141.6 and 189.6 mm². The corresponding limiting loads are about 12.441, 12.480, 12.744 and 12.893 kN. Pin shear controls at about 3.67% above the specified load.'},
       {text:'A larger pin lowers shear but removes material from the tongue. The screen omits local stress concentration, contact pressure variation, pin bending and repeated loads. It establishes only the listed nominal comparisons.'},
     ],
   },

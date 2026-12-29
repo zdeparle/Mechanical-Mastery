@@ -9,10 +9,10 @@ export default {
       prompt:'An ideal vertical spring of constant stiffness supports a suspended point mass. Gravity is uniform. In one trial the model uses total downward extension from the unloaded spring length. In another it uses downward displacement measured from the static equilibrium. What changes between the two descriptions?',
       correct:0,
       options:[
-        {text:'The constant gravitational term cancels after shifting the coordinate and the natural frequency is unchanged.',feedback:'The shift subtracts the weight-induced extension while leaving the linear spring slope unchanged.'},
-        {text:'Gravity adds a second linear stiffness equal to the weight.',feedback:'Weight is a constant force and has no displacement derivative in this model.'},
+        {text:'The constant weight term drops out with no frequency change.',feedback:'The shift subtracts the weight-induced extension while leaving the linear spring slope unchanged.'},
+        {text:'Gravity adds to the linear restoring stiffness.',feedback:'Weight is a constant force and has no displacement derivative in this model.'},
         {text:'Moving the coordinate origin changes the mass referred to the coordinate.',feedback:'A constant offset leaves velocity and acceleration unchanged.'},
-        {text:'Frequency decreases because static extension is removed from the model.',feedback:'The extension shift removes a constant forcing term. The stiffness-to-mass ratio stays the same.'},
+        {text:'Removing static extension lowers the frequency.',feedback:'The extension shift removes a constant forcing term. The stiffness-to-mass ratio stays the same.'},
       ],
       hint:'Subtract the static equilibrium equation from the equation of motion.',
       solution:[
@@ -58,7 +58,7 @@ export default {
       options:[
         {text:'All three frequencies coincide.',feedback:'The three definitions agree only in the zero-damping limit of these formulas.'},
         {text:'The damped free frequency is below the displacement peak, which lies below the natural frequency.',feedback:'The displacement peak includes twice the squared damping ratio under the square root.'},
-        {text:'The largest steady displacement occurs at the undamped natural frequency because the spring and inertia terms cancel there.',feedback:'The damping part grows with forcing frequency, shifting the response maximum.'},
+        {text:'The steady displacement peak coincides with the undamped natural frequency.',feedback:'The damping part grows with forcing frequency, shifting the response maximum.'},
         {text:'The displacement peak is lowest, then the damped free frequency, then the undamped natural frequency.',feedback:'The squared frequency ratios are 0.68, 0.84 and 1.00.'},
       ],
       hint:'Minimize the squared magnitude of force dynamic stiffness for the driven problem. Compare with the free pole frequency.',
@@ -134,12 +134,12 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A free-decay fit gives roots −4 ± 12i s⁻¹ for one linear coordinate. An independent static test under a known additional 16 N gives an equilibrium displacement change of 10 mm. Applied at rest, a short calibrated 1.0 N·s impulse then produces a measured velocity jump of 0.20 m/s. Treat all values as exact and assume no other external impulses. What follows?',
+      prompt:'A linear oscillator has roots −4 ± 12i s⁻¹ from free decay. An extra static 16 N changes equilibrium by 10 mm. A separate ideal impulse of 1.0 N·s produces a 0.20 m/s velocity jump from rest. Treat all values as exact with no other impulses. What follows?',
       correct:2,
       options:[
         {text:'The data admit a common mass of 5 kg because the impulse identifies it directly.',feedback:'That mass and the measured static stiffness would require a squared natural frequency of 320 s⁻², contradicting the decay.'},
         {text:'The data admit a common mass of 10 kg because the decay and static tests agree.',feedback:'A 10 kg mass would gain 0.10 m/s under the stated impulse. The recorded jump is larger.'},
-        {text:'No one model fits all three tests. The decay and static data imply twice the mass inferred from the impulse.',feedback:'The three independent records overdetermine the linear model and identify an inconsistency.'},
+        {text:'Decay and static tests require twice the impulse-based mass.',feedback:'The three independent records overdetermine the linear model and identify an inconsistency.'},
         {text:'The mismatch disappears on changing only the damping coefficient.',feedback:'The fitted roots already fix both normalized stiffness and normalized damping.'},
       ],
       hint:'Use the fitted poles and static flexibility to infer one mass. Use impulse–momentum to infer another.',

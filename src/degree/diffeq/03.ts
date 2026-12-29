@@ -29,7 +29,7 @@ export default {
           math: String.raw`\mu(t)=\exp\left(\int_{t_0}^{t}p(s)\,ds\right),\qquad (\mu y)'=\mu q`,
         },
         {
-          text: 'Integrate and divide by the current factor. The initial term and all previous inputs acquire different weights. A constant multiplier in the factor would cancel.',
+          text: 'Integrate and divide by the current factor. The weight on an input at time s is μ(s)/μ(t). The initial value carries weight 1/μ(t) because μ(t₀) = 1. A constant multiplier in the factor would cancel.',
           math: String.raw`y(t)=\frac{y_0+\int_{t_0}^t\mu(s)q(s)\,ds}{\mu(t)}`,
         },
         {
@@ -103,7 +103,7 @@ export default {
           text: 'Volume V = 50 + 2t in liters. The concentration difference d = 0.08 − c obeys d′ = −4d/(50 + 2t) and starts at 0.06 kg/L.',
         },
         {
-          text: 'The integrating factor is the square of the volume ratio. The weighted difference stays constant.',
+          text: 'Integrate 4/(50 + 2t) from zero to t to get 2 ln[(50 + 2t)/50]. Exponentiating gives the square of the volume ratio as the integrating factor. Its product with d stays constant.',
           math: String.raw`d(t)=0.06\left(\frac{50}{50+2t}\right)^2`,
         },
         {
@@ -155,7 +155,7 @@ export default {
       hint: 'Apply the product rule to solute mass Vc.',
       options: [
         {
-          text: 'It stays constant.',
+          text: 'It retains its initial value.',
           feedback: 'The outlet removes solute and liquid in exactly their current proportion.',
         },
         {
@@ -163,7 +163,7 @@ export default {
           feedback: 'The solute mass falls, but the available volume falls with it.',
         },
         {
-          text: 'It rises because the volume decreases.',
+          text: 'It rises as the remaining volume falls.',
           feedback: 'This would require preferential removal of solvent.',
         },
       ],
@@ -246,7 +246,7 @@ export default {
     ],
     review: [
       {
-        text: 'The equation is ω′ + 0.5ω = 6 − 0.5t. Multiplying by exp(0.5t) and integrating gives ω = 14 − t − 10 exp(−0.5t) rad/s in numerical SI units.',
+        text: 'The equation is ω′ + 0.5ω = 6 − 0.5t. Multiply by exp(0.5t). The left side becomes the derivative of exp(0.5t)ω, and an antiderivative on the right is (14 − t) exp(0.5t). Division gives ω = 14 − t + C exp(−0.5t). At t = 0, 4 = 14 + C, so C = −10 in numerical SI units.',
       },
       {
         text: 'Differentiate to get −1 + 5 exp(−0.5t). The derivative changes from positive to negative at 2 ln 5 ≈ 3.219 s. The speed there is 12 − 2 ln 5 ≈ 8.781 rad/s. Applied and resisting torque magnitudes are both about 2.195 N·m.',

@@ -39,10 +39,10 @@ export default {
       prompt:'Two powered tendons pull on the same small eye. The first exerts F = (180, −240, 0) N. The second pulls toward a point whose displacement from the eye is (−3, 4, 12) m. Its tension can be chosen freely but cannot be negative. Which setting minimizes the magnitude of the resultant on the eye?',
       correct:1,
       options:[
-        {text:'Zero tension because the second pull has a positive z component.',feedback:'The horizontal projection opposes the first force. A small increase in tension initially reduces the total magnitude.'},
+        {text:'Zero tension, counting the second pull’s upward component.',feedback:'The horizontal projection opposes the first force. A small increase in tension initially reduces the total magnitude.'},
         {text:'1500/13 N, leaving a resultant perpendicular to the second tendon.',feedback:'Cancel the component along the allowable direction. The perpendicular remainder is unaffected by tension.'},
         {text:'300 N, equal to the magnitude of the first pull.',feedback:'Equal magnitudes cancel only if the directions are opposite. The tendons here are oblique.'},
-        {text:'780 N, eliminating both horizontal components.',feedback:'Canceling horizontal force alone leaves a large vertical component. The objective is the full magnitude.'},
+        {text:'780 N, eliminating both x and y components.',feedback:'Canceling horizontal force alone leaves a large vertical component. The objective is the full magnitude.'},
       ],
       hint:'Split the first force into components parallel and perpendicular to the adjustable pull. Which component can the adjustment change?',
       solution:[
@@ -117,7 +117,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'A planar area has equal centroidal moments Ix = Iy = 50 cm⁴ and positive product of inertia Ixy = 20 cm⁴ under the integral convention shown. Which statement identifies the principal moments and the axis of the smaller one? The x axis points right and y up.',
+      prompt:'An area has Ix = Iy = 50 cm⁴ and Ixy = 20 cm⁴ at its centroid. Use the displayed sign convention with centroid as origin, x right and y up. Which pair gives the principal moments and identifies the axis of the smaller moment?',
       math:String.raw`I_{xy}=\int_A xy\,dA`,
       correct:0,
       options:[
@@ -167,12 +167,12 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'An initially straight beam in a plane has an ideal pin at its left end, a vertical roller at its right end and an additional vertical roller at midspan. Assume all contacts remain active. A known vertical force acts between the pin and midspan. What further information would permit a unique calculation of the vertical reaction split?',
+      prompt:'A straight beam has a pin at the left end and vertical reactions from rollers at midspan and the right end. All contacts stay active. A known vertical force acts at a known point between the pin and midspan. What further information permits a unique split of vertical reactions?',
       correct:2,
       options:[
         {text:'A moment balance about each of the three supports.',feedback:'For parallel reactions, shifting the moment center adds only a multiple of vertical force balance.'},
         {text:'Horizontal force balance written separately at both ends.',feedback:'The pin supplies the only horizontal reaction. Its value already follows from whole-body equilibrium.'},
-        {text:'A deformation law and compatibility at the supports, including any support settlements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
+        {text:'Member flexibility and compatibility with support movements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
         {text:'A replacement of the given vertical load by an equivalent force at midspan.',feedback:'An arbitrary move changes the applied moment. Matching the original moment would still leave the same redundancy.'},
       ],
       hint:'Count independent vertical force and moment equations. Then ask what prevents an arbitrary redistribution of reaction among the three points.',
@@ -188,7 +188,7 @@ export default {
       correct:1,
       options:[
         {text:'Set the vertical force at H to zero since a hinge allows rotation.',feedback:'Free rotation excludes a transmitted moment. Both force components can remain nonzero.'},
-        {text:'Isolate either piece and take moments about H, retaining its own ground forces and loads.',feedback:'The internal pin force then drops out, while one ground reaction pair remains available to balance that piece’s applied load.'},
+        {text:'Sum moments about H for one piece with its loads and ground reactions.',feedback:'The internal pin force then drops out, while one ground reaction pair remains available to balance that piece’s applied load.'},
         {text:'Retain the internal hinge force once on the whole-frame free body.',feedback:'The two hinge actions cancel when the pieces are reunited. A single retained action would be spurious.'},
         {text:'Give the hinge a free moment on each piece, equal and opposite.',feedback:'An ideal pin cannot transmit a couple between freely rotating pieces.'},
       ],
@@ -284,7 +284,7 @@ export default {
       options:[
         {text:'Yes. The moment equation about P determines one force immediately.',feedback:'Every cut force passes through P. Its moment there vanishes.'},
         {text:'Yes. Moments about three different points necessarily give independent equations in the three bar forces.',feedback:'Concurrency makes one combination of all planar equilibrium equations independent of the unknowns. Changing centers cannot restore that lost information.'},
-        {text:'No. Only two independent force conditions involve the unknowns. Use another section or joint.',feedback:'The moment about P checks the known loads. The remaining two component balances cannot determine three independent bar forces.'},
+        {text:'No. Only two balances independently involve the three forces.',feedback:'The moment about P checks the known loads. The remaining two component balances cannot determine three independent bar forces.'},
         {text:'No. Concurrency proves that the complete truss is a mechanism.',feedback:'This finding concerns one free-body choice. The rest of the truss can supply additional equations.'},
       ],
       hint:'Draw extensions of all three cut lines. List the unknowns appearing in each planar equilibrium equation when P is the moment center.',
@@ -313,7 +313,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'An upright uniform rod of length 2.00 m and weight 120 N pivots at its bottom in a vertical plane. A compact tip mass adds 80 N. A torsional spring at the pivot has zero torque when upright. The tip also drives a massless horizontal spring of stiffness 25 N/m through an ideal slide that transmits only horizontal force. The horizontal spring is relaxed when upright. Find the torsional stiffness at which the quadratic term in potential energy about upright vanishes. Enter the coefficient in N·m per radian.',
-      label:'Torsional stiffness in N·m per radian', unit:'', value:180, abs:0.2,
+      label:'Torsional stiffness', unit:'N·m/rad', value:180, abs:0.2,
       slips:[
         {value:280,feedback:'The horizontal spring also resists small motions of the rod. Its contribution is stiffness times squared tip radius.'},
         {value:300,feedback:'The rod’s weight acts at the midpoint. The tip load acts at the full rod length. Recheck the separate gravity moments.'},

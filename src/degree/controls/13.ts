@@ -150,7 +150,7 @@ print(round(abs(S), 4), round(abs(T), 4), round(abs(S+T), 4))`,
     {
       kind: 'choice',
       prompt:
-        'Which path maps an additive sensor reading error n to the true output y when the controller receives r − y − n?',
+        'In a scalar unity feedback loop with plant P and controller C, the controller receives r − y − n. What maps additive sensor noise n to true output y?',
       hint: 'Compare the signs of r and n entering the controller.',
       options: [
         {
@@ -197,15 +197,15 @@ print(round(abs(S), 4), round(abs(T), 4), round(abs(S+T), 4))`,
       hint: 'Distinguish a finite list from a supremum over a continuum.',
       options: [
         {
-          text: 'The robust stability inequality is certified at every frequency.',
+          text: 'The robust stability test covers the entire frequency range.',
           feedback: 'An unsampled peak could exceed one.',
         },
         {
-          text: 'Every uncertain plant must meet the same transient specification.',
+          text: 'The whole plant family meets the transient specification.',
           feedback: 'A stability screen alone does not impose a transient bound.',
         },
         {
-          text: 'The checked frequencies pass, and the unsampled range still needs a justified bound.',
+          text: 'Only the ten tested frequencies have been checked.',
           feedback:
             'Interpolation, analytical structure or further validated checks must address the remainder.',
         },

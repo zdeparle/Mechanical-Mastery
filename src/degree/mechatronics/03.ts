@@ -55,10 +55,10 @@ print(count, valid)`,output:'0 False',explain:'A forward step has remainder one.
         {text:'Divide 8,000 μm by 12,800 to get 0.625 μm per count.'},
       ],check:'Exactly 1,600 counts would indicate 1 mm in the ideal transmission.'},
     {kind:'choice',correct:2,options:[
-        {text:'A displacement of positive 128 counts only.',feedback:'Subtracting 128 from 20 gives the same register result modulo 256.'},
-        {text:'A displacement of negative 128 counts only.',feedback:'That signed convention selects one representation even though positive 128 also fits.'},
-        {text:'The magnitude is 128 counts but the direction is unresolved.',feedback:'Both half-turn increments satisfy the bound and produce the observed readings.'},
-      ],prompt:'An 8-bit counter reads 20 and then 148. The shaft can move either direction with magnitude up to 128 counts inclusive. What can be recovered from the two readings?',hint:'Check both directions at exactly half of a complete wrap.',
+        {text:'Only +128 counts fits.',feedback:'Subtracting 128 from 20 gives the same register result modulo 256.'},
+        {text:'Only −128 counts fits.',feedback:'That signed convention selects one representation even though positive 128 also fits.'},
+        {text:'Either sign of 128 fits.',feedback:'Both half-turn increments satisfy the bound and produce the observed readings.'},
+      ],prompt:'An 8-bit wrapping counter reads 20 and then 148. Signed displacement is limited to the inclusive range from −128 to +128 counts. Which interpretation follows?',hint:'Check both directions at exactly half of a complete wrap.',
       solution:[
         {text:'The raw difference of 128 equals half the register modulus. The alternative differs by one full modulus.'},
         {text:'The signed reconstruction requires a strict half-range bound. Direction history or a faster read might distinguish the possibilities.'},

@@ -28,11 +28,11 @@ export default {
           text: 'Magnetic flux density B is measured in teslas, equivalent to N/(A·m). A magnetic field alone contributes zero instantaneous power to a free charge because v dotted with v × B vanishes.',
         },
         {
-          text: 'In a uniform magnetic field with no other force, the velocity component parallel to B stays constant. The perpendicular component turns in a circle because its magnetic force supplies the required centripetal acceleration.',
+          text: 'In a uniform magnetic field with no other force, the velocity component parallel to B stays constant. For v⊥ > 0 the projection of the path onto a plane perpendicular to B is circular. In that plane |q|v⊥B = mv⊥²/r, and dividing the transverse speed by the radius gives the angular rate.',
           math: String.raw`r=\frac{m v_\perp}{|q|B},\qquad \omega_c=\frac{|q|B}{m}`,
         },
         {
-          text: 'These formulas assume nonrelativistic motion and nonzero field and charge. With a parallel component the orbit is helical. Opposite charge signs reverse the sense of rotation while preserving the radius at equal mass and perpendicular speed.',
+          text: 'These formulas assume nonrelativistic motion and nonzero field and charge. With both components nonzero the orbit is helical. For motion exactly along the field axis, the magnetic force vanishes and the path stays straight. Opposite charge signs reverse the sense of rotation while preserving the radius at equal mass and perpendicular speed.',
         },
       ],
     },
@@ -183,15 +183,15 @@ export default {
       hint: 'Use the angle between the loop normal and the magnetic field.',
       options: [
         {
-          text: 'The current-defined normal is parallel or antiparallel to the field.',
+          text: 'The loop normal lies along the field axis.',
           feedback: 'The sine of either alignment angle vanishes.',
         },
         {
-          text: 'The magnetic field lies in the loop plane.',
+          text: 'The field lies in the loop plane.',
           feedback: 'That makes the field perpendicular to the normal and maximizes the torque magnitude.',
         },
         {
-          text: 'The normal is at 45° to the field.',
+          text: 'The normal is 45° from the field.',
           feedback: 'The cross product then has nonzero magnitude.',
         },
       ],
@@ -213,7 +213,7 @@ export default {
         {
           value: 60,
           feedback:
-            'The voltmeter reports plus-y potential minus minus-y potential. Voltage decreases along the transverse field.',
+            'The meter reports V(+y) − V(−y). A positive Eᵧ lowers the potential as y increases, so check the order of subtraction.',
         },
       ],
       prompt:
@@ -240,7 +240,7 @@ export default {
         text: 'For the specified probe order V_H = −IB/(nqt). At positive current the coefficient is +0.10 V/T. The field is therefore +0.040 T. Adding 0.6 mV to ±4.0 mV reproduces both readings.',
       },
       {
-        text: 'A parasitic term proportional to current is also odd under current reversal. Reverse the field at fixed current to separate a field-odd signal from a field-independent lead voltage, assuming the magnitude is preserved and offsets remain fixed.',
+        text: 'A parasitic term proportional to current is also odd under current reversal. Reverse the field at the same positive current and equal field magnitude. Half the difference [V(I, B) − V(I, −B)]/2 cancels both the fixed offset and a parasitic voltage independent of field. Another signal odd in the field would survive, so this pair still depends on the model.',
       },
     ],
   },

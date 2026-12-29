@@ -100,18 +100,18 @@ export default {
       ],
     ),
     decide(
-      'Which disposition is supported for the first four sets?',
+      'What does the static gap check support for the first four sets?',
       [
         [
           'Issue the matched list as evidence of free interchangeability.',
           'The failed original pairing is a counterexample to free interchangeability.',
         ],
         [
-          'Record the approved serial pairs for this static gap check and require a new check after a swap.',
+          'Approve just the named pairs pending a new gap test on swaps.',
           'The bound applies to each selected combination. The service record must preserve the association.',
         ],
         [
-          'Clear the full operating field because the central gap fits.',
+          'Approve the field on the center gap alone.',
           'A central unloaded check leaves tilt, travel and loaded motion untested.',
         ],
       ],

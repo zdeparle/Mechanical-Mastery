@@ -48,9 +48,9 @@ print(round(elbow(-2), 2), round(elbow(2), 2))`,output:'-0.1 1.18',explain:'The 
         {text:'The radius is √0.4225 = 0.650 m.'},
       ],check:'The radius lies strictly between the folded and extended limits of 0.35 and 0.85 m.'},
     {kind:'choice',correct:1,options:[
-        {text:'The trajectory certainly fails because the upper bound exceeds the limit.',feedback:'The separate maxima may never occur together and may oppose one another.'},
-        {text:'The current evidence is inconclusive. Tighten the bound or locate actual extrema of the combined torque.',feedback:'A loose upper estimate and finite samples leave the interval between them unresolved.'},
-        {text:'The trajectory certainly passes because every sampled value is acceptable.',feedback:'Values between samples can exceed a limit unless a variation bound controls them.'},
+        {text:'The 1.8 N·m bound establishes a violation.',feedback:'The separate maxima may never occur together and may oppose one another.'},
+        {text:'The available bounds leave the peak unresolved.',feedback:'The bound permits a pass or a failure between samples. Tighten it or locate extrema of the combined torque.'},
+        {text:'The 1.5 N·m sample ceiling establishes compliance.',feedback:'Values between samples can exceed a limit unless a variation bound controls them.'},
       ],prompt:'A conservative sum of separate torque-term maxima is 1.8 N·m, while the limit is 1.6 N·m. No time sample has exceeded 1.5 N·m. What conclusion is supported?',hint:'Separate an upper bound from a verified maximum of the signed torque.',
       solution:[
         {text:'Find stationary points and endpoints of the actual combined torque, or bound the variation over time intervals.'},

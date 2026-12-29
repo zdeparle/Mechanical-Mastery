@@ -187,16 +187,16 @@ export default {
         'A proposed primitive of 1/(x − 2) is ln(x − 2). Work with real functions on the interval from 0 to 1. Which response is sound?',
       options: [
         {
-          text: 'Accept it as written because the derivative rule matches.',
+          text: 'Use ln(x − 2) as written.',
           feedback: 'The proposed real logarithm is undefined on the entire interval.',
         },
         {
-          text: 'Replace it with ln(2 − x).',
+          text: 'Use ln(2 − x) on this interval.',
           feedback:
             'Its argument stays positive and its derivative is −1/(2 − x), which equals the integrand.',
         },
         {
-          text: 'Replace it with −ln(2 − x).',
+          text: 'Use −ln(2 − x) on this interval.',
           feedback:
             'The inner derivative already supplies the minus sign. This extra minus reverses the derivative.',
         },

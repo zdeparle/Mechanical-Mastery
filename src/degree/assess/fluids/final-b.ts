@@ -69,7 +69,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A contraction fitting has a loss coefficient K = 0.45 defined on downstream mean speed in a pipe whose diameter is half the upstream diameter. Flow is steady and incompressible with no branches. If the same loss is expressed using the upstream mean speed, what coefficient is required?',
+      prompt:'A contraction has K = 0.45 based on downstream mean speed. The downstream diameter is half the upstream diameter. Steady nonzero incompressible flow passes without branching. What coefficient gives the same loss when based on upstream mean speed?',
       correct:2,
       options:[
         {text:'0.1125',feedback:'A smaller reference speed requires a larger coefficient for the same loss.'},
@@ -120,7 +120,7 @@ export default {
       correct:3,
       options:[
         {text:'The force increases by the pressure rise times the top area.',feedback:'The pressure on the bottom and sides rises too. Include the entire closed surface.'},
-        {text:'The force decreases because pressure above the pod increases.',feedback:'The same increment appears below the pod. The pressure gradient remains unchanged.'},
+        {text:'Raising pressure above the pod reduces the force.',feedback:'The same increment appears below the pod. The pressure gradient remains unchanged.'},
         {text:'The force stays the same but its line moves toward the top of the pod.',feedback:'With fixed external geometry, the centroid of displaced fluid is unchanged relative to the pod.'},
         {text:'The force and its line of action relative to the pod both stay unchanged.',feedback:'The displaced volume and its centroid are fixed in pod coordinates.'},
       ],
@@ -151,8 +151,8 @@ export default {
       prompt:'A loop acceptance rule requires at least 0.65 L/s in a branch and a measured liquid temperature rise of at most 4.0 K, both under the same prescribed steady load. The reported flow is 0.68 L/s with a bounded error of ±0.04 L/s. The reported rise is 3.7 K with a bounded error of ±0.2 K. No tighter relation between errors is available. What follows if the whole uncertainty interval must meet each limit?',
       correct:1,
       options:[
-        {text:'Both limits are established because both central readings pass.',feedback:'The rule is based on the least favorable values within the bounded intervals.'},
-        {text:'The rise limit is established. The flow limit needs tighter evidence or more flow.',feedback:'The flow interval extends to 0.64 L/s, below the minimum. The rise stays within its limit.'},
+        {text:'The two central readings establish both limits.',feedback:'The rule is based on the least favorable values within the bounded intervals.'},
+        {text:'The rise passes while flow remains unresolved.',feedback:'The flow interval extends to 0.64 L/s, below the minimum. The rise stays within its limit.'},
         {text:'Only the flow limit is established.',feedback:'The maximum rise is 3.9 K. Compare the minimum possible flow to its lower limit.'},
         {text:'The true flow is definitely below its requirement.',feedback:'The interval includes both passing and failing true flows.'},
       ],
@@ -197,7 +197,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A fixed-area duct carries gas steadily with no leaks. At section 2 the uniform density is 80% of the value at section 1. Both section velocities are uniform and normal to the cuts. Which statement follows from mass conservation?',
+      prompt:'A constant-area duct has steady nonzero gas flow from section 1 to 2 without leakage. Density at section 2 is 80% of density at section 1. Velocities at both sections are uniform and normal to the cuts. What follows from mass conservation?',
       correct:2,
       options:[
         {text:'Mass flow falls by 20% at unchanged speed.',feedback:'A steady closed-wall duct cannot accumulate the missing mass between cuts.'},
@@ -250,7 +250,7 @@ export default {
         {text:'Flow and pump head both fall.',feedback:'The new working point moves toward smaller flow on a falling pump curve.'},
         {text:'Flow falls and pump head rises.',feedback:'At the old flow, the system would require more head than the pump supplies.'},
         {text:'Flow stays fixed while pump head rises.',feedback:'At fixed flow the unchanged pump curve gives the same head.'},
-        {text:'Hydraulic power must rise because more pressure is lost in the valve.',feedback:'Flow decreases as head rises. Their product needs a quantitative comparison.'},
+        {text:'Extra valve loss forces hydraulic power up.',feedback:'Flow decreases as head rises. Their product needs a quantitative comparison.'},
       ],
       hint:'At the former operating point compare available head and required head after throttling.',
       solution:[

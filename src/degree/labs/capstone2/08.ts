@@ -125,11 +125,11 @@ export default {
           'That would fit the test observations and change the agreed registration.',
         ],
         [
-          'Accept the full width because the outer points meet the limit twice.',
+          'Use the outer passes to approve the full width.',
           'The prediction between tracks rests on a model that has not been checked.',
         ],
         [
-          'Keep the original errors and test the center predictions against the reserved readings.',
+          'Predict the center readings from the outer pair and keep the registration fixed.',
           'Independent center observations can expose a shape that two outer observations alone cannot identify.',
         ],
       ],

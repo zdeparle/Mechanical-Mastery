@@ -26,7 +26,7 @@ export default {
           math: String.raw`Q=\iint_D q(x,y)\,dA=\lim_{\max\,\mathrm{diam}(D_i)\to0}\sum_i q(x_i^*,y_i^*)\,\Delta A_i`,
         },
         {
-          text: 'Integrating one gives area. Divide the accumulated quantity by this area to get the field’s area mean. A simple average of samples gives the same weighting only when the samples represent equal areas.',
+          text: 'Integrating one gives area. Divide the accumulated quantity by this area to get the field’s area mean. A simple average assigns the same weight to each sample. That matches the area weights only when the samples represent equal areas. A point sample may still differ from its own patch mean if the field varies across the patch.',
           math: String.raw`\bar q=\frac{\iint_D q\,dA}{\iint_D 1\,dA}`,
         },
         {
@@ -48,7 +48,7 @@ export default {
           text: 'For horizontal slices reverse the geometric question. At each y, identify the left and right edges in x. The outer limits now span the region’s vertical projection.',
         },
         {
-          text: 'If a slice has two disjoint pieces, include both. If the boundary formula changes at some outer value, split the outer interval there. Simply exchanging the differentials generally changes the region.',
+          text: 'If a slice has two disjoint pieces, include both. If the boundary changes formula, split the outer interval there. For example, take 0 ≤ y ≤ 2 and 0 ≤ x ≤ 1 − |y − 1|. Horizontal widths increase as y up to y = 1, then decrease as 2 − y up to y = 2. In the other order one description works throughout, with 0 ≤ x ≤ 1 and x ≤ y ≤ 2 − x.',
         },
         {
           text: 'For continuous functions on these bounded regions, changing order often avoids an inconvenient primitive. Singular or unbounded integrals need additional convergence checks before exchanging limits.',
@@ -140,7 +140,7 @@ export default {
       hint: 'At fixed x the density is constant across y. Use the width before integrating in x.',
       solution: [
         {
-          text: 'A vertical slice contributes (2 + x) times its width and thickness.',
+          text: 'A strip of the sheet has area (2 m) dx. Multiply this area by the areal density. No through-thickness dimension is needed.',
           math: String.raw`m=2\int_0^3(2+x)\,dx=2(6+4.5)=21\,\mathrm{kg}`,
         },
       ],
@@ -227,7 +227,7 @@ export default {
     {
       kind: 'number',
       prompt:
-        'A region lies in the first quadrant between the circles r = 1 m and r = 3 m. A distributed pressure normal to the plane is numerically 6r Pa with r entered in meters. Find the resultant magnitude to two decimals in N.',
+        'The entire first-quadrant sector between r = 1 m and r = 3 m carries a distributed pressure normal to the plane. The pressure is numerically 6r Pa with r entered in meters. Find the resultant magnitude to two decimals in N.',
       label: 'Resultant',
       unit: 'N',
       value: 26 * Math.PI,
@@ -254,7 +254,7 @@ export default {
     brief:
       'An annular heater covers 0.020 ≤ r ≤ 0.060 m and −π/3 ≤ θ ≤ π/3. Its steady heat input in W/m² is q = 8000[1 − r²/(2R²)](1 + 0.25 cos θ), with R = 0.060 m. Outside the sector it contributes zero. Ignore losses. The sector must receive at least 4.10 kJ over 180 s.',
     deliverables: [
-      'Find the active area and state which area would be wrong if you used the full annulus.',
+      'Find the active area. By what factor would using the full annulus overstate that area?',
       'Write a double integral for input power. Factor it into radial and angular integrals and check the units of each.',
       'Calculate the active-area mean flux, total energy and budget margin. Compare with an estimate using the input value at r = 0.040 m and θ = 0 everywhere.',
     ],
@@ -263,11 +263,11 @@ export default {
         text: 'The angle span is one third of a turn. The active area is π(0.060² − 0.020²)/3 ≈ 0.00335103 m². Using the full annulus would triple it.',
       },
       {
-        text: 'The independent limits allow separate factors. Write a = 0.020 m for the lower radius. The radial factor has area units. The angular factor is dimensionless.',
-        math: String.raw`Q=8000\left[\frac{r^2}{2}-\frac{r^4}{8R^2}\right]_a^R\left[\theta+\frac14\sin\theta\right]_{-\pi/3}^{\pi/3}`,
+        text: 'Write a = 0.020 m. The power is the integral of q times the polar area element. Both the field and the limits separate, so the radial and angular integrals multiply.',
+        math: String.raw`\begin{aligned}Q&=\int_{-\pi/3}^{\pi/3}\int_a^R q(r,\theta)\,r\,dr\,d\theta\\&=8000\left[\frac{r^2}{2}-\frac{r^4}{8R^2}\right]_a^R\left[\theta+\frac14\sin\theta\right]_{-\pi/3}^{\pi/3}\end{aligned}`,
       },
       {
-        text: 'The factors are about 0.00115556 m² and 2.52741. Input is 23.3645 W, for an active-area mean about 6972.3 W/m². In 180 s this supplies 4.2056 kJ, about 0.1056 kJ above target.',
+        text: 'The radial factor has area units and is about 0.00115556 m². The angular factor is dimensionless and is about 2.52741. Input is 23.3645 W, for an active-area mean about 6972.3 W/m². In 180 s this supplies 4.2056 kJ, about 0.1056 kJ above target.',
       },
       {
         text: 'The centerline sample is about 7777.8 W/m². Applying it everywhere predicts about 4.69 kJ. That overweights a high-flux angle and ignores both radial variation and the larger areas of outer rings.',

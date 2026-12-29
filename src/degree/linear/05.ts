@@ -42,7 +42,7 @@ export default {
           text: 'A basis is an independent list that spans the whole space under discussion. Spanning gives an expansion for each vector. Independence makes its coefficients unique.',
         },
         {
-          text: 'Any two bases of a finite-dimensional space have the same number of vectors, called its dimension. An independent list can replace members of a spanning list one at a time, so it cannot be longer than the spanning list. Apply that argument in both directions to two bases.',
+          text: 'Any two bases of a finite-dimensional space have the same number of vectors, called its dimension. Write the first independent vector as a combination of a spanning list. At least one coefficient is nonzero. Solve for that old vector and replace it by the new one without losing the span. Each later independent vector still needs at least one of the unused old vectors in its expansion, since it is outside the span of those already inserted. The replacements cannot outnumber the original list. Apply that argument in both directions to two bases.',
         },
         {
           text: 'The zero space has dimension zero. Its basis is the empty list. Including a zero vector would introduce a nontrivial dependence coefficient immediately.',
@@ -146,7 +146,7 @@ export default {
       hint: 'Test zero, closure under addition and closure under multiplication by a negative number.',
       solution: [
         {
-          text: 'The third set consists of all multiples of (−2, 1). It contains the origin and every linear combination of its members.',
+          text: 'The set x + 2y = 0 consists of all multiples of (−2, 1). It contains the origin and every linear combination of its members.',
         },
       ],
       check: 'A line in the plane is a vector subspace exactly when it passes through the origin.',
@@ -242,7 +242,7 @@ export default {
       slips: [
         {
           value: 1,
-          feedback: 'A cubic-or-lower polynomial starts with four coefficients, including its constant.',
+          feedback: 'Both t² and t³ satisfy the conditions. Neither is a scalar multiple of the other, so a single free coefficient cannot describe the whole family.',
         },
         {
           value: 3,
@@ -272,7 +272,7 @@ export default {
     ],
     review: [
       {
-        text: 'Columns one and three both equal (1, 0, 1). Columns two and four both equal (0, 1, 1). These two distinct columns form a basis of rank two. The third reading must equal the first two added together.',
+        text: 'In the order (u, v, w, s) the rows are (1, 0, 1, 0), (0, 1, 0, 1) and (1, 1, 1, 1). Columns three and four repeat the first two. Columns one and two, (1, 0, 1) and (0, 1, 1), are independent by their first two entries. They form a column-space basis, giving rank two. The third reading must equal the first two added together.',
       },
       {
         text: 'The input family is a particular command plus two independent invisible changes.',

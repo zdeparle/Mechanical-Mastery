@@ -92,11 +92,11 @@ export default {
           'The assumed bound can allow a larger reverse move as well.',
         ],
         [
-          'No, preserve the two feasible increments and flag that interval.',
+          'No, because two different increments fit the data.',
           'Both possible directions meet the actual duration-dependent bound.',
         ],
         [
-          'No, because every raw decrease requires a sensor reset.',
+          'No, because a decreasing raw count means a reset.',
           'A decrease can represent genuine negative motion or a forward rollover.',
         ],
       ],

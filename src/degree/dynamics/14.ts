@@ -53,10 +53,10 @@ export default {
         {text:'Its moment is +1.20 N·m, so the motor must supply −1.20 N·m.'},
       ],check:'With positive rotation the yoke is moving left while the pin pushes it right. The motor receives mechanical power.'},
     {kind:'choice',correct:1,options:[
-        {text:'Energy returned by the spring cancels the damper loss every cycle.',feedback:'The spring also absorbs that same energy earlier in each period.'},
-        {text:'The report conflicts with the stated model or misses an energy input.',feedback:'The integral of c times speed squared is positive for sustained motion with positive damping.'},
+        {text:'The returned spring energy cancels the damper loss.',feedback:'The spring also absorbs that same energy earlier in each period.'},
+        {text:'The stated drive work conflicts with the energy balance.',feedback:'The integral of c times speed squared is positive for sustained motion with positive damping.'},
         {text:'Any constant crank speed implies zero drive work.',feedback:'The drive can supply continuous net energy to a load at constant shaft speed.'},
-      ],prompt:'A test reports zero net drive work over one steady turn with a nonzero viscous damper and a moving yoke. Every other component is ideal and all stored energies repeat. Which interpretation is supported?',hint:'Integrate the mechanical power balance over the complete period.',
+      ],prompt:'A moving yoke drives a viscous damper against a fixed base with positive damping. A test reports zero net drive work over a steady turn. The spring and all other stores return to their initial energies. No other losses are modeled. Which conclusion follows?',hint:'Integrate the mechanical power balance over the complete period.',
       solution:[
         {text:'All changes of stored energy integrate to zero over the period.'},
         {text:'The remaining damping loss must equal positive motor work if no other source is present.'},

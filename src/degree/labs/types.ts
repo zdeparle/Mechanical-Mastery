@@ -26,7 +26,11 @@ export type InvestigationEntry={
   week:string
   title:string
   edition:string
+  former?:Record<number,string[]>
+  taskEditions?:Record<number,string>
   rows:number
   tasks:number
+  trials:number
+  reserved:number
   read:()=>Promise<Investigation>
 }

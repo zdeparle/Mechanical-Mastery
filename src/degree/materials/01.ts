@@ -10,10 +10,10 @@ export default {
     s('Start with the part and its history',
       t('Two pieces with the same chemical composition can have different strengths. Deforming one at low temperature changes its population of crystal defects. Heating it later may rearrange those defects or grow new grains. The test result belongs to the composition, processing history and structure together.'),
       t('Read the heading of a property table before the numbers. Look for alloy and condition, product form, thickness, direction relative to rolling, temperature and loading rate. A typical laboratory value and a lower bound for released stock answer different questions.'),
-      t('The elastic modulus E is the slope of the initial axial stress–strain curve in a linear region. A yield measure marks a specified departure from elastic behavior. Density converts required volume to mass. A large yield strength alone says little about elastic stretch under a fixed force.')),
+      t('For uniaxial loading, Young’s modulus E is the slope of the initial linear part of the stress–strain curve. The specimen stiffness EA/L also depends on geometry. A yield measure marks a specified departure from elastic behavior. Density converts required volume to mass. A large yield strength alone says little about elastic stretch under a fixed force.')),
     s('Translate a limit into an area',
       t('Consider a straight prismatic tie in static tension F. Use a uniform axial stress away from the grips, small strain, linear elasticity and a fixed length L. Let S be a supplied permissible stress for this exercise. Include any required reduction in S once.'),
-      t('One area bound comes from the axial stress. A second follows from the stretch limit δ. Both must hold. Pick the larger lower bound before asking about available stock sizes.',String.raw`A_\sigma=\frac{F}{S},\qquad A_\delta=\frac{FL}{E\delta_{\max}},\qquad A_{\min}=\max(A_\sigma,A_\delta)`),
+      t('The nominal stress F/A must be at most S. For a linear elastic tie, strain is both δ/L and F/(AE). Equating them gives δ = FL/(AE). Impose the extension limit on that expression to get a second lower bound on area. Both must hold. Pick the larger lower bound before asking about available stock sizes.',String.raw`A_\sigma=\frac{F}{S},\qquad A_\delta=\frac{FL}{E\delta_{\max}},\qquad A_{\min}=\max(A_\sigma,A_\delta)`),
       t('A force in newtons over an area in square millimetres gives a stress in MPa. Use lengths in mm and convert GPa to MPa. A hole or a shoulder introduces local behavior that the uniform model omits. Record it as a separate analysis task.')),
     s('Derive the ranking from the constraint',
       t('If stretch alone governs and area varies continuously, substitute the stiffness area into mass. Every candidate sees the same force, length and displacement limit. The only material factor left is density divided by modulus.',String.raw`m_\delta=\rho L A_\delta=\frac{FL^2}{\delta_{\max}}\frac{\rho}{E}`),
@@ -32,7 +32,7 @@ export default {
     ex('Read a transverse result','A rolled strip has a reported longitudinal permissible stress of 180 MPa and transverse value of 125 MPa. A cut tie is loaded transversely with 10.0 kN over 70 mm². Check the nominal stress criterion only.',[
       t('The nominal stress is 10,000/70 = 142.9 MPa. The relevant comparison is with 125 MPa because the force acts across the rolling direction.'),
       t('This orientation requires at least 80.0 mm². The apparently favorable comparison to 180 MPa addresses a different cut.')],
-      'The force direction must appear on the material record as well as the part drawing.')
+      'To compare the cut with a coupon result, mark the rolling direction on the blank and the coupon axis on the test record. If those directions cannot be related to the tie axis, neither property value settles the check.')
   ],
   practice:[
     num('A uniform tie carries 24.0 kN. The supplied permissible stress is 160 MPa. Find its minimum area from stress alone.','Area','mm²',150,.05,'Convert the force to newtons and use N per square millimetre.',[
@@ -41,7 +41,7 @@ export default {
     num('A 500 mm tie under 6.00 kN may stretch 0.200 mm. Use E = 75.0 GPa. Find the minimum area from stiffness.','Area','mm²',200,.05,'Write E as 75,000 N/mm².',[
       t('The required axial stiffness is 6000/0.200 = 30,000 N/mm. Multiply by L/E to obtain 200 mm².')],
       'The implied axial strain is 0.000400.'),
-    decide('A continuous-area tie is controlled only by a prescribed extension under force. Length and load are fixed. Which property should be maximized to minimize mass?',[
+    decide('An axial tie has fixed length and tensile load. Its uniform cross-sectional area is free to vary and its only constraint is a maximum elastic extension. Which property should be maximized for least mass?',[
       ['E divided by density','Substitution of the area bound leaves the inverse of this ratio in the mass.'],['Permissible stress alone','Changing strength need not affect elastic stretch.'],['Density divided by E','This quantity is proportional to mass under the stated constraint.']],0,'Eliminate area from ρAL using the active constraint.',[
       t('Mass is a positive common factor times ρ/E. Maximizing E/ρ therefore minimizes mass.')],
       'Changing the type of loading changes the ranking problem.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Select from two stock lists','A uniform 600 mm tie carries 9.00 kN in tension with an extension limit of 0.400 mm. Material A has E = 200 GPa, S = 180 MPa and ρ = 7800 kg/m³. Material B has E = 75 GPa, S = 120 MPa and ρ = 3000 kg/m³. Both are available in 60, 80, 160 and 200 mm². Use nominal properties for a preliminary comparison and neglect connections.',
     ['Find continuous area bounds and the lightest listed size for each material.','Check stress and extension at the chosen sizes and compare masses.','If the extension limit becomes 0.450 mm, repeat the choice and describe one property check before procurement.'],
     [t('For A, the bounds are 50.0 and 67.5 mm², requiring 80 mm² from stock. For B they are 75.0 and 180 mm², requiring 200 mm².'),
-     t('A has 112.5 MPa, 0.3375 mm extension and 374.4 g mass. B has 45 MPa, 0.360 mm and 360.0 g. B is lighter with the original limit.'),
+     t('A has 112.5 MPa, 0.3375 mm extension and 374.4 g mass. B has 45 MPa, 0.360 mm and 360.0 g. B is lighter with the original stock and limit. With continuously variable area, however, A at 67.5 mm² weighs 315.9 g and B at 180 mm² weighs 324.0 g. Rounding to stock costs A the larger mass penalty.'),
      t('At 0.450 mm the stiffness bounds drop to 60 and 160 mm², both available. The masses become 280.8 and 288.0 g, respectively. The stock size changes reverse the ranking. A is now lighter. For either new size the nominal extension uses the entire allowance, so a lower-bound modulus and actual area tolerance matter before release.')]),
   readings:[reading("DoITPoMS · Introduction to Mechanical Properties of Materials","https://www.doitpoms.ac.uk/tlplib/mechanical_properties/index.php",'Locate the part of a stress–strain curve used to find elastic modulus.'),reading("DoITPoMS · Introduction To Anisotropy","https://www.doitpoms.ac.uk/tlplib/anisotropy/index.php",'Explain why the material axes should be identified on a test report.')]
 } satisfies Week

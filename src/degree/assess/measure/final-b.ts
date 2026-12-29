@@ -39,8 +39,8 @@ export default {
       prompt:'A micrometer certificate gives a reference correction at 20 °C and an expanded uncertainty with coverage factor 2. A team measures a warm aluminum bar at unknown temperature. The target is the length the bar would have at 20 °C with no applied load. Which claim is supported?',
       correct:0,
       options:[
-        {text:'The reference correction alone leaves a thermal contribution that needs a temperature estimate or a defensible bound.',feedback:'The instrument comparison does not determine the thermal state of this bar.'},
-        {text:'Applying the signed correction necessarily recovers the target length.',feedback:'A correction to the instrument cannot undo unknown expansion of the workpiece.'},
+        {text:'Thermal expansion still requires a quantified allowance.',feedback:'The instrument comparison does not determine the thermal state of this bar.'},
+        {text:'The corrected indication equals the target length.',feedback:'A correction to the instrument cannot undo unknown expansion of the workpiece.'},
         {text:'Doubling the number of readings halves the thermal correction.',feedback:'Repeated measurements at the same temperature preserve the systematic expansion.'},
         {text:'The certificate’s stated uncertainty covers the entire use condition by definition.',feedback:'The certificate applies to its specified calibration conditions. The reported measurand has an additional reference-temperature requirement.'},
       ],
@@ -60,7 +60,7 @@ export default {
         {text:'Both offset and gain errors cancel.',feedback:'A common multiplier factors out of a difference and remains on the pressure difference.'},
         {text:'Both offset and gain errors double.',feedback:'Subtraction eliminates an identical additive contribution.'},
         {text:'Only an additive offset remains.',feedback:'The common offset enters with opposite algebraic signs.'},
-        {text:'The common offset cancels, and the pressure difference retains the fractional gain error.',feedback:'The multiplier acts on the entire pressure difference.'},
+        {text:'Offset cancels with gain error left over.',feedback:'The multiplier acts on the entire pressure difference.'},
       ],
       hint:'Subtract the two actual measurement equations before assigning uncertainty components.',
       solution:[
@@ -105,9 +105,9 @@ export default {
       prompt:'A check standard has stable historical mean 20.000 mm and a fixed upper control limit of 20.006 mm. The next check reads 20.008 mm. Production parts have a separate specification of 20.000 ± 0.050 mm. A prespecified rule flags a single check above the historical upper limit. What is the appropriate inference?',
       correct:2,
       options:[
-        {text:'The check is ordinary because 20.008 mm lies inside product tolerance.',feedback:'The reference series and production parts answer different questions. Use the historical control rule for the standard.'},
-        {text:'All production parts measured since the previous check definitely fail.',feedback:'A reference signal warrants investigation. It supplies no exact values for the affected parts.'},
-        {text:'The reference rule signals a change to investigate. The affected production decisions need review.',feedback:'The observed reference value exceeds its own fixed limit, independent of product limits.'},
+        {text:'The product tolerance makes 20.008 mm an ordinary check.',feedback:'The reference series and production parts answer different questions. Use the historical control rule for the standard.'},
+        {text:'Reject the production lot measured since the previous check as out of tolerance.',feedback:'A reference signal warrants investigation. It supplies no exact values for the affected parts.'},
+        {text:'Review decisions affected by the reference deviation.',feedback:'The observed reference value exceeds its own fixed limit, independent of product limits.'},
         {text:'Recompute the limit including this result before deciding whether it signals.',feedback:'Changing the prespecified limit after seeing the observation invalidates this control decision.'},
       ],
       hint:'Identify what was measured and what population supplied the limit.',
@@ -182,12 +182,12 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'A load platform has two calibrated vertical reaction cells spaced 0.60 m apart. It is tared with no object. A static downward force is applied between the cells with negligible horizontal load. The point of application shifts between measurements. Which reduction recovers force while providing a check on load position?',
+      prompt:'Two vertical reaction cells 0.60 m apart fully support a platform. After taring, one downward force is applied between them at a variable position. Neglect other loads. Which reduction gives force and distance from the left cell?',
       correct:2,
       options:[
         {text:'Double the higher reading and locate the load over that cell.',feedback:'The more heavily loaded cell can carry less than the full force. Doubling it overestimates an off-center load.'},
         {text:'Use the difference as force and the sum as the moment about the left cell.',feedback:'The difference describes imbalance. A moment requires a distance factor.'},
-        {text:'Add the two readings for force and divide the right reaction moment by their sum for position from the left.',feedback:'Vertical equilibrium and moment equilibrium provide independent relations.'},
+        {text:'Sum both readings and divide the right reading times 0.60 m by that sum.',feedback:'Vertical equilibrium and moment equilibrium provide independent relations.'},
         {text:'Use the mean reading as force and infer a central load whenever the sum repeats.',feedback:'Equal resultant loads can have different positions and reaction splits.'},
       ],
       hint:'Write two static equilibrium equations, one for force and one for moment.',
@@ -222,6 +222,7 @@ export default {
       ],
       hint:'Collect powers of the single uncertain density in the ratio.',
       solution:[
+        {text:'Let the density estimate move upward by a small fraction. The differential-meter estimate falls by half that fraction and the collection estimate falls by the full fraction. The same error drives both changes, so combine their signed sensitivities first.',math:String.raw`d\ln(Q_1/Q_2)=d\ln Q_1-d\ln Q_2=(-\tfrac12+1)\,d\ln\rho`},
         {text:'The ratio has a positive square-root dependence on the common density.',math:String.raw`\frac{Q_1}{Q_2}=\frac{Ct\sqrt{\Delta p}}{m}\rho^{1/2}`},
         {text:'Its logarithmic sensitivity to density is one half.',math:String.raw`u_r(Q_1/Q_2)=\tfrac12(1.6\%)=0.80\%`},
       ],
@@ -229,10 +230,10 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A four-channel acquisition chain digitizes channels sequentially at a fixed aggregate rate of 40,000 conversions/s, cycling through channels once in order. There is no simultaneous hold. Each channel can carry signals above its own Nyquist frequency. Which assumption is justified?',
+      prompt:'A converter takes one uniformly spaced sample at a time, cycling in order through four input channels at 40,000 conversions/s in total. Here a conversion is any one reading on the shared converter. There is no simultaneous hold. Each channel can contain frequencies above its own Nyquist limit. What follows?',
       correct:0,
       options:[
-        {text:'Each channel is sampled at 10 kHz and adjacent channels carry 25 μs of timing skew.',feedback:'One conversion occurs every 25 μs, with four conversions per channel revisit.'},
+        {text:'Each channel gets 10 kHz with 25 μs between successive conversions.',feedback:'One conversion occurs every 25 μs, with four conversions per channel revisit.'},
         {text:'Each channel is sampled at 40 kHz with zero skew.',feedback:'The aggregate rate is shared among four channels.'},
         {text:'Each channel is sampled at 10 kHz with simultaneous acquisition of all four samples.',feedback:'Sequential conversion without a simultaneous hold assigns distinct times.'},
         {text:'Digital low-pass filtering alone can recover all out-of-band tones after sampling.',feedback:'A tone that folds onto a wanted component cannot generally be separated from it by filtering the sampled record.'},
@@ -240,6 +241,7 @@ export default {
       hint:'Write the sequence of acquisition times for the first five conversions.',
       solution:[
         {text:'The converter interval follows from the aggregate rate.',math:String.raw`\Delta t=1/40000=25\ \mathrm{\mu s}`},
+        {text:'Label the channels A through D. Adjacent conversions are 25 μs apart, while two samples of A are 100 μs apart. The latter interval controls aliasing on A.',math:String.raw`\begin{array}{c|ccccc}\text{channel}&A&B&C&D&A\\t\ (\mu\mathrm s)&0&25&50&75&100\end{array}`},
         {text:'The sequence returns to the first channel after four intervals. The channel Nyquist frequency is 5 kHz.',math:String.raw`f_{s,\rm ch}=1/(4\Delta t)=10000\ \mathrm{Hz}`},
       ],
       check:'An analog anti-alias strategy must account for the slower per-channel rate and the timing offsets between channels.',
@@ -302,6 +304,7 @@ export default {
       hint:'Recover the true peak displacement along motion before converting to an acceleration RMS.',
       solution:[
         {text:'The projected peak is 0.20 mm. Undo the cosine projection and convert millimeters to meters.',math:String.raw`X=0.00020/\cos30^\circ`},
+        {text:'For a harmonic x = X sin(ωt), differentiating twice introduces a minus sign and two factors of angular frequency. The sign reverses phase and disappears on squaring for RMS. Use radians per second for ω.',math:String.raw`\ddot x=-\omega^2 X\sin(\omega t),\qquad \omega=2\pi f`},
         {text:'Twice differentiate the sinusoid and divide the peak by √2.',math:String.raw`a_{\rm rms}=(2\pi\cdot35)^2X/\sqrt2=7.897\ \mathrm{m/s^2}`},
       ],
       check:'An aligned sensor sees more acceleration than a sensor along the original displacement probe axis.',

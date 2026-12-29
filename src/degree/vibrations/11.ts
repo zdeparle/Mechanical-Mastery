@@ -55,7 +55,7 @@ export default {
       ],check:'The corresponding peak-to-peak motion is 16 mm.'},
     {kind:'choice',correct:1,options:[
         {text:'Yes. A zero in the steady response forces zero motion at all times.',feedback:'The forced component does not generally satisfy the initial state by itself.'},
-        {text:'No. The initial state can require both free modes in addition to the forced solution.',feedback:'In the absence of dissipation these components can persist.'},
+        {text:'No. Free modes can be present during startup.',feedback:'In the absence of dissipation these components can persist.'},
         {text:'Yes. An undamped attachment dissipates the startup energy instantly.',feedback:'The ideal spring and mass store energy without removing it.'},
       ],prompt:'A test starts an undamped tuned system abruptly from rest at the nominal cancellation frequency. Is the primary guaranteed to stay still from the first instant?',hint:'Separate a sinusoidal particular solution from the homogeneous motion required by initial conditions.',
       solution:[

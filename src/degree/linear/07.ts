@@ -40,7 +40,7 @@ export default {
       title: 'Track each row operation',
       steps: [
         {
-          text: 'Row replacement by adding a multiple of another row leaves the determinant unchanged. The extra contribution contains a repeated row. Swapping two rows reverses its sign. Multiplying one row by a factor multiplies the determinant by that factor.',
+          text: 'The same alternating and linear rules apply to rows because transposition leaves the determinant unchanged. For an addition such as row two plus three times row one, expansion in row two gives the original determinant plus three times a determinant with equal first and second rows. The extra term vanishes. Swapping two rows reverses its sign. Multiplying one row by a factor multiplies the determinant by that factor.',
         },
         {
           text: 'The determinant of a triangular matrix is the product of its diagonal. In a pivoted factorization PA = LU with unit lower L, each interchange contributes a sign while the pivots supply the magnitude and their own signs.',
@@ -170,7 +170,7 @@ export default {
     {
       kind: 'number',
       prompt:
-        'A planar mapping sends the two unit coordinate vectors to (1, 4) and (3, 2), respectively. Find its signed area factor.',
+        'A linear map of the plane sends the two unit coordinate vectors to (1, 4) and (3, 2), respectively. Find its signed area factor.',
       label: 'Signed determinant',
       unit: '',
       value: -10,
@@ -179,10 +179,10 @@ export default {
         { value: 10, feedback: 'Ten gives the magnitude. The ordered image pair reverses orientation.' },
         { value: 14, feedback: 'The two cross products enter with opposite signs.' },
       ],
-      hint: 'Use the images as columns in the stated order.',
+      hint: 'Treat the mapping as linear, so the two given images supply its columns in order.',
       solution: [
         {
-          text: 'Multiply diagonally and subtract the off-diagonal product.',
+          text: 'For the linear map, multiply diagonally and subtract the off-diagonal product. A general nonlinear map would require local derivative information to determine its signed area factor.',
           math: String.raw`1(2)-3(4)=-10`,
         },
       ],
@@ -218,17 +218,17 @@ export default {
         'A numerical solver reports a very small nonzero determinant for a square stiffness matrix. Which question is most useful before concluding that the system is nearly singular?',
       options: [
         {
-          text: 'What units and scaling were used, and how different are the largest and smallest directional gains?',
+          text: 'How do directional gains compare after scaling?',
           feedback:
             'Uniform scaling affects the determinant strongly. Directional gain ratios expose sensitivity after the coordinates are scaled meaningfully.',
         },
         {
-          text: 'Is the determinant positive?',
+          text: 'Is the determinant positive in the chosen units?',
           feedback:
             'A sign by itself does not reveal how close the matrix is to losing an independent direction.',
         },
         {
-          text: 'Would transposing make the determinant larger?',
+          text: 'Does taking the transpose increase its magnitude?',
           feedback: 'Transpose preserves determinant exactly.',
         },
       ],
@@ -257,7 +257,7 @@ export default {
         text: 'The determinant is 0.20(−0.15) − 0.03(0.02) = −0.0306 mm² per square pixel. The coordinate map reverses orientation. The unsigned area is 122.4 mm².',
       },
       {
-        text: 'Translation shifts the polygon without changing area. Doubling both pixel coordinates halves each coefficient of the physical map. Its determinant becomes −0.00765 mm² per new square pixel.',
+        text: 'Translation shifts the polygon without changing area. If u′ = 2u and v′ = 2v, substitute u = u′/2 and v = v′/2. The new matrix rows are (0.10, 0.015) and (0.010, −0.075) in millimeters per new pixel. The physical translation is unchanged. The determinant becomes −0.00765 mm² per new square pixel.',
       },
       {
         text: 'The numerical image area becomes 16000 square pixels. The new product is still 122.4 mm². Omitting the off-diagonal product gives 120 mm², low by 2.4/122.4 ≈ 1.96%.',

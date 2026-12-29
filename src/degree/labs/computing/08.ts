@@ -98,7 +98,7 @@ export default {
           'The +9 and −9 ns errors both exceed 8 ns.',
         ],
         [
-          'Yes, an overall RMS below 8 ns overrides the individual readings.',
+          'Yes, the pooled RMS of all twelve events is below 8 ns.',
           'The pooled statistic answers a different question and mixes calibration with verification.',
         ],
       ],

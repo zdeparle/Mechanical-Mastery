@@ -190,7 +190,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
     {
       kind: 'choice',
       prompt:
-        'An off-grid tone produces a low reading from the largest bin after the correct coherent gain is applied. Which change directly tests this remaining bias for a stationary source?',
+        'A stationary sine lies between two interior frequency bins. Its strongest bin reads low despite the correct window gain adjustment. Which change directly checks for bias from the frequency offset?',
       hint: 'Consider where the sinusoid lies relative to the frequency grid.',
       options: [
         {
@@ -198,7 +198,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
           feedback: 'The first correction already accounts for the window sum.',
         },
         {
-          text: 'Select a record spanning a whole number of tone periods and compare the recovered amplitude.',
+          text: 'Compare with a whole number of periods in the record.',
           feedback:
             'Placing the tone on the grid removes the original offset for an isolated interior component.',
         },

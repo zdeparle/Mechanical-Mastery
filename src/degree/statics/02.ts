@@ -24,7 +24,7 @@ export default {
     ]},
     {title:'Carry one interaction into the next free body',steps:[
       {text:'In a light, straight tie between two rings, one tension magnitude acts at both ends. Use opposite directions on the two joint diagrams. A light cord routed over an ideal frictionless pulley also transmits equal tension, but its direction can change.'},
-      {text:'Separate cables attached to the same ring do not automatically share a tension. Solve for each unless a connection enforces equality. A movable pulley carried by two spans receives their vector sum. Only parallel spans give twice the tension magnitude.'},
+      {text:'Separate cables attached to the same ring do not automatically share a tension. Solve for each unless a connection enforces equality. A movable pulley carried by two spans receives their vector sum. If the outgoing spans enclose angle φ, their equal pulls have opposite transverse components about the bisector. The resultant has magnitude 2T cos(φ/2). It reaches 2T only for spans pointing the same way.'},
       {text:'For a network, begin at a joint with enough independent force directions to solve the unknowns. Transfer the shared forces to the next joint and check the whole assembly. Internal ties vanish from the external sum. That cancellation is why an overall balance alone can miss a local mismatch.'},
     ]},
   ],
@@ -57,12 +57,12 @@ export default {
         {text:'The diagonal’s vertical fraction is 4/5. A total of 600 N supplies 480 N upward.'},
         {text:'The leftward component is 3/5 of 600 N. The horizontal tie must supply 360 N rightward.'},
       ],check:'The ratio of the two known components is 360/480 = 3/4, matching the diagonal geometry.'},
-    {kind:'choice',prompt:'Three independent cables leave a point along different directions, all lying in the horizontal plane. The point also carries a downward load. No other support acts. Which conclusion follows?',
+    {kind:'choice',prompt:'Three separate cables leave a point along different directions, all lying in the horizontal plane. The point also carries a downward load. No other support acts. Which conclusion follows?',
       options:[
-        {text:'Three unknown tensions guarantee a unique solution.',feedback:'Count the independent force directions. Each vertical direction cosine is zero.'},
-        {text:'At least one cable must have zero tension and the others can balance the load.',feedback:'Eliminating a horizontal cable cannot create the missing vertical component.'},
-        {text:'No set of cable tensions can balance this load at the stated position.',feedback:'Even unlimited horizontal tension has no vertical component. The vertical equation cannot close.'},
-      ],correct:2,hint:'Write only the vertical equilibrium equation before solving anything else.',
+        {text:'There is a unique balancing set of three tensions.',feedback:'Count the independent force directions. Each vertical direction cosine is zero.'},
+        {text:'Two tensions balance the load with one cable slack.',feedback:'Eliminating a horizontal cable cannot create the missing vertical component.'},
+        {text:'No set of cable tensions balances the load.',feedback:'Even unlimited horizontal tension has no vertical component. The vertical equation cannot close.'},
+      ],correct:2,hint:'The cables have separate tensions. Their directions may still be linearly dependent. Examine the vertical equilibrium equation first.',
       solution:[
         {text:'Every tension contributes zero in the vertical equation. The equation would require the downward load itself to vanish.'},
         {text:'The point might settle lower and develop inclined cable directions. That would change the specified geometry.'},
@@ -78,7 +78,7 @@ export default {
   ],
   assignment:{
     title:'Keep both suspended rings on their marks',
-    brief:'Two massless rings A and B lie at (0, 0) and (4, 0) m. A horizontal light tie joins them. A cable leads from A to the fixed left anchor at (−3, 4) m. Another leads from B to the right anchor at (8, 3) m. Ring A carries 800 N downward. Ring B initially carries 450 N downward and later 500 N. Assume straight taut cables and no other forces unless a restraint is explicitly added. The right cable tension limit for this exercise is 800 N.',
+    brief:'Two massless rings A and B lie at (0, 0) and (4, 0) m. A horizontal light tie joins them. A cable leads from A to the fixed left anchor at (−3, 4) m. Another leads from B to the right anchor at (8, 3) m. Ring A carries 800 N downward. Ring B initially carries 450 N downward and later 500 N. Treat the tie and cables as straight, taut and inextensible, with negligible weight. Include only the stated loads and any restraint explicitly added. The right cable tension limit for this exercise is 800 N.',
     deliverables:[
       'Solve both initial joint balances independently. Verify that the two inferred tie tensions agree.',
       'At the new load, find the extra horizontal restraint needed at B to keep the original positions. Check whether a restraint rated at 80 N would satisfy all stated limits.',
@@ -86,7 +86,7 @@ export default {
     ],
     review:[
       {text:'The left cable needs 1000 N to lift 800 N, leaving a 600 N tie tension. With a 450 N downward load the right cable carries 750 N and also requires 600 N horizontally.'},
-      {text:'With 500 N at B, the unchanged right geometry requires 833.33 N tension and supplies 666.67 N rightward. A leftward restraint of 66.67 N would close the force balance. The restraint fits its rating but the right cable exceeds 800 N.'},
+      {text:'The load at A is unchanged, so the tie still carries 600 N. With 500 N at B the right cable needs T = 500/(3/5) ≈ 833.33 N. Its horizontal component is (4/5)T ≈ 666.67 N to the right. Subtract the 600 N from the tie to get the required 66.67 N restraint to the left. The restraint fits its rating but the right cable exceeds 800 N.'},
       {text:'Without restraint the right cable must supply (600, 500) N. Rise over run must be 5/6. The 4 m run requires a rise of 10/3 m and a cable length of about 5.207 m.',math:String.raw`T_R=\sqrt{600^2+500^2}\,\mathrm N\approx781.02\,\mathrm N`},
       {text:'The revised geometry meets the right-cable criterion. If the original cable length were fixed at 5 m, moving the anchor upward alone could not preserve the two marked positions.'},
     ],

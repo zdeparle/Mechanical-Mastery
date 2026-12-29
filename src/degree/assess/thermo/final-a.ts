@@ -84,7 +84,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A steady adiabatic compressor and a steady adiabatic turbine are each compared with their own isentropic reference at the measured outlet pressure. Each efficiency is 0.80, and mechanical-energy changes are negligible. How does the actual outlet enthalpy compare with its reference in each device?',
+      prompt:'A steady adiabatic compressor and turbine each have isentropic efficiency 0.80 relative to their own inlet state and outlet pressure. Neglect changes in kinetic and gravitational energy. How do actual outlet enthalpies compare with their isentropic references?',
       correct:2,
       options:[
         {text:'Lower for both devices',feedback:'A turbine with a smaller enthalpy drop leaves more enthalpy at its exhaust. A compressor needs a larger rise.'},
@@ -216,8 +216,8 @@ export default {
       options:[
         {text:'Exactly 85 kW crosses the separating wall into the cold stream.',feedback:'The loss location is not specified. The complete boundary does not determine the internal wall duty.'},
         {text:'A net heat rate of 7 kW leaves the complete exchanger.',feedback:'The incoming enthalpy rate exceeds the outgoing enthalpy rate by 7 kW. The boundary must reject the difference.'},
-        {text:'The shell must be storing energy at 7 kW.',feedback:'Steady operation excludes a systematic change of shell energy.'},
-        {text:'No heat crosses the outside because the two streams do not mix.',feedback:'Physical separation prevents mass exchange between streams. The shell can still exchange heat with its surroundings.'},
+        {text:'The shell is storing energy at 7 kW.',feedback:'Steady operation excludes a systematic change of shell energy.'},
+        {text:'The lack of mixing rules out external heat transfer.',feedback:'Physical separation prevents mass exchange between streams. The shell can still exchange heat with its surroundings.'},
       ],
       hint:'Cancel internal transfers when summing the two stream balances. Retain only what crosses the complete boundary.',
       solution:[
@@ -293,10 +293,10 @@ export default {
       prompt:'In a simple vapor-compression loop the condenser delivers subcooled liquid to a steady insulated expansion valve. Outlet pressure equals evaporator pressure. Velocity changes, height differences and shaft work are negligible. Which procedure identifies the state entering the evaporator?',
       correct:0,
       options:[
-        {text:'Use condenser exit enthalpy and evaporator pressure to locate the valve outlet.',feedback:'The valve conserves specific enthalpy under the stated conditions. Comparing that value with low-side saturation data determines the phase.'},
+        {text:'Use condenser-exit enthalpy together with evaporator pressure.',feedback:'The valve conserves specific enthalpy under the stated conditions. Comparing that value with low-side saturation data determines the phase.'},
         {text:'Hold condenser exit temperature fixed when pressure falls.',feedback:'An isenthalpic real-fluid throttle can change temperature as the pressure changes.'},
         {text:'Set entropy equal at the two ends of the expansion valve.',feedback:'An insulated valve can generate entropy. Insulation alone does not impose an isentropic path.'},
-        {text:'Assign zero quality at evaporator pressure because the inlet is a liquid.',feedback:'A pressure decrease can flash some liquid into vapor. Quality must follow from the low-side property data.'},
+        {text:'Treat the evaporator inlet as saturated liquid.',feedback:'A pressure decrease can flash some liquid into vapor. Quality must follow from the low-side property data.'},
       ],
       hint:'Close the valve energy balance first. Then identify which downstream table and column to use.',
       solution:[

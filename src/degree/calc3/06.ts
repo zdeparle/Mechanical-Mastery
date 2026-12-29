@@ -43,7 +43,7 @@ export default {
           math: String.raw`2\Delta f\approx f_{xx}h^2+2f_{xy}hk+f_{yy}k^2`,
         },
         {
-          text: 'Completing the square reveals whether both squared terms favor the same sign. Define the Hessian determinant D.',
+          text: 'For fₓₓ nonzero, collect the quadratic as fₓₓ(h + fₓᵧk/fₓₓ)² + (D/fₓₓ)k² using the determinant D below. For fₓₓ = 0 and fₓᵧ nonzero, holding a small nonzero k and varying h relative to it gives both signs. This explains why a negative determinant still signals a saddle in that case.',
           math: String.raw`D=f_{xx}f_{yy}-f_{xy}^2`,
         },
         {
@@ -58,7 +58,7 @@ export default {
       title: 'When an equality restricts the direction',
       steps: [
         {
-          text: 'Consider the smooth constraint g(x,y) = c where its gradient is nonzero. Any tangent direction to this curve is perpendicular to that gradient. At a constrained extremum the objective cannot increase to first order in either tangent direction.',
+          text: 'Consider the smooth constraint g(x,y) = c where its gradient is nonzero. Any tangent direction to this curve is perpendicular to that gradient. At an extremum on a smooth part of the constraint with both directions available, the derivative along the curve must vanish. A nonzero derivative would give ascent in one direction and descent in the other.',
         },
         {
           text: 'Both gradients must lie on the line normal to the constraint, including the possibility of a zero objective gradient. Solve for coordinates and multiplier together.',
@@ -118,7 +118,7 @@ export default {
           math: String.raw`3=\lambda x/2,\qquad4=2\lambda y`,
         },
         {
-          text: 'Since λ cannot vanish, substitute x = 6/λ and y = 2/λ in the ellipse equation. This gives λ² = 13. The positive root supplies the maximum.',
+          text: 'Since λ cannot vanish, substitute x = 6/λ and y = 2/λ into the constraint. This gives (9 + 4)/λ² = 1. The objective at either candidate is 26/λ, so comparing the two signs selects λ = √13 for the maximum.',
           math: String.raw`f_{\max}=\frac{18+8}{\sqrt{13}}=2\sqrt{13}`,
         },
         {
@@ -216,7 +216,7 @@ export default {
           feedback: 'Neither fourth power can become negative. No direction gives a lower value.',
         },
         {
-          text: 'No extremum can be classified because the determinant vanishes.',
+          text: 'Its classification remains open.',
           feedback: 'The Hessian test alone is silent. The exact expression still supplies an inequality.',
         },
         {
@@ -284,7 +284,7 @@ export default {
         text: 'Area decreases until b³ = 16 and increases thereafter. The unrestricted side is about 2.520 dm and height is half that, about 1.260 dm. Area is about 19.0488 dm².',
       },
       {
-        text: 'The height cap requires b ≥ √8 dm. This lies on the increasing branch, so choose b = √8 dm and h = 1 dm. Area becomes 8 + 4√8 ≈ 19.3137 dm². The penalty is about 1.39%.',
+        text: 'The height cap requires b ≥ √8 dm. This lies on the increasing branch, so choose b = √8 dm and h = 1 dm. Area becomes 8 + 4√8 ≈ 19.3137 dm². Use the unrestricted area as the reference. Dividing the area increase of about 0.26490 dm² by 19.0488 dm² and multiplying by 100 gives a penalty of about 1.39%.',
       },
       {
         text: 'Keeping the original base while cutting height to one would give about 6.35 liters. The smaller capacity breaks the equality constraint.',

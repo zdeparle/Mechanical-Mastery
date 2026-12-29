@@ -55,7 +55,7 @@ export default {
       ],check:'The in-range midpoint reconstruction error is bounded by 0.250 mV before other contributions.'},
     {kind:'choice',correct:1,options:[
         {text:'A single constant amplifier offset.',feedback:'A constant offset would produce the same sign for the same target voltage.'},
-        {text:'Incomplete charging of the converter’s sampling capacitor.',feedback:'The capacitor starts on opposite sides of 1 V in the two cases and approaches the new value over time.'},
+        {text:'Incomplete capacitor settling.',feedback:'The capacitor starts on opposite sides of 1 V in the two cases and approaches the new value over time.'},
         {text:'An incorrect code-bin scale alone.',feedback:'A fixed scale error cannot distinguish the two preceding channels.'},
       ],prompt:'A constant 1 V input reads high after a 3 V channel and low after a 0 V channel. Both errors shrink when the acquisition interval is doubled. Which model best fits these tests?',hint:'Ask what carries a signed dependence on the previous measurement.',
       solution:[

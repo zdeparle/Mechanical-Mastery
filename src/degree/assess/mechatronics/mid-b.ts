@@ -10,7 +10,7 @@ export default {
       correct:1,
       options:[
         {text:'The command and encoder values exported at greater numerical precision.',feedback:'Printing more digits leaves the specimen-to-encoder relationship unobserved.'},
-        {text:'A synchronized independent specimen-to-datum measurement with its uncertainty stated.',feedback:'This measures the required physical coordinate at the specified event.'},
+        {text:'An independent specimen-to-datum reading at exposure, with uncertainty.',feedback:'This measures the required physical coordinate at the specified event.'},
         {text:'A nominal conversion from motor counts to millimeters and the stored target.',feedback:'That repeats the nominal estimate without testing the physical transformation.'},
         {text:'A second target comparison after the mechanism has settled.',feedback:'A later estimate may miss both mechanical error and motion during the exposure.'},
       ],
@@ -32,6 +32,7 @@ export default {
       ],
       hint:'After extending the response window, count releases again on the new interval.',
       solution:[
+        {text:'The 45 μs of blocking and handler work already covers releases at 0 and 25 μs. Their execution can extend the window past the next release. Count higher-priority jobs again after every extension, keeping the original 45 μs as the base.',math:String.raw`N(R)=\#\{j\ge0:25j<R,\ j\text{ an integer}\}=\lceil R/25\rceil`},
         {text:'Start with 45 microseconds.',math:String.raw`R_1=45+8(2)=61,\qquad R_2=45+8(3)=69`},
         {text:'Confirm that the latest window is stable.',math:String.raw`R_3=45+8\lceil69/25\rceil=69\ \mu\mathrm s`},
       ],
@@ -79,6 +80,7 @@ export default {
       ],
       hint:'Translate both events to a common time base before maximizing their separation.',
       solution:[
+        {text:'A clock that runs ahead shows a larger number for the same instant. Subtract its lead to express a B reading on clock A. The update at 818.0 ms therefore falls between 815.0 and 816.0 ms on A.',math:String.raw`B=A+b,\qquad 2.0\le b\le3.0\quad\text{in ms}`},
         {text:'For offset b, convert the update into the A time base.',math:String.raw`t_{\rm use,A}=818.0-b,\quad a=11.5-b\ \mathrm{ms}`},
         {text:'Select the offset that makes age largest.',math:String.raw`a_{\max}=11.5-2.0=9.5\ \mathrm{ms}`},
       ],
@@ -94,6 +96,7 @@ export default {
       ],
       hint:'Find both electrical current bounds and then form the mechanical balance.',
       solution:[
+        {text:'At steady current the winding inductance needs no voltage. The rotating motor already accounts for 14.4 V. Any remaining voltage must cover resistance, and the independent current ceiling also applies.',math:String.raw`Ri=V-k_e\omega\le20-14.4=5.6\ \mathrm V,\qquad i\le5\ \mathrm A`},
         {text:'Use the voltage remaining above back emf.',math:String.raw`i_{\max}=\min(5,(20-0.060\cdot240)/1.6)=3.5\ \mathrm A`},
         {text:'Deduct the resisting torque.',math:String.raw`\tau_L=0.060(3.5)-0.030=0.180\ \mathrm{N\,m}`},
       ],
@@ -151,7 +154,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A signed transducer gives −0.20 to +0.35 V. An amplifier produces 1.40 V plus gain times the input. The permitted output interval is 0.10 to 3.15 V. Find the largest nonnegative gain in V/V that keeps both extremes inside the permitted interval.',
-      label:'Maximum gain (V/V)', unit:'', value:5, abs:0.001,
+      label:'Maximum gain', unit:'V/V', value:5, abs:0.001,
       slips:[
         {value:6.5,feedback:'This gain just meets the low-end limit but exceeds the permitted positive output.'},
         {value:3.05/.55,feedback:'A span ratio would apply if you could recenter the amplifier. The offset is fixed.'},

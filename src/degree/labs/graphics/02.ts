@@ -50,7 +50,7 @@ export default {
     ]),
     decide('A release check requires all corresponding coordinates to agree within 0.25 mm after one shared template transformation. What disposition fits this evidence?',[
       ['Change the side translation to 57 mm and release.','The final row would agree while five previously consistent rows would miss by 3 mm.'],
-      ['Flag the sixth correspondence and compare it with the authoritative feature definition.','One local inconsistency remains after the global coordinate mapping.'],
+      ['Flag the sixth point for a feature check.','One local inconsistency remains after the global coordinate mapping.'],
       ['Reverse the sign of the vertical axis as well.','All reported elevations already agree. This would create additional discrepancies.']
     ],1,
       'Changing the origin moves every center at once.',[

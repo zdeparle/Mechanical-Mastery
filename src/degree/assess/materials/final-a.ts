@@ -121,7 +121,7 @@ export default {
       options:[
         {text:'Both phases carry equal stress as well as equal strain.',feedback:'Equal strain gives different stresses when the moduli differ.'},
         {text:'Force shares depend on the phase densities and volume fractions alone.',feedback:'Density can convert a mass ratio to volume. The phase stresses depend on stiffness.'},
-        {text:'Each phase carries force in proportion to its modulus times its area.',feedback:'A common strain makes phase force proportional to axial rigidity.'},
+        {text:'Added force in each phase scales with its modulus times area.',feedback:'A common strain makes phase force proportional to axial rigidity.'},
         {text:'Each phase takes extension in inverse proportion to its modulus.',feedback:'That rule is associated with equal stress in series. The common plate motion fixes both extensions.'},
       ],
       hint:'Write the constitutive relation inside each phase and convert the resulting stress to force.',
@@ -180,7 +180,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'During a tensile test a localized neck forms. After that point only the load, original cross section and overall gauge length versus time are recorded. Which result is still obtainable directly from these readings?',
+      prompt:'A tensile test reports original area and original gauge length. After a neck forms, only force and overall gauge length are tracked. What remains directly obtainable from these readings?',
       correct:1,
       options:[
         {text:'The true stress at the minimum section using uniform volume conservation',feedback:'Global elongation does not determine the minimum local area after necking.'},
@@ -279,9 +279,9 @@ export default {
       prompt:'A material follows an ideal spring and dashpot in series. A constant tensile stress is maintained for a finite hold and then removed instantaneously. Assume zero strain before loading. Which response follows after unloading?',
       correct:0,
       options:[
-        {text:'The spring strain recovers immediately and the dashpot extension remains.',feedback:'On unloading the common stress becomes zero. The dashpot then has zero strain rate.'},
+        {text:'Spring strain recovers immediately with permanent dashpot strain.',feedback:'On unloading the common stress becomes zero. The dashpot then has zero strain rate.'},
         {text:'All strain gradually recovers with the stress relaxation time.',feedback:'Exponential stress decay applies at imposed constant strain. This experiment prescribes stress.'},
-        {text:'All strain recovers instantly because the elements carry the same stress.',feedback:'The dashpot accumulates extension over the hold and cannot undo it in an instantaneous stress step.'},
+        {text:'Equal stress gives complete, immediate recovery.',feedback:'The dashpot accumulates extension over the hold and cannot undo it in an instantaneous stress step.'},
         {text:'Strain keeps increasing at the hold rate after removal.',feedback:'The ideal dashpot rate is proportional to its current stress, which is now zero.'},
       ],
       hint:'Separate the algebraic spring strain from the time integral of the dashpot strain rate.',

@@ -210,8 +210,8 @@ print(d, mean(d), round(stdev(d), 4))`,
           feedback: 'Pooling the totals erases which screen passed each item.',
         },
         {
-          text: 'The mean serial number of the screened items.',
-          feedback: 'A serial number is an identifier, not a paired response.',
+          text: 'Counts passing both screens and failing both screens.',
+          feedback: 'These pairs have the same outcome twice. They add nothing to the difference between the two pass counts.',
         },
         {
           text: 'Counts passing only the first and only the second screen.',

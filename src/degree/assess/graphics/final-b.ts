@@ -26,9 +26,9 @@ export default {
       correct:3,
       options:[
         {text:'One continuous freedom remains because there are two possible C locations.',feedback:'Two isolated feasible points do not form a continuous motion. The distances fix each branch locally.'},
-        {text:'The two radii must be incompatible because a valid sketch cannot have two solutions.',feedback:'The two 30 mm circles intersect in two points. Both satisfy the given distances exactly.'},
+        {text:'Two solutions indicate incompatible radii in the sketch.',feedback:'The two 30 mm circles intersect in two points. Both satisfy the given distances exactly.'},
         {text:'The fix is to duplicate both driving distances so the solver enforces them twice.',feedback:'Duplicate equations provide no new information about which side of the baseline is required.'},
-        {text:'The distances admit two discrete branches. Preserve the required side of AB through a suitable orientation relation or a checked branch condition.',feedback:'The dimensions determine the magnitude of the height. The sign needs explicit design intent or a rebuild check.'},
+        {text:'There are two discrete branches, so the required side of AB needs checking.',feedback:'The dimensions determine the magnitude of the height. The sign needs explicit design intent or a rebuild check.'},
       ],
       hint:'Intersect the two distance circles on paper and compare the signs of the two candidate heights.',
       solution:[
@@ -73,9 +73,9 @@ export default {
       prompt:'A scanning head must track a line on a moving strip. The acceptance requirement is a maximum tracking error of 0.20 mm at the specified travel speed, measured relative to a mark on the strip. An engineer reports only bench deflection under the correct static weight. What test most directly addresses the missing evidence?',
       correct:0,
       options:[
-        {text:'Record the head and strip mark synchronously through the specified speed profile and evaluate their relative error over the required interval.',feedback:'The reference, operating condition and time-dependent output match the tracking requirement.'},
+        {text:'Log head and strip mark together at speed and compare their relative travel errors.',feedback:'The reference, operating condition and time-dependent output match the tracking requirement.'},
         {text:'Repeat the static weight test on a stiffer bench and report the average over ten trials.',feedback:'This may improve repeatability of static deflection data but still leaves operating motion untested.'},
-        {text:'Measure only the unpowered carriage position relative to the floor.',feedback:'The floor is not the specified strip reference. A common rigid motion might be irrelevant to relative tracking.'},
+        {text:'Measure the unpowered carriage relative to the floor.',feedback:'The floor is not the specified strip reference. A common rigid motion might be irrelevant to relative tracking.'},
         {text:'Use a thicker mounting plate and infer tracking accuracy from its new thickness.',feedback:'Geometry alone does not establish the dynamic response of the head, joint and moving strip.'},
       ],
       hint:'Identify the two points whose relative motion matters. Check the load state and time dependence in each test proposal.',
@@ -91,9 +91,9 @@ export default {
       correct:1,
       options:[
         {text:'Accept the old results automatically since equal tolerance diameters define identical allowed regions.',feedback:'Equal diameters specify the same zone size. The datum change can move or reorient the zone on the actual part.'},
-        {text:'Check how the datum change alters the frame. Reevaluate retained measurements in the new setup when they contain sufficient information, otherwise remeasure the affected features.',feedback:'Prior evidence is reusable only to the extent it supports the revised reference frame and measurement rule.'},
-        {text:'Discard every measurement including independent size checks because a new revision cancels all data.',feedback:'An unaffected size result may still be applicable if the feature, part identity, method and conditions remain valid.'},
-        {text:'Subtract the difference between the two printed tolerance values from every old error.',feedback:'The two printed values are equal. A change of frame can affect coordinate components even at unchanged zone diameter.'},
+        {text:'Recheck the recorded geometry in the new frame and remeasure missing features.',feedback:'Prior evidence is reusable only to the extent it supports the revised reference frame and measurement rule.'},
+        {text:'Discard position and size results from the previous revision.',feedback:'An unaffected size result may still be applicable if the feature, part identity, method and conditions remain valid.'},
+        {text:'Subtract the printed tolerance difference from the previous position errors.',feedback:'The two printed values are equal. A change of frame can affect coordinate components even at unchanged zone diameter.'},
       ],
       hint:'Trace what physically locates each unit in the inspection setup for both revisions. Ask what information was retained beyond pass or fail.',
       solution:[
@@ -159,8 +159,8 @@ export default {
       ],
       hint:'Evaluate each gate as written. Keep missing evidence separate from a numerical result that meets a threshold.',
       solution:[
-        {text:'The first option exceeds the movement limit. The second has interference under the given fit criterion. The fourth has no completed clearance result for the required motion.'},
-        {text:'The third case meets all three limits at equality.',math:String.raw`0.00\ge0,\quad2.0\ge2.0,\quad0.08\le0.08`},
+        {text:'The 0.09 mm movement exceeds the limit. A −0.01 mm fit margin indicates interference. Installed-only tool clearance leaves service motion untested.'},
+        {text:'The case with zero fit margin meets all three limits at equality.',math:String.raw`0.00\ge0,\quad2.0\ge2.0,\quad0.08\le0.08`},
         {text:'Its lack of margin is still useful design information. A requirement for positive margin or an uncertainty guard would need separate justification.'},
       ],
       check:'A higher margin on one gate cannot compensate for a failed independent gate. Record each acceptance condition with its own evidence.',
@@ -186,7 +186,7 @@ export default {
       prompt:'Two ideal internal holes have identical size limits and basic coordinates on different parts. The same diameter position tolerance is printed on each. One uses the maximum material condition modifier and the other applies regardless of feature size. Both actual openings grow by 0.030 mm from their smallest permitted size while staying within size limits. Datums are fixed. Which comparison is correct?',
       correct:0,
       options:[
-        {text:'The first gains 0.030 mm of diametral position allowance. The second retains the printed allowance.',feedback:'For the specified internal feature the departure from the smallest size adds to the MMC position allowance. The other control stays fixed.'},
+        {text:'Only the first gains 0.030 mm of diametral position allowance.',feedback:'For the specified internal feature the departure from the smallest size adds to the MMC position allowance. The other control stays fixed.'},
         {text:'Both gain 0.030 mm because both have more physical clearance.',feedback:'A physical opening change affects mating clearance, but the extra geometric tolerance is available only under the stated material modifier.'},
         {text:'The first gains 0.060 mm because positional error is twice a radial shift.',feedback:'The input change is already a diameter difference. Doubling it again would overstate the bonus.'},
         {text:'The first loses 0.030 mm because a larger hole contains more material.',feedback:'A larger internal opening leaves less material. The maximum material condition occurs at the smaller permitted hole diameter.'},
@@ -233,8 +233,8 @@ export default {
       prompt:'A design family contains a rectangular sliding key and two holes. A customer parameter changes only the key’s length. The first hole stays 8 mm from the left end. The second must stay 18 mm from the right end. Both lie on the midwidth line, and the corner rounds change independently. Which feature plan best preserves this behavior?',
       correct:1,
       options:[
-        {text:'Pattern the second hole from the first at the original pitch and change only the extrusion length.',feedback:'A fixed pitch prevents the second hole from following the right end as the key length changes.'},
-        {text:'Reference both hole centers to stable end planes and the midwidth plane. Define the rounds separately and check the smallest permitted key.',feedback:'Each end offset survives a length edit. Independent round edits leave the locating references intact, subject to geometric feasibility.'},
+        {text:'Extend the extrusion and pattern the second hole from the first at the original pitch.',feedback:'A fixed pitch prevents the second hole from following the right end as the key length changes.'},
+        {text:'Locate from the two end planes and the midwidth plane independently of the rounds.',feedback:'Each end offset survives a length edit. Independent round edits leave the locating references intact, subject to geometric feasibility.'},
         {text:'Locate the second hole from the tangent point of a right-end corner round.',feedback:'The tangent point can move when the round changes even if the functional end plane stays fixed.'},
         {text:'Scale the completed model uniformly about the left end to obtain each new length.',feedback:'Scaling changes the hole diameters and both specified offsets as well as the length.'},
       ],
@@ -280,10 +280,10 @@ export default {
       prompt:'A rectangular face has a slight twist. In scaled coordinates its exact height is z = kxy with nonzero k. Every trace parallel to x and every trace parallel to y is individually straight. What does this establish about the entire face?',
       correct:3,
       options:[
-        {text:'It is flat since every sampled row and column is straight.',feedback:'Lines from different rows can have different slopes. Straight traces along two directions need not share a single plane.'},
+        {text:'The sampled rows and columns are straight, so the surface is flat.',feedback:'Lines from different rows can have different slopes. Straight traces along two directions need not share a single plane.'},
         {text:'A datum-relative control is required before flatness can be defined.',feedback:'Single-surface flatness can be evaluated with a freely oriented pair of parallel planes.'},
-        {text:'Its minimum flatness zone must have zero width because both pure second derivatives vanish.',feedback:'The mixed variation remains. An affine plane has constant slopes in both directions, a stronger condition.'},
-        {text:'Two families of straight traces can belong to a nonplanar surface. The full flatness zone still needs evaluation.',feedback:'At fixed y the x slope is ky. Different rows tilt differently and the diagonal z = kx² is curved.'},
+        {text:'Zero pure second derivatives imply a flatness zone of zero width.',feedback:'The mixed variation remains. An affine plane has constant slopes in both directions, a stronger condition.'},
+        {text:'The row slopes vary with y, so the surface is nonplanar.',feedback:'At fixed y the x slope is ky. Different rows tilt differently and the diagonal z = kx² is curved.'},
       ],
       hint:'Compare two distinct rows and then inspect the line y = x. Ask whether one plane can contain all the corner heights.',
       solution:[

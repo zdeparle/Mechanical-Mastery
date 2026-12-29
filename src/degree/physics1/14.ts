@@ -69,8 +69,8 @@ export default {
     {kind:'choice',prompt:'A microphone flush with the sealed, rigid end of an ideal air column reports a large pressure oscillation in a standing mode. Which motion of the adjacent air is consistent with this?',
       options:[
         {text:'Maximum longitudinal displacement at the wall',feedback:'The wall blocks normal motion. A large pressure variation can arise from a large spatial displacement gradient.'},
-        {text:'A pressure node and a displacement node together',feedback:'The microphone already detects a pressure oscillation. Inspect the displacement derivative near a rigid end.'},
-        {text:'Zero longitudinal displacement at the wall with compression of nearby air',feedback:'A rigid wall gives a displacement node and pressure antinode. Air next to that point can alternately compress and expand.'},
+        {text:'Coincident pressure and displacement nodes at the wall',feedback:'The microphone already detects a pressure oscillation. Inspect the displacement derivative near a rigid end.'},
+        {text:'A displacement node and a pressure antinode',feedback:'A rigid wall gives a displacement node and pressure antinode. Air next to that point can alternately compress and expand.'},
       ],correct:2,hint:'Distinguish the displacement itself from the rate at which it changes with position.',
       solution:[
         {text:'Air cannot pass through a stationary sealed wall. Its longitudinal displacement vanishes at that boundary.'},

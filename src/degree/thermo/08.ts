@@ -42,7 +42,7 @@ export default {
       t('The hot side releases 0.40 × 4.0 × 50 = 80 kW. The second stream gains 80 kW.')],
       'No heat has to cross the outer shell.'),
     decide('An insulated counterflow exchanger has a cold outlet warmer than the hot outlet. What should be checked first?',[
-      ['Reject the data by energy conservation alone.','An energy balance uses inlet and outlet rates on both sides.'],['Compare temperatures at each physical end and check both energy rates.','The outlets occur at opposite ends. A positive local driving difference can still exist.'],['Set both outlet temperatures equal.','A separating wall does not force the streams to equilibrate.']],1,'Place arrows on the two streams and pair the temperatures that share an end.',[
+      ['Reject both outlets and rerun the balances.','An energy balance uses inlet and outlet rates on both sides.'],['Check both end differences and energy rates.','The outlets occur at opposite ends. A positive local driving difference can still exist.'],['Set both outlets equal and solve again.','A separating wall does not force the streams to equilibrate.']],1,'Place arrows on the two streams and pair the temperatures that share an end.',[
       t('Compare hot inlet with cold outlet and hot outlet with cold inlet. Then verify the heat rates and conditions throughout the exchanger.')],
       'End checks are especially useful for constant-property sensible heat transfer.'),
     num('An initially evacuated rigid tank is filled adiabatically with a constant-property ideal gas supplied at 290 K. Take k = 1.40, negligible wall energy and negligible kinetic and potential contributions. Find settled temperature.','Tank temperature','K',406,.05,'Use u₂ = hin for this initially empty receiver.',[

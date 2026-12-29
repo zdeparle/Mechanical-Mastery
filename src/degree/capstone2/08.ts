@@ -42,7 +42,7 @@ export default {
     num('At one location e = −71 µm and the total comparison bound is 6 µm. Find the signed remaining margin below 80 µm after guarding.','Margin','μm',3,.001,'Take the absolute value before adding the bound.',[
       t('80 − (71 + 6) = 3 µm.')],'The complete interval fits inside tolerance.'),
     decide('All points meet the criterion only after subtracting the mean residual of each evaluation sheet. That adjustment is absent from the service procedure. What should be reported?',[
-      ['The original residuals govern acceptance. Show the adjusted pattern separately as a diagnostic.','A service step cannot be invented from evaluation answers.'],['Only adjusted values matter because they are smaller.','A real common shift would disappear.'],['The chart must be defective.','The difference between two analyses cannot establish that.']],0,'Ask which coordinate the archive receives.',[
+      ['Keep the original grade, using the adjusted data for diagnosis.','A service step cannot be invented from evaluation answers.'],['Grade the adjusted values to remove the shared displacement.','A real common shift would disappear.'],['Classify the chart itself as the cause of the failed points.','The difference between two analyses cannot establish that.']],0,'Ask which coordinate the archive receives.',[
       t('A future service alignment method would require its own definition and independent verification.')],'Preserve the unadjusted record.')
   ],
   assignment:assignment('Map the first qualification block','Three independent reseatings give left, center and right residuals in µm of (−25, 21, 76), (−21, 25, 80) and (−14, 32, 87). All comparisons have a 5 µm bound. The chart is independent. The R2 ceiling is 80 µm.',

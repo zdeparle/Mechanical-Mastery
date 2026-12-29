@@ -90,7 +90,7 @@ export default {
         {text:'They remain independent because independence holds within each group.',feedback:'The two conditional rates move together across order types. Mixing the groups can induce association.'},
         {text:'They have positive association because both are more common in the same group.',feedback:'For two groups the marginal covariance equals the product of the two positive rate shifts times the product of group shares.'},
         {text:'They become disjoint once order type is ignored.',feedback:'The urgent class has positive rates for both and independence within class, so it contributes jointly positive probability.'},
-        {text:'They must be negatively associated because there are two order types.',feedback:'The number of types does not set the sign. The conditional rate changes point in the same direction.'},
+        {text:'The two order classes induce a negative association.',feedback:'The number of types does not set the sign. The conditional rate changes point in the same direction.'},
       ],
       hint:'Let the urgent share be p and denote the two increases in request probability by positive differences. Expand the joint probability as a mixture.',
       solution:[
@@ -232,7 +232,7 @@ export default {
       options:[
         {text:'Dependence and drift can invalidate the independent, common-mean calculation.',feedback:'The covariance of nearby readings can inflate mean uncertainty. Drift also challenges whether this record represents the target mean.'},
         {text:'The formula is exact once the record contains more than a thousand readings.',feedback:'Large raw sample size does not establish independence or stationarity.'},
-        {text:'The standard deviation must be divided by 20,000 instead.',feedback:'For independent readings variance divides by the count. A standard deviation uses its square root. Neither removes positive covariance.'},
+        {text:'Use 20 000 as the divisor of the standard deviation.',feedback:'For independent readings variance divides by the count. A standard deviation uses its square root. Neither removes positive covariance.'},
         {text:'Sorting the record before computing its mean would remove the dependence.',feedback:'A reordering leaves the mean and spread unchanged. Sorting would discard the evidence in time order.'},
       ],
       hint:'Write the variance of a sum including the covariance terms. Then consider what the slow drift says about the sampling period.',
@@ -244,7 +244,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'A goodness-of-fit study compares observed counts in six fixed categories with a smooth multinomial family. One free shape parameter is estimated by maximum likelihood from these same grouped counts. Assume an identifiable interior parameter, independent observations, adequate expected counts and regular large-sample conditions. What is the reference degrees of freedom for the Pearson statistic?',
+      prompt:'Observed counts in six fixed categories are compared with a smooth multinomial family. One shape parameter is estimated by maximum likelihood from the grouped counts. Assume an identifiable interior parameter, independent observations, adequate expected counts and regular large-sample conditions. How many degrees of freedom apply to the Pearson reference distribution?',
       correct:1,
       options:[
         {text:'Five',feedback:'This would apply to six specified probabilities with no parameters estimated from the observed categories.'},
@@ -294,9 +294,9 @@ export default {
       prompt:'A regression team repeatedly compares candidate models on a reserved validation set and selects the one with the lowest validation error. It then advertises that same error as an independent estimate of the selected model’s future performance. What is the most defensible next step?',
       correct:2,
       options:[
-        {text:'Call the result independent because the cases never entered a coefficient fit.',feedback:'Model choice also uses outcome data. Repeated comparison makes the chosen model depend on these cases.'},
+        {text:'Claim independence on the basis that the cases were excluded from coefficient fitting.',feedback:'Model choice also uses outcome data. Repeated comparison makes the chosen model depend on these cases.'},
         {text:'Refit every candidate to the validation set before comparing their errors there.',feedback:'Evaluation on cases used for fitting adds another source of optimism.'},
-        {text:'Freeze the selected procedure and evaluate it once on genuinely unused representative cases.',feedback:'A separate assessment set protects the performance estimate from the earlier selection decisions.'},
+        {text:'Evaluate the frozen procedure on new representative cases.',feedback:'A separate assessment set protects the performance estimate from the earlier selection decisions.'},
         {text:'Report only the training residual mean because it is exactly reproducible.',feedback:'Training residual means can be constrained by the fitting equations and do not measure future predictive accuracy.'},
       ],
       hint:'Trace every decision that used the reserved outcomes, including choices between predictors and transformations.',

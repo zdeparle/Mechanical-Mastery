@@ -93,7 +93,7 @@ export default {
     {
       title: 'The side of a cylinder',
       prompt:
-        'A cylinder of radius R and height H aligns with z. On its curved side, a velocity field in SI coordinates is (kx, ky, c), where k has units s⁻¹ and c has units m/s. Find outward flux through the side only.',
+        'A cylinder of radius R and height H is centered on the z-axis and extends from z = 0 to z = H. On its curved side, a velocity field in SI coordinates is (kx, ky, c), where k has units s⁻¹ and c has units m/s. Find outward flux through the side only.',
       steps: [
         {
           text: 'Use r(θ,z) = (R cos θ, R sin θ, z). Cross the angular tangent with the height tangent. At θ = 0 the result should point along positive x.',
@@ -110,7 +110,7 @@ export default {
     {
       title: 'A coating heavier near the top',
       prompt:
-        'The upper hemisphere of radius 2 m carries coating density σ = 1 + z/2 kg/m² with z in meters. Determine coating mass on the curved surface alone.',
+        'The curved upper hemisphere of radius 2 m centered at the origin carries coating density σ = 1 + z/2 kg/m² with z in meters. Determine coating mass on the curved surface alone.',
       steps: [
         {
           text: 'Use inclination φ from positive z and azimuth θ. On a sphere of radius two, meridian length is 2 dφ and circumferential length is 2 sin φ dθ.',
@@ -177,7 +177,7 @@ export default {
         },
       ],
       check:
-        'If the same parameter range stretches the surface by a factor of two in one direction, the cross product doubles.',
+        'At a point, doubling one tangent vector while keeping the other fixed doubles the ordered cross product. A change in the angle between the tangents can also change the area scale.',
     },
     {
       kind: 'number',
@@ -230,19 +230,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A spherical shell encloses an empty spherical cavity. For outward flux from the material, how should the inner normal point?',
+        'A spherical shell surrounds a concentric spherical cavity. For outward flux from the material, how should the inner unit normal point?',
       options: [
         {
-          text: 'Toward the empty cavity.',
+          text: 'Radially toward the center.',
           feedback: 'Leaving the material through its inside wall means moving into the void.',
         },
         {
-          text: 'Away from the common center on both surfaces.',
+          text: 'Radially away from the center.',
           feedback:
             'At the inner surface that direction enters the material. It reverses the required inner contribution.',
         },
         {
-          text: 'Along the inner sphere’s tangent.',
+          text: 'Tangent to the cavity wall.',
           feedback: 'A tangent does not define a normal area element.',
         },
       ],
@@ -272,14 +272,14 @@ export default {
         math: String.raw`S=2\pi\int_0^2r\sqrt{1+4r^2}\,dr=\frac\pi6(17^{3/2}-1)`,
       },
       {
-        text: 'The curved area is about 36.177 m² and coating mass about 7.235 kg. A footprint calculation uses only 4π m², which omits slope.',
+        text: 'Use u = 1 + 4r² so that du = 8r dr. The curved area is about 36.177 m² and coating mass about 7.235 kg. A footprint calculation uses only 4π m² and would predict 0.20(4π) ≈ 2.513 kg. It omits the extra area of every sloped strip.',
       },
       {
         text: 'Horizontal motion contributes 0.4r² per unit footprint, while the vertical term is 1.4 − 0.1r². Integrating gives 3.2π and 4.8π m³/s respectively.',
         math: String.raw`\Phi_{\rm hood}=2\pi\int_0^2 (1.4+0.3r^2)r\,dr=8\pi\ \mathrm{m^3/s}`,
       },
       {
-        text: 'The bottom disk points down. It contributes −4π m³/s, leaving +4π m³/s net outward. A steady source-free incompressible model would require zero net volume flow across this closed boundary. This field fails that check.',
+        text: 'The enclosed region lies below the hood, so its upward orientation is outward. The bottom disk instead has outward normal (0, 0, −1). At z = 0 the vertical velocity is 1 m/s, giving −4π m³/s through the disk and +4π m³/s net outward. A steady source-free incompressible model would require zero net volume flow across this closed boundary. This field fails that check.',
       },
     ],
   },

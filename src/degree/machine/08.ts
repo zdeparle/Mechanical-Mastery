@@ -48,9 +48,9 @@ export default {
       ],check:'The opposite pair gives +20 μm. The specified ranges allow either contact condition.'},
     {kind:'choice',correct:1,options:[
         {text:'A snug round hole in both directions.',feedback:'A second fixed spacing can introduce redundant axial restraint under differential growth.'},
-        {text:'A slot parallel to the line between the pins, with negligible transverse play.',feedback:'It releases spacing change while retaining the transverse reaction that restrains yaw.'},
-        {text:'A long slot perpendicular to that line.',feedback:'Its free direction permits the leading displacement associated with small yaw.'},
-      ],prompt:'A planar cover already has one snug round locating pin. A second locator must prevent yaw while allowing pin spacing to change with temperature. What is a suitable idealized second feature?',hint:'Treat motion along the line between pins and motion perpendicular to it separately.',
+        {text:'A slot along the line between pins.',feedback:'It releases spacing change while retaining the transverse reaction that restrains yaw.'},
+        {text:'A slot normal to the line between pins.',feedback:'Its free direction permits the leading displacement associated with small yaw.'},
+      ],prompt:'A planar cover has one snug round locating pin. A second pin must prevent yaw while allowing the pin spacing to change with temperature. Assume snug lateral fits. Which second feature works?',hint:'Treat motion along the line between pins and motion perpendicular to it separately.',
       solution:[
         {text:'A small rotation about the first pin moves the second position perpendicular to the line connecting them.'},
         {text:'The parallel slot supplies a normal reaction in that transverse direction while leaving the longitudinal direction free.'},

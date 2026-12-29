@@ -93,11 +93,11 @@ export default {
         {text:'Wave speed is 80.0 m/s, giving Z = 1.00 kg/s. The velocity amplitude is 0.00400 × 50π = 0.200π m/s.'},
         {text:'Half the impedance times the squared velocity amplitude is 0.1974 W.'},
       ],check:'Mean energy transported in one cycle is about 0.00790 J.'},
-    {kind:'choice',prompt:'A short pulse moves from a heavy string toward a much lighter one. They have the same tension and a lossless junction of negligible mass. Which observation is possible?',
+    {kind:'choice',prompt:'A small transverse pulse travels from a heavy string into a lighter one. Tension is the same and the junction is massless and lossless. Which prediction follows for every such pair of strings?',
       options:[
-        {text:'The reflected pulse is inverted because it returns toward the source.',feedback:'The propagation direction reverses for any reflection. The displacement sign depends on the impedance ratio.'},
-        {text:'The transmitted displacement is larger than the incident displacement while the transmitted energy is smaller.',feedback:'The lower second impedance permits a larger displacement with a smaller energy share.'},
-        {text:'The transmitted and reflected energies must be equal.',feedback:'Energy conservation fixes their sum. Their ratio depends on both impedances.'},
+        {text:'The reflected displacement reverses sign at the junction.',feedback:'The propagation direction reverses for any reflection. The displacement sign depends on the impedance ratio.'},
+        {text:'The transmitted pulse has greater amplitude but less energy.',feedback:'The lower second impedance permits a larger displacement with a smaller energy share.'},
+        {text:'The reflected and transmitted pulses share the energy equally.',feedback:'The energy shares sum to one, but their ratio depends on the two impedances. Equal shares require a particular impedance ratio.'},
       ],correct:1,hint:'Order the impedances using Z = √(Sμ). Then inspect the transmitted amplitude and energy ratios separately.',
       solution:[
         {text:'The lighter line has lower impedance. The reflection ratio is positive, so displacement continuity gives q = 1 + r greater than one.'},

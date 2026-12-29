@@ -11,8 +11,8 @@ export default {
       options:[
         {text:'Finish both holes before joining and inspect only the hole diameters afterward.',feedback:'Diameter inspection cannot establish position relative to a distorted face.'},
         {text:'Finish the holes before joining and use the unverified blank edge as the final datum.',feedback:'The drawing fixes the finished reference geometry. A blank edge may not coincide with it.'},
-        {text:'Complete joining after final acceptance because the join is outside the hole pattern.',feedback:'Joining can affect remote datums through distortion. The required state is after joining.'},
-        {text:'Reserve cleanup stock, complete joining, establish the finished datums and locate the holes from those datums before final inspection.',feedback:'The final cuts and location check use the post-joining geometry named by the drawing.'},
+        {text:'Accept the holes in their datum frame before joining outside the pattern.',feedback:'Joining can affect remote datums through distortion. The required state is after joining.'},
+        {text:'Leave stock, join, then finish datums and locate the holes from them.',feedback:'The final cuts and location check use the post-joining geometry named by the drawing.'},
       ],
       hint:'Follow which surfaces locate the pattern and which later operation can move them.',
       solution:[
@@ -104,10 +104,10 @@ export default {
       prompt:'A model predicts peak-to-valley feed scallop height h ≈ f²/(8r) for fixed nose radius r. An inspection report instead gives arithmetic mean roughness Ra with a specified filtering method. What claim is justified if feed per revolution is halved?',
       correct:2,
       options:[
-        {text:'Both h and measured Ra must fall by exactly one half.',feedback:'The stated height relation is quadratic, and the measured parameter uses another definition.'},
+        {text:'Both h and the measured Ra fall by one half.',feedback:'The stated height relation is quadratic, and the measured parameter uses another definition.'},
         {text:'The measured Ra equals the predicted peak-to-valley height at either feed.',feedback:'A mean absolute profile deviation differs from the height between peak and valley.'},
-        {text:'The predicted geometric height falls to one quarter. The change in measured Ra still requires evidence.',feedback:'The simple geometric law governs scallop height only, while the measured profile can include vibration and other effects.'},
-        {text:'The geometric height remains fixed because nose radius stays constant.',feedback:'The feed enters the height equation even at fixed nose radius.'},
+        {text:'Predicted h falls to a quarter without fixing measured Ra.',feedback:'The simple geometric law governs scallop height only, while the measured profile can include vibration and other effects.'},
+        {text:'A fixed nose radius preserves geometric height.',feedback:'The feed enters the height equation even at fixed nose radius.'},
       ],
       hint:'Separate what the ideal equation predicts from what the instrument averages.',
       solution:[
@@ -152,7 +152,7 @@ export default {
       correct:1,
       options:[
         {text:'Cooling time doubles because the volume-to-area ratio doubles.',feedback:'The model raises the ratio to the second power.'},
-        {text:'Cooling time quadruples because volume increases eightfold and area fourfold.',feedback:'The resulting modulus ratio is two and its square is four.'},
+        {text:'Cooling time quadruples because V/A doubles.',feedback:'The resulting modulus ratio is two and its square is four.'},
         {text:'Cooling time increases eightfold with volume.',feedback:'Cooling area also changes. The modulus does not scale with volume alone.'},
         {text:'Cooling time is constant because the shapes are similar.',feedback:'Similarity preserves dimensionless shape but the cooling modulus has length dimensions.'},
       ],

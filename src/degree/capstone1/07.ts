@@ -37,10 +37,10 @@ export default {
   practice:[
     num('An automatic pass has 600 mm at 50 mm/s, two ramps totaling 0.4 s and a final 4 s serial file check. Find the signed margin below 18 s.','Time margin','s',1.6,.001,'Subtract demand from the limit.',[
       t('18 − 12 − 0.4 − 4 = 1.6 s.')],'Positive margin is favorable for an upper limit.'),
-    num('The design stores 6,000 rows of 4,000 samples each with two bytes per sample. How many decimal megabytes does one raw image occupy?','Decimal megabytes','',48,.001,'Use one million bytes per MB.',[
+    num('The design stores 6,000 rows of 4,000 samples each with two bytes per sample. How many decimal megabytes does one raw image occupy?','Storage','MB',48,.001,'Use one million bytes per MB.',[
       t('The image holds 24 million two-byte samples, or 48 MB.')],'Allow space for metadata and temporary copies separately.'),
     decide('A simulation meets all timing bounds. The reader has yet to inspect a chart. What can the preliminary review support?',[
-      ['Final acceptance by the archive.','The user outcome remains untested.'],['Conditional detailed design with a named legibility test.','The timing analysis can justify further work while the reader question stays open.'],['Discard the timing analysis because a reader trial is missing.','Different evidence supports different decisions.']],1,'Identify the scope of this review.',[
+      ['Final acceptance of the facsimile workflow.','The user outcome remains untested.'],['Conditional detailed design with a named legibility test.','The timing analysis can justify further work while the reader question stays open.'],['Set the timing result aside until readers are tested.','Different evidence supports different decisions.']],1,'Identify the scope of this review.',[
       t('The reader result could reopen concept selection. Place it before a commitment that depends on the camera.')],'An open item needs a decision consequence.'),
     num('A receiver accepts 510 lines/s against a required 480 lines/s. Report spare rate as a percentage of receiver capacity.','Spare capacity','%',5.88235294117647,.001,'Use capacity in the denominator.',[
       t('100 × 30/510 ≈ 5.882%.')],'Dividing by demand answers a different question.',[[6.25,'This expresses extra capacity relative to demand.']])

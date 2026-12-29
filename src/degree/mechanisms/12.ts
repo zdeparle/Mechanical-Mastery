@@ -48,9 +48,9 @@ export default {
         {text:'Their resultant is √(1.5² + 2²) = 2.50 kN.'},
       ],check:'The axial load magnitude remains 1.0 kN for the next selection step.'},
     {kind:'choice',correct:1,options:[
-        {text:'Any radially loaded bearing automatically floats.',feedback:'Radial load capability alone gives no specified axial travel.'},
-        {text:'A bearing geometry with sufficient internal axial displacement capacity.',feedback:'The rings can remain seated while the internal geometry permits relative axial motion.'},
-        {text:'Clamping both bearing rings against opposite shoulders on a rigid axially locating ball bearing.',feedback:'That arrangement can create another axial restraint and thermal preload.'},
+        {text:'Rely on the radial load to free a locating bearing.',feedback:'Radial load capability alone gives no specified axial travel.'},
+        {text:'Select a bearing with enough internal axial travel.',feedback:'The rings can remain seated while the internal geometry permits relative axial motion.'},
+        {text:'Clamp a locating ball bearing against rigid shoulders.',feedback:'That arrangement can create another axial restraint and thermal preload.'},
       ],prompt:'The warm shaft must move relative to its housing. Both bearing rings at the floating station are tightly seated. Which option can still accommodate axial movement?',hint:'Trace exactly where one ring can move relative to the other structure.',
       solution:[
         {text:'If no ring may slide on its seat, the movement must take place within the bearing or elsewhere in the assembly.'},

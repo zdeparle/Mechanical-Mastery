@@ -55,8 +55,8 @@ export default {
       ],check:'The result exceeds each separate spread and is less than their arithmetic sum.'},
     {kind:'choice',correct:0,options:[
         {text:'Evidence for centering, distributions, spread and dependence.',feedback:'These ingredients determine whether the statistical yield calculation applies.'},
-        {text:'Only the component material names.',feedback:'A material name cannot establish process spread or dependence.'},
-        {text:'No further evidence because a symmetric tolerance implies a centered normal process.',feedback:'A process can drift or be asymmetric within symmetric limits.'},
+        {text:'Material grades and finish names for the parts.',feedback:'A material name cannot establish process spread or dependence.'},
+        {text:'No more evidence if each drawing tolerance is symmetric.',feedback:'A process can drift or be asymmetric within symmetric limits.'},
       ],prompt:'A supplier reports only drawing limits. An analysis treats each half-width as three standard deviations of an independent normal distribution and promises a yield. What evidence is missing?',hint:'Separate conditions imposed on a part from observations of a process.',
       solution:[
         {text:'Limits define acceptable dimensions. They can support a bounded calculation if conforming parts are guaranteed.'},

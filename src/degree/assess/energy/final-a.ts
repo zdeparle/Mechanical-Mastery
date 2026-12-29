@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Compute the two separate fuel demands before subtracting the actual plant input.',
       solution:[
+        {text:'Match the services delivered in this hour. A separate boiler would supply only 270 kW, so the other 160 kW of hot water displaces no fuel. Divide each delivered rate by its own conversion efficiency.',math:String.raw`\dot F_{\rm electric}=\frac{320}{0.40}=800\ \mathrm{kW},\qquad\dot F_{\rm heat}=\frac{270}{0.90}=300\ \mathrm{kW}`},
         {text:'Use only the useful service quantities.',math:String.raw`\dot F_{\rm sep}=320/0.40+270/0.90=1100\ \mathrm{kW}`},
         {text:'Compare against the actual common fuel input.',math:String.raw`\Delta\dot F=1100-1000=100\ \mathrm{kW}`},
       ],
@@ -21,7 +22,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A refrigeration log shows enthalpy of 245 kJ/kg at the inlet of an insulated expansion valve. There is no shaft work and changes in speed and height are negligible. At the downstream pressure the saturated liquid and vapor enthalpies are 190 and 410 kJ/kg. What state immediately downstream is consistent?',
+      prompt:'Refrigerant flows steadily into an insulated expansion valve at 245 kJ/kg. There is no shaft work and changes in speed and height are negligible. At the downstream pressure the saturated liquid and vapor enthalpies are 190 and 410 kJ/kg. Which equilibrium outlet state is consistent?',
       correct:3,
       options:[
         {text:'Saturated liquid at 190 kJ/kg.',feedback:'That state would require an additional 55 kJ/kg to leave through heat or work.'},
@@ -32,9 +33,10 @@ export default {
       hint:'Use the valve energy balance first and the downstream property interval second.',
       solution:[
         {text:'The throttle passes the inlet enthalpy through.',math:String.raw`h_{\rm out}=h_{\rm in}=245\ \mathrm{kJ/kg}`},
+        {text:'At the outlet pressure, 245 kJ/kg lies between the two saturation values. For each kilogram, x kilograms are vapor and the remaining 1 − x are liquid.',math:String.raw`245=(1-x)190+x(410)`},
         {text:'Find the vapor fraction at the new pressure.',math:String.raw`x=(245-190)/(410-190)=0.25`},
       ],
-      check:'The expansion creates vapor without shaft work. The remaining liquid supplies much of the later evaporator effect.',
+      check:'Recombine the phase enthalpies. Three quarters liquid and one quarter vapor give 0.75(190) + 0.25(410) = 245 kJ/kg. The inlet phase split is unspecified.',
     }},
     {week:'10',task:{
       kind:'number',
@@ -62,6 +64,7 @@ export default {
       hint:'Balance water mass first and then include the drain as a separate energy outlet.',
       solution:[
         {text:'Condensate leaves at the difference in water flow.',math:String.raw`\dot m_l=2(0.014-0.009)=0.010\ \mathrm{kg/s}`},
+        {text:'Draw the boundary around the air and the drain. Heat removed through the coil and enthalpy carried away by liquid both leave that boundary. The dry-air flow already multiplies moist-air enthalpy, which includes the vapor.',math:String.raw`\dot m_{da}h_i=\dot m_{da}h_o+\dot m_l h_l+\dot Q_{\rm out}`},
         {text:'Use dry-air enthalpy rates for the two air streams.',math:String.raw`\dot Q_{\rm out}=2(63-39)-0.010(50)=47.5\ \mathrm{kW}`},
       ],
       check:'The coil takes 47.5 kW and the drain carries 0.5 kW, together matching the 48 kW air enthalpy drop.',
@@ -72,7 +75,7 @@ export default {
       correct:1,
       options:[
         {text:'The combined number of peak hours on the two sorted curves.',feedback:'The durations are already known. They do not show whether the peaks occur in the same hour.'},
-        {text:'A common timeline of source and sink loads with their required temperatures and any storage limits.',feedback:'Recovery needs overlap or feasible storage, plus a temperature path that can serve the load.'},
+        {text:'Time-matched loads and temperatures, with storage limits.',feedback:'Recovery needs overlap or feasible storage, plus a temperature path that can serve the load.'},
         {text:'The average of the two peak powers.',feedback:'The average does not describe coincidence or which temperature level is available.'},
         {text:'A finer subdivision of each sorted curve without restoring timestamps.',feedback:'Additional sorted values still lose the pairing between loads at a given instant.'},
       ],
@@ -93,6 +96,7 @@ export default {
       ],
       hint:'Apply each constraint in the order it acts on the stored state.',
       solution:[
+        {text:'The stored energy rises by 90 kW·h per hour until the tank fills. Compare that fill time with the two hours available. The last twenty minutes cannot add to the inventory.',math:String.raw`t_{\rm full}=\frac{150\ \mathrm{kW\,h}}{0.90(100\ \mathrm{kW})}=\frac53\ \mathrm h`},
         {text:'Determine the state at the end of charging.',math:String.raw`S_1=\min(150,0.90(100)(2))=150\ \mathrm{kW\,h}`},
         {text:'Apply the retention and delivery fractions.',math:String.raw`E_{\rm use}=150(0.96)(0.80)=115.2\ \mathrm{kW\,h}`},
       ],
@@ -115,12 +119,12 @@ export default {
     }},
     {week:'13',task:{
       kind:'choice',
-      prompt:'A water loop must maintain a fixed 60 kPa across its remote terminal. Other pressure losses scale as flow squared and equal 120 kPa at nominal flow. Assume constant wire-to-water efficiency. At half nominal flow, which fraction of the original pump electricity is required?',
+      prompt:'A water loop must maintain 60 kPa across its remote terminal. Other pressure losses scale as flow squared and equal 120 kPa at nominal flow. Assume constant wire-to-water efficiency. At half nominal flow, what fraction of the original pump electrical power is required?',
       correct:2,
       options:[
-        {text:'One eighth, because all pump operation follows a cubic law.',feedback:'Only the flow-dependent pressure component obeys this cubic power scaling.'},
+        {text:'One eighth, using a cubic power law for the entire loop.',feedback:'Only the flow-dependent pressure component obeys this cubic power scaling.'},
         {text:'One half, because the terminal pressure stays fixed.',feedback:'The terminal contribution stays fixed in pressure, but the pipe losses fall with flow.'},
-        {text:'One quarter, because total required pressure falls from 180 to 90 kPa while flow halves.',feedback:'The fixed terminal term and reduced pipe losses give a pressure ratio of one half.'},
+        {text:'One quarter, because both total pressure rise and flow halve.',feedback:'The fixed terminal term and reduced pipe losses give a pressure ratio of one half.'},
         {text:'Three quarters, because the total pressure falls by only the lost pipe component.',feedback:'Power depends on both pressure and volume flow. They change together.'},
       ],
       hint:'Reconstruct the required pressure at the reduced flow before comparing power.',
@@ -150,7 +154,7 @@ export default {
       prompt:'A campus design report says a proposed heat pump can meet the total annual heat demand. Its outlet limit is 58 °C. Space heating requires 50 °C, while a separate laboratory water circuit must receive 70 °C. No booster, mixing with a hotter stream or upgraded laboratory equipment is included. What is the strongest supported conclusion?',
       correct:0,
       options:[
-        {text:'The laboratory service remains unmet as specified. Retain or evaluate a suitable higher-temperature source.',feedback:'An annual energy match cannot supply a temperature above the available outlet bound.'},
+        {text:'The proposed heat pump cannot meet the laboratory temperature.',feedback:'An annual energy match cannot supply a temperature above the available outlet bound.'},
         {text:'Annual heating energy is sufficient evidence if the compressor can run longer.',feedback:'Longer operation moves more energy at the available temperature but does not raise the stated outlet ceiling.'},
         {text:'Increasing the laboratory water flow guarantees 70 °C delivery.',feedback:'Increasing flow changes a rate or temperature difference, without creating a hotter source.'},
         {text:'The 58 °C outlet proves the system also fails every 50 °C space-heating interval.',feedback:'The space-heating temperature is potentially available. Capacity and distribution still need independent checks.'},
@@ -231,9 +235,9 @@ export default {
       correct:1,
       options:[
         {text:'Multiply both stage drops by 1 − y.',feedback:'The extracted mass still passes through the entire first stage.'},
-        {text:'Use the full first drop plus 1 − y times the second drop.',feedback:'Only the remaining fraction receives the low-pressure expansion.'},
+        {text:'Use the full first drop plus (1 − y) times the second drop.',feedback:'Only the remaining fraction receives the low-pressure expansion.'},
         {text:'Use the full first drop plus y times the second drop.',feedback:'Here y is the flow removed before the second stage.'},
-        {text:'Use both full drops because the heater returns all condensate to the boiler.',feedback:'Return of mixed water downstream cannot restore the missed expansion work for bleed steam.'},
+        {text:'Use both full drops after allowing for feedwater return.',feedback:'Return of mixed water downstream cannot restore the missed expansion work for bleed steam.'},
       ],
       hint:'Account for mass crossing each turbine stage separately.',
       solution:[
@@ -274,13 +278,13 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'Two unsaturated moist-air streams mix adiabatically at the same pressure with negligible work and kinetic changes. A first calculation assuming all water stays vapor places the result above saturation. What change is physically appropriate for an equilibrium outlet?',
+      prompt:'Two unsaturated moist-air streams mix adiabatically at fixed pressure with negligible work and kinetic changes. The mixture stays above freezing. An initial calculation with all water in the vapor phase gives a supersaturated result. How should the equilibrium outlet be found?',
       correct:3,
       options:[
         {text:'Keep the calculated temperature and discard excess vapor without an energy term.',feedback:'Condensation changes the enthalpy balance and produces a liquid stream.'},
         {text:'Average the relative humidities and keep the original mixed enthalpy.',feedback:'Relative humidity is a nonlinear property rather than a conserved water mass ratio.'},
         {text:'Set humidity ratio to the lesser inlet value and assume the rest disappears.',feedback:'The outlet water ledger must account for all incoming water as vapor or liquid.'},
-        {text:'Solve the dry-air, water and energy balances with saturated outlet vapor and liquid condensate.',feedback:'An equilibrium state with excess water allows liquid, which carries mass and enthalpy.'},
+        {text:'Balance dry air, water and energy with saturated air and condensate.',feedback:'An equilibrium state with excess water allows liquid, which carries mass and enthalpy.'},
       ],
       hint:'Ask which phase was excluded by the first calculation.',
       solution:[
@@ -291,7 +295,7 @@ export default {
     }},
     {week:'13',task:{
       kind:'number',
-      prompt:'A closed water network must deliver 760 kW at the terminals. An additional 40 kW is lost between source and terminals. The source supply and return temperatures differ by 16 K. Use cₚ = 4.0 kJ/(kg·K), water density 1000 kg/m³, total operating pressure rise 180 kPa and wire-to-water efficiency 0.75. Ignore pump heat in the thermal balance. Find pump electricity.',
+      prompt:'A closed water network must deliver 760 kW at the terminals. An additional 40 kW is lost between source and terminals. The source supply and return temperatures differ by 16 K. Use cₚ = 4.0 kJ/(kg·K), water density 1000 kg/m³, total operating pressure rise 180 kPa and wire-to-water efficiency 0.75. Ignore pump heat in the thermal balance. Find the electrical input power required by the pump.',
       label:'Pump input', unit:'kW', value:3, abs:0.002,
       slips:[
         {value:2.85,feedback:'Using terminal heat alone understates the flow for the specified source temperature difference.'},
@@ -300,6 +304,7 @@ export default {
       hint:'Use heat at the source to establish mass flow before converting to volume flow.',
       solution:[
         {text:'Account for both terminal delivery and pipe heat loss.',math:String.raw`\dot m=(760+40)/(4\cdot16)=12.5\ \mathrm{kg/s}`},
+        {text:'The thermal balance gave kilograms per second. Pressure work uses cubic metres per second. Convert using density, then multiply the pressure rise by that volume rate.',math:String.raw`\dot V=\dot m/\rho=0.0125\ \mathrm{m^3/s},\qquad P_{\rm water}=\Delta p\,\dot V=2.25\ \mathrm{kW}`},
         {text:'Combine volume flow, pressure and efficiency.',math:String.raw`P_e=180(12.5/1000)/0.75=3.0\ \mathrm{kW}`},
       ],
       check:'The units kPa·m³/s are kW. The required hydraulic rate is 2.25 kW.',
@@ -314,6 +319,7 @@ export default {
       ],
       hint:'Trace each delivered heat quantity back to the same source-fuel boundary.',
       solution:[
+        {text:'The boiler still supplies the same 100 MW·h of useful heat in both comparisons. Only the remaining 300 MW·h changes source. Producing that service with a heat pump takes 100 MW·h of electricity, which also has an upstream fuel cost.',math:String.raw`F_{\rm pump}=\frac{300\ \mathrm{MW\,h}}{3.0}\frac{1}{0.40}=250\ \mathrm{MW\,h}`},
         {text:'Reference fuel is 400/0.8 = 500 MW·h. The new sources both require fuel.',math:String.raw`F_{\rm new}=300/(3\cdot0.4)+100/0.8=375\ \mathrm{MW\,h}`},
         {text:'Subtract on the common boundary.',math:String.raw`F_{\rm saved}=500-375=125\ \mathrm{MW\,h}`},
       ],

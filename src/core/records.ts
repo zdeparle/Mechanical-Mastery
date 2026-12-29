@@ -1,3 +1,4 @@
+import {fixedCheck} from '../degree/entry/validation.js'
 import {validPayload} from './payload.js'
 /** Data shared by the local database, import, and both sync transports. */
 export type Entry<T=unknown>={key:string,rev:string,at:number,value:T|null}
@@ -22,7 +23,10 @@ export function validEntry(e:unknown):e is Entry{
 export function transferable(e:unknown):e is Entry{
   return validEntry(e)&&validPayload(e.key,e.value)
 }
-export const handInRecord=(key:string)=>key.startsWith('submit:')||key.startsWith('coursegrade:')
+// Opening the independent data commits the written forecast, including an
+// explicit skip. As with exam submissions, a late draft cannot replace it.
+export const handInRecord=(key:string)=>fixedCheck(key)||key.startsWith('submit:')||key.startsWith('coursegrade:')||
+  /^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):lab-[a-f0-9]{12}-release[12]$/.test(key)
 export function newer(next:Entry,old?:Entry){
   if(!old)return true
   if(next.rev===old.rev)return false

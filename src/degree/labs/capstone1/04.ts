@@ -80,8 +80,8 @@ export default {
     ),
     num(
       'How many bytes must be available for that first replay, including each line record?',
-      'Required bytes',
-      '',
+      'Required storage',
+      'bytes',
       491904,
       0.1,
       'Multiply the peak whole-line count by the full record length.',
@@ -102,7 +102,7 @@ export default {
           'Two schedules with the same total can have different peak queues.',
         ],
         [
-          'The installed queue covers this trace. A service guarantee needs a bound on clustered delays.',
+          'This trace fits without establishing a bound for clustered delays.',
           'The first peak fits. The order of future grants still matters.',
         ],
         [

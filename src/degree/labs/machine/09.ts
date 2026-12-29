@@ -4,9 +4,9 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'How much clutch work becomes heat?',
   question:'A transient clutch test records torque and both shaft speeds. Does integrating drive power alone give the heat deposited during engagement?',
-  predict:'Consider the last interval after both shafts turn together under torque. Predict the signs of input power, output power and ideal frictional heat rate.',
+  predict:'Both shafts turn together in the positive direction while drive torque passes through the clutch. Predict the signs of power entering from the input, power delivered to the output and the ideal rate of frictional heating.',
   context:[
-      t('Two independent simulated drives impose positive angular velocities on the input and output shafts. The clutch transmits a positive torque T to the slower shaft and an equal opposing torque to the faster shaft. Ignore energy storage within the clutch and other losses. Both speeds are measured in the same rotational sense.'),
+      t('Two simulated drives prescribe nonnegative shaft speeds. The input turns at least as fast as the output. The clutch exerts torque +T on the output and −T on the input, including when the speeds match. Ignore energy storage within the clutch and other losses. Both speeds are measured in the same rotational sense.'),
       t('The difference between input and output power is frictional heating. Each recorded torque and speed is linear between rows, so their product can be quadratic. Integrate a quadratic power exactly using both endpoints and the actual interpolated midpoint.',String.raw`P_h=T(\omega_i-\omega_o),\qquad E_j=\frac{\Delta t_j}{6}\left(P_a+4P_{\rm mid}+P_b\right)`),
     ],
   record:{
@@ -52,7 +52,7 @@ export default {
     ]),
     decide('A numerical test of this exact interpolation requires total heat at most 228.20 J. Which review is justified?',[
       ['Accept using endpoint trapezoids because the raw signals are linear.','The product of two linear functions can curve between their endpoints.'],
-      ['The exact interval model exceeds the screen slightly. A physical test would need an uncertainty budget.','The predicted 228.333 J is about 0.133 J above the stated numerical limit.'],
+      ['Reject because integrating slip power gives more than 228.20 J.','The model gives 228.333 J, about 0.133 J over the numerical limit. A physical test would also need an uncertainty budget.'],
       ['Reject because total input work exceeds the heat limit.','Input work includes useful output and cannot be compared directly with a heat budget.']
     ],1,
       'The narrow criterion is for reproducing the synthetic model. Its interpretation depends on the stated interpolation.',[

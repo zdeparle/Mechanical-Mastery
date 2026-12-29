@@ -66,7 +66,7 @@ export default {
           math: String.raw`\nabla\cdot\mathbf F=P_x+Q_y+R_z`,
         },
         {
-          text: 'Embedding a planar field in three dimensions with zero third component and no z dependence leaves exactly the planar circulation density in the third component.',
+          text: 'For a loop normal to positive x, the positive in-plane order is y then z because their unit vectors cross to positive x. Applying the planar circulation formula in that plane gives the y derivative of R minus the z derivative of Q. Cycling the axes supplies the remaining components. For a planar field with zero third component and no z dependence, only the third curl component survives.',
           math: String.raw`\nabla\times\mathbf F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)`,
         },
         {
@@ -120,7 +120,7 @@ export default {
           math: String.raw`\nabla\times\mathbf F=(x,-2y,z)`,
         },
         {
-          text: 'At (1, 2, 3) the curl vector is (1, −4, 3). A tiny positively oriented loop normal to z has circulation per area tending to 3. The local net flux per volume is zero.',
+          text: 'At (1, 2, 3) the curl vector is (1, −4, 3). A small planar loop with normal along positive z and right-hand orientation has circulation per area tending to 3 as it shrinks to the point. The local net flux per volume is zero.',
         },
       ],
       check:
@@ -287,10 +287,10 @@ export default {
         math: String.raw`\Phi=2.875\pi\ \mathrm{m^2/s},\qquad\Gamma_{\partial D}=34.5\pi\ \mathrm{m^2/s}`,
       },
       {
-        text: 'The inner circle runs clockwise. The linear part there gives −6π(0.50)². The second term has tangential speed 1.2/0.50 opposite to traversal, giving −2.4π. The inner total is −3.9π m²/s.',
+        text: 'The inner circle runs clockwise. For the linear part alone the entire inner disk is a valid integration region, so its clockwise circulation is −6π(0.50)². The singular term must be treated separately on the inner circle. The second term has tangential speed 1.2/0.50 opposite to traversal, giving −2.4π. The inner total is −3.9π m²/s.',
       },
       {
-        text: 'Subtract that inner contribution from the full boundary sum. The outer ellipse has circulation 38.4π m²/s. Extending through the mask would encounter the undefined origin. A smooth-field theorem over the filled ellipse would then lose its justification.',
+        text: 'Write the full directed sum as outer plus inner. The counterclockwise outer circulation is [34.5 − (−3.9)]π = 38.4π m²/s. As a check the smooth field accounts for 36π m²/s around the full ellipse. The remaining 2.4π m²/s comes from the singular term. Extending through the mask would encounter the undefined origin. A smooth-field theorem over the filled ellipse would then lose its justification.',
       },
     ],
   },

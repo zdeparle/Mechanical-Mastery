@@ -59,7 +59,7 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
       ],check:'Left and right spring forces on the center are −48 and +28 N, leaving −20 N to balance the applied force.'},
     {kind:'choice',correct:0,options:[
         {text:'Every uniform translation is a zero-energy mode.',feedback:'The forces can balance while a family of absolute displacement solutions remains.'},
-        {text:'Zero resultant means every element force must vanish.',feedback:'A self-equilibrated pair can load the interior of the chain.'},
+        {text:'Axial force vanishes in the unloaded resultant case.',feedback:'A self-equilibrated pair can load the interior of the chain.'},
         {text:'Changing from metres to millimetres will make the matrix invertible.',feedback:'Rescaling consistent units cannot supply a missing physical constraint.'},
       ],prompt:'An unsupported connected axial chain has external forces that sum to zero. Why may a linear solver still reject the stiffness matrix?',hint:'Check what happens to each extension when the same displacement is added to all nodes.',
       solution:[

@@ -85,7 +85,7 @@ export default {
           math: String.raw`\mathbf v(t)=(2,-1+4t,3t^2)\quad\text{in m/s}`,
         },
         {
-          text: 'Integrate again and add the initial position. The vertical term has now become cubic.',
+          text: 'Integrate again and add the initial position. The z component has now become cubic.',
           math: String.raw`\mathbf r(t)=(1+2t,-t+2t^2,2+t^3)\quad\text{in meters}`,
         },
         {
@@ -121,7 +121,7 @@ export default {
         'For position (t, t², t³) in meters with t in seconds, compute the tangential and normal acceleration and the curvature at one second.',
       steps: [
         {
-          text: 'The velocity is (1, 2, 3) m/s and acceleration is (0, 2, 6) m/s². Their dot product is 22 in the product units and their cross product has components (6, −6, 2).',
+          text: 'The velocity is (1, 2, 3) m/s and acceleration is (0, 2, 6) m/s². Their dot product is 22 m²/s³. The cross product is (6, −6, 2) m²/s³.',
         },
         {
           text: 'Normalize with the appropriate power of speed.',
@@ -168,7 +168,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A smooth curve is traversed in the same direction twice. At a given point the second pass is three times as fast. Which quantity must agree at that point on both passes?',
+        'A smooth curve is traversed twice in the same direction. Compare the same regular point on the same branch, where curvature is nonzero. The second pass is three times as fast as the first. Which quantity must agree on both passes?',
       options: [
         {
           text: 'The curvature.',
@@ -188,7 +188,7 @@ export default {
       hint: 'Change the clock without changing any displacement along the path.',
       solution: [
         {
-          text: 'Only the arc-length derivative of unit tangent is independent of the traversal speed. At nonzero curvature the normal acceleration grows by a factor of nine.',
+          text: 'At the same regular point on the same branch, curvature measures turning per unit length. It is independent of speed. The time derivative of the tangent scales with speed, and normal acceleration scales with its square. At nonzero curvature they grow by factors of three and nine. At zero curvature both vanish on both passes. This special case is possible but is not guaranteed.',
         },
       ],
       check: 'For a circle the geometric curvature remains one divided by radius at all nonzero speeds.',
@@ -255,17 +255,17 @@ export default {
         'A position law gives zero velocity at one instant and a nonzero acceleration there. What should you do before assigning a principal normal to the path at that point?',
       options: [
         {
-          text: 'Set the normal equal to the acceleration direction automatically.',
+          text: 'Take the acceleration direction as the normal.',
           feedback:
             'A straight-line reversal can have nonzero acceleration while its geometric path has zero curvature.',
         },
         {
-          text: 'Examine the local path or reparameterize, since normalization of the velocity fails.',
+          text: 'Inspect the path using a regular parameter if possible.',
           feedback:
             'The regular tangent and curvature formulas divide by speed. A geometric description may still be available.',
         },
         {
-          text: 'Declare infinite curvature.',
+          text: 'Assign infinite curvature at the stationary point.',
           feedback: 'A zero denominator without a limiting analysis gives no such conclusion.',
         },
       ],
@@ -295,13 +295,13 @@ export default {
         text: 'Set R = 0.030 m and c = 0.040/(2π) m per radian. Use r = (R cos θ, R sin θ, cθ). The path factor d = √(R² + c²) is about 0.030668 m per radian.',
       },
       {
-        text: 'At steady angular speed ω, total speed is dω and normal acceleration is Rω². The speed bound allows about 16.304 rad/s. Acceleration limits ω to √(5/0.030) ≈ 12.910 rad/s.',
+        text: 'The derivative with respect to θ is (−R sin θ, R cos θ, c), of length d. Its derivative is the inward vector (−R cos θ, −R sin θ, 0), of length R and perpendicular to the first. With angular speed ω the tool speed is dω. The inward acceleration is Rω², and changing ω adds a perpendicular component d times the angular acceleration. The speed bound allows about 16.304 rad/s. Acceleration limits ω to √(5/0.030) ≈ 12.910 rad/s.',
       },
       {
-        text: 'The exact limiting rate is about 123.28 rpm and the axial feed cω is about 0.08219 m/s. During the linear ramp, tangential acceleration dω/0.20 is about 1.980 m/s², with ω here denoting the final rate.',
+        text: 'Using the unrounded bound gives about 123.28 rpm and axial feed cω ≈ 0.08219 m/s. The rounded figure 12.910 rad/s is slightly above the exact bound. During the linear ramp, tangential acceleration dω/0.20 is about 1.980 m/s², with ω here denoting the final rate.',
       },
       {
-        text: 'At the end of that ramp the inward term already reaches 5.0 m/s². Total acceleration tends to √(5² + 1.980²) ≈ 5.378 m/s² just before the ramp ends. This exceeds the modeled limit.',
+        text: 'Throughout the ramp the tangential magnitude is constant while the inward term grows with the square of time. The largest one-sided value occurs at the end, where the inward term alone reaches 5.0 m/s². Total acceleration tends to √(5² + 1.980²) ≈ 5.378 m/s² just before the ramp ends. This exceeds the modeled limit.',
       },
       {
         text: 'Using 12 rad/s instead gives tangential acceleration about 1.840 m/s² and maximum normal acceleration 4.32 m/s². The total stays below 4.70 m/s² and speed stays below 0.369 m/s. This checks the ramp interior and one-sided limits. A real drive may also limit the jumps in acceleration.',

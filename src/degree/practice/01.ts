@@ -153,11 +153,11 @@ print(total)`,
       hint: 'Define the output whose cost is being compared.',
       options: [
         {
-          text: 'Assume every blank will be accepted because the quote is low.',
+          text: 'Treat the low quote as covering the full accepted lot.',
           feedback: 'Price supplies no evidence about yield or timing.',
         },
         {
-          text: 'Obtain the accepted-quantity, inspection and delivery commitments.',
+          text: 'Confirm the quoted scope for accepted units due on time.',
           feedback: 'The two prices need a common service before their difference is meaningful.',
         },
         {
@@ -202,7 +202,7 @@ print(total)`,
         { text: 'USD 2100.', feedback: 'Using the tool forgoes its current net sale proceeds.' },
         { text: 'USD 6800.', feedback: 'The historical purchase cannot be recovered by selling it now.' },
         {
-          text: 'Zero because it is already owned.',
+          text: 'USD 0.',
           feedback: 'Ownership permits a sale with current economic value.',
         },
       ],

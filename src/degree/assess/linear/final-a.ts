@@ -26,9 +26,9 @@ export default {
       correct:2,
       options:[
         {text:'There is no minimizer whenever b lies outside the column space.',feedback:'A finite-dimensional column space admits an orthogonal projection for every b, including measurements outside it.'},
-        {text:'Every minimum gives different predicted observations because the coefficients differ.',feedback:'Adding a vector in the nullspace changes the coefficients while leaving the prediction unchanged.'},
-        {text:'The fitted observation vector is unique, while the coefficient vector has a one-parameter family of minimizers.',feedback:'The best fit is the unique projection. The dependent columns leave one null direction in the three input coordinates.'},
-        {text:'The normal equations always give a unique coefficient vector because the squared residual is nonnegative.',feedback:'Nonnegativity does not imply strict convexity. The matrix AᵀA is singular in this example.'},
+        {text:'Different minimizing coefficients give different predictions.',feedback:'Adding a vector in the nullspace changes the coefficients while leaving the prediction unchanged.'},
+        {text:'A unique fitted vector corresponds to a one-parameter family of coefficient vectors.',feedback:'The projection of b is unique. Adding any multiple of the null vector (1, 1, −1) changes the coefficients without changing that projection.'},
+        {text:'Nonnegative squared error makes the normal equations uniquely solvable.',feedback:'Nonnegativity does not imply strict convexity. The matrix AᵀA is singular in this example.'},
       ],
       hint:'Ask separately whether the nearest point in the column space is unique and whether its representation by the columns is unique.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       math:String.raw`x_1-x_2=4,\qquad x_2-x_3=-1,\qquad x_3-x_1=-2`,
       correct:0,
       options:[
-        {text:'The measurements are inconsistent. The omitted row conflicts with the sum of the other two.',feedback:'All three left sides add to zero, while the measured differences sum to one. The loop does not close.'},
+        {text:'The recorded differences do not sum to zero, so the loop is inconsistent.',feedback:'All three left sides add to zero, while the measured differences sum to one. The loop does not close.'},
         {text:'There is one free global translation and an exact relative configuration.',feedback:'A free common translation cannot repair a disagreement between measured differences.'},
         {text:'Choose x₁ = 0 and use the first two equations to obtain a unique solution to all three.',feedback:'Fixing the origin removes a translation freedom but leaves the third difference inconsistent.'},
-        {text:'The third right-hand value can be ignored because its coefficient row is dependent.',feedback:'Dependent coefficient rows can supply important consistency checks on independently recorded data.'},
+        {text:'Drop the third right side with its dependent row.',feedback:'Dependent coefficient rows can supply important consistency checks on independently recorded data.'},
       ],
       hint:'Add all three equations without solving for the coordinates. A closed difference chain must sum to zero.',
       solution:[
@@ -126,9 +126,9 @@ export default {
       correct:1,
       options:[
         {text:'Magnitude 0.0008 along the smaller right singular direction.',feedback:'This multiplies by the forward gain. The pseudoinverse divides along each nonzero singular channel.'},
-        {text:'Magnitude 2 along the right singular direction associated with 0.020.',feedback:'The error is divided by 0.020 during inversion and maps to the paired input direction.'},
+        {text:'Magnitude 2 along the smaller right singular direction.',feedback:'The error is divided by 0.020 during inversion and maps to the paired input direction.'},
         {text:'Magnitude 0.004 along the largest right singular direction.',feedback:'That value would require the data error to align with the strong left singular vector.'},
-        {text:'Zero because a pseudoinverse always removes small singular directions.',feedback:'An unregularized inverse retains every nonzero singular value. Truncating weak directions would require a specified rule.'},
+        {text:'Zero, on discarding the small singular direction.',feedback:'An unregularized inverse retains every nonzero singular value. Truncating weak directions would require a specified rule.'},
       ],
       hint:'Trace a single singular-vector pair from input to output and back. Which gain applies to the inverse direction?',
       solution:[
@@ -159,10 +159,10 @@ export default {
       math:String.raw`K=C^TDC,\qquad Kq=f`,
       correct:3,
       options:[
-        {text:'There is a unique equilibrium because every member has positive stiffness.',feedback:'Member stiffness can act only through member extension. The stated displacement stretches no bar to first order.'},
+        {text:'The positive bar stiffnesses give this frame a unique equilibrium.',feedback:'Member stiffness can act only through member extension. The stated displacement stretches no bar to first order.'},
         {text:'There are infinitely many equilibria differing by v.',feedback:'That would require a compatible load. The nonzero virtual work along v rules out even a particular equilibrium here.'},
         {text:'A sufficiently large common multiplier on D restores equilibrium.',feedback:'Scaling D leaves Cv equal to zero and cannot add stiffness in this direction.'},
-        {text:'No equilibrium exists in this linear model because the load does work along a zero-stiffness motion.',feedback:'Every force Kq is orthogonal to v. The prescribed nonzero work violates that necessary condition.'},
+        {text:'The load works along a free motion, precluding equilibrium.',feedback:'Every force Kq is orthogonal to v. The prescribed nonzero work violates that necessary condition.'},
       ],
       hint:'Multiply the equilibrium equation by vᵀ and use Cv = 0 before attempting a solve.',
       solution:[
@@ -196,8 +196,8 @@ export default {
       options:[
         {text:'It is valid because applying P twice gives exactly the same point as applying it once.',feedback:'Idempotence establishes a projection. It does not force the projecting direction to be perpendicular to the range.'},
         {text:'It is valid because P maps all vectors to the x axis, which is itself a subspace.',feedback:'Many linear maps can land on that axis. A nearest-point map must also leave an orthogonal residual.'},
-        {text:'It fails. The point (0, 1) maps to (1, 0), while (0, 0) is closer on the same axis.',feedback:'The residual at the mapped point has a nonzero x component. This projection is oblique.'},
-        {text:'It fails because a projection must be invertible.',feedback:'An orthogonal projection onto a proper subspace is also singular. Symmetry is the missing condition here.'},
+        {text:'It fails because (0, 1) lies closer to the origin than to its image (1, 0).',feedback:'The residual at the mapped point has a nonzero x component. This projection is oblique.'},
+        {text:'It fails because P is singular.',feedback:'An orthogonal projection onto a proper subspace is also singular. Symmetry is the missing condition here.'},
       ],
       hint:'Test the point directly above the origin. Compare the computed distance with the perpendicular distance to the x axis.',
       solution:[
@@ -288,7 +288,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'choice',
-      prompt:'A real square matrix has determinant one. A second matrix has determinant one as well. A reviewer concludes that both must amplify every small input disturbance by the same factor. Which example most directly tests this conclusion while preserving the stated determinant condition?',
+      prompt:'A reviewer argues that any two real matrices with determinant one amplify each input perturbation by the same factor. Which comparison disproves this claim while preserving both determinants?',
       correct:0,
       options:[
         {text:'Compare the identity with diag(100, 0.01) on the input (1, 0). The output lengths are 1 and 100.',feedback:'Both determinants equal one. A large gain in one direction can be balanced by contraction in another.'},

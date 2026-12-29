@@ -58,8 +58,8 @@ print(round(ratio, 3))`,output:'0.531',explain:'A 10% amplitude increase reduces
     {kind:'choice',correct:2,options:[
         {text:'Record failure at two million cycles.',feedback:'The end of observation does not establish that failure occurred.'},
         {text:'Remove the specimen from the data set.',feedback:'Its survival through the observed interval is useful information.'},
-        {text:'Record right-censored exposure through two million cycles.',feedback:'The life exceeds the recorded exposure, with the failure time unknown.'},
-      ],prompt:'A specimen is still intact when a test is stopped after two million cycles. How should this observation enter a life-data set?',hint:'Decide what is known about the actual failure time.',
+        {text:'Mark two million cycles as right-censored.',feedback:'The life exceeds the recorded exposure, with the failure time unknown.'},
+      ],prompt:'A test ends as scheduled after two million cycles. A specimen is still intact. How should it enter a life-data set?',hint:'Decide what is known about the actual failure time.',
       solution:[
         {text:'Retain stress, stress ratio, environment and the reason the test ended.'},
         {text:'Use a method that includes survival contributions for censored records. Investigate whether stopping was related to emerging damage.'},

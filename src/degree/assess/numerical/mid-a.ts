@@ -11,8 +11,8 @@ export default {
       options:[
         {text:'Twice the square of sin(θ/2)',feedback:'The half-angle identity keeps the small quantity in a product without subtracting near-equals.'},
         {text:'Half the square of sin θ',feedback:'This agrees at leading order only. It introduces an additional factor of cos²(θ/2).'},
-        {text:'The square of 1 − cos(θ/2)',feedback:'This still subtracts near-equals and scales as the fourth power of θ.'},
-        {text:'The square of sin θ divided by 1 − cos θ',feedback:'The denominator has the original cancellation. The quotient simplifies to 1 + cos θ where defined.'},
+        {text:'The square of (1 − cos(θ/2))',feedback:'This still subtracts near-equals and scales as the fourth power of θ.'},
+        {text:'The square of sin θ divided by (1 − cos θ)',feedback:'The denominator has the original cancellation. The quotient simplifies to 1 + cos θ where defined.'},
       ],
       hint:'Use a double-angle identity. Check both the leading small-angle term and equality at a larger test angle.',
       solution:[
@@ -78,7 +78,7 @@ export default {
         {text:'Accept the Newton proposal if its step is smaller than the current bracket width.',feedback:'A small move from near an endpoint can still cross the domain boundary. The proposed point is inadmissible.'},
         {text:'Reflect the proposal to +0.1 and evaluate the model there.',feedback:'The reflected point is still below the minimum physical coordinate of 0.2.'},
         {text:'Advance to the endpoint with the smaller residual and discard the other endpoint.',feedback:'A single endpoint loses the enclosing sign information and may provide no progress.'},
-        {text:'Evaluate the midpoint and retain the half with opposite endpoint signs, stopping if the residual vanishes.',feedback:'The midpoint is in the valid domain. This fallback preserves containment and reduces interval width.'},
+        {text:'Bisect the sign-changing interval until the root test passes.',feedback:'The midpoint is in the valid domain. This fallback preserves containment and reduces interval width.'},
       ],
       hint:'A safeguarded step needs a valid function evaluation and evidence that the root is still enclosed.',
       solution:[
@@ -112,7 +112,7 @@ export default {
         {text:'Both conclusions follow from continuity of the first two derivatives.',feedback:'Smooth joining does not impose a sign on the slope or set its endpoint values.'},
         {text:'The endpoint second derivatives vanish, and monotonicity still needs a separate check.',feedback:'Natural boundary conditions set curvature terms to zero. A cubic can overshoot between increasing data values.'},
         {text:'The endpoint slopes vanish, while curvature may jump at an interior knot.',feedback:'Zero prescribed slopes would be a clamped condition. A cubic spline has continuous second derivative at simple interior knots.'},
-        {text:'Monotonicity is guaranteed because each interval contains only a cubic polynomial.',feedback:'A cubic can have two stationary points in one interval. Polynomial degree alone does not enforce monotonicity.'},
+        {text:'A piecewise cubic form guarantees monotonicity on each interval.',feedback:'A cubic can have two stationary points in one interval. Polynomial degree alone does not enforce monotonicity.'},
       ],
       hint:'Separate the natural end conditions from shape constraints inside each interval.',
       solution:[
@@ -138,7 +138,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'A factorization satisfies PA = LU, with P a permutation matrix. A new right-hand side b arrives for the same nonsingular A. Which sequence reuses the factors to solve Ax = b?',
+      prompt:'A nonsingular A has a factorization PA = LU with permutation matrix P. For a new right side b, which sequence solves Ax = b for every such factorization?',
       correct:2,
       options:[
         {text:'Solve Ly = b, then Ux = Py.',feedback:'The permutation acts on the original equations before elimination. It cannot generally move through L.'},

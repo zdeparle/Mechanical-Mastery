@@ -73,7 +73,7 @@ export default {
       options:[
         {text:'Positive, since the block moves along the force.',feedback:'The force accelerates the block right. Its application point also moves right relative to the floor.'},
         {text:'Zero, since the contact does not slip.',feedback:'Zero slip concerns the relative motion. The block and belt both move in the floor frame.'},
-        {text:'Negative, since friction always removes kinetic energy.',feedback:'Friction can transfer energy from a driven surface to a load. Which way does the block accelerate?'},
+        {text:'Negative, since friction opposes the block’s motion.',feedback:'Friction can transfer energy from a driven surface to a load. Which way does the block accelerate?'},
       ],correct:0,hint:'Use the velocity of the block at the contact point relative to the floor. Which force supplies its horizontal acceleration?',
       solution:[
         {text:'Model the block as translating. Static friction provides the rightward force needed to accelerate it with the belt. That force and the floor-frame velocity have the same sign.'},

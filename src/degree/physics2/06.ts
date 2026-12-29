@@ -41,7 +41,7 @@ export default {
           text: 'A voltmeter spans two nodes. A real input resistance draws current in parallel with the branch under observation. An ammeter goes in series in the model, where its own small resistance can alter current.',
         },
         {
-          text: 'A linear resistive source network made of ideal independent sources and resistors can often be represented at a port by an open-circuit voltage Vₒ and a series resistance Rₜ. Find Rₜ by turning independent voltage sources into shorts and independent current sources into opens, then looking into that port.',
+          text: 'A linear network of independent sources and resistors with a well-defined open-circuit voltage Vₒ and finite output resistance Rₜ has a Thévenin equivalent at its port. A current I drawn from the port lowers the voltage to Vₒ − IRₜ. Find Rₜ by turning independent voltage sources into shorts and independent current sources into opens, then looking into that port.',
         },
         {
           text: 'With a meter resistance Rₘ as the only external load, voltage division gives the loaded reading. The difference from Vₒ remains even after the system settles.',
@@ -66,7 +66,7 @@ export default {
           math: String.raw`C\frac{dv}{dt}=\frac{V_\infty-v}{R},\qquad v(t)=V_\infty+[v(0)-V_\infty]e^{-t/(RC)}`,
         },
         {
-          text: 'The remaining error relative to the size of the initial step is exp(−t/RC). Reaching a fraction δ between zero and one takes RC ln(1/δ). This is convergence to the loaded final voltage.',
+          text: 'Subtract V∞ from both sides of the voltage solution. Dividing the remaining difference by the initial nonzero difference v(0) − V∞ gives exp(−t/RC). Reaching a fraction δ between zero and one takes RC ln(1/δ). This is convergence to the loaded final voltage.',
         },
       ],
     },
@@ -143,20 +143,20 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'An initially uncharged ideal capacitor is connected through a finite positive resistor to a finite voltage step. Which statement applies immediately after the switch?',
+        'An uncharged ideal capacitor in series with a finite positive resistance receives a positive voltage step. What are its voltage and the series current just after switching?',
       hint: 'Use current as the time derivative of stored charge.',
       options: [
         {
-          text: 'The capacitor voltage immediately equals the source.',
+          text: 'Full source voltage and zero current.',
           feedback:
             'That finite voltage jump would require an impulse of charge through a branch with bounded current.',
         },
         {
-          text: 'The capacitor voltage remains zero at the initial instant, and current can jump to a finite value.',
+          text: 'Zero voltage and finite nonzero current.',
           feedback: 'The voltage is continuous while the slope changes with the resistor current.',
         },
         {
-          text: 'The initial current must be zero because the initial charge is zero.',
+          text: 'Zero voltage and zero current.',
           feedback: 'A zero value does not imply a zero rate of change.',
         },
       ],
@@ -198,7 +198,7 @@ export default {
           feedback: 'The common input resistance determines the DC loading in the stated model.',
         },
         {
-          text: 'It preserves the final DC reading and lengthens the time constant.',
+          text: 'It preserves the final reading and slows settling.',
           feedback: 'With the same resistance seen by both capacitors, τ scales directly with capacitance.',
         },
       ],
@@ -238,13 +238,13 @@ export default {
         text: 'The unloaded value is 5·40/100 = 2 V. The output resistance is 60 kΩ in parallel with 40 kΩ, giving 24 kΩ.',
       },
       {
-        text: 'With the meter present the final voltage is 2·120/144 = 5/3 V. Resistance seen by the capacitor is 24 kΩ in parallel with 120 kΩ, or 20 kΩ. Thus τ = 0.20 ms and the indicated voltage at 0.50 ms is about 1.530 V.',
+        text: 'With the meter present the final voltage is 2·120/144 = 5/3 V. Resistance seen by the capacitor is 24 kΩ in parallel with 120 kΩ, or 20 kΩ. Thus τ = 0.20 ms. Starting from zero, v(t) = (5/3)[1 − exp(−t/0.20)] V with t measured in milliseconds. At 0.50 ms the reading is about 1.530 V.',
       },
       {
         text: 'The 1% settling delay relative to the loaded step is 0.20 ln(100) ≈ 0.921 ms. The loaded final value itself is about 16.7% low. Waiting cannot satisfy the requested specification.',
       },
       {
-        text: 'For 1% DC loading alone, require Rₘ ≥ 99·24 kΩ = 2.376 MΩ. At that equality the DC error consumes the entire tolerance. A finite-time measurement needs additional margin.',
+        text: 'For 1% DC loading alone, solve Rₜ/(Rₜ + Rₘ) ≤ 0.01. This requires Rₘ ≥ 99Rₜ = 99·24 kΩ = 2.376 MΩ. At that equality the DC error consumes the entire tolerance. A finite-time measurement needs additional margin.',
       },
     ],
   },

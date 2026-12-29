@@ -41,8 +41,8 @@ export default {
       t('8 − 2 = 6 µm.')],'Values above this may require additional evidence.'),
     num('Measured mismatch is exactly 18 µm across 180 mm supports. Estimate the position effect at a sensitive offset of 90 mm.','Tilt contribution','μm',9,.001,'Scale mismatch by the offset-to-span ratio.',[
       t('The ratio is 0.5, giving 9 µm at the optical point.')],'This estimate uses the small-angle model.'),
-    decide('An installed pair meets the alignment rule, but one pad clearly violates its mandatory individual size tolerance. What is the defensible disposition?',[
-      ['Erase the individual result because the assembly passed.','Both requirements remain in force.'],['Accept any later replacement of the same nominal size.','The observed pairing does not justify a future swap.'],['Hold the item and request documented rework, replacement or authorized concession.','The feature discrepancy needs its own disposition.']],2,'Identify which requirement the assembly check actually tested.',[
+    decide('A matched pair meets its alignment rule, but one pad violates a mandatory individual size tolerance. What action is justified?',[
+      ['Use the assembly check to clear the size result.','Both requirements remain in force.'],['Accept any later replacement of the same nominal size.','The observed pairing does not justify a future swap.'],['Hold the pad for a documented resolution.','The feature requirement still applies. Record any rework, replacement or authorized concession separately from the alignment result.']],2,'Identify which requirement the assembly check actually tested.',[
       t('Preserve the match result as evidence for the review. It cannot amend a drawing.')],'Any departure needs a bounded scope.')
   ],
   assignment:assignment('Write the receiving report','Pad deviations are A +5, B −5 and C +9 µm with independent residual bounds of 1 µm each. Individual magnitude must be at most 8 µm and installed mismatch at most 12 µm. Supports are 180 mm apart, optical offset 90 mm. Consider pairings A–B and A–C.',

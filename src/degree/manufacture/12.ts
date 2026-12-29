@@ -55,9 +55,9 @@ print(cpk(9), cpk(0))`,output:'1.25 2.0',explain:'Taking the smaller distance se
         {text:'The smaller distance divided by 15 μm gives 1.20.'},
       ],check:'The upper side controls even though the lower specification is closer to zero.'},
     {kind:'choice',correct:0,options:[
-        {text:'A check of stability and mixture by source, plus evidence for the distribution used in the tails.',feedback:'The future mix and the recent change both matter to the forecast.'},
-        {text:'A narrower measurement scale on the same histogram.',feedback:'Rescaling the axis cannot establish time order or next month’s production mix.'},
-        {text:'A larger sample from the old pooled records only.',feedback:'More observations reduce sampling noise about the past mixture without resolving a process change.'},
+        {text:'Source-specific stability and tail estimates.',feedback:'The future mix and the recent change both matter to the forecast.'},
+        {text:'Pooled readings at finer resolution and extra bins.',feedback:'Rescaling the axis cannot establish time order or next month’s production mix.'},
+        {text:'A larger pooled sample from the earlier records.',feedback:'More observations reduce sampling noise about the past mixture without resolving a process change.'},
       ],prompt:'A six-month histogram combines two machines with distinct means and a recent uncorrected tool shift. A report uses the pooled mean and a normal curve to promise next month’s defect fraction. What is missing?',hint:'Would tomorrow’s parts be drawn from the same distribution as all six months combined?',
       solution:[
         {text:'Separate machine histories and identify the change point. Investigate the special cause and define the population for prediction.'},

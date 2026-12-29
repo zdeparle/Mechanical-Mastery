@@ -54,9 +54,9 @@ export default {
       [0.006,'This is the smaller residual in trial 8. Check the longer delay on the positive approach.']
     ]),
     decide('A simulated reference must be confirmed and then agree with its directional mean within 0.012 mm in both high-speed trials. Which policy passes the supplied record?',[
-      ['Always commit the raw edge before the next sample.','This skips the confirmation requirement. A transient edge could become a reference.'],
+      ['Use the raw edge before waiting for confirmation.','This skips the confirmation requirement. A transient edge could become a reference.'],
       ['Retain the fixed 7 ms compensation on confirmation positions.','The increasing high-speed miss exceeds the limit by 0.006 mm.'],
-      ['Save the edge as a candidate and commit that stored coordinate only after successful confirmation.','Both reserved edge latches agree with their directional means. The confirmation can occur later.']
+      ['Confirm first, then commit the saved edge position.','Both reserved edge latches agree with their directional means. The confirmation can occur later.']
     ],2,
       'Separate the instant that identifies the position from the later event that grants permission to use it.',[
       t('On a clean transition, the candidate position belongs to the physical event while the qualification is a later decision.'),

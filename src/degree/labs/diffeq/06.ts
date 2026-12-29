@@ -85,15 +85,15 @@ export default {
       'What should the review conclude about return to origin?',
       [
         [
-          'It occurs at 3 s because the signed impulse vanishes.',
+          'It returns at 3 s and stays there.',
           'That would require final velocity also to vanish in the integrated balance.',
         ],
         [
-          'The model cannot return toward the origin once force is removed.',
-          'The negative velocity continues to move the carriage as it decays.',
+          'It misses at 3 s and then stays at that offset.',
+          'At 3 s the force has ceased but the carriage has negative velocity. It continues moving during the decay.',
         ],
         [
-          'The model misses the 3 s position requirement and approaches the origin during the later coast.',
+          'It misses at 3 s and tends to zero after release.',
           'The coasting displacement tends to exactly the remaining distance in this ideal model.',
         ],
       ],

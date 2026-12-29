@@ -44,8 +44,8 @@ export default {
     num('For A₁ = 0.080 and A₂ = 0.020 find the nose-up quarter-chord moment coefficient.','Moment coefficient','',-.047123889803846894,.00001,'Take A₂ minus A₁ before applying π/4.',[
       t('The difference is −0.060. Multiplication by π/4 gives −0.047124.')],
       'No incidence term remains at quarter chord.',[[.04712389,'The ordering of the two coefficients sets the sign.']]),
-    decide('A section has nonzero moment at quarter chord while its lift passes through zero. What happens to the inferred pressure center in the thin-section approximation?',[
-      ['A finite chord station cannot remove a nonzero couple at zero normal force.','Changing the reference adds the product of shift and force, which is zero here.'],['It must sit at the quarter chord.','That station has a nonzero moment by assumption.'],['It moves to the leading edge for every camber line.','No finite reference shift works at zero normal force.']],0,'Write the moment transfer formula before dividing by the lift coefficient.',[
+    decide('At one incidence a thin section has zero normal force and a nonzero pitching moment at quarter chord. Where along the chord line can a change of reference make this moment vanish?',[
+      ['At no finite chord station.','Changing the reference adds the product of shift and force, which is zero here.'],['At the quarter-chord point.','That station has a nonzero moment by assumption.'],['At the leading edge.','No finite reference shift works at zero normal force.']],0,'Write the moment transfer formula before dividing by the lift coefficient.',[
       t('The ratio used to locate the pressure center becomes singular. A fixed-reference moment still describes the load without division by lift.')],
       'Use the aerodynamic center to compare moment trends across this condition.')
   ],

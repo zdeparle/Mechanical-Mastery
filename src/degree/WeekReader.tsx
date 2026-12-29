@@ -1,4 +1,4 @@
-import {useId,useState} from 'react'
+import {lazy,Suspense,useId,useState} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
@@ -7,6 +7,7 @@ import {Equation} from '../ui/formula'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
 import {isDesign,fromLesson} from './project/brief'
+import {entryPath} from './entry/record'
 import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
@@ -17,6 +18,8 @@ import {weeks} from './editions'
 import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
 import {Predict} from './Predict'
+import {previous} from './previous'
+const Earlier=lazy(()=>import('./Earlier'))
 
 export function Steps({rows}:{rows:Step[]}){
   return <div className="steps-reading">{rows.map(({text,math,program},i)=><div key={i}>
@@ -25,7 +28,10 @@ export function Steps({rows}:{rows:Step[]}){
     {program&&<Predict example={program}/>}
   </div>)}</div>
 }
-export function Checkpoint({task,slot,index,guided=false}:{task:Exercise,slot:string,index:number,guided?:boolean}){
+export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,slot:string,index:number,guided?:boolean,former?:string[]}){
+  const db=useVault()
+  const prior=previous(db,slot,former)
+  const seenHelp=prior.some(e=>e.value.help||e.value.reveal)
   const [work,save]=useSaved<Work>(slot,fresh)
   const [warning,alert]=useState('')
   const id=useId()
@@ -34,10 +40,12 @@ export function Checkpoint({task,slot,index,guided=false}:{task:Exercise,slot:st
   const check=()=>{
     const next=evaluate(task,work.entry)
     alert(next.state==='invalid'?next.note:'')
-    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry),guided))
+    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry),guided||seenHelp))
   }
   return <section className="head-rule stack" id={'problem-'+(index+1)}>
     <h3>Problem {index+1}</h3>
+    {prior.length>0&&<Suspense fallback={<small>Reading earlier work…</small>}><Earlier records={prior}/></Suspense>}
+    {(guided||seenHelp)&&work.first==='open'&&<small>You've seen supporting information for this question. Your first answer will count as guided practice.</small>}
     <p id={id}>{task.prompt}</p>
     {task.math&&<Equation value={task.math}/>}
     <form className="stack" onSubmit={e=>{e.preventDefault();check()}}>
@@ -63,7 +71,7 @@ export function Checkpoint({task,slot,index,guided=false}:{task:Exercise,slot:st
       {result&&<div className="inkline stack-tight">
         <strong>{result.state==='correct'?'Correct':'Try again'}</strong>
         <p>{result.note}</p>
-        <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'You used help before your first answer.'}</small>
+        <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'Your first answer followed a hint, solution or supporting evidence.'}</small>
       </div>}
     </div>
     {work.reveal&&<div className="sheet stack">
@@ -131,7 +139,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link>{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link>{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>
@@ -156,7 +164,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
         <section id="problems" className="flow">
           <div className="stack"><h2>Problem set</h2>
             <p>Try each problem on paper. Hints and solutions are always available. The first attempt record distinguishes work done with help.</p></div>
-          {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i}/>)}
+          {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i} former={row.former?.[i+1]}/>)}
         </section>
         {study&&<section className="head-rule stack-tight"><Tag>Data investigation</Tag>
           <h2><Link href={labUrl(study)}>{study.title}</Link></h2>

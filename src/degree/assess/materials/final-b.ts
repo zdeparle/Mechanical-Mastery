@@ -11,7 +11,7 @@ export default {
       options:[
         {text:'Read the stress at a total engineering strain of 0.002.',feedback:'At that point part or all of the total strain can be elastic. The offset refers to the intercept of a reference line.'},
         {text:'Multiply the largest recorded stress by 0.998.',feedback:'The specified offset is a strain increment, independent of the peak stress.'},
-        {text:'Intersect the loading curve with a parallel elastic line crossing zero stress at 0.002 strain.',feedback:'The shifted line preserves the measured elastic slope and fixes the offset on the strain axis.'},
+        {text:'Intersect the curve with σ = E(ε − 0.002).',feedback:'The shifted line preserves the measured elastic slope and fixes the offset on the strain axis.'},
         {text:'Take the first point where the tangent slope has fallen by 0.2%.',feedback:'A slope-change criterion depends on the derivatives of a noisy record and has a different definition.'},
       ],
       hint:'Locate the offset on the strain axis and ask which measured slope the reference line retains.',
@@ -73,10 +73,10 @@ export default {
       prompt:'Under one fixed temperature and constant stress, successive equal intervals of a creep test add strains of 0.12%, 0.08%, 0.08%, 0.09%, 0.16% and 0.30%. An analyst extends the 0.08% rate indefinitely to predict rupture. Which assessment best fits the record?',
       correct:3,
       options:[
-        {text:'The method gives an upper bound on all future strain because the initial rate was larger.',feedback:'The last two strain increments already exceed the initial one. There is no such bound.'},
+        {text:'The larger initial rate sets a ceiling for later strain.',feedback:'The last two strain increments already exceed the initial one. There is no such bound.'},
         {text:'The strain has reached equilibrium by the third interval.',feedback:'A repeated positive increment means strain is still increasing. Equilibrium would require a vanishing rate.'},
         {text:'The two equal increments identify the stress exponent of a steady creep law.',feedback:'A stress exponent needs comparison across stress levels. This record samples only one stress.'},
-        {text:'A near-steady region is plausible, but later acceleration undermines the extrapolation.',feedback:'Increasing increments in equal durations show a rising rate. Rupture prediction needs evidence beyond the steady segment.'},
+        {text:'Later acceleration challenges the nearly steady extrapolation.',feedback:'Increasing increments in equal durations show a rising rate. Rupture prediction needs evidence beyond the steady segment.'},
       ],
       hint:'Compare increments of strain per equal duration. A constant rate and a constant strain have different signatures.',
       solution:[
@@ -120,9 +120,9 @@ export default {
       prompt:'A polished section shows smaller grain profiles after a processing change. The alloy contains elongated grains. The earlier section was parallel to the long axis and the later one was transverse to it. What interpretation is best supported?',
       correct:0,
       options:[
-        {text:'Compare matched section orientations or obtain a three-dimensional estimate before claiming refinement.',feedback:'A change in cutting direction can change the profile distribution even if the grain shapes stay fixed.'},
+        {text:'Compare like section orientations before inferring refinement.',feedback:'A change in cutting direction can change the profile distribution even if the grain shapes stay fixed.'},
         {text:'The smaller profiles establish that the three-dimensional grain volume decreased.',feedback:'An unchanged elongated grain can produce a smaller transverse section. Two-dimensional profiles do not settle this comparison.'},
-        {text:'The total boundary area per unit volume must have increased in direct proportion to the profile count.',feedback:'Profile count depends on orientation and size distribution. There is no universal direct proportionality.'},
+        {text:'Boundary area per unit volume increases in proportion to the profile count.',feedback:'Profile count depends on orientation and size distribution. There is no universal direct proportionality.'},
         {text:'Matching composition is enough to compare the two profile sizes as bulk grain diameters.',feedback:'Chemistry does not remove the geometric dependence on the section direction.'},
       ],
       hint:'Imagine cutting the same elongated box first along its length and then across it.',
@@ -153,7 +153,7 @@ export default {
       correct:1,
       options:[
         {text:'The yield stress of a separate tensile coupon',feedback:'It would refine a stress limit. It cannot locate the observed displacement.'},
-        {text:'Relative displacement across each joint while recording force on the same load cycle',feedback:'Local displacement records permit a series-motion balance against the measured total.'},
+        {text:'Joint motion versus force on the same cycle',feedback:'Local displacement records permit a series-motion balance against the measured total.'},
         {text:'The density of the unloaded straight member',feedback:'Density matters to mass but does not directly identify the location of the excess motion.'},
         {text:'A second axial gauge beside the existing gauge on the straight section',feedback:'This checks repeatability at that location but leaves joint motion unobserved.'},
       ],
@@ -243,11 +243,11 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'Two uncoated glass strips have the same elastic modulus and dimensions. One has a visible surface scratch on only one face. Under reversible four-point bending the surface stress of that face can be tensile or compressive. Which observation would most directly support an opening-flaw explanation of a reduced breaking load?',
+      prompt:'A study compares matched pairs of uncoated glass strips with the same elastic modulus and dimensions. One strip per pair has a scratch on one face. Separate pairs are loaded to fracture in four-point bending with the scratched face in tension or compression. What finding would most directly support an opening-flaw explanation for a lower breaking load?',
       correct:1,
       options:[
         {text:'The matched strips show equal elastic slopes at low load.',feedback:'A small flaw can have little effect on overall compliance. Equal slopes alone do not locate a fracture origin.'},
-        {text:'Matched scratched strips fail earlier with scratches in tension, and origins coincide with the scratches.',feedback:'The load reversal changes opening stress at the flaw. The observed fracture origins link the effect to those flaws.'},
+        {text:'Failure starts at the scratch at lower loads when that face is in tension.',feedback:'The load reversal changes opening stress at the flaw. The observed fracture origins link the effect to those flaws.'},
         {text:'The scratch density correlates with strip mass rather than loading direction.',feedback:'Mass does not identify whether the flaw opens at the fracture origin.'},
         {text:'The bulk expansion coefficients agree before and after scratching.',feedback:'Bulk expansion can be unchanged even when a local crack changes breaking load.'},
       ],
@@ -275,14 +275,14 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'In an ideal elastic model, the opening intensity is computed as shown. The dimensionless geometry factor Y increases strictly as crack size a increases. An engineer evaluates Y only at the initial size and holds it fixed to predict a larger critical crack size at constant tensile stress and toughness. Assume both solutions lie in the rising interval. How does the frozen-factor estimate compare with the model using the full Y(a)?',
+      prompt:'For a subcritical flaw, the geometry factor Y is positive and increases strictly with crack size. Hold tensile stress and toughness constant. One estimate freezes Y at its starting value, and the other uses the full Y(a). Both reach the toughness threshold in the rising interval. How does the frozen-factor critical crack size compare?',
       math:String.raw`K_I(a)=Y(a)\sigma\sqrt{\pi a}`,
       correct:3,
       options:[
-        {text:'It is smaller because both the factor and the crack length increase.',feedback:'At any later size the frozen calculation gives the smaller driving intensity. It reaches the criterion later.'},
+        {text:'It falls as crack length and the factor increase.',feedback:'At any later size the frozen calculation gives the smaller driving intensity. It reaches the criterion later.'},
         {text:'It is identical because the square root already accounts for geometry.',feedback:'The factor multiplies the square-root term and changes independently with geometry.'},
         {text:'Its bias cannot be signed unless the numerical value of toughness is supplied.',feedback:'The common toughness level is enough. Compare both intensities at either later critical size.'},
-        {text:'It is larger because the frozen factor underestimates intensity during growth.',feedback:'The full increasing-factor curve reaches the same threshold at a smaller size.'},
+        {text:'It is larger because the frozen factor understates intensity.',feedback:'The full increasing-factor curve reaches the same threshold at a smaller size.'},
       ],
       hint:'Compare intensities at the same later size first. Then infer which increasing curve reaches the threshold earlier.',
       solution:[

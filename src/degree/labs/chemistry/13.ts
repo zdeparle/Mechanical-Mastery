@@ -34,8 +34,8 @@ export default {
   tasks: [
     num(
       'Estimate the slope of corrected voltage per tenfold increase in R across standards 1 to 3.',
-      'Voltage per decade in mV',
-      '',
+      'Voltage per decade',
+      'mV',
       29.6,
       0.0005,
       'Half the difference of the two lead readings removes the offset. The endpoint ratios span two decades.',
@@ -102,7 +102,7 @@ export default {
           'The interval also contains values inside the band. An upper bound alone does not prove an out-of-band state.',
         ],
         [
-          'Indeterminate at the stated voltage accuracy. Report the ratio interval.',
+          'Indeterminate because the ratio interval crosses a limit.',
           'The calibration and reversed standard agree, yet the bounded uncertainty prevents the requested classification.',
         ],
       ],

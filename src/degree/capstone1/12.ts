@@ -42,7 +42,7 @@ export default {
     num('A bilateral specification spans 60 µm in total. The error bound on each reported value is 8 µm. Find the width of the guarded acceptance interval.','Acceptance width','μm',44,.001,'Move each specification edge inward by the bound.',[
       t('60 − 2 × 8 = 44 µm.')],'The product drawing still has a 60 µm tolerance width.'),
     decide('Ten consecutive parts from one setup lie inside the guarded acceptance interval. Which conclusion follows directly?',[
-      ['All later production will be interchangeable.','Future variation and companion parts remain unknown.'],['Those ten results establish conformity under the stated bound for the feature inspected.','The conclusion is limited to the observed feature and parts.'],['The process has no drift.','A short run can hide time-dependent changes.']],1,'Distinguish the sampled parts from the process population.',[
+      ['The next production lot will be interchangeable.','Future variation and companion parts remain unknown.'],['The inspected feature passes on these ten parts.','The conclusion is limited to the observed feature and parts.'],['The setup exhibits no time-dependent drift.','A short run can hide time-dependent changes.']],1,'Distinguish the sampled parts from the process population.',[
       t('Keep inspection decisions separate from predictions of yield across future setups.')],'A process study needs a sampling plan.')
   ],
   assignment:assignment('Issue a supplier review package','Two independently interchangeable support pads each have nominal installed height 16 mm. Their separation is 180 mm. An offset of 90 mm must contribute at most 8 µm due to tilt. A proposed inspection has a 2 µm error bound on each individual height and uses a common reference plane.',

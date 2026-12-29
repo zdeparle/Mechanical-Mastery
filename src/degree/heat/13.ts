@@ -44,8 +44,8 @@ export default {
     num('A carrier gas has kinematic viscosity 1.8 × 10⁻⁵ m²/s and species diffusivity 1.2 × 10⁻⁵ m²/s. Find the Schmidt number.','Schmidt number','',1.5,.001,'Place momentum diffusivity in the numerator.',[
       t('The ratio ν/D is 1.8/1.2 = 1.50.')],
       'Momentum diffuses faster in this example.'),
-    decide('The gas film contributes 5% of total resistance and a coating contributes 95%. If only the gas coefficient doubles at fixed total concentration difference, what happens to flux?',[
-      ['It rises by about 2.6%.','Total resistance changes to 0.975 of its previous value.'],['It doubles.','The coating still accounts for almost all of the drop.'],['It falls by 5%.','Lowering a series resistance increases the flux at a fixed driving difference.']],0,'Halve just the gas resistance.',[
+    decide('In a series mass-transfer model the gas film supplies 5% of total resistance and the coating supplies 95%, both on the same basis. Only the gas coefficient doubles. At fixed overall concentration difference, how does flux change?',[
+      ['It rises roughly 2.6%.','Total resistance changes to 0.975 of its previous value.'],['It doubles.','The coating still accounts for almost all of the drop.'],['It falls by 5%.','Lowering a series resistance increases the flux at a fixed driving difference.']],0,'Halve just the gas resistance.',[
       t('The new flux ratio is 1/(0.95 + 0.05/2) ≈ 1.02564.')],
       'Even infinite gas conductance would increase flux by only about 5.3%.')
   ],

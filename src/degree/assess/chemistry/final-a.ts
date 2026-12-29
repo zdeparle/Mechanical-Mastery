@@ -36,13 +36,13 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'An equilibrium mixture of ideal gases undergoes the reversible reaction shown. A piston doubles the volume suddenly while a heat bath maintains temperature. Consider the instant after the gases occupy the larger volume and before appreciable reaction. What are the reaction quotient relative to K and the initial net direction?',
+      prompt:'An ideal gas mixture is at chemical equilibrium. Double its volume, then consider a uniform state at the original temperature before composition changes appreciably. How does the reaction quotient compare with K and which way does the net reaction start?',
       math:String.raw`2\,\mathrm{A(g)}\rightleftharpoons \mathrm{B(g)}`,
       correct:1,
       options:[
         {text:'Q equals half K and the net direction is forward.',feedback:'The numerator halves, but the denominator contains the square of the A activity and falls to one quarter.'},
         {text:'Q equals twice K and the net direction is reverse.',feedback:'Both partial pressures halve. The quotient rises above its original equilibrium value and the mixture produces more A.'},
-        {text:'Q stays at K because the temperature stays fixed.',feedback:'Constant temperature preserves K. The partial pressures entering Q still change.'},
+        {text:'Q remains equal to K at fixed temperature.',feedback:'Constant temperature preserves K. The partial pressures entering Q still change.'},
         {text:'Q equals twice K and the net direction is forward.',feedback:'A quotient above K means excess product relative to equilibrium, favoring reverse reaction.'},
       ],
       hint:'Scale each partial-pressure activity by the inverse volume factor. Keep the stoichiometric powers in the quotient.',
@@ -152,7 +152,7 @@ export default {
       prompt:'A report attributes a large increase in the total thermal resistance of a laminated heat spreader to poorer bulk conduction after aging. Independent measurements show that the thickness, area and bulk conductivity of every layer are unchanged. Use a steady one-dimensional series model with identical external boundary conditions. What further evidence most directly tests the report?',
       correct:0,
       options:[
-        {text:'Measure temperature jumps across the interfaces at the same heat rate.',feedback:'The fixed bulk terms leave interface resistance as the variable series contribution. A jump divided by heat rate measures that contribution.'},
+        {text:'Compare interface jumps per unit heat rate before and after aging.',feedback:'The fixed bulk terms leave interface resistance as the variable series contribution. A jump divided by heat rate measures that contribution.'},
         {text:'Measure only the new density and infer conductivity from it.',feedback:'Density alone does not determine thermal transport. Bulk conductivity has already been measured.'},
         {text:'Compare the two outer surface temperatures without measuring heat flow.',feedback:'A temperature difference alone cannot distinguish resistance changes from heat-rate changes or locate the added drop.'},
         {text:'Classify each layer as metallic or ionic and rank the two states.',feedback:'A bonding model can suggest trends but cannot locate an added resistance inside an otherwise unchanged stack.'},
@@ -234,7 +234,7 @@ export default {
         {text:'Decrease by 84 kJ/mol of reaction.',feedback:'Vaporizing a product raises its enthalpy at the same temperature. The correction adds to the product sum.'},
         {text:'Increase by 42 kJ/mol of reaction.',feedback:'The phase change occurs for two moles of product per mole of reaction.'},
         {text:'Increase by 84 kJ/mol of reaction.',feedback:'The missing step vaporizes two moles of liquid water. Add its positive enthalpy to the original reaction.'},
-        {text:'Remain unchanged because the chemical formula is unchanged.',feedback:'Enthalpy depends on physical state. Equal atom counts do not make liquid and vapor enthalpies equal.'},
+        {text:'Remain unchanged at fixed chemical formula.',feedback:'Enthalpy depends on physical state. Equal atom counts do not make liquid and vapor enthalpies equal.'},
       ],
       hint:'Add a separate step converting the two liquid products into the requested vapor products. Cancel the intermediate liquid.',
       solution:[

@@ -74,7 +74,7 @@ export default {
       correct:0,
       options:[
         {text:'T increases with damping but remains below one for finite damping.',feedback:'The common positive term moves the ratio toward one from below.'},
-        {text:'T decreases because a stronger damper always isolates better.',feedback:'The damper itself transmits base velocity. The high-frequency and resonance trends differ.'},
+        {text:'T falls with the increased isolation of a stronger damper.',feedback:'The damper itself transmits base velocity. The high-frequency and resonance trends differ.'},
         {text:'T is exactly one at every damping ratio.',feedback:'That equality at nonzero frequency requires (1 − r²)² = 1.'},
         {text:'T crosses above one once damping exceeds critical.',feedback:'At r = 3 the denominator always exceeds the numerator by 63.'},
       ],
@@ -121,7 +121,7 @@ export default {
       correct:1,
       options:[
         {text:'−0.50m because the two displacements have opposite signs',feedback:'Generalized inertia follows the quadratic kinetic energy. Opposite directions do not imply negative mass.'},
-        {text:'1.75m because the second speed enters the kinetic energy squared',feedback:'The second mass contributes three quarters of m when referred to this coordinate.'},
+        {text:'1.75m from the squared speed ratio',feedback:'The second mass contributes three quarters of m when referred to this coordinate.'},
         {text:'2.50m because the second mass moves half as far',feedback:'A linear displacement ratio alone misses a second factor from the velocity dependence.'},
         {text:'4m because both masses move',feedback:'Adding physical masses directly assumes they both move at the reference speed.'},
       ],

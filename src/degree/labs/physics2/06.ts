@@ -5,7 +5,7 @@ export default {
   question:
     'A multiplexed instrument reads a different voltage on each range. Can the 36 kΩ range give a settled reading within its 60 ms time slot?',
   predict:
-    'If two ranges settle to different plateaus, what can a longer delay improve? Predict which range will approach its own plateau more slowly.',
+    'A source with fixed positive series resistance charges the same initially empty capacitor on each trial. A load resistor of either 12 or 60 kΩ is connected across it. Which load takes longer to reach the same fraction of its own plateau? Can waiting remove a difference in plateaus?',
   context: [
     t(
       'Model the sensor as an ideal constant voltage S in series with an unknown positive resistance R. A range connects a known resistor L and a 2.00 μF capacitor in parallel from the output to ground. The capacitor starts discharged at each trial.',
@@ -85,7 +85,7 @@ export default {
       ],
     ),
     decide(
-      'Which recommendation can the held readings support?',
+      'Which recommendation do the reserved readings support?',
       [
         [
           'Retain 60 ms because its error from 2.7 V is below 0.1 V.',
@@ -96,7 +96,7 @@ export default {
           'The resistive load keeps the plateau below 3.528 V for any delay.',
         ],
         [
-          'Use the tested 75 ms slot for the loaded plateau and calibrate its scale separately.',
+          'Use 75 ms because the loaded threshold is reached.',
           'The later reading exceeds 2.646 V. Loading remains even after settling.',
         ],
       ],

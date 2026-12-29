@@ -4,6 +4,7 @@ import {Link,go} from '../core/route'
 import {useVault} from '../core/vault'
 import {terms,weeksInTerm,weekId,openingWeeks} from './catalog'
 import {problemKey,workbookKey,type Work} from './mark'
+import {entryPath} from './entry/record'
 import {isDesign,fromLesson} from './project/brief'
 import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
@@ -66,6 +67,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
               <p>{unit.question}</p>
               <small>{attempted} of {unit.problems.length} tried · {first} correct on the first try without help</small>
               <div className="actions">
+                {week===1&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}
                 {next>=0?<Link href={path+'#problem-'+(next+1)}>Try problem {next+1}</Link>:<Link href={path+'#problems'}>Problem set</Link>}
                 {revise>=0&&<Link href={path+'#problem-'+(revise+1)}>Revisit problem {revise+1}</Link>}
                 <Link href={path+'#assignment'}>{notes?'Continue assignment':'Assignment'}</Link>

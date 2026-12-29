@@ -21,7 +21,7 @@ export default {
       title: 'Replace a narrow load by its area',
       steps: [
         {
-          text: 'Let a force pulse of duration ε have constant signed area J as ε shrinks. Its height J/ε grows. In the ideal limit Jδ(t − a) represents a concentrated impulse at a. Delta is specified by what it does under an integral.',
+          text: 'Let a rectangular force pulse of duration ε have fixed nonzero signed area J as ε shrinks. Its constant force is J/ε. For other pulse shapes, area divided by duration gives only the average force. In the ideal limit Jδ(t − a) represents a concentrated impulse at a. Delta is specified by what it does under an integral.',
         },
         {
           text: 'For a continuous test function g and an interior point a of the integration interval, the delta selects one value. A time delta carries inverse-time units.',
@@ -98,7 +98,7 @@ export default {
           text: 'The impulse response is h(t) = exp(−2t) for positive t. Each earlier input τ receives the weight exp[−2(t − τ)].',
         },
         {
-          text: 'Factor out exp(−2t) and integrate τ exp(2τ) by parts.',
+          text: 'Factor out exp(−2t). Integration by parts gives exp(2τ)(τ/2 − 1/4) as an antiderivative. Subtracting the value −1/4 at zero supplies the last decaying term.',
           math: String.raw`y(t)=\int_0^t e^{-2(t-\tau)}\tau\,d\tau=\frac t2-\frac14+\frac14e^{-2t}`,
         },
       ],
@@ -138,16 +138,16 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A force pulse has area 3 N·s. Only its area is known. What quantity is determined for a 1.5 kg mass in the ideal impulse approximation?',
+        'The net force pulse along x has signed area +3 N·s. Only this integral is known. What does the ideal impulse model determine for a 1.5 kg mass?',
       hint: 'Which term survives integration over a shrinking contact duration?',
       options: [
-        { text: 'The peak contact force.', feedback: 'Peak force depends on pulse width and shape.' },
+        { text: 'The peak force along x.', feedback: 'Peak force depends on pulse width and shape.' },
         {
-          text: 'A velocity increment of 2 m/s.',
+          text: 'A velocity jump of +2 m/s.',
           feedback: 'The momentum increment divided by mass gives the velocity jump.',
         },
         {
-          text: 'A displacement jump of 2 m.',
+          text: 'A position jump of +2 m.',
           feedback: 'Finite post-impact velocity gives continuous displacement in this model.',
         },
       ],
@@ -186,19 +186,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A causal linear time-invariant system begins with nonzero stored energy. How should its total response to a later finite input be assembled?',
+        'A causal linear time-invariant system has impulse response h and nonzero stored energy at the start. For a later input u, what gives the total response?',
       hint: 'Which initial data were assumed when deriving the impulse response?',
       options: [
         {
-          text: 'Add the zero-input response of the initial state to the convolution of h and the input.',
+          text: 'Add the free response to the convolution of h and u.',
           feedback: 'Each contribution satisfies its own part of the linear problem.',
         },
         {
-          text: 'Multiply the initial output by the input at each instant.',
+          text: 'Multiply the initial output by u at each instant.',
           feedback: 'A pointwise product ignores the history of both the initial state and the input.',
         },
         {
-          text: 'Convolve the input with itself.',
+          text: 'Convolve u with a second copy of u.',
           feedback: 'That expression does not contain the system dynamics.',
         },
       ],
@@ -250,7 +250,7 @@ export default {
         text: 'At switch-off the free amplitude is √(x² + (x′/10)²) ≈ 0.08415 m. The reduction is about 15.85%, exceeding the 10% allowance.',
       },
       {
-        text: 'For duration T and force J/T the same calculation gives the ratio below. It approaches one as T approaches zero. The rectangular pulse spans enough of the cycle here to partially cancel its own earlier contributions.',
+        text: 'For duration T and force F = J/T, the squared amplitude is (F/k)²[(1 − cos ωT)² + sin² ωT]. The bracket equals 4 sin²(ωT/2). Taking a nonnegative square root and dividing by |J|/(mω) gives the ratio below. It approaches one because sin u/u tends to one. For a full period, the ratio is zero even with nonzero impulse. The rectangular pulse spans enough of the cycle here to partially cancel its own earlier contributions.',
         math: String.raw`\frac{A_{\rm pulse}}{A_{\rm impulse}}=\frac{|\sin(\omega T/2)|}{\omega T/2}`,
       },
     ],

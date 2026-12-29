@@ -16,14 +16,14 @@ export default {
       String.raw`e_i(v)=b_i-v\delta,\qquad \delta=\frac{e_i(25)-e_i(50)}{50-25}`,
     ),
     t(
-      'The independent reader bounds each reported error within ±1 μm, including rounding. Combine the bounds adversely. Use 80 μm as the absolute registered X limit and 10 μm as an internal allocation for the residual timing contribution at cruise. Treat speeds and injected delays as exact.',
+      'The independent reader bounds each reported error within ±1 μm, including rounding. Combine the bounds adversely. Use 80 μm as the absolute registered X limit and 10 μm as an internal allocation for the residual timing contribution at cruise. Treat speeds and commanded delays as exact. For the forecast, assume the exposure receives the full commanded delay at each mark.',
     ),
   ],
   record: {
     title: 'V13 · Signed X errors under the same registration map',
     method:
       'Synthetic chart readings at 22 °C with small reading deviations. The first six rows are ordinary passes at two speeds. Reserve the last three for a blinded challenge with a nominal extra delay of 0.20 ms commanded at each mark. Keep all original calibration coefficients fixed.',
-    columns: ['X (mm)', 'Speed (mm/s)', 'Added delay (ms)', 'Error (μm)'],
+    columns: ['X (mm)', 'Speed (mm/s)', 'Delay command (ms)', 'Error (μm)'],
     rows: [
       [100, 25, 0, 25],
       [100, 50, 0, 15],
@@ -104,11 +104,11 @@ export default {
           'Refitting would remove the independence of this check. A changed map needs fresh verification.',
         ],
         [
-          'Clear the timing allocation because all three cruise errors fit the system limit.',
+          'Use the three cruise results to approve the timing allocation.',
           'Offset cancellation can hide an overrun in one contribution.',
         ],
         [
-          'Retain the three passing point checks and investigate the timing allocation with an independent challenge.',
+          'Retain the passing point checks pending an independent timing trial.',
           'The pointwise result stands. The paired model flags a specific assumption worth testing.',
         ],
       ],

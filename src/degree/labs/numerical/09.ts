@@ -95,11 +95,11 @@ export default {
           'Those values still contain positive integration error, enough to reverse the decision.',
         ],
         [
-          'Accept every future sampled loop if the correction is small.',
+          'Approve future sampled loops with small corrections.',
           'A new loop could contain unresolved structure and lack the given error law.',
         ],
         [
-          'The corrected reference loss clears the limit. Recheck any unfamiliar loop before using the same error model.',
+          'Accept this loop because the corrected loss meets the limit.',
           'The quartic reference supports exact fourth-power cancellation in this specific case.',
         ],
       ],

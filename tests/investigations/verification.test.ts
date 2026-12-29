@@ -64,6 +64,7 @@ test('a withheld measurement cannot enter the fit, and extrapolation is flagged 
     const v=fit.values[i]
     assert.equal(v.used,false)
     assert.equal(v.outside,outside)
+    assert(v.predicted!==null&&v.residual!==null)
     assert(Math.abs(v.predicted-predicted)<1e-13)
     assert(Math.abs(v.residual-residual)<1e-13)
   }

@@ -40,9 +40,9 @@ export default {
       correct:1,
       options:[
         {text:'The line is a grain boundary, the broad interface a vacancy, and the missing sites dislocations.',feedback:'A boundary between grains extends as an interface through the solid. A vacancy is localized near a missing site.'},
-        {text:'The line is a dislocation, the grain interface a two-dimensional defect, and isolated missing sites are vacancies.',feedback:'These correspond to line, surface and point defects in a three-dimensional crystal.'},
-        {text:'The line is a vacancy, the interface a dislocation, and missing sites must be pores.',feedback:'A dislocation extends along a line. A density deficit on its own cannot distinguish isolated vacancies from pores.'},
-        {text:'The line and interface are both point defects because each can appear as a dot in a section.',feedback:'A two-dimensional image can intersect a line at a point or an interface along a trace. Classification uses the three-dimensional defect.'},
+        {text:'The line is a dislocation, the boundary a planar defect and isolated missing sites vacancies.',feedback:'These correspond to line, surface and point defects in a three-dimensional crystal.'},
+        {text:'The line is a vacancy, the interface a dislocation, and the missing sites pores.',feedback:'A dislocation extends along a line. A density deficit on its own cannot distinguish isolated vacancies from pores.'},
+        {text:'The line and interface are point defects if they appear as dots in section.',feedback:'A two-dimensional image can intersect a line at a point or an interface along a trace. Classification uses the three-dimensional defect.'},
       ],
       hint:'Classify a defect by its extent within the bulk crystal. A sectioning plane can show a lower-dimensional trace.',
       solution:[
@@ -89,7 +89,7 @@ export default {
         {text:'The final β phase fraction is 0.35.',feedback:'The eutectic liquid produces both α and β. Only part of its mass becomes β.'},
         {text:'The final α phase fraction is 0.65.',feedback:'There is also α in the newly formed mixture, beyond the original primary α.'},
         {text:'The final α and β phase fractions must both equal 0.50.',feedback:'A two-phase reaction does not impose equal masses. Those proportions require a component balance.'},
-        {text:'The eutectic constituent accounts for 0.35 by mass, with its internal phase split still unknown.',feedback:'The mass of liquid entering the invariant reaction fixes the packet of eutectic material. The tie line determines its internal fractions.'},
+        {text:'The eutectic constituent is 0.35 by mass.',feedback:'The mass of liquid entering the invariant reaction fixes the packet of eutectic material. The tie line determines its internal fractions.'},
       ],
       hint:'Separate material that existed as primary solid before the reaction from the material that formed together from the remaining liquid.',
       solution:[
@@ -152,8 +152,8 @@ export default {
       correct:2,
       options:[
         {text:'Two batches determine a unique causal grain-size law because two coefficients can be fitted.',feedback:'An exact two-point fit has no independent check and cannot isolate the change in deformation history.'},
-        {text:'The grain-size trend must be false because cold work always eliminates boundary strengthening.',feedback:'The two mechanisms can coexist. Additional dislocations can interact with each other and with grain boundaries.'},
-        {text:'The trend is consistent with grain refinement, but the size contribution cannot be isolated without controlling deformation history.',feedback:'Both the boundary spacing and dislocation population could affect yield. A matched history or independent variation is needed.'},
+        {text:'Cold work eliminates boundary strengthening in this comparison.',feedback:'The two mechanisms can coexist. Additional dislocations can interact with each other and with grain boundaries.'},
+        {text:'The trend cannot isolate grain size because the deformation history changed too.',feedback:'Both the boundary spacing and dislocation population could affect yield. A matched history or independent variation is needed.'},
         {text:'The yield increase determines the change in Young’s modulus by the same percentage.',feedback:'The onset of plasticity and the slope of elastic response describe different phenomena.'},
       ],
       hint:'List the variables that changed between batches. Decide whether the comparison can separate their effects on the onset of slip.',

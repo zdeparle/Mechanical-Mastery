@@ -29,10 +29,10 @@ export default {
           math: String.raw`[\mathbf x]_C=C^{-1}B[\mathbf x]_B`,
         },
         {
-          text: 'For a map A with input basis B and output basis C, the matrix in those coordinates is C⁻¹AB. If the map acts on one space and both bases are B, the result is B⁻¹AB.',
+          text: 'For a map A with input basis B and output basis C, convert input coefficients to ordinary coordinates using B. Apply A, then resolve the result in C by multiplying by C⁻¹. The complete matrix in those coordinates is C⁻¹AB. If the map acts on one space and both bases are B, the result is B⁻¹AB.',
         },
         {
-          text: 'An oblique basis can make the coefficient list look shorter or longer than the physical vector. Ordinary dot products of coordinates preserve physical lengths only for orthonormal changes of frame.',
+          text: 'An oblique basis can make the coefficient list look shorter or longer than the physical vector. To recover the squared length from coefficients c, compute (Bc)ᵀ(Bc) = cᵀ(BᵀB)c in an orthonormal physical frame. The shortcut cᵀc works for every c exactly when the basis columns have unit length and are mutually perpendicular.',
         },
       ],
     },
@@ -160,7 +160,7 @@ export default {
             'Its components multiply the six output channels. The combined row of coefficients vanishes.',
         },
         {
-          text: 'It has three entries because the rank is three.',
+          text: 'It has three entries and cancels three output readings.',
           feedback:
             'The ambient vector length is determined by the number of outputs. Rank gives the dimension of a subspace.',
         },
@@ -187,7 +187,7 @@ export default {
           value: 3,
           feedback: 'The sign is fixed by the chosen left-null vector. The third product is negative.',
         },
-        { value: 0, feedback: 'Only compatible data guarantee zero. This is a test of measured values.' },
+        { value: 0, feedback: 'The entries are measured values that may be inconsistent. A single zero dot product would pass this one check. The stated weights give a nonzero sum for these data.' },
       ],
       hint: 'Take the dot product without normalizing the specified weights.',
       solution: [
@@ -224,7 +224,7 @@ export default {
     },
     {
       kind: 'choice',
-      prompt: 'After reducing A to row echelon form, which procedure gives a row-space basis of A?',
+      prompt: 'After reducing A to row echelon form, which procedure gives a basis of its row space for any starting matrix?',
       options: [
         {
           text: 'Take the nonzero echelon rows.',
@@ -261,7 +261,7 @@ export default {
     ],
     review: [
       {
-        text: 'The first three rows have −1 and +1 at consecutive station columns. They are independent. Row four is their sum and row five is the sum of the first two. Rank is three. The common shift (1, 1, 1, 1) spans the right nullspace.',
+        text: 'In station order, the first three rows are (−1, 1, 0, 0), (0, −1, 1, 0) and (0, 0, −1, 1). Their leading entries are in different columns, so they are independent. Row four is their sum and row five is the sum of the first two. Rank is three. The common shift (1, 1, 1, 1) spans the right nullspace.',
       },
       {
         text: 'For readings b, use c₁ = b₁ + b₂ + b₃ − b₄ and c₂ = b₁ + b₂ − b₅. The two relations are independent because only the first uses channel four and only the second uses channel five.',
@@ -270,7 +270,7 @@ export default {
         text: 'Both checks vanish for the initial data. The reference fixes the common shift, giving station pressures (100, 102, 101, 105) kPa.',
       },
       {
-        text: 'In the second run c₁ = −0.3 kPa while c₂ = 0. Restoring channel four to 5 or changing channel three to 4.3 satisfies both relations. Each is a possible one-channel repair. An independent measurement is needed to choose between them.',
+        text: 'In the second run c₁ = −0.3 kPa while c₂ = 0. Restoring channel four to 5 kPa returns the first set of pressures. Changing channel three alone to 4.3 kPa instead gives (100, 102, 101, 105.3) kPa with the same reference. Both versions satisfy all five corrected readings. Since the second check is already zero, a nonzero change to channel one, two or five alone would spoil it. An independent measurement is needed to choose between them.',
       },
     ],
   },

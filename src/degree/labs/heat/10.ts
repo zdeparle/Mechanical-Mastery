@@ -52,7 +52,7 @@ export default {
       [0.0675,'The incremental signal follows the reflected fraction 1 − ε. Emissivity multiplies the surface’s own emission.']
     ]),
     decide('The fixed-temperature model qualifies if the prediction at trial 7 agrees within 0.10 W/m². Which conclusion is justified?',[
-      ['The surface must have warmed because J increased.','Outgoing radiation includes reflection. A larger incoming flux can raise J at fixed surface temperature.'],
+      ['The rise in J requires a hotter surface.','Outgoing radiation includes reflection. A larger incoming flux can raise J at fixed surface temperature.'],
       ['The reflected hot panel accounts for the increase at both wall temperatures.','The open prediction at 340 K is about 1073.23 W/m², within the stated allowance.'],
       ['Greater radiosity proves the surface rejects more net heat.','Net exchange is radiosity minus irradiation. The second quantity also increases.']
     ],1,

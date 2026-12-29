@@ -19,7 +19,7 @@ export default {
     ]},
     {title:'Put the normal force in the right place',steps:[
       {text:'Replace the contact pressure under a level base by a resultant N at horizontal offset e from the center. Under a centered weight W and a rightward horizontal pull P at height h, balance gives N = W and Ne = Ph. The floor friction force acts at base height.'},
-      {text:'A nonadhesive floor can push only within the footprint. With base width b along the pull, a resultant beyond either edge is impossible. At an edge, pressure on the opposite side has unloaded in the rigid contact model.',math:String.raw`-b/2\leq e\leq b/2`},
+      {text:'A nonadhesive floor can push only within the footprint. With base width b along the pull, a resultant beyond either edge is impossible. At an edge all compressive reaction must be concentrated there in the ideal rigid model. The resultant alone cannot tell us where contact pressure first fell to zero on a compliant base.',math:String.raw`-b/2\leq e\leq b/2`},
       {text:'If the pull has upward component Pᵧ and acts at signed horizontal coordinate xₚ relative to the base center, vertical balance and moment balance both change. A pull at the rear edge can lift that edge and help the cabinet rotate.',math:String.raw`N=W-P_y,\qquad Ne=hP_x-x_pP_y`},
       {text:'Check that N is positive before dividing by it. If it reaches zero, a dry surface cannot deliver any friction. A resultant location obtained from zero divided by zero carries no physical meaning.'},
     ]},
@@ -50,7 +50,7 @@ export default {
         {text:'The available limit is 0.300 × 300 = 90 N. The required rightward force fits.'},
       ],check:'The friction ratio actually used is 0.150, half the available coefficient.'},
     {kind:'number',label:'Pull at impending rightward slip',unit:'N',value:200,abs:0.1,
-      prompt:'A low sled weighs 520 N and a strap pulls rightward and upward in the direction (4, 3). Use μₛ = 0.400 and assume tipping cannot occur. Find the strap tension at impending slip.',
+      prompt:'A low sled weighing 520 N rests on a level floor. A strap pulls rightward and upward in the direction (4, 3). Use μₛ = 0.400 and assume tipping cannot occur. Find the strap tension at impending slip.',
       hint:'The upward component reduces the normal force as the pull grows.',
       slips:[{value:260,feedback:'That assumes the normal force stays at the full weight. The strap lifts part of the load.'}],
       solution:[
@@ -59,9 +59,9 @@ export default {
       ],check:'The 160 N horizontal pull equals 40% of the remaining normal force.'},
     {kind:'choice',prompt:'A horizontal push on a tall cabinet would cause tipping at 180 N. A separate sliding calculation gives 150 N for the original surface and 220 N after adding a rough mat. The mat changes only the static coefficient. Which comparison follows for slowly increasing load?',
       options:[
-        {text:'Tipping governs on both surfaces.',feedback:'On the original floor the friction limit arrives below the tipping threshold.'},
-        {text:'The original surface reaches slip first and the mat reaches tipping first.',feedback:'The earlier admissibility boundary changes when the friction limit crosses 180 N.'},
-        {text:'The mat raises both onset loads by 70 N.',feedback:'The geometry and weight setting the tipping moment have not changed.'},
+        {text:'Tipping occurs first on either surface.',feedback:'On the original floor the friction limit arrives below the tipping threshold.'},
+        {text:'Sliding occurs first on the floor, tipping on the mat.',feedback:'The earlier admissibility boundary changes when the friction limit crosses 180 N.'},
+        {text:'Both thresholds rise by 70 N with the mat.',feedback:'The geometry and weight setting the tipping moment have not changed.'},
       ],correct:1,hint:'Check the smaller candidate load separately for each surface.',
       solution:[
         {text:'On the original floor, 150 N reaches the friction boundary before the contact resultant reaches the edge.'},
@@ -78,7 +78,7 @@ export default {
   ],
   assignment:{
     title:'Move the strap attachment',
-    brief:'A rigid 900 N cabinet has centered weight and a base 0.800 m wide. A strap at the rear edge, x = −0.400 m, pulls upward and to the right with components (0.8P, 0.6P). Its height h is initially 0.900 m. The floor is level and its static coefficient lies from 0.300 to 0.400. Treat the pull as quasistatic up to the first slip or loss of contact at the trailing edge.',
+    brief:'A rigid 900 N cabinet has centered weight and a base 0.800 m wide. A strap at the rear edge, x = −0.400 m, pulls upward and to the right with components (0.8P, 0.6P). Its height h is initially 0.900 m. The floor is level and its static coefficient lies from 0.300 to 0.400. Use a rigid planar model. Increase the pull quasistatically to first slip or impending tip, defined here by the floor resultant reaching the front edge.',
     deliverables:[
       'Derive the force for impending slip as a function of coefficient. Derive the separate tipping threshold by moments about the front edge.',
       'At the initial height, compare the first events at both ends of the coefficient range. Find the crossover coefficient.',
@@ -87,7 +87,7 @@ export default {
     review:[
       {text:'The normal force is 900 − 0.6P in newtons. Set the horizontal demand equal to the limiting friction. About the leading edge both the upward component at the back and the horizontal component above the base tip the cabinet.',math:String.raw`P_s=\frac{900\mu_s}{0.8+0.6\mu_s},\qquad P_t=\frac{360}{0.8h+0.48}`},
       {text:'At h = 0.900 m the tipping threshold is 300 N. Sliding thresholds are 275.51 and 346.15 N. The lower coefficient gives slip first and the higher one gives tipping first. At P = 300 N the friction ratio is 240/720 = 1/3.'},
-      {text:'At impending sliding the resultant offset in meters is μₛ(h + 0.300). The largest coefficient governs. To keep this strictly below 0.400 m requires h < 0.700 m. Choose 0.69 m.'},
+      {text:'About the base center, Ne = 0.8Ph + 0.400(0.6P). At impending slip, 0.8P = μₛN. Combining gives e = μₛ(h + 0.300) in meters. This offset increases with the coefficient, so testing 0.400 covers the full interval. To keep this strictly below 0.400 m requires h < 0.700 m. At 0.70 m the largest coefficient would give simultaneous onset. Choose 0.69 m, where the tipping threshold is 348.84 N, above the largest sliding threshold.'},
       {text:'At μₛ = 0.400 the offset becomes 0.396 m, only 4 mm inside the edge. The remaining normal force is about 692.31 N. This is the closest approach in the stated model. Surface compliance or placement error could matter at that scale.'},
     ],
   },

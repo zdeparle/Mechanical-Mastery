@@ -154,7 +154,7 @@ print(first, last_bad+1)`,
           feedback: 'The later excursion still violates the specified band.',
         },
         {
-          text: 'The earliest time after which no further departure occurs.',
+          text: 'The first entry followed by no exit.',
           feedback: 'The definition includes the entire subsequent response.',
         },
         {
@@ -191,7 +191,7 @@ print(first, last_bad+1)`,
     {
       kind: 'choice',
       prompt:
-        'For a stable unity feedback loop with accurate sensing, the loop transfer has one uncanceled integrator and finite nonzero Kᵥ. What is expected for a step and a nonzero constant-slope ramp?',
+        'A stable unity feedback loop has accurate sensing, no disturbances, one uncanceled integrator and finite nonzero Kᵥ. What steady tracking errors follow for a step and a nonzero constant-slope ramp?',
       hint: 'Compare the powers of s in the two reference transforms near zero.',
       options: [
         {
@@ -200,7 +200,7 @@ print(first, last_bad+1)`,
             'One integrator removes a constant reference error while leaving a finite offset against the ramp.',
         },
         {
-          text: 'Zero error for both inputs solely because the loop is stable.',
+          text: 'Zero steady error for both inputs.',
           feedback: 'Stability alone does not give two powers of low-frequency tracking gain.',
         },
         {

@@ -46,6 +46,7 @@ export default {
       ],
       hint:'Assign one signed sensitivity coefficient to each reading before combining variances.',
       solution:[
+        {text:'Write the clearance error as one length error minus the other. Squaring and averaging the centered errors yields a negative cross term. Positively correlated fluctuations partly cancel in this difference.',math:String.raw`\operatorname{Var}(x-y)=\operatorname{Var}(x)+\operatorname{Var}(y)-2\operatorname{Cov}(x,y)`},
         {text:'The covariance is 0.50(4)(3) = 6 μm². The coefficients are +1 and −1.',math:String.raw`u_c^2=4^2+3^2-2(6)=13\ \mathrm{\mu m^2}`},
         {text:'Return from variance to standard uncertainty.',math:String.raw`u_c=\sqrt{13}=3.606\ \mathrm{\mu m}`},
       ],
@@ -53,12 +54,12 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'Two unity-static-gain first-order sensors with time constants 20 and 80 ms measure the same steady sinusoidal displacement. A correction shifts each record in time until both peaks coincide. No amplitude rescaling is performed. Which statement is supported for nonzero frequency?',
+      prompt:'Two unity-static-gain first-order sensors with time constants 20 and 80 ms track a steady sine displacement of positive amplitude and frequency. Only timing is adjusted to align peaks. What follows?',
       correct:1,
       options:[
         {text:'Matching peak times restores both physical displacement amplitudes.',feedback:'A time shift at a single frequency changes phase only.'},
-        {text:'The 80 ms sensor still reports the smaller amplitude after phase alignment.',feedback:'The larger time constant gives the lower steady harmonic gain.'},
-        {text:'Both must report equal amplitudes because both static gains are one.',feedback:'Static gain is evaluated at zero frequency. The applied signal has nonzero frequency.'},
+        {text:'The 80 ms sensor retains the smaller amplitude.',feedback:'The larger time constant gives the lower steady harmonic gain.'},
+        {text:'The equal static gains give matching amplitudes.',feedback:'Static gain is evaluated at zero frequency. The applied signal has nonzero frequency.'},
         {text:'The 20 ms sensor reports the smaller amplitude because it responds faster.',feedback:'A faster first-order response has less attenuation at a fixed nonzero frequency.'},
       ],
       hint:'Separate the modulus and argument of the sensor transfer function.',
@@ -93,6 +94,7 @@ export default {
       ],
       hint:'At each sample rate list possible true tones by adding and subtracting the observed frequency from clock multiples.',
       solution:[
+        {text:'At each sample the phase repeats after an integer number of extra turns. A real tone also has mirror frequencies of equal magnitude. A one-sided peak therefore tells you the distance to a multiple of the sampling rate.',math:String.raw`f_{\rm alias}=\min_{k\in\mathbb Z}|f-kf_s|`},
         {text:'The first clock allows 1180 or 1820 Hz in the given interval.',math:String.raw`f=1000+180\quad\text{or}\quad 2000-180`},
         {text:'Compare both candidates to the nearest 1600 Hz multiple. Only 1820 Hz matches 220 Hz at the repeat clock.',math:String.raw`|1180-1600|=420,\qquad |1820-1600|=220\ \mathrm{Hz}`},
       ],
@@ -125,6 +127,7 @@ export default {
       ],
       hint:'Subtract the two equations to eliminate the shared offset.',
       solution:[
+        {text:'Reversing the pans reverses the true mass difference and leaves the instrument offset unchanged. Take the difference of the two indications to cancel the offset. Their average instead estimates that offset.',math:String.raw`r_1-r_2=2d,\qquad (r_1+r_2)/2=b`},
         {text:'Let d be the true excess of unknown over reference in milligrams.',math:String.raw`d+b=16,\quad -d+b=-8\quad\Rightarrow\quad d=12\ \mathrm{mg}`},
         {text:'Add the signed excess in grams to the corrected reference value.',math:String.raw`m=250.003+0.012=250.015\ \mathrm g`},
       ],

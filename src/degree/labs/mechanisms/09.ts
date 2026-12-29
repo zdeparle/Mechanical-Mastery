@@ -51,9 +51,9 @@ export default {
       [79.2898,'This combination uses two bending maxima that never act at the same section.']
     ]),
     decide('The exercise screen is 63.00 MPa. What is the defensible conclusion under the given model?',[
-      ['The model exceeds the screen just after the shoulder. Review that section before checking local effects.','The controlling nominal value is already above 63 MPa even without a stress concentration factor.'],
+      ['Flag the section just after the shoulder.','The controlling nominal value is already above 63 MPa even without a stress concentration factor.'],
       ['Accept based on the 400 mm section alone.','That section nearly governs, but the beginning of the reduced section is more highly loaded.'],
-      ['Accept because the maximum bending moment occurs on the thicker shaft.','The diameter and torque at every cut must enter the same stress comparison.']
+      ['Approve on the basis of the thicker section at peak moment.','The diameter and torque at every cut must enter the same stress comparison.']
     ],0,
       'Use unrounded values at both limits of the reduced-diameter torque path.',[
       t('The maximum nominal result exceeds the criterion by about 0.155 MPa. The same-diameter interval after torque removal cannot govern.'),

@@ -27,11 +27,11 @@ export default {
           text: 'The induced emf around the winding opposes the current change. The passive terminal voltage has the opposite sign because it is the drop required to sustain that change. Finite terminal voltage gives continuous current through a fixed positive inductance.',
         },
         {
-          text: 'Power into the ideal inductor is Li di/dt. Integrating from zero current gives the stored magnetic energy. A second winding may link flux from the first through a mutual inductance M. With voltage and current orientations fixed, the mutual term is ±M di₁/dt.',
+          text: 'Power into the ideal inductor is Li di/dt. Integrating from zero current gives the stored magnetic energy. Let a second winding link flux from the first through a mutual inductance of magnitude M. Mark one end of each coil so rising current entering the marked end of coil 1 makes the marked end of open coil 2 positive. In those references v₂ = M di₁/dt. Reversing one reference reverses this sign. For M = 4 mH, a rise of 30 A/s produces +0.120 V.',
           math: String.raw`U_B=\frac12 Li^2,\qquad v_L=L\frac{di}{dt}`,
         },
         {
-          text: 'For a constant source V applied to series R and L with positive R, the current tends toward V/R. The time constant is L/R.',
+          text: 'For a constant source V applied to series R and L, loop balance gives L di/dt + Ri = V. With positive R, subtract the steady solution V/R. The remaining current obeys a decay law with rate R/L, so the time constant is L/R.',
           math: String.raw`i(t)=\frac VR+\left(i(0)-\frac VR\right)e^{-Rt/L}`,
         },
       ],
@@ -55,7 +55,7 @@ export default {
       title: 'Compute the steady sinusoidal response',
       steps: [
         {
-          text: 'Use RMS phasors with the time convention exp(iωt). A pure sinusoidal peak is √2 times its RMS value. Multiplication by iω represents a derivative, so an inductor has impedance iωL and a capacitor has impedance 1/(iωC).',
+          text: 'A phasor stores amplitude and phase in a complex number. Here the phasor magnitude is the root-mean-square or RMS value. For a voltage phasor Ṽ, recover the waveform as √2 times the real part of Ṽ exp(iωt). The factor √2 follows because the cycle average of cos² is one half. Multiplication by iω represents a derivative, so an inductor has impedance iωL and a capacitor has impedance 1/(iωC).',
         },
         {
           text: 'In series, the current phasor is common. Add complex voltage drops before taking magnitudes.',
@@ -143,16 +143,16 @@ export default {
       hint: 'Integrate v = L di/dt over a vanishing interval.',
       options: [
         {
-          text: 'The current must drop to zero instantly.',
+          text: 'Current drops discontinuously to zero.',
           feedback: 'An instantaneous current change would require an impulse of voltage.',
         },
         {
-          text: 'The current stays continuous while its slope changes.',
+          text: 'Current stays continuous and its slope jumps.',
           feedback:
             'A finite voltage sets a finite slope. It cannot supply a finite voltage-time area in zero time.',
         },
         {
-          text: 'The current remains constant forever.',
+          text: 'Both current and slope remain unchanged.',
           feedback: 'A sustained nonzero terminal voltage changes the current.',
         },
       ],
@@ -238,7 +238,7 @@ export default {
     ],
     review: [
       {
-        text: 'At 500 rad/s, Z = 5 − 75i Ω. Current is about 0.02661 A and power about 0.00354 W. At 1000 rad/s, the reactances cancel, Z = 5 Ω, current is 0.4 A and power is 0.8 W.',
+        text: 'At 500 rad/s, ωL = 25 Ω and 1/(ωC) = 100 Ω. Thus Z = 5 − 75i Ω. The RMS current is 2/√(5² + 75²) ≈ 0.02661 A. Squaring it and multiplying by 5 Ω gives about 0.00354 W. At 1000 rad/s, the reactances cancel, Z = 5 Ω, current is 0.4 A and power is 0.8 W.',
       },
       {
         text: 'At 500 rad/s the coil and capacitor magnitudes are about 0.665 and 2.661 V. At resonance each is 20 V. Those two voltages are 180° apart and cancel in the phasor sum. Both exceed the individual 15 V limit.',

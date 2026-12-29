@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Integrate the local coefficient over x/L before multiplying by the total wetted area.',
       solution:[
+        {text:'Use s = x/L and integrate the local shear q times the local friction coefficient. Near the leading edge the law grows without bound, so take the limit from positive s. The area under that singularity is finite.',math:String.raw`\int_0^1s^{-1/2}\,ds=\lim_{\epsilon\downarrow0}2(1-\sqrt{\epsilon})=2`},
         {text:'The local inverse-square-root dependence has a finite integral.',math:String.raw`\bar C_f=\frac{0.664}{\sqrt{360000}}\int_0^1s^{-1/2}ds=\frac{1.328}{600}`},
         {text:'Use the two wetted faces.',math:String.raw`D_f=250[2(0.30)(0.40)](1.328/600)=0.1328\ \mathrm N`},
       ],
@@ -27,7 +28,7 @@ export default {
       options:[
         {text:'The exact peak occurs at 12° on both sweeps.',feedback:'The observed values do not resolve the neighboring 12° and 14° ordering, the gaps between samples or the different decreasing trace.'},
         {text:'Lift definitely decreases from 12° to 14°.',feedback:'The two measurement intervals overlap, so the difference can change sign.'},
-        {text:'The largest central reading on the increasing sweep is at 12°. The exact peak and a unique sweep-independent stall angle remain unresolved.',feedback:'Both the finite angular grid and the error intervals limit the claim. Sweep direction adds a separate dependence.'},
+        {text:'The 12° reading leads on the increasing sweep without fixing the peak.',feedback:'Both the finite angular grid and the error intervals limit the claim. Sweep direction adds a separate dependence.'},
         {text:'The 10° point could be the largest of the three true increasing-sweep values.',feedback:'Its upper bound is 0.93, below the 12° lower bound of 0.94.'},
       ],
       hint:'Construct the interval for each measurement and keep the sweep directions separate.',
@@ -39,7 +40,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'In a two-dimensional wake, the upstream speed is 20 m/s and density is 1.2 kg/m³. A central 0.08 m strip has uniform streamwise speed 15 m/s and static pressure 6 Pa below upstream. A surrounding 0.12 m total strip has speed 18 m/s and fully recovered pressure. Outside these strips the flow is undisturbed. Use matched mass flow and neglect other stresses. Find drag per span.',
+      prompt:'In a steady, incompressible two-dimensional wake, the upstream speed is 20 m/s and density is 1.2 kg/m³. A central 0.08 m strip has uniform streamwise speed 15 m/s and static pressure 6 Pa below upstream. A surrounding 0.12 m total strip has speed 18 m/s and fully recovered pressure. Outside these strips the flow is undisturbed. Use matched mass flow, ambient pressure on the side boundaries and negligible other stresses. Find drag per span.',
       label:'Drag per span', unit:'N/m', value:12.864, abs:0.005,
       slips:[
         {value:12.384,feedback:'This is the velocity-deficit contribution alone. Include the remaining static pressure deficit in the central strip.'},
@@ -47,6 +48,7 @@ export default {
       ],
       hint:'For each strip account for momentum deficit using its local mass rate and add the upstream-minus-downstream pressure term.',
       solution:[
+        {text:'Follow the mass passing through one wake strip of width Δy. Per unit span, it carries ρuΔy kilograms per second and has lost U − u of streamwise speed. A static pressure deficit adds a separate positive force term.',math:String.raw`\Delta D'=\rho u(U-u)\Delta y+(p_\infty-p)\Delta y`},
         {text:'Combine the two uniform momentum contributions.',math:String.raw`D'_v=1.2[0.08(15)(20-15)+0.12(18)(20-18)]=12.384\ \mathrm{N/m}`},
         {text:'Add the pressure term on the central strip only.',math:String.raw`D'=12.384+0.08(6)=12.864\ \mathrm{N/m}`},
       ],
@@ -95,6 +97,7 @@ export default {
       ],
       hint:'Minimize the reciprocal of the ratio for positive lift coefficients.',
       solution:[
+        {text:'Throughout this interval lift and drag are positive. Maximizing L/D is equivalent to minimizing its reciprocal. The derivative changes from negative to positive at a single stationary point, so an interior root gives the global minimum.',math:String.raw`\frac{d}{dC_L}\left(\frac{C_D}{C_L}\right)=-\frac{0.020}{C_L^2}+0.050`},
         {text:'The two terms in drag divided by lift balance at the minimum.',math:String.raw`C_D/C_L=0.020/C_L+0.050C_L,\qquad C_{L,*}=\sqrt{0.020/0.050}=0.63246`},
         {text:'The optimum lies within the measured interval. Drag coefficient there is 0.040.',math:String.raw`(L/D)_{\max}=0.63246/0.040=15.811`},
       ],
@@ -123,7 +126,7 @@ export default {
         {text:'The model is statically restoring because the moment is zero at the starting angle.',feedback:'Zero moment establishes the trim point. The response to a disturbance determines the restoring tendency.'},
         {text:'The model is neutrally stable because the two moment changes are opposite.',feedback:'Opposite changes occur for either nonzero slope. Here the signs give a positive slope.'},
         {text:'The measurements establish a damped return to trim.',feedback:'Damping and dynamic response require additional time-dependent data. The initial moment acts away from trim.'},
-        {text:'The point is trimmed but has a destabilizing local static slope.',feedback:'A positive incidence change produces a nose-up moment that initially increases the disturbance.'},
+        {text:'The point has pitch trim with a destabilizing local slope.',feedback:'A positive incidence change produces a nose-up moment that initially increases the disturbance.'},
       ],
       hint:'Use the sign of the local moment derivative under the given positive nose-up convention.',
       solution:[
@@ -153,7 +156,7 @@ export default {
       correct:1,
       options:[
         {text:'Every angle from 0° through 8° passes because the three intervals pass.',feedback:'A narrow feature between measurements can exceed the limit without affecting these points.'},
-        {text:'The three tested conditions pass under the stated bounds. A continuous-angle claim needs additional evidence.',feedback:'The observation intervals protect those measured points, without bounding a possible interior maximum.'},
+        {text:'The three samples pass, with drag between them unverified.',feedback:'The observation intervals protect those measured points, without bounding a possible interior maximum.'},
         {text:'No sampled condition can pass because intermediate angles are unknown.',feedback:'The pointwise bounds still support conclusions at those individual conditions.'},
         {text:'Replacing the observations by their average certifies the entire range.',feedback:'An average cannot enforce a maximum criterion at every incidence.'},
       ],
@@ -185,9 +188,9 @@ export default {
       correct:2,
       options:[
         {text:'No change, since both trailing-edge boundary layers are turbulent.',feedback:'An integrated drag includes the entire upstream distribution, not just the terminal state.'},
-        {text:'The earlier trip lowers drag because the laminar section is shorter.',feedback:'The affected section switches from the smaller local coefficient to the larger one.'},
-        {text:'The earlier trip increases drag by the integral of the coefficient difference over the changed interval times width and dynamic pressure.',feedback:'The two models coincide outside the interval and differ by a positive amount inside it.'},
-        {text:'The drag ratio must equal the ratio of turbulent lengths.',feedback:'Laminar drag remains nonzero and the supplied coefficients can vary with position.'},
+        {text:'The shorter laminar run lowers total friction.',feedback:'The affected section switches from the smaller local coefficient to the larger one.'},
+        {text:'The earlier trip adds friction over the changed length.',feedback:'The two models coincide outside the interval and differ by a positive amount inside it.'},
+        {text:'The drag ratio equals the ratio of turbulent lengths.',feedback:'Laminar drag remains nonzero and the supplied coefficients can vary with position.'},
       ],
       hint:'Subtract the two piecewise drag integrals. Cancel the segments with identical flow classifications.',
       solution:[
@@ -214,13 +217,14 @@ export default {
     {week:'09',task:{
       kind:'number',
       prompt:'Two taps on the outer edge of a steady incompressible boundary layer are separated by 0.08 m downstream. Edge speed drops from 32 to 28 m/s. Use density 1.25 kg/m³, no outer flow losses and negligible height change. Find the mean signed streamwise pressure gradient over the interval, positive for rising pressure downstream.',
-      label:'Pressure gradient (Pa/m)', unit:'', value:1875, abs:0.5,
+      label:'Pressure gradient', unit:'Pa/m', value:1875, abs:0.5,
       slips:[
         {value:-1875,feedback:'A slower inviscid edge flow corresponds to a pressure increase along the streamline.'},
         {value:150,feedback:'This is the pressure difference in pascals. Divide by the downstream distance.'},
       ],
       hint:'Apply Bernoulli along the external streamline and form the pressure change per distance.',
       solution:[
+        {text:'Use the outer stream, where losses were excluded, to infer the pressure change. If the edge flow slows, its kinetic energy per unit volume falls. Constant total pressure requires a matching rise in static pressure.',math:String.raw`p_1+\tfrac12\rho U_1^2=p_2+\tfrac12\rho U_2^2`},
         {text:'Compute downstream minus upstream pressure.',math:String.raw`\Delta p=\tfrac12(1.25)(32^2-28^2)=150\ \mathrm{Pa}`},
         {text:'Divide by the interval length.',math:String.raw`\overline{dp/dx}=150/0.08=1875\ \mathrm{Pa/m}`},
       ],
@@ -276,16 +280,17 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'Two tunnel channels use q = ½ρU² and the probe pressure difference pₜ − p, respectively. They are compared in a reversible subsonic flow of a perfect gas. The pressure difference is slightly larger than q. What follows?',
+      prompt:'Two tunnel channels use q = ½ρU² and the probe pressure difference pₜ − p, respectively. At the same subsonic station the probe brings a calorically perfect gas to rest reversibly and adiabatically. The pressure difference is slightly larger than q. What follows?',
       correct:1,
       options:[
         {text:'Both quantities must agree exactly at every subsonic speed.',feedback:'The incompressible approximation is approached as Mach number tends to zero. Finite-speed compression changes the probe pressure.'},
-        {text:'The sign is consistent with the compressible relation. Compare the predicted difference with uncertainty and the allowed reduction error.',feedback:'The first correction raises impact pressure relative to q, so its magnitude and uncertainty need checking.'},
+        {text:'Compressibility predicts that sign of the difference.',feedback:'The first correction raises impact pressure relative to q, so its magnitude and uncertainty need checking.'},
         {text:'The speed channel must be biased high.',feedback:'A high indicated speed would raise its computed q and does not follow from this observation.'},
         {text:'A normal shock must be present ahead of the probe.',feedback:'A smooth isentropic subsonic stagnation process already permits a positive difference.'},
       ],
       hint:'Use the leading compressibility correction at small but finite Mach number.',
       solution:[
+        {text:'Expand the isentropic pressure ratio for small Mach number. The first pressure rise equals q. The next term is positive for any positive heat-capacity ratio greater than one.',math:String.raw`\frac{p_t}{p}=\left(1+\frac{\gamma-1}{2}M^2\right)^{\gamma/(\gamma-1)}=1+\frac{\gamma M^2}{2}+\frac{\gamma M^4}{8}+O(M^6)`},
         {text:'For small Mach number the ratio is',math:String.raw`(p_t-p)/q=1+M^2/4+O(M^4)`},
         {text:'The leading difference is positive. Compare the full isentropic relationship with the data before assigning instrument error or choosing the simpler reduction.'},
       ],
@@ -302,10 +307,11 @@ export default {
       ],
       hint:'Differentiate the transfer equation and set the transferred moment slope to zero.',
       solution:[
+        {text:'The neutral point is the moment reference where a small incidence change produces no first-order change in moment. Differentiate at fixed controls and constant reference position. A zero moment at one incidence would instead define trim.',math:String.raw`C_{m,\alpha}(h)=C_{m,\alpha}(h_r)+(h-h_r)C_{N,\alpha}`},
         {text:'At the neutral point, the positive normal slope must cancel the given moment slope.',math:String.raw`0=-0.54+4.50(h_n-0.20)`},
         {text:'Solve for the new normalized location.',math:String.raw`h_n=0.20+0.54/4.50=0.32`},
       ],
-      check:'At h = 0.20 the margin is +0.12 chord and the moment slope is restoring.',
+      check:'If the center of gravity lies at 0.20 chord, it is 0.12 chord ahead of the inferred neutral point. The negative moment slope about that location is restoring.',
     }},
     {week:'14',task:{
       kind:'number',

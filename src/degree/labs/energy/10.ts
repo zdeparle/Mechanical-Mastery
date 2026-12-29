@@ -54,7 +54,7 @@ export default {
     decide('The operator wants a repeatable one-hour schedule with no unmet load and the same buffer energy at both ends. Does the recorded schedule qualify?',[
       ['Yes, every interval has nonnegative available storage.','That proves the first hour can finish, but the next starts with less available energy.'],
       ['No, because the main unit temporarily removes heat during defrost.','Backup and storage can cover a temporary deficit. The relevant question is the integrated storage balance.'],
-      ['No, the schedule spends 0.15 kW·h of stored heat per hour.','It completes once with positive reserve but cannot repeat indefinitely on the same initial charge.']
+      ['No, because stored heat drops by 0.15 kW·h each hour.','It completes once with positive reserve but cannot repeat indefinitely on the same initial charge.']
     ],2,
       'Passing a minimum-energy test during one hour is different from returning to the starting state.',[
       t('The second hour would start at 0.85 kW·h and reach a minimum of 0.05 kW·h. The third would need more than its starting reserve provides.'),

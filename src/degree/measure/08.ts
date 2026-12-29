@@ -154,7 +154,7 @@ print(axial, bending)`,
       hint: 'Write the voltage at the left midpoint as the supply times the lower resistance divided by the total.',
       options: [
         {
-          text: 'The output remains zero because excitation is constant.',
+          text: 'The output stays at zero.',
           feedback: 'The left divider fraction changes even with constant excitation.',
         },
         {

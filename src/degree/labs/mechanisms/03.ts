@@ -51,8 +51,8 @@ export default {
     ]),
     decide('The linkage model is accepted only if each return pair agrees within 0.050 mm. What follows from the withheld observations?',[
       ['Increase the fitted rod length until the 300 degree reading fits.','This would alter the matched 60 degree prediction by the same amount.'],
-      ['Translate every reading by 0.400 mm.','The difference within each pair is invariant to common translation.'],
-      ['Withhold full-cycle acceptance and investigate the last angle or direction-dependent effects.','A single calibration constant cannot remove an asymmetric residual.']
+      ['Shift the fitted origin by 0.400 mm.','The difference within each pair is invariant to common translation.'],
+      ['Withhold acceptance and repeat the 60° and 300° readings.','A single calibration constant cannot remove an asymmetric residual.']
     ],2,
       'A change of constant length or common sensor zero preserves the ideal reflection symmetry.',[
       t('The maximum pair error exceeds the threshold by 0.350 mm. Ideal rigid geometry predicts equality in all three pairs.'),

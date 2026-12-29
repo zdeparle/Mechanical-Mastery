@@ -60,7 +60,7 @@ for t, level in enumerate([0, 1, 0, 1, 1, 1, 1]):
     {kind:'choice',correct:2,options:[
         {text:'The current timer read at the end of the handler.',feedback:'This includes variable delay after the event.'},
         {text:'The nominal start of the next control period.',feedback:'The sensor can change anywhere in the period.'},
-        {text:'The latched capture value, with the stated hardware timing uncertainty.',feedback:'The timer snapshot belongs to the edge even if software service is late.'},
+        {text:'The timer value captured on the edge.',feedback:'The capture event uses the hardware clock at the edge, subject to its timing uncertainty. A variable delay shifts the later software read.'},
       ],prompt:'A capture peripheral latches a timer value when a sensor edge arrives. Software later reads the current timer after a variable blocking delay. Which value best represents the edge time if the capture did not overflow or get overwritten?',hint:'Identify which operation is directly triggered by the physical event.',
       solution:[
         {text:'The edge causes the peripheral to copy the clock value into a capture register.'},

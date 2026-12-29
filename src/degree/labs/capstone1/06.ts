@@ -90,7 +90,7 @@ export default {
     decide(
       'With only states 1 and 2, what selection follows from the stated policy?',
       [
-        ['Stage a local copy with path 2.', 'It gives up at most 12.5 points across these states.'],
+        ['Stage locally on path 2 to minimize the worst lost opportunity.', 'It gives up at most 12.5 points across these states.'],
         [
           'Write directly with path 1 because quiet days are more common.',
           'There is no frequency forecast, and this policy compares worst lost opportunity.',

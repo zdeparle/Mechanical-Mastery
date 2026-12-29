@@ -42,7 +42,7 @@ export default {
       t('Six and three kilohms in parallel give 2 kΩ. The node is 9 × 2/(1 + 2) = 6 V.')],
       'The loaded voltage is below 9 × 6/7 V.',[[54/7,'Include the current taken by the meter.']]),
     decide('Two resistors meet at one node. A third wire from that node feeds a finite-resistance input to ground. Can the original pair always be replaced by their series sum?',[
-      ['Yes, because the new branch terminates at ground.','Ground is a reference node that can carry return current.'],['Yes, if both resistors are equal.','Equal component values do not force the branch current to vanish.'],['No. Current can split at their shared node.','The network must retain that connection when determining the loaded voltage.']],2,'Identify every branch attached to the common node.',[
+      ['Yes, because the new branch terminates at ground.','Ground is a reference node that can carry return current.'],['Yes, if both resistors are equal.','Equal component values do not force the branch current to vanish.'],['No, because some current can leave at the common node.','The network must retain that connection when determining the loaded voltage.']],2,'Identify every branch attached to the common node.',[
       t('Series addition depends on equal current. A third connection generally changes the current in one resistor relative to the other.')],
       'Connectivity determines which reduction preserves the behavior.'),
     num('A node receives 7.0 mA from a source. Two branches carry away 2.0 and 1.5 mA. A third branch is labeled positive outward. Find its signed current in steady operation.','Branch current','mA',3.5,.001,'Sum all outward currents and equate them to 7.0 mA.',[

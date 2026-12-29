@@ -49,9 +49,9 @@ print(round(small / (small + large), 3))`,output:'0.636',explain:'The miss is li
         {text:'Divide 12000 N by 48 mm² to get 250 MPa.'},
       ],check:'The new stress is 18/12 times the original gross-section value.'},
     {kind:'choice',correct:1,options:[
-        {text:'Fitting an initial condition is never useful.',feedback:'The fit can identify compatible scenarios when its assumptions are explicit.'},
-        {text:'The same datum both calibrated and purported to validate the model.',feedback:'An independent size observation or a separate exposure record is needed to test that prediction.'},
-        {text:'Numerical integration must replace an analytical growth law.',feedback:'Changing the calculation method cannot supply independent evidence.'},
+        {text:'Fitting an initial condition invalidates the calculation.',feedback:'The fit can identify compatible scenarios when its assumptions are explicit.'},
+        {text:'The test time was already used to fit the model.',feedback:'An independent size observation or a separate exposure record is needed to test that prediction.'},
+        {text:'The analytical solution needs numerical integration.',feedback:'Changing the calculation method cannot supply independent evidence.'},
       ],prompt:'An analyst uses a calculated initial flaw size obtained by forcing a growth model to reproduce the actual event time. The report then cites that same event time as independent validation. What is the concern?',hint:'Identify which observation was already used in the fit.',
       solution:[
         {text:'The fitted initial size is constrained to recover the event time by construction.'},

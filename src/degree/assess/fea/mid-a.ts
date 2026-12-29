@@ -10,9 +10,9 @@ export default {
       correct:1,
       options:[
         {text:'A rigid link with six free rigid-body motions',feedback:'The end separation is fixed in a rigid model, so tensile compliance is absent.'},
-        {text:'An axial bar with the measured effective length, area and elastic modulus',feedback:'Axial extension can be benchmarked by the uniform one-dimensional strain field.'},
+        {text:'An axial bar with the given length, area and elastic modulus',feedback:'Axial extension can be benchmarked by the uniform one-dimensional strain field.'},
         {text:'An isolated spring at one pin with arbitrary fitted stiffness',feedback:'The target is compliance between both endpoints. The model needs a physical or measured stiffness relation.'},
-        {text:'A solid contact model at every pin because axial extension always requires local stress resolution',feedback:'The limited output and two-force assumptions allow a simpler axial benchmark. Local pin behavior is a separate question.'},
+        {text:'A solid contact model of stresses at the pins',feedback:'The limited output and two-force assumptions allow a simpler axial benchmark. Local pin behavior is a separate question.'},
       ],
       hint:'Identify the deformation contributing to the requested output under the exact load path.',
       solution:[
@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Assemble the equation at the free node with both prescribed displacements retained, then recover the constrained row.',
       solution:[
+        {text:'The right spring pulls node 2 toward the prescribed displacement. Write the signed spring forces on that free node before collecting terms. A prescribed displacement can produce a force even with no applied load at its own node.',math:String.raw`-120u_2+180(0.50-u_2)-30=0`},
         {text:'The free equation includes the imposed right displacement.',math:String.raw`(120+180)u_2=-30+180(0.50)\quad\Rightarrow\quad u_2=0.20\ \mathrm{mm}`},
         {text:'The constrained equation at 3 gives support reaction because no applied point force acts there.',math:String.raw`R_3=180(0.50-0.20)=+54.0\ \mathrm N`},
       ],
@@ -62,6 +63,7 @@ export default {
       ],
       hint:'Multiply the signed load by the right shape function before integrating.',
       solution:[
+        {text:'Give just the right node a unit virtual displacement. The left node stays fixed. A linear bar then moves at each point by the fraction x/L, giving loads near the right end a larger share of the virtual work.',math:String.raw`\delta W=f_R\,\delta u_R=\int_0^L q(x)\frac{x}{L}\,\delta u_R\,dx`},
         {text:'Use ξ = x/L, so the right shape function is ξ and the load is −300 + 1200ξ.',math:String.raw`f_R=0.60\int_0^1\xi(-300+1200\xi)\,d\xi`},
         {text:'Keep the opposing contributions during integration.',math:String.raw`f_R=0.60(-150+400)=150\ \mathrm N`},
       ],
@@ -72,9 +74,9 @@ export default {
       prompt:'A free planar truss node connects to two fixed anchors through two bars with positive axial stiffness. With no initial axial force, the unit direction vectors of the bars become nearly parallel. In the geometrically linear model, which change is expected?',
       correct:0,
       options:[
-        {text:'The transverse stiffness becomes small relative to the axial stiffness. At exact collinearity one infinitesimal motion has zero stiffness.',feedback:'The two rank-one contributions approach the same direction, leaving the perpendicular direction poorly restrained.'},
+        {text:'Transverse stiffness weakens and vanishes at collinearity.',feedback:'The two rank-one contributions approach the same direction, leaving the perpendicular direction poorly restrained.'},
         {text:'The transverse stiffness approaches the sum of both axial stiffnesses.',feedback:'A perpendicular displacement has almost no projection onto either bar axis.'},
-        {text:'Each bar adds two independent stiffness directions because the node has x and y coordinates.',feedback:'An axial bar supplies one directional stiffness contribution at the free node.'},
+        {text:'Each bar supplies two stiffness directions in the plane.',feedback:'An axial bar supplies one directional stiffness contribution at the free node.'},
         {text:'The near-singular stiffness proves compression buckling has occurred.',feedback:'The model has no prestress. This mechanism comes from geometry and support directions.'},
       ],
       hint:'Inspect strain energy for a trial displacement perpendicular to the common limiting direction.',
@@ -122,8 +124,8 @@ export default {
       options:[
         {text:'No solution exists because the matrix is singular.',feedback:'Self-balanced loads lie in the range of the rank-one bar matrix. The absolute position remains free.'},
         {text:'There is a unique solution because the resultant applied force is zero.',feedback:'Force compatibility does not remove the rigid translation mode.'},
-        {text:'Each node must have zero displacement because the forces cancel.',feedback:'The forces act at different nodes. A nonzero extension is required to balance them.'},
-        {text:'Extension is determined, while an arbitrary common translation can be added to any solution.',feedback:'The null vector is (1, 1) and the applied load vector is orthogonal to it.'},
+        {text:'Both nodes stay fixed because the two forces cancel.',feedback:'The forces act at different nodes. A nonzero extension is required to balance them.'},
+        {text:'The extension is unique despite a free rigid translation.',feedback:'The null vector is (1, 1) and the applied load vector is orthogonal to it.'},
       ],
       hint:'Separate changes of length from motion that leaves the strain zero.',
       solution:[
@@ -142,6 +144,7 @@ export default {
       ],
       hint:'Compute the exact force by cutting the bar at x. Compare with the constant force represented by the element strain.',
       solution:[
+        {text:'Cut the continuum bar at x and balance the load to its right. The axial force then varies along the bar. A two-node element with linear displacement can supply only one constant strain, determined here by its free-end equation.',math:String.raw`N(x)=\int_x^Lq\,ds,\qquad f_R=\int_0^L(x/L)q\,dx`},
         {text:'The exact force is q(L − x) = 600 N at one quarter of the length. The element’s free nodal contribution is qL/2 = 400 N.',math:String.raw`\epsilon_{\rm exact}=600/(2\times10^6),\qquad\epsilon_h=400/(2\times10^6)`},
         {text:'Subtract in the requested order and report microstrain.',math:String.raw`10^6(\epsilon_h-\epsilon_{\rm exact})=-100\ \mathrm{\mu\varepsilon}`},
       ],

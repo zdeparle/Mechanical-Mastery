@@ -26,10 +26,10 @@ export default {
       math:String.raw`u_0=0,\qquad u_{n+1}=\sqrt{2+u_n}`,
       correct:2,
       options:[
-        {text:'The equation L = √(2 + L) has one nonnegative solution. That alone proves convergence.',feedback:'A fixed point is only a candidate. Even a continuous iteration with a unique fixed point can oscillate.'},
-        {text:'The sequence is bounded between zero and two. Every bounded sequence converges.',feedback:'Bounding the iterates does not exclude oscillation. Check how each compares with its predecessor.'},
-        {text:'The update maps [0, 2] into itself and is increasing. Since u₁ ≥ u₀, induction gives a bounded increasing sequence with limit 2.',feedback:'The invariant interval and monotonicity establish convergence before taking the limit.'},
-        {text:'Squaring gives roots −1 and 2. Starting closer to −1 selects that root.',feedback:'All iterates are nonnegative. The negative root cannot solve the original square-root equation.'},
+        {text:'A unique nonnegative solution of L = √(2 + L) guarantees convergence to it.',feedback:'A fixed point is only a candidate. Even a continuous iteration with a unique fixed point can oscillate.'},
+        {text:'The iterates stay in [0, 2], so boundedness gives convergence to the fixed point.',feedback:'Bounding the iterates does not exclude oscillation. Check how each compares with its predecessor.'},
+        {text:'Induction gives an increasing sequence bounded by 2, so the limit solves L = √(2 + L).',feedback:'The invariant interval and monotonicity establish convergence before taking the limit.'},
+        {text:'The initial value is closer to −1 than 2, selecting −1 from the squared equation.',feedback:'All iterates are nonnegative. The negative root cannot solve the original square-root equation.'},
       ],
       hint:'First show that the iterates cannot escape an interval. Then propagate the first inequality between successive iterates.',
       solution:[
@@ -62,7 +62,7 @@ export default {
       correct:0,
       options:[
         {text:'Limit comparison with 1/n gives a ratio of 3, so the series diverges.',feedback:'The ratio approaches a positive finite constant. The two positive series have the same convergence behavior.'},
-        {text:'Comparison with 1/n³ proves convergence because the denominator is cubic.',feedback:'The numerator grows quadratically. Its contribution to the order cannot be discarded.'},
+        {text:'The cubic denominator gives an upper bound of order 1/n³, so the series converges.',feedback:'The numerator grows quadratically. Its contribution to the order cannot be discarded.'},
         {text:'The ratio of consecutive terms tends to one, so the series diverges.',feedback:'At one the ratio test leaves the result undecided. A convergent p-series can have this same ratio limit.'},
         {text:'Each term tends to zero, so the corrections sum to a finite value.',feedback:'The harmonic series also has terms tending to zero. Their sum still grows without bound.'},
       ],
@@ -194,10 +194,10 @@ export default {
       math:String.raw`x=t^2,\qquad y=t^3,\qquad -1\le t\le1`,
       correct:1,
       options:[
-        {text:'The tangent is vertical because the horizontal velocity vanishes.',feedback:'The vertical velocity vanishes too. The ratio needs a limit.'},
-        {text:'The tangent is horizontal, the point stops instantaneously and the horizontal motion reverses.',feedback:'Both velocity components vanish, but tangent slopes approach zero from both sides.'},
-        {text:'No tangent exists because both first derivatives vanish.',feedback:'An indeterminate derivative ratio does not decide the limiting slope. Look at neighboring points.'},
-        {text:'The point moves horizontally at nonzero speed through the origin.',feedback:'A limiting tangent direction can exist even when instantaneous speed is zero.'},
+        {text:'The point stops with a vertical tangent.',feedback:'The vertical velocity vanishes too. The ratio needs a limit.'},
+        {text:'The point stops with a horizontal tangent.',feedback:'Both velocity components vanish, but tangent slopes approach zero from both sides.'},
+        {text:'The point stops without a unique tangent line.',feedback:'An indeterminate derivative ratio does not decide the limiting slope. Look at neighboring points.'},
+        {text:'The point crosses with nonzero horizontal velocity.',feedback:'A limiting tangent direction can exist even when instantaneous speed is zero.'},
       ],
       hint:'Inspect the velocity components on either side of zero. Then compare the limiting slopes of lines through the origin and nearby points.',
       solution:[
@@ -315,7 +315,7 @@ export default {
       correct:1,
       options:[
         {text:'It converges conditionally because the terms alternate and tend to zero.',feedback:'The alternating-series test also needs control of the magnitudes. Compare each odd term with the next even term.'},
-        {text:'It diverges to positive infinity because the alternating part converges while a positive harmonic tail accumulates.',feedback:'Splitting the finite partial sums reveals a bounded component plus an unbounded positive component.'},
+        {text:'It diverges because the harmonic part outgrows a bounded alternating sum.',feedback:'In finite partial sums, the alternating contribution stays bounded. The positive harmonic contribution grows without bound.'},
         {text:'It converges absolutely because the two parts have different decay rates.',feedback:'The slower decay behaves like 1/√n in magnitude. Its absolute sum cannot converge.'},
         {text:'It diverges by the term test because the signs oscillate.',feedback:'Each term tends to zero. Alternating signs by themselves do not prevent a zero limit.'},
       ],

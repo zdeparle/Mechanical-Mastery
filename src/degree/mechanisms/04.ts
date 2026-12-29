@@ -57,8 +57,8 @@ export default {
     {kind:'choice',correct:2,options:[
         {text:'Increasing the prime radius alone.',feedback:'This changes the force angle but leaves the required axial force unchanged.'},
         {text:'Reducing the inward return force.',feedback:'That makes the required axial force even more negative during deceleration.'},
-        {text:'Reducing the constant cam speed sufficiently.',feedback:'The required inward acceleration falls with speed squared, leaving the positive return force able to maintain contact.'},
-      ],prompt:'A single-sided cam with an inward return force would need a negative normal reaction during a short deceleration interval. Which change can address that sign problem without changing the follower displacement law versus angle?',hint:'Inspect the numerator of the normal reaction for negative acceleration and positive inward return force.',
+        {text:'Running the cam slowly enough.',feedback:'The required inward acceleration falls with speed squared, leaving the positive return force able to maintain contact.'},
+      ],prompt:'A frictionless single-sided cam has a positive outward normal component and a follower pulled inward by a constant return force. With no other loads, the model predicts a negative normal reaction during deceleration. Which change restores contact while keeping displacement versus angle fixed?',hint:'Inspect the numerator of the normal reaction for negative acceleration and positive inward return force.',
       solution:[
         {text:'A negative reaction means a pushing surface cannot enforce the prescribed motion at the current speed.'},
         {text:'For the same displacement law a smaller speed reduces the magnitude of the negative inertial term. Recheck the whole cycle after the change.'},

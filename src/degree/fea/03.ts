@@ -49,8 +49,8 @@ export default {
       ],check:'Moving both ends +1 mm would leave the same strain.'},
     {kind:'choice',correct:1,options:[
         {text:'0.30 mm, equal to the actual displacement.',feedback:'An added nonzero variation would change the prescribed value.'},
-        {text:'Zero because the trial field already satisfies the imposed value.',feedback:'All admissible variations leave prescribed motion unchanged.'},
-        {text:'Any value because the support reaction is unknown.',feedback:'Uncertainty about a reaction does not make the displacement free to vary.'},
+        {text:'Zero for a fixed prescribed value.',feedback:'All admissible variations leave prescribed motion unchanged.'},
+        {text:'A free value at the reaction node.',feedback:'Uncertainty about a reaction does not make the displacement free to vary.'},
       ],prompt:'A trial displacement must equal 0.30 mm at a prescribed node. What value must an admissible virtual displacement take there?',hint:'Imagine adding a small multiple of the virtual motion without changing the imposed boundary value.',
       solution:[
         {text:'Two admissible trial fields have the same displacement at the prescribed node.'},

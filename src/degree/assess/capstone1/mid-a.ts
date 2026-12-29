@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Separate the number of useful outputs from the number of station visits before sharing the available seconds.',
       solution:[
+        {text:'Treat the two replacement attempts as full visits to the same station. Setup and cleanup happen once per lesson. If t is the time per attempt, the busiest planned lesson must fit the following budget.',math:String.raw`180+(48+2)t\le40(60)\quad\text{in seconds}`},
         {text:'There are 50 planned attempts after reserving setup and cleanup.',math:String.raw`T_{\rm usable}=40(60)-180=2220\ \mathrm s`},
         {text:'Divide by all serial attempts.',math:String.raw`t_{\max}=2220/(48+2)=44.4\ \mathrm s`},
       ],
@@ -25,7 +26,7 @@ export default {
       correct:1,
       options:[
         {text:'Accept when the mean absolute overlay error across the twelve points is at most 0.52 mm.',feedback:'An average can conceal one location outside the stated pointwise limit.'},
-        {text:'Reseat the board, measure all twelve physical landmarks and require the largest measured absolute error plus 0.08 mm to be at most 0.60 mm.',feedback:'The check includes the actual service coordinate, each required point and the adverse comparison error.'},
+        {text:'After reseating, require each of the twelve absolute overlay errors to be ≤0.52 mm.',feedback:'The check includes the actual service coordinate, each required point and the adverse comparison error.'},
         {text:'Accept when the largest motor encoder deviation plus 0.08 mm is at most 0.60 mm.',feedback:'The encoder cannot establish board reseating, pen offset or the final printed line location.'},
         {text:'Accept when all twelve observed errors have the same sign and absolute values below 0.60 mm.',feedback:'Uniform sign is not required and the measurement bound still needs allowance.'},
       ],
@@ -54,7 +55,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A route plotter sends one 18-byte position record per 0.25 mm of travel at a constant speed of 90 mm/s. Each packet contains exactly six records and 12 extra bytes. An assigned link sends ten wire bits per byte. Completed packets are sent without retries. What sustained wire bit rate is required during this motion?',
-      label:'Wire demand (bit/s)', unit:'', value:72000, abs:0.1,
+      label:'Wire demand', unit:'bit/s', value:72000, abs:0.1,
       slips:[
         {value:64800,feedback:'This counts position records alone. Include the 12-byte header and trailer for each six-record packet.'},
         {value:57600,feedback:'The interface transmits ten bits per byte, including framing. Eight data bits alone undercount wire time.'},
@@ -73,8 +74,8 @@ export default {
       options:[
         {text:'Rank both immediately using appearance scores and revisit length and width later.',feedback:'Preference scores cannot establish compliance with mandatory constraints.'},
         {text:'Mark both as proven failures, since neither has a complete passing record.',feedback:'An absent test leaves an unresolved comparison. It does not show that the moving-board carriage violates width.'},
-        {text:'Advance the moving-board concept as fully feasible because it fits the space.',feedback:'It still lacks the required evidence on line width.'},
-        {text:'Record the current pen-carriage geometry as failing length and the moving-board concept as pending a width test.',feedback:'A known violation calls for revision. A missing measurement calls for a discriminating test.'},
+        {text:'Approve the moving-board design on its demonstrated fit alone.',feedback:'It still lacks the required evidence on line width.'},
+        {text:'Fail the pen carriage on length and hold the moving board for a width test.',feedback:'A known violation calls for revision. A missing measurement calls for a discriminating test.'},
       ],
       hint:'For each mandatory requirement label the available record as a passing comparison, a failing comparison or an untested condition.',
       solution:[
@@ -95,6 +96,7 @@ export default {
       solution:[
         {text:'The throughput advantage is 24 and the cleaning disadvantage is 36.',math:String.raw`D(w)=24w-36(1-w)`},
         {text:'Solve the linear crossing.',math:String.raw`60w=36,\quad w=0.60`},
+        {text:'The weight w is a fraction. Convert the crossing to the requested percentage, then test a larger throughput weight. More weight on the faster concept must move its score above its competitor.',math:String.raw`w=0.60=60\%,\qquad D(0.70)=24(0.70)-36(0.30)=+6`},
       ],
       check:'At this weight both totals are 74.8. A higher throughput weight favors the sliding pen under these scales.',
     }},
@@ -118,10 +120,10 @@ export default {
       prompt:'A teacher describes a successful route map as “one my students can follow without me correcting the pen marks.” The school technician also needs a quick cleanup between classes. Which next step best turns those interviews into a useful need statement before selecting hardware?',
       correct:0,
       options:[
-        {text:'Observe representative students using completed maps and staff restoring the station. Define accepted output and reset boundaries with both groups.',feedback:'This identifies distinct users, observable service outcomes and the work surrounding the marking operation.'},
+        {text:'Observe both groups and agree on usable maps and a completed reset.',feedback:'This identifies distinct users, observable service outcomes and the work surrounding the marking operation.'},
         {text:'Specify the fastest available motor and infer student success from drawing speed.',feedback:'The motor is one design choice. It does not establish readability or a manageable reset process.'},
         {text:'Use the number of motor commands per lesson as the sole measure of success.',feedback:'Internal events do not show whether a student can follow a completed route.'},
-        {text:'Adopt the technician’s cleanup goal as the full project definition because it is easier to time.',feedback:'Cleanup is one part of the required service. The student outcome would remain unaddressed.'},
+        {text:'Use cleanup time as the project definition since staff can measure it.',feedback:'Cleanup is one part of the required service. The student outcome would remain unaddressed.'},
       ],
       hint:'Separate the person receiving the output from the person restoring the system for the next use.',
       solution:[
@@ -141,6 +143,7 @@ export default {
       hint:'Construct the interval of possible true widths for a given measured value.',
       solution:[
         {text:'For reading m the true interval is [m − 0.06, m + 0.06].',math:String.raw`m-0.06\ge0.80,\qquad m+0.06\le1.20`},
+        {text:'To protect the lower specification limit, add one error allowance to it. To protect the upper limit, subtract the allowance. If these two guarded limits crossed, no indication could support acceptance with this instrument.',math:String.raw`m\ge0.80+0.06,\qquad m\le1.20-0.06`},
         {text:'The acceptable measured interval is 0.86 to 1.14 mm, inclusive. Its lower endpoint is 0.86 mm.'},
       ],
       check:'At the chosen lower reading the smallest compatible true width is exactly 0.80 mm and the largest is 0.92 mm.',
@@ -165,9 +168,9 @@ export default {
       prompt:'A board-reseating test measures final pen error relative to the physical board. That reported bound already includes motion of the board against its stops, encoder scaling and tool offset. A second drawing shows a separate worst-case board-stop term. How should these inputs be used in the same error budget?',
       correct:2,
       options:[
-        {text:'Add the stop term to the end-to-end bound automatically because it comes from another report.',feedback:'The stop motion is already inside the measured loop. Two reports can represent the same physical effect.'},
+        {text:'Treat the separate stop drawing as another error to add to the measured bound.',feedback:'The stop motion is already inside the measured loop. Two reports can represent the same physical effect.'},
         {text:'Subtract the stop bound from the end-to-end bound to infer an independent encoder bound.',feedback:'An observed aggregate bound cannot generally be decomposed by subtracting worst-case magnitudes.'},
-        {text:'Map both measurements to their reference points. Use the complete bound once for its covered conditions or rebuild from nonoverlapping contributors.',feedback:'The physical coordinate loop determines what has already been counted.'},
+        {text:'Use the full bound once if it covers the same physical conditions.',feedback:'The physical coordinate loop determines what has already been counted.'},
         {text:'Replace the complete measured bound by the smaller independent stop term.',feedback:'The stop term does not include encoder scaling or tool offset.'},
       ],
       hint:'Trace the closed path from physical board to final pen mark and label the terms already included in each record.',
@@ -187,6 +190,7 @@ export default {
       ],
       hint:'Form one speed lower bound from stroke time and two upper bounds from the interface and material.',
       solution:[
+        {text:'The deadline sets a lower speed because drawing faster shortens the stroke. The interface gives an upper speed because every extra millimetre generates five records. The pen imposes another upper bound.',math:String.raw`\frac{720}{v}+2.5\le11.5,\qquad \frac{v}{0.20}\le450,\qquad v\le96\quad(v\text{ in mm/s})`},
         {text:'Only 9 s remain for the stroke.',math:String.raw`v_{\min}=720/9=80,\quad v_{\max}=\min(0.20\cdot450,96)=90\ \mathrm{mm/s}`},
         {text:'The common interval is 80 through 90 mm/s, with width 10 mm/s.'},
       ],

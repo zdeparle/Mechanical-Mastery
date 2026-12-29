@@ -36,8 +36,8 @@ export default {
   tasks: [
     num(
       'Estimate the coefficient c from the four calibration points. Enter its numerical value in W per (L/min)².',
-      'Mixed coefficient in W per (L/min)²',
-      '',
+      'Mixed coefficient',
+      'W/(L/min)²',
       2,
       0.0005,
       'Remove the common offset once and the two separate branch increments from the mixed trial.',
@@ -92,11 +92,11 @@ export default {
           'At an active capacity bound the equality-only stationary condition need not hold.',
         ],
         [
-          'No, every checked setting must draw less than 71 W.',
+          'No, readings elsewhere exceed the ceiling.',
           'The power ceiling concerns the chosen setting. The other checks test prediction error.',
         ],
         [
-          'Yes, the candidate meets the ceiling and the independent residuals meet their limits.',
+          'Yes, the record checks corroborate a feasible candidate.',
           'The active bound determines the feasible optimum and the largest displayed residual is 0.20 W.',
         ],
       ],

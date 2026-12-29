@@ -71,11 +71,11 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A horizontal carriage model at rest uses one translation coordinate. A revised mount permits a small pitch rotation as well. A sensor lies above the mass center, and a horizontal drive acts below it. Which evidence would most directly challenge a translation-only model?',
+      prompt:'A mount can pitch slightly as well as translating. A horizontal force acts below the mass center. Two calibrated horizontal probes record carriage motion simultaneously at different heights. Which observation most directly challenges a rigid translation-only model?',
       correct:1,
       options:[
-        {text:'The static compliance varies if all support spring constants are changed.',feedback:'Changing the springs alters translational stiffness even with no pitch freedom.'},
-        {text:'Two simultaneous calibrated horizontal displacement probes at different heights report unequal complex responses at the same frequency.',feedback:'Pure translation of a rigid body gives identical displacement at both points. Pitch creates a height-dependent contribution.'},
+        {text:'Doubling the spring constants changes the static compliance.',feedback:'Changing the springs alters translational stiffness even with no pitch freedom.'},
+        {text:'The probes disagree in complex response at the drive frequency.',feedback:'Pure translation of a rigid body gives identical displacement at both points. Pitch creates a height-dependent contribution.'},
         {text:'The same probe gives twice the displacement under twice the small force.',feedback:'That proportionality is compatible with a linear translation-only model.'},
         {text:'A steady force produces a fixed horizontal offset.',feedback:'That is an expected result under static translational stiffness.'},
       ],
@@ -151,13 +151,13 @@ export default {
     }},
     {week:'14',task:{
       kind:'choice',
-      prompt:'A symmetric two-support drive has an antisymmetric mode φ = (1, −1) at 72 Hz. An order-three forcing component has equal in-phase amplitudes on the two coordinates at every speed. The drive crosses 1440 rpm. In the exact linear symmetric model with classical damping and zero initial motion, what follows for this mode?',
+      prompt:'A symmetric two-support drive has mode φ = (1, −1) at 72 Hz. The only applied force is order three with equal in-phase amplitudes on the two coordinates. The drive crosses 1440 rpm from zero initial motion. What follows for this mode with exact symmetry and classical damping?',
       correct:3,
       options:[
-        {text:'It must resonate because order three reaches 72 Hz.',feedback:'Frequency coincidence supplies only one condition. The generalized force also matters.'},
+        {text:'The third-order crossing at 72 Hz drives this mode into resonance.',feedback:'Frequency coincidence supplies only one condition. The generalized force also matters.'},
         {text:'It resonates at 2160 rpm instead because there are two coordinates.',feedback:'Mode count does not multiply or divide the shaft-order relation.'},
         {text:'It is excited only when the damping ratio is nonzero.',feedback:'Classical damping decouples the modal equations. A zero modal load cannot produce forced motion from rest.'},
-        {text:'The third order crosses its frequency with zero modal force, so the crossing alone produces no response in this mode.',feedback:'Equal in-phase coordinate forces have zero projection onto the difference mode.'},
+        {text:'The order crosses 72 Hz without exciting this mode.',feedback:'Equal in-phase coordinate forces have zero projection onto the difference mode.'},
       ],
       hint:'Check the speed-to-frequency conversion and the signed modal force as two separate conditions.',
       solution:[
@@ -186,8 +186,8 @@ export default {
       prompt:'A shaft runs at 1800 rpm and produces a real fourth-order displacement component. A tachometer confirms constant speed. A sensor samples at exactly 200 Hz without anti-alias filtering and shows a spectral peak at 80 Hz. What can the measured record establish?',
       correct:1,
       options:[
-        {text:'The fourth order is impossible because the peak is below 100 Hz.',feedback:'Frequencies above Nyquist can fold into the visible band.'},
-        {text:'Both a 120 Hz fourth order and a genuine 80 Hz component can contribute at the observed bin. A new acquisition is needed to distinguish them.',feedback:'The two frequencies are conjugate aliases for a real sequence at 200 Hz.'},
+        {text:'A peak below 100 Hz rules out a fourth-order component.',feedback:'Frequencies above Nyquist can fold into the visible band.'},
+        {text:'The 80 Hz peak can contain both genuine 80 Hz motion and the fourth order.',feedback:'The two frequencies are conjugate aliases for a real sequence at 200 Hz.'},
         {text:'The 80 Hz peak gives the true fourth-order amplitude even if another 80 Hz source is present.',feedback:'Aliased and physical components combine with phase at the same observed frequency.'},
         {text:'Zero padding the same record separates true 80 Hz motion from the fourth order.',feedback:'Extra transform points cannot resolve signals that give the same samples.'},
       ],
@@ -233,8 +233,8 @@ export default {
       prompt:'A linear synchronous balance trial records the same nonzero complex vibration vector before and after adding a known nonzero trial unbalance. Speed, phase origin and sensor location are held fixed. What does the standard single-plane influence calculation support at this sensor and speed?',
       correct:0,
       options:[
-        {text:'The estimated influence is zero, so this record cannot determine a finite correction that cancels the original vector.',feedback:'The correction relation would require division by zero. Check the trial and seek a responsive measurement or plane.'},
-        {text:'The rotor has no unbalance because the trial vector is unchanged.',feedback:'A nonresponsive measurement can result from poor modal observability or a trial problem. The source remains unidentified.'},
+        {text:'The measured influence is zero, so no finite correction is identified.',feedback:'The correction relation would require division by zero. Check the trial and seek a responsive measurement or plane.'},
+        {text:'The unchanged trial vector demonstrates perfect balance.',feedback:'A nonresponsive measurement can result from poor modal observability or a trial problem. The source remains unidentified.'},
         {text:'The original complex vector is itself the required correction mass.',feedback:'The vibration vector has response units and needs a calibrated influence to map it to unbalance.'},
         {text:'A correction equal to the negative trial will cancel the original vibration.',feedback:'The observed trial made no change. Reversing it predicts no change under the same linear relation.'},
       ],

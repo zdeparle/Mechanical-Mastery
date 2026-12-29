@@ -5,6 +5,7 @@ import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '../design/schema.js'
 import {validDesignNote} from '../degree/project/validation.js'
+import {fixedCheck,validCheck} from '../degree/entry/validation.js'
 import {validCase} from '../degree/cases/validation.js'
 import {validProjectRecord} from '../projects/schema.js'
 
@@ -100,7 +101,7 @@ function validValue(key:string,value:unknown):boolean{
       &&int(v.index,0,n-1)&&bool(v.review)&&list(v.rows,r=>object(r)&&text(r.entry,100)&&text(r.notes,2600)
         &&bool(r.flag)&&confidence(r.confidence),n,n)
   }
-  if(v===null)return !['submit','answer','seen'].includes(type)
+  if(v===null)return !fixedCheck(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
   switch(type){
     case 'coursework':{
       if(!/^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):/.test(key))return false
@@ -108,11 +109,13 @@ function validValue(key:string,value:unknown):boolean{
       if(key.split(':').length!==4)return false
       if(part.startsWith('design-'))return validDesignNote(key,v)
       if(part.startsWith('case-'))return validCase(key,v)
+      if(part.startsWith('entry-'))return validCheck(key,v)
       if(part==='notes')return text(v,12000)
       if(part==='review')return bool(v)
-      const lab=/^lab-[a-f0-9]{12}-(prediction|opened|analysis|report|review|guided|q[1-5])$/.exec(part)
+      const lab=/^lab-[a-f0-9]{12}-(prediction|opened|staged|analysis|report|review|guided|forecast[12]|release[12]|q[1-5])$/.exec(part)
       if(lab){
-        if(lab[1]==='prediction')return text(v,2400)
+        if(lab[1].startsWith('release'))return object(v)&&Object.keys(v).length===1&&text(v.text,2400)
+        if(lab[1]==='prediction'||lab[1].startsWith('forecast'))return text(v,2400)
         if(lab[1]==='report')return text(v,12000)
         if(lab[1]==='analysis')return object(v)&&Object.keys(v).length===3&&int(v.x,0,5)&&int(v.y,0,5)
           &&text(v.mask,24)&&/^[01]{5,24}$/.test(v.mask)

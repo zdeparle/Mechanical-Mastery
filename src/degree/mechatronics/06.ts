@@ -53,10 +53,10 @@ export default {
         {text:'Add the 8 V induced term to obtain 16 V.'},
       ],check:'Holding the same current steady would free the 2 V devoted to changing magnetic energy.'},
     {kind:'choice',correct:1,options:[
-        {text:'All becomes useful mechanical output because the motor is applying torque.',feedback:'Power requires angular motion as well as torque.'},
-        {text:'It becomes winding heat while the torque balances the load.',feedback:'With fixed current and zero speed, resistance is the only active power term.'},
+        {text:'It becomes mechanical output at the load.',feedback:'Power requires angular motion as well as torque.'},
+        {text:'It becomes heat in the winding.',feedback:'With fixed current and zero speed, resistance is the only active power term.'},
         {text:'It continually increases magnetic energy.',feedback:'Constant current fixes the stored energy of the ideal inductor.'},
-      ],prompt:'A stationary rotor is held against a static load with steady positive current. Ignore mechanical losses and use the ideal linear motor equations. Where does the electrical input power go?',hint:'Check both the angular speed and the current derivative.',
+      ],prompt:'A stationary motor balances a static load at constant positive current. Winding resistance is positive. Ignore other losses and use the linear motor model. Where does electrical input power go?',hint:'Check both the angular speed and the current derivative.',
       solution:[
         {text:'The product of torque and angular speed is zero and the stored magnetic energy is constant.'},
         {text:'At steady current and rest, terminal voltage equals current times resistance. Their product is copper loss.'},

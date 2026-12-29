@@ -48,7 +48,7 @@ export default {
       ],check:'The latest possible time is 250 − 12 − 3 = 235 ms, so the answer belongs at the lower end.'},
     {kind:'choice',correct:1,options:[
         {text:'Remove it immediately and infer its original location from the cleaned metal.',feedback:'The original distribution and composition could be lost.'},
-        {text:'Preserve orientation, document the as-found surface and plan selective examination with a qualified laboratory.',feedback:'The initial record allows later observations to be interpreted against the original state.'},
+        {text:'Record the original surface and orientation before selective lab review.',feedback:'The initial record allows later observations to be interpreted against the original state.'},
         {text:'Press the mating halves together repeatedly to locate matching marks.',feedback:'Contact can damage small features and add transfer marks.'},
       ],prompt:'An investigator wants to remove a dark deposit from a suspected crack origin before the surface has been documented. Which sequence preserves the most diagnostic options?',hint:'The deposit may contain information about the environment or post-event handling.',
       solution:[

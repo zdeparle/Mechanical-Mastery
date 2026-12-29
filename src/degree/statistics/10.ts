@@ -153,15 +153,15 @@ print(expected, sum(expected))`,
       hint: 'Ask which physical item contributes each count.',
       options: [
         {
-          text: 'The total must always be exactly one hundred.',
-          feedback: 'A contingency table has no such required total.',
+          text: 'The table requires percentages instead of counts.',
+          feedback: 'The test compares observed counts to expected counts. Converting to percentages can erase the sample size.',
         },
         {
-          text: 'Several counts on one part can share the same conditions and be dependent.',
+          text: 'Defects on a shared part can be dependent.',
           feedback: 'A clustered defect process requires an appropriate unit-level definition or model.',
         },
         {
-          text: 'An expected count can never be fractional.',
+          text: 'Expected counts need to be whole numbers.',
           feedback: 'Expected counts are averages under the fitted model and can be nonintegers.',
         },
       ],
@@ -206,7 +206,7 @@ print(expected, sum(expected))`,
           feedback: 'Knowing three observed counts and the total determines the last count.',
         },
         {
-          text: 'Two, because every test estimates a mean.',
+          text: 'Two, because the test also fits a common mean.',
           feedback: 'This categorical model supplies all probabilities without fitting a mean.',
         },
       ],

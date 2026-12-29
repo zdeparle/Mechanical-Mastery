@@ -54,8 +54,8 @@ export default {
       ],check:'At unit second joint rate and zero other rates the output power would be +5 W.'},
     {kind:'choice',correct:1,options:[
         {text:'The structure has unlimited capacity for axial force.',feedback:'A kinematic force map contains no check for buckling, yielding or bearing load.'},
-        {text:'The force does no first-order joint work, but members and supports still transmit it.',feedback:'A force in the null space of the transpose can have a structural load path.'},
-        {text:'The force must vanish because both drive torques vanish.',feedback:'An axial reaction can pass through a joint center with zero moment arm.'},
+        {text:'Members carry axial force at zero first-order joint work.',feedback:'A force in the null space of the transpose can have a structural load path.'},
+        {text:'Zero drive torque means no axial force.',feedback:'An axial reaction can pass through a joint center with zero moment arm.'},
       ],prompt:'A fully extended horizontal arm can transmit an ideal axial force with zero calculated joint torques. What is the correct design inference?',hint:'Consider the velocity columns and then the axial forces in the physical members.',
       solution:[
         {text:'Under the axial force the instantaneously available tool velocities are perpendicular to the force.'},

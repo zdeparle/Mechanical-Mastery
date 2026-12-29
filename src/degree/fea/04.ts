@@ -57,7 +57,7 @@ print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total 
         {text:'Elastic strain is 0 − (−0.00060) = +0.00060. Stress is 70000(0.00060) = +42 MPa.'},
       ],check:'An end released to contract would restore the free motion and reduce the ideal stress to zero.'},
     {kind:'choice',correct:0,options:[
-        {text:'Place an element boundary at the step and preserve displacement continuity.',feedback:'The two neighboring elements can have different strains while transmitting the same axial force.'},
+        {text:'Join two continuous elements at the area step.',feedback:'The two neighboring elements can have different strains while transmitting the same axial force.'},
         {text:'Average the area and use one constant strain everywhere.',feedback:'A single strain at one averaged area loses the actual strain jump.'},
         {text:'Constrain both sides of the area step to zero displacement.',feedback:'An internal change of area does not add an external support.'},
       ],prompt:'A bar changes cross-sectional area abruptly halfway along its length under an end force. Which first change is most useful when a single polynomial element gives a smooth strain across the step?',hint:'Determine which physical quantity must remain continuous at the step when no point load acts there.',

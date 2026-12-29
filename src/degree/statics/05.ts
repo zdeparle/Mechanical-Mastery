@@ -36,7 +36,7 @@ export default {
     ],check:'The total support force is (100, 90, 420) N. A separate 5 N·m drive torque about x would remain unbalanced with these supports alone.'},
     {title:'Choose the useful cable component',prompt:'A light horizontal platform is hinged along x by a locator at A = (0, 0, 0) and a floating bearing at B = (1.2, 0, 0) m. A 600 N downward load acts at (0.6, 0.4, 0) m. A cable joins (1.2, 0.8, 0) to (1.2, 0, 0.6) m. Take z upward. Find tension and reactions.',steps:[
       {text:'The cable unit direction is (0, −0.8, 0.6). About the hinge only its upward component contributes. The bearing forces disappear.',math:String.raw`0.8(0.6T)-0.4(600)=0\quad\Rightarrow\quad T=500\,\mathrm N`},
-      {text:'The cable pulls 400 N toward negative y and 300 N upward. About y, the cable and applied load already balance. Thus Bz = 0. About z, B needs 400 N toward positive y.'},
+      {text:'The cable pulls 400 N toward negative y and 300 N upward. About y through A, the tool and cable moments are +0.6(600) and −1.2(300) N·m. They cancel, leaving Bz = 0. About z the balance is 1.2Bᵧ − 1.2(400) = 0 with forces in N, giving Bᵧ = +400 N.'},
       {text:'The locator carries the remaining 300 N upward. The floating bearing carries a nonzero transverse force even though its vertical reaction vanishes.'},
     ],check:'The 300 N cable lift acts at twice the load’s y offset. Equal hinge moments are obtained from unequal vertical forces.'},
   ],
@@ -51,9 +51,9 @@ export default {
       ],check:'Recomputing from a different origin on the same x axis leaves y and z unchanged.'},
     {kind:'choice',prompt:'A shaft is held by two ideal ball-and-socket joints at distinct points A and B. What can be determined about the response to a pure applied couple around line AB?',
       options:[
-        {text:'The six force components always solve the six balances.',feedback:'Project moments onto AB. Both force application points lie on that axis.'},
+        {text:'Six force unknowns suffice to balance the couple.',feedback:'Project moments onto AB. Both force application points lie on that axis.'},
         {text:'Opposite thrust forces along AB can cancel the couple.',feedback:'Collinear forces have zero couple arm. Axial thrust cannot supply a twisting moment.'},
-        {text:'The supports cannot prevent rotation about AB under this couple.',feedback:'Neither support transmits a couple, and each support force has zero projected moment about AB.'},
+        {text:'The supports cannot balance a couple about AB.',feedback:'Neither support transmits a couple, and each support force has zero projected moment about AB.'},
       ],correct:2,hint:'Imagine rotating the body around AB while keeping the two joint centers fixed.',
       solution:[
         {text:'The two ideal joints leave rotation about their connecting line free. Every support reaction has zero moment component along that line.'},
@@ -68,7 +68,7 @@ export default {
         {text:'Their resultant is √(75² + 100²) = 125 N.'},
       ],check:'The other bearing carries 75 N in the same transverse direction. The two resultants add to 200 N.'},
     {kind:'number',label:'Required tension',unit:'N',value:750,abs:0.1,
-      prompt:'A hinge permits rotation about x. A 600 N vertical downward load acts at y = 0.600 m. A cable at y = 0.800 m and z = 0 has positive vertical direction cosine 0.600. No other interaction has a moment about x. Find the tension needed for the axial moment balance.',
+      prompt:'A hinge permits rotation about the x-axis, with positive z vertically upward. A 600 N downward force acts at y = 0.600 m. A cable at y = 0.800 m and z = 0 has z direction cosine +0.600. No other interaction has a moment about x. Find the tension needed for the axial moment balance.',
       hint:'The cable’s full tension does not act vertically. Compute its x moment per newton first.',
       slips:[{value:450,feedback:'This is the upward force needed at the cable attachment. Divide by the vertical direction cosine.'}],
       solution:[
@@ -86,8 +86,8 @@ export default {
     ],
     review:[
       {text:'The cable direction is (−3, −4, 6)/√61. Its upward force must supply the moment 480(0.50) + 240(0.75) = 420 N·m at a 1 m arm. The cable force is (−210, −280, 420) N with magnitude 546.72 N. Moving the tool in x leaves its y arm unchanged.'},
-      {text:'Moments about z and y through A determine B. Force equilibrium gives A. Use x in meters and components in newtons.',math:String.raw`\begin{aligned}\mathbf B&=(0,140,160x-180)\\\mathbf A&=(210,140,480-160x)\end{aligned}`},
-      {text:'The B criterion requires |160x − 180| ≤ √(210² − 140²), giving x ≥ 0.14672 m on this strip. At A, impose (480 − 160x)² ≤ 450² − 210² − 140². This stricter condition gives x ≥ 0.671508 m approximately. The upper endpoint of 1.50 m passes both checks.'},
+      {text:'About z through A the cable contributes 1.50(−280) − 1.00(−210) = −210 N·m. Hence 1.50Bᵧ = 210. About y the balance is −1.50Bz + 0.75(480) + 240x − 1.50(420) = 0. Use x in meters and forces in newtons. Force balance now gives the components of A.',math:String.raw`\begin{aligned}\mathbf B&=(0,140,160x-180)\\\mathbf A&=(210,140,480-160x)\end{aligned}`},
+      {text:'The B criterion requires |160x − 180| ≤ √(210² − 140²). The lower endpoint is approximately 0.14672 m and the upper one exceeds the end of the strip at 1.50 m. At A, impose (480 − 160x)² ≤ 450² − 210² − 140². The vertical component at A stays positive, so the allowable strip starts at (480 − √(450² − 210² − 140²))/160 ≈ 0.671508 m and ends at 1.50 m. At 0.67 m the full reaction exceeds 450 N.'},
       {text:'Choose x = 0.68 m. A carries about 448.88 N and B about 157.07 N. Releasing the axial restraint at A as well would leave the −210 N axial cable component unbalanced.'},
     ],
   },

@@ -29,7 +29,7 @@ export default {
           math: String.raw`a^T(b-ca)=0,\qquad c=\frac{a^Tb}{a^Ta}\quad(a\ne0)`,
         },
         {
-          text: 'Rescaling a alters the coefficient c while leaving p unchanged. If a is a unit direction, c becomes the signed distance traveled along that direction. A negative coefficient places the projection behind the chosen origin.',
+          text: 'Rescaling a alters the coefficient c while leaving p unchanged. If a is a unit direction, c is the signed coordinate of the projected displacement along that direction. A single displacement cannot tell how far a carriage has traveled if it reversed along the way. A negative coefficient places the projection behind the chosen origin.',
         },
         {
           text: 'For a line through an offset point s, first subtract s from the observed position. Project that displacement and add s back. A travel stop can put the closest feasible point at an endpoint instead.',
@@ -150,7 +150,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A 4 by 2 real matrix Q has orthonormal columns. What does QQᵀ do to a vector perpendicular to both columns?',
+        'A 4 by 2 real matrix Q has orthonormal columns. What does QQᵀ do to a nonzero vector perpendicular to both columns?',
       hint: 'Compute the two intermediate coordinates.',
       options: [
         { text: 'Preserves it.', feedback: 'Vectors in the column space are preserved.' },
@@ -175,7 +175,7 @@ export default {
       value: 3,
       abs: 0.0005,
       slips: [
-        { value: 9, feedback: 'That is the squared distance in square millimeters. Take its square root.' },
+        { value: 9, feedback: 'Nine is the residual in the plane equation before normalizing by the length of the normal vector. It also happens to be the squared numerical distance here. Divide the residual magnitude by the normal length to get the distance.' },
       ],
       prompt:
         'A probe point (4, 2, 3) mm should lie on the plane x + 2y + 2z = 5 mm. Find its shortest distance to the plane.',
@@ -195,15 +195,15 @@ export default {
       hint: 'An orthogonal projection fixes every vector already in the subspace.',
       options: [
         {
-          text: 'Test b = 0.',
+          text: 'Test the zero input b = 0.',
           feedback: 'Every linear map fixes zero, so this input cannot expose the problem.',
         },
         {
-          text: 'Check that both directions have length one.',
+          text: 'Recheck the lengths of q and s.',
           feedback: 'Their lengths are already known. The nonzero cross term remains.',
         },
         {
-          text: 'Test b = q. The formula adds 0.4s to q.',
+          text: 'Test the in-span input b = q.',
           feedback:
             'This input belongs to the fitted plane and must be unchanged. The extra component disproves the rule.',
         },
@@ -249,13 +249,13 @@ export default {
     ],
     review: [
       {
-        text: 'The displacement is (7, 2, 6) mm, so the free travel is 28/3 mm. It lies inside the original range. Add the projected displacement (56, 28, 56)/9 mm to the starting point.',
+        text: 'The displacement is (7, 2, 6) mm, so the free travel is 28/3 mm. It lies inside the original range. Add the projected displacement (56, 28, 56)/9 mm to the start to get the nearest position (65, 46, 56)/9 mm.',
       },
       {
-        text: 'Residual (7, −10, −2)/9 mm is orthogonal to the guide. Its length is √17/3 ≈ 1.374 mm. The observation passes the distance rule.',
+        text: 'Subtract that position from the measurement to obtain the residual (7, −10, −2)/9 mm. Its dot product with the guide is (14 − 10 − 4)/27 = 0 mm. Its length is √17/3 ≈ 1.374 mm. The observation passes the distance rule.',
       },
       {
-        text: 'At the new stop the best travel is 7 mm. The leftover squared distance grows by (28/3 − 7)², giving 22/3 mm² or about 2.708 mm of error. This exceeds 1.6 mm.',
+        text: 'At travel d in millimeters, orthogonality gives squared error 17/9 + (28/3 − d)² in mm². This is smallest at 28/3 on the original track. On 0 ≤ d ≤ 7 it decreases throughout, so choose 7 mm. The new position is (17, 13, 14)/3 mm. The squared distance is 22/3 mm², giving about 2.708 mm of error. This exceeds 1.6 mm.',
       },
       {
         text: 'The inconsistency could come from a faulty probe, an incorrect guide model or a stop in a different position. A geometric residual alone cannot identify the fault.',

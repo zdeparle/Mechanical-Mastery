@@ -4,7 +4,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'Does subcooling improve the refrigerator at the wall socket?',
   question:'A proposed refrigerator exchanges heat between the high-pressure liquid line and the compressor suction line. Its supplier reports a better cycle coefficient of performance. Does the complete package meet both cooling and electrical requirements?',
-  predict:'Trace a joule transferred from the liquid line into the suction vapor. Predict whether that joule crosses the refrigerated-space boundary at the place where the two lines exchange heat.',
+  predict:'Both refrigerant lines pass through an insulated exchanger outside the refrigerated space. Trace one joule from the liquid into the suction vapor. Does it count as cooling removed from the space at that exchanger?',
   context:[
       t('Use one steady refrigerant stream at 0.030 kg/s in each alternative. Station 1 is the evaporator outlet, 2 the compressor inlet, 3 the compressor outlet, 4 the condenser outlet, 5 the throttle inlet and 6 the throttle outlet entering the evaporator.'),
       t('The baseline bypasses the internal exchanger. In the proposed cycle the liquid sheds heat from 4 to 5 and the suction vapor absorbs it from 1 to 2. Treat this exchanger as externally insulated. The compressor and valve are adiabatic, with negligible kinetic and potential energy changes throughout.',String.raw`q_L=h_1-h_6,\qquad w_c=h_3-h_2,\qquad q_H=h_3-h_4`),
@@ -54,7 +54,7 @@ export default {
     decide('The design requires at least 5.00 kW of cooling and a package COP of at least 3.00 at the given flow. Which option advances unchanged?',[
       ['Advance the baseline because it has higher package COP.','Its useful cooling is only 4.50 kW at the prescribed flow.'],
       ['Advance the proposal because its cycle COP is 3.50.','Its electrical COP falls short even though it supplies enough cooling.'],
-      ['Advance neither and revisit the proposal’s auxiliary demand.','The baseline misses capacity and the proposal misses package efficiency.']
+      ['Advance neither because each misses a package requirement.','The baseline misses capacity and the proposal misses package efficiency.']
     ],2,
       'Use both requirements on the same package and distinguish refrigerant cycle COP from package COP.',[
       t('The baseline cycle COP is 150/43 or about 3.488. The proposal improves it to 175/50 = 3.500 but needs more support power.'),

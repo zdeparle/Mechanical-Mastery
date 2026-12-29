@@ -54,10 +54,10 @@ export default {
         {text:'The stiffness argument is 135°. Its reciprocal has phase −135°, corresponding to 135° lag.'},
       ],check:'The negative real part is consistent with operation above the natural frequency.'},
     {kind:'choice',correct:2,options:[
-        {text:'A positive-frequency displacement peak exactly at the natural frequency.',feedback:'Unit frequency ratio fixes the phase crossing. The peak condition is different.'},
-        {text:'No 90° displacement lag at any frequency.',feedback:'The real dynamic stiffness still crosses zero at the natural frequency.'},
-        {text:'A decreasing displacement amplitude from its static value with a 90° lag at unit frequency ratio.',feedback:'The displacement peak condition has no positive root, while the phase still crosses 90°.'},
-      ],prompt:'A constant-amplitude harmonic force drives a system with ζ = 0.80. Which feature is expected in the ideal linear frequency response?',hint:'Check the sign of 1 − 2ζ² and compare it with the phase relationship.',
+        {text:'A displacement peak at the natural frequency.',feedback:'Unit frequency ratio fixes the phase crossing. The peak condition is different.'},
+        {text:'Displacement lag stays below 90°.',feedback:'The real dynamic stiffness still crosses zero at the natural frequency.'},
+        {text:'Falling amplitude with 90° lag at r = 1.',feedback:'The displacement peak condition has no positive root, while the phase still crosses 90°.'},
+      ],prompt:'A linear oscillator with damping ratio 0.80 is driven at fixed force amplitude. Let r be driving frequency divided by natural frequency. What happens to steady displacement as r increases from zero?',hint:'Check the sign of 1 − 2ζ² and compare it with the phase relationship.',
       solution:[
         {text:'Here 1 − 2ζ² = −0.28, so the squared denominator increases for positive r.'},
         {text:'At r = 1 the denominator is purely imaginary before taking its magnitude. The displacement lags by 90°.'},

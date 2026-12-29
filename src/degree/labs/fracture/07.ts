@@ -44,7 +44,7 @@ export default {
       [0.2025,'That magnitude is in millimeters. The requested advance is in micrometers.']
     ]),
     num('For coupon 4, report the observed total minus the model total as a percentage of the model total.',
-      'Relative error in percent','',-24.44444,0.03,
+      'Relative error','%',-24.44444,0.03,
       'Sum the advances over the full record, then form one signed percentage.',[
       t('The recorded advance is 15 + 72 + 66 = 153 µm.'),
       t('The shortfall of 49.5 µm divided by 202.5 µm gives −24.44 percent.'),
@@ -55,7 +55,7 @@ export default {
     decide('A screening rule requires both total growth and the last block rate to agree within 5 percent of their nominal forecasts. Which conclusion fits coupon 4?',[
       ['The model passes because the last block rate has recovered.','Near agreement late in the sequence cannot undo an earlier deficit.'],
       ['Replace the fitted exponent with zero for all coupons.','The calibration has a strong range dependence and the holdout sequence varies at fixed range.'],
-      ['The final rate passes, but the sequence fails the cumulative test.','A history-dependent discrepancy survives in the total advance.']
+      ['Reject the sequence because accumulated growth fails the test.','A history-dependent discrepancy survives in the total advance.']
     ],2,
       'Test a rate and a cumulative quantity separately.',[
       t('The final block gives 6.6 nm per cycle, about 2.22 percent below the nominal 6.75. The complete record misses by over 24 percent.'),

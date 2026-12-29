@@ -58,10 +58,10 @@ print(round(hot,2), round(cool,2))`,output:'22.11 16.38',explain:'The cycle conv
         {text:'Divide by 0.80 to obtain 0.40 N·m.'},
       ],check:'At 50 rad/s the motor supplies 20 W and the load receives 16 W at 0.4 m/s.'},
     {kind:'choice',correct:0,options:[
-        {text:'One quarter the reflected load inertia and twice the rotor acceleration torque.',feedback:'The load term scales with radius squared and the angular acceleration scales inversely with radius.'},
-        {text:'One half the reflected load inertia and half the rotor torque.',feedback:'The inertia relation is quadratic and a smaller travel radius requires greater shaft acceleration.'},
-        {text:'Four times the reflected load inertia and unchanged rotor torque.',feedback:'The carriage runs at the same linear acceleration, but the motor does not.'},
-      ],prompt:'Two ideal stages have equal moving masses. Stage B halves the effective travel radius relative to A. Both follow the same nonzero linear acceleration with identical motor inertias. Which pair describes B?',hint:'Use kinetic energy to reflect load inertia and kinematics to find shaft acceleration.',
+        {text:'One quarter the inertia and twice the torque.',feedback:'The load term scales with radius squared and the angular acceleration scales inversely with radius.'},
+        {text:'Half the inertia and half the torque.',feedback:'The inertia relation is quadratic and a smaller travel radius requires greater shaft acceleration.'},
+        {text:'Four times the inertia and unchanged torque.',feedback:'The carriage runs at the same linear acceleration, but the motor does not.'},
+      ],prompt:'Two ideal stages move equal loads with the same nonzero linear acceleration and identical rotor inertias. B uses half the travel radius of A. Relative to A, how do reflected load inertia and the torque to accelerate the rotor itself change?',hint:'Use kinetic energy to reflect load inertia and kinematics to find shaft acceleration.',
       solution:[
         {text:'Halving r makes the reflected inertia m times r squared one quarter as large.'},
         {text:'The rotor must generate twice the angular acceleration for the same linear motion. Its own torque doubles because rotor inertia stays fixed.'},

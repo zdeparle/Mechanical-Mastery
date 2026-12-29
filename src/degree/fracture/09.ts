@@ -54,9 +54,9 @@ export default {
         {text:'Tension produces 16000/100 = 160 MPa.'},
       ],check:'The original stress would have been 128 MPa. A 20% area loss raises it by 25%.'},
     {kind:'choice',correct:2,options:[
-        {text:'Show that every metal can corrode in at least one environment.',feedback:'A broad possibility does not identify the actual susceptible combination.'},
-        {text:'Count only the number of starts and stops.',feedback:'Cycle count can matter for corrosion fatigue but leaves the chemistry and sustained stress unresolved.'},
-        {text:'Establish susceptibility of this material state in the observed environment and verify tensile stress at the origin.',feedback:'These observations test the physical conditions that must coincide for the proposed mechanism.'},
+        {text:'Document metal corrosion in unrelated environments.',feedback:'A broad possibility does not identify the actual susceptible combination.'},
+        {text:'Reconstruct the number of start and stop cycles.',feedback:'Cycle count can matter for corrosion fatigue but leaves the chemistry and sustained stress unresolved.'},
+        {text:'Establish susceptibility under tension at the origin.',feedback:'The hypothesis requires a susceptible material state in this environment and a tensile stress at the origin. General corrosion evidence alone does not identify that mechanism.'},
       ],prompt:'A cracked part carries a corrosive deposit and experienced tensile loading. What would most strengthen a specific stress corrosion cracking hypothesis?',hint:'Look for the combination of material condition, environment and sustained tensile stress.',
       solution:[
         {text:'Preserve samples and compare elemental or environmental evidence with manufacturing and exposure records.'},

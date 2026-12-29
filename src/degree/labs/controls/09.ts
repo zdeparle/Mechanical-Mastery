@@ -21,7 +21,7 @@ export default {
   record: {
     title: 'Independent command and encoder trace',
     method:
-      'Synthetic position record for a reference step and partial reversal. Use nominal times and the printed hundredths of a millimetre as exact inputs for the replay. Withhold times from 100 ms onward until checking the second edge.',
+      'Synthetic position record for a reference step and partial reversal. Use nominal times and the printed hundredths of a millimetre as exact inputs for the replay. Only the encoder positions from 100 ms onward are reserved. Use the command history to isolate the change in requested force at the second edge.',
     columns: ['Time (ms)', 'Command (mm)', 'Encoder (mm)'],
     rows: [
       [0, 0, 0],
@@ -91,8 +91,8 @@ export default {
       'Which conclusion is supported by this replay?',
       [
         [
-          'Controller M avoids clipping here. Recheck tracking and noise on a closed-loop model.',
-          'It removes derivative action on the two command steps while retaining measured-rate feedback.',
+          'Controller M avoids clipping on this record.',
+          'It removes command-step derivative action while retaining measured-rate feedback. Check tracking and noise in a closed-loop model.',
         ],
         [
           'Controller M has no derivative response to encoder noise.',

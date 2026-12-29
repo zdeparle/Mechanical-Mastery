@@ -159,7 +159,7 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
       hint: 'Check whether the local weights can ever be negative.',
       options: [
         {
-          text: 'A natural cubic spline, solely because it has two continuous derivatives.',
+          text: 'A natural cubic spline through the same knots.',
           feedback: 'Derivative continuity allows local overshoot.',
         },
         {
@@ -167,7 +167,7 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
           feedback: 'The two weights are nonnegative and sum to one.',
         },
         {
-          text: 'The single polynomial through every sample, regardless of degree.',
+          text: 'One polynomial through the full set of samples.',
           feedback: 'High-degree polynomials can introduce new extrema between samples.',
         },
       ],
@@ -208,12 +208,12 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
           feedback: 'Natural conditions set the endpoint second derivatives to zero.',
         },
         {
-          text: 'Periodic endpoints regardless of the data.',
+          text: 'Periodic endpoints.',
           feedback:
             'Periodic closure joins ends of a repeating profile and need not match two arbitrary measured slopes.',
         },
         {
-          text: 'Clamped endpoints using the two prescribed slopes.',
+          text: 'Clamped endpoints.',
           feedback: 'The two first-derivative constraints supply the required end conditions.',
         },
       ],

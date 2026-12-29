@@ -19,6 +19,17 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Prerequisite checks and predictions in the lab',
+    changes:[
+      ['/courses/calc2/readiness','Check your calculus','Differentiate a product, reconstruct a change from a rate and work with radians. Try a fresh question after each worked refresher.'],
+      ['/courses/physics1/readiness','Read a motion record','Compare an average over an interval with the velocity at one instant. Your first answer and the follow-up stay side by side.'],
+      ['/courses/calc2/lab-01#forecast','Predict the energy reading','Use the first four observations to predict what the counter will show. Record your forecast before you see the last three readings.'],
+      ['/courses/physics1/lab-02#record','Follow a bead with a moving camera','Use a stripe on the wall to separate the camera’s acceleration from the bead’s. Test your model against the remaining observations.'],
+      ['/courses/numerical/03#problem-3','Bound the remaining error','An iteration changes a temperature estimate. Give the error bound as a temperature difference in kelvins, Celsius or Fahrenheit.'],
+      ['/courses?term=1&week=1','Plan the first week','Every subject has an optional starting check and a printable worksheet. Start with a refresher or go straight to the lesson.']
+    ]
+  },
+  {
     title:'Extended problems and a senior design notebook',
     changes:[
       ['/courses/calc2/case-07','Balance a curved rail','A metre of rail near the steep end takes up less horizontal space. Find the support position, then see what changes when the rail tapers.'],
@@ -319,7 +330,9 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.subjectsWithChecks&&<p><Link href="/courses/calc2/readiness">Prerequisite checks</Link> sample {v.counts.entrySkills} starting skills across {v.counts.subjectsWithChecks} subjects. Each skill has a worked refresher between two questions, with {v.counts.entryQuestions} questions in total.</p>}
       {!!v.counts.courseInvestigations&&<p><Link href="/courses#investigations">Data investigations</Link> include {v.counts.courseInvestigations} studies across {v.counts.investigationSubjects} subjects. They contain {v.counts.investigationRows} rows of synthetic observations, {v.counts.investigationTasks} analysis problems and one written report per study.</p>}
+      {!!v.counts.stagedInvestigations&&<p>In {v.counts.stagedInvestigations} investigations you can make a forecast before the next trial. The {v.counts.comparisonTrials} comparisons include {v.counts.reservedReadings} withheld readings. You can also reveal the data without answering.</p>}
       {!!v.counts.extendedCases&&<p><Link href="/courses#extended">Extended problems</Link> cover {v.counts.caseSubjects} subjects. Each of the {v.counts.extendedCases} problems changes the conditions in its second part. There are {v.counts.caseTasks} questions altogether.</p>}
       {!!v.counts.courseMidterms&&<p>{v.counts.fullSequences} subjects have all 14 weeks open. <Link href="/courses#exams">Course assessments</Link> include {v.counts.courseMidterms} midterm forms and {v.counts.courseFinals} final forms with {v.counts.courseExamQuestions} questions in total.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>

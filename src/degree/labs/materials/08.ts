@@ -97,7 +97,7 @@ export default {
           'The frame is reversible in the specified model and releases its stored energy on unloading.',
         ],
         [
-          'Reject it for this reusable-element requirement and retain the record for comparison.',
+          'Reject it because residual strain is too high and recovery too low.',
           'The residual strain is too large and less than one third of the gauge work returns.',
         ],
       ],

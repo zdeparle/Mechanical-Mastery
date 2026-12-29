@@ -157,7 +157,7 @@ print(trial)`,
       options: [
         { text: 'Either input is a verified root.', feedback: 'Both residuals are stated to be nonzero.' },
         {
-          text: 'The secant denominator is zero and another valid step is required.',
+          text: 'This secant update is undefined.',
           feedback: 'The horizontal secant line cannot furnish a unique crossing with the axis.',
         },
         {
@@ -203,16 +203,16 @@ print(trial)`,
       hint: 'Separate the applied step from the actual geometric residual.',
       options: [
         {
-          text: 'Converged because all changes were small.',
+          text: 'Converged by the small update test.',
           feedback: 'A deliberately tiny multiplier suppresses change independently of the residual.',
         },
         {
-          text: 'Physically impossible because one trial was poor.',
+          text: 'No feasible geometry can exist.',
           feedback: 'A failed trial is insufficient evidence of infeasibility.',
         },
         {
-          text: 'The present iterate fails the geometric criterion. Investigate the Jacobian and branch or report failure.',
-          feedback: 'The remaining mismatch exceeds the permitted value by a factor of 400.',
+          text: 'The current point fails the geometry test.',
+          feedback: 'The geometry still misses the specified limit. Check the Jacobian and branch or report the failed solve.',
         },
       ],
       correct: 2,

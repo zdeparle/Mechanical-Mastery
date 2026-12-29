@@ -157,19 +157,19 @@ print(for_steps)`,
     {
       kind: 'choice',
       prompt:
-        'A nonlinear stage is held at x₀ by a nonzero constant force. Which slope sets the stiffness in a smooth local perturbation model?',
+        'A spring obeys m ẍ + F(x) = u with a smooth nonlinear restoring term. About a held position x₀ ≠ 0, which stiffness formula is valid for every such F?',
       hint: 'Subtract the equilibrium force and expand the restoring force around x₀.',
       options: [
         {
-          text: 'Always the force at x₀ divided by x₀.',
+          text: 'The ratio F(x₀)/x₀.',
           feedback: 'That is a secant from the origin. It can differ from the local slope.',
         },
         {
-          text: 'The derivative of restoring force evaluated at x₀.',
+          text: 'The derivative F′(x₀).',
           feedback: 'The derivative multiplies the first-order displacement perturbation.',
         },
         {
-          text: 'The derivative at zero regardless of the hold position.',
+          text: 'The derivative F′(0).',
           feedback: 'A nonlinear spring can have different local slopes at different positions.',
         },
       ],
@@ -208,15 +208,15 @@ print(for_steps)`,
       hint: 'Consider whether the pad can transmit tensile force after separation.',
       options: [
         {
-          text: 'Verify that the linearized polynomial is formatted consistently.',
-          feedback: 'Algebraic formatting does not address a change in the physical force law.',
+          text: 'Check the force slope at the compressed position.',
+          feedback: 'A correct tangent in contact need not describe the force after contact is lost.',
         },
         {
-          text: 'Assume the tangent force continues through separation.',
+          text: 'Continue the tangent force through separation.',
           feedback: 'A unilateral contact may lose all normal force when open.',
         },
         {
-          text: 'Check the switching condition and model each contact state explicitly.',
+          text: 'Switch to the open-contact law after separation.',
           feedback:
             'The governing branch changes at separation. The tangent of the compressed branch cannot describe the entire motion.',
         },

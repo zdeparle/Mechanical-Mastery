@@ -48,9 +48,9 @@ export default {
       ],check:'A 10 K drop carries 15 W through this element with no internal sources.'},
     {kind:'choice',correct:1,options:[
         {text:'A finer uniform mesh to let the heat escape numerically.',feedback:'Refinement cannot create a physical path for the 8 W.'},
-        {text:'A real heat rejection mechanism or a transient energy-storage model.',feedback:'The total stored energy must rise if positive generation has no outlet.'},
+        {text:'A transient model including stored thermal energy.',feedback:'The 8 W source increases stored energy. A steady balance would require a physical heat outlet, changing the given model.'},
         {text:'An arbitrary prescribed node temperature with no accounted reaction.',feedback:'A prescribed temperature would create an artificial heat sink whose reaction changes the physical system.'},
-      ],prompt:'A thermal model is insulated on every boundary and generates 8 W internally with no other exchange. What does a steady solver need?',hint:'Add the heat balances of all nodes. Internal conduction cancels in pairs.',
+      ],prompt:'A thermal model has every boundary insulated and generates 8 W with no other exchange. What would give a physically consistent analysis?',hint:'Add the heat balances of all nodes. Internal conduction cancels in pairs.',
       solution:[
         {text:'The net input rate is 8 W. A steady model demands zero rate of change of stored energy.'},
         {text:'Either supply an actual outlet or solve the time-dependent problem with heat capacity and initial data.'},

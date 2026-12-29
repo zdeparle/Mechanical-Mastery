@@ -159,7 +159,7 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
             'Use another justified rule for the remainder or a rule spanning an odd number of subintervals.',
         },
         {
-          text: 'Yes. Six readings always make three Simpson pairs.',
+          text: 'Yes. Six readings give three Simpson pairs.',
           feedback: 'One pair requires three readings and neighboring pairs share an endpoint.',
         },
         {
@@ -211,7 +211,7 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
           feedback: 'Displaying additional digits adds no new evaluations.',
         },
         {
-          text: 'Split around the pulse and resolve its width with new evaluations.',
+          text: 'Resample across the known pulse width.',
           feedback: 'Known structure provides a reason to refine even when the difference estimate vanishes.',
         },
       ],

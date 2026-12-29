@@ -160,10 +160,10 @@ export default {
       math:String.raw`\int_0^\infty\frac{dx}{\sqrt x(1+x)}`,
       correct:0,
       options:[
-        {text:'It converges. The integrand is bounded by 1/√x near zero and by 1/(x√x) above one.',feedback:'Each bound is integrable at the endpoint where it is used.'},
-        {text:'It diverges because the integrand tends to infinity as x approaches zero.',feedback:'An unbounded integrand can have a finite area near an endpoint. Check the order of the singularity.'},
+        {text:'It converges by upper bounds of 1/√x below one and 1/(x√x) above one.',feedback:'Each bound is integrable at the endpoint where it is used.'},
+        {text:'It diverges because the integrand grows without bound near zero.',feedback:'An unbounded integrand can have a finite area near an endpoint. Check the order of the singularity.'},
         {text:'It converges because the integrand tends to zero at infinity.',feedback:'The function 1/x also tends to zero and its area from one to infinity diverges. The origin still needs a separate check.'},
-        {text:'It diverges because 1/√x bounds it from above on the whole interval and has infinite area.',feedback:'An infinite upper bound gives no lower bound on the actual area. Retain the extra factor for large x.'},
+        {text:'It diverges by an upper bound of 1/√x with infinite total area.',feedback:'An infinite upper bound gives no lower bound on the actual area. Retain the extra factor for large x.'},
       ],
       hint:'Split the domain at one. In each part, keep whichever term in 1 + x gives the useful lower bound on the denominator.',
       solution:[
@@ -194,7 +194,7 @@ export default {
       correct:2,
       options:[
         {text:'A carries half the force on B.',feedback:'The lower part of A is wider. It presents more area to the larger pressures.'},
-        {text:'Both carry the same force because they have the same area.',feedback:'Equal area would suffice under uniform pressure. Water pressure varies with depth.'},
+        {text:'A carries the same force as B.',feedback:'Equal area would suffice under uniform pressure. Water pressure varies with depth.'},
         {text:'A carries twice the force on B.',feedback:'The two areas match. The centroid of A lies twice as deep.'},
         {text:'A carries three times the force on B.',feedback:'Check the first moments of the full triangles. Peak pressure acts only at the lower edge.'},
       ],

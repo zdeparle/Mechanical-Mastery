@@ -149,19 +149,19 @@ print(ratio, net)`,
     {
       kind: 'choice',
       prompt:
-        'Mutually exclusive A has present benefit 140 and cost 70. B has benefit 240 and cost 150, in the same monetary units. Both are feasible. Which has larger net benefit under the stated convention?',
+        'A and B are feasible, mutually exclusive projects. In the same present monetary units A has benefit 140 and cost 70, while B has benefit 240 and cost 150. Which has the larger net benefit?',
       hint: 'Subtract resource cost from benefit before comparing.',
       options: [
         {
-          text: 'A, because its ratio is 2.0.',
+          text: 'A, since its benefit-cost ratio is 2.',
           feedback: 'A has net benefit 70. The ratio alone ignores the scale of B.',
         },
         {
-          text: 'They tie because both have a ratio above one.',
+          text: 'They tie, since both ratios exceed 1.',
           feedback: 'A positive net benefit for each need not imply equal benefits.',
         },
         {
-          text: 'B, because the extra benefit of 100 exceeds the extra cost of 80.',
+          text: 'B, since the extra 100 costs 80.',
           feedback: 'B improves net benefit by 20.',
         },
       ],
@@ -199,11 +199,11 @@ print(ratio, net)`,
       hint: 'An aggregate total cannot identify the people bearing a localized effect.',
       options: [
         {
-          text: 'The affected users, delay magnitude and timing, uncertainty and possible mitigation.',
+          text: 'Who faces delays, their timing and size, and ways to reduce them.',
           feedback: 'These details make the distribution and possible change in ranking reviewable.',
         },
         {
-          text: 'A value of zero for the delay solely because it has no agreed price.',
+          text: 'An unpriced access delay recorded as a zero cost.',
           feedback: 'An unpriced effect can still be material.',
         },
         {

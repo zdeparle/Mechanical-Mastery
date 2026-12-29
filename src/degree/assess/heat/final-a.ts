@@ -12,7 +12,7 @@ export default {
         {text:'Both remain constant because the flow is fully developed.',feedback:'Constant shape of a normalized temperature profile still allows a rising temperature level.'},
         {text:'Bulk temperature rises while the wall remains at a fixed temperature.',feedback:'The prescribed boundary is uniform positive heat flux. A fixed wall temperature would generally produce a changing heat flux.'},
         {text:'The wall-to-bulk difference grows without bound as the heated length increases.',feedback:'The fully developed coefficient and imposed heat flux are constant, fixing the difference.'},
-        {text:'Bulk temperature rises linearly and the wall-to-bulk difference stays fixed.',feedback:'Constant heat addition per length gives a constant bulk slope, and constant h relates the fixed flux to the temperature difference.'},
+        {text:'Bulk temperature rises linearly at fixed wall excess.',feedback:'Constant heat addition per length gives a constant bulk slope, and constant h relates the fixed flux to the temperature difference.'},
       ],
       hint:'Apply an energy balance to a slice and then use the local heat flux law separately.',
       solution:[
@@ -73,8 +73,8 @@ export default {
       prompt:'An idealized boiling curve plots heat flux removed by liquid against wall superheat. A prescribed heat input intersects a segment where removal decreases as wall temperature increases. The wall has positive heat capacity, no other heat path and constant input power. How does the model respond to a small positive wall-temperature disturbance?',
       correct:1,
       options:[
-        {text:'It returns because a hotter wall always transfers more heat.',feedback:'The problem specifies a local decrease in removal at higher superheat.'},
-        {text:'The wall heats further because removal falls below the unchanged input.',feedback:'The heat imbalance reinforces the disturbance on this negative-slope segment.'},
+        {text:'A hotter wall rejects more heat, restoring equilibrium.',feedback:'The problem specifies a local decrease in removal at higher superheat.'},
+        {text:'The wall heats further because removal falls below input.',feedback:'The heat imbalance reinforces the disturbance on this negative-slope segment.'},
         {text:'The temperature disturbance persists unchanged because the original powers matched.',feedback:'Power balance held at the original temperature. The perturbed removal has changed.'},
         {text:'The input power automatically falls to maintain temperature.',feedback:'The heating condition is fixed input power, with no temperature regulator in the model.'},
       ],
@@ -150,12 +150,12 @@ export default {
     }},
     {week:'14',task:{
       kind:'choice',
-      prompt:'An enclosure model rejects heat to cooler air by convection and to cooler walls by thermal radiation. An internal source dissipates fixed power. Both external paths are active and independent of case temperature except through their temperature driving terms. A prototype passes a case-temperature limit, but the specified limit is on the source junction. What evidence is needed to infer junction compliance from that case reading?',
+      prompt:'An enclosure rejects a fixed internal heat load by convection to air and radiation to cooler walls. Measured case temperature, including its uncertainty, meets a limit. The requirement actually applies to the internal source junction. What extra evidence would allow the team to check that limit?',
       correct:0,
       options:[
-        {text:'A bound on the source-to-case temperature drop under the test load, combined with the measured case temperature and error bounds',feedback:'An internal resistance can place the junction above the case even at steady state.'},
-        {text:'Only the larger of the external convection and radiation rates',feedback:'Those rates describe heat rejection from the case. They leave the internal temperature drop undetermined.'},
-        {text:'Only the ambient air temperature and case color',feedback:'The internal thermal path and heat rate also affect junction temperature.'},
+        {text:'A bound on junction-to-case temperature rise at this load',feedback:'An internal resistance can place the junction above the case even at steady state.'},
+        {text:'The larger of the convection and radiation rates',feedback:'Those rates describe heat rejection from the case. They leave the internal temperature drop undetermined.'},
+        {text:'Ambient air temperature and the observed case color',feedback:'The internal thermal path and heat rate also affect junction temperature.'},
         {text:'The arithmetic mean of air and wall temperatures',feedback:'That average represents neither a measured junction temperature nor a bound on its internal rise.'},
       ],
       hint:'Locate the measured temperature and the required temperature on the thermal path.',
@@ -186,7 +186,7 @@ export default {
       correct:1,
       options:[
         {text:'It is the arithmetic average because the areas are equal.',feedback:'Energy transport also depends on the velocity through each area.'},
-        {text:'It is two parts core temperature to one part outer temperature because the core transports twice the mass.',feedback:'For fixed specific heat the enthalpy rate weights each temperature by mass flow.'},
+        {text:'The hot core takes twice the weight of the outer half.',feedback:'For fixed specific heat the enthalpy rate weights each temperature by mass flow.'},
         {text:'It gives four times the weight to the core because energy flux uses speed squared.',feedback:'The bulk temperature represents transported sensible enthalpy. Speed enters through mass flux once.'},
         {text:'It is the outer temperature because heat crosses the wall there.',feedback:'The wall driving temperature and the mixed outlet temperature answer different questions.'},
       ],

@@ -32,7 +32,7 @@ export default {
           math: String.raw`x_k=\sum_{j=1}^n c_j\lambda_j^k v_j\quad(k\ge1)`,
         },
         {
-          text: 'Distinct eigenvalues always give independent directions. Repeated eigenvalues require checking the dimensions of their eigenspaces. A matrix can be diagonalizable over the complex numbers even when a real diagonalization is impossible.',
+          text: 'Choose one eigenvector for each distinct eigenvalue. They are independent. Otherwise take a shortest nontrivial relation among them. Apply A − λI using one of the participating eigenvalues λ. That vector drops out, and every other participating coefficient is multiplied by its own nonzero eigenvalue difference. This gives a shorter relation, contradicting the choice. Repeated eigenvalues require checking the dimensions of their eigenspaces. A matrix can be diagonalizable over the complex numbers even when a real diagonalization is impossible.',
         },
       ],
     },
@@ -67,7 +67,7 @@ export default {
           text: 'At λ = 1 the off-diagonal entry grows like k. If 0 < |λ| < 1, the exponential decay eventually dominates that factor k. At λ = 0 the square vanishes directly.',
         },
         {
-          text: 'For larger Jordan blocks the extra factors are polynomials in k. Consequently boundedness for every initial state requires all magnitudes at most one and all blocks at unit magnitude to have size one.',
+          text: 'For a larger block with nonzero λ the same expansion gives powers of λ times polynomial factors in k. A block with λ = 0 vanishes once the power reaches the block size. Every trajectory is bounded exactly when all eigenvalue magnitudes are at most one and every block at unit magnitude has size one.',
         },
       ],
     },
@@ -116,7 +116,7 @@ export default {
           text: 'The two eigenvectors can be (1, 0) for 0.8 and (−20, 1) for 0.5. The initial state combines 20 times the first vector and one copy of the second.',
         },
         {
-          text: 'The first coordinate equals 20(0.8ᵏ − 0.5ᵏ). Both terms decay to zero, yet the cancellation is strongest at the start.',
+          text: 'The first coordinate equals 20(0.8ᵏ − 0.5ᵏ). Both terms decay to zero. They cancel exactly at the start, then the faster mode fades first, exposing a large transient.',
         },
       ],
       check:
@@ -153,11 +153,11 @@ export default {
           feedback: 'Repeated roots are allowed if enough eigenvectors exist.',
         },
         {
-          text: 'Yes, bases of the two eigenspaces supply three independent vectors.',
+          text: 'Yes, the two eigenspace bases span three dimensions.',
           feedback: 'Vectors in the second eigenspace add an independent direction to a basis of the first.',
         },
         {
-          text: 'Only if all three chosen eigenvectors are mutually perpendicular.',
+          text: 'Only if the eigenvectors can be chosen orthogonal.',
           feedback: 'Invertibility of the basis matrix suffices for ordinary diagonalization.',
         },
       ],
@@ -197,13 +197,13 @@ export default {
         'A fixed discrete update is diagonalizable over the complex numbers. Its complete spectrum is −1 and 0.4. Which statement holds for every initial condition?',
       hint: 'Distinguish boundedness from convergence to zero.',
       options: [
-        { text: 'Every state tends to zero.', feedback: 'The −1 mode keeps its magnitude indefinitely.' },
+        { text: 'All states are bounded and decay to zero.', feedback: 'The −1 mode keeps its magnitude indefinitely.' },
         {
-          text: 'Every state diverges in magnitude.',
+          text: 'All states have magnitudes growing without bound.',
           feedback: 'Even the persistent mode has bounded magnitude.',
         },
         {
-          text: 'Every state remains bounded, and some alternate indefinitely.',
+          text: 'All states stay bounded, some oscillating forever.',
           feedback: 'A nonzero component in the −1 direction alternates while the other component decays.',
         },
       ],
@@ -250,10 +250,10 @@ export default {
     ],
     review: [
       {
-        text: 'Eigenvectors (1, 0) and (−10, 1) give xₖ = 10(0.9ᵏ − 0.6ᵏ) and yₖ = 0.6ᵏ. Step one gives (3, 0.6).',
+        text: 'The upper triangular update has eigenvalues 0.9 and 0.6. The first keeps y = 0. For the second, 0.3x + 3y = 0, giving the direction (−10, 1). Write the initial state as 10(1, 0) + (−10, 1). Advancing the modes gives xₖ = 10(0.9ᵏ − 0.6ᵏ) and yₖ = 0.6ᵏ. Step one gives (3, 0.6).',
       },
       {
-        text: 'The first component is nonnegative. Its forward difference is 4·0.6ᵏ − 0.9ᵏ, positive exactly when 4 > 1.5ᵏ. It is positive through k = 3 and negative from k = 4 onward.',
+        text: 'The first component is nonnegative. Its forward difference is 4·0.6ᵏ − 0.9ᵏ, positive exactly when 4 > 1.5ᵏ. Since 1.5³ = 3.375 and 1.5⁴ = 5.0625, the change from step three to four is positive. The change from four to five and every later change is negative.',
       },
       {
         text: 'The peak occurs at step 4. Its value is 10(0.6561 − 0.1296) = 5.265. The test fails. Spectral radius 0.9 establishes decay as the sample count grows, while the finite-time limit requires a separate calculation.',

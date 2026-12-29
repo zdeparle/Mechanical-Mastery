@@ -29,7 +29,7 @@ export default {
       options:[
         {text:'The solution is acceptable if both row residuals vanish.',feedback:'Zero algebraic residual does not guarantee that each contact can deliver its required direction.'},
         {text:'The matrix is singular since a zero coefficient appears in the moment row.',feedback:'The diagonal entries are both nonzero. The second row determines R before the first determines L.'},
-        {text:'The equations have one solution, but it requires a negative left reaction. The assumed two-contact state is infeasible.',feedback:'The moment row requires 250 N at the right. The left force would have to pull down with 50 N.'},
+        {text:'The unique solution demands tension at the left support contact.',feedback:'The moment row requires 250 N at the right. The left force would have to pull down with 50 N.'},
         {text:'Set the negative reaction to zero and retain the other computed force unchanged.',feedback:'Clipping one reaction without changing the model violates vertical force balance. Reconsider contact or restraint.'},
       ],
       hint:'Solve the moment row first. Then test each recovered reaction against the unilateral contact restriction.',
@@ -80,7 +80,7 @@ export default {
         {text:'It equals the exact velocity at 0.10 s and exceeds the exact velocity at 0.08 s by 0.08 m/s.',feedback:'The outer secant is centered at the midpoint of its times. A quadratic has an exactly linear velocity.'},
         {text:'It equals the velocity at 0.08 s because there is one sample on either side.',feedback:'Equal counts of observations on each side do not establish symmetric timing.'},
         {text:'It gives the velocity at 0.20 s since the last point determines the total displacement.',feedback:'That would assign an interval average to the endpoint of an accelerating trajectory.'},
-        {text:'It must underestimate the velocity at 0.08 s because all secants underestimate derivatives.',feedback:'Secant bias depends on time placement and curvature. Here the center of the used interval occurs later.'},
+        {text:'It reads low because the early sample has a smaller instantaneous speed.',feedback:'Secant bias depends on time placement and curvature. Here the center of the used interval occurs later.'},
       ],
       hint:'Compute the secant explicitly, then compare it with the exact derivative at the middle observation and at the time midpoint.',
       solution:[
@@ -126,7 +126,7 @@ export default {
       prompt:'A load-cell calibration was fitted to twelve reference levels. A separate complete sweep was held back. After inspecting the held-back residuals the analyst used those values to choose one of five polynomial orders. What is the most defensible next step before quoting an independent error estimate for the chosen model?',
       correct:3,
       options:[
-        {text:'Call the original held-back error independent because those values never entered the fitted coefficients.',feedback:'Those observations affected model selection. The chosen order depends on the errors observed on that sweep.'},
+        {text:'Use the held-out error as independent evidence of the winning fit.',feedback:'Those observations affected model selection. The chosen order depends on the errors observed on that sweep.'},
         {text:'Refit and report the smallest error achieved on all observations as the expected error on new runs.',feedback:'An in-sample error can improve by fitting fluctuations that will not repeat in new data.'},
         {text:'Subtract the mean residual on the held-back sweep and quote its remaining scatter as independent accuracy.',feedback:'Using that sweep to adjust the offset gives it another role in model development and removes a possible systematic error.'},
         {text:'Freeze the model and error metric, then evaluate them on a new sweep kept out of tuning.',feedback:'The previous sweep served as validation for the order. A new independent run can assess the frozen choice.'},
@@ -175,8 +175,8 @@ export default {
       prompt:'A solver may perform at most 20 updates. The first 19 states after updating all fail the residual test. Update 20 produces a residual exactly equal to the allowed inclusive limit. One implementation declares failure whenever its counter equals 20. What should a corrected implementation report for this run?',
       correct:1,
       options:[
-        {text:'Failure because reaching the cap always overrides a residual test.',feedback:'The cap permits the twentieth update. There is no reason to discard an acceptable result from it.'},
-        {text:'Success after 20 updates, with the actual final residual recorded.',feedback:'The final updated state satisfies the inclusive limit. Checking that state distinguishes a valid last step from a capped failure.'},
+        {text:'Failure because the update count has reached the limit.',feedback:'The cap permits the twentieth update. There is no reason to discard an acceptable result from it.'},
+        {text:'Success because the twentieth update meets the inclusive test.',feedback:'The final updated state satisfies the inclusive limit. Checking that state distinguishes a valid last step from a capped failure.'},
         {text:'Success after 19 updates because the comparison should occur before incrementing the counter.',feedback:'The nineteenth updated state was explicitly outside the allowed tolerance. Count completed state changes.'},
         {text:'One more update is required to demonstrate strict improvement.',feedback:'Equality meets the stated condition and an extra update would exceed the allowed work.'},
       ],
@@ -189,14 +189,14 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'A geometry routine computes the tiny extra length of a cable spanning a long straight run L with a small transverse offset h. Suppose 0 < h ≪ L, and all products fit safely in the working floating-point range. Which mathematically exact expression avoids subtracting nearly equal lengths?',
+      prompt:'A cable of straight run L has a small transverse offset h. Assume 0 < h ≪ L and that all products are representable in the working floating-point range. Which expression is algebraically exact and avoids subtracting nearly equal quantities?',
       math:String.raw`\Delta=\sqrt{L^2+h^2}-L`,
       correct:0,
       options:[
         {text:'h² divided by (√(L² + h²) + L)',feedback:'Multiplying by the conjugate reduces the numerator exactly to h². The denominator is a sum of positive lengths.'},
-        {text:'h divided by (√(L² + h²) + L)',feedback:'The numerator needs a second factor of h. This candidate is dimensionless.'},
+        {text:'hL divided by (√(L² + h²) + L)',feedback:'The exact squared-length difference is h². Substituting hL would change the small-offset scaling.'},
         {text:'h² divided by 2L',feedback:'This is the leading small-offset approximation. It omits higher-order terms for nonzero h.'},
-        {text:'Compute both lengths to fewer decimal places before subtracting.',feedback:'Rounding first removes precisely the small difference the routine is trying to resolve.'},
+        {text:'((L² + h²) − L²) divided by (√(L² + h²) + L)',feedback:'The numerator now subtracts nearly equal squares. When h² is small enough to vanish on addition to L², this path returns zero.'},
       ],
       hint:'Multiply the expression by a fraction equal to one so that the difference of two lengths becomes a difference of squares.',
       solution:[
@@ -243,10 +243,10 @@ export default {
       prompt:'A controller reports a signed residual of −2 N for x < 3 mm and +1 N for x ≥ 3 mm. Bisection begins at [0, 5] mm. The bracket narrows rapidly and keeps opposite signs at its ends. What result is justified for this exact model?',
       correct:3,
       options:[
-        {text:'The root is exactly 3 mm because that is where the sign changes.',feedback:'At 3 mm the stated residual is +1 N. Check whether any input actually returns zero.'},
-        {text:'The midpoint residual must approach zero as the bracket shrinks.',feedback:'The residual magnitude never falls below one anywhere in this model.'},
+        {text:'The change of sign puts the root at exactly 3 mm.',feedback:'At 3 mm the stated residual is +1 N. Check whether any input actually returns zero.'},
+        {text:'The shrinking bracket drives the midpoint residual to zero.',feedback:'The residual magnitude never falls below one anywhere in this model.'},
         {text:'Increasing precision will eventually produce a zero.',feedback:'Finite precision is not the cause of this gap in the range. The model is discontinuous.'},
-        {text:'The procedure locates a switch near 3 mm. No exact zero of the residual exists.',feedback:'A sign bracket establishes a root for a continuous residual. Here the two branches leave a jump over zero.'},
+        {text:'It locates a switch at 3 mm without finding a zero.',feedback:'A sign bracket establishes a root for a continuous residual. Here the two branches leave a jump over zero.'},
       ],
       hint:'List the set of possible residual values. Compare the assumptions of the sign-change argument with the actual branch definition.',
       solution:[
@@ -293,7 +293,7 @@ export default {
       options:[
         {text:'A unique total from replacing the missing value by zero.',feedback:'Zero imposes a no-transfer assumption for the missing interval. The record supplies no such observation.'},
         {text:'A lower bound equal to the sum of all known entries.',feedback:'The missing interval might have negative energy, which could reduce the total below that subtotal.'},
-        {text:'The signed subtotal of valid intervals and an explicit list of missing times, leaving the complete total undetermined.',feedback:'The measured contribution remains reproducible. A complete total needs more evidence about the missing interval.'},
+        {text:'A signed subtotal for known intervals with the gap identified.',feedback:'The measured contribution remains reproducible. A complete total needs more evidence about the missing interval.'},
         {text:'An upper bound based on the largest observed neighboring power.',feedback:'Past neighboring readings do not establish a hard maximum for the unobserved interval.'},
       ],
       hint:'Separate a subtotal over the observed domain from the desired total over the complete domain. Determine what limits the missing contribution.',

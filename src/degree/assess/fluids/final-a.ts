@@ -22,7 +22,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A spillway model uses the same liquid and gravity as the full spillway. All lengths are scaled to 1/16. Surface tension is negligible. Choose speed to preserve gravity-wave similarity. What happens to the model Reynolds number relative to that of the prototype?',
+      prompt:'A geometrically similar spillway model uses 1/16 of every prototype length. Use the same gravity and kinematic viscosity, neglect surface tension and scale speed for gravity-wave similarity. How does Reynolds number change?',
       correct:2,
       options:[
         {text:'It stays equal.',feedback:'Matching both Reynolds and Froude numbers in the same fluid would require opposing speed changes.'},
@@ -70,7 +70,7 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'In a thin gap with Newtonian fluid, a technician doubles the relative plate speed and doubles the gap. Viscosity and wetted area stay fixed. With steady linear profiles and no pressure gradient, what changes in shear force and viscous dissipation per unit time?',
+      prompt:'A steady Newtonian film between parallel plates has no slip and no pressure gradient. Double both the nonzero relative speed and the uniform gap at fixed viscosity and wetted area. How do shear force magnitude and viscous dissipation rate change?',
       correct:3,
       options:[
         {text:'Force and dissipation both double.',feedback:'The velocity change also spans twice the thickness, leaving the shear rate unchanged.'},
@@ -154,10 +154,10 @@ export default {
       prompt:'A coolant review requires both parallel branches to exceed their own minimum steady flow. One calibrated meter on the common header shows 0.91 L/s. Required minima are 0.40 and 0.45 L/s. Branch resistances have changed by unknown amounts and no balance condition is guaranteed. Neglect meter error. Which conclusion is supported?',
       correct:0,
       options:[
-        {text:'The total is sufficient in principle, but an independent branch measurement is needed to check this split.',feedback:'Continuity gives the other branch once either branch is known.'},
+        {text:'The total is sufficient for a feasible split without proving that split.',feedback:'Continuity gives the other branch once either branch is known.'},
         {text:'Both branches pass because total flow exceeds the sum of the two minima.',feedback:'A split of 0.30 and 0.61 L/s would have exactly that total.'},
         {text:'Both branches carry 0.455 L/s because they share head.',feedback:'Different resistances can give unequal flows across identical head differences.'},
-        {text:'One branch must fail because the minimum flows differ.',feedback:'A split of 0.43 and 0.48 L/s would satisfy both.'},
+        {text:'One branch fails because its required minimum is higher.',feedback:'A split of 0.43 and 0.48 L/s would satisfy both.'},
       ],
       hint:'List the unknown branch flows and count independent equations with known coefficients.',
       solution:[
@@ -237,7 +237,7 @@ export default {
         {text:'Use absolute pressure on the inlet cut alone.',feedback:'Ambient pressure also acts at the outlet and over the other exposed boundaries.'},
         {text:'Use gauge pressure with ambient as zero on all exposed surfaces and cuts.',feedback:'The constant ambient pressure contribution cancels over a closed boundary when forces are measured relative to ambient.'},
         {text:'Set all forces to zero because the exposed jet pressure is atmospheric.',feedback:'The vane still exerts a wall force to redirect the momentum flux.'},
-        {text:'Subtract atmospheric pressure from the jet speed before evaluating momentum.',feedback:'Pressure and speed have different dimensions. The pressure datum belongs on the surface traction terms.'},
+        {text:'Neglect all forces on a jet discharging to atmosphere.',feedback:'The same ambient reference must apply across the full closed boundary. Partial subtraction introduces a spurious force.'},
       ],
       hint:'Consider the surface integral of a constant pressure acting everywhere on a closed boundary.',
       solution:[

@@ -7,7 +7,7 @@ export default {
   predict:'Predict how a point force changes the slope of bending moment and how an applied couple changes the moment itself at a single section.',
   context:[
       t('Take a weightless simply supported beam of length 3 m. Position increases rightward and positive bending is sagging. On the free body to the left of a cut, positive internal moment acts counterclockwise. Define shear V as the slope of M on every open interval.'),
-      t('There is no distributed loading. All changes of loading occur at the indicated stations. A downward force P produces a shear decrease. A positive counterclockwise applied couple C makes the internal moment decrease across its point of application.',String.raw`V=\frac{\Delta M}{\Delta x},\quad P=V_- -V_+,\quad C=M_- - M_+`),
+      t('Only the supports load the endpoints. All other loads are vertical point forces and in-plane couples at the indicated interior stations. Recover their net effects at each station. A downward force P produces a shear decrease. A positive counterclockwise applied couple C makes the internal moment decrease across its point of application.',String.raw`V=\frac{\Delta M}{\Delta x},\quad P=V_- -V_+,\quad C=M_- - M_+`),
     ],
   record:{
     title:'Moment values and one-sided limits',
@@ -51,9 +51,9 @@ export default {
       [20,'The shear just before the 2 m station differs from the final shear.']
     ]),
     decide('The point-load inventory has the correct forces. What would happen if the missing couple were omitted while the inferred reactions were retained?',[
-      ['Both balances would close because the shears agree.','The force jumps alone cannot account for a finite moment step.'],
-      ['Vertical equilibrium would remain satisfied, but the external moment sum would be −20 N·m.','The inferred reactions and two point loads leave a clockwise residual.'],
-      ['Only the right support force would vanish.','A nonzero terminal shear still requires the right reaction.']
+      ['Both force and moment balance would close.','The force jumps alone cannot account for a finite moment step.'],
+      ['Force balances but a clockwise moment remains.','The inferred reactions and two point loads leave a clockwise residual.'],
+      ['Only the right reaction would disappear.','A nonzero terminal shear still requires the right reaction.']
     ],1,
       'Test total force and total moment about the left support separately.',[
       t('The second load follows from shear changing from −20 to −40 N at 2 m.'),

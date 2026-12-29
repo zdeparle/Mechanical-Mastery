@@ -51,7 +51,7 @@ export default {
     ]),
     decide('A model with only an area term and a single common zero is proposed. Which result tests that model most directly?',[
       ['The two runs at one fixed width have a positive force slope.','Both candidate models predict the same slope at a fixed width.'],
-      ['Equal-area runs at two widths differ by 40 N.','Neither a common area coefficient nor a constant zero can explain a difference at equal area.'],
+      ['Force changes by 40 N at fixed area.','Neither a common area coefficient nor a constant zero can explain a difference at equal area.'],
       ['The fitted sensor bias has a positive sign.','A common positive bias is allowed by both models.']
     ],1,
       'The proposed model predicts equal readings at equal uncut area, independent of aspect ratio.',[

@@ -54,8 +54,8 @@ export default {
         {text:'Taking the positive square root gives approximately 0.412.'},
       ],check:'The ratio is below one because r exceeds √2.'},
     {kind:'choice',correct:2,options:[
-        {text:'It always falls because the damper removes energy.',feedback:'A damper between the base and mass also transmits base motion.'},
-        {text:'It stays fixed because the natural frequency is unchanged.',feedback:'The damping term remains in the frequency response even at fixed r.'},
+        {text:'It falls as losses grow.',feedback:'A damper between the base and mass also transmits base motion.'},
+        {text:'It stays at the same value.',feedback:'The damping term remains in the frequency response even at fixed r.'},
         {text:'It rises toward one.',feedback:'Adding the same positive amount to the smaller numerator and larger denominator moves their ratio toward one.'},
       ],prompt:'A viscously damped base-excited mount operates at r = 4. The mass and stiffness stay fixed while damping increases. What happens to its steady absolute displacement ratio?',hint:'Write the squared ratio as (1 + u)/(225 + u) with u = (2ζr)².',
       solution:[

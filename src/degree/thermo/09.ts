@@ -45,7 +45,7 @@ export default {
       t('The lift is 40 K. The ratio 270/40 is 6.75.')],
       'Using 310 K in the numerator gives the heating ratio.'),
     decide('A cyclic heat engine exchanges heat only with reservoirs at 600 and 300 K. It receives 80 kW, produces 48 kW and rejects 32 kW. Which conclusion follows?',[
-      ['Both laws are satisfied because 48 + 32 = 80.','The reservoir temperatures impose a second test.'],['Energy balances, but the reversible limit is exceeded.','The claim is 60% efficient while the ceiling is 50%.'],['The first law fails because some heat is rejected.','Rejected heat belongs on the outgoing side of the balance.']],1,'Calculate the maximum possible output from 80 kW.',[
+      ['Both laws are satisfied because 48 + 32 = 80.','The reservoir temperatures impose a second test.'],['The second law fails because 60% exceeds the ceiling.','The claim is 60% efficient while the ceiling is 50%.'],['The first law fails because some heat is rejected.','Rejected heat belongs on the outgoing side of the balance.']],1,'Calculate the maximum possible output from 80 kW.',[
       t('At best, 80(1 − 300/600) = 40 kW could be delivered. The reported output exceeds that by 8 kW.')],
       'Check for omitted inputs or incorrect reservoir temperatures.')
   ],

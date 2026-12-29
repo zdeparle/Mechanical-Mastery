@@ -37,13 +37,13 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A particle moves in a plane under a central force about a fixed pole. It crosses a circle of radius r with a nonzero inward radial speed and nonzero transverse speed. Later it crosses the circle of radius 2r while moving outward. Which statement must hold, even if the magnitude of the central force changes explicitly with time?',
+      prompt:'A particle moves under a possibly time-dependent central force about a fixed inertial pole. It crosses radius r inward and later crosses 2r outward, with nonzero radial and transverse components on both crossings. What must hold?',
       correct:2,
       options:[
         {text:'The total speed at 2r is half its first value.',feedback:'The angular momentum constraint fixes transverse velocity. The radial contribution to speed may change independently.'},
         {text:'The angular velocity at 2r is half its first value.',feedback:'Angular velocity multiplies radius squared in the angular momentum expression.'},
-        {text:'The signed transverse velocity at 2r is half its first value.',feedback:'Zero moment about the pole preserves mrvθ. Doubling radius halves the transverse component.'},
-        {text:'Mechanical energy is conserved because the force is always radial.',feedback:'A time-dependent central field can exchange energy even while exerting no moment about its center.'},
+        {text:'Its signed transverse velocity halves.',feedback:'Zero moment about the pole preserves mrvθ. Doubling radius halves the transverse component.'},
+        {text:'A purely radial force conserves the mechanical energy.',feedback:'A time-dependent central field can exchange energy even while exerting no moment about its center.'},
       ],
       hint:'Use a moment balance about the fixed pole. Express angular momentum using both transverse velocity and angular speed.',
       solution:[
@@ -88,10 +88,10 @@ export default {
       prompt:'Two tracked points on a rigid planar plate are 0.50 m apart. At one instant each has the same nonzero velocity vector. No acceleration data are available. What follows?',
       correct:1,
       options:[
-        {text:'The plate must continue translating without rotation.',feedback:'Equality at one instant places no constraint on angular acceleration thereafter.'},
-        {text:'The plate has zero angular velocity at that instant, with no finite zero-velocity point.',feedback:'The velocity difference of separated points vanishes only for zero planar spin. All points then have the same nonzero velocity.'},
+        {text:'Translation continues without any later rotation.',feedback:'Equality at one instant places no constraint on angular acceleration thereafter.'},
+        {text:'At that instant the spin is zero with no finite center of rotation.',feedback:'The velocity difference of separated points vanishes only for zero planar spin. All points then have the same nonzero velocity.'},
         {text:'The instantaneous center lies at the midpoint of the two points.',feedback:'Rotation about their midpoint would give opposite velocity vectors.'},
-        {text:'The plate may spin at any rate because the two velocity normals are parallel.',feedback:'The direct rigid-body velocity difference remains valid when a graphical normal construction becomes singular.'},
+        {text:'Parallel velocity normals permit any instantaneous spin.',feedback:'The direct rigid-body velocity difference remains valid when a graphical normal construction becomes singular.'},
       ],
       hint:'Apply the rigid velocity relation to the two distinct points. Consider what zero relative velocity implies for every other point on the plate.',
       solution:[
@@ -132,10 +132,10 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'An unpowered wagon translates horizontally at constant initial speed. Material drains vertically through its floor with zero horizontal velocity relative to the wagon at release. There is no incoming material, external horizontal force or contact with the released material afterward. Which statement describes the open wagon and remaining contents as mass decreases?',
+      prompt:'A wagon initially moves along +x with positive speed. Material drains vertically in the wagon frame. No mass enters, there is no external horizontal force and the released material never contacts the wagon again. As mass falls, what happens to the wagon and remaining contents?',
       correct:0,
       options:[
-        {text:'Its speed stays fixed and its horizontal momentum decreases in proportion to its remaining mass.',feedback:'Each parcel leaves with the wagon’s horizontal velocity. It carries momentum away without providing relative horizontal thrust.'},
+        {text:'Speed stays fixed and x momentum falls in proportion to mass.',feedback:'Each parcel leaves with the wagon’s horizontal velocity. It carries momentum away without providing relative horizontal thrust.'},
         {text:'Its momentum stays fixed, so speed rises as mass falls.',feedback:'A closed material system conserves momentum. The wagon alone loses material that carries horizontal momentum.'},
         {text:'Its speed falls because the outflow removes momentum.',feedback:'Outflow also removes inertia in the same proportion. Zero relative horizontal speed gives no acceleration.'},
         {text:'Its momentum and speed both stay fixed because the outflow is vertical.',feedback:'The outflow is vertical relative to the wagon. In the ground frame it has the wagon’s horizontal velocity.'},
@@ -168,9 +168,9 @@ export default {
       correct:3,
       options:[
         {text:'Horizontal at b, with no vertical component',feedback:'The tangential accelerations agree, but the rotating tread point has inward acceleration that the straight belt does not share.'},
-        {text:'Zero because the contact has no relative velocity',feedback:'A no-slip relation constrains tangential motion. It does not make the material accelerations vanish.'},
+        {text:'Zero in both directions at the contact',feedback:'A no-slip relation constrains tangential motion. It does not make the material accelerations vanish.'},
         {text:'Vertical upward at Rω², with no horizontal component',feedback:'The accelerating conveyor changes the tangential velocity constraint. The contact acceleration along the belt equals b.'},
-        {text:'Horizontal at b and vertical upward at Rω²',feedback:'The no-slip derivative determines the tangential component. The centripetal acceleration of a tread point at the bottom points upward.'},
+        {text:'Rightward at b, vertically upward at Rω²',feedback:'The no-slip derivative determines the tangential component. The centripetal acceleration of a tread point at the bottom points upward.'},
       ],
       hint:'Differentiate the rolling constraint along the belt. For the vertical component, track the rotation of a particular point of tread.',
       solution:[

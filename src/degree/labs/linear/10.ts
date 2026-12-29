@@ -101,11 +101,11 @@ export default {
       'Which staffing claim does the validation record support?',
       [
         [
-          'Conservation alone validates both shifts.',
+          'Conservation of pool size validates both shift forecasts.',
           'The output total can agree even with incorrect transfers between states.',
         ],
         [
-          'The observed normal checks agree and the target is met in the normal model. The alternate shift needs its own model.',
+          'Only the normal shift supports the six-cycle target.',
           'The alternate shift gives materially fewer ready tools than the normal rule predicts.',
         ],
         [

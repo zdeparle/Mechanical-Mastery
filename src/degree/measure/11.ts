@@ -153,7 +153,7 @@ print([round(60/(counts*t), 3) for t in gates])`,
           feedback: 'Reversals can yield zero net change.',
         },
         {
-          text: 'Its signed count change over the gate was zero, with the intermediate path unresolved.',
+          text: 'Its intermediate travel is unknown.',
           feedback: 'The gate endpoints alone cannot determine distance traveled.',
         },
         {
@@ -189,7 +189,7 @@ print([round(60/(counts*t), 3) for t in gates])`,
     {
       kind: 'choice',
       prompt:
-        'A one-mode fixture gains a point accelerometer at the coordinate used for its effective mass. The sensor increases that effective mass by 10% and stiffness is unchanged. Which frequency ratio, loaded over original, follows?',
+        'Adding an accelerometer to a one-mode fixture increases the effective modal mass by 10% at the reference coordinate. Modal stiffness stays fixed. What is the ratio of loaded to original undamped natural frequency?',
       hint: 'Start with the square root of stiffness divided by mass.',
       options: [
         { text: '1.10', feedback: 'Increasing inertia at fixed stiffness lowers the mode frequency.' },

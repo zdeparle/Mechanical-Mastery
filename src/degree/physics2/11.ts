@@ -55,7 +55,7 @@ export default {
           math: String.raw`\frac{\partial^2 E_y}{\partial x^2}=\mu_0\epsilon_0\frac{\partial^2 E_y}{\partial t^2},\qquad c=\frac1{\sqrt{\mu_0\epsilon_0}}`,
         },
         {
-          text: 'A sinusoidal traveling wave along +x has these two fields in phase with E₀ = cB₀. Both are perpendicular to propagation, with E × B pointing in the travel direction. In vacuum use c ≈ 3.00 × 10⁸ m/s and c = fλ.',
+          text: 'For a wave along +x take an electric field E₀ cos(kx − ωt) along y and a magnetic field B₀ cos(kx − ωt) along z. The first component equation gives −kE₀ sin(kx − ωt) = −ωB₀ sin(kx − ωt), so E₀/B₀ = ω/k = c. The common phase makes both fields reverse together. Both are perpendicular to propagation, with E × B pointing in the travel direction. In vacuum use c ≈ 3.00 × 10⁸ m/s and c = fλ.',
         },
       ],
     },
@@ -67,7 +67,7 @@ export default {
           math: String.raw`\mathbf S=\frac{\mathbf E\times\mathbf B}{\mu_0},\qquad I=\frac12\epsilon_0 c E_0^2=\epsilon_0 c E_{\rm rms}^2`,
         },
         {
-          text: 'A uniform plane wave incident on a flat detector of area A at angle θ to the detector’s facing normal delivers incident power IA cos θ for incidence from the front. Multiply by the absorbed fraction for absorbed power.',
+          text: 'For a flat detector of area A, let θ be the angle between its outward facing normal and the direction back toward the source. A uniform beam covering the front delivers power IA cos θ. The projected area is largest for a beam arriving perpendicular to the face. Multiply by the absorbed fraction for absorbed power.',
         },
         {
           text: 'At normal incidence the average pressure is I/c for complete absorption and 2I/c for perfect reflection straight back. Reflection reverses the momentum of the outgoing wave. A surface that both reflects and absorbs needs the separate energy fractions.',
@@ -231,7 +231,7 @@ export default {
         text: 'Absorbed power is 0.07434 W. The absorbed energy over 30 s is 2.2302 J. This does not specify the temperature change without a thermal model.',
       },
       {
-        text: 'The force is [0.70 + 2(0.30)]P/c = 1.30P/c ≈ 0.4602 nN. The full absorption and full reflection cases give 0.354 and 0.708 nN. The mixed target lies between them.',
+        text: 'The incoming wave transfers momentum at rate P/c. The reflected part leaves at rate −0.30P/c along the same signed axis. Subtracting outgoing from incoming gives [0.70 + 2(0.30)]P/c = 1.30P/c ≈ 0.4602 nN. The full absorption and full reflection cases give 0.354 and 0.708 nN. The mixed target lies between them.',
       },
     ],
   },

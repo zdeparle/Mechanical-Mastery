@@ -187,7 +187,7 @@ print(jacobi_y, y)`,
     {
       kind: 'number',
       label: 'Error bound',
-      unit: 'K',
+      unit: 'ΔK',
       value: 0.06,
       abs: 0.0005,
       slips: [
@@ -215,7 +215,7 @@ print(jacobi_y, y)`,
           feedback: 'A negative eigenvalue reverses the normalized vector at each application.',
         },
         {
-          text: 'The correct eigenvalue must be +5 because lengths are positive.',
+          text: 'The eigenvalue is +5 since the vector norm grows fivefold.',
           feedback: 'The normalization factor is positive. The Rayleigh quotient retains the sign.',
         },
         {

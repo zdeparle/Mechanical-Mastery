@@ -35,7 +35,7 @@ export default {
       [3,'This is the speed ratio. Reynolds number includes length as well.']
     ]),
     num('At L = 0.16 m, how much larger is the coefficient in the more viscous liquid than in the standard liquid? Use the standard liquid as the percentage reference.',
-      'Coefficient increase in percent','',23.076923,0.02,
+      'Coefficient increase','%',23.076923,0.02,
       'Compare runs 3 and 6. The dynamic scales in their denominators are identical.',[
       t('For both runs the force scale is 1000 times 0.40 squared times 0.16 squared, or 4.096 N.'),
       t('The two coefficients are 0.65 and 0.80. The relative increase is 0.15/0.65 or about 23.08 percent.'),
@@ -55,7 +55,7 @@ export default {
     decide('A reviewer wants to report a guaranteed resistance error below 2 percent. Which statement fits the evidence?',[
       ['The screen supports a provisional estimate, with no demonstrated 2 percent error bound.','The repeated Reynolds numbers support the two-group model locally. The target still lies beyond the record.'],
       ['Matched Froude numbers guarantee identical coefficients.','Runs 3 and 6 hold geometry and Froude number fixed but have significantly different resistance coefficients.'],
-      ['The viscosity trials prove the trend must flatten at larger scales.','They revisit low Reynolds numbers. They provide no data at the target Reynolds number.']
+      ['The trials establish a flat trend at larger scales.','They revisit low Reynolds numbers. They provide no data at the target Reynolds number.']
     ],0,
       'Decide what the two more viscous runs can test and which Reynolds numbers remain unobserved.',[
       t('Agreement between the two largest models only measures the last observed change. It does not constrain an unobserved regime.'),

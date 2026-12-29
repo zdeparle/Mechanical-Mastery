@@ -27,8 +27,8 @@ export default {
       {text:'For a rectangle I = bh³/12 and c = h/2. The top stress is −6M/(bh²). With M = 30000 N·mm the original top stress is −45.0 MPa.'},
       {text:'With b = 10 and h = 40 mm the top stress becomes −11.25 MPa. I grows by a factor of 16 while the extreme distance grows by a factor of four.'},
       {text:'For a fixed material the curvature falls to one sixteenth. Stress and curvature change by different factors because the extreme fiber has moved.'},
-    ],check:'In each orientation the two edge stresses are equal and opposite, giving a zero axial resultant.'},
-    {title:'Find the controlling face of a channel section',prompt:'At one cut a symmetric upright channel has I = 180000 mm⁴ about its horizontal centroidal axis. Measure 15 mm from that axis to the top and 35 mm to the bottom. Use illustrative compression and tension limits of 60 and 84 MPa respectively. Find the largest positive moment by nominal flexure alone.',steps:[
+    ],check:'In each orientation the stress varies linearly from compression to tension over a constant width. Its two triangular areas cancel in the axial force integral.'},
+    {title:'Find the controlling face of a channel section',prompt:'A homogeneous channel has its web across the top and its two legs pointing down. It is symmetric about the vertical loading plane. At one cut I = 180000 mm⁴ about the horizontal centroidal axis, which lies 15 mm below the top and 35 mm above the bottom. Use illustrative compression and tension limits of 60 and 84 MPa respectively. Find the largest positive moment by nominal flexure alone.',steps:[
       {text:'Positive bending compresses the top. Its moment limit is 60(180000)/15 = 720000 N·mm.'},
       {text:'The bottom sees tension. It permits 84(180000)/35 = 432000 N·mm. The lower value governs, giving +432 N·m.'},
       {text:'For a reversed moment the bottom would see compression and allow only 308.6 N·m in magnitude. The top tensile check would allow more.'},
@@ -55,9 +55,9 @@ export default {
   assignment:{title:'Check both sides of a bonded leaf',brief:'A 30 mm wide beam has a lower 10 mm layer with E = 70 GPa and an upper 10 mm layer with E = 210 GPa. Apply +130 N·m of pure bending in the symmetry plane. Use illustrative absolute axial stress limits of 55 and 95 MPa in the lower and upper materials. Assume linear elasticity.',
     deliverables:['Find the neutral-axis height, flexural rigidity and curvature with a perfect bond.','Report the four signed axial stresses at the two outside faces and both sides of the interface. Check the limits and find the governing moment.','Suppose the layers can slide freely but are held to equal curvature with zero axial force in each. Compute the new rigidity and curvature under the same total moment. Explain the change.'],
     review:[
-      {text:'Refer to the lower material. The neutral axis lies 12.5 mm above the bottom. The transformed inertia is 32500 mm⁴. D = 2.275 × 10⁹ N·mm² and κ = 5.714 × 10⁻⁵ mm⁻¹.'},
+      {text:'Refer to the lower material. The neutral axis lies 12.5 mm above the bottom. Each layer has area 300 mm² and centroidal I = 2500 mm⁴. Relative to the weighted centroid their offsets are −7.5 and +2.5 mm. The transformed inertia is (2500 + 300 × 7.5²) + 3(2500 + 300 × 2.5²) = 32500 mm⁴. D = 2.275 × 10⁹ N·mm² and κ = 5.714 × 10⁻⁵ mm⁻¹.'},
       {text:'From bottom to top the stresses are +50, +10, +30 and −90 MPa. Both layers pass. The lower allows 143 N·m and the upper about 137.2 N·m, which governs.'},
-      {text:'With free slip each layer bends about its own centroid. Adding only the centroidal rigidities gives 7.00 × 10⁸ N·mm² and κ = 1.857 × 10⁻⁴ mm⁻¹. The axial couple between the two layers disappears.'},
+      {text:'With free slip each layer bends about its own centroid. Adding only the centroidal rigidities gives 7.00 × 10⁸ N·mm² and κ = 1.857 × 10⁻⁴ mm⁻¹. Each carries zero net axial force, so the pair of equal and opposite layer forces that contributed a moment in the bonded beam disappears.'},
       {text:'Under free slip the upper layer alone reaches about 195 MPa at its extreme fibers under the assumed elastic calculation. This exceeds its stated limit and calls for a new design or material model.'},
     ]},
   readings:[

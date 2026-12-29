@@ -37,10 +37,10 @@ export default {
   practice:[
     num('A stored file has 6,000 rows, each with one valid index from a required set of 6,000. There are 5,996 distinct indices. How many required indices are absent?','Missing indices','',4,0,'Compare the expected set and observed distinct count.',[
       t('6,000 − 5,996 = 4 required indices absent.')],'There are also four extra copies beyond the first occurrences.'),
-    num('A receiver accumulates data at a net 2 MB/s between t = 0.20 and 0.80 s. Find the increase in decimal MB over that interval.','Backlog growth in MB','',1.2,.0001,'Integrate the net rate over the interval.',[
+    num('A receiver accumulates data at a net 2 MB/s between t = 0.20 and 0.80 s. Find the increase in decimal MB over that interval.','Backlog growth','MB',1.2,.0001,'Integrate the net rate over the interval.',[
       t('The interval lasts 0.60 s, giving 1.2 MB of growth.')],'The initial backlog must be added for total occupancy.'),
     decide('The sensor log contains every accepted identity once. The file repeats index 20 and omits 21. Which follow-up best localizes the discrepancy?',[
-      ['Compare the accepted list, writer input and final index map on the same job.','This brackets the first inconsistent boundary.'],['Increase exposure time.','Signal level alone cannot explain identity mapping.'],['Discard the logs and use the row count.','The row count concealed the failure.']],0,'Follow index 21 through each recorded boundary.',[
+      ['Trace the accepted IDs through writer input and file indices.','This brackets the first inconsistent boundary.'],['Increase exposure and compare the signal levels for both rows.','Signal level alone cannot explain identity mapping.'],['Compare the camera trigger count with the final row count.','The row count concealed the failure.']],0,'Follow index 21 through each recorded boundary.',[
       t('Keep the same test input and compare independent observations at adjacent interfaces.')],'Check that the logger itself did not drop or relabel a record.'),
     num('Position triggers are 0.100 mm apart at 50 mm/s. Find the available time between successive requests.','Request interval','ms',2,.0001,'Divide spacing by speed.',[
       t('0.100/50 = 0.002 s = 2 ms.')],'A downstream stage may have longer latency if its throughput and buffering support overlap.')

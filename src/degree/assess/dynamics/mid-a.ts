@@ -25,7 +25,7 @@ export default {
       prompt:'A small cart travels over the outside of a smooth convex track with no hold-down wheels. At the horizontal crest an assumed path solution gives a required inward acceleration of 12 m/s². Gravity is 9.81 m/s². There are no other forces except a possible track normal force. Which interpretation is consistent?',
       correct:0,
       options:[
-        {text:'The assumed contact is impossible. With contact lost, acceleration is downward at 9.81 m/s².',feedback:'The one-sided support can only reduce the downward acceleration supplied by gravity at the crest.'},
+        {text:'Contact is lost and acceleration is 9.81 m/s² downward.',feedback:'The one-sided support can only reduce the downward acceleration supplied by gravity at the crest.'},
         {text:'A downward normal force adds the missing 2.19 m/s².',feedback:'A downward track force at the crest would require a hold-down mechanism or another constraint.'},
         {text:'An upward normal corresponding to 2.19 m/s² maintains the prescribed curvature.',feedback:'An upward normal subtracts from downward gravity. It cannot increase the inward acceleration.'},
         {text:'Both normal force and acceleration vanish at loss of contact.',feedback:'Losing the normal force leaves gravity acting. The velocity need not be constant.'},
@@ -76,7 +76,7 @@ export default {
         {text:'Both disks move together with identical velocity vectors.',feedback:'Only the normal relative velocity goes to zero. The smooth contact supplies no tangential impulse.'},
         {text:'All kinetic energy in the laboratory frame is lost.',feedback:'Center-of-mass motion and tangential relative motion can retain kinetic energy.'},
         {text:'The normal velocities reverse independently and tangential velocities become equal.',feedback:'That would require both a rebound and an impulse along the tangent. Neither follows from the data.'},
-        {text:'The normal velocities agree, but the tangential velocities still differ.',feedback:'Zero restitution sets relative normal speed to zero. Smooth contact preserves each particle’s tangential component.'},
+        {text:'Normal velocities agree and tangential velocities still differ.',feedback:'Zero restitution sets relative normal speed to zero. Smooth contact preserves each particle’s tangential component.'},
       ],
       hint:'Resolve the impulse into the line of centers and the common tangent. Apply restitution to the former component only.',
       solution:[
@@ -122,8 +122,8 @@ export default {
       correct:1,
       options:[
         {text:'The cable stretches because the commanded length grows.',feedback:'At zero initial rates a negative second derivative makes the required path shorter over a small positive time.'},
-        {text:'Slack develops and the taut constraint ceases to apply.',feedback:'The required path becomes shorter than the available length. A cable can bend and go slack.'},
-        {text:'Cable tension must become negative to keep the constraint exact.',feedback:'A flexible cable cannot provide a compressive reaction. The excess length is accommodated by slack.'},
+        {text:'The cable slackens because the path shortens.',feedback:'The required path becomes shorter than the available length. A cable can bend and go slack.'},
+        {text:'A compressive cable reaction maintains the taut constraint.',feedback:'A flexible cable cannot provide a compressive reaction. The excess length is accommodated by slack.'},
         {text:'Taut motion remains possible because the first derivative is zero initially.',feedback:'A single instant of velocity compatibility cannot override incompatible accelerations.'},
       ],
       hint:'Expand the required path length about the instant of rest through the first nonzero time-dependent term.',

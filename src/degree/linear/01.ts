@@ -49,7 +49,7 @@ export default {
           text: 'In row echelon form, zero rows sit at the bottom and pivots move strictly right as rows descend. Back-substitute from the last nonzero equation. To reach reduced row echelon form, also make pivots one and clear entries above them.',
         },
         {
-          text: 'The reduced form is unique for exact data even when elimination routes differ. Early rounding can turn a nearly redundant constraint into a misleading pivot or erase a small inconsistency.',
+          text: 'The reduced form is unique for exact data even when elimination routes differ. For instance, the echelon equations x + 2y + z = 5 and 2y − 4z = 6 first give y − 2z = 3 after division. Subtract twice this new row from the first to get x + 5z = −1. Now z is free, and both leading variables can be read in terms of it. Early rounding can turn a nearly redundant constraint into a misleading pivot or erase a small inconsistency.',
         },
       ],
     },
@@ -92,7 +92,7 @@ export default {
     {
       title: 'An apparently complete set of speed readings',
       prompt:
-        'Three sensors report x + y = 6, x − z = 2 and y + z = 4, with all speeds in m/s. Find every signed solution and determine the effect of requiring all three speeds to be nonnegative.',
+        'Let x, y and z be signed velocity components in m/s, measured along three prescribed axes. Sensors report x + y = 6, x − z = 2 and y + z = 4 in m/s. Find every signed solution. What changes if motion is allowed only in the positive sense or at rest along each axis?',
       steps: [
         {
           text: 'Adding the last two equations reproduces the first. One equation is redundant, and x and y can be written in terms of z.',
@@ -136,7 +136,7 @@ export default {
           feedback: 'The original second equation could still contain independent information.',
         },
         {
-          text: 'No. The old second equation cannot generally be reconstructed.',
+          text: 'No, the old second row may be lost.',
           feedback:
             'The proposed operation can discard an independent condition. Adding three times row one to row two would be reversible.',
         },
@@ -207,12 +207,12 @@ export default {
           feedback: 'Every unknown is a leading variable and all equations are consistent.',
         },
         {
-          text: 'Two free parameters because there are two zero rows.',
+          text: 'A family with two free parameters.',
           feedback:
             'Zero rows count redundant equations. Free parameters belong to nonpivot variable columns.',
         },
         {
-          text: 'No solution because there are more equations than unknowns.',
+          text: 'No solution.',
           feedback: 'Extra equations can agree exactly with earlier constraints.',
         },
       ],
@@ -255,14 +255,14 @@ export default {
     ],
     review: [
       {
-        text: 'The last two balance rows sum to the first. Use t = z in L/min. Then x = 5 + t and y = 9 − t. Nonnegativity requires 0 ≤ t ≤ 9. The two additional limits reduce this to 0 ≤ t ≤ 3.',
+        text: 'The last two balance rows sum to the first. Use t = z in L/min. Then x = 5 + t and y = 9 − t. Nonnegativity requires 0 ≤ t ≤ 9. The bound x ≤ 10 gives t ≤ 5. The requirement y ≥ 6 gives t ≤ 3. Their intersection with nonnegativity leaves 0 ≤ t ≤ 3.',
       },
       {
         text: 'The first available channel would always give 28. The second varies one-for-one with the parameter in the opposite direction.',
         math: String.raw`x+2y=5+t+2(9-t)=23-t`,
       },
       {
-        text: 'A reading of 21 selects t = 2. The flows are (7, 7, 2) L/min. Their sum and differences reproduce all three original balances. The first flow is below ten and the second above six.',
+        text: 'A reading of 21 selects t = 2. The flows are (7, 7, 2) L/min. The checks in L/min are 7 + 7 = 14, 7 − 2 = 5, 7 + 2 = 9 and 7 + 2(7) = 21. Every flow is nonnegative. The first flow is below ten and the second above six.',
       },
       {
         text: 'With the archived number the last two rows would require x + y = 14.2, contradicting the stated 14. Inspect calibration uncertainty, timestamps and units before attributing the discrepancy to any one meter.',

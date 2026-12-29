@@ -34,7 +34,7 @@ export default {
       [4000,'The v gradient along x is negative. Keep its sign when adding the cross terms.']
     ]),
     num('Use the same first triangle to compute the local small rotation about z. Positive rotation is counterclockwise.',
-      'Rigid rotation in mrad','',-2,0.002,
+      'Rigid rotation','mrad',-2,0.002,
       'The antisymmetric part uses a difference of cross derivatives.',[
       t('The signed rotation is half of −0.001 minus 0.003 inside the parentheses.'),
       t('This yields −0.002 rad, or −2 mrad. The local rotation is clockwise.'),
@@ -50,8 +50,8 @@ export default {
       [80,'This uses the tensor component directly in a law written for engineering shear.']
     ]),
     decide('How should the reported pair of 1,000 με shear and 160 MPa stress be interpreted?',[
-      ['The pair is consistent if the strain entry is tensor shear. Verify the field definition.','Twice the tensor shear gives the engineering strain used by the stress law.'],
-      ['The element stiffness must be doubled.','The independently reconstructed stress already equals the reported value.'],
+      ['The values agree for tensor shear strain.','Twice the tensor shear gives the engineering strain used by the stress law.'],
+      ['The element stiffness is half its required value.','The independently reconstructed stress already equals the reported value.'],
       ['Subtract the rigid rotation from the reported strain.','The symmetric strain definition already removes the antisymmetric rotation.']
     ],0,
       'Test both definitions of the shear strain entry before changing any element code.',[

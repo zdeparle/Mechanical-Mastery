@@ -36,10 +36,10 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A carousel pilot records 600 brightness samples during each of six visitor sessions. The investigator wants sampling uncertainty of the mean session-level completion time, and the six sessions are independent. Which analysis uses the intended observation unit?',
+      prompt:'During each of six independent visitor sessions from the same population, a carousel logs the start and finish events and 600 brightness samples. The investigator needs the sampling uncertainty of the mean session completion time. Which analysis uses the intended observation unit?',
       correct:0,
       options:[
-        {text:'Derive one completion time from the defined events for each session, then estimate between-session scatter using six times.',feedback:'The outcome is a complete session. High-rate brightness readings within one session do not create independent session times.'},
+        {text:'Use the six event durations to estimate variation between sessions.',feedback:'The outcome is a complete session. High-rate brightness readings within one session do not create independent session times.'},
         {text:'Treat all 3600 brightness samples as independent completion-time measurements.',feedback:'The brightness readings are both a different quantity and nested within only six sessions.'},
         {text:'Use the smallest brightness sample interval as the standard error of the mean time.',feedback:'Timestamp resolution does not quantify variability between sessions.'},
         {text:'Average all brightness readings first and infer a single session duration from the grand mean.',feedback:'The average removes the event timing needed to identify six completion durations.'},
@@ -89,7 +89,7 @@ export default {
         {text:'Rescale both using the new minimum and maximum candidate times.',feedback:'That changes the outcome scale and can change rankings without new evidence about the original concepts.'},
         {text:'Reduce both by one third to account for the extra candidate.',feedback:'These scores are anchored in measured performance rather than a share of a fixed pool of candidate points.'},
         {text:'Give both their maximum score because each is faster than the added option.',feedback:'Being faster than one alternative is different from meeting the 20 s best-reference time.'},
-        {text:'Keep the original scores because their measured times and declared anchors are unchanged.',feedback:'The fixed value function maps each time independently of which other concepts are present.'},
+        {text:'Leave both scores unchanged because the scoring anchors remain fixed.',feedback:'The fixed value function maps each time independently of which other concepts are present.'},
       ],
       hint:'Check which quantities appear in the stated scoring function.',
       solution:[
@@ -100,7 +100,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A candidate carousel must index through 45° and report ready within 1.20 s. The average speed over the moving interval is bounded between 50 and 65 degrees per second, including acceleration. Release and latch actions add at most 0.17 s and a separate verification dwell adds 0.16 s. What is the signed guaranteed margin in milliseconds, defined as limit minus worst duration?',
+      prompt:'A candidate carousel must index through 45° and report ready within 1.20 s. The average speed over the moving interval is bounded between 50 and 65 degrees per second, including acceleration. Release and latch actions add at most 0.17 s and a separate verification dwell adds 0.16 s. Assume these actions are serial and the adverse limits can occur together. What is the signed guaranteed margin in milliseconds, defined as limit minus worst duration?',
       label:'Time margin', unit:'ms', value:-30, abs:0.1,
       slips:[
         {value:30,feedback:'The upper duration exceeds the requirement, so this definition of margin gives a negative number.'},
@@ -108,6 +108,7 @@ export default {
       ],
       hint:'A slower average speed produces a longer move. Count each nonoverlapping phase once.',
       solution:[
+        {text:'The speed already averages acceleration and deceleration over the move. Adding a separate acceleration allowance would count that time twice. For a fixed angle, the slow end of the speed range gives the longest move.',math:String.raw`t_{\rm move}=\frac{\Delta\theta}{\bar\omega}\le\frac{45^\circ}{50^\circ/\mathrm s}`},
         {text:'At 50 degrees per second the complete moving interval lasts 0.90 s.',math:String.raw`T_{\max}=45/50+0.17+0.16=1.23\ \mathrm s`},
         {text:'Subtract the worst duration from the requirement.',math:String.raw`M=1000(1.20-1.23)=-30\ \mathrm{ms}`},
       ],
@@ -118,10 +119,10 @@ export default {
       prompt:'A curator asks for a carousel that “keeps the queue moving.” A volunteer reports that most delay occurs while identifying and resetting the next mask, and visitors need uninterrupted viewing time. Which definition of service could expose both requirements?',
       correct:2,
       options:[
-        {text:'Motor angle change per second under no load.',feedback:'An unloaded motor speed omits mask identification, visitor use and reset activity.'},
-        {text:'Number of button presses registered in a demonstration.',feedback:'Repeated button presses need not correspond to completed group presentations.'},
-        {text:'Completed correct-mask presentations per session, with minimum uninterrupted viewing time and a defined ready-for-next-group event.',feedback:'This separates throughput from the visitor’s actual viewing service and includes reset within the process boundary.'},
-        {text:'Average illuminance of a mask immediately after switch-on.',feedback:'Illuminance can be a technical requirement, but one light measurement cannot establish queue throughput.'},
+        {text:'Mean angular speed during unloaded indexing between neighboring masks.',feedback:'An unloaded motor speed omits mask identification, visitor use and reset activity.'},
+        {text:'Button presses per visitor session from the first request until reset.',feedback:'Repeated button presses need not correspond to completed group presentations.'},
+        {text:'Correct masks viewed for the full interval per session, including reset.',feedback:'This separates throughput from the visitor’s actual viewing service and includes reset within the process boundary.'},
+        {text:'Mean mask illuminance immediately after each advance during a session.',feedback:'Illuminance can be a technical requirement, but one light measurement cannot establish queue throughput.'},
       ],
       hint:'Follow a group from the previous reset to the point where the next group can start.',
       solution:[
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Count the number of independently bounded event readings entering one difference. A worst-case mean need not average their bounds away.',
       solution:[
+        {text:'Each paired saving uses four timestamps. To make the saving smallest, shorten the old interval by moving its finish earlier and its start later. Lengthen the new interval by doing the opposite.',math:String.raw`d=(t_{o,f}-t_{o,s})-(t_{n,f}-t_{n,s})`},
         {text:'The signed mean saving is (6 − 2 + 4 + 8 + 9)/5 = 5 s.',math:String.raw`b_{\rm pair}=2(0.10)+2(0.10)=0.40\ \mathrm s`},
         {text:'The adverse correction can occur on every pair.',math:String.raw`\bar d_{\min}=5.0-0.4=4.6\ \mathrm s`},
       ],

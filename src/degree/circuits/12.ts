@@ -45,7 +45,7 @@ export default {
       t('Each pair gives 110 Ω. Current from one midpoint to the other traverses both pairs, giving 220 Ω.')],
       'The source resistance controls loading error.',[[110,'Include the resistance from the common rail back to the other terminal.']]),
     decide('A shunt calibration still agrees with its electrical baseline. Applying a reference load now produces only half the original response. What test best distinguishes trouble in the mechanical load path?',[
-      ['Raise excitation until the old reading returns.','Gain changes can mask the discrepancy.'],['Repeat the same shunt more often.','That again substitutes an electrical change for the applied strain.'],['Measure deformation independently under the reference load and inspect the gauge bond.','The comparison checks both load transfer and strain transfer.']],2,'Identify which part of the measurement is bypassed by a shunt.',[
+      ['Raise excitation until the old reading returns.','Gain changes can mask the discrepancy.'],['Repeat the same shunt more often.','That again substitutes an electrical change for the applied strain.'],['Measure strain separately under the same load.','The comparison checks both load transfer and strain transfer.']],2,'Identify which part of the measurement is bypassed by a shunt.',[
       t('The shunt proves that a known resistance change still passes through the reader. It cannot establish that the original strain reaches the foil.')],
       'Document fixture position, load direction and temperature during the comparison.')
   ],

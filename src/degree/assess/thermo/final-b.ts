@@ -6,13 +6,13 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'A fixed insulated receiver initially contains gas at rest. A valve opens briefly to a high-pressure line, then closes. At the final state the gas is again at rest. Neglect inlet kinetic and gravitational terms, wall storage and shaft work. Inlet specific enthalpy is constant. Which inventory relation follows?',
+      prompt:'A rigid insulated tank initially contains gas at rest. An inlet opens to a high-pressure line, then closes, with no outflow. The gas settles again. Inlet specific enthalpy stays constant. Neglect kinetic and gravitational terms, wall storage and nonflow work. What follows?',
       correct:2,
       options:[
         {text:'The final specific internal energy equals the inlet enthalpy for any initial mass.',feedback:'This simplification omits the initial energy and mass. It is valid for an initially evacuated tank under the stated conditions.'},
         {text:'The stored enthalpy increase equals the inlet internal energy times the added mass.',feedback:'The stationary tank stores internal energy. Flow work belongs to the entering stream.'},
         {text:'The total internal energy increase equals inlet enthalpy times the added mass.',feedback:'Time integration of the inlet enthalpy flux gives the added energy. No boundary work occurs at a rigid receiver wall.'},
-        {text:'The specific internal energy stays fixed because the wall is insulated.',feedback:'The incoming mass transfers energy even though heat transfer vanishes.'},
+        {text:'Insulation keeps specific internal energy fixed.',feedback:'The incoming mass transfers energy even though heat transfer vanishes.'},
       ],
       hint:'Identify the property stored in a rigid receiver and the additional work term associated with mass crossing the inlet.',
       solution:[
@@ -89,7 +89,7 @@ export default {
         {text:'Interpolate linearly between 140 and 160 °C to find the temperature.',feedback:'That interval crosses the two-phase region. A single linear temperature interpolation cannot model the latent enthalpy change.'},
         {text:'Use the liquid table alone and extrapolate until 1800 kJ/kg is reached.',feedback:'The target exceeds the saturated-liquid enthalpy at the given pressure. The liquid table ends at the boundary.'},
         {text:'Use the vapor table alone and extrapolate back to 1800 kJ/kg.',feedback:'The target lies below the saturated-vapor endpoint. It does not describe a superheated vapor at this pressure.'},
-        {text:'Set temperature to 150 °C and interpolate quality between the saturation enthalpies.',feedback:'The target lies inside the two-phase interval at the given pressure. Heat addition there changes quality at fixed saturation temperature.'},
+        {text:'Use 150 °C and interpolate quality between the two saturation enthalpies.',feedback:'The target lies inside the two-phase interval at the given pressure. Heat addition there changes quality at fixed saturation temperature.'},
       ],
       hint:'At fixed pressure, compare the target enthalpy with the two saturated endpoint enthalpies before interpolating.',
       solution:[
@@ -115,11 +115,11 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'Two records describe the same fixed mass of ideal gas heated from 310 to 430 K. One process is rigid and the other is quasistatic at constant pressure. Both have only boundary work and negligible bulk mechanical-energy changes. What differs between the heat inputs?',
+      prompt:'Two records describe the same fixed mass m of an ideal gas heated from 310 to 430 K. Use its specific gas constant R. One process is rigid and the other is quasistatic at constant pressure. Both have only boundary work and negligible bulk mechanical-energy changes. How do the heat inputs differ?',
       correct:1,
       options:[
         {text:'They match because internal energy is a function of temperature.',feedback:'The internal energy changes match. The constant-pressure path also delivers work.'},
-        {text:'Constant-pressure heating needs more energy by mR times the temperature rise.',feedback:'Expansion work at constant pressure adds to the same internal energy increase.'},
+        {text:'Constant pressure needs mRΔT more heat because the gas expands.',feedback:'Expansion work at constant pressure adds to the same internal energy increase.'},
         {text:'Rigid heating needs more energy by the change in enthalpy.',feedback:'The rigid system performs no displacement work. The expanding system is the one with additional energy demand.'},
         {text:'The difference cannot be determined without individual heat capacity curves.',feedback:'Both share the same internal energy change. Their difference follows from boundary work and the ideal gas law.'},
       ],
@@ -213,9 +213,9 @@ export default {
       correct:1,
       options:[
         {text:'Keep both pressure-rate terms and remove the shaft input.',feedback:'Pressure work at ports is separate from the torque transmitted through the shaft. Removing shaft input would lose a physical transfer.'},
-        {text:'Keep the enthalpy and shaft terms. Remove both extra port pressure-work terms.',feedback:'Enthalpy already includes the pressure work per unit mass at each port.'},
+        {text:'Keep enthalpy and shaft input, dropping both added port terms.',feedback:'Enthalpy already includes the pressure work per unit mass at each port.'},
         {text:'Replace enthalpy by internal energy and remove pressure-work terms.',feedback:'This would drop the pressure work entirely. The internal-energy form needs explicit port work.'},
-        {text:'Keep the inlet pressure-work term only because the outlet is a discharge.',feedback:'Both inlet and outlet enthalpies combine internal energy with pressure work. Either extra term double counts.'},
+        {text:'Retain pressure work at entry alone.',feedback:'Both inlet and outlet enthalpies combine internal energy with pressure work. Either extra term double counts.'},
       ],
       hint:'Expand each enthalpy into internal energy plus pressure times specific volume. Identify repeated products.',
       solution:[
@@ -256,12 +256,12 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'Two turbine tests use the same inlet state but different back pressures. Both are steady and adiabatic with negligible speed and height changes. A report assigns a greater isentropic efficiency to the run with the larger measured enthalpy drop. What would justify the ranking?',
+      prompt:'Two steady adiabatic turbines have the same inlet state and different back pressures. Neglect speed and height changes. A report favors the run with the larger enthalpy drop. Which check can test that isentropic efficiency ranking?',
       correct:0,
       options:[
-        {text:'Compare each measured drop with its own isentropic drop to that run’s back pressure.',feedback:'The pressure targets differ. Each run has its own ideal work opportunity.'},
+        {text:'Divide each drop by its own isentropic drop.',feedback:'The pressure targets differ. Each run has its own ideal work opportunity.'},
         {text:'Divide both drops by the common inlet enthalpy.',feedback:'The enthalpy reference is arbitrary and the pressure target is absent from this normalization.'},
-        {text:'Compare outlet temperatures only because the inlet states match.',feedback:'A lower outlet temperature can result from expansion to a lower pressure even at lower efficiency.'},
+        {text:'Rank by outlet temperature at the shared inlet state.',feedback:'A lower outlet temperature can result from expansion to a lower pressure even at lower efficiency.'},
         {text:'Divide both drops by the larger of the measured drops.',feedback:'This ranks actual work per kilogram again. It supplies no ideal reference for either run.'},
       ],
       hint:'Locate the isentropic outlet on a property chart for each run. Check which pressure and entropy specify that point.',
@@ -294,7 +294,7 @@ export default {
         {text:'Accept because net efficiency already includes the pump demand.',feedback:'The quality criterion is independent of whether the efficiency calculation includes pump work.'},
         {text:'Accept because exit enthalpy is above the saturated-liquid value.',feedback:'That only establishes a nonzero vapor fraction. It does not enforce the specified lower bound.'},
         {text:'Exclude under the present criterion because exit quality is 0.825.',feedback:'The outlet lies inside the saturation interval, below the required vapor mass fraction.'},
-        {text:'Defer because entropy is the only property that can determine quality.',feedback:'At known pressure any valid two-phase specific property with distinct saturated endpoints can establish the mass fraction.'},
+        {text:'Defer the decision until outlet entropy is also available.',feedback:'At known pressure any valid two-phase specific property with distinct saturated endpoints can establish the mass fraction.'},
       ],
       hint:'Locate the outlet between the two saturation enthalpies. Apply the constraint before comparing efficiency among feasible cycles.',
       solution:[

@@ -48,9 +48,9 @@ export default {
       [0,'None of the intake pairings clears the guarded band. The supplier can reorder the pins.']
     ]),
     decide('The six kits pass after selection. What can be claimed about service replacement?',[
-      ['Retain the pair identities and specify the matching rule for replacements.','Only a restricted subset of combinations has been shown to meet the clearance requirement.'],
-      ['Every pin is a guaranteed spare for every bore.','The smallest bore paired with the largest pin can interfere.'],
-      ['A single pin near the average size must fit the whole set.','A common replacement would need to satisfy incompatible clearance intervals at the two extreme bores.']
+      ['Match each replacement to its recorded mate.','Only a restricted subset of combinations has been shown to meet the clearance requirement.'],
+      ['Approve any of the six pins for any of the bores.','The smallest bore paired with the largest pin can interfere.'],
+      ['Use the pin nearest the mean size as a common spare.','A common replacement would need to satisfy incompatible clearance intervals at the two extreme bores.']
     ],0,
       'Compare the selected pairing with the extreme combinations in inventory.',[
       t('At the largest bore and smallest pin the indicated difference is 45 μm. It can reach 48 μm with error.'),

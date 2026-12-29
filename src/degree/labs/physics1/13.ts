@@ -40,7 +40,7 @@ export default {
       [50,'Square each slope before taking their difference.']
     ]),
     num('What original mass per meter follows from the inferred tension and the bare speed? Give the answer in grams per meter.',
-      'Original line density in g per m','',4,0.005,
+      'Original line density','g/m',4,0.005,
       'Rearrange the wave relation and convert kilograms to grams.',[
       t('Original density is 10 N divided by 50 squared, or 0.004 kg per meter.'),
       t('This is 4.00 g per meter. The coated density is 9.00 g per meter.'),
@@ -48,9 +48,9 @@ export default {
       [9,'This uses the coated speed, which includes the added mass.']
     ]),
     decide('The validation rule permits 0.5 ms absolute arrival residual at each withheld observation using the printed fit. Which record needs investigation?',[
-      ['Neither, because the first four stations are collinear.','The held-out station tests growth of delay outside the fitting interval.'],
-      ['Both, because a trigger lag is present.','A constant lag is a parameter of this model and is included in each prediction.'],
-      ['The coated record at the final station.','The fitted slope predicts 139.0 ms there, 1.5 ms earlier than the observation.']
+      ['Neither trace requires investigation.','The held-out station tests growth of delay outside the fitting interval.'],
+      ['Both traces require investigation.','A constant lag is a parameter of this model and is included in each prediction.'],
+      ['Investigate the coated line alone.','The fitted slope predicts 139.0 ms there, 1.5 ms earlier than the observation.']
     ],2,
       'Use the common 4 ms offset in both predictions.',[
       t('The bare prediction is 4 plus 20 times 4.5, or 94.0 ms. The coated prediction is 4 plus 30 times 4.5, or 139.0 ms.'),

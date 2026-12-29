@@ -153,7 +153,7 @@ print(v, u, round(I, 3))`,
           feedback: 'The full error includes the discontinuous reference.',
         },
         {
-          text: 'Differentiate the negative measured position with appropriate filtering.',
+          text: 'Subtract a filtered derivative of measured position.',
           feedback: 'This branch sees no initial change from the reference alone.',
         },
         {
@@ -217,8 +217,8 @@ print(v, u, round(I, 3))`,
     },
     {
       kind: 'number',
-      label: 'High-frequency gain magnitude in N/mm',
-      unit: '',
+      label: 'High-frequency gain magnitude',
+      unit: 'N/mm',
       value: 12,
       abs: 0.005,
       slips: [

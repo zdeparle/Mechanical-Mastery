@@ -152,15 +152,15 @@ print(round(display, 4), round(hidden, 4))`,
       hint: 'Review the initial terms in the derivative transform.',
       options: [
         {
-          text: 'A zero input always produces a nonzero forced response.',
+          text: 'Zero input implies a nonzero forced response.',
           feedback: 'The forced response from the stated zero-state input is zero.',
         },
         {
-          text: 'The transfer function must have an unstable pole.',
+          text: 'The transfer function has an unstable pole.',
           feedback: 'A stable free response can arise from nonzero stored energy.',
         },
         {
-          text: 'The separate response to the nonzero initial state was omitted.',
+          text: 'The initial-state response was left out.',
           feedback: 'Transfer multiplication alone describes a zero-initial-condition response.',
         },
       ],
@@ -174,8 +174,8 @@ print(round(display, 4), round(hidden, 4))`,
     },
     {
       kind: 'number',
-      label: 'Closed-loop pole in reciprocal seconds',
-      unit: '',
+      label: 'Closed-loop pole',
+      unit: 's⁻¹',
       value: -9,
       abs: 0.005,
       slips: [
@@ -198,7 +198,7 @@ print(round(display, 4), round(hidden, 4))`,
       hint: 'A disturbance at the plant input can bypass the controller numerator.',
       options: [
         {
-          text: 'Examine the full interconnected state dynamics and other internal transfer paths.',
+          text: 'Inspect the unreduced dynamics for unstable modes.',
           feedback:
             'The canceled mode can remain reachable from a disturbance or appear from an initial condition.',
         },

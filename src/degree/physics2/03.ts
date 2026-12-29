@@ -44,7 +44,7 @@ export default {
           math: String.raw`V(\mathbf r)=k\sum_i\frac{Q_i}{|\mathbf r-\mathbf r_i|},\qquad V(\mathbf r)=k\int\frac{dq}{|\mathbf r-\mathbf r'|}`,
         },
         {
-          text: 'The potential of a point source is singular at its own location. In calculating the interaction energy of several point charges, omit each source’s self-field and count each distinct pair once.',
+          text: 'The potential of a point source is singular at its own location. In the interaction energy, a pair at separation r contributes kQ₁Q₂/r. Summing qV over all charges with each self-field excluded counts every pair twice, so halve that sum or count each distinct pair once.',
         },
         {
           text: 'For an ideal infinite line, the radial field goes as 1/r. Its integral to infinity diverges. Use a finite reference radius and a logarithm of a radius ratio.',
@@ -65,7 +65,7 @@ export default {
           text: 'Along an equipotential surface the tangential derivative is zero, so any nonzero field is normal to that surface. A large voltage difference across a small normal distance suggests a strong average field.',
         },
         {
-          text: 'If only an electrostatic force does work, the kinetic energy change is −qΔV. An endpoint requiring negative kinetic energy is inaccessible. Positive endpoint energy is necessary but can be insufficient if a barrier occurs earlier or the trajectory leaves the proposed path.',
+          text: 'If only an electrostatic force does work, the kinetic energy change is −qΔV. An endpoint requiring negative kinetic energy is inaccessible. Arrival requires nonnegative kinetic energy. A particle can reach an endpoint with zero speed at a turning point. Even a positive calculated endpoint kinetic energy cannot rule out a barrier earlier along the path or show that an unconstrained particle will follow it.',
         },
         {
           text: 'A changing magnetic flux can induce a circulating electric field. In that setting a single static scalar map is insufficient to account for all the work around a loop.',
@@ -77,7 +77,7 @@ export default {
     {
       title: 'A bead moves up in voltage',
       prompt:
-        'A bead of mass 2 mg and charge −10 nC starts at rest on a frictionless horizontal guide. Potential rises monotonically from 5 to 25 V with nonzero initial gradient. Determine the final speed if the electric field is the only source of work.',
+        'A bead of mass 2 mg and charge −10 nC starts at rest on a frictionless horizontal guide. Potential rises monotonically from 5 to 25 V along the guide, with a nonzero initial slope in the forward direction. Determine the final speed if the electric field is the only source of work.',
       steps: [
         {
           text: 'The potential difference is +20 V. The energy change is −10 × 10⁻⁹·20 = −2 × 10⁻⁷ J. The field transfers +2 × 10⁻⁷ J to kinetic energy.',
@@ -145,19 +145,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'Two adjacent equipotential surfaces are labeled 15 V and 10 V. The normal distance between them is very small. Which statement is correct for an electrostatic field between them?',
+        'A point lies in an electrostatic field between parallel planar equipotentials marked 15 V and 10 V. The potential varies only in the normal direction and has nonzero gradient there. Which way does the electric field point?',
       hint: 'Relate the field’s direction to steepest decrease in potential.',
       options: [
         {
-          text: 'The field points locally toward decreasing potential, normal to the equipotentials wherever the gradient is nonzero.',
+          text: 'Normal to the surfaces toward lower potential.',
           feedback: 'The field is minus the potential gradient.',
         },
         {
-          text: 'The field points along a contour of equal voltage.',
+          text: 'Tangent to the equipotential through the point.',
           feedback: 'The tangential derivative of voltage along a contour is zero.',
         },
         {
-          text: 'The field direction depends on the sign of the test charge.',
+          text: 'In a direction set by the test charge’s sign.',
           feedback: 'The force changes with the probe sign. The source field is defined independently.',
         },
       ],
@@ -195,11 +195,11 @@ export default {
           feedback: 'Endpoint energy alone misses the internal barrier.',
         },
         {
-          text: 'No, crossing the crest would require 8 nJ and only 5 nJ is available.',
+          text: 'No, its kinetic energy cannot clear the crest.',
           feedback: 'It cannot reach even the crest under the stated force model.',
         },
         {
-          text: 'Yes, any charged particle moves toward lower final potential.',
+          text: 'Yes, a lower final potential ensures arrival.',
           feedback:
             'Local forces determine the motion. An inaccessible region cannot be crossed by specifying a favorable destination.',
         },
@@ -244,7 +244,7 @@ export default {
         text: 'Integrating from a to b gives −12 = −K ln(b/a), so K = 12/ln 4 V. With the outer wall as reference, V(r) = K ln(b/r).',
       },
       {
-        text: 'At 4 mm the radius is the geometric mean of the boundaries. The potential is 6 V and the outward field magnitude is about 2.164 kV/m. The radial average is 12 V/0.006 m = 2 kV/m.',
+        text: 'At 4 mm the radius is the geometric mean of the boundaries. The potential is 6 V and the outward field magnitude is about 2.164 kV/m. The average along a radius is the integral of Eᵣ divided by the gap width. It equals 12 V/0.006 m = 2 kV/m. The inner segment from 2 to 4 mm accounts for 6 V, the same drop as the 4 mm outer segment.',
       },
       {
         text: 'The voltage change is −6 V and the field work is −qΔV = −12 nJ. A negative particle released at rest cannot travel outward to the wall under this force alone. Its force points inward.',

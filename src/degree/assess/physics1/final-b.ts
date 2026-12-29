@@ -26,10 +26,10 @@ export default {
       prompt:'A temporary horizontal platform is supported from below at x = 0 and 3.00 m. Both contacts can push up only. The platform’s 240 N weight acts at x = 1.50 m. A test load P acts downward at x = 4.50 m. As the test load increases slowly from zero, what happens at the boundary of static support? Ignore horizontal loads.',
       correct:3,
       options:[
-        {text:'At P = 120 N the left support unloads.',feedback:'The platform weight acts halfway between the supports. Compare its moment arm against that of P about the right support.'},
-        {text:'At P = 240 N the right support unloads.',feedback:'An overhanging downward force increases the reaction at the adjacent support.'},
-        {text:'Both supports carry compression for all P because their total reaction grows.',feedback:'A positive sum can hide a negative individual reaction. A simple seat cannot pull the platform down.'},
-        {text:'At P = 240 N the left support reaches zero. Any further increase requires a hold-down to retain equilibrium.',feedback:'Moments about the right support balance at equal loads with equal lever arms.'},
+        {text:'The left support unloads at P = 120 N.',feedback:'The platform weight acts halfway between the supports. Compare its moment arm against that of P about the right support.'},
+        {text:'The right support unloads at P = 240 N.',feedback:'An overhanging downward force increases the reaction at the adjacent support.'},
+        {text:'Both reactions increase without unloading.',feedback:'A positive sum can hide a negative individual reaction. A simple seat cannot pull the platform down.'},
+        {text:'The left support unloads at P = 240 N.',feedback:'Moments about the right support balance at equal loads with equal lever arms.'},
       ],
       hint:'At impending loss of contact, remove the reaction that would have to become tensile. Take moments around the contact that remains loaded.',
       solution:[
@@ -124,10 +124,10 @@ export default {
       prompt:'An isolated upward displacement pulse travels along a uniform taut string toward a rigidly clamped end. Assume small slopes and no losses. Which reflected pulse enforces the boundary condition?',
       correct:1,
       options:[
-        {text:'An upright pulse with unchanged speed, since its kinetic energy is conserved.',feedback:'An upright reflected pulse adds to the incident displacement at the end. The clamp requires zero displacement.'},
-        {text:'An inverted pulse returning at the same wave speed and with the same displacement magnitude.',feedback:'At the clamp the two instantaneous transverse displacements must cancel. String tension and density still determine speed.'},
+        {text:'An upright pulse returning at the incident speed.',feedback:'An upright reflected pulse adds to the incident displacement at the end. The clamp requires zero displacement.'},
+        {text:'An inverted pulse returning at the incident speed.',feedback:'At the clamp the two instantaneous transverse displacements must cancel. String tension and density still determine speed.'},
         {text:'An inverted pulse returning at twice the incident speed.',feedback:'Superposition can change the instantaneous slope at the end. It does not double the medium’s wave speed.'},
-        {text:'No pulse returns because the clamp absorbs all incident energy.',feedback:'An immovable ideal clamp can exert a force, but its point of application has zero velocity.'},
+        {text:'No reflected pulse returns from the clamp.',feedback:'An immovable ideal clamp can exert a force, but its point of application has zero velocity.'},
       ],
       hint:'Write the displacement at the end as the sum of the two traveling contributions. What must that sum equal at every instant?',
       solution:[
@@ -183,7 +183,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'A wheel turns counterclockwise about a fixed horizontal axle as viewed from its end. Its angular speed at this instant is 6 rad/s and is decreasing at 4 rad/s². A mark is at the rightmost point of its 0.250 m rim. Which acceleration vector describes the mark? Use right and up as positive coordinate directions in the wheel’s plane.',
+      prompt:'A wheel turns counterclockwise about a fixed horizontal axle as viewed from its end. Its angular speed is 6 rad/s and is decreasing at 4 rad/s². A mark is at the rightmost point of the rim, 0.250 m from the axis. Which acceleration vector describes the mark? Use right and up as positive directions in the wheel’s plane.',
       correct:0,
       options:[
         {text:'(−9, −1) m/s²',feedback:'The inward component points left. The tangential acceleration opposes the upward velocity.'},
@@ -283,7 +283,7 @@ export default {
         {text:'The system’s total momentum vector stays fixed throughout the flight.',feedback:'Gravity supplies a vertical impulse over any finite stretch of the flight.'},
         {text:'The center of mass accelerates more rapidly as the pieces separate.',feedback:'In a uniform field each kilogram receives the same gravitational acceleration.'},
         {text:'The sum of the fragments’ kinetic energies is unchanged by the explosion.',feedback:'Chemical energy can become energy of motion relative to the center of mass.'},
-        {text:'The center of mass follows the same path the intact shell would have followed.',feedback:'All internal impulses cancel in the total momentum balance. The external force remains the total weight.'},
+        {text:'The center of mass traces the path that the intact shell would have followed.',feedback:'All internal impulses cancel in the total momentum balance. The external force remains the total weight.'},
       ],
       hint:'Draw a boundary around every fragment and keep track of which impulses cross it.',
       solution:[
@@ -294,12 +294,12 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'An undamped cart on a horizontal linear spring starts at rest at its unloaded equilibrium. A constant force F is switched on abruptly and then switched off. Compare two trials. In one the force lasts half the natural period, in the other it lasts exactly one period. What are the free oscillation amplitudes after removal? Let k denote spring stiffness.',
+      prompt:'An undamped cart on a horizontal linear spring starts at rest at its unloaded equilibrium. A constant force of magnitude F > 0 is switched on abruptly and then switched off. One trial lasts half the natural period, the other exactly one period. What are the free oscillation amplitudes after removal? Let k denote spring stiffness.',
       correct:0,
       options:[
         {text:'Half a period gives 2F/k. One period gives zero.',feedback:'The motion is symmetric about the forced equilibrium until removal. The two switch times select opposite turning points.'},
         {text:'Half a period gives F/k. One period gives 2F/k.',feedback:'F/k is a static shift. Track both velocity and position when the load is removed.'},
-        {text:'Both trials give F/k.',feedback:'A sudden load excites motion about the displaced equilibrium, so its duration matters.'},
+        {text:'Half a period gives F/k. One period gives F/k.',feedback:'A sudden load excites motion about the displaced equilibrium, so its duration matters.'},
         {text:'Half a period gives zero. One period gives 2F/k.',feedback:'At half a period the cart is on the opposite side of its shifted equilibrium from where it began.'},
       ],
       hint:'While the force acts, measure displacement relative to the new equilibrium. Locate each turning point in the original coordinate.',

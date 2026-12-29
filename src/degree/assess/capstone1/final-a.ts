@@ -25,9 +25,9 @@ export default {
       prompt:'A route plotter moves a pen in +x at constant speed. The controller records a trigger coordinate, but visible ink begins after a measured 15 ms actuator delay. A reverse stroke has the same delay magnitude and opposite velocity. Which compensation strategy correctly targets the desired start of ink under this model?',
       correct:2,
       options:[
-        {text:'Always subtract one fixed positive distance from the target, regardless of speed or direction.',feedback:'The shift reverses with signed motion and changes with speed.'},
+        {text:'Subtract the same positive distance for strokes in either direction.',feedback:'The shift reverses with signed motion and changes with speed.'},
         {text:'Delay the command another 15 ms after reaching the intended coordinate.',feedback:'This adds travel beyond the original late mark.'},
-        {text:'Command at the target minus signed velocity times delay and verify both directions with a physical mark reference.',feedback:'Over the lag the pen then advances by the offset and reaches the desired coordinate when marking starts.'},
+        {text:'Subtract signed velocity times delay from the target.',feedback:'Over the lag the pen then advances by the offset and reaches the desired coordinate when marking starts.'},
         {text:'Reset the motor encoder to zero after the delayed mark appears.',feedback:'A new coordinate origin would shift other events and does not remove physical travel during the actuator lag.'},
       ],
       hint:'Predict where the pen will be at first contact given a proposed command coordinate.',
@@ -72,7 +72,7 @@ export default {
       prompt:'The plotter team records an 11 s automatic mark cycle. The client’s requirement is that an educator deliver 35 accepted maps per lesson and return the single station to a reusable state. Which process study directly tests the client outcome?',
       correct:0,
       options:[
-        {text:'Count accepted maps over full representative lessons including setup, board exchange, retries, verification and final cleanup.',feedback:'The observation boundary and delivered unit match the stated educational service.'},
+        {text:'Count accepted maps each lesson from setup through cleanup.',feedback:'The observation boundary and delivered unit match the stated educational service.'},
         {text:'Run 35 automatic motions without boards and multiply the motion time by 35.',feedback:'This omits acceptance, handling and the resource needed for reset.'},
         {text:'Measure the shortest completed mark cycle and assume every request takes that time.',feedback:'The shortest motion is not representative of mix, retries or service overhead.'},
         {text:'Count accepted motor commands and subtract only the encoder faults.',feedback:'A valid command does not establish an accepted finished route on a reusable board.'},
@@ -94,6 +94,7 @@ export default {
       ],
       hint:'Use a signed dimension loop and find the combination that leaves the least open space.',
       solution:[
+        {text:'Sketch the width budget as a signed stack. Each part occupies room inside the opening. Since either a larger part or a smaller opening reduces free width, choose those extremes together.',math:String.raw`g=W_{\rm opening}-W_{\rm cartridge}-W_{\rm liner},\qquad g_{\rm nominal}=0.30\ \mathrm{mm}`},
         {text:'The smallest opening meets the widest cartridge and thickest liner.',math:String.raw`g_{\min}=15.92-15.60-0.23=0.09\ \mathrm{mm}`},
         {text:'The required 0.12 mm exceeds this bound.',math:String.raw`M=0.09-0.12=-0.03\ \mathrm{mm}=-30\ \mu\mathrm m`},
       ],
@@ -122,7 +123,7 @@ export default {
         {text:'Fit a higher-order map to those same points until their residuals approach zero.',feedback:'Reducing training residuals may increase sensitivity away from the fitted points and says little about a new board.'},
         {text:'Repeat the arithmetic with a second spreadsheet while keeping the same observations.',feedback:'Independent reduction can check numerical errors but does not introduce new physical test cases.'},
         {text:'Relabel the fitted fiducials as acceptance locations and omit the calibration history.',feedback:'Reusing fitted data without disclosure obscures dependence and cannot support the broader claim.'},
-        {text:'Freeze the fitted correction and use independent reference marks on reseated boards spanning the claimed field and conditions.',feedback:'Withheld marks and new board placements test the transfer that the original observations could not establish.'},
+        {text:'Test the fixed map on fresh marks across the field on reseated boards.',feedback:'Withheld marks and new board placements test the transfer that the original observations could not establish.'},
       ],
       hint:'Separate the observations used to fit parameters from the cases used to test a claim.',
       solution:[
@@ -151,8 +152,8 @@ export default {
       prompt:'The route-plotter review is based on a light pen carriage and an approved pen-contact force. The drawing package now specifies a heavier cartridge on a longer offset. Interface dimensions still fit. The review rule requires every changed load or error term to be recalculated and its verification case identified. Which decision is supported?',
       correct:1,
       options:[
-        {text:'Accept because the mating dimensions have not changed.',feedback:'Fit alone does not address increased inertia, bending load or the effect of angular error at a longer offset.'},
-        {text:'Reopen the affected drive, structural and registration checks, identify the new configuration and keep the corresponding tests as required evidence.',feedback:'The changed mass and lever arm affect several existing assumptions even when the mechanical interface still fits.'},
+        {text:'Carry approval forward on the unchanged mating dimensions.',feedback:'Fit alone does not address increased inertia, bending load or the effect of angular error at a longer offset.'},
+        {text:'Recalculate affected loads and errors and link tests to the new design.',feedback:'The changed mass and lever arm affect several existing assumptions even when the mechanical interface still fits.'},
         {text:'Restart every decision from the original interviews and ignore unchanged evidence.',feedback:'The rule calls for tracing affected terms. Unchanged records can remain with their stated applicability.'},
         {text:'Raise the motor torque limit and retain all earlier registration evidence automatically.',feedback:'Increased torque would not resolve the longer offset’s error contribution or verify the new structural loading.'},
       ],
@@ -165,7 +166,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A drawing board locator shifts the board +0.10 mm along the plotter x axis. At a commanded board coordinate the physical pen lies +0.06 mm forward of its stage readout. An additional late command of 2 ms occurs while moving at −70 mm/s. The stage setpoint assumes the unshifted board. Find signed mark error, actual mark minus desired coordinate measured on the shifted board.',
+      prompt:'A drawing board locator shifts the board +0.10 mm along the plotter x axis. Along that same axis the pen coordinate is the stage readout plus 0.06 mm. An additional late command of 2 ms occurs while moving at −70 mm/s. The stage setpoint assumes the unshifted board. Find signed mark error, actual mark minus desired coordinate measured on the shifted board.',
       label:'Mark error', unit:'mm', value:-0.18, abs:0.001,
       slips:[
         {value:0.02,feedback:'The board has moved in the positive machine direction. Subtract this datum motion when reporting a board-relative coordinate.'},
@@ -173,6 +174,7 @@ export default {
       ],
       hint:'Predict the ink coordinate in the machine frame first, then express it relative to the actual board datum.',
       solution:[
+        {text:'Let the desired board coordinate be X. The displaced board puts its physical target at X + 0.10 mm on the machine axis. The controller still aims for X. Compare both positions in the same frame before canceling X.',math:String.raw`x_{\rm target}=X+0.10,\qquad x_{\rm ink}=X+0.06+v\Delta t\quad\text{in mm}`},
         {text:'Pen offset and delayed deposition give a machine-frame departure of −0.08 mm.',math:String.raw`e_m=0.06+(-70)(0.002)=-0.08\ \mathrm{mm}`},
         {text:'A positive datum shift further reduces the indicated board coordinate.',math:String.raw`e_b=e_m-0.10=-0.18\ \mathrm{mm}`},
       ],
@@ -183,9 +185,9 @@ export default {
       prompt:'A bridge is stiffened until its predicted vertical sag is below 0.06 mm. The client’s separate requirement is horizontal ink-location error. The pen is mounted at a tilted angle and its holder can rotate elastically. Which further analysis makes the structural result relevant to horizontal error?',
       correct:0,
       options:[
-        {text:'Measure or model how vertical motion and holder rotation shift the pen contact point horizontally relative to the board.',feedback:'The relevant output is a coordinate transformation from structural motions to the actual mark location.'},
+        {text:'Relate sag and tilt to the pen’s horizontal shift on the board.',feedback:'The relevant output is a coordinate transformation from structural motions to the actual mark location.'},
         {text:'Treat every micrometer of vertical movement as one micrometer of horizontal error.',feedback:'The coupling depends on orientation, offset and contact behavior. A one-to-one transfer is not given.'},
-        {text:'Set the horizontal contribution to zero because the beam displacement is vertical.',feedback:'A tilted or rotating pen can move laterally when its contact geometry changes.'},
+        {text:'Exclude vertical sag from the horizontal error model.',feedback:'A tilted or rotating pen can move laterally when its contact geometry changes.'},
         {text:'Divide the predicted vertical sag by the plotted route length.',feedback:'That ratio gives no dimensional horizontal error or calibrated contact geometry.'},
       ],
       hint:'Trace the motion from the measured structural point to the point that deposits ink.',
@@ -212,7 +214,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A pen carriage of mass 1.8 kg accelerates at 2.5 m/s² against 3 N of constant resistance. A belt pulley of radius 12 mm is driven directly by a motor. Efficiency from motor shaft to carriage force is 0.90 in forward motion. Motor-side rotating inertia is 0.00024 kg·m² and has not been included in the carriage mass. Find the required motor torque.',
+      prompt:'A pen carriage of mass 1.8 kg accelerates at 2.5 m/s² against 3 N of constant resistance. A belt pulley with a 12 mm pitch radius is driven directly by a motor, with no belt slip. Efficiency from motor shaft to carriage force is 0.90 in forward motion. Motor-side rotating inertia is 0.00024 kg·m² and has not been included in the carriage mass. Find the required motor torque.',
       label:'Motor torque', unit:'N·m', value:0.15, abs:0.0005,
       slips:[
         {value:0.1,feedback:'This is the input needed for translating force alone. Add torque to accelerate the rotating inertia.'},
@@ -221,6 +223,7 @@ export default {
       hint:'Convert carriage acceleration to angular acceleration and keep the motor-side inertia outside the belt-loss correction.',
       solution:[
         {text:'The required carriage force is 7.5 N and its input torque is 0.10 N·m.',math:String.raw`\tau_t=(1.8\cdot2.5+3)(0.012)/0.90`},
+        {text:'With no slip, the pulley needs an angular acceleration a/r. The rotor accelerates on the motor side of the stated efficiency boundary. Add its torque directly at the shaft after correcting the carriage demand for losses.',math:String.raw`\alpha=\frac{2.5}{0.012}=208.33\ldots\ \mathrm{rad/s^2},\qquad J\alpha=0.050\ \mathrm{N\,m}`},
         {text:'Add the rotor term at the shaft.',math:String.raw`\tau=\tau_t+0.00024(2.5/0.012)=0.150\ \mathrm{N\,m}`},
       ],
       check:'The 0.05 N·m rotational demand and 0.10 N·m translation demand add at a common shaft. Reflecting the rotor into carriage mass again would duplicate it.',
@@ -233,7 +236,7 @@ export default {
         {text:'The 78-point concept wins all permitted comparisons because it leads by four.',feedback:'The adverse combination can reduce the leading score while raising the other by a total of six.'},
         {text:'The 74-point concept should win because it has greater upside.',feedback:'Both have the same uncertainty radius. The intervals do not establish a unique winner.'},
         {text:'Average the two concepts into a tie without keeping the underlying criteria.',feedback:'The measured gap contains information, and the uncertain contributions should guide the next test.'},
-        {text:'The score difference ranges from −2 to +10. Test the uncertain criterion most capable of changing the ranking.',feedback:'The current lower bound crosses zero, so the preferred concept is sensitive to the unresolved evidence.'},
+        {text:'Test the decisive uncertain criterion since the gap spans −2 to +10.',feedback:'The current lower bound crosses zero, so the preferred concept is sensitive to the unresolved evidence.'},
       ],
       hint:'Form a difference interval using opposing endpoints of the two uncertain scores.',
       solution:[
@@ -253,6 +256,7 @@ export default {
       ],
       hint:'Compute absorbed power, the long-time rise and the thermal time constant.',
       solution:[
+        {text:'At equilibrium the absorbed power equals the loss Gθ. Subtract this equilibrium rise from the transient equation. The difference decays exponentially and starts at minus the equilibrium rise because the patch begins at ambient.',math:String.raw`\theta_\infty=\frac{P_{\rm abs}}G,\quad z=\theta-\theta_\infty,\quad \dot z=-\frac GC z,\quad z(0)=-\theta_\infty`},
         {text:'Only 0.24 W heats the patch. The asymptotic rise is 2 K and the time constant is 25 s.',math:String.raw`\theta(t)=(P_{\rm abs}/G)[1-\exp(-Gt/C)]`},
         {text:'Evaluate the transient at 12 s.',math:String.raw`\theta(12)=2(1-e^{-0.48})=0.7624\ \mathrm K`},
       ],
@@ -275,13 +279,13 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'Two simulated plotter monitoring functions report independently computed carriage positions, but both use the same unverified encoder and power rail. The review assumes independent failure probabilities for every source of disagreement. What evidence gap is most important?',
+      prompt:'Two simulated monitors estimate carriage position independently in software but share one unverified encoder and power rail. A review treats the two risks of reporting the wrong position as independent. Which gap matters most?',
       correct:1,
       options:[
         {text:'The two functions should use the same software to eliminate disagreement.',feedback:'Identical processing cannot detect common errors in the shared physical measurement.'},
-        {text:'A fault in the common encoder or power rail could affect both outputs. Separate common events from conditional independent failures and test their effects.',feedback:'Shared sensing and supply dependencies can defeat an independence assumption even when the algorithms differ.'},
+        {text:'Both estimates depend on the same unverified hardware.',feedback:'Shared sensing and supply dependencies can defeat an independence assumption even when the algorithms differ.'},
         {text:'Two outputs that agree during normal motion prove independent monitoring.',feedback:'Agreement can occur because both computations share the same faulty input.'},
-        {text:'A faster polling rate removes all shared causes of failure.',feedback:'Faster observation cannot restore missing supply voltage or recover information absent from both channels.'},
+        {text:'Polling faster would separate the two channels’ failure risks.',feedback:'Faster observation cannot restore missing supply voltage or recover information absent from both channels.'},
       ],
       hint:'Trace each reported quantity back through its sensing and power dependencies.',
       solution:[
@@ -301,6 +305,7 @@ export default {
       ],
       hint:'Solve for n using logarithms or evaluate the two neighboring whole counts. Keep the definition of a complete job.',
       solution:[
+        {text:'If the rejection probability were exactly 2.5%, a job would pass with probability 0.975. Independence makes the probability of n consecutive passes a product. Require that outcome to have probability at most 5% under this boundary value.',math:String.raw`(0.975)^n\le0.05\quad\Rightarrow\quad n\ln(0.975)\le\ln(0.05)`},
         {text:'Rearrange the upper-limit condition.',math:String.raw`n\ge\ln(0.05)/\ln(0.975)=118.325`},
         {text:'Round up to 119 independently completed jobs with no rejections under this plan.'},
       ],
@@ -317,6 +322,7 @@ export default {
       hint:'Intersect timing, motion and spatial-error bounds at the same signed speed magnitude.',
       solution:[
         {text:'The stroke-time lower bound is',math:String.raw`v\ge480/(7.2-1.2)=80\ \mathrm{mm/s}`},
+        {text:'While the pen is moving, a timing offset can shift the mark by speed times the offset. Here 2.5 ms is 0.0025 s. This imposes a speed ceiling even if the motion controller can run faster.',math:String.raw`v|\Delta t|_{\max}\le0.21\ \mathrm{mm}\quad\Rightarrow\quad0.0025v\le0.21\quad(v\text{ in mm/s})`},
         {text:'The pen allocation and controller cap provide the upper bounds.',math:String.raw`v\le\min(0.21/0.0025,90)=84\ \mathrm{mm/s}`},
       ],
       check:'The common interval is 80 to 84 mm/s. At 84 mm/s the automatic interval is about 6.91 s and the onset allocation is exactly consumed.',

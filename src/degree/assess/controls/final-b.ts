@@ -59,7 +59,7 @@ export default {
       math:String.raw`A=\begin{bmatrix}-2&0\\0&-5\end{bmatrix},\qquad B=\begin{bmatrix}1\\0\end{bmatrix}`,
       correct:0,
       options:[
-        {text:'The pole at −5 remains fixed because the second coordinate is unaffected by the input.',feedback:'The second row of A − BK is unchanged. The first row can acquire a coupling, but the matrix remains upper triangular.'},
+        {text:'The unactuated second mode fixes a pole at −5.',feedback:'The second row of A − BK is unchanged. The first row can acquire a coupling, but the matrix remains upper triangular.'},
         {text:'Both poles are assignable because both open-loop modes are stable.',feedback:'Stability does not imply reachability. The second component of B is zero and there is no state coupling into that equation.'},
         {text:'Only the pole at −2 is fixed because it is the slow pole.',feedback:'The input acts directly on the first coordinate. Pole location alone does not determine reachability.'},
         {text:'Any nonzero second feedback gain makes the system reachable.',feedback:'Measuring an unforced coordinate and feeding it into the first equation cannot create an input in the second equation.'},
@@ -123,8 +123,8 @@ export default {
       options:[
         {text:'An extra controller pole at the origin',feedback:'The free displacement follows from the supplied initial state without adding controller dynamics.'},
         {text:'A larger sensor gain in the transfer numerator',feedback:'Multiplying a zero input by a finite transfer still gives a zero forced contribution.'},
-        {text:'A nonzero physical input is required before any motion can occur.',feedback:'A displaced spring stores energy before the observation begins.'},
-        {text:'The zero-input response from the specified initial state',feedback:'The transfer product describes the zero-state forced response. The complete output also contains the natural response.'},
+        {text:'A nonzero applied force to initiate motion',feedback:'A displaced spring stores energy before the observation begins.'},
+        {text:'The free motion caused by the initial displacement',feedback:'The transfer product describes the zero-state forced response. The complete output also contains the natural response.'},
       ],
       hint:'Take the Laplace transform of a second-order derivative with known initial position and velocity.',
       solution:[
@@ -204,8 +204,8 @@ export default {
       math:String.raw`p(s)=(s+1)(s+4)(s^2+9)`,
       correct:1,
       options:[
-        {text:'It is asymptotically stable because the measured trace decays.',feedback:'One initial condition may miss a mode that other initial conditions excite.'},
-        {text:'It is not asymptotically stable because a simple pole pair on the imaginary axis permits persistent motion.',feedback:'The remaining two poles are negative, but the pair ±3i gives nondecaying natural oscillation.'},
+        {text:'Decay in the recorded signal establishes asymptotic stability.',feedback:'One initial condition may miss a mode that other initial conditions excite.'},
+        {text:'Persistent oscillation rules out asymptotic stability.',feedback:'The remaining two poles are negative, but the pair ±3i gives nondecaying natural oscillation.'},
         {text:'It has an exponentially growing real mode at +3.',feedback:'The roots of s² + 9 are purely imaginary.'},
         {text:'It has a repeated pole at zero and therefore a ramp term.',feedback:'The constant coefficient is 36. Zero is not a root.'},
       ],
@@ -298,11 +298,11 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A linear two-state model evolves as shown. A sensor initially reads only x₂. All applied inputs are known. Which statement about reconstructing the initial state from a noiseless output history is supported?',
+      prompt:'For the displayed two-state model a fixed sensor measures y = x₂. Applied inputs are known. Which statement about initial-state recovery from noiseless output history is correct?',
       math:String.raw`\dot x_1=x_2,\qquad\dot x_2=-3x_2+u,\qquad y=x_2`,
       correct:0,
       options:[
-        {text:'The absolute position offset is unobservable. Measuring x₁ instead would make both states observable in this model.',feedback:'Adding a constant to x₁ leaves the current output unchanged. With position measured, its derivative gives x₂.'},
+        {text:'Initial position stays hidden unless the sensor changes to x₁.',feedback:'Adding a constant to x₁ leaves the current output unchanged. With position measured, its derivative gives x₂.'},
         {text:'Both states are observable because integrating the measured speed gives position change.',feedback:'An integral of speed still needs the unknown initial position.'},
         {text:'Neither state is observable because the sensor measures only one scalar.',feedback:'The second state is measured directly. A scalar record can also reveal multiple states if the dynamics couple them.'},
         {text:'Increasing observer gain recovers the initial position without any new data.',feedback:'No gain can distinguish trajectories that produce exactly the same output for the same input.'},

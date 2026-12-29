@@ -44,8 +44,8 @@ export default {
     num('A gas unit exports 40% of its fuel input as electricity. The steam loop recovers 80% of the remainder as heat and converts 25% of that heat to net power. Find combined efficiency in percent.','Efficiency','%',52,.01,'Choose 100 units of fuel as a basis.',[
       t('The second loop supplies 60 × 0.80 × 0.25 = 12 units. Total electricity is 52 units.')],
       'The second loop cannot use energy already exported by the first.'),
-    decide('A proposed heat recovery unit satisfies the minimum stack temperature. Gas entering the superheater is at 480 °C and required steam delivery is 490 °C. There is no other heat input. What follows?',[
-      ['Increasing the tube area can close the final 10 K.','Even an infinite surface cannot heat the steam above the source inlet.'],['The stack limit is the only constraint.','Meeting an overall balance does not guarantee the local driving temperature.'],['The required steam temperature is infeasible under these conditions.','The hot end would require heat flow in the wrong direction.']],2,'Pair the two temperatures at the hottest end.',[
+    decide('A passive recovery unit meets its stack temperature limit. Gas entering the superheater is at 480 °C. Steam must enter colder than this and leave at 490 °C. With no other heat source, what follows?',[
+      ['Increasing the tube area can close the final 10 K.','Even an infinite surface cannot heat the steam above the source inlet.'],['The stack limit is the only constraint.','Meeting an overall balance does not guarantee the local driving temperature.'],['The steam target is infeasible.','The hot end would require heat flow in the wrong direction.']],2,'Pair the two temperatures at the hottest end.',[
       t('The terminal difference is 480 − 490 = −10 K. A passive counterflow superheater cannot meet this demand.')],
       'A different steam condition or an additional higher-temperature source would change the problem.')
   ],

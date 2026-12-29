@@ -41,7 +41,7 @@ export default {
           text: 'For the normalized equation y″ + py′ + qy = g choose independent homogeneous solutions y₁ and y₂. Variation of parameters seeks yₚ = u₁y₁ + u₂y₂ with changing coefficients.',
         },
         {
-          text: 'Choose the extra condition that cancels the coefficient derivatives from the first derivative of yₚ. Substituting into the equation then produces a second linear relation.',
+          text: 'Choose the extra condition that cancels the coefficient derivatives from the first derivative of yₚ. Then yₚ′ = u₁y₁′ + u₂y₂′. Differentiate once more. In the differential equation the terms multiplying u₁ and u₂ vanish because y₁ and y₂ solve the homogeneous equation. The two remaining terms must supply g.',
           math: String.raw`u_1'y_1+u_2'y_2=0,\qquad u_1'y_1'+u_2'y_2'=g`,
         },
         {
@@ -65,7 +65,7 @@ export default {
           math: String.raw`X=\frac{F_0}{\sqrt{(k-m\Omega^2)^2+c^2\Omega^2}},\qquad \phi=\operatorname{atan2}(c\Omega,k-m\Omega^2)`,
         },
         {
-          text: 'To maximize X minimize the squared denominator as a function of Ω². The unconstrained minimizing value is k/m − c²/(2m²). If it is positive, its square root is the steady displacement peak frequency. Otherwise the largest amplitude occurs at zero frequency.',
+          text: 'To maximize X minimize the squared denominator as a function of Ω². With z = Ω² the squared denominator is (k − mz)² + c²z. Its derivative is −2m(k − mz) + c². The second derivative 2m² is positive, so the minimum of the quadratic lies at z = k/m − c²/(2m²). If it is positive, its square root is the steady displacement peak frequency. Otherwise the largest amplitude occurs at zero frequency.',
         },
         {
           text: 'This is a force-driven displacement criterion. A speed response, a base excitation or a load amplitude varying with drive frequency can peak elsewhere. With zero damping at exact resonance the bounded harmonic assumption breaks down.',
@@ -191,7 +191,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A positive-damping model is driven by a constant-amplitude force at a frequency above its undamped natural frequency. Which lag interval applies to the steady displacement relative to the cosine force?',
+        'A mass on a linear spring with positive viscous damping is driven by a cosine force above its undamped natural frequency. How far does steady displacement lag the force?',
       hint: 'Locate the complex denominator using the signs of its real and imaginary parts.',
       options: [
         { text: 'Between 0 and π/2.', feedback: 'That would require positive k − mΩ².' },
@@ -201,7 +201,7 @@ export default {
             'The real part is negative and the damping part positive. The denominator lies in quadrant two.',
         },
         {
-          text: 'Exactly π at every such frequency.',
+          text: 'Exactly π radians.',
           feedback: 'A finite positive damping contribution prevents an exactly real negative denominator.',
         },
       ],
@@ -224,7 +224,7 @@ export default {
         {
           value: 1,
           feedback:
-            'The factor t in variation of parameters appears alongside a second coefficient whose contribution subtracts part of the first.',
+            'One is the velocity y′(1). Integrate once more for displacement. With variation of parameters, include both u₁ and t u₂ before evaluating at one.',
         },
       ],
       prompt:
@@ -253,7 +253,7 @@ export default {
         text: 'The undamped frequency is 10 rad/s. At that frequency the displacement is 4/60 m ≈ 66.67 mm, inside the limit.',
       },
       {
-        text: 'Let z = Ω². The squared denominator is (100 − z)² + 36z = (z − 82)² + 3276. The minimum lies at z = 82 in [16, 196]. Both endpoints have a strictly larger denominator.',
+        text: 'Let z = Ω². The squared denominator is (100 − z)² + 36z = (z − 82)² + 3276. The minimum lies at z = 82 in [16, 196]. At 4 and 14 rad/s the squared denominators are 7632 and 16272 in squared SI units, both greater than 3276.',
       },
       {
         text: 'At Ω = √82 ≈ 9.055 rad/s, amplitude is 4/√3276 m ≈ 69.886 mm. The full requirement fails. A drive force increasing with speed or a rapid sweep through transient states would need a different calculation.',

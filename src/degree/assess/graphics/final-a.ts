@@ -22,10 +22,10 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A family of covers has width W measured between parallel vertical edges. A pair of equal holes must keep both centers 12 mm from their respective nearest edge. They share a fixed horizontal centerline, and their pitch may change with W. Which parametric sketch relation set preserves that intent throughout W > 40 mm?',
+      prompt:'A cover has width W between vertical edges. Hole centers on a common horizontal centerline must stay 12 mm from the left and right edges respectively. Pitch may vary with W. Which relation set preserves this behavior for W > 40 mm?',
       correct:0,
       options:[
-        {text:'Locate each center 12 mm from its own edge and on the centerline. Report pitch as a driven measurement.',feedback:'The edges control both offsets. Pitch follows as W − 24 mm and changes with the parent width.'},
+        {text:'Locate centers on the centerline from their respective edges, with pitch driven.',feedback:'The edges control both offsets. Pitch follows as W − 24 mm and changes with the parent width.'},
         {text:'Fix the first center offset at 12 mm and drive the pitch by the value from the initial cover width.',feedback:'A fixed pitch would move the second center away from its promised edge offset when the cover width changes.'},
         {text:'Fix the pair symmetrically at a constant pitch about the cover centerline in width.',feedback:'Symmetry alone gives equal offsets, but a constant pitch makes their common value change with width.'},
         {text:'Set both edge offsets to 12 mm and also independently lock the original pitch.',feedback:'The extra pitch constraint prevents the requested width change without conflict or loss of a relation.'},
@@ -74,8 +74,8 @@ export default {
       options:[
         {text:'Increase the vertical clamp preload and keep frictionless faces in the calculation.',feedback:'A frictionless normal remains vertical regardless of its magnitude. This model would still supply no horizontal force.'},
         {text:'Require a tighter flatness tolerance on the horizontal seat alone.',feedback:'Improved flatness cannot supply the absent in-plane reaction under the specified assumptions.'},
-        {text:'Test only the vertical sag at maximum payload.',feedback:'That may verify a separate stiffness requirement. It cannot expose the missing lateral restraint.'},
-        {text:'Define the lateral stop load and allowable shift, locate a contact that can react it, and verify the installed assembly in the specified stopping direction.',feedback:'This identifies the missing force component and turns alignment during stopping into a checkable installed requirement.'},
+        {text:'Set a vertical sag limit and verify it at maximum payload.',feedback:'That may verify a separate stiffness requirement. It cannot expose the missing lateral restraint.'},
+        {text:'Specify and test a lateral stop under the required load and shift limit.',feedback:'This identifies the missing force component and turns alignment during stopping into a checkable installed requirement.'},
       ],
       hint:'Sketch the tray alone with every permitted contact normal. Ask which force could balance an applied horizontal load.',
       solution:[
@@ -89,9 +89,9 @@ export default {
       prompt:'A released base drawing changes the slot centerline by 2 mm in revision D. The solid model and drawing agree at D, but the drill template and inspection coordinates still match C. The part number is unchanged and stock includes both configurations. What is the sound next release action?',
       correct:2,
       options:[
-        {text:'Use the newest drawing for every existing unit because the shared part number establishes interchangeability.',feedback:'A common number does not establish which slot an existing part has or whether its mating assembly accepts the change.'},
-        {text:'Update the inspection coordinates only. A passing result will compensate for the old drill template.',feedback:'Inspection can detect a discrepancy. It cannot relocate a slot produced from a superseded template.'},
-        {text:'Identify affected units and mating interfaces, reconcile the template and inspection plan with the approved change, and define applicability and disposition before release.',feedback:'This keeps functional review, build instructions and verification aligned for each configuration.'},
+        {text:'Use the latest drawing for existing units with the same part number.',feedback:'A common number does not establish which slot an existing part has or whether its mating assembly accepts the change.'},
+        {text:'Update inspection coordinates and use the results to clear parts made with the old template.',feedback:'Inspection can detect a discrepancy. It cannot relocate a slot produced from a superseded template.'},
+        {text:'Resolve the stock and mating interfaces and update template and inspection before release.',feedback:'This keeps functional review, build instructions and verification aligned for each configuration.'},
         {text:'Change the template label to D without changing its geometry, since the model is already correct.',feedback:'A revision label cannot establish that the physical template places the holes in the revised locations.'},
       ],
       hint:'Trace the changed dimension from the controlled design to manufacturing, inspection and stock already made. Check how each physical unit is identified.',
@@ -151,9 +151,9 @@ export default {
       prompt:'A locator drawing and its inspection report both pass the specified hole-size and position checks. A pilot build also meets static alignment under load. The release brief requires replacement with the machine still mounted and a minimum tool clearance of 3 mm throughout removal. Only the installed tool position has been checked. What is the correct status of this evidence?',
       correct:1,
       options:[
-        {text:'Release the design. The static alignment check covers tool movement indirectly.',feedback:'Static alignment measures the assembled state. It gives no path through which a driver or wrench must move.'},
-        {text:'Retain the passing checks and leave service access open until the removal sequence and minimum clearance are verified in the required configuration.',feedback:'The existing tests cover real requirements, but no evidence yet establishes the swept clearance while mounted.'},
-        {text:'Discard every test and repeat machining because the access requirement is unverified.',feedback:'The missing service test does not invalidate unrelated size and static results. Preserve evidence while resolving its scope.'},
+        {text:'Release because the installed alignment check establishes access throughout removal.',feedback:'Static alignment measures the assembled state. It gives no path through which a driver or wrench must move.'},
+        {text:'Keep the passing results and hold access open until the full removal path is checked.',feedback:'The existing tests cover real requirements, but no evidence yet establishes the swept clearance while mounted.'},
+        {text:'Discard the test record and repeat machining because access is unverified.',feedback:'The missing service test does not invalidate unrelated size and static results. Preserve evidence while resolving its scope.'},
         {text:'Change the service clearance in the report to the observed installed value and mark the requirement complete.',feedback:'An installed observation cannot silently redefine the full-path requirement. Any requirement change needs its own review.'},
       ],
       hint:'Match one piece of evidence to each stated requirement. Identify where the configuration or motion differs between test and use.',
@@ -186,7 +186,7 @@ export default {
       options:[
         {text:'The hole diameter because a cylindrical orientation zone automatically overrides size.',feedback:'The independent diameter limits still apply. The geometric zone and the size requirement address different quantities.'},
         {text:'The angular direction because perpendicularity cannot constrain a bore axis.',feedback:'A cylindrical axis perpendicularity zone fixes its orientation normal to the seating datum.'},
-        {text:'The lateral axis location. The orientation zone can translate in the plane, so a position control or equivalent location requirement is needed.',feedback:'A parallel offset of the axis preserves perpendicularity but changes both functional coordinates.'},
+        {text:'The lateral position of the bore axis, since the orientation zone can translate.',feedback:'A parallel offset of the axis preserves perpendicularity but changes both functional coordinates.'},
         {text:'The flatness of the opposite face is the only remaining issue.',feedback:'An additional surface shape check would leave the requested bore location unspecified.'},
       ],
       hint:'Imagine translating a perfect perpendicular hole sideways without tilting it. Decide which of the proposed limits would notice.',
@@ -233,7 +233,7 @@ export default {
       correct:1,
       options:[
         {text:'Sketch the bore on a tangent plane attached to the blend and cut the original total length.',feedback:'The blend is unrelated to the bore axis. Both the reference and the fixed cut length are vulnerable to family changes.'},
-        {text:'Build the stepped envelope from an axial profile about a stable centerline. Use the same axis for a through cut and control the outer blend radius independently.',feedback:'The profile carries the axial and radial design dimensions. The bore follows the common axis through each changed length.'},
+        {text:'Use a stable axis for the envelope and through cut, with a separate outer radius.',feedback:'The profile carries the axial and radial design dimensions. The bore follows the common axis through each changed length.'},
         {text:'Create three independent blind cuts from the original end faces and leave each depth at its initial value.',feedback:'Length changes can leave a web between cuts or make them overlap unpredictably.'},
         {text:'Scale the entire original solid uniformly to achieve the requested overall length.',feedback:'Uniform scaling changes the specified blend and bore diameters along with length. The family needs independent dimensions.'},
       ],
@@ -280,9 +280,9 @@ export default {
       correct:3,
       options:[
         {text:'It can reduce the true minimum below 15 μm by finding a better average plane.',feedback:'The original value was already minimized over every plane orientation. An average fit is a different objective.'},
-        {text:'It must increase the minimum strictly above 18 μm because every new point adds a constraint.',feedback:'New points lying inside an existing minimum enclosure may leave the required width unchanged.'},
+        {text:'More sampled points force a strict increase beyond 18 μm.',feedback:'New points lying inside an existing minimum enclosure may leave the required width unchanged.'},
         {text:'It can make the result pass by diluting the five readings with enough nearby values.',feedback:'An enclosing zone is constrained by its extremes. Additional points cannot outvote the retained extremes.'},
-        {text:'It can leave the minimum unchanged or increase it. No expanded set containing those points can fit a 15 μm zone.',feedback:'Every feasible enclosure of the expanded set must also contain the original five points.'},
+        {text:'The failure stands because 18 μm is a lower bound for the larger set.',feedback:'Every feasible enclosure of the expanded set must also contain the original five points.'},
       ],
       hint:'Imagine a pair of planes containing the expanded sample. Ask whether it also contains the original subset.',
       solution:[

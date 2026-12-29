@@ -48,9 +48,9 @@ export default {
       [0.5,'The direct moment trapezoids predict a smaller clockwise moment overall.']
     ]),
     decide('Which change gives exact reactions for the stated interpolation without adding new measured stations?',[
-      ['Use the same station-average load on every interval.','This changes both the force distribution and the weighting of station spacing.'],
-      ['Replace each loaded interval with its resultant at that interval’s actual load centroid.','This preserves the first moments of the linear profiles and their total force.'],
-      ['Place every interval’s resultant at its midpoint.','That position works for a constant load, while a sloping trapezoid has an off-center centroid.']
+      ['Use the overall sample mean on each interval.','This changes both the force distribution and the weighting of station spacing.'],
+      ['Place each resultant at its load centroid.','This preserves the first moments of the linear profiles and their total force.'],
+      ['Place each resultant at its interval midpoint.','That position works for a constant load, while a sloping trapezoid has an off-center centroid.']
     ],1,
       'Preserve the original linear load law and integrate its first moment consistently.',[
       t('Static equivalence requires equal force and moment. A load centroid preserves both.'),

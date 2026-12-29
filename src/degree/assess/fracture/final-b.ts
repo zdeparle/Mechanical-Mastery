@@ -9,9 +9,9 @@ export default {
       prompt:'An inspection study estimates a high probability of detecting flaws of length at least 2 mm. Sizing trials for detected flaws show a systematic under-reporting of length that varies with surface curvature. Which conclusion is supported by the detection study alone?',
       correct:0,
       options:[
-        {text:'Detection frequency and size accuracy are separate. A negative call and a reported length need different evidence.',feedback:'A probability of calling a known flaw positive does not determine the error in sizing a detected flaw.'},
+        {text:'Frequent detection need not mean accurate sizing.',feedback:'A probability of calling a known flaw positive does not determine the error in sizing a detected flaw.'},
         {text:'High detection probability proves that the reported lengths are nearly unbiased.',feedback:'A method can detect most flaws while assigning systematically biased dimensions.'},
-        {text:'An indication reported below 2 mm must correspond to a true flaw below 2 mm.',feedback:'A size-dependent underestimate can move a larger true length into a smaller reported interval.'},
+        {text:'A reading below 2 mm establishes a true size below 2 mm.',feedback:'A size-dependent underestimate can move a larger true length into a smaller reported interval.'},
         {text:'An absence of indications proves there are no flaws above 2 mm.',feedback:'High detection probability still leaves misses, and the posterior interpretation needs a prior and false-call model.'},
       ],
       hint:'Write the event used to measure detection and the quantity used to measure sizing error.',
@@ -69,13 +69,13 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'Two synthetic populations follow Weibull survival with common scale 800 h and shape parameters β_A = 1 and β_B = 3. No censoring or estimation uncertainty is at issue. Which survival ordering follows?',
+      prompt:'Two synthetic populations follow Weibull survival with common scale 800 h and shape parameters β_A = 1 and β_B = 3. No censoring or estimation uncertainty is at issue. How do survival probabilities compare at positive ages?',
       math:String.raw`S(t)=\exp[-(t/800)^\beta]`,
       correct:2,
       options:[
         {text:'A has higher survival at every age because its shape is smaller.',feedback:'At a positive age below the scale, raising a fraction to the third power reduces the cumulative hazard.'},
         {text:'B has higher survival at every age because its shape is larger.',feedback:'Above the scale, the cubic cumulative hazard grows faster than the linear one.'},
-        {text:'B has higher survival below 800 h for positive ages, both match at 800 h and A is higher afterward.',feedback:'The power comparison reverses as the normalized age passes through one.'},
+        {text:'B has higher survival before 800 h, equal survival at 800 h and lower survival after.',feedback:'The power comparison reverses as the normalized age passes through one.'},
         {text:'Survival is identical because equal scale means identical lifetime distributions.',feedback:'Scale fixes survival at one characteristic age. Shape affects other ages.'},
       ],
       hint:'Compare x and x³ first for 0 < x < 1, then for x > 1.',
@@ -120,7 +120,7 @@ export default {
       prompt:'A finite-element stress concentration factor Kₜ = 2.4 is based on gross nominal stress at a smooth opening. A separate crack calibration for the same opening gives K_I = Yσ_g√(πa), with Y already incorporating the opening and σ_g defined as gross remote stress. Which substitution is consistent with that calibration?',
       correct:3,
       options:[
-        {text:'Use Kₜ times σ_g in the crack formula because a notch always requires two amplifications.',feedback:'The stated geometry factor already accounts for the opening relative to gross stress. A second multiplier repeats that effect.'},
+        {text:'Use Kₜ times σ_g with Y to include the local stress at the opening.',feedback:'The stated geometry factor already accounts for the opening relative to gross stress. A second multiplier repeats that effect.'},
         {text:'Replace Y by Kₜ because both factors are dimensionless.',feedback:'A smooth-notch peak ratio and a crack intensity correction are different calibrations despite sharing units.'},
         {text:'Use the remaining-ligament average stress because it is larger than gross stress.',feedback:'A larger stress on a different area changes the reference without updating the geometry factor.'},
         {text:'Insert gross remote stress directly with the specified Y and crack dimension.',feedback:'The supplied equation defines the reference stress and already includes the opening geometry.'},
@@ -153,7 +153,7 @@ export default {
       correct:1,
       options:[
         {text:'The high-sensitivity size is impossible after a negative inspection.',feedback:'A nonzero miss probability means even that size can produce a negative result.'},
-        {text:'The negative result is more likely under the lower-sensitivity size. Posterior odds also require prior odds.',feedback:'The likelihood of a miss depends on size, and the data alone do not supply the earlier relative probability of the two hypotheses.'},
+        {text:'The miss favors the less detectable size without fixing posterior odds.',feedback:'The likelihood of a miss depends on size, and the data alone do not supply the earlier relative probability of the two hypotheses.'},
         {text:'Both sizes are equally probable because each passes the terminal force comparison.',feedback:'Compatibility is not equal probability. Detection evidence can favor one size.'},
         {text:'The low-sensitivity case is proved because the larger miss probability normalizes to one.',feedback:'A likelihood comparison alone does not establish certainty, particularly when both likelihoods are positive.'},
       ],
@@ -200,9 +200,9 @@ export default {
       prompt:'A finite-life curve measures cycles to a first 0.5 mm surface indication. A separate propagation study measures cycles from a verified 0.5 mm indication to a 2 mm depth limit. Before adding those two times to represent one duty history, what is most important to verify?',
       correct:2,
       options:[
-        {text:'That both studies have the same number of data points.',feedback:'Equal sample counts do not imply that the two endpoint definitions and operating histories connect.'},
-        {text:'That both study reports use the same plotting software.',feedback:'Plot appearance does not establish matching physical conditions or flaw conventions.'},
-        {text:'That the first endpoint and second starting state describe compatible crack dimensions, geometry, material and duty without overlap or a missing interval.',feedback:'A 0.5 mm surface extent can differ from 0.5 mm depth. Compatibility must be demonstrated before combining stages.'},
+        {text:'That both fits used the same number of specimens at each load.',feedback:'Equal sample counts do not imply that the two endpoint definitions and operating histories connect.'},
+        {text:'That both data sets used the same time scale on the fitted plots.',feedback:'Matching plot scales cannot establish the crack shape, detection convention or loading at the handoff.'},
+        {text:'That the stages join at the same crack state under matched duty.',feedback:'A 0.5 mm surface extent can differ from 0.5 mm depth. Compatibility must be demonstrated before combining stages.'},
         {text:'That the propagation study has a larger numerical cycle count.',feedback:'Either stage may dominate depending on the model and conditions. Relative magnitude does not establish comparability.'},
       ],
       hint:'Identify the physical state that would be passed from the first model to the second.',
@@ -248,8 +248,8 @@ export default {
       correct:0,
       options:[
         {text:'The no-interruption mission reliabilities are equal, although long-run availability can differ.',feedback:'The first failure ends this mission, so the later repair duration does not enter its success probability.'},
-        {text:'The faster repair guarantees a higher probability of no interruption.',feedback:'Rapid restoration shortens downtime after an interruption but cannot undo that first event.'},
-        {text:'Both machines must have equal availability because the failure rates are equal.',feedback:'Availability also depends on time spent in the failed state and therefore on restoration.'},
+        {text:'Faster repair raises the chance of avoiding an interruption.',feedback:'Rapid restoration shortens downtime after an interruption but cannot undo that first event.'},
+        {text:'Equal failure rates imply equal availability.',feedback:'Availability also depends on time spent in the failed state and therefore on restoration.'},
         {text:'The slower machine has better no-interruption reliability because repair time reduces exposure.',feedback:'The specified mission begins with a functional machine and ends at the first interruption.'},
       ],
       hint:'Locate the first event that ends a successful mission, then ask whether a repair can precede it.',
@@ -279,10 +279,10 @@ export default {
       prompt:'A comparative wear program changes humidity and sliding distance at the same time. The high-humidity group has more mass loss but also traveled twice as far. No validated distance scaling has been demonstrated for these materials. Which follow-up most directly tests a humidity contribution?',
       correct:3,
       options:[
-        {text:'Attribute the additional loss to humidity alone because humidity was the intended variable.',feedback:'Changing exposure at the same time makes the comparison confounded.'},
+        {text:'Assign the full difference to the intended change in humidity.',feedback:'Changing exposure at the same time makes the comparison confounded.'},
         {text:'Divide every result by distance and declare any residual difference due only to humidity.',feedback:'A per-distance normalization assumes a proportional response that has not been established.'},
         {text:'Repeat only the high-humidity, long-distance group with more specimens.',feedback:'More repeated observations at one condition cannot separate humidity and distance effects.'},
-        {text:'Use matched material and loading with both humidity levels at each selected distance, with randomized run order and replicated measurements.',feedback:'A crossed comparison separates the two effects and permits checking whether the humidity contrast changes with distance.'},
+        {text:'Randomize replicated trials of both humidities at each distance under matched loads.',feedback:'A crossed comparison separates the two effects and permits checking whether the humidity contrast changes with distance.'},
       ],
       hint:'Ask which comparisons would hold distance fixed while changing only humidity.',
       solution:[

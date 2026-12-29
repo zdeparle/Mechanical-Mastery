@@ -44,6 +44,6 @@ export function record(work:Work,result:Check,guided=false):Work{
 export const workbookKey=(course:string,week:string,part:string)=>'coursework:'+course+':'+week+':'+part
 export type WeekEntry={
   course:string,id:string,title:string,question:string,examples:number,
-  problems:string[],read:()=>Promise<import('./types').Week>
+  former?:Record<number,string[]>,problems:string[],read:()=>Promise<import('./types').Week>
 }
 export const problemKey=(row:WeekEntry,i:number)=>workbookKey(row.course,row.id,'q'+(i+1)+'-'+row.problems[i])

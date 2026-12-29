@@ -64,7 +64,7 @@ export default {
       options:[
         {text:'Speed and acceleration both vanish.',feedback:'The vertical component of velocity vanishes. What changed the horizontal component?'},
         {text:'Velocity is horizontal and acceleration is zero.',feedback:'Gravity still acts. Inspect the slope of the vertical velocity as it passes through zero.'},
-        {text:'Speed is at its minimum and acceleration points down.',feedback:'Only horizontal velocity remains. Gravity carries the vertical component through zero.'},
+        {text:'Speed is least and acceleration is downward.',feedback:'Only horizontal velocity remains. Gravity carries the vertical component through zero.'},
         {text:'Acceleration points along the horizontal velocity.',feedback:'A horizontal acceleration would change horizontal speed. The model supplies only gravity.'},
       ],correct:2,hint:'Write the square of speed as a sum of squares. Which component stays constant?',
       solution:[

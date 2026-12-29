@@ -50,9 +50,9 @@ print(round(rate, 6), round(exp(-100*rate), 4))`,output:'0.002069 0.8131',explai
         {text:'At 30 h one of four fails, giving 0.8(3/4) = 0.60, or 60%.'},
       ],check:'A censoring time has no jump but changes the size of the next jump.'},
     {kind:'choice',correct:2,options:[
-        {text:'The data are unusable merely because observation times differ.',feedback:'Unequal follow-up is an intended use of survival methods when censoring assumptions hold.'},
-        {text:'A larger test group would automatically restore independent censoring.',feedback:'A systematic stopping rule can remain informative at any sample size.'},
-        {text:'Removal can preferentially hide short remaining lives and bias the estimate.',feedback:'The withdrawal process depends on observed damage, which is related to impending failure.'},
+        {text:'Unequal observation times invalidate the record.',feedback:'Unequal follow-up is an intended use of survival methods when censoring assumptions hold.'},
+        {text:'A larger sample restores independent censoring.',feedback:'A systematic stopping rule can remain informative at any sample size.'},
+        {text:'Early removal can selectively hide shorter remaining lives.',feedback:'The withdrawal process depends on observed damage, which is related to impending failure.'},
       ],prompt:'Technicians remove specimens early whenever crack growth looks unusually fast. They record those times as ordinary independent censoring. What concern dominates?',hint:'Ask whether the decision to stop observation is related to the future failure time.',
       solution:[
         {text:'Document the withdrawal criteria and preserve the damage measurements.'},

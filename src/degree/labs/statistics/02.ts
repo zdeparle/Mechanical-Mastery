@@ -87,7 +87,7 @@ export default {
       [[6.8, 'The difference is 6.8 percentage points. Convert it to a count for 1000 jobs.']],
     ),
     decide(
-      'Which allocation follows the planning rule and the held trial?',
+      'Which allocation follows the planning rule and the reserved trial?',
       [
         [
           'Reserve line 2 because of its higher historical pooled rate.',
@@ -98,12 +98,12 @@ export default {
           'Class adjustment alone cannot exclude operator, staffing or assignment effects.',
         ],
         [
-          'Reserve line 1 provisionally and track the two class rates on the new order.',
+          'Reserve line 1 because its adjusted advantage survives the trial.',
           'Its adjusted rate clears 70%, and both trial percentages stay inside their prediction gates.',
         ],
       ],
       2,
-      'Compare the actual period 3 fractions with 72% and 65.2% using the printed trial counts.',
+      'For each line, pool the on-time and total counts in period 3. Compare the resulting percentage with your forecast at the trial mix.',
       [
         t('Line 1 delivers 35 of 50 on time, or 70%. Line 2 delivers 32 of 50, or 64%.'),
         t(

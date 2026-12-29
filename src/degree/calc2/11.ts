@@ -164,16 +164,16 @@ export default {
         'For each of the series with terms 1/n and 1/n², the limit of successive-term ratios equals one. Which conclusion is justified?',
       options: [
         {
-          text: 'Both diverge because neither ratio limit is below one.',
+          text: 'The ratio test proves divergence for both series.',
           feedback: 'The p-series with p = 2 converges even though its ratio limit equals one.',
         },
         {
-          text: 'Both converge because each individual ratio is below one.',
+          text: 'The ratio test proves convergence for both series.',
           feedback:
             'The harmonic terms also decrease at every step. Their ratios get arbitrarily close to one.',
         },
         {
-          text: 'The ratio test is inconclusive for both. The integral test separates them.',
+          text: 'The ratio test cannot decide either series.',
           feedback:
             'Integrating the reciprocal gives an unbounded logarithm, while the reciprocal square has a finite tail integral.',
         },
@@ -215,20 +215,20 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'For n ≥ 1 let aₙ = (0.7 + 0.1 cos n)ⁿ. What proves convergence without assuming the cosine itself settles?',
+        'For n ≥ 1 let aₙ = (0.7 + 0.1 cos n)ⁿ. Which argument proves convergence of the series ∑aₙ without assuming that cos n has a limit?',
       options: [
         {
-          text: 'Bound aₙ by 0.8ⁿ.',
+          text: 'Compare each term with the upper bound 0.8ⁿ.',
           feedback:
             'Every base lies between 0.6 and 0.8, so a single convergent geometric series dominates all terms.',
         },
         {
-          text: 'Set the nth-root limit to 0.7 because cosine averages to zero.',
+          text: 'Average cos n to get an nth-root limit of 0.7.',
           feedback:
             'An average does not establish a pointwise limit. A uniform upper bound is available instead.',
         },
         {
-          text: 'Observe that every term is below one.',
+          text: 'Bound each term by the constant one.',
           feedback: 'A constant upper bound on individual terms gives no finite bound on the partial sums.',
         },
       ],

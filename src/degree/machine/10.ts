@@ -53,7 +53,7 @@ export default {
         {text:'Rotor torque is 0.001(4)(−100) = −0.40 N·m. Total is −0.90 N·m.'},
       ],check:'At positive motor speed this torque represents power returning through the motor.'},
     {kind:'choice',correct:1,options:[
-        {text:'Use it because matched inertia guarantees dynamic feasibility.',feedback:'The trajectory fixes required motor speed independently of an inertia match.'},
+        {text:'Adopt the ratio on the basis of matched inertia.',feedback:'The trajectory fixes required motor speed independently of an inertia match.'},
         {text:'Screen ratios against speed first, then compare the feasible torque and duty demands.',feedback:'A torque optimum outside the speed envelope cannot execute the specified trajectory.'},
         {text:'Keep the ratio and reduce torque at the end of acceleration without revisiting motion.',feedback:'A changed acceleration history alters the speed and displacement. Recheck the entire motion if that history changes.'},
       ],prompt:'A designer proposes a gear reduction that minimizes acceleration torque but requires 320 rad/s at the motor. The motor-drive combination has a firm limit of 280 rad/s. What is the correct next step?',hint:'Separate the objective being minimized from the feasible region.',

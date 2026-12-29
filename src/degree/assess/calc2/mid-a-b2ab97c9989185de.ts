@@ -1,0 +1,213 @@
+import type {Assessment} from '../../types'
+
+export default {
+  id:'mid-a', title:'Calculus II · Midterm A', minutes:100,
+  description:'Work in radians. Keep a sketch or a line of algebra showing how you chose your limits, and carry exact values until the final numerical entry. Use a scientific calculator for arithmetic.',
+  questions:[
+    {week:'01',task:{
+      kind:'number',
+      prompt:'A shaker applies the force shown over one three-second window. Find the impulse along its positive axis during that window. T denotes the window duration.',
+      math:String.raw`F(t)=(4\,\mathrm N)\frac{t}{T}\cos\frac{\pi t}{2T},\qquad 0\le t\le T`,
+      label:'Impulse', unit:'N·s', value:12*(2/Math.PI-4/Math.PI**2), abs:0.004,
+      slips:[
+        {value:24/Math.PI,feedback:'The endpoint term has the correct dimensions. Differentiating the ramp leaves another integral.'},
+        {value:4*(2/Math.PI-4/Math.PI**2),feedback:'This is the mean force. How long does the shaker deliver it?'},
+      ],
+      hint:'Measure time in fractions of the window. Which factor gets simpler when differentiated?',
+      solution:[
+        {text:'Write x as elapsed time divided by T. One unit of x spans three seconds.',math:String.raw`J=(12\,\mathrm{N\,s})\int_0^1 x\cos(\pi x/2)\,dx`},
+        {text:'Differentiate the ramp and integrate the cosine. The cosine in the second term contributes at the lower limit.',math:String.raw`\left[\frac{2x}{\pi}\sin\frac{\pi x}{2}+\frac4{\pi^2}\cos\frac{\pi x}{2}\right]_0^1=\frac2\pi-\frac4{\pi^2}`},
+        {text:'Scale by force and time to recover the impulse.',math:String.raw`J=12\left(\frac2\pi-\frac4{\pi^2}\right)\,\mathrm{N\,s}\approx2.776\,\mathrm{N\,s}`},
+      ],
+      check:'Replacing the cosine by one leaves a triangular pulse of area 6 N·s. The actual impulse lies between zero and that area.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'An idealized damper dissipates the indicated instantaneous power. The phase advances uniformly. Find the mean power over one full turn.',
+      math:String.raw`P(\theta)=(64\,\mathrm W)\sin^4\theta\cos^2\theta`,
+      label:'Mean power', unit:'W', value:4, abs:0.005,
+      slips:[
+        {value:8,feedback:'Squaring the mean of a squared sine loses its variation. The sine and cosine also share the same phase.'},
+        {value:12,feedback:'The two factors are coupled. Near a sine peak the cosine is small. Average the product.'},
+      ],
+      hint:'Replace the cosine squared by one minus the sine squared. Average each remaining even power over a cycle.',
+      solution:[
+        {text:'After substitution the two means have powers four and six.',math:String.raw`\frac{\overline P}{64\,\mathrm W}=\langle\sin^4\theta\rangle-\langle\sin^6\theta\rangle`},
+        {text:'In the half-angle identity, the cosine and its cube average to zero over a turn. The cosine squared averages to one half.',math:String.raw`\sin^2\theta=\frac{1-\cos2\theta}{2},\qquad\langle\sin^4\theta\rangle=\frac38,\quad\langle\sin^6\theta\rangle=\frac5{16}`},
+        {text:'Subtract the means before restoring the power scale.',math:String.raw`\overline P=(64\,\mathrm W)\left(\frac{6-5}{16}\right)=4\,\mathrm W`},
+      ],
+      check:'The peak occurs at sin² θ = 2/3 and is about 9.48 W. A mean of 12 W would exceed that peak.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'A normalized load calculation needs the weighted area below. Use the positive square root throughout. What value should replace I?',
+      math:String.raw`I=\int_0^{3/2}\frac{x^2}{\sqrt{9-x^2}}\,dx`,
+      label:'Weighted area', unit:'', value:3*Math.PI/4-9*Math.sqrt(3)/8, abs:0.0006,
+      slips:[
+        {value:3*Math.PI/4,feedback:'The constant part of the half-angle formula contributes this much. What remains at twice the upper angle?'},
+        {value:Math.PI/4-3*Math.sqrt(3)/8,feedback:'Check the transformed numerator. Each copy of x carries a factor of three.'},
+      ],
+      hint:'Choose an angle whose sine is x/3. Set the angular limits before doing the integration.',
+      solution:[
+        {text:'On this interval the cosine stays positive. The differential cancels the radical.',math:String.raw`x=3\sin u,\qquad I=9\int_0^{\pi/6}\sin^2 u\,du`},
+        {text:'The doubled angle at the upper endpoint is π/3.',math:String.raw`I=9\left[\frac u2-\frac{\sin2u}{4}\right]_0^{\pi/6}=\frac{3\pi}{4}-\frac{9\sqrt3}{8}`},
+      ],
+      check:'On the given interval the denominator lies between 3√3/2 and 3. Integrating x² with those two constant denominators brackets I between 0.375 and 0.434.',
+    }},
+    {week:'04',task:{
+      kind:'choice',
+      prompt:'A solver must integrate this rational function over a range with no poles. Which partial fraction template is complete, with no redundant coefficients? All letters denote real constants.',
+      math:String.raw`R(x)=\frac{x^5+1}{x(x-1)^2(x^2+1)}`,
+      correct:2,
+      options:[
+        {text:'A/x + B/(x−1) + C/(x−1)² + (Dx+E)/(x²+1)',feedback:'Every term decays as x grows. Check the leading powers of R.'},
+        {text:'1 + A/x + B/(x−1)² + (Cx+D)/(x²+1)',feedback:'A repeated real factor needs a term for its first power as well.'},
+        {text:'1 + A/x + B/(x−1) + C/(x−1)² + (Dx+E)/(x²+1)',feedback:'The quotient, both pole orders and the linear numerator are present.'},
+        {text:'1 + A/x + B/(x−1) + C/(x−1)² + D/(x²+1)',feedback:'The real irreducible quadratic allows a linear numerator. A constant alone cannot supply both independent coefficients.'},
+      ],
+      hint:'Compare degrees before listing the distinct real factors and their multiplicities.',
+      solution:[
+        {text:'Both leading terms are x⁵. Subtract one to leave a proper fraction.',math:String.raw`R-1=\frac{2x^4-2x^3+2x^2-x+1}{x(x-1)^2(x^2+1)}`},
+        {text:'The pole at zero is simple. The pole at one contributes two powers. The remaining denominator admits a numerator of degree at most one.',math:String.raw`R=1+\frac A x+\frac B{x-1}+\frac C{(x-1)^2}+\frac{Dx+E}{x^2+1}`},
+      ],
+      check:'The proper remainder has five polynomial coefficients. The template gives exactly five adjustable constants.',
+    }},
+    {week:'05',task:{
+      kind:'number',
+      prompt:'A sensor log will be integrated on a uniform grid. Using the composite trapezoidal error bound and the exact maximum of the required derivative, find the fewest equal subintervals that guarantee absolute error at most 0.001. Enter a whole number.',
+      math:String.raw`I=\int_0^2 e^{-x}\,dx`,
+      label:'Subintervals', unit:'', value:26, abs:0,
+      slips:[
+        {value:25,feedback:'Insert 25 into the error bound before accepting the smaller grid.'},
+        {value:27,feedback:'Count intervals between the sampling points. A grid has one more endpoint than subintervals.'},
+      ],
+      hint:'Find the largest curvature magnitude over the recorded interval. Keep the interval length cubed when expressing the bound in terms of n.',
+      solution:[
+        {text:'The second derivative equals the original exponential. Its largest value occurs at zero.',math:String.raw`M_2=\max_{[0,2]}|f''|=1`},
+        {text:'Use the uniform trapezoidal bound, then round the interval count upward.',math:String.raw`|E_T|\le\frac{2^3}{12n^2}\le10^{-3}\quad\Longrightarrow\quad n\ge\sqrt{2000/3}\approx25.82`},
+        {text:'Use 26 subintervals, requiring 27 samples.'},
+      ],
+      check:'The bounds for 25 and 26 intervals are approximately 0.001067 and 0.000986. The first misses the requested guarantee.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'A thin template fills the region between the two curves for 0 ≤ x ≤ 1. Coordinates are in meters. Rotate the filled region once about the horizontal line y = 3. Find the volume swept out.',
+      math:String.raw`y=\sqrt x,\qquad y=x`,
+      label:'Volume', unit:'m³', value:5*Math.PI/6, abs:0.004,
+      slips:[
+        {value:Math.PI/6,feedback:'That volume uses the horizontal coordinate axis. The specified axis lies above the entire region.'},
+        {value:-5*Math.PI/6,feedback:'The lower curve is farther from the axis. Compare the two radii at x = 1/4.'},
+      ],
+      hint:'At a fixed x, measure from the rotation axis to each edge. Which edge traces the outer rim?',
+      solution:[
+        {text:'For interior x, the line lies below the square root. The outer radius reaches the line.',math:String.raw`R=3-x,\qquad r=3-\sqrt{x}`},
+        {text:'Integrate the difference of disk areas. The constant terms cancel.',math:String.raw`V=\pi\int_0^1(6\sqrt{x}-7x+x^2)\,dx`},
+        {text:'Evaluate all three terms with the same horizontal limits.',math:String.raw`V=\pi\left(4-\frac72+\frac13\right)=\frac{5\pi}{6}\,\mathrm{m^3}`},
+      ],
+      check:'The region has area 1/6 m² and stays between radii 2 m and 3 m. The volume must lie between 2π/3 and π m³.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'Water presses on one face of a vertical trapezoidal hatch. Air at the free-surface pressure acts on the other face. Its horizontal top edge is 1 m wide at a depth of 2 m. Its bottom is 3 m wide at 4 m. The sides are straight. Use ρ = 1000 kg/m³ and g = 9.81 m/s². Find the net force magnitude.',
+      label:'Force', unit:'kN', value:124.26, abs:0.05,
+      slips:[
+        {value:117.72,feedback:'This uses the mid-depth pressure over the entire hatch. The lower, higher-pressure strips are wider.'},
+        {value:45.78,feedback:'Measuring depth from the hatch top omits the water above it.'},
+      ],
+      hint:'Express width as a linear function of depth below the free surface. The pressure and the strip area both change with depth.',
+      solution:[
+        {text:'With depths and widths in meters, width rises by one meter per meter of depth.',math:String.raw`w(z)=1+(z-2)=z-1`},
+        {text:'The air pressures cancel. Each horizontal strip carries gauge pressure times strip area.',math:String.raw`F=\rho g\int_2^4 z(z-1)\,dz=(9810)\left[\frac{z^3}3-\frac{z^2}2\right]_2^4`},
+        {text:'The first moment of area about the free surface is 38/3 m³.',math:String.raw`F=124260\,\mathrm N=124.26\,\mathrm{kN}`},
+      ],
+      check:'The loaded area is 4 m². Its effective depth is 19/6 m, a little deeper than the geometric mid-depth because the hatch widens downward.',
+    }},
+    {week:'01',task:{
+      kind:'choice',
+      prompt:'A program needs the area under a family of normalized profiles. Which recurrence is exact for every integer n ≥ 1?',
+      math:String.raw`A_n=\int_0^1(1-x^2)^n\,dx,\qquad A_0=1`,
+      correct:0,
+      options:[
+        {text:'Aₙ = 2nAₙ₋₁/(2n + 1)',feedback:'Writing x² as 1 − (1 − x²) brings the current area back into the equation.'},
+        {text:'Aₙ = 2nAₙ₋₁',feedback:'The factor x² still multiplies the lower power after integration by parts.'},
+        {text:'Aₙ = Aₙ₋₁/(2n + 1)',feedback:'The numerator needs the multiplier that comes from differentiating the profile.'},
+        {text:'Aₙ = (2n − 1)Aₙ₋₁/(2n)',feedback:'This gives one half for the area under 1 − x². Check that integral directly.'},
+      ],
+      hint:'Take the entire profile as the factor to differentiate and integrate the factor one. Rewrite the resulting x² using the shape of the profile.',
+      solution:[
+        {text:'At both boundaries the product with x vanishes. The chain rule provides a second factor of x.',math:String.raw`A_n=2n\int_0^1x^2(1-x^2)^{n-1}\,dx`},
+        {text:'Split the integrand into two powers. Collect the current area on one side.',math:String.raw`A_n=2n(A_{n-1}-A_n),\qquad A_n=\frac{2n}{2n+1}A_{n-1}`},
+      ],
+      check:'Direct integration gives A₁ = 2/3. Every later ratio is positive and just below one, consistent with a narrowing profile.',
+    }},
+    {week:'04',task:{
+      kind:'number',
+      prompt:'During a normalized unloading test, the area under this dimensionless curve measures the recovery index. Compute the index.',
+      math:String.raw`A=\int_0^1\frac{3x+5}{(x+1)^2(x+2)}\,dx`,
+      label:'Recovery index', unit:'', value:1+Math.log(4/3), abs:0.0015,
+      slips:[
+        {value:Math.log(4/3),feedback:'Two simple poles account for this logarithm. The repeated factor contributes another term.'},
+        {value:Math.log(4/3)-1,feedback:'The reciprocal term has a negative antiderivative. Subtract its value at the lower end too.'},
+      ],
+      hint:'Write both powers of x + 1. Multiplying through by the denominator lets you evaluate at −1 and −2.',
+      solution:[
+        {text:'The double-pole coefficient is 2. The coefficient at the pole −2 is −1. Matching the quadratic terms gives the last coefficient.',math:String.raw`\frac{3x+5}{(x+1)^2(x+2)}=\frac1{x+1}+\frac2{(x+1)^2}-\frac1{x+2}`},
+        {text:'The middle term integrates to a reciprocal. Combine the other terms as a log ratio.',math:String.raw`A=\left[\ln\frac{x+1}{x+2}-\frac2{x+1}\right]_0^1=1+\ln\frac43`},
+      ],
+      check:'Differentiating the reciprocal term restores 2/(x+1)². The answer is positive and lies between the endpoint heights 2/3 and 5/2 on this unit interval.',
+    }},
+    {week:'05',task:{
+      kind:'choice',
+      prompt:'A numerical integration routine excludes equal neighborhoods on either side of zero and returns a stable value near 5.333. Which conclusion is valid for the ordinary improper integral?',
+      math:String.raw`\int_{-2}^{2}\left(x^2+\frac1x\right)\,dx`,
+      correct:3,
+      options:[
+        {text:'It converges to 16/3 because the reciprocal is odd.',feedback:'Odd cancellation requires either integrability or a prescribed symmetric limiting process.'},
+        {text:'It converges to zero because the bounds are symmetric.',feedback:'The polynomial term is even, and the reciprocal has a pole inside the interval.'},
+        {text:'It diverges to positive infinity on both sides.',feedback:'On the negative side the reciprocal is negative. Check the sign of its integral approaching zero.'},
+        {text:'It diverges. The routine has computed a finite symmetric principal value.',feedback:'The two one-sided logarithms have opposite unbounded limits when evaluated separately.'},
+      ],
+      hint:'Stop the left and right integrals at independent distances from zero. What happens to each logarithm?',
+      solution:[
+        {text:'Only the polynomial integrates across the full interval in the ordinary sense. Its integral is 16/3.',math:String.raw`\int_{-2}^{-\epsilon}\frac{dx}{x}=\ln\epsilon-\ln 2,\qquad\int_\delta^2\frac{dx}{x}=\ln 2-\ln\delta`},
+        {text:'The left term decreases without bound and the right term increases without bound. Each limit must exist separately for the ordinary integral to converge.'},
+        {text:'The routine ties the cutoffs together. This forces an exact cancellation.',math:String.raw`\ln\epsilon-\ln\delta=\ln(\epsilon/\delta)=0\quad(\epsilon=\delta)`},
+      ],
+      check:'Try ε = 2δ as both approach zero. The limiting sum changes by ln 2, revealing its dependence on the cutoff rule.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'A guide wire follows a plane curve between x = 1 and x = 2. Both coordinates in the formula are numerical values in meters. Find the length of wire along the curve.',
+      math:String.raw`y(x)=\frac{x^3}{6}+\frac1{2x}`,
+      label:'Wire length', unit:'m', value:17/12, abs:0.002,
+      slips:[
+        {value:11/12,feedback:'This is the net vertical rise. The wire also spans one meter horizontally.'},
+        {value:Math.sqrt(1+(11/12)**2),feedback:'This is the chord between the endpoints. The tangent direction changes along the wire.'},
+      ],
+      hint:'Square the derivative, add one, and look for the square of a sum. Both powers of x are positive on this interval.',
+      solution:[
+        {text:'The derivative contains two terms whose product is one quarter.',math:String.raw`y'=\frac{x^2}{2}-\frac{1}{2x^2},\qquad 1+(y')^2=\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2`},
+        {text:'The positive square root is the speed per unit advance in x.',math:String.raw`L=\int_1^2\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)dx=\left[\frac{x^3}{6}-\frac1{2x}\right]_1^2=\frac{17}{12}\,\mathrm m`},
+      ],
+      check:'The straight-line chord is about 1.357 m. The curved path is longer, yet shorter than walking the horizontal and vertical distances separately.',
+    }},
+    {week:'07',task:{
+      kind:'choice',
+      prompt:'A 6 m bar has a line density that increases linearly from λ₀ at its left end to 3λ₀ at its right end. The bar is horizontal in uniform gravity. Where should a single narrow support act for rotational equilibrium?',
+      math:String.raw`\lambda(x)=\lambda_0(1+2x/L),\qquad L=6\,\mathrm m`,
+      correct:1,
+      options:[
+        {text:'3.0 m from the left, at the geometric midpoint.',feedback:'The extra material on the right has a nonzero moment about the midpoint.'},
+        {text:'3.5 m from the left, at the mass-weighted centroid.',feedback:'The constant-density part and the triangular excess have equal mass and different centroid positions.'},
+        {text:'4.0 m from the left, two thirds along the bar.',feedback:'That centroid belongs to the added triangular density alone.'},
+        {text:'4.5 m from the left, using the densities as end masses.',feedback:'Most material lies between the ends. Replacing the distribution by two point masses shifts the moment.'},
+      ],
+      hint:'Find total mass and the first moment about the left end. The line density is mass per unit length.',
+      solution:[
+        {text:'Use the same density in both integrals. Uniform gravity cancels in the moment balance.',math:String.raw`M=\int_0^L\lambda(x)\,dx=2\lambda_0L,\qquad \int_0^L x\lambda(x)\,dx=\frac76\lambda_0L^2`},
+        {text:'The moment vanishes at the mass-weighted position.',math:String.raw`\bar x=\frac{7L}{12}=3.5\,\mathrm m`},
+      ],
+      check:'Split the density diagram into a rectangle and a triangle of equal area. Averaging their centroids, 3 m and 4 m, gives the same support position.',
+    }},
+  ],
+} satisfies Assessment

@@ -21,13 +21,13 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'Two coaxial rotors engage through a slipping clutch until they share a common speed. Initially their angular speeds differ. The combined system has no external angular impulse or external work during the engagement. Assume positive fixed inertias and no recoverable energy storage in the clutch. Which statement follows?',
+      prompt:'A passive slipping clutch with negligible inertia couples two coaxial rotors of fixed positive inertia. Initial angular velocities differ. They reach a common angular velocity with no external angular impulse or work and no recoverable energy stored in the clutch. What follows?',
       correct:1,
       options:[
         {text:'Both angular momentum and rotational kinetic energy remain constant.',feedback:'Friction can redistribute angular momentum while converting mechanical energy into thermal energy.'},
-        {text:'Angular momentum is conserved and rotational kinetic energy decreases by a positive amount.',feedback:'The final common speed removes energy associated with the initial relative motion.'},
-        {text:'The faster rotor sets the final speed independently of inertia.',feedback:'A weighted angular momentum balance determines the common speed.'},
-        {text:'The final speed must be the arithmetic mean even with different inertias.',feedback:'The two inertias weight the initial angular speeds differently.'},
+        {text:'Angular momentum is conserved and kinetic energy falls.',feedback:'A common angular velocity removes the kinetic energy associated with relative rotation.'},
+        {text:'The faster rotor sets the final angular velocity by itself.',feedback:'Both initial angular momenta enter the balance for the final angular velocity.'},
+        {text:'The common angular velocity equals the unweighted mean even for unequal inertias.',feedback:'The two inertias weight the initial angular velocities differently.'},
       ],
       hint:'Conserve angular momentum first. Compare the kinetic energy at the resulting speed with the original sum.',
       solution:[
@@ -74,7 +74,7 @@ export default {
         {text:'Two complete cycles at zero mean stress.',feedback:'Each one-way move supplies a reversal between extrema. A complete cycle returns to the same extreme.'},
         {text:'One complete cycle at mean stress +S.',feedback:'The negative extreme has equal magnitude to the positive extreme. The midpoint is zero.'},
         {text:'One complete cycle at zero mean stress.',feedback:'The full repeat consists of two half cycles and its extrema are symmetric.'},
-        {text:'No fatigue cycles because the signed start and end stresses are equal.',feedback:'Returning to the starting stress closes the cycle. The intervening range drives cyclic exposure.'},
+        {text:'No fatigue cycles for equal start and end stresses.',feedback:'Returning to the starting stress closes the cycle. The intervening range drives cyclic exposure.'},
       ],
       hint:'Track the stress from one positive maximum to the next and distinguish a reversal from a full cycle.',
       solution:[
@@ -151,9 +151,9 @@ export default {
       correct:3,
       options:[
         {text:'Both motor speed and load torque decrease in the same proportion.',feedback:'At fixed belt speed a smaller radius requires more turns per second.'},
-        {text:'Only thermal duty changes because constant belt force fixes torque.',feedback:'Torque includes the pulley radius along with belt force.'},
+        {text:'Torque stays fixed at constant belt force.',feedback:'Torque includes the pulley radius along with belt force.'},
         {text:'Load torque increases while the speed limit relaxes.',feedback:'The radius reduces the moment arm and raises angular speed for the same linear motion.'},
-        {text:'Load torque decreases but the required motor speed increases. Verify both against their respective limits.',feedback:'The same transmitted power can occur at lower torque and higher speed.'},
+        {text:'Speed rises and load torque falls.',feedback:'The same transmitted power can occur at lower torque and higher speed.'},
       ],
       hint:'Write the kinematics and torque equation at the belt line.',
       solution:[
@@ -183,7 +183,7 @@ export default {
       prompt:'A precision plate uses a flat seating plane and two round locating pins in two close-fitting circular holes. The plane controls motion normal to it and both tilts. Hole spacing varies slightly along the line joining the pins. Which change allows that spacing variation while retaining ideal in-plane position and yaw location?',
       correct:0,
       options:[
-        {text:'Keep one round locator and relieve the second in the direction joining the two pins.',feedback:'The first locates two in-plane translations and the second retains the transverse constraint needed for yaw.'},
+        {text:'Keep one round pin and relieve the other along the pin line.',feedback:'The first locates two in-plane translations and the second retains the transverse constraint needed for yaw.'},
         {text:'Relieve the second pin only in the direction perpendicular to the line joining the pins.',feedback:'This releases its yaw constraint while retaining the spacing conflict.'},
         {text:'Replace both pins with long slots parallel to their joining line.',feedback:'The two transverse constraints do not establish translation along those slots.'},
         {text:'Remove the second pin without adding another locator.',feedback:'The first round pin alone admits rigid rotation about its center in the seating plane.'},
@@ -275,13 +275,13 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'Two ideal annular friction models use the same positive normal force, friction coefficient, inner radius and outer radius. One assumes uniform pressure, the other uniform wear p(r)r = constant. For nonzero inner radius smaller than outer radius, which predicts the larger torque capacity per active face?',
+      prompt:'Two annular clutch models have the same normal force and friction coefficient, both positive, and common radii with 0 < rᵢ < rₒ. One assumes uniform pressure and one assumes uniform wear with p(r)r constant. Which predicts the larger torque capacity per face?',
       correct:1,
       options:[
         {text:'Uniform wear because it gives more pressure near the center.',feedback:'Additional weight near the center puts more normal force at shorter moment arms.'},
-        {text:'Uniform pressure because its normal-force distribution weights larger radii more heavily.',feedback:'Under uniform pressure dN is proportional to r dr, while uniform wear gives dN proportional to dr.'},
+        {text:'Uniform pressure gives more weight to larger radii.',feedback:'Under uniform pressure dN is proportional to r dr, while uniform wear gives dN proportional to dr.'},
         {text:'Both give identical torque because the normal force is fixed.',feedback:'Torque also depends on the normal-force-weighted radius.'},
-        {text:'A comparison is impossible without the angular speed.',feedback:'For these two stated Coulomb friction distributions the capacity integral needs no speed.'},
+        {text:'Specify the angular speed before comparing the two designs.',feedback:'For these two stated Coulomb friction distributions the capacity integral needs no speed.'},
       ],
       hint:'Compare the radial weight of normal force before integrating friction moment.',
       solution:[

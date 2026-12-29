@@ -49,8 +49,8 @@ export default {
       [1,'This is the total required moment before subtracting the transverse drive contribution.']
     ]),
     decide('The arm model must match each withheld pass within 0.05 N·m. Which diagnosis is supported?',[
-      ['The carrier must have reversed spin on pass six.','The centripetal signal lacks spin direction, and reversing spin alone would not change the transverse moment balance.'],
-      ['The nominal offset model fails the last pass, with at least two plausible explanations.','An extra couple or a change in force line could supply the excess moment.'],
+      ['The carrier reversed spin on pass six.','The centripetal signal lacks spin direction, and reversing spin alone would not change the transverse moment balance.'],
+      ['The last pass fails without identifying a unique fault.','An extra couple or a change in force line could supply the excess moment.'],
       ['The vertical readings prove that the carrier is flexible.','A rigid body with an additional applied couple also fits both sensors.']
     ],1,
       'Evaluate the model’s residual before assigning any physical cause.',[

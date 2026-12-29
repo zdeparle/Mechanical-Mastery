@@ -38,8 +38,8 @@ export default {
     num('A vacuum instrument displays 28 kPa below the local atmosphere of 99 kPa. Find the absolute pressure.','Absolute pressure','kPa',71,.01,'Express the instrument reading as a signed gauge pressure.',[
       t('Gauge pressure is −28 kPa. Adding it to 99 kPa gives 71 kPa absolute.')],
       'Absolute pressure is positive and below the local atmosphere.',[[127,'The instrument reports the magnitude of a pressure deficit.']]),
-    decide('A sealed cylinder is insulated. A shaft through its lid turns a paddle in the gas. Choose the boundary around the gas and paddle, cutting the shaft. What can cross?',[
-      ['Only mass.','The seals prevent a mass crossing.'],['Shaft work, with no mass transfer or heat transfer in this idealization.','The rotating shaft transmits energy through the boundary.'],['Nothing, because the wall is insulated.','Insulation addresses heat only.']],1,'Identify the connection that can transmit torque through an angle.',[
+    decide('A rigid, sealed cylinder is insulated. A shaft turns a paddle inside the gas. The system contains gas and paddle, and its boundary cuts the shaft. Which transfer is possible?',[
+      ['Mass transfer only.','The seals prevent a mass crossing.'],['Shaft work only.','The rotating shaft transmits energy through the boundary.'],['No transfer of any kind.','Insulation addresses heat only.']],1,'Identify the connection that can transmit torque through an angle.',[
       t('The system is closed and adiabatic. The external drive can still deliver work through the shaft.')],
       'A closed adiabatic system can change internal energy.'),
     num('A gas sample has mass 60 g and occupies 18 L. Find specific volume.','Specific volume','m³/kg',.3,.0005,'Convert both quantities to SI first.',[

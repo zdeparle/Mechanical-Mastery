@@ -54,10 +54,10 @@ export default {
         {text:'The net transverse acceleration is +0.60 m/s².'},
       ],check:'A slightly larger inward speed could reverse the required transverse force even with positive angular acceleration.'},
     {kind:'choice',correct:1,options:[
-        {text:'Mechanical energy of the puck alone.',feedback:'The inward tension does positive work while the radius decreases.'},
-        {text:'Angular momentum of the puck about the vertical axis through the hole.',feedback:'The horizontal force acts through the pole and supplies no moment about that axis.'},
-        {text:'Transverse speed.',feedback:'The product of radius and transverse speed is constant. The speed itself grows as the radius decreases.'},
-      ],prompt:'A puck is pulled inward by a cable through a fixed hole in a smooth horizontal table. Its initial angular speed is nonzero. Which quantity must remain constant about the hole?',hint:'Ask which balance uses the moment of the cable force.',
+        {text:'Mechanical energy of the puck.',feedback:'The inward tension does positive work while the radius decreases.'},
+        {text:'Angular momentum of the puck.',feedback:'The horizontal force acts through the pole and supplies no moment about that axis.'},
+        {text:'Transverse speed of the puck.',feedback:'The product of radius and transverse speed is constant. The speed itself grows as the radius decreases.'},
+      ],prompt:'A puck moves inward on a smooth horizontal table under tension from a cable through a fixed hole. Its angular speed is nonzero. For motion about the vertical axis of the hole, what quantity is conserved?',hint:'Ask which balance uses the moment of the cable force.',
       solution:[
         {text:'The cable direction is radial and weight and normal have zero moment about the vertical axis.'},
         {text:'The vertical component of angular momentum stays fixed even while the pulling mechanism changes the energy.'},

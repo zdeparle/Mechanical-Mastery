@@ -76,8 +76,8 @@ export default {
     ),
     num(
       'At the first flagged session, estimate the fractional change in scale across the standards. Report parts per million.',
-      'Scale error in ppm',
-      '',
+      'Scale error',
+      'ppm',
       250 / 3,
       0.0055,
       'Divide D by the 60 mm reference separation after expressing both lengths in the same unit.',
@@ -96,11 +96,11 @@ export default {
           'Subtracting the same constant from both lengths cannot reduce their error difference.',
         ],
         [
-          'Investigate length-dependent behavior and verify with independent standards before using a new correction.',
+          'Test independent standards spanning several lengths.',
           'Two successive span errors exceed the frozen limit while the repeat spreads stay similar.',
         ],
         [
-          'Mark every production part since session 7 as undersized.',
+          'Classify production since session 7 as undersized.',
           'The chart is evidence about the measurement process. No part measurements or size acceptance limits are supplied.',
         ],
       ],

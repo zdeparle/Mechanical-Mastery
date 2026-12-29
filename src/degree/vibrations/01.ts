@@ -55,8 +55,8 @@ export default {
         {text:'Multiplying by 1.20 kg gives 0.400 kg.'},
       ],check:'This term would change if the assumed shape of motion changed.'},
     {kind:'choice',correct:1,options:[
-        {text:'The natural frequency rises by a factor of g.',feedback:'The linear stiffness and inertia still set the same ratio. A dimensional acceleration cannot be used as a pure multiplier.'},
-        {text:'The equilibrium position shifts while natural frequency stays fixed.',feedback:'The constant gravity force cancels when the equilibrium equation is subtracted.'},
+        {text:'Gravity adds stiffness and raises the natural frequency.',feedback:'The static deflection changes. A constant weight adds no slope to the force law of the vertical linear spring.'},
+        {text:'Equilibrium shifts with no natural frequency change.',feedback:'The constant gravity force cancels when the equilibrium equation is subtracted.'},
         {text:'Both displacement and acceleration vanish for any initial offset.',feedback:'An imposed offset still creates a restoring force about the new equilibrium.'},
       ],prompt:'A horizontal ideal spring–mass pair is mounted vertically. The spring is linear, the mass is unchanged and the motion remains axial about the new equilibrium. Which property changes?',hint:'Write the vertical motion in terms of displacement from the loaded equilibrium.',
       solution:[

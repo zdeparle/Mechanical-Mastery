@@ -39,7 +39,7 @@ export default {
       title: 'What a meter of travel can accomplish',
       steps: [
         {
-          text: 'In perpendicular spatial coordinates measured on the same length scale, the gradient collects spatial partial derivatives. A unit direction u makes the path parameter physical distance.',
+          text: 'In perpendicular spatial coordinates measured on the same length scale, the gradient collects spatial partial derivatives. For a differentiable field follow the straight path p + s u. With u a unit direction, s measures signed distance. The linear part of the change is s times the dot product of the gradient with u. Dividing by s and taking the limit gives the directional derivative.',
           math: String.raw`\nabla f=(f_x,f_y,f_z),\qquad D_{\mathbf u}f=\nabla f\cdot\mathbf u`,
         },
         {
@@ -62,7 +62,7 @@ export default {
       title: 'Follow all routes from an input to an output',
       steps: [
         {
-          text: 'For a differentiable temperature field T(x,y,t) and a sensor moving with position (x(t), y(t)), the measured rate has a local time term and a transport term. A partial derivative with respect to time holds the location fixed.',
+          text: 'For a differentiable temperature field T(x,y,t), model the sensor as a point at (x(t), y(t)) with no lag. In a short time Δt the spatial increments are approximately ẋΔt and ẏΔt. Add their linear contributions to the change at fixed position, divide by Δt and take the limit. The sensor rate has a local time term and a transport term. A partial derivative with respect to time holds the location fixed.',
           math: String.raw`\frac{dT}{dt}=T_t+T_x\dot x+T_y\dot y`,
         },
         {
@@ -138,8 +138,8 @@ export default {
       kind: 'number',
       prompt:
         'A temperature gradient is (3, −4, 0) in K/m. Find the signed temperature change per meter along the direction (2, 1, 2). Enter three decimal places.',
-      label: 'Directional derivative in K/m',
-      unit: '',
+      label: 'Directional derivative',
+      unit: 'K/m',
       value: 2 / 3,
       abs: 0.00055,
       slips: [
@@ -169,15 +169,15 @@ export default {
         'A differentiable pressure field has nonzero gradient at a point. A path through the point stays on one pressure level. How is its nonzero tangent related to the gradient?',
       options: [
         {
-          text: 'Parallel to the gradient.',
+          text: 'It points along the gradient.',
           feedback: 'That direction would produce the largest local increase per unit distance.',
         },
         {
-          text: 'Perpendicular to the gradient.',
+          text: 'It is perpendicular to the gradient.',
           feedback: 'Pressure is constant along the path, so its derivative along the tangent is zero.',
         },
         {
-          text: 'Opposite to the gradient.',
+          text: 'It points against the gradient.',
           feedback: 'That direction would decrease pressure at the greatest local rate.',
         },
       ],
@@ -243,19 +243,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A computed tangent-plane change vanishes for a small nonzero input step. What is guaranteed by differentiability alone as the step shrinks along that direction?',
+        'At a fixed point, the tangent plane predicts zero change in a given direction. For a differentiable function, what follows as step length h in that direction tends to zero?',
       options: [
         {
-          text: 'The exact output change is always zero.',
+          text: 'The actual change vanishes at each small h.',
           feedback: 'Curvature can move the output even when the linear term vanishes.',
         },
         {
-          text: 'The error must be exactly proportional to the square of the step.',
+          text: 'The actual change is a constant times h².',
           feedback:
             'A quadratic error bound generally needs additional regularity. Differentiability supplies a weaker limit.',
         },
         {
-          text: 'The exact output change divided by the step length tends to zero.',
+          text: 'Actual change divided by h tends to zero.',
           feedback:
             'The residual is smaller than first order in the limiting sense, and the linear term vanishes.',
         },
@@ -286,10 +286,10 @@ export default {
         text: 'At the start T = 27 °C and the spatial gradient is (8, −1) K/m. Motion adds 8(0.12) − 0.16 = 0.80 K/s. Explicit time dependence adds 2 K/s, giving 2.80 K/s total.',
       },
       {
-        text: 'The linear prediction is 28.40 °C. The exact point is (1.06, 2.08) at t = 0.50 s and its model reading is 28.408 °C. The additional 0.008 K comes from the mixed and squared coordinate increments.',
+        text: 'The linear prediction is 28.40 °C. The exact point is (1.06, 2.08) at t = 0.50 s and its model reading is 28.408 °C. The increments are Δx = 0.06 m and Δy = 0.08 m. With these numerical values in meters, the mixed term contributes 0.06(0.08) = 0.0048 K and the squared term adds 0.08²/2 = 0.0032 K, accounting for the full 0.008 K difference.',
       },
       {
-        text: 'The strongest cooling direction is (−8, 1)/√65. At 0.20 m/s the smallest possible initial rate remains positive.',
+        text: 'The motion contribution is the dot product of (8, −1) with the velocity. Its lower bound is −√65 times the speed, reached by heading along (−8, 1)/√65. Even at 0.20 m/s the smallest possible initial rate remains positive.',
         math: String.raw`\dot T_{\min}=2-0.20\sqrt{65}\approx0.388\ \mathrm{K/s}`,
       },
       {

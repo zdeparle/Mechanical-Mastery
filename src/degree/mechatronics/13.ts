@@ -55,8 +55,8 @@ print(bad, latch)`,output:'3 6',explain:'The missing sample flags a data problem
         {text:'The three static contributions add another 22 μm, giving 42 μm total.'},
       ],check:'Time-aligned samples would reduce this particular bound to 22 μm if all static assumptions held.'},
     {kind:'choice',correct:0,options:[
-        {text:'The shift can cancel completely and needs another reference to detect.',feedback:'Agreement relative to the moved fixture leaves the camera-relative displacement unknown.'},
-        {text:'The shift must double in the residual.',feedback:'The residual subtracts readings with the same signed offset.'},
+        {text:'The shift can vanish from the difference.',feedback:'Agreement relative to the moved fixture leaves the camera-relative displacement unknown.'},
+        {text:'The shift doubles in the residual.',feedback:'The residual subtracts readings with the same signed offset.'},
         {text:'Agreement proves accurate camera-relative placement.',feedback:'Both sensors can be internally consistent in the wrong frame.'},
       ],prompt:'An encoder channel and an independent load probe agree throughout a move. Both use an origin derived from a fixture that shifted relative to the camera. What can the comparison detect about this common shift?',hint:'Subtract two readings carrying the same additive reference error.',
       solution:[

@@ -26,10 +26,10 @@ export default {
       math:String.raw`x'=y,\qquad y'=-x-y(x^2+y^2)`,
       correct:0,
       options:[
-        {text:'It is asymptotically stable because the squared radius never increases and no nonzero trajectory stays on the zero-loss line.',feedback:'A positive quadratic energy decreases except at y = 0. At nonzero x on that line the trajectory immediately leaves it.'},
+        {text:'The origin is asymptotically stable because no nonzero motion stays on the zero-loss line.',feedback:'A positive quadratic energy decreases except at y = 0. At nonzero x on that line the trajectory immediately leaves it.'},
         {text:'It is a center because the two linear eigenvalues are purely imaginary.',feedback:'A linear center alone leaves the nonlinear stability type open. The cubic term changes the energy.'},
         {text:'It is unstable because the cubic damping vanishes along one axis.',feedback:'A vanishing derivative of energy at some points does not imply growing departures. Inspect the flow there.'},
-        {text:'It has a finite-radius closed orbit because the energy derivative vanishes at every turning point.',feedback:'A closed orbit would have to regain energy. The derivative is nonpositive and strictly negative over part of any nontrivial orbit.'},
+        {text:'Zero energy derivative at its turning points gives a finite-radius closed orbit.',feedback:'A closed orbit would have to regain energy. The derivative is nonpositive and strictly negative over part of any nontrivial orbit.'},
       ],
       hint:'Differentiate V = (x² + y²)/2. Ask which trajectories can stay for all time on the set where this derivative is zero.',
       solution:[
@@ -76,7 +76,7 @@ export default {
       correct:2,
       options:[
         {text:'They may diverge whenever the forcing changes sign.',feedback:'A common forcing cancels from the difference equation, even if it changes sign.'},
-        {text:'They must agree near the initial point, but their later values are independent.',feedback:'Linear uniqueness extends through the connected interval of regular coefficients.'},
+        {text:'Agreement is required near the start, with later divergence possible.',feedback:'Linear uniqueness extends through the connected interval of regular coefficients.'},
         {text:'They coincide throughout the interval.',feedback:'The difference solves a regular homogeneous equation with all initial data zero, which has only the zero solution.'},
         {text:'They may differ by any homogeneous solution.',feedback:'An arbitrary homogeneous addition changes the initial data. All its required initial values must vanish here.'},
       ],
@@ -237,7 +237,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A normalized second-order system with bounded initial state receives a finite step at t = 2. Its displacement is continuous and its differential equation contains no impulses. Which one-sided jump relation follows, using [w] for the right limit minus the left limit?',
+      prompt:'A second-order system with bounded initial state receives the displayed finite step at t = 2 with no impulsive forcing. Using [w] for right limit minus left limit, what jump relation follows?',
       math:String.raw`y''+4y'+5y=7H(t-2)`,
       correct:1,
       options:[

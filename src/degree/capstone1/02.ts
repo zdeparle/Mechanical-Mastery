@@ -41,8 +41,8 @@ export default {
       t('6,000 × 4,000 = 24,000,000 samples.')],'Color channels can change file size without changing the spatial count.'),
     num('R2 allows 80 µm absolute error. A known measurement bound is 9 µm. What is the largest measured error magnitude that establishes a pass?','Guarded threshold','μm',71,.01,'Reserve the measurement bound inside the tolerance.',[
       t('The central magnitude must be no greater than 80 − 9 = 71 µm.')],'Equality is allowed by the project rule.'),
-    decide('The output grid passes R1. Every revision label except the faintest one is read correctly. How should the team record this result?',[
-      ['R1 passes and R6 fails for this trial.','The two records address different claims.'],['R6 passes because coverage is complete.','One of twelve required identifications is missing.'],['R1 fails because a mark was missed.','Focus or contrast could be responsible even on a correct grid.']],0,'Check each row against its own observable.',[
+    decide('The output grid meets the R1 sampling rule. Readers identify 11 of the 12 revision labels. R6 requires all twelve. What should the team record for this trial?',[
+      ['R1 passes despite a failure of R6.','The two records address different claims.'],['R6 passes because coverage is complete.','One of twelve required identifications is missing.'],['R1 fails because a mark was missed.','Focus or contrast could be responsible even on a correct grid.']],0,'Check each row against its own observable.',[
       t('Eleven identifications fall short of twelve. Preserve both the image and the response.')],'Do not alter the chart after viewing an unfavorable result.')
   ],
   assignment:assignment('Issue a requirements matrix','Draft R1–R7 for the reference station. For a sample run the recorded image is 6,000 × 4,000 cells over the full field, registered errors at two prescribed points are +67 and −77 µm with a 6 µm bound, and park and file events occur at 16 and 17 s with negligible clock error. Nothing else has been recorded.',

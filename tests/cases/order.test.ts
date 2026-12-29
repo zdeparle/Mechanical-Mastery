@@ -35,3 +35,39 @@ test('presentation preserves every choice, label and grading key across devices 
   const total=counts.reduce((n,c)=>n+c,0)
   assert.ok(counts.every(n=>n/total>.17&&n/total<.33))
 })
+
+test('answer length alone does not reliably identify the correct response',async t=>{
+  const {weeks}=await import('../../src/degree/editions')
+  const {investigations}=await import('../../src/degree/investigations')
+  const {readiness}=await import('../../src/degree/readiness')
+  for(const [label,files] of [
+    ['Study',weeks],
+    ['Investigations',investigations],
+    ['Prerequisites',readiness],
+    ['Exams',papers.filter(p=>p.current)]
+  ] as const){
+    let n=0,longest=0,shortest=0,expected=0,variance=0
+    for(const row of files){
+      const data=await row.read()
+      const tasks=Array.isArray(data)?data.flatMap(r=>r.checks):'tasks' in data?data.tasks:
+        'practice' in data?data.practice:data.questions.map(q=>q.task)
+      for(const q of tasks){
+        if(q.kind!=='choice')continue
+        const sizes=q.options.map(o=>o.text.length)
+        const chance=1/sizes.length
+        const credit=(len:number)=>sizes[q.correct]===len?1/sizes.filter(s=>s===len).length:0
+        n++
+        longest+=credit(Math.max(...sizes))
+        shortest+=credit(Math.min(...sizes))
+        expected+=chance
+        variance+=chance*(1-chance)
+      }
+    }
+    // Split ties uniformly. This is an editorial signal across the bank.
+    // Item coverage and key validity have separate independent tests.
+    assert(n>=100)
+    const pct=(s:number)=>(s*100/n).toFixed(1)+'%'
+    t.diagnostic(label+' · '+n+' choices · longest '+pct(longest)+' · shortest '+pct(shortest)+' · chance '+pct(expected))
+    assert(Math.max(longest,shortest)<expected+3*Math.sqrt(variance),label+' has a length cue. Review the explanations and distractors.')
+  }
+})

@@ -25,7 +25,7 @@ export default {
   },
   tasks:[
     num('Using the displayed data, estimate the projection of the second column of J onto n.',
-      'Second column lateral gain in mm per radian','',6,0.01,
+      'Second column lateral gain','mm/rad',6,0.01,
       'Reverse the second joint alone. Divide the velocity change by the signed change in rate, then take a dot product.',[
       t('The second-joint difference gives (−60, 90) mm/s per rad/s. The projection onto n is 0.8 times −60 plus 0.6 times 90, or 6 mm per radian.'),
       t('The first-joint difference gives (−180, 240) mm per radian and has zero projection onto n.'),
@@ -53,7 +53,7 @@ export default {
     ]),
     decide('Which change addresses the missed 18 mm/s command at this pose under the fitted model?',[
       ['Increase only the first joint’s speed limit.','That joint supplies no lateral speed in the fitted map.'],
-      ['Reduce the lateral command or change pose and identify the new map.','The requested rate of joint 2 is 3 rad/s, above its available speed.'],
+      ['Reduce lateral demand to the attainable value.','The requested rate of joint 2 is 3 rad/s, above its available speed.'],
       ['Declare that all lateral motion is impossible.','The two independent columns give a finite lateral gain. The problem is directional capacity at this speed.']
     ],1,
       'Find the joint rates that the requested velocity would need before imposing the speed limits.',[

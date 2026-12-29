@@ -12,7 +12,7 @@ export default {
   workshop:'03-01',
   sections:[
     {title:'Specify the body before the vector',steps:[
-      {text:'A cable joins a lug A on a machine to an anchor B. To describe the force on the machine, start at A and look toward B. A taut cable pulls its end in that direction. The same cable pulls on the anchor in the opposite direction. Reversing the endpoints silently changes which body receives the load.'},
+      {text:'A cable joins a lug A on a machine to an anchor B. To describe the force on the machine, start at A and look toward B. Assume a straight cable with negligible weight and no load between its ends. It pulls the lug toward B and the anchor toward A. A sagging cable instead pulls each end along the local tangent. Reversing the endpoints silently changes which body receives the load.'},
       {text:'Subtract coordinates in one frame and one unit of length. Divide the difference vector by its length to obtain a dimensionless unit vector. Multiplying by a positive tension T restores force units.',math:String.raw`\mathbf d=\mathbf r_B-\mathbf r_A,\quad \hat{\mathbf u}_{AB}=\frac{\mathbf d}{\|\mathbf d\|},\quad \mathbf F_A=T\hat{\mathbf u}_{AB}`},
       {text:'Distance cancels from the direction. A drawing in millimeters and a survey in meters give the same direction after consistent conversion. Coincident endpoints give no direction and require additional geometry.'},
       {text:'The components of a unit vector are its cosines with the positive axes. A negative component indicates an obtuse angle to that axis. Add their squares as a check. A value far from one often signals an omitted coordinate.'},
@@ -39,11 +39,11 @@ export default {
       {text:'Let H be the rightward cable tension and T the diagonal one. Only the diagonal cable can supply the vertical component.',math:String.raw`0.8T=400\,\mathrm N,\qquad H+0.6T=150\,\mathrm N`},
       {text:'The diagonal requires 500 N and already supplies 300 N horizontally. The solution H = −150 N would require the horizontal cable to push. This arrangement is infeasible.'},
       {text:'A leftward horizontal cable with 150 N tension would supply the missing component. A suitable compression member on the right could also exert that leftward force.'},
-    ],check:'The projection of the desired force onto the diagonal is 410 N. The actual 500 N coefficient accounts for the other member’s nonzero projection.'},
+    ],check:'The requested force projects to 150(0.6) + 400(0.8) = 410 N along the diagonal. The proposed replacement cable pulls left, contributing −150(0.6) = −90 N along that same line. Adding this to 500 N explains the 410 N projection.'},
   ],
   practice:[
     {kind:'number',label:'Signed y component',unit:'N',value:-480,abs:0.2,
-      prompt:'A taut cable runs from A = (100, 350, 40) mm to B = (250, 150, 640) mm. The tension is 1560 N. What is the signed y component of its force on A?',
+      prompt:'A straight cable of negligible weight runs from A = (100, 350, 40) mm to B = (250, 150, 640) mm. Its tension is 1560 N. What is the signed y component of its force on A?',
       hint:'Subtract A from B before normalizing. Include the depth coordinate in the length.',
       slips:[{value:480,feedback:'This sign would describe the cable acting on B. Look from A toward the anchor.'},{value:-1248,feedback:'That direction uses only the projection onto the x–y plane. Include the 600 mm depth change.'}],
       solution:[
@@ -83,12 +83,12 @@ export default {
     deliverables:[
       'For each anchor, give the signed axial projection per newton of tension, required tension, transverse magnitude and signed y component. Identify feasible routings.',
       'A slot allows the y coordinate of A to move toward zero while x and z stay fixed. Find the least movement that meets the y limit and check the other two limits there.',
-      'Compare C with moving A by 0.200 m toward zero in y. Recommend a route if the priority is minimum transverse magnitude. State what else would be needed to assess moments on the machine.',
+      'For the final choice, compare only C and A moved exactly 0.200 m toward zero in y. Recommend the one with the smaller transverse magnitude. State what else would be needed to assess moments on the machine.',
     ],
     review:[
       {text:'The guide unit vector is (0.6, 0, 0.8). Projection factors for A, B and C are 14/15, 1/3 and 0.8. Divide 900 N by each. Tensions are 964.29, 2700 and 1125 N.'},
       {text:'Transverse magnitudes are about 346.19, 2545.58 and 675 N. The y components are −321.43, +1800 and zero N. Only C satisfies every limit in the original set.'},
-      {text:'For A with variable y in meters, the required force vector in newtons is 900 times (2, y, 2) divided by 2.8. The y limit permits |y| ≤ 0.93333 m. Move at least 1/15 m toward zero. At equality the tension is about 957.36 N and the transverse force about 326.39 N.'},
+      {text:'For A the unscaled direction (2, y, 2) has projection 2(0.6) + 2(0.8) = 2.8 along the guide for every y, with coordinates in meters. To give a 900 N projection, multiply that direction by 900/2.8. Thus |Fᵧ| = 900|y|/2.8 in newtons, so |y| ≤ 14/15 m, about 0.93333 m. Move at least 1/15 m toward zero. At equality the tension is about 957.36 N and the transverse force about 326.39 N.'},
       {text:'A 0.200 m move gives about 944.80 N tension, 287.49 N transverse magnitude and −257.14 N along y. Prefer the moved A under the stated priority. To assess machine moments, locate the reference point and other attachment or support points relative to the lug.'},
     ],
   },

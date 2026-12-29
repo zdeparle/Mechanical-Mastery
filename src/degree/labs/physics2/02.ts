@@ -86,14 +86,14 @@ export default {
       [[1650, 'The paired sum includes the same background twice.']],
     ),
     decide(
-      'Which action follows from the held pairs?',
+      'What action follows from the reserved pairs of probe readings?',
       [
         [
           'Reverse the charge correction because the upper probe changed sign.',
           'A background can overwhelm the negative sheet field at one face.',
         ],
         [
-          'Keep the correction and log a background shift.',
+          'Keep the correction because the field jump still fits.',
           'The held jumps remain within the original gate while the pair means rise.',
         ],
         [

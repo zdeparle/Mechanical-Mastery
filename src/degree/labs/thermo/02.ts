@@ -4,7 +4,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'Do two property channels describe the same boiling state?',
   question:'A simulator logs specific volume and specific enthalpy during evaporation and condensation. Both channels put every row inside the saturation dome, yet their quality estimates disagree. Can a sample delay explain the record?',
-  predict:'Predict how a one-sample delay would affect the sign of an apparent enthalpy error as the vapor fraction first rises and then falls. How would a constant sensor offset behave?',
+  predict:'At fixed saturation pressure, take the gap as enthalpy inferred from the current volume minus logged enthalpy. If the enthalpy channel lags by one sample, what sign do you expect as vapor fraction rises, then falls? How would a constant offset behave?',
   context:[
       t('Use a synthetic pure fluid at one fixed saturation pressure. Treat each recorded state as an equilibrium liquid-vapor mixture. The saturated specific volumes are 0.001 and 0.081 m³/kg. The corresponding enthalpies are 200 and 400 kJ/kg. These exercise endpoints are exact.'),
       t('At one pressure, every mixture property listed here must give the same vapor mass fraction x when the channels refer to the same material at the same instant. Convert each channel independently.',String.raw`x_v=\frac{v-v_f}{v_g-v_f},\qquad x_h=\frac{h-h_f}{h_g-h_f}`),

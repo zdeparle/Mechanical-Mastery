@@ -48,8 +48,8 @@ export default {
     {kind:'choice',correct:0,options:[
         {text:'Mean stress rises and amplitude stays fixed.',feedback:'Equal endpoint increments change their average and cancel in their difference.'},
         {text:'Amplitude rises and mean stress stays fixed.',feedback:'A change in stroke could change the range. Here the shim translates the entire cycle.'},
-        {text:'Both stay fixed because the spring dimensions are unchanged.',feedback:'The same spring operates between two larger forces after shimming.'},
-      ],prompt:'A 2 mm shim compresses a linear spring further throughout a fixed stroke. Both settings retain contact and remain clear of coil contact. Which coordinate moves on a fatigue diagram?',hint:'Write the change at each endpoint of travel.',
+        {text:'Amplitude and mean both stay fixed.',feedback:'The same spring operates between two larger forces after shimming.'},
+      ],prompt:'A 2 mm shim adds 2 mm compression throughout a fixed stroke of a linear spring. Both settings maintain contact without coil bind. What happens to the mean and amplitude of nominal stress?',hint:'Write the change at each endpoint of travel.',
       solution:[
         {text:'The shim adds twice the rate in newtons when the rate is expressed in N/mm.'},
         {text:'The stress increment has the same sign and magnitude at both endpoints.'},

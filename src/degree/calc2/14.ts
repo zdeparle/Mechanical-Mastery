@@ -293,16 +293,16 @@ export default {
         'A proposed cubic formula has a proven error ceiling of 0.003 over a range with tolerance 0.002. What follows from this evidence alone?',
       options: [
         {
-          text: 'The formula fails at every point.',
+          text: 'The full range has been shown to fail.',
           feedback:
-            'A ceiling provides no lower error guarantee. The polynomial matches its function exactly at the expansion center.',
+            'An upper bound supplies no lower bound on the error. Both a smaller true maximum and an actual violation are compatible with this ceiling.',
         },
         {
-          text: 'It is acceptable because both numbers are small.',
+          text: 'The full range has been shown to pass.',
           feedback: 'The requested tolerance is specific. The current evidence allows error above it.',
         },
         {
-          text: 'The result is undecided. Seek a tighter bound or a counterexample.',
+          text: 'Compliance remains undecided.',
           feedback: 'A sufficient upper bound and evidence of actual failure are different claims.',
         },
       ],

@@ -12,7 +12,7 @@ export default {
     ],
   record:{
     title:'Two clock marks and seven deliveries',
-    method:'Synthetic timestamps come from an affine clock pair and deliberately varied one-way delays. Calibration marks represent simultaneous events, with no transmission delay. Use displayed times as exact in the first comparison. Calibrate on both marks, then test the seven packet deliveries.',
+    method:'Synthetic timestamps come from an affine clock pair and deliberately varied one-way delays. Calibration marks represent simultaneous events, with no transmission delay. Use displayed times as exact in the first comparison. Use both marks for an offline reconstruction of the seven deliveries. The last mark occurs after the controller decisions.',
     columns:['Kind', 'Sensor S (ms)', 'Controller T (ms)'],
     rows:[
       [0,0,5],
@@ -28,7 +28,7 @@ export default {
   },
   tasks:[
     num('What is the fitted conversion slope minus one, expressed in parts per million?',
-      'Clock slope error in parts per million','',100,0.05,
+      'Clock slope error','ppm',100,0.05,
       'Subtract the two clock marks before taking a ratio. The offset disappears.',[
       t('The sensor advances 20000 ms while the controller advances 20002 ms. Their interval ratio is 1.0001.'),
       t('Subtract one and multiply by a million to get +100 parts per million. The first mark fixes the origin offset at 5 ms.'),
@@ -41,7 +41,7 @@ export default {
       'Sort the packet rows by receipt. An older measurement arrives just before the first selection.',[
       t('The selected sensor times are 9999, 10001 and 10002 ms. At the first selection, an older sample received at 10006.95 ms replaces a newer one received at 10006.75 ms.'),
       t('The three ages at use are 2.2001, 1.6999 and 2.1998 ms. The first is the largest.'),
-    ],'The first packet’s receipt-to-use time is only 0.25 ms. Most of its age had already accumulated in transit.',[
+    ],'The first packet selected by arrival waits only 0.25 ms from receipt to use. Most of its age had already accumulated in transit.',[
       [2.0001,'This is the age at selection. Add the known delay between selection and use.'],
       [1.6999,'That maximum uses the newest sensor timestamp, even when an older packet arrives later.']
     ]),
@@ -57,7 +57,7 @@ export default {
     decide('Which policy satisfies the stated motion allowance at all three uses under the nominal timing model?',[
       ['Both, since each policy has fresh arrivals before every decision.','The old packet at the first selection has already aged by about 2 ms when selected.'],
       ['Only the greatest source timestamp policy passes this record.','Its bound is about 1.020 mm. The last-arrival policy reaches about 1.320 mm.'],
-      ['Neither, because packet delays must be identical to use a sensor timestamp.','The fitted clock relation maps each acquisition into controller time despite variable transit delay.']
+      ['Neither, since variable delay invalidates source timestamps.','The fitted clock relation maps each acquisition into controller time despite variable transit delay.']
     ],1,
       'Compare each worst-case displacement with 1.05 mm. Packet arrival order can differ from acquisition order.',[
       t('The last-arrival policy would exceed the allowance at the first and third updates. The other policy remains within it on all three.'),

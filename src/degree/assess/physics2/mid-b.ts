@@ -107,7 +107,7 @@ export default {
         {text:'Positive reading, with extra electrons on the −y edge',feedback:'Electrons drift along −x. Their magnetic force points toward −y, lowering the potential on that edge.'},
         {text:'Negative reading, with extra electrons on the +y edge',feedback:'The electron charge reverses the direction of the velocity cross field product. Use the electron drift velocity as well.'},
         {text:'Positive reading, with extra electrons on the +y edge',feedback:'A buildup of electrons would lower the potential on the +y edge and would give the opposite sign of the stated reading.'},
-        {text:'Zero reading because the transverse force eventually balances',feedback:'A nonzero electrostatic field supplies the balancing force. Its potential difference remains measurable.'},
+        {text:'Zero reading at transverse force balance',feedback:'A nonzero electrostatic field supplies the balancing force. Its potential difference remains measurable.'},
       ],
       hint:'Use signed electron velocity in the cross product. At steady drift, the electric field must cancel the magnetic term per unit charge.',
       solution:[
@@ -149,7 +149,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A conducting track has a positive temperature coefficient of resistance. Compare two ideal sources, one holding current fixed and the other holding voltage fixed. Initially they give the same Joule heating. If resistance rises by a small amount after external warming, what happens to the generated electrical power in each case?',
+      prompt:'A conducting track with positive temperature coefficient is tested with fixed current and then with fixed voltage. Both tests start at the same nonzero Joule heating power. External warming raises the resistance slightly. How does electrical heating change?',
       correct:2,
       options:[
         {text:'It rises under both sources because resistance rises.',feedback:'At fixed voltage the same resistance increase reduces current, and the output follows V²/R.'},

@@ -12,7 +12,7 @@ export default {
         {text:'Increase the number of encoder counts reported per shaft revolution.',feedback:'Finer shaft readout cannot measure relative motion within the mask holder.'},
         {text:'Compare the controller target with the motor encoder during an unloaded rotation.',feedback:'An unloaded motor test excludes the mask and its attachment.'},
         {text:'Use the shaft radius for every angular displacement conversion.',feedback:'An angular error produces different arc displacements at the shaft and the star opening.'},
-        {text:'Measure the opening against the fixed display datum under representative loads and repeated seating while also recording shaft angle.',feedback:'The paired observations can reveal relative mask motion hidden from a central encoder.'},
+        {text:'Check the rim opening against the display datum under load after reseating.',feedback:'The paired observations can reveal relative mask motion hidden from a central encoder.'},
       ],
       hint:'Follow the actual position loop from the fixed viewing window to the star opening.',
       solution:[
@@ -71,7 +71,7 @@ export default {
       prompt:'A simulated exhibit supervisor accepts a mask index only after seeing a fresh position edge for the active request. The controller resets with a stale completion flag still stored. The preliminary review requires a test of this single fault. Which observation would most directly demonstrate that a stale completion is contained?',
       correct:0,
       options:[
-        {text:'Inject a stale completion from the preceding request in the model, withhold the fresh edge and verify the active request remains unaccepted.',feedback:'The adverse test isolates the stated stale state and observes the required invariant.'},
+        {text:'Present the stale flag without a new edge and verify no acceptance.',feedback:'The adverse test isolates the stated stale state and observes the required invariant.'},
         {text:'Command a nominal move and check that the motor reaches its final angle.',feedback:'A correct nominal move does not challenge acceptance without fresh evidence.'},
         {text:'Check that two displays show the stored completion flag identically.',feedback:'Identical displays can share the same stale source. Agreement does not establish freshness.'},
         {text:'Use the first accepted event after reset to define which request was valid.',feedback:'This infers the intended identity from the output under test and could conceal an erroneous acceptance.'},
@@ -119,8 +119,8 @@ export default {
       correct:1,
       options:[
         {text:'Subtract 6 s from the elapsed duration and ignore the delayed confirmation.',feedback:'Both timestamps include the same fixed offset. Their difference removes it.'},
-        {text:'The common offset cancels, while the reported interval can exceed the true button-to-confirmation interval by up to 40 ms.',feedback:'Only the confirmation endpoint carries the stated variable positive logging delay.'},
-        {text:'The confirmation delay necessarily cancels because the same clock records both events.',feedback:'The endpoints are time-stamped at different stages of their respective processes.'},
+        {text:'The clock offset cancels and the delay adds 0 to 40 ms.',feedback:'Only the confirmation endpoint carries the stated variable positive logging delay.'},
+        {text:'The confirmation delay cancels since both events use the same clock.',feedback:'The endpoints are time-stamped at different stages of their respective processes.'},
         {text:'The duration may be 40 ms too short because the logging task is delayed.',feedback:'A positive delay on the ending event increases the recorded difference.'},
       ],
       hint:'Write each displayed timestamp as physical event time plus offset and any endpoint-specific delay.',
@@ -150,10 +150,10 @@ export default {
       prompt:'A carousel review package gives passing lamp-temperature results for revision C. Revision D substitutes a lamp of equal input power but different optical distribution and changes the mask coating. The approved review rule requires a valid worst-case absorbed-energy bound for the installed configuration. Which disposition is justified?',
       correct:2,
       options:[
-        {text:'Transfer the result directly because nameplate electrical power is the same.',feedback:'Spatial optical intensity and absorptance can alter local heating at the same input power.'},
-        {text:'Reject all earlier mechanical and scheduling work automatically.',feedback:'Unchanged evidence may still apply if its assumptions are traced to the new configuration.'},
-        {text:'Reopen the local heating comparison with the new spatial distribution, coating and duty, retaining the older data as revision-C evidence.',feedback:'The changed inputs directly affect absorbed power, so applicability of the heat result needs a new demonstration.'},
-        {text:'Lower the reporting precision of the temperatures so the two configurations appear equivalent.',feedback:'Changing displayed precision cannot establish the missing physical bound.'},
+        {text:'Use the matching nameplate input power to approve the change.',feedback:'Spatial optical intensity and absorptance can alter local heating at the same input power.'},
+        {text:'Discard the earlier mechanical analysis and scheduling work.',feedback:'Unchanged evidence may still apply if its assumptions are traced to the new configuration.'},
+        {text:'Recalculate heating for the new light pattern, coating and duty.',feedback:'The changed inputs directly affect absorbed power, so applicability of the heat result needs a new demonstration.'},
+        {text:'Reuse the earlier bound if the temperatures round to the same degree.',feedback:'Changing displayed precision cannot establish the missing physical bound.'},
       ],
       hint:'Trace the path from electrical power through the local illuminated area to absorption and heat loss.',
       solution:[
@@ -165,7 +165,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'Each museum presentation records 180 light samples per second for 45 s. Each sample occupies 12 bytes. A separate frame header of 48 bytes is added once per complete second and a 240-byte record closes the presentation. Ignore compression and storage overhead. What is the minimum buffer size for one complete presentation in decimal kB, with 1 kB = 1000 bytes?',
-      label:'Required buffer (kB)', unit:'', value:99.6, abs:0.005,
+      label:'Required buffer', unit:'kB', value:99.6, abs:0.005,
       slips:[
         {value:97.2,feedback:'The sample payload needs this much space. Add 45 frame headers and the closing record.'},
         {value:99.36,feedback:'The closing record uses another 240 bytes after the last frame.'},
@@ -179,7 +179,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'number',
-      prompt:'A mask support turns elastically by +0.50 mrad under a specified load. The point of interest is 180 mm from the pivot. A rigid-body shift of −0.040 mm occurs in the same measured coordinate. Positive rotation moves the point toward positive displacement. Assuming small rotations, find the signed net displacement.',
+      prompt:'A mask support turns elastically by +0.50 mrad under a specified load. The point of interest is 180 mm from the pivot axis. Measure along the tangent to its motion at the unloaded position. A rigid-body shift of −0.040 mm occurs in the same measured coordinate. Positive rotation moves the point toward positive displacement. Assuming small rotations, find the signed net displacement.',
       label:'Net displacement', unit:'μm', value:50, abs:0.05,
       slips:[
         {value:130,feedback:'This adds the two magnitudes as an adverse bound. The specified signed translation opposes the rotational contribution.'},
@@ -187,6 +187,7 @@ export default {
       ],
       hint:'Use the stated lever arm in a signed displacement sum rather than a worst-case absolute sum.',
       solution:[
+        {text:'The point moves on a circular arc. Its projection on the initial tangent is the radius times the sine of the rotation. At half a milliradian the sine is nearly equal to the angle expressed in radians.',math:String.raw`\Delta x_{\rm rot}=r\sin\theta\approx r\theta,\qquad 0.50\ \mathrm{mrad}=0.00050\ \mathrm{rad}`},
         {text:'The angular displacement contribution is',math:String.raw`r\theta=180(0.50\cdot10^{-3})=+0.090\ \mathrm{mm}`},
         {text:'Combine with the measured translation.',math:String.raw`e=0.090-0.040=+0.050\ \mathrm{mm}=50\ \mu\mathrm m`},
       ],
@@ -200,7 +201,7 @@ export default {
         {text:'Both concepts are acceptable because each satisfies one of the requirements.',feedback:'The design has to satisfy both requirements at the same operating condition.'},
         {text:'The second concept is proved infeasible because it lacks viewing data.',feedback:'Absent evidence leaves the angle unresolved. A representative optical test can close that question.'},
         {text:'The first concept is feasible if its two best separate operating points are reported side by side.',feedback:'A power comparison and viewing comparison at incompatible settings do not establish simultaneous compliance.'},
-        {text:'The first concept as specified has no compliant point. The second remains open until its viewing angle is tested at an allowed power.',feedback:'This separates an incompatible pair of constraints from a missing observation.'},
+        {text:'The first fails, leaving the second open for an angle test at permitted power.',feedback:'This separates an incompatible pair of constraints from a missing observation.'},
       ],
       hint:'Ask whether one operating condition can provide both outcomes and what evidence exists at that condition.',
       solution:[
@@ -245,7 +246,7 @@ export default {
       correct:1,
       options:[
         {text:'Accept every cassette with the right outer contour and inspect no opening location.',feedback:'A correct outer contour need not establish the opening’s position relative to the installed locating features.'},
-        {text:'Seat the part on a datum fixture reproducing the pin and flat stop, then measure opening location in the service direction with a stated comparison bound.',feedback:'The measurement loop reproduces the constraints that place the opening in the installed exhibit.'},
+        {text:'Gauge the opening from the pin and stop with a stated error bound.',feedback:'The measurement loop reproduces the constraints that place the opening in the installed exhibit.'},
         {text:'Inspect from the cosmetic edge alone and assume the nominal pin location.',feedback:'Unmeasured variation between the edge and pin can enter the installed coordinate.'},
         {text:'Check one successful assembly and declare the entire fabrication process capable.',feedback:'A successful pairing tests that pair. Process capability needs a representative distribution and stable measurement process.'},
       ],
@@ -273,13 +274,13 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'The carousel drive can index correctly at constant speed, yet slips a timing deadline on short moves. A speed command must start and end at rest and the drive has a finite acceleration cap. Which preliminary analysis can distinguish a short-move limit from a control delay?',
+      prompt:'A carousel drive holds a constant test speed accurately but misses a deadline on short indexes. Each index must start and end at rest under speed and acceleration limits. Which preliminary analysis can distinguish a motion limit from a control delay?',
       correct:0,
       options:[
-        {text:'Compute the fastest acceleration-limited motion from the actual angular distance, then compare time-stamped command, motion and completion events against it.',feedback:'The profile bound and the event timeline distinguish unavoidable motion time from delay outside motion.'},
+        {text:'Compare command and motion times with the fastest allowed profile.',feedback:'The profile bound and the event timeline distinguish unavoidable motion time from delay outside motion.'},
         {text:'Use distance divided by maximum speed as the exact time for every index.',feedback:'A finite ramp from rest reduces the average speed, especially for a move too short to reach the cap.'},
         {text:'Double the number of reported encoder digits and retain the original timing estimate.',feedback:'Display precision does not allocate time to acceleration or communication.'},
-        {text:'Assign all excess time to the host controller because a steady-speed test passed.',feedback:'A steady-speed test omits transient motion and cannot isolate a host delay.'},
+        {text:'Use the steady-speed result to attribute the delay to the host.',feedback:'A steady-speed test omits transient motion and cannot isolate a host delay.'},
       ],
       hint:'Check whether reaching and leaving the speed cap fits inside the commanded travel.',
       solution:[
@@ -298,6 +299,7 @@ export default {
       ],
       hint:'Partition challenges by reference condition before applying conditional independence.',
       solution:[
+        {text:'Separate challenges with a failed reference from those with a healthy one. Failure of the shared reference makes both local results useless. Only within the healthy branch can the independent local miss probabilities be multiplied.',math:String.raw`P(\text{both miss})=P(F)\cdot1+P(F^c)\,P(\text{both miss}\mid F^c)`},
         {text:'The common failure contributes 0.04. Otherwise both local channels must miss.',math:String.raw`P(M_1\cap M_2)=0.04+0.96(0.08)(0.10)`},
         {text:'Convert to percent.',math:String.raw`100P=4.768\%`},
       ],

@@ -150,19 +150,19 @@ print(changes)`,
     {
       kind: 'choice',
       prompt:
-        'A regression includes an intercept and both the length in meters and the same length in millimeters as independent columns. What is the identification problem?',
+        'A regression includes an intercept and two predictors representing the same length in metres and in millimetres. What identification problem follows?',
       hint: 'Express one predictor column as a multiple of another.',
       options: [
         {
-          text: 'The extra column necessarily doubles the sample count.',
+          text: 'The new predictor doubles the sample count.',
           feedback: 'A new column supplies no new observations.',
         },
         {
-          text: 'The two separate slopes cannot be uniquely inferred.',
+          text: 'The separate slopes are not identifiable.',
           feedback: 'The second predictor is exactly 1000 times the first, giving redundant columns.',
         },
         {
-          text: 'The fit guarantees a better physical law.',
+          text: 'The extra predictor guarantees better predictions.',
           feedback: 'Duplicated measurements provide no independent variation.',
         },
       ],

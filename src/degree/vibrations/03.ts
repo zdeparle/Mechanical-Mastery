@@ -54,10 +54,10 @@ export default {
         {text:'Dividing ln(4) by four gives 0.34657.'},
       ],check:'Over two cycles the predicted amplitude factor is exp(−2δ) = 0.50.'},
     {kind:'choice',correct:0,options:[
-        {text:'Measure the static displacement under a known force increment.',feedback:'Doubling stiffness halves this incremental static motion.'},
+        {text:'Record static deflection under a known force.',feedback:'Doubling stiffness halves this incremental static motion.'},
         {text:'Record another ten cycles at the same release condition.',feedback:'The normalized motion equation is unchanged for every time.'},
         {text:'Release both from twice the original initial displacement.',feedback:'In the same linear model both responses scale up by the same factor.'},
-      ],prompt:'A free decay with a known initial position and zero velocity matches two candidate oscillators exactly. Their masses, stiffnesses and damping coefficients differ by a common factor of two. Which new test can distinguish them?',hint:'Find a measurement that has an independent force or inertia scale.',
+      ],prompt:'Two linear spring–mass–damper models fit the same free decay from rest at a known offset. One doubles mass, stiffness and damping together relative to the other. Which test can distinguish them?',hint:'Find a measurement that has an independent force or inertia scale.',
       solution:[
         {text:'Dividing the free equation by mass leaves identical coefficients in both candidates.'},
         {text:'The known static force is absent from that homogeneous equation. Its extension measurement identifies stiffness separately.'},

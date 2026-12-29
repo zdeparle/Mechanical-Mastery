@@ -66,7 +66,7 @@ export default {
           math: String.raw`\langle S_N^2\rangle=(a_0/2)^2+\tfrac12\sum_{n=1}^N(a_n^2+b_n^2)`,
         },
         {
-          text: 'The mean squared error equals the original mean square minus this captured amount. A small root-mean-square error may coexist with large local error near a switch. Match the measure of accuracy to the physical decision.',
+          text: 'The omitted part f − S_N is orthogonal to every retained mode. In the square of f = S_N + (f − S_N), the mean cross term therefore vanishes. The mean squared error equals the original mean square minus the captured amount. A small root-mean-square error may coexist with large local error near a switch. Match the measure of accuracy to the physical decision.',
         },
       ],
     },
@@ -145,7 +145,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'An initial temperature profile lies on a rod with zero heat flux at both ends. In a uniform rod, which spatial basis directly satisfies those two homogeneous derivative conditions?',
+        'A uniform rod on [0, L] is insulated at both ends. Which family both satisfies the zero-slope conditions mode by mode and spans general smooth insulated profiles with arbitrary mean?',
       hint: 'Differentiate each proposed mode with respect to position.',
       options: [
         {
@@ -153,11 +153,11 @@ export default {
           feedback: 'The derivative contains sin(nπx/L), zero at both ends. The constant carries the mean.',
         },
         {
-          text: 'Only sin(nπx/L), n ≥ 1.',
+          text: 'The sines sin(nπx/L), n ≥ 1.',
           feedback: 'These modes prescribe endpoint values rather than endpoint derivatives.',
         },
         {
-          text: 'Only cosine terms with odd n, excluding the constant.',
+          text: 'The cosines cos(nπx/L) for odd n.',
           feedback: 'That set cannot represent an arbitrary mean or all zero-slope profiles.',
         },
       ],
@@ -205,13 +205,13 @@ export default {
         },
       ],
       prompt:
-        'A force is 3 + 4 cos θ + 3 sin(2θ) N over a full 2π cycle. Find its root-mean-square value to three decimals.',
+        'A force is 3 + 4 cos θ + 3 sin(2θ) N, where phase θ advances uniformly through 2π each cycle. Find its time root-mean-square value over one cycle to three decimals.',
       hint: 'The cross products have zero mean over one full cycle.',
       solution: [
         { text: 'Mean square is 3² + (4² + 3²)/2 = 21.5 N². Taking the square root gives about 4.637 N.' },
       ],
       check:
-        'The RMS magnitude exceeds the absolute mean of 3 N because the oscillating terms have nonzero energy.',
+        'The RMS magnitude exceeds the absolute mean of 3 N because the oscillating terms contribute 12.5 N² to the mean square. Mechanical energy would require information about the motion as well.',
     },
     {
       kind: 'choice',
@@ -220,15 +220,15 @@ export default {
       hint: 'Separate the width of the affected region from its maximum overshoot.',
       options: [
         {
-          text: 'Each partial sum reproduces the discontinuity exactly.',
+          text: 'Each finite sum recovers the jump exactly.',
           feedback: 'Finite trigonometric sums are continuous.',
         },
         {
-          text: 'The overshoot concentrates closer to the switch even while its peak remains appreciable.',
+          text: 'Overshoot persists in a narrowing region.',
           feedback: 'A shrinking oscillatory region is consistent with persistent maximum overshoot.',
         },
         {
-          text: 'The largest error anywhere must shrink to zero.',
+          text: 'The largest local error tends to zero.',
           feedback: 'Uniform convergence of continuous functions to a discontinuous limit is impossible.',
         },
       ],
@@ -252,13 +252,13 @@ export default {
     ],
     review: [
       {
-        text: 'The rotation frequency is 10 Hz. Subtracting the mean 3 N·m leaves an odd square wave of amplitude 3 N·m. Its nonzero coefficients are 12/(nπ) N·m at odd n. The first three occur at 10, 30 and 50 Hz.',
+        text: 'The rotation frequency is 10 Hz. Subtracting the mean 3 N·m leaves an odd square wave of amplitude 3 N·m. Its nonzero coefficients are 12/(nπ) N·m at odd n. The first three amplitudes are 12/π, 4/π and 12/(5π) N·m at 10, 30 and 50 Hz, respectively. The second and fourth harmonics vanish.',
       },
       {
         text: 'The torque mean square is 18 (N·m)², so RMS torque is √18 ≈ 4.243 N·m. Keeping the mean and fundamental captures 9 + 72/π². The RMS error is √(9 − 72/π²) ≈ 1.306 N·m.',
       },
       {
-        text: 'The third harmonic lies at 30 Hz and has amplitude 4/π N·m. At release the series approaches 3 N·m. Shaft displacement requires a transfer function or equivalent inertia, damping, stiffness and output definition.',
+        text: 'The third harmonic lies at 30 Hz and has amplitude 4/π N·m. At release θ = π. Each sine vanishes there, so every finite sum that retains the mean already gives 3 N·m, also the midpoint limit. Near release the oscillations can remain large. Shaft displacement requires a transfer function or equivalent inertia, damping, stiffness and output definition.',
       },
     ],
   },

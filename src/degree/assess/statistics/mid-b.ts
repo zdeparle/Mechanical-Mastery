@@ -11,7 +11,7 @@ export default {
       options:[
         {text:'The three small spreads establish equally accurate mean readings.',feedback:'Repeatability alone does not control offset. A tightly repeated reading can remain biased.'},
         {text:'Thirty readings represent thirty independent transducers from production.',feedback:'Repeated use of one device supplies repeated readings from that device, not new independent devices.'},
-        {text:'Increasing the number of readings must eliminate the offset on A.',feedback:'Averaging independent zero-mean noise reduces random scatter. A persistent additive shift remains.'},
+        {text:'Collecting more readings removes the observed offset on A.',feedback:'Averaging independent zero-mean noise reduces random scatter. A persistent additive shift remains.'},
         {text:'A may combine good repeatability with a systematic offset at this reference point.',feedback:'A stable displacement of the center can coexist with low scatter. Additional references would test whether the offset changes across the range.'},
       ],
       hint:'Separate the mean error from the variation around that mean. Identify the object being sampled independently.',
@@ -75,7 +75,7 @@ export default {
         {text:'They are independent because positive and negative positions balance.',feedback:'The magnitude of X completely determines Y. For example Y below 0.25 forces the magnitude of X below 0.5.'},
         {text:'Their covariance is zero even though Y is determined by X.',feedback:'The odd moments vanish by symmetry. Zero covariance does not remove nonlinear dependence.'},
         {text:'Their correlation is exactly one because the relation has no noise.',feedback:'Perfect positive linear correlation requires an increasing affine relation. The square folds the two signs together.'},
-        {text:'Their covariance is positive because Y is always nonnegative.',feedback:'Covariance uses a centered cross-product. The sign of Y by itself cannot determine it.'},
+        {text:'Their covariance is positive because Y is nonnegative.',feedback:'Covariance uses a centered cross-product. The sign of Y by itself cannot determine it.'},
       ],
       hint:'Use symmetry to compute the first and third moments. Then check what a known value of X implies about Y.',
       solution:[
@@ -167,7 +167,7 @@ export default {
       prompt:'A proposed control limit uses a normal approximation to the number of failed checks in 100 independent trials at a fixed failure probability of 0.002. The limit concerns a rare upper-tail event. What is the strongest approach here?',
       correct:2,
       options:[
-        {text:'Use the normal approximation because the trial count exceeds 30.',feedback:'The shape depends on the success probability too. The expected count is far below one.'},
+        {text:'Apply a normal approximation above 30 trials.',feedback:'The shape depends on the success probability too. The expected count is far below one.'},
         {text:'Model the count by a normal distribution with mean 100 and variance 0.002.',feedback:'Those are trial count and probability. They are not the count distribution’s mean and variance.'},
         {text:'Compute the binomial tail directly under the stated model.',feedback:'The exact discrete model is available. Its mass is heavily concentrated near zero, where a continuous symmetric approximation can mislead.'},
         {text:'Replace the rare-event probability by 0.5 to obtain a symmetric reference count.',feedback:'Changing the event probability changes the physical model and the tail being estimated.'},

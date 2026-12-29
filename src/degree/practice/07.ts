@@ -152,7 +152,7 @@ print([sum(row) for row in schedules], for_tax)`,
       hint: 'Separate the purchase payment from the deduction used to calculate tax.',
       options: [
         {
-          text: 'Keep the deduction in taxable income and remove the extra cash expense.',
+          text: 'Apply depreciation in the tax calculation only.',
           feedback:
             'The purchase has already been paid. The annual deduction affects cash through its tax effect.',
         },
@@ -200,15 +200,15 @@ print([sum(row) for row in schedules], for_tax)`,
       hint: 'A tax effect depends on both eligibility and timing.',
       options: [
         {
-          text: 'Only the age of the equipment.',
+          text: 'The installation date and age of the sold equipment.',
           feedback: 'Age may affect a depreciation schedule but does not specify when a loss can be used.',
         },
         {
-          text: 'The applicable loss treatment, rate and time of any usable offset.',
+          text: 'Loss treatment, tax rate and timing of any offset.',
           feedback: 'These determine the amount and date of tax cash flows.',
         },
         {
-          text: 'Only the annual depreciation of a replacement.',
+          text: 'The depreciation schedule for its replacement.',
           feedback: 'That schedule does not establish the retiring asset’s sale treatment.',
         },
       ],

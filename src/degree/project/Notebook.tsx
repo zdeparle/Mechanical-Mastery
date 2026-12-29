@@ -49,7 +49,7 @@ function WeekLog({s,rows}:{s:Selection,rows:Log}){
   const [query,find]=useState('')
   const update=(change:Partial<Decision>)=>save(current=>({...current,...change}))
   const matches=rows.filter(r=>{
-    const lookup=[r.title,r.prompt,r.assignment,r.prediction,r.report,r.decision.version,r.decision.decision,r.decision.basis,r.decision.next,
+    const lookup=[r.title,r.prompt,r.assignment,r.prediction,...r.forecasts.map(f=>f.text),r.report,r.decision.version,r.decision.decision,r.decision.basis,r.decision.next,
       ...requirements.filter((_,i)=>r.decision.tags[i]==='1').map(r=>r.id+' '+r.title)]
     return lookup.join(' ').toLowerCase().includes(query.toLowerCase().trim())
   })
@@ -74,10 +74,11 @@ function WeekLog({s,rows}:{s:Selection,rows:Log}){
       </label>
       <small>Edits here also appear in this week’s take-home assignment.</small>
     </Fold>
-    {w.lab&&(w.report?.trim()||w.prediction?.trim())&&<Fold key={'lab-'+s.step} title="Read your investigation notes">
+    {w.lab&&(w.report?.trim()||w.prediction?.trim()||w.forecasts.length>0)&&<Fold key={'lab-'+s.step} title="Read your investigation notes">
       <div className="stack-tight"><h3>{w.lab.title}</h3>
         <small>The investigation may use a separate article or model. Explain why any result carries over.</small>
         {w.prediction?.trim()&&<p className="notebook-note">{w.prediction}</p>}
+        {w.forecasts.map(f=><div key={f.label}><small>{f.label}</small><p className="notebook-note">{f.text}</p></div>)}
         {w.report?.trim()&&<p className="notebook-note">{w.report}</p>}
       </div>
     </Fold>}
@@ -121,7 +122,7 @@ function WeekLog({s,rows}:{s:Selection,rows:Log}){
         <small role="status">{matches.length} {matches.length===1?'week':'weeks'} found</small>
         <div>{matches.map(r=><Link className="ruled-row" key={r.step} href={url(r.step)}>
           <span><small>Term {r.term} / Week {r.week}</small>{r.title}
-            <small>{[r.assignment.trim()&&'Assignment',r.started&&'Decision log',r.report?.trim()&&'Report'].filter(Boolean).join(' · ')||'No written work yet'}</small>
+            <small>{[r.assignment.trim()&&'Assignment',r.started&&'Decision log',r.forecasts.length>0&&'Forecast',r.report?.trim()&&'Report'].filter(Boolean).join(' · ')||'No written work yet'}</small>
           </span><ArrowRight size={18} aria-hidden/>
         </Link>)}</div>
       </div>

@@ -41,8 +41,8 @@ export default {
     num('During constant-pressure heat addition in an ideal Diesel cycle the gas warms from 600 to 1200 K. Find the cutoff ratio.','Cutoff ratio','',2,.001,'At fixed pressure specific volume is proportional to absolute temperature.',[
       t('The cutoff ratio is v₃/v₂ = T₃/T₂ = 1200/600 = 2.')],
       'Compression ratio is a different pair of volumes.'),
-    decide('With fixed inlet and maximum temperatures, an ideal Brayton cycle moves just past its maximum-work pressure ratio while still adding heat. What happens as the ratio rises further?',[
-      ['Efficiency rises and net specific work falls.','The efficiency and work expressions have different slopes beyond the maximum.'],['Both must rise because the cycle is more efficient.','The heat input per kilogram can decrease.'],['Both immediately become zero.','The maximum-work point lies inside the feasible range.']],0,'Differentiate each expression with respect to the temperature ratio a.',[
+    decide('An ideal Brayton cycle with constant specific heats has fixed inlet and maximum temperatures. What happens to efficiency and net specific work as pressure ratio increases just above its maximum-work value while heat input remains positive?',[
+      ['Efficiency rises and net specific work falls.','The efficiency and work expressions have different slopes beyond the maximum.'],['Efficiency and net work both rise.','The heat input per kilogram can decrease.'],['Both immediately become zero.','The maximum-work point lies inside the feasible range.']],0,'Differentiate each expression with respect to the temperature ratio a.',[
       t('The efficiency slope is 1/a². The work slope divided by cp is T₃/a² − T₁, which has become negative.')],
       'Efficiency is a ratio. Net work also depends on the heat input.'),
     num('A Brayton model has compressor temperatures 300 and 520 K and turbine temperatures 1250 and 750 K. Take constant cp = 1.005 kJ/(kg·K). Find net specific work delivered by the shaft pair with adiabatic components and negligible port kinetic energy.','Net specific work','kJ/kg',281.4,.05,'Subtract the compression rise from the expansion drop.',[

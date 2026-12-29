@@ -278,16 +278,16 @@ export default {
       prompt: 'The sequence starts at 3 and follows bₙ₊₁ = 4 − bₙ. Which statement holds?',
       options: [
         {
-          text: 'It approaches 2 because the fixed-point equation gives 2.',
+          text: 'It approaches the fixed point at 2.',
           feedback:
             'Solving for a possible limit assumes the sequence converges. Inspect the actual iterates.',
         },
         {
-          text: 'It grows without bound because the first value exceeds the fixed point.',
+          text: 'Its magnitude grows without bound.',
           feedback: 'The update reflects the value about 2. The distance from 2 stays fixed.',
         },
         {
-          text: 'It is bounded and divergent.',
+          text: 'It oscillates without converging.',
           feedback: 'The iterates alternate between 3 and 1. The two subsequences have distinct limits.',
         },
       ],

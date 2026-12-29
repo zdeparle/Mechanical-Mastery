@@ -156,7 +156,7 @@ print(round(p, 3), round(v, 3))`,
     {
       kind: 'choice',
       prompt:
-        'A displacement sensor has additive measurement noise n. The observer adds H(yₘ − Cx̂) to the estimate rate. What sign does the noise term have in the true-minus-estimated error equation?',
+        'A sensor adds noise n to the measurement. The observer adds H(yₘ − Cx̂) to the estimate rate. Which term from n enters the rate of true-minus-estimated state error?',
       hint: 'Subtract the observer equation from the plant equation.',
       options: [
         {
@@ -166,7 +166,7 @@ print(round(p, 3), round(v, 3))`,
         },
         { text: '+Hn.', feedback: 'That sign would apply to the opposite error convention.' },
         {
-          text: 'Zero whenever the observer poles are stable.',
+          text: '0.',
           feedback: 'Stability of the free error does not remove sensor forcing.',
         },
       ],
@@ -180,8 +180,8 @@ print(round(p, 3), round(v, 3))`,
     },
     {
       kind: 'number',
-      label: 'Acceleration correction gain in s⁻²',
-      unit: '',
+      label: 'Acceleration correction gain',
+      unit: 's⁻²',
       value: 30,
       abs: 0.005,
       slips: [
@@ -208,7 +208,7 @@ print(round(p, 3), round(v, 3))`,
           feedback: 'That may change correction speed but leaves an avoidable forcing term.',
         },
         {
-          text: 'Supply the actual delivered force or its validated actuator-model estimate.',
+          text: 'Use the actual force applied to the plant.',
           feedback: 'Matching the applied-input channel removes the known discrepancy at its origin.',
         },
         {

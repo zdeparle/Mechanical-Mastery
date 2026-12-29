@@ -47,10 +47,10 @@ export default {
         {text:'A quarter of the 10 mm lead gives 2.5 mm.'},
       ],check:'Four identical count increments would advance the stage by one full lead.'},
     {kind:'choice',correct:1,options:[
-        {text:'Increase the digits displayed for the motor count.',feedback:'Extra displayed digits cannot reveal motion downstream of that sensor.'},
-        {text:'Repeat paired approaches with both sensors synchronized and compare the load position at equal motor coordinates.',feedback:'A direction-dependent difference points to lost motion or load-dependent deformation between references.'},
-        {text:'Reset the probe to zero on every approach.',feedback:'Independent zeroing would erase the displacement difference under investigation.'},
-      ],prompt:'A motor encoder returns to the same count after approaches from opposite sides. An independent lens-referenced probe reports two distinct tray positions. What comparison is most informative?',hint:'Determine which part of the load path each sensor observes.',
+        {text:'Display more motor digits on both approaches.',feedback:'Extra displayed digits cannot reveal motion downstream of that sensor.'},
+        {text:'Compare probe positions at equal motor counts.',feedback:'A direction-dependent difference points to lost motion or load-dependent deformation between references.'},
+        {text:'Reset the probe zero before each approach.',feedback:'Independent zeroing would erase the displacement difference under investigation.'},
+      ],prompt:'A motor reaches the same encoder count from either side. A synchronized probe referenced to the lens reports different tray positions. Which repeated comparison would test this effect?',hint:'Determine which part of the load path each sensor observes.',
       solution:[
         {text:'The same motor angle can correspond to multiple load positions if the transmission has clearance or compliance.'},
         {text:'Use equal loads and compare a sequence of small reversals. Record the lens reference as well to rule out fixture motion.'},

@@ -77,19 +77,19 @@ export default {
         {text:'With distances in meters the square root is 0.0400 m. The speed is therefore 0.400 m/s.'},
       ],check:'The given position can occur on the inward or outward leg. Its sign alone cannot determine the sign of velocity.'},
     {kind:'number',label:'Viscous coefficient',unit:'N·s/m',value:1.5*Math.log(4)/1.2,abs:0.005,
-      prompt:'A 0.750 kg underdamped stage has positive crests of 8.00 and 2.00 mm above equilibrium, separated by 1.20 s and three complete cycles. Estimate the viscous coefficient assuming a single linear mode.',
+      prompt:'A 0.750 kg underdamped stage vibrates freely after its drive switches off. Two positive crests of 8.00 and 2.00 mm above equilibrium are separated by 1.20 s and three complete cycles. Estimate the viscous coefficient assuming a single linear mode.',
       hint:'Use the natural logarithm of the full crest ratio over the full recorded interval. Then convert decay rate to viscous coefficient.',
       slips:[{value:Math.log(4)/1.2,feedback:'That is the envelope decay rate in inverse seconds. Recover c from σ = c/(2m).'}],
       solution:[
         {text:'The full measured span gives a decay rate of ln(4)/1.20 = 1.1552 s⁻¹. The same rate follows from using a per-cycle ratio with the single-cycle time.'},
         {text:'Multiply by twice the mass to obtain approximately 1.733 N·s/m.',math:String.raw`c=\frac{2m}{\Delta t}\ln\frac{x_i}{x_j}`},
       ],check:'After 1.20 s the exponential factor is one quarter. Counting a half-cycle as a full cycle would corrupt a frequency estimate.'},
-    {kind:'choice',prompt:'A directly force-driven linear oscillator has damping ratio 0.80. At a fixed force amplitude, where is its largest steady displacement amplitude over nonnegative drive frequencies?',
+    {kind:'choice',prompt:'A linear oscillator with damping ratio 0.80 is driven by F₀ cos(ωt), with F₀ fixed and positive. At what nonnegative angular frequency is its steady displacement amplitude largest? Include the static response at ω = 0.',
       options:[
         {text:'At the damped free frequency',feedback:'That frequency governs decay after release. The driven displacement peak has a different condition.'},
         {text:'At the undamped natural frequency',feedback:'The stiffness and inertia terms cancel there, but the damping term is already large.'},
-        {text:'At the highest drive frequency',feedback:'At high frequency inertia makes displacement decrease approximately as the inverse square of drive frequency.'},
-        {text:'At zero frequency, the static limit',feedback:'The damping ratio exceeds the threshold for a nonzero displacement peak under constant force amplitude.'},
+        {text:'In the high-frequency limit',feedback:'At high frequency inertia makes displacement decrease approximately as the inverse square of drive frequency.'},
+        {text:'At zero drive frequency',feedback:'The damping ratio exceeds the threshold for a nonzero displacement peak under constant force amplitude.'},
       ],correct:3,hint:'Inspect the coefficient of the frequency-squared term after expanding the squared response denominator.',
       solution:[
         {text:'Let r = Ω/ωₙ. The squared denominator normalized by k² contains a nonnegative quadratic coefficient for ζ = 0.80.',math:String.raw`(1-r^2)^2+(2\zeta r)^2=1+(4\zeta^2-2)r^2+r^4`},

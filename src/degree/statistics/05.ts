@@ -164,7 +164,7 @@ print(y, cov)`,
             'Independent sorting can put large values together even if they were never observed together.',
         },
         {
-          text: 'Both column means but never covariance.',
+          text: 'Both means with covariance unchanged.',
           feedback: 'Reordering a list leaves its mean unchanged.',
         },
         {
@@ -207,11 +207,11 @@ print(y, cov)`,
       hint: 'Consider a squared input fluctuating around zero.',
       options: [
         {
-          text: 'Yes. A zero slope guarantees a constant output over every nearby interval.',
+          text: 'Yes. A flat tangent implies locally constant output.',
           feedback: 'A function can have a zero slope at one point and substantial curvature nearby.',
         },
         {
-          text: 'Yes, provided the input has finite variance.',
+          text: 'Yes. Finite input variance is sufficient.',
           feedback: 'Finite variance does not eliminate higher-order contributions.',
         },
         {
@@ -229,8 +229,8 @@ print(y, cov)`,
     },
     {
       kind: 'number',
-      label: 'Covariance in N·m',
-      unit: '',
+      label: 'Covariance',
+      unit: 'N·m',
       value: -0.6,
       abs: 0.0005,
       slips: [

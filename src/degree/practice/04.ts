@@ -146,15 +146,15 @@ print(capital)`,
       hint: 'Ask what replaces a machine at the end of each cycle.',
       options: [
         {
-          text: 'Whenever the shorter machine costs less upfront.',
+          text: 'When the shorter machine has a smaller initial cost.',
           feedback: 'Purchase price alone does not specify the replacement sequence.',
         },
         {
-          text: 'When both cycles can be repeated under the stated cost and performance assumptions over the service horizon.',
+          text: 'When both cycles can repeat on the same terms for the service life.',
           feedback: 'Repeated equivalent annual payments then cover the same required service.',
         },
         {
-          text: 'Whenever both machines have zero accounting book value at retirement.',
+          text: 'When both book values reach zero at retirement.',
           feedback: 'Book value does not establish repeated availability, price or net resale.',
         },
       ],
@@ -202,7 +202,7 @@ print(capital)`,
           feedback: 'That entry assumes an unrequested additional cycle.',
         },
         {
-          text: 'Zero because useful life is exhausted.',
+          text: 'A zero terminal entry.',
           feedback: 'The stated sale can still recover material or other value.',
         },
       ],

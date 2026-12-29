@@ -29,6 +29,7 @@ export default {
       ],
       hint:'Use hydrogen balance to find water, then oxygen balance to determine the nitrogen carried with the air.',
       solution:[
+        {text:'Balance a mole of ethane on the wet basis first. Its six hydrogen atoms require three water molecules per fuel molecule. Those three oxygen atoms join four more in the carbon dioxide.',math:String.raw`\mathrm{C_2H_6}+\tfrac72\mathrm{O_2}\longrightarrow2\mathrm{CO_2}+3\mathrm{H_2O}`},
         {text:'One mole of ethane forms two CO₂ and three H₂O, consuming 3.5 mol O₂.',math:String.raw`n_{O_2,\rm in}=3.5+0.70=4.20,\qquad n_{N_2}=3.76(4.20)=15.792`},
         {text:'Exclude water from the product total.',math:String.raw`y_{O_2,\rm dry}=100(0.70)/(2+0.70+15.792)=3.785\%`},
       ],
@@ -61,6 +62,7 @@ export default {
       ],
       hint:'Compute angular momentum leaving minus entering for the fluid first.',
       solution:[
+        {text:'Use the shaft axis for moments. A kilogram crossing the rotor carries angular momentum r times its absolute tangential speed, with the swirl sign retained. For a steady fluid control volume the applied torque equals outgoing flux minus incoming flux.',math:String.raw`\tau_{\rm on\ fluid}=\dot m\big[(rV_\theta)_{\rm out}-(rV_\theta)_{\rm in}\big]`},
         {text:'Apply the steady angular momentum equation.',math:String.raw`\tau_{\rm fluid}=5[0.10(-15)-0.16(95)]=-83.5\ \mathrm{N\,m}`},
         {text:'Reverse the interaction for the shaft.',math:String.raw`\tau_{\rm rotor}=+83.5\ \mathrm{N\,m}`},
       ],
@@ -68,7 +70,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A simple gas turbine has compressor inlet 310 K and ideal compressor outlet 550 K. Compressor isentropic efficiency is 0.80. Turbine inlet is 1250 K and its ideal outlet is 790 K with turbine efficiency 0.90. Use the same mass through both machines, constant cₚ = 1.05 kJ/(kg·K), steady adiabatic components and negligible other shaft loads. Find net specific shaft work out.',
+      prompt:'A simple gas turbine has compressor inlet 310 K and ideal compressor outlet 550 K. Compressor isentropic efficiency is 0.80. Turbine inlet is 1250 K and its ideal outlet is 790 K with turbine efficiency 0.90. Use the same mass through both machines, constant cₚ = 1.05 kJ/(kg·K), steady adiabatic compression and expansion, negligible speed and elevation changes, and no other shaft loads. Find net specific shaft work out.',
       label:'Net shaft work', unit:'kJ/kg', value:119.7, abs:0.05,
       slips:[
         {value:182.7,feedback:'The compressor requires a larger rise than the ideal one. Account for compressor inefficiency.'},
@@ -76,6 +78,7 @@ export default {
       ],
       hint:'Use one efficiency as ideal input over actual input, and the other as actual output over ideal output.',
       solution:[
+        {text:'Use positive temperature rises for compressor demand and positive drops for turbine output. Irreversibility increases the required input and reduces the available output. That puts the ideal quantity on opposite sides of the two ratios.',math:String.raw`\eta_c=\frac{\Delta T_{c,s}}{\Delta T_c},\qquad \eta_t=\frac{\Delta T_t}{\Delta T_{t,s}}`},
         {text:'Compute the two actual temperature changes.',math:String.raw`\Delta T_c=(550-310)/0.8=300\ \mathrm K,\quad \Delta T_t=0.9(1250-790)=414\ \mathrm K`},
         {text:'Deduct compressor demand from turbine output.',math:String.raw`w_{\rm net}=1.05(414-300)=119.7\ \mathrm{kJ/kg}`},
       ],
@@ -83,7 +86,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'A reheat study holds boiler inlet and first turbine inlet states fixed. All steam passes through a reheater and a second turbine. The analyst includes both turbine outputs but divides net work by boiler heat alone. What correction is required for cycle thermal efficiency?',
+      prompt:'In a steady reheat cycle, all steam leaving the first turbine passes through an externally heated reheater before the second turbine. The reheater exchanges no shaft work and changes in speed and elevation are negligible. An analyst credits both turbine outputs but divides net work by boiler heat alone. Which correction gives cycle thermal efficiency?',
       correct:1,
       options:[
         {text:'Deduct the reheater input from the second turbine work.',feedback:'Heat supplied to the cycle belongs in the total heat-input balance. It is not a shaft load.'},
@@ -108,6 +111,7 @@ export default {
       ],
       hint:'Write a separate heat balance to each gas-temperature checkpoint.',
       solution:[
+        {text:'Follow the gas from its inlet to each temperature limit. The first stretch supplies 1900 kJ per kilogram of steam. The full path supplies 2600 kJ to that same kilogram. Each path has a different heat budget.',math:String.raw`\dot m\ \Delta h_{\rm path}\ \le\ \dot C_g(T_{\rm in}-T_{\min,\rm path})`},
         {text:'Evaluate both upper bounds using consistent gas paths.',math:String.raw`\dot m_h\le20(480-235)/1900=2.579,\quad \dot m_s\le20(480-175)/2600=2.346`},
         {text:'The stack bound is tighter. At 2.346 kg/s the gas leaves the hot section at about 257.1 °C, still above its minimum.'},
       ],
@@ -118,10 +122,10 @@ export default {
       prompt:'Two days have identical sorted hourly heating demands. A thermal store begins each day empty and can be charged only during four specified low-price hours. What conclusion is justified from the load-duration curves alone?',
       correct:0,
       options:[
-        {text:'Total demand and peak match, but the amount shifted by storage can differ.',feedback:'Sorting preserves the hourly values while discarding their sequence relative to charge opportunities.'},
+        {text:'Equal peaks and totals permit different amounts of storage shifting.',feedback:'Sorting preserves the hourly values while discarding their sequence relative to charge opportunities.'},
         {text:'The same storage schedule is feasible on both days.',feedback:'A peak before the first charging opportunity may be impossible to cover from an empty store.'},
         {text:'Equal duration curves imply equal demand in each low-price hour.',feedback:'Clock labels have been lost in the sorting operation.'},
-        {text:'The day with the larger first-hour demand must have a larger total.',feedback:'Reordering the same multiset changes early demand without changing the sum.'},
+        {text:'Higher first-hour demand implies greater daily demand.',feedback:'Reordering the same multiset changes early demand without changing the sum.'},
       ],
       hint:'List the information discarded when values are sorted from highest to lowest.',
       solution:[
@@ -165,9 +169,9 @@ export default {
       prompt:'For an ideal simple Brayton cycle with fixed minimum and maximum temperatures, equal pressure ratios and constant properties, a calculation finds an interior pressure ratio that maximizes net specific work. Which claim about this point is supported?',
       correct:2,
       options:[
-        {text:'It also maximizes thermal efficiency because the temperature limits are fixed.',feedback:'Efficiency divides work by heat input, which also changes with pressure ratio.'},
+        {text:'Fixed temperature limits make it the efficiency optimum too.',feedback:'Efficiency divides work by heat input, which also changes with pressure ratio.'},
         {text:'It occurs when the compressor outlet reaches turbine inlet temperature.',feedback:'That limiting condition removes heat addition and collapses net work.'},
-        {text:'The work optimum can be distinct from an efficiency target and from the best operating point of a real machine.',feedback:'The ideal work derivative says nothing about varying efficiency maps or the maximum of a different objective.'},
+        {text:'Real performance and thermal efficiency can favor other ratios.',feedback:'The ideal work derivative says nothing about varying efficiency maps or the maximum of a different objective.'},
         {text:'Real compressor and turbine efficiencies leave the optimum unchanged at every speed.',feedback:'Efficiency maps can alter both derivatives and feasible operating ranges.'},
       ],
       hint:'Write net work and efficiency as separate functions of the ideal compressor temperature ratio x.',

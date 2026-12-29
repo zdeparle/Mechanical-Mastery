@@ -55,9 +55,9 @@ export default {
         {text:'Divide by 3 mm to obtain 30 mm of effective length.'},
       ],check:'The overall key may need to be longer if the ends do not carry load.'},
     {kind:'choice',correct:2,options:[
-        {text:'Double the key width while leaving it free axially.',feedback:'That changes shear area but preserves the free axial motion.'},
-        {text:'Increase coupling torsional stiffness.',feedback:'Torsional stiffness relates rotation to torque and gives no assured axial restraint here.'},
-        {text:'Provide suitable two-direction axial retention for the gear and a thrust path through the shaft supports.',feedback:'The gear needs both a local axial restraint and a route from the shaft to the housing.'},
+        {text:'Fit a wider parallel key with the same axial sliding freedom.',feedback:'That changes shear area but preserves the free axial motion.'},
+        {text:'Increase the torsional stiffness of the flexible coupling.',feedback:'Torsional stiffness relates rotation to torque and gives no assured axial restraint here.'},
+        {text:'Provide a thrust path to the housing in both directions.',feedback:'The gear needs both a local axial restraint and a route from the shaft to the housing.'},
       ],prompt:'A parallel key is intentionally free to slide along the shaft. A new helical gear adds axial thrust in both operating directions. Which change directly addresses the new load path?',hint:'Trace a force parallel to the shaft to a supporting feature and then to the frame.',
       solution:[
         {text:'A sliding key supplies no specified positive axial restraint.'},

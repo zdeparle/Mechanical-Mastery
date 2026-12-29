@@ -147,7 +147,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
       hint: 'Seek evidence that was not used to select the line.',
       options: [
         {
-          text: 'A third independent reference near the operating region with known uncertainty.',
+          text: 'An independent in-range reference with known uncertainty.',
           feedback: 'The held-out point supplies a residual where the line will actually be used.',
         },
         {
@@ -194,7 +194,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
       hint: 'Evaluate the lower guard value before comparing with the minimum.',
       options: [
         {
-          text: 'The result meets the rule because 0.76 exceeds 0.75.',
+          text: 'The central value alone establishes compliance.',
           feedback: 'The rule applies to the lower guard value.',
         },
         {
@@ -202,7 +202,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
           feedback: 'The lower guard value is 0.74. The record falls short of the evidence required.',
         },
         {
-          text: 'The actual pump must be below 0.75.',
+          text: 'True efficiency is below 0.75.',
           feedback: 'An inconclusive guarded result does not prove a true shortfall.',
         },
       ],

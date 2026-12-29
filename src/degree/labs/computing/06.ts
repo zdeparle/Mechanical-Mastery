@@ -5,7 +5,7 @@ export default {
   question:
     'A positioning program uses one lookup table regardless of whether the valve is opening or closing. Do independent records support that simplification near the target flow?',
   predict:
-    'Predict the sign of the errors from a single average map if closing always gives a larger flow than opening at the same position. Which direction would need a smaller commanded position?',
+    'Flow rises with position on both branches. At each position the closing branch gives more flow. For a map halfway between them, predict the sign of predicted minus observed flow on each branch. Which branch needs the smaller position for a target both can reach?',
   context: [
     t(
       'Treat each column as a separate monotone map under the same pressure conditions. Positive position means greater opening. The direction names describe the approach to a settled point. The combined model averages the two predicted flows at each position.',
@@ -89,15 +89,15 @@ export default {
       'Which implementation follows the evidence and the stated accuracy rule?',
       [
         [
-          'Keep two maps and require a known approach direction in the checked interval.',
+          'Select the map by the known approach direction.',
           'Each branch passes its own independent comparisons.',
         ],
         [
-          'Replace the branches by their average because the pooled residual is small.',
+          'Average the two predictions at each command.',
           'A small pooled residual does not control either directional error.',
         ],
         [
-          'Use the lower flow of the two maps for every command.',
+          'Select the lower prediction at each command.',
           'That would introduce large errors on closing approaches.',
         ],
       ],

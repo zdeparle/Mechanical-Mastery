@@ -174,7 +174,7 @@ print(gain, sum(y)/len(y))`,
           feedback: 'The rank deficiency is exact and comes from the test design.',
         },
         {
-          text: 'No, the load column is a multiple of the constant column.',
+          text: 'No, because the load column repeats a scaled constant.',
           feedback: 'Only one combination of slope and intercept is observed.',
         },
       ],

@@ -40,7 +40,7 @@ export default {
     num('During a 0.45 ms exposure, forward velocity increases linearly from 48 to 56 mm/s. Find object-plane travel.','Travel','μm',23.4,.001,'Take the area of the velocity trapezoid.',[
       t('Mean speed is 52 mm/s. Travel is 52 × 0.45 = 23.4 µm.')],'The instantaneous maximum times duration is an upper bound.'),
     decide('A pass log records position only at opening and closing, with no monotonicity or speed bound. Both positions agree. What can be established?',[
-      ['Path length is zero.','A reversal can return to the starting point.'],['The only possible defect is clock drift.','Physical motion between readings is unconstrained.'],['Net displacement is zero at the reported resolution. The traveled path remains unknown.','Endpoint subtraction loses the intervening motion.']],2,'Construct a forward and return motion.',[
+      ['The path length over the interval was zero.','A reversal can return to the starting point.'],['Clock error explains the discrepancy.','Physical motion between readings is unconstrained.'],['Zero net motion leaves distance traveled unknown.','Endpoint subtraction loses the intervening motion.']],2,'Construct a forward and return motion.',[
       t('A faster trace or an independent bound on speed and direction is needed to constrain travel.')],'Match the evidence to the exposure interval.'),
     num('In 54 usable minutes the station accepts 35 distinct sheets after all rework. Find observed time per accepted sheet using the complete block.','Time per accepted sheet','s',92.57142857,.001,'Divide 3,240 seconds by the accepted count.',[
       t('3,240/35 = 92.5714 s per accepted sheet.')],'This block misses the 36-sheet target.')

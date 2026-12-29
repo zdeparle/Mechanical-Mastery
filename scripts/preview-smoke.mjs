@@ -107,8 +107,11 @@ async function checkArticle(){
     await staticWeek.locator('summary').filter({hasText:'Open the model'}).press('Enter')
     await staticWeek.locator('#record table').waitFor()
     if(await staticWeek.locator('#record tbody tr').count()!==7)throw Error('static observations')
-    await staticWeek.locator('#report > details > summary').press('Enter')
-    await staticWeek.locator('#report > details p').first().waitFor()
+    if(await staticWeek.locator('#record .lab-missing').count()!==3)throw Error('static comparison')
+    await staticWeek.locator('summary').filter({hasText:'Reveal Final energy counts'}).press('Enter')
+    const report=staticWeek.getByText('Review my reasoning',{exact:true})
+    await report.press('Enter')
+    await report.locator('..').locator('p').first().waitFor()
     await p.goto('/courses/calc2/case-07')
     await staticWeek.locator('#transfer > details > summary').press('Enter')
     await staticWeek.locator('#transfer > details').getByText(/55.5003/).waitFor()
@@ -173,7 +176,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -257,6 +260,33 @@ try{
   await capture(a,'calculus')
   await a.locator('#idea-1').evaluate(h=>h.scrollIntoView({block:'start'}))
   await capture(a,'derivation')
+  stage='prerequisite check'
+  await a.goto('/courses/calc2/readiness')
+  await a.getByLabel('Slope',{exact:true}).waitFor()
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'readiness')
+  await a.getByLabel('Slope',{exact:true}).fill('-9')
+  await a.getByLabel('How sure are you?').selectOption('sure')
+  await btn(a,'Check answer').click()
+  await a.locator('#response').filter({hasText:'Holding the squared factor'}).waitFor()
+  await a.locator('#response').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'refresher')
+  await a.getByRole('link',{name:'Try the follow-up'}).click()
+  await a.getByRole('radio',{name:'Horizontal',exact:true}).check()
+  await btn(a,'Check answer').click()
+  await a.locator('#review').filter({hasText:'Follow-up · Correct without a hint'}).waitFor()
+  if(!await a.locator('#review').filter({hasText:'First question · Incorrect'}).count())throw Error('first attempt replaced')
+  await a.locator('#review').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'study-plan')
+  stage='weekly units'
+  await a.goto('/courses/diffeq/01#problem-1')
+  const temperature=a.locator('#problem-1 input').first()
+  await temperature.fill('-150%')
+  await temperature.press('Enter')
+  await a.locator('#problem-1 [role=alert]').waitFor()
+  await temperature.fill('-90 K/min')
+  await temperature.press('Enter')
+  await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
   stage='extended problem'
   await a.goto('/courses/calc2/case-07')
   await a.locator('#plan textarea').waitFor()
@@ -289,6 +319,17 @@ try{
   await power.fill('40000 mW')
   await power.press('Enter')
   await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+  stage='reserved observation'
+  if(await a.locator('#record .lab-missing').count()!==3||
+     await a.locator('#problem-3 input').count()||await a.locator('#report textarea').count())throw Error('unreleased comparison')
+  await a.getByLabel('Your forecast').fill('I expect the counter to approach 80 J as the pulse decays.')
+  await a.locator('#forecast').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'forecast')
+  await btn(a,'Save forecast and reveal').press('Enter')
+  await a.locator('#compared-1').getByText(/77.19/).waitFor()
+  await a.locator('#compared-1').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'comparison')
+  console.log('Recorded a forecast before releasing the three independent counter readings')
   await a.goto('/courses/physics1/lab-02#record')
   await btn(a,'Analyze selected rows').click()
   await a.getByLabel('Response y').selectOption('2')
@@ -652,6 +693,21 @@ try{
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
     await btn(a,'Review the assignment').click()
+    stage='private prerequisites'
+    await a.goto('/courses/physics1/readiness?skill=1#check')
+    await btn(a,'Get a hint').click()
+    await a.getByLabel('Velocity (mm/s)').fill('-0.003 m/s')
+    await a.getByLabel('How sure are you?').selectOption('unsure')
+    await btn(a,'Check answer').click()
+    await a.locator('#response').filter({hasText:'Correct with a hint'}).waitFor()
+    await a.getByRole('link',{name:'Try the follow-up'}).click()
+    await a.getByRole('radio',{name:/Both intervals average/}).check()
+    await btn(a,'Check answer').click()
+    await a.locator('#response').filter({hasText:'Correct without a hint'}).waitFor()
+    await a.getByRole('link',{name:'Next skill · 2'}).click()
+    await a.getByRole('radio').first().waitFor()
+    await btn(a,'Skip and review').click()
+    await a.locator('#response').filter({hasText:'Skipped'}).waitFor()
     stage='private investigation'
     await a.goto('/courses/physics1/lab-02')
     const modelNote='A stripe fixed to the bench gives a reference for the translation.'
@@ -664,6 +720,10 @@ try{
     await caseAnswer.fill('-800 mm/s²')
     await caseAnswer.press('Enter')
     await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+    const cameraForecast='The final vertical position should be below its starting height.'
+    await a.getByLabel('Your forecast').fill(cameraForecast)
+    await btn(a,'Save forecast and reveal').click()
+    await a.locator('#compared-1').getByText(cameraForecast,{exact:true}).waitFor()
     await a.getByRole('textbox',{name:'Your report',exact:true}).fill(reportNote)
     await btn(a,'Review my reasoning').click()
     stage='private project notebook'
@@ -739,10 +799,18 @@ try{
     await btn(b,'Hide review').waitFor()
     if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!=='Check both limits of the integral.')throw Error('assignment transfer')
     console.log('Verified the assignment and review on a second device')
+    stage='resumed prerequisites'
+    await b.goto('/courses/physics1/readiness?skill=1#check')
+    await b.locator('#response').filter({hasText:'Correct with a hint'}).filter({hasText:'Felt unsure'}).waitFor()
+    await b.locator('#review').filter({hasText:'First question · Skipped'}).filter({hasText:'Follow-up · Correct without a hint'}).waitFor()
+    if(await b.locator('#check input').count())throw Error('immutable response replaced')
+    console.log('Recovered prerequisite confidence, hint, skip and a separate follow-up on another device')
     stage='resumed investigation'
     await b.goto('/courses/physics1/lab-02')
     await btn(b,'Hide report review').waitFor()
     await b.locator('#prediction').getByText(modelNote,{exact:true}).waitFor()
+    await b.locator('#compared-1').getByText(cameraForecast,{exact:true}).waitFor()
+    if(await b.locator('#record .lab-missing').count()||await b.locator('#forecast textarea').count())throw Error('committed forecast')
     if(await b.getByRole('textbox',{name:'Your report',exact:true}).inputValue()!==reportNote||
        !await b.getByRole('checkbox',{name:'Use row 2',exact:true}).isChecked()||
        await b.getByRole('checkbox',{name:'Use row 1',exact:true}).isChecked())throw Error('investigation transfer')

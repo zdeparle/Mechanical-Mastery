@@ -12,7 +12,7 @@ export default {
       t('Use three O₂ and two Al₂O₃, then balance the four Al atoms. A proposed AlO product would describe another composition. Changing a subscript changes the chemical question.',String.raw`4\,\mathrm{Al}+3\,\mathrm{O_2}\longrightarrow 2\,\mathrm{Al_2O_3}`),
       t('For equations with ions, add an overall charge row. In Ca²⁺ + CO₃²⁻ → CaCO₃ the positive and negative charges cancel. Balancing just the atom counts would miss a wrong charge on one ion.')),
     s('Give every species one progress variable',
-      t('Use signed stoichiometric numbers ν, negative for reactants and positive for products. The extent ξ in moles counts how many times the reaction as written has occurred on a molar basis. Half the coefficients would double the value of ξ assigned to the same physical change.',String.raw`n_i=n_{i,0}+\nu_i\xi`),
+      t('For one reaction all species share the same progress variable ξ. Use signed stoichiometric numbers ν, negative for reactants and positive for products. In the aluminum reaction above, 0.010 mol of progress consumes 0.040 mol Al and 0.030 mol O₂ while forming 0.020 mol Al₂O₃. The extent ξ in moles counts how many times the reaction as written has occurred on a molar basis. Dividing every coefficient by two doubles the value of ξ for the same physical change. Each product νᵢξ remains fixed.',String.raw`n_i=n_{i,0}+\nu_i\xi`),
       t('For one forward reaction in a closed batch, every reactant inventory must stay nonnegative. Each starting amount divided by its consumption coefficient gives a candidate upper bound. The first bound reached sets the maximum possible extent.',String.raw`0\leq \xi\leq \min_{\nu_i<0}\frac{n_{i,0}}{-\nu_i}`),
       t('A stoichiometric ceiling says nothing about how fast the reaction proceeds. A protective surface layer, a competing reaction or equilibrium can stop the measured change well short of that ceiling.')),
     s('Make the weighing boundary explicit',
@@ -29,8 +29,8 @@ export default {
       t('Divide by 16.0 to count 0.0300 mol O atoms. Three O atoms per unit give 0.0100 mol oxide.'),
       t('Two Al atoms per unit mean consumption of 0.0200 mol Al or 0.540 g. The oxide mass is 1.020 g.')],
       'The retained oxide mass minus the metal it replaced equals the measured gain.'),
-    ex('Separate reaction and collection','A one-to-one reaction has a theoretical maximum of 25.0 g product. Only 80% of the limiting feed reacts and the separator captures 90% of product formed. Assume no byproducts.',[
-      t('The reaction forms 0.80 × 25.0 = 20.0 g. The separator delivers 0.90 × 20.0 = 18.0 g.'),
+    ex('Separate reaction and collection','A one-to-one reaction has a theoretical maximum of 25.0 g product. Only 80% of the limiting feed reacts and the separator captures 90% of product formed. Assume no byproducts. How much product forms, how much is recovered, and what is the isolated yield?',[
+      t('With one reaction and no byproducts the product mass scales with that conversion, giving 0.80 × 25.0 = 20.0 g. The separator delivers 0.90 × 20.0 = 18.0 g.'),
       t('The isolated yield is 18.0/25.0 = 72%. There are 2.0 g of uncollected product.')],
       'The feed shortfall and collection shortfall act on different bases.')
   ],
@@ -41,8 +41,8 @@ export default {
     num('In 2A + 3B → C, a closed batch starts with 0.80 mol A and 0.90 mol B and no C. Find the theoretical maximum C.','Product','mol',.30,.0005,'Compare amount per stoichiometric coefficient.',[
       t('The bounds are 0.40 mol and 0.30 mol. The smaller bound gives 0.30 mol extent and the same amount of C.')],
       'At that extent 0.20 mol A remains.',[[.4,'That extent would require 1.20 mol B.']]),
-    decide('An oxide flakes off while a coupon is exposed. The coupon has zero net mass change. What follows from that weighing alone?',[
-      ['No oxidation occurred.','Oxygen uptake could be offset by mass leaving.'],['Mass entering the weighed boundary equaled mass leaving within resolution.','The scale measures the net change.'],['Every atom of metal became oxide.','Net mass alone cannot establish a conversion.']],1,'Draw the boundary around what goes on the balance.',[
+    decide('Oxide flakes leave a coupon during exposure. Within the balance resolution its mass is unchanged. What does this observation establish?',[
+      ['No further metal oxidized during exposure.','Oxygen uptake could be offset by mass leaving.'],['Loss matched gain within the resolution.','The scale measures the net change.'],['All the original metal converted to oxide.','Net mass alone cannot establish a conversion.']],1,'Draw the boundary around what goes on the balance.',[
       t('A mass gain from oxygen and a loss of fragments can cancel. Collecting and analyzing the fragments would give another balance.')],
       'Account for all streams crossing the weighing boundary.'),
     num('Theoretical oxide production is 0.250 mol with M = 102 g/mol. Dry, pure oxide recovered is 20.4 g. Report isolated yield.','Yield','%',80,.05,'Convert the theoretical product to grams.',[
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Explain a coupon mass gain','A hypothetical closed record begins with 5.40 g Al and 3.20 g O₂, with 4Al + 3O₂ → 2Al₂O₃ the only reaction. The coupon keeps all formed oxide and gains 2.40 g. Use 27.0 g/mol Al and 32.0 g/mol O₂.',
     ['Calculate the limiting species, maximum extent and maximum oxide mass.','Recover actual extent and final masses of each species.','Report conversion of both reactants and close the mass balance on the whole system.'],
-    [t('Initially there are 0.200 mol Al and 0.100 mol O₂. The limits are 0.0500 and 0.03333 mol extent. Oxygen limits production to 0.06667 mol or 6.80 g oxide.'),
-     t('The gain consumes 2.40/32.0 = 0.0750 mol O₂. Divide by three for 0.0250 mol extent. The final inventory is 2.70 g metallic Al, 5.10 g oxide and 0.800 g O₂.'),
+    [t('Initially there are 0.200 mol Al and 0.100 mol O₂. The limits are 0.0500 and 0.03333 mol extent. Oxygen limits production to 2(0.100/3) ≈ 0.06667 mol of oxide. Each mole contains 2(27.0) + 3(32.0/2) = 102.0 g. The maximum oxide mass is 6.80 g.'),
+     t('The gain consumes 2.40/32.0 = 0.0750 mol O₂. Divide by three for 0.0250 mol extent. That extent consumes 4(0.0250) = 0.100 mol Al and produces 2(0.0250) = 0.0500 mol oxide. The metallic aluminum left weighs (0.200 − 0.100)(27.0) = 2.70 g. The oxide weighs 0.0500(102.0) = 5.10 g and the gas left weighs (0.100 − 0.0750)(32.0) = 0.800 g.'),
      t('Al conversion is 50.0% and O₂ conversion 75.0%. The coupon weighs 7.80 g and the gas 0.800 g. Their total of 8.60 g matches the starting mass.')]),
   readings:[reading('OpenStax Chemistry 2e · Balancing chemical equations','https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations','Check atom and charge balances in an ionic equation.'),reading('OpenStax Chemistry 2e · Reaction yields','https://openstax.org/books/chemistry-2e/pages/4-4-reaction-yields','Recompute a limiting reactant example on an extent basis.')]
 } satisfies Week

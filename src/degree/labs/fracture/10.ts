@@ -55,9 +55,9 @@ export default {
       [0.535714,'The accumulated hazard is dimensionless, but survival still requires an exponential.']
     ]),
     decide('The exercise requires agreement within 0.08 in survival fraction before substituting the exponential estimate. What should the reviewer do?',[
-      ['Keep the two estimates separate and request more data.','Their gap exceeds the chosen tolerance and only four leaks inform the rate.'],
+      ['Report both estimates separately pending more observations.','Their gap exceeds the chosen tolerance and only four leaks inform the rate.'],
       ['Use the higher estimate since it gives a smoother curve.','Smoothness comes from the assumed distribution. It supplies no independent evidence of agreement.'],
-      ['Conclude that the failure rate must increase with age.','The record is too small to establish that trend from this discrepancy.']
+      ['Conclude that failure rate rises with age.','The record is too small to establish that trend from this discrepancy.']
     ],0,
       'Compare absolute probabilities at the same age. An agreement screen alone does not test the underlying mechanism.',[
       t('The exponential estimate exceeds the product-limit estimate by about 0.1091. This is larger than 0.08.'),

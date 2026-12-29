@@ -46,7 +46,7 @@ export default {
           math: String.raw`\mathcal E=\oint_{C(t)}(\mathbf E+\mathbf u\times\mathbf B)\cdot d\boldsymbol\ell`,
         },
         {
-          text: 'For a straight bar of length ℓ moving perpendicular to both itself and uniform B, the motional emf magnitude is Bℓv. A rigid closed loop translating entirely inside a uniform static B with constant orientation has canceling contributions around the loop.',
+          text: 'For a straight bar with directed length vector ℓ moving uniformly through constant B, the motional emf from one end to the other is (u × B) · ℓ. Its magnitude is Bℓv when the velocity, field and bar are mutually perpendicular. If the bar lies along B, the emf is zero even when its velocity is perpendicular to both. A rigid closed loop translating entirely inside a uniform static B with constant orientation has canceling contributions around the loop.',
         },
         {
           text: 'In a rotary generator, a rotating normal changes the flux even if area and field stay fixed. For θ = Ωt and a consistent winding, the emf is NBAΩ sin(Ωt). Its magnitude is greatest when the flux passes through zero.',
@@ -57,17 +57,17 @@ export default {
       title: 'Use the same coupling in each energy direction',
       steps: [
         {
-          text: 'An ideal moving coil has a geometry-dependent coefficient K. With a consistent terminal polarity, the generated emf is Kv. In actuator operation a positive coil current gives force Ki. Equality of the numerical coefficients in SI follows by balancing mechanical and converted electrical power.',
+          text: 'An ideal moving coil has a geometry-dependent coefficient K. With a consistent terminal polarity, the generated emf is Kv. In actuator operation define positive current i as entering the positive terminal. It gives force Ki. Equality of the numerical coefficients in SI follows by balancing mechanical and converted electrical power.',
         },
         {
           text: 'For an ideal generator driving a resistance R through winding resistance r, define positive load current as leaving the positive output terminal. Assume constant K and negligible coil inductance at the operating frequency.',
           math: String.raw`I=\frac{Kv}{R+r},\qquad V_R=IR,\qquad F_{\rm reaction}=-KI`,
         },
         {
-          text: 'The opposing force is proportional to speed with damping coefficient K²/(R + r). Mechanical input power KIv is the sum I²R + I²r. A voltage measurement can therefore perturb the motion under study.',
+          text: 'The generator current leaves the positive terminal, so i = −I in the actuator convention. Substitution gives F = −K²v/(R + r). Its sign reverses with velocity and its power is always nonpositive. Mechanical input power KIv is the sum I²R + I²r. A voltage measurement can therefore perturb the motion under study.',
         },
         {
-          text: 'The coefficient K includes how the wire lies in the magnetic field. Using the entire length of a closed coil in a spatially uniform field would ignore the canceling segments. The useful length is the signed contribution from the actual magnetic circuit.',
+          text: 'The coefficient K includes how the wire lies in the magnetic field. Using the entire length of a closed coil in a spatially uniform field would ignore the canceling segments. For example, two parallel active legs moving through opposite fields can contribute emfs of the same sign around a loop. Sum the signed contributions from the actual field regions.',
         },
       ],
     },
@@ -203,19 +203,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'With geometry and speed fixed, an ideal moving-coil generator is switched from an open circuit to a finite positive resistor. Winding resistance is positive. What changes in steady operation?',
+        'A moving-coil generator at fixed speed has a constant positive open-circuit voltage and positive winding resistance. Connect a finite positive load resistance without changing the speed. What changes in steady operation?',
       hint: 'Distinguish internally generated emf from the terminal reading.',
       options: [
         {
-          text: 'Terminal voltage falls and an opposing mechanical force appears.',
+          text: 'Terminal voltage falls and a resisting force appears.',
           feedback: 'Current produces a winding drop and a reaction opposing motion.',
         },
         {
-          text: 'The generated emf rises because more current flows.',
+          text: 'Current flows and the induced voltage rises.',
           feedback: 'In this model Kv is fixed by the imposed speed.',
         },
         {
-          text: 'The mechanical input power stays zero.',
+          text: 'Power is delivered and the drive needs no work.',
           feedback: 'Sustained dissipation in the resistor requires a mechanical power source.',
         },
       ],

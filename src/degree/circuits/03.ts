@@ -42,7 +42,7 @@ export default {
       t('Use I₂ = I₁/3. Then (6 − 2/3)I₁ = 12, giving 2.25 A.')],
       'The shared current in the first direction is 1.50 A.',[[2,'The coupling term in the first equation is nonzero.']]),
     decide('An ideal 5 V source connects two unknown node voltages. Which pair of equations avoids introducing the source current as an additional unknown?',[
-      ['One exterior supernode current balance and one voltage difference constraint.','The internal current cancels, and the signed voltage completes the system.'],['Two current equations treating the source as an open circuit.','That imposes zero current without justification.'],['Only the voltage difference equation.','A single difference generally leaves a common offset unknown.']],0,'Consider the contour enclosing both source terminals.',[
+      ['Balance current around both nodes and impose 5 V between them.','The internal current cancels, and the signed voltage completes the system.'],['Open the source and balance the nodes separately.','That imposes zero current without justification.'],['Impose 5 V and omit the current balance.','A single difference generally leaves a common offset unknown.']],0,'Consider the contour enclosing both source terminals.',[
       t('The current through the ideal voltage source leaves one node and enters the other. Their summed current balance removes it.')],
       'The external connections determine the remaining voltage degree of freedom.'),
     num('A 12 mA ideal current source injects into a node connected to ground by 2 kΩ and 4 kΩ branches. Find the node voltage.','Node voltage','V',16,.005,'Sum the two conductances in millisiemens.',[

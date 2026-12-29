@@ -147,7 +147,7 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
     {
       kind: 'choice',
       prompt:
-        'Operator B averages 8 μm above A on narrow parts and 6 μm below A on wide parts. Repeats are tightly grouped. Which effect should the study investigate first?',
+        'Operators A and B measure the same parts. B averages 8 μm above A on narrow parts and 6 μm below A on wide parts. Repeats are tightly grouped. Which effect should the study investigate first?',
       hint: 'Does one constant shift align the operators across all parts?',
       options: [
         {
@@ -155,11 +155,11 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
           feedback: 'The operator difference changes sign with part geometry.',
         },
         {
-          text: 'Only a constant operator offset.',
+          text: 'A fixed operator offset.',
           feedback: 'One offset cannot reproduce opposite differences on different parts.',
         },
         {
-          text: 'Only a difference in the true widths of the parts.',
+          text: 'Variation in true part widths.',
           feedback:
             'Both operators measured the same parts, so a shared part effect cancels in their difference.',
         },
@@ -174,8 +174,8 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
     },
     {
       kind: 'number',
-      label: 'Interaction variance in μm²',
-      unit: '',
+      label: 'Interaction variance',
+      unit: 'μm²',
       value: 4,
       abs: 0.0005,
       slips: [{ value: 12, feedback: 'The mean-square difference contains the replication multiplier.' }],
@@ -196,11 +196,11 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
           feedback: 'Stable behavior can coexist with systematic bias.',
         },
         {
-          text: 'The calibration offset must be zero.',
+          text: 'The instrument has zero offset.',
           feedback: 'A constant offset can be built into the center line.',
         },
         {
-          text: 'The chart detected no departure under its specified rule.',
+          text: 'No chart signal under the stated rule.',
           feedback: 'The reference offset still needs an independent correction and impact review.',
         },
       ],

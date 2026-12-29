@@ -90,15 +90,15 @@ export default {
       'Does the zero energy increment in the final trial demonstrate a remaining in-plane mechanism?',
       [
         [
-          'Yes, because one bar has zero extension.',
+          'Yes, zero extension in one bar establishes a free mode.',
           'A mechanism needs zero first-order extension in every active bar.',
         ],
         [
-          'No, but the full frame still has a free horizontal translation.',
+          'Yes, a shared horizontal motion remains free.',
           'A shared horizontal movement of the top joints extends the diagonal against its fixed anchor.',
         ],
         [
-          'No. The unbraced null motion extends the brace, leaving only the zero vector in the combined null space.',
+          'No, the brace restrains the original free motion.',
           'This follows from the original three zero-extension equations plus the brace equation.',
         ],
       ],

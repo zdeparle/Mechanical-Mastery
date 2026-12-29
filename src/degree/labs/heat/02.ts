@@ -52,10 +52,10 @@ export default {
       [8.6,'This sends all electrical power through the pad. The guard records a separate bypass.'],
       [4.8,'This gives the drop inside the material. The metal surfaces also enclose both contacts.']
     ]),
-    decide('Retain one conductivity if both slopes agree within 2 percent and each withheld drop agrees within 0.10 K. Which model meets those criteria?',[
-      ['Use one conductivity and two clamp-dependent contact sums.','The slopes agree and all three predictions match at displayed precision.'],
-      ['Increase the bulk conductivity at clamp 2 and keep the same intercept.','The resistance decrease persists across thicknesses instead of growing in proportion to thickness.'],
-      ['Assign the full improvement to the hot interface.','Only the sum of the two interface drops was observed. Their individual changes remain undetermined.']
+    decide('Retain one conductivity if both slopes agree within 2 percent and each withheld drop agrees within 0.10 K. Which conclusion can these measurements establish under that rule?',[
+      ['A common conductivity fits with a different total contact resistance at each clamp setting.','The slopes agree and all three predictions match at displayed precision.'],
+      ['The second clamp increases bulk conductivity at unchanged total contact resistance.','The resistance decrease persists across thicknesses instead of growing in proportion to thickness.'],
+      ['The full resistance decrease occurs at the hot interface alone.','Only the sum of the two interface drops was observed. Their individual changes remain undetermined.']
     ],0,
       'A common slope permits different intercepts. Check whether changing just the slope would reproduce the data.',[
       t('The decrease in path resistance is 0.40 K/W at each shared thickness. This supports a change in the thickness-independent contribution.'),

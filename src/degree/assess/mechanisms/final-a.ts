@@ -27,7 +27,7 @@ export default {
       options:[
         {text:'Cut C controls at 100 N·m because it contains the largest single component.',feedback:'At B two perpendicular components act together. Their resultant exceeds either component alone.'},
         {text:'Use √(90² + 100²) N·m because the component peaks occur somewhere on the shaft.',feedback:'Those values belong to different cuts and cannot be combined into one local moment.'},
-        {text:'Cut B controls at √(70² + 80²) N·m.',feedback:'The local norm at B is about 106.3 N·m, above the two neighboring norms. Linear interpolation of the vector cannot exceed both endpoint norms.'},
+        {text:'Cut B controls at √(70² + 80²) N·m from the two components there.',feedback:'The local norm at B is about 106.3 N·m, above the two neighboring norms. Linear interpolation of the vector cannot exceed both endpoint norms.'},
         {text:'Cut B controls at 150 N·m by adding its components.',feedback:'The two contributions are perpendicular. Their scalar magnitudes cannot be added as collinear moments.'},
       ],
       hint:'Combine components at a common location. Test whether an intermediate vector on a straight segment can exceed both of its endpoints in magnitude.',
@@ -71,13 +71,13 @@ export default {
     }},
     {week:'01',task:{
       kind:'choice',
-      prompt:'A linkage with one continuous input coordinate has two valid output positions at a prescribed input. At a generic position its unlocked constraint Jacobian has a one-dimensional null space. Locking the input gives full rank in the remaining coordinates. What does this imply locally?',
+      prompt:'At a prescribed input value a linkage has two distinct assemblies. At each one the unlocked constraint Jacobian has a one-dimensional null space. Locking the input leaves full column rank in the remaining coordinates. What follows locally?',
       correct:0,
       options:[
-        {text:'Each locked assembly is locally isolated. The two positions are separate assembly solutions.',feedback:'Full rank after locking leaves no local infinitesimal motion. Multiple positions alone do not add a continuous degree of freedom.'},
+        {text:'Both locked solutions are locally isolated from other assemblies.',feedback:'Full rank after locking leaves no local infinitesimal motion. Multiple positions alone do not add a continuous degree of freedom.'},
         {text:'The unlocked mechanism has two independent inputs because it has two output positions.',feedback:'The null space has dimension one. The number of isolated solutions is a different count.'},
         {text:'The locked mechanism can move freely between the positions without changing the input.',feedback:'A continuous path leaving a regular isolated solution would conflict with the local rank condition.'},
-        {text:'Both configurations must be singular because the same input admits two positions.',feedback:'A nonlinear closure can have multiple regular roots. The stated locked ranks explicitly indicate regularity.'},
+        {text:'The two positions make both configurations singular.',feedback:'A nonlinear closure can have multiple regular roots. The stated locked ranks explicitly indicate regularity.'},
       ],
       hint:'Separate the dimension of the velocity space at one solution from the number of distinct roots of the position equations.',
       solution:[
@@ -172,7 +172,7 @@ export default {
         {text:'Positive because the cam still turns forward.',feedback:'A positive speed and positive profile slope imply positive follower velocity. Its time derivative can be negative.'},
         {text:'Zero because the second angle derivative vanishes.',feedback:'The angular speed is changing. The first profile derivative multiplies angular acceleration in the time derivative.'},
         {text:'Indeterminate without follower mass.',feedback:'A prescribed displacement and angular history determine the acceleration while contact holds. Mass enters the contact-force calculation.'},
-        {text:'Negative because the nonzero contribution is the product of positive profile slope and negative angular acceleration.',feedback:'At this point the profile-curvature term vanishes. The changing cam speed still changes follower velocity.'},
+        {text:'Negative from cam deceleration at positive slope.',feedback:'At this point the profile-curvature term vanishes. The changing cam speed still changes follower velocity.'},
       ],
       hint:'Differentiate the product of profile slope and angular speed with respect to time. Keep both terms until applying the stated conditions.',
       solution:[
@@ -203,8 +203,8 @@ export default {
       correct:1,
       options:[
         {text:'No radial support load is possible because the two mesh torques cancel.',feedback:'Net torque zero does not imply vector force balance without a support reaction. Opposite moment arms matter.'},
-        {text:'Both tangential forces on the idler can point in the same direction and add at its support.',feedback:'At opposite pitch points the same transverse force direction gives opposite moments. Bearing load remains even when net torque is zero.'},
-        {text:'The idler must supply shaft power equal to both mesh powers added as positive magnitudes.',feedback:'One mesh supplies power to the idler and the other takes it. Summing magnitudes counts the transmitted power twice.'},
+        {text:'The two tangential forces add at the support despite balancing in torque.',feedback:'At opposite pitch points the same transverse force direction gives opposite moments. Bearing load remains even when net torque is zero.'},
+        {text:'The idler shaft supplies both mesh powers added as positive magnitudes.',feedback:'One mesh supplies power to the idler and the other takes it. Summing magnitudes counts the transmitted power twice.'},
         {text:'Each tangential force is zero because the idler has no output coupling.',feedback:'The idler transfers torque between its two mesh contacts through the gear body. A coupling is unnecessary for nonzero tooth load.'},
       ],
       hint:'Draw the two pitch points on opposite sides of the idler center. Ask which directions give opposite torques at those two points.',
@@ -249,7 +249,7 @@ export default {
       prompt:'A round shaft rotates steadily under a stationary transverse force. Its bending moment direction is fixed in the housing. A constant torque is transmitted in one direction. In an ideal smooth-shaft model, what stress history does one material point on the outer surface experience at a fixed axial station with nonzero bending and torque?',
       correct:2,
       options:[
-        {text:'Both bending normal stress and torsional shear are constant because the applied loads are constant.',feedback:'The material point travels from one side of the neutral axis to the other each revolution.'},
+        {text:'The bending normal stress and torsional shear both stay constant.',feedback:'The material point travels from one side of the neutral axis to the other each revolution.'},
         {text:'Both stresses are fully reversed every revolution.',feedback:'The torsional traction direction rotates with the material basis. A constant transmitted torque produces steady torsional shear in that basis.'},
         {text:'Bending normal stress is fully reversed and torsional shear in material coordinates is steady.',feedback:'A rotating point samples both sides of the stationary bending field, while its local torque-induced shear retains its sign and magnitude.'},
         {text:'Bending stress repeats twice per revolution and torsional shear vanishes at the neutral axis.',feedback:'A signed bending cycle spans one full turn. The neutral axis refers to bending normal stress and does not remove torsional surface shear.'},
@@ -282,8 +282,8 @@ export default {
       prompt:'A shaft is intended to expand axially relative to its housing as it warms. Bearing A locates the shaft axially in both directions. Bearing B supports radial load and is intended to float. A proposed shoulder stack traps B axially between fixed seats and the selected bearing has no internal axial sliding freedom. What is the main consequence?',
       correct:0,
       options:[
-        {text:'B becomes a second axial constraint. Differential growth can generate additional reactions requiring a compatibility model.',feedback:'With both stations locked, the free differential expansion is incompatible with the assembly. Stiffness and clearance determine the resulting load.'},
-        {text:'Reaction B must remain purely radial because that was its original designation.',feedback:'Axial behavior follows actual constraints. A name on a drawing cannot supply a missing degree of freedom.'},
+        {text:'Restraining B can generate thermal reactions at both stations.',feedback:'With both stations locked, the free differential expansion is incompatible with the assembly. Stiffness and clearance determine the resulting load.'},
+        {text:'Reaction B stays radial under its original support designation.',feedback:'Axial behavior follows actual constraints. A name on a drawing cannot supply a missing degree of freedom.'},
         {text:'Each bearing automatically carries half the axial reaction.',feedback:'Indeterminate support sharing depends on stiffness, preload, clearances and imposed movements. Equilibrium alone does not enforce equal loads.'},
         {text:'The shaft avoids thermal stress by rotating freely about its axis.',feedback:'Rotation does not accommodate relative axial length change between the supports.'},
       ],

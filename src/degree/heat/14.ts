@@ -45,7 +45,7 @@ export default {
       t('The time constant is 100 s. Set exp(−t/100) = 0.20, giving t ≈ 160.94 s.')],
       'The elapsed time is between one and two time constants.'),
     decide('A limit requires that the component stay at or below 355 K. A representative independent test reads 354 K with a stated absolute error bound of 2 K. The rule requires the entire allowed interval to comply. What can you conclude?',[
-      ['Accept because 354 is less than 355.','The upper possible temperature is 356 K.'],['Record an inconclusive result.','The interval contains values on both sides of the limit.'],['Record a demonstrated overtemperature.','The interval also contains compliant temperatures.']],1,'Compare both ends of the measurement interval with the limit.',[
+      ['Accept the 354 K reading as a pass.','The upper possible temperature is 356 K.'],['Record an inconclusive result.','The interval contains values on both sides of the limit.'],['Record a demonstrated overtemperature.','The interval also contains compliant temperatures.']],1,'Compare both ends of the measurement interval with the limit.',[
       t('The bounded interval is 352 to 356 K. It neither proves compliance nor proves a violation.')],
       'Narrow the uncertainty or increase the operating margin before approval.')
   ],

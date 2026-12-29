@@ -45,7 +45,7 @@ export default {
       t('The intersection has 0.375q² = 24, or q² = 64. Positive flow is 8 L/s.')],
       'Both curves give 14 m at this flow.'),
     decide('The required compressor point lies beyond the high-flow end of the measured speed line. What is the most useful next step?',[
-      ['Extend the last two points indefinitely.','The high-flow limit may involve choking and a steep change of efficiency.'],['Use the nearest measured efficiency at the requested flow.','The requested pressure rise itself may be unattainable.'],['Check the correction convention and obtain a map or test covering the required point.','Both feasibility and efficiency need support in that region.']],2,'First establish whether the machine can operate there.',[
+      ['Extrapolate the last two points to the requested flow.','The high-flow limit may involve choking and a steep change of efficiency.'],['Use the nearest measured efficiency at the requested flow.','The requested pressure rise itself may be unattainable.'],['Obtain data at the requested corrected point.','Both feasibility and efficiency need support in that region.']],2,'First establish whether the machine can operate there.',[
       t('Correct inlet pressure, temperature and speed on the same basis as the map. Interpolation is only meaningful where the relevant data bracket the condition.')],
       'Retain a margin to operating limits when allowing for uncertainty.')
   ],

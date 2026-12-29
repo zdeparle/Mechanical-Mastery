@@ -58,10 +58,10 @@ print(life(0.001, 0.002), life(0.002, 0.003))`,output:'332671 147379',explain:'T
         {text:'Thus ΔK = 100√(π × 0.004) ≈ 11.210 MPa·√m.'},
       ],check:'Minimum intensity is about 2.242 MPa·√m, accounting for the difference from the peak.'},
     {kind:'choice',correct:1,options:[
-        {text:'A precise prediction through the entire interval because the fit is continuous.',feedback:'Algebraic continuation does not demonstrate that the growth mechanism follows the same curve.'},
-        {text:'A conditional estimate over the covered segment, with additional evidence needed outside it.',feedback:'The fitted intermediate regime can be evaluated over its stated domain if other conditions match.'},
+        {text:'Quantitative estimates throughout the extended interval.',feedback:'Algebraic continuation does not demonstrate that the growth mechanism follows the same curve.'},
+        {text:'Conditional estimates only from 8 to 20 MPa·√m.',feedback:'The fitted intermediate regime can be evaluated over its stated domain if other conditions match.'},
         {text:'Zero growth whenever the range drops below 8 MPa·√m.',feedback:'The lower end of a calibration interval is not necessarily a physical threshold.'},
-      ],prompt:'A growth fit covers ΔK from 8 to 20 MPa·√m at one stress ratio. A proposed calculation extends from 6 through 27 MPa·√m. What is justified by this fit alone?',hint:'Compare the driving-force interval at both crack sizes with the calibration domain.',
+      ],prompt:'A growth fit covers ΔK from 8 to 20 MPa·√m. A proposed calculation at the same stress ratio and material conditions extends from 6 to 27 MPa·√m. What does this fit support?',hint:'Compare the driving-force interval at both crack sizes with the calibration domain.',
       solution:[
         {text:'Locate the crack sizes corresponding to 8 and 20 MPa·√m under the given loading.'},
         {text:'Evaluate only the supported interval with this law and obtain data or a justified model for the two missing regimes.'},

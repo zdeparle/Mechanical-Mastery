@@ -97,20 +97,20 @@ export default {
       'Which conclusion is warranted by the reserved readings?',
       [
         [
-          'The equal endpoint fits give the two models equal predictive support.',
+          'Both models predict the reserved readings equally well.',
           'The second starting concentration tests a prediction the calibration endpoints could not distinguish.',
         ],
         [
-          'The reciprocal law fits this transfer. A mechanism claim would need additional evidence.',
+          'The reciprocal model alone passes the new concentration check.',
           'Its three later concentrations agree inside the stated gate, while the exponential predictions do not.',
         ],
         [
-          'The reaction must consist of a single elementary collision between two tracer molecules.',
+          'The data identify a single two-molecule collision step.',
           'An empirical order alone does not determine the sequence of molecular steps.',
         ],
       ],
       1,
-      'Use the run 2 reciprocal intercept of 2000 L/mol and increase it by 10 L/mol each second.',
+      'Convert the starting signal of run 2 to mol/L. Advance its reciprocal using the slope you fitted from run 1.',
       [
         t('The predicted values at 100, 200 and 300 s are 0.33333, 0.250 and 0.200 mmol/L.'),
         t(

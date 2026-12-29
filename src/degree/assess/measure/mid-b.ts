@@ -74,7 +74,7 @@ export default {
         {text:'10 nV RMS',feedback:'Using a factor of ten in the decibel expression would describe a power ratio.'},
         {text:'100 μV RMS',feedback:'The differential gain exceeds the common-mode gain by a factor of ten thousand.'},
         {text:'10 mV RMS',feedback:'A ratio of one hundred would represent 40 dB for amplitudes.'},
-        {text:'Zero because the leads see the same interfering voltage',feedback:'Finite common-mode gain leaves a residual even with perfectly matched leads.'},
+        {text:'0 V RMS',feedback:'Finite common-mode gain leaves a residual even with perfectly matched leads.'},
       ],
       hint:'Convert the logarithmic gain ratio to an amplitude ratio and refer the response back to the differential input.',
       solution:[
@@ -100,7 +100,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A real sinusoid completes an integer number of cycles in a rectangular record of N = 1600 samples. Its bin is strictly between DC and Nyquist. The unnormalized complex DFT coefficient at the positive tone bin is 480 − 640i in the instrument’s voltage units. No other tone contributes to this bin. Find the time-domain RMS voltage.',
+      prompt:'A real sinusoid completes an integer number of cycles in a rectangular record of N = 1600 samples. Its bin is strictly between DC and Nyquist. The unnormalized complex DFT coefficient at the positive tone bin is 480 − 640i in the instrument’s voltage units. No other tone contributes to this bin. Find the time-domain RMS voltage of this tone alone.',
       label:'Tone RMS', unit:'V', value:1/Math.sqrt(2), abs:0.0006,
       slips:[
         {value:1,feedback:'That is the sinusoidal peak. Convert peak to RMS.'},
@@ -108,6 +108,7 @@ export default {
       ],
       hint:'Reconstruct the peak from the magnitudes at both frequency signs before converting to RMS.',
       solution:[
+        {text:'Write the real sinusoid as two complex exponentials, each with half the peak amplitude. Over an integer number of cycles the positive-frequency term contributes N coherent samples to its own bin. The negative-frequency term belongs in the opposite bin.',math:String.raw`|X[k]|=N\,V_{\rm pk}/2,\qquad X[N-k]=X[k]^*`},
         {text:'The complex coefficient has magnitude 800. A real sinusoid splits equally between conjugate bins.',math:String.raw`V_{\rm pk}=2\sqrt{480^2+640^2}/1600=1\ \mathrm V`},
         {text:'For a pure sinusoid the crest factor is √2.',math:String.raw`V_{\rm rms}=1/\sqrt2=0.7071\ \mathrm V`},
       ],
@@ -120,7 +121,7 @@ export default {
       options:[
         {text:'More significant digits in the working instrument readout',feedback:'Display digits give no evidence for the undocumented transfer.'},
         {text:'A statement that both instruments share the same manufacturer',feedback:'A common supplier does not document the comparison or its uncertainty.'},
-        {text:'A recorded comparison with conditions, corrections and uncertainty for the working instrument',feedback:'This closes the missing link between the identified standard and the result.'},
+        {text:'A transfer record with test conditions, corrections and uncertainty',feedback:'This closes the missing link between the identified standard and the result.'},
         {text:'A large number of repeated measurements using the working instrument alone',feedback:'Repeated indications cannot establish agreement with an external reference.'},
       ],
       hint:'Trace how a value moves from the named reference to the instrument producing the report.',
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Determine which voltage difference is left after using the midpoint as the calibration curve.',
       solution:[
+        {text:'At the fixed force the midpoint curve predicts 11.63 mV. Either branch could have produced the measurement. The midpoint estimate can err by half the separation in either direction because the two slopes match.',math:String.raw`V_{\rm mid}=\frac{11.75+11.51}{2}=11.63\ \mathrm{mV}`},
         {text:'The branch separation is 0.24 mV, so the midpoint differs from either branch by 0.12 mV.',math:String.raw`|e_y|=(11.75-11.51)/2=0.12\ \mathrm{mV}`},
         {text:'Invert the local slope to report the force bias magnitude.',math:String.raw`|e_F|=0.12/0.040=3.0\ \mathrm N`},
       ],
@@ -152,7 +154,7 @@ export default {
       correct:0,
       options:[
         {text:'The measured amplitude is five times input amplitude.',feedback:'At r = 1 the magnitude denominator is twice the damping ratio.'},
-        {text:'The measured amplitude equals the input because static gain is unity.',feedback:'Static sensitivity applies at the zero-frequency limit.'},
+        {text:'A static gain of one preserves this input amplitude.',feedback:'Static sensitivity applies at the zero-frequency limit.'},
         {text:'The measured amplitude diverges at the natural frequency.',feedback:'Damping is positive, so the denominator remains finite.'},
         {text:'The measured amplitude is one fifth of the input.',feedback:'One fifth is the correction factor applied to the indicated amplitude to recover the input.'},
       ],

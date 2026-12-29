@@ -42,7 +42,7 @@ export default {
       t('Minimum qS is 24 N. The ratio 0.576/24 gives 0.024.')],
       'This bound belongs to the tested condition.'),
     decide('A smooth wing at Re = 300,000 passes every measured angle from 0° through 6°. The use case includes a rough leading edge at the same Reynolds number. Which statement is supported?',[
-      ['The rough case passes by similarity.','Relative roughness and transition state have changed.'],['The rough case fails because skin friction must rise.','A change in separation can alter pressure drag and lift too.'],['The rough case is open pending representative evidence.','Reynolds number alone does not specify the boundary condition.']],2,'List all variables defining a test point.',[
+      ['The rough case passes by similarity.','Relative roughness and transition state have changed.'],['The rough case fails the drag limit.','A change in separation can alter pressure drag and lift too.'],['The rough case is open pending representative evidence.','Reynolds number alone does not specify the boundary condition.']],2,'List all variables defining a test point.',[
       t('Specify roughness height, pattern and location and run the relevant angles with the altered surface.')],
       'An open cell belongs in the test plan.'),
     num('The local lift slope is 0.08 per degree. The incidence error magnitude is bounded by 0.20°. Estimate the largest absolute lift coefficient error due to angle alone on this linear branch.','Angle contribution','',.016,.00001,'Use degrees with the given slope.',[

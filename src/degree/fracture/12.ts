@@ -49,9 +49,9 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
         {text:'As a percentage it is 94.05%.'},
       ],check:'A required pair cannot have higher success probability than its less reliable member.'},
     {kind:'choice',correct:2,options:[
-        {text:'It must equal 0.0009.',feedback:'The product requires a joint independence assumption.'},
-        {text:'It must be 0.06.',feedback:'Adding the probabilities bounds the union, while the system fails only on their intersection.'},
-        {text:'It can range from zero through 0.03.',feedback:'Two 3% event sets can be disjoint, identical or partially overlapping.'},
+        {text:'Exactly 0.0009.',feedback:'The product requires a joint independence assumption.'},
+        {text:'Exactly 0.06.',feedback:'Adding the probabilities bounds the union, while the system fails only on their intersection.'},
+        {text:'From 0 to 0.03.',feedback:'Two 3% event sets can be disjoint, identical or partially overlapping.'},
       ],prompt:'Measured failure probability is 0.03 for each of two alternative channels, and either can handle the mission. Their failures may be dependent. What can these marginal data alone establish about the joint failure probability?',hint:'Consider perfectly coincident failures and failures on disjoint missions.',
       solution:[
         {text:'The greatest possible intersection is the smaller marginal, 0.03.'},

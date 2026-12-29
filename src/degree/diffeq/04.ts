@@ -32,7 +32,7 @@ export default {
           math: String.raw`\omega_n=\sqrt{k/m},\qquad \zeta=\frac{c}{2\sqrt{km}},\qquad \alpha=\frac{c}{2m}=\zeta\omega_n`,
         },
         {
-          text: 'An energy check follows by multiplying the equation by velocity. Nonnegative damping removes energy while the stage moves.',
+          text: 'An energy check follows by multiplying the equation by velocity. With c > 0, energy falls whenever the stage moves. At an isolated turning point the instantaneous power is zero. With c = 0, the energy stays constant throughout the motion.',
           math: String.raw`\frac{d}{dt}\left(\tfrac12 m(x')^2+\tfrac12 kx^2\right)=-c(x')^2`,
         },
       ],
@@ -71,7 +71,7 @@ export default {
           text: 'For the underdamped form, differentiation gives x′(0) = −αA + ωdB. Thus the sine coefficient includes an initial displacement contribution even when the stage is released from rest.',
         },
         {
-          text: 'A single crossing can result from enough initial speed in a critically damped or overdamped device. Repeated sign changes in a truly free constant-coefficient response provide stronger evidence of complex roots.',
+          text: 'Sufficient initial velocity toward equilibrium can produce a single crossing even with critical or heavy damping. For distinct real roots, divide the response by its slower exponential. A constant plus a single decaying exponential has at most one zero unless the motion vanishes identically. The repeated-root case reduces to a straight line. Repeated sign changes in a truly free constant-coefficient response provide stronger evidence of complex roots.',
         },
       ],
     },
@@ -153,15 +153,15 @@ export default {
       hint: 'Check the determinant of their initial values and derivatives.',
       options: [
         {
-          text: 'Yes, any two solutions suffice.',
+          text: 'Yes, two solutions provide two coefficients.',
           feedback: 'Two coefficients do not guarantee two independent directions.',
         },
         {
-          text: 'No, every combination has initial velocity equal to −3 times initial displacement in these coordinates.',
+          text: 'No, displacement fixes initial velocity.',
           feedback: 'The columns of the initial-data matrix are proportional.',
         },
         {
-          text: 'Only when the two coefficients are equal.',
+          text: 'Only when both coefficients are equal.',
           feedback: 'That would add another restriction without changing the dependence.',
         },
       ],
@@ -230,7 +230,7 @@ export default {
       abs: 0.0005,
       slips: [{ value: -6, feedback: 'Differentiate both the linear factor and the exponential at zero.' }],
       prompt:
-        'A critically damped position in mm is x = (A + Bt) exp(−4t) with t in seconds. Initial position is 5 mm and speed is −6 mm/s. Find the signed coefficient B.',
+        'A critically damped position in mm is x = (A + Bt) exp(−4t) with t in seconds. Initial position is 5 mm and signed velocity is −6 mm/s. Find the signed coefficient B.',
       hint: 'Write the initial velocity as B − 4A.',
       solution: [{ text: 'The initial position gives A = 5 mm. Then B − 20 = −6, so B = 14 mm/s.' }],
       check: 'At zero, the envelope term contributes −20 mm/s and the prefactor contributes +14 mm/s.',
@@ -247,7 +247,7 @@ export default {
     ],
     review: [
       {
-        text: 'One period leaves the sinusoidal factor unchanged. The amplitude ratio is exp(−0.5α) = 1/2. Thus α = 2 ln 2 ≈ 1.386 s⁻¹ and ωd = 4π rad/s.',
+        text: 'At each maximum the velocity vanishes. One damped period later both trigonometric factors repeat, so the velocity is again zero and the displacement has been multiplied by exp(−αT). Consecutive positive peaks give T = 0.50 s and exp(−0.5α) = 4/8. Thus α = 2 ln 2 ≈ 1.386 s⁻¹ and ωd = 4π rad/s.',
       },
       {
         text: 'The undamped angular frequency is √(ωd² + α²) ≈ 12.643 rad/s. Then c = 2mα ≈ 1.386 N·s/m and k = m(ωd² + α²) ≈ 79.918 N/m.',

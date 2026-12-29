@@ -56,7 +56,7 @@ export default {
     {kind:'choice',correct:0,options:[
         {text:'The coarser integration has appreciable numerical dispersion.',feedback:'A stable recurrence can advance at a slightly incorrect angular frequency.'},
         {text:'The physical damping changed between runs.',feedback:'The physical parameters were held fixed. Only the numerical resolution changed.'},
-        {text:'Every remaining difference from a future measurement must be numerical.',feedback:'Actual tests introduce model and instrumentation uncertainty beyond the analytic benchmark.'},
+        {text:'The numerical error explains future test discrepancies.',feedback:'Actual tests introduce model and instrumentation uncertainty beyond the analytic benchmark.'},
       ],prompt:'A simulated trace stays bounded at both tested time steps. Halving the step greatly reduces accumulated phase error against a known exact free response. Which inference is best supported?',hint:'The physical model and initial conditions are the same in both runs.',
       solution:[
         {text:'A phase increment error repeats at each step and can accumulate over a long observation.'},

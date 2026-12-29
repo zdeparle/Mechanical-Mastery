@@ -197,7 +197,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A rectangular gate extends from the free surface down to depth H. Water pushes on one side, air at surface pressure on the other. Where should one horizontal force act to match both total force and moment?',
+        'A vertical rectangular gate has a horizontal top edge at the free surface and a bottom edge at depth H. Still water of uniform density pushes on one side, air at surface pressure on the other. At what depth should one horizontal force act along the gate’s centerline to match both total force and moment?',
       options: [
         {
           text: 'At H/2 below the surface.',
@@ -290,7 +290,7 @@ export default {
             'The removed part carried positive first moment. The remaining first moment is negative and its mass is positive.',
         },
         {
-          text: 'It stays zero because the original plate was balanced.',
+          text: 'It remains zero.',
           feedback: 'Removing a positive moment changes the balance even if density stays uniform.',
         },
         {

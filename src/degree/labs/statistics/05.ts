@@ -37,8 +37,8 @@ export default {
   tasks: [
     num(
       'What sample covariance links the two reaction readings over the six calibration placements?',
-      'Covariance in N²',
-      '',
+      'Covariance',
+      'N²',
       -560,
       0.01,
       'Center each column on its own mean before multiplying the deviations by row.',
@@ -97,7 +97,7 @@ export default {
       'How should the platform result be recorded?',
       [
         [
-          'It passes the stated check if the channels stay paired. Retain separate bias checks.',
+          'The result passes when the measured pairs are retained.',
           'The paired scatter is small and both held errors meet the inclusive 3 N limit. A shared offset could still affect accuracy.',
         ],
         [

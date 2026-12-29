@@ -37,12 +37,12 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A test stand has two independent commands. A linear calibration A produces five channel values, and a linear reduction B turns those values into three displayed readings. The two calibrator columns are independent. What further condition is exactly what is needed to recover every command uniquely from its displayed readings?',
+      prompt:'A linear calibration A sends two commands to five channels, and a linear reduction B maps these to three displayed readings. A has independent columns. Which condition is necessary and sufficient to recover every command uniquely from the display?',
       correct:2,
       options:[
         {text:'B must have five independent columns.',feedback:'A map into three coordinates cannot have five independent columns. It needs to preserve only the reachable channel vectors.'},
-        {text:'B must have three independent rows, which always preserves the two commands.',feedback:'A full-row-rank reduction can still erase a nonzero direction in the range of A.'},
-        {text:'The only reachable channel vector in the nullspace of B must be zero.',feedback:'Then B erases no nonzero output of A. As A already distinguishes commands, the composite also distinguishes them.'},
+        {text:'B must have three independent rows.',feedback:'A full-row-rank reduction can still erase a nonzero direction in the range of A.'},
+        {text:'No nonzero reachable channel vector can lie in null(B).',feedback:'Then B erases no nonzero output of A. As A already distinguishes commands, the composite also distinguishes them.'},
         {text:'The product AB must be the identity on the command coordinates.',feedback:'With these sizes AB is undefined. Applying A first gives the product BA.'},
       ],
       hint:'Suppose two commands give identical displays. Track the difference of their channel vectors through each map.',
@@ -75,7 +75,7 @@ export default {
       options:[
         {text:'The input nullity falls from four to three. The left nullity remains one.',feedback:'The rank increases by one and the number of outputs also increases by one. The number of inputs stays fixed.'},
         {text:'Both nullities fall by one.',feedback:'The new row also creates an extra output coordinate. Account for the enlarged output dimension.'},
-        {text:'The input nullity stays four because the number of inputs is unchanged. The left nullity rises to two.',feedback:'The new constraint is independent, so its addition changes rank.'},
+        {text:'The input nullity stays four. The left nullity rises to two.',feedback:'The new constraint is independent, so its addition changes rank.'},
         {text:'The input nullity rises from four to five. The left nullity falls to zero.',feedback:'An additional independent homogeneous condition removes one input direction. It does not create another.'},
       ],
       hint:'Apply rank-nullity before and after the change, once to A and once to its transpose.',
@@ -121,10 +121,10 @@ export default {
       prompt:'A technician changes units on the second equation of Ax = b, multiplying the entire second row of A by 1000 but leaving the second entry of b unchanged. Assume the original system is consistent, b₂ ≠ 0 and exact arithmetic. Which conclusion follows?',
       correct:1,
       options:[
-        {text:'The solutions are unchanged because scaling an equation by a nonzero constant is a legal row operation.',feedback:'An equation includes both sides. Only the coefficients were scaled in this case.'},
-        {text:'No original solution can satisfy the edited second equation. Scale the corresponding right-hand entry as well.',feedback:'An original solution now gives 1000b₂ on the left but still requires b₂ on the right. These differ under the stated assumption.'},
-        {text:'The new system must always have infinitely many solutions since a row was rescaled.',feedback:'A nonzero row multiplier preserves coefficient rank. Consistency and uniqueness depend on the rest of the system.'},
-        {text:'Dividing the second unknown by 1000 restores every original solution automatically.',feedback:'The edit affects one equation, whereas changing one unknown alters every row involving its column.'},
+        {text:'This is an invertible row scaling that preserves the solution set.',feedback:'An equation includes both sides. Only the coefficients were scaled in this case.'},
+        {text:'No old solution satisfies the scaled row with its unchanged right side.',feedback:'An original solution now gives 1000b₂ on the left but still requires b₂ on the right. These differ under the stated assumption.'},
+        {text:'Row scaling forces the edited system to have infinitely many solutions.',feedback:'A nonzero row multiplier preserves coefficient rank. Consistency and uniqueness depend on the rest of the system.'},
+        {text:'Dividing the second unknown by 1000 restores the original solution set.',feedback:'The edit affects one equation, whereas changing one unknown alters every row involving its column.'},
       ],
       hint:'Insert any original solution into the edited second equation. Keep the two sides of that equation separate.',
       solution:[
@@ -171,8 +171,8 @@ export default {
       options:[
         {text:'Solve Ly = b and Ux = Py, then check LUx − b.',feedback:'The row permutation acts before the lower solve. This proposal permutes the intermediate result instead.'},
         {text:'Apply P to the unknown coordinates after solving LUx = b.',feedback:'P permutes the equations. It does not generally permute solution coordinates.'},
-        {text:'Form a fresh inverse for each load and verify only that the inverse has finite entries.',feedback:'Finite entries alone do not establish that the computed vector satisfies the original equations. The checked factors already describe A.'},
-        {text:'Solve Ly = Pb and Ux = y for each load. Check Ax − b in the original row units.',feedback:'Permuting the right side maintains the factorization convention, and the original residual checks the complete solve.'},
+        {text:'Compute a fresh inverse for each load and check its entries for finiteness.',feedback:'Finite entries alone do not establish that the computed vector satisfies the original equations. The checked factors already describe A.'},
+        {text:'Solve Ly = Pb and Ux = y, then check Ax − b in original units.',feedback:'Permuting the right side maintains the factorization convention, and the original residual checks the complete solve.'},
       ],
       hint:'Left-multiply the original equation by P and replace PA by its factors. Use the original matrix for the final independent check.',
       solution:[

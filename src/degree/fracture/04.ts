@@ -53,9 +53,9 @@ export default {
         {text:'Multiply by 1 − 0.30² = 0.91 to get 1820 J/m².'},
       ],check:'At a Poisson ratio of zero the two elastic formulas coincide.'},
     {kind:'choice',correct:1,options:[
-        {text:'A transferable plane strain toughness for every thickness.',feedback:'The observed nonlinearity and missing validity checks undermine that interpretation.'},
-        {text:'A conditional result that needs further validity or elastic-plastic assessment.',feedback:'The load and crack state may require a resistance-curve approach and a suitable testing procedure.'},
-        {text:'A unique material yield strength.',feedback:'Stress intensity includes a square root of length and cannot be identified with a yield stress.'},
+        {text:'A transferable plane-strain toughness.',feedback:'The observed nonlinearity and missing validity checks undermine that interpretation.'},
+        {text:'An estimate pending validity checks.',feedback:'The load and crack state may require a resistance-curve approach and a suitable testing procedure.'},
+        {text:'A material yield strength.',feedback:'Stress intensity includes a square root of length and cannot be identified with a yield stress.'},
       ],prompt:'A specimen shows substantial stable extension and a large nonlinear load-displacement region before peak load. The laboratory has not checked size and validity requirements. What label is justified for an intensity calculated at peak load?',hint:'Distinguish a number calculated from load and geometry from a qualified material property.',
       solution:[
         {text:'The specimen response is evidence about this test under its own constraints.'},

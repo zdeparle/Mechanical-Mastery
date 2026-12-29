@@ -44,8 +44,8 @@ export default {
     num('An increasing-force calibration gives 0.40 V at 100 N and 2.40 V at 900 N. Find the force indicated by 1.20 V under a linear calibration.','Indicated force','N',420,.05,'Measure the fraction of voltage span above the lower reference.',[
       t('The fraction is (1.20 − 0.40)/2.00 = 0.40. Adding 0.40 × 800 N to 100 N gives 420 N.')],
       'The lower reference already carries 100 N.',[[320,'Add the force present at the lower calibration point.']]),
-    decide('The instrument must resolve a 1 N change. An ideal bin represents 0.2 N. Which additional result most directly supports the claim?',[
-      ['Repeated blind 1 N steps can be distinguished from no change at the specified bandwidth and error rate.','The comparison includes drift and noise over the conditions of interest.'],['Both calibration endpoints fit exactly.','Those two data points already fixed both coefficients.'],['The output reference equals half the supply.','Symmetric swing alone says little about the variation of readings.']],0,'Separate the converter increment from repeatability of the whole measurement.',[
+    decide('An instrument must resolve a 1 N change at a specified bandwidth and error rate. Its ideal bin width represents 0.2 N. Which result directly tests that requirement?',[
+      ['Blind 1 N steps are reliably distinguished from no change.','The comparison includes drift and noise over the conditions of interest.'],['Both calibration endpoints match the fitted line exactly.','Those two data points already fixed both coefficients.'],['The output reference is one half of the supply voltage.','Symmetric swing alone says little about the variation of readings.']],0,'Separate the converter increment from repeatability of the whole measurement.',[
       t('Compare independent known steps with zero-change trials, including both loading directions. Choose a decision rule before looking at the trials.')],
       'Report the number of missed steps and false detections with the number of trials.')
   ],

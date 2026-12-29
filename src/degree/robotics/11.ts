@@ -54,9 +54,9 @@ print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both en
         {text:'The closest point is (100,0) mm. Its distance is √(30² + 40²) = 50 mm.'},
       ],check:'The tool never reaches the x coordinate of the obstacle center.'},
     {kind:'choice',correct:2,options:[
-        {text:'The passage is physically impossible.',feedback:'A finite collection of samples can fail to capture a narrow connected region.'},
-        {text:'The search can return any straight interpolation between the nearest valid vertices.',feedback:'The local path between valid vertices still needs collision checking.'},
-        {text:'No feasible route was found under those settings. Inspect clearance and sampling coverage before inferring infeasibility.',feedback:'The result is evidence about the attempted search and the represented scene.'},
+        {text:'No physically feasible passage exists in the scene.',feedback:'A finite collection of samples can fail to capture a narrow connected region.'},
+        {text:'The nearest valid vertices give a valid straight path.',feedback:'The local path between valid vertices still needs collision checking.'},
+        {text:'Feasibility is still open after this search.',feedback:'Check clearance and sampling coverage before rejecting the passage. A narrow feasible route may be missed within this budget.'},
       ],prompt:'A sampling planner exhausts a fixed computation budget without finding a path through a narrow passage. What conclusion is defensible?',hint:'Separate the outcome of a particular search from proof about the continuous feasible set.',
       solution:[
         {text:'Check that start and goal are themselves feasible and that the modeled geometry includes the intended passage.'},

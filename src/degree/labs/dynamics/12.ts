@@ -53,7 +53,7 @@ export default {
     decide('A validation rule limits the product-term residual to 0.05 N·m. Which conclusion is justified?',[
       ['Adjust only the constant sensor zero.','A common zero cancels from the weighted mean in either block.'],
       ['Conclude that a rigid rotor’s true inertia increased by 10 percent.','A rate calibration error or another term with the same symmetry could alter the apparent inertia.'],
-      ['Reject the constant-coefficient prediction at the second condition and test the rate measurements.','The residual exceeds the limit even after single-sign and constant terms cancel.']
+      ['The second condition fails the constant-coefficient check.','The residual exceeds the limit even after single-sign and constant terms cancel.']
     ],2,
       'Consider which errors survive multiplication by the two direction signs.',[
       t('Both rate magnitudes changed together. A discrepancy at one new product cannot tell which input or omitted effect changed.'),

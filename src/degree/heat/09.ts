@@ -45,7 +45,7 @@ export default {
       t('The numerator is 10 × (1/300) × 20 × 0.15 = 0.10 m²/s². Dividing by 0.25² gives 1.60.')],
       'Buoyancy and imposed flow merit joint consideration.',[[.4,'The denominator contains speed squared.']]),
     decide('A warm vertical plate in still air is turned horizontal with its warm face downward. What should happen to the modeling approach?',[
-      ['Reuse the vertical correlation with the diagonal length.','Rotating the surface changes the orientation of buoyancy relative to it.'],['Choose a correlation for the downward-facing heated surface and recheck its length definition.','The new orientation can suppress buoyant transport.'],['Set convection exactly to zero.','Fluid motion can still develop around edges and with disturbances.']],1,'Identify the direction in which a heated fluid parcel tends to move.',[
+      ['Reuse the vertical correlation with the diagonal length.','Rotating the surface changes the orientation of buoyancy relative to it.'],['Use a length rule appropriate for a heated underside.','The new orientation can suppress buoyant transport.'],['Neglect convection on the entire lower surface.','Fluid motion can still develop around edges and with disturbances.']],1,'Identify the direction in which a heated fluid parcel tends to move.',[
       t('Heated fluid tends to rise toward this surface. The thermal layer and stability differ from those beside a vertical plate.')],
       'Keep the radiation exchange geometry consistent with the changed orientation.')
   ],

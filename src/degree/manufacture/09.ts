@@ -58,9 +58,9 @@ print(times)`,output:'[7800.0, 6900.0]',explain:'Six hundred fewer layers save 1
         {text:'Its cube root is about 0.87358. Multiplying by 50 mm gives 43.68 mm.'},
       ],check:'Cubing the measured length ratio should recover two thirds if the shrinkage is isotropic.'},
     {kind:'choice',correct:0,options:[
-        {text:'Test representative orientations and inspect the critical region for directional flaws.',feedback:'The strength difference calls for evidence matched to the service load and build history.'},
-        {text:'Average the two strengths and use the mean in every direction.',feedback:'An orientation average can conceal the lower resistance where load actually acts.'},
-        {text:'Accept because equal bulk density excludes material differences.',feedback:'The same void volume can be distributed across very different flaw shapes and locations.'},
+        {text:'Test relevant orientations and inspect for directional flaws.',feedback:'The strength difference calls for evidence matched to the service load and build history.'},
+        {text:'Average the strengths and use one value across directions.',feedback:'An orientation average can conceal the lower resistance where load actually acts.'},
+        {text:'Compare densities and accept on a match.',feedback:'The same void volume can be distributed across very different flaw shapes and locations.'},
       ],prompt:'Two coupon sets have the same bulk density. Tensile coupons made along the build direction fail earlier than those made across it. What is a defensible next step before accepting a load-bearing feature?',hint:'Distinguish a total void fraction from the shape and orientation of defects.',
       solution:[
         {text:'Layers, local texture and elongated defects can affect resistance differently along different loading directions.'},

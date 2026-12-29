@@ -41,7 +41,7 @@ export default {
     num('A model has planform area 0.20 m² and CL = 0.75 on that area. At q = 240 Pa, find lift.','Lift','N',36,.001,'The reference force is dynamic pressure times planform area.',[
       t('The reference force is 48 N. Lift is 0.75 × 48 = 36 N.')],
       'A coefficient below one gives less lift than the reference force.'),
-    decide('A team adopts twice the old reference area for both forces and keeps all dimensional readings. Which reported value is unchanged?',[
+    decide('A team doubles the common reference area for lift and drag. Both measured forces and dynamic pressure are positive and unchanged. Which reported value stays fixed?',[
       ['The lift coefficient.','Its denominator doubles.'],['The lift-to-drag ratio.','The same area factor cancels in the ratio.'],['The drag coefficient.','Its denominator also doubles.']],1,'Write out the two coefficient definitions before taking their ratio.',[
       t('Both force coefficients halve. The ratio still equals L/D because the same q and S were used in each.')],
       'Compare drag coefficients only after checking the reference convention.'),

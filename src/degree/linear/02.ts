@@ -62,7 +62,7 @@ export default {
           text: 'A dependence relation with a nonzero coefficient on a particular column lets you solve for that column using the others. Removing it preserves the span. A different column with coefficient zero in that relation might still be essential.',
         },
         {
-          text: 'Reversing elimination shows why pivot positions select an independent spanning subset from the original columns. Reversible row operations preserve every relation among columns, even though they change individual column vectors.',
+          text: 'In reduced form, pivot columns have distinct leading ones and zeros everywhere else. Each nonpivot column is a combination of them, with its entries in the pivot rows as coefficients. Row operations are reversible, so these same relations hold among the original columns. Select the original columns at the pivot positions to keep the physical responses.',
         },
         {
           text: 'On a real machine, a redundant column may still share load, reduce peak command or give an alternative after a failure. Preserving the span says nothing about those benefits under bounded inputs.',
@@ -143,17 +143,17 @@ export default {
         'An exact system has four equations and six unknowns. What must hold about the six columns of its coefficient matrix?',
       options: [
         {
-          text: 'They are dependent.',
+          text: 'The columns obey a nontrivial linear relation.',
           feedback:
             'At most four pivot columns are possible, leaving at least two free coefficients in the homogeneous system.',
         },
         {
-          text: 'They span every vector in four-dimensional output space.',
+          text: 'The columns span the four-dimensional output space.',
           feedback:
             'The columns might all lie on one line. Having many columns does not guarantee a pivot in every row.',
         },
         {
-          text: 'They are independent if the right side is nonzero.',
+          text: 'The six columns are linearly independent.',
           feedback: 'Independence depends on the homogeneous equation and the coefficient matrix alone.',
         },
       ],
@@ -212,7 +212,7 @@ export default {
       hint: 'Separate the question of existence from the question of uniqueness.',
       solution: [
         {
-          text: 'For example, the first two Cartesian unit vectors in three dimensions are independent. Neither combination can produce the third unit vector.',
+          text: 'For example, the first two Cartesian unit vectors in three dimensions are independent. Every combination has third component zero, so none can produce the third unit vector.',
         },
       ],
       check: 'Changing the target to any point in the column span would instead give exactly one solution.',
@@ -252,13 +252,13 @@ export default {
     ],
     review: [
       {
-        text: 'The relation a + b = 2c shows redundancy. Every output satisfies x − 2y + z = 0. The target meets that necessary condition.',
+        text: 'The relation a + b = 2c shows redundancy. For each column, the first component minus twice the second plus the third is zero. The same is then true of every combination. For the target, 6 − 2(7) + 8 = 0.',
       },
       {
         text: 'The first and third rows give u = 3 − w/2 and v = 4 − w/2. The second row then holds automatically. The upper bound on v requires w ≥ 2. All limits together give 2 ≤ w ≤ 3.',
       },
       {
-        text: 'Since v exceeds u by one, minimize the larger of v and w. One decreases and the other increases, so their crossing is optimal.',
+        text: 'Since v exceeds u by one, minimize the larger of v and w. At w = 2 the larger command is v = 3. At w = 3 it is w itself. Since v decreases and w increases, the larger of the two decreases until their crossing and then increases. The crossing lies in the allowed interval.',
         math: String.raw`4-w/2=w,\qquad(u,v,w)=(5/3,8/3,8/3)`,
       },
       {

@@ -73,7 +73,7 @@ export default {
       prompt:'A tensile strip contains a small transverse through-hole. A report multiplies a tabulated concentration factor based on gross section stress by the larger net section stress. Both nominal stresses refer to the same load. How should the report be interpreted in the stated linear elastic model?',
       correct:1,
       options:[
-        {text:'It is exact because both stress measures transmit the same resultant.',feedback:'The reference stress forms the denominator in the definition of the concentration factor.'},
+        {text:'Matching axial resultants makes it exact.',feedback:'The reference stress forms the denominator in the definition of the concentration factor.'},
         {text:'It overstates the predicted peak by the gross-to-net area ratio.',feedback:'Using the smaller area raises the nominal stress by that ratio without changing the stated factor.'},
         {text:'It understates the predicted peak by the net-to-gross area ratio.',feedback:'Using net area raises the computed stress under the same applied force.'},
         {text:'It is exact only when the hole lies on the symmetry line.',feedback:'Symmetry can influence the value of the concentration, but it does not reconcile the two base areas.'},
@@ -166,7 +166,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'choice',
-      prompt:'Two straight elastic ties are side by side between rigid plates held parallel. Both have the same stress-free length at the initial temperature. Tie A would freely expand more than tie B under a uniform warming. No external resultant force acts along the ties. Both can carry compression without buckling. Which result must hold?',
+      prompt:'Two straight elastic ties start stress-free between rigid parallel plates. The plates can translate axially while staying parallel. A would expand more freely than B during uniform heating. There is no external axial resultant. Both ties can carry compression without buckling. What follows?',
       correct:0,
       options:[
         {text:'A compresses mechanically, B stretches mechanically, and their forces are equal and opposite.',feedback:'The shared extension falls between the two free extensions. Axial equilibrium forces the two internal resultants to cancel.'},
@@ -189,7 +189,7 @@ export default {
         {text:'Rotation jumps and curvature stays continuous.',feedback:'The connection has no hinge or break in the tangent. A jump in rigidity affects curvature at fixed moment.'},
         {text:'Moment jumps and both displacement and rotation jump.',feedback:'A point force gives a shear jump. A moment jump would need a concentrated couple.'},
         {text:'Shear stays continuous and curvature triples.',feedback:'The force changes shear. Higher rigidity reduces curvature under the same moment.'},
-        {text:'Shear jumps, rotation stays continuous and curvature falls to one third.',feedback:'Force equilibrium gives the shear jump. Moment continuity and the change in rigidity set the curvature ratio.'},
+        {text:'Shear jumps, slope stays continuous and curvature scales by 1/3.',feedback:'Force equilibrium gives the shear jump. Moment continuity and the change in rigidity set the curvature ratio.'},
       ],
       hint:'Write local equilibrium for a vanishingly short part around the change. Apply the moment–curvature law on each side.',
       solution:[
@@ -231,7 +231,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'choice',
-      prompt:'A thin sheet has two in-plane principal stresses of +135 and +45 MPa. Both faces are free of traction. Which pair gives the maximum in-plane shear magnitude followed by the absolute maximum shear magnitude for all plane orientations?',
+      prompt:'At a point in a thin sheet under plane stress the in-plane principal stresses are +135 and +45 MPa. Which pair gives peak in-plane shear magnitude followed by maximum shear magnitude over all plane orientations?',
       correct:2,
       options:[
         {text:'45 MPa and 45 MPa',feedback:'The free thickness direction adds a third principal stress of zero below both in-plane values.'},
@@ -281,8 +281,8 @@ export default {
       prompt:'A beam seam carries a positive shear flow that increases steadily along the beam. A calculation assigns each connector the flow at its own station times the tributary pitch. For a linearly increasing flow and an interior connector exactly centered between the two tributary boundaries, how does this estimate compare with integrating the flow?',
       correct:1,
       options:[
-        {text:'It is always too small because a larger flow occurs ahead.',feedback:'The region behind the connector has an equal reduction when the profile is linear and the interval symmetric.'},
-        {text:'It is exact for this profile and interval.',feedback:'The varying part is odd about the connector and integrates to zero over the symmetric interval.'},
+        {text:'It underestimates the load contributed by the interval ahead.',feedback:'The region behind the connector has an equal reduction when the profile is linear and the interval symmetric.'},
+        {text:'It is exact because the station flow equals the interval mean.',feedback:'The varying part is odd about the connector and integrates to zero over the symmetric interval.'},
         {text:'It is too large because the connector also carries load from the preceding interval.',feedback:'The assigned tributary region already accounts for both sides. Counting a previous interval would double count force.'},
         {text:'Its error can only be assessed after specifying seam width.',feedback:'Shear flow already represents total force per unit length. Width would be needed to recover stress.'},
       ],

@@ -8,7 +8,7 @@ export default {
   sections:[
     {title:'Follow the torque from station to station',steps:[
       {text:'Point the shaft axis from left to right. Count couples by the right-hand rule about that axis. At a cut, call T positive when the material on the right applies positive torque to the part on the left. Use equilibrium on either part, reversing the internal couple when you change faces.'},
-      {text:'A concentrated external torque changes the internal torque diagram by the negative of that external value as you walk to the right. An ideal radial bearing contributes no torque about the shaft. A fixed socket can supply a reaction couple.'},
+      {text:'For a left-hand free body, T plus the external torques to the left of the cut sums to zero. Advancing the cut past an applied couple therefore changes T by the negative of that couple. An ideal radial bearing contributes no torque about the shaft. A fixed socket can supply a reaction couple.'},
       {text:'For steady rotation, the signed power delivered to a shaft at one station is torque times angular velocity. Convert revolutions per minute to radians per second. At standstill a shaft may carry torque while transmitting zero mechanical power.',math:String.raw`P=T_{\rm ext}\omega,\qquad \omega=\frac{2\pi n}{60}`},
     ]},
     {title:'Let the radius enter twice',steps:[
@@ -19,7 +19,7 @@ export default {
     {title:'Check a local stress and an accumulated angle',steps:[
       {text:'Substitution gives a linear stress distribution through the material. Check each segment at its outside radius and use the absolute value to screen a shear magnitude. In a tube the inner wall also experiences shear.',math:String.raw`\tau(r)=\frac{Tr}{J},\qquad \phi_B-\phi_A=\int_A^B\frac{T(x)}{G(x)J(x)}\,dx`},
       {text:'Segments along a single path contribute signed twists in series. In a shaft fixed at both ends the net twist must vanish, which gives a compatibility equation for unknown support torques. Opposing twists can cancel even while both segments are stressed.'},
-      {text:'Two coaxial components rigidly joined at both ends share a rotation. Each develops a torque proportional to GJ/L. A shaft with a keyway, a thin open section or a solid rectangle requires a different local analysis. Replacing J with the polar area integral alone misses warping effects.'},
+      {text:'Two coaxial components rigidly joined at both ends share a rotation. Each develops a torque proportional to GJ/L. The polar area integral gives the torsion constant for a circular ring or disk. A noncircular section can warp. A solid rectangle or a thin open section needs a different torsion constant and stress field. At a keyway also check the local stress concentration.'},
     ]},
   ],
   worked:[
@@ -48,12 +48,12 @@ export default {
       hint:'Compute each signed twist and add them in the same traversal direction.',slips:[{value:.04,feedback:'Adding twist magnitudes loses the reversal of torque at the junction.'}],
       solution:[{text:'The first segment contributes +0.0250 rad. The second contributes −0.0150 rad.'},{text:'The right end is +0.0100 rad ahead of the left end.'}],check:'The largest rotation relative to the left end occurs at the junction.'},
   ],
-  assignment:{title:'Trade a solid shaft for a tube',brief:'A 750 mm shaft carries a constant 110 N·m between two couplings. Available sections in mm are a solid 24, a tube of outside diameter 26 with bore 16, and a tube of outside diameter 28 with bore 18. All have G = 78 GPa and density 7800 kg/m³. Use illustrative nominal limits of 42 MPa shear and 1.30° lag. Ignore end details and shaft weight in the stress model.',
+  assignment:{title:'Trade a solid shaft for a tube',brief:'A 750 mm shaft carries a constant 110 N·m between two couplings. Available sections in mm are a solid 24, a tube of outside diameter 26 with bore 16, and a tube of outside diameter 28 with bore 18. All have G = 78 GPa and density 7800 kg/m³. Use illustrative limits of 42 MPa nominal shaft shear and 1.30° total lag across the transmission. Treat the couplings as rigid until their measured lag is supplied. Ignore end details and shaft weight in the stress model.',
     deliverables:['Tabulate polar moment, outside shear, lag and mass for each option. Keep radians until the final comparison.','Recommend the lightest passing option. Identify the controlling requirement and find the maximum torque it permits under both checks.','State which conclusion changes if an additional 0.15° of coupling lag is measured at the design torque. Name a local effect still missing.'],
     review:[
       {text:'In the stated order J is about 32572, 38430 and 50038 mm⁴. The stresses are 40.53, 37.21 and 30.78 MPa. All three pass nominal shear.'},
       {text:'The lags are 1.861°, 1.577° and 1.211°. The masses are 2.646, 1.930 and 2.114 kg. Only the larger tube passes both checks. The lightest section on the list misses the lag limit.'},
-      {text:'Scale torque linearly for the larger tube. Lag limits it to about 118.1 N·m. The shear limit alone would allow about 150.1 N·m.'},
+      {text:'At fixed geometry both stress and twist scale with torque. For the larger tube multiply 110 N·m by the smaller of 42/30.78 and 1.30/1.211, using unrounded values. Lag limits it to about 118.1 N·m. The shear limit alone would allow about 150.1 N·m.'},
       {text:'At 110 N·m the measured coupling lag raises the total to about 1.361° for the larger tube. None meets the complete transmission limit. Stress concentration at a coupling shoulder remains unexamined.'},
     ]},
   readings:[

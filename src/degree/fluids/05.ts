@@ -45,7 +45,7 @@ export default {
       t('The normalized integral is 12 times the integral of (s − s³) from 0 to 1, with s = r/R. This gives 12(1/2 − 1/4) = 3 m/s.')],
       'A simple line average over radius weights the center too heavily.',[[4,'Use the area element 2πr dr rather than weighting radii equally.']]),
     decide('A sealed piston advances into a gas. For a control boundary moving with its face, what is the normal mass flux there?',[
-      ['Zero, because gas and piston share the normal velocity.','There is no penetration relative to the surface.'],['Density times the absolute piston speed.','That uses a stationary surface in the flux.'],['Always negative because the volume is shrinking.','Compression can change density without adding mass.']],0,'Subtract boundary speed before projecting onto the normal.',[
+      ['Zero from matching normal velocities.','There is no penetration relative to the surface.'],['Density times the absolute piston speed.','That uses a stationary surface in the flux.'],['Negative from the volume decrease.','Compression can change density without adding mass.']],0,'Subtract boundary speed before projecting onto the normal.',[
       t('The signed normal component of u − us vanishes. The gas density can rise while its total mass is fixed.')],
       'The moving-volume derivative must also account for the shrinking domain.')
   ],

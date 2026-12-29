@@ -160,16 +160,16 @@ print(between, within, between+within)`,
       hint: 'Write the logical complement of the null that every population mean is identical.',
       options: [
         {
-          text: 'All six pairwise differences are significant.',
+          text: 'All six pairwise comparisons are significant.',
           feedback: 'One large difference can drive the overall test.',
         },
         {
-          text: 'At least one population mean differs from another under the model.',
+          text: 'The data support a difference among the means.',
           feedback:
             'The global test addresses joint equality, leaving identification of particular differences to further comparisons.',
         },
         {
-          text: 'The group with the largest sample mean must be best in the population.',
+          text: 'The highest sample mean identifies the best population.',
           feedback: 'A ranking of sample means does not account for its uncertainty.',
         },
       ],
@@ -207,7 +207,7 @@ print(between, within, between+within)`,
       hint: 'The selected identities represent a larger population of possible parts.',
       options: [
         {
-          text: 'A random effect contributing a shared deviation to repeats on the same part.',
+          text: 'A random effect shared by readings on one part.',
           feedback: 'This estimates between-part variation for the population represented by the sample.',
         },
         {

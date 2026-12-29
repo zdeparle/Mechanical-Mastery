@@ -5,10 +5,10 @@ export default {
   question:
     'Two shaft centerlines cross in the plan view. Does the shortest three-dimensional separation leave the specified running gap once the allowed location and radius changes are included?',
   predict:
-    'Sketch the two shaft directions in space and predict whether subtracting heights at their projected crossing will give the shortest separation. What must the shortest connector be perpendicular to?',
+    'Two nonparallel centerlines cross in plan at different heights. Imagine one climbing along its length. Could a vertical connector at the crossing be perpendicular to both lines? What if both lines were horizontal?',
   context: [
     t(
-      'All coordinates use the same right-handed frame in mm. The station parameter is a coordinate label in mm along each line, not arc length. Fit a straight line to each shaft using the first and last calibration stations and check the third. Include only station ranges covered by calibration.',
+      'All coordinates use the same right-handed frame in mm. The station parameter is a coordinate label in mm along each line, not arc length. Fit each line through its first and last calibration stations. Check the remaining intermediate station. Include only station ranges covered by calibration.',
     ),
     t(
       'For lines A = a + tu and B = b + sv, a shortest connector between unrestricted nonparallel lines is perpendicular to both directions. Set the two dot products with B − A to zero. Check whether the resulting stations lie on the finite shafts.',
@@ -96,11 +96,11 @@ export default {
           'Disjoint lines need not leave enough space for cylinders of the specified radii.',
         ],
         [
-          'No, a permitted combination reduces the gap below the limit.',
+          'No, because one allowed combination violates the gap limit.',
           'The nominal gap passes but the full allowance exceeds the available margin.',
         ],
         [
-          'No, the plan-view crossing proves contact.',
+          'No, because the plan-view crossing proves contact.',
           'The projection removes a dimension and cannot establish contact.',
         ],
       ],

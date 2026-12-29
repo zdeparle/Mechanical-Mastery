@@ -53,8 +53,8 @@ export default {
     ]),
     decide('Accept a correction only if it recovers U within 0.02 m/s at every withheld radius on that traverse. Which use is supported?',[
       ['Use the same correction for all points with equal r.','The side and axial equations have opposite disturbance signs. The rear data also depart from the predicted symmetry.'],
-      ['Retain the front and side corrections for the sampled conditions and reject the rear correction.','The front and side errors remain below tolerance. The downstream observations require a different model.'],
-      ['Discard the entire fit because the downstream readings disagree.','The withheld upstream and side data still support a limited use of the fit.']
+      ['Retain the corrections at front and side points only.','The front and side errors remain below tolerance. The downstream observations require a different model.'],
+      ['Discard corrections at both upstream and downstream points.','The withheld upstream and side data still support a limited use of the fit.']
     ],1,
       'Apply the appropriate sign of the doublet term to each traverse. One failed radius is enough to reject a traverse.',[
       t('At 45 mm the corrected front and side speeds are about 5.9996 and 6.0003 m/s. At 90 mm both again agree within 0.001 m/s. The remaining withheld front and side pairs agree exactly.'),

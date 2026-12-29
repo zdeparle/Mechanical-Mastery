@@ -5,7 +5,20 @@ import katex from 'katex'
 import {courses,weeksInTerm,weekId,terms,openingWeeks} from '../src/degree/catalog'
 import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
+import {publicTitle,sequence} from '../src/degree/labs/sequence'
 
+// Only an earlier edition's public question is kept here. Do not publish
+// a response, a key or a solution in the catalog.
+const former:Record<string,Record<number,string[]>>={}
+const questionsBefore:Record<string,{prompt:string,reason:string}>=JSON.parse(readFileSync('src/degree/earlier.json','utf8'))
+const labEditions:Record<string,{content:string,edition:string,questions:string[]}>=JSON.parse(readFileSync('scripts/lab-editions.json','utf8'))
+for(const [s,old] of Object.entries(questionsBefore)){
+  const fields=/^coursework:([a-z0-9]+):(\d\d):(?:q(\d+)-([a-f0-9]{12})|lab-([a-f0-9]{12})-q(\d+))$/.exec(s)
+  assert(fields&&old.prompt&&['unit','prompt','options'].includes(old.reason),s)
+  const [,id,week,n,weekly,investigation,k]=fields
+  const list=former[id+'/'+week+(n?'':'/lab')]??={}
+  ;(list[Number(n||k)]??=[]).push(weekly||investigation)
+}
 const target='src/degree/editions.ts'
 const text=JSON.stringify
 let exercises=0,equations=0,examples=0,readings=0,programs=0
@@ -86,7 +99,7 @@ for(const course of courses){
     const problems=row.practice.map(q=>exercise(q))
     // Index only the public titles. Omit assessment content, prompts, answers and submissions.
     topics.push('  '+text([id,row.id,row.title,row.question,row.sections.map(s=>s.title),row.worked.map(s=>s.title),a.title])+',')
-    const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems}
+    const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems,former:former[id+'/'+row.id]}
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
 }
@@ -97,6 +110,7 @@ console.log({courses:courses.length,weeks:records.length,examples,exercises,read
 
 const studyTasks=exercises,studyMath=equations
 const ledger='src/degree/assess/issued.json'
+let archivedQuestions=0,archivedMath=0
 const earlier:string[]=existsSync(ledger)?JSON.parse(readFileSync(ledger,'utf8')):[]
 for(const {id:course} of courses){
   const path='src/degree/assess/'+course
@@ -116,12 +130,14 @@ for(const {id:course} of courses){
     assert.equal(length,mid?12:20,title)
     const limit=mid?7:14
     assert((weeksCount.get(course)??0)>=limit,'Study weeks missing before '+title)
+    const mathBeforeExam=equations
     const sampled=new Set<string>()
     for(const {week,task} of questions){
       assert(week===weekId(Number(week)-1)&&Number(week)>0&&Number(week)<=limit,title)
       sampled.add(week)
       exercise(task,!current)
     }
+    if(!current){archivedQuestions+=length;archivedMath+=equations-mathBeforeExam}
     assert.equal(sampled.size,limit,title)
     assert(questions.some(r=>r.task.kind==='choice')&&questions.some(r=>r.task.kind==='number'))
     const edition=createHash('sha256').update(text(options)).digest('hex').slice(0,16)
@@ -142,7 +158,7 @@ for(const [path,body] of [['src/degree/papers.ts',pages],['src/degree/topics.ts'
   if(process.argv.includes('--write'))writeFileSync(path,body)
   else assert(readFileSync(path,'utf8')===body,'Assessment manifest needs npm run courses:index.')
 }
-console.log({openPapers:live.size,archivedPapers:issued.size-live.size,examQuestions:exercises-studyTasks,examEquations:equations-studyMath})
+console.log({openPapers:live.size,archivedPapers:issued.size-live.size,examQuestions:exercises-studyTasks-archivedQuestions,examEquations:equations-studyMath-archivedMath,archivedQuestions})
 
 // Investigations ship separately. The public index contains the title and
 // counts only, and a dynamic import for the case the learner actually opens.
@@ -192,12 +208,31 @@ for(const {id:course} of courses){
     // A new reading URL or feedback edit should not wipe a student's report.
     const content=[question,predict,context,r,questions,report.brief,report.deliverables]
     const signature=createHash('sha256').update(text(content)).digest('hex').slice(0,12)
-    const edition=compatibleInvestigations.get(course+'/'+week+'/'+signature)??signature
-    const fields={course,week,title,edition,rows:r.rows.length,tasks:tasks.length}
+    // Updating one unit or distractor preserves the lab notebook, prediction,
+    // table and all unaffected answers. A changed experiment needs a review.
+    const published=labEditions[course+'/'+week]
+    const recordHash=createHash('sha256').update(text([question,predict,context,r,report.brief,report.deliverables])).digest('hex').slice(0,12)
+    if(published){
+      assert.equal(recordHash,published.content,'Review the previous experiment and its saved notes before changing '+path)
+      assert.equal(questions.length,published.questions.length,path)
+    }
+    const edition=published?.edition??compatibleInvestigations.get(course+'/'+week+'/'+signature)??signature
+    const changed:Record<number,string>={}
+    if(published)questions.forEach((hash,i)=>{
+      if(hash!==published.questions[i])changed[i+1]=hash
+    })
+    const trials=sequence({course,week})
+    const fields={course,week,title:publicTitle({course,week},title),edition,rows:r.rows.length,tasks:tasks.length,
+      former:former[course+'/'+week+'/lab'],taskEditions:Object.keys(changed).length?changed:undefined,
+      trials:trials.length,reserved:trials.reduce((n,t)=>n+t.cells.length,0)}
     cases.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./labs/"+course+'/'+week+"').then(m=>m.default)},")
   }
 }
-const sampleIndex="// Generated from the supplied-data investigations.\nimport type {InvestigationEntry} from './labs/types'\nexport const investigations:InvestigationEntry[]=[\n"+cases.join('\n')+'\n]\n'
+const sampleIndex="// Generated from the supplied-data investigations.\nimport type {InvestigationEntry} from './labs/types'\nconst sources:InvestigationEntry[]=[\n"+cases.join('\n')+'\n]\n'+
+  "export const investigations:InvestigationEntry[]=sources.map(row=>({...row,read:async()=>{\n"+
+  "  const [source,reader]=await Promise.all([row.read(),import('./labs/sequence')])\n"+
+  "  return reader.publicCopy(row,source)\n"+
+  "}}))\n"
 const caseFile='src/degree/investigations.ts'
 if(process.argv.includes('--write'))writeFileSync(caseFile,sampleIndex)
 else assert.equal(readFileSync(caseFile,'utf8'),sampleIndex,'Run npm run courses:index to refresh the investigations.')
@@ -252,3 +287,35 @@ const extPath='src/degree/extended.ts'
 if(process.argv.includes('--write'))writeFileSync(extPath,extIndex)
 else assert.equal(readFileSync(extPath,'utf8'),extIndex,'Run npm run courses:index to refresh extended practice.')
 console.log({extended:extended.length,caseTasks:exercises-caseStart.tasks,caseMath:equations-caseStart.math})
+
+// Only names and assessment editions are public before a learner opens the
+// subject. A revised worked example does not change what was asked.
+const readiness:string[]=[]
+const atEntry={tasks:exercises,math:equations}
+for(const {id:course} of courses){
+  const rows:import('../src/degree/entry/types').Entry[]=(await import('../src/degree/entry/'+course+'.ts')).default
+  assert.equal(rows.length,3,course)
+  assert.equal(new Set(rows.map(r=>r.skill)).size,3)
+  const skills=rows.map(({skill,repair,checks})=>{
+    assert(skill.trim()&&repair.title.trim()&&repair.why.trim())
+    assert(repair.steps.length>=2)
+    steps(repair.steps)
+    const [,section,id,week]=repair.url.split('/')
+    assert(/^\/(?:courses\/[a-z0-9-]+\/(?:0[1-9]|1[0-4])|lesson\/\d\d-\d\d\/text|math\/\d\d-\d\d)$/.test(repair.url),repair.url)
+    if(section==='courses'){
+      const other=courses.find(c=>c.id===id)!
+      assert(other&&other.term<courses.find(c=>c.id===course)!.term&&existsSync('src/degree/'+id+'/'+week+'.ts'),repair.url)
+    }
+    assert.equal(checks.length,2)
+    assert.notEqual(checks[0].kind,checks[1].kind)
+    const questions=checks.map(q=>exercise(q))
+    const edition=createHash('sha256').update(text([course,questions])).digest('hex').slice(0,12)
+    return {title:skill,edition}
+  })
+  readiness.push('  {'+text({course,skills}).slice(1,-1)+",read:()=>import('./entry/"+course+"').then(m=>m.default)},")
+}
+const entryIndex="// Generated from the course prerequisite checks.\nimport type {SubjectCheck} from './entry/record'\nexport const readiness:SubjectCheck[]=[\n"+readiness.join('\n')+'\n]\n'
+const entryPath='src/degree/readiness.ts'
+if(process.argv.includes('--write'))writeFileSync(entryPath,entryIndex)
+else assert.equal(readFileSync(entryPath,'utf8'),entryIndex,'Run npm run courses:index to refresh prerequisite checks.')
+console.log({prerequisiteChecks:readiness.length,skills:readiness.length*3,checks:exercises-atEntry.tasks,equations:equations-atEntry.math})

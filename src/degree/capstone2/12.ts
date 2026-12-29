@@ -40,7 +40,7 @@ export default {
     num('A completed block uses 3,180 s including review and rework. It produces 36 unique accepted sheets. Find elapsed time per accepted sheet.','Service time','s',88.33333333,.001,'Divide the wall-clock interval by the accepted count.',[
       t('3,180/36 = 88.333 s approximately.')],'The block fits within 54 min.'),
     decide('One engineer reads the same chart ten times in the same order. What conclusion is least supported?',[
-      ['Performance transfers to the full range of archive staff and unseen drawings.','People and drawings were both held fixed.'],['The record describes the observed attempts on this chart.','That is the population directly observed.'],['Order and familiarity might affect later attempts.','Repeated exposure makes this a reasonable concern.']],0,'Identify the independent people and materials represented.',[
+      ['The result extends to new operators and drawings.','People and drawings were both held fixed.'],['The record describes the observed attempts on this chart.','That is the population directly observed.'],['Order and familiarity might affect later attempts.','Repeated exposure makes this a reasonable concern.']],0,'Identify the independent people and materials represented.',[
       t('Use different matched charts and representative roles to study transfer.')],'Repeated trials on one case can still help study within-person consistency.'),
     num('Four reviewers save 12, −8, 6 and −2 seconds on matched tasks using the new workflow. Find the equally weighted mean saving.','Mean saving','s',2,.001,'A negative saving is a slowdown.',[
       t('(12 − 8 + 6 − 2)/4 = 2 s.')],'Two of four reviewers were slower.')

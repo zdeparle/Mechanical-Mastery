@@ -46,7 +46,7 @@ export default {
           text: 'For a conjugate pair a ± ib use the real and imaginary parts of a complex mode. They combine sine and cosine at angular frequency |b| with a common envelope exp(at). Real initial data give a real state.',
         },
         {
-          text: 'A defective block A = λI + N with N² = 0 has exponential exp(λt)(I + tN). The two summands commute. Replacing the exponential of a sum by a product of exponentials can give a different evolution when the matrices fail to commute.',
+          text: 'A defective block A = λI + N with N² = 0 has exponential exp(λt)(I + tN). Here λI and N commute, so their exponentials multiply. Since N² = 0, the power series for exp(tN) ends at I + tN. Replacing the exponential of a sum by a product of exponentials can give a different evolution when the matrices fail to commute.',
         },
       ],
     },
@@ -61,7 +61,7 @@ export default {
           text: 'For a constant input g, any equilibrium x* must solve Ax* = −g. Subtracting it reduces the problem to free evolution of the deviation. If A is singular, check consistency and uniqueness of this algebraic problem.',
         },
         {
-          text: 'Every free state decays to zero precisely when all eigenvalues have strictly negative real parts. An eigenvalue with positive real part permits growth. A semisimple zero eigenvalue can preserve a conserved quantity. A larger Jordan block at zero can generate polynomial growth.',
+          text: 'Every free state decays to zero precisely when all eigenvalues have strictly negative real parts. An eigenvalue with positive real part permits growth. If a nonzero row ℓ satisfies ℓA = 0, then (ℓx)′ = 0 for the free system. This gives a conserved quantity even when other states grow. For example, x₁′ = x₂ and x₂′ = 0 keep x₂ fixed but make x₁ grow linearly if x₂ starts positive.',
         },
         {
           text: 'Over a fixed interval of length h the state transition is exp(Ah). Its modal multipliers are exp(λh). This links continuous-time real parts to discrete-time magnitudes without treating the entries of A as direct update fractions.',
@@ -143,16 +143,16 @@ export default {
       hint: 'Compute the magnitude of the exponential multiplier.',
       options: [
         {
-          text: 'It grows by a factor of five.',
+          text: 'Its magnitude grows fivefold and phase is fixed.',
           feedback: 'Five is the magnitude of the generator eigenvalue, which is not the sampled multiplier.',
         },
         {
-          text: 'It shrinks by exp(−3) and its phase advances by 4 radians.',
+          text: 'It rotates by +4 rad and shrinks by exp(−3).',
           feedback:
             'The real part controls the exponential envelope. The imaginary part determines rotation.',
         },
         {
-          text: 'It reverses sign with unchanged magnitude.',
+          text: 'Its sign reverses and magnitude is fixed.',
           feedback: 'A pure sign reversal would require unit magnitude and phase change π modulo 2π.',
         },
       ],
@@ -243,7 +243,7 @@ export default {
     ],
     review: [
       {
-        text: 'The sum S obeys S′ = −2S + 6. The difference D obeys D′ = −4D + 6. Their equilibria are 3 and 1.5 K, giving x* = 2.25 K and y* = 0.75 K. Both homogeneous modes decay.',
+        text: 'The sum S obeys S′ = −2S + 6. The difference D obeys D′ = −4D + 6. Their equilibria are 3 and 1.5 K, giving x* = 2.25 K and y* = 0.75 K. The uniform mode (1, 1) decays at 2 min⁻¹. The difference mode (1, −1) decays at 4 min⁻¹ because both temperatures change when heat moves between them.',
       },
       {
         text: 'The zero-start solutions are S = 3[1 − exp(−2t)] and D = 1.5[1 − exp(−4t)]. At half a minute, (S + D)/2 ≈ 1.597 K and (S − D)/2 ≈ 0.300 K.',

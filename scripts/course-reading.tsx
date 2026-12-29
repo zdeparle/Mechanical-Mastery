@@ -1,4 +1,6 @@
 import katex from 'katex'
+import type {Entry} from '../src/degree/entry/types'
+import {entryPath} from '../src/degree/entry/record'
 import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
 import {isDesign,scanner,fromLesson} from '../src/degree/project/brief'
@@ -7,6 +9,7 @@ import {timeline} from '../src/degree/project/log'
 import {caseFor,caseUrl} from '../src/degree/cases/record'
 import type {StudyCase,CaseEntry} from '../src/degree/cases/types'
 import {labUrl,investigationFor} from '../src/degree/labs/record'
+import {viewAt} from '../src/degree/labs/sequence'
 import {Observations,DataDownload} from '../src/degree/labs/Table'
 import {displayed} from '../src/degree/choices'
 import {weeks} from '../src/degree/editions'
@@ -45,6 +48,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
   return <>
     <a href="/courses">All courses</a>
     <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
+    <a href={entryPath(c.id)}>Check prerequisites</a>
     {isDesign(c.id)&&<a href={scanner}>Senior design notebook</a>}
     {!!c.prerequisites.length&&<p>Earlier study · {c.prerequisites.map(k=>findCourse(k)!.title).join(' · ')}</p>}
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
@@ -132,6 +136,57 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
   </article>
 }
 
+function ReadingTrial({row,lab,n}:{row:InvestigationEntry,lab:Investigation,n:number}){
+  const view=viewAt(row,lab,n),before=n?viewAt(row,lab,n-1):undefined
+  const previous=view.seen.at(-1)
+  const trial=view.pending[0]
+  const initial=n===0
+  const released=view.problems.filter(q=>!!q.task&&(!before||before.reserved.includes(q.n)))
+  return <>
+    {previous&&<section className="stack">
+      <h3>{previous.label}</h3>
+      {previous.text&&<p>{previous.text}</p>}
+    </section>}
+    {(initial||!!previous?.cells.length)&&<section id={initial?'record':undefined} className="stack head-rule">
+      {initial?<><h2>{lab.record.title}</h2><p>{lab.record.method}</p></>:<h3>Updated observations</h3>}
+      {view.pending.some(t=>t.cells.length>0)&&<p>A reserved reading appears as … in the table and an empty field in the CSV.</p>}
+      <DataDownload row={row} r={view.table}/>
+      <div className="scroll" role="region" tabIndex={0} aria-label={initial?'Recorded values':'Updated readings '+n}><Observations r={view.table} print/></div>
+    </section>}
+    <section id={initial?'problems':undefined} className="stack">
+      {initial&&<h2>Analysis</h2>}
+      {released.map(({task:q,n:i})=>q&&<section className="head-rule stack" key={i} id={initial?'problem-'+i:undefined}>
+        <h3>Problem {i}</h3><p>{q.prompt}</p>
+        {q.math&&<Formula value={q.math}/>}
+        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+        <details><summary>Hint</summary><p>{q.hint}</p></details>
+        <details><summary>Show solution</summary>
+          <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
+          <Steps rows={q.solution}/><p>{q.check}</p>
+        </details>
+      </section>)}
+      {initial&&view.reserved.length>0&&<div className="stack-tight">
+        {view.problems.filter(p=>p.waiting).map(p=><p key={p.n} id={'problem-'+p.n}>Problem {p.n} opens after the comparison, “{p.waiting}”.</p>)}
+      </div>}
+    </section>
+    {trial&&<section className="stack head-rule" id={initial?'forecast':undefined}>
+      <h2>Forecast · {trial.label}</h2>
+      <p>{trial.prompt}</p>
+      {trial.affected.length>0&&<p>Try {trial.affected.length===1?'problem':'problems'} {trial.affected.join(' and ')} before reading this evidence.</p>}
+      {initial&&<p id="report">Record your prediction on paper. Open the remaining evidence to reach the report.</p>}
+      <details>
+        <summary>Reveal {trial.label}</summary>
+        <div className="flow"><ReadingTrial row={row} lab={lab} n={n+1}/></div>
+      </details>
+    </section>}
+    {view.reportReady&&<section className="stack head-rule" id={initial?'report':undefined}>
+      <h2>{lab.report.title}</h2><p>{lab.report.brief}</p>
+      <ol>{lab.report.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+      <details><summary>Review my reasoning</summary><Steps rows={lab.report.review}/></details>
+    </section>}
+  </>
+}
+
 export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Course,lab:Investigation}){
   return <article className="flow degree static-course">
     <header className="stack">
@@ -144,29 +199,7 @@ export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Cours
       <summary>Open the model and observations</summary>
       <div className="flow">
         <section id="model"><h2>Model and assumptions</h2><Steps rows={lab.context}/></section>
-        <section id="record" className="stack head-rule">
-          <h2>{lab.record.title}</h2><p>{lab.record.method}</p>
-          <DataDownload row={row} r={lab.record}/>
-          <div className="scroll" role="region" tabIndex={0} aria-label="Recorded values"><Observations r={lab.record} print/></div>
-        </section>
-        <section id="problems" className="stack">
-          <h2>Analysis</h2>
-          {lab.tasks.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
-            <h3>Problem {i+1}</h3><p>{q.prompt}</p>
-            {q.math&&<Formula value={q.math}/>}
-            {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
-            <details><summary>Hint</summary><p>{q.hint}</p></details>
-            <details><summary>Show solution</summary>
-              <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
-              <Steps rows={q.solution}/><p>{q.check}</p>
-            </details>
-          </section>)}
-        </section>
-        <section className="stack head-rule" id="report">
-          <h2>{lab.report.title}</h2><p>{lab.report.brief}</p>
-          <ol>{lab.report.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
-          <details><summary>Review my reasoning</summary><Steps rows={lab.report.review}/></details>
-        </section>
+        <ReadingTrial row={row} lab={lab} n={0}/>
         <section id="readings" className="stack head-rule">
           <h2>Further reading</h2>
           {lab.readings.map(r=><div key={r.url} className="stack-tight"><a href={r.url} rel="noreferrer">{r.title}</a><p>{r.lookFor}</p></div>)}
@@ -246,5 +279,46 @@ export function DesignReading(){
       <p>State your recommendation, its strongest objection and the evidence that resolves it or limits the claim. Name the next check and the prior results that a revision would reopen.</p>
       <a href="/courses/capstone2/14#assignment">Final defense assignment</a>
     </section>
+  </article>
+}
+
+function EntryProblem({q}:{q:Entry['checks'][number]}){
+  return <div className="stack">
+    <p>{q.prompt}</p>
+    {q.math&&<Formula value={q.math}/>}
+    {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · Tolerance ±{studyNumber(q.abs,6)}{q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''}</p>:
+      <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+    <details><summary>Get a hint</summary><p>{q.hint}</p></details>
+    <details><summary>Show solution</summary>
+      <Steps rows={q.solution}/>
+      {q.kind==='choice'&&<p>{q.options[q.correct].text}</p>}
+      <p>{q.check}</p>
+    </details>
+  </div>
+}
+export function ReadinessReading({course,entries}:{course:Course,entries:Entry[]}){
+  return <article className="flow degree static-course">
+    <div className="stack">
+      <a href={href(course.id)}>{course.title}</a>
+      <p className="mini">Term {course.term} / {course.title}</p>
+      <h1>Prerequisite check</h1>
+      <p>Try these questions from memory. Mark any answers you’re unsure about. Open a refresher when you need it, then close the example before trying the follow-up.</p>
+      <a href={href(course.id,'01')}>Go straight to week 1</a>
+    </div>
+    <div id="check" className="flow">{entries.map(({checks,repair,skill},i)=>
+      <section id={'skill-'+(i+1)} key={i} className="head-rule stack">
+        <p className="mini">Skill {i+1} of 3</p><h2>{skill}</h2>
+        <EntryProblem q={checks[0]}/>
+        <details><summary>Worked refresher</summary>
+          <h3>{repair.title}</h3>
+          <p>{repair.why}</p>
+          <Steps rows={repair.steps}/>
+          <a href={repair.url}>Study the underlying idea</a>
+        </details>
+        <details><summary>Try the follow-up</summary><EntryProblem q={checks[1]}/></details>
+      </section>)}
+    </div>
+    <p id="review">A short check can miss gaps. Revisit any uncertain or missed skills with a fresh problem after a few days.</p>
+    <a href={href(course.id,'01')}>Open week 1</a>
   </article>
 }

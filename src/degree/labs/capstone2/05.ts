@@ -44,8 +44,8 @@ export default {
   tasks: [
     num(
       'Find the exponential decay rate α of revision 1 using the first and last peaks. Enter the value in inverse seconds.',
-      'Decay rate (1/s)',
-      '',
+      'Decay rate',
+      's⁻¹',
       Math.log(1.25) / 0.02,
       0.00055,
       'Divide the natural logarithm of the first-to-last amplitude ratio by the elapsed seconds.',
@@ -129,7 +129,7 @@ export default {
           'The endpoint expression gives an attainable phase maximum, and it exceeds the limit.',
         ],
         [
-          'Declare that every first line travels more than 25 μm.',
+          'Report a travel violation for every initial phase.',
           'Changing phase can also subtract travel from the encoder contribution.',
         ],
       ],

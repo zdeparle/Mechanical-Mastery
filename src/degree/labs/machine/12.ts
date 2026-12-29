@@ -32,7 +32,7 @@ export default {
       [0.8165,'This uses the population denominator of six instead of the requested sample denominator.']
     ]),
     num('Find the sample covariance between housing and spacer deviations.',
-      'Sample covariance in μm²','',22.4,0.01,
+      'Sample covariance','μm²',22.4,0.01,
       'Both column means are zero. Sum the products within original pairs and use the same sample denominator.',[
       t('The six products are 30, 20, 4, 4, 12 and 42 μm².'),
       t('Their sum of 112 divided by five gives 22.4 μm².'),
@@ -50,7 +50,7 @@ export default {
     decide('A service planner wants to approve every one of the 36 stock combinations. What does the record establish?',[
       ['Approve because original pairs differ by only 1 μm from nominal.','A common shift can cancel within each original pair and survive a cross-pair replacement.'],
       ['Approve because both individual sample means equal zero.','The means cannot bound the gap for an adverse combination.'],
-      ['Withhold universal replacement. Different swaps can leave the allowable band at either end.','The smallest attainable gap is 47 μm and the largest is 71 μm.']
+      ['Decline because swaps can violate either gap limit.','The smallest attainable gap is 47 μm and the largest is 71 μm.']
     ],2,
       'Search for an extreme combination using values from different rows.',[
       t('Combining the shallowest housing with the longest spacer gives 60 minus 6 minus 7, or 47 μm.'),

@@ -146,19 +146,19 @@ print(round(now, 3), round(late, 3))`,
     {
       kind: 'choice',
       prompt:
-        'The state matrix A is singular. Which expression remains valid for the exact held-input matrix of ẋ = Ax + Bu?',
+        'For ẋ = Ax + Bu, hold u for h seconds. Which formula gives the exact discrete input matrix for any singular A and compatible B?',
       hint: 'The original solution over one interval requires no inverse of A.',
       options: [
         {
-          text: 'The integral of exp(Aτ)B over τ from zero to h.',
+          text: '∫₀ʰ exp(Aτ)B dτ.',
           feedback: 'This integral also handles integrators and other systems with singular A.',
         },
         {
-          text: 'Only A⁻¹[exp(Ah) − I]B.',
+          text: 'A⁻¹[exp(Ah) − I]B.',
           feedback: 'That rearrangement requires an inverse the stated A lacks.',
         },
         {
-          text: 'The zero matrix for any singular A.',
+          text: 'The zero matrix.',
           feedback: 'An integrator with nonzero B can change substantially under a held command.',
         },
       ],
@@ -203,7 +203,7 @@ print(round(now, 3), round(late, 3))`,
           feedback: 'The future measurement is unavailable at the time of computation.',
         },
         {
-          text: 'Store the previous command and apply one sample of delay.',
+          text: 'Apply each computed command one interval later.',
           feedback: 'The stored command represents what the actuator actually receives this interval.',
         },
       ],

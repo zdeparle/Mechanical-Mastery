@@ -91,11 +91,11 @@ export default {
           'The first pair already has identical stored offsets. Extra display digits cannot separate it.',
         ],
         [
-          'Subtract the origin in integer arithmetic before conversion.',
+          'Form integer offsets before converting to binary64.',
           'Small integer offsets survive conversion exactly and preserve every positive interval.',
         ],
         [
-          'Accept the export because the first-to-last elapsed time is exact.',
+          'Accept the export on the strength of its total duration.',
           'Endpoint errors can cancel while individual intervals violate the limit.',
         ],
       ],

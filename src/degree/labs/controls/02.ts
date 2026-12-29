@@ -38,8 +38,8 @@ export default {
   tasks: [
     num(
       'What local drag coefficient follows from the 50 and 70 rad/s readings?',
-      'Drag slope in N·m per rad/s',
-      '',
+      'Drag slope',
+      'N·m·s/rad',
       0.024,
       0.00005,
       'Divide the difference of the two torques by the full speed separation.',
@@ -93,8 +93,8 @@ export default {
           'The torque errors have the same sign on both sides. Opposite speed offsets do not cancel them.',
         ],
         [
-          'Only ±5 rad/s because its largest error is 0.005 N·m.',
-          'The residual grows with the square of the speed departure. Each inner edge is inside the gate.',
+          'Only ±5 rad/s because the maximum error is half the tolerance.',
+          'Both inner endpoints have 0.005 N·m error against the 0.010 N·m limit. The quadratic remainder is largest at the endpoints.',
         ],
         [
           'Neither range because the drag slope is positive.',
@@ -102,7 +102,7 @@ export default {
         ],
       ],
       1,
-      'At the inner points compare the readings to 0.84 ± 5 × 0.024 N·m.',
+      'For each inner speed, multiply its signed offset from 60 rad/s by your fitted slope and add the drag at 60 rad/s. Compare with the reading.',
       [
         t('The line gives 0.720 and 0.960 N·m. Both errors are +0.005 N·m.'),
         t(

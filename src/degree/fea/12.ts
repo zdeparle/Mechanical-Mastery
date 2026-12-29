@@ -53,9 +53,9 @@ export default {
         {text:'Dividing by 2π gives about 31.831 Hz.'},
       ],check:'A period of about 0.0314 s is consistent with this frequency.'},
     {kind:'choice',correct:1,options:[
-        {text:'Only the sign of the mode remains unknown.',feedback:'An arbitrary nonzero scale also preserves the eigenproblem.'},
-        {text:'The shape lacks physical amplitude without forcing, damping and a response calculation.',feedback:'A mass or displacement normalization states the computational convention for the mode.'},
-        {text:'A peak displacement of 1 is always one metre.',feedback:'Even in SI units, a chosen normalization cannot determine a forced motion amplitude.'},
+        {text:'The only missing information is the mode sign.',feedback:'An arbitrary nonzero scale also preserves the eigenproblem.'},
+        {text:'The driven amplitude depends on the damped response.',feedback:'A mass or displacement normalization states the computational convention for the mode.'},
+        {text:'A normalized unit peak means a one-metre response.',feedback:'Even in SI units, a chosen normalization cannot determine a forced motion amplitude.'},
       ],prompt:'A modal result shows a normalized displacement of 1 at a sensor. Why does it fail to establish the motion under a rotating imbalance?',hint:'Multiply the eigenvector by any nonzero scalar and inspect the eigenproblem.',
       solution:[
         {text:'The eigenproblem is homogeneous. Both φ and 10φ describe the same relative motion.'},

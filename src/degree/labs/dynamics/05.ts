@@ -4,7 +4,7 @@ import {text as t,numerical as num,decide,assignment,reading} from '../../instru
 export default {
   title:'Can a force pulse account for the rebound speed?',
   question:'A falling puck rebounds from a horizontal pad. A force sensor and an independent motion track disagree when the raw pulse is integrated. Does that imply a missing contact force?',
-  predict:'Predict the signs of the corrections for a positive gauge zero and for gravity during contact. Which correction depends on puck mass?',
+  predict:'Take upward as positive. Integrate the raw pad reading over contact. What signed corrections turn that impulse into the change in momentum if the gauge reads high and gravity acts throughout? At fixed contact time, which correction depends on puck mass?',
   context:[
       t('Treat the 0.500 kg puck as a translating particle. Positive velocity and contact force point upward. Contact begins at time zero and ends at 6 ms. The initial velocity is −2.400 m/s. Take gravity as 9.80 m/s² with negligible air drag.'),
       t('The sensor reports upward contact force plus a constant baseline b. Off-contact samples contain baseline only. Use piecewise-linear interpolation from 0 through 6 ms. During this same interval the puck also experiences its weight.',String.raw`m(v^+-v^-)=\int_0^{6\,\mathrm{ms}}(F_{\rm read}-b)\,dt-mg\Delta t`),
@@ -53,7 +53,7 @@ export default {
       [0.0008,'This is a speed difference in m/s before applying the mass.']
     ]),
     decide('Which calibration conclusion survives the independent velocity check?',[
-      ['Use both corrections for the stated test.','Each omitted term individually produces a speed error larger than the permitted 0.010 m/s.'],
+      ['Remove the pad zero offset and include the impulse of gravity.','Each omitted term individually produces a speed error larger than the permitted 0.010 m/s.'],
       ['Drop gravity because the pulse is brief.','Weight changes the velocity by 0.0588 m/s, large compared with this check.'],
       ['Integrate the raw pulse because the pad force is large.','The positive zero adds an apparent velocity change of 0.096 m/s.']
     ],0,

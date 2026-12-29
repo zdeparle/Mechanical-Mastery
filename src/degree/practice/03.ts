@@ -137,7 +137,7 @@ print(round(present, 2))`,
     {
       kind: 'choice',
       prompt:
-        'The first of six equal payments occurs at year 5. To what date does the ordinary six-payment present-worth factor move the series?',
+        'Six equal annual payments start at year 5. To what date does the ordinary six-payment present-worth factor move the series?',
       hint: 'The first payment lies one period after the factor’s reference date.',
       options: [
         { text: 'Year 4.', feedback: 'Year 4 is exactly one period before the first payment.' },

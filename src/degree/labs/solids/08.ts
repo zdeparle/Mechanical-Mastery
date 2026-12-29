@@ -25,7 +25,7 @@ export default {
   },
   tasks:[
     num('Find the small-angle slope of the line joining the two support elevations.',
-      'Chord slope in mrad','',-0.5,0.001,
+      'Chord slope','mrad',-0.5,0.001,
       'Use the elevation difference across the entire 1.20 m span.',[
       t('Elevation changes by −0.600 mm over 1.20 m.'),
       t('The resulting slope is −0.500 mm per meter, or −0.500 mrad.'),
@@ -33,7 +33,7 @@ export default {
       [0.5,'The support on the right lies lower, giving a negative change with x.']
     ]),
     num('Use center deflection relative to the chord to estimate EI.',
-      'Rigidity in N·m²','',12000,1,
+      'Rigidity','N·m²',12000,1,
       'The chord at the center is the average of the two support readings.',[
       t('At midspan the chord height is zero. The downward sag relative to it is 0.0018 m.'),
       t('The centered-load expression gives EI equal to 600 times 1.20 cubed divided by 48 times 0.0018, or 12,000 N·m².'),
@@ -52,7 +52,7 @@ export default {
     decide('A housing permits downward displacement of at most 1.805 mm at every x. What follows under the stated continuous model?',[
       ['Pass because every displayed station clears the limit.','The sampled positions omit the true minimum of the continuous profile.'],
       ['Pass because the chord-relative deflection peaks at 1.800 mm.','The housing reference stays horizontal and the support chord does not.'],
-      ['The fitted minimum falls below the clearance boundary between stations.','The predicted downward displacement reaches approximately 1.8085 mm near x of 0.6343 m.']
+      ['Fail because the clearance limit is crossed between stations.','The predicted downward displacement reaches approximately 1.8085 mm near x of 0.6343 m.']
     ],2,
       'Evaluate the absolute height at the zero-slope location, then compare with the largest magnitude among the discrete readings.',[
       t('The chord height at the minimum is approximately −0.01716 mm and the local bending sag is about 1.79134 mm.'),

@@ -165,7 +165,7 @@ export default {
         {text:'It converges to 16/3 because the reciprocal is odd.',feedback:'Odd cancellation requires either integrability or a prescribed symmetric limiting process.'},
         {text:'It converges to zero because the bounds are symmetric.',feedback:'The polynomial term is even, and the reciprocal has a pole inside the interval.'},
         {text:'It diverges to positive infinity on both sides.',feedback:'On the negative side the reciprocal is negative. Check the sign of its integral approaching zero.'},
-        {text:'It diverges. The routine has computed a finite symmetric principal value.',feedback:'The two one-sided logarithms have opposite unbounded limits when evaluated separately.'},
+        {text:'It diverges despite the finite symmetric limit.',feedback:'The two one-sided logarithms have opposite unbounded limits when evaluated separately.'},
       ],
       hint:'Stop the left and right integrals at independent distances from zero. What happens to each logarithm?',
       solution:[

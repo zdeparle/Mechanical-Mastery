@@ -9,6 +9,8 @@ import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
 import {weeks} from './editions'
 import {investigations} from './investigations'
 import {scanner,isDesign,fromLesson} from './project/brief'
+import {readiness} from './readiness'
+import {entryPath} from './entry/record'
 import {extended} from './extended'
 import {caseKey,caseUrl,type StageWork} from './cases/record'
 import {labUrl} from './labs/record'
@@ -22,6 +24,7 @@ import {TermPlan} from './TermPlan'
 import './course.css'
 
 const Notebook=lazy(()=>import('./project/Notebook'))
+const Readiness=lazy(()=>import('./entry/Readiness'))
 const Extended=lazy(()=>import('./cases/Extended'))
 const Investigation=lazy(()=>import('./labs/Investigation'))
 const Exam=lazy(()=>import('./Exam'))
@@ -133,6 +136,10 @@ function Outline({course:c}:{course:Course}){
       <Tag>Term {c.term} / {label(rows.length)}</Tag>
       <h1>{c.title}</h1>
       <p className="lead">{c.question}</p>
+      <div className="actions">
+        <Link href={entryPath(c.id)}>Check prerequisites</Link>
+        <Link href={href(c.id,'01')}>Start week 1</Link>
+      </div>
       {c.prerequisites.length>0&&<p className="actions">Before this course {c.prerequisites.map(id=><Link key={id} href={href(id)}>{findCourse(id)?.title}</Link>)}</p>}
     </div>
     <StudyRecord course={c.id}/>
@@ -193,6 +200,7 @@ function Sequence(){
         <div className="between"><span className="mini">Term 1</span><small>{label(available(c.id))}</small></div>
         <h2>{c.title}</h2>
         {row&&<><p>{row.question}</p><div className="actions"><Action href={href(c.id,row.id)}>{row.title}</Action>
+          <Link href={entryPath(c.id)} aria-label={'Check prerequisites for '+c.title}>Check prerequisites</Link>
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
@@ -249,15 +257,17 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const timetable=!id&&!mode&&query.has('term')
   const {term,week}=readTerm(query)
   const c=findCourse(id)
+  const check=mode==='readiness'?readiness.find(r=>r.course===id):undefined
   const row=weeks.find(w=>w.course===id&&w.id===mode)
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,study,problem,c,timetable,term,week,notebook])
+  useEffect(()=>{document.title=[check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook])
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
   if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
+  if(check)return <Suspense fallback={<Loader label="Opening prerequisite check…"/>}><Readiness row={check}/></Suspense>
   if(problem)return <Suspense fallback={<Loader label="Opening extended problem…"/>}><Extended row={problem}/></Suspense>
   if(study)return <Suspense fallback={<Loader label="Opening investigation…"/>}><Investigation row={study}/></Suspense>
   if(row)return <Reader row={row}/>

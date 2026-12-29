@@ -37,8 +37,8 @@ export default {
   tasks: [
     num(
       'Find the pooled least-squares slope from the six training runs. Round to three decimals.',
-      'Slope in s/part',
-      '',
+      'Processing time slope',
+      's/part',
       316 / 41.5,
       0.00055,
       'Calculate the two means across training runs only and use centered products.',
@@ -93,15 +93,15 @@ export default {
       'Which release recommendation is supported by the two reserved runs?',
       [
         [
-          'Use the pooled fit because it has more training rows.',
+          'Adopt the pooled fit on the strength of its larger sample.',
           'A larger pooled fit still misses both checks by more than the allowance.',
         ],
         [
-          'Treat the separate lines as verified across all possible batch sizes.',
+          'Extend both fitted lines to untested batch sizes.',
           'The checks cover one size. Neither training group includes that exact size.',
         ],
         [
-          'Retain the start flag and accept the separate predictions for the demonstrated checks only.',
+          'Retain the start flag for the demonstrated predictions.',
           'The conditional fits meet the stated screen while broader application needs more data.',
         ],
       ],

@@ -151,16 +151,16 @@ print(round(center-center, 4), round(2*center, 4))`,
       hint: 'Identify what varies across repeated samples.',
       options: [
         {
-          text: 'Every computed interval contains 95% of the individual observations.',
+          text: 'An interval covers 95% of the individual observations.',
           feedback:
             'Coverage concerns the parameter, while an individual-value range addresses a different question.',
         },
         {
-          text: 'Under the model, 95% of intervals from repeated samples cover the true mean in the long run.',
+          text: 'The random interval covers the fixed mean with probability 0.95.',
           feedback: 'The random endpoints are generated afresh in repeated studies of the same population.',
         },
         {
-          text: 'The fixed population mean changes across samples to lie in the observed interval.',
+          text: 'The population mean varies between samples to fit the interval.',
           feedback: 'The parameter stays fixed. The data and endpoints vary.',
         },
       ],
@@ -193,7 +193,7 @@ print(round(center-center, 4), round(2*center, 4))`,
     {
       kind: 'choice',
       prompt:
-        'Four independent normal measurements are used to estimate an unknown mean and variance. Which reference should be used for the standardized mean with the sample standard deviation?',
+        'Four independent measurements come from the same normal population of unknown mean μ and variance. For sample average x̄ and sample standard deviation s, which distribution describes (x̄ − μ)/(s/2)?',
       hint: 'The mean was estimated from the same observations used to calculate spread.',
       options: [
         {

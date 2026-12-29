@@ -67,8 +67,8 @@ export default {
       options:[
         {text:'It is unstable because the linear stiffness is zero.',feedback:'Zero curvature only leaves the linear test undecided. Check the force on either side.'},
         {text:'It is neutral because a small displacement creates no force.',feedback:'A derivative zero at one point need not be zero at nearby points.'},
-        {text:'It is stable with a restoring force cubic in displacement.',feedback:'Both sides rise away from the minimum. The derivative gives a force back toward the origin.'},
-        {text:'It attracts every nearby moving particle to permanent rest.',feedback:'Without damping the particle keeps its energy. A restoring force need not remove kinetic energy over a cycle.'},
+        {text:'It is stable because the cubic force is restoring.',feedback:'Both sides rise away from the minimum. The derivative gives a force back toward the origin.'},
+        {text:'It settles at rest from a nearby moving state.',feedback:'Without damping the particle keeps its energy. A restoring force need not remove kinetic energy over a cycle.'},
       ],correct:2,hint:'Inspect the signs of −dU/dx for small positive and negative x.',
       solution:[
         {text:'The cubic force changes sign to oppose displacement. Small positive energies confine motion to a small interval.',math:String.raw`F=-4Cx^3,\qquad |x|\leq(E/C)^{1/4}`},

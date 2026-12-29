@@ -42,7 +42,7 @@ export default {
       t('The first square root gives 256. The second gives 16 m/s.')],
       'Raising 16 to power four gives the supplied ratio.',[[256,'That is speed squared.']]),
     decide('A fitted polar gives minimum-power CL = 1.28. The data cover 0.20 to 1.00. What can the fit support?',[
-      ['Operation at 1.28 because the derivative is zero.','A stationary point of an extrapolated expression lacks validation here.'],['An interior optimum at 1.00.','The endpoint is a boundary of the tested interval.'],['A comparison within the measured interval and a candidate to check with new data.','The fitted trend can motivate more experiments without certifying a state outside the data.']],2,'Locate both the data and stationary point on the same axis.',[
+      ['An established physical optimum at 1.28.','A stationary point of an extrapolated expression lacks validation here.'],['An established physical optimum at 1.00.','The endpoint is a boundary of the tested interval.'],['An extrapolated candidate at 1.28 for further tests.','The fitted trend can motivate more experiments without certifying a state outside the data.']],2,'Locate both the data and stationary point on the same axis.',[
       t('Evaluate the feasible endpoints and any interior stationary points. Additional measurements near high lift are required for a wider conclusion.')],
       'The interval of a model is part of the result.'),
     num('A small model in a straight steady glide through still air covers 96 m horizontally while losing 12 m altitude. Find L/D.','Glide ratio','',8,.001,'Use the force and glide triangles.',[

@@ -151,15 +151,15 @@ print(gain(-2+3j), gain(-1+3j))`,
       hint: 'Separate the angle condition from the magnitude condition.',
       options: [
         {
-          text: 'Its magnitude √20 always places the desired pole.',
+          text: 'A gain of √20 gives the desired pole.',
           feedback: 'That choice fixes magnitude while leaving a phase mismatch.',
         },
         {
-          text: 'No positive real value can place a pole exactly there with the fixed dynamics.',
+          text: 'No real gain places the pole there.',
           feedback: 'The necessary gain is complex. The fixed loop fails the angle condition.',
         },
         {
-          text: 'Taking the real part 4 preserves the characteristic equation.',
+          text: 'A gain of 4 satisfies the pole equation.',
           feedback: 'Dropping the imaginary component changes the equality.',
         },
       ],
@@ -173,8 +173,8 @@ print(gain(-2+3j), gain(-1+3j))`,
     },
     {
       kind: 'number',
-      label: 'Asymptote intercept in reciprocal seconds',
-      unit: '',
+      label: 'Asymptote intercept',
+      unit: 's⁻¹',
       value: -4,
       abs: 0.0005,
       slips: [
@@ -194,7 +194,7 @@ print(gain(-2+3j), gain(-1+3j))`,
     {
       kind: 'choice',
       prompt:
-        'An open-loop transfer has positive leading coefficients, real poles at −5 and 0 and one real zero at −2. Which open interval lies on the positive-gain root locus?',
+        'A negative feedback loop has L(s) = K(s + 2)/[s(s + 5)]. Which open interval lies on the root locus for K > 0?',
       hint: 'Count real poles and zeros strictly to the right of a test point in each interval.',
       options: [
         {

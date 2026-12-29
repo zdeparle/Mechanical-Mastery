@@ -20,7 +20,7 @@ export default {
     {title:'What changes along the bar?',steps:[
       {text:'Axial force is piecewise constant only where no axial distributed load acts. For a vertical hanging bar, each cut supports the weight below. Choose the shorter free body and express N(x) before integrating.'},
       {text:'For a slowly tapered bar under constant tensile force P, thinner regions stretch more per unit length. The correct compliance is the integral of the reciprocal of EA. Using an arithmetic mean area usually underestimates extension.'},
-      {text:'If area varies linearly between positive end values A₁ and A₂, substitute the linear area into the integral. Its derivative is constant, so the antiderivative contains a logarithm of the area ratio.',math:String.raw`\delta=\frac{PL}{E(A_2-A_1)}\ln\frac{A_2}{A_1}`},
+      {text:'For constant E and unequal positive end areas, let A(x) = A₁ + (A₂ − A₁)x/L. Use dx = L dA/(A₂ − A₁) in the compliance integral. Integrating dA/A from A₁ to A₂ gives ln(A₂/A₁).',math:String.raw`\delta=\frac{PL}{E(A_2-A_1)}\ln\frac{A_2}{A_1}`},
       {text:'A circular bar with linearly varying diameter has a quadratic area variation. Write the actual area function before choosing an integral. In the equal-area limit the linear-area formula approaches PL/(EA).'},
     ]},
     {title:'Let contact decide when stress begins',steps:[
@@ -49,22 +49,22 @@ export default {
         {text:'Multiplying by 1200 mm gives 0.432 mm. Without an axial restraint no mechanical stress is required.'},
       ],check:'A 0.036% length increase corresponds to 0.432 mm over 1200 mm.'},
     {kind:'number',label:'Signed axial stress',unit:'MPa',value:-60,abs:0.1,
-      prompt:'A stress-free bar is fixed between immovable ends, then heated uniformly by 25.0 K. With E = 200 GPa and α = 12 × 10⁻⁶ K⁻¹, find stress, tension positive. Assume elastic response and prevent buckling.',
+      prompt:'A stress-free prismatic bar is restrained axially between immovable ends, with free lateral surfaces. It is heated uniformly by 25.0 K. With E = 200 GPa and α = 12 × 10⁻⁶ K⁻¹, find axial stress, tension positive. Assume elastic response and prevent buckling.',
       hint:'The zero total strain is the sum of mechanical strain and a positive thermal strain.',
       slips:[{value:60,feedback:'Expansion is blocked. The mechanical strain must counteract the positive free thermal strain.'},{value:0,feedback:'The total strain is zero. Mechanical and thermal parts can still be nonzero.'}],
       solution:[
         {text:'Set σ/E + αΔT = 0. Mechanical strain is −300 microstrain.'},
         {text:'Multiplication by 200000 MPa gives −60.0 MPa of compression.'},
       ],check:'Area would change the reaction magnitude but cancels from the stress for this prescribed restraint.'},
-    {kind:'choice',prompt:'A rod has a linearly increasing diameter along its length. It carries constant axial tension. Which local quantity belongs in its one-dimensional mechanical extension integral?',
+    {kind:'choice',prompt:'A circular rod has constant modulus E and a diameter d(x) that increases linearly along its length. It carries constant axial tension P. Let d̄ be the mean of the end diameters and Aₗ(x) the straight-line interpolant between the end areas. Which strain belongs in the one-dimensional extension integral?',
       options:[
-        {text:'The average of the two end diameters throughout the rod',feedback:'The end average removes the variation of compliance and does not preserve the reciprocal area integral.'},
-        {text:'A linear interpolation of the two end areas',feedback:'The section area varies with the square of diameter. Check what a linear diameter law implies.'},
-        {text:'The reciprocal of the local squared diameter, multiplied by 4P/(πE)',feedback:'At each x the circle has area πd(x)²/4. The local strain follows from division by that actual area.'},
+        {text:'4P/(πE d̄²)',feedback:'The end average removes the variation of compliance and does not preserve the reciprocal area integral.'},
+        {text:'P/[E Aₗ(x)]',feedback:'The section area varies with the square of diameter. Check what a linear diameter law implies.'},
+        {text:'4P/[πE d(x)²]',feedback:'At each x the circle has area πd(x)²/4. The local strain follows from division by that actual area.'},
       ],correct:2,hint:'Write the circular area at x before taking the reciprocal in N/(EA).',
       solution:[
         {text:'For constant P and E the extension is the integral of 4P divided by πE times the square of the local diameter.'},
-        {text:'When diameter varies linearly, substitution gives the expression below for positive end diameters.',math:String.raw`\delta=\frac{4PL}{\pi E d_1d_2}`},
+        {text:'For unequal end diameters, substitute dx = L dd/(d₂ − d₁). The integral of 1/d² from d₁ to d₂ gives 1/d₁ − 1/d₂. The factor d₂ − d₁ cancels, leaving the expression below for positive end diameters.',math:String.raw`\delta=\frac{4PL}{\pi E d_1d_2}`},
       ],check:'If d₁ equals d₂ the result reduces to PL/(EA) for a prismatic rod.'},
     {kind:'number',label:'Compressive force magnitude',unit:'kN',value:4,abs:0.01,
       prompt:'A bar with axial stiffness 50.0 kN/mm would expand 0.280 mm if free. A rigid stop sits 0.200 mm beyond the original end. The other end is fixed. Find the compression after heating, as a positive force magnitude.',
@@ -87,8 +87,8 @@ export default {
       {text:'Steel contributes 0.192 mm and aluminum 0.414 mm of free growth. Their compliances sum to 0.0385714 mm/kN. At a 0.250 mm gap contact starts at 0.250/0.606 ≈ 0.41254 of full heating.'},
       {text:'Full heating requires 0.356 mm of elastic shortening. Compression is 9.22963 kN, giving stresses of −46.15 MPa in steel and −30.77 MPa in aluminum. Steel exceeds its limit.'},
       {text:'Steel shortens elastically by 0.09230 mm, so its end moves right by 0.09970 mm. Aluminum’s net extension is about 0.15030 mm. Their sum is 0.250 mm.'},
-      {text:'Steel permits 9.00 kN and aluminum permits 15.0 kN. Maximum heating and minimum gap govern. A gap of at least 0.258857 mm limits the compression to 9.00 kN. Add the 0.030 mm allowance and round upward to a 0.29 mm nominal gap.'},
-      {text:'The 0.260 mm lower extreme gives about 8.970 kN. The 0.320 mm upper extreme is still less than the 0.606 mm free expansion, so both extremes contact by full heating.'},
+      {text:'Steel permits 9.00 kN and aluminum permits 15.0 kN. Maximum heating and minimum gap govern. The minimum actual gap is 0.606 − 9(0.010 + 1/35) mm = 453/1750 mm, about 0.25885714 mm. Keep the exact boundary until choosing the nominal setting. Add the 0.030 mm allowance and round upward to a 0.29 mm nominal gap.'},
+      {text:'The 0.260 mm lower extreme gives about 8.970 kN. The next smaller nominal choice, 0.28 mm, permits an actual gap of 0.25 mm and repeats the earlier overload. The 0.320 mm upper extreme is still less than the 0.606 mm free expansion, so both extremes contact by full heating.'},
     ],
   },
   readings:[

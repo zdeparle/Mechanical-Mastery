@@ -10,9 +10,9 @@ export default {
       correct:1,
       options:[
         {text:'The two strains must coincide along the edge once the global residual is small.',feedback:'A small residual enforces the discrete equations. Element gradients need not match.'},
-        {text:'Displacement along the edge is continuous, but the derivative normal to it can jump.',feedback:'Both elements interpolate the same edge values. Nodes off the edge contribute to the normal derivative.'},
+        {text:'Displacement matches along the edge despite possible jumps in its normal derivative.',feedback:'Both elements interpolate the same edge values. Nodes off the edge contribute to the normal derivative.'},
         {text:'The triangles can separate at the edge midpoint while matching both endpoints.',feedback:'Each displacement on the straight edge is fixed by its two endpoint values.'},
-        {text:'Tractions must agree pointwise because both triangles have constant stress.',feedback:'Weak nodal equilibrium includes contributions from all adjoining elements and applied loads.'},
+        {text:'Constant element stresses enforce pointwise traction continuity.',feedback:'Weak nodal equilibrium includes contributions from all adjoining elements and applied loads.'},
       ],
       hint:'Restrict each element’s affine field to the shared line.',
       solution:[
@@ -25,7 +25,7 @@ export default {
       kind:'number',
       prompt:'For a rectangular four-node element use the mapping and corner shape below. Evaluate the signed derivative of N with respect to physical y at ξ = −0.5 and η = 0.2. The dimensions are in mm.',
       math:String.raw`x=24(1+\xi),\quad y=8(1+\eta),\quad N=(1-\xi)(1-\eta)/4`,
-      label:'Physical derivative (per mm)', unit:'', value:-1.5/32, abs:0.00005,
+      label:'Physical derivative', unit:'mm⁻¹', value:-1.5/32, abs:0.00005,
       slips:[
         {value:-0.375,feedback:'This derivative is with respect to η. Convert it to the physical length coordinate.'},
         {value:-1.5/96,feedback:'The vertical scale is 8 mm per parent coordinate, independent of the horizontal scale.'},
@@ -73,8 +73,8 @@ export default {
       prompt:'A steady thermal model uses only prescribed heat fluxes on its outer boundary. Internal heaters supply 60 W and the specified net outward boundary flow is 55 W. Material conductivity is positive. What should a reviewer conclude?',
       correct:0,
       options:[
-        {text:'A steady solution cannot balance these data. Even balanced pure-flux data require a temperature reference for uniqueness.',feedback:'The net input is 5 W and adding a constant to any temperature field would leave its gradients unchanged.'},
-        {text:'Only a reference temperature is missing. A passive change of temperature origin removes the imbalance.',feedback:'A passive offset changes no heat rate. A prescribed-temperature node could supply an extra reaction and change the problem.'},
+        {text:'No steady solution can account for the 5 W imbalance.',feedback:'The net input is 5 W and adding a constant to any temperature field would leave its gradients unchanged.'},
+        {text:'Shifting the temperature origin removes the 5 W imbalance.',feedback:'A passive offset changes no heat rate. A prescribed-temperature node could supply an extra reaction and change the problem.'},
         {text:'The finite element method can place the remaining 5 W in a steady internal energy term.',feedback:'A stored-energy rate requires a transient balance.'},
         {text:'Refinement will lower total generation from 60 to 55 W.',feedback:'The prescribed integrated input and output are incompatible independently of the mesh.'},
       ],
@@ -111,6 +111,7 @@ export default {
       ],
       hint:'Find the coefficient of one half the squared generalized velocity in the kinetic energy.',
       solution:[
+        {text:'Let the two physical displacements equal the given shape multiplied by a single amplitude q. Match kinetic energy in the physical coordinates to kinetic energy written in q. That projection fixes the mass for this normalization.',math:String.raw`\tfrac12\dot u^\mathsf{T}M\dot u=\tfrac12(\phi^\mathsf{T}M\phi)\dot q^2,\qquad u=\phi q`},
         {text:'Multiply the matrix by the unscaled mode.',math:String.raw`M\phi=[2,-2]^T\ \mathrm{kg}`},
         {text:'Project onto the original shape.',math:String.raw`m_\phi=\phi^T M\phi=2+2=4\ \mathrm{kg}`},
       ],
@@ -118,13 +119,13 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A virtual-work derivation for an axial bar uses tensile force N(x), positive distributed load q in +x and an applied right-end force T. The left end is fixed. Which weak statement applies to all admissible virtual displacements w?',
+      prompt:'A bar spans 0 ≤ x ≤ L with tensile axial force N(x). The left end is fixed. Distributed load q and applied right-end force T are positive toward +x. Which weak form holds for every virtual displacement w satisfying w(0) = 0?',
       correct:3,
       options:[
         {text:'∫Nw dx = ∫qw′ dx + T w(L)',feedback:'The internal work requires the virtual strain. A distributed force acts through displacement.'},
         {text:'∫Nw′ dx = ∫qw dx − T w(L)',feedback:'At the right end a positive traction does positive work through positive end motion.'},
         {text:'∫Nw′ dx = ∫qw dx with w(L) = 0',feedback:'Restricting the loaded end removes the variation needed to enforce its natural boundary condition.'},
-        {text:'∫Nw′ dx = ∫qw dx + T w(L) with w(0) = 0',feedback:'The fixed-end variation vanishes and the applied force retains its work term.'},
+        {text:'∫Nw′ dx = ∫qw dx + T w(L)',feedback:'The fixed-end variation vanishes and the applied force retains its work term.'},
       ],
       hint:'Start from local force balance and integrate the force derivative by parts.',
       solution:[
@@ -156,7 +157,7 @@ export default {
       options:[
         {text:'Match the peak value of the original traction.',feedback:'A peak says little about where the force acts.'},
         {text:'Match the total sum of squared nodal forces.',feedback:'A force norm depends on how many nodes receive the load. Rigid rotation couples to position.'},
-        {text:'Match the signed moment vector about one common reference point.',feedback:'The virtual rotation couples to the resultant moment about the chosen point.'},
+        {text:'Match moment vectors about a common point.',feedback:'The virtual rotation couples to the resultant moment about the chosen point.'},
         {text:'Use equal weights on every boundary node.',feedback:'Equal shares move the center of force on uneven meshes or nonuniform tractions.'},
       ],
       hint:'Decompose a rigid virtual motion into a shift and a rotation about a chosen origin.',
@@ -184,7 +185,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'number',
-      prompt:'For a linear triangle in plane stress, the derivative column for one x displacement, element area, thickness and elastic matrix are supplied in mm and MPa units. Compute the corresponding diagonal stiffness entry in kN/mm.',
+      prompt:'For a linear triangle in plane stress, the derivative column for one x displacement, element area, thickness and elastic matrix are supplied in mm and MPa units. The strain components are ordered as x normal, y normal and engineering shear. Compute the corresponding diagonal stiffness entry in kN/mm.',
       math:String.raw`b=(0.02,0,-0.01)^T\ \mathrm{mm}^{-1},\quad A=600\ \mathrm{mm^2},\ t=2\ \mathrm{mm},\quad D=10^3\begin{bmatrix}100&20&0\\20&100&0\\0&0&40\end{bmatrix}\ \mathrm{MPa}`,
       label:'Diagonal stiffness', unit:'kN/mm', value:52.8, abs:0.05,
       slips:[
@@ -195,6 +196,7 @@ export default {
       solution:[
         {text:'Evaluate the local quadratic form.',math:String.raw`b^TDb=10^3[100(0.02)^2+40(0.01)^2]=44\ \mathrm{N/mm^4}`},
         {text:'Integrate the constant value through the element.',math:String.raw`K_{ii}=44(600)(2)=52\,800\ \mathrm{N/mm}`},
+        {text:'Millimetres are already the desired length unit. Convert only the numerator from newtons to kilonewtons. A small trial motion on this coordinate should require a force in kN.',math:String.raw`K_{ii}=52.8\ \mathrm{kN/mm},\qquad K_{ii}(0.01\ \mathrm{mm})=0.528\ \mathrm{kN}`},
       ],
       check:'The entry is positive and doubles with thickness. There is no coupling term from the zero y-normal component.',
     }},
@@ -204,9 +206,9 @@ export default {
       correct:3,
       options:[
         {text:'Two positive axial stiffnesses ensure two positive eigenvalues.',feedback:'Both may act along the same line and supply no transverse stiffness.'},
-        {text:'The smaller eigenvalue equals the smaller member stiffness in all geometries.',feedback:'A transverse mode can be much softer when directions almost coincide.'},
+        {text:'The smaller member stiffness gives the smaller eigenvalue.',feedback:'A transverse mode can be much softer when directions almost coincide.'},
         {text:'A negative direction cosine permits a negative strain energy mode.',feedback:'Each projected elongation enters the energy squared.'},
-        {text:'The matrix is positive semidefinite and becomes singular if the two directions are collinear.',feedback:'A displacement perpendicular to both directions is then in its null space.'},
+        {text:'The matrix is positive semidefinite, singular for collinear bars.',feedback:'A displacement perpendicular to both directions is then in its null space.'},
       ],
       hint:'Express the joint energy as a sum of two squared projections.',
       solution:[
@@ -248,12 +250,12 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'A straight ideal column model returns a positive load multiplier of 2.4 on a 5 kN reference compression. The first eigenvector has a maximum lateral component printed as 1 mm. What is the defensible reading?',
+      prompt:'For an ideal straight column the lowest positive buckling multiplier is 2.4 on a 5 kN reference compression. The first mode has a maximum component printed as 1 mm. What does this establish?',
       correct:0,
       options:[
-        {text:'The ideal critical load is 12 kN, and the listed vector supplies a scaled mode shape.',feedback:'The eigenvalue multiplies the reference load. Shape amplitude requires another analysis or normalization.'},
+        {text:'Ideal buckling at 12 kN with a normalized mode shape.',feedback:'The eigenvalue multiplies the reference load. Shape amplitude requires another analysis or normalization.'},
         {text:'The column will deform exactly 1 mm under 12 kN compression.',feedback:'An eigenvector may be rescaled without changing its eigenvalue.'},
-        {text:'The reference load must be divided by 2.4 to predict buckling.',feedback:'The stated multiplier scales the reference load upward to the ideal instability.'},
+        {text:'Buckling occurs at the reference load divided by 2.4.',feedback:'The stated multiplier scales the reference load upward to the ideal instability.'},
         {text:'The installed part has a verified capacity of 12 kN with imperfections.',feedback:'The ideal calculation gives no bound on unmodeled imperfections or material nonlinearity.'},
       ],
       hint:'Determine what can change when the same eigenvector is multiplied by ten.',
@@ -265,7 +267,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A prismatic part has a plane-strain state in x and y with zero longitudinal strain in z. The isotropic material has Poisson ratio 0.28. In-plane normal stresses are −80 and +30 MPa. Recover the signed normal stress in z, tensile positive.',
+      prompt:'A prismatic part has a plane-strain state in x and y with zero longitudinal strain in z. Use isotropic linear elasticity with Poisson ratio 0.28 and no thermal or initial strain. In-plane normal stresses are −80 and +30 MPa. Recover the signed normal stress in z, tensile positive.',
       label:'Longitudinal stress', unit:'MPa', value:-14, abs:0.01,
       slips:[
         {value:0,feedback:'A zero longitudinal strain may require a nonzero reaction stress.'},
@@ -273,10 +275,11 @@ export default {
       ],
       hint:'Set the third normal strain in three-dimensional Hooke’s law to zero.',
       solution:[
+        {text:'Suppose first that the z faces were free. The in-plane stresses sum to a compression, so Poisson expansion would make the part longer in z. Enforcing zero length change requires a compressive z stress.',math:String.raw`\varepsilon_z^{\rm free}=-\nu(\sigma_x+\sigma_y)/E>0`},
         {text:'Write the constrained normal component.',math:String.raw`0=\varepsilon_z=[\sigma_z-\nu(\sigma_x+\sigma_y)]/E`},
         {text:'Isolate the stress.',math:String.raw`\sigma_z=0.28(-80+30)=-14\ \mathrm{MPa}`},
       ],
-      check:'Compression in the plane would tend to expand the part along z. Additional compression suppresses that expansion.',
+      check:'Substitute −14 MPa into the full relation. The direct contribution −14/E cancels +14/E from the two in-plane stresses when E is expressed in MPa.',
     }},
     {week:'09',task:{
       kind:'choice',
@@ -297,7 +300,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A cooling strip between two prescribed temperatures consists of two uniform linear conduction elements in series. Their conductances are 6 W/K from 65 °C to the shared node and 4 W/K from the node to 15 °C. The first element generates 60 W uniformly and the second has no generation. Calculate the nodal temperature using consistent heat inputs.',
+      prompt:'At steady state a cooling strip between two prescribed temperatures consists of two uniform linear conduction elements in series. Their conductances are 6 W/K from 65 °C to the shared node and 4 W/K from the node to 15 °C. The first element generates 60 W uniformly and the second has no generation. Calculate the nodal temperature using consistent heat inputs.',
       label:'Shared temperature', unit:'°C', value:48, abs:0.02,
       slips:[
         {value:51,feedback:'Only half of the first element’s uniform generation enters the shared-node row.'},
@@ -305,7 +308,8 @@ export default {
       ],
       hint:'Write the interior row using the original element temperature gradients and the consistent source term.',
       solution:[
-        {text:'Assign the interior share of the source by linear interpolation.',math:String.raw`f_2=60/2=30\ \mathrm W`},
+        {text:'In the generating element the shared node has shape function x/L, measured from the hot end. A uniform line source integrates against this weight to give half the total heat rate. The other half enters the prescribed-temperature row.',math:String.raw`f_2=\int_0^L\frac{x}{L}\frac{60}{L}\,dx=30\ \mathrm W`},
+        {text:'Take both outgoing conductive rates as positive when the node is hotter than the neighbor. The sum must match the assigned generation.',math:String.raw`q_{21}=6(T-65),\qquad q_{23}=4(T-15)\quad\text{in W}`},
         {text:'Balance conductive rates against the assigned source.',math:String.raw`6(T-65)+4(T-15)=30\ \Rightarrow\ T=48\,^\circ\mathrm C`},
       ],
       check:'The hot end adds 72 W after its own 30 W source share is accounted for. The cold end removes 132 W.',

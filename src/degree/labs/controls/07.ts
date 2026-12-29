@@ -86,7 +86,7 @@ export default {
       'Which candidate clears the three open-loop screening criteria?',
       [
         [
-          'k = 0.5 to maximize both margins.',
+          'k = 0.5 for the largest margins.',
           'At half gain the crossing is 2 Hz, below the specified minimum.',
         ],
         [
@@ -94,7 +94,7 @@ export default {
           'Its crossover moves to 8 Hz, giving only 30° of phase margin.',
         ],
         [
-          'k = 1 because the nominal crossing and both margins qualify.',
+          'k = 1 at the 4 Hz crossover.',
           'At 4 Hz it has 60° phase margin and a gain margin factor of 4.',
         ],
       ],
@@ -103,7 +103,7 @@ export default {
       [
         t('For k = 0.5, 1 and 2 the corresponding crossover frequencies are 2, 4 and 8 Hz.'),
         t(
-          'Their phase margins are 90°, 60° and 30°. Only the middle choice clears both the frequency and phase tests, and it has adequate gain margin.',
+          'The corresponding phase margins are 90°, 60° and 30°. Only k = 1 clears both frequency and phase requirements, with a gain margin factor of 4.',
         ),
       ],
       'The stated crossing assumptions matter. A short sweep alone cannot exclude an unseen resonance.',

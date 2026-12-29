@@ -6,13 +6,13 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'A science projector has a signed mean angle error of +0.01° in a clockwise sweep and −0.01° over the reverse sweep. Each displayed angle must lie within ±0.05° of its target in either approach direction. What analysis can determine compliance?',
+      prompt:'A science projector has a signed mean angle error of +0.01° in a clockwise sweep and −0.01° over the reverse sweep. Each displayed angle must lie within ±0.05° of its target in either approach direction. The review must allow for a known measurement error bound at each reading. What analysis can determine compliance?',
       correct:3,
       options:[
         {text:'Average the two sweep means to cancel the direction effect.',feedback:'Opposing signed errors at individual angles also cancel in that average.'},
         {text:'Deduct each sweep mean from the measurements and compare the remaining scatter.',feedback:'An unapplied numerical correction cannot change the delivered display.'},
-        {text:'Accept from the difference of the two means because it is below 0.05°.',feedback:'The mean difference is a directional contrast, not an individual error bound.'},
-        {text:'Keep angle and direction together and check guarded absolute error at every required approach.',feedback:'The requirement applies to local delivered positions in both sweeps.'},
+        {text:'Use the 0.02° difference between means as the acceptance test.',feedback:'The mean difference is a directional contrast, not an individual error bound.'},
+        {text:'Bound the absolute error of each angle in both directions, including reading error.',feedback:'The requirement applies to local delivered positions in both sweeps.'},
       ],
       hint:'Imagine one large positive error and an equally large negative one in the same sweep.',
       solution:[
@@ -68,10 +68,10 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'A projector shadow drifts laterally. A proposed explanation is rigid yaw of the head about its base. Which observation at three distinct heights most directly contradicts the small-angle rigid model, even if a common translation is added?',
+      prompt:'Three marks on a vertical line on a projector head shift sideways. The proposed cause is a small rigid rotation in the vertical plane of the marks and shifts, plus a common translation. Which observation contradicts that model after allowing for measurement uncertainty at all three heights?',
       correct:0,
       options:[
-        {text:'The middle shift lies outside the uncertainty band of the line joining the two outer shifts.',feedback:'Rotation plus translation predicts a straight displacement profile with height.'},
+        {text:'No straight shift profile fits the three measured intervals.',feedback:'Rotation plus translation predicts a straight displacement profile with height.'},
         {text:'All shifts have the same sign.',feedback:'A translated or rotated array can move to the same side at all three heights.'},
         {text:'The highest mark moves twice as far as the lowest.',feedback:'A line can have that ratio for suitable slope and intercept.'},
         {text:'A repeat run after reseating gives a different constant offset.',feedback:'A changed offset can coexist with a straight profile within each run.'},
@@ -94,6 +94,7 @@ export default {
       hint:'Use the farthest possible true center from the datum.',
       solution:[
         {text:'Combine measured components before applying the vector uncertainty.',math:String.raw`r=\sqrt{0.09^2+0.12^2}=0.15\ \mathrm{mm}`},
+        {text:'A bound on a vector length permits a 0.025 mm move in any one direction. The greatest distance occurs if that whole move points away from the datum. Adding 0.025 mm to each coordinate would exceed the stated bound.',math:String.raw`\max_{\|\delta\|\le0.025}\|\mathbf r+\delta\|=\|\mathbf r\|+0.025\quad\text{in mm}`},
         {text:'The adverse error vector points outward.',math:String.raw`m=0.34/2-(0.15+0.025)=-0.005\ \mathrm{mm}`},
       ],
       check:'The observed center fits the zone. The bounded evidence leaves a 5 µm shortfall in assurance.',
@@ -101,7 +102,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A projected-pattern exercise is attempted by 40 students. Thirty-two finish without help, of whom 29 identify the pattern correctly. Six others finish correctly with help and two abandon. The validation target is at least 80% correct without help over all assigned students. Find the signed margin above target in percentage points.',
-      label:'Margin in percentage points', unit:'', value:-7.5, abs:0.01,
+      label:'Margin', unit:'percentage points', value:-7.5, abs:0.01,
       slips:[
         {value:7.5,feedback:'The numerator counts only unassisted correct outcomes.'},
         {value:10.625,feedback:'The denominator includes all assigned students, including those who abandoned.'},
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Count every unavailable minute within the stated observation boundary.',
       solution:[
+        {text:'An intervention ends only after the restoration check. There are 21 interventions, so checks alone remove 126 minutes. Keep the whole scheduled interval as the reference, including time unavailable for use.',math:String.raw`t_{\rm scheduled}=240(60)=14\,400\ \mathrm{min},\qquad t_{\rm checks}=(18+3)6=126\ \mathrm{min}`},
         {text:'Routine service and fault interventions have different durations but both require restoration checks.',math:String.raw`D=18(14+6)+3(52+6)=534\ \mathrm{min}`},
         {text:'Divide available time by scheduled time.',math:String.raw`A=100\left(1-\frac{534}{240(60)}\right)=96.292\%`},
       ],
@@ -152,7 +154,7 @@ export default {
       options:[
         {text:'Approve both uses because indoor success establishes optical performance.',feedback:'Outdoor condensation introduces an untested environment.'},
         {text:'Declare the outdoor model a confirmed technical failure.',feedback:'Missing observations leave the comparison open.'},
-        {text:'Release only for the qualified indoor scope and record the outdoor conditions and tests still needed.',feedback:'The original scope is supported and the proposed extension lacks evidence.'},
+        {text:'Limit release to indoor use pending evidence for outdoor displays.',feedback:'The original scope is supported and the proposed extension lacks evidence.'},
         {text:'Withdraw the indoor evidence because outdoor qualification remains incomplete.',feedback:'The untested extension does not erase valid tests in the original environment.'},
       ],
       hint:'Separate the frozen use case from the newly proposed use case.',
@@ -187,6 +189,7 @@ export default {
       ],
       hint:'Determine the standard uncertainty of a single seat mean before examining the scatter among seats.',
       solution:[
+        {text:'In a single seating, five readings share one seating shift. Taking their mean leaves that entire shift in place. Only the independent reading noise shrinks, with its standard deviation divided by the square root of five.',math:String.raw`\bar y_j=\mu+s_j+\tfrac15\sum_{i=1}^5 e_{ji}`},
         {text:'A seat mean carries the full seating shift and one fifth of the per-reading variance.',math:String.raw`s_{\bar y}^2=s_{\rm seat}^2+\frac{s_{\rm read}^2}{5}`},
         {text:'Remove only the residual reading variance.',math:String.raw`s_{\rm seat}=\sqrt{0.09^2-0.10^2/5}=0.0781^\circ`},
       ],
@@ -200,7 +203,7 @@ export default {
         {text:'Take the first zero crossing in the faster run as the allowable delay.',feedback:'A zero crossing precedes subsequent excursions in oscillatory motion.'},
         {text:'Use the first peak interval to infer equal damping in both runs.',feedback:'Period and amplitude decay encode different information.'},
         {text:'Average the early peak magnitudes and ignore the beat as a small perturbation.',feedback:'Late growth can violate a maximum even when early means fit.'},
-        {text:'Measure extended post-delay peaks across representative starts and test the upper envelope against the limit.',feedback:'The requirement concerns every later excursion, including beating.'},
+        {text:'Check late peaks against the limit over representative starts.',feedback:'The requirement concerns every later excursion, including beating.'},
       ],
       hint:'Ask which part of a time history can invalidate a claim that motion has settled.',
       solution:[
@@ -226,7 +229,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A projector checks its registration error every 15 ms. After the first out-of-range sample the controller requests darkness immediately and actual extinction takes at most 9 ms. Loss can start at any sample phase. During the delay angular speed starts at 16°/s and increases at 120°/s². Using this worst motion, find the largest angular travel before extinction.',
+      prompt:'A projector checks its registration error every 15 ms. After the first out-of-range sample the controller requests darkness immediately and actual extinction takes at most 9 ms. Loss can begin at any sample phase and remains detectable until extinction. During the delay angular speed starts at 16°/s and increases at 120°/s². Using this worst motion, find the largest angular travel before extinction.',
       label:'Angular travel', unit:'°', value:0.41856, abs:0.0001,
       slips:[
         {value:0.384,feedback:'The speed increases during the full detection and extinction interval.'},
@@ -235,6 +238,7 @@ export default {
       hint:'Measure elapsed time from the physical loss of registration to the last visible light.',
       solution:[
         {text:'Bound the total visible interval after crossing.',math:String.raw`T=(15+9)/1000=0.024\ \mathrm s`},
+        {text:'The motion clock starts at loss of registration. During the entire polling and extinction delay the projector accelerates. Its angular speed therefore rises from 16°/s to 18.88°/s, so using only the initial speed would underestimate travel.',math:String.raw`\omega_f=16+120(0.024)=18.88\ \mathrm{deg/s}`},
         {text:'Integrate the increasing angular speed.',math:String.raw`\Delta\theta=16T+\tfrac12(120)T^2=0.41856^\circ`},
       ],
       check:'Both the initial speed and the acceleration have angular units based on seconds.',
@@ -245,7 +249,7 @@ export default {
       correct:1,
       options:[
         {text:'Have each visitor repeat the same pattern twice with the revised text.',feedback:'Repeated exposure mixes instruction effects with familiarity and omits the original text.'},
-        {text:'Randomly allocate first-time visitors to one version, balance pattern difficulty and record success and assistance for all assigned tasks.',feedback:'Independent groups avoid practice carryover and comparable tasks isolate the wording change.'},
+        {text:'Randomize new visitors between texts on equally difficult tasks.',feedback:'Independent groups avoid practice carryover and comparable tasks isolate the wording change.'},
         {text:'Compare assistants under both instruction versions after a common training session.',feedback:'The population differs from the intended first-time users.'},
         {text:'Show both instruction sheets together and ask visitors which they prefer.',feedback:'Preference is a different outcome from identifying the shadow successfully.'},
       ],
@@ -276,7 +280,7 @@ export default {
       prompt:'A projector indexes six patterns during each lesson. The measured cycle from starting motion to final light-on is 9 s. The service requirement concerns completed lessons per staffed hour, including resets and retries. Which additional evidence is needed to test that requirement?',
       correct:0,
       options:[
-        {text:'The count of distinct accepted lessons and the staffed interval including setup, retries and resets.',feedback:'These give the numerator and denominator of the service claim.'},
+        {text:'Accepted lessons and total staffed time including resets.',feedback:'These give the numerator and denominator of the service claim.'},
         {text:'A finer sample rate for the fastest 9 s cycle.',feedback:'Improving one interval leaves the rest of the staffed hour unmeasured.'},
         {text:'The angular speed profile during the sixth index only.',feedback:'A component trace cannot identify how many lessons were completed.'},
         {text:'The total number of light-on commands divided by six.',feedback:'Retries and incomplete lessons can generate extra commands.'},
@@ -298,6 +302,7 @@ export default {
       ],
       hint:'Apply the stiffness ratio only to the elastic part.',
       solution:[
+        {text:'Use the same load in the old and new linear spring models. The translation is an independent contribution that the stiffness change cannot reduce. Only the 0.90 mm assigned to bracket bending scales inversely with stiffness.',math:String.raw`\frac{\delta_{\rm new}}{\delta_{\rm old}}=\frac{F/(2.5k)}{F/k}=\frac1{2.5}`},
         {text:'Separate the predicted response into translation and reduced deflection.',math:String.raw`y_{\rm pred}=0.30+\frac{1.20-0.30}{2.5}=0.66\ \mathrm{mm}`},
         {text:'Calculate the independent prediction residual.',math:String.raw`r=0.78-0.66=0.12\ \mathrm{mm}`},
       ],

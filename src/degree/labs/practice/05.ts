@@ -95,7 +95,7 @@ export default {
           'The incremental investment clears 10% at the original quote. A standalone percentage misses this comparison.',
         ],
         [
-          'Prefer B under the original quote and A under the revised quote.',
+          'Change the selection from B to A when the quote is revised.',
           'Both beat the existing method at the base rate. Reducing B’s terminal receipt reverses the incremental comparison.',
         ],
         [

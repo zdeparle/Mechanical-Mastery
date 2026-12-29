@@ -11,7 +11,7 @@ export default {
       options:[
         {text:'Part of the path lies in the inner hole.',feedback:'The smallest shoulder radius is 0.40 m, equal to the folded boundary. It does not fall below that boundary.'},
         {text:'Every point is strictly inside both reach limits.',feedback:'The nearest point is exactly at folded reach. A strict margin would require a larger minimum radius.'},
-        {text:'The whole circle lies in the reachable annulus and touches the folded boundary.',feedback:'The radial interval is 0.40 to 0.70 m, inside the closed interval from 0.40 to 0.80 m.'},
+        {text:'The circle fits with tangency at the inner reach limit.',feedback:'The radial interval is 0.40 to 0.70 m, inside the closed interval from 0.40 to 0.80 m.'},
         {text:'The farthest point lies outside fully extended reach.',feedback:'The greatest radius is 0.70 m, which is smaller than the 0.80 m link sum.'},
       ],
       hint:'Compare the two extreme radii of the offset circle with the sum and absolute difference of link lengths.',
@@ -70,7 +70,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A two-link planar wrist has links 0.5 and 0.3 m. A separate third revolute joint orients a 0.1 m pen holder, which must point along base +y at the target. For a tip target (0.5,0.4) m, what is the elbow angle in the interval (0°,180°) of the wrist solution? The elbow angle is relative to the first link.',
+      prompt:'A two-link planar wrist has links 0.5 and 0.3 m. A separate third revolute joint orients a 0.1 m pen holder, which must point along base +y at the target. For a tip target (0.5,0.4) m, what is the elbow angle in the interval (0°,180°) of the wrist solution? The elbow angle is measured counterclockwise from the first link. Assume the shoulder and pen joint can rotate freely.',
       label:'Elbow angle', unit:'°', value:90, abs:0.01,
       slips:[
         {value:180/Math.PI*Math.acos((.41-.34)/.30),feedback:'This solves for the tip directly as if the link pair ended at the pen. Remove the oriented tool offset.'},
@@ -80,6 +80,7 @@ export default {
       solution:[
         {text:'The wrist must be at (0.5,0.3) m.',math:String.raw`r_w^2=0.5^2+(0.4-0.1)^2=0.34\ \mathrm{m^2}`},
         {text:'Solve the cosine law for the positive branch.',math:String.raw`\cos q_2=(0.34-0.5^2-0.3^2)/(2\cdot0.5\cdot0.3)=0`},
+        {text:'The two links are perpendicular because the dot product of their direction vectors is zero. Select the positive right-angle solution. The negative right-angle branch lies outside the requested interval.',math:String.raw`q_2=\arccos(0)=90^\circ`},
       ],
       check:'With q₁ = 0°, q₂ = 90° and q₃ = 0° the chain reaches the tip with the required final heading.',
     }},
@@ -95,6 +96,7 @@ export default {
       hint:'Eliminate one rate using the zero-y condition before maximizing the x component.',
       solution:[
         {text:'The second row gives a fixed rate ratio.',math:String.raw`0.3\dot q_1-0.1\dot q_2=0\quad\Rightarrow\quad \dot q_2=3\dot q_1`},
+        {text:'Moving exactly horizontally leaves only one rate to choose. Express both absolute speed limits in terms of that rate. The x speed is now a positive multiple of the first rate, so maximize its feasible positive value.',math:String.raw`|\dot q_1|\le\min(0.6,1.5/3),\qquad v_x=(0.2+3\cdot0.1)\dot q_1`},
         {text:'The second cap restricts the first rate to 0.5 rad/s.',math:String.raw`v_{x,\max}=0.2(0.5)+0.1(1.5)=0.25\ \mathrm{m/s}`},
       ],
       check:'The selected rates give y speed 0.15 − 0.15 = 0. The first actuator still has 0.1 rad/s in reserve.',
@@ -106,8 +108,8 @@ export default {
       options:[
         {text:'The small update establishes convergence within the requested tip tolerance.',feedback:'The stopping measure has different units and does not certify the task error.'},
         {text:'The target is proved globally unreachable.',feedback:'A local method can stall from a singular starting pose, damping, or a binding limit.'},
-        {text:'A larger damping coefficient must remove the remaining error.',feedback:'Stronger motion penalties often further reduce steps along weak directions.'},
-        {text:'The current solution fails the tip tolerance. Diagnose stagnation and test alternate admissible starts or reach bounds.',feedback:'The residual is too large and a local stop supplies no global infeasibility proof.'},
+        {text:'Higher damping will remove the remaining error.',feedback:'Stronger motion penalties often further reduce steps along weak directions.'},
+        {text:'Local failure to meet tolerance leaves global reach unresolved.',feedback:'The residual is too large and a local stop supplies no global infeasibility proof.'},
       ],
       hint:'Separate what is measured by the update size from what is demanded at the tip.',
       solution:[
@@ -136,8 +138,8 @@ export default {
       prompt:'A rigid tool is in pure rotation about the base z axis through the base origin. Its own marked origin is 0.35 m off the axis. With nonzero angular rate, what is true of the spatial twist vₛ and of the tool-origin velocity? Use v(p) = ω × p + vₛ.',
       correct:1,
       options:[
-        {text:'Both velocities are zero because the base origin lies on the axis.',feedback:'Only points on the axis have zero velocity for this pure rotation.'},
-        {text:'The spatial linear term is zero but the tool origin moves tangentially.',feedback:'Evaluating the field at the space origin gives zero. The marked off-axis origin has a nonzero cross product.'},
+        {text:'Rotation about the base origin makes both velocities zero.',feedback:'Only points on the axis have zero velocity for this pure rotation.'},
+        {text:'The tool origin moves tangentially despite a zero spatial linear term.',feedback:'Evaluating the field at the space origin gives zero. The marked off-axis origin has a nonzero cross product.'},
         {text:'The spatial linear term equals the tangential velocity of every point.',feedback:'The tangential contribution varies with position and is represented by the angular cross product.'},
         {text:'Both vectors are parallel to the rotation axis.',feedback:'An axial velocity would imply screw translation. The specified motion is pure rotation.'},
       ],

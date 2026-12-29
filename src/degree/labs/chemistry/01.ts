@@ -93,15 +93,15 @@ export default {
       'Which statement fits the reserved portions?',
       [
         [
-          'The pooled result meets the target, but portion 6 fails the individual requirement.',
+          'The pool and portion 5 pass, but portion 6 fails.',
           'The last two portions give seven-water formula fractions of 65% and 40%. A pooled agreement can mask a local discrepancy.',
         ],
         [
-          'Every portion qualifies because the pooled percentage is near 65%.',
+          'The pool and each portion pass.',
           'The agreed test checks two unpooled portions independently.',
         ],
         [
-          'The blend fails because the seven-water mass fraction exceeds 70%.',
+          'The pool fails on the seven-water mass fraction.',
           'The tolerance was specified for the number of formula units.',
         ],
       ],

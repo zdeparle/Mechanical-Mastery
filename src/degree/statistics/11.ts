@@ -149,19 +149,19 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
     {
       kind: 'choice',
       prompt:
-        'A model is used to set a band for a single future sensor reading at a fixed input inside the measured range. Which uncertainty term belongs in the band?',
+        'A straight-line calibration has independent errors of constant positive variance. At a fixed input inside the measured range, what should a prediction interval for one new, independent reading account for?',
       hint: 'The future observation has an error independent of the fitted line.',
       options: [
         {
-          text: 'Both uncertainty in the fitted mean and residual variation of the new observation.',
+          text: 'Fitted-mean uncertainty plus new scatter.',
           feedback: 'The independent new residual contributes one additional variance term.',
         },
         {
-          text: 'Only uncertainty in the fitted mean.',
+          text: 'Fitted-mean uncertainty alone.',
           feedback: 'That interval is for an average response, not an individual observation.',
         },
         {
-          text: 'Only uncertainty in the fitted intercept regardless of input.',
+          text: 'Uncertainty of the fitted intercept alone.',
           feedback:
             'The slope and its covariance with the intercept affect the fitted mean away from the origin.',
         },
@@ -193,16 +193,16 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
       hint: 'Ask which features a single sum of squares can hide.',
       options: [
         {
-          text: 'Accept the line solely because R² is close to one.',
+          text: 'Accept the line on the strength of R².',
           feedback: 'The patterned signed errors suggest missing structure.',
         },
         {
-          text: 'Investigate curvature and verify a plausible alternative on separate measurements.',
+          text: 'Test a curved fit on independent readings.',
           feedback:
             'A repeated bend in the residuals can reveal systematic error even with high explained variation.',
         },
         {
-          text: 'Delete every negative residual and refit.',
+          text: 'Exclude negative residuals and fit again.',
           feedback: 'Choosing data by residual sign would bias the fit.',
         },
       ],

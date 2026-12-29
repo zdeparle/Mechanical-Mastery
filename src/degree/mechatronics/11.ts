@@ -60,7 +60,7 @@ print(samples)`,output:'[0.0, 0.417, 0.833, 1.0]',explain:'The clamp keeps the l
         {text:'It halves.',feedback:'This is the change in peak speed.'},
         {text:'It falls to one eighth.',feedback:'Each of the three time derivatives contributes a factor of one half.'},
         {text:'It falls to one quarter.',feedback:'The second derivative, acceleration, scales that way.'},
-      ],prompt:'A path is stretched to twice its original duration without changing the normalized shape or travel. What happens to the peak magnitude of jerk for a smooth nontrivial profile?',hint:'Count the number of time derivatives between position and jerk.',
+      ],prompt:'A smooth path has a finite, nonzero peak jerk magnitude. Stretch the time scale by a factor of two, preserving normalized position and travel. How does that peak change?',hint:'Count the number of time derivatives between position and jerk.',
       solution:[
         {text:'Write the stretched position as the original function evaluated at half its old time argument.'},
         {text:'Differentiating three times multiplies the original third derivative by one eighth at corresponding positions in the move.'},

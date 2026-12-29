@@ -46,7 +46,7 @@ export default {
         {text:'Relative to the 0.30 mm minimum this gives a positive 0.02 mm margin.'},
       ],check:'An offset larger by 0.03 mm would already exhaust this nominal reserve.'},
     {kind:'choice',correct:0,options:[
-        {text:'The sampled diameters from the identified cavity met their recorded check.',feedback:'The claim stays within both the measured characteristic and its observed scope.'},
+        {text:'The measured bores in that cavity passed.',feedback:'The claim stays within both the measured characteristic and its observed scope.'},
         {text:'Both cavities now have the same stable diameter process.',feedback:'A separate core can introduce a different offset or spread and has no current evidence.'},
         {text:'All bearing seats are correctly aligned.',feedback:'Diameter does not establish axis orientation or location.'},
       ],prompt:'A supplier sends a passing bore diameter report from one cavity after a core change. A second cavity has a different core and no current measurements. The order draws from both. Which release claim can the report support?',hint:'Track the population behind the observation and the dimensions actually checked.',
@@ -62,7 +62,7 @@ export default {
         {text:'Set the hundredth power of one minus p equal to 0.05.'},
         {text:'Solving gives p about 0.029513, or 2.9513 percent.'},
       ],check:'A larger independent clean trial would lower this bound. Rechecking the same pieces would not create that trial.'},
-    {kind:'number',label:'Required starts per scheduled hour',unit:'',value:50,abs:0.01,slips:[
+    {kind:'number',label:'Required start rate',unit:'starts/h',value:50,abs:0.01,slips:[
         {value:45,feedback:'This is the required arrival rate at finishing, after the first loss.'},
       ],prompt:'An established carrier route passes 90 percent of blanks to finishing, then accepts 96 percent of those. Demand averages 43.2 good carriers per scheduled hour. No rework occurs. Find the required average upstream start rate.',hint:'Compute how many finished attempts demand requires before accounting for upstream scrap.',
       solution:[

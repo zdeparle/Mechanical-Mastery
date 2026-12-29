@@ -23,7 +23,7 @@ export default {
       {text:'A load applied at a point of zero first-order travel contributes no generalized force at that configuration. Dividing by its vanishing displacement ratio can hide an equilibrium or imply unlimited force. Check the unsimplified expression near a toggle.'},
     ]},
     {title:'Equilibrium and stability require different tests',steps:[
-      {text:'For conservative loads, virtual work equals minus the change in total potential Π. Include the elastic energy of springs, gravitational potential and any constant applied force through the term −F·r. The signs follow from the direction in which each force does positive work.'},
+      {text:'For conservative loads, virtual work equals minus the change in total potential Π. Count each load once. Use elastic energy for springs and gravitational potential for weight. A separate constant force F contributes −F·r, with r the position of its point of application. The signs follow from the direction in which each force does positive work.'},
       {text:'At an interior equilibrium of a smooth one-coordinate mechanism the first derivative vanishes. Positive second derivative gives a strict local minimum and a restoring tendency. A negative second derivative gives a local maximum. If the second derivative vanishes inspect higher-order terms or compare nearby energies.',math:String.raw`\Pi'(q_e)=0,\qquad \delta W=-\Pi'(q)\,\delta q`},
       {text:'A local minimum can be separated from lower configurations by a finite barrier. Static stability describes nearby perturbations. It does not predict recovery from a large disturbance, damping or the survivability of the members.'},
     ]},
@@ -35,13 +35,13 @@ export default {
     ],check:'The nearly horizontal configuration requires a large holding force. A tiny change in lower-end position then produces a large change in load height.'},
     {title:'A torsional spring on an inverted arm',prompt:'A massless arm carries a 5.00 kg point mass 0.400 m from a pivot. A torsional spring has its relaxed position with the arm upright. Use g = 9.80 m/s². Is the upright position stable for stiffness 24.0 N·m per radian? What if stiffness falls to 18.0?',steps:[
       {text:'Measure θ away from upright. The mass descends as |θ| grows, so gravity lowers the potential. The spring raises it.',math:String.raw`\Pi=mgL\cos\theta+\tfrac12 k_\theta\theta^2`},
-      {text:'The first derivative vanishes at zero for either stiffness. The second derivative there is kθ − mgL, with mgL = 19.60 N·m.'},
+      {text:'The first derivative vanishes at zero for either stiffness. At zero the second derivative is the torsional stiffness minus mgL. With angles measured in radians, gravity contributes −19.60 J per radian squared.'},
       {text:'At 24.0 the curvature is positive and upright is stable. At 18.0 it is negative and upright is unstable.'},
     ],check:'The initial balance is identical in both trials. Only a disturbance reveals the opposite tendencies.'},
   ],
   practice:[
     {kind:'number',label:'Input force magnitude',unit:'N',value:75,abs:0.1,
-      prompt:'In one permissible motion of an ideal linkage, the input force acts along 8.00 mm of virtual travel while a 300 N resisting force opposes 2.00 mm of output travel. All other forces do zero virtual work. What input balances the mechanism?',
+      prompt:'An ideal linkage has one independent coordinate. In a permitted virtual displacement the input force acts along 8.00 mm of travel and a 300 N resisting force opposes 2.00 mm of output travel. All other forces do zero virtual work. What input balances the mechanism?',
       hint:'Use the opposite signs of input and output work. The common scale chosen for virtual travel cancels.',
       slips:[{value:1200,feedback:'The input travels farther. Equal work magnitudes therefore require a smaller input force.'}],
       solution:[
@@ -58,9 +58,9 @@ export default {
       ],check:'The horizontal lever is 0.250 m, giving the same result from a direct moment balance.'},
     {kind:'choice',prompt:'A one-coordinate conservative mechanism has both first and second potential derivatives equal to zero at an interior position. What is justified?',
       options:[
-        {text:'It must be neutrally stable.',feedback:'The potential can still rise or fall through a fourth-power term.'},
-        {text:'It cannot satisfy equilibrium.',feedback:'The first derivative already gives a stationary potential. The missing information concerns its shape nearby.'},
-        {text:'It is an equilibrium, and its stability needs a further test.',feedback:'The first derivative establishes equilibrium here. A higher-order term can still decide the local energy shape.'},
+        {text:'The equilibrium is necessarily neutral.',feedback:'The potential can still rise or fall through a fourth-power term.'},
+        {text:'The position cannot be an equilibrium.',feedback:'The first derivative already gives a stationary potential. The missing information concerns its shape nearby.'},
+        {text:'It is an equilibrium of uncertain stability.',feedback:'The first derivative establishes equilibrium here. A higher-order term can still decide the local energy shape.'},
       ],correct:2,hint:'Compare a potential proportional to the fourth power with the negative of that same potential.',
       solution:[
         {text:'Both positive and negative fourth powers have first and second derivatives zero at the origin.'},
@@ -86,9 +86,9 @@ export default {
     review:[
       {text:'The leftward constant force contributes +P times the x coordinate. Include the vertical spring energy.',math:String.raw`\begin{aligned}\Pi&=\tfrac12kL^2\sin^2\theta+2PL\cos\theta\\\Pi'&=L\sin\theta(kL\cos\theta-2P)\end{aligned}`},
       {text:'For P = 180 N the straight state has positive curvature L(kL − 2P) = 48 J per radian squared. The other equilibria satisfy cos θ = 0.75, giving ±41.41°. Their curvature is −kL² sin² θ, so both are unstable.'},
-      {text:'The spring energy at either unstable branch is 42 J and the load potential falls by 36 J. The 6 J barrier confines disturbances with less added mechanical energy in this conservative model. Equal energy is a limiting case.'},
+      {text:'The spring energy at either unstable branch is 42 J and the load potential falls by 36 J. Starting at the straight state, crossing either unstable position requires at least 6 J of added mechanical energy. With positive inertia and no dissipation, an initial energy increase below 6 J keeps the motion between those positions. At exactly 6 J the available kinetic energy tends to zero on approach. The static calculation gives no crossing time.'},
       {text:'At P = kL/2 = 240 N the curvature at zero vanishes. Subtract the value at zero and simplify. Every nearby nonzero angle lowers the potential, so this straight equilibrium is unstable.',math:String.raw`\Pi(\theta)-\Pi(0)=-\tfrac12 kL^2(1-\cos\theta)^2`},
-      {text:'The slider’s first derivative of position is zero at the straight position. Its second derivative is nonzero. The load therefore contributes to curvature even when the first-order work equation at that one position contains no P.'},
+      {text:'The slider’s first derivative of position is zero at the straight position. Its second derivative at zero is −2L. The load contributes −2PL to the curvature even though the first-order work equation at that position contains no P.'},
     ],
   },
   readings:[

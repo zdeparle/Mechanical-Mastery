@@ -9,8 +9,8 @@ export default {
   sections:[
     s('Place the electrons',
       t('When two atoms approach each other, attractive interactions compete with repulsion. A minimum in potential energy identifies a stable separation for a bound pair. Ionic models emphasize charged species in a lattice. A covalent picture emphasizes electron pairs shared by neighboring atoms. Many bonds have features of both.'),
-      t('For a small main-group molecule, count all valence electrons. Add one per negative charge and subtract one per positive charge. Connect a skeleton with single bonds, complete terminal shells and put remaining pairs on the center. Hydrogen has room for two electrons. Period-two C, N and O usually seek eight in this bookkeeping.'),
-      t('If the center falls short, try sharing a terminal lone pair as an additional bond. Test each atom by assigning all its nonbonding electrons N and half its bonding electrons B to it. The sum of formal charges must match the net charge. Formal charge describes a drawing and need not equal the physical partial charge.',String.raw`q_{\rm formal}=V-N-\frac{B}{2}`)),
+      t('For the small main-group molecules here, start with the outer-shell electrons of each neutral atom. For example, the 2s² 2p⁴ outer shell of oxygen contributes six valence electrons. Sum these counts over the atoms in the formula. Add one per negative charge and subtract one per positive charge. Connect a skeleton with single bonds, complete terminal shells and put remaining pairs on the center. Hydrogen has room for two electrons. Period-two C, N and O usually seek eight in this bookkeeping.'),
+      t('If the center falls short, try sharing a terminal lone pair as an additional bond. For each atom let V be its neutral valence count, N its nonbonding electron count and B the total number of electrons in bonds touching that atom. Assign it all of N and half of B. A double bond contributes four electrons to B at each end. The sum of formal charges must match the net charge. Formal charge describes a drawing and need not equal the physical partial charge.',String.raw`q_{\rm formal}=V-N-\frac{B}{2}`)),
     s('Separate the shape from the electron arrangement',
       t('For a first prediction count regions of electron density at the center. A single, double or triple bond each points toward one neighbor and counts as one domain. A lone pair occupies a domain too.'),
       t('Two domains favor opposite directions. Three favor a plane with roughly 120° between directions. Four favor tetrahedral directions with angles near 109.5°. Name the molecular shape from atom positions after you account for the lone pairs. Water has four domains at O but only two O–H bonds. It is bent.'),
@@ -18,7 +18,7 @@ export default {
     s('Add the arrows',
       t('An unequal sharing of charge creates a bond dipole. Use one arrow convention consistently. For a drawing with two equal bond contributions μ at angle θ, their components transverse to the bisector cancel. The two bisector components add.',String.raw`|\boldsymbol\mu_{\rm net}|=2\mu\cos(\theta/2)`),
       t('Equal and opposite contributions in linear CO₂ give zero. With the same magnitudes at a bent angle they would leave a resultant. Real electron density can include contributions beyond this simple bond model.'),
-      t('A permanent dipole in a uniform field can experience a torque. A molecule with no permanent dipole can still polarize as the field redistributes its charge. Separating those responses matters when interpreting a dielectric measurement.'))
+      t('For a permanent dipole p directed from negative toward positive charge, the torque in a uniform field E is p × E. Its magnitude is greatest when the dipole is perpendicular to the field and zero along the field. A molecule with no permanent dipole can still polarize as the field redistributes its charge. Separating those responses matters when interpreting a dielectric measurement.'))
   ],
   worked:[
     ex('Resolve a carbon dioxide drawing','C contributes four valence electrons and each O six. Construct the neutral structure and count domains at C.',[
@@ -37,7 +37,7 @@ export default {
   practice:[
     num('Count all valence electrons in CO₃²⁻. Neutral C supplies 4 and each O supplies 6. Enter the whole number.','Valence electron count','count',24,0,'The negative charge means additional electrons.',[
       t('One C and three O atoms supply 22 electrons. Add two to obtain 24.')],
-      'Four bonds including one double and eight lone pairs in one resonance drawing use 24 electrons.',[[22,'Include the two electrons associated with the ion charge.']]),
+      'One resonance drawing has two single bonds and one double bond. These use four shared pairs. With eight lone pairs the total is 12 pairs, or 24 electrons.',[[22,'Include the two electrons associated with the ion charge.']]),
     decide('A center has three single bonds to identical atoms and one lone pair. What shape does the domain model predict?',[
       ['Trigonal planar','This would leave out the lone pair.'],['Tetrahedral molecular shape','Four domains surround the center but one position has no atom.'],['Trigonal pyramidal','The lone pair occupies the fourth domain.']],2,'Draw four domains, then mark just the atom positions.',[
       t('Three bonded atoms take three corners of the approximate tetrahedron. The central atom sits out of their plane.')],
@@ -49,8 +49,8 @@ export default {
       t('The two perpendicular components each have magnitude μ. The resultant is √2 μ, so the ratio is 1.414.')],
       'The result falls between one and two.',[[2,'The arrows would have to be parallel for their full magnitudes to add.']])
   ],
-  assignment:assignment('Audit a proposed dielectric explanation','A memo describes two isolated neutral model molecules AX₂ and BX₂. Both have identical X atoms. AX₂ has two central bonds and no central lone pairs. BX₂ has two central bonds and two central lone pairs. Each bond has magnitude μ. Use the measured 104° angle for BX₂.',
-    ['Sketch both arrangements, including lone pairs and dipole arrows.','Compute both net dipoles in multiples of μ.','Assess the claim that a liquid of AX₂ could never respond to an applied field.'],
+  assignment:assignment('Audit a proposed dielectric explanation','A memo describes two isolated neutral model molecules AX₂ and BX₂. In each model the two terminal X atoms are equivalent. AX₂ has two central bonds and no central lone pairs. BX₂ has two central bonds and two central lone pairs. Model each bond by a dipole of magnitude μ pointing from the central atom toward X. Neglect any other contributions for this vector estimate. Use the measured 104° angle for BX₂.',
+    ['Sketch both arrangements, marking central lone pairs and dipole arrows.','Compute both net dipoles in multiples of μ.','Assess the claim that a liquid of AX₂ could never respond to an applied field.'],
     [t('AX₂ has opposing directions. Its equal arrows cancel. The four domains of BX₂ leave a bent molecule, with transverse components still canceling.'),
      t('The BX₂ arrows lie 52° from the bisector, giving 2 cos 52° = 1.231 times μ. The value would go to zero at 180°.'),
      t('The inference about the liquid overreaches. An applied field can induce dipoles in AX₂, and neighbors can change the response. Compare measured permittivity at specified temperature and frequency before making a materials decision.')]),

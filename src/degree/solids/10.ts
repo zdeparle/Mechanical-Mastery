@@ -12,7 +12,7 @@ export default {
       {text:'An angle marked along the seam describes the tangent. Rotate by 90° first to get a normal. Reversing both n and m reverses the traction vector while leaving its two local components unchanged.'},
     ]},
     {title:'Read the moving point on Mohr’s circle',steps:[
-      {text:'Expand the two projections and use the double-angle identities. Call the average C and the half difference A.',math:String.raw`C=\frac{\sigma_x+\sigma_y}2,\quad A=\frac{\sigma_x-\sigma_y}2`},
+      {text:'For the normal projection, multiplying out n·t gives σₓ cos²θ + 2τ sin θ cos θ + σᵧ sin²θ. Both off-diagonal terms contribute. Use the double-angle identities to collect the average C and the half difference A.',math:String.raw`C=\frac{\sigma_x+\sigma_y}2,\quad A=\frac{\sigma_x-\sigma_y}2`},
       {text:'At θ = 0 the result is the original x face. Increasing θ by 90° leaves the sum of the two normal stresses unchanged and reverses the signed shear in the rotating local basis.',math:String.raw`\begin{aligned}\sigma_n&=C+A\cos2\theta+\tau\sin2\theta\\\tau_{nm}&=-A\sin2\theta+\tau\cos2\theta\end{aligned}`},
       {text:'Squaring the deviation from C and the shear, then adding, removes θ. The stress point travels on a circle of radius R in stress coordinates. With positive shear plotted upward, rotating the normal counterclockwise moves this point clockwise through twice the physical angle.',math:String.raw`(\sigma_n-C)^2+\tau_{nm}^2=R^2=A^2+\tau^2`},
     ]},
@@ -30,7 +30,7 @@ export default {
     ],check:'The vector sum of the resolved components has magnitude 69.28 MPa. The inclined area is larger than a normal cut through the tie.'},
     {title:'Recover a principal direction in the second quadrant',prompt:'A plane stress state has σₓ = −10 MPa, σᵧ = 50 MPa and τ = 40 MPa. Determine both in-plane principal stresses and the normal of the larger one.',steps:[
       {text:'C = 20 MPa and A = −30 MPa. The radius is 50 MPa, so the principal values are +70 and −30 MPa.'},
-      {text:'The doubled angle has cosine −0.6 and sine +0.8. Its value is 126.87°, giving θ₁ = 63.435°.'},
+      {text:'For the larger principal stress, cos 2θ₁ = A/R = −0.6 and sin 2θ₁ = τ/R = +0.8. The doubled angle is in the second quadrant at 126.87°. The physical normal for +70 MPa is at 63.435°. The perpendicular normal at 153.435° carries −30 MPa.'},
       {text:'Substitution gives σₙ = 20 + 18 + 32 = 70 MPa and τₙₘ = 24 − 24 = 0. Using a single inverse tangent could have selected the smaller principal stress.'},
     ],check:'Including the out-of-plane zero leaves the largest spread unchanged because zero lies between −30 and +70 MPa.'},
   ],
@@ -53,7 +53,7 @@ export default {
     review:[
       {text:'C = 80, A = 30 and R = 50 MPa. The component pairs in MPa are (110, 40), (121.87, 27.33) and (120, −30). Only the 10° normal passes.'},
       {text:'At about 26.565° the shear vanishes but normal stress reaches 130 MPa. The other principal plane at 116.565° has only 30 MPa normal stress and would pass if available.'},
-      {text:'Between 8° and 12° the positive shear decreases while the normal stress increases. The maximum normal stress at 12° is about 123.68 MPa. The maximum shear at 8° is about 30.18 MPa. The nominal choice does not guarantee passage over that tolerance.'},
+      {text:'For 8° ≤ θ ≤ 12°, 2θ is below the principal value 53.13°. Both σₙ − C and τₙₘ are positive. With θ in radians, dσₙ/dθ = 2τₙₘ and dτₙₘ/dθ = −2(σₙ − C). Thus the shear decreases and the normal stress increases throughout this interval. The maximum normal stress at 12° is about 123.68 MPa. The maximum shear at 8° is about 30.18 MPa. The nominal choice does not guarantee passage over that tolerance.'},
     ]},
   readings:[
     {title:'MIT 2.001, principal stress',url:'https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec15/',lookFor:'Compare the principal directions with the extrema on the circle.'},

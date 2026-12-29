@@ -59,9 +59,9 @@ print(round(u, 4))`,output:'1.8182',explain:'The first step reaches 2.0. The sec
         {text:'At contact the support carries 150(0.30) = 45 N. The stop supplies the remaining 45 N.'},
       ],check:'With an applied force below 45 N the reaction would be zero.'},
     {kind:'choice',correct:0,options:[
-        {text:'The algebraic solve can be converged while the contact approximation fails the geometric test.',feedback:'The residual measures the equations that were actually assembled.'},
-        {text:'The stop must physically compress by 0.12 mm.',feedback:'An artificial penalty is a numerical parameter unless explicitly calibrated as a constitutive law.'},
-        {text:'The geometric test can be ignored because the global forces balance.',feedback:'The analysis plan includes a separate penetration limit that the reported value exceeds.'},
+        {text:'Numerical convergence can coexist with a failed gap test.',feedback:'The residual measures the equations that were actually assembled.'},
+        {text:'The stop compressed physically by 0.12 mm.',feedback:'An artificial penalty is a numerical parameter unless explicitly calibrated as a constitutive law.'},
+        {text:'Balanced forces remove the need for a gap test.',feedback:'The analysis plan includes a separate penetration limit that the reported value exceeds.'},
       ],prompt:'A solver reports a small residual in a penalty contact model, yet predicts 0.12 mm penetration where the analysis plan permits 0.01 mm. What is the first conclusion?',hint:'Separate balance of the penalized equations from satisfaction of the original contact constraint.',
       solution:[
         {text:'Review the units and contact settings, then evaluate penetration and force under a controlled penalty change.'},

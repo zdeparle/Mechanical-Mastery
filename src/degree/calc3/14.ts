@@ -47,7 +47,7 @@ export default {
           text: 'Two oriented surfaces with the same directed boundary give the same integral of the curl of one field if Stokes’ hypotheses hold on each surface. This is a property of the curl flux. An arbitrary field flux need not agree.',
         },
         {
-          text: 'An upward graph above a horizontal disk induces counterclockwise circulation viewed from positive z. If the graph instead closes a volume together with its base, the outward normal on the bottom disk points down. The replacement disk for Stokes and the closing disk for divergence can therefore have opposite normals.',
+          text: 'An upward graph over a horizontal disk induces a counterclockwise rim viewed from positive z. To substitute the disk itself in Stokes’ theorem the height must agree along the entire rim, so that both surfaces have the same boundary in space. If the graph instead closes a volume together with its base, the outward normal on the bottom disk points down. The replacement disk for Stokes and the closing disk for divergence can therefore have opposite normals.',
         },
       ],
     },
@@ -71,7 +71,7 @@ export default {
     {
       title: 'A rim integral through a flat substitute',
       prompt:
-        'A surface is the upper hemisphere of radius 2 with outward normal. For F = (−y, x, z²), find the flux of curl F through the hemisphere.',
+        'The surface is the upper hemisphere of radius 2 centered at the origin, with outward normal. For F = (−y, x, z²), find the flux of curl F through the hemisphere.',
       steps: [
         {
           text: 'Viewed from positive z the induced equator is counterclockwise. Replace the hemisphere by the upward disk with that same oriented boundary. The polynomial field is smooth on both.',
@@ -110,7 +110,7 @@ export default {
           math: String.raw`\Phi(R)=\frac1{R^2}\,4\pi R^2=4\pi`,
         },
         {
-          text: 'At every nonzero point the divergence vanishes. The field fails to exist at the center. Instead consider a shell excluding a small ball of radius ε.',
+          text: 'Write ρ for distance from the origin. At ρ > 0 the x derivative of x/ρ³ is 1/ρ³ − 3x²/ρ⁵. Adding its y and z counterparts gives 3/ρ³ − 3ρ²/ρ⁵ = 0. The field fails to exist at the center. Instead consider a shell excluding a small ball of radius ε.',
         },
         {
           text: 'Outward from the shell on its inner face points radially inward. The two sphere contributions are 4π and −4π, giving zero total as the divergence theorem predicts for the shell.',
@@ -207,7 +207,7 @@ export default {
         'A computed divergence is zero at every point of a ball except its center, where the formula is undefined. How should you analyze the sphere flux?',
       options: [
         {
-          text: 'Integrate zero over the entire ball because one point has zero volume.',
+          text: 'Drop the center and integrate zero over the remaining volume.',
           feedback:
             'The field itself can become unbounded near the omitted point. Smoothness on the whole region is missing.',
         },
@@ -217,7 +217,7 @@ export default {
             'A smooth shell can satisfy the theorem. Its inner boundary may contribute even as its radius shrinks.',
         },
         {
-          text: 'Conclude the sphere flux is always infinite.',
+          text: 'Report infinite flux from the singularity at the center.',
           feedback: 'An inverse-square radial field has finite flux at every positive radius.',
         },
       ],
@@ -271,7 +271,7 @@ export default {
     ],
     review: [
       {
-        text: 'The radial expansion contributes divergence 0.6 s⁻¹. The rotation contributes curl (0, 0, 4) s⁻¹. Uniform translation changes neither. The half-ball volume is 18π m³.',
+        text: 'Split the velocity into 0.2(x, y, z), 2(−y, x, 0) and (0, 0, 1) with meter coordinates. The radial expansion has divergence 3(0.2) = 0.6 s⁻¹ and zero curl. The rotation has zero divergence and curl (0, 0, 4) s⁻¹. Uniform axial translation has zero spatial derivatives. The half-ball volume is 18π m³.',
       },
       {
         text: 'Total outward flux is 10.8π m³/s. On the bottom disk the outward normal points down and vertical speed equals 1 m/s. Its contribution is −9π m³/s, leaving 19.8π m³/s through the curved surface.',
@@ -284,7 +284,7 @@ export default {
         text: 'For circulation the replacement disk points up. Its curl flux is 4 × 9π = 36π m²/s. On the rim the tangential speed is 6 m/s and the circumference is 6π m.',
       },
       {
-        text: 'Circulation measures tangential motion. A mass balance needs normal transport and density. Positive net volume outflow contradicts the proposed steady incompressible source-free interpretation.',
+        text: 'Circulation measures tangential motion. For mass flow integrate density times the normal velocity over each face of the closed boundary. A rotation can contribute to circulation while carrying no mass across these faces. Positive net volume outflow contradicts the proposed steady incompressible source-free interpretation.',
       },
     ],
   },

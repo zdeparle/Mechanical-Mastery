@@ -44,7 +44,7 @@ export default {
           text: 'The polar area factor comes from the horizontal projection. Extruding the patch vertically multiplies by dz. The volume factor is r even for a tall, narrow element.',
         },
         {
-          text: 'A vertical cylinder has r constant. A cone can have z proportional to r. A sphere centered at the origin has r² + z² constant. Choose the coordinate that isolates the simplest pair of bounds.',
+          text: 'On the lateral surface of a circular cylinder centered on the z-axis, r is constant. A cone with vertex at the origin and axis along z can have z proportional to r. A sphere centered at the origin has r² + z² constant. Choose the coordinate that isolates the simplest pair of bounds.',
         },
       ],
     },
@@ -60,7 +60,7 @@ export default {
           math: String.raw`dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`,
         },
         {
-          text: 'A sphere centered at the origin fixes ρ. A cone with vertex at the origin and axis along z can fix φ. An azimuthal sector fixes θ. Inspect which side of a cone is intended using a sample point.',
+          text: 'A sphere centered at the origin fixes ρ. A cone with vertex at the origin and axis along z can fix φ. A half-plane bounded by the z-axis fixes θ. An azimuthal sector between two such half-planes gives an interval of θ values. Inspect which side of a cone is intended using a sample point.',
         },
         {
           text: 'The z-axis has no unique azimuth, and the origin has neither unique angle. For a bounded continuous integrand these sets have zero volume and do not change the accumulated total.',
@@ -122,14 +122,14 @@ export default {
         },
       ],
       check:
-        'The volume is less than one upper hemisphere. Removing the cone restriction would extend inclination to π/2 and give 18π m³.',
+        'The volume is less than one upper hemisphere. Replacing the cone condition with z ≥ 0 would extend inclination to π/2 and give 18π m³. Removing every angular restriction would give the full ball, 36π m³.',
     },
   ],
   practice: [
     {
       kind: 'choice',
       prompt:
-        'Which spherical bounds describe a ball of radius 5 below the xy-plane? Inclination φ is measured from positive z. Use all azimuths and 0 ≤ ρ ≤ 5.',
+        'Which inclination bounds describe the lower half of the ball of radius 5 centered at the origin? Measure φ from positive z. Use all azimuths and 0 ≤ ρ ≤ 5.',
       options: [
         {
           text: '−π/2 ≤ φ ≤ 0.',
@@ -264,11 +264,11 @@ export default {
         text: 'The usable volume is about 0.0314896 m³, or 31.490 L. The excluded wedge removes one twelfth of the original region. Multiplication by bulk density gives about 22.83 kg, short by 0.17 kg.',
       },
       {
-        text: 'For mean z insert ρ cos φ into the numerator integral. Because neither bound depends on azimuth, the azimuth spans cancel. The wedge can shift horizontal coordinates without changing this vertical mean.',
+        text: 'For mean z insert ρ cos φ into the numerator integral. The radial and inclination limits are the same at every usable azimuth. The volume element and the height ρ cos φ are independent of azimuth too, so the common factor 11π/6 cancels. The wedge can shift horizontal coordinates without changing this vertical mean.',
         math: String.raw`\bar z=\frac{\int_{0.2}^{0.4}\rho^3\,d\rho}{\int_{0.2}^{0.4}\rho^2\,d\rho}\,\frac{\int_0^{\pi/4}\cos\phi\sin\phi\,d\phi}{\int_0^{\pi/4}\sin\phi\,d\phi}`,
       },
       {
-        text: 'The mean is about 0.27436 m. It lies between the lowest vertical coordinate 0.20/√2 m and the highest coordinate 0.40 m.',
+        text: 'The radial ratio is 9/28 m and the inclination ratio is (1 + 1/√2)/2. Their product gives a mean height of about 0.27436 m. It lies between the lowest vertical coordinate 0.20/√2 m and the highest coordinate 0.40 m.',
       },
     ],
   },

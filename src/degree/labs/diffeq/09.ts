@@ -5,7 +5,7 @@ export default {
   question:
     'A proposed change lowers the conductance of a modeled flow outlet. Can the system still maintain a positive steady flow, and how does the existing operating point respond to small disturbances?',
   predict:
-    'Sketch the intersection of a rising-then-falling pressure curve with a straight line through zero. Predict what happens to the positive intersection if the line becomes steeper.',
+    'For positive flow q, compare pressure p = aq − bq³ with p = sq. The constants a, b and s are positive. Start with s below a. As s grows, where does the positive intersection move? Can it disappear?',
   context: [
     t(
       'Use a scaled two-state teaching model. Flow q, pressure p and time are dimensionless. Positive q denotes forward flow. The simulator returns instantaneous derivatives at selected states, not successive observations along one trajectory.',
@@ -97,11 +97,11 @@ export default {
           'Changing c changes the intersection and the Jacobian.',
         ],
         [
-          'Accept the current model checks and decline the proposed setting under the positive-flow requirement.',
+          'Retain the fit but reject the setting because a positive equilibrium is absent.',
           'The reserved rates agree. The new squared-flow equation has no positive real root.',
         ],
         [
-          'Reject the current fit because rates on the two sides of the equilibrium have different magnitudes.',
+          'Reject the fit because the rate magnitudes differ on opposite sides.',
           'A cubic generally gives asymmetric rates at finite offsets from a nonzero equilibrium.',
         ],
       ],

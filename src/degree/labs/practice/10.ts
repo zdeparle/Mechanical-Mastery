@@ -35,8 +35,8 @@ export default {
   tasks: [
     num(
       'For base automation, how many net person-minutes per day does the change save across all riders?',
-      'Net person-minutes per day',
-      '',
+      'Net labor per day',
+      'person-minutes/day',
       1425,
       0.01,
       'Weight each time difference by the number of trips represented. Include longer waits as negative savings.',
@@ -99,7 +99,7 @@ export default {
           'Counter riders lose 64.50 USD in time and pay another 50 USD per day. This fails the group requirement.',
         ],
         [
-          'The revised option because it preserves counter service and meets the value and budget tests.',
+          'The revision because it protects both rider groups within budget.',
           'Mobile users retain a positive net time benefit and counter users break even. Public net value is positive with 5 USD of budget headroom.',
         ],
         [

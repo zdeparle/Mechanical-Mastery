@@ -16,8 +16,9 @@ export default {
       solution:[
         {text:'The segment includes x = 0. Distance to the shoulder is smallest there.',math:String.raw`r_{\min}=0.24\ \mathrm m,\qquad r_{\rm inner}=|0.55-0.25|=0.30\ \mathrm m`},
         {text:'Subtract the inner reach limit.',math:String.raw`m=0.24-0.30=-0.06\ \mathrm m`},
+        {text:'Convert the signed distance to the requested unit. At the nearest point the arm would need to fold 60 mm farther inward than its geometry permits. Checking only the endpoints would miss this obstruction.',math:String.raw`m=(-0.060\ \mathrm m)(1000\ \mathrm{mm/m})=-60\ \mathrm{mm}`},
       ],
-      check:'Both endpoints are within the annulus. The negative interior margin rules out tracking this whole segment.',
+      check:'The radii at the endpoints are about 0.555 m and 0.466 m, both between the folded reach of 0.30 m and the extended reach of 0.80 m.',
     }},
     {week:'02',task:{
       kind:'number',
@@ -29,6 +30,7 @@ export default {
       ],
       hint:'Transform the measured point to the base before accounting for the wrist-to-tip vector.',
       solution:[
+        {text:'The camera x axis points along base +y, and the camera y axis points along base −x. Use those two basis vectors as the columns of a rotation. The camera origin then translates a point expressed in those axes.',math:String.raw`R_{BC}=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad p_B=o_B+R_{BC}p_C`},
         {text:'A quarter turn maps the camera vector to (−0.32, 0.18) m.',math:String.raw`p_t=(0.60,-0.15)+(-0.32,0.18)=(0.28,0.03)\ \mathrm m`},
         {text:'Subtract the known tip offset.',math:String.raw`x_w=0.28-0.05=0.23\ \mathrm m`},
       ],
@@ -36,7 +38,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A finite planar rotation of +90° about the fixed point q = (2,1) m is written p′ = R p + t in the original base frame. Which translation is required to keep the pivot fixed?',
+      prompt:'A counterclockwise planar rotation of 90° about the fixed point q = (2,1) m is written p′ = R p + t in the original base frame. Which translation keeps the pivot fixed?',
       correct:1,
       options:[
         {text:'(0,0) m',feedback:'This rotates about the origin and moves the off-axis pivot to (−1,2).'},
@@ -62,13 +64,14 @@ export default {
       hint:'Add joint angles to determine the second link’s absolute heading and then rotate the tool vector.',
       solution:[
         {text:'The second link points straight up and contributes zero horizontal distance.',math:String.raw`\theta_2=30^\circ+60^\circ=90^\circ`},
+        {text:'The pen offset is attached to the moving second link. Rotating that link’s unit vector a further quarter turn gives its positive local y axis. An upward-pointing link therefore puts this offset to the left.',math:String.raw`\mathbf e_{y,2}=(-\sin\theta_2,\cos\theta_2)=(-1,0)`},
         {text:'The transverse offset points at 180°.',math:String.raw`x=0.40\cos30^\circ+0.30\cos90^\circ+0.08\cos180^\circ=0.26641\ \mathrm m`},
       ],
       check:'The first link end is at x ≈ 0.3464 m. The pen lies 80 mm to its left.',
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'An equal-link planar arm has lengths 0.40 m. Angles are measured counterclockwise, with the elbow relative to the first link. The desired point is (0.40,0.40) m from the shoulder. Joint limits are shoulder 10° to 120° and elbow −120° to +120°. Which branch is geometrically correct and within the limits?',
+      prompt:'Both links of a planar arm are 0.40 m long. Measure angles counterclockwise, the shoulder from +x and the elbow from the first link. The target is (0.40,0.40) m from the shoulder. Limits are 10° to 120° at the shoulder and −120° to +120° at the elbow. Which branch reaches the target within those limits?',
       correct:3,
       options:[
         {text:'Shoulder 0°, elbow +90°',feedback:'This reaches the point but violates the shoulder lower bound of 10°.'},
@@ -110,6 +113,7 @@ export default {
       ],
       hint:'Differentiate the complete objective and solve the resulting scalar normal equation.',
       solution:[
+        {text:'Both squared terms have units of square metres. A positive update reduces the tracking error but increases the penalty on joint travel. The optimum is where those two marginal changes cancel.',math:String.raw`\frac12\Phi'(d)=0.04(0.04d-0.012)+0.03^2d`},
         {text:'Set the derivative to zero.',math:String.raw`(0.04^2+0.03^2)d=0.04(0.012)`},
         {text:'The positive quadratic coefficient gives a unique minimum.',math:String.raw`d=0.00048/0.0025=0.192\ \mathrm{rad}`},
       ],
@@ -120,8 +124,8 @@ export default {
       prompt:'A tabletop pen must follow a planar point and independently prescribed heading. A circular brush variant has no heading requirement. Model the end tool as a planar rigid body with no other constraints. How do the required task coordinates change?',
       correct:0,
       options:[
-        {text:'The pen generally requires three independent coordinates and the brush requires two.',feedback:'Planar position uses x and y. Only the pen’s specification constrains orientation.'},
-        {text:'Both require three coordinates because the rigid body always has an orientation.',feedback:'A physical orientation can exist without being part of the specified task.'},
+        {text:'Three for the pen and two for the circular brush.',feedback:'Planar position uses x and y. Only the pen’s specification constrains orientation.'},
+        {text:'Three for each, since each tool has an orientation.',feedback:'A physical orientation can exist without being part of the specified task.'},
         {text:'Both require two coordinates because the surface is planar.',feedback:'Planar orientation is independent of planar position. The pen fixes it explicitly.'},
         {text:'The pen requires four coordinates because heading is represented by sine and cosine.',feedback:'The sine and cosine of a single heading are constrained to the unit circle.'},
       ],
@@ -157,6 +161,7 @@ export default {
       ],
       hint:'Evaluate the y component of the cross product using the point position in the stated frame.',
       solution:[
+        {text:'The given point velocity includes a contribution from rotation about the base origin. The constant term is the velocity that this rigid-body field assigns to the base origin, even when no material point lies there.',math:String.raw`\boldsymbol\omega\times(x,y,0)=(-\omega_z y,\omega_z x,0)`},
         {text:'The rotational contribution at A is positive along y.',math:String.raw`(\omega\times p_A)_y=3(0.4)=1.2\ \mathrm{m/s}`},
         {text:'Remove it from the observed velocity.',math:String.raw`v_{s,y}=0.5-1.2=-0.7\ \mathrm{m/s}`},
       ],
@@ -170,7 +175,7 @@ export default {
         {text:'Any planar velocity if the joint rate limits are high enough.',feedback:'Larger rates scale the available column directions. They cannot create a missing direction.'},
         {text:'Only horizontal velocity parallel to the links.',feedback:'Each revolute contribution is perpendicular to the corresponding joint-to-tip radius.'},
         {text:'Vertical velocity, with no first-order horizontal component.',feedback:'Both Jacobian columns point along the y direction at straight extension.'},
-        {text:'Only zero velocity because the determinant vanishes.',feedback:'Rank one still allows motion along one task direction.'},
+        {text:'Zero velocity in both directions.',feedback:'Rank one still allows motion along one task direction.'},
       ],
       hint:'Form each Jacobian column from the rotation axis crossed with its radius to the point tip.',
       solution:[

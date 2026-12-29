@@ -155,19 +155,19 @@ print(round(covered, 6), round(1-covered, 6))`,
     {
       kind: 'choice',
       prompt:
-        'A sample of 15 components is drawn uniformly without replacement from 20 components known to contain exactly two marked items. Which count model is exact?',
+        'A uniform sample of 15 parts is drawn without replacement from 20 containing exactly two marked parts. Which model is exact for the number of marked parts in the sample?',
       hint: 'Is the hit probability unchanged after removing a marked item?',
       options: [
         {
-          text: 'A Poisson count with mean 1.5.',
+          text: 'Poisson with mean 1.5.',
           feedback: 'That distribution permits more than two marked items, which is impossible.',
         },
         {
-          text: 'A binomial count with 15 independent trials.',
+          text: 'Binomial with n = 15 and p = 0.1.',
           feedback: 'The large sample without replacement makes the outcomes strongly dependent.',
         },
         {
-          text: 'A hypergeometric count with lot size 20 and two marked items.',
+          text: 'Hypergeometric with two marked parts.',
           feedback: 'Sampling uniformly without replacement with fixed composition gives this distribution.',
         },
       ],
@@ -208,11 +208,11 @@ print(round(covered, 6), round(1-covered, 6))`,
           feedback: 'Condition on converter status and model sensor-specific failures within each state.',
         },
         {
-          text: 'Parallel devices always require adding failure probabilities.',
+          text: 'Parallel failure requires adding the two probabilities.',
           feedback: 'A union formula would address at least one failure, a different event.',
         },
         {
-          text: 'Equal nominal failure probabilities guarantee independence.',
+          text: 'Equal marginal probabilities imply independence.',
           feedback: 'Identical marginal rates do not describe joint behavior.',
         },
       ],

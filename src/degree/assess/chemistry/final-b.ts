@@ -11,8 +11,8 @@ export default {
       options:[
         {text:'Both decrease by the same factor as the density.',feedback:'Molality uses solvent mass, which did not change. Only a concentration per unit solution volume follows this change in density.'},
         {text:'Molarity stays constant and molality falls.',feedback:'The volume increases while mass stays fixed. Check which denominator belongs to each concentration.'},
-        {text:'Both stay constant because no solute leaves.',feedback:'A fixed solute amount still occupies a larger solution volume.'},
-        {text:'Molarity decreases to 1/1.02 of its initial value and molality stays fixed.',feedback:'The amount per solution volume falls. The amount per kilogram of solvent is unchanged.'},
+        {text:'Molarity and molality both stay fixed.',feedback:'A fixed solute amount still occupies a larger solution volume.'},
+        {text:'Molarity falls while molality stays fixed.',feedback:'The amount per solution volume falls. The amount per kilogram of solvent is unchanged.'},
       ],
       hint:'Write both amounts per denominator. Mark which denominator is measured in liters and which is measured in kilograms.',
       solution:[
@@ -75,8 +75,8 @@ export default {
       options:[
         {text:'The no-precipitation trial gives 2.25 Ksp, so some solid forms.',feedback:'Tripling each concentration multiplies the ion product by nine. At equilibrium with solid, the product returns to Ksp.'},
         {text:'The trial gives 0.75 Ksp, so the salt stays dissolved.',feedback:'Both ion activities rise, each by a factor of three. Include both factors in the product.'},
-        {text:'The trial remains at 0.25 Ksp because the ion counts do not change.',feedback:'Before precipitation the fixed counts occupy one third of the volume, so both ion concentrations rise.'},
-        {text:'The trial gives 2.25 Ksp, so the entire dissolved amount must precipitate.',feedback:'A supersaturated trial can relax to saturation with finite dissolved ion concentrations.'},
+        {text:'The trial remains at 0.25 Ksp with the same ion counts.',feedback:'Before precipitation the fixed counts occupy one third of the volume, so both ion concentrations rise.'},
+        {text:'At 2.25 Ksp the entire dissolved amount precipitates.',feedback:'A supersaturated trial can relax to saturation with finite dissolved ion concentrations.'},
       ],
       hint:'Test the hypothetical endpoint with no precipitation first. Use the concentration factor once for each ion entering the product.',
       solution:[
@@ -122,8 +122,8 @@ export default {
       options:[
         {text:'The molecule spends half its time as each drawing, with a localized negative charge switching sides.',feedback:'Resonance contributors describe one electronic state. Their weights do not prescribe switching in time.'},
         {text:'Both bonds are equivalent, with a formal average bond order of 1.5 in the two-contributor model.',feedback:'The arithmetic average for either site is one half of one plus two. The equivalent sites share the electronic distribution.'},
-        {text:'The oxygen with a single bond in the first drawing must have the longer bond in the real species.',feedback:'Both drawings have equal weight and the sites are equivalent. No measurement distinguishes a permanently single-bonded site.'},
-        {text:'The average erases the anion’s charge because the negative sign changes position.',feedback:'Changing the location of the negative formal charge does not alter its total.'},
+        {text:'The oxygen drawn with a single bond has the longer bond in the real ion.',feedback:'Both drawings have equal weight and the sites are equivalent. No measurement distinguishes a permanently single-bonded site.'},
+        {text:'Averaging the two drawings cancels the negative charge.',feedback:'Changing the location of the negative formal charge does not alter its total.'},
       ],
       hint:'Exchange the labels on the equivalent sites. Average the bond counts while preserving the full charge of the species.',
       solution:[
@@ -196,11 +196,11 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'A flexible ideal-gas chamber holds a mixture of two nonreacting gases at constant absolute pressure and temperature. An amount of a third gas equal to the initial total amount is added. The chamber can expand freely to restore the original pressure. What happens to the partial pressure of the first gas?',
+      prompt:'A flexible chamber holds a binary ideal gas mixture. Add as many moles of an inert third gas as the total initially present. No gas escapes or reacts. At the same total pressure and temperature, what happens to the first gas’s partial pressure for any initial mixture ratio?',
       correct:1,
       options:[
         {text:'It stays fixed because the first gas neither enters nor leaves.',feedback:'A fixed amount at fixed temperature gives constant partial pressure only at fixed volume.'},
-        {text:'It halves because the volume doubles while the first gas amount stays fixed.',feedback:'The gas law makes volume proportional to total amount at these conditions. Each original gas then has half its previous concentration.'},
+        {text:'It halves because that gas spreads through twice the volume.',feedback:'The gas law makes volume proportional to total amount at these conditions. Each original gas then has half its previous concentration.'},
         {text:'It doubles because the gas inventory doubles.',feedback:'The amount of the first gas is fixed and its available volume grows. The total amount governs volume here.'},
         {text:'It becomes one third of the total pressure because there are now three species.',feedback:'The number of species alone gives no equality of mole fractions. The added gas accounts for half the final amount.'},
       ],

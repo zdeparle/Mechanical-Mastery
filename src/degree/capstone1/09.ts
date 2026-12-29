@@ -40,7 +40,7 @@ export default {
     num('A 4 kg horizontal load accelerates at 0.25 m/s² against 3 N through a 20 mm radius pulley at 80% forward efficiency. Ignore rotary inertia. Find input torque.','Input torque','N·m',.1,.0001,'Add resistance before multiplying by radius.',[
       t('Total force is 4 N. Torque is 4 × 0.020/0.80 = 0.10 N·m.')],'Input torque exceeds the ideal 0.08 N·m.'),
     decide('A delayed first trigger would have to occur inside the acceleration ramp to meet its target. Which response preserves the constant-speed derivation?',[
-      ['Begin cruise earlier and reserve the additional travel.','The entire trigger-to-exposure path can then lie in cruise.'],['Apply the same cruise advance everywhere.','The integral of speed changes on the ramp.'],['Double the nominal line count.','A count alone cannot correct the timing model.']],0,'Identify the interval on which speed must be constant.',[
+      ['Reserve extra travel to start cruise sooner.','The entire trigger-to-exposure path can then lie in cruise.'],['Apply the same cruise advance everywhere.','The integral of speed changes on the ramp.'],['Double the number of requested exposures.','A count alone cannot correct the timing model.']],0,'Identify the interval on which speed must be constant.',[
       t('Extra run-in lets the earliest command occur at the modeled velocity.')],'Recheck stroke and timing with the added distance.'),
     num('The total midpoint timing error is bounded by 0.12 ms at 50 mm/s. What is the corresponding position bound?','Timing contribution','μm',6,.001,'Use millimetres per second with milliseconds.',[
       t('50 × 0.12 = 6 µm.')],'This belongs to the residual timing budget after fixed-delay compensation.')

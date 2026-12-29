@@ -154,7 +154,7 @@ print(column, changes)`,
       hint: 'Consider a free response with a nonzero coefficient on an imaginary mode.',
       options: [
         {
-          text: 'The full system must settle to zero from every initial state.',
+          text: 'All nearby initial conditions decay to zero.',
           feedback: 'An imaginary mode can retain a sinusoidal component.',
         },
         {
@@ -162,7 +162,7 @@ print(column, changes)`,
           feedback: 'The real parts are zero, so a simple pair gives sustained oscillation.',
         },
         {
-          text: 'Strict asymptotic stability fails despite the absence of right-half-plane roots.',
+          text: 'The origin is not asymptotically stable.',
           feedback: 'All free modes must decay for asymptotic stability.',
         },
       ],

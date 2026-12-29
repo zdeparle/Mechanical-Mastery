@@ -7,7 +7,7 @@ export default {
   predict:'Predict what a trial in the first plane should do to the distant probe if the two ends are truly independent. Decide whether amplitude alone can reveal the direction of a correction.',
   context:[
       t('All trials are numerical at one fixed speed with a common phase reference. Represent once-per-turn vibration by signed cosine and sine components. A trial entry gives a signed cosine-axis unbalance in g·mm. Every row starts from the same baseline rotor.'),
-      t('Assume the two probe responses add linearly. In this dataset single-plane cosine trials leave both sine readings unchanged. Under a linear phase-invariant model the resulting real influence matrix H acts separately on cosine and sine correction vectors.',String.raw`\mathbf v_{\rm new}=\mathbf v_0+H\mathbf u,\qquad H_{ij}=\Delta v_i/\Delta u_j`),
+      t('Test whether the response changes caused by the two planes add linearly at each probe. In this dataset single-plane cosine trials leave both sine readings unchanged. Under a linear phase-invariant model the resulting real influence matrix H acts separately on cosine and sine correction vectors.',String.raw`\mathbf v_{\rm new}=\mathbf v_0+H\mathbf u,\qquad H_{ij}=\Delta v_i/\Delta u_j`),
       t('Treat these as ideal synthetic coordinates. A physical correction would need verified phase convention, speed dependence, trial uncertainty and an independent residual test.'),
     ],
   record:{
@@ -24,7 +24,7 @@ export default {
   },
   tasks:[
     num('What is the influence of plane one on the cosine displacement of probe B?',
-      'Cross-influence in μm per g·mm','',1,0.002,
+      'Cross-influence','μm/(g·mm)',1,0.002,
       'Subtract B’s baseline component before dividing by the first-plane trial.',[
       t('The probe B cosine reading rises from 7 to 9 μm for a positive 2 g·mm input in plane one.'),
       t('The cross-influence is 2 divided by 2, or 1 μm per g·mm. The direct influence at A is twice as large.'),
@@ -49,9 +49,9 @@ export default {
       [0.3,'This is only the cosine discrepancy.'],
       [0.7,'The two orthogonal errors combine by a square root of squared components.']
     ]),
-    decide('The model requires a residual no larger than 0.40 μm at each held-out probe. What disposition follows?',[
-      ['Withhold the correction model pending a repeat trial.','The final residual magnitude is 0.50 μm at both probes despite agreement in the earlier check.'],
-      ['Accept because each residual component lies inside ±0.40 μm.','The acceptance region is circular in the component plane. Two in-range components can have excessive combined length.'],
+    decide('Residual magnitude must be at most 0.40 μm at each independent check probe. What should the analyst do?',[
+      ['Repeat the combined trial before accepting the correction model.','The final residual magnitude is 0.50 μm at both probes despite agreement in the earlier check.'],
+      ['Accept on the ±0.40 μm component limits.','The acceptance region is circular in the component plane. Two in-range components can have excessive combined length.'],
       ['Ignore cross-coupling and correct the ends separately.','The single-plane trials directly establish nonzero cross-influence.']
     ],0,
       'Distinguish an algebraic cancellation on the fit from a successful independent prediction.',[

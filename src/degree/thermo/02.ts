@@ -41,7 +41,7 @@ export default {
     num('A fictional fluid has hf = 400 and hg = 2600 kJ/kg at the selected pressure. Find specific enthalpy when 65% of its mass is vapor.','Specific enthalpy','kJ/kg',1830,.1,'Add 65% of the enthalpy difference to hf.',[
       t('Use 400 + 0.65 × 2200 = 1830 kJ/kg.')],
       'This is closer to the vapor endpoint.',[[1430,'That is the increment above saturated liquid. Include the baseline.']]),
-    decide('Two accurate instruments give exactly the saturation temperature and pressure of pure water. What extra measurement would determine the mass fraction of vapor?',[
+    decide('Pure water is in liquid–vapour equilibrium below its critical temperature. Accurate readings give its saturation temperature and pressure. Which additional measurement determines the vapour mass fraction?',[
       ['A second absolute pressure reading at the same point.','It repeats an existing property.'],['The total mass alone.','The phase split still depends on how much volume is available.'],['The occupied volume per unit total mass.','Specific volume locates the mixture between the two saturated endpoints.']],2,'Which intensive property changes as vaporization proceeds at constant pressure?',[
       t('Pressure and temperature stay linked at saturation. Specific volume changes with the mass split and fixes x away from the critical point.')],
       'Both endpoint volumes must come from the same pressure row.'),

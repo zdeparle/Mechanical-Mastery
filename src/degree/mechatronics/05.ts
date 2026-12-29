@@ -56,7 +56,7 @@ print(valid[0], valid[-1])`,output:'False True',explain:'The comparison uses acq
         {text:'Subtracting 201.7 from 204.0 gives 2.3 ms.'},
       ],check:'Adding the elapsed 2.3 ms to the source sample and applying the 0.7 ms offset recovers the use timestamp.'},
     {kind:'choice',correct:0,options:[
-        {text:'A trusted absolute or cumulative count referenced to a known origin, with wrap ambiguity resolved.',feedback:'Such a count can replace the state lost with the missing increments.'},
+        {text:'An unambiguous cumulative count from a known origin.',feedback:'Such a count can replace the state lost with the missing increments.'},
         {text:'A fresh receiver timestamp on the newest increment.',feedback:'This labels arrival without recovering the discarded displacement.'},
         {text:'A larger numerical precision for the last increment.',feedback:'Extra precision does not reveal earlier missing motion.'},
       ],prompt:'A stage sends signed encoder increments since the last packet. A receiver discards all queued packets except the newest to keep age low. What additional information could restore a valid position after a detected gap?',hint:'Compare a complete state observation with a change that assumes a known previous state.',

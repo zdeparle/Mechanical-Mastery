@@ -49,10 +49,10 @@ export default {
     ],'The withheld reading agrees to the displayed millimeter. The model also predicts a return to initial height at 0.5 s.',[
       [0.262,'The average upward velocity in the first interval is lower than the initial velocity.']
     ]),
-    decide('Should the analysis attribute the observed negative horizontal second difference to drag on the bead?',[
-      ['Yes, because gravity acts vertically.','The camera coordinates include motion of the reference frame as well as motion of the bead.'],
-      ['No additional horizontal acceleration is needed at this resolution.','Correcting against the fixed stripe accounts for the curvature in the bead record.'],
-      ['The camera must move at constant velocity.','A fixed stripe in a uniformly translating camera would have a linear coordinate history.']
+    decide('Which interpretation of the horizontal second difference is supported by these records?',[
+      ['It shows a horizontal drag force on the bead.','The camera coordinates include motion of the reference frame as well as motion of the bead.'],
+      ['Camera motion explains it within resolution.','Correcting against the fixed stripe accounts for the curvature in the bead record.'],
+      ['It implies the camera travels at constant velocity.','A fixed stripe in a uniformly translating camera would have a linear coordinate history.']
     ],1,
       'A horizontal force on the bead cannot move the wall stripe.',[
       t('Ground-frame predictions at 0.5 and 0.6 s are 0.950 and 1.100 m. Correcting the withheld readings gives those same positions.'),

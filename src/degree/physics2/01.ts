@@ -60,11 +60,11 @@ export default {
           text: 'An electric dipole consists of opposite charges separated by a small vector d pointing from negative to positive. Its dipole moment p equals the positive charge magnitude times d.',
         },
         {
-          text: 'A uniform field exerts equal and opposite forces, giving zero net force. Their separated lines of action produce a torque about the midpoint.',
+          text: 'A uniform field exerts equal and opposite forces, giving zero net force. About the midpoint the positive charge has lever vector d/2 and force qE. The negative charge has lever vector −d/2 and force −qE. Their moments add to qd × E and vanish when the two forces are collinear.',
           math: String.raw`\mathbf p=q\mathbf d,\qquad \boldsymbol\tau=\mathbf p\times\mathbf E,\qquad U=-\mathbf p\cdot\mathbf E`,
         },
         {
-          text: 'The torque tends to align a freely rotating permanent dipole with the field. The energy expression chooses zero at perpendicular orientation. In a nonuniform field the two forces can have different magnitudes and directions, so translation is also possible.',
+          text: 'The field has a stable orientation at parallel alignment and an unstable one at antiparallel alignment. A small deflection from parallel produces a restoring torque. Without damping the dipole can oscillate about that orientation. The energy expression chooses zero at perpendicular orientation. In a nonuniform field the two forces can have different magnitudes and directions, so translation is also possible.',
         },
       ],
     },
@@ -131,11 +131,11 @@ export default {
       abs: 0.0005,
       slips: [{ value: 3.204, feedback: 'The added carriers are electrons. Each adds negative charge.' }],
       prompt:
-        'An initially neutral isolated bead gains 2.00 × 10¹⁰ electrons. Take e = 1.602 × 10⁻¹⁹ C. Find its signed charge in nC.',
+        'An initially neutral bead receives 2.00 × 10¹⁰ electrons from another body and is then isolated. Take e = 1.602 × 10⁻¹⁹ C. Find its signed charge in nC.',
       hint: 'Multiply the count by the charge on one electron before converting coulombs to nanocoulombs.',
       solution: [{ text: 'The change is −2.00 × 10¹⁰·1.602 × 10⁻¹⁹ C = −3.204 × 10⁻⁹ C = −3.204 nC.' }],
       check:
-        'If the transfer was from one other isolated body, that body must have gained +3.204 nC in net charge.',
+        'If the bead and its donor form an isolated pair, the donor’s charge increases by 3.204 nC. The pair’s net charge stays constant.',
     },
     {
       kind: 'choice',
@@ -144,7 +144,7 @@ export default {
       hint: 'Use a positive test charge and draw each force separately.',
       options: [
         {
-          text: 'It vanishes because total source charge is zero.',
+          text: 'The two contributions cancel at the midpoint.',
           feedback:
             'Zero total charge does not imply zero local field. These two contributions point the same way.',
         },
@@ -184,7 +184,7 @@ export default {
       unit: 'mN',
       value: -0.6,
       abs: 0.0005,
-      slips: [{ value: 0.6, feedback: 'A negative test charge reverses the field direction.' }],
+      slips: [{ value: 0.6, feedback: 'A negative test charge feels a force opposite the applied field. The external field still points along +x.' }],
       prompt:
         'At a point in a uniform field E = +3000 N/C along x, a small bead has charge −0.20 μC. Find the signed electric force along x in mN.',
       hint: 'Apply the bead charge only after determining the field.',
@@ -195,7 +195,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A permanent dipole lies perpendicular to a uniform static electric field. Which mechanical statement holds at that instant?',
+        'A permanent dipole is perpendicular to a uniform nonzero electric field. Compare force and torque with those at other orientations at fixed field and dipole strength.',
       hint: 'Consider the resultant force and the moment about the midpoint separately.',
       options: [
         {
@@ -203,11 +203,11 @@ export default {
           feedback: 'The separated forces form a couple when the dipole is perpendicular.',
         },
         {
-          text: 'A force toward the positive end with no torque.',
+          text: 'An axial force and zero torque.',
           feedback: 'The two forces have equal magnitude and opposite direction.',
         },
         {
-          text: 'Zero resultant and maximum torque magnitude for the given p and E.',
+          text: 'Zero force and peak torque.',
           feedback: 'The cross-product magnitude pE sin θ is largest at a right angle.',
         },
       ],
@@ -231,10 +231,10 @@ export default {
     ],
     review: [
       {
-        text: 'Mass is 5 × 10⁻⁶ kg. The lateral force is −24 × 10⁻⁶ N, giving −4.8 m/s². In 0.020 s the droplet moves −0.96 mm laterally and leaves with −0.096 m/s lateral speed.',
+        text: 'Mass is 5 × 10⁻⁶ kg. The lateral force is −24 × 10⁻⁶ N, giving −4.8 m/s². The field acts for 0.10/5 = 0.020 s. In that interval y = aᵧt²/2 gives −0.96 mm and vᵧ = aᵧt gives −0.096 m/s.',
       },
       {
-        text: 'The drift lasts 0.030 s. Its lateral contribution is −2.88 mm. The final center is at −3.84 mm, only 0.16 mm from the slot center, so it passes the stated model criterion.',
+        text: 'During the 0.15/5 = 0.030 s drift, lateral velocity stays constant. It contributes another −2.88 mm. The final center is at −3.84 mm, only 0.16 mm from the slot center, so it passes the stated model criterion.',
       },
       {
         text: 'Doubling forward speed halves both durations and halves the lateral exit speed. Both displacement terms shrink by four, giving −0.96 mm at the collector. This misses the slot. The test is sensitive to the speed distribution as well as to charge.',

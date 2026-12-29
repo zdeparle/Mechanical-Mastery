@@ -25,14 +25,14 @@ export default {
           text: 'Take a planar truss with ideal frictionless pins and bars that act only along their axes. Each free joint has horizontal and vertical displacement coordinates. Stack these small displacements in q, using the same length unit throughout.',
         },
         {
-          text: 'Bar ij has initial length L greater than zero and unit direction n from i to j. Differentiating the length of the vector joining the two pins gives the first-order extension.',
+          text: 'Bar ij has initial length L greater than zero and unit direction n from i to j. Let d be the initial vector from i to j and let Δ = uⱼ − uᵢ. The squared length after a fraction t of the prescribed motion is L² + 2t dᵀΔ + t²‖Δ‖². Differentiate the square root at t = 0. The resulting first-order extension is the projection onto the initial bar direction.',
           math: String.raw`n=\frac{x_j-x_i}{L},\qquad e_{ij}=n^T(u_j-u_i)`,
         },
         {
           text: 'The corresponding row of C has −nᵀ at pin i, nᵀ at pin j and zeros elsewhere. With all rows assembled, e = Cq. An inextensible-bar model imposes e = 0. Eliminate prescribed support coordinates or append independent support equations.',
         },
         {
-          text: 'A free planar body with at least two distinct points has three independent rigid infinitesimal motions, two translations and one rotation. Extra admissible zero-extension patterns can indicate an internal infinitesimal mechanism. A first-order test alone cannot prove finite travel.',
+          text: 'A free planar body with at least two distinct points has three independent rigid infinitesimal motions, two translations and one rotation. At a point (x, y) their combination has displacement (a − θy, b + θx) for small rotation θ in radians. To classify a computed null vector, restore the restrained coordinates and test whether one triple (a, b, θ) fits every joint. Extra admissible zero-extension patterns can indicate an internal infinitesimal mechanism. A first-order test alone cannot prove finite travel.',
         },
       ],
     },
@@ -58,7 +58,7 @@ export default {
       title: 'Find free vibrations with a mass matrix',
       steps: [
         {
-          text: 'For an undamped, unforced linearization about equilibrium, let M be symmetric positive definite and K symmetric positive semidefinite. Substitute a harmonic displacement with fixed shape φ into Newton’s equation.',
+          text: 'For an undamped, unforced linearization about equilibrium, let M be symmetric positive definite and K symmetric positive semidefinite. For a positive trial frequency use q(t) = φ cos(ωt). The acceleration is −ω²φ cos(ωt). Substitute in Newton’s equation and match the coefficient of the cosine.',
           math: String.raw`M\ddot q+Kq=0,\qquad K\phi=\omega^2M\phi`,
         },
         {
@@ -155,19 +155,19 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A frame has eight free translation coordinates after supports. Its matrix C has nine bar rows, rank seven and no surviving rigid motion. What can be inferred?',
+        'A supported frame has eight free translation coordinates and no remaining rigid motion. Its bar-extension matrix has nine rows and rank seven. How many independent zero-extension motions and self-equilibrated bar force patterns remain?',
       hint: 'Compute the dimensions of both nullspaces.',
       options: [
         {
-          text: 'It has one independent zero-extension motion and two independent force patterns in the left nullspace.',
+          text: 'One motion and two force patterns.',
           feedback: 'Right nullity is 8 − 7 and left nullity is 9 − 7.',
         },
         {
-          text: 'The ninth bar guarantees rigidity.',
+          text: 'No motion and one force pattern.',
           feedback: 'The rank exposes redundancy among the rows.',
         },
         {
-          text: 'Two independent motions and one force pattern remain.',
+          text: 'Two motions and one force pattern.',
           feedback: 'Motion variables belong to the eight-column input space.',
         },
       ],
@@ -251,13 +251,13 @@ export default {
     ],
     review: [
       {
-        text: 'The stiffness has rows (125, −75) and (−75, 125) N/m. Shapes (1, 1) and (1, −1) have stiffnesses 50 and 200 N/m. With mass 2 kg each the angular frequencies are 5 and 10 rad/s.',
+        text: 'Take both displacements positive to the right from equilibrium. The left, middle and right spring extensions are q₁, q₂ − q₁ and −q₂. Twice the stored energy is 50q₁² + 75(q₂ − q₁)² + 50q₂² in joules for displacements in meters. Expanding gives stiffness rows (125, −75) and (−75, 125) N/m. Shapes (1, 1) and (1, −1) have stiffnesses 50 and 200 N/m. With mass 2 kg each the angular frequencies are 5 and 10 rad/s.',
       },
       {
-        text: 'The initial state is 4(1, 1) + 2(1, −1) mm. Multiply the first pattern by cos(5t) and the second by cos(10t). At π/5 s the state is (−2, −6) mm and both velocities vanish.',
+        text: 'The initial state is 4(1, 1) + 2(1, −1) mm. Zero starting velocities remove the sine terms. With t in seconds, the displacements in millimeters are q₁ = 4 cos(5t) + 2 cos(10t) and q₂ = 4 cos(5t) − 2 cos(10t). At π/5 s the state is (−2, −6) mm and both velocities vanish.',
       },
       {
-        text: 'Removing both wall springs gives equal translation at zero frequency and relative motion at √75 rad/s. With the given initial velocities the mean displacement stays at 4 mm. Tracking the average position relative to the laboratory directly tests the loss of restoring force.',
+        text: 'After removing the wall springs only the relative extension costs energy. The stiffness eigenvalues become 0 and 150 N/m. Dividing by the 2 kg mass gives equal translation at zero frequency and relative motion at √75 rad/s. With the given initial velocities the mean displacement stays at 4 mm. Tracking the average position relative to the laboratory directly tests the loss of restoring force.',
       },
       {
         text: 'An instrument measuring only cart separation rejects common motion. It could detect the altered relative frequency but cannot by itself confirm that the mean coordinate is free.',

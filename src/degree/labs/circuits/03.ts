@@ -15,13 +15,13 @@ export default {
       String.raw`j=\frac{V_A-V_B}{R},\qquad I_A=\frac{V_A}{2}+j,\qquad I_B=\frac{V_B}{4}-j+i`,
     ),
     t(
-      'Fit R with the recorder absent. Test two proposed recorder models, a constant sink of 0.400 mA or a fixed shunt resistance. Fit the shunt using the first attached reading and require all subsequent B residuals to be at most 0.010 mA in magnitude.',
+      'Fit R with the recorder absent. At the first attached reading infer the extra current drawn at B. Fit two candidates to that same reading, a constant current sink and a fixed shunt resistance. Require each subsequent B residual to be at most 0.010 mA in magnitude.',
     ),
   ],
   record: {
     title: 'Independent DC operating points',
     method:
-      'Synthetic resistive balances. Use the printed inputs as exact. Trials 1 to 4 have no recorder. Trial 5 sets the candidate shunt. Reserve 6 and 7 for distinguishing the two proposed models.',
+      'Synthetic resistive balances. Use the printed inputs as exact. Trials 1 to 4 have no recorder. Trial 5 sets the sink current and shunt resistance for the two candidates. Reserve 6 and 7 for distinguishing the two proposed models.',
     columns: ['Trial', 'A (V)', 'B (V)', 'Iₐ (mA)', 'Iᵦ (mA)'],
     rows: [
       [1, 1, 0.6, 0.9, -0.25],
@@ -79,7 +79,7 @@ export default {
       'mA',
       -0.2,
       0.0005,
-      'Keep the 0.400 mA sink fixed and include the bridge current from A to B.',
+      'Keep the extra current inferred in trial 5 fixed. Include the signed bridge current from A to B.',
       [
         t('The bridge contributes 0.8 mA into B. The predicted injection is 0.8/4 − 0.8 + 0.4 = −0.2 mA.'),
         t('The recorded injection is −0.4 mA. Observed minus predicted is −0.2 mA, outside the gate.'),
@@ -91,7 +91,7 @@ export default {
       'Which equivalent circuit should the next DC calculation use?',
       [
         [
-          'Use a constant 0.400 mA sink because it fits the first attached point.',
+          'Use a constant current sink because it fits the first attached point.',
           'At the held voltages its current is too large by 0.200 and 0.100 mA.',
         ],
         [

@@ -56,10 +56,10 @@ print(round(v, 3))`,output:'5.333',explain:'Each sample contributes four thirds.
         {text:'The integral estimate is 4(2/3) = 8/3.'},
       ],check:'Direct polynomial integration gives the same result. A center sample alone would give zero.'},
     {kind:'choice',correct:2,options:[
-        {text:'Five rigid motions are required for every plane element.',feedback:'Two translations and one rotation span the planar rigid motions.'},
+        {text:'The plane element has five rigid motions.',feedback:'Two translations and one rotation span the planar rigid motions.'},
         {text:'The five modes prove the element has negative elastic modulus.',feedback:'A rank deficiency can occur even with a positive definite material matrix.'},
-        {text:'Two extra deformation patterns are invisible to the single-point strain calculation.',feedback:'Three measured strain components can constrain at most three of eight motions.'},
-      ],prompt:'A free four-node plane element with one unstabilized integration point has five zero eigenvalues. Which interpretation is most consistent with its kinematics?',hint:'Count in-plane rigid motions and compare that count with the strain rank at one sample.',
+        {text:'Two missed deformation modes plus three rigid motions.',feedback:'Three measured strain components can constrain at most three of eight motions.'},
+      ],prompt:'A free four-node plane quadrilateral with eight translation coordinates uses one integration point and no stabilization. Its stiffness has five zero eigenvalues. What do they represent for a regular element?',hint:'Count in-plane rigid motions and compare that count with the strain rank at one sample.',
       solution:[
         {text:'The free element has eight nodal components and rank at most three with this rule.'},
         {text:'Five zero-energy patterns include the three physical rigid motions and two additional mechanisms in the usual nondegenerate case.'},

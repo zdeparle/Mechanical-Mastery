@@ -56,7 +56,7 @@ export default {
       ],check:'The result is the extreme bending component. Any coexisting shear needs a separate combined-stress check.'},
     {kind:'choice',correct:0,options:[
         {text:'The local slope is zero but displacement can be nonzero.',feedback:'A smooth symmetric displacement profile has zero derivative at its middle.'},
-        {text:'Both local slope and displacement must vanish.',feedback:'That would require another support or a different forcing condition.'},
+        {text:'Local slope and displacement are both zero.',feedback:'That would require another support or a different forcing condition.'},
         {text:'The bending moment vanishes under the gear.',feedback:'The reaction forces have nonzero lever arms about that section.'},
       ],prompt:'A centered gear applies a transverse load to an ideal uniform shaft simply supported symmetrically at its ends. Which local response at the gear follows from symmetry?',hint:'Think about an even displacement profile measured from the middle of the span.',
       solution:[

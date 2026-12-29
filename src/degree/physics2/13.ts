@@ -43,7 +43,7 @@ export default {
           math: String.raw`\Delta\phi=\frac{2\pi}{\lambda_0}\left(\int_2 n\,ds-\int_1 n\,ds\right)+\phi_{\rm extra}`,
         },
         {
-          text: 'When two mutually coherent waves of the same polarization overlap at a detector, average the square of their summed fields. The cross term depends on the phase difference.',
+          text: 'When two mutually coherent waves of the same polarization overlap at a detector, average the square of their summed fields. For fields proportional to cos ωt and cos(ωt + Δφ), the time average of their product is ½ cos(Δφ). Each field amplitude scales as the square root of its individual intensity. These facts give the cross term.',
           math: String.raw`I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi`,
         },
         {
@@ -65,7 +65,7 @@ export default {
           text: 'Here N is signed phase change in cycles, including any fractional cycle. Counting successive maxima records whole periods only when the traversal is tracked. One endpoint intensity generally determines neither the number of unobserved periods nor the motion direction.',
         },
         {
-          text: 'Two calibrated channels proportional to cosine and sine of the same phase give phase modulo a full turn through atan2. Continuous tracking with sufficiently small increments can unwrap that phase. Establish the direction convention from a known motion. Missing samples can still lose cycles.',
+          text: 'Two calibrated channels proportional to cosine and sine of the same phase give phase modulo a full turn through atan2. With noiseless samples and a known phase change strictly less than π in magnitude per interval, choose the nearest phase difference in each step and accumulate it. For this mirror, the corresponding displacement bound per interval is λ₀/(4n). Noise calls for additional margin. Establish the direction convention from a known motion. Missing samples can still lose cycles.',
         },
         {
           text: 'A change in refractive index can shift optical path without mirror motion. Keep the medium and reference arm in the model when interpreting small changes.',
@@ -97,7 +97,7 @@ export default {
         {
           text: 'For direction θ from the axis, the path difference is approximately d sin θ. Bright directions have d sin θ = mλ. Near the axis tan θ and sin θ both approximate θ.',
         },
-        { text: 'The first-order spacing is Lλ/d = 1.5·600 × 10⁻⁹/(0.20 × 10⁻³) m = 4.5 mm.' },
+        { text: 'From y = L tan θ we get yₘ ≈ mLλ/d. Consecutive maxima are therefore separated by Lλ/d = 1.5·600 × 10⁻⁹/(0.20 × 10⁻³) m = 4.5 mm.' },
       ],
       check:
         'The first-order sine is only 0.003, supporting the small-angle approximation. A finite slit width would also modulate the fringe brightness.',
@@ -135,11 +135,11 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'Two coherent beams strike the same polarization-insensitive detector with identical frequencies and mutually perpendicular linear polarizations. What happens as their relative phase varies?',
+        'Two coherent beams of the same frequency and fixed positive intensities travel along one axis to a polarization-insensitive detector. Their linear polarizations are perpendicular. What happens as relative phase varies?',
       hint: 'The intensity cross term contains the dot product of the two polarization vectors.',
       options: [
         {
-          text: 'The signal stays at the sum of their individual intensities.',
+          text: 'The signal stays at the sum of the intensities.',
           feedback: 'The orthogonal electric field vectors have zero cross term.',
         },
         {
@@ -147,7 +147,7 @@ export default {
           feedback: 'Equal and opposite electric vectors would require a common polarization direction.',
         },
         {
-          text: 'They always add to twice the sum of intensities.',
+          text: 'The signal stays at twice the intensity sum.',
           feedback: 'A constant constructive cross term would require parallel fields and matching phase.',
         },
       ],
@@ -195,7 +195,7 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A detector records equal intensities at the beginning and end of a displacement test with one sinusoidal interference channel. There is no information between readings. What can be concluded about net motion?',
+        'A displacement interferometer measures one moving mirror through a single sinusoidal intensity channel. It gives identical initial and final readings with no intervening record. What follows about net displacement?',
       hint: 'Ask how often a cosine takes the same value.',
       options: [
         {
@@ -208,7 +208,7 @@ export default {
             'This is one possible nonzero displacement in vacuum. The endpoint readings do not select it uniquely.',
         },
         {
-          text: 'The motion is ambiguous without a phase history or another constraint.',
+          text: 'Several net displacements fit the readings.',
           feedback:
             'Equal cosine values can arise after many turns and for opposite angles within a single turn.',
         },
@@ -233,7 +233,7 @@ export default {
     ],
     review: [
       {
-        text: 'The total increase is 320.25 cycles. Divide 320.25·632.8 nm by 2·1.00027 to obtain about +101.29975 μm.',
+        text: 'A phase change of π/2 adds (π/2)/(2π) = 0.25 cycle. The total increase is 320.25 cycles. Divide 320.25·632.8 nm by 2·1.00027 to obtain about +101.29975 μm.',
       },
       {
         text: 'Using vacuum gives +101.32710 μm, about +27.35 nm high. A missed positive cycle biases displacement by −632.8/(2·1.00027) ≈ −316.31 nm.',

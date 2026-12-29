@@ -100,7 +100,7 @@ export default {
       'How should the meter and vibration criteria be reported?',
       [
         [
-          'The meter agrees. The 200 Hz line passes and the total fails.',
+          'Only total vibration fails despite agreement with the meter.',
           'The reconstructed total agrees within 0.01 m/s². The alternating contribution takes it above 3.65 m/s².',
         ],
         [

@@ -27,10 +27,10 @@ export default {
       math:String.raw`S_N=\sum_{n=1}^N\ln\frac{(n+1)^2}{n(n+2)}`,
       correct:3,
       options:[
-        {text:'Sₙ = ln(N + 1), which diverges.',feedback:'This leaves only one of the two telescoping products. The other contains a denominator that also grows.'},
-        {text:'Sₙ = ln((N + 1)/(N + 2)), which tends to zero.',feedback:'A factor of two from the lower edge of the product remains. At N = 1 the partial sum must be positive.'},
-        {text:'Sₙ = ln(2N/(N + 1)), which tends to ln 2.',feedback:'The proposed limit agrees, but the first partial sum would be zero instead of ln(4/3).'},
-        {text:'Sₙ = ln(2(N + 1)/(N + 2)), which tends to ln 2.',feedback:'The two endpoint ratios multiply to leave just the factor two and the final neighboring terms.'},
+        {text:'S(N) = ln(N + 1), which diverges.',feedback:'This leaves only one of the two telescoping products. The other contains a denominator that also grows.'},
+        {text:'S(N) = ln((N + 1)/(N + 2)), which tends to zero.',feedback:'A factor of two from the lower edge of the product remains. At N = 1 the partial sum must be positive.'},
+        {text:'S(N) = ln(2N/(N + 1)), which tends to ln 2.',feedback:'The proposed limit agrees, but the first partial sum would be zero instead of ln(4/3).'},
+        {text:'S(N) = ln(2(N + 1)/(N + 2)), which tends to ln 2.',feedback:'The two endpoint ratios multiply to leave just the factor two and the final neighboring terms.'},
       ],
       hint:'Turn the sum of logarithms into the logarithm of a product. Split each term into the ratios of adjacent integers.',
       solution:[
@@ -93,7 +93,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A sum is known to alternate with strictly decreasing term magnitudes. Starting from its four-term partial sum, use the sign and size of the first omitted term to give the upper endpoint of the standard alternating-series enclosure. Enter six decimal places.',
+      prompt:'A sum is known to alternate with strictly decreasing term magnitudes. Starting from its four-term partial sum, use the sign and size of the first omitted term to give the upper endpoint of the standard alternating-series enclosure. Report that endpoint to the nearest six decimal places.',
       math:String.raw`S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^4}`,
       label:'Upper endpoint', unit:'', value:1-1/16+1/81-1/256+1/625, abs:5.1e-7,
       slips:[
@@ -105,7 +105,7 @@ export default {
         {text:'After four terms the next correction is positive, with magnitude 1/625.',math:String.raw`S_4=1-\frac1{16}+\frac1{81}-\frac1{256},\qquad 0<S-S_4<\frac1{625}`},
         {text:'The fifth partial sum gives the upper endpoint.',math:String.raw`S_5=S_4+\frac1{625}\approx0.947539`},
       ],
-      check:'The interval width is 0.0016. The sixth partial sum subtracts 1/1296 and falls inside the enclosure.',
+      check:'The exact endpoints differ by 0.0016. The requested nearest decimal rounds the upper endpoint down slightly. To preserve the enclosure in a six-place table, round that endpoint up instead to 0.947540.',
     }},
     {week:'02',task:{
       kind:'number',
@@ -226,7 +226,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A controller generates a rose using the polar equation below. It starts at θ = 0 and runs to θ = 2π. How many distinct petals appear, and how often is the interior of each petal’s boundary arc traced?',
+      prompt:'A controller traces this polar curve for 0 ≤ θ ≤ 2π. How many distinct petals appear, and how many times does the controller trace each petal’s edge away from the origin?',
       math:String.raw`r=2\sin(3\theta)`,
       correct:1,
       options:[
@@ -320,7 +320,7 @@ export default {
         {text:'It converges absolutely because every even term vanishes.',feedback:'The remaining odd reciprocals still form a divergent series of magnitudes.'},
         {text:'It diverges because the absolute values contain a harmonic tail.',feedback:'Divergence of the absolute series does not determine whether signed terms cancel.'},
         {text:'It diverges by the term test because sine has no limit.',feedback:'Division by n forces the original terms to zero even while their numerators oscillate.'},
-        {text:'It converges conditionally because the nonzero terms are alternating odd reciprocals.',feedback:'The signed nonzero terms decrease in magnitude to zero. Their absolute values dominate half of a harmonic series.'},
+        {text:'Odd reciprocals alternate, giving conditional convergence.',feedback:'The signed nonzero terms decrease in magnitude to zero. Their absolute values dominate half of a harmonic series.'},
       ],
       hint:'Write the first eight terms explicitly. Group the zero terms with their preceding neighbors and test the resulting magnitudes separately.',
       solution:[

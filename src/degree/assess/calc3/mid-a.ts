@@ -139,14 +139,14 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A path parameter u is replaced by elapsed time t through the relation u = t². The smooth path has a nonzero tangent r′(0). At t = 0, which statement about the resulting trajectory p(t) is justified?',
+      prompt:'A smooth path r(u) has nonzero tangent r′(0). For dimensionless u and t use u = t². What are the velocity and acceleration of p with respect to t at zero?',
       math:String.raw`\mathbf p(t)=\mathbf r(t^2)`,
       correct:1,
       options:[
-        {text:'The acceleration is zero because the velocity is zero.',feedback:'The speed can vanish while its derivative or the acceleration vector is nonzero. Differentiate the factor 2t.'},
-        {text:'The velocity vanishes and the acceleration is twice the original tangent vector.',feedback:'The first derivative contains a factor of t. Its derivative leaves the finite vector 2r′(0).'},
+        {text:'Acceleration vanishes with the initial velocity.',feedback:'The speed can vanish while its derivative or the acceleration vector is nonzero. Differentiate the factor 2t.'},
+        {text:'Velocity is zero and acceleration equals 2r′(0).',feedback:'The first derivative contains a factor of t. Its derivative leaves the finite vector 2r′(0).'},
         {text:'The velocity equals the original tangent and the acceleration is unchanged.',feedback:'The time law has zero derivative at the origin, so it does not preserve the original velocity.'},
-        {text:'The geometric path must have infinite curvature at the starting point.',feedback:'The time-based curvature quotient is undefined at zero speed. The regular parameter u still describes the path geometry.'},
+        {text:'The geometric curvature is infinite at the start.',feedback:'The time-based curvature quotient is undefined at zero speed. The regular parameter u still describes the path geometry.'},
       ],
       hint:'Differentiate the composition twice before substituting t = 0. Keep the factor from the inner derivative.',
       solution:[
@@ -177,7 +177,7 @@ export default {
       math:String.raw`f(x,y)=x^2-y^2,\qquad x^2+y^2\le1`,
       correct:3,
       options:[
-        {text:'The maximum is zero because the only interior stationary point is the origin.',feedback:'The objective increases along the x axis. A boundary point can improve the interior candidate.'},
+        {text:'The origin is the maximum, with value zero.',feedback:'The objective increases along the x axis. A boundary point can improve the interior candidate.'},
         {text:'The maximum is one and is attained everywhere on the unit circle.',feedback:'At the top of the circle x = 0 and y = 1 give −1. Check the sign of the y term.'},
         {text:'The maximum is one only at (1, 0).',feedback:'Reflection across the y axis leaves both the constraint and objective unchanged.'},
         {text:'The maximum is one at both (1, 0) and (−1, 0), with no further maximizers.',feedback:'Equality in the upper bound requires y zero and x² equal to one. Both signs are feasible.'},

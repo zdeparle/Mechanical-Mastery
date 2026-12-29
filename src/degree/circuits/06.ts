@@ -41,7 +41,7 @@ export default {
     num('A signal starts at 1 V and approaches 5 V with one positive time constant. Find its value at t = τ.','Voltage','V',5-4/Math.E,.001,'Scale the remaining gap from the final value by exp(−1).',[
       t('The gap starts at 4 V. One time constant later the signal is 5 − 4/e = 3.5285 V.')],
       'The initial voltage was already 1 V.',[[5*(1-1/Math.E),'That expression assumes a zero initial voltage.']]),
-    decide('A source-free series RL loop has a fixed positive L. Resistance doubles. What happens to the time for current to fall to 10% of its initial value?',[
+    decide('In a source-free series RL loop with positive initial current and positive resistance, the resistance doubles at fixed inductance. How does the time to reach 10% of the initial current change?',[
       ['It doubles.','The relation RC applies to a different storage element.'],['It stays the same.','The initial stored energy alone cannot determine how fast it is dissipated.'],['It halves.','The time is (L/R) ln 10.']],2,'Derive the coefficient of current in the free-response equation.',[
       t('The decay rate R/L doubles. The same fractional current remains after half the original interval.')],
       'At the same initial current the resistor also dissipates twice the initial power.'),

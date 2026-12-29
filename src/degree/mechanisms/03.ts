@@ -55,10 +55,10 @@ export default {
         {text:'Multiplying by +30 rad/s gives −1.50 m/s.'},
       ],check:'The result is independent of rod length at this particular angle in an in-line geometry.'},
     {kind:'choice',correct:0,options:[
-        {text:'The slider speed is zero but its acceleration can be nonzero.',feedback:'The first derivative vanishes and the curvature of the position law generally does not.'},
+        {text:'The slider has zero speed with nonzero acceleration.',feedback:'At maximum reach the displacement slope is zero. The second derivative with respect to crank angle is negative, so the speed-squared term gives inward acceleration.'},
         {text:'The rod force has to be zero.',feedback:'Zero moment arm permits a nonzero axial force without a crank torque contribution.'},
-        {text:'Any applied crank torque gives a finite unique static output force.',feedback:'The instantaneous force mapping loses its inverse when the first derivative vanishes.'},
-      ],prompt:'An in-line mechanism reaches outer dead center at nonzero crank speed. Which conclusion follows from ideal rigid kinematics?',hint:'Check the first and second derivatives separately at zero crank angle.',
+        {text:'Crank torque uniquely determines the static axial force.',feedback:'The instantaneous force mapping loses its inverse when the first derivative vanishes.'},
+      ],prompt:'An ideal in-line slider-crank has a connecting rod longer than its crank. At outer dead center the crank turns at nonzero speed. What follows from rigid kinematics?',hint:'Check the first and second derivatives separately at zero crank angle.',
       solution:[
         {text:'The in-line law gives x′ = 0 and x″ = −r − r²/l at θ = 0.'},
         {text:'For nonzero crank speed the acceleration x″ω² is negative and finite.'},

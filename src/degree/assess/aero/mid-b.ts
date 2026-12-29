@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'choice',
-      prompt:'A two-component balance measures force along a chord and along its upward normal. Positive incidence slopes the chord down toward the trailing edge. With positive axial A along that chord and positive normal N toward the upper surface, which expression gives lift along the upward vertical?',
+      prompt:'A balance resolves force along an airfoil chord and its upward normal. At positive incidence α the chord slopes down toward the trailing edge. Take A positive toward that edge along the chord and N positive toward the upper surface. What is the upward vertical lift component?',
       correct:3,
       options:[
         {text:'N cos α + A sin α',feedback:'Positive axial force along the descending chord contributes downward, so it reduces lift.'},
@@ -82,6 +82,7 @@ export default {
       hint:'Subtract the predicted surface velocity without the vortex at this angular location.',
       solution:[
         {text:'At the upper point the noncirculating contribution is −30 m/s.',math:String.raw`g=-34-(-30)=-4\ \mathrm{m/s}`},
+        {text:'A full circuit accumulates no circulation from the sine term because the positive and negative halves cancel. The uniform tangential offset survives everywhere around the circumference. Its negative sign indicates clockwise circulation.',math:String.raw`\oint u_\theta\,a\,d\theta=a\int_0^{2\pi}(-30\sin\theta+g)\,d\theta=2\pi a g`},
         {text:'Multiply the excess tangent speed by the circumference.',math:String.raw`\Gamma=2\pi(0.08)(-4)=-2.011\ \mathrm{m^2/s}`},
       ],
       check:'At the bottom the model predicts +30 − 4 = +26 m/s. A second reading there tests the same inferred circulation.',
@@ -91,7 +92,7 @@ export default {
       prompt:'A thin cambered section has constant nonzero quarter-chord pitching moment over a small linear lift range. At an incidence near zero lift, a spreadsheet reports a center of pressure many chords away. Which interpretation is justified under the thin-section force model?',
       correct:0,
       options:[
-        {text:'The inferred force arm becomes poorly conditioned as normal force tends to zero. Retain the moment about a fixed reference.',feedback:'A finite couple cannot be represented by moving a vanishing single force to a finite point.'},
+        {text:'The force arm becomes very sensitive near zero normal force.',feedback:'A finite couple cannot be represented by moving a vanishing single force to a finite point.'},
         {text:'The aerodynamic center must physically leave the section as lift falls.',feedback:'The aerodynamic center concerns moment sensitivity, different from the line of action of the net force.'},
         {text:'The reported value proves that the wing has stalled.',feedback:'An attached linear model with nonzero reference moment already produces this behavior near zero normal force.'},
         {text:'The quarter-chord moment must be reset to zero before calculating the force arm.',feedback:'Zeroing the actual couple changes the physical wrench.'},
@@ -114,6 +115,7 @@ export default {
       ],
       hint:'Move the term involving lift to the left and convert the incidence difference to radians.',
       solution:[
+        {text:'The downwash term contains the unknown lift coefficient. Move it to the left, leaving only the geometric incidence measured from zero lift on the right. Use radians with the supplied section slope.',math:String.raw`C_L\left(1+\frac{a_0}{\pi AR}\right)=a_0(\alpha-\alpha_{L=0})`},
         {text:'The finite-wing slope is reduced by the induced angle.',math:String.raw`a=\frac{2\pi}{1+2\pi/(6\pi)}=1.5\pi\ \mathrm{rad}^{-1}`},
         {text:'Use the geometric angle relative to zero lift.',math:String.raw`C_L=1.5\pi(6\pi/180)=0.49348`},
       ],
@@ -139,10 +141,10 @@ export default {
       prompt:'A low-speed balance reduction uses a directly measured freestream dynamic pressure q and a measured force F to form C = F/(qS). Speed is also displayed by computing U = √(2q/ρ). A reviewer proposes adding an independent speed-uncertainty term from that display to the direct-q coefficient uncertainty. What is the issue?',
       correct:2,
       options:[
-        {text:'The speed term should be added twice because the velocity is squared.',feedback:'The coefficient uses the direct pressure measurement. The speed display is algebraically derived from that same quantity.'},
-        {text:'Pressure uncertainty must be dropped if the displayed speed looks stable.',feedback:'Display stability cannot remove calibration error or other uncertainty in q.'},
-        {text:'The derived speed is not independent of q. Propagate uncertainty through one consistent set of primary measurements.',feedback:'Using both pressure and its derived speed as independent inputs counts the same measurement variation twice.'},
-        {text:'The force and dynamic pressure always have equal fractional uncertainty.',feedback:'The problem gives no connection that would force their uncertainties to agree.'},
+        {text:'Count the displayed speed uncertainty twice in the square.',feedback:'The coefficient uses the direct pressure measurement. The speed display is algebraically derived from that same quantity.'},
+        {text:'Omit pressure uncertainty whenever displayed speed looks stable.',feedback:'Display stability cannot remove calibration error or other uncertainty in q.'},
+        {text:'The displayed speed already carries the pressure uncertainty.',feedback:'Using both pressure and its derived speed as independent inputs counts the same measurement variation twice.'},
+        {text:'Force and dynamic pressure have equal fractional uncertainty.',feedback:'The problem gives no connection that would force their uncertainties to agree.'},
       ],
       hint:'Trace the displayed channels back to the underlying measured quantities.',
       solution:[
@@ -153,7 +155,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'In the ideal circulation-free flow outside a circular cylinder of radius a, calculate pressure coefficient at r = 2a and θ = 90°. Use the supplied polar velocity components and a common upstream stagnation pressure.',
+      prompt:'In steady inviscid, incompressible, circulation-free flow outside a circular cylinder of radius a, calculate pressure coefficient at r = 2a and θ = 90°. Use the supplied polar velocity components and a common upstream stagnation pressure.',
       math:String.raw`u_r/U=(1-a^2/r^2)\cos\theta,\qquad u_\theta/U=-(1+a^2/r^2)\sin\theta`,
       label:'Pressure coefficient', unit:'', value:-0.5625, abs:0.0002,
       slips:[
@@ -163,6 +165,7 @@ export default {
       hint:'Determine the local speed ratio from both components at the specified angle.',
       solution:[
         {text:'At 90° radial velocity vanishes and tangential speed magnitude is 1.25U.',math:String.raw`|\mathbf V|/U=1+1/4=1.25`},
+        {text:'Compare local and upstream stagnation pressures at the same elevation. Subtract upstream static pressure and divide by upstream dynamic pressure. Local speed greater than U then produces a negative pressure coefficient.',math:String.raw`p+\tfrac12\rho |\mathbf V|^2=p_\infty+\tfrac12\rho U^2,\qquad C_p=\frac{p-p_\infty}{\tfrac12\rho U^2}`},
         {text:'Apply the incompressible Bernoulli relation.',math:String.raw`C_p=1-(1.25)^2=-0.5625`},
       ],
       check:'The speed is above the freestream value and below the top-surface speed of 2U, consistent with a moderate suction coefficient.',

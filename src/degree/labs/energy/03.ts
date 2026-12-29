@@ -53,7 +53,7 @@ export default {
     ]),
     decide('A batch requires 230 kg delivered at or above 345 K, without external heating or mixing during withdrawal. Which route meets the requirement?',[
       ['Either route supplies the batch because both store 83600 kJ above ambient.','The fully mixed liquid is cooler than the required delivery temperature.'],
-      ['Mix the groups separately and draw from group 1.','The upper 250 kg equilibrate at 348 K, leaving 20 kg after the batch.'],
+      ['Draw from group 1 after mixing the groups separately.','The upper 250 kg equilibrate at 348 K, leaving 20 kg after the batch.'],
       ['Neither route works because only 150 kg initially exceed 345 K.','Some hotter parcels can transfer energy to the cooler parcel in the upper group while leaving the group above the target.']
     ],1,
       'Check both temperature and available mass at the outlet. Assume each mixed group can be drawn independently.',[

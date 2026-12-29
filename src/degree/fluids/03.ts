@@ -45,8 +45,8 @@ export default {
     num('A small float displaces 0.080 m³ of a liquid of density 950 kg/m³. No moorings or other supports act. Find the total floating mass.','Mass','kg',76,.01,'Equate the two weights and cancel g.',[
       t('The displaced mass is 950 × 0.080 = 76 kg, equal to the floating mass.')],
       'The force would require a further multiplication by gravity.'),
-    decide('A rigid float carries a fixed mass that is raised vertically along its centerline. Upright displacement and waterplane stay unchanged. How does the initial metacentric height change?',[
-      ['It decreases.','The buoyancy geometry remains fixed and KG increases.'],['It increases.','Raising G shortens the vertical distance from G up to M.'],['It remains unchanged because total mass is fixed.','The position of the mass matters for stability.']],0,'Identify which term changes in KB + BM − KG.',[
+    decide('A rigid float carries a mass that moves upward along its centerline. The upright displacement and waterplane stay fixed. What happens to the signed initial metacentric height GM?',[
+      ['It decreases.','The buoyancy geometry remains fixed and KG increases.'],['It increases.','Raising G shortens the vertical distance from G up to M.'],['It stays fixed.','The position of the mass matters for stability.']],0,'Identify which term changes in KB + BM − KG.',[
       t('The upright buoyancy and weight remain equal. The moment response to a small rotation changes as the center of gravity rises.')],
       'Floating at the intended draft does not establish a restoring moment.')
   ],

@@ -44,21 +44,21 @@ export default {
     ]),
     num('Predict both withheld joint 2 torques in physical units. Which has the larger magnitude? Give that magnitude.',
       'Largest corrected torque on joint 2','N·m',1.475,0.001,
-      'Correct the midpoint as well as the acceleration slopes. Compare your predicted torques to the corrected log.',[
+      'Use rows 1 through 4 to correct the midpoint and both acceleration slopes. Apply them to the last two acceleration pairs before opening their torque readings.',[
       t('The channel 2 midpoint is 1.60 N·m, so the corrected offset c₂ is 2.00 N·m. The prediction is 2 + 0.30α₁ + 0.25α₂ in N·m.'),
       t('The two physical torques are 1.360 and 1.475 N·m. Multiplying by 0.80 reproduces the withheld channel 2 readings.'),
     ],'Channel 1 uses 6 + 1.20α₁ + 0.30α₂ and gives 6.24 and 2.85 N·m. The two mixed tests agree in both channels.',[
       [1.18,'This is the larger indicated reading. The proposed calibration acts on the entire channel.'],
       [1.36,'This is the first mixed trial. Evaluate the sign of both acceleration contributions on the second trial.']
     ]),
-    decide('A candidate should predict every withheld logged torque to within 0.005 N·m and give a symmetric positive definite M. What can this test establish?',[
-      ['The gain correction passes the internal checks and deserves an independent calibration.','The predicted readings agree and the corrected matrix is positive definite. Other modeling errors could still explain the discrepancy.'],
+    decide('Consider the arm trials alone, before the separate reference calibration. Require every mixed-trial torque prediction to agree with its log within 0.005 N·m and M to be symmetric positive definite. What do these arm trials establish?',[
+      ['The corrected gain passes internally pending calibration.','The predicted readings agree and the corrected matrix is positive definite. Other modeling errors could still explain the discrepancy.'],
       ['Symmetry alone proves the torque sensor is correctly calibrated.','An unmodeled acceleration scale or configuration mismatch could also distort reciprocal slopes.'],
       ['Reject any model with nonzero coupling.','A coupled arm normally has cross terms. Positive kinetic energy permits nonzero coupling.']
     ],0,
       'For a real symmetric two-by-two matrix, check the first diagonal and determinant for positivity.',[
       t('The leading diagonal is 1.20 kg·m² and the determinant is 1.20 times 0.25 minus 0.30 squared, or 0.21 in squared inertia units.'),
-      t('Both positivity tests pass. The withheld torques agree to their displayed precision. Keep the gain as a hypothesis until an independent reference confirms it.'),
+      t('Both positivity tests pass. The mixed-trial torques agree to their displayed precision. The arm data establish internal consistency only. Use the separate reference pair to decide whether the same gain works at known applied torques.'),
     ],'If the true coupling vanished at this pose, a ratio of cross coefficients could not identify gain at all.'),
   ],
   report:assignment('Check a reference torque pair',

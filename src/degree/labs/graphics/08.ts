@@ -49,9 +49,9 @@ export default {
       [10.77033,'This is the distance to a residual corner before doubling.']
     ]),
     decide('A fixture uses the mounting surface and the same two datum edges to seat the plate. Which inspection result is relevant to its fixed pins?',[
-      ['The centered result because it minimizes the summed squared error.','A mathematical best fit does not imply the fixture permits that motion.'],
-      ['The larger of the x and y errors considered separately.','The circular zone couples the two perpendicular errors.'],
-      ['The unshifted diameters in the established frame.','These compare the axes with the pin locations relative to the prescribed references.']
+      ['Diametral errors after centering the pattern on itself.','A mathematical best fit does not imply the fixture permits that motion.'],
+      ['The larger absolute coordinate error of each hole.','The circular zone couples the two perpendicular errors.'],
+      ['Diametral errors in the original datum frame.','These compare the axes with the pin locations relative to the prescribed references.']
     ],2,
       'Ask whether the fixture can translate the plate to the fitted hole centroid.',[
       t('The mating geometry cannot follow an unauthorized translation of the plate in its fixed datum frame.'),

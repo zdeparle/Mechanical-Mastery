@@ -28,7 +28,7 @@ export default {
           math: String.raw`\mu u_{tt}=T u_{xx},\qquad c=\sqrt{T/\mu}`,
         },
         {
-          text: 'The wave speed c has units m/s along the reference string. The material’s transverse velocity uₜ also has velocity units, but its size depends on amplitude. Doubling a small initial displacement doubles the response and leaves c unchanged.',
+          text: 'The wave speed c has units m/s along the reference string. The material’s transverse velocity uₜ also has velocity units, but its size depends on amplitude. For release from rest, doubling a small initial displacement doubles the response and leaves c unchanged. With a nonzero initial velocity, both initial profiles must be doubled to scale the entire motion by two.',
         },
         {
           text: 'Because the equation is second order in time, specify u(x, 0) = f(x) and uₜ(x, 0) = g(x). Fixed endpoints require zero displacement throughout the motion. For a smooth compatible release, the endpoint velocities are also zero.',
@@ -42,7 +42,7 @@ export default {
           text: 'On an infinite string, F(x − ct) moves to the right because a fixed value of its argument requires x to increase at rate c. G(x + ct) moves left. Both solve the wave equation.',
         },
         {
-          text: 'Solving for the two traveling terms from f and g yields d’Alembert’s formula.',
+          text: 'At time zero, F + G = f and c(G′ − F′) = g. Integrate the latter from x − ct to x + ct. Half the difference of G − F at these endpoints, added to the average of the two f values, leaves F(x − ct) + G(x + ct). This gives d’Alembert’s formula.',
           math: String.raw`u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(\xi)\,d\xi`,
         },
         {
@@ -227,7 +227,7 @@ export default {
         text: 'Wave speed is 60 m/s. Multiply the two initial terms by cos(40πt) and cos(80πt). In mm the midpoint sees 4 cos(40πt). The quarter point sees 2√2 cos(40πt) + 2 cos(80πt).',
       },
       {
-        text: 'At release the kinetic energy vanishes. For amplitude Aₙ in meters each modal energy is T n²π² Aₙ²/(4L). Both equal about 0.001895 J because doubling the wavenumber compensates for halving amplitude. The slope cross term integrates to zero.',
+        text: 'At release the kinetic energy vanishes. For amplitude Aₙ in meters, the initial slope is (nπ/L)Aₙ cos(nπx/L). The integral of the squared cosine over the cable is L/2. Multiplying the integrated squared slope by T/2 gives modal energy T n²π² Aₙ²/(4L). Both equal about 0.001895 J because doubling the wavenumber compensates for halving amplitude. The slope cross term integrates to zero.',
       },
       {
         text: 'At 0.0125 s the temporal factors are 0 and −1. The midpoint reads zero while the quarter point reads −2 mm. The latter distinguishes this motion from a pure fundamental. Adequate timing and resolution remain necessary.',

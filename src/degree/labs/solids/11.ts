@@ -49,9 +49,9 @@ export default {
       [20,'That is the discrepancy at 5 kN. Include the last row.']
     ]),
     decide('Do the two high-load records admit a common strain tensor at each load under the stated per-grid error limits?',[
-      ['No. Both discrepancies exceed the maximum allowed closure error.','The complete 8 με allowance cannot explain either 20 or 24 με.'],
-      ['Yes, because four sensors are always enough to solve three unknowns.','A redundant equation adds an independent check and can be inconsistent with the other three.'],
-      ['The check proves the 45 degree grid failed electrically.','A local gradient, a misaligned grid or another channel error could also violate closure.']
+      ['No, both loads exceed the closure allowance.','The complete 8 με allowance cannot explain either 20 or 24 με.'],
+      ['Yes, four readings suffice for three unknowns.','A redundant equation adds an independent check and can be inconsistent with the other three.'],
+      ['No, both readings identify a fault in the 45° grid.','A local gradient, a misaligned grid or another channel error could also violate closure.']
     ],0,
       'The closure residual contains four signed terms, each with unit magnitude coefficient.',[
       t('The largest healthy closure residual due solely to the four reading errors is 4 times 2 με, or 8 με.'),

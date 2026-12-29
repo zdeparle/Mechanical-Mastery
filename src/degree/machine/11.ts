@@ -48,7 +48,7 @@ export default {
       ],check:'The resultant is above either component magnitude and below their sum.'},
     {kind:'choice',correct:2,options:[
         {text:'Steady bending and fully reversed torsion.',feedback:'The point moves between the top and bottom fibers. Torque keeps the same sense in the rotating section.'},
-        {text:'Both stresses remain steady because the external loads are steady.',feedback:'This describes the stationary loading diagram and misses rotation of material points.'},
+        {text:'Steady bending and steady torsion.',feedback:'This describes the stationary loading diagram and misses rotation of material points.'},
         {text:'Fully reversed bending with steady torsional shear.',feedback:'A half turn swaps tensile and compressive sides while the sense of torque remains unchanged.'},
       ],prompt:'A solid shaft turns at constant speed under steady transmitted torque and a fixed downward load at its center. Which history describes nominal stress at a surface material point passing through the plane of bending?',hint:'Follow a mark painted on the shaft through half a turn.',
       solution:[

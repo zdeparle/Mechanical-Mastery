@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'Two smooth cylindrical friction wheels of radii 30 and 75 mm roll externally without slip on fixed parallel axes. A steady 3.0 N·m input torque acts on the smaller wheel. Neglect losses and other torques except an output load on the larger wheel. The available friction coefficient is 0.25. Which statement gives the driven speed relation and the minimum normal force at the traction limit?',
+      prompt:'Cylindrical traction wheels of radii 30 and 75 mm roll externally without slip on fixed parallel axes at constant nonzero speeds. Use the same positive angular direction for both. The smaller wheel receives 3.0 N·m. The larger drives a load. Neglect losses. With static friction coefficient 0.25, what are the signed speed relation and minimum normal force?',
       correct:1,
       options:[
         {text:'The driven speed is +0.40 times input speed, and normal force is 400 N.',feedback:'The rolling-point velocities agree, but the opposite contact radii require opposite rotation signs.'},
@@ -120,7 +120,7 @@ export default {
       prompt:'At a certain slider-crank pose dx/dθ = −0.035 m/rad and the crank rotates at +20 rad/s. A massless rod applies a +200 N horizontal force to the slider. Joints are ideal. Crank and rod inertia changes are negligible. Which statement gives the signed drive power for the crank–rod transmission?',
       correct:0,
       options:[
-        {text:'−140 W, so the transmission returns power to the drive at this pose.',feedback:'The slider velocity is negative. The force exerted by the transmission on the slider therefore does negative work.'},
+        {text:'−140 W, with power returning from the slider to the drive.',feedback:'The slider velocity is negative. The force exerted by the transmission on the slider therefore does negative work.'},
         {text:'+140 W because crank speed is positive.',feedback:'The required drive torque is negative with this signed displacement derivative. Speed alone does not determine power direction.'},
         {text:'−7 W because force times displacement derivative is −7.',feedback:'That product is torque in N·m. Multiply by angular speed to obtain power.'},
         {text:'Zero because an ideal transmission has no dissipation.',feedback:'Zero loss equates signed input and output power. It does not require either to vanish.'},
@@ -152,9 +152,9 @@ export default {
       prompt:'Two reducer proposals meet the same ratio and nominal torque requirement. The calculated output deflections are 0.094 and 0.083 mm against a 0.100 mm limit. A separate analysis bounds a missing housing compliance contribution between 0.004 and 0.012 mm in the same direction for either proposal. All other terms are exact for this comparison. What does the corrected screen establish?',
       correct:2,
       options:[
-        {text:'Both proposals are certified because both nominal numbers are below the limit.',feedback:'The omitted contribution is positive. The first proposal can exceed the limit after including it.'},
-        {text:'The first definitely fails and the second definitely passes.',feedback:'The first could be as low as 0.098 mm. Its interval crosses the limit rather than lying wholly above it.'},
-        {text:'Only the second is guaranteed to meet this deflection screen over the given range.',feedback:'The first interval spans 0.098 to 0.106 mm. The second spans 0.087 to 0.095 mm.'},
+        {text:'Both clear the screen on their nominal values alone.',feedback:'The omitted contribution is positive. The first proposal can exceed the limit after including it.'},
+        {text:'The 0.094 mm design fails for every allowed housing value.',feedback:'The first could be as low as 0.098 mm. Its interval crosses the limit rather than lying wholly above it.'},
+        {text:'Only the 0.083 mm design is assured a pass.',feedback:'The first interval spans 0.098 to 0.106 mm. The second spans 0.087 to 0.095 mm.'},
         {text:'Neither can be assessed until the exact housing value is measured.',feedback:'A hard upper bound can already establish a conditional pass when the entire interval remains below the limit.'},
       ],
       hint:'Form complete displacement intervals before applying the limit. Distinguish a guaranteed pass from an unresolved case.',
@@ -233,10 +233,10 @@ export default {
       prompt:'A lossless simple planetary has 30 sun teeth and 70 ring teeth. A report gives simultaneous steady signed speeds of +900 rpm for the sun, +100 rpm for the internal ring and +300 rpm for the carrier. No slipping or compliant motion is included. Which conclusion follows?',
       correct:3,
       options:[
-        {text:'All three speeds are compatible because the carrier lies between the two gear speeds.',feedback:'The carrier must be the specific tooth-weighted average. Lying between the two speeds is insufficient.'},
+        {text:'The intermediate carrier speed establishes agreement among the three values.',feedback:'The carrier must be the specific tooth-weighted average. Lying between the two speeds is insufficient.'},
         {text:'The ring has to rotate in the opposite direction from the sun in the stationary frame.',feedback:'The relative speeds in the moving carrier frame have opposite signs. Absolute gear speeds can both be positive.'},
-        {text:'The report can be reconciled by changing input torque without changing any speed.',feedback:'The constraint arises from rolling geometry and tooth counts. Torque does not change it in this ideal rigid model.'},
-        {text:'The two gear speeds require +340 rpm at the carrier, so at least one stated condition is inconsistent.',feedback:'The weighted sum is 30(900) + 70(100) = 34,000. Dividing by 100 gives 340 rpm.'},
+        {text:'Changing input torque can reconcile the report at the stated speeds.',feedback:'The constraint arises from rolling geometry and tooth counts. Torque does not change it in this ideal rigid model.'},
+        {text:'The two gear speeds require +340 rpm, contradicting the report.',feedback:'The weighted sum is 30(900) + 70(100) = 34,000. Dividing by 100 gives 340 rpm.'},
       ],
       hint:'Subtract the measured carrier speed from each gear speed. A tooth-weighted sum of the two relative speeds should vanish.',
       solution:[
