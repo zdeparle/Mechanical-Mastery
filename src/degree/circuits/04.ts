@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'04', title:'Superposition and equivalent sources',
+  question:'Two sensors show the same open-circuit voltage. Which one can drive the input of a data logger without losing the signal?',
+  goals:['Use superposition with independent and controlled sources.','Identify a linear one-port from two operating points.','Distinguish maximum power transfer from accurate voltage measurement.'],
+  needs:['Node voltages and loaded dividers.','Slopes and derivatives of rational functions.'],workshop:'02-04',
+  sections:[
+    s('Use one independent excitation at a time',
+      t('A linear circuit maps applied source values to voltages and currents through a linear system. Hold component values and initial conditions fixed, using zero initial stored energy for the basic superposition calculation. Compute one signed response per independent source and sum.'),
+      t('To set a voltage source to zero, connect its terminals with an ideal short. A zero current source is an open branch. Leave controlled sources active because their values depend on circuit variables that still respond.'),
+      t('Power usually requires a final calculation. If currents i₁ and i₂ add in a resistor, the square of their sum includes a cross term. Adding the two separate powers would miss it.',String.raw`P=R(i_1+i_2)^2=Ri_1^2+Ri_2^2+2Ri_1i_2`)),
+    s('Replace a linear network at one pair of terminals',
+      t('A Thévenin equivalent uses a source Vth and series resistance Rth. Define positive port current going out to the load. For a linear resistive one-port with a finite voltage intercept the terminal relation is a straight line.',String.raw`V=V_{\rm th}-I R_{\rm th},\qquad R_{\rm th}=\frac{V_a-V_b}{I_b-I_a}`),
+      t('The open-circuit intercept is Vth. A Norton equivalent for finite positive Rth uses a current source Vth/Rth in parallel with Rth. The two models have the same terminal behavior and may have quite different internal power distributions.'),
+      t('With only independent sources, suppress them and find the resistance looking back into the port. With controlled sources, retain them and apply a test source, using current into the network for the resistance ratio. Two known finite loads also give the slope without requiring a physical short.')),
+    s('Design for the quantity the load needs',
+      t('Connecting a positive resistor RL gives voltage Vth RL/(Rth + RL). A voltmeter should leave this ratio close to one, so its input resistance should be much larger than the source resistance.'),
+      t('Power delivered to a resistive load is maximized elsewhere. Differentiate with respect to RL at fixed Vth and positive Rth.',String.raw`P_L=\frac{V_{\rm th}^2 R_L}{(R_{\rm th}+R_L)^2},\qquad \frac{dP_L}{dR_L}=\frac{V_{\rm th}^2(R_{\rm th}-R_L)}{(R_{\rm th}+R_L)^3}`),
+      t('The slope changes from positive to negative at RL = Rth for a nonzero source. Here half the open-circuit voltage reaches the load. Maximum power transfer and faithful voltage sensing therefore call for different input designs.'))
+  ],
+  worked:[
+    ex('Add two contributions','A node connects through equal 1 kΩ resistors to +9 V, +3 V and ground. Find the node voltage by superposition.',[
+      t('Set the 3 V source to zero. Its resistor and the existing ground resistor become a parallel 0.5 kΩ load. The 9 V source contributes 3 V.'),
+      t('The remaining calculation with only 3 V active gives 1 V. The total is 4 V.')],
+      'Direct node analysis gives (9 + 3 + 0)/3 = 4 V.'),
+    ex('Identify an output resistance','An output reads 4.8 V when delivering 1 mA and 4.2 V at 4 mA. Fit a Thévenin model and predict voltage at 2 mA.',[
+      t('The negative slope has magnitude (4.8 − 4.2)/(0.004 − 0.001) = 200 Ω. The intercept is 4.8 + 0.001 × 200 = 5 V.'),
+      t('At 2 mA the model gives 5 − 0.002 × 200 = 4.6 V.')],
+      'A third operating point checks linearity over the measured range.'),
+    ex('Compare a matched resistor with a logger','An output is modeled as 6 V in series with 3 kΩ. Compare a 3 kΩ load and a 297 kΩ input.',[
+      t('The equal load sees 3 V and absorbs 9/3000 = 3 mW.'),
+      t('The logger sees 6 × 297/300 = 5.94 V, a 1% loss. Its power is about 0.119 mW.')],
+      'The nearly open input preserves more voltage while drawing less power.')
+  ],
+  practice:[
+    num('A sensor reads 4 V open circuit. With a 4 kΩ instrument attached it reads 3 V. Assume linear behavior. Find the source resistance.','Source resistance','kΩ',4/3,.002,'The instrument draws 3 V divided by 4 kΩ. Use the resulting source drop.',[
+      t('Current is 0.75 mA. A drop of 1 V inside the source implies 1/0.75 = 1.333 kΩ.')],
+      'The measured voltage is three quarters of the open reading.'),
+    num('An idealized Norton source injects 8 mA into a positive output node in parallel with 600 Ω to ground. Find the open-circuit Thévenin voltage.','Open-circuit voltage','V',4.8,.001,'At open output, all source current flows through the internal resistor.',[
+      t('The output rises by 0.008 × 600 = 4.8 V relative to ground.')],
+      'The equivalent series resistance remains 600 Ω.'),
+    decide('A sensing amplifier model contains a voltage-controlled current source. How should it be handled while computing the resistance seen at its port?',[
+      ['Always open it like an independent current source.','It can still respond to a test signal.'],['Retain the control law and evaluate voltage and current under a test excitation with independent sources set to zero.','The test excites feedback paths that affect the slope.'],['Set the control variable equal to its unloaded value.','Loading can change that variable.']],1,'Ask which terms of the linear equations remain when the independent excitation vanishes.',[
+      t('A dependent source is part of the equations relating unknown voltages and currents. Suppressing it may change the very resistance being measured.')],
+      'Define the test current as entering the port for Vtest/Itest.'),
+    num('An ideal 10 V Thévenin source with 50 Ω series resistance feeds an adjustable positive resistance. Find the maximum load power.','Maximum power','mW',500,.1,'At the maximum the load sees half the source voltage.',[
+      t('Set RL = 50 Ω. Then 5²/50 = 0.50 W = 500 mW.')],
+      'At the other extremes of open circuit and short circuit the load power tends to zero.',[[2000,'The load does not see the full open-circuit voltage at the matched point.']])
+  ],
+  assignment:assignment('Decide whether the sensor needs a buffer','Two devices each read 5.00 V on an ideal open-circuit measurement. With a 10.0 kΩ test load, A reads 4.90 V and B reads 4.00 V. The proposed controller has 50 kΩ input resistance and tolerates at most 1% voltage loss. Assume positive linear source resistances and exact observations.',
+    ['Identify a Thévenin model for each sensor.','Predict the controller readings and decide which source meets the limit directly.','Specify the minimum buffer input resistance for the other source and a finite-load cross-check of the model.'],
+    [t('For each source use Rth = RL(Voc/VL − 1). A gives 204.08 Ω and B gives 2.50 kΩ.'),
+     t('A gives 5 × 50/(50 + 0.20408) = 4.9797 V. B gives 5 × 50/52.5 = 4.7619 V. A meets the 4.95 V minimum and B falls short.'),
+     t('The required buffer input is at least 99 × 2.50 = 247.5 kΩ for B, assuming an ideal output stage. With a spare 20 kΩ test load B should give 4.444 V. A substantial residual could indicate current limiting or other nonlinearity.')]),
+  readings:[reading("MIT 6.002 · Superposition, Thévenin and Norton","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",'Compare source suppression and port equivalence on the same circuit.'),reading("All About Circuits · Thévenin’s theorem","https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem/",'Identify the two terminals used to define the source.'),reading("All About Circuits · Norton’s theorem","https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem/",'Check how an external load sees the parallel source.')]
+} satisfies Week

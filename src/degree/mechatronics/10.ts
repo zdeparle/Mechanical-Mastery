@@ -1,0 +1,94 @@
+import type {Week} from '../types'
+
+export default {
+  id:'10', title:'Implement a sampled servo with limits',
+  question:'A position loop passes a continuous simulation. Which difference in the firmware can still create a current step?',
+  goals:['Translate a PI law into an explicit read, compute, limit and update sequence.','Keep actuator limits, rate limits and anti-windup logic on the same applied command.','Initialize controller state at mode transfer and test quantization effects with a trace.'],
+  needs:['Negative position feedback','Discrete integration','Clipping and piecewise functions'],
+  workshop:'05-03',
+  sections:[
+    {title:'Specify the update order',steps:[
+        {text:'Use a position error in millimeters and an actuator request in amperes. Let Kₚ have units of amperes per millimeter and Kᵢ have units of amperes per millimeter per second. Store the integral contribution z in amperes so its size can be compared directly with the drive limit.'},
+        {text:'At update k, snapshot a valid position and reference from a common time basis. Form the error, add feedforward f if present, then use the previously stored state to compute the current request q. Compute the actual command before updating z.',math:String.raw`e_k=r_k-y_k,\qquad q_k=f_k+K_p e_k+z_k,\qquad \Delta z=K_i T_s e_k`},
+        {text:'This convention applies the current error’s integral contribution on the following update. A program that updates the sum first generates a different sequence. Pin the sample period, sign, initial values and update order in every replay test.'},
+      ]},
+    {title:'Represent the actuator that will actually act',steps:[
+        {text:'A drive may bound both absolute current I and its allowed change at rate S. If the previous command was feasible, intersect its permitted slew interval with the absolute limits. Project the requested command into that intersection.',math:String.raw`l=\max(-I,u_{k-1}-ST_s),\quad h=\min(I,u_{k-1}+ST_s),\quad u_k=\min(h,\max(l,q_k))`},
+        {text:'For one simple clamping rule, freeze the integral increment if it would push farther into an active limit. Otherwise apply it. At exact equality this stated rule allows the increment, so a later sample may become limited.',math:String.raw`z_{k+1}=\begin{cases}z_k&(q_k-u_k)\Delta z>0\\z_k+\Delta z&\text{otherwise}\end{cases}`},
+        {text:'A downstream drive may impose an additional voltage or thermal limit. A software limiter alone cannot reveal it. Log the delivered current and limiting flags. A tracking anti-windup scheme can instead feed a weighted applied-minus-requested difference into the state update.'},
+      ]},
+    {title:'Test the arithmetic and the handoff',steps:[
+        {text:'A manual current command can be nonzero at transfer to automatic mode. For a matching initial request, choose z so the sum of feedforward, proportional term and stored state equals the prior applied current. Check that this state lies within its storage range.'},
+        {text:'Test quantized values at both signs, especially near zero. If firmware rounds every small increment to a whole output count, a persistent error may produce no integral action. Accumulate with finer internal resolution and round only at a defined boundary.'},
+        {text:'Check intermediate products and sums for overflow before applying output limits. A wrapped intermediate can produce a large command of the opposite sign while the final number still lies inside the allowed interval.'},
+      ]},
+  ],
+  worked:[
+    {title:'The first automatic output',prompt:'A manual command holds 1.20 A. At transfer the position error is positive 0.30 mm, Kₚ is 2 A per millimeter and feedforward is 0.10 A. The actuator admits the previous command. What state avoids a request discontinuity?',
+      steps:[
+        {text:'Feedback contributes 0.60 A and feedforward contributes 0.10 A.'},
+        {text:'Set the stored contribution to 1.20 minus 0.70, or 0.50 A. With the stated update order the first request is exactly 1.20 A.'},
+        {text:'The next controller update may change the command because the error is nonzero. Matching at transfer only controls the initial discontinuity.'},
+      ],check:'Clearing the state to zero before transfer would command 0.70 A, a downward step of 0.50 A.'},
+    {title:'Watch a clamp across a reversal',prompt:'Use Kₚ of 1 A per millimeter and an integral gain times period of 0.5 A per millimeter. Start z at 0 A with no feedforward. Current is clipped to ±2 A and has no slew limit. Errors are 3, 1 and −1 mm. Apply the stated clamping rule.',
+      steps:[
+        {text:'The first request exceeds the positive ceiling. The positive increment would worsen the excess and is discarded.'},
+        {text:'Predict each applied command and the stored contribution after each update.',program:{source:String.raw`z = 0
+trace = []
+for e in [3, 1, -1]:
+    request = e + z
+    applied = max(-2, min(2, request))
+    dz = 0.5*e
+    if (request-applied)*dz <= 0:
+        z += dz
+    trace.append((applied, z))
+print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds the command computed from the old state and the state carried into the next sample.'}},
+        {text:'On the second sample the request is 1 A, allowing a 0.5 A state increase. On the third the previous state offsets half of the negative proportional term, then returns to zero.'},
+      ],check:'Updating the state first on the second sample would send 1.5 A instead. The trace detects the difference even though both implementations use the same gains.'},
+  ],
+  practice:[
+    {kind:'number',label:'Integral increment',unit:'mA',value:12,abs:0.01,slips:[
+        {value:6,feedback:'This is the numerical rate in amperes per second, before applying duration.'},
+      ],prompt:'Kᵢ is 30 A per millimeter per second, error is positive 0.20 mm and period is 2 ms. No limit binds. Find the integral increment in milliamperes.',hint:'Convert the sample period to seconds before combining it with the continuous gain.',
+      solution:[
+        {text:'The error produces a rate of 6 A per second.'},
+        {text:'Multiplying by 0.002 s gives 0.012 A, or 12 mA.'},
+      ],check:'Five identical unconstrained increments would add 60 mA.'},
+    {kind:'number',label:'Applied current',unit:'A',value:1.25,abs:0.002,slips:[
+        {value:2,feedback:'The amplitude ceiling is looser than the permitted change this cycle.'},
+      ],prompt:'The previous command was 1.00 A. The requested current is 2.80 A. Absolute limit is 2 A and the slew limit is 50 A per second. With a 5 ms period find the next command.',hint:'Intersect the permissible change with the absolute output interval.',
+      solution:[
+        {text:'One update permits at most 0.25 A of change. The slew interval runs from 0.75 to 1.25 A.'},
+        {text:'The request exceeds its upper endpoint, so the applied current is 1.25 A.'},
+      ],check:'At a fixed 2.80 A request several updates are needed even to reach the 2 A ceiling.'},
+    {kind:'choice',correct:2,options:[
+        {text:'Freeze at every limited update.',feedback:'This can trap a large positive integral contribution after the error changes sign.'},
+        {text:'Increase the stored contribution because the command is at the positive limit.',feedback:'The current error calls for a negative increment.'},
+        {text:'Allow the negative increment to reduce the stored contribution.',feedback:'The excess is positive and the increment negative, so their product is negative.'},
+      ],prompt:'A large positive stored contribution keeps the request above the upper limit even though the position error has just gone negative. Kᵢ is positive. Under the stated clamping rule, how should the integrator respond?',hint:'Determine the sign of the request excess and the sign of the proposed increment.',
+      solution:[
+        {text:'The controller requests more positive current than the drive can apply.'},
+        {text:'The negative error contributes a negative state update. Accepting that change helps restore an attainable request.'},
+      ],check:'The applied command may remain at the limit for several further updates even while the state is recovering.'},
+    {kind:'number',label:'Initial stored contribution',unit:'A',value:-0.4,abs:0.002,slips:[
+        {value:0.4,feedback:'The other contributions already exceed the desired current.'},
+      ],prompt:'Manual current is 0.30 A. At transfer feedforward is 0.20 A, Kₚ is 2.5 A per millimeter and error is positive 0.20 mm. What z matches the manual command without clipping?',hint:'Subtract all other request contributions from the desired initial output.',
+      solution:[
+        {text:'The proportional contribution is positive 0.50 A. Together with feedforward it totals 0.70 A.'},
+        {text:'A stored term of negative 0.40 A restores the requested 0.30 A.'},
+      ],check:'The signed sum of all three terms equals the manual current exactly.'},
+  ],
+  assignment:{title:'Review an eight-sample firmware trace',brief:'The recorded error sequence in mm is 2, 2, 1, 0.5, 0, −0.5, −0.5, 0. Start z at 0.4 A. Use Kₚ of 1.2 A per millimeter, Kᵢ of 40 A per millimeter per second and 10 ms sampling. Current clips to ±2 A with no slew bound or feedforward. Apply the stated command-first clamping rule. A second implementation rounds every proposed increment to the nearest 0.5 A before clamping.',
+    deliverables:['Tabulate requests, applied currents and state after each sample in the original implementation.','Find the first applied-command mismatch and final state under the rounded-increment implementation.','Propose a numerical regression test that separates a timing bug, quantization and downstream limiting.'],
+    review:[
+        {text:'The first two requests are 2.8 A. Both apply 2 A and hold z at 0.4 A. The unrounded applied sequence then continues 1.6, 1.4, 1.0, 0.4, 0.2 and 0.6 A.'},
+        {text:'Unrounded post-update states are 0.4, 0.4, 0.8, 1.0, 1.0, 0.8, 0.6 and 0.6 A. Rounding increments changes the third increment to 0.5 A and the later 0.2 A magnitudes to zero.'},
+        {text:'The fourth applied command differs first, at 1.5 A instead of 1.4 A. The rounded implementation ends at 0.9 A. The rounded increments do not imply that the supplied initial state was rounded.'},
+        {text:'Log pre-update state, request, limited command, post-update state and measured current separately. Include a small constant error and a reversal in the test so each numerical choice leaves a distinct signature.'},
+      ]},
+  readings:[
+    {title:'MathWorks, anti-windup by clamping and tracking',url:'https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html',lookFor:'Compare conditional integration and tracking of a saturated actuator.'},
+    {title:'Northwestern ME 333, motor control lab',url:'https://hades.mech.northwestern.edu/index.php/ME_333_Lab_4',lookFor:'Identify the sampling instant and the software variable that drives physical actuation.'},
+    {title:'MIT 2.737, real-time control of an RC filter',url:'https://ocw.mit.edu/courses/2-737-mechatronics-fall-2014/resources/mit2_737f14_lab1/',lookFor:'Inspect which loop tasks consume the update budget and when their results become available.'},
+  ],
+} satisfies Week

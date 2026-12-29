@@ -23,7 +23,7 @@ The [plan](../src/degree/catalog.ts) defines 34 subjects and the order in which 
 
 ## Planning a term
 
-The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each week of the first three terms also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
+The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each week of the first five terms also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
 
 The link stores only the term and week. Attempts, help and drafts come from the current profile. Opening a solution never counts as an independent success. An assignment with writing remains a draft for self-assessment.
 
@@ -46,6 +46,8 @@ The course catalog, available syllabi and each published week also have a static
 ## Publishing a unit
 
 Use [the authored record](../src/degree/types.ts) and [the first calculus week](../src/degree/calc2/01.ts) as a template. Store two-digit files in subject order. Give each section a mathematical reason and an engineering use. Supply at least two distinct worked examples, three practice problems, a take-home brief and a specific reading with a purpose. Keep display equations in `math`. Use `String.raw` for TeX and plain prose elsewhere. State all assumptions before asking for a numerical answer. Use the shared unit engine and an explicit tolerance. Challenge at least one attractive wrong approach.
+
+Supply separate solutions to the numerical practice in `tests/weekly/<subject>.ts` and check the results in the requested units. The test runner rejects a missing solution set. The earlier computing, graphics and chemistry suites live in `tests/core`.
 
 Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` for the curriculum audit and tests. The audit checks prerequisites, titles, week order, coverage, answer parsing, distractors and strict KaTeX rendering. Review arithmetic independently as well. The index uses a separate key for each problem's givens, choices and answer contract. A changed problem cannot inherit the first attempt from an earlier version. Private assignments are separate by subject and week. Practice outcomes stay separate from the workshop evidence model.
 

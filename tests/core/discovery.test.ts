@@ -11,6 +11,9 @@ test('the public index reaches current weeks and specific passages by title and 
     ['winding-drive','/courses/computing/14#assignment'],['an update order','/courses/computing/12#example-1'],
     ['CHP','/courses/thermo/14'],['steam tables','/courses/thermo/02'],['Hall Petch','/courses/materials/04'],
     ['CST triangle','/courses/fea/08'],['tuned mass damper','/courses/vibrations/11'],['RK4','/courses/numerical/10'],
+    ['op-amp','/courses/circuits/11'],['Wheatstone','/courses/circuits/12'],['Cpk','/courses/manufacture/12'],
+    ['analytical IK','/courses/robotics/05'],['Routh-Hurwitz','/courses/controls/05'],
+    ['Couette','/courses/fluids/08'],['NPSH','/courses/fluids/12'],['spectral leakage','/courses/measure/07'],
     ['SVD','/courses/linear/13'],['gd&t','/courses/graphics'],['check the hidden screw seat','/courses/graphics/03#assignment']
   ])assert.equal(findStudy(q)[0]?.href,path,q)
   assert.deepEqual(findStudy('   '),[])

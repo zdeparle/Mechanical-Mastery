@@ -13,7 +13,15 @@ type Reference = {
 
 for(const course of new Set(weeks.map(row=>row.course))){
   const path=new URL('./'+course+'.ts',import.meta.url)
-  if(!existsSync(path))continue
+  if(!existsSync(path)){
+    // Earlier subjects retain their independent suites in tests/core.
+    const separate:Record<string,string>={computing:'computing',graphics:'matterAndGraphics',chemistry:'matterAndGraphics'}
+    test(course+' has a dedicated independent answer suite',()=>{
+      assert(Object.hasOwn(separate,course),course+' needs solutions under tests/weekly')
+      assert(existsSync(new URL('../core/'+separate[course]+'.test.ts',import.meta.url)))
+    })
+    continue
+  }
   test(course+' weekly solutions agree with independent calculations and pass with explicit units',async()=>{
     const {values,oracles}:Reference=await import(path.href)
     for(const row of weeks.filter(row=>row.course===course)){

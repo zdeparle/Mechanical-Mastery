@@ -19,6 +19,20 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Five terms of engineering coursework',
+    changes:[
+      ['/courses?term=5&week=14','Study a cooling loop from four perspectives','Compare the two branch flows, verify pump efficiency, specify a reducer and judge the manufacturing evidence for a bearing carrier.'],
+      ['/courses/fluids/14','Find the starved branch','A filter clogs. The pump develops more head while one load gets less cooling water. Use the pump and branch curves to explain why.'],
+      ['/courses/measure/14','Check an efficiency claim','Work from the raw signal to the reported result. Test the calibration on independent readings and include the uncertainty.'],
+      ['/courses/manufacture/14','Review a bearing carrier','Distinguish an accepted part from a stable process and decide what the pilot run establishes.'],
+      ['/courses/circuits/14','Read a load cell','Select the amplifier gain and check whether a new reference load exposes a calibration error.'],
+      ['/courses/controls/14','Test a servo controller','Compare three gains after a late command and a change in sensor noise.'],
+      ['/courses/mechatronics/14','Decide whether a stage has arrived','Check sample age, tracking error and the position reference before accepting a completion signal.'],
+      ['/courses/robotics/14','Move a transfer arm around a post','Compare both elbow configurations and check clearance and torque between the waypoints.'],
+      ['/courses?term=4&week=14','Take a fourth-term final','Find both forms in dynamics, thermodynamics, circuits, numerical methods and statistics.']
+    ]
+  },
+  {
     title:'Study one week across a whole term',
     changes:[
       ['/courses?term=1&week=1','Open the weekly timetable','Study calculus, mechanics, computing and design together. Return to your next untried problem or open a saved assignment.'],

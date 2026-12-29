@@ -48,7 +48,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
       <aside className="head-rule stack">
         <h2>Study plan</h2>
         <p>Sketch a model before reading each solution. Try the problems on your own, then use the assignment to explain your decisions.</p>
-        {anyExams&&<p>After this week, take one {week===7?'midterm':'final'} per subject. Keep the other form for a second attempt after review.</p>}
+        {anyExams&&<p>When you finish this week, choose {week===7?'Midterm':'Final'} A or B in any subject that offers it. Save the other paper for a second attempt after review.</p>}
         <p className="caption">Bookmark this week to return to the same subjects. Problem counts use your checked answers. You assess the written work yourself.</p>
         {exercise&&<div className="head-rule stack-tight">
           <span className="mini">Across subjects</span><h3>{exercise[0]}</h3><p>{exercise[1]}</p>

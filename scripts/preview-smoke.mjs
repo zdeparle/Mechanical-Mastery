@@ -162,7 +162,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:294,courseExamples:770,courseProblems:1281,fullSequences:21,courseMidterms:28,courseFinals:28,courseExamQuestions:896,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:392,courseExamples:1022,courseProblems:1701,fullSequences:28,courseMidterms:38,courseFinals:38,courseExamQuestions:1216,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -288,6 +288,37 @@ try{
   await capture(a,'thermodynamics')
   await a.getByRole('link',{name:'Week 14 timetable'}).click()
   await a.getByRole('region',{name:'Thermodynamics',exact:true}).getByRole('link',{name:'Try problem 2'}).waitFor()
+  stage='fourth and fifth term decisions'
+  await a.getByRole('region',{name:'Circuits and electronics'}).getByRole('link',{name:'Final B'}).waitFor()
+  await a.getByRole('combobox',{name:'Term',exact:true}).selectOption('5')
+  await a.getByRole('heading',{name:'One meter, two bearings'}).waitFor()
+  await capture(a,'week-five')
+  await a.getByRole('link',{name:'Size a cooling loop'}).click()
+  const lowBranch=a.locator('#problem-2')
+  await lowBranch.locator('input').fill('54 L/min')
+  await btn(lowBranch,'Check answer').click()
+  await lowBranch.getByText(/paths have equal head drop/).waitFor()
+  await lowBranch.locator('input').fill('36 L/min')
+  await btn(lowBranch,'Check again').click()
+  await lowBranch.getByText('Correct',{exact:true}).waitFor()
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'fluids')
+  await a.getByRole('link',{name:'Week 14 timetable'}).click()
+  await a.getByRole('region',{name:'Fluid mechanics',exact:true}).getByRole('link',{name:'Revisit problem 2'}).waitFor()
+  for(const [course,entry] of [
+    ['measure','0.54 kW'],['manufacture','20 μm'],['circuits','0.0075 V'],
+    ['controls','158 μm'],['robotics','650 mm'],['mechatronics','400 μs']
+  ]){
+    stage='fourteenth week of '+course
+    await a.goto('/courses/'+course+'/14')
+    const firstTask=a.locator('#problem-1')
+    await firstTask.locator('input').fill(entry)
+    await btn(firstTask,'Check answer').click()
+    await firstTask.getByText('Correct',{exact:true}).waitFor()
+    await a.evaluate(()=>window.scrollTo(0,0))
+    await capture(a,course)
+  }
+  console.log('Checked a corrected flow split and six final-week design calculations in alternate units')
   stage='finite elements'
   await a.goto('/courses/fea/14')
   const loadCheck=a.locator('.program').first()

@@ -1,0 +1,259 @@
+import type { Week } from '../types'
+
+export default {
+  id: '11',
+  title: 'Displacement, speed and acceleration',
+
+  question:
+    'An encoder shows steady shaft speed while a vibration record contains a strong line at three times the shaft frequency. Do displacement and acceleration support the same motion?',
+  goals: [
+    'Convert signed quadrature counts to angle, travel and average speed.',
+    'Compare a fixed count gate with the timing of a fixed number of transitions.',
+    'Reconcile harmonic motion measured by displacement and acceleration channels while accounting for mounting and bias.',
+  ],
+  needs: [
+    'Differentiate a sinusoidal displacement twice and distinguish peak from RMS.',
+    'Convert revolutions per minute to hertz and linear lead per turn to displacement.',
+  ],
+  sections: [
+    {
+      title: 'Establish the mechanical meaning of one count',
+      steps: [
+        {
+          text: 'An incremental encoder provides two repeating logic signals A and B separated by about a quarter-cycle. Specify which signal leads for positive motion. With a stated cycle count L per revolution on channel A, a decoder using all transitions of both channels gives C = 4L signed counts per revolution.',
+        },
+        {
+          text: 'Check whether the data sheet already gives decoded counts. Multiplying an already decoded number by four introduces a factor-of-four scale error. For a directly coupled screw with lead h per revolution and no backlash or slip, a signed count change Δc gives angle and travel.',
+          math: String.raw`\Delta\theta=\frac{2\pi\Delta c}{C},\qquad \Delta x=\frac{h\Delta c}{C}`,
+        },
+        {
+          text: 'An incremental record needs a known origin for absolute position. A single index pulse can mark a reference within each turn. It cannot by itself distinguish all turns after a power interruption. Confirm the origin, counter width and handling of rollover before interpreting long travel.',
+        },
+        {
+          text: 'A change in both A and B between consecutive observed states is ambiguous under ordinary quadrature decoding. Preserve the transition record or error flag. Missing a reversal can corrupt both cumulative travel and a speed estimate.',
+        },
+      ],
+    },
+    {
+      title: 'Choose how to estimate speed',
+      steps: [
+        {
+          text: 'Counting signed transitions during a fixed gate Δt gives an average speed. The change in reported speed corresponding to one count is 60/(CΔt) rpm. At low speed, few counts arrive per gate. A longer gate improves this increment while reducing temporal detail.',
+          math: String.raw`n_{\rm rpm}=\frac{60\Delta c}{C\Delta t}`,
+        },
+        {
+          text: 'For steady one-direction rotation another method times M count intervals. The magnitude is 60M/(CΔt) rpm. The interval starts and ends on transitions, so M intervals require M + 1 timestamps. A small timing error changes the magnitude in proportion to its fractional error in elapsed time.',
+        },
+        {
+          text: 'At low speed the elapsed time per edge is long, which can make a fixed timer increment relatively small. Near standstill a new edge may never arrive. Define when an old speed estimate becomes stale. A zero net gate count could also conceal a reversal.',
+        },
+        {
+          text: 'Predict the speed increment per count for three gate lengths with the same decoder. Results are in rpm.',
+          program: {
+            source: `counts = 1200
+gates = [0.01, 0.05, 0.25]
+print([round(60/(counts*t), 3) for t in gates])`,
+            output: '[5.0, 1.0, 0.2]',
+            explain:
+              'Each fivefold increase in gate duration divides the speed increment by five while averaging over five times as much motion.',
+          },
+        },
+      ],
+    },
+    {
+      title: 'Compare motion at the same frequency and location',
+      steps: [
+        {
+          text: 'For one harmonic displacement x(t) = Xcos(ωt + φ), velocity leads displacement by 90° and acceleration is opposite in phase. Use angular frequency in radians per second. Compare RMS with RMS or peak with peak.',
+          math: String.raw`a(t)=-\omega^2x(t),\qquad X_{\rm pk}=\frac{\sqrt2\,a_{\rm rms}}{(2\pi f)^2}`,
+        },
+        {
+          text: 'For an accelerometer with known response magnitude M at this frequency, divide the indicated amplitude by M first. Verify axis, mounting stiffness and sign. A displacement probe may measure relative motion to a moving reference, while the inertial acceleration includes reference motion.',
+        },
+        {
+          text: 'An attached accelerometer adds mass. In a one-mode approximation with unchanged stiffness, a sensor mass mₛ at the coordinate defining modal mass m shifts the natural frequency by a factor √[m/(m + mₛ)]. A flexible mount can introduce another resonance.',
+        },
+        {
+          text: 'Converting an entire acceleration record to displacement by integration needs initial conditions and a defined gravity correction. A constant acceleration error b alone creates a displacement error bt²/2 from zero initial error. A single harmonic comparison avoids claiming information about unknown position offsets.',
+        },
+      ],
+    },
+  ],
+  worked: [
+    {
+      title: 'Interpret a reversal on a screw',
+      prompt:
+        'An encoder has 500 cycles per revolution on channel A and uses four transitions per cycle. It drives a screw directly with lead 8 mm per revolution. Starting from zero, the record gains 750 counts then loses 250. Assume no lost motion. Find final position and total distance.',
+      steps: [
+        {
+          text: 'There are 2000 counts per turn, or 0.004 mm per count. The forward motion covers 3 mm and the reverse motion covers 1 mm.',
+        },
+        { text: 'Final position is +2 mm. Total distance is 3 + 1 = 4 mm.' },
+      ],
+      check: 'The final count alone would preserve position but lose the distance spent on the reversal.',
+    },
+    {
+      title: 'Time several edges at low speed',
+      prompt:
+        'A decoder yields 600 counts per revolution. At steady positive rotation, 11 consecutive edge timestamps span 0.2500 s. The elapsed-time error is bounded by 0.0001 s. Estimate rpm and its first-order timing error bound.',
+      steps: [
+        {
+          text: 'There are ten intervals. In one quarter-second the shaft travels 10/600 of a turn. The average speed is 60·10/(600·0.25) = 4 rpm.',
+        },
+        {
+          text: 'The fractional timing bound is 0.0001/0.25 = 0.0004. Multiplying by speed gives about 0.0016 rpm.',
+        },
+      ],
+      check:
+        'A fixed 0.25 s gate would give a 0.4 rpm step per count. Timing precision alone excludes encoder pitch variation and speed ripple.',
+    },
+    {
+      title: 'Check a transverse displacement channel',
+      prompt:
+        'A stationary reference probe measures 0.10 mm peak transverse motion at 25 Hz on a body. Find the peak acceleration at the same point along the same axis, assuming a single sinusoid.',
+      steps: [
+        {
+          text: 'The displacement amplitude is 10⁻⁴ m and angular frequency is 50π rad/s. The peak acceleration is (50π)²·10⁻⁴ ≈ 2.467 m/s².',
+        },
+        {
+          text: 'At maximum positive displacement the acceleration is negative with that magnitude. At the mean position the acceleration passes through zero.',
+        },
+      ],
+      check: 'Doubling frequency with the same displacement would multiply acceleration by four.',
+    },
+  ],
+  practice: [
+    {
+      kind: 'number',
+      label: 'Signed travel',
+      unit: 'mm',
+      value: -1.5,
+      abs: 0.0005,
+      slips: [
+        {
+          value: -6,
+          feedback:
+            'The given 400 is the number of cycles on one channel. The decoder uses four counts per cycle.',
+        },
+      ],
+      prompt:
+        'A screw with 6 mm lead carries an encoder giving 400 A-channel cycles per turn and four decoded counts per cycle. Positive counts mean positive travel. What travel corresponds to −400 counts, with no backlash?',
+      hint: 'Determine the decoded count per complete revolution before finding the fraction of a turn.',
+      solution: [{ text: 'A turn is 1600 counts. The change is −400/1600 = −0.25 turn, or −1.5 mm.' }],
+      check: 'Four such moves would total one negative turn.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'A counter records a net change of zero over 100 ms. A mechanism can move in either direction. Which conclusion follows from that net count alone?',
+      hint: 'Compare a stop with a forward move immediately followed by an equal reverse move.',
+      options: [
+        {
+          text: 'The mechanism was stationary throughout.',
+          feedback: 'Reversals can yield zero net change.',
+        },
+        {
+          text: 'Its signed count change over the gate was zero, with the intermediate path unresolved.',
+          feedback: 'The gate endpoints alone cannot determine distance traveled.',
+        },
+        {
+          text: 'The encoder necessarily missed pulses.',
+          feedback: 'An accurate record can also have zero net count.',
+        },
+      ],
+      correct: 1,
+      solution: [
+        {
+          text: 'A zero endpoint difference constrains signed travel at count resolution. It cannot rule out motion within a count or deeper excursions returning to the same count.',
+        },
+      ],
+      check: 'Individual transition times and direction provide evidence about the hidden path.',
+    },
+    {
+      kind: 'number',
+      label: 'Gate speed',
+      unit: 'rpm',
+      value: 45,
+      abs: 0.005,
+      slips: [{ value: 0.75, feedback: 'That is the speed in turns per second. Multiply by 60 for rpm.' }],
+      prompt:
+        'A gate of 0.20 s contains +90 signed counts from a decoder specified at 600 counts per revolution. Find average speed in rpm.',
+      hint: 'The decoder rating already includes any edge multiplication.',
+      solution: [
+        {
+          text: 'The gate covers 90/600 = 0.15 revolution in 0.20 s, or 0.75 revolution per second. This is 45 rpm.',
+        },
+      ],
+      check: 'At that speed a one-second gate would contain 450 counts.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'A one-mode fixture gains a point accelerometer at the coordinate used for its effective mass. The sensor increases that effective mass by 10% and stiffness is unchanged. Which frequency ratio, loaded over original, follows?',
+      hint: 'Start with the square root of stiffness divided by mass.',
+      options: [
+        { text: '1.10', feedback: 'Increasing inertia at fixed stiffness lowers the mode frequency.' },
+        { text: '1/1.10', feedback: 'The squared frequency follows the inverse mass ratio.' },
+        { text: '1/√1.10', feedback: 'Taking the square root gives about 0.953.' },
+      ],
+      correct: 2,
+      solution: [{ text: 'Divide √[k/(1.10m)] by √(k/m). The fixture frequency decreases by about 4.65%.' }],
+      check: 'A negligible attached mass makes the ratio tend to one.',
+    },
+    {
+      kind: 'number',
+      label: 'Position error',
+      unit: 'mm',
+      value: 10,
+      abs: 0.005,
+      slips: [
+        { value: 20, feedback: 'Integrating a constant acceleration twice introduces a factor of one half.' },
+      ],
+      prompt:
+        'An acceleration record has constant bias +0.005 m/s². Initial position and velocity errors are zero. Find the signed position error after integrating for 2 s, in millimeters.',
+      hint: 'Velocity error grows linearly from zero. Integrate the area under that line.',
+      solution: [{ text: 'The displacement error is 0.5·0.005·2² = 0.010 m, or +10 mm.' }],
+      check: 'The final velocity error is 0.010 m/s and its interval mean is 0.005 m/s.',
+    },
+  ],
+  assignment: {
+    title: 'Match a housing vibration to shaft rotation',
+    brief:
+      'A synthetic encoder has 600 cycles per turn and four counts per cycle. A 0.50 s gate contains 24000 positive counts at steady rotation. A stationary-reference probe measures 20.0 μm peak housing displacement at three cycles per shaft turn. On the same axis and point a simultaneous accelerometer reads 1.90 m/s² RMS for that line. Its indicated-to-true magnitude ratio is 0.950 there. Assume a sinusoid and negligible mass loading.',
+    deliverables: [
+      'Find shaft speed, vibration frequency and predicted true peak and RMS acceleration.',
+      'Correct the acceleration reading and infer peak displacement. Apply a comparison screen of at most 2% absolute difference relative to the probe.',
+      'Specify a phase comparison and one independent check required before assigning a mechanical cause to this line.',
+    ],
+    review: [
+      {
+        text: 'The gate contains ten turns in 0.50 s. Speed is 1200 rpm or 20 turns per second. The line is at 60 Hz. True acceleration is about 2.842 m/s² peak and 2.010 m/s² RMS.',
+      },
+      {
+        text: 'Dividing 1.90 by 0.950 gives 2.00 m/s² RMS. Multiplying by √2 and dividing by (2π·60)² gives 19.901 μm peak. The difference is about −0.493% of the probe reading, passing the stated screen.',
+      },
+      {
+        text: 'After accounting for reference motion, axis sign, timing and channel phase, expect acceleration opposite in phase to displacement. Compare synthetic records at another steady speed to see whether the line follows shaft order or stays at a fixed frequency. Agreement at one speed alone cannot identify its source.',
+      },
+    ],
+  },
+  readings: [
+    {
+      title: 'NI 6614 manual · Quadrature encoders',
+      url: 'https://docs-be.ni.com/bundle/ni-6614-feature/raw/resource/enus/374038a.pdf#page=58',
+      lookFor: 'Compare X1, X2 and X4 decoding and locate the index-channel convention.',
+    },
+    {
+      title: 'NI · Measuring vibration with accelerometers',
+      url: 'https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-vibration-with-accelerometers.html',
+      lookFor:
+        'Identify which mounting and sensor characteristics affect a vibration reading and its usable bandwidth.',
+    },
+    {
+      title: 'Åström and Murray · Transfer Functions',
+      url: 'https://fbswiki.org/wiki/index.php/Transfer_Functions',
+      lookFor:
+        'Use the sinusoidal response of a linear instrument to interpret magnitude and phase corrections.',
+    },
+  ],
+} satisfies Week

@@ -1,0 +1,91 @@
+import type {Week} from '../types'
+
+export default {
+  id:'09', title:'Powder processing and additive manufacture',
+  question:'Two build orientations use the same solid geometry. Why can their time estimates and qualification evidence disagree?',
+  goals:['Connect pore volume and density to shrinkage in sintering.','Separate repeated layer overhead from scan or deposition time.','Choose orientation-specific evidence for a dimension and a loading direction.'],
+  needs:['Mass and bulk density','Cube roots of volume ratios','Rounding a required count upward'],
+  workshop:'05-02',
+  sections:[
+    {title:'Keep solid mass separate from envelope volume',steps:[
+        {text:'A compacted powder body contains solid particles and pores. Before sintering the compact is called green. Sintering can form strong bonds between particles and reduce pore volume. A mass balance predicts the resulting volume change only when the solid mass and composition are known.'},
+        {text:'For a compact without a separate binder or second phase, divide bulk density by the density of fully dense material. The resulting relative density q complements porosity p. Use the entire external volume, including internal pores.',math:String.raw`q=\frac{m}{\rho_s V},\qquad p=1-q`},
+        {text:'When solid mass and fully dense material density stay fixed, the volume ratio equals the inverse relative-density ratio. Isotropic shrinkage allows a cube root for each length. If binder leaves, start from solid mass after debinding or account for that loss.',math:String.raw`\frac{V_f}{V_i}=\frac{q_i}{q_f},\qquad \frac{L_f}{L_i}=\left(\frac{q_i}{q_f}\right)^{1/3}`},
+      ]},
+    {title:'Compare routes that start with powder',steps:[
+        {text:'A die press compacts powder before sintering. Binder jetting selectively binds regions of successive layers, typically followed by additional processing to consolidate the material. Laser powder bed fusion instead uses local energy to fuse material during the build.'},
+        {text:'The same shrinkage allowance cannot be carried from one route to another. In a die, density gradients can arise from wall friction. In a layer process, orientation, thermal history and support removal can change shape or properties even at almost identical bulk density.'},
+        {text:'A closed channel may trap loose powder. Before costing a hypothetical route, require a credible removal and verification path. A low calculated mass from the solid model does not demonstrate an empty channel.'},
+      ]},
+    {title:'Split the build clock into height and volume',steps:[
+        {text:'For uniform layer thickness h, round build height H upward to a whole number of layers. Multiply by overhead per layer. Add effective exposure time based on the combined part and support volume at rate Q.',math:String.raw`N=\left\lceil H/h\right\rceil,\qquad T=T_0+Nt_{\rm layer}+\frac{V_{\rm part}+V_{\rm support}}{Q}`},
+        {text:'Place only nonoverlapping operations in this sum. A measured bulk build rate might already contain recoating time. In a shared build, the tallest part sets layer count while each additional scanned feature can still increase exposure.'},
+        {text:'A fast orientation can place a critical face against supports or aim the largest service stress along a weak direction. Specify finishing access, witness samples and part inspection before choosing the faster build.'},
+      ]},
+  ],
+  worked:[
+    {title:'Allow for shrinkage in a pressed guide',prompt:'A debound cylindrical guide is at 72 percent relative density. The target is 90 percent after sintering. Assume no further mass change, unchanged solid composition and isotropic shrinkage. Estimate the starting diameter for a 30 mm final outside diameter.',
+      steps:[
+        {text:'The final-to-initial volume ratio is 0.72 divided by 0.90, or 0.80.'},
+        {text:'The retained length ratio is its cube root, approximately 0.9283. Divide 30 by that ratio to obtain about 32.32 mm.'},
+        {text:'With anisotropic shrinkage, a single density ratio constrains only the volume. Axial and radial measurements are needed to distribute the change.'},
+      ],check:'A 20 percent volume loss corresponds to about 7.17 percent length loss in each direction. Treating 20 percent as the linear change would oversize the compact.'},
+    {title:'Shorter build with extra support',prompt:'A 90 cm³ part can stand 60 mm tall with 6 cm³ of support or lie 24 mm tall with 24 cm³ of support. Use 0.06 mm layers, 3 s overhead per layer and a net exposure rate of 0.02 cm³ per second. Exclude setup.',
+      steps:[
+        {text:'The upright route saves 18 cm³ of scan volume. The flat route saves 600 recoating intervals.'},
+        {text:'Predict whether avoiding those layers pays for the extra scanned volume. The code uses integer micrometers for layer counting.',program:{source:String.raw`from math import ceil
+times = []
+for height, support in [(60000, 6), (24000, 24)]:
+    n = ceil(height / 60)
+    times.append(3*n + (90+support)/0.02)
+print(times)`,output:'[7800.0, 6900.0]',explain:'Six hundred fewer layers save 1,800 s. The extra support consumes 900 s of that saving.'}},
+        {text:'The upright estimate is 7,800 s. The flat estimate is 6,900 s. The flat layout saves 900 s before differences in downstream work.'},
+      ],check:'If the extra support adds more than 15 minutes of nonoverlapping removal time, the total-time ranking reverses.'},
+  ],
+  practice:[
+    {kind:'number',label:'Envelope porosity',unit:'%',value:12.5,abs:0.03,slips:[
+        {value:87.5,feedback:'This percentage is occupied by solid material.'},
+      ],prompt:'A single-phase powder compact weighs 140 g and occupies 20 cm³ including pores. Fully dense material weighs 8 g per cubic centimeter. Find pore volume as a percentage of the envelope.',hint:'First ask how much space the solid alone occupies.',
+      solution:[
+        {text:'The solid occupies 140 divided by 8, or 17.5 cm³.'},
+        {text:'Pores occupy the remaining 2.5 cm³. This is 12.5 percent of 20 cm³.'},
+      ],check:'A fully dense sample of the same envelope would weigh 160 g, a 20 g difference.'},
+    {kind:'number',label:'Sintered length',unit:'mm',value:43.67902,abs:0.01,slips:[
+        {value:33.3333,feedback:'That result applies all the volume reduction along only one direction.'},
+      ],prompt:'A bar 50 mm long at 64 percent relative density reaches 96 percent after sintering. Assume isotropic contraction, fixed solid density and fixed mass. Find its final length.',hint:'A length ratio acts three times in a volume ratio.',
+      solution:[
+        {text:'The volume retains two thirds of its starting value.'},
+        {text:'Its cube root is about 0.87358. Multiplying by 50 mm gives 43.68 mm.'},
+      ],check:'Cubing the measured length ratio should recover two thirds if the shrinkage is isotropic.'},
+    {kind:'choice',correct:0,options:[
+        {text:'Test representative orientations and inspect the critical region for directional flaws.',feedback:'The strength difference calls for evidence matched to the service load and build history.'},
+        {text:'Average the two strengths and use the mean in every direction.',feedback:'An orientation average can conceal the lower resistance where load actually acts.'},
+        {text:'Accept because equal bulk density excludes material differences.',feedback:'The same void volume can be distributed across very different flaw shapes and locations.'},
+      ],prompt:'Two coupon sets have the same bulk density. Tensile coupons made along the build direction fail earlier than those made across it. What is a defensible next step before accepting a load-bearing feature?',hint:'Distinguish a total void fraction from the shape and orientation of defects.',
+      solution:[
+        {text:'Layers, local texture and elongated defects can affect resistance differently along different loading directions.'},
+        {text:'Replicate the directional comparison with the same heat treatment and inspect the actual stressed region. A coupon bounds only the conditions it represents.'},
+      ],check:'Two parts with one large planar flaw and many small round pores respectively can have the same missing volume.'},
+    {kind:'number',label:'Overhead time',unit:'s',value:1008,abs:0.1,slips:[
+        {value:1005,feedback:'This uses a fractional 251.25 layers.'},
+        {value:1004,feedback:'Stopping after 251 layers leaves the height incomplete.'},
+      ],prompt:'A build reaches 20.10 mm including supports. Layer thickness is 0.08 mm. A 4 s overhead is charged for every layer, including the first. Find total overhead time.',hint:'The final fraction of a layer still incurs a full overhead.',
+      solution:[
+        {text:'The height divided by layer thickness gives 251.25. Round up to 252 layers.'},
+        {text:'Multiplying by 4 seconds yields 1,008 s.'},
+      ],check:'After 251 layers the height is 20.08 mm, short of the required envelope.'},
+  ],
+  assignment:{title:'Decide whether to rotate a manifold',brief:'A simulated single-part job uses 50 μm layers and 5 s recoating per layer. Net exposure rate is 15 mm³ per second. Both orientations have 72,000 mm³ of solid part. A reaches 70 mm including 3,000 mm³ of supports and needs 8 min downstream. B reaches 35 mm including 12,000 mm³ of supports and needs 45 min downstream. All stages are sequential. A mating face is accessible on A. B hides a critical channel exit behind support and lacks inspection evidence. Setup is common.',
+    deliverables:['Calculate layer overhead, exposure time and complete time excluding setup.','Determine the maximum downstream time B can tolerate before its time advantage vanishes.','State what would make B eligible and design one directional coupon and one part-level check.'],
+    review:[
+        {text:'A uses 1,400 layers and 5,000 s exposure. Adding 480 s downstream gives 12,480 s. B uses 700 layers and 5,600 s exposure. Adding 2,700 s gives 11,800 s.'},
+        {text:'B saves 680 s. Its downstream allowance at equality is 3,380 s, about 56.33 min.'},
+        {text:'Require access for complete support removal and evidence of a clear channel. A representative flow test could detect obstruction but may miss a locally thin wall.'},
+        {text:'Test material with its gauge axis aligned to the governing service stress in the selected build orientation. A shorter estimate alone cannot resolve the access problem.'},
+      ]},
+  readings:[
+    {title:'Michigan State ME 478, powder metallurgy',url:'https://www.egr.msu.edu/~pkwon/me478/powder',lookFor:'Compare the green compact with the sintered shape and identify the source of remaining pores.'},
+    {title:'MIT 2.008, additive manufacturing',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec23_pdf/',lookFor:'Follow the different paths from a digital layer to a consolidated part.'},
+    {title:'NIST IR 8538, monitoring and evaluation of metal additive processes',url:'https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8538.pdf',lookFor:'Examine which subsurface flaws a particular monitoring signal can actually reveal.'},
+  ],
+} satisfies Week

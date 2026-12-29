@@ -6,7 +6,7 @@ A hands-on mechanical engineering course. Try [Night shoot on the protected bran
 
 [Start with Calculus II and Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). Each open week includes derivations, worked problems, independent practice, further reading and a take-home assignment. The [curriculum and review guide](docs/degree.md) distinguishes the eight-term plan from the units ready to study.
 
-The [weekly timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) puts the subjects for one week together. A bookmark preserves the term and week. Your current profile supplies the next untried problem, assignment status and exam links.
+The [weekly timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) puts the subjects for one week together. A bookmark preserves the term and week. [Term five’s last week](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=5&week=14) connects branch flow, pump tests, gearbox selection and process qualification. Your current profile supplies the next untried problem, assignment status and exam links.
 
 Try [the first Python lesson](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/computing/01) without installing a development environment. Use [the course exams](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#exams) for a longer check, with optional timing and a breakdown by week.
 

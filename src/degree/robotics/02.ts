@@ -1,0 +1,86 @@
+import type {Week} from '../types'
+
+export default {
+  id:'02', title:'Frames, rotations and camera measurements',
+  question:'A camera locates a target correctly in its own frame. How can the commanded robot position still be wrong?',
+  goals:['Interpret the columns of a proper rotation and compose frame transforms.','Convert points, directions and tool offsets into a common reference frame.','Estimate a planar camera alignment from fiducials and test it with independent data.'],
+  needs:['Matrix products and transpose','Unit vectors and trigonometry','Coordinate differences and distance'],
+  sections:[
+    {title:'Read the frame names in order',steps:[
+        {text:'Write R_AB for a matrix that maps coordinates expressed in frame B into frame A. Its columns are the unit axes of B expressed in A. A valid rotation has mutually orthogonal unit columns and determinant +1. A matrix with determinant −1 may preserve lengths but includes a reflection.'},
+        {text:'For planar rotation write c = cos θ and s = sin θ. Positive θ places the B x-axis counterclockwise from the A x-axis. Its first column gives the coordinates of that new axis.',math:String.raw`R_{AB}=\begin{bmatrix}c&-s\\s&c\end{bmatrix},\qquad R_{AB}^{-1}=R_{AB}^T`},
+        {text:'In space use a three-by-three rotation with the same orthogonality and right-handedness conditions. Rotation order generally matters. A 90° turn about fixed x followed by 90° about fixed y can send a tool axis in a different direction than the opposite order.'},
+      ]},
+    {title:'Transform a point and a direction differently',steps:[
+        {text:'Let t_AB denote the position of the B origin in A. The coordinates of a point p transform by rotation followed by translation. A direction d is a difference of two points and the translation cancels.',math:String.raw`p_A=R_{AB}p_B+t_{AB},\qquad d_A=R_{AB}d_B`},
+        {text:'A homogeneous transformation places rotation and translation in a single matrix. Append one to a point or zero to a direction. The inverse contains a rotated negative translation because the displacement is now expressed in the other frame.',math:String.raw`T_{AB}=\begin{bmatrix}R_{AB}&t_{AB}\\0&1\end{bmatrix},\qquad T_{BA}=\begin{bmatrix}R_{AB}^T&-R_{AB}^Tt_{AB}\\0&1\end{bmatrix}`},
+        {text:'Compose by matching the inner frame labels. For a base B, camera C and target T, multiply T_BC by T_CT. The right factor acts first on a coordinate column. A tool offset in the target frame must be rotated into base coordinates before adding it to the target position.'},
+      ]},
+    {title:'Test an extrinsic calibration',steps:[
+        {text:'Camera extrinsics describe the rigid pose of the camera relative to another frame. The examples start with calibrated metric point coordinates in a known plane. A raw image pixel is not a metric position. Camera intrinsics, projection and depth or a known plane are needed to recover geometry.'},
+        {text:'For two distinct corresponding planar fiducials, subtract each pair to remove translation. Their direction change gives the planar rotation if the point ordering is known and reflections are excluded. Solve for translation using either point. Check that both coordinate systems use the same scale.'},
+        {text:'In space, one baseline cannot determine rotation about itself. Use suitable noncollinear data, estimate the transform and evaluate independent targets across the working region. A very small angle error creates a position error proportional to distance from the calibration origin.'},
+      ]},
+  ],
+  worked:[
+    {title:'Transform the tool point',prompt:'A camera origin lies at (0.60,0.20) m in the base. Its x-axis points along base +y and its y-axis along base −x. A target measured in camera coordinates is (0.12,−0.05) m with a desired approach direction (1,0). Find both in the base frame.',
+      steps:[
+        {text:'The camera has a +90° planar orientation. Its coordinate map sends (x,y) to (−y,x).'},
+        {text:'Rotation sends the target vector to (0.05,0.12) m. Adding the camera origin gives (0.65,0.32) m.'},
+        {text:'The approach direction becomes (0,1). Predict the printed result when the same rigid transform is applied with different final coordinates.',program:{source:String.raw`def apply(x, y, w):
+    return -y + 600*w, x + 200*w
+print(apply(120, -50, 1), apply(1, 0, 0))`,output:'(650, 320) (0, 1)',explain:'The point is expressed in millimetres. The direction has a final coordinate of zero and receives no translation.'}},
+      ],check:'Subtracting the origin and rotating by −90° returns (0.12,−0.05) m. Translation cannot change the length of an approach unit vector.'},
+    {title:'Solve a planar registration',prompt:'Two labeled fiducials have camera coordinates (20,10) and (120,10) mm. Their base coordinates are (400,300) and (400,400) mm. Determine the proper planar transformation.',
+      steps:[
+        {text:'The camera baseline is (100,0) mm. The base baseline is (0,100) mm. Lengths agree and the rotation is +90°.'},
+        {text:'The first camera point rotates to (−10,20) mm. Subtract it from (400,300) to obtain translation (410,280) mm.'},
+        {text:'Apply the transform to the second point to recover (410 − 10,280 + 120) = (400,400) mm.'},
+      ],check:'Agreement with both fitted points is a consistency check. Use new points off this line to test the calibration.'},
+  ],
+  practice:[
+    {kind:'number',label:'Base x coordinate',unit:'mm',value:270,abs:0.02,slips:[
+        {value:340,feedback:'This directly adds the unrotated camera x coordinate to the origin.'},
+      ],prompt:'A camera frame is rotated +90° from a robot base and its origin lies at (300,−50) mm in the base. A point in the camera is (40,30) mm. Find its base x coordinate.',hint:'The camera y-axis points along negative base x.',
+      solution:[
+        {text:'The camera displacement rotates to (−30,40) mm.'},
+        {text:'Adding translation gives (270,−10) mm in the base.'},
+      ],check:'The point lies 50 mm from the camera origin in either description.'},
+    {kind:'choice',correct:1,options:[
+        {text:'The matrix is a valid 180° rotation.',feedback:'Any proper three-dimensional rotation, including a half turn, has determinant +1.'},
+        {text:'The map reverses handedness and needs an axis-convention check.',feedback:'Lengths are preserved but an orientation reversal has entered the mapping.'},
+        {text:'The camera translation must be zero.',feedback:'The rotation determinant does not constrain the location of the camera origin.'},
+      ],prompt:'A proposed three-dimensional calibration matrix has orthonormal columns and determinant −1. What does that indicate for a map between right-handed frames?',hint:'Consider what happens to the cross product of two basis axes.',
+      solution:[
+        {text:'A right-handed rotation preserves the oriented relation between the first two columns and the third.'},
+        {text:'Check for a sign reversal in image axes or a reflected coordinate convention before using the calibration.'},
+      ],check:'The matrix can preserve every pairwise distance despite failing this orientation check.'},
+    {kind:'number',label:'Camera y coordinate',unit:'mm',value:40,abs:0.02,slips:[
+        {value:-40,feedback:'This is the base x displacement. The camera y-axis points opposite to it.'},
+      ],prompt:'Frame C sits at (100,200) mm in B with heading +90°. A target has B coordinates (60,230) mm. Find its y coordinate expressed in C.',hint:'Subtract the camera origin first, then apply the transpose rotation.',
+      solution:[
+        {text:'The displacement from the camera origin is (−40,30) mm in B.'},
+        {text:'A −90° rotation gives (30,40) mm in C.'},
+      ],check:'Forward transformation returns (100 − 40,200 + 30) = (60,230) mm.'},
+    {kind:'number',label:'Small-angle position error',unit:'mm',value:1.2,abs:0.002,slips:[
+        {value:0.002,feedback:'This is an angle in radians. Multiply by the distance from the rotation center.'},
+      ],prompt:'A target lies 600 mm from the camera origin in the plane. For a small heading error of 0.002 rad and zero translation error, estimate its position error magnitude to first order.',hint:'Use arc length with an angle in radians.',
+      solution:[
+        {text:'The first-order displacement magnitude is r times the absolute angle error.'},
+        {text:'At 600 mm the estimate is 600(0.002) = 1.20 mm.'},
+      ],check:'The exact chord 2r sin(0.002/2) differs only at higher order here.'},
+  ],
+  assignment:{title:'Audit a camera-to-base registration',brief:'Three planar metric fiducials have camera coordinates A = (0,0), B = (200,0) and C = (0,150) mm. Their measured base coordinates are (500,100), (500,300) and (350.6,100.8) mm. Use A and B as exact calibration inputs. Point C is a held-out check. The acceptance criterion is Euclidean error no greater than 0.75 mm. For a target at (80,40) mm in camera coordinates, the desired tool center lies 25 mm farther along camera +x.',
+    deliverables:['Find the proper planar transformation and its inverse translation.','Predict the held-out point and assess the error. Identify what one residual cannot reveal.','Compute the nominal tool center. Compare two alternative explanations for the failed check and design an additional measurement.'],
+    review:[
+        {text:'A defines translation (500,100) mm. The baseline rotates from +x into +y, so the rotation is +90°. Inverse translation is (−100,+500) mm.'},
+        {text:'The predicted C is (350,100) mm. Measured minus predicted is (0.6,0.8) mm, with magnitude 1.0 mm. The check fails. This one discrepancy cannot identify the physical cause.'},
+        {text:'The desired tool point in camera coordinates is (105,40) mm, giving (460,205) mm in the base. This is a nominal calculation under a calibration that needs investigation.'},
+        {text:'Repeat measurements of C and several off-axis targets at different distances. A systematic scale or angular error, a misplaced fiducial and random measurement error predict different residual patterns.'},
+      ]},
+  readings:[
+    {title:'Northwestern, Modern Robotics, rotation matrices',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/',lookFor:'Check how rotation columns represent the axes of one frame in another.'},
+    {title:'Northwestern, Modern Robotics, homogeneous transformations',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/',lookFor:'Follow the composition and inversion rules for rigid transformations.'},
+    {title:'MIT Robotic Manipulation, geometric pose estimation',url:'https://manipulation.csail.mit.edu/pose.html',lookFor:'Compare a pose estimate with the observations and assumptions used to obtain it.'},
+  ],
+} satisfies Week

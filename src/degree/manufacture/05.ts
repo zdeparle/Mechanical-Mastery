@@ -1,0 +1,85 @@
+import type {Week} from '../types'
+
+export default {
+  id:'05', title:'Chip formation, forces and cutting power',
+  question:'A thicker chip appears at the same commanded feed. What can the force record tell us?',
+  goals:['Infer chip velocity and shear angle in orthogonal cutting.','Resolve measured tool forces onto the shear plane and rake face.','Separate net cutting power, drive input and energy per removed volume.'],
+  needs:['Velocity from continuity','Force projections','Power as force times velocity'],
+  workshop:'04-01',
+  sections:[
+    {title:'Model one slice of the cut',steps:[
+        {text:'Idealize a straight cutting edge perpendicular to the motion. In a steady two-dimensional cut the width b and density remain constant as a layer of thickness t becomes a chip of thickness h. Material passes through a narrow shear zone and slides up the tool face.'},
+        {text:'Conservation of volume fixes the chip speed relative to the tool. A thick chip leaves more slowly than the uncut material arrives. The ratio r uses the uncut thickness in the numerator.',math:String.raw`r=t/h,\qquad btv=bhv_c,\qquad v_c=rv`},
+        {text:'In the single shear-plane model the uncut thickness projects to a shear length of t divided by sin φ. The chip thickness is that length times cos of φ minus rake angle α. Eliminate the length to recover the shear angle measured from the cutting direction.',math:String.raw`r=\frac{\sin\phi}{\cos(\phi-\alpha)},\qquad \tan\phi=\frac{r\cos\alpha}{1-r\sin\alpha}`},
+      ]},
+    {title:'Rotate a measured resultant',steps:[
+        {text:'Let C be the positive resisting force along the cutting direction and T the conventional positive thrust reading perpendicular to it. Define positive rake so a positive C adds to rake-face friction as α increases. The following projections fix the sign convention for the exercises.'},
+        {text:'Resolve the measured pair along the shear plane to obtain shear force S. On the tool face, F resists sliding and N presses the chip against the tool. Reverse transducer polarities as needed before applying these equations.',math:String.raw`S=C\cos\phi-T\sin\phi,\quad F=C\sin\alpha+T\cos\alpha,\quad N=C\cos\alpha-T\sin\alpha`},
+        {text:'Average shear stress uses area bt divided by sin φ. The apparent friction ratio F over N combines all contact behavior, including any sticking zone. Treat it as a condition-specific observation, especially when built-up material changes the effective rake.'},
+      ]},
+    {title:'Account for power at the correct boundary',steps:[
+        {text:'Only the force component paired with a relative velocity contributes power. For this ideal cut, the tool has no motion along the thrust direction. Thrust still bends a compliant workpiece and loads the fixture.'},
+        {text:'Divide net cutting power by the removal rate Q to estimate specific energy u. With force in N and area in mm² the numerical result is in MPa. A value of 1,000 MPa equals 1 joule per cubic millimeter.',math:String.raw`P_c=Cv,\qquad Q=btv,\qquad u=P_c/Q=C/(bt)`},
+        {text:'If an electrical meter includes a constant idle draw, subtract it before using an incremental drive efficiency. State the boundary explicitly. An observed rise in meter power can also come from an auxiliary device or acceleration.'},
+      ]},
+  ],
+  worked:[
+    {title:'What changed in a thick chip?',prompt:'A 2 mm wide cut removes a 0.20 mm layer at 2 m/s. Chip thickness is 0.40 mm and rake is 10 degrees. Forces are C of 650 N and T of 260 N. Estimate apparent shear stress.',
+      steps:[
+        {text:'The thickness ratio is 0.50 and chip speed is 1 m/s. Substitution into the angle relation gives φ of 28.33 degrees.'},
+        {text:'Shear force is about 448.7 N. The shear area is 0.40 divided by sin 28.33 degrees, or about 0.843 mm².'},
+        {text:'The average stress is about 532 MPa. Using the uncut cross section instead would attribute far too much stress to this oblique plane.'},
+      ],check:'With zero rake and the same chip ratio the angle would be about 26.6 degrees. The modest change is consistent with the measured positive rake.'},
+    {title:'Read a meter with a large idle load',prompt:'During steady cutting a drive draws 3.0 kW. Its idle draw at this speed is 1.0 kW. Incremental efficiency is 75 percent. The volume rate is 600 mm³ per second. Find specific cutting energy.',
+      steps:[
+        {text:'The incremental electrical draw is 2.0 kW. Multiplying by 0.75 leaves 1.50 kW at the cutting interface.'},
+        {text:'The specific energy is 1,500 joules per second divided by 600 cubic millimeters per second, or 2.50 J per cubic millimeter.'},
+        {text:'A full facility energy estimate would retain idle losses, including the times between cuts. This estimate isolates the useful cut.'},
+      ],check:'At a cutting speed of 3 m/s, the model predicts 500 N of cutting resistance. An independent force trace can test that value.'},
+  ],
+  practice:[
+    {kind:'number',label:'Chip speed',unit:'m/s',value:0.9,abs:0.002,slips:[
+        {value:6.4,feedback:'Inverting the chip ratio sends the thicker stream out faster and creates volume.'},
+      ],prompt:'A continuous chip measures 0.32 mm thick from a 0.12 mm layer. Density and width remain fixed. The incoming speed relative to the tool is 2.4 m/s. Find outgoing chip speed.',hint:'Match the two volume rates per unit width.',
+      solution:[
+        {text:'The uncut-to-chip thickness ratio is 0.375.'},
+        {text:'The chip moves at 0.375 times 2.4 m/s, or 0.90 m/s.'},
+      ],check:'The two thickness-speed products both give 0.288 in the same mixed units.'},
+    {kind:'number',label:'Shear angle',unit:'°',value:26.565051,abs:0.03,slips:[
+        {value:63.43495,feedback:'That angle uses the reciprocal of the uncut-to-chip ratio.'},
+      ],prompt:'With zero rake and chip thickness twice the uncut thickness, what shear angle follows from the single-plane model?',hint:'At zero rake the denominator of the tangent relation simplifies to one.',
+      solution:[
+        {text:'The incoming layer is half as thick as the outgoing chip. Hence r is 0.5.'},
+        {text:'Take the inverse tangent of 0.5 to obtain approximately 26.565 degrees.'},
+      ],check:'The angle lies below 45 degrees, consistent with a chip thicker than the incoming layer at zero rake.'},
+    {kind:'choice',correct:2,options:[
+        {text:'Cutting power rises in proportion to the total force magnitude.',feedback:'A perpendicular force contributes zero to the velocity projection.'},
+        {text:'Friction ratio decreases because the resultant is larger.',feedback:'At zero rake normal force stays at C while tangential contact force rises with T.'},
+        {text:'Net cutting power stays fixed while apparent face friction ratio rises.',feedback:'With zero rake the ratio is T over C. The power remains C times speed.'},
+      ],prompt:'At zero rake an orthogonal cut shows unchanged positive C and speed but a larger positive thrust T. The tool has no velocity along T. What follows?',hint:'Take a dot product for power and separately resolve contact forces.',
+      solution:[
+        {text:'At zero rake the measured components are also the normal and tangential contact magnitudes.'},
+        {text:'Higher thrust raises the ratio, yet the measured power transfer remains unchanged. Changes in chip geometry or dissipation can redistribute that power.'},
+      ],check:'If a second axis were moving under thrust, it would require a separate power term.'},
+    {kind:'number',label:'Tool power',unit:'W',value:1080,abs:0.5,slips:[
+        {value:64800,feedback:'This is the energy for a minute at that rate, in joules.'},
+      ],prompt:'During a steady cut the resisting force along the motion is 540 N and surface speed is 120 m/min. Find the mechanical cutting power in watts.',hint:'Convert speed to meters per second for watts.',
+      solution:[
+        {text:'A speed of 120 meters per minute equals 2 meters per second.'},
+        {text:'At 540 N the power is 1,080 W.'},
+      ],check:'The tool transfers 64.8 kJ over one steady minute.'},
+  ],
+  assignment:{title:'Reconcile chip, force and power records',brief:'A steady orthogonal cut at 120 m/min removes a 2.5 mm wide layer of thickness 0.16 mm. Rake is zero. Record A gives chip thickness 0.32 mm, C of 600 N and T of 240 N. Record B gives 0.40 mm, 720 N and 360 N respectively. Assume the same stock, no width change and an incremental efficiency of 0.80 above 0.5 kW idle. A meter shows 2.00 and 2.45 kW.',
+    deliverables:['Reconstruct chip speed, shear angle and apparent friction ratio for each record.','Predict meter power and isolate the residual in each trial.','Identify an independent test for a metering or process explanation of the residual.'],
+    review:[
+        {text:'The ratios are 0.50 and 0.40. Chip speeds fall from 1.00 to 0.80 m/s. Angles fall from 26.57 to 21.80 degrees and face friction ratios rise from 0.40 to 0.50.'},
+        {text:'Removal stays at 800 mm³ per second. Mechanical power rises from 1.20 to 1.44 kW. Predicted meter readings are 2.00 and 2.30 kW.'},
+        {text:'The second residual is positive 0.15 kW. An unrecorded auxiliary draw or a lower incremental efficiency could produce it.'},
+        {text:'Synchronize the force and meter records and repeat an idle measurement at matched settings. A rising thrust alone cannot supply the missing power term in this model.'},
+      ]},
+  readings:[
+    {title:'MIT 2.008, cutting mechanics and power',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec05_pdf/',lookFor:'Connect chip geometry and removed volume with cutting force and energy.'},
+    {title:'MIT 2.008, cutting force measurements',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec06_pdf/',lookFor:'Identify which forces a dynamometer observes and which quantities must be inferred.'},
+    {title:'MIT 2.810, machining and the shear plane',url:'https://web.mit.edu/2.810/www/files/lectures/lec5-machining-2017.pdf#page=18',lookFor:'Compare the rake-face and shear-plane projections on the force diagram.'},
+  ],
+} satisfies Week

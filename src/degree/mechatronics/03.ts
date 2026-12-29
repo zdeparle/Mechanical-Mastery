@@ -1,0 +1,94 @@
+import type {Week} from '../types'
+
+export default {
+  id:'03', title:'Quadrature encoders and position references',
+  question:'The encoder channels jump from 00 to 11. Can software still know how far the stage moved?',
+  goals:['Decode a signed quadrature record and distinguish cycles from edges.','Recover signed increments across a wrapping hardware register under a speed bound.','Select an estimator for sparse motion and flag ambiguous records.'],
+  needs:['Two-bit logic states','Counts per unit displacement','Speed as a difference over elapsed time'],
+  workshop:'02-02',
+  sections:[
+    {title:'Follow two shifted channels',steps:[
+        {text:'An incremental encoder produces two periodic channels A and B displaced in phase. Use AB as the state and declare the forward order to be 00, 01, 11, 10, then 00. Reversing the order changes the count sign. Another wiring convention can reverse which order means forward.'},
+        {text:'With four-edge decoding each neighboring transition contributes one signed count. If the encoder produces P complete cycles of channel A per shaft revolution, that yields four times P counts per revolution. A specification already stated in decoded counts must be used directly.'},
+        {text:'For a lead p per screw revolution and G motor revolutions per screw turn, a motor encoder provides a nominal position pitch Δx. The ideal edge rate at shaft speed n rpm follows from decoded counts C.',math:String.raw`C=4P,\qquad \Delta x=\frac{p}{GC},\qquad f_{\rm edge}=\frac{C|n|}{60}`},
+      ]},
+    {title:'Reject missing information',steps:[
+        {text:'The ideal sequence changes one bit per edge. An observed two-bit jump might mean two forward edges, two reverse edges, a disturbance or an incoherent read. Assigning a preferred direction would invent a displacement. Mark the affected estimate invalid.'},
+        {text:'Even adjacent observations can conceal a complete missed cycle. Require an acquisition-rate bound or hardware decoding with overrun diagnostics. Simultaneous sampling of A and B matters because the state itself is a paired observation.'},
+        {text:'For a wrapping count register with even modulus M, select the representative increment in the signed half range. This reconstructs the true increment only when its magnitude is strictly less than half the modulus. At exactly half, opposite directions tie.',math:String.raw`\Delta c=\big((c_k-c_{k-1}+M/2)\bmod M\big)-M/2`},
+      ]},
+    {title:'Estimate rate without inventing resolution',steps:[
+        {text:'A fixed-window estimate divides signed displacement by elapsed time. One count of uncertainty in the difference changes speed by one position pitch divided by that time. A longer window sharpens the speed increments but responds later to acceleration.'},
+        {text:'At low steady speed a reciprocal estimate times the interval between edges. It can resolve speed even when many fixed windows contain zero edges. Reject an interval that crosses a reversal and define how long a previous estimate may stay valid without new motion.',math:String.raw`\hat v_{\rm window}=\frac{\Delta c\,\Delta x}{\Delta t},\qquad |\hat v_{\rm edge}|=\frac{\Delta x}{t_i-t_{i-1}}`},
+        {text:'An index pulse can mark one shaft revolution. If the load stroke spans many shaft turns, identical index events can occur at several distinct load positions. An additional coarse reference or retained absolute information is necessary to assign a unique turn.'},
+      ]},
+  ],
+  worked:[
+    {title:'The register crosses zero',prompt:'A signed travel estimate comes from a 12-bit unsigned register. It reads 4,090 and then 9. A verified speed bound allows at most 100 counts of motion between reads. Position pitch is 2 μm per count. Find the signed motion.',
+      steps:[
+        {text:'The direct difference is negative 4,081. Adding the 4,096-count modulus gives a candidate of positive 15.'},
+        {text:'Only the positive 15-count candidate respects the speed bound. The position change is therefore positive 30 μm.'},
+        {text:'A register reading of 9 on its own would reveal neither the previous turn count nor the last direction.'},
+      ],check:'Adding 15 to 4,090 produces 4,105, whose remainder after one wrap is 9.'},
+    {title:'A decoder that declines a guess',prompt:'Use the declared forward order to process 00, 01, 11, 01, 00, 11. Assume every transition is captured until the first two-bit jump. How many counts are established before that jump?',
+      steps:[
+        {text:'The first two transitions contribute positive counts. The next two undo them. The last pair can be connected by either direction in two steps.'},
+        {text:'Predict the signed count accumulated before ambiguity and the validity flag.',program:{source:String.raw`order = ["00", "01", "11", "10"]
+states = ["00", "01", "11", "01", "00", "11"]
+count, valid = 0, True
+for a,b in zip(states,states[1:]):
+    step = (order.index(b)-order.index(a)) % 4
+    if step == 2:
+        valid = False
+        break
+    count += (0, 1, 0, -1)[step]
+print(count, valid)`,output:'0 False',explain:'A forward step has remainder one. A reverse step has remainder three. Remainder two has no unique direction.'}},
+        {text:'The verified prefix nets zero. The last transition invalidates a unique estimate of the total. Retain the raw trace for diagnosis.'},
+      ],check:'A naive rule that treats every changed state as one forward count would even miss the reversal in the valid prefix.'},
+  ],
+  practice:[
+    {kind:'number',label:'Decoded pitch',unit:'μm',value:0.625,abs:0.001,slips:[
+        {value:2.5,feedback:'This uses one count per channel-A cycle instead of four.'},
+      ],prompt:'Channel A yields 800 full cycles per motor turn. Count both edges of both channels. Four motor turns produce one 8 mm screw revolution of travel. Find nominal translation per decoded count.',hint:'Separate complete cycles from edge counts, then include the transmission.',
+      solution:[
+        {text:'One motor revolution produces 3,200 counts. A screw revolution requires 12,800.'},
+        {text:'Divide 8,000 μm by 12,800 to get 0.625 μm per count.'},
+      ],check:'Exactly 1,600 counts would indicate 1 mm in the ideal transmission.'},
+    {kind:'choice',correct:2,options:[
+        {text:'A displacement of positive 128 counts only.',feedback:'Subtracting 128 from 20 gives the same register result modulo 256.'},
+        {text:'A displacement of negative 128 counts only.',feedback:'That signed convention selects one representation even though positive 128 also fits.'},
+        {text:'The magnitude is 128 counts but the direction is unresolved.',feedback:'Both half-turn increments satisfy the bound and produce the observed readings.'},
+      ],prompt:'An 8-bit counter reads 20 and then 148. The shaft can move either direction with magnitude up to 128 counts inclusive. What can be recovered from the two readings?',hint:'Check both directions at exactly half of a complete wrap.',
+      solution:[
+        {text:'The raw difference of 128 equals half the register modulus. The alternative differs by one full modulus.'},
+        {text:'The signed reconstruction requires a strict half-range bound. Direction history or a faster read might distinguish the possibilities.'},
+      ],check:'At a verified maximum of 127 counts this pair would instead indicate inconsistent data.'},
+    {kind:'number',label:'Window speed',unit:'mm/s',value:-12,abs:0.01,slips:[
+        {value:12,feedback:'The magnitude is right, but the shaft moved toward lower counts.'},
+      ],prompt:'At a pitch of 2 μm per count a window begins at unwrapped count 510 and ends at 480 after 5 ms. Increasing count means positive travel. What signed mean velocity follows?',hint:'Keep the sign of the final count minus the initial count.',
+      solution:[
+        {text:'The signed displacement is negative 30 counts times 2 μm, or negative 60 μm.'},
+        {text:'Divide by 5 ms to obtain negative 12 mm/s.'},
+      ],check:'Multiplying this velocity by 0.005 s recovers negative 0.060 mm.'},
+    {kind:'number',label:'Edge frequency',unit:'kHz',value:48,abs:0.02,slips:[
+        {value:192,feedback:'Applying four-edge multiplication again quadruples the specified count.'},
+      ],prompt:'An encoder supplies 1,600 already decoded counts per revolution. Estimate the uniform edge frequency at 1,800 rpm.',hint:'The count specification already includes edge multiplication.',
+      solution:[
+        {text:'The shaft turns 30 times each second.'},
+        {text:'At 1,600 counts per turn the uniform rate is 48,000 per second, or 48 kHz.'},
+      ],check:'The mean interval between ideal edges is about 20.83 μs.'},
+  ],
+  assignment:{title:'Test a speed estimator near zero',brief:'A stage pitch is 1 μm per decoded count. At times 0, 2, 4, 6, 8 and 10 ms the unwrapped positions are 100, 100, 101, 101, 102 and 102 counts. Captured positive edges occurred at 3.1 and 7.1 ms. Assume uniform pitch and no lost motion. After 7.1 ms no further edge appears through 15.1 ms. A reciprocal estimate must expire once the last edge is at least 6 ms old.',
+    deliverables:['Calculate each two-millisecond speed and the ten-millisecond net estimate.','Compare the edge-period estimate and give its expiry time.','Explain which evidence could distinguish a stop from sub-count motion and specify an overrun diagnostic.'],
+    review:[
+        {text:'The five short-window speeds in mm/s are 0, 0.5, 0, 0.5 and 0. The net displacement is 2 μm over 10 ms, giving 0.20 mm/s.'},
+        {text:'The 4 ms edge interval indicates 0.25 mm/s between those edges. A finite counting window includes unknown fractional pitch at its endpoints, so the estimates can differ.'},
+        {text:'The last estimate expires at 13.1 ms. A quiet interval alone cannot distinguish rest, motion within one pitch and a failed signal.'},
+        {text:'Compare with an independent load-side measurement or a longer trace and record hardware overflow and illegal transitions. Preserve the time of the last trustworthy edge.'},
+      ]},
+  readings:[
+    {title:'Northwestern, quadrature decoding in software',url:'https://hades.mech.northwestern.edu/index.php/Quadrature_decoding_in_software',lookFor:'Check how a decoder handles a wrapping position count and the ambiguity of long read intervals.'},
+    {title:'Northwestern, quadrature clock conversion',url:'https://hades.mech.northwestern.edu/index.php/NU32v2:_Using_the_LS7183_Quadrature_Clock_Converter',lookFor:'Inspect the channel phase relationship and count multiplication alternatives.'},
+    {title:'University of Washington, gearmotor position control with an encoder',url:'https://faculty.washington.edu/chx/teaching/fbintro/control-in-practice/lab03-motor/',lookFor:'Follow the encoder reading into a position estimate and a feedback error.'},
+  ],
+} satisfies Week
