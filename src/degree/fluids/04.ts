@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Describing motion in a flow field',
   question:'A probe reports the same speed all afternoon. Can a fluid particle passing the probe still be accelerating?',
   goals:['Distinguish a particle history from a field at fixed coordinates.','Compute the local and convective parts of acceleration.','Interpret velocity gradients as expansion, shear and rotation.'],

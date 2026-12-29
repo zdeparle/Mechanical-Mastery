@@ -1,6 +1,8 @@
+import figures from '../figures/solids/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Compatibility and indeterminate bars',
   question:'A hanger is made slightly short. How much load does it carry before the machine is switched on?',
   goals:[

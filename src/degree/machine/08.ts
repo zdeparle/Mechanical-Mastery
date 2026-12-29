@@ -1,6 +1,8 @@
+import figures from '../figures/machine/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Fits, datums and compliant alignment',
   question:'Why might a carriage bind after a second guide is added, even though every measured shaft and bore is within size limits?',
   goals:['Determine signed fit limits at assembly and in operation.','Use independent constraints to locate a rigid component.','Estimate parasitic load from misalignment and size a compliant relief.'],

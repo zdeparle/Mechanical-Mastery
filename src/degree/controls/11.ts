@@ -1,7 +1,9 @@
+import figures from '../figures/controls/11'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Observers and output feedback',
 

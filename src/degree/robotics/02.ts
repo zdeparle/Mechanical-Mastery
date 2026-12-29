@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Frames, rotations and camera measurements',
   question:'A camera locates a target correctly in its own frame. How can the commanded robot position still be wrong?',
   goals:['Interpret the columns of a proper rotation and compose frame transforms.','Convert points, directions and tool offsets into a common reference frame.','Estimate a planar camera alignment from fiducials and test it with independent data.'],

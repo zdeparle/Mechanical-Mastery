@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case09'
+
+export default withDrive({
   id:'09', title:'Coordinate a drive, sensor and motion profile',
   question:'Why does a 600 mm image need more than 600 mm of travel, and where should the first exposure occur?',
   goals:['Fit acceleration ramps outside the field of interest.','Refer translating inertia and resistance to a drive torque.','Locate the optical midpoint of each exposure in the position record.'],
@@ -71,4 +74,4 @@ export default {
       t('The exposure advance is 20 µm. Trigger at 0.030 and 599.930 mm, with 5,999 intervals of 20 counts each. The first trigger is count 6 and the last is count 119,986. Opening follows each by 10 µm, so the first and last illuminated intervals are 0.040–0.060 and 599.940–599.960 mm. Both lie in cruise.'),
       t('Exposure travel is 20 µm. Finite jerk changes the area under each ramp for given acceleration limits. Reintegrate to ensure cruise begins early enough and the parking location still fits.')]),
   readings:[reading("MIT · Elements of mechanical design","https://www.ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/pages/lecture-notes/",'Compare the load-side free body with the torque seen by a drive.'),reading("MIT 2.007 · Design and manufacturing notes","https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/lecture-notes/",'Relate motion generation to transmission choices and physical layout.')]
-} satisfies Week
+} satisfies Week,study)

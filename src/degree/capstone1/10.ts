@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case10'
+
+export default withDrive({
   id:'10', title:'Set thermal, power and exposure limits',
   question:'A brighter lamp makes the revision marks legible. What evidence would show the same setting keeps the sheet within its thermal limit?',
   goals:['Translate exposure timing into duty fraction and power.','Separate optical power, absorbed power and electrical losses.','Estimate peak temperature rise over repeated cycles and state the model limits.'],
@@ -57,4 +60,4 @@ export default {
       t('Reader and motion constraints require 0.38 ms ≤ τ ≤ 25/54 ms. A 0.4630 ms setting would exceed the travel limit by 0.002 µm. Only the 0.40 ms setting has a jump estimate here. Confirm the assumed jump at that setting.'),
       t('A 30 s interval gives a modeled limiting peak near 1.74 K. Test local heating and cooling across the field, ambient range and repeated jobs before relying on that margin. A stalled lamp needs its own fault analysis.')]),
   readings:[reading("National Archives · Digitization Quality Management Guide","https://www.archives.gov/files/records-mgmt/policy/digitization-quality-mgmt-guide.pdf",'Identify which image checks should accompany an exposure change.'),reading("NASA · Technical requirements definition","https://www.nasa.gov/reference/4-2-technical-requirements-definition/",'Identify the conditions that must accompany a peak-value requirement.')]
-} satisfies Week
+} satisfies Week,study)

@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case07'
+
+export default withDrive({
   id:'07', title:'Defend a preliminary design',
   question:'Which calculations justify committing the next term to a moving bridge, and which claims must wait for a test?',
   goals:['Consolidate a candidate architecture into linked budgets.','Distinguish positive nominal margin from a robust range.','Make a review decision with specific conditions for continuing.'],
@@ -58,4 +61,4 @@ export default {
       t('The margins are 0.26 s, 10 lines/s and 1.6 µm. An average speed cannot establish a maximum trigger rate. Measure the shortest trigger interval and compare it with 1/530 s, about 1.887 ms. Record the longest exposure and bound file delays.'),
       t('Proceed conditionally to structural and interface studies. Keep the legibility trial, geometric error budget and heating check open. Revisit the area camera if the required exposure and feasible speed ranges cease to overlap.')]),
   readings:[reading("NASA · Systems engineering templates and review criteria","https://www.nasa.gov/reference/system-engineering-handbook-appendix/",'Look for the evidence a preliminary design review needs before detailed work.'),reading("MIT 2.007 · Design milestones","https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/assignments/",'Compare the timing of concept commitment with the evidence available at each milestone.')]
-} satisfies Week
+} satisfies Week,study)

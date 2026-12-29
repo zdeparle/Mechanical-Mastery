@@ -1,6 +1,8 @@
+import figures from '../figures/statics/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Virtual work and stability',
   question:'A straight toggle balances under compression. If the joint moves slightly sideways, will it return?',
   goals:[

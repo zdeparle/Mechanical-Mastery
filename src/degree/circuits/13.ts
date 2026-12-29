@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Sampling, logic and conversion',
   question:'How can a vibrating machine produce a clean 40 Hz peak in the recorded data while the actual motion is at 960 Hz?',
   goals:['Check voltage margins at a digital interface.','Relate a voltage interval to an integer code under an explicit conversion rule.','Predict an alias and place an analog filter before the information is lost.'],

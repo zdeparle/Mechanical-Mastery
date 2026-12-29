@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case11'
+
+export default withDrive({
   id:'11', title:'Treat hazards and single-point failures',
   question:'Two independent status lights show a valid position. Both read the same frozen encoder. What does their agreement tell you?',
   goals:['Trace an initiating event through a failed function to a consequence.','Estimate a fault travel envelope with explicit assumptions.','Show how a shared cause changes a redundancy argument.'],
@@ -57,4 +60,4 @@ export default {
       t('With the slowest allowed braking, the model gives a maximum travel of 5.5 + 55²/440 = 12.375 mm. At the most advanced starting point only 11 mm remains. Adding 1 mm requires 13.375 mm in this model, which exceeds available runway by 1.375 mm.'),
       t('Reconsider the permitted motion region and separate data validity from the motion report. Replay a frozen packet with advancing independent reference positions. Require invalid file status and explicit recovery. Escalate physical safeguarding and fault response for qualified review.')]),
   readings:[reading("NIOSH · Prevention through design","https://www.cdc.gov/niosh/ptd/process/index.html",'Identify an opportunity to remove exposure through the design itself.'),reading("NIOSH · Hierarchy of controls","https://www.cdc.gov/niosh/hierarchy-of-controls/about/",'Compare controls by how much they rely on a person remembering a step.'),reading("NIST · Redundant systems","https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",'Locate the independence assumption in a redundant-system model.')]
-} satisfies Week
+} satisfies Week,study)

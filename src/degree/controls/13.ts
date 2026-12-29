@@ -1,6 +1,8 @@
+import figures from '../figures/controls/13'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Disturbances, sensor noise and robustness',
 

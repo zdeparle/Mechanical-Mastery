@@ -1,6 +1,8 @@
+import figures from '../figures/fea/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Plane trusses and coordinate changes',
   question:'Why does a stiff axial member offer little resistance to some directions of motion at a joint?',
   goals:['Project nodal motion onto an inclined bar and recover signed force.','Construct and assemble a planar truss stiffness using a direction vector.','Identify mechanisms and sensitivity to nearly parallel supports.'],

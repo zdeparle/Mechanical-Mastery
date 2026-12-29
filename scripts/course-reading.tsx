@@ -1,4 +1,6 @@
 import katex from 'katex'
+import {Diagram} from '../src/degree/figures/Ink'
+import {DesignReading as DriveReading,ReviewMemo} from '../src/degree/project/drive/Reading'
 import {readingId} from '../src/degree/reading-id'
 import {deriveAt} from '../src/degree/derivations'
 import type {Application} from '../src/degree/algebra/check'
@@ -23,6 +25,8 @@ import type {DesignReview,Round} from '../src/degree/termReview/design'
 import {reviewUrl} from '../src/degree/termReview/record'
 import {pairedProblems} from '../src/degree/connections/pairs'
 import type {Pair} from '../src/degree/connections/types'
+import {Seminar,BookPlan} from '../src/degree/books/Seminar'
+import type {ReadingCheck,Companion} from '../src/degree/books/editions'
 import {courses,findCourse,terms,href,openingWeeks,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
 import {isDesign,scanner,fromLesson} from '../src/degree/project/brief'
@@ -108,11 +112,12 @@ function CaseLink({course,week}:{course:string,week:string}){
     <FieldPath course={course} week={week}/>
     {extra&&<a href={caseUrl(extra)}>Extended problem · {extra.title}</a>}</>
 }
-export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
+export function CourseReading({course:c,rows,items}:{course:Course,rows:WeekEntry[],items:Companion[]}){
   return <>
     <a href="/courses">All courses</a>
     <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
     <a href={entryPath(c.id)}>Check prerequisites</a>
+    <a href="#books">Reading list</a>
     {reviews.some(r=>r.course===c.id)&&<a href={sheetPath(c.id)}>Study sheet</a>}
     <a href={reviewUrl(c.term)}>Term {c.term} design review · {termReviews[c.term-1].title}</a>
     {isDesign(c.id)&&<a href={scanner}>Senior design notebook</a>}
@@ -124,6 +129,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
       <CaseLink course={c.id} week={r.id}/>
       {deriveAt(c.id,r.id)&&<a href={href(c.id,r.id)+'#derive'}>Derive a formula · {deriveAt(c.id,r.id)?.title}</a>}
     </div>)}
+    <BookPlan course={c.id} items={items}/>
     <PairLinks id={c.id}/>
     <p>Enable JavaScript to keep your work, compare attempts and sit an exam.</p>
   </>
@@ -216,7 +222,7 @@ function GuidedReading({tutorial:t,example:e}:{tutorial:Tutorial,example:Week['w
   </details>
 }
 
-export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial,problem?:Application}){
+export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial,problem?:Application,check?:ReadingCheck}){
   return <article className="flow degree static-course">
     <header className="stack">
       <a href={href(course.id)}>{course.title}</a><p className="mini">Term {course.term} / Week {w.id}</p>
@@ -228,6 +234,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
       {tutorial&&<a href={'#guide-'+tutorial.example}>Try example {tutorial.example} step by step</a>}
       <a href="#problems">Problem set</a>
       {problem&&<a href="#derive">Derive a formula</a>}
+      {check&&<a href="#textbook">Textbook study</a>}
       <CaseLink course={course.id} week={w.id}/>
       {reviews.some(r=>r.course===course.id)&&<a href={sheetPath(course.id,w.id)}>Study sheet · Week {w.id}</a>}
       <a href="#assignment">Take-home assignment</a><a href="#readings">Further reading</a>
@@ -237,14 +244,19 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
       <details><summary>What should I know first?</summary><ul>{w.needs.map(goal=><li key={goal}>{goal}</li>)}</ul></details>
     </section>
     {w.sections.map((s,i)=><section className="stack" id={readingId(course.id,w.id,i)} key={s.title}>
-      <h2>{s.title}</h2><Steps rows={s.steps}/>
+      {i===0&&w.drive&&<p className="mini">Machine design · Shigley’s</p>}
+      <h2>{s.title}</h2>{i===0&&<DriveReading unit={w}/>}
+      <Diagram item={w.figures?.[`section-${i+1}`]} folio={'Fig. '+w.id+'.'+(i+1)}/>
+      <Steps rows={s.steps}/>
       {w.onPaper?.after===s.title&&<OnPaper item={w.onPaper}><Steps rows={w.onPaper.steps}/></OnPaper>}
     </section>)}
+    {check&&<Seminar course={course.id} check={check}/>}
     <section id="examples" className="flow">
       <h2>Worked examples</h2>
       {w.worked.map((e,i)=><section key={e.title} id={'example-'+(i+1)} className="head-rule stack">
         <div className="stack" id={tutorial?.example===i+1?'guide-'+tutorial.example:undefined}>
           <p className="mini">Example {i+1}</p><h3>{e.title}</h3><p>{e.prompt}</p>
+          <Diagram item={w.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
           {tutorial?.example===i+1&&<GuidedReading tutorial={tutorial} example={e}/>}
         </div>
         <details><summary>Work through the steps</summary><Steps rows={e.steps}/><p>{e.check}</p></details>
@@ -254,10 +266,12 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
       <div className="stack"><h2>Problem set</h2><p>Work on paper. Keep the units and assumptions with your calculation.</p></div>
       {w.practice.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
         <h3>Problem {i+1}</h3><p>{q.prompt}</p>
+        <Diagram item={w.figures?.[`problem-${i+1}`]} folio={'Fig. P'+(i+1)}/>
         {q.math&&<Formula value={q.math}/>}
         {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
         <details><summary>Hint</summary><p>{q.hint}</p></details>
         <details><summary>Show solution</summary>
+          <Diagram item={w.figures?.[`solution-${i+1}`]} folio={'Solution P'+(i+1)}/>
           <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
           <Steps rows={q.solution}/><p>{q.check}</p>
         </details>
@@ -279,6 +293,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
     </section>}
     <section id="assignment" className="stack head-rule">
       <p className="mini">Take-home assignment</p><h2>{w.assignment.title}</h2><p>{w.assignment.brief}</p>
+      <Diagram item={w.figures?.assignment} folio="Assignment"/><ReviewMemo unit={w}/>
       <ol>{w.assignment.deliverables.map(item=><li key={item}>{item}</li>)}</ol>
       {isDesign(course.id)&&<>
         <details><summary>Scanner requirements R1–R7</summary><Requirements/></details>

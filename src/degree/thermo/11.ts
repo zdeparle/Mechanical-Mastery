@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Isentropic efficiency and component losses',
   question:'Why is actual work in the numerator for a turbine and in the denominator for a compressor?',
   goals:['Construct an isentropic reference outlet at a specified exit pressure.','Use turbine, compressor and nozzle efficiencies in the correct direction.','Separate fluid losses from motor and transmission losses.'],

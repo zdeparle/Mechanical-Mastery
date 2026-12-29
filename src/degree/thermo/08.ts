@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Mixing, heat exchangers and transient filling',
   question:'Why can an insulated receiver fill with gas hotter than the supply, even when there is no heater?',
   goals:['Use mass and energy balances for mixing streams with consistent reference states.','Compare a whole exchanger boundary with one around a single stream.','Derive the ideal filling temperature of an initially evacuated tank.'],

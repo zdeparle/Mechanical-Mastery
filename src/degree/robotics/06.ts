@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Jacobians, rates and singularities',
   question:'Why does a modest horizontal tool speed demand rapidly increasing elbow speed near an extended pose?',
   goals:['Construct a translational Jacobian by geometry and differentiation.','Distinguish a singular pose from a full-rank pose limited by joint speed.','Use singular values and actual actuator bounds to assess directional capability.'],

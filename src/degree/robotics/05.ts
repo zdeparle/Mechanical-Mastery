@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Inverse kinematics and branch selection',
   question:'Both endpoint solutions obey the joint limits. Can a continuous branch of the arm pass through a forbidden angle in between?',
   goals:['Derive both inverse solutions of a two-link planar arm.','Separate numerical roundoff from a target outside physical reach.','Select a continuous allowed branch and investigate interior angle extrema.'],

@@ -80,7 +80,7 @@ test('the final design review accepts an equivalent length and carries the decis
   await p.locator('#assignment-work').fill(draft)
   await p.getByRole('link',{name:'Week 14 timetable'}).click()
   await p.reload()
-  await expect(capstone).toContainText('1 of 4 tried · 1 correct on the first try without help')
+  await expect(capstone).toContainText('1 of 6 tried · 1 correct on the first try without help')
   await capstone.getByRole('link',{name:'Continue assignment'}).click()
   await expect(p.locator('#assignment-work')).toHaveValue(draft)
   expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)

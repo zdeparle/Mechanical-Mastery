@@ -1,6 +1,8 @@
+import figures from '../figures/solids/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Circular shafts in torsion',
   question:'How can a lighter drive shaft carry the same torque with less twist?',
   goals:['Construct a signed torque diagram from the loads on a transmission.','Derive the elastic stress field and twist for a solid or hollow circular shaft.','Choose a section by checking shear, angular displacement and mass independently.'],

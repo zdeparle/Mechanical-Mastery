@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Rolling and angular momentum',
   question:'If a spool is pulled to the right, can friction also point to the right?',
   goals:[

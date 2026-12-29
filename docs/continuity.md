@@ -155,6 +155,12 @@ A saved attempt has its own ID, course, form and edition. The [paper lookup](../
 
 To exercise a transition, build the two commits separately and keep their output folders. In the newer checkout, use `node --import tsx scripts/check-exam-upgrade.ts /path/to/earlier/dist /path/to/newer/dist`. The first test pair uses the computing midterm before and after its stopping-rule revision. Use a different fixture when testing a different change. The check serves both builds in succession on a private loopback address, disconnects twice, compares a draft including its flag and notes, and verifies submission from two tabs and the original grade after another sitting.
 
+### A textbook in the same browser
+
+A local textbook stays outside the account. The [file selector](../src/degree/books/Locator.tsx) checks the PDF header, creates a browser object URL and keeps that URL in the page’s memory by book. The link can follow the same book from week to week inside the app. **Forget this PDF** revokes the URL. Changing profiles, clearing the desk or leaving the page revokes the links, including a selection still being opened. Reloading starts with no book connected. An open viewer may retain a copy until closed.
+
+Neither the PDF nor its file name, object URL or page override goes into a workspace entry, export, study record, upload queue or service worker cache. The public syllabus contains ordinary bibliographic references and page numbers. The browser tests use a synthetic file and check for outgoing writes, persistent storage, revocation and reset on reload.
+
 ### Checking storage for long courses
 
 Run `node --import tsx scripts/check-study-size.ts` to build a private, in-memory test set. The command uses the published course indexes and generated text. It makes no network calls, creates no accounts and uses no personal information. It validates an export, uploads batches into a temporary journal, then checks every returned revision through the same paging logic used by the server.

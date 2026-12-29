@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Closed-system paths and energy accounting',
   question:'Two gas samples reach the same final pressure and volume. Can one deliver more work along the way?',
   goals:['Derive work for isothermal and polytropic paths.','Relate constant-pressure heat to enthalpy under stated assumptions.','Diagnose incompatible endpoint and path specifications.'],

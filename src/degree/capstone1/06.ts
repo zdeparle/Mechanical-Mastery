@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case06'
+
+export default withDrive({
   id:'06', title:'Choose a concept under changing priorities',
   question:'The bridge wins the team vote. What change in the archive’s priorities would reverse that result?',
   goals:['Score feasible options against disclosed outcome scales.','Find a ranking reversal analytically.','Compare a ranking gap with uncertainty and the value of the next test.'],
@@ -77,4 +80,4 @@ export default {
       t('At adverse service ratings the service advantage shrinks to 14. The lower gap is 34w − 20, minimized at 0.55 with value −1.3. The adverse ratings tie at w = 20/34 ≈ 0.588. Above that weight the bridge leads even with the full stated rating errors. At w = 0.55 a strict lead requires a service advantage greater than 20(0.45)/0.55 ≈ 16.36 points.'),
       t('Carry the bridge as the reference candidate while retaining the revised area concept. Run a paired service study and a separate reader check. Return to the archive for a trade decision if the measured gap still changes sign.')]),
   readings:[reading("MIT · Product design and development notes","https://live.ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/lecture-notes/",'Examine how concept selection is connected to customer measures.'),reading("NASA · Technical risk management","https://www.nasa.gov/reference/6-4-technical-risk-management/",'Identify the specific uncertainty that could change the choice.')]
-} satisfies Week
+} satisfies Week,study)

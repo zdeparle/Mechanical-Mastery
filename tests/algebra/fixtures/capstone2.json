@@ -1,15 +1,55 @@
 [
   {
+    "week": "01",
+    "equivalent": "(n*p/C-m*q/D)/(m*q/D)"
+  },
+  {
+    "week": "02",
+    "equivalent": "(A-u-e)-(B+u+e)-L"
+  },
+  {
     "week": "03",
     "equivalent": "(P*(h-r)-T*(h-b))/(h-r)"
+  },
+  {
+    "week": "04",
+    "equivalent": "(3*A+6*B-C)/8-(3*A+C)/4"
   },
   {
     "week": "05",
     "equivalent": "u*u-m*w*w/(m+M)-m*M*a*a/(m+M)^2"
   },
   {
+    "week": "06",
+    "equivalent": "(b-v-(o+d))-(a+u)"
+  },
+  {
+    "week": "07",
+    "equivalent": "(T-s-3*c-a*(2*N+R))/(R+2*N)"
+  },
+  {
+    "week": "08",
+    "equivalent": "(B+u)-(A-u)-f*(C-A)"
+  },
+  {
+    "week": "09",
+    "equivalent": "T^2*(2*a+j*T)/8"
+  },
+  {
     "week": "10",
     "equivalent": "(c*(v-u)+h*(x-y))/(c*h*P)"
+  },
+  {
+    "week": "11",
+    "equivalent": "((C-A)+(B-D))/(2*w-2*u)"
+  },
+  {
+    "week": "12",
+    "equivalent": "(n-a-b-d)/((c-d)+(n-d-b-a))"
+  },
+  {
+    "week": "13",
+    "equivalent": "(M-H-p*M)/(g+B*f+B*f*r)"
   },
   {
     "week": "14",

@@ -1,7 +1,9 @@
+import figures from '../figures/fea/07'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Two-dimensional elasticity and model choice',
   question:'A thin sheet and the middle of a long tunnel have the same cross section. Why do their two-dimensional stiffness matrices differ?',
   goals:['Relate planar displacement gradients to engineering strains.','Choose between plane stress and plane strain from out-of-plane conditions.','Convert boundary traction and thickness into consistent work and reaction units.'],

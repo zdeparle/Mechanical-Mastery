@@ -1,6 +1,8 @@
+import figures from '../figures/controls/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Sampled-data control and discrete stability',
 

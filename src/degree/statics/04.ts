@@ -1,6 +1,8 @@
+import figures from '../figures/statics/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Planar supports and rigid-body equilibrium',
   question:'A carriage moves beyond the last support. When must the first support start pulling downward?',
   goals:[

@@ -1,6 +1,8 @@
+import figures from '../figures/machine/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Clutches, brakes and thermal duty',
   question:'A brake holds the rated torque on its first stop. What evidence is needed before specifying a stop every few seconds?',
   goals:['Obtain the torque radius from a stated contact pressure distribution.','Balance impulse and energy through braking or clutch engagement.','Predict the long-run peak temperature of a periodically heated lump.'],

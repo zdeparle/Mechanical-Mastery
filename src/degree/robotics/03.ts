@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Twists, screw axes and rigid motion',
   question:'The wrist origin travels on a circle while the tool rotates about a fixed hinge. Why might the linear part of its spatial twist be zero?',
   goals:['Compute point velocities from angular velocity and a reference velocity.','Express a fixed screw axis and distinguish spatial from body twist coordinates.','Construct a finite rotation about an offset axis and verify its fixed points.'],

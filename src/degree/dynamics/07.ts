@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Accelerations and moving frames',
   question:'An encoder sees a point of zero speed on a rotating wheel. Does that make it a valid fixed pivot for an acceleration calculation?',
   goals:['Compute acceleration differences on a planar rigid body.','Apply the transport theorem to a block moving in a translating and rotating slot.','Validate a linkage calculation against the second derivative of its position constraint.'],

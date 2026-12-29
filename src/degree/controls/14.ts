@@ -1,6 +1,8 @@
+import figures from '../figures/controls/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Servo design and independent acceptance tests',
 

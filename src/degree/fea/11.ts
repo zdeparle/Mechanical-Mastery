@@ -1,6 +1,8 @@
+import figures from '../figures/fea/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Heat conduction and boundary fluxes',
   question:'A thermal model balances all watts yet predicts the wrong peak temperature. Which discretization or boundary choice could explain it?',
   goals:['Construct a conduction element and its heat-generation vector.','Assemble prescribed temperature, applied heat rate and convection conditions.','Check a steady result against a resistance network and a distributed-source benchmark.'],

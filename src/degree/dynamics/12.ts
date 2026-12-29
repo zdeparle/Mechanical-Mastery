@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Spatial rotation and gyroscopic reactions',
   question:'A flywheel spins at constant speed while its support turns. Why can one bearing unload as the other carries more force?',
   goals:['Compute angular momentum from principal inertias and angular velocity components.','Use a rotating derivative to derive the spatial moment equations.','Predict a gyroscopic couple and resolve it into a signed pair of support loads.'],

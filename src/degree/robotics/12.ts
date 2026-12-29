@@ -1,7 +1,9 @@
+import figures from '../figures/robotics/12'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Tracking, compliance and force control',
   question:'A robot follows a free-space trajectory closely but pushes too hard when a surface is a millimetre higher than expected. What should the controller regulate?',
   goals:['Derive ideal tracking error dynamics with feedforward and feedback terms.','Predict equilibrium force from robot and environment stiffness.','Allocate compatible motion and contact objectives and test their assumptions.'],

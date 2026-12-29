@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Mobile bases, odometry and alignment',
   question:'The base has stopped within its position tolerance. Is a wrist reaching half a metre from it aligned closely enough to engage a fixture?',
   goals:['Recover chassis speed and yaw rate from two wheel measurements.','Integrate straight and curved motion with an explicit no-slip assumption.','Propagate base orientation error to the tool and compare it with a measured reference.'],

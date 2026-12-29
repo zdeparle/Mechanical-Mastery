@@ -1,6 +1,8 @@
+import figures from '../figures/statics/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Spatial supports and three-dimensional equilibrium',
   question:'A cable holds a hatch open. How can moving a tool leave the cable tension unchanged but overload a hinge?',
   goals:[

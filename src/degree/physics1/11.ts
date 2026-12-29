@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Gravity, orbits and escape',
   question:'A probe flies sideways below circular speed. How close to the surface will it come on the next pass?',
   goals:[

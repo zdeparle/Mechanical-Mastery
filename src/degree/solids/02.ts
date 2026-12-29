@@ -1,7 +1,9 @@
+import figures from '../figures/solids/02'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Strain and elastic response',
   question:'Two displacement instruments disagree on the stiffness of one specimen. Which part of the test is each measuring?',
   goals:[

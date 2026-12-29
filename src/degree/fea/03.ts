@@ -1,7 +1,9 @@
+import figures from '../figures/fea/03'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Virtual work and the axial element',
   question:'Why can a bar with piecewise constant element stress give accurate motion even though its stress gradient is wrong inside each element?',
   goals:['Move from local equilibrium to a weak statement with boundary work.','Derive stiffness and loading from displacement shape functions.','Recognize which results a two-node bar can reproduce exactly.'],

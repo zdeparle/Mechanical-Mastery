@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Oscillations and resonance',
   question:'Does the frequency measured after a tap predict the largest displacement under a steady periodic force?',
   goals:[

@@ -65,6 +65,28 @@ The contents number sections from the top of the current lesson. As you scroll, 
 
 In [Fluid Mechanics, week three](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/fluids/03#idea-4), the new gate problem comes second, immediately after the pressure integral. Its address ends in `#idea-4`. The buoyancy argument that used to come second keeps its original `#idea-2` address. A link written in a notebook before the edit still takes the reader to buoyancy.
 
+## Textbook study
+
+Start with the [Calculus II reading list](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2#books). Follow Week 1 to the connection between integration by parts and electrical work. First decide which quantity is being accumulated. Can a meter multiply the final voltage by the entire delivered charge? Write out the energy balance before opening **Compare your reasoning**.
+
+A syllabus links to a passage for each week. The author, edition, numbered section and printed pages identify the reference. The PDF page counts the front matter in the copy used for the check. Check the printed page when using a different scan. Each exercise supplies its own data. A reading question is ungraded. Opening its explanation leaves the first attempt at a graded question untouched.
+
+The 448 applications outside senior design draw on fourteen titles. The choice depends on the method a student needs that week. In Physics I, for instance, an introductory passage on slopes supports a calculus-based comparison of the average and final speeds. In [Controls](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/01#textbook), a sensor bias explains how a pen servo can miss its target while the voltage error reads zero. The two [design courses](senior-design.md#the-drive-through-the-project) pair each passage with a worked case, a calculation and a decision about a scanner.
+
+**Read alongside my PDF** lets a student select a local copy and change the page number sent to a new browser tab. A viewer may ignore the page hint. **Forget this PDF** removes the link from the course. Close any separate viewer tab on a shared machine. Section references and application questions remain available with scripting disabled.
+
+### Drawings beside problems
+
+In [the reversing truss](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/07#example-3), trace the force from joint D across the top bar to the cable before revealing the solution. In [the hatch calculation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/07#assignment), read both water depths from the same surface and draw the outside pressure separately.
+
+Use **Enlarge diagram** on a phone or with a keyboard. Focus the drawing to move across it with the arrow keys. The print sheet includes the setup drawings with the relevant problems. A construction that would answer a question belongs in the solution.
+
+### Editing and verification
+
+Edit the application in [the weekly reading files](../src/degree/books/checks) or the design case in [the drive sequence](../src/degree/project/drive). For diagrams, use [the drawing primitives](../src/degree/figures/Ink.tsx). Each item belongs to a numbered example, question, solution or reading, or to the assignment. Indices start at one. A text description must convey the relevant geometry, dimensions, directions and constraints. Use a separate broken line or symbol where color would otherwise be the only distinction.
+
+Run `npm run courses:index`, then `npm run check`. [The indexer](../scripts/book-index.ts) checks the edition, page offsets, sequence and distinct prompts. It cannot establish whether a passage teaches the right idea. Check that against the book and independently solve the question. [The rendered page check](../scripts/check-static-books.ts) follows each syllabus entry, confirms the section, edition, printed page and viewer number, and checks the drawings and folded explanations in the script-free reader. Use [the browser tests](../tests/browser/bookStudy.spec.ts) to exercise local file selection, keyboard access and clean printing.
+
 ## Try it on paper
 
 In each course, four lessons have a short ungraded calculation. Use **Try it on paper** on the syllabus or in that week’s contents. Each prompt asks for a decision before you see the solution. The last step checks the result by another method, a physical bound or a special case. For example, in [the rolling drum](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/09#on-paper), compare the work done at the free end of a cord with the sum of translational and rotational work at the center.
@@ -99,7 +121,7 @@ The [guide index](../src/degree/tutorials.ts) lists the lesson, example number a
 
 A [carriage moves under a decaying envelope](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#derive). The velocity crosses zero twice in a cycle. Will the carriage be back at its starting point at the end? Write the displacement as an integral, then reduce it to an expression in the supplied symbols. Check the units, the sign and what happens when the damping becomes small.
 
-There are 156 problems, one in every week of Calculus II and Physics I and four in each of the other 32 subjects. Later tasks include [finding a point load from two measurements](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/solids/08#derive), [comparing saturated controllers](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/09#derive) and [establishing a margin between instrument readings](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/14#derive). A blank printable copy gives the data, target quantity and space for working. The worked derivation is available with scripting disabled.
+There are 476 formula problems. Each week of every subject includes one. Later tasks include [finding a point load from two measurements](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/solids/08#derive), [comparing saturated controllers](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/09#derive) and [establishing a margin between instrument readings](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/14#derive). A blank printable copy gives the data, target quantity and space for working. The worked derivation is available with scripting disabled.
 
 Use the listed case-sensitive letters without units. Enter just the expression. Use `*` for multiplication, `/` for division, parentheses to group a denominator and `^` for integer powers. For example, `F/(m*a)` compares a force to the product of mass and acceleration. On a phone, use the symbol buttons to insert a letter or replace a selection. The typeset preview shows how the expression was read. You can keep a separate record of your argument under **Write out the steps**. The site checks only the expression.
 

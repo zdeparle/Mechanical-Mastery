@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Operational amplifiers and sensor gain',
   question:'A strain signal needs a hundredfold increase. Why can a circuit with the correct resistor ratio report a perfectly flat trace?',
   goals:['Derive closed-loop gain using current balance at the input.','Check input range, output swing and speed before trusting the result.','Refer common-mode response and offset to an equivalent input error.'],

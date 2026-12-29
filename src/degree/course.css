@@ -173,6 +173,7 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .design-requirements>div p{margin-top:.2rem}
 @media print{
   .study-print .design-reference:not(:first-child),.study-print .design-page{break-before:page}
+  .study-print [data-full-brief]{font-size:10pt;line-height:1.28}
   .study-print .design-requirements{display:block}
   .study-print .design-requirements>div{border-top:.5pt solid #888;padding:7pt 0}
   .study-print .design-requirements>p{padding:0 0 8pt}

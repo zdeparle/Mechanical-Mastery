@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'First-order transients and switching',
   question:'A displacement reading is consistently low when the controller polls quickly. How long must the signal settle before the next sample?',
   goals:['Obtain a time constant from the network seen by a storage element.','Solve an RC or RL response from its initial and steady values.','Translate a specified error band into a minimum settling time.'],

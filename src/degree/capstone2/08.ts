@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case22'
+
+export default withDrive({
   id:'08', title:'Test accuracy and repeatability across the field',
   question:'Three repeated scans agree to a few micrometres. What if all three put the same corner in the wrong place?',
   goals:['Separate signed bias, repeatability and maximum error.','Compare fixed and reseated trials across a field.','Make a guarded decision at every required point.'],
@@ -57,4 +60,4 @@ export default {
       t('The first two edge intervals are 71–81 and 75–85 µm, both unresolved. The last spans 82–92 µm and establishes a violation. The block cannot pass.'),
       t('The fixed edge difference suggests a stable mapping pattern. Rotate the chart with a known coordinate transform and track mark identities. An artifact-specific defect follows its mark. A scanner-specific distortion stays at the same tray coordinate. Use an independent chart to challenge any apparent symmetry. For the common run shift, compare repeated fixed placements with independent reseatings. Keep the original failure attached to B2.')]),
   readings:[reading("NIST · Analysis of bias","https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc45.htm",'Distinguish a persistent location error from random repeat variation.'),reading("NIST · Measurement process characterization","https://www.itl.nist.gov/div898/handbook/toolaids/pff/mpc.pdf",'Plan an experiment separating repeatability from variation between setups.')]
-} satisfies Week
+} satisfies Week,study)

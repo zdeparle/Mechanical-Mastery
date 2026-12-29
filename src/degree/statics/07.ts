@@ -1,7 +1,10 @@
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
+import figures from '../figures/statics/07'
+
 export default {
+  figures,
   id:'07', title:'Trusses by joints and sections',
   question:'A diagonal truss member carries zero force in a balanced test. What happens when the load moves to the next panel?',
   goals:[

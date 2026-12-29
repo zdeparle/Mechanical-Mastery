@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Heat, boundary work and the first law',
   question:'Gas in a sealed cylinder gains internal energy while it loses heat to the room. What must be happening at its boundary?',
   goals:['Give heat and work consistent signs for a named closed system.','Integrate a pressure trace to find moving-boundary work.','Close an energy balance with thermal, mechanical and kinetic terms.'],

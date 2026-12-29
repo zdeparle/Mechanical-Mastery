@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Rolling and impending slip',
   question:'A horizontal pull acts on a spool. Can the ground friction reverse even though the pulling direction stays fixed?',
   goals:['Distinguish rolling velocity compatibility from the friction inequality.','Compute the friction required by an assumed no-slip motion.','Switch to sliding dynamics when a surface cannot supply that friction.'],

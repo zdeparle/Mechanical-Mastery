@@ -1,6 +1,8 @@
+import figures from '../figures/statics/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Force vectors and lines of action',
   question:'A puller must deliver 900 N along a guide. Which anchor will keep the side load within the guide’s limit?',
   goals:[

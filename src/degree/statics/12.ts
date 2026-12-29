@@ -1,6 +1,8 @@
+import figures from '../figures/statics/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Wedges, screws and belt drives',
   question:'Will a loaded wedge stay in place when the operator lets go, or must a drive hold it?',
   goals:[

@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case03'
+
+export default withDrive({
   id:'03', title:'Measure the present process and its uncertainty',
   question:'Review time dropped by nine seconds on Tuesday. Did the process improve, or did Tuesday bring easier drawings?',
   goals:['Choose the job as the unit of observation.','Estimate a paired improvement with its sampling uncertainty.','Keep timing bounds, repeatability and case mix separate.'],
@@ -57,4 +60,4 @@ export default {
       t('With faint fraction f the mean is 82 + 52f. The mean reaches 90 s at f = 8/52 = 2/13. If every job took its class mean, 36 jobs could include at most five faint sheets. Five would use 3212 s and six would use 3264 s against 3240 s available. One faint observation cannot support a precise class estimate.'),
       t('Record separate job identifiers, attempts, event definitions and reviewer order. Sample across multiple shifts, deliberately include faint cases and reserve a later consecutive queue for comparison. For each class record elapsed time to final acceptance and count every failed attempt under its original sheet. Report unresolved sheets separately. A lower mean obtained by abandoning difficult cases cannot establish the service requirement.')]),
   readings:[reading("NIST · Controlling measurement processes","https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",'Decide which repeat measurements could reveal changes over time.'),reading("NIST · Analysis of bias","https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc45.htm",'Identify one error a longer series of repetitions would leave intact.')]
-} satisfies Week
+} satisfies Week,study)

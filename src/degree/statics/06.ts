@@ -1,6 +1,8 @@
+import figures from '../figures/statics/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Centroids and distributed loading',
   question:'A gate widens toward the surface while the water pressure increases toward the bottom. Where will the combined force act?',
   goals:[

@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Coordinates and path constraints',
   question:'A motor takes in cable at constant speed. Why can the carriage accelerate as it approaches a guide?',
   goals:['Choose independent coordinates for a constrained mechanism.','Differentiate a length constraint twice without dropping the geometric term.','Decide whether a commanded trajectory is compatible with a taut cable or a rigid link.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Drive torque and bearing loads through a cycle',
   question:'An indexing drive turns at constant speed. When must the motor absorb power, and when do its bearings see the largest load?',
   goals:['Build an inverse dynamics model of a rotating crank and a translating slotted yoke.','Reconstruct shaft torque, pin force and bearing reaction at every crank angle.','Check instantaneous power and distinguish peak, mean and root-mean-square torque.'],

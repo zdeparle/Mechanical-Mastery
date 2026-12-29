@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Mass distribution and inertia',
   question:'Two rotors have identical mass and the same center of mass. Can they require different torques for the same spin-up?',
   goals:['Compute a mass moment of inertia by direct integration and by adding or removing components.','Move an inertia between parallel axes using the mass center.','Distinguish a static balance correction from an inertia calculation.'],

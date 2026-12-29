@@ -1,6 +1,8 @@
+import figures from '../figures/solids/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Flexure and composite sections',
   question:'A bonded strip has two materials of equal thickness. Where does the axial strain vanish when it bends?',
   goals:['Derive the flexure law using strain compatibility and section equilibrium.','Locate the elastic neutral axis of a layered beam and recover the actual stress on both sides of a bond.','Check limits on both faces when the material or the cross section is asymmetric.'],

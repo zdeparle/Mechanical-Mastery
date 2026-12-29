@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Potential energy and stability',
   question:'A bead has enough energy to reach the height of a loop. Will it stay on the track all the way around?',
   goals:[

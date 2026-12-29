@@ -7,6 +7,7 @@ import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
 import {checkWordRule} from '../src/degree/unitWords'
 import {publishedAddresses} from './reading-addresses'
+import {indexBooks} from './book-index'
 import {indexFieldNotes} from './field-index'
 import {indexTermReviews} from './term-index'
 import {indexConnections} from './connection-index'
@@ -27,7 +28,7 @@ for(const [s,old] of Object.entries(questionsBefore)){
 }
 const target='src/degree/editions.ts'
 const text=JSON.stringify
-let exercises=0,equations=0,examples=0,readings=0,programs=0
+let exercises=0,equations=0,examples=0,readings=0,programs=0,diagrams=0,illustratedWeeks=0
 const records:string[]=[]
 const topics:string[]=[]
 const onPaper=new Set<string>()
@@ -104,6 +105,20 @@ for(const course of courses){
     assert.equal(row.id,weekId(index))
     assert.equal(row.title,openingWeeks[id][index],id+' syllabus differs from week '+row.id)
     assert(row.title&&row.question&&row.goals.length>=2&&row.needs.length&&row.sections.length>=2&&row.worked.length>=2&&row.practice.length>=3&&row.readings.length,dir+'/'+file)
+    if(row.figures){
+      const drawings=Object.entries(row.figures)
+      assert(drawings.length,id+'/'+file+' has no diagrams')
+      illustratedWeeks++
+      for(const [place,fig] of drawings){
+        const where=id+'/'+row.id+' '+place
+        const [group,n]=place.split('-')
+        const max=group==='section'?row.sections.length:group==='example'?row.worked.length:row.practice.length
+        assert(place==='assignment'||(/^(?:example|problem|solution|section)-[1-9]\d*$/.test(place)&&Number(n)<=max),where)
+        assert(fig&&fig.name.trim()&&fig.description.trim().length>=32&&fig.lines,where)
+        assert(Number.isFinite(fig.height)&&fig.height>=50&&(fig.width??420)>=240,where)
+        diagrams++
+      }
+    }
     for(const part of row.sections){assert(part.title&&part.steps.length>=2);steps(part.steps)}
     if(row.onPaper){
       const q=row.onPaper
@@ -541,3 +556,4 @@ await indexDerivations(process.argv.includes('--write'))
 await indexConnections(process.argv.includes('--write'),exercise)
 await indexTermReviews(process.argv.includes('--write'),exercise,steps,math)
 await indexFieldNotes(process.argv.includes('--write'))
+await indexBooks(process.argv.includes('--write'),{diagrams,illustratedWeeks})

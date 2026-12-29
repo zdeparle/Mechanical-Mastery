@@ -1,6 +1,8 @@
+import figures from '../figures/statics/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Area moments and principal axes',
   question:'If a section has its centroid at the origin, can a diagonal axis still be much weaker than either drawing axis?',
   goals:[

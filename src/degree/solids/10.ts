@@ -1,6 +1,8 @@
+import figures from '../figures/solids/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Stress transformation and principal planes',
   question:'A seam can be placed at several angles through a loaded plate. Which orientation limits both opening and sliding?',
   goals:['Resolve a stress tensor into the normal and tangential traction on an oriented plane.','Find principal values and their directions using a quadrant-aware angle.','Distinguish maximum in-plane shear from absolute maximum shear under plane stress.'],

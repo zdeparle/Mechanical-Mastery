@@ -1,6 +1,8 @@
+import figures from '../figures/statics/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Particle equilibrium and cable networks',
   question:'A pair of suspended instrument boxes share one horizontal tie. Can both stay at their marked positions after a payload change?',
   goals:[

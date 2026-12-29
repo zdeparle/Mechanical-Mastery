@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Size a cooling loop',
   question:'A cooling loop meets its total flow requirement. Can one branch still be starved while the other carries more water than it needs?',
   goals:['Translate thermal demand into branch flow requirements.','Reduce a parallel network and solve the coupled pump duty.','Check a degraded condition and specify measurements that could reject the design.'],

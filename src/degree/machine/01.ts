@@ -1,7 +1,9 @@
+import figures from '../figures/machine/01'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Requirements, duty and concept selection',
   question:'A team asks for a faster carriage with repeatable stops. How would you turn that request into a testable design decision?',
   goals:['Separate nonnegotiable operating constraints from preferences and tentative solutions.','Translate a cycle description into a motion profile, peak demand and life exposure.','Compare feasible concepts and test whether the ranking survives a change in priorities.'],

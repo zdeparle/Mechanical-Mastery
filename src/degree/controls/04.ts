@@ -1,6 +1,8 @@
+import figures from '../figures/controls/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Transient response and steady tracking error',
 

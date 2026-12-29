@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Control volumes and conservation of mass',
   question:'A tank fills while both outlet meters show steady flow. What must the supply meter read, and when can a volume balance mislead you?',
   goals:['Place a control surface and assign the signed mass flux through it.','Use a density-weighted area integral when speed varies across a section.','Relate the integral balance to local continuity and moving boundaries.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Systems, impulse and collisions',
   question:'Two carts leave a collision with less kinetic energy. What can their force records tell you about the missing energy?',
   goals:[

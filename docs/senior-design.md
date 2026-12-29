@@ -4,6 +4,18 @@ A clerk indexes the drawing. A technician reads it. A custodian has to account f
 
 Begin with [the project charter](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1/01) or [the second-term build record](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/01). These are project courses within a self-study sequence. The people, specifications and measurements are fictional. Work with the supplied facsimile scenarios and simulated records. The exercises require no purchases, powered tests, access to an archive or personal information.
 
+## The drive through the project
+
+How does a change at the motor show up on a scanned image? Each week starts with one machine design question. The sequence uses Richard G. Budynas and J. Keith Nisbett, *Shigley’s Mechanical Engineering Design*, 11th edition, McGraw Hill, 2020. It draws from all twenty chapters in the order the project raises the questions. The [first-term reading list](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1#books) and [second-term reading list](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2#books) link to the relevant sections.
+
+In the first term, turn the archive’s workload into a drive specification. Work back from the carriage to a screw, belt or gear, then follow the reactions into the bearings and bridge. Compare the effects of shaft twist, braking, fits and support assumptions. Revisit the original service requirement when a satisfactory part still gives an unsatisfactory scan.
+
+In the second term, check how the assembly changes under heat, slip, repeated loading and manufacturing variation. Separate material properties from fixture compliance. Track the changes to preload, contact stress, fatigue and bearing life. Bring belt stretch and shaft rotation into [one position budget](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone2/14#problem-5) before making a release recommendation.
+
+For a first example, read [how the tooth force loads the bearings](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1/06#idea-5). Mark the pitch point and the line of action. Which component can produce torque? Work the example, then solve problem 5 from the new givens. Problem 6 changes the design condition. Add the effect on your bearing choice to the notebook.
+
+The examples, figures and problems use original scenarios. A trial dimension belongs to its question. Record the configuration before using a result elsewhere. Physical performance still needs test evidence. The [calculation checks](../tests/weekly/drive.test.ts) use an independent expression or unit conversion for each design problem. The notebook includes a source reference and a prompt beside each decision.
+
 ## Keep the design record
 
 Your original predictions, forecasts and reports are searchable in the notebook and included in the personal text download. A forecast can be a draft until you open the next trial. The notebook then uses the text from the time of the reveal, even if another device still has an older draft.

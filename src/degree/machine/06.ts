@@ -1,6 +1,8 @@
+import figures from '../figures/machine/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Slip, separation and cyclic bolt loads',
   question:'Why can a joint pass the bolt strength check yet slip, separate or develop a damaging stress range?',
   goals:['Calculate bolt tension and remaining compression before separation.','Follow the change in load transfer after the interface opens.','Test friction capacity and cyclic stress at the appropriate preload extremes.'],

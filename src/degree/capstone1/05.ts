@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case05'
+
+export default withDrive({
   id:'05', title:'Generate concepts and screen for feasibility',
   question:'Should the archive move the page, move a line sensor or photograph the whole bed at once?',
   goals:['Generate distinct operating principles for the same functions.','Bound speed, field of view and exposure before assigning preference scores.','Separate a violated constraint from a missing measurement.'],
@@ -58,4 +61,4 @@ export default {
       t('Bridge speed must reach 600/13 = 46.154 mm/s. Blur caps it at 50 mm/s and acquisition at 48 mm/s. The feasible interval is [600/13, 48] mm/s, about 1.846 mm/s wide. At 47 mm/s the trial takes 5 + 600/47 ≈ 17.77 s, requests 470 lines/s and moves 23.5 µm per exposure. The 50 mm/s reference from the earlier example would exceed this variant’s camera limit.'),
       t('Keeping at least 6000 usable X samples and increasing usable Y samples to at least 4000 could restore the area concept. Verify corrected edge coverage and repeat the reader test for the new sensor. For the bridge, challenge the assumed 5 s allowance with file verification delays and motion ramps at both ends of the proposed range.')]),
   readings:[reading("MIT · Concept generation","https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/aa38be3463667d088c7a51c73712382e_clas7_cncpt_genr.pdf",'Compare decomposing a functional problem with drawing a complete product first.'),reading("MIT · Product design and development notes","https://live.ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/lecture-notes/",'Find how early concept work changes the evidence needed for selection.')]
-} satisfies Week
+} satisfies Week,study)

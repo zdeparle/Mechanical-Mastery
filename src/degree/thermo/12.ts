@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Otto, Diesel and Brayton cycles',
   question:'If compression raises the temperature before heat is added, why can increasing compression improve efficiency and still reduce net output?',
   goals:['Build state tables for ideal gas cycles under air-standard assumptions.','Relate compression ratio, pressure ratio and cutoff ratio to different physical processes.','Distinguish maximum efficiency from maximum net specific work.'],

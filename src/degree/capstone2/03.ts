@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case17'
+
+export default withDrive({
   id:'03', title:'Check interfaces before integration',
   question:'A file has exactly 6,000 rows. How could four exposures be missing?',
   goals:['Write invariants for a trigger, exposure and storage chain.','Use timestamps and queue balance to locate lost events.','Design interface challenges that distinguish a component fault from a logging fault.'],
@@ -70,4 +73,4 @@ export default {
       t('First omit request 21. Expect 5,999 distinct entries and a missing-index flag. Next delay 21 until just after 22 but within the allowed arrival window. Expect all 6,000 identities and an order correction. Finally substitute 20 for 21. Expect 6,000 entries, 5,999 identities and simultaneous duplicate and missing-index flags. Reject the first and last cases. A permitted reordering should be corrected and verified against the complete position map.'),
       t('Keep the job unaccepted and preserve the original trace, row map, analysis version and fault indication. A replacement scan receives a new attempt identifier linked to the same sheet.')]),
   readings:[reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Look for methods that test an interface before the whole system is available.'),reading("NASA · Technical planning","https://www.nasa.gov/reference/6-1-technical-planning/",'Identify the records and special test resources a replay needs.')]
-} satisfies Week
+} satisfies Week,study)

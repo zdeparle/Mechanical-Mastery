@@ -1,6 +1,8 @@
+import figures from '../figures/machine/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Bolt preload and joint stiffness',
   question:'How can a tightening torque that works on one joint leave an identical-looking joint loose or overloaded?',
   goals:['Compute the effective axial stiffness of a stepped fastener.','Relate tightening displacement and subsequent settlement to clamp force.','Distinguish a feasible torque setting from a nominal preload estimate.'],

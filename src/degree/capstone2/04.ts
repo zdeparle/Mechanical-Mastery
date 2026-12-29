@@ -2,7 +2,10 @@ import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case18'
+
+export default withDrive({
   id:'04', title:'Calibrate the measurement chain',
   question:'The fitted scale is accurate at both ends of a rail. Why does a target halfway along still miss its reference?',
   goals:['Fit a linear indication model and invert it in the correct direction.','Use independent standards to detect curvature and drift.','Report the uncertainty ingredients of a corrected coordinate.'],
@@ -71,4 +74,4 @@ export default {
       t('The excess indication is 0.080 mm. After division by 1.0003 the object error is about 79.976 µm. Its interval extends from about 73.976 to 85.976 µm. The result is unresolved. With a 6 µm bound the acceptance threshold for a measured magnitude is 74 µm. A measured magnitude would have to exceed 86 µm to put every possible value outside the 80 µm limit. Exact agreement at the fitted positions cannot change this independent comparison.'),
       t('Repeat independent marks on both sides of the suspect position in different orders, interleaving a fixed reference. Preserve the fit and check data. If the model changes, use fresh marks to evaluate the revision.')]),
   readings:[reading("NIST · Issues in calibration","https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc31.htm",'Identify the assumptions associated with inverse use of a calibration curve.'),reading("NIST · Control of artifact calibration","https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc35.htm",'Plan a check standard and a response to a failed control reading.')]
-} satisfies Week
+} satisfies Week,study)

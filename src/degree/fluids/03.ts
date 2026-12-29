@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Hydrostatic forces, buoyancy and stability',
   question:'Why does a gate that carries the right total load still overload its latch, and why can a floating platform tip even when it displaces enough water?',
   goals:['Integrate a pressure distribution to find its resultant and line of action.','Find buoyancy from displaced fluid and identify the center of buoyancy.','Assess initial floating stability about a stated heel axis.'],

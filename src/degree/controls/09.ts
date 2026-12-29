@@ -1,6 +1,8 @@
+import figures from '../figures/controls/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'PID control, saturation and anti-windup',
 

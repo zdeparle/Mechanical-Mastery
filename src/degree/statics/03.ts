@@ -1,6 +1,8 @@
+import figures from '../figures/statics/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Moments, couples and equivalent loads',
   question:'Can a single force applied through a mounting plate replace three loads acting in space?',
   goals:[

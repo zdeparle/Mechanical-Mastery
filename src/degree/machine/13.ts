@@ -1,7 +1,9 @@
+import figures from '../figures/machine/13'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Verification, failure review and maintainability',
   question:'A prototype repeats a move thousands of times. What can this establish about production units, and what remains untested?',
   goals:['Define verification at the physical location and operating state of a requirement.','Separate independent mission evidence from a long exposure on one unit.','Turn a failure signature into a diagnostic test and a maintainability decision.'],

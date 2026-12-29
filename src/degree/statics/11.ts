@@ -1,6 +1,8 @@
+import figures from '../figures/statics/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Friction, impending slip and tipping',
   question:'Will a cabinet slide or rock when pulled by an inclined strap at the back edge?',
   goals:[

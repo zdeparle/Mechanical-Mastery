@@ -1,6 +1,8 @@
+import figures from '../figures/fea/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Verification review of a loaded lug',
   question:'A pin-loaded lug shows its highest stress at the fixed edge, far from the hole of interest. What evidence would support a design decision?',
   goals:['Construct a traction distribution with a verified force and moment.','Compare a finite element output with a section estimate, an energy check and systematic refinement.','Separate numerical convergence from uncertainty in the support, contact and material model.'],

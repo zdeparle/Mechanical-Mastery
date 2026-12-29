@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Forward kinematics of serial arms',
   question:'If the second motor turns −60° while its base turns +60°, where does the tool actually point?',
   goals:['Build a planar forward map from relative joint coordinates.','Construct a space-frame product of exponentials from the home geometry.','Trace joint offsets and a tool calibration through an ordered kinematic chain.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/solids/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Transverse shear and shear flow',
   question:'If two pieces are to bend as one beam, how much force must each connector transfer?',
   goals:['Derive longitudinal shear flow from the changing axial force in part of a beam.','Distinguish a flow per unit length from stress at a cut and force in a connector.','Locate high shear in a web and choose a fastener pitch under an explicit load-sharing assumption.'],

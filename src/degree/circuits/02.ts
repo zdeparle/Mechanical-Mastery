@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Nodes, loops and loaded dividers',
   question:'A position sensor gives the expected voltage on a bench meter. Why does the same position give a smaller voltage after the controller is connected?',
   goals:['Identify the electrical nodes of a network from connectivity.','Apply charge and energy conservation to node currents and loop voltages.','Calculate loading error in a divider and trade it against supply current.'],

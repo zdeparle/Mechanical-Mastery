@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Numerical inverse kinematics and redundancy',
   question:'A numerical inverse solver stops taking useful steps even though the target error is large. Is the target unreachable?',
   goals:['Build a local joint update from the task residual.','Use a damped solution near a weak direction and quantify its tracking cost.','Exploit a null space without losing sight of joint limits or finite-step error.'],

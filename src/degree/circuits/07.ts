@@ -1,8 +1,10 @@
+import figures from '../figures/circuits/07'
 import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Second-order circuits and resonance',
   question:'An angle sensor shows a short train of oscillations after a mechanical stop. Could the electrical circuit alone produce the ringing?',
   goals:['Derive the series RLC differential equation and its mechanical analog.','Calculate natural frequency, damping ratio and damped frequency.','Separate a free ring-down from a frequency-response peak.'],

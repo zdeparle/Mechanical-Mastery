@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Phase regions, quality and property tables',
   question:'A sight glass shows almost nothing but vapor. How could most of the water still be liquid by mass?',
   goals:['Select a property table using pressure, temperature and phase.','Infer vapor quality from a specific property and distinguish it from a volume fraction.','Interpolate within a single phase and reject inconsistent data.'],

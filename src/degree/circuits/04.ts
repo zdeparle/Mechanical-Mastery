@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Superposition and equivalent sources',
   question:'Two sensors show the same open-circuit voltage. Which one can drive the input of a data logger without losing the signal?',
   goals:['Use superposition with independent and controlled sources.','Identify a linear one-port from two operating points.','Distinguish maximum power transfer from accurate voltage measurement.'],

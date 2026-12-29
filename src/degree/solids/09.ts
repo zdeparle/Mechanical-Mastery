@@ -1,6 +1,8 @@
+import figures from '../figures/solids/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Energy methods and redundant supports',
   question:'A spring stop sits just below a loaded beam. Can its reaction be found without solving for the entire deflected shape?',
   goals:['Compute elastic energy from an internal-load diagram.','Use a unit load or a load derivative to extract one displacement or rotation.','Release a redundant support and check compatibility including possible loss of contact.'],

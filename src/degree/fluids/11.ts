@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Pipe friction and local losses',
   question:'A short hose contains several elbows and a throttling valve. Is straight-pipe friction the dominant loss?',
   goals:['Choose a friction model from Reynolds number and relative roughness.','Compute distributed and fitting losses using each component’s velocity basis.','Check a proposed diameter against a pressure budget.'],

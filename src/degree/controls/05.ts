@@ -1,7 +1,9 @@
+import figures from '../figures/controls/05'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Closed-loop stability and Routh tests',
 

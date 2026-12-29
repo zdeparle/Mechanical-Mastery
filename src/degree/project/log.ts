@@ -1,5 +1,8 @@
 import type {Vault} from '../../core/vault'
 import {href} from '../catalog'
+import {driveList} from '../books/design'
+import {pages} from '../books/editions'
+import {readingId} from '../reading-id'
 import {weeks} from '../editions'
 import {investigationFor,labKey} from '../labs/record'
 import {workbookKey} from '../mark'
@@ -38,10 +41,13 @@ export const milestones=[
   'What change in service would require recalibration or a new trial?',
   'What is the strongest claim a skeptical reviewer could defend from this exact record?'
 ]
-export const timeline=weeks.filter(w=>isDesign(w.course)).map((w,i)=>({
+export const timeline=weeks.filter(w=>isDesign(w.course)).map((w,i)=>{
+  const study=driveList[w.course][Number(w.id)-1]
+  return {study,designPath:href(w.course,w.id)+'#'+readingId(w.course,w.id,0),
+  citation:'Shigley’s · 11th edition · Section '+study.section+' · '+pages(study),
   course:w.course,week:w.id,title:w.title,step:i+1,term:w.course==='capstone1'?7:8,
-  prompt:milestones[i],path:href(w.course,w.id),lab:investigationFor(w.course,w.id)
-}))
+  prompt:milestones[i],path:href(w.course,w.id),lab:investigationFor(w.course,w.id)}
+})
 
 function date(at?:number){return at?new Date(at).toISOString():''}
 export function logRows(db:Storage){
@@ -81,6 +87,7 @@ export function exportNotebook(db:Storage){
     if(!w.started&&!w.assignment.trim()&&!w.prediction?.trim()&&!w.forecasts.length&&!w.report?.trim())continue
     const d=w.decision
     lines.push('','Term '+w.term+' · Week '+w.week+' · '+w.title,w.path)
+    lines.push('Machine design · '+w.study.title,w.citation,w.designPath,'Design prompt · '+w.study.record)
     if(w.assignment.trim())lines.push('Assignment · '+date(w.notesAt),w.assignment)
     if(w.started){
       const tags=requirements.filter((_,i)=>d.tags[i]==='1').map(r=>r.id)

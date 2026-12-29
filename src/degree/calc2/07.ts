@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Work, fluid force and centers of mass',
   question:

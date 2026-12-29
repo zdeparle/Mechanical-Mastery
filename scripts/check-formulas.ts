@@ -42,12 +42,22 @@ async function inspect(p:Page,name:string,selector='#derive'){
   checked++
 }
 try{
-  const p=await browser.newPage({baseURL:'http://127.0.0.1:'+port,
-    reducedMotion:'reduce',serviceWorkers:'block',viewport:{width:320,height:750},colorScheme:'dark'})
-  p.setDefaultTimeout(8500)
-  p.on('pageerror',e=>issues.push(e.message.slice(0,160)))
-  await p.addInitScript(()=>{window.print=()=>{}})
+  // Start each course with an empty notebook. Keep per-course storage and
+  // the in-memory print preview bounded on a complete curriculum walk.
+  let p:Page|undefined,current=''
+  const deadline=Number(process.env.MM_LOCAL_ACTION_MS??8500)
+  assert(Number.isInteger(deadline)&&deadline>=1000&&deadline<=60000)
   for(const row of wanted){
+    if(!p||current!==row.course){
+      await p?.close()
+      current=row.course
+      p=await browser.newPage({baseURL:'http://127.0.0.1:'+port,
+        reducedMotion:'reduce',serviceWorkers:'block',viewport:{width:320,height:750},colorScheme:'dark'})
+      p.setDefaultTimeout(deadline)
+      p.on('pageerror',e=>issues.push(current+' '+e.message.slice(0,160)))
+      await p.addInitScript(()=>{window.print=()=>{}})
+    }
+    const begin=performance.now()
     const q=await row.read()
     const name=row.course+'/'+row.week
     const proofs:{week:string,equivalent:string}[]=JSON.parse(readFileSync('tests/algebra/fixtures/'+row.course+'.json','utf8'))
@@ -70,10 +80,15 @@ try{
     const example=status.locator('summary')
     if(await example.count())await example.press('Enter')
     await inspect(p,name+' mobile feedback')
+    await box.fill(q.errors[1].expression)
+    await box.press('Enter')
+    await status.getByText(q.errors[1].why,{exact:true}).waitFor()
+    await inspect(p,name+' second feedback')
     await box.fill(alt)
     await box.press('Enter')
     await status.getByText('Equivalent formula').waitFor()
     await area.getByText('Compare your first formula',{exact:true}).press('Enter')
+    assert.equal(await area.locator('details[open] code').first().textContent(),q.errors[0].expression,name)
     await area.getByRole('button',{name:'Show derivation'}).press('Enter')
     await area.locator('.model-solution').waitFor()
     assert.equal(await area.locator('.model-solution li').count(),q.derivation.length)
@@ -90,7 +105,7 @@ try{
       const paper=p.locator('.model-print')
       await paper.waitFor()
       const text=await paper.textContent()
-      assert(text?.includes(q.prompt)&&!text.includes(privateText)&&!text.includes(q.errors[0].why)&&!text.includes(q.check),name)
+      assert(text?.includes(q.prompt)&&!text.includes(privateText)&&q.errors.every(e=>!text.includes(e.why))&&!text.includes(q.check),name)
       assert.equal(await paper.locator('input,button,textarea,.model-solution').count(),0)
       assert.equal(await paper.locator('.model-givens dt').count(),q.variables.length)
       assert.equal(await paper.locator('math').count(),q.givenMath?.length??0)
@@ -110,7 +125,9 @@ try{
     await p.setViewportSize({width:320,height:750})
     await p.emulateMedia({colorScheme:'dark'})
     count++
-    if(count%4===0)console.log(name,count,'formulae checked',issues.length,'issues')
+    const elapsed=Math.round(performance.now()-begin)
+    if(elapsed>8500)console.log('Slow case',name,elapsed,'ms')
+    if(row.week==='14'||issues.length)console.log(name,count,'formulae checked',issues.length,'issues',issues.slice(-2))
   }
 }finally{await browser.close()}
 console.log({count,steps,printed,checked,issues:issues.length})

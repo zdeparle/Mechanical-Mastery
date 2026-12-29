@@ -1,7 +1,9 @@
+import figures from '../figures/controls/03'
 import {reported} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Transfer functions, interconnections and modes',
 

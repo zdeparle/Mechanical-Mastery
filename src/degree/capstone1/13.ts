@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case13'
+
+export default withDrive({
   id:'13', title:'Plan integration and independent verification',
   question:'The scanner reproduces every target used to calibrate it. Which evidence could still reveal an error near a corner?',
   goals:['Select verification methods for each requirement.','Separate fitting, integration checks and independent evaluation.','Design a test matrix and quantify a zero-failure result under explicit assumptions.'],
@@ -72,4 +75,4 @@ export default {
       t('Block by ambient and randomize speed and placement within blocks. Count the 36 complete passes separately from any extra drift checks. Preserve invalid attempts and reasons. If a fiducial is missing, leave the row open and investigate before repeating. A genuine lost file remains a failed job. Freeze one calibration on different points. Save start, park and verification times plus the exact image association.'),
       t('Even under independent equal-probability sampling, 36 perfect jobs give an upper limit near 7.98%. The planned conditions may have different failure probabilities. Define the target mix and a separate reliability study if that claim is needed.')]),
   readings:[reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Choose a verification method for each technical requirement.'),reading("NIST · Confidence intervals for a proportion","https://itl.nist.gov/div898/handbook/prc/section2/prc241.htm",'Check the tail convention when inverting a binomial probability.'),reading("MIT · Systems engineering verification and validation","https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/5a7dcfe333cbeab4df8d8a34c38b57cc_MIT16_842F15_Ses9_Ver.pdf",'Contrast an interface test with a check of the intended service.')]
-} satisfies Week
+} satisfies Week,study)

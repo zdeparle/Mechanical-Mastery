@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Turbines, compressors, nozzles and valves',
   question:'A turbine, nozzle and throttle can all reduce pressure. Where does the available energy go in each device?',
   goals:['Reduce the steady-flow balance using physical features of a device.','Distinguish shaft power from enthalpy flow and jet kinetic energy.','Determine an outlet state after throttling from compatible property data.'],

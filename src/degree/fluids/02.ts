@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Pressure fields and manometers',
   question:'Two pressure taps are at different elevations. How much of their difference comes from the liquid between them?',
   goals:['Derive a pressure gradient from the equilibrium of a small fluid element.','Keep absolute, gauge and differential readings distinct.','Traverse a connected set of static fluid columns with a consistent sign convention.'],

@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case19'
+
+export default withDrive({
   id:'05', title:'Identify the assembled system',
   question:'A position trace looks steady at the start and end of a move. How would you detect a bridge that rings between those observations?',
   goals:['Estimate damped frequency and decay rate from comparable peaks.','Translate a fitted envelope into a settling delay.','Challenge a one-mode description with independent observations.'],
@@ -57,4 +60,4 @@ export default {
       t('The peak ratio per period is 0.75, predicting 96 × 0.75⁴ = 30.375 µm at 0.20 s. The observed interval 41–45 µm excludes that prediction.'),
       t('A positive peak at zero sets tan φ = −σ/ωd by the zero slope condition. The fitted envelope starts at A = 96√(1 + (σ/ωd)²) ≈ 96.10 µm and reaches 12 µm near 0.362 s. The fitted envelope would be about 9.62 µm at 0.40 s. The reserved peak is at least 10.625 µm above its prediction at 0.20 s, so that extrapolation cannot certify the later interval. The discrepancy alone does not prove that the 0.40 s requirement fails. Compare the optical trace with the drive command, vary excitation in the replay and check for a second mode or shifting reference.')]),
   readings:[reading("MIT · Precision machine design","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/",'Connect structural dynamics to performance at the working point.'),reading("NIST · Controlling measurement processes","https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",'Consider how to tell a changing measurement process from changing hardware.')]
-} satisfies Week
+} satisfies Week,study)

@@ -1,15 +1,55 @@
 [
   {
+    "week": "01",
+    "equivalent": "((n-1)*s^2+(m-1)*t^2+n*A^2+m*B^2-(n*A+m*B)^2/(n+m))/(n+m-1)"
+  },
+  {
     "week": "02",
     "equivalent": "1-2*s/((r-1)+2*s)"
+  },
+  {
+    "week": "03",
+    "equivalent": "(T+H)/p^2+T/p-H"
+  },
+  {
+    "week": "04",
+    "equivalent": "k*((L-d)^4/4+d*(L-d)^3/3)/L^2"
   },
   {
     "week": "05",
     "equivalent": "1-(a+2*g)/(a+b+g)"
   },
   {
+    "week": "06",
+    "equivalent": "(r*s^2*(N-n)+(N-1)*e^2)/(n*r*(N-1))"
+  },
+  {
+    "week": "07",
+    "equivalent": "(t^2+b*c+c^2)/(s^2+t^2+b^2+2*b*c+c^2)"
+  },
+  {
+    "week": "08",
+    "equivalent": "s^2/((D/(z+q))^2-b^2)"
+  },
+  {
     "week": "09",
     "equivalent": "(n*(a+b)-a*a+2*a*b-b*b)/(n^2*(n-1))"
+  },
+  {
+    "week": "10",
+    "equivalent": "(A-E)^2/E+(B-F)^2/F-(A+B-E-F)^2/(E+F)"
+  },
+  {
+    "week": "11",
+    "equivalent": "s^2*(n*k*(x-y)^2+S*(n+k))/(n*k*S)"
+  },
+  {
+    "week": "12",
+    "equivalent": "(A-C^2/B)/(A-C^2/(B+2*h^2))"
+  },
+  {
+    "week": "13",
+    "equivalent": "n*(v*(B-A)-u*(C-B))^2/(2*M*(u^2+u*v+v^2))"
   },
   {
     "week": "14",

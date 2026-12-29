@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Rigid-body energy and angular impulse',
   question:'A striker hits a hinged arm. Can you choose the contact point so the hinge feels almost no impulse?',
   goals:['Compute kinetic energy and power for a translating and rotating body.','Choose a moment center to simplify a short impact with an unknown support impulse.','Apply restitution at the contact point and check linear momentum of the supported member.'],

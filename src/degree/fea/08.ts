@@ -1,7 +1,9 @@
+import figures from '../figures/fea/08'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Constant-strain triangles and patch tests',
   question:'How can three straight edges reproduce an exact strain field, and why can an assembly of such triangles still bend too stiffly?',
   goals:['Build triangle shape functions from signed area and nodal coordinates.','Recover constant strain and verify an element stiffness entry.','Design a patch test that exercises interior equilibrium as well as interpolation.'],

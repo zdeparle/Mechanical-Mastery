@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Rankine and vapor-compression cycles',
   question:'Why does a steam plant compress liquid in a pump, while a refrigerator spends much of its power compressing vapor?',
   goals:['Organize enthalpy data by state around two distinct vapor cycles.','Calculate net work, heat duties, efficiency and COP.','Locate phase and moisture constraints that a favorable energy ratio can hide.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/statics/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Internal force and moment at a cut',
   question:'A bracket applies both a force and a couple at a beam station. Which internal loads change across that station?',
   goals:[

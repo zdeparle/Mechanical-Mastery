@@ -1,6 +1,8 @@
+import figures from '../figures/fea/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Nonlinear equilibrium and contact',
   question:'A gap has just closed. Why did the solver predict penetration, and which checks distinguish a numerical approximation from a physical compliance?',
   goals:['Form the residual and consistent tangent for a nonlinear equilibrium equation.','Apply unilateral contact conditions and compare active-set and penalty solutions.','Distinguish iteration, load-step and mesh errors in an analysis record.'],

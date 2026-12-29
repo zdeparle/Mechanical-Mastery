@@ -36,7 +36,7 @@ const today=dayAt(time)
 test('every course has a private record with actual subject totals and a public syllabus fallback',()=>{
   const rows=courses.map(c=>courseRecord(book(),c,empty,today))
   assert.equal(rows.length,34)
-  assert.equal(rows.reduce((n,b)=>n+b.set.total,0),2051)
+  assert.equal(rows.reduce((n,b)=>n+b.set.total,0),2107)
   assert.equal(rows.reduce((n,b)=>n+b.lab.total,0),546)
   assert.equal(rows.reduce((n,b)=>n+b.parts,0),136)
   for(const r of rows){

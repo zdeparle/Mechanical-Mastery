@@ -1,6 +1,8 @@
+import figures from '../figures/statics/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Shear and bending along a span',
   question:'Does zero shear always mark the largest bending moment on a beam?',
   goals:[

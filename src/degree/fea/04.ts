@@ -1,6 +1,8 @@
+import figures from '../figures/fea/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Distributed loads, thermal strain and order',
   question:'Which nodal loads reproduce the work of a distributed force, and why can heating create a nodal force pair on a free bar?',
   goals:['Integrate consistent element loads and test their virtual work.','Treat a prescribed thermal strain as an initial strain with a signed equivalent load.','Distinguish adding elements from increasing interpolation order.'],

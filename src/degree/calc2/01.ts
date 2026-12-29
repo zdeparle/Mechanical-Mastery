@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Integration by parts',
   question:

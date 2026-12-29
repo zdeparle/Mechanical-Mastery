@@ -2,7 +2,10 @@ import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case16'
+
+export default withDrive({
   id:'02', title:'Inspect parts and resolve nonconformances',
   question:'Two pads pass individual inspection. Can the team install them as a pair without checking the angle they create?',
   goals:['Compare individual and assembly requirements.','Guard a measured difference against bounded errors.','Choose a traceable disposition for discrepant hardware records.'],
@@ -58,4 +61,4 @@ export default {
       t('A–B has upper mismatch 12 µm and A–C has 6 µm, giving at most 6 and 3 µm of mapped error. The better matched pair includes the unresolved pad.'),
       t('A–B can proceed on these checks. Hold C pending a new measurement with a tighter bound. A measured deviation that stays at +9 µm cannot establish acceptance even with a smaller bound. With a 0.5 µm bound it would confirm a violation. If the design later accepts matched sets only, preserve pad identities and require a new alignment decision after substitution.')]),
   readings:[reading("NASA · Product realization","https://www.nasa.gov/reference/5-0-product-realization/",'Trace a nonconforming observation into verification or rework.'),reading("NIST · Measurement process characterization","https://www.itl.nist.gov/div898/handbook/toolaids/pff/mpc.pdf",'Review how a common measurement reference can affect a difference.')]
-} satisfies Week
+} satisfies Week,study)

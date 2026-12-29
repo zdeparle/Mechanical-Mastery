@@ -4,15 +4,55 @@
     "equivalent": "m*((a+b)^2-3*a*b)/3"
   },
   {
+    "week": "02",
+    "equivalent": "(m*X*v+c*X^2/2+m*(m*v^2+k*X^2)/(2*c))/k"
+  },
+  {
+    "week": "03",
+    "equivalent": "(F/d)*x*(A-B)/(B*u-A*v)"
+  },
+  {
+    "week": "04",
+    "equivalent": "e*b*(F/(2*b))^2/2"
+  },
+  {
+    "week": "05",
+    "equivalent": "(Y^2-X^2)/(2-4*k/(m*w^2))"
+  },
+  {
     "week": "06",
     "equivalent": "(-p*a-q*b)/(q^2+p^2)"
+  },
+  {
+    "week": "07",
+    "equivalent": "(B^2-2*A*B+A^2)/(2*k)"
+  },
+  {
+    "week": "08",
+    "equivalent": "B*((v^4-w^4)*B-2*A*w^4)/2"
   },
   {
     "week": "09",
     "equivalent": "1-(m*u+n*v)^2/((m+n)*(m*u^2+n*v^2))"
   },
   {
+    "week": "10",
+    "equivalent": "(a^2*(s^2+r^2)+t^2+r^2-2*a*r^2)/(a+b)^2"
+  },
+  {
+    "week": "11",
+    "equivalent": "(A^2+B^2)/C^2-A^2*B^2/C^4-1"
+  },
+  {
     "week": "12",
     "equivalent": "3*T*(a+b)/(a*b*(3*m+r*(a+b)))"
+  },
+  {
+    "week": "13",
+    "equivalent": "m*(v-k*h*X/(2*m))^2/2+k*X*(X+h*v-k*h^2*X/(2*m))/2"
+  },
+  {
+    "week": "14",
+    "equivalent": "P/(8*w^2*B^2)-b*(A^2/(8*B^2)+1/2)"
   }
 ]

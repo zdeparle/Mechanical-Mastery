@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Trigonometric integrals',
   question:

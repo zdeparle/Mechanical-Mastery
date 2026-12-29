@@ -1,6 +1,8 @@
+import figures from '../figures/machine/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Load cases, margins and uncertainty',
   question:'If a linkage carries assembly tension before the motor starts, how much additional drive force can it accept?',
   goals:['Build simultaneous load cases from a force history.','Separate a proportional load multiplier from the margin on a fixed allowable.','Choose between interval bounds and a statistical uncertainty model.'],

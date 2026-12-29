@@ -1,6 +1,8 @@
+import figures from '../figures/solids/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Section loads and stress',
   question:'Why can enlarging a pin improve its shear capacity while weakening the plate around it?',
   goals:[

@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Collision checking and motion planning',
   question:'A path passes every sampled collision check. Could the elbow or payload still strike an obstacle between samples?',
   goals:['Translate geometric clearance into a constraint on configuration space.','Apply an edge validity test with an explicit motion bound.','Compare graph search, sampling and optimization under a common validity rule.'],

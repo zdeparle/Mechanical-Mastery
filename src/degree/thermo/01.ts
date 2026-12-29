@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Systems, properties and state',
   question:'The gauge on an air spring reads zero. Is the chamber empty, and would the answer change if the piston moved?',
   goals:['Choose a boundary and identify mass and energy crossings.','Convert between gauge and absolute pressure and between total and specific quantities.','Count independent properties before evaluating a state.'],

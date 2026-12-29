@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case08'
+
+export default withDrive({
   id:'08', title:'Size the structure and close the error budget',
   question:'If the bridge sags vertically by 40 µm, how much of the 80 µm horizontal position allowance has it used?',
   goals:['Map structural deflection into the measured coordinate.','Derive a bending stiffness requirement from an error allocation.','Quantify angular error at an offset from the scale.'],
@@ -57,4 +60,4 @@ export default {
       t('At most 7 µm remains for rotation. The limiting offset is 7/90 m, about 77.778 mm. If the drawing takes hundredths of a millimetre, cap the actual offset at 77.77 mm before any further machining allowance. At 100 mm the sag allowance is only 4 µm mapped, hence 20 µm vertically and EI at least 4,500 N·m².'),
       t('For a rigid mount, subtract the X displacements at two known heights and divide by the signed height difference to infer rotation. A third height can expose local mount bending. Independently vary target height in the optical model. Follow with a separate assembled-system check rather than treating the model as measurement.')]),
   readings:[reading("MIT · Errors in precision machines","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/6587342c5f6ffe66f4da3e4e634891a2_topic4errorsinprecisionmachines.pdf",'Locate the lever arm between the reference scale and functional point.'),reading("MIT · Fundamental design principles","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/78ed54010cbeebb5a27af05d734a26ad_topic3fundamentalprinciples.pdf",'Identify a geometric change that makes a design less sensitive to angular motion.')]
-} satisfies Week
+} satisfies Week,study)

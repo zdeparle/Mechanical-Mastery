@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Partial fractions and method selection',
   question:

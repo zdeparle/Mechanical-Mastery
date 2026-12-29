@@ -17,6 +17,8 @@ import {fieldNotes} from '../src/degree/field'
 import {fieldUrl} from '../src/degree/field/progress'
 import {pairedProblems} from '../src/degree/connections/pairs'
 import {casePath} from '../src/degree/connections/record'
+import {checkStaticBooks} from './check-static-books'
+import {bookPlan,checkAt} from '../src/degree/books/library'
 import {PairReading,SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
@@ -146,11 +148,11 @@ for(const course of courses){
   if(check)await page(entryPath(course.id),'Prerequisite check · '+course.title,
     'Sample three starting skills for '+course.title+' with worked examples and follow-up questions.',
     <ReadinessReading course={course} entries={await check.read()}/>)
-  await page(href(course.id),course.title,course.question,<CourseReading course={course} rows={rows}/>)
+  await page(href(course.id),course.title,course.question,<CourseReading course={course} rows={rows} items={await bookPlan(course.id)}/>)
   for(const [i,row] of rows.entries()){
     const unit=await row.read()
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
-      <WeekReading course={course} unit={unit} problem={await deriveAt(course.id,row.id)?.read()} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
+      <WeekReading course={course} unit={unit} check={await checkAt(course.id,row.id)} problem={await deriveAt(course.id,row.id)?.read()} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
   }
 }
 for(const row of fieldNotes){
@@ -179,6 +181,7 @@ for(const row of extended){
 }
 await page('/404','Page not found','This page is not in this edition.',<><h1>Page not found</h1><a href="/learn">Find a lesson</a></>)
 await writeFile('dist/handbook.json',JSON.stringify(parseHandbook(handbook)))
+await checkStaticBooks()
 await buildOffline(source)
 const resources={...inventory,built,version}
 await writeFile('dist/inventory.json',JSON.stringify(resources,null,2))

@@ -2,7 +2,10 @@ import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case02'
+
+export default withDrive({
   id:'02', title:'Turn a request into a verifiable requirement',
   question:'A scanner writes 24 million samples. Can it tell revision B from revision E?',
   goals:['Specify conditions, a measurable response and a decision rule.','Distinguish coverage and sampling pitch from legibility and geometry.','Link each technical limit to an owner and a way to test it.'],
@@ -71,4 +74,4 @@ export default {
       t('R4 takes 17 s. R3 needs a synchronized motion and exposure record. R5 needs local temperature histories relative to the initial sheet. R6 needs the reader’s unaided response record and R7 the timed list of distinct accepted identifiers including retries. These four rows have no evidence yet. A single run cannot cover the ambient range.'),
       t('Freeze the fiducial map, viewing conditions, event detection and any interpolation used between temperature sensors. Record where each number came from. A time allocation may be changed by review, never by relabeling an existing result.')]),
   readings:[reading("NASA · Technical requirements definition","https://www.nasa.gov/reference/4-2-technical-requirements-definition/",'Look for properties that make a requirement testable and traceable.'),reading("National Archives · Resolution and sampling","https://records-express.blogs.archives.gov/2023/08/22/when-we-say-we-want-resolution-dpi-and-ppi-explained/",'Distinguish spatial sampling from the details a viewer can resolve.')]
-} satisfies Week
+} satisfies Week,study)

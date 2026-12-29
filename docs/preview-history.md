@@ -214,3 +214,11 @@ A signed-in check on the hosted build reopened the original formula, a corrected
 The working tree and clean archive each passed 2,086 tests. The clean build verified 219 current and 264 older Python results. In Chromium, WebKit and Firefox, 269 compiled browser checks passed with 16 platform skips. The hosted sweep reached all 1,074 addresses. Two signed-in browsers recovered a missed answer and its correction in a different unit on the dosing cylinder. The hosted session also verified offline work, account isolation and one submitted report before deleting the temporary account.
 
 The [complete GitHub Actions run](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52607316286) passed 674 browser checks with 58 platform skips.
+
+### Study plans, field exercises and term reviews · 21:23 UTC
+
+[Commit 9f7b39cb](https://github.com/zdeparle/Mechanical-Mastery/commit/9f7b39cb1dff44b60307465bd826b4bfe2fb1cc0) reached the [protected branch preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). It added a study plan and a field exercise in every subject, eight end-of-term design reviews and further worked problems.
+
+The working tree and the clean archive passed 2,131 tests. The publication check verified 219 current and 264 earlier Python results. The local compiled checks passed 117 cases with 12 platform skips. A separate rapid navigation test timed out on three Chromium visits. The [complete GitHub Actions run](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52616657410) passed 722 browser checks with 58 skips.
+
+The hosted sweep checked 1,074 addresses. The signed-in test used two browsers and deleted the disposable account. A separate guest check passed. The production alias stayed on the rollback version.

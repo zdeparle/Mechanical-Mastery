@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case28'
+
+export default withDrive({
   id:'14', title:'Defend the evidence and decide on release',
   question:'The bridge now works at the corner where it failed. Is the archive entitled to rely on it for the whole job?',
   goals:['Reconcile separate evidence records against a frozen set of claims.','Distinguish a proven failure, a guarded pass and an open comparison.','Defend a release boundary, dissent and concrete next investigation.'],
@@ -57,4 +60,4 @@ export default {
       t('Withhold the complete B3 service claim. The strongest favorable evidence is a full successful service block. It cannot establish the missing chart identification or bound the local peak. Preserve both the service success and the chart failure. Keep a separate discrepancy record for the earlier B3 identity mismatch. Trace its cause, the change made and the evidence needed to close it. One successful block cannot erase it.'),
       t('Test a controlled optical change with independent chart details and adequate local thermal measurements. Require all twelve designated marks unaided and an upper local rise of at most 2 K. If the central reading and comparison error remain 1.82 K and 0.11 K, a justified missed-peak allowance of at most 0.07 K would suffice. A brighter setting needs its own thermal trace. Recheck exposure movement, registration and timing for the same revision. Distinguish the next simulated decision from physical qualification.')]),
   readings:[reading("NASA · Technical assessment","https://www.nasa.gov/reference/6-7-technical-assessment/",'Look for how review findings are carried into further decisions.'),reading("NASA · Product validation","https://www.nasa.gov/reference/5-4-product-validation/",'Check the connection between the declared service and the evaluation evidence.'),reading("MIT 2.009 · Product engineering process","https://www.ocw.mit.edu/courses/2-009-product-engineering-process-fall-2021/",'Compare the written defense with the communication expected of a product engineering team.')]
-} satisfies Week
+} satisfies Week,study)

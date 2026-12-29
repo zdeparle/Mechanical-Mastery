@@ -1,6 +1,8 @@
+import figures from '../figures/machine/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Compression spring geometry and rate',
   question:'Why does a slight increase in wire diameter make a coil much stiffer, and when can that change increase wire stress?',
   goals:['Derive spring rate from torsion of the wire.','Distinguish active turns, mean coil diameter and wire diameter.','Evaluate corrected shear stress under a force limit and a travel limit.'],

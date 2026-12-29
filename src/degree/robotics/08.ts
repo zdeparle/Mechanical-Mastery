@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Wrenches, virtual work and grasp limits',
   question:'Two grasps can both lift a part. Which one can also resist a torque without sliding or exceeding a joint limit?',
   goals:['Move a force and moment to a specified reference point.','Map an intended endpoint wrench to actuator torques by virtual work.','Check planar grasp equilibrium against friction and contact force constraints.'],

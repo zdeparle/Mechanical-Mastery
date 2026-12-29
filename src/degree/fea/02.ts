@@ -1,6 +1,8 @@
+import figures from '../figures/fea/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Assembly, constraints and reactions',
   question:'How do separate spring equations become one solvable system, and where do reactions go when a displacement is prescribed?',
   goals:['Assemble a symmetric stiffness matrix by global degree of freedom.','Apply prescribed displacements without losing their effect on free equations.','Recover support reactions and diagnose an unconstrained motion.'],

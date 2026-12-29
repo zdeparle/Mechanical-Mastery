@@ -17,7 +17,7 @@ test('a reader can find both starting courses, open derivations and save their o
   await expect(p.locator('.katex-error')).toHaveCount(0)
   await expect(p.locator('main math').first()).toBeAttached()
   await p.getByRole('link',{name:'Worked examples'}).click()
-  const example=p.locator('#examples summary').first()
+  const example=p.locator('#examples > section > details > summary').first()
   await example.press('Enter')
   await expect(p.locator('#examples .steps-reading').first()).toBeVisible()
   await p.getByRole('link',{name:'Take-home assignment',exact:true}).click()
@@ -100,7 +100,7 @@ test('the course menu fits intermediate widths and the later weeks open on a pho
   for(const path of ['calc2/05','physics1/06']){
     await p.goto('/courses/'+path+'#examples')
     await expect(p.locator('#examples')).toBeFocused()
-    await p.locator('#examples summary').last().press('Enter')
+    await p.locator('#examples > section > details > summary').last().press('Enter')
     await expect(p.locator('#examples .steps-reading').last()).toBeVisible()
     await expect(p.locator('.katex-error')).toHaveCount(0)
     await fit(p)

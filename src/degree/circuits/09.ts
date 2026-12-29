@@ -1,8 +1,10 @@
+import figures from '../figures/circuits/09'
 import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Frequency response and filters',
   question:'A filter smooths a displacement signal but shifts the instant when the machine appears to reverse. How much smoothing is worth the delay?',
   goals:['Derive a first-order transfer function from a complex divider.','Evaluate sinusoidal gain and phase and read their limiting behavior.','Test passband and rejection requirements against a single-pole design.'],

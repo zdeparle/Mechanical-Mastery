@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Work, power and variable resistance',
   question:'A cart has enough motor work available to reach a target speed. Does it have enough track and enough instantaneous power?',
   goals:['Choose a work or power balance suited to a position-dependent or speed-dependent force.','Solve for speed and distance with linear resistance.','Check whether a constant-force calculation stays within an actuator power limit.'],

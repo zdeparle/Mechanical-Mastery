@@ -2,7 +2,10 @@ import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case04'
+
+export default withDrive({
   id:'04', title:'Partition functions and budget interfaces',
   question:'A camera delivers every line it is asked for. Why is a scale bar near the end of the drawing too short?',
   goals:['Map material, energy and information across subsystem boundaries.','Convert a motion specification into trigger and data rates.','Allocate an end-to-end spatial error without double counting.'],
@@ -58,4 +61,4 @@ export default {
       t('The net drain is 1.1 MB/s, so a further 0.80 s of uninterrupted service is needed. Ask how often pauses can recur and what earlier traffic shares the memory.'),
       t('Position variation from timing is 55 × 0.00015 = 0.00825 mm, or 8.25 µm. The timing allocation holds under the stated bound. Link encoder position and trigger ID to exposure time, line ID, queue status and saved row. A missing or repeated row must prevent acceptance of that file. Preserve the raw counters and mark the sheet for another attempt under the same identifier.')]),
   readings:[reading("NASA · System design processes","https://www.nasa.gov/reference/4-0-system-design-processes/",'Follow the allocation from a system function to its interfaces.'),reading("MIT · Errors in precision machines","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/6587342c5f6ffe66f4da3e4e634891a2_topic4errorsinprecisionmachines.pdf",'Trace the geometry connecting a measured coordinate to the point of interest.')]
-} satisfies Week
+} satisfies Week,study)

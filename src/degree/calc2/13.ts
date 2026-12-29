@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/13'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Power series and endpoints',
   question:

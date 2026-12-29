@@ -1,7 +1,9 @@
+import figures from '../figures/calc2/05'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Improper integrals and numerical error',
   question:

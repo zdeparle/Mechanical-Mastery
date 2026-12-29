@@ -1,3 +1,4 @@
+import {clearLocalFiles} from './core/localFiles'
 import {previousLink} from './core/previous'
 import {keepCourseLink} from './core/courseLink'
 import {keepReading} from './core/readingStart'
@@ -8,6 +9,7 @@ import {createRoot} from 'react-dom/client'
 import {App} from './App'
 import {vault} from './core/vault'
 import './ui/book.css'
+import './degree/figures/figures.css'
 function restoreBookmark(){
   const to=previousLink(location.pathname,location.hash)
   if(to)history.replaceState(history.state,'',to)
@@ -17,6 +19,8 @@ async function open(){
   window.addEventListener('hashchange',restoreBookmark)
   if(import.meta.hot)import.meta.hot.dispose(()=>window.removeEventListener('hashchange',restoreBookmark))
   try{await vault.initialize()}catch{vault.problem='Your saved desk could not open. Reload before changing your work, or export anything you can see.'}
+  window.addEventListener('pagehide',clearLocalFiles)
+  if(import.meta.hot)import.meta.hot.dispose(()=>window.removeEventListener('pagehide',clearLocalFiles))
   accounts.initialize()
   const stopDeadlines=observeDeadlines()
   if(import.meta.hot)import.meta.hot.dispose(stopDeadlines)

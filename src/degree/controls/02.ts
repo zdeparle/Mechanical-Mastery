@@ -1,6 +1,8 @@
+import figures from '../figures/controls/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Mechanical models and local linearization',
 

@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Compressibility and choking',
   question:'The downstream pressure keeps falling, but the mass delivered by a converging nozzle stops increasing. What sets the limit?',
   goals:['Relate sound speed, Mach number and stagnation temperature.','Derive the local area–velocity relation and identify the sonic section.','Use a critical pressure ratio to decide whether a specified converging nozzle chokes.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/solids/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Beam curvature, slope and deflection',
   question:'A gauge under a load shows acceptable sag. Could another point on the same beam exceed the travel limit?',
   goals:['Integrate a bending diagram with a consistent curvature sign.','Apply support and continuity conditions to a piecewise beam.','Locate an extreme displacement independently of the peak moment.'],

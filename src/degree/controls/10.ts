@@ -1,6 +1,8 @@
+import figures from '../figures/controls/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'State feedback and pole placement',
 

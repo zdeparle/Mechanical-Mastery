@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Pumps, networks and cavitation',
   question:'A pump meets its advertised head and flow separately. Why might it miss the required delivery when connected to a real loop?',
   goals:['Find a steady operating point from a pump curve and a system curve.','Combine series and parallel paths with the correct flow constraints.','Compute available suction head above vapor pressure on a consistent absolute basis.'],

@@ -4,7 +4,11 @@ import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {Seminar} from './books/Seminar'
+import type {ReadingCheck} from './books/editions'
 import {readingId} from './reading-id'
+import {Diagram,type Drawing} from './figures/Ink'
+import {DesignReading,ReviewMemo} from './project/drive/Reading'
 import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
@@ -46,7 +50,7 @@ export function Steps({rows}:{rows:Step[]}){
     {program&&<Predict example={program}/>}
   </div>)}</div>
 }
-export function Checkpoint({task,slot,index,guided=false,former,heading}:{task:Exercise,slot:string,index:number,guided?:boolean,former?:string[],heading?:string}){
+export function Checkpoint({task,slot,index,guided=false,former,heading,diagram,solutionDiagram}:{diagram?:Drawing,solutionDiagram?:Drawing,task:Exercise,slot:string,index:number,guided?:boolean,former?:string[],heading?:string}){
   const db=useVault()
   const prior=previous(db,slot,former)
   const seenHelp=prior.some(e=>e.value.help||e.value.reveal)
@@ -81,6 +85,7 @@ export function Checkpoint({task,slot,index,guided=false,former,heading}:{task:E
     {(guided||seenHelp)&&work.first==='open'&&<small>You've seen supporting information for this question. Your first answer will count as guided practice.</small>}
     <p id={id}>{task.prompt}</p>
     {task.math&&<Equation value={task.math}/>}
+    <Diagram item={diagram} folio={'Fig. P'+(index+1)}/>
     <form className="stack" onSubmit={e=>{e.preventDefault();check()}}>
       {task.kind==='number'?<div className="stack-tight">
         <label htmlFor={id+'-entry'}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
@@ -118,13 +123,13 @@ export function Checkpoint({task,slot,index,guided=false,former,heading}:{task:E
     </Fold>}
     {work.reveal&&<div className="sheet stack">
       {heading?<h3>Worked solution</h3>:<h4>Worked solution</h4>}
-      <Steps rows={task.solution}/>
+      <Diagram item={solutionDiagram} folio={'Solution P'+(index+1)}/><Steps rows={task.solution}/>
       <p className="caption">{task.check}</p>
     </div>}
   </section>
 }
 
-function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
+function Assignment({a,row,unit}:{a:Week['assignment'],row:WeekEntry,unit:Week}){
   const [notes,save]=useSaved(workbookKey(row.course,row.id,'notes'),'')
   const db=useVault()
   const reviewKey=workbookKey(row.course,row.id,'review')
@@ -139,6 +144,8 @@ function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
   return <section id="assignment" className="head-rule stack">
     <Tag>Take-home assignment</Tag>
     <h2>{a.title}</h2><p>{a.brief}</p>
+    <Diagram item={unit.figures?.assignment} folio="Assignment"/>
+    <ReviewMemo unit={unit}/>
     <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
     {isDesign(row.course)&&<Fold title="Scanner requirements R1–R7"><Requirements/></Fold>}
     <div className="field"><label htmlFor="assignment-work">Your work</label><textarea id="assignment-work" rows={7} maxLength={12000} value={notes} onChange={e=>save(e.target.value)}/></div>
@@ -211,11 +218,12 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
         <Link data-order={String(i+1).padStart(2,'0')} href={'#'+readingId(row.course,row.id,i)}>{s.title}</Link>
         {unit.onPaper?.after===s.title&&<Link href="#on-paper">Try it on paper</Link>}
       </Fragment>)}
+      {!unit.drive&&<Link href="#textbook">Textbook study</Link>}
       <Link href="#examples">Worked examples</Link>
       {example&&<Link className="guided-link" href={'#'+exampleId(example.example)} onClick={event=>{
         // Reopening the same fragment does not fire a new hashchange.
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||location.hash!==event.currentTarget.hash)return
-        const fold=document.getElementById(exampleId(example.example))?.querySelector('details')
+        const fold=document.getElementById(exampleId(example.example))?.querySelector<HTMLDetailsElement>('details.guided-example')
         if(fold)fold.open=true
       }}>Try example {example.example} step by step</Link>}
       <Link href="#problems">Problem set</Link>
@@ -237,7 +245,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   return <aside className="head-rule stack">{compact?<Fold title={'Contents · '+attempts+' of '+answers.length+' problems tried'}>{contents}</Fold>:contents}</aside>
 }
 
-export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula?:Application}){
+export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,formula?:Application,check?:ReadingCheck}){
   const course=findCourse(row.course)!
   const guided=guidedAt(row.course,row.id)
   const study=investigationFor(row.course,row.id)
@@ -264,15 +272,21 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
             <Link href="/learn/foundations">Review foundations</Link></Fold>
         </section>
         {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
-          <h2>{title}</h2><Steps rows={steps}/>
+          {i===0&&u.drive&&<Tag>Machine design · Shigley’s</Tag>}
+          <h2>{title}</h2>
+          {i===0&&<DesignReading unit={u} live/>}
+          <Diagram item={u.figures?.[`section-${i+1}`]} folio={'Fig. '+row.id+'.'+(i+1)}/>
+          <Steps rows={steps}/>
           {u.onPaper?.after===title&&<OnPaper item={u.onPaper}><Steps rows={u.onPaper.steps}/></OnPaper>}
         </section>)}
+        {check&&<Seminar course={row.course} check={check} live/>}
         <section id="examples" className="flow">
           <h2>Worked examples</h2>
           {u.worked.map((ex,i)=><section key={ex.title} id={'example-'+(i+1)} className="head-rule stack">
             <div className="stack" id={guided?.example===i+1?exampleId(guided.example):undefined}>
               <Tag>Example {i+1}</Tag>
               <h3>{ex.title}</h3><p>{ex.prompt}</p>
+              <Diagram item={u.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
               {guided?.example===i+1&&<Guide item={guided} example={ex}/>}
             </div>
             <Fold title="Work through the steps"><Steps rows={ex.steps}/><p className="inkline">{ex.check}</p></Fold>
@@ -281,7 +295,7 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
         <section id="problems" className="flow">
           <div className="stack"><h2>Problem set</h2>
             <p>Try each problem on paper. Hints and solutions are always available. The first attempt record distinguishes work done with help.</p></div>
-          {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i} former={row.former?.[i+1]}/>)}
+          {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i} former={row.former?.[i+1]} diagram={u.figures?.[`problem-${i+1}`]} solutionDiagram={u.figures?.[`solution-${i+1}`]}/>)}
           <WeeklyReminder row={row}/>
         </section>
         {formula&&<section className="head-rule stack formula-problem" id="derive">
@@ -294,7 +308,7 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
           <p>Analyze {study.rows} synthetic observations and write a short report. You can download the data and a blank worksheet.</p>
         </section>}
         <FieldLink course={row.course} week={row.id}/>
-        <Assignment row={row} a={u.assignment}/>
+        <Assignment row={row} a={u.assignment} unit={u}/>
         {extended&&<section className="head-rule stack-tight"><Tag>Extended problem</Tag>
           <h2><Link href={caseUrl(extended)}>{extended.title}</Link></h2>
           <p>Develop a model, check your answers together and defend your reasoning when one condition changes.</p>

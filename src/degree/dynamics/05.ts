@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Impulse, impact and changing mass',
   question:'A moving cart catches a stream of material. How much pulling force is needed to prevent it from slowing down?',
   goals:['Choose a closed material system or an open boundary and account for momentum crossing it.','Resolve direct and oblique impacts using a normal restitution law.','Predict the speed or drive force of a vehicle gaining or losing mass.'],

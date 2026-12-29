@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Reading motion from a time record',
   question:'A scanner finishes 4 mm from its starting mark. Could its bearings have traveled three times that far?',
   goals:[

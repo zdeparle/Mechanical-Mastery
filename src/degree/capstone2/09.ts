@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case23'
+
+export default withDrive({
   id:'09', title:'Verify throughput and transient limits',
   question:'The average cruise speed is correct. Can one short surge spoil a line without changing the reported pass time?',
   goals:['Reconstruct exposure travel from a velocity trace.','Identify the event that ends the automatic interval.','Reconcile pass time, rework and the accepted-sheet service target.'],
@@ -59,4 +62,4 @@ export default {
       t('Exposure travel is 52 × 0.20 + 54 × 0.30 = 26.6 µm. R3 fails. Compare both breaches of D1. The 0.50 ms exposure exceeds the planned 0.45 ms maximum. Speed leaves 48–52 mm/s on both sides. At 52 mm/s for the full 0.50 ms, travel would already be 26 µm. A sustained 58 mm/s for 0.45 ms would give 26.1 µm. Neither single limit alone would guarantee R3 here. A 58 mm/s peak alone cannot establish a missed trigger. At 58 mm/s sustained over a full 0.100 mm pitch the request interval would be about 1.724 ms, below the 1.887 ms interval corresponding to 530 Hz. Compare consecutive requests and actual completion IDs to determine whether that occurred. R7 misses by one accepted sheet.'),
       t('Check the exposure command against actual gate edges and the speed peak. Determine why the exercised settings differed from the baseline. Keep the as-run result and review whether rejected images or retries entered the service count correctly.')]),
   readings:[reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Write separate records for transient and end-to-end requirements.'),reading("National Archives · Digitization quality management","https://records-express.blogs.archives.gov/2023/05/30/digitizing-records-quality-management/",'Connect receiving and checking an image to the service workflow.')]
-} satisfies Week
+} satisfies Week,study)

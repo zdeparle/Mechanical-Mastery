@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case20'
+
+export default withDrive({
   id:'06', title:'Integrate control and fault responses',
   question:'After a timing fault the last file looks complete. Which event should prevent the archive from accepting it?',
   goals:['Define state transitions and requirements that hold throughout a job.','Bound monitoring delay including unfavorable sample phase.','Check recovery for stale events and duplicate file commits.'],
@@ -58,4 +61,4 @@ export default {
       t('The delay bound is 2 × 5 + 6 = 16 ms. At 52 mm/s travel is 0.832 mm during this delay.'),
       t('Replay a stale event and file completion stamped at the same instant. Define a deterministic conflict rule that withholds acceptance pending reconciliation. Assert that every accepted attempt has its own complete event set and no unresolved acquisition fault.')]),
   readings:[reading("NASA · Product realization","https://www.nasa.gov/reference/5-0-product-realization/",'Identify the role of interface integration before a system-level test.'),reading("NASA · Technical risk management","https://www.nasa.gov/reference/6-4-technical-risk-management/",'Separate a failure scenario from the evidence that its controls are effective.')]
-} satisfies Week
+} satisfies Week,study)

@@ -1,6 +1,8 @@
+import figures from '../figures/solids/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Elastic buckling and column limits',
   question:'A slender strut carries little average compression relative to yield. Why can sideways motion still govern the design?',
   goals:['Derive the first pin-ended buckling load as an eigenvalue.','Compare elastic critical loads about both principal axes using actual restraints.','Estimate imperfection amplification and distinguish a stability prediction from an allowable load.'],

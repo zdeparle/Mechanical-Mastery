@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Bridge circuits and measurement errors',
   question:'How can the electronics distinguish a few tenths of an ohm of strain response from an ordinary change in wire resistance?',
   goals:['Compute the signed differential voltage of a bridge.','Convert small resistance changes to strain and estimate linearization error.','Identify lead, thermal and loading effects using controlled comparisons.'],

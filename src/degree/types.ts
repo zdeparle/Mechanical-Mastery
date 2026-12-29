@@ -1,5 +1,7 @@
 /** Course content is versioned separately from workshop skill IDs.
  * Prose is plain text. Display equations contain trusted, authored TeX. */
+import type {Figures} from './figures/Ink'
+import type {Passage} from './books/editions'
 import type {ReportingContext} from '../bank/units'
 export type Program={source:string,output:string,explain:string}
 export type Step={text:string,math?:string,program?:Program}
@@ -18,6 +20,8 @@ export type Exercise={
 )
 export type PaperCheck={after:string,title:string,ask:string,steps:Step[],verify:string}
 export type Week={
+  figures?:Figures
+  drive?:{source:Passage,record:string}
   /** Two digits, relative to course. */
   id:string
   title:string

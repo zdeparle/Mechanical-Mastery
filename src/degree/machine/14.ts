@@ -1,7 +1,9 @@
+import figures from '../figures/machine/14'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Design review of a reversing carriage',
   question:'Can a reversing carriage meet a new payload request without changing its drive, guide preload or service plan?',
   goals:['Build one consistent set of interface loads from a motion requirement.','Close component checks for speed, torque, spring life, joint slip and bearing exposure.','Issue a design recommendation with traceable limits and a plan to resolve remaining uncertainty.'],

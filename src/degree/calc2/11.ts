@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Convergence tests for positive series',
   question:

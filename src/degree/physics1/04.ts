@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Contact, drag and curved paths',
   question:'A part stays put at the final turntable speed. Could it slide during the run up to that speed?',
   goals:[

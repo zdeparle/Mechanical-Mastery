@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Sinusoids, phasors and AC power',
   question:'A coil draws 2 A from a 24 V sinusoidal source. Why can the meter report less than 48 W of heating?',
   goals:['Convert a sinusoid to an RMS phasor with a declared phase reference.','Use complex impedance to solve a steady series circuit.','Separate average power from apparent and reactive power.'],

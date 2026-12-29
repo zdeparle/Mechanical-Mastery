@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Ideal gases, real gases and specific heats',
   question:'A test engineer weighs more gas in a bottle than the ideal-gas law predicts. Which measurements could distinguish a sensor offset from real-gas behavior?',
   goals:['Use a consistent mass or mole basis in an equation of state.','Interpret a compressibility factor and the sign of a density error.','Integrate a temperature-dependent specific heat to obtain a property change.'],

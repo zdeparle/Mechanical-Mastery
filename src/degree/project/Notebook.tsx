@@ -49,7 +49,7 @@ function WeekLog({s,rows}:{s:Selection,rows:Log}){
   const [query,find]=useState('')
   const update=(change:Partial<Decision>)=>save(current=>({...current,...change}))
   const matches=rows.filter(r=>{
-    const lookup=[r.title,r.prompt,r.assignment,r.prediction,...r.forecasts.map(f=>f.text),r.report,r.decision.version,r.decision.decision,r.decision.basis,r.decision.next,
+    const lookup=[r.title,r.prompt,r.study.title,r.citation,r.study.record,r.assignment,r.prediction,...r.forecasts.map(f=>f.text),r.report,r.decision.version,r.decision.decision,r.decision.basis,r.decision.next,
       ...requirements.filter((_,i)=>r.decision.tags[i]==='1').map(r=>r.id+' '+r.title)]
     return lookup.join(' ').toLowerCase().includes(query.toLowerCase().trim())
   })
@@ -86,6 +86,11 @@ function WeekLog({s,rows}:{s:Selection,rows:Log}){
       <div className="between"><span className="mini">Term {w.term} / Week {w.week}</span>
         {w.at&&w.started&&<small>Edited {shortDate(w.at)}</small>}</div>
       <h3>{w.prompt}</h3>
+      <div className="inkline stack-tight">
+        <small>{w.citation}</small>
+        <Link href={w.designPath}>{w.study.title}</Link>
+        <p>{w.study.record}</p>
+      </div>
       <label className="field">Revision or concept
         <input type="text" value={d.version} maxLength={80} onChange={e=>update({version:e.target.value})}/>
       </label>

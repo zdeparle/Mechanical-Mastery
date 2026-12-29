@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Path timing under speed and torque limits',
   question:'Which part of a joint motion can be repaired by giving it more time, and which limit remains even as the robot slows down?',
   goals:['Differentiate a path with respect to physical time through a common progress coordinate.','Choose duration from exact extrema of a rest-to-rest polynomial.','Translate joint effort bounds into admissible path accelerations at a known state.'],

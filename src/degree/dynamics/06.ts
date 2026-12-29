@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Planar rigid-body velocities',
   question:'A pin connects two moving links. Which velocity do they share, and which angular speeds can differ?',
   goals:['Determine planar velocities from the rigid-distance constraint.','Locate an instantaneous center and recognize pure translation or an underdetermined construction.','Solve a two-link velocity problem and check it with a second geometric method.'],

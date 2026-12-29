@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case14'
+
+export default withDrive({
   id:'14', title:'Hold the critical design review',
   question:'Every engineering lead shows a green margin. Why could the combined bridge still be impossible to build as reviewed?',
   goals:['Reconcile a design revision across drawings, calculations and tests.','Audit shared margins and conditional evidence.','Issue a bounded decision with owners, reopen criteria and verification obligations.'],
@@ -57,4 +60,4 @@ export default {
       t('Carry D1 into simulated integration only. Assign the imaging lead a blinded chart trial, thermal lead a bounded local response study and control lead a stale-event replay. Record any departure from D1 under a new identifier.'),
       t('A credible dissent is that the exposure needed for faint marks may invalidate both travel and heating predictions. If no common setting survives, reopen the area concept. Leave physical use and archival deployment outside the decision.')]),
   readings:[reading("NASA · Systems engineering templates and review criteria","https://www.nasa.gov/reference/system-engineering-handbook-appendix/",'Identify the evidence expected at a critical design review.'),reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'List the records needed to reconstruct the selected configuration.'),reading("NASA · Technical assessment","https://www.nasa.gov/reference/6-7-technical-assessment/",'Compare review entry evidence with conditions that remain after a decision.')]
-} satisfies Week
+} satisfies Week,study)

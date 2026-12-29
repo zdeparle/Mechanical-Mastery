@@ -1,6 +1,8 @@
+import figures from '../figures/fea/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Mass matrices, modes and buckling',
   question:'Two analyses return eigenvalues for the same structure. Which describe vibration and which describe a loss of stability?',
   goals:['Construct the consistent mass of a two-node axial element and compare a lumped model.','Interpret mode shapes, rigid modes and frequency units.','Use a geometric stiffness model to estimate an ideal buckling load and state its limits.'],

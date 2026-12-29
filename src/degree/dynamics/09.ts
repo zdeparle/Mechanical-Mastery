@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Planar force and moment equations',
   question:'A servo arm pivots on an accelerating carriage. Which torque is missing if the pivot is treated as fixed?',
   goals:['Write the planar Newton–Euler equations at the mass center.','Transfer the moment equation to a fixed or accelerating material point.','Find drive torque and bearing reactions from prescribed motion.'],

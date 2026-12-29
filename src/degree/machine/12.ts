@@ -1,6 +1,8 @@
+import figures from '../figures/machine/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Tolerance allocation and robust choices',
   question:'If a production run fits well on average, can an arbitrary replacement part still be installed under the worst allowed conditions?',
   goals:['Write a signed functional dimension from design datums.','Choose an interval or statistical stack and state what it guarantees.','Allocate tolerance where it changes the assembly result most effectively.'],

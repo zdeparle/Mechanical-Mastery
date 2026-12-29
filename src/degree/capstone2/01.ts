@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case15'
+
+export default withDrive({
   id:'01', title:'Establish a controlled build baseline',
   question:'A scanner labeled D1 produces a different image after a software update. What would you need to reproduce yesterday’s result?',
   goals:['Distinguish the approved design from the article represented in a test.','Trace a component or software change into affected evidence.','Prepare a reproducible build and test record for the second term.'],
@@ -58,4 +61,4 @@ export default {
       t('At the specified exposure motion is still 20 µm. A controller change to 25 counts would restore nominal pitch and 500 Hz. Identify that change under a new revision before relying on it.'),
       t('Preserve the short-field request log and mark R1 failed for this variant. For the corrected setup, verify R1 with both grid axes and the stored row map. Repeat R2 on the independent chart. R3 has a conditional 5 µm prediction margin. Recheck the full stroke and file time for R4, local heat history for R5, unaided reading for R6 and distinct accepted jobs for R7.')]),
   readings:[reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'Identify how to distinguish the approved baseline from a particular test configuration.'),reading("NASA · Product implementation","https://www.nasa.gov/reference/5-1-product-implementation/",'Trace a definition through implementation and inspection.')]
-} satisfies Week
+} satisfies Week,study)

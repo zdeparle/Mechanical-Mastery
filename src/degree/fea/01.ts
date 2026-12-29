@@ -1,6 +1,8 @@
+import figures from '../figures/fea/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Choosing a model and a benchmark',
   question:'A finite element model predicts 0.16 mm of movement where a hand calculation predicts 0.12 mm. Which assumption would you test first?',
   goals:['Select dimensionality and degrees of freedom from the physical question.','Establish a signed equilibrium and stiffness benchmark before discretization.','Separate numerical verification from agreement with physical data.'],

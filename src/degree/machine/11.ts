@@ -1,6 +1,8 @@
+import figures from '../figures/machine/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Shaft and bearing integration',
   question:'A shaft survives the stress check. Can its displacement, bearing arrangement or bearing life still rule it out?',
   goals:['Turn transmission loads into bearing reactions and section resultants.','Screen a rotating shaft for alternating bending, steady torque and alignment.','Compare individual bearing rating life with the load and thermal accommodation of the assembly.'],

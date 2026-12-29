@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Heat engines, refrigerators and reversible limits',
   question:'A heat pump delivers four kilowatts of heat for one kilowatt of electricity. Has it violated energy conservation?',
   goals:['Distinguish thermal efficiency from coefficients of performance.','Derive reversible bounds using reservoir temperatures.','Reject an impossible performance claim even when its energy balance closes.'],

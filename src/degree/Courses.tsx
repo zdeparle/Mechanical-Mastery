@@ -3,6 +3,8 @@ import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Loader} from '../ui/base'
 import {useVault} from '../core/vault'
 import {Link,useRoute} from '../core/route'
+import {bookPlan,checkAt} from './books/library'
+import {BookPlan} from './books/Seminar'
 import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
 import {problemKey,workbookKey,type WeekEntry} from './mark'
@@ -151,6 +153,10 @@ function ExtendedList({course}:{course?:string}){
   </section>
 }
 function Outline({course:c}:{course:Course}){
+  const ReadingList=useMemo(()=>lazy(async()=>{
+    const items=await bookPlan(c.id)
+    return {default:()=> <BookPlan course={c.id} items={items}/>}
+  }),[c.id])
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
   const checks=rows.filter(row=>row.onPaper)
   const formulae=derivations.filter(row=>row.course===c.id)
@@ -165,6 +171,7 @@ function Outline({course:c}:{course:Course}){
         <Link href={href(c.id,'01')}>Start week 1</Link>
         <Link href={recordPath(c.id)}>Course record</Link>
         <Link href={planPath(c.id)}>Study plan</Link>
+        <Link href="#books">Reading list</Link>
         <Link href="#connections">Across courses</Link>
         {reviews.some(r=>r.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
       </div>
@@ -199,6 +206,7 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
+    <Suspense fallback={<Loader label="Opening the reading list…"/>}><ReadingList/></Suspense>
     <FieldLink course={c.id}/>
     {!!checks.length&&<PaperSet key={c.id} course={c} rows={checks}/>}
     {!!formulae.length&&<section id="derivations" className="head-rule stack">
@@ -292,8 +300,8 @@ function Sequence(){
 }
 function Reader({row}:{row:WeekEntry}){
   const Article=useMemo(()=>lazy(async()=>{
-    const [unit,view,problem]=await Promise.all([row.read(),import('./WeekReader'),deriveAt(row.course,row.id)?.read()])
-    return {default:()=> <view.WeekReader row={row} unit={unit} formula={problem}/>}
+    const [unit,view,problem,check]=await Promise.all([row.read(),import('./WeekReader'),deriveAt(row.course,row.id)?.read(),checkAt(row.course,row.id)])
+    return {default:()=> <view.WeekReader row={row} unit={unit} formula={problem} check={check}/>}
   }),[row])
   return <Suspense fallback={<Loader label="Opening coursework…"/>}><Article/></Suspense>
 }

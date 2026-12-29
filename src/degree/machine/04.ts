@@ -1,6 +1,8 @@
+import figures from '../figures/machine/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Spring fatigue, preload and travel',
   question:'Can raising spring preload preserve contact without reducing the life margin below the required value?',
   goals:['Connect installed lengths to preload and cyclic range.','Test contact, solid height, peak stress and fatigue as separate constraints.','Solve a permissible installation interval and account for dimensional scatter.'],

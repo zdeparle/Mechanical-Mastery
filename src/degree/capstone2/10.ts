@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case24'
+
+export default withDrive({
   id:'10', title:'Challenge the design under combined loads',
   question:'Extra cable drag and a warm frame each pass in isolation. Why does the far edge slip out of registration when they occur together?',
   goals:['Design a two-factor challenge with a repeated reference.','Estimate conditional effects and a difference of differences.','Separate evidence of interaction from a claim about its physical cause.'],
@@ -72,4 +75,4 @@ export default {
       t('The first three guarded magnitudes are 26, 38 and 47 µm. At warm-heavy the lower magnitude is 83 µm. That point fails the 80 µm criterion.'),
       t('Repeat complete blocks with changed order. Observe an independent scale and a separate angular reference at two heights under each load. If measured rotation changes with the load response while the scale stays stable, mount compliance becomes a stronger explanation.')]),
   readings:[reading("NASA · System design processes","https://www.nasa.gov/reference/4-0-system-design-processes/",'Trace a coupled response to the interfaces that may produce it.'),reading("NIST · Controlling measurement processes","https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc21.htm",'Choose a repeated reference observation to detect time dependence.')]
-} satisfies Week
+} satisfies Week,study)

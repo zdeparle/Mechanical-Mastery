@@ -1,6 +1,8 @@
+import figures from '../figures/solids/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Yielding, fracture and repeated loads',
   question:'A part stays below its tensile yield strength on every cycle. What other evidence would you need before predicting its life?',
   goals:['Compare two yield criteria for combined stresses in a ductile material.','Estimate a critical crack dimension within a stated linear elastic fracture model.','Distinguish a peak stress check from a mean and alternating stress screen at a specified life.'],

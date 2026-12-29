@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case27'
+
+export default withDrive({
   id:'13', title:'Prepare the technical and service record',
   question:'A replacement sensor arrives a year later. How will the next engineer know whether the station can return to service?',
   goals:['Construct an evidence index linking revisions to decisions.','Estimate data and downtime burdens under a stated service policy.','Define the evidence needed after a maintenance change.'],
@@ -58,4 +61,4 @@ export default {
       t('Link one attempt to configuration, raw data, reference chart, event definitions, calibration, software revision, decision and unresolved items. Include a human-readable description of units and axes.'),
       t('Replay a known pattern that includes a blank line, alternating extremes and the largest representable value. Predict the decoded sample sequence first. A reversal or packing change can preserve byte count while changing every interpreted value. Check decoding, payload rate, storage, file identity and reader performance. Restore an earlier synthetic case with its original analysis and reproduce its decision without applying the new settings.')]),
   readings:[reading("NASA · Technical management processes","https://www.nasa.gov/reference/6-0-crosscutting-technical-management/",'Identify the technical data needed across a product transition.'),reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'Compare a replacement record with the approved configuration.'),reading("NIST · Assessing product reliability","https://itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",'Distinguish observed downtime from a prediction about future service.')]
-} satisfies Week
+} satisfies Week,study)

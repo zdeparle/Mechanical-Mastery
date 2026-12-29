@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case21'
+
+export default withDrive({
   id:'07', title:'Review readiness for qualification',
   question:'The test article is ready and the calendar is full. Which missing measurement would make an entire day of testing unusable?',
   goals:['Define entry conditions for an interpretable test.','Check instrument capability against decision margins.','Set criteria for suspending, repeating and retaining a run.'],
@@ -58,4 +61,4 @@ export default {
       t('Hold R3 and any R4 comparison crossing the reset unless the required events have an independent common time base. Fit a new offset and rate for each clock segment using two separated shared markers. Use a third to test that fit before accepting affected timestamps. Independent position records do not automatically repair the time base.'),
       t('The evaluation chart is now part of development. Reserve a separate reference and freeze the correction before collecting new evidence. Keep the successful repeated-row challenge as evidence for that function alone. Defer the full campaign.')]),
   readings:[reading("NASA · Systems engineering templates and review criteria","https://www.nasa.gov/reference/system-engineering-handbook-appendix/",'Compare the entry and exit conditions for a test readiness review.'),reading("NASA · Product verification","https://www.nasa.gov/reference/5-3-product-verification/",'Locate requirements for recording a verification discrepancy.')]
-} satisfies Week
+} satisfies Week,study)

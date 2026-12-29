@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Forces and constraints',
   question:'Two spans of one cable lift a cradle. Why can its counterweight move twice as fast as the load?',
   goals:[

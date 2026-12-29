@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Dimensional analysis and similarity',
   question:'Can a small water-channel model predict the force on a full-size vehicle if the model runs at the same speed?',
   goals:['Construct independent dimensionless groups using dimensional rank.','Match a governing similarity parameter and scale a force.','Explain why matching every group may be impossible and document the resulting limitation.'],

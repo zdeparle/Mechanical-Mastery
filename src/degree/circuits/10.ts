@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Diodes, switches and inductive loads',
   question:'Why does a coil need a current path after the switch opens, and why can the choice of path change the release time of a mechanism?',
   goals:['Check a proposed diode state against its terminal conditions.','Estimate conduction losses from the on-state current.','Use the winding voltage to bound current decay after a switch opens.'],

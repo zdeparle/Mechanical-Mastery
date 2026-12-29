@@ -1,15 +1,55 @@
 [
   {
+    "week": "01",
+    "equivalent": "(L*M-2*M*E)/(2*B+N)"
+  },
+  {
+    "week": "02",
+    "equivalent": "(f*(D-C)-(N-1)*p*(R+1))/(p*(R+1))"
+  },
+  {
     "week": "03",
     "equivalent": "d/a+d/b-2*d/(a+b)"
+  },
+  {
+    "week": "04",
+    "equivalent": "((A-r*B)/(1-r)-(B-s*A)/(1-s))/(R*G)"
+  },
+  {
+    "week": "05",
+    "equivalent": "2*(H+n*p)/(2*A-2*d-n*T)"
+  },
+  {
+    "week": "06",
+    "equivalent": "I*(3*K*w*T-2*R*I*T-3*L*I)/6"
   },
   {
     "week": "07",
     "equivalent": "T*(P/2-B+B^2/(2*P))"
   },
   {
+    "week": "08",
+    "equivalent": "A^2*(J-m*r*s)*(J+m*r*s)/(r*s)^2"
+  },
+  {
     "week": "09",
     "equivalent": "J*a*(a/(a-b)-1)"
+  },
+  {
+    "week": "10",
+    "equivalent": "h*((B-A)-S*h)/(2*B-C-A)"
+  },
+  {
+    "week": "11",
+    "equivalent": "(m*A+b*v+A*(b*T-m)^2/(2*b*T))/K"
+  },
+  {
+    "week": "12",
+    "equivalent": "v*(h+T)+a*(h^2/2+h*T+T^2/2)-(a+b)*T^2/6+(2*v+2*a*h+(a-b)*T)^2/(8*b)"
+  },
+  {
+    "week": "13",
+    "equivalent": "(b*(R-S)+a*(T-S))/((a+b)*(H-F))"
   },
   {
     "week": "14",

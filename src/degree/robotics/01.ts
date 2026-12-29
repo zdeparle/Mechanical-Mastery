@@ -1,7 +1,9 @@
+import figures from '../figures/robotics/01'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Tasks, configurations and reachable sets',
   question:'A robot can reach both ends of a transfer. Can it move between them while keeping the part level?',
   goals:['Translate a task into independent position and orientation requirements.','Distinguish configuration, task space and reachable workspace.','Screen an entire planar path against geometric reach and joint travel.'],

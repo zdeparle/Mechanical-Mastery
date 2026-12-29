@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Audit a cogeneration plant',
   question:'A plant operator reports 80% useful energy recovery. Does that make the plant more efficient than a power station converting 40% of its input into electricity?',
   goals:['Construct a plant-wide energy balance without counting internal transfers twice.','Compare electric yield, useful heat recovery and work potential relative to an environment.','Re-evaluate a recommendation when heat demand changes.'],

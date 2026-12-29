@@ -1,7 +1,9 @@
+import figures from '../figures/solids/11'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Strain transformation and rosettes',
   question:'Can three gauges on a sheet separate stretching, sliding and a common change of temperature?',
   goals:['Recover in-plane normal strains and engineering shear from a rectangular rosette.','Compute principal strains and convert mechanical strain to stress under a stated constraint.','Separate common offsets from independent reading errors and design a redundant measurement.'],

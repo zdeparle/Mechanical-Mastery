@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Boundary layers, separation and drag',
   question:'Two housings have the same frontal area. Why might rounding the back of one save more drive power than polishing its surface?',
   goals:['Connect the velocity deficit to displacement and momentum thickness.','Estimate a skin-friction force and distinguish local from average coefficients.','Explain separation and choose the correct reference area for drag.'],

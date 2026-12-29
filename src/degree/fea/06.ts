@@ -1,6 +1,8 @@
+import figures from '../figures/fea/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Beam and frame elements',
   question:'Why can a single beam element need nodal moments to represent a force distributed along its span?',
   goals:['Construct a cubic bending field with end deflections and slopes.','Recover end forces after including consistent distributed loading.','Connect axial and bending terms at a frame joint and distinguish a release from a restraint.'],

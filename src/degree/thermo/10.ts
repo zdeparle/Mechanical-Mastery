@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Entropy, irreversibility and lost work',
   question:'An insulated valve conserves enthalpy. Why does installing it upstream of a turbine reduce the work the plant could deliver?',
   goals:['Separate entropy carried with heat and mass from entropy generated inside a boundary.','Evaluate an ideal-gas entropy change between two measured states.','Relate lost work to a specified environment.'],

@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case25'
+
+export default withDrive({
   id:'11', title:'Investigate a failure and control a change',
   question:'The warm, heavily loaded bridge misses its position limit. Should the team change the calibration, move the scale or redesign the mount?',
   goals:['Separate an observed failure from a causal explanation.','Use a two-height measurement to estimate rotation and translation.','Predict a change, evaluate it independently and identify required regression tests.'],
@@ -57,4 +60,4 @@ export default {
       t('Central revision prediction is 87 − 20 = 67 µm. Combining the 4 µm bound and 100 × 0.03333 µm from rotation gives about ±7.33 µm. The independent interval of 63–73 µm overlaps the prediction of about 59.67–74.33 µm. Its upper end leaves 7 µm of measured margin at that point. Even the smallest B2 residual exceeds the largest B3 residual by 83 − 73 = 10 µm under the stated bounds. The agreement supports the prediction without proving a unique cause.'),
       t('Retain B2 as failed and identify B3 separately. Recheck angular response, field geometry, vibration, clearance, trigger timing and relevant thermal effects. Reopen the diagnosis if the combined-load response recurs or an adjacent condition deteriorates.')]),
   readings:[reading("MIT · Errors in precision machines","https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/6587342c5f6ffe66f4da3e4e634891a2_topic4errorsinprecisionmachines.pdf",'Compare direct translation with the error at a displaced measurement point.'),reading("NASA · Configuration management","https://www.nasa.gov/reference/6-5-configuration-management/",'Specify how change approval and revised evidence remain traceable.')]
-} satisfies Week
+} satisfies Week,study)

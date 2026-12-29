@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Polar coordinates and area',
   question:

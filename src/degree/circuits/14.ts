@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Condition a load-cell signal',
   question:'A test stand must distinguish a one-newton change without clipping on a return stroke. Which parts of the signal chain determine whether it can?',
   goals:['Translate rated bridge sensitivity into a force-to-voltage model.','Budget span, zero, drift, bandwidth and code width together.','Test a calibration at loads withheld from the fit.'],

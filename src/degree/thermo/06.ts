@@ -1,7 +1,9 @@
+import figures from '../figures/thermo/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Flow work and the control-volume balance',
   question:'A moving belt can carry an object through a doorway. What carries a fluid element across the inlet of a compressor, and where does that energy appear?',
   goals:['Derive the pressure term that combines with internal energy in a flowing stream.','Apply mass and energy balances with several crossings.','Check whether a steady-flow approximation is supported by the record.'],

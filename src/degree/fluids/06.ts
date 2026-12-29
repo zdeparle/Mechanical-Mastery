@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Linear and angular momentum balances',
   question:'A pipe bends through a right angle at constant speed. How much load reaches its bracket if the water also enters under pressure?',
   goals:['Write vector momentum balances with explicit pressure forces.','Distinguish the force on fluid from the reaction on hardware.','Compute a shaft torque from the transport of angular momentum.'],

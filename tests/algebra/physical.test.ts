@@ -1,3 +1,11 @@
+import {references as thermal} from './models/thermal'
+import {references as materials} from './models/materials'
+import {references as mechanics} from './models/mechanics'
+import {references as math} from './models/math'
+import {references as systems} from './models/systems'
+import {references as design} from './models/design'
+import {references as instruments} from './models/instruments'
+import {references as projects} from './models/projects'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { deriveAt, derivations } from '../../src/degree/derivations'
@@ -58,6 +66,14 @@ type Reference = {
   fromNames?: (row: Record<string, number>) => number
 }
 const references: Record<string, Reference> = {
+  ...thermal,
+  ...materials,
+  ...mechanics,
+  ...math,
+  ...systems,
+  ...design,
+  ...instruments,
+  ...projects,
   'calc2/01': {
     method: 'Integrate the original velocity through a full measured period.',
     samples: [
@@ -2543,7 +2559,7 @@ const references: Record<string, Reference> = {
   }
 }
 
-test('all 156 symbolic models have an independent physical benchmark', () => {
+test('all 476 symbolic models have an independent physical benchmark', () => {
   assert.deepEqual(Object.keys(references).sort(), derivations.map((q) => q.course + '/' + q.week).sort())
 })
 

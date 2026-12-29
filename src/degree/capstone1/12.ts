@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case12'
+
+export default withDrive({
   id:'12', title:'Specify parts, tolerances and fabrication evidence',
   question:'A supplier can hold every listed dimension. Why might the assembled scale still tilt relative to the drawing?',
   goals:['Connect assembly function to datums and inspection direction.','Compute an interchangeability stack using signed limits.','Separate measured conformance from a process capability claim.'],
@@ -57,4 +60,4 @@ export default {
       t('Allow measured heights from 15.994 through 16.006 mm for automatic acceptance. A 16.007 mm reading permits 16.005–16.009 mm. It could meet or exceed the 16.008 mm upper limit, so hold it for another measurement. If measuring the installed pair with those same individual error bounds, allow up to 4 µm of error on the difference and accept measured differences through 12 µm in magnitude.'),
       t('Identify each pad, datum simulator, seating state, instrument, correction and version. Check the installed difference at the actual support positions. If selecting pairs instead, record the pair and revisit the replacement policy.')]),
   readings:[reading("MIT · Mechanical assembly and product development","https://live.ocw.mit.edu/courses/2-875-mechanical-assembly-and-its-role-in-product-development-fall-2004/pages/syllabus/",'Relate variation in individual parts to an assembled functional measure.'),reading("NIST · Control of artifact calibration","https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc35.htm",'Identify records needed to keep a measurement reference under control.')]
-} satisfies Week
+} satisfies Week,study)

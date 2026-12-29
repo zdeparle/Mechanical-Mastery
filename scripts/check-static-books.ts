@@ -1,0 +1,63 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {courses,href,weeksInTerm} from '../src/degree/catalog'
+import {weeks} from '../src/degree/editions'
+import {readingId} from '../src/degree/reading-id'
+import {bookPlan} from '../src/degree/books/library'
+import {bookTotals} from '../src/degree/books/totals'
+import {books,pages} from '../src/degree/books/editions'
+
+const page=(path:string)=>readFileSync('dist'+path+'.html','utf8')
+function text(html:string){
+  return html.replaceAll(/<[^>]*>/g,'').replaceAll('&#x27;',"'").replaceAll('&quot;','"')
+    .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+}
+export async function checkStaticBooks(){
+  let diagrams=0,illustratedWeeks=0,checked=0
+  for(const {id} of courses){
+    const plan=await bookPlan(id)
+    const index=page(href(id))
+    assert.equal(plan.length,weeksInTerm,id)
+    assert.equal(index.match(/class="book-entry"/g)?.length,weeksInTerm,id)
+    for(const r of plan){
+      const link=href(id,r.week)
+      const anchor='ask' in r?'textbook':readingId(id,r.week,0)
+      assert(index.includes('href="'+link+'#'+anchor+'"'),link)
+      const html=page(link)
+      const week=await weeks.find(w=>w.course===id&&w.id===r.week)!.read()
+      assert.equal(html.split('id="'+anchor+'"').length,2,link)
+      assert.equal(html.split('class="book-locator stack-tight"').length,2,link)
+      assert(!/(?:file:\/\/|\/Users\/|class="own-copy"|type="file")/.test(html),link)
+      const label=text(html.split('class="book-locator stack-tight"')[1].split('</p>')[0])
+      for(const required of [books[r.book][0],r.section,pages(r),'PDF page '+r.viewer,r.focus]){
+        assert(label.includes(required),link+' · '+required.slice(0,35))
+      }
+      if('ask' in r){
+        const study=html.split('id="textbook"')[1].split('</section>')[0]
+        const [ask,explain]=study.split('<details class="book-answer">')
+        assert(text(ask).includes(r.ask)&&!text(ask).includes(r.explain),link)
+        assert(explain&&text(explain.split('</details>')[0]).includes(r.explain),link)
+      }else{
+        assert.equal(week.sections[0].title,r.title,link)
+        assert(text(html).includes(r.record),link)
+      }
+      const figures=Object.values(week.figures??{})
+      assert.equal(html.match(/class="engineering-plate"/g)?.length??0,figures.length,link)
+      if(figures.length)illustratedWeeks++
+      const plates=html.split('<figure class="engineering-plate">').slice(1).map(f=>f.split('</figure>')[0])
+      for(const f of figures){
+        assert(f)
+        const item=plates.find(plate=>text(plate).includes(f.description))
+        assert(item&&text(item).includes(f.name),link+' · '+f.name)
+        assert(item.includes('role="img"')&&item.includes('Enlarge diagram')&&item.includes('tabindex="0"'),link)
+        assert(!/(?:<image\b|<script\b|<foreignObject|NaN|Infinity|undefined)/i.test(item),link)
+        diagrams++
+      }
+      checked++
+    }
+  }
+  assert.equal(checked,bookTotals.passages)
+  assert.equal(diagrams,bookTotals.diagrams)
+  assert.equal(illustratedWeeks,bookTotals.illustratedWeeks)
+  console.log('Verified script-free weekly study',{checked,diagrams,illustratedWeeks})
+}

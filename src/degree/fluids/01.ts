@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Density, viscosity and shear stress',
   question:'A moving slide drags a film of oil through a small gap. Why can two oils with the same mass per litre require very different drive forces?',
   goals:['Connect density and both measures of viscosity to their units.','Derive the shear stress transmitted by a linear Newtonian velocity profile.','Infer a fluid property from a drag test and identify a limit of the inference.'],

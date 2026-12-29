@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Polar motion and central forces',
   question:'A slider moves outward along a rotating arm. What tangential force keeps the arm speed fixed?',
   goals:['Differentiate polar unit vectors and distinguish angular speed from transverse speed.','Compute the radial and transverse reactions needed for a prescribed motion.','Use angular momentum and effective potential to analyze motion with no applied moment about the pole.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/physics1/08'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Torque, inertia and fixed-axis motion',
   question:'A loaded rotor spins up more slowly than predicted. Is the extra delay caused by inertia or drag?',
   goals:[

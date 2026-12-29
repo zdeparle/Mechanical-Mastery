@@ -1,6 +1,8 @@
+import figures from '../figures/fea/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Mapped quadrilaterals and integration',
   question:'How can a four-node element pass a center check while part of its mapping folds over or a deformation costs no energy?',
   goals:['Map coordinates and gradients between a reference square and a physical element.','Apply tensor-product quadrature and check its exactness.','Recognize inverted mappings, underintegration modes and parasitic shear.'],

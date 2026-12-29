@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Work, energy and power',
   question:'A drive delivers only 24 W on average. Why might an 80 W motor still fail to follow the commanded move?',
   goals:[

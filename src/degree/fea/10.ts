@@ -1,6 +1,8 @@
+import figures from '../figures/fea/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Convergence, recovery and singular stress',
   question:'Displacement has settled to four figures while a local peak rises on every mesh. How should an analyst decide what to report?',
   goals:['Estimate observed convergence order and an asymptotic limit when justified.','Separate element sampling and averaging from actual spatial accuracy.','Distinguish a resolved concentration from a possible singular stress with a testable physical model.'],

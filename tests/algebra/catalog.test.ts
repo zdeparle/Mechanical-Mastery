@@ -11,12 +11,12 @@ import {dimension} from '../../src/degree/algebra/dimension'
 import {formulaKey,formulaPath} from '../../src/degree/algebra/record'
 import {transferable} from '../../src/core/records'
 
-test('each Calculus II and Physics I week and at least four weeks of every other course teach a derivation',()=>{
-  assert.equal(derivations.length,156)
-  assert.equal(new Set(derivations.map(formulaPath)).size,156)
+test('each week of all 34 courses has a distinct symbolic derivation',()=>{
+  assert.equal(derivations.length,476)
+  assert.equal(new Set(derivations.map(formulaPath)).size,476)
   for(const course of courses){
     const items=derivations.filter(q=>q.course===course.id)
-    assert.equal(items.length,['calc2','physics1'].includes(course.id)?14:4,course.id)
+    assert.equal(items.length,14,course.id)
     for(const q of items){
       assert.equal(deriveAt(course.id,q.week),q)
       assert(transferable({key:formulaKey(q,'input'),value:'',at:1,rev:'first'}))

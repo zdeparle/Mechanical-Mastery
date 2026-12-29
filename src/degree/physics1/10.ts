@@ -1,6 +1,8 @@
+import figures from '../figures/physics1/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Rigid-body equilibrium and elasticity',
   question:'Three hangers carry one centered load. Can equilibrium alone tell you which hanger stretches furthest?',
   goals:[

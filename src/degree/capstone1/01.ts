@@ -2,7 +2,10 @@ import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case01'
+
+export default withDrive({
   id:'01', title:'Define the need and the people affected',
   question:'An archive asks for a faster scanner. Why might doubling the carriage speed save only six minutes in a morning?',
   goals:['Draw a system boundary around the service a client needs.','Convert a queue and a staffing limit into a time budget.','Keep observations, assumptions and proposed design choices distinguishable.'],
@@ -58,4 +61,4 @@ export default {
       t('Propose a trial that timestamps review and filing separately and records which marks are missed. Check whether return can overlap processing without imposing a second job on the operator.'),
       t('Keep preservation of original documents outside the claim. Ask which reader judges a mark and how to handle a correctly imaged sheet linked to an incorrect identifier. Carry the decisions forward with the dated charter.')]),
   readings:[reading("NASA Systems Engineering Handbook · Fundamentals","https://www.nasa.gov/reference/2-0-fundamentals-of-systems-engineering/",'Locate the distinction between stakeholder expectations and technical work.'),reading("MIT 2.009 · Product engineering process","https://www.ocw.mit.edu/courses/2-009-product-engineering-process-fall-2021/",'Compare the sequence of decisions with the milestones in a product engineering course.')]
-} satisfies Week
+} satisfies Week,study)

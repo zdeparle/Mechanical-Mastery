@@ -79,10 +79,11 @@ test('a removable singularity cannot silently change the domain',()=>{
 })
 
 test('the reference can establish a nonzero denominator even when its sign is unknown',()=>{
-  const shifted=integration[3]
+  const shifted=integration.find(row=>row.week==='04')!
   assert.equal(compareFormula(shifted,'b*p*T/(b²-2ab+a²)').state,'correct')
   assert.equal(compareFormula(shifted,'p*T*b/(a-b)/(a-b)').state,'correct')
-  const urn=probability[0]
+  const urn=probability.find(row=>row.week==='02')!
+  assert.equal(urn.title,'How a two-piece report changes the odds')
   assert.equal(compareFormula(urn,'r*(r-1)/(r*(r-1)+2*r*s)').state,'correct')
   assert.equal(compareFormula(urn,'(r^2-r)/(r^2-r+2rs)').state,'correct')
 })

@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Generalized coordinates and small motions',
   question:'A mechanism has several moving bodies but only one independent motion. Can one equation predict its natural frequency?',
   goals:['Choose a generalized coordinate satisfying ideal geometric constraints.','Use virtual work to convert applied forces into a generalized force.','Form a Lagrange equation and linearize it about a specified equilibrium.'],

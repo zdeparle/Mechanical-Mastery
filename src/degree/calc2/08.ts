@@ -1,6 +1,8 @@
+import figures from '../figures/calc2/08'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Parametric curves and motion',
   question:

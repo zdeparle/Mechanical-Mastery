@@ -1,7 +1,10 @@
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
-export default {
+import {withDrive} from '../project/drive/study'
+import study from '../project/drive/case26'
+
+export default withDrive({
   id:'12', title:'Validate the workflow with representative users',
   question:'The scanner meets its drawing requirements. Why might a technician still choose the wrong revision?',
   goals:['Distinguish verification of a technical feature from validation of a service.','Design a counterbalanced comparison with realistic difficult cases.','Measure successful service and report the limits of a fictional study.'],
@@ -75,4 +78,4 @@ export default {
       t('R6 fails the unaided condition. The block does not demonstrate R7. Forty seconds remained in the window, so do not infer an impossible recovery from this truncated record alone.'),
       t('For the identity check, compare source and stored IDs with an independent manifest even when all marks are legible. For the reading check, use images whose associations were verified separately, matched unseen charts with randomized IDs and a withheld reference key. Counterbalance workflow order across representative roles. Log correction time and preserve first answers separately from recoveries.')]),
   readings:[reading("NASA · Product validation","https://www.nasa.gov/reference/5-4-product-validation/",'Identify the audience and operational setting for a validation claim.'),reading("National Archives · Digitization quality management","https://records-express.blogs.archives.gov/2023/05/30/digitizing-records-quality-management/",'Decide what quality checks extend beyond the physical capture step.')]
-} satisfies Week
+} satisfies Week,study)

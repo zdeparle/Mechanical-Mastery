@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Navier–Stokes and fully developed flow',
   question:'The designer halves the radius of a small oil channel. Why might the pressure required at the same volume flow rise sixteenfold?',
   goals:['Reduce a momentum equation using physical assumptions.','Apply wall and symmetry conditions to obtain a velocity profile.','Connect wall stress, volumetric flow and pressure drop in a developed laminar pipe.'],

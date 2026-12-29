@@ -1,6 +1,8 @@
+import figures from '../figures/dynamics/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Curvature, speed and contact forces',
   question:'A carriage follows a curved track. How much normal force is left for the guide when the motor increases speed?',
   goals:['Resolve acceleration into speed change and direction change along an arbitrary path.','Calculate a normal reaction by projecting actual forces toward the curvature center.','Find the boundary between a valid contact solution and a free trajectory.'],

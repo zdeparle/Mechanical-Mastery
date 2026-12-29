@@ -1,6 +1,8 @@
+import figures from '../figures/statics/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Frames, internal hinges and machines',
   question:'A gantry balances as a whole. Which way does its center hinge push on each half?',
   goals:[

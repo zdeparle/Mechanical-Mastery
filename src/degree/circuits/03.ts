@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Nodal and mesh analysis',
   question:'A sensor ground shifts when a motor starts. How can you solve the shared return path without guessing how the branch currents divide?',
   goals:['Write and solve node-voltage equations relative to an explicit reference.','Express a shared branch current as the difference of mesh currents.','Handle an ideal voltage source between nonreference nodes.'],

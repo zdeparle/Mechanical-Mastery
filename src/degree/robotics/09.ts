@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Manipulator dynamics and actuator demand',
   question:'The gripper follows the same path with the same payload. Why does shoulder torque depend on elbow motion even at an instant of zero shoulder acceleration?',
   goals:['Assemble a joint-space inertia matrix from moving masses.','Compute acceleration, velocity coupling and gravity demand with consistent signs.','Check a transmission model against speed, torque and energy flow.'],

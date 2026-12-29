@@ -1,6 +1,8 @@
+import figures from '../figures/controls/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Feedback loops, signs and performance requirements',
 

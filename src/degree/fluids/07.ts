@@ -1,7 +1,9 @@
+import figures from '../figures/fluids/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Bernoulli, head and mechanical energy',
   question:'A short contraction lowers the pressure at a tap. How much can the flow recover in a diffuser, and how much mechanical energy has been lost?',
   goals:['Derive Bernoulli’s relation along a streamline and state its limits.','Keep pressure, elevation and kinetic terms in consistent head units.','Estimate pump power while distinguishing a static pressure change from a loss.'],

@@ -36,6 +36,14 @@ Open a week with a specific engineering question. Put assumptions and units next
 
 The investigation starts with a prediction and opens into a ruled observation table. Keep quantities aligned, carry units in the headings and identify synthetic data in words. Label each fitted, withheld and extrapolated value in text. At narrow widths the table owns horizontal scrolling. Printing must keep data and instructions legible while leaving all saved answers and reviews off the blank worksheet.
 
+### Problem drawings
+
+Put the figure next to the words it clarifies. Show the actual applied loads, kinematic pairs and dimensions. Preserve an unknown when drawing it would solve the task. A pin and a roller need to look and act differently. Keep a plotted interval faithful to the scale. Use separate views when a single projection would misstate the mechanism.
+
+Use the paper color for open cuts, a fine hatch at fixed boundaries, long and short dashes on centers, a filled head for force and a broken arrow for travel. Label the object or quantity as well as using color. Set labels in the book’s monospaced face. Place leaders in open areas and check the drawing on paper in grayscale. The caption carries the example or problem number. The accessible description supplies the setup in words.
+
+A drawing can enlarge within its own column. Keep the page at reading width. Show prompt drawings on an unmarked worksheet and reserve worked constructions for the response. Check the neighboring question, figure, dimensions and space to write together on A4 and Letter.
+
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

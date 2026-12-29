@@ -1,6 +1,8 @@
+import figures from '../figures/machine/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Motor sizing and reflected inertia',
   question:'A larger reduction lowers output load torque referred to the motor. Why can it raise peak motor power or make the move impossible?',
   goals:['Refer rotating and translating inertia to one shaft using kinetic energy.','Select a ratio from simultaneous speed, peak torque and heating limits.','Track energy returned to the drive while decelerating.'],

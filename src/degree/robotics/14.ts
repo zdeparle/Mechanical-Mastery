@@ -1,6 +1,8 @@
+import figures from '../figures/robotics/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Motion review for a transfer arm',
   question:'Two joint branches trace the same tool arc. Which one can carry the payload around a post without passing a singularity or exceeding a joint torque?',
   goals:['Connect an end-effector curve to continuous configuration branches.','Bound collision clearance and singularity margin between waypoints.','Verify dynamic torque over a timed motion and distinguish a failed bound from an actual violation.'],

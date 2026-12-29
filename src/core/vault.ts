@@ -1,3 +1,4 @@
+import {clearLocalFiles} from './localFiles'
 import {useCallback,useSyncExternalStore} from 'react'
 import type {Dispatch,SetStateAction} from 'react'
 import {handInRecord,newer,transferable,validKey} from './records'
@@ -65,6 +66,7 @@ export class Vault{
   evidenceSnapshot=()=>this.evidenceVersion
   sheetSnapshot=()=>this.sheetVersion
   private resetIndex(){
+    clearLocalFiles()
     this.records.clear();this.pending.clear();this.held.clear();this.localEdits.clear()
     this.evidenceVersion++;this.sheetVersion++
   }

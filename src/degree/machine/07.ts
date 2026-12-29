@@ -1,6 +1,8 @@
+import figures from '../figures/machine/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Eccentric fastener and weld groups',
   question:'Which fastener or section of weld sees the greatest shear when a bracket load misses the group center?',
   goals:['Reduce an offset load to a force and a signed couple.','Superpose direct and rotational shear vectors in an ideal fastener group.','Extend the elastic distribution to a weld throat and check force and moment closure.'],

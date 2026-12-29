@@ -1,6 +1,8 @@
+import figures from '../figures/solids/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Combined loads and thin pressure vessels',
   question:'Which loads act on the same tiny patch of a pressurized tube that also carries a torque?',
   goals:['Assemble one local stress tensor from section forces, bending and torsion.','Derive the hoop and axial membrane stresses of a thin closed cylinder and the stress in a sphere.','Distinguish pressure thrust carried by a wall from thrust routed through external ties.'],

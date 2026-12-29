@@ -1,3 +1,4 @@
+import {bookTotals} from './books/totals'
 import {reviews} from './reviews'
 import {fieldNotes} from './field'
 import {termReviews} from './termReview'
@@ -19,7 +20,7 @@ export function courseInventory(){
   const current=papers.filter(r=>r.current)
   const open=courses.map(c=>weeks.filter(w=>w.course===c.id).length)
   return {
-    plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
+    ...bookTotals,plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
     weeklyUnits:weeks.length,courseProblems:weeks.reduce((n,row)=>n+row.problems.length,0),
     fieldNotes:fieldNotes.length,fieldRows:fieldNotes.reduce((n,r)=>n+r.size,0),
     observedNotes:fieldNotes.filter(r=>r.origin==='observed').length,simulationNotes:fieldNotes.filter(r=>r.origin==='simulation').length,

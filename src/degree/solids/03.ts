@@ -1,6 +1,8 @@
+import figures from '../figures/solids/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Axial deformation and thermal strain',
   question:'A heated pushrod expands toward a stop. When does thermal expansion become a compressive load?',
   goals:[

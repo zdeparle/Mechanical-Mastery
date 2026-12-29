@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Capacitors, inductors and initial conditions',
   question:'When a switch changes position, which measurements can jump immediately and which must carry information from the previous circuit?',
   goals:['Relate capacitor current and inductor voltage to rates of change.','Derive stored energies and identify the continuous state variables for finite excitation.','Use pre-switch steady conditions to initialize a new circuit.'],

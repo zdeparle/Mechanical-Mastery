@@ -1,7 +1,9 @@
+import figures from '../figures/circuits/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Charge, voltage, power and circuit models',
   question:'A motor is still spinning after its drive stops supplying torque. What would the voltage and current probes show if it were returning energy?',
   goals:['Assign voltage polarity and a current direction independently of the eventual sign.','Separate an instantaneous power measurement from energy over a cycle.','Check an ideal circuit model against conservation of energy.'],
