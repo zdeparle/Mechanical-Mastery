@@ -22,6 +22,14 @@ export function IndexList({close}:{close?:()=>void}){
   const examples=workedCases(query,value)
   const [lookup,showTools]=useState<typeof import('../tools/find')>()
   const [titles,updateTitles]=useState<Record<string,string>>({})
+  const [study,setStudy]=useState<typeof import('../degree/discovery')>()
+  useEffect(()=>{
+    if(!query||study)return
+    let current=true
+    import('../degree/discovery').then(index=>{if(current)setStudy(index)}).catch(()=>{})
+    return ()=>{current=false}
+  },[!!query,study])
+  const courseHits=study?.findStudy(query)??[]
   useEffect(()=>{
     if(!query||Object.keys(titles).length&&lookup)return
     let current=true
@@ -34,15 +42,19 @@ export function IndexList({close}:{close?:()=>void}){
   const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
     ['harder/06-03?part=gauge','One gauge, two readings · camera and laser scanner'],['harder/06-03?part=stop','The third support · reactions and compatibility'],
     ['harder/06-03','Under the bracket · solid camera rail'],['harder/06-03?part=flanges','A narrower rail · I-section and flanges'],
-    ['courses/calc2','Calculus II · Integration and series'],['courses/physics1','Physics I · Mechanics and waves'],['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
+    ['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
   const links=primary.concat(more,query?tools:[]).filter(([,label])=>hits(label,query))
   const termMatch=value?.some(a=>a.terms.some(([t])=>hits(t,query)))
   return <>
-    <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" data-initial-focus={close?'':undefined} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
-    {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{examples.length?' · '+examples.length+' worked '+(examples.length===1?'case':'cases'):''}{indexError?' · Searching titles and subjects only':''}</small>}
+    <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" data-initial-focus={close?'':undefined} placeholder="Taylor series, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
+    {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{examples.length?' · '+examples.length+' worked '+(examples.length===1?'case':'cases'):''}{courseHits.length?' · '+courseHits.length+' coursework '+(courseHits.length===1?'match':'matches'):''}{indexError?' · Searching titles and subjects only':''}</small>}
     <div className="search-results">
       {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
       {links.map(([path,name])=><Link href={'/'+path} key={path} onClick={close}>{name}<ChevronRight size={17}/></Link>)}
+      {courseHits.slice(0,6).map(r=><Link href={r.href} key={r.href} className="course-result" onClick={close}>
+        <span><small>{r.caption}</small> {r.title}</span><ChevronRight size={17}/>
+      </Link>)}
+      {courseHits.length>6&&<Link href={'/courses?find='+encodeURIComponent(query)+'#sequence'} onClick={close}>All coursework matches <ChevronRight size={17}/></Link>}
       {matchesForTools.map(t=><Link href={'/tools/'+t.id} key={'tool-'+t.id} onClick={close}>
         <span><small>Calculator</small> {t.name}</span><ChevronRight size={17}/>
       </Link>)}
@@ -53,7 +65,7 @@ export function IndexList({close}:{close?:()=>void}){
       {mathMatches.map(([id,title])=><Link href={'/math/'+id} key={'math-'+id} onClick={close}>
         <span><small>Math · {id.replace('-','.')}</small> {title}</span><ChevronRight size={17}/>
       </Link>)}
-      {!matches.length&&!links.length&&!examples.length&&!mathMatches.length&&!matchesForTools.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
+      {!matches.length&&!links.length&&!examples.length&&!mathMatches.length&&!matchesForTools.length&&!courseHits.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
     </div>
   </>
 }

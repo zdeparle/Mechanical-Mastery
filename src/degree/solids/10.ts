@@ -1,0 +1,62 @@
+import type {Week} from '../types'
+
+export default {
+  id:'10', title:'Stress transformation and principal planes',
+  question:'A seam can be placed at several angles through a loaded plate. Which orientation limits both opening and sliding?',
+  goals:['Resolve a stress tensor into the normal and tangential traction on an oriented plane.','Find principal values and their directions using a quadrant-aware angle.','Distinguish maximum in-plane shear from absolute maximum shear under plane stress.'],
+  needs:['Dot products and unit normals','Tension-positive stress and complementary shear','Double-angle identities'],workshop:'04-03',
+  sections:[
+    {title:'Specify a face before a stress component',steps:[
+      {text:'A positive x face has outward normal along +x. Use τ as the y component of traction on that face and also the x component on the positive y face. With no body couples the two are equal. Tensile normal stress is positive.'},
+      {text:'For a plane with normal n at angle θ counterclockwise from +x, take the in-plane tangent m another 90° counterclockwise from n. Multiply the stress matrix by the normal to get the traction. Its projections on n and m give opening and signed shear.',math:String.raw`\mathbf n=\begin{bmatrix}\cos\theta\\\sin\theta\end{bmatrix},\quad\mathbf m=\begin{bmatrix}-\sin\theta\\\cos\theta\end{bmatrix},\quad \mathbf t=\begin{bmatrix}\sigma_x&\tau\\\tau&\sigma_y\end{bmatrix}\mathbf n`},
+      {text:'An angle marked along the seam describes the tangent. Rotate by 90° first to get a normal. Reversing both n and m reverses the traction vector while leaving its two local components unchanged.'},
+    ]},
+    {title:'Read the moving point on Mohr’s circle',steps:[
+      {text:'Expand the two projections and use the double-angle identities. Call the average C and the half difference A.',math:String.raw`C=\frac{\sigma_x+\sigma_y}2,\quad A=\frac{\sigma_x-\sigma_y}2`},
+      {text:'At θ = 0 the result is the original x face. Increasing θ by 90° leaves the sum of the two normal stresses unchanged and reverses the signed shear in the rotating local basis.',math:String.raw`\begin{aligned}\sigma_n&=C+A\cos2\theta+\tau\sin2\theta\\\tau_{nm}&=-A\sin2\theta+\tau\cos2\theta\end{aligned}`},
+      {text:'Squaring the deviation from C and the shear, then adding, removes θ. The stress point travels on a circle of radius R in stress coordinates. With positive shear plotted upward, rotating the normal counterclockwise moves this point clockwise through twice the physical angle.',math:String.raw`(\sigma_n-C)^2+\tau_{nm}^2=R^2=A^2+\tau^2`},
+    ]},
+    {title:'Find the right extremes',steps:[
+      {text:'Principal directions have zero tangential traction. The greater in-plane principal stress acts on a normal at θ₁. The two-argument arctangent uses the signs of both inputs. Directions repeat every 180°.',math:String.raw`\sigma_{1,2}^{\rm plane}=C\pm R,\qquad \theta_1=\tfrac12\operatorname{atan2}(\tau,A)`},
+      {text:'When A and τ both vanish, every in-plane direction is principal. Otherwise the other principal normal is perpendicular. Maximum in-plane shear magnitude is R on planes 45° from either principal direction. The accompanying normal stress is C.'},
+      {text:'In plane stress the out-of-plane principal value is zero. Include that zero before taking half the largest spread among all principal values. When both in-plane values have the same sign, the absolute maximum shear can exceed R.'},
+    ]},
+  ],
+  worked:[
+    {title:'Cut a tie diagonally',prompt:'A thin tie carries 80 MPa tension along x with no other in-plane stress. Resolve the traction on a face whose normal is 30° counterclockwise from x. Use the tangent convention above.',steps:[
+      {text:'The stress matrix gives a traction entirely along x of magnitude 80 cos 30° = 69.28 MPa.'},
+      {text:'The normal projection is 80 cos² 30° = 60 MPa. The tangent projection is −80 cos 30° sin 30° = −34.64 MPa.'},
+      {text:'On the perpendicular face the normal stress is 20 MPa. The two normal stresses add to 80 MPa.'},
+    ],check:'The vector sum of the resolved components has magnitude 69.28 MPa. The inclined area is larger than a normal cut through the tie.'},
+    {title:'Recover a principal direction in the second quadrant',prompt:'A plane stress state has σₓ = −10 MPa, σᵧ = 50 MPa and τ = 40 MPa. Determine both in-plane principal stresses and the normal of the larger one.',steps:[
+      {text:'C = 20 MPa and A = −30 MPa. The radius is 50 MPa, so the principal values are +70 and −30 MPa.'},
+      {text:'The doubled angle has cosine −0.6 and sine +0.8. Its value is 126.87°, giving θ₁ = 63.435°.'},
+      {text:'Substitution gives σₙ = 20 + 18 + 32 = 70 MPa and τₙₘ = 24 − 24 = 0. Using a single inverse tangent could have selected the smaller principal stress.'},
+    ],check:'Including the out-of-plane zero leaves the largest spread unchanged because zero lies between −30 and +70 MPa.'},
+  ],
+  practice:[
+    {kind:'number',label:'Normal stress',unit:'MPa',value:25,abs:.02,prompt:'A flat bar carries only σₓ = +100 MPa. A bonded seam runs at 30° to the x axis. Find the normal stress opening the seam.',
+      hint:'The angle follows the seam. Build a unit normal perpendicular to that line.',slips:[{value:75,feedback:'That value uses the seam angle as the angle of its normal.'}],
+      solution:[{text:'A suitable normal points at 120°. Its x component is −0.5.'},{text:'The normal projection is 100(−0.5)² = 25.0 MPa.'}],check:'A seam exactly parallel to the load would experience zero normal traction under this ideal uniaxial field.'},
+    {kind:'number',label:'Signed shear',unit:'MPa',value:-35,abs:.02,prompt:'A point has σₓ = +90 MPa, σᵧ = +20 MPa and τ = +15 MPa. The face normal is at +45° from x and m is 90° counterclockwise from the normal. Find signed shear along m.',
+      hint:'At twice the normal angle the cosine vanishes and the sine is one.',slips:[{value:35,feedback:'That is the magnitude. Project onto m pointing at 135° to recover the sign.'}],
+      solution:[{text:'The half difference of the original normal stresses is 35 MPa.'},{text:'The transformed shear is −35 sin 90° + 15 cos 90° = −35 MPa.'}],check:'The perpendicular plane gives the opposite local shear component.'},
+    {kind:'choice',prompt:'Under plane stress the in-plane normal stresses are both 60 MPa with no in-plane shear. Which principal direction is selected within the plane?',
+      options:[{text:'Only the x direction.',feedback:'Interchanging x and y changes nothing in this state.'},{text:'Every in-plane direction is principal.',feedback:'The in-plane stress matrix is a scalar times the identity. Traction is parallel to each in-plane normal.'},{text:'Only directions at 45° to x.',feedback:'There is no preferred in-plane pair when the circle radius vanishes.'}],correct:1,hint:'Inspect the circle radius when both the half difference and shear vanish.',
+      solution:[{text:'The radius is zero. Every rotation retains σₙ = 60 MPa and zero shear.'},{text:'The angle formula is indeterminate because there is no unique maximizing direction.'}],check:'There is still a zero principal stress perpendicular to the sheet. The three-dimensional state is not hydrostatic.'},
+    {kind:'number',label:'Absolute maximum shear',unit:'MPa',value:55,abs:.02,prompt:'The two in-plane principal stresses in plane stress are 110 MPa and 70 MPa. Find the maximum shear magnitude over all planes in three dimensions.',
+      hint:'Include the third principal value in the largest-difference calculation.',slips:[{value:20,feedback:'This uses only the in-plane pair. Another pair spans a larger difference.'}],
+      solution:[{text:'The principal values are 110, 70 and 0 MPa.'},{text:'Half the largest spread gives 55 MPa.'}],check:'The 20 MPa in-plane maximum remains correct for planes whose normals lie within the sheet.'},
+  ],
+  assignment:{title:'Place an inspection seam',brief:'At a point in a plate σₓ = 110 MPa, σᵧ = 50 MPa and τ = +40 MPa. Candidate seam normals are at 0°, 10° and 45° counterclockwise from x. The illustrative acceptance checks allow up to 125 MPa tensile normal stress and 28 MPa absolute shear. Assume the seam does not perturb the stress field.',
+    deliverables:['Compute the local traction components for each choice and select all that pass both checks.','Find the major principal normal and test the suggestion that removing all seam shear is always preferable.','For the selected listed angle, evaluate a ±2° installation error. Check continuous extremes over that interval.'],
+    review:[
+      {text:'C = 80, A = 30 and R = 50 MPa. The component pairs in MPa are (110, 40), (121.87, 27.33) and (120, −30). Only the 10° normal passes.'},
+      {text:'At about 26.565° the shear vanishes but normal stress reaches 130 MPa. The other principal plane at 116.565° has only 30 MPa normal stress and would pass if available.'},
+      {text:'Between 8° and 12° the positive shear decreases while the normal stress increases. The maximum normal stress at 12° is about 123.68 MPa. The maximum shear at 8° is about 30.18 MPa. The nominal choice does not guarantee passage over that tolerance.'},
+    ]},
+  readings:[
+    {title:'MIT 2.001, principal stress',url:'https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec15/',lookFor:'Compare the principal directions with the extrema on the circle.'},
+    {title:'MIT 3.11, tensor transformations',url:'https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_trans/',lookFor:'Recover the angle factors by multiplying a stress matrix by rotated basis vectors.'},
+  ],
+} satisfies Week

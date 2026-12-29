@@ -1,0 +1,54 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'05', title:'Choosing functional datums',
+  question:'The inspector gets two different hole locations on the same bracket. Could both readings be correct in their own coordinate systems?',
+  goals:['Distinguish a physical datum feature from an ideal datum and its simulator.','Track the six rigid-body motions removed by an ideal three-plane setup.','Predict how an angular error at the locating edge propagates to a distant feature.'],
+  needs:['Axes and rotations in three dimensions','Small-angle displacement and orthographic views'],workshop:'04-02',
+  sections:[
+    s('Start where the part sits',
+      t('Set a plate on a table. Its real underside has small peaks, hollows and perhaps a burr. The underside selected to establish a reference is the datum feature. A physical surface plate can act as a simulator. The exact plane established for measurement is a datum. The distinction matters when the manufactured face is imperfect.'),
+      t('In this introductory setup the plate seats on a base, slides against a long fence and touches an end stop. Choose the underside as primary feature A, the long locating side as secondary B and the end as tertiary C. The order matches how the mating fixture locates the part.'),
+      t('Take x along the fence, y perpendicular to the fence and z up from the base. Once the reference frame is established, use a point’s perpendicular distances from the appropriate datum planes as its rectangular coordinates. A cosmetic outside edge may have no locating role.')),
+    s('Count the independent constraints',
+      t('In free space a rigid body has three translations and three rotations. Imagine three noncollinear, frictionless base contacts held in engagement by a seating force. Together they stop translation along z and rotations about x and y. The part can still slide in x and y and rotate about z.'),
+      t('Two fence contacts with distinct x coordinates then constrain y translation and rotation about z. A single end contact removes x translation. This is the ideal 3–2–1 locating model for the stated rectangular part.',String.raw`6-3-2-1=0`),
+      t('The count assumes independent directions and maintained contact. Three base pads in a straight line permit rocking about that line. A top clamp holds the work against its seats. Treating clamp friction as a repeatable locator can hide poor geometry.')),
+    s('Check leverage and precedence',
+      t('If two effective fence contacts disagree in the normal direction by e over a separation L, the small angular change is approximately e/L. At a distance a along the fence from the fixed contact, this rotates the coordinate system enough to shift a transverse reading by about ae/L.',String.raw`\theta=\tan^{-1}(e/L),\qquad |\Delta y|\simeq a|e|/L`),
+      t('A wide baseline reduces angular sensitivity. This two-point example is a fixture model. Actual datum establishment depends on the feature shape, specified controls, modifiers and governing standard. A least-squares fit to all measured points need not reproduce a physically seated plane.'),
+      t('Write the setup in order. Record what touches first, how seating is maintained and how rocking or contamination will be detected. Changing precedence can change which imperfections dominate the reported location.'))
+  ],
+  worked:[
+    ex('One stop too few','A base is held against three independent bottom pads and two separated pads on a side parallel to x. The clamps press only toward the pads. Which motion remains in the frictionless model?',[
+      t('The base removes z motion and two tilt rotations. The side removes y motion and yaw about z.'),
+      t('Nothing arrests translation along x. A stop with a normal in the x direction can locate the end.')],
+      'A downward clamp can resist motion through friction in service, yet it provides no specific x coordinate in this model.'),
+    ex('A small burr becomes a large error','One fence pad projects 0.03 mm beyond its partner. Their separation is 60 mm. Estimate the transverse error at a point 180 mm from the fixed pad.',[
+      t('The reference angle changes by approximately 0.03/60 = 0.0005 rad.'),
+      t('At 180 mm the displacement is about 180 × 0.0005 = 0.090 mm. The sign depends on which pad is high.')],
+      'The point is three baselines away. Its approximate shift is three times the pad error.'),
+    ex('Switch the origin','A feature lies 25 mm from the left datum plane on an ideal parallel-sided plate 80.12 mm wide. Someone reports the distance from the right face instead.',[
+      t('Measure positive distance inward from the right. That distance is 80.12 − 25 = 55.12 mm.'),
+      t('If a second plate is 79.98 mm wide and holds the same functional left-based position, the right-based reading changes to 54.98 mm.')],
+      'The 0.14 mm difference in the new reading arose entirely from the change in width.')
+  ],
+  practice:[
+    num('A rectangular plate rests on three noncollinear base points. It stays seated. No side or end contacts and no friction are present. How many independent rigid-body motions remain?','Motions','',3,0,'Count two in-plane translations and the available rotation.',[t('The base removes one translation and two rotations. The three remaining motions are x, y and rotation about z.')],'A downward preload alone does not center a plate.'),
+    decide('A machined bracket bolts down on a broad face, slides against a side rail and then seats at an end. Which choice best reproduces its location during inspection?',[
+      ['Use the painted outer cover as the primary surface.','The cover has no locating role in this assembly.'],['Seat the broad face first, then the rail face and the end.','This follows the stated sequence of locating contacts.'],['Center from the average width alone.','A centered frame may shift with width even when the rail face stays fixed.']],1,'Identify the interface that fixes the plane in service.',[t('The functional support takes precedence, followed by the side and end that remove the remaining allowed motions.')],'Verify the actual drawing references before accepting a part.'),
+    num('A fence offset of 0.02 mm occurs across a 100 mm pad spacing. With one pad fixed, estimate the transverse shift at 250 mm along the fence using the small-angle model.','Shift magnitude','mm',.05,.00001,'Scale the offset by the distance ratio.',[t('The shift is 0.02 × 250/100 = 0.05 mm.')],'A longer baseline would reduce this error if the same offset were present.'),
+    num('Limit a transverse shift at 150 mm from a fixed pad to 0.03 mm. The differential pad error can reach 0.012 mm. Find the minimum pad spacing in the small-angle model.','Pad spacing','mm',60,.001,'Rearrange the relation a|e|/L ≤ 0.03 mm.',[t('The spacing must be at least 150 × 0.012/0.03 = 60 mm.')],'At 30 mm separation the same setup would produce twice the allowed shift.')
+  ],
+  assignment:assignment('Design a repeatable inspection nest','An ideal 120 × 60 × 12 mm plate seats on the underside and locates against the rear long edge and a left end stop. The hole of interest is 100 mm to the right of the first fence contact. A transverse change from fence mismatch alone must stay below or equal to 0.025 mm for a differential pad error bounded by 0.018 mm.',[
+    'Sketch the support triangle, side contacts and end stop. Mark the contact normals and list the motion each group constrains. Add a seating force inside the triangle.',
+    'Choose between 60 and 90 mm of fence separation. Quantify the error at the hole in both cases.',
+    'Write a seating and repeatability check. Explain one reason an unconstrained numerical fit to the measured outer faces could report a different location.'
+  ],[
+    t('A feasible support triangle has pads near two corners and the middle of the opposite edge. Keep the resultant seating load inside it and the side pads separated along the long edge. In the ideal model these groups remove three, two and one degrees of freedom.'),
+    t('With 60 mm spacing the shift is approximately 100 × 0.018/60 = 0.030 mm. With 90 mm it is 0.020 mm. Only the latter satisfies the allocation.'),
+    t('Clean the contacts, seat in the specified order, verify contact and repeat after lifting and replacing the part. A fit that weights nonlocating faces equally can translate or rotate the frame away from the functional contacts. Repeated readings alone cannot reveal a common bias.')
+  ]),
+  readings:[reading('GD&T Basics · The datum reference frame','https://www.gdandtbasics.com/datum-reference-frame/','Find the distinction between a real surface and a theoretically exact reference.'),reading('ASME · Dimensioning and tolerancing','https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing','Identify the applicable scope and why the governing edition belongs on a product drawing.')]
+} satisfies Week

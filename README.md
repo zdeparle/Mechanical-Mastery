@@ -8,6 +8,8 @@ A hands-on mechanical engineering course. Try [Night shoot on the protected bran
 
 Try [the first Python lesson](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/computing/01) without installing a development environment. Use [the course exams](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#exams) for a longer check, with optional timing and a breakdown by week.
 
+To work on paper, open a week and select **Print blank worksheet**. To find a worked example, search the [course index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#sequence) by concept or machine. The public reading pages include the assignments and examples even when JavaScript is unavailable.
+
 ## Run the workshop
 
 Use Node 24 and npm. A clean installation uses the committed lockfile.

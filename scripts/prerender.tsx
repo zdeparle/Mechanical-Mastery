@@ -1,4 +1,7 @@
 import {buildOffline} from './offline'
+import {CatalogReading,CourseReading,WeekReading} from './course-reading'
+import {courses,href} from '../src/degree/catalog'
+import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises'
 import {dirname} from 'node:path'
@@ -29,7 +32,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<title>'+escape(title)+' · Mechanical Mastery</title>',
     '<meta name="description" content="'+escape(description)+'">',
     '<meta property="og:title" content="'+escape(title)+' · Mechanical Mastery">',
-    '<meta property="og:type" content="'+(path.startsWith('/lesson/')?'article':'website')+'">',
+    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/\d\d$/.test(path)?'article':'website')+'">',
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
@@ -38,7 +41,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
   const content=html(<div className="page narrow flow">
     <a className="brand" href="/">Mechanical Mastery</a>
     <main className="stack">{children}</main>
-    <nav className="head-rule actions"><a href="/learn">Lessons</a><a href="/lab">Workshop</a><a href="/reference">Handbook</a></nav>
+    <nav className="head-rule actions"><a href="/courses">Courses</a><a href="/learn">Lessons</a><a href="/lab">Workshop</a><a href="/reference">Handbook</a></nav>
     <noscript>To adjust a machine or save your work, enable JavaScript. The written lessons stay available here.</noscript>
   </div>)
   // Start the main module before admitting the lesson's smaller chunks.
@@ -108,6 +111,17 @@ for(const s of skills){
     </section>)}
     <a href={path}>Try the lesson</a>
   </>)
+}
+await page('/courses','Undergraduate coursework','Start with Calculus II and Physics I. Explore the eight-term engineering sequence.',<CatalogReading/>)
+for(const course of courses){
+  const rows=weeks.filter(w=>w.course===course.id)
+  if(!rows.length)continue
+  await page(href(course.id),course.title,course.question,<CourseReading course={course} rows={rows}/>)
+  for(const [i,row] of rows.entries()){
+    const unit=await row.read()
+    await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
+      <WeekReading course={course} unit={unit} next={rows[i+1]}/>)
+  }
 }
 await page('/404','Page not found','This page is not in this edition.',<><h1>Page not found</h1><a href="/learn">Find a lesson</a></>)
 await writeFile('dist/handbook.json',JSON.stringify(parseHandbook(handbook)))

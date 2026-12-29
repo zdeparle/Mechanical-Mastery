@@ -4,6 +4,9 @@ const cases=[
   ['/lesson/07-01/text','article.reading math'],
   ['/lesson/11-03/text#case','details.worked-case[open] fieldset'],
   ['/reference','article a[href="/reference/06-03"]'],
+  ['/courses/physics1/01','#problem-1 input'],
+  ['/courses/computing/14','.program button'],
+  ['/courses/calc2/mid-a','button.primary'],
   ['/watch/07-02?mode=read','textarea'],
   ['/math/01-02','input[type=text]'],
   ['/lab/06-03','input[aria-label="Final camera position value"]']

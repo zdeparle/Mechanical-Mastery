@@ -1,0 +1,84 @@
+import type {Week} from '../types'
+
+export default {
+  id:'01', title:'Coordinates and path constraints',
+  question:'A motor takes in cable at constant speed. Why can the carriage accelerate as it approaches a guide?',
+  goals:['Choose independent coordinates for a constrained mechanism.','Differentiate a length constraint twice without dropping the geometric term.','Decide whether a commanded trajectory is compatible with a taut cable or a rigid link.'],
+  needs:['Velocity and acceleration as vector derivatives','Chain rule and implicit differentiation','Length of a vector'],
+  workshop:'02-02',
+  sections:[
+    {title:'Count what can move',steps:[
+        {text:'An unconstrained point in a plane needs two coordinates. A point confined to a known smooth curve usually needs one. A prescribed input can determine its remaining motion. Count independent equations locally. Two equations encoding the same length contribute only one restriction.'},
+        {text:'Position equations carry geometric information that a velocity ratio alone cannot recover. A horizontal slider at x and a vertical slider at y joined by a link of length L satisfy the following constraint when both coordinates use the intersection of the guides as origin.',math:String.raw`x^2+y^2=L^2`},
+        {text:'Eliminating y gives two branches. The physical assembly determines which branch to use. Near a vertical tangent in a plot of y against x, using x as the input coordinate can demand very large values of the other speed. Switching to link angle can keep the geometry regular.'},
+      ]},
+    {title:'Differentiate the actual constraint',steps:[
+        {text:'Differentiate at constant L, divide by two, then differentiate the products once more. A dot means a time derivative in the stationary frame.',math:String.raw`x\dot x+y\dot y=0,\qquad x\ddot x+y\ddot y=-(\dot x^2+\dot y^2)`},
+        {text:'The squared speeds on the right describe the changing direction of the constraint. A link can maintain constant length even though its endpoints have relative acceleration along the link. In vector form r points between the two points and the dots refer to their relative motion.',math:String.raw`\mathbf r\cdot\dot{\mathbf r}=0,\qquad\mathbf r\cdot\ddot{\mathbf r}=-|\dot{\mathbf r}|^2`},
+        {text:'At y = 0 and x = L, the velocity equation demands zero horizontal speed. Dividing by y there discards this information. Use the original equation to test a given command. A finite vertical speed at that instant requires a horizontal acceleration directed back toward the guide crossing.'},
+      ]},
+    {title:'Translate a cable drawing into a length sum',steps:[
+        {text:'Give each moving body a signed coordinate. Add all variable spans of one continuous cable. Fixed arcs and fixed lengths can be grouped into a constant if the wrap geometry stays unchanged. A moving pulley can change two or more spans simultaneously.'},
+        {text:'For a cable with two parallel spans supporting a moving pulley, let y increase downward and let s increase when the motor reels in cable. Inextensibility gives 2y + s = constant. One meter reeled in raises the pulley half a meter.',math:String.raw`2\dot y+\dot s=0,\qquad 2\ddot y+\ddot s=0`},
+        {text:'A diagonal span must be written as a distance. Its derivative is a velocity projection and that projection changes as the span turns. A slack cable can only impose an inequality on endpoint distance. A force calculation may be needed to confirm positive tension even after the geometry checks out.'},
+      ]},
+  ],
+  worked:[
+    {title:'Drive two perpendicular sliders',prompt:'A 0.50 m rigid link joins perpendicular sliders at x = 0.30 m, y = 0.40 m. The horizontal slider is moving at +0.20 m/s with zero acceleration. Find vertical velocity and acceleration.',
+      steps:[
+        {text:'First check the position. The given coordinates satisfy 0.30² + 0.40² = 0.50². Use the velocity equation to find ẏ = −0.30(0.20)/0.40 = −0.15 m/s.'},
+        {text:'The two speed squares add to 0.0625 m²/s². The acceleration equation gives 0.40ÿ = −0.0625, or ÿ = −0.15625 m/s².'},
+        {text:'Both y and its time derivative decrease at this instant. The magnitude of the vertical speed rises even though the horizontal slider speed stays fixed.'},
+      ],check:'The relative speed is 0.25 m/s. Its square divided by the link length gives 0.125 m/s² of inward relative acceleration, matching the link projection.'},
+    {title:'Check a split cable command',prompt:'A carriage moves vertically downward with coordinate y. Three parallel spans of one taut cable grow with y. An independent horizontal end moves away from its fixed guide with coordinate x, adding one span. The end has speed +0.90 m/s and acceleration −0.60 m/s². Find carriage motion.',
+      steps:[
+        {text:'The fixed material length gives 3y + x = constant. Differentiate once to find carriage velocity −0.30 m/s.'},
+        {text:'A second derivative gives 3ÿ − 0.60 = 0. The acceleration is +0.20 m/s², downward.'},
+      ],check:'A negative velocity and positive acceleration imply that the carriage is moving upward and slowing down. The result relies on all three spans staying parallel.'},
+  ],
+  practice:[
+    {kind:'number',label:'Downward velocity',unit:'m/s',value:-0.4,abs:0.001,slips:[
+        {value:0.4,feedback:'The magnitude matches half the cable speed. The pulley rises on a downward-positive axis.'},
+      ],prompt:'A moving pulley has two vertical spans that lengthen with downward coordinate y. A drum reels in 0.80 m/s, positive. Find signed pulley velocity.',hint:'A positive amount wound onto the drum reduces the sum of free spans.',
+      solution:[
+        {text:'The cable length condition is 2y + s = constant.'},
+        {text:'The time derivative gives ẏ = −0.80/2 = −0.40 m/s.'},
+      ],check:'The two spans each shorten by 0.40 m in one second of steady motion.'},
+    {kind:'number',label:'Vertical speed component',unit:'m/s',value:0.6,abs:0.002,slips:[
+        {value:-0.6,feedback:'For the positive coordinate branch, decreasing x requires increasing y.'},
+      ],prompt:'A rigid link joins sliders at x = 0.80 m and y = 0.60 m on perpendicular axes through one origin. The x coordinate is decreasing at 0.45 m/s. Determine the signed y velocity.',hint:'Differentiate the sum of the squared distances to the crossing.',
+      solution:[
+        {text:'The constraint gives 0.80(−0.45) + 0.60ẏ = 0.'},
+        {text:'Solving yields ẏ = +0.600 m/s.'},
+      ],check:'At this instant the relative velocity is perpendicular to the link.'},
+    {kind:'choice',correct:0,options:[
+        {text:'No. The horizontal speed must be zero.',feedback:'The link lies along the horizontal direction. There can be no relative speed along its length.'},
+        {text:'Yes. Choose a sufficiently large vertical speed.',feedback:'Multiplying any finite vertical speed by y still gives zero at that point.'},
+        {text:'Yes. The acceleration can compensate.',feedback:'A finite acceleration cannot correct a nonzero first derivative of a fixed length at the same instant.'},
+      ],prompt:'Two sliders on perpendicular axes are at x = L and y = 0, joined by a rigid link of length L. A command specifies nonzero horizontal speed and a finite vertical speed. Is it admissible?',hint:'Substitute the actual coordinates in the original velocity equation before dividing by any coordinate.',
+      solution:[
+        {text:'The velocity equation reduces to L times the horizontal speed equal to zero.'},
+        {text:'For a nonzero link length this rules out the proposed command.'},
+      ],check:'A vertical speed can be nonzero there if the horizontal velocity vanishes and the acceleration constraint is satisfied.'},
+    {kind:'number',label:'Horizontal acceleration',unit:'m/s²',value:-1.8,abs:0.002,slips:[
+        {value:0,feedback:'Constant length eliminates the rate of extension. It still allows an inward relative acceleration.'},
+      ],prompt:'At the same horizontal alignment x = 0.80 m, y = 0, the horizontal speed is zero. The vertical slider speed is +1.20 m/s. Find the required horizontal acceleration.',hint:'Differentiate the length constraint twice. Retain the squared speed terms at alignment.',
+      solution:[
+        {text:'The acceleration condition becomes 0.80ẍ = −1.20², with y = 0 eliminating the vertical acceleration term.'},
+        {text:'The result is −1.80 m/s².'},
+      ],check:'Reversing vertical velocity would leave this instantaneous acceleration unchanged.'},
+  ],
+  assignment:{title:'Program a diagonal cable retractor',brief:'A point carriage on a level guide is x meters to the right of a point directly beneath a fixed eye 0.60 m above the guide. The only changing straight span has length ℓ from the eye to the carriage. Assume an ideal eye and a taut inextensible cable. Initially x = 0.80 m. The motor then shortens the span at a steady 0.20 m/s.',
+    deliverables:['Derive velocity and acceleration in terms of x, ℓ and the commanded span derivatives.','Compute carriage motion initially and when x = 0.45 m. Find the elapsed time and the earliest time the command becomes geometrically impossible to continue.','Replace the command with a constant leftward carriage speed of 0.25 m/s. Specify the required cable speed at x = 0.45 m and as x tends to zero.'],
+    review:[
+        {text:'The geometry gives x² + 0.60² = ℓ². Differentiate twice to obtain the signed relations.',math:String.raw`x\dot x=\ell\dot\ell,\qquad x\ddot x=\dot\ell^2+\ell\ddot\ell-\dot x^2`},
+        {text:'Initially ℓ = 1 m, ẋ = −0.25 m/s and ẍ = −0.028125 m/s². At x = 0.45 m the span is 0.75 m, ẋ = −0.3333 m/s and ẍ = −0.1580 m/s². This takes 1.25 s.'},
+        {text:'The eye-to-guide height is the minimum span. At 2.00 s the prescribed length reaches 0.60 m. The predicted carriage speed grows without bound on approach. A finite-speed system must change the command sooner.'},
+        {text:'At constant ẋ = −0.25 m/s, the span must shorten at 0.15 m/s when x = 0.45 m. The required shortening rate approaches zero at the closest point. A force balance would still be needed to verify tension.'},
+      ]},
+  readings:[
+    {title:'MIT 16.07, degrees of freedom and constraints',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec02/',lookFor:'Identify a configuration constraint and the local number of independently selectable inputs.'},
+    {title:'MIT 16.07, curvilinear motion in Cartesian coordinates',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec04/',lookFor:'Separate prescribed motion in a coordinate from the resulting motion along a path.'},
+    {title:'MIT 2.003SC, velocity, acceleration and rotational motion',url:'https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/velocity-acceleration-and-rotational-motion/',lookFor:'Check the velocity and acceleration definitions used when differentiating a length.'},
+  ],
+} satisfies Week

@@ -1,0 +1,85 @@
+import type {Week} from '../types'
+
+export default {
+  id:'08', title:'Belts, friction drives and screws',
+  question:'A belt-driven screw moves a carriage. How much shaft load comes from transmitting power, and how much comes from maintaining traction?',
+  goals:['Calculate a belt tension range from torque, wrap and friction.','Compare traction limits with bearing load in belt and friction drives.','Derive raising and lowering torque for a square thread and test sensitivity to friction.'],
+  needs:['Free bodies with Coulomb friction','Natural logarithms and exponentials','Mechanical work per revolution'],
+  workshop:'08-02',
+  sections:[
+    {title:'Separate the sum and difference of belt tensions',steps:[
+        {text:'Consider an ideal flat belt over a circular pulley. At steady speed the tight span carries tension T₁ and the slack span T₂. The pulley torque follows from the difference. Power equals that difference times belt speed when gross slip is absent.',math:String.raw`M=(T_1-T_2)r,\qquad P=(T_1-T_2)v`},
+        {text:'For nearly parallel spans pulling the pulley in the same direction, the transverse shaft load is approximately T₁ + T₂. If the two spans have a significant included angle, add their tension vectors instead. Either way, torque alone generally cannot determine the bearing load.'},
+        {text:'A low-speed model often approximates the operating mean tension by a specified pretension T₀. Then T₁ and T₂ equal T₀ plus and minus half the required difference. The model assumes negligible centrifugal tension and a suitable belt compliance and take-up arrangement.'},
+      ]},
+    {title:'Find the traction bound',steps:[
+        {text:'Isolate a short belt element over wrap increment dθ in radians. Normal contact force is approximately T dθ and impending tangential transfer is μ times that amount. Integrating the limit dT/T = μ dθ gives the maximum sustainable ratio.',math:String.raw`\frac{T_1}{T_2}\le e^{\mu\beta},\qquad T_2>0`},
+        {text:'Equality describes impending gross slip under this idealization. With known torque difference ΔT and limit R, the smallest feasible slack tension is ΔT/(R − 1). Check every pulley using its own wrap and friction. A belt strength limit can impose an upper bound on pretension.'},
+        {text:'Two rolling friction wheels instead rely on a normal preload N. Under a simple Coulomb model the tangential drive demand is bounded by μN. Increasing preload raises potential traction and bearing force together. A toothed synchronous belt uses positive engagement and needs a tooth-load model.'},
+      ]},
+    {title:'Unwrap a screw thread',steps:[
+        {text:'For an ideal square thread of mean radius rₘ, one turn advances a load by the lead l. The unwrapped helix is a ramp rising by l over horizontal run 2πrₘ. For multiple starts, lead equals pitch times the number of starts. Define the lead angle λ and friction angle φ.',math:String.raw`\tan\lambda=\frac{l}{2\pi r_m},\qquad\phi=\arctan\mu`},
+        {text:'Resolve the axial load W, thread reaction and circumferential effort on the ramp. Neglect collar friction and inertia. For steady raising the effort is W tan(λ + φ) in the ordinary range λ + φ below 90°. For steady lowering, define positive effort as helping the load descend.',math:String.raw`T_{\rm up}=Wr_m\tan(\lambda+\phi),\qquad T_{\rm down}=Wr_m\tan(\phi-\lambda)`},
+        {text:'A positive lowering torque must be supplied to descend. A negative value means a restraining torque is required. A static self-locking check uses the available static friction angle. A running torque uses the sliding coefficient. Neither calculation alone establishes dependable holding under vibration, wear or changing lubrication.'},
+      ]},
+  ],
+  worked:[
+    {title:'Bound pretension in a flat belt',prompt:'A pulley of radius 60 mm transmits 12 N·m. The available wrap and friction give a limiting tight-to-slack ratio of 3.0. The tight span may carry at most 380 N. Use the constant-mean model to find the allowable pretension interval.',
+      steps:[
+        {text:'The tension difference is 12/0.060 = 200 N. Write the two tensions as T₀ ± 100 N.'},
+        {text:'The ratio bound requires T₀ + 100 ≤ 3(T₀ − 100), giving T₀ ≥ 200 N. Strength gives T₀ ≤ 280 N.'},
+        {text:'The nominal interval is 200 to 280 N. At its lower end the drive is at impending slip. At its upper end the tight-side strength limit is reached.'},
+      ],check:'The approximate transverse load with parallel spans ranges from 400 to 560 N even though torque stays at 12 N·m.'},
+    {title:'Check a friction wheel',prompt:'A 50 mm radius friction wheel supplies 5 N·m at steady speed. The limiting friction coefficient is 0.25 and a preload mechanism can supply at most 350 N. Determine the traction shortfall.',
+      steps:[
+        {text:'The tangential demand is 5/0.050 = 100 N. Maximum available traction is 0.25(350) = 87.5 N.'},
+        {text:'At full preload the predicted drive torque is limited to 4.375 N·m. The shortfall is 0.625 N·m.'},
+        {text:'The required preload at impending slip would be 400 N. A different material or radius could also alter the required force.'},
+      ],check:'At fixed torque a larger wheel reduces tangential demand but increases peripheral speed at a given rpm.'},
+  ],
+  practice:[
+    {kind:'number',label:'Tension difference',unit:'N',value:150,abs:0.1,slips:[
+        {value:75,feedback:'This uses the full diameter as a torque arm. Each span acts at the radius.'},
+      ],prompt:'A pulley transmitting 9 N·m has working diameter 120 mm. Find the difference between tight and slack span tensions.',hint:'The moment arm is half the working diameter.',
+      solution:[
+        {text:'The working radius is 0.060 m.'},
+        {text:'Torque divided by radius gives 9/0.060 = 150 N.'},
+      ],check:'The individual tensions and the total shaft load still require more information.'},
+    {kind:'number',label:'Minimum slack tension',unit:'N',value:80,abs:0.05,slips:[
+        {value:48,feedback:'Dividing the difference by the ratio treats the difference as tight tension.'},
+      ],prompt:'A flat belt must transmit a tension difference of 120 N. The limiting tension ratio is 2.5. Find the minimum positive slack tension from traction alone.',hint:'Substitute the required difference into T₁ = T₂ + 120 before using the limiting ratio.',
+      solution:[
+        {text:'At the minimum slack tension the tight side equals 2.5 times the slack side.'},
+        {text:'The difference is 1.5 times the slack tension, giving 80 N.'},
+      ],check:'The corresponding tight tension is 200 N. Their ratio is 2.5.'},
+    {kind:'choice',correct:1,options:[
+        {text:'The screw must receive positive driving work to descend.',feedback:'A negative applied torque under this sign convention opposes descent.'},
+        {text:'An opposing torque is required for steady descent.',feedback:'The ideal load would drive the motion faster if the opposing torque were absent.'},
+        {text:'The screw cannot descend at any speed.',feedback:'The sign indicates a change of energy direction. A suitable restraint can control descent.'},
+      ],prompt:'A square-thread model gives a negative torque for steady lowering, with positive torque defined to help descent. Which interpretation follows?',hint:'Compare the lead angle with the sliding friction angle.',
+      solution:[
+        {text:'With φ below λ the tangent of φ − λ is negative.'},
+        {text:'The assumed steady motion needs a retarding input. A separate static friction model is needed to assess release from rest.'},
+      ],check:'At equality the ideal running lowering torque is zero before any collar effects.'},
+    {kind:'number',label:'Ideal input torque',unit:'N·m',value:1.909859,abs:0.002,slips:[
+        {value:12,feedback:'This is work in joules per revolution. Divide by the angular travel in radians.'},
+      ],prompt:'A frictionless screw raises 2000 N through a lead of 6 mm per turn. Find steady input torque.',hint:'Set work per turn equal to axial load times lead.',
+      solution:[
+        {text:'The useful work per turn is 2000(0.006) = 12 J.'},
+        {text:'The constant torque equals 12/(2π) = 1.910 N·m.'},
+      ],check:'A positive friction loss would increase the required raising torque.'},
+  ],
+  assignment:{title:'Trace a belt-driven screw from load to shaft',brief:'A square-thread screw carries 1800 N axially. Mean thread radius is 9 mm, lead 6 mm and sliding friction coefficient 0.14. Neglect collar loss. An ideal flat belt drives a 45 mm radius pulley on the screw shaft at 300 rpm. The spans are parallel, wrap is π radians and the belt friction coefficient is 0.25. Assume fixed mean tension and negligible belt mass.',
+    deliverables:['Calculate raising torque, screw speed of advance, input power and screw efficiency.','Find the minimum belt pretension for raising and the corresponding transverse shaft load. Check the tensions at 140 N pretension.','Repeat the signed steady lowering calculation at thread coefficients 0.14 and 0.08. State why relying on a single coefficient to claim holding would be misleading.'],
+    review:[
+        {text:'The lead tangent is 0.10610. The raising torque is about 4.047 N·m. The carriage advances at 0.030 m/s, giving 54.0 W useful output against about 127.1 W input. Efficiency is 42.47%.'},
+        {text:'The tension difference is 89.93 N and the limiting ratio is 2.193. The minimum mean tension is about 120.33 N. The two spans then apply about 240.67 N transverse load, in addition to the axial screw load.'},
+        {text:'At 140 N pretension the span tensions are 184.97 and 95.03 N. Their ratio of 1.946 is below the traction limit. Shaft load rises to 280 N.'},
+        {text:'The signed lowering torques are +0.541 and −0.419 N·m respectively. A plausible change in friction reverses the required running torque. Static release and retaining a load under disturbance require their own evidence and restraint model.'},
+      ]},
+  readings:[
+    {title:'MIT 2.72, belt and friction drives',url:'https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/resources/mit2_72s09_lec12/',lookFor:'Derive the relationship between wrap angle, tension ratio and force transfer.'},
+    {title:'MIT 2.72, screw drives',url:'https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/resources/mit2_72s09_lec11/',lookFor:'Track the difference between thread lead, raising effort and lowering effort.'},
+    {title:'MIT 2.72, clutches and brakes',url:'https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/resources/mit2_72s09_lec18/',lookFor:'Compare friction force at a local interface with the moment it can transmit.'},
+  ],
+} satisfies Week

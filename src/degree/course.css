@@ -62,3 +62,36 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .degree.problem .prompt-title{max-width:48ch}
 .degree .marker-grid{margin-block:1rem}
 .degree.reader .degree-spread>aside .ruled-row{gap:.75rem}
+.static-course details{margin-block:.9rem}
+.static-course summary{font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.static-course details[open]>summary{margin-bottom:1rem}
+.static-course,.static-course section,.static-course details,.static-course .steps-reading>*{min-width:0;overflow-wrap:anywhere}
+.static-course .program pre{max-width:100%;overflow-x:auto}
+
+.worksheet-button{display:inline-flex;align-items:center;gap:.5rem}
+.study-print{display:none}
+@media print{
+  html:has(.study-print),body:has(>.study-print){color:#121411;background:white;color-scheme:light}
+  body:has(>.study-print)>:not(.study-print){display:none!important}
+  .study-print{display:block;font:10.5pt/1.36 Inter,Arial,sans-serif;padding:4mm 5mm;overflow-wrap:anywhere}
+  .study-print-line,.study-print-course,.study-print-return{font:9pt/1.3 var(--mono);letter-spacing:.025em}
+  .study-print-line{display:flex;justify-content:space-between;border-bottom:1.5pt solid;padding-bottom:6pt}
+  .study-print-course{margin:10pt 0 3pt;text-transform:uppercase}
+  .study-print h1{font-size:23pt;margin-bottom:7pt;letter-spacing:-.03em}
+  .study-print h2{font-size:15pt;line-height:1.16;margin:0 0 4pt;letter-spacing:-.02em}
+  .study-print section{border-top:.7pt solid #555;margin-top:12pt;padding-top:9pt;break-inside:avoid}
+  .study-print section>.study-print-course{margin-top:0}
+  .study-print ol{margin:5pt 0 0;padding-left:20pt}
+  .study-print li+li{margin-top:2pt}
+  .study-print .equation{padding:0;overflow:visible;font-size:10pt}
+  .study-print .katex-display{margin:.6em 0}
+  .study-print-entry{display:flex;align-items:baseline;gap:6pt;margin-top:11pt}
+  .study-print-entry span{flex:1;max-width:200pt;border-bottom:.6pt solid}
+  .study-print-lines i{display:block;border-bottom:.4pt solid #aaa;height:18pt}
+  .study-print-return{margin-top:10pt}
+}
+
+.paper-choose{display:flex;flex-wrap:wrap;align-items:baseline;gap:.65rem 1.3rem}
+.paper-choose label{width:min(100%,32rem);min-width:0}
+.paper-choose select{width:100%;min-width:0;text-overflow:ellipsis}
+.paper-choose small{flex-basis:100%;color:var(--gray)}

@@ -95,6 +95,13 @@ async function checkArticle(){
     await another.locator('[data-reveal="comparison-why"] summary').press('Enter')
     await another.locator('[data-reveal="comparison-why"] p strong').waitFor()
     console.log('Opened the printer lesson, second case and solution without JavaScript')
+    await p.goto('/courses/computing/01')
+    const staticWeek=p.locator('.static-course')
+    await staticWeek.locator('.program summary').first().press('Enter')
+    if(await staticWeek.locator('.program samp').first().textContent()!=='3.519')throw Error('static program')
+    await staticWeek.locator('#assignment summary').press('Enter')
+    await staticWeek.locator('#assignment details p').first().waitFor()
+    console.log('Read the Python week and checked an assignment without JavaScript')
   }finally{await context.close()}
 }
 async function valve(p,photo=false){
@@ -155,7 +162,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:70,courseExamples:196,courseProblems:315,fullSequences:5,courseMidterms:10,courseFinals:10,courseExamQuestions:320,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:189,courseExamples:504,courseProblems:833,fullSequences:13,courseMidterms:18,courseFinals:18,courseExamQuestions:576,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -239,6 +246,24 @@ try{
   await program.getByText('Exact match',{exact:true}).waitFor()
   await program.evaluate(el=>el.closest('section')?.scrollIntoView({block:'start'}))
   await capture(a,'computing')
+  stage='fixture and chemistry practice'
+  await a.goto('/courses/graphics/14')
+  await a.getByRole('button',{name:'Print blank worksheet'}).waitFor()
+  await capture(a,'fixture')
+  const gap=a.locator('#problem-1')
+  await gap.locator('input').fill('15 μm')
+  await btn(gap,'Check answer').click()
+  await gap.getByText('Correct',{exact:true}).waitFor()
+  await a.reload()
+  await gap.getByText('Correct',{exact:true}).waitFor()
+  await a.goto('/courses/chemistry/13')
+  const charge=a.locator('#problem-1')
+  await charge.locator('input').fill('12 C')
+  await btn(charge,'Check answer').click()
+  await charge.getByText('Correct',{exact:true}).waitFor()
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'chemistry')
+  console.log('Verified fixture clearances, current integration and saved progress in two new subjects')
   stage='course final'
   await a.goto('/courses/physics1/final-a')
   await btn(a,'Start Final A').click()

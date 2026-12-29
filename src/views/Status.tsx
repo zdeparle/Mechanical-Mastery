@@ -19,6 +19,18 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'From a camera drawing to a cooling plate',
+    changes:[
+      ['/courses/graphics/14','Check a camera fixture','Work from the bore and pin limits to the smallest clearance. Decide what the drawing proves and what still needs a load test.'],
+      ['/courses/chemistry/13','Trace a corrosion current','Integrate a current record and infer the metal lost. Explain why a deep pit can escape a mass check.'],
+      ['/courses/solids/14','Review a guide strut','Compare competing buckling axes and decide what a proposed brace would change.'],
+      ['/courses/diffeq/14','Find the mode a sensor misses','Use an initial velocity to predict which standing waves move a string and which ones a midpoint sensor can see.'],
+      ['/courses/physics2/06','Decide when to trust a meter','Model how a meter loads a circuit and how long its reading takes to settle.'],
+      ['/courses/mechanisms/14','Choose a reducer','Check the teeth, shaft and bearings against a change in torque.'],
+      ['/courses','Find a problem by topic','Search weekly sections, examples and assignments. Print a blank problem sheet from any open week.']
+    ]
+  },
+  {
     title:'From a first integral to the final exam',
     changes:[
       ['/courses/calc2','Work through Calculus II','Fourteen weeks take you from integration by parts to a bound on the error in a sensor approximation.'],

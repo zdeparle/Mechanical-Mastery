@@ -1,0 +1,53 @@
+import {useEffect,useState} from 'react'
+import {createPortal,flushSync} from 'react-dom'
+import {Printer} from 'lucide-react'
+import type {Week} from './types'
+import type {Course} from './catalog'
+import {Equation} from '../ui/formula'
+
+type Props={course:Course,week:Week}
+
+// Build the printable document from public prompts. Never copy the live form,
+// which may contain notes, selected answers, grading and revealed solutions.
+function BlankSheet({course,week}:Props){
+  const a=week.assignment
+  return <article className="study-print">
+    <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Term {course.term} / Week {week.id}</span></div>
+    <p className="study-print-course">{course.title}</p>
+    <h1>{week.title}</h1>
+    <p>Show the assumptions, units and one check on each result. Explain each choice.</p>
+    {week.practice.map((task,i)=><section key={i}>
+      <h2>Problem {i+1}</h2>
+      <p>{task.prompt}</p>
+      {task.math&&<Equation value={task.math}/>}
+      {task.kind==='choice'?<ol type="A">{task.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>:
+        <div className="study-print-entry">{task.label}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
+      <div className="study-print-lines" aria-hidden="true"><i/><i/>{task.math&&<i/>}</div>
+    </section>)}
+    <section>
+      <p className="study-print-course">Take-home assignment</p>
+      <h2>{a.title}</h2>
+      <p>{a.brief}</p>
+      <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+      <div className="study-print-lines" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</div>
+      <p className="study-print-return">Check your work in Mechanical Mastery · /courses/{course.id}/{week.id}</p>
+    </section>
+  </article>
+}
+
+export function Worksheet(props:Props){
+  const [printing,setPrinting]=useState(false)
+  useEffect(()=>{
+    const done=()=>setPrinting(false)
+    window.addEventListener('afterprint',done)
+    return ()=>window.removeEventListener('afterprint',done)
+  },[])
+  function print(){
+    flushSync(()=>setPrinting(true))
+    window.print()
+  }
+  return <>
+    <button type="button" className="link worksheet-button" onClick={print}><Printer size={17} aria-hidden/> Print blank worksheet</button>
+    {printing&&createPortal(<BlankSheet {...props}/>,document.body)}
+  </>
+}

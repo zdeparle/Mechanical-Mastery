@@ -2,7 +2,8 @@ import {lazy,Suspense,useEffect,useMemo,useState} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Loader} from '../ui/base'
 import {useVault} from '../core/vault'
-import {Link} from '../core/route'
+import {Link,useRoute} from '../core/route'
+import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
 import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
 import {weeks} from './editions'
@@ -20,6 +21,10 @@ function CoursePapers({course}:{course?:string}){
   const tests=courses.filter(c=>!course||c.id===course).flatMap(c=>
     papers.filter(r=>r.current&&r.course===c.id).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)))
   const records=history(course)
+  const assessed=courses.filter(c=>tests.some(t=>t.course===c.id))
+  const [picked,pick]=useState(records.active[0]?.course??records.finished[0]?.course??assessed[0]?.id)
+  const current=course??picked
+  const visible=tests.filter(t=>t.course===current)
   if(!tests.length)return null
   return <section id="exams" className="stack head-rule">
     <h2>{course?'Assessments':'Course exams'}</h2>
@@ -30,7 +35,15 @@ function CoursePapers({course}:{course?:string}){
         Resume {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {p.rows.filter(r=>r.entry.trim()).length} answered
       </Link>)}
     </div>}
-    <div>{tests.map(pub=><Link key={pub.course+pub.id} className="ruled-row" href={examLink(pub.course,pub.id)}>
+    {!course&&<div className="paper-choose">
+      <label className="field">Exam subject
+        <select value={current} onChange={e=>pick(e.target.value)}>{assessed.map(c=>
+          <option key={c.id} value={c.id}>Term {c.term} · {c.title}</option>)}</select>
+      </label>
+      <Link href={href(current)}>View syllabus</Link>
+      <small role="status">{visible.length} forms for {findCourse(current)?.title}. Exams are available in {assessed.length} subjects.</small>
+    </div>}
+    <div>{visible.map(pub=><Link key={pub.course+pub.id} className="ruled-row" href={examLink(pub.course,pub.id)}>
       <span>{pub.title}<small>{pub.length} questions · {pub.minutes} minutes suggested</small></span>
       <ArrowRight size={18}/>
     </Link>)}</div>
@@ -92,9 +105,15 @@ function Outline({course:c}:{course:Course}){
 }
 
 function Sequence(){
-  const [term,search]=useState('')
+  const seed=(useRoute().query.get('find')??'').slice(0,120)
+  const [term,search]=useState(seed)
+  const [limit,show]=useState(10)
+  useEffect(()=>{search(seed);show(10)},[seed])
   const q=term.trim().toLowerCase()
-  const found=courses.filter(c=>[c.title,c.question,...(openingWeeks[c.id]??[]),...listed(c.id).map(w=>w.title)].some(v=>v.toLowerCase().includes(q)))
+  const results=useMemo(()=>findStudy(q),[q])
+  const subjects=new Set(results.map(r=>r.course))
+  const passages=results.filter(r=>r.href.split('/').length>3)
+  const found=courses.filter(c=>subjects.has(c.id)||[c.title,c.question,...(openingWeeks[c.id]??[])].some(v=>v.toLowerCase().includes(q)))
   const [a,b]=courses
   return <div className="page flow degree">
     <Back href="/learn">Workshop lessons</Back>
@@ -119,11 +138,19 @@ function Sequence(){
       <aside className="stack head-rule">
         <Tag>Eight terms</Tag><h2>Course index</h2>
         <p>{weeks.length} weekly {weeks.length===1?'unit is':'units are'} open across {courses.filter(c=>available(c.id)).length} courses. The full plan includes {courses.length} subjects. Planned subjects show where the sequence leads.</p>
-        <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={100} value={term} onChange={e=>search(e.target.value)}/></label>
-        {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found</small>}
+        <label className="field">Find a subject<input type="search" placeholder="Heat transfer, Taylor series…" maxLength={120} value={term} onChange={e=>{search(e.target.value);show(10)}}/></label>
+        {q&&<small role="status">{found.length} {found.length===1?'subject':'subjects'} found · {passages.length} reading {passages.length===1?'match':'matches'}</small>}
+        {q&&<button type="button" className="link" onClick={()=>{search('');show(10)}}>Clear search</button>}
         <p className="caption">An independent program for self-study. It carries no university credit. Physical lab work and supervised design reviews need equipment and an instructor.</p>
       </aside>
       <div className="flow">
+        {passages.length>0&&<section className="stack head-rule" aria-label="Coursework results">
+          <h2>In the lessons</h2>
+          <div>{passages.slice(0,limit).map(r=><Link href={r.href} key={r.href} className="ruled-row">
+            <span className="stack-tight"><small>{r.caption}</small><strong>{r.title}</strong></span><ArrowUpRight size={18}/>
+          </Link>)}</div>
+          {passages.length>limit&&<button type="button" className="link" onClick={()=>show(limit+10)}>Show more readings</button>}
+        </section>}
         {terms.map((title,i)=>{
           const rows=found.filter(c=>c.term===i+1)
           return rows.length>0&&<section className="head-rule stack" key={title}>

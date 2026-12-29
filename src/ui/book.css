@@ -212,3 +212,6 @@ th{font-weight:625}
 h1,h2,h3,.title{word-spacing:.038em;letter-spacing:-.043em}
 h1 em,h2 em,.title em{letter-spacing:-.045em;word-spacing:.01em}
 h1 em{padding-left:.01em}
+.search-results .course-result small{white-space:normal;display:block;line-height:1.5;color:var(--gray);margin-bottom:.18rem}
+.search-results .course-result span{min-width:0}
+.search-results .course-result svg{flex:none}

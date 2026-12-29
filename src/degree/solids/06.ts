@@ -1,0 +1,68 @@
+import type {Week} from '../types'
+
+export default {
+  id:'06', title:'Flexure and composite sections',
+  question:'A bonded strip has two materials of equal thickness. Where does the axial strain vanish when it bends?',
+  goals:['Derive the flexure law using strain compatibility and section equilibrium.','Locate the elastic neutral axis of a layered beam and recover the actual stress on both sides of a bond.','Check limits on both faces when the material or the cross section is asymmetric.'],
+  needs:['Centroid and parallel-axis theorem','Small elastic axial strain','Signed bending moments'],workshop:'06-02',
+  sections:[
+    {title:'Roll two neighboring sections through a small angle',steps:[
+      {text:'Use x along a slender beam and y upward in the plane of bending. Choose positive bending to compress the top fibers. In the Euler–Bernoulli model a plane section stays plane and normal to the deformed centerline. The difference in path length between two fibers is their separation times the small change of section angle.'},
+      {text:'Let κ be the curvature and y₀ the height where axial strain vanishes. For a linearly elastic beam without initial or thermal strain, the stress follows by multiplying by the modulus of the local material.',math:String.raw`\varepsilon_x=-\kappa(y-y_0),\qquad \sigma_x=-E(y)\kappa(y-y_0)`},
+      {text:'Assume no net axial force and symmetry about the vertical plane of loading so that bending does not couple into the other plane. Set the integral of axial stress over the cross section to zero. For nonzero curvature this fixes the neutral axis.',math:String.raw`0=\int_A \sigma_x\,dA,\qquad y_0=\frac{\int_A E y\,dA}{\int_A E\,dA}`},
+    ]},
+    {title:'Recover the moment from the stress distribution',steps:[
+      {text:'A tensile force at negative height relative to the neutral axis contributes positive bending. Integrating the stress times its signed moment arm gives the flexural rigidity D.',math:String.raw`M=-\int_A(y-y_0)\sigma_x\,dA=D\kappa,\qquad D=\int_A E(y-y_0)^2\,dA`},
+      {text:'With one homogeneous material the modulus cancels out of the neutral axis and stress calculations. Use the area centroid and the second moment I about its horizontal axis. A point twice as far from the neutral axis sees twice the stress magnitude.',math:String.raw`D=EI,\qquad \sigma_x=-\frac{M(y-y_0)}{I}`},
+      {text:'A section modulus S = I/c uses a particular extreme distance c. An asymmetric section can have two different section moduli. Check each face under all relevant moment signs when the tensile and compressive limits differ.'},
+    ]},
+    {title:'Transform geometry for calculation and restore material stresses',steps:[
+      {text:'For perfectly bonded layers choose any reference modulus Eᵣ. Multiply the widths by nᵢ = Eᵢ/Eᵣ while keeping every actual height. This makes the transformed centroid the same as the stiffness-weighted centroid of the original beam.'},
+      {text:'Use the parallel-axis theorem on each transformed piece. With original areas and centroidal inertias, weight the whole contribution by nᵢ. The transformed stress must then be multiplied by the local modular ratio.',math:String.raw`I_*=\sum_i n_i[I_i+A_i(y_i-y_0)^2],\qquad \sigma_i=-n_i\frac{M(y-y_0)}{I_*}`},
+      {text:'Axial strain is continuous at a perfect interface. Axial stress can jump because the two moduli differ. This stress acts on a cross section cutting across the layers. The shear traction along the bond is a separate quantity. Partial slip changes the strain constraint and invalidates the fully bonded stiffness.'},
+    ]},
+  ],
+  worked:[
+    {title:'Turn a flat bar on edge',prompt:'A homogeneous rectangle is 40 mm wide by 10 mm deep. A positive 30 N·m moment acts about the horizontal centroidal axis. Find the top stress and the change after the bar is turned so that it is 40 mm deep under the same moment.',steps:[
+      {text:'For a rectangle I = bh³/12 and c = h/2. The top stress is −6M/(bh²). With M = 30000 N·mm the original top stress is −45.0 MPa.'},
+      {text:'With b = 10 and h = 40 mm the top stress becomes −11.25 MPa. I grows by a factor of 16 while the extreme distance grows by a factor of four.'},
+      {text:'For a fixed material the curvature falls to one sixteenth. Stress and curvature change by different factors because the extreme fiber has moved.'},
+    ],check:'In each orientation the two edge stresses are equal and opposite, giving a zero axial resultant.'},
+    {title:'Find the controlling face of a channel section',prompt:'At one cut a symmetric upright channel has I = 180000 mm⁴ about its horizontal centroidal axis. Measure 15 mm from that axis to the top and 35 mm to the bottom. Use illustrative compression and tension limits of 60 and 84 MPa respectively. Find the largest positive moment by nominal flexure alone.',steps:[
+      {text:'Positive bending compresses the top. Its moment limit is 60(180000)/15 = 720000 N·mm.'},
+      {text:'The bottom sees tension. It permits 84(180000)/35 = 432000 N·mm. The lower value governs, giving +432 N·m.'},
+      {text:'For a reversed moment the bottom would see compression and allow only 308.6 N·m in magnitude. The top tensile check would allow more.'},
+    ],check:'The larger material limit on the tension side does not compensate fully for its longer lever arm.'},
+  ],
+  practice:[
+    {kind:'number',label:'Signed top stress',unit:'MPa',value:30,abs:.02,
+      prompt:'A homogeneous beam has I = 120000 mm⁴. Its top is 20 mm above the centroid. At a cut the moment is −180 N·m with positive bending defined to compress the top. Determine top stress with tension positive.',
+      hint:'Insert the signed moment in N·mm and a positive top coordinate.',slips:[{value:-30,feedback:'A negative bending moment reverses the face in compression. Here the top is stretched.'}],
+      solution:[{text:'The moment is −180000 N·mm. The top fiber has y − y₀ = +20 mm.'},{text:'Use −M(y − y₀)/I to find +30.0 MPa.'}],check:'Changing the moment sign would reverse the stress sign without changing its magnitude.'},
+    {kind:'number',label:'Neutral axis above bottom',unit:'mm',value:7.5,abs:.005,
+      prompt:'Two equal-width layers, each 6 mm thick, form a perfectly bonded beam under pure bending. The upper modulus is three times the lower modulus. Find the neutral-axis height above the bottom.',
+      hint:'Use the modulus-weighted areas at the two layer centroids.',slips:[{value:6,feedback:'That is the geometric centroid. The upper layer has three times the axial stiffness.'}],
+      solution:[{text:'The individual centroids are 3 and 9 mm above the bottom.'},{text:'Their relative weights are 1 and 3. The mean is (3 + 27)/4 = 7.50 mm.'}],check:'The axis moves toward the stiff layer while staying between the two layer centroids.'},
+    {kind:'number',label:'Stress on stiff side',unit:'MPa',value:42,abs:.02,
+      prompt:'At a perfectly bonded interface in pure bending the 70 GPa layer carries +14 MPa of axial stress. The other layer has E = 210 GPa. Assume uniaxial elastic response with no initial strains. Find the axial stress just across the interface.',
+      hint:'Evaluate material stress from the common axial strain at the same height.',slips:[{value:14,feedback:'A perfect bond imposes the same axial strain at the interface. The moduli differ.'}],
+      solution:[{text:'The common interface strain is 14/70000 = +0.000200.'},{text:'Multiplying by 210000 MPa gives +42.0 MPa.'}],check:'Both sides lie on the same side of the neutral axis and have the same stress sign.'},
+    {kind:'choice',prompt:'A fully bonded pair is recalculated using a reference modulus twice as large. Which result changes?',
+      options:[{text:'The transformed second moment halves.',feedback:'Every transformed width halves. The product of reference modulus and transformed second moment is unchanged.'},{text:'The physical curvature halves.',feedback:'Choosing a new reference does not change the actual section or its flexural rigidity.'},{text:'The neutral axis moves toward the stiffer layer.',feedback:'The weights of both layers are scaled by the same factor. Their ratio is unchanged.'}],correct:0,
+      hint:'Track both the modular ratios and the reference modulus in the same expression.',
+      solution:[{text:'Every nᵢ becomes half as large. The transformed area and second moment both halve about the unchanged weighted centroid.'},{text:'Multiplying the halved inertia by twice the modulus recovers the original D and curvature.'}],check:'A physically measurable stress cannot depend on an arbitrary reference material.'},
+  ],
+  assignment:{title:'Check both sides of a bonded leaf',brief:'A 30 mm wide beam has a lower 10 mm layer with E = 70 GPa and an upper 10 mm layer with E = 210 GPa. Apply +130 N·m of pure bending in the symmetry plane. Use illustrative absolute axial stress limits of 55 and 95 MPa in the lower and upper materials. Assume linear elasticity.',
+    deliverables:['Find the neutral-axis height, flexural rigidity and curvature with a perfect bond.','Report the four signed axial stresses at the two outside faces and both sides of the interface. Check the limits and find the governing moment.','Suppose the layers can slide freely but are held to equal curvature with zero axial force in each. Compute the new rigidity and curvature under the same total moment. Explain the change.'],
+    review:[
+      {text:'Refer to the lower material. The neutral axis lies 12.5 mm above the bottom. The transformed inertia is 32500 mm⁴. D = 2.275 × 10⁹ N·mm² and κ = 5.714 × 10⁻⁵ mm⁻¹.'},
+      {text:'From bottom to top the stresses are +50, +10, +30 and −90 MPa. Both layers pass. The lower allows 143 N·m and the upper about 137.2 N·m, which governs.'},
+      {text:'With free slip each layer bends about its own centroid. Adding only the centroidal rigidities gives 7.00 × 10⁸ N·mm² and κ = 1.857 × 10⁻⁴ mm⁻¹. The axial couple between the two layers disappears.'},
+      {text:'Under free slip the upper layer alone reaches about 195 MPa at its extreme fibers under the assumed elastic calculation. This exceeds its stated limit and calls for a new design or material model.'},
+    ]},
+  readings:[
+    {title:'MIT 2.001, pure bending',url:'https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec18/',lookFor:'Relate the linear strain profile to rotation between neighboring cross sections.'},
+    {title:'University of Illinois, beams in bending',url:'https://mechref.engr.illinois.edu/sol/bending.html',lookFor:'Work through the neutral axis and transformed properties of a composite in bending.'},
+    {title:'MIT 3.11, stresses in beams',url:'https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_bstress/',lookFor:'Follow the moment equilibrium step that determines the stress scale.'},
+  ],
+} satisfies Week

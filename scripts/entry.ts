@@ -9,7 +9,7 @@ export async function publicEntry(){
   const chunks:Record<string,Chunk>=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
   return (path:string)=>{
     const [,type,id,mode]=path.split('/')
-    if(type!=='lesson'&&type!=='watch'&&type!=='math'&&type!=='tools')return ''
+    if(type!=='lesson'&&type!=='watch'&&type!=='math'&&type!=='tools'&&type!=='courses')return ''
     const camera=type==='lesson'&&id==='06-03'&&!mode
     const section=id?.slice(0,2)
     const modules=new Set<string>(),css=new Set<string>()
@@ -20,7 +20,13 @@ export async function publicEntry(){
       mod.css?.forEach(s=>css.add(s))
       mod.imports?.forEach(include)
     }
-    if(type==='tools'){
+    if(type==='courses'){
+      include('src/degree/Courses.tsx')
+      if(id&&mode){
+        include('src/degree/WeekReader.tsx')
+        include('src/degree/'+id+'/'+mode+'.ts')
+      }
+    }else if(type==='tools'){
       if(id==='converter')include('src/tools/Converter.tsx')
       else{
         include('src/tools/index.tsx')
@@ -31,7 +37,7 @@ export async function publicEntry(){
       include('src/views/MathReview.tsx')
       if(section)include('src/refresh/chapters/'+section+'.ts')
     }else include('src/views/'+(type==='watch'?'Companion':camera?'Rail':'Lesson')+'.tsx')
-    if(type!=='math'&&type!=='tools'&&!camera){
+    if(type!=='math'&&type!=='tools'&&type!=='courses'&&!camera){
       include('src/course/guides/'+section+'.ts')
       if(type==='lesson')include('src/course/bridges/'+section+'.ts')
       const rig=rigs[Number(section)-1]

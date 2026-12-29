@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'02', title:'Atomic structure and periodic trends',
+  question:'A spectrometer sees two sharp lines from a trace metal. What does the spacing say about the atoms, and can either line tell us how much metal is present?',
+  goals:['Count protons, neutrons and electrons in atoms and ions.','Connect photon wavelength to an energy difference.','Explain recurring chemical behavior with electron configurations and shielding.'],
+  needs:['Moles and powers of ten.','The relation between frequency, wavelength and wave speed is developed below.'],
+  sections:[
+    s('Two changes to one atom',
+      t('An element is identified by its proton count Z. Neutrons also contribute to the mass number A. Different isotopes of one element have the same proton count and different neutron counts. A neutral atom also contains Z electrons. Losing an electron makes the atom positive.'),
+      t('Write the charge as z in units of the positive elementary charge. A negative value of z increases the electron count. The tabulated average atomic mass generally lies between isotope masses and can vary with isotope composition.',String.raw`N_n=A-Z,\qquad N_e=Z-z,\qquad \bar m=\sum_i x_i m_i`),
+      t('The fractions x here refer to numbers of atoms. If a report gives mass fractions, divide by the isotope masses and normalize the resulting counts before forming the weighted average.')),
+    s('Read energy from light',
+      t('A bound electron can occupy only certain stationary states. A transition from higher energy to lower can emit a photon carrying the difference. With vacuum wavelength λ, wave speed c and frequency ν, one period moves the wave one wavelength.',String.raw`c=\lambda\nu,\qquad E_{\rm high}-E_{\rm low}=h\nu=\frac{hc}{\lambda}`),
+      t('Use c ≈ 3.00 × 10⁸ m/s and h ≈ 6.626 × 10⁻³⁴ J·s. A shorter wavelength means a larger jump. A pair of lines can share an upper state, a lower state or neither. A diagram of the transitions is needed before assigning level spacings.'),
+      t('Line position is evidence for a transition. Line intensity also depends on how many emitters occupy the upper state, the path through the sample and the instrument response. Estimating concentration requires a calibrated measurement and attention to overlapping lines.')),
+    s('Build back up to the periodic table',
+      t('An orbital specifies a spatial state and holds at most two electrons of opposite spin. An s subshell has one orbital, a p subshell three and a d subshell five. Fill lower energy states first. In degenerate orbitals the ground state favors separate occupancy with parallel spins before pairing.'),
+      t('For neutral magnesium, Z = 12, fill 1s² 2s² 2p⁶ 3s². Removing the two outer electrons leaves a closed shell. Neutral oxygen, 1s² 2s² 2p⁴, has two vacancies in its outer p subshell. These configurations help explain a one-to-one ionic formula MgO.'),
+      t('Across a main-group period the outer electrons usually see increasing nuclear attraction because other electrons in the same shell shield imperfectly. Atomic radii generally contract. Down a group, additional shells usually enlarge the atom. Subshell energies and electron pairing create exceptions in ionization energies. Treat a trend as a basis for comparison, then check data.'))
+  ],
+  worked:[
+    ex('Account for an ion','Iron has Z = 26. For the mass-56 ion with charge 3+, report all three particle counts.',[
+      t('The element fixes 26 protons. Subtract 26 from 56 to get 30 neutrons.'),
+      t('Three more positive charges than negative charges require 23 electrons. Changing the ion charge leaves the isotope unchanged.')],
+      'The net charge in elementary units is 26 − 23 = 3.'),
+    ex('A green line','A line has vacuum wavelength 500 nm. Find the energy carried by each photon and the energy of one mole of these photons.',[
+      t('Convert to 5.00 × 10⁻⁷ m. The frequency is 6.00 × 10¹⁴ Hz and the photon energy is 3.9756 × 10⁻¹⁹ J.'),
+      t('Multiply by 6.022 × 10²³ photons/mol and divide by 1000 J/kJ to obtain about 239 kJ/mol.')],
+      'Expressing the same physics in kJ per mole changes the counting basis.'),
+    ex('Rank a set with ten electrons','Compare the radii of O²⁻, Na⁺ and Mg²⁺ as isolated ions under the same radius convention. Their nuclear charges are 8, 11 and 12.',[
+      t('All three electron counts equal ten. The occupied shells therefore match.'),
+      t('With the same number of electrons, the greatest nuclear charge draws the cloud in most strongly. Expect Mg²⁺ smallest, then Na⁺, then O²⁻ largest.')],
+      'For radii inferred from crystals, check the coordination environment as well.')
+  ],
+  practice:[
+    num('A hypothetical sample has atom fractions 0.25 at 62.0 and 0.75 at 64.0 g/mol. Find its mean molar mass.','Molar mass','g/mol',63.5,.01,'Weight each isotope by its number fraction.',[
+      t('Use 0.25 × 62.0 + 0.75 × 64.0 = 63.5 g/mol.')],
+      'The result should be closer to 64.0.',[[63,'The two isotopes have unequal populations.']]),
+    num('Use c = 3.00 × 10⁸ m/s and h = 6.626 × 10⁻³⁴ J·s. Find one photon’s energy at 600 nm in vacuum.','Photon energy','J',3.313e-19,5e-22,'Use metres for wavelength and scientific notation such as 2e-19 for the answer.',[
+      t('The frequency is 5.00 × 10¹⁴ Hz. Multiplying by h gives 3.313 × 10⁻¹⁹ J.')],
+      'A 600 nm photon carries less energy than a 500 nm photon.'),
+    decide('Which neutral atom has the greater expected radius, lithium (1s² 2s¹) or sodium (1s² 2s² 2p⁶ 3s¹)?',[
+      ['Lithium, because its nucleus is less positive.','Also compare principal shells and shielding.'],['Sodium, because the outer electron occupies a higher shell.','Core electrons screen the nucleus and the outer orbital extends farther.'],['They must have equal radii because both have one outer electron.','The shared valence count explains similar chemistry, but the shells differ.']],1,'Locate the outer electron in each configuration.',[
+      t('The sodium 3s electron occupies a more extended shell outside a larger core than the lithium 2s electron.')],
+      'This comparison runs down one group.'),
+    num('Two emissions share the same lower state and have frequencies 650 THz and 500 THz. Use h = 6.626 × 10⁻³⁴ J·s. Find the positive energy separation of the upper states.','Level spacing','J',9.939e-20,5e-23,'Subtract the frequencies first. One THz is 10¹² Hz.',[
+      t('Subtracting the photon energies cancels the common lower energy. Multiply 150 × 10¹² Hz by h for 9.939 × 10⁻²⁰ J.')],
+      'The spacing is less than the energy of either photon here.')
+  ],
+  assignment:assignment('Read a line pair','A detector records peaks at vacuum wavelengths 400 and 600 nm with integrated counts 1800 and 900. A reference identifies two transitions to the same ground state. Use h = 6.626 × 10⁻³⁴ J·s and c = 3.00 × 10⁸ m/s.',
+    ['Draw a three-level energy diagram with both downward transitions.','Find both photon energies and the upper-level separation.','Evaluate a claim that the count ratio proves a two-to-one ratio of atomic populations. Propose a calibration check.'],
+    [t('Place the ground state at zero. The shorter wavelength has frequency 7.50 × 10¹⁴ Hz and starts at 4.9695 × 10⁻¹⁹ J. The longer starts at 3.313 × 10⁻¹⁹ J. Draw both arrows to zero.'),
+     t('Subtract the two upper energies to get 1.6565 × 10⁻¹⁹ J. Adding this gap to the smaller energy recovers the larger.'),
+     t('The detector count ratio is 2. Transition probabilities and wavelength-dependent sensitivity can differ. Check the instrument with a source of known spectral output. Inferring populations also requires transition data and an optical model.')]),
+  readings:[reading('OpenStax Chemistry 2e · Development of quantum theory','https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory','Connect permitted states to the origin of discrete spectra.'),reading('OpenStax Chemistry 2e · Electron configurations','https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations','Sketch the three p orbitals and apply the occupancy rules.'),reading('OpenStax Chemistry 2e · Periodic variations','https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties','Find one exception to the general ionization energy trend and explain it.')]
+} satisfies Week

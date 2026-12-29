@@ -185,6 +185,38 @@ add('heat transfer coefficient',[btu/3600/foot**2*(9/5),'Btu/(h·ft²·°F)'])
 add('heat flux',[btu/3600/foot**2,'Btu/(h·ft²)'])
 add('entropy or heat capacity',[btu*(9/5),'Btu/°F'])
 add('amount of substance',[1e3,'kmol'])
+// Chemistry and electromagnetism. Keep charge, temperature and the
+// capacitor unit explicit in the registry. A C or F suffix on its own is
+// resolved only in the context of a compatible requested quantity.
+add('amount of substance',[1e-6,'μmol'],[1e-9,'nmol'])
+add('density',[1,'g/L|mg/mL'],[1000,'g/mL'],[.001,'mg/L'])
+add('molar mass',[1,'kg/mol'],[.001,'g/mol|kg/kmol|g·mol⁻¹'])
+add('amount concentration',[1,'mol/m³|mmol/L|mM'],[1000,'mol/L|M|mol/dm³|mol·L⁻¹|mol/l'],[.001,'μmol/L|μM'])
+add('specific energy',[1,'J/kg|J·kg⁻¹|m²/s²'],[1e3,'kJ/kg|J/g|kJ·kg⁻¹'],[1e6,'MJ/kg|kJ/g'])
+add('molality',[1,'mol/kg'],[.001,'mmol/kg'])
+add('molar energy',[1,'J/mol|J·mol⁻¹|kJ/kmol'],[1e3,'kJ/mol|kJ·mol⁻¹'],[1e6,'MJ/mol'])
+add('molar heat capacity',[1,'J/(mol·K)|J·mol⁻¹·K⁻¹|J/mol/K'],[1e3,'kJ/(mol·K)|kJ·mol⁻¹·K⁻¹|kJ/mol/K'])
+add('molar flow',[1,'mol/s'],[1e3,'kmol/s'],[1/60,'mol/min'],[.001,'mmol/s'])
+add('molar volume',[1,'m³/mol'],[.001,'L/mol|m³/kmol'],[1e-6,'mL/mol|cm³/mol'])
+add('change in concentration per time',[1,'mol/(m³·s)|mmol/(L·s)'],[1000,'mol/(L·s)|M/s|mol/L/s'])
+add('second-order rate constant',[1,'m³/(mol·s)'],[.001,'L/(mol·s)|M⁻¹·s⁻¹'])
+add('frequency',[1e9,'GHz'],[1e12,'THz'])
+add('force',[1e-6,'μN'],[1e-9,'nN'])
+add('power',[1e-6,'μW'],[1e-9,'nW'])
+add('energy',[1e-12,'pJ'])
+add('energy',[1.602176634e-19,'eV'],[1.602176634e-16,'keV'],[1e-6,'μJ'],[1e-9,'nJ'])
+add('electric potential',[1,'V|volt|volts|J/C'],[1e3,'kV'],[1e-3,'mV'],[1e-6,'μV'])
+add('electric current',[1,'A|ampere|amperes|amps|amp'],[1e-3,'mA'],[1e-6,'μA'],[1e-9,'nA'],[1e3,'kA'])
+add('electric charge',[1,'coulomb|coulombs|C (charge)|A·s'],[.001,'mC'],[1e-6,'μC'],[1e-9,'nC'],[1e-12,'pC'],[3600,'A·h'],[3.6,'mA·h'])
+add('capacitance',[1,'farad|farads|F (capacitance)|C/V'],[.001,'mF'],[1e-6,'μF'],[1e-9,'nF'],[1e-12,'pF'])
+add('electrical resistance',[1,'Ω|ohm|ohms|V/A'],[1e3,'kΩ|kohm|kohms'],[1e6,'MΩ|Mohm|Mohms'],[.001,'mΩ|mohm'])
+add('electrical conductance',[1,'S|siemens|A/V'],[.001,'mS'],[1e-6,'μS'])
+add('resistivity',[1,'Ω·m|ohm·m'],[.01,'Ω·cm'],[1e-8,'μΩ·cm'])
+add('electric field',[1,'V/m|N/C'],[1e3,'kV/m|V/mm'])
+add('electric flux',[1,'N·m²/C|V·m'])
+add('magnetic flux density',[1,'T|tesla|Wb/m²'],[.001,'mT'],[1e-6,'μT'],[1e-9,'nT'])
+add('magnetic flux',[1,'Wb|weber|V·s|T·m²'],[.001,'mWb'],[1e-6,'μWb'])
+add('inductance',[1,'H|henry|henries|Wb/A'],[.001,'mH'],[1e-6,'μH'])
 // Keyboard spellings for symbols that can be hard to type on a phone.
 add('temperature',[1,'Celsius',273.15],[5/9,'Fahrenheit',273.15-32*5/9],[5/9,'Rankine'])
 add('temperature difference',[1,'delta K|delta C|delta °C'],[5/9,'delta F|delta °F|delta R|delta °R'])
@@ -241,6 +273,25 @@ const menus:Record<string,string[]> = {
   'entropy or heat capacity':['J/K','kJ/K'],
   'specific heat capacity':['J/(kg·K)','kJ/(kg·K)','J/(g·K)','Btu/(lb·°F)'],
   'amount of substance':['mol','mmol'],
+  'molar mass':['kg/mol','g/mol'],
+  'amount concentration':['mol/L','mmol/L','mol/m³','μmol/L'],
+  'specific energy':['J/kg','kJ/kg','J/g','MJ/kg'],
+  'molality':['mol/kg','mmol/kg'],
+  'molar energy':['kJ/mol','J/mol'],
+  'molar heat capacity':['J/(mol·K)','kJ/(mol·K)'],
+  'molar volume':['L/mol','m³/mol'],
+  'molar flow':['mol/s','mol/min','kmol/s'],
+  'electric potential':['V','mV','kV','μV'],
+  'electric current':['A','mA','μA','nA'],
+  'electric charge':['coulomb','mC','μC','nC','A·h'],
+  'capacitance':['farad','mF','μF','nF','pF'],
+  'electrical resistance':['Ω','kΩ','MΩ','mΩ'],
+  'electrical conductance':['S','mS','μS'],
+  'resistivity':['Ω·m','Ω·cm','μΩ·cm'],
+  'electric field':['V/m','kV/m'],
+  'magnetic flux density':['T','mT','μT'],
+  'magnetic flux':['Wb','mWb','μWb'],
+  'inductance':['H','mH','μH'],
 }
 export function unitChoices(unit:string):string[] {
   const key=normalize(unit)
@@ -341,6 +392,8 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
+  if(target.dimension==='electric charge'&&suffix==='C')from=convert.get('coulomb')
+  if(target.dimension==='capacitance'&&suffix==='F')from=convert.get('farad')
   if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target
   if (target.dimension==='count' && suffix==='teeth') from=target // legacy generic count
   if (from && (target.dimension==='fraction of rated speed'||target.dimension==='fraction of movement')

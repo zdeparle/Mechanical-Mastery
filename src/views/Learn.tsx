@@ -20,7 +20,8 @@ export function Learn(){
   const [goal,choose]=useSaved<Mode>('goal','build')
   const [view,set]=useState<'topics'|'map'|'list'>(id==='map'?'map':'topics')
   const book=useBook()
-  const {value:articles}=useHandbook(Boolean(q.trim()))
+  const active=Boolean(q.trim())
+  const {value:articles,error,retry}=useHandbook(active)
   const match=new Set(subjects(q,articles).map(s=>s.id))
   const examples=new Map(workedCases(q,articles).map(c=>[c.id,c]))
   for(const key of examples.keys())match.add(key)
@@ -52,7 +53,8 @@ export function Learn(){
           <label className="line-search"><Search size={21}/><input aria-label="Search lessons" type="search" value={q} onChange={e=>search(e.target.value)} placeholder="Subject, machine or lesson number"/></label>
           <Select label="Course view" value={view} set={set} options={[[ 'topics','Chapters'],['map','Skill map'],['list','Prerequisites']]}/>
         </div>
-        {!shown.length&&<p>No lessons matched. <button className="link" onClick={()=>search('')}>Clear search</button></p>}
+        {active&&!articles&&(error?<p role="status">{error} <button className="link" onClick={retry}>Retry search</button></p>:<p className="caption" role="status">Checking the handbook for more matches…</p>)}
+        {!shown.length&&articles&&<p>No lessons matched. <button className="link" onClick={()=>search('')}>Clear search</button></p>}
         {view==='map'?shown.length>0&&<MapPanel shown={shown} clear={()=>search('')}/>:shown.map(c=><section className="stack head-rule" key={c.id} id={'chapter-'+c.id}>
           <Tag>{c.id} / {c.machine}</Tag><h2>{c.name}</h2>
           <p>{c.build}</p>

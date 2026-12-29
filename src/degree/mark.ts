@@ -1,4 +1,4 @@
-import {parseQuantity,close} from '../bank/units'
+import {parseQuantity} from '../bank/units'
 import type {Exercise} from './types'
 
 export type Work={
@@ -8,6 +8,18 @@ export type Work={
 }
 export const fresh:Work={entry:'',tries:0,help:false,reveal:false,first:'open',submitted:''}
 export type Check={state:'invalid'|'correct'|'miss',note:string}
+
+// Roundoff follows the quantity scale. A fixed floor near 1e-15 would
+// accept zero for a nonzero photon energy or charge expressed in SI.
+function close(value:number,target:number,limits:{abs:number,rel:number}){
+  const tolerance=Math.max(limits.abs,Math.abs(target)*limits.rel)
+  const rounding=8*Number.EPSILON*Math.max(Math.abs(target),Math.abs(value),tolerance)
+  return Math.abs(value-target)<=tolerance+rounding
+}
+export function studyNumber(value:number,significant=10){
+  if(!Number.isFinite(value))throw RangeError('A course quantity must be finite')
+  return Number(value.toPrecision(significant)).toString().replace(/^-/, '−')
+}
 
 export function evaluate(task:Exercise,answer:string):Check{
   if(!answer.trim())return {state:'invalid',note:task.kind==='number'?'Enter a value.':'Choose an answer.'}

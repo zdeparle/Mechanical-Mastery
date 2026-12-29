@@ -1,0 +1,277 @@
+import type { Week } from '../types'
+
+export default {
+  id: '13',
+  title: 'Singular values and pseudoinverses',
+
+  question:
+    'A sensor pair distinguishes one motion clearly and barely distinguishes a second. When would reconstructing everything in the data give a less useful estimate?',
+  goals: [
+    'Construct a singular value decomposition from the spectrum of AᵀA, including rectangular and rank-deficient maps.',
+    'Use the pseudoinverse to separate the least-squares residual from the minimum-norm input.',
+    'Quantify the tradeoff between low-rank approximation and amplification of measurement errors.',
+  ],
+  needs: [
+    'Diagonalize a real symmetric matrix using orthonormal eigenvectors.',
+    'Compute a projection, a residual and a nullspace.',
+    'Choose consistent physical scales for comparing component magnitudes.',
+  ],
+  sections: [
+    {
+      title: 'Look for input directions with simple gains',
+      steps: [
+        {
+          text: 'A rectangular sensor map A can have different numbers of input and output coordinates. Its product AᵀA is square and symmetric. For any real v, the quadratic form vᵀAᵀAv equals the squared length of Av. The eigenvalues are therefore nonnegative.',
+        },
+        {
+          text: 'Choose orthonormal eigenvectors vᵢ of AᵀA. Take the positive square roots of the nonzero eigenvalues in descending order to obtain the singular values. Divide each corresponding output by its gain.',
+          math: String.raw`A^TAv_i=\sigma_i^2v_i,\qquad u_i=\frac{Av_i}{\sigma_i}\quad(\sigma_i>0)`,
+        },
+        {
+          text: 'The resulting uᵢ are orthonormal because their inner products reduce to those of the vᵢ. Remaining input eigenvectors lie in the nullspace. A rank r map from n inputs to m outputs factors into three pieces.',
+          math: String.raw`A=U_r\Sigma_r V_r^T=\sum_{i=1}^r\sigma_i u_i v_i^T`,
+        },
+        {
+          text: 'The compact matrices Uᵣ and Vᵣ have r columns and respectively m and n rows. A full decomposition extends both bases and fills a rectangular m by n diagonal matrix with zeros beyond the r gains.',
+        },
+      ],
+    },
+    {
+      title: 'Invert the observed directions',
+      steps: [
+        {
+          text: 'For an observation b, each component along uᵢ has been scaled by σᵢ. Reverse that scaling and restore the corresponding input direction. The Moore–Penrose pseudoinverse assigns zero to input components invisible to the observation.',
+          math: String.raw`\hat x=A^+b=\sum_{i=1}^r v_i\frac{u_i^Tb}{\sigma_i}`,
+        },
+        {
+          text: 'The fit A x̂ is the projection of b onto the column space. Its residual is smallest in the Euclidean norm. Adding any nullspace vector preserves that fit and increases input length unless the added vector is zero, since x̂ lies in the row space.',
+        },
+        {
+          text: 'A small positive gain amplifies error during inversion. For full column rank the largest output amplification is σ₁ and the largest inverse amplification on the column space is 1/σᵣ. Their product is the two-norm condition number.',
+        },
+        {
+          text: 'Treating a small positive gain as zero creates a different estimator. It rejects noise and signal in that direction together. Choose a threshold from measurement uncertainty and an acceptable bias, with units and scales declared.',
+        },
+      ],
+    },
+    {
+      title: 'Retain a low-dimensional description',
+      steps: [
+        {
+          text: 'Keeping the k largest terms gives a best rank-at-most-k approximation in squared entrywise error. The Frobenius norm squares and sums the entries, so the discarded squared singular values give the remaining squared error.',
+          math: String.raw`\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2`,
+        },
+        {
+          text: 'For principal component analysis, arrange observations in rows, subtract each column mean and declare any standardization. The sample covariance of the centered matrix X with N observations is XᵀX divided by N − 1.',
+        },
+        {
+          text: 'The right singular vectors are principal directions. Projecting each centered observation onto a direction gives its score. The associated sample variance is σᵢ²/(N − 1). Changing a direction’s sign flips its scores together and preserves the reconstruction.',
+        },
+        {
+          text: 'Large variance can reflect a change of units or an unwanted disturbance. A low-variance channel may carry the signal of interest. Choose retained directions using the physical task as well as explained variance.',
+        },
+      ],
+    },
+  ],
+  worked: [
+    {
+      title: 'A rectangular transducer',
+      prompt:
+        'In scaled units A has columns (3, 4, 0) and (0, 0, 2). Find the singular directions and estimate the minimum-residual input for b = (6, 8, 5).',
+      steps: [
+        {
+          text: 'The two columns are perpendicular with lengths 5 and 2. Thus AᵀA is diagonal with entries 25 and 4. The input directions are the standard coordinate vectors.',
+        },
+        {
+          text: 'The output directions are (3/5, 4/5, 0) and (0, 0, 1). Project b onto them to get the coordinates 10 and 5.',
+        },
+        {
+          text: 'Divide by the respective gains to find x̂ = (2, 2.5). The inverse gain in the second direction is 1/2, larger than the first direction’s 1/5.',
+        },
+      ],
+      check:
+        'Direct multiplication gives (6, 8, 5), so this observation has zero residual. The condition number is 5/2.',
+    },
+    {
+      title: 'Two actuators with one measured total',
+      prompt:
+        'Identically scaled actuators contribute x₁ + 2x₂ to one output. Find the least Euclidean input norm producing exactly 10 units.',
+      steps: [
+        {
+          text: 'The row direction is (1, 2)/√5 and its only positive singular value is √5. Multiplying that direction by 10/√5 gives (2, 4).',
+        },
+        {
+          text: 'All exact fits equal (2, 4) + t(−2, 1). The two displayed vectors are perpendicular. Their squared input norm is 20 + 5t², minimized at t = 0.',
+        },
+      ],
+      check:
+        'The input (10, 0) also reaches 10 but has squared length 100. A different actuator cost could change the preferred allocation.',
+    },
+    {
+      title: 'How much variation lies along one direction?',
+      prompt:
+        'Four observations after centering are (2, 0), (−2, 0), (0, 1), (0, −1), in common units. Find the leading principal component and its share of variance.',
+      steps: [
+        {
+          text: 'The two columns have squared lengths 8 and 2 and zero dot product. Divide XᵀX by three to get sample variances 8/3 and 2/3.',
+        },
+        {
+          text: 'The leading direction is the first axis up to sign. Its variance share is 8/(8 + 2) = 80%. A rank-one reconstruction along it loses the two vertical observations’ departures from the mean.',
+        },
+      ],
+      check:
+        'The squared entrywise error after reconstruction is 1 + 1 = 2, matching the discarded squared singular value.',
+    },
+  ],
+  practice: [
+    {
+      kind: 'number',
+      label: 'Smallest singular value',
+      unit: '',
+      value: 2,
+      abs: 0.0005,
+      slips: [{ value: 4, feedback: 'The eigenvalues of the Gram matrix are squared singular values.' }],
+      prompt:
+        'A real matrix A has two columns and AᵀA has rows (10, 6) and (6, 10). Find the smaller singular value of A.',
+      hint: 'Try equal and opposite input patterns as eigenvectors of the Gram matrix.',
+      solution: [{ text: 'The eigenvalues of AᵀA are 16 and 4. Their positive square roots are 4 and 2.' }],
+      check: 'The sum of squared singular values is 20, the trace of AᵀA.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'Two least-squares minimizers differ by a nonzero vector in the nullspace of A. How can you identify the minimum-length minimizer among all of them?',
+      hint: 'What happens to the fit when the nullspace component is removed?',
+      options: [
+        {
+          text: 'Choose one with the smallest residual.',
+          feedback: 'All minimizers have the same fitted vector and residual.',
+        },
+        {
+          text: 'Choose the solution orthogonal to the entire nullspace.',
+          feedback: 'Any remaining nullspace component can be removed while preserving the fit.',
+        },
+        {
+          text: 'Choose the one with all coordinates nonnegative.',
+          feedback: 'Nonnegativity is a different constraint and may even be infeasible.',
+        },
+      ],
+      correct: 1,
+      solution: [
+        {
+          text: 'The row space and nullspace are orthogonal complements in input space. Projecting any minimizer onto the row space keeps the same output while removing all unnecessary squared length.',
+        },
+      ],
+      check:
+        'When A has full column rank its nullspace is zero and the least-squares estimate is already unique.',
+    },
+    {
+      kind: 'number',
+      label: 'Absolute input error',
+      unit: '',
+      value: 0.6,
+      abs: 0.0005,
+      slips: [
+        {
+          value: 0.00024,
+          feedback: 'Multiplication is the forward operation. Reconstruction divides by the gain.',
+        },
+      ],
+      prompt:
+        'A normalized sensor channel has positive singular value 0.02. An output error of magnitude 0.012 points exactly along its left singular vector. Find the magnitude of the resulting input error under untruncated pseudoinversion.',
+      hint: 'Resolve the error along its single output direction before undoing the gain.',
+      solution: [
+        { text: 'The inverse gain is 50, so the corresponding input error has magnitude 50·0.012 = 0.6.' },
+      ],
+      check: 'Passing 0.6 back through the forward gain yields the original disturbance magnitude 0.012.',
+    },
+    {
+      kind: 'number',
+      label: 'Frobenius error',
+      unit: '',
+      value: 5,
+      abs: 0.0005,
+      slips: [
+        { value: 25, feedback: 'You found the squared norm. Take its square root.' },
+        {
+          value: 4,
+          feedback:
+            'The largest discarded gain gives the operator norm error. Include all discarded terms for the Frobenius norm.',
+        },
+      ],
+      prompt:
+        'A matrix has singular values 12, 7, 4 and 3. Find the Frobenius norm of its error after a best rank-two approximation.',
+      hint: 'Square and add the discarded gains, then convert back to a norm.',
+      solution: [{ text: 'Retain 12 and 7. The discarded terms give √(4² + 3²) = 5.' }],
+      check:
+        'The retained squared norm is 193 and the omitted squared norm is 25, summing to the original 218.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'A displacement channel is changed from meters to millimeters before covariance-based principal component analysis. All other channels keep their old units. What should you expect?',
+      hint: 'Consider how scaling one column affects its squared length and cross products.',
+      options: [
+        {
+          text: 'Only the sign of a component can change.',
+          feedback: 'Scaling one feature alters the geometry and can change component ordering.',
+        },
+        {
+          text: 'Centering removes the effect completely.',
+          feedback: 'Subtracting the mean still leaves every displacement deviation multiplied by 1000.',
+        },
+        {
+          text: 'Principal directions can change unless the physical scaling is accounted for.',
+          feedback: 'That column’s variance grows by a factor of one million in numerical units.',
+        },
+      ],
+      correct: 2,
+      solution: [
+        {
+          text: 'Centering removes an offset. Scaling still changes the covariance matrix. Fix a justified physical reference scale or use a correlation-based analysis if equal standardized variation suits the question.',
+        },
+      ],
+      check:
+        'Multiplying every channel by the same positive constant preserves the eigenspaces, a different intervention.',
+    },
+  ],
+  assignment: {
+    title: 'Set a reconstruction policy for a weak channel',
+    brief:
+      'In orthonormal sensor coordinates the two positive gains are 4 and 0.05. The measured coordinates are 8 and 0.1. The respective absolute measurement errors are bounded by 0.04 and 0.15. Treat each bound as attainable and all quantities as dimensionless.',
+    deliverables: [
+      'Recover both input coordinates and give the allowed interval for each true coordinate.',
+      'Compare with dropping the second singular direction. State the new prediction and output residual.',
+      'Can the data certify a positive second coordinate? Specify a measurement requirement that would resolve the sign at the same nominal reading.',
+    ],
+    review: [
+      {
+        text: 'The full estimate is (2, 2). Dividing each error bound by its gain gives uncertainties ±0.01 and ±3. The intervals are [1.99, 2.01] and [−1, 5].',
+      },
+      {
+        text: 'Dropping the weak direction gives input (2, 0), output (8, 0) and residual (0, 0.1). This residual fits the declared measurement tolerance. A true second coordinate of 5 would nevertheless be missed entirely.',
+      },
+      {
+        text: 'The sign is unresolved. At the same nominal second reading, a strict error bound smaller than 0.1 would make the lower true output positive. The gain is positive, so the corresponding input must also be positive.',
+      },
+    ],
+  },
+  readings: [
+    {
+      title: 'MIT 18.06SC · Singular Value Decomposition',
+      url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/singular-value-decomposition/',
+      lookFor: 'Connect the orthonormal input and output bases to the nonzero singular values.',
+    },
+    {
+      title: 'MIT 18.06SC · Left and Right Inverses and Pseudoinverse',
+      url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/positive-definite-matrices-and-applications/left-and-right-inverses-pseudoinverse/',
+      lookFor: 'Compare exact, least-squares and minimum-norm recovery.',
+    },
+    {
+      title: 'MIT 18.06 · Principal component analysis, `7.4',
+      url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4d876a9159e32543eb0d73b4d4382f4c_MIT18_06S10ZoomNotes.pdf#page=52',
+      lookFor:
+        'Locate the centering step and connect the principal directions to variance and low-rank approximation.',
+    },
+  ],
+} satisfies Week

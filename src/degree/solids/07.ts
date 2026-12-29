@@ -1,0 +1,62 @@
+import type {Week} from '../types'
+
+export default {
+  id:'07', title:'Transverse shear and shear flow',
+  question:'If two pieces are to bend as one beam, how much force must each connector transfer?',
+  goals:['Derive longitudinal shear flow from the changing axial force in part of a beam.','Distinguish a flow per unit length from stress at a cut and force in a connector.','Locate high shear in a web and choose a fastener pitch under an explicit load-sharing assumption.'],
+  needs:['Shear and bending moment diagrams','First and second moments of area','Elastic flexure about a principal axis'],
+  sections:[
+    {title:'Isolate one layer over a short length',steps:[
+      {text:'Take a homogeneous prismatic beam and mark a horizontal cut. Above it is an area A′. Use y from the neutral axis, positive upward. Integrating the axial bending stress over just that area gives a horizontal force, even though the whole cross section has zero net axial force.',math:String.raw`Q=\int_{A'}y\,dA=A'\bar y,\qquad N'=-\frac{M Q}{I}`},
+      {text:'At a neighboring station the moment has changed. Some force along the cut must balance the change in N′. With dM/dx = V, divide by the short length and take the limit. The result is shear flow q. Use the force balance on the isolated layer to establish its direction.',math:String.raw`|q|=\left|\frac{dN'}{dx}\right|=\frac{|VQ|}{I}`},
+      {text:'Here Q uses only the part whose axial force you are tracking. I uses the whole section. Choosing the complementary part reverses the signed first moment and the traction on its face, preserving the magnitude.'},
+    ]},
+    {title:'Recover stress where the material is',steps:[
+      {text:'At a cut through width b the average longitudinal shear stress there is q/b. Moment equilibrium of a small material element gives a complementary shear stress on the transverse face. Within elementary beam theory the two magnitudes agree.',math:String.raw`|\tau|=\frac{|VQ|}{I b}`},
+      {text:'For a rectangle of width b and depth h, the strip above height y has area b(h/2 − y). Its centroid lies halfway between y and h/2. Substitution gives a parabola with maximum at the neutral axis.',math:String.raw`Q(y)=\frac b2\left(\frac{h^2}4-y^2\right),\qquad |\tau(y)|=\frac{3|V|}{2bh}\left(1-\frac{4y^2}{h^2}\right)`},
+      {text:'At a broad flange joined to a narrow web, nearly the same shear flow has to pass through much less width just inside the web. The elementary result is a width average. A junction corner or a concentrated load can have a more complicated local stress field.'},
+    ]},
+    {title:'Allocate a tributary length to a connector',steps:[
+      {text:'A continuous bond must transfer q along a seam. For connectors distributed at pitch s, integrate that flow across a pitch. With nearly constant flow and m identical rows at the same interface sharing equally, the force per connector follows directly.',math:String.raw`F_{\rm row}=\frac{1}{m}\int_{x}^{x+s}q(\xi)\,d\xi\approx\frac{qs}{m}`},
+      {text:'Two rows across the same seam might share the flow. The bottom seam of a symmetric I section is a different interface with its own flow. Count only the rows that can transfer the axial force of the part isolated.'},
+      {text:'This model assumes small slip so full-section flexure is a useful approximation. Check spacing, bearing and local failure separately. If a seam lies in a region of constant moment, the ongoing flow can vanish while a large axial force remains in each layer.'},
+    ]},
+  ],
+  worked:[
+    {title:'Check a rectangular timber model',prompt:'A homogeneous rectangular beam is 50 mm wide and 120 mm deep. At one section |V| = 8 kN. Compare the peak shear stress with the stress 30 mm above the neutral axis.',steps:[
+      {text:'The average over the whole area is 8000/6000 = 1.333 MPa. The peak is 1.5 times this value, or 2.00 MPa.'},
+      {text:'At y = 30 mm the distance is half the extreme distance. The parabolic multiplier is 1 − 0.5² = 0.75, giving 1.50 MPa.'},
+    ],check:'The shear stress drops to zero at the free top face. Integrating the parabola over the area recovers 8 kN.'},
+    {title:'Integrate a changing flow',prompt:'A seam has shear flow decreasing linearly from 52 to 28 N/mm across an 80 mm interval. Two parallel connector rows share the interval equally. Estimate the force allocated to one connector per row.',steps:[
+      {text:'The average flow over the interval is 40 N/mm. Multiply by 80 mm to find a net transfer of 3200 N.'},
+      {text:'Equal sharing gives 1600 N per connector. Using 52 N/mm over the entire interval would instead give an upper estimate of 2080 N each.'},
+    ],check:'Dividing the peak flow by the row count still has units of N/mm. A tributary length is necessary to find force.'},
+  ],
+  practice:[
+    {kind:'number',prompt:'An isolated flange has area 480 mm². Its centroid is 35 mm above the neutral axis. The full section has I = 2.10 × 10⁶ mm⁴. Find the interface flow magnitude at V = −7500 N.',label:'Shear flow',unit:'N/mm',value:60,abs:.03,
+      hint:'Compute the first moment of the whole isolated flange about the beam neutral axis.',slips:[{value:-60,feedback:'The sign would require an oriented face. The requested quantity is the magnitude.'}],
+      solution:[{text:'The first moment is 480(35) = 16800 mm³.'},{text:'Multiply by 7500 N and divide by the full I. The transfer is 60.0 N/mm.'}],check:'The dimensions reduce to a force per length before any seam width enters.'},
+    {kind:'number',prompt:'At a cut through a single 6 mm thick web the calculated shear flow is 84 N/mm. Find the mean shear stress across this width.',label:'Mean stress',unit:'MPa',value:14,abs:.01,
+      hint:'A strip one millimeter long has area equal to that length times the web thickness.',slips:[{value:504,feedback:'Multiplying flow by width gives a force. Divide by width to recover stress.'}],
+      solution:[{text:'A 1 mm length transfers 84 N over a 6 mm² surface.'},{text:'The stress is 84/6 = 14.0 N/mm², or 14.0 MPa.'}],check:'At fixed flow a thicker web would reduce the mean stress.'},
+    {kind:'number',prompt:'Two rows of equally loaded connectors transfer a constant 72 N/mm across one interface. Each connector has an illustrative force limit of 1.8 kN. Find the largest continuous pitch allowed by transfer alone.',label:'Maximum pitch',unit:'mm',value:50,abs:.02,
+      hint:'Write the force transferred across one pitch and set it equal to the capacity of both rows.',slips:[{value:25,feedback:'This would fit one row carrying the entire interface flow. Both rows contribute here.'}],
+      solution:[{text:'At a given pitch s the two connectors together carry 72s N.'},{text:'Equate this to 3600 N. The maximum pitch is 50 mm.'}],check:'Using a closer spacing reduces the force allocated to each connector.'},
+    {kind:'choice',prompt:'A uniform fully bonded beam segment carries constant nonzero pure bending moment. Far from the ends, what does elementary beam theory predict for its top layer?',
+      options:[{text:'Zero axial force and zero shear flow.',feedback:'The top layer still carries axial compression or tension under bending.'},{text:'A changing axial force and a constant nonzero flow.',feedback:'A changing axial resultant would require a moment gradient or a change of section.'},{text:'A constant axial force and zero ongoing flow.',feedback:'Transfer is needed where axial force changes. The stress profile here repeats at successive stations.'}],correct:2,
+      hint:'Relate shear flow to the derivative of the layer force.',
+      solution:[{text:'The layer force −MQ/I is constant for this section and load.'},{text:'Its derivative is zero, so no longitudinal transfer is required within this segment.'}],check:'Entry and exit regions can still need substantial transfer to establish the layer force.'},
+  ],
+  assignment:{title:'Detail a built-up beam',brief:'A symmetric I beam of one material has two flanges 60 mm wide by 10 mm thick and a centered web 10 mm wide by 80 mm high between them. In a constant-shear region |V| = 9.0 kN. Each flange is joined to the web by two equal rows of ideal connectors with an illustrative limit of 2.0 kN per connector. Available pitches are 35, 40, 45 and 50 mm. Assume full composite action and ignore holes.',
+    deliverables:['Compute I and the first moments at one flange seam and the neutral axis.','Find the flow per seam, the mean shear stress just inside the web and the web stress at the neutral axis.','Choose the largest listed pitch that passes. Repeat the connector check with one row ineffective and identify an assumption that now deserves review.'],
+    review:[
+      {text:'Each flange contributes 5000 + 600(45²) mm⁴ and the web contributes 10(80³)/12. The total is 2.867 × 10⁶ mm⁴. Q is 27000 mm³ at the seam and 35000 mm³ at mid-depth.'},
+      {text:'Each seam transfers 84.77 N/mm. Inside the web the mean shear there is 8.48 MPa, rising to 10.99 MPa at mid-depth.'},
+      {text:'Two rows allow up to 47.19 mm. Select 45 mm for about 1.907 kN per connector. One row at that pitch would face about 3.815 kN under the same assumed flow.'},
+      {text:'Even 35 mm exceeds the single-row bound of 23.59 mm. Slip or eccentric transfer could also invalidate the original full-interaction model.'},
+    ]},
+  readings:[
+    {title:'University of Illinois, transverse shear and built-up members',url:'https://mechref.engr.illinois.edu/sol/transverse.html',lookFor:'Locate the area used in Q and distinguish separate seams from rows sharing one seam.'},
+    {title:'MIT 3.11, stresses in beams',url:'https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_bstress/',lookFor:'Check how a longitudinal force imbalance generates shear in a beam.'},
+  ],
+} satisfies Week

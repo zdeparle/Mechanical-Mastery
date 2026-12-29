@@ -1,6 +1,7 @@
 import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {ArrowRight,Flag,Check} from 'lucide-react'
-import {Link,go,readable,shortDate,useRoute} from '../core/route'
+import {Link,go,shortDate,useRoute} from '../core/route'
+import {studyNumber} from './mark'
 import {useVault} from '../core/vault'
 import {testClock} from '../core/testTime'
 import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
@@ -103,7 +104,7 @@ function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:
     <label htmlFor={name}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
     <input id={name} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={row.entry} onChange={e=>update({entry:e.target.value})}
       aria-invalid={warning?true:undefined} aria-describedby={name+'-guide'+(warning?' '+name+'-issue':'')}/>
-    <small id={name+'-guide'}>Tolerance ±{readable(task.abs,6)} {task.unit}{task.rel?' or '+readable(task.rel*100,5)+'%, whichever is larger':''}</small>
+    <small id={name+'-guide'}>Tolerance ±{studyNumber(task.abs,6)} {task.unit}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}</small>
     {warning&&<small id={name+'-issue'} className="oxide">{warning}</small>}
   </div>
 }
@@ -256,7 +257,7 @@ function Review({p,exam}:{p:Script,exam:Assessment}){
               {row.notes&&<Fold title="Working notes"><p style={{whiteSpace:'pre-wrap'}}>{row.notes}</p></Fold>}
               <Fold title="Worked solution">
                 <div className="stack">
-                  <p><strong>{task.kind==='number'?readable(task.value,8)+' '+task.unit:task.options[task.correct].text}</strong></p>
+                  <p><strong>{task.kind==='number'?studyNumber(task.value,8)+' '+task.unit:task.options[task.correct].text}</strong></p>
                   <Steps rows={task.solution}/><p className="inkline">{task.check}</p>
                 </div>
               </Fold>

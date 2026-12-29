@@ -1,0 +1,33 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {findStudy} from '../../src/degree/discovery'
+import {weeks} from '../../src/degree/editions'
+import {topics} from '../../src/degree/topics'
+import {courses} from '../../src/degree/catalog'
+
+test('the public index reaches current weeks and specific passages by title and common course names',()=>{
+  for(const [q,path] of [
+    ['physics 1','/courses/physics1'],['CalCulus 2','/courses/calc2'],['Taylor series','/courses/calc2/14'],
+    ['winding-drive','/courses/computing/14#assignment'],['an update order','/courses/computing/12#example-1'],
+    ['SVD','/courses/linear/13'],['gd&t','/courses/graphics'],['check the hidden screw seat','/courses/graphics/03#assignment']
+  ])assert.equal(findStudy(q)[0]?.href,path,q)
+  assert.deepEqual(findStudy('   '),[])
+  assert.deepEqual(findStudy('<>'),[])
+  assert(!findStudy('physics I').some(r=>r.course==='physics2'))
+})
+test('each listed reading comes from a public unit, with no assessment or submission text',async()=>{
+  assert.equal(topics.length,weeks.length)
+  assert.deepEqual(topics.map(t=>t[0]+'/'+t[1]),weeks.map(w=>w.course+'/'+w.id))
+  for(const [i,entry] of topics.entries()){
+    const w=weeks[i],u=await w.read()
+    assert.deepEqual(entry,[w.course,w.id,u.title,u.question,u.sections.map(s=>s.title),u.worked.map(e=>e.title),u.assignment.title])
+  }
+  const available=new Set(weeks.map(w=>w.course))
+  for(const c of courses){
+    if(!available.has(c.id))continue
+    const results=findStudy(c.title)
+    assert(results.some(r=>r.href==='/courses/'+c.id),c.title)
+    assert(results.every(r=>!r.href.includes('?paper=')&&!r.href.includes('/final-')&&!r.href.includes('/mid-')))
+    assert.equal(new Set(results.map(r=>r.href)).size,results.length)
+  }
+})

@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'03', title:'Bonding, geometry and polarity',
+  question:'Two molecules both contain strongly polar bonds. Why might just one of them turn to align with an electric field?',
+  goals:['Count valence electrons and test a Lewis structure by formal charge.','Infer molecular shape from electron domains.','Sum bond dipoles as vectors and distinguish a molecular dipole from an induced one.'],
+  needs:['Electron configurations.','Components of a vector and angles in degrees.'],workshop:'01-02',
+  sections:[
+    s('Place the electrons',
+      t('When two atoms approach each other, attractive interactions compete with repulsion. A minimum in potential energy identifies a stable separation for a bound pair. Ionic models emphasize charged species in a lattice. A covalent picture emphasizes electron pairs shared by neighboring atoms. Many bonds have features of both.'),
+      t('For a small main-group molecule, count all valence electrons. Add one per negative charge and subtract one per positive charge. Connect a skeleton with single bonds, complete terminal shells and put remaining pairs on the center. Hydrogen has room for two electrons. Period-two C, N and O usually seek eight in this bookkeeping.'),
+      t('If the center falls short, try sharing a terminal lone pair as an additional bond. Test each atom by assigning all its nonbonding electrons N and half its bonding electrons B to it. The sum of formal charges must match the net charge. Formal charge describes a drawing and need not equal the physical partial charge.',String.raw`q_{\rm formal}=V-N-\frac{B}{2}`)),
+    s('Separate the shape from the electron arrangement',
+      t('For a first prediction count regions of electron density at the center. A single, double or triple bond each points toward one neighbor and counts as one domain. A lone pair occupies a domain too.'),
+      t('Two domains favor opposite directions. Three favor a plane with roughly 120° between directions. Four favor tetrahedral directions with angles near 109.5°. Name the molecular shape from atom positions after you account for the lone pairs. Water has four domains at O but only two O–H bonds. It is bent.'),
+      t('These are qualitative predictions. Lone pairs and multiple bonds can shift angles. A measured angle from a spectrum or structure determination supersedes the idealized one. Equivalent Lewis drawings may represent a single delocalized distribution.')),
+    s('Add the arrows',
+      t('An unequal sharing of charge creates a bond dipole. Use one arrow convention consistently. For a drawing with two equal bond contributions μ at angle θ, their components transverse to the bisector cancel. The two bisector components add.',String.raw`|\boldsymbol\mu_{\rm net}|=2\mu\cos(\theta/2)`),
+      t('Equal and opposite contributions in linear CO₂ give zero. With the same magnitudes at a bent angle they would leave a resultant. Real electron density can include contributions beyond this simple bond model.'),
+      t('A permanent dipole in a uniform field can experience a torque. A molecule with no permanent dipole can still polarize as the field redistributes its charge. Separating those responses matters when interpreting a dielectric measurement.'))
+  ],
+  worked:[
+    ex('Resolve a carbon dioxide drawing','C contributes four valence electrons and each O six. Construct the neutral structure and count domains at C.',[
+      t('There are 16 electrons. Two single bonds and three lone pairs on each oxygen would use all 16 and leave only four electrons around C.'),
+      t('Share a lone pair from each O with C. Two double bonds and two lone pairs per O now give octets. Carbon has formal charge 4 − 8/2 = 0 and each oxygen 6 − 4 − 4/2 = 0.')],
+      'Two domains at C imply a linear molecule. The double bonds do not create four directions.'),
+    ex('Find a charge on nitrogen','Ammonium NH₄⁺ contains a nitrogen with five valence electrons in the neutral atom and four hydrogen atoms contributing one each. Does a lone pair remain?',[
+      t('The count is 5 + 4 − 1 = 8. Four single bonds use all eight electrons.'),
+      t('Nitrogen has formal charge 5 − 0 − 8/2 = +1. Each hydrogen has 1 − 2/2 = 0. The four bond directions form a tetrahedron.')],
+      'The charges sum to +1. Adding a lone pair would violate the count.'),
+    ex('A bent triatomic model','Use equal dipole magnitudes μ and a 120° bond angle. Report the net magnitude as a multiple of μ.',[
+      t('The angle to the bisector is 60°. Each projection along it is μ/2 and the other components oppose.'),
+      t('The ratio is 2 cos 60° = 1. Reducing the angle would increase the ratio.')],
+      'Adding the magnitudes alone gives an upper bound of two.')
+  ],
+  practice:[
+    num('Count all valence electrons in CO₃²⁻. Neutral C supplies 4 and each O supplies 6. Enter the whole number.','Valence electron count','count',24,0,'The negative charge means additional electrons.',[
+      t('One C and three O atoms supply 22 electrons. Add two to obtain 24.')],
+      'Four bonds including one double and eight lone pairs in one resonance drawing use 24 electrons.',[[22,'Include the two electrons associated with the ion charge.']]),
+    decide('A center has three single bonds to identical atoms and one lone pair. What shape does the domain model predict?',[
+      ['Trigonal planar','This would leave out the lone pair.'],['Tetrahedral molecular shape','Four domains surround the center but one position has no atom.'],['Trigonal pyramidal','The lone pair occupies the fourth domain.']],2,'Draw four domains, then mark just the atom positions.',[
+      t('Three bonded atoms take three corners of the approximate tetrahedron. The central atom sits out of their plane.')],
+      'Ammonia is a familiar example.'),
+    num('An oxygen in one carbonate drawing has three lone pairs and one single bond. Neutral O has V = 6. Give its signed formal charge in elementary-charge units as a number.','Formal charge number','',-1,0,'Assign one electron from the bond and six from the lone pairs.',[
+      t('The oxygen is assigned seven electrons. Its formal charge is 6 − 7 = −1.')],
+      'Two singly bonded oxygens can carry the total −2 in this drawing.'),
+    num('Two equal bond dipoles enclose 90°. Report the magnitude of their resultant divided by the magnitude of one.','Magnitude ratio','',Math.SQRT2,.002,'A right triangle also gives the answer.',[
+      t('The two perpendicular components each have magnitude μ. The resultant is √2 μ, so the ratio is 1.414.')],
+      'The result falls between one and two.',[[2,'The arrows would have to be parallel for their full magnitudes to add.']])
+  ],
+  assignment:assignment('Audit a proposed dielectric explanation','A memo describes two isolated neutral model molecules AX₂ and BX₂. Both have identical X atoms. AX₂ has two central bonds and no central lone pairs. BX₂ has two central bonds and two central lone pairs. Each bond has magnitude μ. Use the measured 104° angle for BX₂.',
+    ['Sketch both arrangements, including lone pairs and dipole arrows.','Compute both net dipoles in multiples of μ.','Assess the claim that a liquid of AX₂ could never respond to an applied field.'],
+    [t('AX₂ has opposing directions. Its equal arrows cancel. The four domains of BX₂ leave a bent molecule, with transverse components still canceling.'),
+     t('The BX₂ arrows lie 52° from the bisector, giving 2 cos 52° = 1.231 times μ. The value would go to zero at 180°.'),
+     t('The inference about the liquid overreaches. An applied field can induce dipoles in AX₂, and neighbors can change the response. Compare measured permittivity at specified temperature and frequency before making a materials decision.')]),
+  readings:[reading('OpenStax Chemistry 2e · Covalent bonding','https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding','Explain the stable separation on a pair potential curve.'),reading('OpenStax Chemistry 2e · Molecular structure and polarity','https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity','Compare the domain geometry and atom positions for water and carbon dioxide.')]
+} satisfies Week

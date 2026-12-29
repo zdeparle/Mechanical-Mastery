@@ -10,6 +10,7 @@ const target='src/degree/editions.ts'
 const text=JSON.stringify
 let exercises=0,equations=0,examples=0,readings=0,programs=0
 const records:string[]=[]
+const topics:string[]=[]
 const publications:string[]=[]
 const issued=new Set<string>()
 const live=new Set<string>()
@@ -83,6 +84,8 @@ for(const course of courses){
     steps(a.review)
     for(const r of row.readings){assert(r.title&&r.lookFor&&new URL(r.url).protocol==='https:');readings++}
     const problems=row.practice.map(q=>exercise(q))
+    // Index only the public titles. Omit assessment content, prompts, answers and submissions.
+    topics.push('  '+text([id,row.id,row.title,row.question,row.sections.map(s=>s.title),row.worked.map(s=>s.title),a.title])+',')
     const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems}
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
@@ -134,7 +137,8 @@ for(const paper of live)assert(live.has(paper.slice(0,-1)+(paper.endsWith('a')?'
 for(const key of earlier)assert(issued.has(key),'Keep the previously issued paper under src/degree/assess/'+key+'.ts')
 const pages="// Generated with the weekly catalog.\nimport type {Publication} from './paper'\nexport const papers:Publication[]=[\n"+publications.join('\n')+'\n]\n'
 const registry=JSON.stringify([...issued].sort(),null,2)+'\n'
-for(const [path,body] of [['src/degree/papers.ts',pages],[ledger,registry]]){
+const discover="// Generated from public weekly titles. No test questions.\nexport const topics:[string,string,string,string,string[],string[],string][]=[\n"+topics.join('\n')+'\n]\n'
+for(const [path,body] of [['src/degree/papers.ts',pages],['src/degree/topics.ts',discover],[ledger,registry]]){
   if(process.argv.includes('--write'))writeFileSync(path,body)
   else assert(readFileSync(path,'utf8')===body,'Assessment manifest needs npm run courses:index.')
 }

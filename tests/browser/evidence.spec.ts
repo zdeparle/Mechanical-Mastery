@@ -81,10 +81,15 @@ test('a fine adjustment remains visible after the model checks the unrounded con
 })
 test('subject search drives both the course map and the handbook',async({page:p})=>{
   await p.goto('/learn/map')
-  await p.getByLabel('Search lessons').fill('FBD')
+  const search=p.getByLabel('Search lessons')
+  await search.fill('FBD')
+  await expect(search).toHaveValue('FBD')
   await expect(p.getByLabel('Center the map on')).toHaveValue('03-01')
   await expect(p.locator('main option')).toHaveCount(1)
-  await p.getByLabel('Search lessons').fill('Euler–Bernoulli')
+  await search.press('ControlOrMeta+a')
+  await p.keyboard.insertText('Euler–Bernoulli')
+  await expect(search).toHaveValue('Euler–Bernoulli')
+  await expect(p.getByRole('link',{name:'Open lesson',exact:true})).toHaveAttribute('href','/lesson/06-03')
   await expect(p.getByLabel('Center the map on')).toHaveValue('06-03')
   await p.goto('/index')
   await p.getByLabel('Find lessons, rigs and tools').fill('lever arm wrench')
@@ -94,4 +99,32 @@ test('subject search drives both the course map and the handbook',async({page:p}
   await p.goto('/reference/glossary?q=moment')
   await expect(p.locator('main dt').first()).toBeVisible()
   await expect(p.locator('main')).toContainText(/moment/i)
+})
+
+test.describe('late handbook response',()=>{
+  test.use({serviceWorkers:'block'})
+  test('changing the map search before the handbook arrives keeps the current result and focus',async({page:p})=>{
+    test.skip(!!process.env.MM_TEST_URL,'Uses the production handbook request')
+    let release!:()=>void
+    const gate=new Promise<void>(resolve=>{release=resolve})
+    await p.route('**/handbook.json',async route=>{await gate;await route.continue()})
+    const search=p.getByLabel('Search lessons')
+    const map=p.getByLabel('Center the map on')
+    const waiting=p.getByText('Checking the handbook for more matches…')
+    try{
+      await p.goto('/learn/map')
+      const started=p.waitForRequest('**/handbook.json')
+      await search.fill('FBD')
+      await started
+      await expect(map).toHaveValue('03-01')
+      await expect(waiting).toBeVisible()
+      await search.fill('Euler–Bernoulli')
+      await expect(search).toHaveValue('Euler–Bernoulli')
+      await expect(map).toHaveValue('06-03')
+    }finally{release()}
+    await expect(waiting).toBeHidden()
+    await expect(search).toBeFocused()
+    await expect(map).toHaveValue('06-03')
+    await expect(p.getByRole('link',{name:'Open lesson',exact:true})).toHaveAttribute('href','/lesson/06-03')
+  })
 })

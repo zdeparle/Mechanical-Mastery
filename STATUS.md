@@ -10,7 +10,11 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 
-Calculus II, Physics I, Computing for engineers, Multivariable calculus and Statics have all 14 weekly units. The five sequences include 196 worked cases and 315 practice problems, with a take-home assignment every week. See [course exams](src/degree/papers.ts) for published midterms and cumulative finals. Past forms stay available for existing attempts. The course record links back to the last assignment or problem with saved work in each subject. The computing weeks include 29 tested Python examples and the exam reviews include another 36. Each of these first five courses has two midterms and two cumulative finals.
+The first two terms have all 14 weeks in every subject. These include Calculus II, Physics I, Computing for engineers, Engineering graphics and design, Multivariable calculus, Linear algebra, Chemistry for engineers and Statics. Differential equations, Physics II, Mechanics of materials, Dynamics and Mechanisms and machine elements also have full weekly sequences. The first seven weeks of Mechanical vibrations are available.
+
+Across the 14 open subjects, 189 weekly units contain 504 worked examples, 833 practice problems and 189 take-home assignments. Each week has a printable blank problem set. Section, example and assignment titles are searchable. A static reading edition includes derivations, practice solutions and assignment reviews. The study record links back to the latest saved work in each subject.
+
+The eight first-year subjects and Mechanics of materials each have two midterms and two cumulative finals. Their [36 papers](src/degree/papers.ts) contain 576 questions. The [independent key checks](tests/assessment/publications.test.ts) include alternative calculations, numerical integration, residual checks and conceptual justifications. The computing course includes 29 Python examples and the exam reviews include another 36.
 
 [Hosted workshop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) · [Earlier checks and deploys](docs/preview-history.md) · [Coverage](docs/coverage.json)
 

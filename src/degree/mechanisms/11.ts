@@ -1,0 +1,87 @@
+import type {Week} from '../types'
+
+export default {
+  id:'11', title:'Keys, couplings and interference fits',
+  question:'A hub transmits torque and must stay at one axial station. Which feature carries each load?',
+  goals:['Check a parallel key for nominal shear and flank bearing stress.','Compute a friction-fit torque bound from pressure, usable contact length and friction.','Distinguish axial retention, concentric location and angular compliance in a shaft connection.'],
+  needs:['Torque as a force times radius','Nominal shear and bearing stress','Dimensional tolerances and lower bounds'],
+  workshop:'12-02',
+  sections:[
+    {title:'Assign a function to each feature',steps:[
+        {text:'A hub needs a way to transmit torque, locate its axis and stay in the intended axial position. A sliding parallel key can carry circumferential load while permitting axial movement. A shoulder may locate one face. A retaining feature may be needed in the opposite direction. The bore fit determines how the hub centers.'},
+        {text:'A flexible coupling can tolerate some misalignment between shafts. It can also transmit axial or bending reactions as it deflects. Check the allowed combination of offset, angular mismatch, torque, speed and service cycles for that coupling, using data for its actual construction.'},
+        {text:'An ideal linear torsional coupling with stiffness kθ changes relative angle by T/kθ. A clearance gap creates a different response on reversal. Include both contributions in a positioning budget when present. Do not infer torsional stiffness from a peak torque rating.'},
+      ]},
+    {title:'Check two areas of a parallel key',steps:[
+        {text:'A single closely fitted rectangular key on a shaft of diameter d transmits torque T by a tangential resultant F near radius d/2. Let b be key width, L the effective straight loaded length and hₑ the radial height actually bearing against one mating flank.',math:String.raw`F=\frac{2|T|}{d},\qquad \tau_{\rm avg}=\frac{F}{bL},\qquad p_{\rm avg}=\frac{F}{h_e L}`},
+        {text:'The shear area runs along the shaft at the split between hub and shaft. The bearing area lies on the active side of the key. A symmetric rectangular key of full height h may have hₑ close to h/2. Use the actual loaded height when available.'},
+        {text:'Check both flanks and the shaft and hub materials against their own allowable bearing stress. Chamfers, end radii, clearance and nonuniform transfer can reduce the effective area. The keyway also raises local stress in the shaft. A nominal key calculation cannot settle that fatigue check.'},
+        {text:'Two keys or several spline teeth may not share torque equally. A practical distribution model needs fit and deformation information. Doubling a single-key capacity simply because two slots exist can overstate the strength.'},
+      ]},
+    {title:'Estimate slip in a cylindrical interference fit',steps:[
+        {text:'A shaft larger than the free hub bore develops contact pressure after elastic assembly. Dimensional interference and pressure have different units. Use compatible shaft and hub radial deformations or a calibrated compliance to convert one to the other. State whether the interference is radial or diametral.'},
+        {text:'For a first calculation take uniform pressure p on a cylindrical surface of diameter d and effective length L. Summing friction traction magnitudes over the surface gives the limiting circumferential force equivalent. Every surface element acts at radius d/2.',math:String.raw`T_{\rm lim}=\mu p\,\pi dL\frac d2`},
+        {text:'If both torque T and axial force Fₐ are transferred by uniform friction traction, both consume the same local friction budget. Their perpendicular components must satisfy the combined condition below.',math:String.raw`\sqrt{\left(\frac{2T}{d}\right)^2+F_a^2}\le \mu p\pi dL`},
+        {text:'This is a gross sliding screen. Local microslip, edge pressures and thermal changes can matter earlier. Low pressure or friction governs slip. High pressure can govern elastic stress and assembly effort. Evaluate opposite ends of the tolerance range for these different demands.'},
+      ]},
+  ],
+  worked:[
+    {title:'Check a key with unusable ends',prompt:'A shaft of diameter 40 mm transmits 120 N·m through one key 10 mm wide with loaded flank height 4 mm. Overall key length is 40 mm but only 32 mm transfers load. Determine nominal shear and bearing stresses.',
+      steps:[
+        {text:'The tangential force is 120000/20 = 6000 N.'},
+        {text:'The available shear area is 10(32) = 320 mm². Nominal shear stress is 18.75 MPa.'},
+        {text:'The bearing area is 4(32) = 128 mm². Average pressure is 46.875 MPa. Using the full key height or overall length would overstate the available flank area.'},
+      ],check:'Flank pressure divided by shear stress equals the ratio of width to engaged height, here 2.5.'},
+    {title:'Resolve lost motion after reversal',prompt:'An idealized coupling has 0.30° total angular free play between opposite flanks and elastic stiffness 1200 N·m/rad once engaged. The output is locked. How far must the input turn to go from +12 N·m to −12 N·m?',
+      steps:[
+        {text:'Unload the positive elastic twist of 12/1200 = 0.0100 rad. Cross the entire 0.30° clearance interval.'},
+        {text:'Load the opposite flank to another 0.0100 rad in the reverse direction. The total travel magnitude is 0.0200 rad plus 0.30°, about 1.446°.'},
+        {text:'The free play alone would describe a reversal at vanishing torque. The specified end torques add two elastic contributions.'},
+      ],check:'As coupling stiffness tends to infinity, the predicted reversal travel approaches the full clearance.'},
+  ],
+  practice:[
+    {kind:'number',label:'Key force',unit:'N',value:8000,abs:0.5,slips:[
+        {value:4000,feedback:'The torque arm is half the stated diameter.'},
+      ],prompt:'One parallel key acts near the surface of a 25 mm shaft transmitting 100 N·m. Find nominal tangential force.',hint:'Convert torque to N·mm and divide by shaft radius.',
+      solution:[
+        {text:'The torque is 100000 N·mm and the effective arm is 12.5 mm.'},
+        {text:'Their ratio is 8000 N.'},
+      ],check:'Multiplying by 0.0125 m recovers 100 N·m.'},
+    {kind:'number',label:'Minimum effective length',unit:'mm',value:30,abs:0.02,slips:[
+        {value:15,feedback:'This would require twice the specified engaged height at the same pressure.'},
+      ],prompt:'A key carries 5400 N tangentially. Its loaded height on the limiting flank is 3 mm and the illustrative bearing limit is 60 MPa. Find the minimum effective length from bearing alone.',hint:'Solve the pressure condition using the engaged side height.',
+      solution:[
+        {text:'The required projected area is 5400/60 = 90 mm².'},
+        {text:'Divide by 3 mm to obtain 30 mm of effective length.'},
+      ],check:'The overall key may need to be longer if the ends do not carry load.'},
+    {kind:'choice',correct:2,options:[
+        {text:'Double the key width while leaving it free axially.',feedback:'That changes shear area but preserves the free axial motion.'},
+        {text:'Increase coupling torsional stiffness.',feedback:'Torsional stiffness relates rotation to torque and gives no assured axial restraint here.'},
+        {text:'Provide suitable two-direction axial retention for the gear and a thrust path through the shaft supports.',feedback:'The gear needs both a local axial restraint and a route from the shaft to the housing.'},
+      ],prompt:'A parallel key is intentionally free to slide along the shaft. A new helical gear adds axial thrust in both operating directions. Which change directly addresses the new load path?',hint:'Trace a force parallel to the shaft to a supporting feature and then to the frame.',
+      solution:[
+        {text:'A sliding key supplies no specified positive axial restraint.'},
+        {text:'Locate the gear in both directions and identify which bearing arrangement takes the thrust. Check thermal expansion and fit compatibility separately.'},
+      ],check:'An axial stop on only one side would leave the reverse load case unresolved.'},
+    {kind:'number',label:'Ideal slip torque',unit:'N·m',value:50.265482,abs:0.02,slips:[
+        {value:100.531,feedback:'The cylinder area uses diameter, but the torque arm is the radius.'},
+      ],prompt:'A cylindrical fit has diameter 20 mm, engaged length 40 mm, uniform pressure 20 MPa and friction coefficient 0.10. Estimate its ideal gross sliding torque with no axial load.',hint:'Multiply friction traction by cylindrical area and shaft radius. Convert N·mm to N·m.',
+      solution:[
+        {text:'Friction traction is 2 N/mm². The cylindrical surface area is 800π mm².'},
+        {text:'The torque is 2(800π)(10) N·mm = 50.27 N·m.'},
+      ],check:'At the same pressure and length the torque scales with diameter squared.'},
+  ],
+  assignment:{title:'Choose how to secure a removable hub',brief:'A 30 mm shaft must transmit 90 N·m and an axial force of 1.30 kN. A removable keyed option has width 8 mm, loaded height 3.5 mm and effective length 32 mm, with illustrative shear and flank limits 40 and 60 MPa. An alternative cylindrical fit engages 40 mm. Its diametral interference ranges from 18 to 35 μm. A supplied elastic model gives 1.0 μm diametral compliance per MPa of pressure. Friction may range from 0.08 to 0.13.',
+    deliverables:['Check the key and specify a separate axial load path. Find the minimum effective key length satisfying both nominal stress checks.','Compute the pressure range and combined friction demand. Check the most adverse fit and find the minimum diametral interference for the lower friction coefficient.','State whether changing only the lower interference limit can settle the design. Address removal and the maximum pressure case.'],
+    review:[
+        {text:'The key force is 6000 N. Shear is 23.44 MPa and flank pressure is 53.57 MPa. The length bounds are 18.75 and 28.57 mm, both below 32 mm. The key still needs an axial retaining feature and a thrust route to the frame.'},
+        {text:'The supplied compliance gives 18 to 35 MPa pressure. Combined equivalent force is √(6000² + 1300²) = 6139 N. At 0.08 and 18 MPa the limiting value is only 5429 N. The lower corner fails.'},
+        {text:'The required pressure at μ = 0.08 is about 20.36 MPa. Under the given diameter-based compliance this corresponds to about 20.36 μm of diametral interference at impending slip.'},
+        {text:'A revised lower limit still leaves high-end hub stress, assembly force, temperature sensitivity and removal to check. For frequent removal the keyed option may be preferable if its shaft fatigue and axial retention checks are resolved.'},
+      ]},
+  readings:[
+    {title:'Fairfield University ME 312, shaft attachments',url:'https://faculty.fairfield.edu/wdornfeld/ME312/ShaftsHam.pdf',lookFor:'Compare several ways of attaching rotating components to a shaft.'},
+    {title:'University of Florida EML 2322L, mechanical power transmission',url:'https://web.mae.ufl.edu/designlab/Lab%20Assignments/EML2322L-Mechanical%20Power%20Transmission.pdf',lookFor:'Identify how a press fit locates a hub and develops a load path at the interface.'},
+    {title:'Union College MER 419, shaft design',url:'https://rbb.union.edu/courses/mer419/content/data/Lectures/MER419%20L04%20Shaft%20Design.pdf',lookFor:'Track nominal shaft stresses and the effect of features needed to attach a hub.'},
+  ],
+} satisfies Week

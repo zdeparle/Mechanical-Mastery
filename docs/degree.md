@@ -31,6 +31,12 @@ The [plan](../src/degree/catalog.ts) defines 34 subjects and the order in which 
 
 Use physical equipment with appropriate supervision. A simulated trial only tests the stated model. An engineering program also needs team experience, supervised fabrication, physical experiments, design critique and assessed communication.
 
+## Studying away from a screen
+
+**Print blank worksheet** opens the print dialog for the current problem set and take-home brief. The print view uses the original prompts, equations and choices. A student’s entries, opened hints, grades and assignment notes stay in the reader. Use the course and week printed on the sheet to check the work afterward.
+
+The course catalog, available syllabi and each published week also have a static reading version at their usual address. It includes native MathML, examples, solutions under disclosures and reading links. The live checker, synced notes and exams require JavaScript. The first successful online visit can cache a week’s reading and interactive lesson for offline use. A visit to one week does not download the entire sequence.
+
 ## Publishing a unit
 
 Use [the authored record](../src/degree/types.ts) and [the first calculus week](../src/degree/calc2/01.ts) as a template. Store two-digit files in subject order. Give each section a mathematical reason and an engineering use. Supply at least two distinct worked examples, three practice problems, a take-home brief and a specific reading with a purpose. Keep display equations in `math`. Use `String.raw` for TeX and plain prose elsewhere. State all assumptions before asking for a numerical answer. Use the shared unit engine and an explicit tolerance. Challenge at least one attractive wrong approach.
@@ -47,8 +53,9 @@ A student can type equivalent units, leave working notes, mark confidence and fl
 
 1. Start with [the exam schema](../src/degree/types.ts). Save both forms in `src/degree/assess/{subject}`. Keep the seven-week and cumulative coverage separate. Give each question a specific week for review, a reasoned solution and an independent check.
 2. Verify the answer from the givens, including assumptions, limits, sign convention and response units. Try the most plausible wrong responses and an alternate unit system. Review both forms together and compare them with weekly practice.
-3. Run `npm run courses:index`. The index validates the coverage and records the form edition. Keep `issued.json` and both generated manifests in the commit.
-4. For a previously issued form, retain the old file under its exact entry from `issued.json` followed by `.ts` before replacing the live file. The index fails if the old content changes or disappears. A saved attempt refers to one edition. This prevents later edits from changing the questions in a submitted report.
+3. Run `npm run courses:index`. Keep `issued.json`, `editions.ts`, `topics.ts` and `papers.ts` in the commit. The search index contains public titles, lesson questions, internal anchors and assignment names. It excludes grading keys and exam prompts.
+4. Include a separate solution in `tests/assessment/{subject}.ts` for each issued problem. Verify all current forms with `node --import tsx --test tests/assessment/publications.test.ts`. The tests compare each recorded answer or choice with a second calculation or an explanation of the underlying principle.
+5. For a previously issued form, retain the old file under its exact entry from `issued.json` followed by `.ts` before replacing the live file. The index fails if the old content changes or disappears. A saved attempt refers to one edition. This prevents later edits from changing the questions in a submitted report.
 
 ## Teaching a calculation in Python
 

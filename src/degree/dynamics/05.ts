@@ -1,0 +1,86 @@
+import type {Week} from '../types'
+
+export default {
+  id:'05', title:'Impulse, impact and changing mass',
+  question:'A moving cart catches a stream of material. How much pulling force is needed to prevent it from slowing down?',
+  goals:['Choose a closed material system or an open boundary and account for momentum crossing it.','Resolve direct and oblique impacts using a normal restitution law.','Predict the speed or drive force of a vehicle gaining or losing mass.'],
+  needs:['Vector momentum and impulse','Integration over a short time interval','Relative velocity in one inertial frame'],
+  workshop:'03-04',
+  sections:[
+    {title:'Choose a system before integrating',steps:[
+        {text:'For a fixed set of particles the time integral of external force equals the change in their total momentum. Internal contact forces exchange momentum between particles in equal and opposite amounts. They can still change kinetic energy through deformation, heat or sound.',math:String.raw`\mathbf J_{\rm ext}=\int_{t_1}^{t_2}\sum\mathbf F_{\rm ext}\,dt=\sum_i m_i(\mathbf v_{i2}-\mathbf v_{i1})`},
+        {text:'At a short impact, estimate the impulse of every external force that might matter. Weight over a millisecond may be negligible beside an impact impulse. A guide or wall can exert a large impulsive reaction even when its displacement is zero.'},
+        {text:'A linear ramp in force contributes a triangular area. If only the impulse is known, the average force over a measured duration can be found. Its peak requires additional information about the shape of the force record.'},
+      ]},
+    {title:'Close the normal impact equations',steps:[
+        {text:'Suppose smooth bodies A and B meet along a common normal from A toward B. Take their initial normal velocities u and final normal velocities v along that same axis. The initial closing speed uₐ − uᵦ must be positive. The coefficient e relates the outgoing separation speed to this closing speed.',math:String.raw`v_B-v_A=e(u_A-u_B)`},
+        {text:'For a pair isolated along the normal, momentum and restitution give two equations. With impulse magnitude J on B, A receives −J. Solving gives the reduced mass μ times the required change of relative speed.',math:String.raw`\mu=\frac{m_A m_B}{m_A+m_B},\quad J=(1+e)\mu(u_A-u_B)`},
+        {text:'For smooth particle impact the tangential velocities of each body stay fixed absent other tangential impulses. Apply restitution only to the normal relative velocity. If e = 0 the normal velocities match at separation. Tangential motion need not match.'},
+        {text:'For the isolated normal pair the loss of kinetic energy is μ(1 − e²)(uₐ − uᵦ)²/2. An e below one can therefore coexist with exact conservation of pair momentum.'},
+      ]},
+    {title:'Follow mass crossing the boundary',steps:[
+        {text:'A cart with instantaneous mass m and horizontal velocity v receives incoming mass at rate qᵢ and ejects mass at rate qₒ. Use nonnegative rates and the stream velocities uᵢ and uₒ in the same inertial frame. Balancing the cart and each small exchanged packet gives two equivalent equations.',math:String.raw`\frac{d(mv)}{dt}=F+q_i u_i-q_o u_o,\qquad \dot m=q_i-q_o`},
+        {text:'Expand the derivative. The force needed to bring a stream up to the cart velocity appears as a relative-velocity term. Include actual external forces in F without counting the same momentum transfer twice.',math:String.raw`m\dot v=F+q_i(u_i-v)-q_o(u_o-v)`},
+        {text:'Material leaving with the cart velocity gives no direct thrust. Material thrown backward relative to the cart supplies forward thrust. A stream entering with zero horizontal speed can slow an unpowered cart while leaving its horizontal momentum unchanged.'},
+      ]},
+  ],
+  worked:[
+    {title:'Resolve a smooth oblique impact',prompt:'A 2 kg particle A moves at (5, 2) m/s toward a 3 kg particle B moving at (−1, 1) m/s. At impact the line of centers is +x from A to B. With e = 0.50 and negligible external impulses, find outgoing velocities.',
+      steps:[
+        {text:'The closing speed is 6 m/s and the reduced mass is 1.2 kg. The impulse magnitude is 1.5(1.2)(6) = 10.8 N·s.'},
+        {text:'The x components become 5 − 10.8/2 = −0.4 m/s and −1 + 10.8/3 = 2.6 m/s. The y components remain 2 and 1 m/s.'},
+        {text:'Total x momentum is 7 kg·m/s before and after. The separation speed is 3 m/s, half the closing speed.'},
+      ],check:'The predicted kinetic energy loss is 16.2 J. Checking the full two-dimensional kinetic energies gives the same difference.'},
+    {title:'Brake a stream during discharge',prompt:'A 60 kg cart moving at +3 m/s ejects material at 2 kg/s with velocity −4 m/s relative to the cart. A constant 3 N horizontal force opposes motion. Find the instantaneous acceleration.',
+      steps:[
+        {text:'In the ground frame the outgoing material moves at −1 m/s. The relative outgoing velocity remains −4 m/s.'},
+        {text:'The thrust is −2(−4) = +8 N. After resistance the net term driving acceleration is 5 N, giving +0.08333 m/s².'},
+        {text:'The momentum derivative is 5 + 3(−2) = −1 N. It agrees with external force minus outgoing momentum flux, −3 − 2(−1) = −1 N.'},
+      ],check:'Momentum of this open system can decrease while the remaining cart accelerates. Its mass is also falling.'},
+  ],
+  practice:[
+    {kind:'number',label:'Impulse magnitude',unit:'N·s',value:4.5,abs:0.005,slips:[
+        {value:9,feedback:'The peak force does not persist for the whole event. Integrate the triangular record.'},
+      ],prompt:'A contact force rises linearly from zero to 1500 N in 2 ms and falls linearly to zero in another 4 ms. Its direction is fixed. Find impulse magnitude.',hint:'Use the whole duration as the base of the two triangles combined.',
+      solution:[
+        {text:'The combined base is 0.006 s.'},
+        {text:'The area is 0.5(0.006)(1500) = 4.50 N·s.'},
+      ],check:'The corresponding average force is 750 N even though the rising and falling durations differ.'},
+    {kind:'number',label:'Impulse on B',unit:'N·s',value:6,abs:0.005,slips:[
+        {value:3.75,feedback:'This would eliminate the closing speed with zero restitution. Here the bodies also separate.'},
+      ],prompt:'A 1 kg body A overtakes a 3 kg body B on a straight smooth track. Initial speeds are +7 and +2 m/s. With e = 0.60 and no external impulse along the track, find the signed impulse on B.',hint:'Use separation speed over closing speed with a common positive direction.',
+      solution:[
+        {text:'The reduced mass is 0.75 kg and the closing speed is 5 m/s.'},
+        {text:'The impulse on B is +1.60(0.75)(5) = +6.00 N·s.'},
+      ],check:'The outgoing velocities are +1 and +4 m/s, giving the required separation speed of 3 m/s.'},
+    {kind:'choice',correct:2,options:[
+        {text:'It rises to keep hopper momentum constant.',feedback:'Departing grains carry away horizontal momentum. The hopper alone is an open system.'},
+        {text:'It falls because the leak removes momentum.',feedback:'The grains also remove mass in the same proportion.'},
+        {text:'It stays constant.',feedback:'There is no horizontal relative ejection velocity and no external horizontal force.'},
+      ],prompt:'A moving open hopper leaks grains vertically downward relative to itself. There are no horizontal external forces. What happens to its horizontal velocity?',hint:'Resolve the outgoing velocity relative to the hopper in the horizontal direction.',
+      solution:[
+        {text:'The outgoing horizontal velocity equals the hopper speed.'},
+        {text:'The horizontal thrust term vanishes, leaving zero horizontal acceleration while mass decreases.'},
+      ],check:'Ejecting grains backward relative to the hopper would supply a forward thrust.'},
+    {kind:'number',label:'Drive force',unit:'N',value:42,abs:0.01,slips:[
+        {value:66,feedback:'This would accelerate material from rest. The incoming stream already has positive speed.'},
+      ],prompt:'A cart moves at +5 m/s while collecting 12 kg/s of material already moving at +2 m/s horizontally. A 6 N resistance opposes travel. Find the applied force required for steady horizontal speed.',hint:'The drive must supply the incoming stream with its missing horizontal momentum and overcome resistance.',
+      solution:[
+        {text:'The momentum deficit per second is 12(5 − 2) = 36 N.'},
+        {text:'Adding 6 N for resistance gives 42 N.'},
+      ],check:'A stream entering at 5 m/s would require only the 6 N resistance compensation.'},
+  ],
+  assignment:{title:'Catch material on a powered cart',brief:'An 80 kg cart initially moves at +4 m/s. Over 5 s it collects 8 kg/s of material entering with zero horizontal velocity. The material remains in the cart without bouncing. A constant 8 N resistance opposes motion. Ignore vertical energy and assume the prescribed mass rate is independent of cart speed.',
+    deliverables:['For an unpowered cart, derive speed versus time and compute final momentum, speed and distance.','For a powered trial at constant +4 m/s, calculate drive force, drive work, resistance loss and the increase in horizontal kinetic energy of the stored mass.','Explain the remaining energy difference with a closed-system check on the cart and incoming material.'],
+    review:[
+        {text:'With no drive the momentum is 320 − 8t and mass is 80 + 8t. Speed is (40 − t)/(10 + t) m/s. Final momentum is 280 kg·m/s and speed is 2.333 m/s.'},
+        {text:'Integrating speed gives 50 ln(1.5) − 5 = 15.27 m. The speed remains positive so the assumed drag direction is consistent.'},
+        {text:'The powered trial requires 8 + 8(4) = 40 N. Over 20 m the drive does 800 J and resistance removes 160 J. The extra 40 kg acquires 320 J of horizontal kinetic energy.'},
+        {text:'The 320 J balance is lost from horizontal mechanical energy as the stream is captured inelastically. The incoming material started with zero horizontal momentum and energy. Matching its horizontal velocity before capture would alter both balances.'},
+      ]},
+  readings:[
+    {title:'MIT 16.07, linear impulse and collisions',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec09/',lookFor:'Check the closing and separating velocities in a collision law.'},
+    {title:'MIT 16.07, conservation laws for particle systems',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec11/',lookFor:'Identify the fixed set of particles for which contact impulses cancel.'},
+    {title:'MIT 16.07, variable mass systems',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec14/',lookFor:'Track the reference frame of mass entering or leaving a moving body.'},
+  ],
+} satisfies Week
