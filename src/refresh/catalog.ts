@@ -41,7 +41,7 @@ export const mathTitles: Record<string, string> = {
   '10-03': 'Factor a difference of squares',
   '10-04': 'Bracket a crossing with a signed residual',
   '11-01': 'Add parallel conductances',
-  '11-02': 'Weight an area by effectiveness',
+  '11-02': 'Weight fin area by efficiency',
   '11-03': 'Subtract fourth powers on a common scale',
   '11-04': 'Solve exponential decay above a baseline',
   '12-01': 'Center an asymmetric tolerance',

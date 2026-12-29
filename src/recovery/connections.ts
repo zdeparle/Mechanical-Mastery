@@ -320,7 +320,7 @@ const retakes:Record<string,[Item['slot'],string]>={
 export function connection(from:Item,to:Item) {
   if(from.skill!==to.skill||!Object.hasOwn(column,from.slot))return
   const check=checkCard(to)
-  if(check)return check[1]===from.slot?check[3]:undefined
+  if(check)return check[1]===from.slot||check[4]?.some(slot=>slot===from.slot)?check[3]:undefined
   if(practiceRetakeTitle(to.skill,to.slot)&&setupId(to).endsWith(':alternate')){
     const pair=retakes[to.id]
     return pair?.[0]===from.slot?pair[1]:undefined

@@ -3,7 +3,7 @@ import {hasWorkshop} from '../bank/scenario.js'
 import {validShop} from '../rail/bracketSchema.js'
 import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
-import {validAssessment,validDecision} from '../design/schema.js'
+import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '../design/schema.js'
 import {validProjectRecord} from '../projects/schema.js'
 
 /** The import and sync boundaries share a positive list of record types.
@@ -148,7 +148,7 @@ function validValue(key:string,value:unknown):boolean{
     case 'design':return v.id===id&&skill(v.skill)&&named(v.run)&&bool(v.twist)&&bool(v.passed)&&text(v.title)&&fields(v,['decision','evidence','assumption','test'],text)
       &&optional(v.checked,bool)&&optional(v.assessment,x=>validAssessment(x)&&x.feasible===v.passed)
     case 'draft-review':return skill(id)&&fields(v,['decision','evidence','assumption','test'],text)&&bool(v.checked)
-      &&optional(v.answer,validDecision)&&optional(v.supported,bool)&&optional(v.basis,settings)
+      &&optional(v.answer,validDecision)&&optional(v.supported,bool)&&optional(v.basis,settings)&&validProposalDraft(v)&&optional(v.adjustment,validAdjustment)
     case 'rail-v2':return take(v)&&int(v.stage,1,4)&&confidence(v.confidence)&&one(v.view,'drawing','film')&&one(v.prediction,'','support','middle','unsure')&&
       num(v.mag,1,12)&&int(v.hint,0,6)&&num(v.exploded,0,1)&&bool(v.section)&&num(v.probe,-1,1)&&list(v.previous,take,0,50)&&
       (v.last===null||take(v.last))&&(v.firstTrial===null||take(v.firstTrial))&&text(v.explanation)&&bool(v.comparison)&&bool(v.showedWhy)&&text(v.reflection)

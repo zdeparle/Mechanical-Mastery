@@ -118,12 +118,19 @@ test('a recalled answer cannot supply the second passing family or move a schedu
   assert.equal(after.reviewIndex,before.reviewIndex)
   assert.equal(after.dueDay,before.dueDay)
   const rows=[a,b]
-  // Exhaust the cube-volume calculations as well. A different numerical
-  // result there would still be suitable for a review.
+  // Exhaust both the cube-volume calculations and the new area scale.
+  // A fresh answer on either would remain useful in a review.
   for(let seed=0;seed<20;seed++){
     const v=await getItem('01-01','debug',seed,seed%2?'A':'B')
     rows.push(answer(v,1.1,{reveal:true}))
   }
+  const area=await getItem('01-01','debug',10)
+  assert.ok(!sameResponse(first,area))
+  const freshPlan=recallPlan('01-01',record(rows))
+  freshPlan.items[0].slot='debug'
+  const fresh=(await assemble(freshPlan,rows,'fresh',at(2))).questions[0].item
+  assert.equal(scenarioId(fresh),scenarioId(area))
+  rows.push(answer(area,1.2,{reveal:true}))
   const plan=recallPlan('01-01',record(rows))
   plan.items[0].slot='debug'
   const issued=(await assemble(plan,rows,'review',at(2))).questions[0].item

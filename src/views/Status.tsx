@@ -10,12 +10,23 @@ const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
   ['workedCases','Second worked examples',48],['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
   ['tools','General tools',9],['calculations','Calculator setups',23],['conversions','Unit categories',44],
-  ['briefs','Design briefs',24],['targets','Inverse calculations',48],
+  ['briefs','Design briefs',24],['adjustments','One-control exercises',24],['targets','Inverse calculations',48],
   ['families','Question families',480],['chapterForms','Chapter test forms',24],['examForms','Cumulative exam forms',2],
   ['faults','Mystery faults',48],['coached','Skills with follow-up questions',48],
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'Can one adjustment fix it?',
+    changes:[
+      ['/challenge/10-04#one-change','Look between the valve marks','The pump speed is fixed. Predict how many marked bypass settings will supply both coolers, then try a value between marks.'],
+      ['/challenge/03-04#one-change','Run out of braking room','The peak force falls as a triangular pulse gets longer. Does the sled run out of track before the instrument is safe?'],
+      ['/challenge/07-04#one-change','Time the print head','Find the first and last delays that work. Keep the same design for a comparison, then try a heavier head.'],
+      ['/lab/11-04','Leave the camera running','Compare the temperature at 180 seconds with the temperature the case approaches if the heat stays on.'],
+      ['/projects/ghost','Read the whole print','After a return move, compare the largest error across the face with the ringing left at the end.'],
+      ['/mistakes','Check a missed step','A new question can test the same decision in a different setting. Your first answer stays on file.'],
+    ]
+  },
   {
     title:'When the conditions change',
     changes:[
@@ -117,12 +128,13 @@ async function inventory():Promise<Inventory>{
     const [{targets},{stepChecks},{contrastFor}]=await Promise.all([import('../course/targets'),import('../course/stepFeedback'),import('../bank/blueprint')])
     const [{mathTitles},{cases:changes}]=await Promise.all([import('../refresh/catalog'),import('../inspection/inspect')])
     const [{allTools},{quantities}]=await Promise.all([import('../tools/catalog'),import('../tools/conversion/catalog')])
+    const {studies}=await import('../design/adjustment/cases')
     const calculators=await allTools()
     const setups=calculators.flatMap(t=>t.cases)
     return {version:'local',built:'',counts:{tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
       workedCases:lessons.filter(l=>l.comparison).length,refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
       contrasts:Object.values(changes).reduce((n,change)=>n+change.conditions.length,0),
-      targets:Object.keys(targets).length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
+      targets:Object.keys(targets).length,adjustments:Object.values(studies).flat().length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
       stepChecks:skills.reduce((n,s)=>n+stepChecks(s.id).length,0),comparisons:skills.reduce((n,s)=>n+contrastFor(s.id).length,0)/2,
       faults:Object.keys(cases).length,coached:coaches.filter(Boolean).length,probes:coaches.reduce((sum,c)=>sum+(c?.probes.length??0),0),
       illustrated:lessons.filter(l=>l.rig.presentation!=='readings').length,challenges:lessons.filter(l=>l.rig.challenge).length,

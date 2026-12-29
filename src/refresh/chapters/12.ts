@@ -3,18 +3,18 @@ import type {MathCase} from '../catalog'
 export default [
   {
     id: '12-01',
-    connection: 'A drawing may give unequal allowances above and below a nominal size. Rewriting them about the interval midpoint keeps the same acceptable parts.',
-    example: 'A pin has nominal diameter 12 mm, with an upper allowance of +0.08 mm and a lower allowance of −0.02 mm. What symmetric callout gives the same limits?',
+    connection: 'A drawing may specify unequal deviations above and below a nominal size. Rewriting the limits about their midpoint keeps the same acceptable parts.',
+    example: 'A pin has nominal diameter 12 mm, with an upper deviation of +0.08 mm and a lower deviation of −0.02 mm. What symmetric callout gives the same limits?',
     steps: [
       'The limits are 11.98 and 12.08 mm. Their average is 12.03 mm.',
       'The limits are 0.10 mm apart, so each is 0.05 mm from the center. The callout is 12.03 ± 0.05 mm.',
     ],
     prompt: 'A slide is dimensioned at 32 mm with deviations of +0.04 mm and −0.12 mm. What center dimension would preserve both endpoints if the tolerance were written with equal plus and minus values?',
     unit: 'mm', answer: 31.96, tolerance: 0.001, domain: 'positive',
-    range: [31.90, 31.99], scale: 'The lower allowance is larger, so the midpoint must fall below nominal and above the lower limit.',
+    range: [31.90, 31.99], scale: 'The negative deviation has the larger magnitude. The midpoint must lie below nominal and above the lower size limit.',
     hint: 'Average the two signed deviations. Add that mean shift to the nominal dimension.',
     mistakes: [
-      [32, 'That keeps the nominal value. Unequal allowances move the center of the allowed interval.'],
+      [32, 'That keeps the nominal value. The deviations differ in magnitude, so the center of the interval shifts.'],
       [0.08, 'That is half the interval width. The center is the dimension halfway between the endpoints.'],
       [31.92, 'This uses the full sum of deviations as a shift. The center shifts by their average.'],
     ],
@@ -66,18 +66,18 @@ export default [
   },
   {
     id: '12-04',
-    connection: 'With zero fixed, only the slope can change. A least-squares fit chooses the slope that minimizes the sum of squared vertical errors.',
-    example: 'A zeroed sensor gives 170 and 380 ppm of strain at temperature rises of 10 and 20 K. Fit a line through the origin with equal weight on the two strain readings.',
+    connection: 'With zero strain specified at zero temperature rise, only the slope is free. Least squares chooses the slope that minimizes the sum of squared differences between measured and predicted strain.',
+    example: 'A zeroed sensor gives 170 and 380 ppm of strain at temperature rises of 10 and 20 K. Fit a line through the origin with equal weight on the two squared strain errors.',
     steps: [
       'For the numerator, pair each rise with its strain. The products sum to 10 × 170 + 20 × 380 = 9300 K·ppm.',
       'Divide by the sum of squared rises, 10² + 20² = 500 K². The slope is 9300/500 = 18.6 ppm/K.',
     ],
-    prompt: 'A simulated fixture gives 200 ppm strain at a 10 K rise and 720 ppm at a 30 K rise. Fit through zero with equal weight on strain errors. Find the slope by dividing the sum of rise times strain by the sum of squared rises.',
+    prompt: 'A simulated fixture gives 200 ppm strain at a 10 K rise and 720 ppm at a 30 K rise. Fit through zero with equal weight on squared strain errors. Find the slope by dividing the sum of rise times strain by the sum of squared rises.',
     unit: 'ppm/K', answer: 23.6, tolerance: 0.01,
     range: [20, 24], scale: 'The two readings individually suggest slopes of 20 and 24 ppm/K. A fit through zero should land between them.',
     hint: 'Form two products, one for each reading. In the denominator square each temperature rise before adding.',
     mistakes: [
-      [22, 'Averaging the individual slopes equally gives this value. Equal weight on strain errors gives the longer temperature interval more leverage.'],
+      [22, 'Averaging the two slopes gives this value. For the same slope error, tripling the temperature rise triples the strain error. What happens when you square that error?'],
       [26, 'The line through the two readings has this slope, but it misses the fixed zero. Keep the intercept at zero.'],
       [24, 'That uses the larger rise alone. Include both products and both squared rises.'],
     ],

@@ -47,6 +47,7 @@ function responseFits(from:Item,to:Item) {
   if (from.kind==='number')return to.kind==='number'||to.kind==='vector'
   if (from.kind==='vector')return to.kind==='vector'&&to.fields.length>=from.fields.length
   if (from.kind==='order')return to.kind==='order'&&to.choices.length>=from.choices.length
+  if (from.kind==='match')return to.kind==='match'&&to.left.length>=from.left.length
   return from.kind===to.kind
 }
 

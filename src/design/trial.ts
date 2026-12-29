@@ -1,3 +1,6 @@
+import { currentProposal, type ProposalEdition } from './schema'
+import { early } from './proposals/early'
+import { late } from './proposals/late'
 import { readable } from '../rigs/format'
 import { transitionGap } from '../rigs/physics'
 import type { Rig, Result, Values } from '../rigs/types'
@@ -77,7 +80,20 @@ export function controls(r: Rig, v: Values, previous?: Values, includePrediction
     .join(' · ')
 }
 
-export function proposal(r: Rig, a: Trial, revised: boolean): Trial {
+export function proposal(
+  r: Rig,
+  a: Trial,
+  revised: boolean,
+  edition: ProposalEdition = currentProposal,
+): Trial {
+  if (edition === 1) return originalProposal(r, a, revised)
+  const settings = r.id < '07-01' ? early(r, a.values, revised) : late(r, a, revised)
+  return trial(r, settings, revised)
+}
+
+// Edition one did not store a second set of controls. Keep its exact
+// increments, saturation rules and contact predictions for old answers.
+function originalProposal(r: Rig, a: Trial, revised: boolean): Trial {
   const v = a.values
   function shift(steps: Values) {
     return adjust(r, v, steps)
@@ -128,7 +144,7 @@ export function swaps(r: Rig, a: Trial, b: Trial) {
   const note =
     r.id === '04-04'
       ? ' The proposal includes a correct prediction for its own reach.'
-      : r.id === '05-04' && !!a.values.bore
+      : r.id === '05-04' && !!a.values.bore && a.values.bore === b.values.bore
         ? ' The bore percentage stays fixed, so a nonzero bore changes diameter.'
         : r.id === '06-04'
           ? ' Width follows from the fixed area.'

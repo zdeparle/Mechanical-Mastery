@@ -1,10 +1,11 @@
 import type {Item} from '../types.js'
+import {reviews} from './reviews.js'
 
 // Keep only titles and the link to an earlier task in the synchronous
 // index. Statements, answers and solutions live in the chapter chunks.
 type Origin='diagnostic'|'test1'|'test2'|'exam'
 type Branch='alternate'|'workshop'
-type Card=[setup:Branch,source:Origin,title:string,comparison:string]
+export type Card=[setup:Branch,source:Origin,title:string,comparison:string,also?:Origin[]]
 export const checkIndex:Record<string,Card>={
   '01-02-exit':['alternate','test2','Size the pull on a lifting sling','A load sensor reports one component of a sling force. Reconstruct the force reported along the sling.'],
   '01-03-apply':['alternate','test2','Time two passing scan heads','Two scan heads travel at once. Use the signed readings to decide when their positions coincide.'],
@@ -44,7 +45,7 @@ export const checkIndex:Record<string,Card>={
 }
 
 export function checkFor(id:string){
-  return Object.hasOwn(checkIndex,id)?checkIndex[id]:undefined
+  return Object.hasOwn(checkIndex,id)?checkIndex[id]:Object.hasOwn(reviews,id)?reviews[id]:undefined
 }
 export function checkCard(item:Pick<Item,'id'|'setup'>){
   const card=checkFor(item.id)

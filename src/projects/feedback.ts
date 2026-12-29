@@ -1,8 +1,8 @@
 import { close, parseQuantity } from '../bank/units'
 import { fmt } from '../rigs/factory'
 import { cameraTest } from './cooling'
-import type { Submission } from './review'
-import type { Case, Report, Test } from './types'
+import { cases, score, type Origin, type Submission } from './review'
+import type { Case, ProjectKey, Report, Test } from './types'
 
 /** A matched value supplies a question to check. One response cannot tell
  * us which path the student actually took. The grading rule lives in review.
@@ -181,6 +181,27 @@ export function answerWithUnit(raw: string, test: Test) {
   return /^[+−-]?(?:\d+\.?\d*|\.\d+)(?:e[+−-]?\d+)?$/i.test(raw.trim())
     ? raw.trim() + ' ' + test.unit
     : raw.trim()
+}
+
+/** Rebuild only the evidence in a validated, embedded original. The
+ * changed brief may use a different question, order of options and unit.
+ * Its records do not establish the original attempt number or replay time. */
+export function originalResponses(project: ProjectKey, origin: Origin) {
+  const report = cases[project]().run(origin.values)
+  const { test } = report
+  const { answer } = origin
+  const points = score(report, answer)
+  return [
+    ['Physical model', +points.model, test.question, test.options[answer.choice]],
+    ['Calculation', +points.numerical, test.numerical, answerWithUnit(answer.numeric, test)],
+    ['Design', points.design, 'Full test at these settings', report.summary],
+    [
+      'Tradeoff (self-assessed)',
+      +points.written,
+      test.defend,
+      answer.defense.trim() ? answer.defense : 'No tradeoff recorded.',
+    ],
+  ] as const
 }
 
 export function nextPractice(c: Case, report: Report, run: Submission) {

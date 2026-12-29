@@ -64,7 +64,7 @@ const proofs: Record<string,Proof> = {
   '01-04': {
     sample: ([a,s]) => [Math.sqrt(s/a)],
     trial: ([a,s]) => Math.sqrt(s)/Math.sqrt(a),
-    alternatives: ([a,s]) => [s/a,-Math.sqrt(s/a)],
+    alternatives: ([a,s]) => [s/a,-Math.sqrt(s/a),Math.sqrt(2*s/a)],
   },
   '02-01': {
     sample: ([a,t,b,u,m]) => [rise(a,t,b,u,m)],
@@ -74,7 +74,7 @@ const proofs: Record<string,Proof> = {
   '02-02': {
     sample: ([a,t,b,u]) => [(b-a)/(t+u)],
     trial: ([a,t,b,u]) => (b-a)*1000/(t+u),
-    alternatives: ([a,t,b,u]) => [(b-a)*1000/t,(b-a)/(t+u)],
+    alternatives: ([a,t,b,u]) => [(b-a)*1000/t,(b-a)/(t+u),(a-b)*1000/(t+u)],
   },
   '02-03': {
     sample: ([a,b,t]) => [rise(0,a,t,b,0)],
@@ -84,17 +84,17 @@ const proofs: Record<string,Proof> = {
   '02-04': {
     sample: ([cap,lower,travel]) => [lower,cap-travel],
     trial: v => available(v),
-    alternatives: ([,lower,upper]) => [upper,lower],
+    alternatives: ([,lower,upper,travel]) => [upper,lower,travel],
   },
   '03-01': {
     sample: ([f,x,y]) => [f*Math.sin(Math.atan2(y,x))],
     trial: ([f,x,y]) => f*Math.cos(Math.atan2(y,-x)),
-    alternatives: ([f,x,y]) => [f*y/Math.hypot(x,y),f*x/Math.hypot(x,y)],
+    alternatives: ([f,x,y]) => [f*y/Math.hypot(x,y),f*x/Math.hypot(x,y),-f*x/y],
   },
   '03-02': {
     sample: ([zero,k,y]) => [(y-zero)/k],
     trial: ([zero,k,y]) => y/k - zero/k,
-    alternatives: ([zero,k,y]) => [y/k,(y+zero)/k],
+    alternatives: ([zero,k,y]) => [y/k,(y+zero)/k,y-zero],
   },
   '03-03': {
     sample: ([a,b]) => [b*b/(a*a)],
@@ -104,7 +104,7 @@ const proofs: Record<string,Proof> = {
   '03-04': {
     sample: ([a,t,b,u]) => [a+(b-a)*u/(t+u)],
     trial: ([a,t,b,u]) => b+(a-b)*t/(t+u),
-    alternatives: ([a,t,b,u]) => [(a+b)/2,a*t+b*u],
+    alternatives: ([a,t,b,u]) => [(a+b)/2,a*t+b*u,(Math.abs(a)*t+Math.abs(b)*u)/(t+u)],
   },
   '04-01': {
     sample: ([r,a]) => [r*Math.sin(a*rad)],
@@ -159,7 +159,7 @@ const proofs: Record<string,Proof> = {
   '06-03': {
     sample: ([cm]) => [cm*.01**4/.001**4],
     trial: ([mm]) => mm*.001**4/.01**4,
-    alternatives: ([mm]) => [mm/100,mm*1e4],
+    alternatives: ([mm]) => [mm/100,mm*1e4,mm/10],
   },
   '06-04': {
     sample: ([length]) => [Math.sqrt(length**2/4)],
@@ -196,17 +196,17 @@ const proofs: Record<string,Proof> = {
   '08-01': {
     sample: ([percent,power]) => [power*(percent/100)**2],
     trial: ([a,b]) => a-a*(100-b)/100,
-    alternatives: ([a,b]) => [a+b-100,(a+b)/2],
+    alternatives: ([a,b]) => [a+b-100,(a+b)/2,100-a*b/100],
   },
   '08-02': {
     sample: ([f,a,b]) => [f/a,f/b],
     trial: ([f,k,p]) => f/(k+k*p/100),
-    alternatives: ([f,k,p]) => [f/(k-k*p/100),f/k*(1-p/100)],
+    alternatives: ([f,k,p]) => [f/(k-k*p/100),f/k*(1-p/100),f/(k+p/100)],
   },
   '08-03': {
     sample: ([load,p]) => [load-load*p/100],
     trial: ([load,p]) => load*p/100-load,
-    alternatives: ([load,p]) => [load*(1-p/100),load*p/100],
+    alternatives: ([load,p]) => [load*(1-p/100),load*p/100,-load*p/100],
   },
   '08-04': {
     sample: ([a,b]) => [(a+b)/2,amplitude(a,b)],
@@ -216,22 +216,22 @@ const proofs: Record<string,Proof> = {
   '09-01': {
     sample: ([a,b]) => [1+(b-a)/(a+273.15)],
     trial: ([a,b,k]) => 1+(b-a)/(a+k),
-    alternatives: ([a,b,k]) => [b/a,(b-a)/(a+k)],
+    alternatives: ([a,b,k]) => [b/a,(b-a)/(a+k),(a+k)/(b+k)],
   },
   '09-02': {
     sample: ([a,b]) => [Math.log(b)-Math.log(a)],
     trial: ([a,b,k]) => Math.log(b)-Math.log(k)-Math.log(a),
-    alternatives: ([a,b,k]) => [Math.log(a*k/b),Math.log10(b/a/k),b/a/k],
+    alternatives: ([a,b,k]) => [Math.log(a*k/b),Math.log10(b/a/k),b/a/k,Math.log(b)-Math.log(a)],
   },
   '09-03': {
     sample: ([a,b]) => [-a-b],
     trial: ([a,b,c,k]) => -(b+c)-k*a,
-    alternatives: ([a,b,c,k]) => [k*a+b+c,0],
+    alternatives: ([a,b,c,k]) => [k*a+b+c,0,-(a+b+c)],
   },
   '09-04': {
     sample: ([h,q,c]) => [q*(h-c)/(h*c)],
     trial: ([q,h,c]) => q*(h-c)/(h*c),
-    alternatives: ([q,h,c]) => [q/(h-c),q/c+q/h],
+    alternatives: ([q,h,c]) => [q/(h-c),q/c+q/h,q/c],
   },
   '10-01': {
     sample: ([ambient,gauge]) => [ambient+gauge],
@@ -266,12 +266,12 @@ const proofs: Record<string,Proof> = {
   '11-03': {
     sample: ([hot,cold]) => [100*(hot**4-cold**4)/hot**4],
     trial: ([h,c]) => 100*(h-c)*(h+c)*(h*h+c*c)/h**4,
-    alternatives: ([h,c]) => [100*c**4/h**4,100*(h-c)**4/h**4,100*(h-c)/h],
+    alternatives: ([h,c]) => [100*c**4/h**4,100*(h-c)**4/h**4,100*(h-c)/h,100*(1-(c/h)**2)],
   },
   '11-04': {
     sample: ([start,room,end]) => [Math.log(start-room)-Math.log(end-room)],
     trial: ([start,room,tau,end]) => tau*(Math.log(start-room)-Math.log(end-room)),
-    alternatives: ([start,room,tau,end]) => [tau*Math.log(start/end),tau*Math.log((end-room)/(start-room))],
+    alternatives: ([start,room,tau,end]) => [tau*Math.log(start/end),tau*Math.log((end-room)/(start-room)),tau*Math.log10((start-room)/(end-room)),2*tau],
   },
   '12-01': {
     sample: ([base,a,b]) => [base+(a+b)/2,(a-b)/2],

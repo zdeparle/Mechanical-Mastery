@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations07'
+import reviews from './checks/reviews07'
 import checks from './checks/ch07'
 
 import { angular } from '../rigs/physics'
@@ -658,4 +660,4 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
   }
 })
 
-export default withChecks({'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter,checks)
+export default withChecks({'07-01':spin,'07-02':rotation,'07-03':natural,'07-04':decay} satisfies Chapter,checks,variations,reviews)

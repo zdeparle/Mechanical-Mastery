@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations08'
+import reviews from './checks/reviews08'
 import checks from './checks/ch08'
 
 import { axial, joint, gearPair, preloadBounds } from '../rigs/physics'
@@ -656,4 +658,4 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
     {assumptions:'Constant force and cross section in a uniform elastic tie. Ignore thermal changes, vibration and load introduction effects.'})),
 })
 
-export default withChecks({'08-01':gearbox,'08-02':stretch,'08-03':contact,'08-04':fatigue} satisfies Chapter,checks)
+export default withChecks({'08-01':gearbox,'08-02':stretch,'08-03':contact,'08-04':fatigue} satisfies Chapter,checks,variations,reviews)

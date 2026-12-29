@@ -6,13 +6,13 @@ Run `npm run build` followed by `npm run profile:mobile`. The command starts a l
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 1,176 ms | 1,162 ms | 0.001 | 40 ms | 472,229 |
-| Night shoot | 620 ms | 1,664 ms | 0.001 | 72 ms | 507,946 |
-| Motion lesson | 592 ms | 2,039 ms | 0.001 | 32 ms | 412,440 |
+| Public home | 1,204 ms | 1,188 ms | 0.001 | 40 ms | 476,300 |
+| Night shoot | 612 ms | 1,725 ms | 0.001 | 72 ms | 512,017 |
+| Motion lesson | 652 ms | 1,958 ms | 0.001 | 32 ms | 416,631 |
 
 The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
 
-The table describes the candidate with the second worked cases, aligned data tables and progress comparisons. On the preceding rail and printer build, medians to the first control were 1,142, 1,650 and 1,841 ms. Motion took another 198 ms in this run and transferred an additional 8,693 bytes. Check that path on subsequent builds. A visible control is measured at layout, which can precede the paint by a frame.
+Direct links to lessons and reading views now request the corresponding chapter of worked comparisons with the rest of that lesson. The dedicated rail opening, scene reader, math review and general tools skip that request. Compared with the preceding build the motion lesson reached its first control 81 ms earlier, while home and the camera took 26 and 61 ms longer. The transfer increased by roughly 4 kB on each page. These three-sample medians can vary with the host. A visible control is measured at layout, which can precede the paint by a frame.
 
 The initial HTML uses local system faces until the interactive document replaces it. On an earlier calculator build this left the connection available for course code and reduced the time to a visible control. A narrower fallback headline kept the large type from wrapping onto another line. Measured layout shift on that homepage dropped from 0.052 to 0.001. The largest paint moved from an early heading to a paragraph on the interactive page.
 
@@ -20,12 +20,12 @@ In an earlier comparison using the same first-frame method, moving the entry scr
 
 ## Monthly scenarios
 
-Assume each learner makes ten cold page visits at the largest observed transfer above. At 507,946 bytes per visit this gives 5.08 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
+Assume each learner makes ten cold page visits at the largest observed transfer above. At 512,017 bytes per visit this gives 5.12 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
 
 | Monthly learners | Ten cold page visits each | Ten minutes of future video each | Combined estimate |
 | ---: | ---: | ---: | ---: |
-| 100 | 0.51 GB | 5.45 GB | 5.96 GB |
-| 1,000 | 5.08 GB | 54.54 GB | 59.62 GB |
+| 100 | 0.51 GB | 5.45 GB | 5.97 GB |
+| 1,000 | 5.12 GB | 54.54 GB | 59.66 GB |
 
 Totals use unrounded values and decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
 

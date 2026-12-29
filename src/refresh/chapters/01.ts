@@ -9,7 +9,7 @@ export default [
       'Touch the first mark. You have passed no gaps. Reaching the ninth takes eight gaps.',
       'Share the length equally. Each gap spans 32 mm ÷ 8 = 4 mm.',
     ],
-    prompt: 'The first and last of 13 equally spaced encoder lines are 54 mm apart. How far does the reader travel from one line to the next?',
+    prompt: 'An encoder strip has 13 equally spaced lines. The first and last centers are 54 mm apart. How far does the reader travel between adjacent line centers?',
     unit: 'mm', answer: 4.5, tolerance: 0.01, domain: 'positive',
     range: [4, 5], scale: 'A dozen gaps of 4 mm span 48 mm. At 5 mm each they span 60 mm.',
     hint: 'Number the first line zero. What number belongs on the last line?',
@@ -23,7 +23,7 @@ export default [
   },
   {
     id: '01-02',
-    connection: 'A diagonal belt gives two perpendicular components. Pythagoras finds the length of a component. The direction of travel supplies its sign.',
+    connection: 'Resolve a straight move into horizontal and vertical changes. Their squares add to the square of the distance traveled. The square root gives a length. The direction of motion supplies its sign.',
     example: 'A tray moves 13 cm diagonally, including 5 cm upward. It heads right. What is its horizontal change if right is positive?',
     steps: [
       'The diagonal is the longest side. The square of the horizontal distance is 13² − 5² = 144 cm².',
@@ -63,7 +63,7 @@ export default [
   },
   {
     id: '01-04',
-    connection: 'When travel grows with time squared, doubling a timer reading quadruples the travel. Work backward by undoing the scale factor before the square.',
+    connection: 'A tray starting from rest with constant acceleration of magnitude a covers ½at² in time t. If the stated distance law gives the multiplier of t² directly, it already includes the factor of one half.',
     example: 'A gate moves from rest with travel equal to (3 cm/s²) times elapsed time squared. When has it moved 12 cm?',
     steps: [
       'Divide out the coefficient. The centimeters cancel, leaving 12 cm ÷ (3 cm/s²) = 4 s².',
@@ -72,10 +72,11 @@ export default [
     prompt: 'For a tray starting from rest, travel equals (2.5 cm/s²) times elapsed time squared throughout the run. How long after release has it moved 90 cm?',
     unit: 's', answer: 6, tolerance: 0.01, domain: 'positive',
     range: [5, 7], scale: 'At 5 s the tray has traveled 62.5 cm. At 7 s it has traveled over 120 cm.',
-    hint: 'Use the stated coefficient of time squared. Divide by it once, then inspect the units.',
+    hint: 'The problem gives the multiplier of time squared directly. Divide the distance by that multiplier once, then inspect the units.',
     mistakes: [
       [36, 'That quotient has units of seconds squared. Which operation turns it into seconds?'],
       [-6, 'The negative root satisfies the algebra. The timer starts at release and only runs forward.'],
+      [Math.sqrt(72), 'Using half the stated coefficient would fit a question that gave the acceleration itself. Here the coefficient already multiplies time squared directly.'],
     ],
     solution: 'Divide 90 cm by 2.5 cm/s² to get 36 s². The positive square root is 6 s.',
     verify: 'Half that time gives one quarter of the travel. At 3 s the tray has covered 22.5 cm.',

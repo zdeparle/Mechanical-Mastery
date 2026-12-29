@@ -73,3 +73,19 @@ The checks verify the classroom models, submitted evidence and browser behavior.
 Fixed settings are part of a chapter brief. For example, changing the friction coefficient by 0.00000001 on the original lighting stand can separate two limits that coincide at the required setting. The required inputs, computed thresholds, margins and replay marker must agree. The [boundary examples](../tests/design/boundary-review.test.ts) include an overspeed command, a stroke just beyond the allowed travel and a catch at the turn itself. A catch on the return must happen strictly after that turn.
 
 The shelf lists the verdict at submission. When a calculation on the saved settings now differs, the [replay](../src/design/replay.tsx) shows the earlier and current verdict for each changed check. It preserves the original answers and decision notes. Current standing depends on the controls and current model. An older record cannot establish feasibility by its saved pass flag alone. The [record tests](../tests/design/records.test.ts) and [import exercise](../tests/browser/design.spec.ts) cover this case.
+
+## Can one adjustment fix it?
+
+Open the [coolant case](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/challenge/10-04#one-change) on the protected workshop. Leave the pump at 94% and predict how many valve marks meet all three flow requirements. With 20% bypass the bypass itself receives only 0.992 L/min. At 25% both coolers fall short. A sweep of the remaining marks also finds no passing position. Type 22% and check all three rates. The controller can hold an intermediate position even though the slider does not offer one there.
+
+The [brake case](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/challenge/03-04#one-change) also has no passing marks. The answer between marks is different. A triangular braking force under the 78 N limit needs at least 48/78 s to deliver 24 N·s. The symmetric history gives an average speed of 1 m/s. The shortest stop needs more than the available 0.52 m. A finer timer cannot fix that conflict.
+
+Each brief has a separate [starting case](../src/design/adjustment/cases.ts). All 24 start with one or more unmet requirements. Eight have no passing marks, eight have exactly one and eight have several. The [enumeration](../src/design/adjustment/scan.ts) keeps every other control fixed and reports disjoint groups separately. The learner can freeze a copy of the current design, choose a free control and try the same question on that copy. A manually typed test runs separately and never changes the number of passing marks. Viewing the results records support. The exercise awards no points.
+
+## The second proposal
+
+[Early](../src/design/proposals/early.ts) and [late](../src/design/proposals/late.ts) chapter proposals vary the control that matters to the decision. For all 24 briefs the tests find a pair of feasible machines in which A wins and another pair in which B wins. A tied ranking stays a tie at the published precision. Failing either requirement takes precedence over the ranking.
+
+One example shows why keeping both settings matters. At a 4.95 ms split delay, the first edition proposed 4.94 ms. The newer exercise proposes 4.96 ms. The learner who selected the earlier passing command can give opposite recommendations for those two comparisons. Old work keeps its original question. See [record compatibility](continuity.md).
+
+The [first six chapters](../tests/design/early.test.ts) include a bounded search of the velocity sums and independent computations for the mechanical constraints. The [last six](../tests/design/late.test.ts) compare 126,272 trial settings with independent keys. The [one-control tests](../tests/design/adjustment.test.ts) check 6,935 individual positions and the expected passing sets. These counts describe simulated cases, including failing settings.

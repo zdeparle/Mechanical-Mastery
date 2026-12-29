@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations01'
+import reviews from './checks/reviews01'
 import checks from './checks/ch01'
 import { projectileY, radians } from '../rigs/physics'
 import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
@@ -627,4 +629,4 @@ const falling=book(physics+'3-5-free-fall',gravity,{
     {purpose:'model'}))
 })
 
-export default withChecks({'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter,checks)
+export default withChecks({'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter,checks,variations,reviews)

@@ -2,11 +2,11 @@ import { parseQuantity, close } from '../bank/units'
 import { fixed, readable } from '../rigs/format'
 import type { Rig, Values } from '../rigs/types'
 import { calculations } from './calculations'
-import { priorities } from './priorities'
+import { priorityFor } from './priorities'
 import { probes } from './probes'
 import { inspection } from './moment'
 import { trial, proposal, quantityText } from './trial'
-import { type Assessment, type Decision, type Disposition, validDecision } from './schema'
+import { type Assessment, type Decision, type Disposition, type ProposalEdition, currentProposal, validDecision } from './schema'
 
 export const labels = {
   a: 'Keep A',
@@ -15,11 +15,17 @@ export const labels = {
   reject: 'Neither passes',
 } as const
 export const emptyDecision = (): Decision => ({ choice: '', numeric: '', probe: '' })
-export function evaluate(r: Rig, input: Values, twist = false) {
+export function evaluate(
+  r: Rig,
+  input: Values,
+  twist = false,
+  edition: ProposalEdition = currentProposal,
+  recorded?: Values,
+) {
   const k = twist ? 1 : 0
   const a = trial(r, input, twist)
-  const b = proposal(r, a, twist)
-  const priority = priorities[r.id][k]
+  const b = edition === 2 && recorded ? trial(r, recorded, twist) : proposal(r, a, twist, edition)
+  const priority = priorityFor(r.id, a, b)
   const { criterion, higher } = priority
   // Tie at the exact displayed resolution. Never round an engineering limit.
   const x = Number(fixed(criterion.at(a), criterion.places)),
@@ -39,6 +45,7 @@ export function evaluate(r: Rig, input: Values, twist = false) {
   return {
     a,
     b,
+    edition,
     twist,
     priority,
     preferred,
@@ -56,7 +63,7 @@ export function assess(ev: Evaluation, answer: Decision, supported = false): Ass
   const calculation =
     'value' in value && close(value.value, ev.quantity.target, { abs: ev.quantity.tolerance, rel: 0 })
   return {
-    version: 1,
+    ...(ev.edition === 1 ? { version: 1 as const } : { version: 2 as const, candidate: { ...ev.b.values } }),
     values: { ...ev.a.values },
     answer: { ...answer },
     supported,

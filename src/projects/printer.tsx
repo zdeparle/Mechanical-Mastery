@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Fold } from '../ui/base'
 import { Equation } from '../ui/math'
 import { digits } from '../rigs/format'
-import { crestNumbers, crestPair } from './ghost'
+import { crestNumbers, crestPair, residualText } from './ghost'
 import { Data, Metrics } from './readouts'
 import type { Metric, Report, Values } from './types'
 
@@ -112,7 +112,7 @@ export function PrinterResults({ report, before }: { report: Report; before?: Re
           <Metrics now={face} base={before?.result} />
           <p>
             Select <b>Largest face error</b> in the replay. Compare that height error with the vibration
-            envelope of {digits(residual.value, 6)} mm at {digits(duration.value, 3)} ms. The 0.008 mm limit
+            envelope of {residualText(residual.value, 6)} mm at {digits(duration.value, 3)} ms. The 0.008 mm limit
             applies to the final envelope. This earlier height check is ungraded.
           </p>
         </section>

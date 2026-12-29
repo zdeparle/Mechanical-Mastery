@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations03'
+import reviews from './checks/reviews03'
 import checks from './checks/ch03'
 
 import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
@@ -658,4 +660,4 @@ const impulse=book(physics+'9-2-impulse-and-collisions','One-dimensional motion,
     'The pair starts with zero total horizontal momentum and retains that total through the rebound. Opposite outgoing momenta permit both carts to move.'))
 })
 
-export default withChecks({'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter,checks)
+export default withChecks({'03-01':diagram,'03-02':second,'03-03':energy,'03-04':impulse} satisfies Chapter,checks,variations,reviews)

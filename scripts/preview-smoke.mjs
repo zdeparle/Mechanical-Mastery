@@ -97,6 +97,31 @@ async function checkArticle(){
     console.log('Opened the printer lesson, second case and solution without JavaScript')
   }finally{await context.close()}
 }
+async function valve(p,photo=false){
+  await p.goto('/challenge/10-04#one-change')
+  const area=p.locator('details').filter({has:p.locator('#one-change')}).first()
+  await area.getByLabel('How many marked settings').selectOption('none')
+  await btn(area,'Check the marks').click()
+  await area.getByText('0 of 21 marks pass',{exact:true}).waitFor()
+  await btn(area,'25%').click()
+  await area.getByText(/25% · Needs revision/).waitFor()
+  await area.getByRole('textbox',{name:/Test Bypass/}).fill('22')
+  await area.getByText('22% · Meets the brief',{exact:true}).waitFor()
+  await area.getByText(/6.0421 L\/min/).waitFor()
+  if(photo){
+    await area.locator('#one-change').evaluate(h=>{h.focus();h.scrollIntoView({block:'start'})})
+    await capture(p,'valve')
+  }
+  await btn(area,'Load this setup on the machine').click()
+  await p.locator('select[name="design-choice"]').selectOption('a')
+  await p.locator('input[name="design-number"]').fill('−31.84 mm')
+  await p.locator('select[name="design-probe"]').selectOption('c')
+  await btn(p,'Test & save design').click()
+  await p.getByText('Evidence checks · 3/3',{exact:true}).waitFor()
+  const path=await p.getByRole('link',{name:'Replay this submission'}).getAttribute('href')
+  if(!path?.startsWith('/challenge/10-04?design='))throw Error('missing review')
+  return path
+}
 async function capture(p,slug){
   if(!screenshots)return
   await mkdir(screenshots,{recursive:true})
@@ -111,7 +136,7 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
+  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
   const minimum={workedCases:48,examples:69,mathFeedback:108,probes:265,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
@@ -264,6 +289,11 @@ try{
   await learner.locator('#design-replay').waitFor()
   await learner.reload()
   await learner.getByRole('slider',{name:'Saved run position'}).waitFor()
+  stage='one control and a manual setting'
+  await valve(learner,true)
+  await btn(learner,'Restore my previous setup').click()
+  if(await learner.getByLabel('Bypass conductance value',{exact:true}).inputValue()!=='0')throw Error('original setup')
+  console.log('Verified all 21 valve marks, a passing manual entry, the signed head margin and restoration')
   stage='practice selection'
   await learner.goto('/practice')
   await learner.getByRole('combobox',{name:'Topic',exact:true}).selectOption('06-03')
@@ -354,6 +384,8 @@ try{
     console.log('Guest gets',status.mode,'mode, no profile and no-store')
     stage='temporary registration'
     await identity(a,true)
+    stage='private design pair'
+    const designPath=await valve(a)
     stage='private comparison'
     await a.goto('/lesson/01-01/text#case')
     const worked=a.locator('main#content .worked-case')
@@ -389,6 +421,15 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    stage='resumed design pair'
+    await b.goto(designPath)
+    await b.getByText('This review uses both setups as saved.',{exact:true}).waitFor()
+    await b.getByText('Evidence checks · 3/3',{exact:true}).waitFor()
+    await b.goto('/challenge/10-04#one-change')
+    await b.getByText('22% · Meets the brief',{exact:true}).waitFor()
+    if(await b.locator('input[name="design-number"]').inputValue()!=='−31.84 mm')throw Error('lost design answer')
+    console.log('Recovered the valve prediction, unmarked setting and saved design comparison on a second device')
+    stage='second browser'
     await b.goto('/tools/beam')
     const load=b.locator('[data-result="stress"]')
     await load.getByText('9.375',{exact:true}).waitFor()

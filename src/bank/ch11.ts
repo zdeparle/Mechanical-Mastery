@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations11'
+import reviews from './checks/reviews11'
 import checks from './checks/ch11'
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
@@ -672,4 +674,4 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
   },
 })
 
-export default withChecks({'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter,checks)
+export default withChecks({'11-01':conduction,'11-02':air,'11-03':glow,'11-04':transient} satisfies Chapter,checks,variations,reviews)

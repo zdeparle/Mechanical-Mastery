@@ -1,9 +1,31 @@
 import {test,expect} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
 import {skills} from '../../src/course/catalog'
 import {toolIds} from '../../src/tools/schema'
 
 test.describe('Published workshop routes',()=>{
   test.use({javaScriptEnabled:false})
+  test('direct lessons start their worked comparison without downloading other chapters',async({browserName,request})=>{
+    test.skip(browserName!=='chromium'||!!process.env.MM_TEST_URL,'Check the static build once.')
+    const manifest:Record<string,{file:string}>=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'))
+    const chapters=new Map(Array.from({length:12},(_,i)=>{
+      const id=String(i+1).padStart(2,'0')
+      return ['/'+manifest['src/course/bridges/'+id+'.ts'].file,id] as const
+    }))
+    expect(chapters.size).toBe(12)
+    const routes:Record<string,string[]>={
+      '/lesson/01-01':['01'],'/lesson/01-01/text':['01'],'/lesson/06-03/text':['06'],
+      '/lesson/12-04':['12'],'/lesson/06-03':[],'/watch/01-01':[],'/math/01-01':[],'/tools':[],
+    }
+    for(const [url,expected] of Object.entries(routes)){
+      const response=await request.get(url)
+      expect(response.status(),url).toBe(200)
+      const html=await response.text()
+      const modules=Array.from(html.matchAll(/<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g),m=>m[1])
+      expect(modules.map(path=>chapters.get(path)).filter(Boolean),url).toEqual(expected)
+      await response.dispose()
+    }
+  })
   test('the general handbook and all math reviews remain readable without script',async({browserName,request,page})=>{
     test.skip(browserName!=='chromium'||!!process.env.MM_TEST_URL,'Check the static files in one build.')
     test.setTimeout(80000)

@@ -33,6 +33,7 @@ export async function publicEntry(){
     }else include('src/views/'+(type==='watch'?'Companion':camera?'Rail':'Lesson')+'.tsx')
     if(type!=='math'&&type!=='tools'&&!camera){
       include('src/course/guides/'+section+'.ts')
+      if(type==='lesson')include('src/course/bridges/'+section+'.ts')
       const rig=rigs[Number(section)-1]
       include('src/rigs/'+rig+'.ts')
       const shared=Object.keys(chunks).find(k=>chunks[k].name===rig)

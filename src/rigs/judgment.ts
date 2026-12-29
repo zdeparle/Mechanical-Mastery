@@ -119,12 +119,16 @@ const fabrication=measurementRig({
     const z=printBudget(v,t),min=toMM(z.gap.min),max=toMM(z.gap.max)
     const wall=toMM(z.wall),need=toMM(z.required),margin=toMM(z.margin)
     const badGap=min<.1-1e-9||max>.42+1e-9
+    // Adding 1 mm to the printed width costs 1 mm of tight clearance
+    // and buys 0.5 mm per wall. Spend exactly the available fit margin.
+    const bestWall=wall+(min-.1)/2
     const sample=(cad:number)=>printBudget({...v,cad},t)
     return {
       metrics:[metric('width','Mean printed width','mm',toMM(z.width),5),metric('wall','Minimum wall','mm',wall,5),metric('required','Required wall','mm',need,4),metric('margin','Wall margin','mm',margin,5),metric('min','Minimum clearance','mm',min,5),metric('max','Maximum clearance','mm',max,5)],
       plots:[plot('Changing the outside width','CAD width','mm','Margin','mm',[series('Wall paths',39.5,40.4,x=>toMM(sample(x).margin)),series('Tight clearance',39.5,40.4,x=>toMM(sample(x).gap.min)-.1),series('Loose clearance',39.5,40.4,x=>.42-toMM(sample(x).gap.max)),level('Limit',0)],v.cad)],
       description:`At ${fmt(v.shrink*t,4)}% shrinkage, each worst-case centered wall has ${fmt(wall,5)} mm for ${v.paths} paths needing ${fmt(need,4)} mm. Clearance spans ${fmt(min,5)} to ${fmt(max,5)} mm.`,
-      feedback:margin< -1e-9?`The path budget is short by ${fmt(-margin,5)} mm per side. Check a smaller pitch or a smaller pocket before widening the body.`:badGap?'The perimeter paths fit, but an allowed outside width fails the clearance band. Check both limits on the fit plot.':'The path budget and width limits both pass. Check the actual path spacing at a corner before approving the toolpath.'
+      feedback:need>bestWall+1e-9?`At the 0.10 mm clearance limit, the widest permissible body guarantees only ${fmt(bestWall,5)} mm per wall. The paths need ${fmt(need,5)} mm. Changing CAD width alone cannot meet both limits. Try a smaller pocket or pitch.`:
+        margin< -1e-9?`The path budget is short by ${fmt(-margin,5)} mm per side. Check a smaller pitch or a smaller pocket before widening the body.`:badGap?'The perimeter paths fit, but an allowed outside width fails the clearance band. Check both limits on the fit plot.':'The path budget and width limits both pass. Check the actual path spacing at a corner before approving the toolpath.'
     }
   }
 })
@@ -182,7 +186,7 @@ const validation=measurementRig({
   defaults:{model:0,alpha:80,cad:39.95,tolerance:.08,hot:60},
   presets:[preset('Two materials',{model:1}),preset('Extrapolation',{model:1,hot:75,tolerance:.05}),preset('Clearance tradeoff',{model:1,cad:39.8})],
   assumptions:'The simulated comparison fixture has a 40.00 mm slot and 39.74 mm tongue at 20 °C. Its four gap changes have a supplied error bound of ±0.005 mm. In the separate design, use a 40.00 ± 0.02 mm slot and 0.50% print shrinkage. The frame’s linear expansion coefficient is 23 µm/(m·K). The separate-coefficient model allows ±3 µm/(m·K) variation around the selected expansion coefficient for the printed material in production. Materials expand uniformly from 20 °C.',
-  sign:'A positive residual means the model predicts more clearance change than the simulated observation. Production gaps are full widths. Uncertainty limits are deterministic bounds, without a probability claim.',
+  sign:'A positive residual means the model predicts more clearance change than the simulated observation. Production gaps are full widths, with limits of 0.10 and 0.42 mm. A 36.20 mm centered pocket needs four 0.40 mm path pitches per side at 20 °C. Uncertainty limits are deterministic bounds, without a probability claim.',
   limit:'A simulated fixture can rule out an inconsistent model. Tuning against those same points weakens their independence. Above 60 °C the model extrapolates. A real trial should test held-out parts and temperatures.',
   sources:[expansion,verification,metrology,printing],
   formula:eq`\Delta g=(S_0\alpha_S-D_0\alpha_D)\Delta T,\qquad e_i=\Delta g_{\rm model}-\Delta g_{i,\rm obs}`,
@@ -191,13 +195,22 @@ const validation=measurementRig({
   counterexample:'Both models reproduce the starting gap exactly. A single room-temperature check cannot distinguish a matched expansion model from a differential one.',
   solve:(v,t)=>{
     const z=carriageTrial(v,t),q=z.evidence,min=toMM(z.min),max=toMM(z.max)
+    // An admissible setting quoted to three places must round inward.
+    // The production sensitivity check still uses the unrounded interval.
+    const lower=Math.ceil(1000*q.lower/ppm)/1000,upper=Math.floor(1000*q.upper/ppm)/1000
+    const discrepancy=toMM(q.maxError),places=!q.consistent&&fmt(discrepancy,6)===fmt(toMM(obsLimit),6)?9:6
+    const worst=q.rows.find(r=>Math.abs(r.residual)===q.maxError)!
     const gauge=(offset:number)=>q.rows.map((r):Point=>[r.T,toMM(r.reading)+offset])
     return {
-      metrics:[metric('error','Largest fixture residual','mm',toMM(q.maxError),6),metric('min','Minimum service gap','mm',min,6),metric('max','Maximum service gap','mm',max,6),metric('now','Tight gap now','mm',toMM(z.current.min),6),metric('wall','Smallest wall at 20 °C','mm',toMM(z.wall),5),metric('temperature','Current temperature','°C',z.current.T,3)],
+      metrics:[metric('error','Largest fixture residual','mm',discrepancy,places),metric('min','Minimum service gap','mm',min,6),metric('max','Maximum service gap','mm',max,6),metric('now','Tight gap now','mm',toMM(z.current.min),6),metric('wall','Smallest wall at 20 °C','mm',toMM(z.wall),5),metric('temperature','Current temperature','°C',z.current.T,3)],
       plots:[plot('Simulated fixture at four temperatures','Temperature','°C','Gap change','mm',[pointSeries('Model',q.rows.map(r=>[r.T,toMM(r.predicted)])),pointSeries('Simulated',gauge(0)),pointSeries('Upper bound',gauge(.005)),pointSeries('Lower bound',gauge(-.005))]),
         plot('Different production carriage','Temperature','°C','Clearance','mm',[series('Tight',20,v.hot,T=>toMM(z.at(T).min)),series('Loose',20,v.hot,T=>toMM(z.at(T).max)),level('Minimum',.1),level('Maximum',.42)],z.current.T)],
-      description:`The largest discrepancy on the fixed simulated fixture is ${fmt(toMM(q.maxError),6)} mm against a 0.005 mm bound. The proposed production gap spans ${fmt(min,6)} to ${fmt(max,6)} mm from 20 to ${fmt(v.hot)} °C.`,
-      feedback:!q.consistent?'The comparison falls outside at least one error bound. Changing the proposed CAD width cannot repair the reference model. Check both coefficients.':min<.1-1e-9?'The reference agrees, but the tight production pair lacks running clearance. Reduce the printed width or tighten its size bound.':max>.42+1e-9?'The loose pair permits too much play. A narrower print tolerance can help without consuming the entire hot clearance.':`The selected coefficient clears the gap limits. The fixture also admits other values, from ${fmt(q.lower/ppm,3)} to ${fmt(q.upper/ppm,3)} µm/(m·K). The ungraded check keeps that entire range plus production variation. Its minimum gap is ${fmt(toMM(z.wide.min),6)} mm. ${z.wide.min<.0001-1e-12?'That wider range can consume the running clearance.':'Check the remaining margin against the next source of error.'}`,
+      description:`The largest simulated fixture discrepancy is ${fmt(discrepancy,places)} mm at ${worst.T} °C against a 0.005 mm bound. The proposed production gap spans ${fmt(min,6)} to ${fmt(max,6)} mm from 20 to ${fmt(v.hot)} °C.`,
+      feedback:!v.model?'Both parts currently use the frame coefficient. Select separate coefficients to test the printed rate. Changing CAD width cannot repair the fixture prediction.':
+        !q.consistent?`At ${worst.T} °C the model predicts too ${worst.residual>0?'little':'much'} gap closure. Check the printed expansion rate against the fixed fixture.`:
+        min<.1-1e-9?'The reference agrees, but the tight production pair lacks running clearance. Reduce the printed width or tighten its size bound.':
+        max>.42+1e-9?'The loose pair permits too much play. A narrower print tolerance can help without consuming the entire hot clearance.':
+        `The selected coefficient clears the gap limits. For rates entered to three decimal places, the fixture admits ${fmt(lower,3)} through ${fmt(upper,3)} µm/(m·K). The ungraded check uses the full unrounded interval plus production variation. Its minimum gap is ${fmt(toMM(z.wide.min),6)} mm. ${z.wide.min<.0001-1e-12?'That wider range can consume the running clearance.':'Check the remaining margin against the next source of error.'}`,
       warning:v.hot>60?'The fixture data stop at 60 °C. The hotter design prediction is an extrapolation.':!q.consistent?'These service predictions use a model that disagrees with the supplied fixture.':undefined
     }
   },

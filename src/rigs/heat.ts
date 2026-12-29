@@ -26,6 +26,20 @@ export function heatLoss(v:Values,T:number) {
   // The supplied power may exactly balance losses despite decimal unit conversions.
   return {air,rays,net:transitionGap(nonnegative(v.power),air+rays)}
 }
+/** For nonnegative input, the steady temperature lies between ambient and
+ * the convection-only solution. Outward heat rises strictly across this
+ * interval. Solve the balance separately from the finite-duration run. */
+function equilibrium(v:Values) {
+  let lower=v.ambient,upper=lower+v.power/(v.h*area(v.fins))
+  if(!v.power||!v.emissivity)return upper
+  for(let i=0;i<48;i++){
+    const T=(lower+upper)/2,net=heatLoss(v,T).net
+    if(net===0)return T
+    if(net>0)lower=T
+    else upper=T
+  }
+  return (lower+upper)/2
+}
 /** Exact linear step or a step-doubled fourth-order integration of nonlinear radiation.
  * Restrict integration to the lab's 300 s experiment and compare order-four estimates.
  */
@@ -174,7 +188,7 @@ const coolingRig=rig({
   presets:[preset('One time constant',{}),preset('Fit the decay',{trace:1,h:12}),preset('Warm studio',{start:35,ambient:35,duration:180,power:20,h:12,fins:375,emissivity:.1}),preset('Zero excess',{start:20})],
   assumptions:'One uniform thermal node, C = 60 J/K, constant power, h and surroundings. The 200 cm² case radiates to a large black enclosure at air temperature. Convection also sees fins at efficiency 0.80. Omit heat storage and radiation by the fins alone. The simulated fit target uses a hidden h. Changing any other test input regenerates both traces at the new settings.',
   limit:'Internal temperature gradients or changing flow can defeat this fit. Check a small Biot number, often below 0.1 for a lumped estimate. Radiation makes the exact decay nonlinear.',
-  sign:'Heat losses are positive outward. Stored power is input minus both losses. The quoted time constant includes convection only. Fit error is the root-mean-square difference at 61 sample times.',
+  sign:'Heat losses are positive outward. Stored power is input minus both losses. The steady temperature assumes these settings continue until the losses balance the input. The quoted time constant includes convection only. Fit error is the root-mean-square difference at 61 sample times.',
   sources:[heatRef,finRef,emissivityRef,source('BYU ME 340, lumped capacitance and Biot number','https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf')],
   formula:eq`C\frac{dT}{dt}=P-hA_{\rm eff}(T-T_a)-\varepsilon\sigma A_b(T^4-T_a^4),\quad \tau_c=\frac{C}{h A_{\rm eff}}`,
   symbols:'C in J/K, input P in W, t in s, h in W/(m²·K), Aₑff = Aᵦ + 0.8 A𝒻 in m². Use K for radiation. σ is the Stefan–Boltzmann constant. With no power or radiation, T = Tₐ + (T₀ − Tₐ) exp(−t/τ꜀).',
@@ -188,7 +202,8 @@ const coolingRig=rig({
     const storage=rate===0?'Stored energy is steady at this instant.':
       `Stored energy is ${loss.net>0?'increasing':'decreasing'} at ${rate<.005?'less than 0.005':fmt(rate)} W.`
     return {
-      metrics:[metric('T','Temperature','°C',temp),metric('time','Elapsed','s',seconds),metric('tau','Convection time','s',tauC),metric('air','Convection out','W',loss.air),metric('radiation','Radiation out','W',loss.rays),metric('net','Stored power','W',loss.net),...(reference?[metric('error','Fit error','K',error,3)]:[])],
+      metrics:[metric('T','Temperature','°C',temp),metric('time','Elapsed','s',seconds),metric('tau','Convection time','s',tauC),metric('air','Convection out','W',loss.air),metric('radiation','Radiation out','W',loss.rays),metric('net','Stored power','W',loss.net),...(reference?[metric('error','Fit error','K',error,3)]:[]),
+        metric('steady','Steady temperature','°C',equilibrium(v))],
       plots:[plot('Temperature history','Time','s','Case','°C',[pointSeries('Model',estimate),...(reference?[pointSeries('Simulated target',reference)]:[]),level('Ambient',v.ambient)],seconds)],
       description:`At ${fmt(seconds)} s the case is at ${fmt(temp)} °C. ${storage}${reference?' The full simulated trace differs by '+fmt(error,3)+' K RMS.':''}`,
       feedback:!v.power&&v.start===v.ambient?'The case stays at air temperature for every h. Start warmer or cooler before fitting the coefficient.':
@@ -227,7 +242,11 @@ const coolingRig=rig({
         return {pass:false,reason:'Restore “Warm studio” with a 35 °C start and air, 20 W input and 180 s duration.'}
       if(v.h>16||v.fins>500)return {pass:false,reason:'Stay at or below both the airflow coefficient and fin area limits.'}
       const T=advanceThermal(v,35,180)
-      return {pass:T<=54,reason:T<=54?`The model reaches ${fmt(T)} °C after 180 s. Recheck before extending the run.`:'Above the limit. Try the remaining fin allowance or an outer surface that radiates more effectively.'}
+      if(T>54)return {pass:false,reason:'Above the limit. Try the remaining fin allowance or an outer surface that radiates more effectively.'}
+      const later=transitionGap(equilibrium(v),54)>0?
+        'The case is still warming and will exceed 54 °C if these settings continue.':
+        'The modeled steady temperature is also within the limit. Check internal temperatures separately.'
+      return {pass:true,reason:`The model reaches ${fmt(T)} °C after 180 s. ${later}`}
     }
   }
 })

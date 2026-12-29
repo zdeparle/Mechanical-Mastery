@@ -8,6 +8,7 @@ import {parseArchive,transferable} from '../../src/core/records'
 import {casebook,direct,recheckOrigin,recheckPlan,recheckSlots,relation,shortlist,
   stepFor,taskTitle,type Entry,type Recheck} from '../../src/recovery'
 import {authoredRule,decisionFor,matchingRule} from '../../src/recovery/decisions'
+import {reviews} from '../../src/bank/checks/reviews'
 import {comparison,connection} from '../../src/recovery/connections'
 import {answer,at,record} from './examples'
 
@@ -72,6 +73,7 @@ test('a fresh setup or question is available after the first error in every fami
     if(check.plan.items[0].recheck)preferred++
     assert.ok(canPreferRecheck(item,history),original.id)
     assert.equal(direct(pick.relation),!!freshTargets.length,original.id)
+    assert.ok(direct(pick.relation),original.id+' '+form)
     assert.notEqual(scenarioId(original),scenarioId(item))
     assert.notEqual(pick.novelty,'repeat')
     if(pick.novelty==='setup')changedSetup++
@@ -128,6 +130,7 @@ test('every direct comparison can actually elicit the same tagged response in th
       assert.equal(next.skill,source.skill)
       assert.notEqual(scenarioId(next),scenarioId(source))
       assert.ok(recheckSlots.some(slot=>slot===next.slot))
+      if(!reserved.has(slot))assert.ok(direct(pick.relation),signature)
       if(!direct(pick.relation))continue
       matched++
       assert.ok(!source.application||next.application)
@@ -172,7 +175,7 @@ test('the full seed cycle has a readable possible cause for every tagged respons
       seen.add(title);applications.set(id,seen)
     }else titles.add(title)
   }
-  assert.equal(titles.size,288)
+  assert.equal(titles.size,288+Object.keys(reviews).length)
   assert.equal(applications.size,48)
   assert.ok([...applications.values()].every(names=>names.size===2))
   assert.equal(stepFor('unknown-token').cause,'unknown')

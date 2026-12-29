@@ -43,22 +43,22 @@ export default [
   },
   {
     id: '05-03',
-    connection: 'A slack tie stretches only after the available gap closes. A piecewise rule switches from zero stretch to the travel left over after closure.',
-    example: 'A guided bar moves 0.18 mm toward a stop with a 0.07 mm gap. How much travel remains to compress the pad behind it?',
+    connection: 'A strap can hang loose or carry tension. To find its stretch, subtract the initial slack from the increase in distance between its ends. A negative result means slack remains and the stretch is zero.',
+    example: 'A guided plunger moves 0.18 mm toward a pad. Initially a 0.07 mm gap separates the two. If the pad has a fixed backing, how much does it compress?',
     steps: [
       'Measure travel after contact as motion minus gap. Before contact the pad compression stays at zero.',
       'Select the larger of zero and the difference. Here 0.18 mm − 0.07 mm = 0.11 mm of compression.',
     ],
-    prompt: 'A tension-only strap has 0.24 mm of slack. Its moving end starts at the slack position, travels outward 0.55 mm, then comes back 0.16 mm. The other end stays fixed. Assuming no permanent stretch, how much is it stretched at the end?',
+    prompt: 'A tension-only strap starts with 0.24 mm of slack. One end stays fixed. The other slides along the line joining the ends, moving 0.55 mm away and then 0.16 mm back. Assume the stretch is fully recoverable. How much stretch remains?',
     unit: 'mm', answer: 0.15, tolerance: 0.001, domain: 'nonnegative',
     range: [0.1, 0.2], scale: 'The end finishes about 0.4 mm outward. Nearly a quarter millimeter is needed just to take up slack.',
     hint: 'Find the final position relative to the starting point. Subtract the slack once and keep zero if the result is negative.',
     mistakes: [
       [0.31, 'That is the peak stretch. Include the return motion before evaluating the final stretch.'],
-      [0.39, 'That is the final travel from the starting point. Part of the travel only takes up slack.'],
+      [0.39, 'That is the net outward displacement. How much of it merely takes up slack?'],
     ],
-    solution: 'Final travel is 0.55 − 0.16 = 0.39 mm. The larger of zero and 0.39 − 0.24 is 0.15 mm.',
-    verify: 'The strap would go slack again after another 0.15 mm of return. Further return would leave zero stretch.',
+    solution: 'The end travels 0.55 + 0.16 = 0.71 mm in all. The net outward displacement is 0.55 − 0.16 = 0.39 mm. The stretch is the larger of zero and the displacement beyond the slack, so it is 0.39 mm − 0.24 mm = 0.15 mm.',
+    verify: 'Another 0.15 mm of return just removes the stretch. The strap is then straight with zero tension. Any further return leaves slack.',
     reference: {label: 'Purdue CE 474, equilibrium and compatibility', url: 'https://engineering.purdue.edu/~aprakas/CE474/CE474-Ch3-ForceMethod.pdf'},
   },
   {

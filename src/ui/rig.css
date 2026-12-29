@@ -28,3 +28,7 @@ table caption{text-align:left}
 :root[data-hand=left] .bench-layout{grid-template-columns:minmax(300px,1fr) minmax(0,1.73fr)}
 :root[data-hand=left] .bench-layout>.side-form{grid-row:1}
 @media(max-width:840px){.bench-layout,:root[data-hand=left] .bench-layout{display:flex;flex-direction:column;width:100%}.bench-layout>*{width:100%}.bench-layout>.flow{display:contents}.bench-layout>.flow>.instrument{order:-2}.bench-layout>.side-form{order:-1}}
+.study-settings{margin:0;display:grid}
+.study-settings>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.12rem .85rem;padding:.46rem 0;border-top:1px solid var(--rule);font-size:.94rem}
+.study-settings dd{font-family:var(--mono);font-size:.91em;font-weight:500;margin:0;align-self:center;overflow-wrap:anywhere}
+.study-settings dt{color:var(--gray)}

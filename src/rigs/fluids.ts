@@ -19,7 +19,7 @@ const area=(mm:number)=>Math.PI*(positive(mm)/1000)**2/4
 export function depthProbe(v:Values,t=1){
   const depth=nonnegative(v.depth)*range(t)
   const column=pressure(v.density,g,depth)
-  const gauge=finite(v.cover)*1000+column,absolute=101325+gauge
+  const gauge=transitionGap(column,-finite(v.cover)*1000),absolute=101325+gauge
   if(absolute<=0)throw new RangeError('The reservoir state would require nonpositive absolute pressure.')
   return {depth,column,gauge,absolute,head:gauge/(v.density*g)}
 }
@@ -42,9 +42,10 @@ const reservoir=measurementRig({
     const z=depthProbe(v,t)
     return {
       metrics:[metric('gauge','Gauge pressure','kPa',z.gauge/1000,4),metric('column','Liquid contribution','kPa',z.column/1000,4),metric('head','Gauge pressure head','m',z.head,4),metric('absolute','Absolute pressure','kPa',z.absolute/1000,4),metric('depth','Tap depth','m',z.depth,4)],
-      plots:[plot('Pressure down the tank','Depth','m','Gauge pressure','kPa',[series('Selected cover',0,5,h=>v.cover+v.density*g*h/1000),series('Vented',0,5,h=>v.density*g*h/1000)],z.depth)],
+      plots:[plot('Pressure down the tank','Depth','m','Gauge pressure','kPa',[series('Selected cover',0,5,depth=>depthProbe({...v,depth}).gauge/1000),series('Vented',0,5,h=>v.density*g*h/1000)],z.depth)],
       description:`At ${fmt(z.depth,4)} m below the surface, the liquid adds ${fmt(z.column/1000,4)} kPa. The tap reads ${fmt(z.gauge/1000,4)} kPa gauge and ${fmt(z.absolute/1000,4)} kPa absolute.`,
       feedback:z.depth===0?'At the surface, the liquid contributes no pressure. The tap reads the cover pressure for every liquid density.':
+        z.gauge===0?'The liquid column balances the pressure deficit at the surface. The tap reads zero gauge and 101.325 kPa absolute.':
         z.gauge<0?'The room pressure is higher than the tap pressure. Add atmospheric pressure before using an absolute scale.':v.cover?'The gas has shifted every tap reading. Subtract the surface reading before inferring depth.':'With the lid vented, gauge pressure head equals depth. Changing density changes the pressure for that same depth.'
     }
   }
@@ -75,11 +76,12 @@ const manifold=measurementRig({
   counterexample:'If both velocities match, a hose of twice the bore carries four times the flow. An equal flow split would need a fourfold velocity difference instead.',
   solve:(v,t)=>{
     const z=flowSplit(v,t),f=(share:number)=>flowSplit({...v,share},t)
+    const equalShare=100*v.boreA**2/(v.boreA**2+v.boreB**2)
     return {
       metrics:[metric('A','Flow A','L/min',z.A*conversion,4),metric('B','Flow B','L/min',z.B*conversion,4),metric('a','Mean speed A','m/s',z.a,5),metric('b','Mean speed B','m/s',z.b,5),metric('mass','Total mass flow','kg/s',z.mass,5)],
       plots:[plot('Speed at a controlled split','Share to A','%','Mean speed','m/s',[series('A',0,100,s=>f(s).a),series('B',0,100,s=>f(s).b)],v.share)],
       description:`A receives ${fmt(z.A*conversion,4)} L/min at ${fmt(z.a,5)} m/s. B receives ${fmt(z.B*conversion,4)} L/min at ${fmt(z.b,5)} m/s. Together the hoses pass ${fmt(z.mass,5)} kg/s.`,
-      feedback:!z.supply?'There is no supply flow. Both velocities are zero at every split.':Math.abs(z.a-z.b)<1e-8?'The two velocities agree. Compare the flow ratio with the square of the bore ratio.':`Hose ${z.a>z.b?'A':'B'} carries more volume per unit area each second. Move the split toward the other hose to close the speed gap.`
+      feedback:!z.supply?'There is no supply flow. Both velocities are zero at every split.':transitionGap(v.share,equalShare)===0?'The two velocities agree. Compare the flow ratio with the square of the bore ratio.':`Hose ${z.a>z.b?'A':'B'} carries more volume per unit area each second. Move the split toward the other hose to close the speed gap.`
     }
   }
 })

@@ -1,0 +1,68 @@
+import {many,one} from '../author'
+import type {Variations} from './attach'
+
+export default {
+  '01-02-mixed':[()=>many(
+    'A stage has just moved 5 mm left and 2 mm up. Which single commands take it back to the starting point? Select every exact return.',
+    ['Move 5 mm right and 2 mm down.','Move √29 mm along the original line toward the start.'],
+    [['Move 2 mm right and 5 mm down.','Swapping distances preserves length but changes the line of travel. Each axis must recover its own change.','axis'],
+     ['Move 5 mm right and 2 mm up.','This reverses the horizontal part only. The vertical changes would add.','sign']],
+    'An exact return must give zero total change on each axis.',
+    'Reverse both components or retrace the same line by exactly the original length.',
+    'The outward components are (−5, +2) mm and their length is √29 mm. The return must have components (+5, −2) mm or the equivalent travel along that same line.'),
+  ()=>many(
+    'A diagonal stroke from the origin ends 4 mm to the right and 3 mm below it. The endpoint is mirrored across the vertical axis. Which readings survive unchanged?',
+    ['Signed vertical displacement','Distance from the starting point'],
+    [['Signed horizontal displacement','The point crosses the vertical axis. Its x coordinate changes sign.','sign'],
+     ['Directed angle from positive x','The reflected endpoint lies in another quadrant. The directed angle must also change.','angle']],
+    'Draw the vertical mirror line and mark the new endpoint.',
+    'Reflection across the vertical axis maps (x, y) to (−x, y). Check both position and distance.',
+    'The new endpoint is (−4, −3) mm. The vertical component remains −3 mm and the length remains 5 mm. The x component and the directed angle change.')],
+  '01-01-debug':[()=>one(
+    'A sticker occupies 3600 mm². A print report calls this 360 cm² after dividing by ten. Which correction gives the requested area?',
+    'Divide 3600 by 100 to obtain 36 cm².',
+    [['Keep 360 cm² because a centimeter contains ten millimeters.','A square centimeter contains ten rows of ten square millimeters. A single length factor leaves one direction unconverted.','area-scale'],
+     ['Multiply 3600 by 100.','A square centimeter is larger than a square millimeter. Fewer of the larger units cover the same patch.','inversion'],
+     ['Divide by 1000 to include the sticker thickness.','Thickness belongs in a volume. The report needs an area on the sheet.','dimension']],
+    'Imagine drawing a one-centimeter square on millimeter graph paper.',
+    'Square the length conversion before converting the area.',
+    'One square centimeter covers 10 × 10 = 100 mm². The sticker therefore spans 3600/100 = 36 cm².'),null],
+  '01-02-concept':[()=>one(
+    'A robot rotates a displacement vector (+3, +4) mm by 90° counterclockwise about its tail. The axes stay fixed. Which report is consistent with this rotation?',
+    'The new components are (−4, +3) mm and the length remains 5 mm.',
+    [['Both signed components remain positive.','The first-quadrant vector now points into the second quadrant. Its horizontal component becomes negative.','axis'],
+     ['The angle measured from +x stays the same.','The arrow rotates within the fixed frame. Its directed angle increases by a quarter-turn.','angle'],
+     ['The signed components still sum to 7 mm.','The sum of components depends on orientation. A rigid turn preserves Euclidean length.','sum']],
+    'Turn the two coordinate directions along with a sketch of the original arrow.',
+    'A quarter-turn counterclockwise sends (x, y) to (−y, x).',
+    'The original rightward component points up after the turn. The upward component points left. The result (−4, +3) mm still has length √(16 + 9) = 5 mm.'),
+  ()=>one(
+    'A camera records a fixed arrow as (2, 7) mm. The camera coordinate axes turn 90° counterclockwise while the arrow stays put. What components will the new display show?',
+    '(7, −2) mm',
+    [['(2, 7) mm','The arrow stays fixed, but the directions used to measure its components have changed.','frame'],
+     ['(7, 2) mm','The new horizontal reading follows old +y. The other new axis points toward old −x.','axis'],
+     ['(−2, 7) mm','A sign change on x alone would be a reflection. Both measurement directions turn.','sign']],
+    'Draw the new positive axes on the old display.',
+    'New +x points along old +y. New +y points along old −x.',
+    'Projecting the fixed arrow on the new axes gives +7 mm and −2 mm. A quarter-turn of the axes changes the component pair while preserving the physical arrow.')],
+  '01-04-concept':[()=>one(
+    'In a vacuum shaft a heavy carrier and a light carrier leave the same height at the same instant. The heavy one starts downward at 1 m/s. The light one starts at rest. Which prediction and explanation agree?',
+    'The heavy carrier arrives first because of its initial speed.',
+    [['The heavy carrier arrives first because its weight gives it greater acceleration.','Greater weight acts on a greater mass in the same proportion. Both accelerations are g.','mass-gravity'],
+     ['The light carrier arrives first because its inertia is smaller.','The gravitational force also decreases in proportion to mass. The lighter carrier has no acceleration advantage.','mass-gravity'],
+     ['The carrier with less frontal area arrives first.','In a vacuum the frontal area cannot change a drag force.','model-scope']],
+    'Separate the starting velocity from the subsequent acceleration.',
+    'Both carriers gain exactly the same downward speed each second. Which already had a downward speed at release?',
+    'Gravity contributes the same displacement to each carrier over a common time. The heavy one also travels an extra meter per second from its initial velocity. That head start determines the arrival order.',
+    {assumptions:'Uniform gravitational field. No drag or contact after release. Both move toward the same lower floor along separate vertical paths.'}),
+  ()=>one(
+    'At one instant a falling parcel is 6 m below another. The lower parcel moves downward at 3 m/s, the upper one at 5 m/s. Both are freely falling. What happens before they draw level?',
+    'The gap closes at 2 m/s.',
+    [['Their separation stays at 6 m.','Equal accelerations preserve the velocity difference. Here that difference is nonzero.','initial-condition'],
+     ['Their closing speed keeps increasing.','The same gravitational acceleration acts on both parcels. It cancels from the relative acceleration.','relative-motion'],
+     ['The lower parcel gets farther ahead because it fell first.','Its present speed is already given. Compare the two current speeds without inferring a different one from position.','free-fall']],
+    'Compare the velocities at the same instant.',
+    'The relative acceleration is zero. Subtract the lower speed from the upper speed.',
+    'Both speeds rise by g each second. Their difference stays at 5 − 3 = 2 m/s, so the upper parcel closes the 6 m gap in 3 s.',
+    {assumptions:'Parallel vertical paths, uniform gravity and negligible drag. The ground is far enough below both parcels for the crossing to occur.'})],
+} satisfies Variations

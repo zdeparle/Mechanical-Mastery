@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations04'
+import reviews from './checks/reviews04'
 import checks from './checks/ch04'
 import { torque, reactions } from '../rigs/physics'
 import { book, twoApplications, examRetake, practiceRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
@@ -654,4 +656,4 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
   }
 })
 
-export default withChecks({'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter,checks)
+export default withChecks({'04-01':lever,'04-02':supports,'04-03':truss,'04-04':feet} satisfies Chapter,checks,variations,reviews)

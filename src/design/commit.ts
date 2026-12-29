@@ -27,6 +27,8 @@ export function commitReview(
     pending &&
     pending.record.skill === skill &&
     pending.record.twist === ev.twist &&
+    pending.record.assessment?.version === ev.edition &&
+    (ev.edition === 1 || same(pending.record.assessment.candidate, ev.b.values)) &&
     same(pending.run.values, values)
   const run: SavedRun = retry
     ? pending.run
@@ -81,7 +83,8 @@ export function commitReview(
 
 export function reflects(saved: Saved, draft: Draft, ev: Evaluation) {
   if (saved.record.twist !== ev.twist || !same(saved.values, ev.a.values)) return false
-  const now = readDraft(draft, ev.a.values)
+  if (saved.evaluation.edition !== ev.edition || !same(saved.evaluation.b.values, ev.b.values)) return false
+  const now = readDraft(draft, ev.a.values, ev)
   const old = saved.assessment?.answer
   return (
     old?.choice === now.answer.choice &&

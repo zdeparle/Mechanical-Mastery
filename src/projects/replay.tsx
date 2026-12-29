@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useState, type RefObject } from 'react'
+import { useEffect, useImperativeHandle, useState, type RefObject } from 'react'
 import { Play, Pause, RotateCcw } from 'lucide-react'
 import { useSaved } from '../core/vault'
-import { Select, useTransport } from '../ui/controls'
+import { Select, useTransport, type Transport } from '../ui/controls'
 import type { Case, Report } from './types'
 import type { Submission } from './review'
 import { Metrics } from './readouts'
@@ -14,7 +14,8 @@ type ReplayProps = {
   value: number
   onStop?: (t: number) => void
   review?: Submission
-  cursor?: RefObject<number>
+  cursor?: RefObject<Transport | null>
+  recordKey?: string
   main?: boolean
 }
 
@@ -79,17 +80,17 @@ function ReplayNote({ review, report, t, seek, clip }: PinProps) {
 /** All controls share one physical clock. Bounded replays stop automatically
  * and never start on arrival, including when opened from a timestamped note.
  */
-export function Frame({ c, report, baseline, value, onStop, review, cursor, main }: ReplayProps) {
+export function Frame({ c, report, baseline, value, onStop, review, cursor, main, recordKey }: ReplayProps) {
   const [local, setLocal] = useState(value)
-  const player = useTransport(onStop ? value : local, c.playSeconds, onStop ?? setLocal)
+  // Saved reviews and worked examples have local clocks. Only a working
+  // draft owns a deferred, profile-bound cursor write on navigation.
+  const player = useTransport(onStop ? value : local, c.playSeconds, onStop ?? setLocal, onStop && recordKey)
   const [clip, setClip] = useState<{ start: number; end: number; ready: boolean } | null>(null)
   // A named jump is deliberate. Leave the live region quiet while the
   // transport plays or the learner uses the slider's own value feedback.
   const [jump, setJump] = useState<{ at: number; name: string; report: Report } | null>(null)
   const t = player.t
-  useLayoutEffect(() => {
-    if (cursor) cursor.current = t
-  }, [t, cursor])
+  useImperativeHandle(cursor, () => player, [player])
   const seek = (at: number, name?: string) => {
     setClip(null)
     setJump(c.id === 'ghost' && name ? { at, name, report } : null)

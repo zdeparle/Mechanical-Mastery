@@ -17,6 +17,8 @@ import {mathTitles,loadMath} from '../src/refresh/catalog'
 import {checkMath} from '../src/refresh/check'
 import {inspectChange,cases,tryCondition,contrastFor as contrastCase} from '../src/inspection/inspect'
 import {probeFor,seek} from '../src/core/inverse'
+import {studies} from '../src/design/adjustment/cases'
+import {allowed,scan,startingPoint} from '../src/design/adjustment/scan'
 import {evaluate,assess,justified} from '../src/design/evaluate'
 import {contrastFor,blueprint} from '../src/bank/blueprint'
 import {getItem,grade,slots,parseQuantity,setupId,setupIds} from '../src/bank'
@@ -37,7 +39,7 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
-  workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
+  workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,adjustments:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
@@ -149,6 +151,15 @@ for(const s of skills){
       const ev=evaluate(r,twist?r.challenge.alternate:r.challenge.answer,twist)
       const response={choice:ev.preferred,probe:ev.probe.correct,numeric:String(ev.quantity.target)}
       assert(justified(assess(ev,response)),s.id+' infeasible design decision')
+      const study=studies[s.id][Number(twist)]
+      const start=startingPoint(r,twist)
+      assert(study.prompt&&study.title&&study.lesson,s.id+' incomplete single-control exercise')
+      assert(allowed(r,twist).every(c=>Object.hasOwn(study.setup,c.key)),s.id+' missing design input')
+      assert(!r.challenge.check(start.values,twist).pass,s.id+' exercise requires a failing initial design')
+      const range=scan(r,twist,start.values,start.field)
+      assert(range.steps.includes(study.inspect),s.id+' missing inspection point')
+      assert(!range.count||range.passes.includes(study.inspect),s.id+' inspect a feasible edit when available')
+      counts.adjustments++
       counts.briefs++
     }
     counts.challenges++
@@ -192,6 +203,7 @@ assert.equal(counts.refreshers,48)
 assert.equal(counts.inspections,48)
 assert.equal(counts.contrasts,96)
 assert.equal(counts.briefs,24)
+assert.equal(counts.adjustments,24)
 counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size

@@ -7,7 +7,7 @@ import {matchingRule,sameError} from '../../src/recovery/decisions'
 import {answer,at,record} from './examples'
 
 type Branch=Slot|`${Slot}*`
-const branch=(m:Item)=>m.slot+(setupId(m).endsWith(':alternate')?'*':'')
+const branch=(m:Item)=>m.slot+({alternate:'*',workshop:'+'}[setupId(m).split(':')[1]]??'')
 async function all(skill:string,code:Branch) {
   const questions:Item[]=[]
   for(const form of ['A','B'] as const)for(let seed=0;seed<20;seed++) {

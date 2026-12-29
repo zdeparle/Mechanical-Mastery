@@ -98,14 +98,14 @@ export const priorities: Record<string, [Priority, Priority]> = {
       peakForce,
       false,
       stroke,
-      'The stop must remove the same momentum. Stretching a pulse of fixed shape lowers its peak and uses more track.',
+      'For a fixed pulse shape, a longer stop spreads the same impulse over more time. The peak falls and the sled uses more track.',
     ),
     prefer(
       'Save buffer space with a shorter stroke. The brake still has to start and finish at zero force.',
       stroke,
       false,
       peakForce,
-      'At 2 m/s, trimming 0.01 s from a symmetric pulse saves 10 mm of stroke. The peak rises to preserve impulse.',
+      'With a symmetric pulse the average speed is half the starting speed. At 2 m/s, trimming 0.01 s saves 10 mm of stroke. For the same shape the peak rises.',
     ),
   ],
   '04-04': [
@@ -130,7 +130,7 @@ export const priorities: Record<string, [Priority, Priority]> = {
       mass,
       false,
       lag,
-      'Keep the bore fraction fixed and reduce the outside diameter. Mass falls with the square of diameter, but torsional stiffness falls with its fourth power.',
+      'At a fixed bore fraction, mass scales with the square of the outside diameter. Torsional stiffness scales with its fourth power, so a small mass saving can cost considerable lag.',
     ),
     prefer(
       'Keep the two index marks close together by minimizing angular lag.',
@@ -181,7 +181,7 @@ export const priorities: Record<string, [Priority, Priority]> = {
       'Less torque reduces the highest preload. At the other end of the spread it can consume the clamp needed to keep the faces together.',
     ),
     prefer(
-      'Allow for a small loss of preload after installation. Which tightening leaves more clamp at the weak end?',
+      'Allow for a small loss of preload after installation. Which setup leaves more clamp at the weak end?',
       clamp,
       true,
       stress,
@@ -233,7 +233,7 @@ export const priorities: Record<string, [Priority, Priority]> = {
       read('Final case', '°C', 2, 'T'),
       false,
       film,
-      'More convection lowers the temperature reached in 180 s. It uses more of the permitted h and does not establish a steady operating limit.',
+      'With the same fins and finish, stronger convection lowers the temperature reached in 180 s. Compare the end slope with the steady temperature before extending the run.',
     ),
   ],
   '12-04': [
@@ -252,4 +252,58 @@ export const priorities: Record<string, [Priority, Priority]> = {
       'Narrowing the print adds hot clearance but also opens the loosest cold pair. The hotter result remains an extrapolation even for a passing design.',
     ),
   ],
+}
+
+/** Interpret the change the learner actually saw. The ranking principle
+ * stays fixed. Move the second instrument to a useful quantity when the
+ * proposal changes the mechanism instead of adjusting its strength. */
+export function priorityFor(id: string, a: Trial, b: Trial): Priority {
+  const priority = priorities[id][a.revised ? 1 : 0]
+  const changed = (key: string) => a.values[key] !== b.values[key]
+  switch (id) {
+    case '02-04': {
+      const sum = (v: Trial) => v.values.v1 + v.values.v2 + v.values.v3
+      if (Math.abs(sum(a) - sum(b)) > 1e-10)
+        return { ...priority, explanation:
+          'At this end stop there is no full step to transfer between markers. A change to one marker alone changes the area under the trace. Check the stopping position again.' }
+      break
+    }
+    case '03-04':
+      if (changed('profile')) {
+        const ratio = ['one', 'two', 'π/2', 'two'][b.values.profile]
+        const mechanism = b.values.profile === 3
+          ? 'The ramp delivers more of the impulse early. The sled covers one third of its initial speed times the duration, compared with one half for a symmetric pulse.'
+          : 'A half sine starts and finishes at zero force. The sled travels at half its initial speed on average over the pulse.'
+        return { ...priority, explanation:
+          'Impulse fixes mean braking force once the duration is known. B’s peak is ' + ratio +
+          ' times its mean. ' + mechanism }
+      }
+      break
+    case '05-04':
+      if (changed('bore'))
+        return { ...priority, explanation:
+          'The nearest stock size changes both diameters. Compare the difference of their squares for mass and of their fourth powers for torsional stiffness. Two shafts can tie on displayed mass and still twist by different amounts.' }
+      break
+    case '07-04':
+      if (changed('profile'))
+        return { ...priority, explanation:
+          'A single command has no second impulse to oppose the first oscillation. The split adds a delay. Compare the free residual after that delay with the separate steady vibration test.' }
+      break
+    case '08-04':
+      if (changed('fraction'))
+        return { ...priority, explanation:
+          'The installed preload range stays the same. While the faces touch, a larger C sends more of each pull into bolt tension and removes less clamp. Once the faces part, the bolt takes the whole pull.' }
+      break
+    case '09-04':
+      if (changed('recovery'))
+        return { ...priority, other: read('External heat in', 'J', 2, 'heatIn'), explanation:
+          'Both cycles visit the same pressure and volume states. Better recovery supplies more of the heating from storage. It reduces external heat input and raises efficiency at unchanged work and peak pressure.' }
+      break
+    case '11-04':
+      if (changed('emissivity'))
+        return { ...priority, explanation:
+          'The proposed finish emits and absorbs as an ideal black surface. Above ambient it loses more net heat by radiation, while the lower h weakens convection. Both losses act throughout the 180 seconds.' }
+      break
+  }
+  return priority
 }

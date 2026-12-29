@@ -88,6 +88,23 @@ function installed(preloadN: number, loadKN: number) {
 const settlingTime = (duration: number, residual: number, decay: number) =>
   duration + Math.max(0, Math.log(Math.max(residual, 0.02) / 0.02) / decay)
 
+/** Compare the full command in ms, including the return when present.
+ * Subtracting the return first changes the floating-point scale at 19 ms.
+ * Use the same transition for grading, evidence and timing trials. */
+function commandTiming(duration: number, gap: number) {
+  const deadline = (gap + leadingDeadline) * 1000
+  return { deadline, late: transitionGap(duration * 1000, deadline) }
+}
+
+/** Even on the slider grid, a failing envelope can round to the
+ * inclusive cutoff. Reserve equality for cases at the actual transition. */
+export function residualText(value: number, places: number) {
+  const text = round(value, places)
+  const margin = transitionGap(value, 0.008, original.amplitude)
+  if (Number(text) !== 0.008 || !margin) return text
+  return margin > 0 ? 'just over 0.008' : 'just under 0.008'
+}
+
 /** The number field permits settings finer than a slider step. Make a missed
  * limit visible even if the rounded reading looks equal to the threshold.
  */
@@ -234,7 +251,7 @@ function offsetTrial(q: ReturnType<typeof printRun>, errorMs: number) {
     Math.hypot(q.second + remaining * Math.cos(phase), remaining * Math.sin(phase))
   const duration = spacing + q.gap
   const settle = settlingTime(duration, residual, q.decay)
-  const timeOk = transitionGap(spacing, 0.006) <= 0
+  const timeOk = commandTiming(duration, q.gap).late <= 0
   const errorOk = transitionGap(residual, 0.008, 0.4) <= 0
   // Passing both checks implies immediate containment in the wider
   // ±0.020 mm settling band before the settling deadline.
@@ -304,11 +321,12 @@ function decision(
         'Match crests by number. If your eighth crest is too low, reduce the damping ratio. Once the heights agree, adjust the frequency to align the times.',
       lesson: '07-03',
     }
-  if (transitionGap(q.delay, 0.006) > 0)
+  const { late } = commandTiming(q.duration, q.gap)
+  if (late > 0)
     return {
-      at: (q.gap + 0.006) / lastTime,
+      at: (q.gap + leadingDeadline) / lastTime,
       title: 'The controller is still waiting at the deadline',
-      evidence: `The second step arrives ${round(q.delay * 1000 - 6, 5)} ms late. For these moving parts half a damped period lasts ${round(500 / q.fd, 3)} ms.`,
+      evidence: `The second step arrives ${late < 0.00001 ? 'less than 0.00001' : round(late, 5)} ms late. For these moving parts half a damped period lasts ${round(500 / q.fd, 3)} ms.`,
       investigate:
         'Can you fit a half-period inside 6 ms with this stiffness and mass? Compare a lighter head with a stiffer support.',
       lesson: '07-03',
@@ -318,7 +336,7 @@ function decision(
       at: q.duration / lastTime,
       title:
         v.profile === 0 ? 'One abrupt step excites the mode' : 'There is motion left after the last command',
-      evidence: `At ${round(q.duration * 1000, 3)} ms the error is ${round(q.edge(q.duration).error, 5)} mm. The oscillation can still reach an envelope of ${round(q.residual, 5)} mm at that instant.`,
+      evidence: `At ${round(q.duration * 1000, 3)} ms the error is ${round(q.edge(q.duration).error, 5)} mm. The residual envelope is ${residualText(q.residual, 5)} mm. It accounts for velocity as well as position. Settling uses a wider ±0.020 mm band.`,
       investigate:
         v.profile === 0
           ? 'Try a split command. Time the next step for the opposite phase of the damped oscillation.'
@@ -344,8 +362,8 @@ function report(input: Values, revised: boolean): Report {
   const v = validValues(controls, input),
     q = printRun(v, revised),
     fit = fitRelease(v.fitHz, v.fitZ)
-  const maxCommand = q.gap * 1000 + 6,
-    maxSettle = q.gap * 1000 + 8
+  const { deadline, late } = commandTiming(q.duration, q.gap)
+  const maxSettle = q.gap * 1000 + 8
   // Check the envelope directly at the deadline. Inverting the exponential
   // amplifies tiny phase errors in the nearly cancelling step responses.
   const remaining = transitionGap(maxSettle, 1000 * q.duration) / 1000
@@ -374,7 +392,7 @@ function report(input: Values, revised: boolean): Report {
   const truth = originalMode
   return {
     decision: decision(v, q, fit, revised),
-    summary: `${profileNames[v.profile]} · ${round(q.residual, 4)} mm residual · ${round(q.settle * 1000)} ms to settle`,
+    summary: `${profileNames[v.profile]} · ${residualText(q.residual, 4)} mm residual · ${round(q.settle * 1000)} ms to settle`,
     result: [
       metric('rms', 'Fit error', 'mm RMS', fit.rms, 5),
       metric('fitfd', 'Fitted ringing rate', 'Hz', fit.fd, 3),
@@ -410,13 +428,7 @@ function report(input: Values, revised: boolean): Report {
         'mm',
         transitionGap(q.residual, 0.008, original.amplitude) <= 0,
       ),
-      upperLimit(
-        'Command duration',
-        q.duration * 1000,
-        maxCommand,
-        'ms',
-        transitionGap(q.duration * 1000, maxCommand) <= 0,
-      ),
+      upperLimit('Command duration', q.duration * 1000, deadline, 'ms', late <= 0),
       upperLimit('Settling time', q.settle * 1000, maxSettle, 'ms', meetsBand),
       check(
         'Clamp at service load',
@@ -488,11 +500,19 @@ function report(input: Values, revised: boolean): Report {
           .sort((a, b) => a - b)
           .map((F) => {
             const r = mount(F)
+            // The probe accepts typed loads between slider ticks. A small
+            // positive clamp must remain distinct from the onset of opening.
+            const bolt = fmt(r.bolt, 4)
+            const clamp = fmt(r.clamp, 4)
             return [
-              fmt(F, 3) + (F === v.probe ? ' · probe' : ''),
-              fmt(r.bolt, 4),
-              fmt(r.clamp, 4),
-              r.separated ? 'Open, bolt takes load' : 'Closed, two springs',
+              String(F) + (F === v.probe ? ' · probe' : ''),
+              r.separated ? String(F) : Number(bolt) === r.threshold ? '<' + bolt : bolt,
+              r.clamp > 0 && clamp === '0' ? '<0.0001' : clamp,
+              !r.separated
+                ? 'Closed, two springs'
+                : transitionGap(F, r.threshold) === 0
+                  ? 'At opening, clamp reaches zero'
+                  : 'Open, bolt takes load',
             ]
           }),
         'Try a probe between 14 and 20 kN to locate the change in contact. Probe loads leave the service load and the tool mode unchanged.',

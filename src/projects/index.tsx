@@ -5,7 +5,8 @@ import { uid, useVault } from '../core/vault'
 import { useJourney } from '../core/shelf'
 import { Action, Back, Fold, Journal, Mark, Tag } from '../ui/base'
 import { Desk, SavedReview, Specs, Worked } from './display'
-import { Data, Metrics } from './readouts'
+import type { Transport } from '../ui/controls'
+import { Data, Metrics, settings } from './readouts'
 import {
   baselineReview,
   originalSupport,
@@ -19,7 +20,7 @@ import {
 import { portfolio, workspace } from './portfolio'
 import { DraftNotice, reason, UnavailableReviews } from './availability'
 import { pointAt, visitRoute } from './timeline'
-import { directionCheck } from './feedback'
+import { directionCheck, originalResponses } from './feedback'
 import { parseQuantity } from '../bank/units'
 import type { Comparison } from './evidence'
 import {
@@ -262,7 +263,7 @@ function Statement({
 function Station({ id, selected }: { id: ProjectKey; selected: string | null }) {
   const db = useVault()
   const { query, hash } = useRoute()
-  const cursor = useRef(1)
+  const cursor = useRef<Transport | null>(null)
   const submitted = useRef(false)
   const base = useMemo(() => cases[id](), [id])
   const history = portfolio(db.list('portfolio:'))
@@ -293,6 +294,10 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   const origin = draft.origin
   const originalEntry = origin ? history.byId.get(origin.id) : undefined
   const originalAvailable = !!originalEntry
+  const savedAnswers = useMemo(
+    () => (origin && !originalAvailable ? originalResponses(id, origin) : null),
+    [id, JSON.stringify(origin), originalAvailable],
+  )
   const originalAssisted = useMemo(
     () => originalSupport(id, origin, originalEntry),
     [id, JSON.stringify(origin), originalEntry],
@@ -366,6 +371,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     if (source) requestAnimationFrame(() => focusSection('project-comparison'))
   }
   const choose = (next: Draft) => {
+    if (!review && cursor.current?.playing) cursor.current.pause()
     if (saved.key && db.put(saved.key, next)) go(address(id))
   }
   const markHelp = () => {
@@ -374,7 +380,13 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   const record = () => {
     const attempt = entries.filter((e) => e.revised === draft.revised).length + 1
     if (submitted.current) return
-    const snapshot = submit(id, { ...draft, t: cursor.current }, uid(), attempt, db.get(helpKey(c)) === true)
+    const snapshot = submit(
+      id,
+      { ...draft, t: cursor.current?.t ?? draft.t },
+      uid(),
+      attempt,
+      db.get(helpKey(c)) === true,
+    )
     if (!db.put('portfolio:' + snapshot.id, snapshot)) throw new Error('The submission was not saved.')
     submitted.current = true
     go(snapshot.route)
@@ -401,10 +413,36 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
         {!review && c.revised && draft.origin && originalAvailable && (
           <Link href={address(id, draft.origin.id)}>Read the original decision</Link>
         )}
-        {!review && draft.origin && !originalAvailable && (
-          <p>
-            The original settings and answers are saved in this draft. The separate review is unavailable.
-          </p>
+        {origin && savedAnswers && (
+          <div className="stack-tight">
+            <p>
+              The original settings and answers are saved in this {review ? 'review' : 'draft'}. The separate
+              review is unavailable.
+            </p>
+            <Fold title="Read the saved original answers">
+              <div className="stack">
+                <small>{settings(base, origin.values)}</small>
+                {savedAnswers.map(([part, points, prompt, response]) => (
+                  <div className="stack-tight" key={part}>
+                    <b>{part} · {points}/1</b>
+                    <p>{prompt}</p>
+                    <blockquote>{response}</blockquote>
+                  </div>
+                ))}
+                {!review && baseline?.sourceId !== origin.id && (
+                  <button
+                    className="link"
+                    onClick={() => {
+                      compare({ revised: false, values: origin.values, sourceId: origin.id })
+                      requestAnimationFrame(() => focusSection('project-comparison'))
+                    }}
+                  >
+                    Compare with these original settings
+                  </button>
+                )}
+              </div>
+            </Fold>
+          </div>
         )}
         {!review && <DraftNotice saved={saved} />}
       </header>
@@ -458,6 +496,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
         context={context}
         baseline={baseline}
         cursor={cursor}
+        recordKey={review ? undefined : (saved.key ?? undefined)}
         point={point}
         compare={compare}
       >

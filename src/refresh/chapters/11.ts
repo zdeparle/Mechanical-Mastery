@@ -3,13 +3,13 @@ import type {MathCase} from '../catalog'
 export default [
   {
     id: '11-01',
-    connection: 'Two heat paths in parallel see the same temperature difference. The heat each passes per kelvin is its conductance, the reciprocal of resistance.',
+    connection: 'Parallel heat paths share a temperature difference. Each path’s conductance is its heat transfer rate per kelvin, measured in W/K. Add the rates at a common temperature difference to see why the conductances add.',
     example: 'Two paths of 2 K/W and 6 K/W connect the same pair of surfaces in parallel. Find their combined resistance.',
     steps: [
       'Invert both resistances. The conductances add to 1/2 + 1/6 = 2/3 W/K.',
       'Invert the sum to return to resistance. The combined value is 1.5 K/W.',
     ],
-    prompt: 'Two independent heat paths connect the same hot and cold plates in parallel. Their constant resistances are 3 K/W and 12 K/W. What single resistance would pass the same total heat per second?',
+    prompt: 'Two independent paths carry heat from a hot plate to a cold plate. Each plate has a uniform, fixed temperature. The paths have constant resistances of 3 K/W and 12 K/W. What single resistance would give the same total heat transfer rate?',
     unit: 'K/W', answer: 2.4, tolerance: 0.01, domain: 'positive',
     range: [2, 3], scale: 'The easier path alone offers 3 K/W. The second path adds a little heat flow for the same temperature difference, lowering the combined resistance.',
     hint: 'Add watts per kelvin for the two paths. Take the reciprocal once more to get kelvins per watt.',
@@ -23,13 +23,13 @@ export default [
   },
   {
     id: '11-02',
-    connection: 'A fin tip runs cooler than its base. Fin efficiency weights the fin area by how much it contributes compared with an equally large surface at the base temperature.',
-    example: 'A fin exposes 60 cm² with efficiency 70%. What area at base temperature would contribute equally under the same airflow?',
+    connection: 'A fin in cooler air generally runs below the base temperature. Its efficiency compares the actual heat transfer rate with the rate if the whole fin were at base temperature. Multiply its exposed area by that fraction.',
+    example: 'A cooling fin exposes 60 cm² and has efficiency 70%. With the same air temperature and convection coefficient, what area at base temperature would give the same heat transfer rate?',
     steps: [
       'Change the percentage to a dimensionless multiplier of 0.70.',
       'The equivalent area is 0.70 × 60 cm² = 42 cm². Only the fin area receives that weight.',
     ],
-    prompt: 'A cooler has 48 cm² of exposed bare base and 160 cm² of exposed fins. Fin efficiency is 75%. With a common convection coefficient, what total area at base temperature would transfer the same heat?',
+    prompt: 'A cooler exposes 48 cm² of bare base and 160 cm² of fins. Fin efficiency is 75%. Assume uniform temperatures for the base and the cooler air, with one convection coefficient throughout. What area at base temperature would give the same heat transfer rate?',
     unit: 'cm²', answer: 168, tolerance: 0.01, domain: 'positive',
     range: [150, 190], scale: 'All the exposed base counts. The fins contribute roughly three quarters of their surface, bringing the sum well below the full geometric area.',
     hint: 'Separate the exposed base from the fins. Multiply only the fin area by its efficiency before adding.',
@@ -44,7 +44,7 @@ export default [
   },
   {
     id: '11-03',
-    connection: 'Net radiation depends on a difference of fourth powers of absolute temperatures. Divide both temperatures by the same reference before raising the ratios to a power.',
+    connection: 'A blackbody exchanges radiation with a cooler blackbody enclosure at a uniform temperature. Raise each absolute temperature to the fourth power before subtracting. Comparing the net rate with the emitted rate cancels the common factors.',
     example: 'A surface is at 400 K and its surroundings at 200 K. What fraction of the surface’s fourth power remains after subtracting the surroundings’ fourth power?',
     steps: [
       'Measure both relative to the surface temperature. The ratios are 1 and 200/400 = 1/2.',
@@ -58,6 +58,7 @@ export default [
       [40.96, 'This is the cooler fourth power relative to the hotter one. The question asks for the difference that remains.'],
       [0.16, 'Raising the temperature difference to the fourth power loses the separate contributions. Raise each temperature first.'],
       [20, 'That percentage uses a linear temperature difference. Include all four factors in the cooler term.'],
+      [36, 'One squaring gives a second power. Square the temperature ratio once more before subtracting it from one.'],
     ],
     solution: 'The temperature ratio is 300/375 = 0.8. Squaring twice gives 0.64 and then 0.4096. The remaining fraction is 1 − 0.4096 = 0.5904, or 59.04%.',
     verify: 'The remaining and subtracted fractions sum to 100%. Equal absolute temperatures would leave no difference.',
@@ -65,22 +66,24 @@ export default [
   },
   {
     id: '11-04',
-    connection: 'During exponential cooling, excess temperature above the surroundings decays toward zero. The thermometer itself approaches the surroundings temperature.',
-    example: 'A body cools from 70°C toward 20°C. If the excess decays exponentially, how many time constants pass before the thermometer reads 45°C?',
+    connection: 'As an object cools in a room held at constant temperature, its temperature approaches the room reading. In an exponential model, the excess above room temperature is the quantity that decays toward zero.',
+    example: 'A body cools from 70 °C toward 20 °C. If the excess decays exponentially, how many time constants pass before the thermometer reads 45 °C?',
     steps: [
       'The excess falls from 50 to 25 kelvins, a fraction of 1/2.',
       'For exponential decay that fraction equals e raised to minus the number of time constants. The count is −ln(1/2) ≈ 0.693.',
     ],
-    prompt: 'A body starts at 86°C in a fixed 26°C room. Its excess above room temperature follows exponential decay with a 40 s time constant. The remaining fraction equals exp(−time / time constant). When will the body reach 41°C?',
+    prompt: 'A body starts at 86 °C in a room held at 26 °C. Its excess above room temperature follows exponential decay with a 40 s time constant. The remaining fraction equals exp(−time / time constant). When will the body reach 41 °C?',
     unit: 's', answer: 40*Math.log(4), tolerance: 0.01, domain: 'positive',
     range: [45, 65], scale: 'The excess falls to one quarter. That takes two halvings, each a little shorter than one time constant.',
-    hint: 'Subtract room temperature from both readings. Take the natural log of the final excess divided by the initial excess.',
+    hint: 'Subtract room temperature from each reading. The natural log of the remaining fraction is negative. Which factor in the exponent makes elapsed time positive?',
     mistakes: [
-      [-40*Math.log(41/86), 'That ratio would describe a room at zero Celsius. Use only the temperature above this room.'],
+      [-40*Math.log(41/86), 'That time comes from a model with the room at zero Celsius. Subtract the actual room temperature before taking the ratio.'],
       [-40*Math.log(4), 'The logarithm of a fraction is negative. Solve for elapsed time including the minus sign in the exponent.'],
+      [40*Math.log10(4), 'That time comes from a base-ten logarithm. The exponential here has base e, so its inverse is the natural logarithm.'],
+      [80, 'Two halvings are needed. One time constant leaves a fraction of 1/e, which is less than half. How long does a halving take?'],
     ],
     solution: 'Excess drops from 60 to 15 kelvins. The time is −40 s × ln(15/60) ≈ 55.45 s.',
-    verify: 'Two successive halvings take the excess from 60 to 30 to 15 kelvins. Restoring the room temperature gives 41°C.',
+    verify: 'Two halvings take the excess from 60 to 30 to 15 kelvins. Adding the room temperature gives 41 °C. In this model the excess stays positive at every finite time.',
     reference: {label: 'BYU ME 340, lumped capacitance and Biot number', url: 'https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf'},
   },
 ] satisfies MathCase[]

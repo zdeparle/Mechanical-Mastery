@@ -11,6 +11,8 @@ import { evaluate } from './evaluate'
 import {
   address,
   blank,
+  bindDecision,
+  draftProposal,
   draftKey,
   chapterLedger,
   inspectSaved,
@@ -21,6 +23,7 @@ import {
   type Saved,
 } from './records'
 import { Replay } from './replay'
+import { OneChange } from './adjustment'
 import { controls } from './trial'
 import { conditions, transfer } from './conditions'
 
@@ -33,10 +36,11 @@ export function DesignReview({ b }: { b: Bench }) {
   const selected = query.get('design')
   const [twist, choose] = useSaved('twist:' + r.id, false)
   const [draft, setDraft] = useSaved(draftKey(r.id, twist), blank())
-  const { notes, answer, checked, complete, stale, supported } = readDraft(draft, v)
+  const { edition, candidate } = draftProposal(r, draft, v, twist)
+  const ev = useMemo(() => evaluate(r, v, twist, edition, candidate), [r, v, twist, edition, candidate])
+  const { notes, answer, checked, complete, stale, supported } = readDraft(draft, v, ev)
   const [last, submitted] = useState<Saved>()
   const [failure, fail] = useState<{ error: string; pending: Pending }>()
-  const ev = useMemo(() => evaluate(r, v, twist), [r, v, twist])
   const required = conditions(r, twist)
   const changedSettings = Object.keys(required).some((k) => required[k] !== v[k])
   const readLedger = useMemo(() => chapterLedger(r), [r])
@@ -158,11 +162,17 @@ export function DesignReview({ b }: { b: Bench }) {
         </p>
       </div>
 
+      <OneChange b={b} revised={twist} draft={draft} setDraft={setDraft} />
+      {ev.edition === 1 && (
+        <p className="caption">
+          This draft keeps the proposal you first saw. Changing a setting starts a new comparison.
+        </p>
+      )}
       <DecisionFields
         rig={r}
         ev={ev}
         answer={answer}
-        set={(value) => setDraft((old) => ({ ...old, basis: v, answer: value, checked: false }))}
+        set={(value) => setDraft((old) => bindDecision(old, ev, value))}
       />
       {stale && (
         <p className="inkline">
@@ -260,7 +270,7 @@ export function DesignReview({ b }: { b: Bench }) {
               checked={checked}
               onChange={(e) => {
                 const value = e.currentTarget.checked
-                setDraft((old) => ({ ...old, answer, basis: v, checked: value }))
+                setDraft((old) => bindDecision(old, ev, answer, value))
               }}
             />
             My explanation compares at least two designs, cites evidence and identifies a test that could

@@ -5,6 +5,7 @@ import type {Item,Slot} from '../bank/types'
 import type {Attempt} from '../core/study'
 import {assessedStep,sameStep,type Cause} from './steps'
 import {checkPair,checkStep} from './checks'
+import {practiceRole} from './reviewed'
 
 type Rule=Item['errors'][number]
 type Selector=string|((rule:Rule,item:Item)=>boolean)
@@ -90,6 +91,8 @@ chapterCheck('11-02','test2','exit*',[
 
 link('02-01','change','Comparing speeds over unequal time intervals',
   ['exit','weighting','From 0 to 3 s'],['exit*','slope'])
+link('02-01','change','Speed over the shorter travel segment',
+  ['exit','weighting','From 4 to 6 s'],['exit','weighting','From 3 to 4 s'])
 link('03-01','balance','Motion and the forces acting on the moving body',
   ['diagnostic','state-force'],['debug*','force-motion'],['apply','state-force'])
 link('06-03','materials','Separate deflection and stress limits on a section',
@@ -101,6 +104,8 @@ link('06-03','limits','Width left for a seat at a chosen depth',
 // identifying the common angular speed cannot establish the ratio.
 link('07-01','motion','Linear speeds at different radii on one rotor',
   ['concept','radius','Tangential speed'],['concept*','angular-linear',undefined,1])
+link('07-01','motion','Inward acceleration on the same rotor',
+  ['concept','radius','Centripetal acceleration magnitude'])
 link('07-03','motion','Elapsed time between consecutive positive peaks',
   ['diagnostic*','half-period'],['debug','half-cycle'])
 link('08-01','motion','Direction across one external gear mesh',
@@ -146,6 +151,57 @@ link('11-01','heat','Remaining thermal resistance in a series path',
 link('12-04','evidence','A fixed offset and a discrepancy that grows',
   ['debug','bias'],['debug*','offset'])
 
+// Two plausible mistakes may have carried one broad label on an older
+// sheet. Pair only the reviewed readings for each one. Editing a response
+// without reviewing this list leaves it unmatched until it is checked.
+function choices(skill:string,cause:Cause,branch:Role[0],signal:string,
+  ...cases:[step:string,...labels:string[]][]){
+  for(const [step,...labels] of cases)
+    link(skill,cause,step,...labels.map((text):Role=>[branch,signal,text]))
+}
+choices('01-04','balance','concept','mass-gravity',
+  ['Weight and acceleration in free fall','The heavier one because its weight is larger.',
+    'The heavy carrier arrives first because its weight gives it greater acceleration.'],
+  ['Inertia and acceleration in free fall','The lighter one because it has less inertia.',
+    'The light carrier arrives first because its inertia is smaller.'])
+choices('02-01','change','debug','axis-scale',
+  ['Slope in physical units and angle on a screen','Measure the line angle against the screen edge.','1 mm/s'],
+  ['Converting pixel height to a position change','Count only the vertical pixels between frames.','40 mm/s'])
+choices('05-02','materials','concept','strength-stiffness',
+  ['Effect of a lower yield limit inside the elastic range','A strains more because it yields sooner.',
+    'A strains twice as much because it yields sooner.'],
+  ['Effect of a higher yield limit inside the elastic range','B strains more because it can carry a larger stress.',
+    'B strains four times as much because the yield stress ratio multiplies the modulus ratio.'])
+link('05-02','materials','Remaining deformation after unloading',
+  ['diagnostic','strength-stiffness'],['mixed*','strength-stiffness'])
+link('05-02','materials','Elastic slope and strain at first yield',
+  ['concept*','strength-stiffness'],['transfer','strength-stiffness',undefined,1])
+choices('05-02','materials','transfer','strain-limit',
+  ['Screening out the strip that would yield','Both','Both strips.'],
+  ['Recognizing the strip still within its elastic range','Neither','Neither strip.'])
+link('07-04','change','Decrement over a whole record versus a single cycle',
+  ['debug','interval-count',(r,q)=>q.kind==='number'&&Number(r.answer)>q.values[0]])
+link('07-04','change','Counting complete intervals between crests',
+  ['debug','interval-count',(r,q)=>q.kind==='number'&&Number(r.answer)<q.values[0]])
+choices('10-04','flow','mixed*','pump-curve',
+  ['Pump head at a larger flow rate','Flow and pump head both rise.'],
+  ['Pump head at a smaller flow rate','Flow and pump head both fall.'])
+choices('11-01','heat','concept','energy',
+  ['Rate carried through a contact','Some heat disappears at the joint.','6 W enters its face at 44 °C.'],
+  ['Direction of heat flow at an interface','The total heat rate reverses direction.','12 W leaves its face toward the first plate.'])
+choices('11-01','heat','mixed','budget',
+  ['Resistance saved by increasing conductivity','Double the bulk conductivity.'],
+  ['Resistance saved by reducing thickness','Halve thickness without changing the contact.',
+    'Reduce thickness by one quarter without changing the contact.'])
+choices('11-03','heat','mixed','model-scope',
+  ['Convection across a gap','Air convection at the same rate','A convective plume still balances the radiation from the sensor.'],
+  ['Conduction through gas in a gap','Bulk gas conduction at the same rate','Heat conducted through gas balances the emitted radiation.'])
+choices('11-04','heat','concept*','rate-state',
+  ['Initial energy and time to cool','The hotter one takes longer because it has more energy to lose.',
+    'A takes three times as long because it loses three times the energy.'],
+  ['Initial cooling rate and time to cool','The cooler one takes longer because its initial heat rate is smaller.',
+    'B takes longer because its initial cooling rate is smaller.'])
+
 function roleList(item:Item,rule:Rule) {
   const branch=item.slot+(setupId(item).endsWith(':alternate')?'*':'')
   return roles.get(item.skill+'/'+branch+'/'+rule.pattern)
@@ -175,11 +231,13 @@ export function authoredRule(a:Attempt) {
 }
 
 export function decisionFor(item:Item,rule?:Rule):Decision {
-  return rule&&(checkStep(item,rule)??member(item,rule)?.decision)||assessedStep(item,rule?.pattern)
+  return rule&&(practiceRole(item,rule)??checkStep(item,rule)??member(item,rule)?.decision)||assessedStep(item,rule?.pattern)
 }
 
 function corresponds(source:Item,from:Rule,target:Item,to:Rule){
   if(!from.pattern||!to.pattern||source.skill!==target.skill)return false
+  const firstRole=practiceRole(source,from),secondRole=practiceRole(target,to)
+  if(firstRole||secondRole)return firstRole===secondRole
   const reviewed=checkPair(source,from,target,to)
   if(reviewed!==undefined)return reviewed
   if(roleList(source,from)||roleList(target,to)){

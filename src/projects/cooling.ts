@@ -154,8 +154,9 @@ function decision(
             at,
             title: 'The heat reaches the sink but the air path resists it',
             evidence: `${when} In the separate full-speed test at thermal equilibrium, the as-found unit moves ${round(found.flow * 1000, 3)} L/s and the healthy unit moves 10 L/s. Both show a ${round(found.module - found.sink, 1)} K drop across the interface.`,
-            investigate:
-              'Compare pressure loss at the same flow. Which service action would move the crossing toward higher flow at the same fan speed?',
+            investigate: q.level
+              ? 'Compare pressure loss at the same flow. Which service action would move the crossing toward higher flow at the same fan speed?'
+              : 'With the fan stopped, both inlets give zero flow. Set the fan to full speed. Which repair restores the healthy flow at that speed?',
             lesson: '10-04',
           }
         : {

@@ -11,7 +11,7 @@ type Probe=[branch:Branch,index:number,tag:string]
 type Pair=[skill:string,source:Probe,destination:Probe]
 
 const forms=['A','B'] as const
-const branch=(m:Item)=>m.slot+(setupId(m).endsWith(':alternate')?'*':'')
+const branch=(m:Item)=>m.slot+(setupId(m).endsWith(':alternate')?'*':setupId(m).endsWith(':workshop')?'+':'')
 const available=new Map<string,Item[]>()
 async function pool(skill:string,code:Branch) {
   const key=skill+'/'+code
@@ -157,9 +157,9 @@ test('different labels identify a precise shared decision in 12 more baseline ca
   }
   assert.equal(seedZero.size,12)
   assert.equal(position.size,14)
-  // The new tethered puck now occupies 16 of the former repeated
-  // sliding-block deliveries. Both sliding directions remain reachable.
-  assert.equal(comparisons,6880)
+  // New practice setups replace some repeated deliveries. Both forms
+  // and all earlier conditions must remain reachable on their old setup.
+  assert.equal(comparisons,6538)
   t.diagnostic(comparisons+' pairs across all 20 seeds, both forms and each reviewed error position')
 })
 

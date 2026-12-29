@@ -2,7 +2,17 @@ import type { Entry } from '../core/records'
 import type { BuildReview, SavedRun } from '../core/shelf'
 import type { Rig, Values } from '../rigs/types'
 import { assess, emptyDecision, evaluate, justified, type Evaluation } from './evaluate'
-import { validAssessment, validDecision, type Assessment, type Decision } from './schema'
+import { conditions } from './conditions'
+import {
+  currentProposal,
+  validAssessment,
+  validDecision,
+  validProposalDraft,
+  type Adjustment,
+  type Assessment,
+  type Decision,
+  type ProposalEdition,
+} from './schema'
 
 export const questions = [
   ['decision', 'What did you change, and what did you give up?'],
@@ -15,6 +25,9 @@ export type Draft = Prose & {
   checked: boolean
   answer?: Decision
   basis?: Values
+  proposalVersion?: ProposalEdition
+  candidate?: Values
+  adjustment?: Adjustment
   supported?: boolean
 }
 export const blank = (): Draft => ({ decision: '', evidence: '', assumption: '', test: '', checked: false })
@@ -48,11 +61,45 @@ export function same(a: Values | undefined, b: Values) {
     Object.entries(b).every(([k, x]) => a[k] === x)
   )
 }
-export function readDraft(input: unknown, values: Values) {
+function validCandidate(r: Rig, values: Values, other: Values, twist: boolean) {
+  try {
+    return same(r.normalize(other), other) &&
+      Object.keys(conditions(r, twist)).every((k) => values[k] === other[k])
+  } catch {
+    return false
+  }
+}
+
+/** A draft from before edition two has no explicit version. A recommendation
+ * made on those exact controls must still describe the original proposal.
+ * Moving the controls starts a fresh comparison until the learner returns. */
+export function draftProposal(r: Rig, input: Draft, values: Values, twist: boolean) {
+  if (same(input.basis, values) && validProposalDraft(input)) {
+    if (input.proposalVersion !== 2) return { edition: 1 as const }
+    if (input.candidate && validCandidate(r, values, input.candidate, twist))
+      return { edition: currentProposal, candidate: input.candidate }
+  }
+  return { edition: currentProposal }
+}
+
+export function bindDecision(old: Draft, ev: Evaluation, answer: Decision, checked = false): Draft {
+  const { candidate, ...rest } = old
+  return {
+    ...rest,
+    basis: same(old.basis, ev.a.values) ? old.basis : ev.a.values,
+    proposalVersion: ev.edition,
+    ...(ev.edition === 2 ? { candidate: same(candidate, ev.b.values) ? candidate : ev.b.values } : {}),
+    answer, checked,
+  }
+}
+
+export function readDraft(input: unknown, values: Values, ev?: Evaluation) {
   const d = input as Draft
   const notes = {} as Prose
   for (const [k] of questions) notes[k] = typeof d?.[k] === 'string' ? d[k] : ''
-  const sameControls = same(d?.basis, values)
+  const sameControls = same(d?.basis, values) && validProposalDraft(d) &&
+    (!ev || ((d.proposalVersion ?? 1) === ev.edition &&
+      (ev.edition === 1 || same(d.candidate, ev.b.values))))
   const answer = sameControls && validDecision(d?.answer) ? d.answer : emptyDecision()
   const complete = questions.every(([k]) => !!notes[k].trim())
   return {
@@ -72,7 +119,7 @@ export function snapshot(
   skill: string,
   title: string,
 ): Review {
-  const { notes, answer, checked, supported } = readDraft(draft, ev.a.values)
+  const { notes, answer, checked, supported } = readDraft(draft, ev.a.values, ev)
   return {
     id,
     title,
@@ -118,6 +165,7 @@ export function history(r: Rig, records: Entry<Review>[], runs: Entry<SavedRun>[
       try {
         const values = r.normalize(source)
         if (!same(values, source)) return []
+        if (d.assessment?.version === 2 && !validCandidate(r, values, d.assessment.candidate, d.twist)) return []
         return [{ at, record: d, values }]
       } catch {
         return []
@@ -128,8 +176,8 @@ export function history(r: Rig, records: Entry<Review>[], runs: Entry<SavedRun>[
 
 export function inspectSaved(r: Rig, entry: Base): Saved {
   const { record, values } = entry
-  const evaluation = evaluate(r, values, record.twist)
   const snapshot = record.assessment
+  const evaluation = evaluate(r, values, record.twist, snapshot?.version ?? 1, snapshot?.candidate)
   const assessment = snapshot && assess(evaluation, snapshot.answer, snapshot.supported)
   return { ...entry, evaluation, assessment }
 }

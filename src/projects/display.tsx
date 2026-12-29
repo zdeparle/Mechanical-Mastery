@@ -6,6 +6,7 @@ import { Data, Metrics, settings } from './readouts'
 import { CrestGuide, PrinterResults } from './printer'
 import { Frame } from './replay'
 import { ValueInput } from '../ui/rig'
+import type { Transport } from '../ui/controls'
 import { address, type Draft, type Preserved, type Submission } from './review'
 import { ComparisonPanel, type Comparison } from './evidence'
 import { controlEdit } from './comparison'
@@ -233,7 +234,8 @@ type DeskProps = {
   review: Submission | null
   context: Comparison
   point: number
-  cursor: RefObject<number>
+  cursor: RefObject<Transport | null>
+  recordKey?: string
   children?: ReactNode
 }
 export function Desk({
@@ -248,6 +250,7 @@ export function Desk({
   context,
   point,
   cursor,
+  recordKey,
 }: DeskProps) {
   const [reset, setReset] = useState(0)
   const before = context.data?.before
@@ -282,7 +285,8 @@ export function Desk({
             report={report}
             baseline={before}
             main
-            key={reset}
+            key={reset + ':' + (draft.origin?.id ?? '')}
+            recordKey={recordKey}
             review={review ?? undefined}
             value={point}
             cursor={cursor}
@@ -296,6 +300,7 @@ export function Desk({
               <button
                 className="subtle"
                 onClick={() => {
+                  if (cursor.current?.playing) cursor.current.pause()
                   setReset(reset + 1)
                   patch({ ...controlEdit(c, draft, { ...c.start }), t: 1 })
                 }}

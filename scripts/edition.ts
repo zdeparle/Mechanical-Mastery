@@ -7,6 +7,8 @@ import {targets} from '../src/course/targets'
 import {loadMath} from '../src/refresh/catalog'
 import {cases,inspectChange,tryCondition} from '../src/inspection/inspect'
 import {evaluate,goal} from '../src/design/evaluate'
+import {studies} from '../src/design/adjustment/cases'
+import {scan,startingPoint} from '../src/design/adjustment/scan'
 import {conditions,margins} from '../src/design/conditions'
 import type {Rig} from '../src/rigs/types'
 import {contrastFor,practiceOptions} from '../src/bank/blueprint'
@@ -27,14 +29,17 @@ function reviewFor(r:Rig){
     briefs:[false,true].map(revised=>{
       const example=evaluate(r,revised?task.alternate:task.answer,revised)
       const {criterion,other}=example.priority
+      const start=startingPoint(r,revised)
+      const marks=scan(r,revised,start.values,start.field)
       const trial=(t:typeof example.a)=>({
         values:t.values,feasible:t.feasible,reason:t.reason,margins:margins(r.id,t,revised),
         readings:[criterion,other].map(row=>({name:row.label,unit:row.unit,digits:row.places,value:row.at(t)}))
       })
       return {
-        revised,requirement:revised?task.twist:task.brief,fixed:conditions(r,revised),
+        proposalEdition:example.edition,revised,requirement:revised?task.twist:task.brief,fixed:conditions(r,revised),
         example:trial(example.a),proposal:trial(example.b),instruction:goal(example),choice:example.preferred,
-        calculation:example.quantity,test:example.probe,inspection:example.moment
+        calculation:example.quantity,test:example.probe,inspection:example.moment,
+        adjustment:{...studies[r.id][Number(revised)],start:start.values,passing:marks.passes,marks:marks.steps.length}
       }
     })
   }
@@ -98,8 +103,8 @@ export async function edition(id:string){
       model:rig.sources,scenes:scenes.sources,guideSource:'src/course/guides/'+chapter+'.ts',comparisonSource:'src/course/bridges/'+chapter+'.ts',
       questionSource:'src/bank/ch'+chapter+'.ts',scriptSource:'media/episodes/'+id+'.ts',
       calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',coachSetupSource:'src/course/coach/setups.ts',faultSource:'src/course/faults.ts',
-      designSources:rig.challenge?['src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
-      numericalTests:[evidence,chapter<='06'?'tests/bridges/01-06.test.ts':'tests/bridges/07-12.test.ts','tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
+      designSources:rig.challenge?['src/design/adjustment/cases.ts','src/design/adjustment/scan.ts','src/design/trial.ts','src/design/proposals/shift.ts','src/design/proposals/'+(chapter<='06'?'early':'late')+'.ts','src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
+      numericalTests:[evidence,chapter<='06'?'tests/bridges/01-06.test.ts':'tests/bridges/07-12.test.ts','tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts','tests/design/adjustment.test.ts',chapter<='06'?'tests/design/early.test.ts':'tests/design/late.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
     approval:{status:lesson.approval,humanReviewer:null,externalEngineeringApproval:false}
   }
   return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16)}

@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations02'
+import reviews from './checks/reviews02'
 import checks from './checks/ch02'
 
 import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
@@ -697,4 +699,4 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
     'The replacement improves both criteria. Any positive weight on each would favor it, although the size of a combined benefit still depends on the weights.'))
 })
 
-export default withChecks({'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter,checks)
+export default withChecks({'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter,checks,variations,reviews)

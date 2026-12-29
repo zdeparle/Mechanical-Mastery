@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations12'
+import reviews from './checks/reviews12'
 import checks from './checks/ch12'
 
 import { fitLimits } from '../rigs/physics'
@@ -606,17 +608,18 @@ const validation=book(verification,'The data describe fictional verification and
       {label:'Unexplained difference',min:0,...microns})
   },
   transfer:twoApplications(({pick})=>{
-    const load=pick(180,240,300), max=pick(2.8,3.3,4.1), min=pick(2.2,2.5,3.1), delta=pick(15,20,25)
+    const load=pick(180,240,300,390,140), max=pick(2.8,3.3,4.1,5.5,2.16), min=pick(2.2,2.5,3.1,4.1,1.2), delta=pick(15,20,25,10,12)
     const slope=(max-min)/(2*delta)
+    const error=pick(3,3,3,2,5)
     return calc(
-      `A simulation of a flexible gripper predicts ${min} mm at ${load-delta} N and ${max} mm at ${load+delta} N. Use this centered slope near ${load} N to estimate the magnitude of displacement error from a 3 N load error.`,
-      'mm',slope*3,[
-        [2*slope*3,'The two simulations are separated by twice the one-sided load perturbation. Use the full spacing.','range'],
-        [slope,'That value is sensitivity per newton. Apply the 3 N input error to estimate the displacement error.','rate'],
+      `A simulation of a flexible gripper predicts ${min} mm at ${load-delta} N and ${max} mm at ${load+delta} N. Use this centered slope near ${load} N to estimate the magnitude of displacement error from a ${error} N load error.`,
+      'mm',slope*error,[
+        [2*slope*error,'The two simulations are separated by twice the one-sided load perturbation. Use the full spacing.','range'],
+        [slope,`That value is sensitivity per newton. Apply the ${error} N input error to estimate the displacement error.`,'rate'],
         [max-min,'The two trial loads span a much larger range than the input error. Scale the displacement difference.','reference']],
       'The two trials estimate the local change in displacement per newton.',
-      'Use the difference in the two predicted displacements divided by the difference in applied loads, then multiply by 3 N.',
-      `The centered slope is ${fmt(max-min)}/${2*delta} = ${fmt(slope)} mm/N. A 3 N error contributes about ${fmt(3*slope)} mm near the simulated operating point.`,
+      `Use the difference in the two predicted displacements divided by the difference in applied loads, then multiply by ${error} N.`,
+      `The centered slope is ${fmt(max-min)}/${2*delta} = ${fmt(slope)} mm/N. A ${error} N error contributes about ${fmt(error*slope)} mm near the simulated operating point.`,
       {label:'Error magnitude',min:0,source:uncertainty,assumptions:'Local linear sensitivity is a useful approximation near the center load. Hold every other model parameter fixed.'})
   }, ({pick})=>{
     const first=pick(120,170,200), bias=pick(12,9,15), check=pick(300,350,480), error=pick(20,5,28)
@@ -728,4 +731,4 @@ const validation=book(verification,'The data describe fictional verification and
     {purpose:'model',source:'https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_solid.07.066.html',assumptions:'Static elastic housing with symmetric material and supports. Two vertical support reactions at equal nonzero offsets balance the pad loads. The pads lie on opposite sides of the symmetry plane. Ignore self-weight.'})),
 })
 
-export default withChecks({'12-01':fits,'12-02':dimensions,'12-03':shop,'12-04':validation} satisfies Chapter,checks)
+export default withChecks({'12-01':fits,'12-02':dimensions,'12-03':shop,'12-04':validation} satisfies Chapter,checks,variations,reviews)

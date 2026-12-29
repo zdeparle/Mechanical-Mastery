@@ -52,7 +52,7 @@ function Inspection({b}:{b:Bench}){
   return InspectChange?<InspectChange b={b}/>:<p role="status">Opening the comparison…</p>
 }
 function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
-  const {query}=useRoute()
+  const {query,hash}=useRoute()
   const [changed]=useSaved('twist:'+r.id,false)
   const surface=surfaceFor(r.id,query,challenge?'challenge':'lab')
   const b=useBench(r,surface.key),{state:s,values:v,result}=b
@@ -78,7 +78,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
       if(x)b.apply({edge:+x.edge,flip:+x.flip,position:x.position,magnification:x.mag})
     }
   },[id,surface.key])
-  useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:surface.workshop})
+  useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:surface.workshop+(challenge&&hash==='#one-change'?'#one-change':'')})
   function save(){
     const label=name.trim()||title+' · '+(runs.length+1)
     if(!saveRun(id,label,v,{time:b.playback.t})){say('This run could not be saved. Your controls are unchanged.');return}

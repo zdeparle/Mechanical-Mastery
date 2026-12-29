@@ -126,6 +126,15 @@ export function mountSweep(v:Values) {
   return {loads,weak,strong,worst,states,min,max}
 }
 
+// The free-play warning and both briefs use the same mechanical limits.
+function mountLimits(z:ReturnType<typeof mountSweep>) {
+  return {
+    lowClamp:z.weak.remaining<500-1e-8,
+    highStress:transitionGap(z.strong.peak,360e6)>0,
+    highIndex:transitionGap(z.worst.index,.7)>0
+  }
+}
+
 function cycleFeedback(z:ReturnType<typeof mountSweep>,fraction:number) {
   const peakThreshold=(1-fraction)*z.max
   if(!z.weak.opens)return `The faces stay together throughout the cycle. The alternating stress is ${fmt(z.weak.amplitude/1e6,3)} MPa. Increasing preload while the faces stay together raises the mean stress.`
@@ -151,7 +160,7 @@ const fatigueRig=measurementRig({
   derive:'Find both extreme bolt tensions at each tightening. If the joint opens, switch to the full external pull for that part of the cycle. While it stays shut, more preload raises the mean without changing the range. The index is linear between changes of contact state, so check both ends of the preload interval and each opening threshold inside it.',
   counterexample:'A more compliant bolt lowers C and can reduce alternating stress while closed. It also lets the members lose clamp faster. Early separation can erase the fatigue benefit.',
   solve:(v,t)=>{
-    const z=mountSweep(v)
+    const z=mountSweep(v),limits=mountLimits(z)
     const ext=(u:number)=>z.min+(z.max-z.min)*(1-Math.cos(2*Math.PI*u))/2
     const stress=(pre:number,u:number)=>joint(pre,v.fraction,ext(u)).bolt/tensileArea/1e6
     const weak=series('Low preload',0,100,x=>stress(z.loads.low,x/100),100)
@@ -163,8 +172,10 @@ const fatigueRig=measurementRig({
       description:`The preload interval is ${fmt(z.loads.low/1e3,4)} to ${fmt(z.loads.high/1e3,4)} kN. Minimum clamp is ${fmt(z.weak.remaining/1e3,4)} kN. The highest trial stress is ${fmt(z.strong.peak/1e6,3)} MPa and the worst index is ${fmt(z.worst.index,5)}.`,
       feedback:cycleFeedback(z,v.fraction),
       warning:[
-        z.weak.opens&&'At least one possible tightening loses clamp.',
-        transitionGap(z.strong.peak,360e6)>0&&'The high-preload end exceeds the 360 MPa exercise bound.'
+        z.weak.opens?'At least one possible tightening loses clamp.':
+          limits.lowClamp&&'The lowest preload leaves less than the required 0.50 kN of clamp at peak pull.',
+        limits.highStress&&'The high-preload end exceeds the 360 MPa exercise bound.',
+        limits.highIndex&&'The worst fatigue index exceeds 0.70. Compare the mean and alternating contributions at that preload.'
       ].filter(Boolean).join(' ')||undefined
     }
   },
@@ -179,10 +190,10 @@ const fatigueRig=measurementRig({
     check:(v,twist)=>{
       if(v.minimum!==2||v.maximum!==(twist?16:12))return {pass:false,reason:twist?'Restore a 2–16 kN load cycle.':'Keep the load between 2 and 12 kN.'}
       if(twist?v.scatter<10||v.scatter>20:v.scatter!==20)return {pass:false,reason:twist?'Use a nut factor spread of ±10% through ±20%.':'Keep the original ±20% nut factor spread.'}
-      const z=mountSweep(v)
-      if(z.weak.remaining<500-1e-8)return {pass:false,reason:'The low-preload end leaves too little clamp. Compare a higher tightening torque with a different load fraction.'}
-      if(transitionGap(z.strong.peak,360e6)>0)return {pass:false,reason:'Peak tensile stress is too high at the strongest tightening. Check the nut factor spread before increasing torque.'}
-      if(transitionGap(z.worst.index,.7)>0)return {pass:false,reason:'The fatigue index is too high. Decide whether the mean or amplitude consumes the larger share.'}
+      const z=mountSweep(v),limits=mountLimits(z)
+      if(limits.lowClamp)return {pass:false,reason:'The low-preload end leaves too little clamp. Compare a higher tightening torque with a different load fraction.'}
+      if(limits.highStress)return {pass:false,reason:'Peak tensile stress is too high at the strongest tightening. Check the nut factor spread before increasing torque.'}
+      if(limits.highIndex)return {pass:false,reason:'The fatigue index is too high. Decide whether the mean or amplitude consumes the larger share.'}
       return {pass:true,reason:`Across the interval, minimum clamp is ${fmt(z.weak.remaining/1000,4)} kN, peak stress ${fmt(z.strong.peak/1e6,3)} MPa and worst U ${fmt(z.worst.index,5)}.`}
     }
   }

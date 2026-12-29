@@ -1,4 +1,6 @@
 import {withChecks} from './checks/attach'
+import variations from './checks/variations10'
+import reviews from './checks/reviews10'
 import checks from './checks/ch10'
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
@@ -684,4 +686,4 @@ const network=book(pumpRef,curveRule,{
     'One branch carries two thirds of its former rate. Its head loss drops to (2/3)² = 4/9 of the old value. All branches share this same header head difference.')),
 })
 
-export default withChecks({'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter,checks)
+export default withChecks({'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter,checks,variations,reviews)

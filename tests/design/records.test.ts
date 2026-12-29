@@ -9,6 +9,8 @@ import {
   address,
   chapterLedger,
   blank,
+  bindDecision,
+  draftProposal,
   draftKey,
   history,
   inspectSaved,
@@ -35,6 +37,8 @@ const content = (e: Evaluation): Draft => ({
   test: 'Measure tension through one cycle.',
   checked: true,
   basis: { ...e.a.values },
+  proposalVersion: e.edition,
+  ...(e.edition === 2 ? { candidate: { ...e.b.values } } : {}),
   answer: { choice: e.preferred, numeric: String(e.quantity.target), probe: e.probe.correct },
 })
 const row = <T>(key: string, value: T, at = 1000): Entry<T> => ({ key, value, at, rev: 'version-' + at })
@@ -82,7 +86,7 @@ test('only an actual passing design can earn the evidence point, even when a rej
   forged.assessment!.feasible = true
   assert.equal(stats(forged).points, 0)
   assert.equal(
-    stats(snap(o, 'checks', { ...blank(), answer: p.answer, basis: p.basis, supported: true })).points,
+    stats(snap(o, 'checks', { ...blank(), answer: p.answer, basis: p.basis, supported: true, proposalVersion: p.proposalVersion, candidate: p.candidate })).points,
     2,
   )
 })
@@ -232,7 +236,12 @@ test('strict optional evidence fields round-trip in a guest archive and reject c
     'bad',
     [],
     {},
-    { ...grade, version: 2 },
+    { ...grade, version: 3 },
+    { ...grade, version: 1 },
+    { ...grade, candidate: undefined },
+    { ...grade, candidate: grade.values },
+    { ...grade, candidate: { bad: 2 } },
+    { ...grade, candidate: { ...grade.values, torque: Infinity } },
     { ...grade, values: { bad: NaN } },
     { ...grade, values: {} },
     { ...grade, values: { '1': 1 } },
@@ -366,4 +375,88 @@ test('a corrected fixed setting leaves the old stage decision on file beside the
   ])
   assert.equal(JSON.stringify(old),text)
   assert.equal(standing(r,[restored]).original,false)
+})
+
+test('a split delay of 4.95 ms keeps its 4.94 ms partner in an old draft and in the saved review', async () => {
+  const r = await loadRig('07-04')
+  const values = { ...r.challenge!.answer, delay: 4.95 }
+  const before = evaluate(r, values, false, 1)
+  const now = evaluate(r, values)
+  assert.equal(before.b.values.delay, 4.94)
+  assert.equal(now.b.values.delay, 4.96)
+  assert.equal(before.preferred, 'b')
+  assert.equal(now.preferred, 'a')
+  assert.ok(before.a.feasible && before.b.feasible && now.b.feasible)
+  const { proposalVersion, candidate, ...old } = content(before)
+  assert.equal(proposalVersion, 1)
+  assert.equal(candidate, undefined)
+  const key = draftKey(r.id, false)
+  const view = (draft: Draft, v: Values) => {
+    const d = draftProposal(r, draft, v, false)
+    return evaluate(r, v, false, d.edition, d.candidate)
+  }
+  const v = before.a.values
+  assert.ok(validPayload(key, old))
+  assert.equal(view(old, v).edition, 1)
+  assert.equal(view(old, v).b.values.delay, 4.94)
+  assert.equal(view(old, { ...v, delay: 4.96 }).edition, 2)
+  assert.equal(view(old, v).edition, 1)
+  assert.equal(readDraft(old, v, view(old, v)).answer.choice, 'b')
+  assert.ok(readDraft(old, v, now).stale)
+  assert.deepEqual(readDraft(old, v, now).answer, emptyDecision())
+  const entered = bindDecision(old, before, old.answer!)
+  assert.equal(view(entered, v).edition, 1)
+  assert.ok(validPayload(key, entered))
+  const first = snapshot(before, old, 'first', 'one', r.id, 'Corner')
+  const fresh = bindDecision(blank(), now, content(now).answer!)
+  assert.ok(validPayload(key, fresh))
+  assert.equal(view(fresh, v).edition, 2)
+  assert.equal(view(fresh, v).b.values.delay, 4.96)
+  const second = snapshot(now, fresh, 'second', 'two', r.id, 'Corner')
+  const archive = { app: 'mechanical-mastery', schema: 2, entries: [entry(first), entry(second, 2000), row(key, fresh)] }
+  const imported = parseArchive(JSON.stringify(archive))
+  const items = history(r, imported.slice(0, 2) as Entry<Review>[], [])
+  const [a, b] = items.map((item) => inspectSaved(r, item))
+  for (const [saved, ev] of [[a, before], [b, now]] as const) {
+    assert.deepEqual(saved.assessment, saved.record.assessment)
+    assert.equal(saved.assessment!.version, ev.edition)
+    assert.deepEqual(saved.evaluation.b.values, ev.b.values)
+    assert.ok(saved.assessment!.comparison && saved.assessment!.calculation && saved.assessment!.tested)
+    assert.deepEqual(replayChanges(saved), [])
+    assert.equal(standing(r, [saved]).points, 2)
+  }
+  assert.ok(reflects(a, old, before))
+  assert.ok(!reflects(a, old, now))
+  assert.ok(!reflects(b, fresh, before))
+  assert.ok(reflects(b, fresh, now))
+  assert.ok(!validPayload(key, { ...fresh, proposalVersion: 3 }))
+  assert.ok(!validPayload(key, { ...fresh, candidate: undefined }))
+  assert.ok(!validPayload(key, { ...fresh, proposalVersion: 1 }))
+  const invalidControls: Values[] = [{ mass: 0.25 }, { delay: 1e9 }, { profile: 45 }]
+  for (const invalid of invalidControls) {
+    const bad = { ...now.b.values, ...invalid }
+    const malformed = { ...fresh, candidate: bad }
+    assert.equal(draftProposal(r, malformed, v, false).candidate, undefined)
+    assert.ok(readDraft(malformed, v, view(malformed, v)).stale)
+    const assessment = { ...second.assessment!, version: 2 as const, candidate: bad }
+    assert.deepEqual(history(r, [entry({ ...second, assessment })], []), [])
+  }
+})
+
+test('a saved pair of controls survives later changes to the proposed comparison', async () => {
+  const r = await loadRig('07-04')
+  const current = evaluate(r, { ...r.challenge!.answer, delay: 4.95 })
+  const archived = evaluate(r, current.a.values, false, 2, { ...current.a.values, delay: 4.93 })
+  const previous = snapshot(archived, content(archived), 'pair', 'old', r.id, 'Timing')
+  const replay = inspectSaved(r, history(r, [entry(previous)], [])[0])
+  assert.equal(replay.evaluation.b.values.delay, 4.93)
+  assert.deepEqual(replay.assessment, previous.assessment)
+  const { storage, id, data } = desk('design', 'false')
+  const a = commitReview(storage, archived, content(archived), r.id, 'Old', id)
+  assert.ok('error' in a)
+  const b = commitReview(storage, current, content(current), r.id, 'New', id, a.pending)
+  assert.ok('saved' in b)
+  assert.notEqual(b.saved.record.run, a.pending.record.run)
+  assert.equal(b.saved.assessment?.candidate?.delay, 4.96)
+  assert.equal(data.size, 3)
 })

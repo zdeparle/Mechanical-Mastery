@@ -107,3 +107,58 @@ test('a historical pass and the latest stage calculation remain distinguishable 
   await p.reload()
   await expect(comparison.getByRole('cell')).toHaveText(['Pass','Revise'])
 })
+
+test('an earlier printer draft keeps the original comparison while new trials use the new one', async ({page:p}) => {
+  const r = await loadRig('07-04')
+  const e = evaluate(r, { ...r.challenge!.answer, delay: 4.95 }, false, 1)
+  const old = { ...blank(), basis:e.a.values, answer:{ choice:'b', numeric:'2.534 µm', probe:'b' } }
+  const state = { values:e.a.values, t:1, view:'machine', baseline:null, baselineTitle:'', explode:0, azimuth:24 }
+  const entries = [
+    {key:'draft-review:07-04:0',value:old},
+    {key:'challenge:07-04',value:state},
+  ].map((entry,i)=>({...entry,at:Date.UTC(2026,1,10),rev:'saved-proposal-'+i}))
+  await p.setViewportSize({width:360,height:780})
+  await p.goto('/settings')
+  await p.getByLabel('Progress export').setInputFiles({
+    name:'old-draft.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({app:'mechanical-mastery',schema:2,entries})),
+  })
+  await press(p,'Merge work')
+  await expect(p.locator('#data')).toContainText('2 records')
+  await p.goto('/challenge/07-04#working-design')
+  const quantity = p.locator('input[name="design-number"]')
+  const choose = p.locator('select[name="design-choice"]')
+  const proposed = p.locator('[id$="-proposal"]')
+  await expect(proposed).toHaveText('Split delay 4.94 ms')
+  await expect(choose).toHaveValue('b')
+  await expect(quantity).toHaveValue('2.534 µm')
+  await edit(p,'Split delay','4.96')
+  await expect(choose).toHaveValue('')
+  await edit(p,'Split delay','4.95')
+  await expect(choose).toHaveValue('b')
+  await quantity.fill('2.5336 µm')
+  await p.reload()
+  await expect(proposed).toContainText('4.94 ms')
+  await press(p,'Test & save design')
+  await expect(p.getByText('Evidence checks · 3/3',{exact:true})).toBeVisible()
+  const href = await p.getByRole('link',{name:'Replay this submission'}).getAttribute('href')
+  await edit(p,'Split delay','4.96')
+  await choose.selectOption('a')
+  await edit(p,'Split delay','4.95')
+  await expect(proposed).toHaveText('Split delay 4.96 ms')
+  await expect(quantity).toHaveValue('')
+  await choose.selectOption('a')
+  await quantity.fill('4.985 µm')
+  await p.locator('select[name="design-probe"]').selectOption('b')
+  await p.reload()
+  await press(p,'Test & save design')
+  await expect(p.getByText('Evidence checks · 3/3',{exact:true})).toBeVisible()
+  await p.goto(href!)
+  await expect(p.locator('#design-replay')).toBeFocused()
+  await expect(p.getByText('B follows the original comparison for these settings.')).toBeVisible()
+  await expect(p.getByText(/B · Split delay 4.94 ms/)).toBeVisible()
+  await expect(choose).toHaveValue('a')
+  await expect(quantity).toHaveValue('4.985 µm')
+  await expect(proposed).toHaveText('Split delay 4.96 ms')
+  await fit(p)
+})

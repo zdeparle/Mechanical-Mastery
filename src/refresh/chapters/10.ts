@@ -23,8 +23,8 @@ export default [
   },
   {
     id: '10-02',
-    connection: 'A branch meter might display liters per minute while a collection test counts milliliters each second. Convert the volume and the clock in opposite directions.',
-    example: 'A steady stream delivers 1.2 L/min. How many milliliters pass in a second?',
+    connection: 'A flow meter reports volume divided by time. When two meters use different units, compare how much liquid each would measure over the same interval.',
+    example: 'A steady stream delivers 1.2 L/min. What flow in mL/s should a second meter report?',
     steps: [
       'In one minute, 1.2 L is 1200 mL. The volume unit got smaller so its count grew.',
       'Share the 1200 mL over 60 s. The rate is 20 mL/s.',
@@ -71,7 +71,7 @@ export default [
     ],
     prompt: 'Pump head minus required head falls continuously and strictly with flow. It equals +1.4 m at 8 L/min, −0.2 m at 10 L/min and −1.6 m at 12 L/min. Bisect the tightest bracket from these readings. What flow should you try next?',
     unit: 'L/min', answer: 9, tolerance: 0.01, domain: 'positive',
-    range: [8, 10], scale: 'Only the first two flows give residuals of opposite sign. The next midpoint must be inside their interval.',
+    range: [8, 10], scale: 'The first and last readings bracket a zero. The middle reading has the same sign as the last one, so the lower half alone still brackets the zero. Bisect that narrower interval.',
     hint: 'First discard the end of the range that shares a sign with the middle reading. Average the remaining flow values.',
     mistakes: [
       [10, 'That bisects the original range. The middle reading already tells you which half to keep.'],

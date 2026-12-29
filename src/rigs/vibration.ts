@@ -203,7 +203,11 @@ const ghost=measurementRig({
         plot('Steady periodic test','Drive frequency','Hz','Amplitude','mm',[pointSeries('Filtered drive',amplitudeSweep(v,q)),pointSeries('Unfiltered drive',amplitudeSweep(v,native))],v.frequency),
         plot('Periodic motion after settling','Time','ms','Offset','mm',[series('Steady motion',0,100,ms=>1000*drive.at(ms/1000),400)],time*1000)],
       description:`The corner command adds ${fmt(1000*q.delay,3)} ms and leaves at most ${fmt(1000*q.residual,6)} mm of residual vibration. The separate ${fmt(v.frequency)} Hz force produces ${fmt(drive.amplitude*1000,5)} mm steady amplitude.`,
-      feedback:v.profile===0?'Compare the unfiltered peak with the free oscillation frequency. A split command can reduce ringing by cancelling the first oscillation.':v.profile===1?'Equal steps ignore the decay before the second step. Compare the residual with a compensated pair at the same delay.':q.residual>.000006?'Move the delay toward half a damped period. Check how much the first step has decayed when the second arrives.':'The first mode nearly cancels after the second command. Check the steady periodic result separately and repeat with a heavier head.'
+      feedback:v.profile===0?'Compare the unfiltered peak with the free oscillation frequency. A split command can reduce ringing by cancelling the first oscillation.':
+        v.profile===1?'Equal steps ignore the decay before the second step. Compare the residual with a compensated pair at the same delay.':
+        transitionGap(q.residual,.000006,.0004)>0?'Move the delay toward half a damped period. Check how much the first step has decayed when the second arrives.':
+        Math.cos(q.wd*q.delay)>0?`The two vibrations reinforce here. The first has already decayed and the second step is only ${fmt(q.second*100,2)}% of the move. Try a shorter delay near half a damped period.`:
+        'The two step responses oppose each other. Check the steady periodic result separately and repeat with a different head mass.'
     }
   },
   challenge:{

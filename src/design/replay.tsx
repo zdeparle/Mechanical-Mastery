@@ -287,6 +287,9 @@ export function Replay({
         <small>
           {shortDate(saved.at)} · {ev.a.feasible ? 'Meets the constraints' : 'Needs revision'}
         </small>
+        {s && <small>{s.version === 1
+          ? 'B follows the original comparison for these settings.'
+          : 'This review uses both setups as saved.'}</small>}
         <ChangedResult saved={saved}/>
         <p>{d.twist ? rig.challenge!.twist : rig.challenge!.brief}</p>
         {d.twist && (

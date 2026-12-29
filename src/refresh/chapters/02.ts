@@ -3,16 +3,16 @@ import type {MathCase} from '../catalog'
 export default [
   {
     id: '02-01',
-    connection: 'A controller stores only a few readings. Along a straight segment, a fraction of the elapsed time accounts for the same fraction of the change.',
+    connection: 'Two position readings alone leave many possible paths between them. If position varies linearly with time, a fraction of the elapsed time gives the same fraction of the position change. This is linear interpolation.',
     example: 'A sensor rises linearly from 8 mm at 40 ms to 20 mm at 100 ms. What does it read at 55 ms?',
     steps: [
       'Start the clock at the first reading. The requested instant is (55 − 40) ÷ (100 − 40) = 1/4 of the way across.',
       'Add that fraction of the rise to the starting height. The reading is 8 mm + (20 − 8) mm ÷ 4 = 11 mm.',
     ],
-    prompt: 'A straight segment joins a position of 46 mm at 20 ms to 16 mm at 100 ms. Find the position at 50 ms.',
+    prompt: 'Position decreases linearly from 46 mm at 20 ms to 16 mm at 100 ms. Find the position at 50 ms.',
     unit: 'mm', answer: 34.75, tolerance: 0.01,
     range: [31, 39], scale: 'The sample is just before the midpoint in time. On this falling line the reading should be a little above the midpoint of the two positions.',
-    hint: 'Use the time since 20 ms as the numerator. The change in position points downward on this graph.',
+    hint: 'How much of the interval has elapsed since 20 ms? Apply that fraction to the signed position change, keeping the decrease negative.',
     mistakes: [
       [31, 'Half the final timestamp is not halfway along this segment. Subtract the first timestamp at both ends.'],
       [-11.25, 'That is the change from the first position. The requested reading includes the starting position.'],
@@ -23,7 +23,7 @@ export default [
   },
   {
     id: '02-02',
-    connection: 'A local rate estimate can use one reading on either side of an instant. Count the time across the entire window.',
+    connection: 'Choose two velocity readings equally far in time from the instant of interest. The average slope over that window estimates the local acceleration. What happens between the samples determines how close the estimate is.',
     example: 'Velocity reads +1.0 m/s at 0.1 s before a trigger and +1.8 m/s at 0.1 s after it. What is the centered rate of change?',
     steps: [
       'The readings are 0.1 s + 0.1 s = 0.2 s apart. The trigger divides this interval in half.',
@@ -36,9 +36,10 @@ export default [
     mistakes: [
       [-6, 'Using a single half-window doubles the slope. Travel across both halves of the interval.'],
       [-0.003, 'That number fits a change per millisecond. To report change per second, express the window in seconds.'],
+      [3, 'Both velocities are positive. The later reading is smaller. Subtract the earlier reading from the later one to keep the sign of the acceleration.'],
     ],
     solution: 'The interval is 80 ms = 0.080 s. The velocity change is 0.48 − 0.72 = −0.24 m/s. Their quotient is −3 m/s².',
-    verify: 'This is an average across the window. It gives the exact local acceleration on a straight velocity segment. A corner at the mark may have two different slopes.',
+    verify: 'This is the average acceleration across the window. It also gives the local acceleration on a straight velocity segment. At a sharp corner the two sides have different slopes, so there is no single instantaneous acceleration at that point.',
     reference: {label: 'OpenStax Calculus I §3.4, rates of change', url: 'https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change'},
   },
   {
@@ -64,18 +65,19 @@ export default [
   {
     id: '02-04',
     connection: 'A controller setting must satisfy every limit at once. Convert each limit into an interval for the same unknown, then keep the overlap.',
-    example: 'An 11 s move includes a pause of at least 2 s. Travel takes at least 7 s. What pause durations fit?',
+    example: 'An 11 s cycle consists entirely of a pause and a move. The pause takes at least 2 s and travel needs at least 7 s. Which pause durations fit?',
     steps: [
       'Call the pause p. Travel time is 11 s − p, so 11 s − p ≥ 7 s. Subtracting 11 s gives −p ≥ −4 s.',
       'Reverse the inequality when multiplying both sides by −1. The pause must satisfy 2 s ≤ p ≤ 4 s.',
     ],
     prompt: 'A fixed 18 s cycle consists only of a pause followed by travel. The pause must last from 3 to 8 s inclusive. Travel needs at least 11.5 s. What is the longest allowed pause?',
     unit: 's', answer: 6.5, tolerance: 0, domain: 'positive',
-    range: [5, 8], scale: 'Travel uses nearly two thirds of the cycle. A pause close to one third should fit.',
+    range: [5, 8], scale: 'Travel takes nearly two thirds of the cycle, leaving about a third for the pause. To check feasibility, test the travel minimum as well as both pause limits.',
     hint: 'Write travel time as total time minus pause. Compare the upper bound this gives with the stated pause cap.',
     mistakes: [
       [8, 'That satisfies the pause cap alone. Check how much travel time would be left.'],
       [3, 'That is the shortest permitted pause. Increase it until a limit just binds.'],
+      [11.5, 'That is the time reserved for travel. Subtract it from the full cycle to see how much time remains for the pause.'],
     ],
     solution: 'From 18 s − p ≥ 11.5 s, the pause p is at most 6.5 s. Intersecting with 3 to 8 s leaves 3 to 6.5 s. The maximum is 6.5 s.',
     verify: 'The longest pause leaves exactly 11.5 s for travel. Any longer would violate the travel condition.',

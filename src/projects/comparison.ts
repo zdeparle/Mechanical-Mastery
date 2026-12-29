@@ -151,13 +151,39 @@ export function compareDesign(
       }),
     ]
   })
+  // The return can suppress ringing after the tool has already marked
+  // the face. Keep that separate observation alongside the graded limits.
+  const surface = c.id === 'ghost' && (c.revised || baseline.revised)
+  if (surface) {
+    for (const [label, key] of [
+      ['First edge envelope (mm)', 'leadingResidual'],
+      ['Largest absolute face error (mm, ungraded)', 'faceError'],
+      ['Tool height there (mm)', 'faceHeight'],
+    ]) {
+      cells.push([
+        label,
+        ...experiments.map((r) => {
+          const m = r.result.find((item) => item.key === key)
+          if (m) return number(m.value, 6)
+          // Only the original wide stroke has no trailing edge.
+          return key === 'leadingResidual' ? number(row(r, 'residual').value, 6) : 'Wide stroke'
+        }),
+      ])
+    }
+  }
   cells.push(['Limits to review', ...experiments.map(combined)])
   const a = baseline.revised ? 'revised' : 'original'
   const b = c.revised ? 'revised' : 'original'
   const controls = changedControls(c, baseline.values, current)
-  const note = changedBrief
+  let note = changedBrief
     ? `The baseline uses the ${a} brief. The middle column tests its unchanged settings under the ${b} brief. Compare the last two columns to isolate your decisions.`
     : `Both tests use the ${b} brief. The row of limits checks the entire test, including the parts outside the paused frame.`
+  if (surface) {
+    if (changedBrief) note += ' The wide stroke isolates the first edge.'
+    note += ' Check the 0.400 mm face from 6 ms until just before the return at 13 ms. The return can quiet the tool after it has already marked the surface.'
+    if (!current.profile || !baseline.values.profile)
+      note += ' A single step has no spacing. Compare command durations instead.'
+  }
   const change = changedBrief
     ? c.id === 'rover'
       ? `With the same rail, ${delta(before, held, 'stress', 'peak stress')} when the acceleration changes.`
@@ -179,6 +205,10 @@ export function compareDesign(
             ? `${delta(held, report, 'rms', 'Fit error')}. The release estimate leaves the physical tool and drive command unchanged.`
             : `For the same stroke, ${delta(held, report, 'residual', 'the residual')}. ${delta(held, report, 'settle', 'Settling time')}.`
           : `In the same studio, ${delta(held, report, 'power', 'fan power')}. ${delta(held, report, 'margin', 'Thermal margin')}.`
+  const changedDrive = controls.some((item) => !item.key.startsWith('fit'))
+  const face = surface && c.revised && changedDrive
+    ? ' ' + delta(held, report, 'faceError', 'The largest face error') + '.'
+    : ''
   const data: Table = table('Design evidence', headers, cells, note)
-  return { before, held, changedBrief, change, result, data, controls }
+  return { before, held, changedBrief, change, result: result + face, data, controls }
 }

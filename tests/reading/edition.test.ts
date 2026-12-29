@@ -46,6 +46,10 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert.equal(e.design?.briefs.length??0,id.endsWith('-04')?2:0)
     for(const brief of e.design?.briefs??[]){
       assert(brief.example.feasible)
+      assert.equal(brief.proposalEdition,2)
+      assert(brief.adjustment.prompt && brief.adjustment.lesson)
+      assert(brief.adjustment.marks>brief.adjustment.passing.length)
+      assert(brief.adjustment.passing.length===0||brief.adjustment.passing.includes(brief.adjustment.inspect))
       assert(brief.example.margins.every(m=>m.remaining>=0))
       assert(brief.proposal.readings.every(r=>Number.isFinite(r.value)))
       assert(brief.test.options[brief.test.correct][1])

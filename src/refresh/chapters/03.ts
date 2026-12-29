@@ -3,19 +3,20 @@ import type {MathCase} from '../catalog'
 export default [
   {
     id: '03-01',
-    connection: 'The cable points along an inclined line on the sled. Divide each leg of its direction triangle by the diagonal to get a fraction of the pull.',
+    connection: 'A straight, taut cable pulls along its own line. Divide each signed offset by the cable length to get the fraction of force in that direction. Neither component can exceed the whole pull in magnitude.',
     example: 'A 35 N pull points 3 squares right for every 4 squares up on a square grid. What is the upward component?',
     steps: [
       'The direction triangle has a diagonal of √(3² + 4²) = 5 squares. Four fifths of the diagonal corresponds to the vertical leg.',
       'Multiply the pull by that fraction. Upward force is (4/5)(35 N) = 28 N.',
     ],
-    prompt: 'A cable pulls with 65 N toward an anchor 12 cm left and 5 cm above its attachment. Find the horizontal component of the force on the attachment, taking right as positive.',
+    prompt: 'A straight cable pulls with 65 N toward an anchor 12 cm left and 5 cm above its attachment in the same vertical plane. Find the horizontal component of the force on the attachment, taking right as positive.',
     unit: 'N', answer: -60, tolerance: 0.01,
     range: [-65, -50], scale: 'The cable points mostly left. Its horizontal component is negative and slightly smaller in magnitude than the full pull.',
     hint: 'Use the signed horizontal offset divided by the straight cable length. The two lengths must use the same unit.',
     mistakes: [
       [25, 'The short upward leg gives the vertical force. Follow the longer leg toward the left.'],
       [60, 'That size fits the horizontal leg. The cable pulls the attachment toward the anchor. Which sign points that way?'],
+      [-156, 'The ratio of the two legs compares the force components. To find one component as a fraction of the whole pull, divide by the cable length.'],
     ],
     solution: 'The diagonal is √(12² + 5²) = 13 cm. The horizontal fraction is −12/13. Multiplying by 65 N gives −60 N.',
     verify: 'The upward component is 25 N. Combining the perpendicular components recovers the 65 N pull.',
@@ -23,7 +24,7 @@ export default [
   },
   {
     id: '03-02',
-    connection: 'A force probe may have both a scale factor and a zero offset. Undo the offset before converting its reading to the force in the motion equation.',
+    connection: 'A probe can read a nonzero count when unloaded. Subtract that reading first. The remaining counts represent the force, and the sensitivity tells you how many counts correspond to each newton.',
     example: 'A probe adds 3 counts to a signal of 4 counts per newton. What force produced a reading of 23 counts?',
     steps: [
       'At zero force the probe still reads 3 counts. Remove that offset to leave 23 − 3 = 20 counts.',
@@ -36,6 +37,7 @@ export default [
     mistakes: [
       [-61/6, 'That ratio treats the probe as if it read zero with no load. First find the difference from the unloaded reading.'],
       [-68/6, 'Removing a negative offset adds its magnitude. Put the unloaded reading in parentheses before subtracting.'],
+      [-54, 'This is the signal change in counts. Divide by the sensitivity in counts per newton to recover the force.'],
     ],
     solution: 'The load changes the signal by −61 − (−7) = −54 counts. Divide by 6 counts/N to obtain −9 N.',
     verify: 'Run the calibration forward. A force of −9 N adds −54 counts to the initial −7 and recovers the observed −61.',
@@ -43,7 +45,7 @@ export default [
   },
   {
     id: '03-03',
-    connection: 'At fixed mass, kinetic energy follows speed squared. Comparing two runs as a ratio removes the unknown mass.',
+    connection: 'For a sled moving without rotation, kinetic energy is ½mv², where m is mass and v is speed. If the load stays the same, the mass and the factor of one half cancel in a ratio of two energies.',
     example: 'A sled increases speed from 2 to 3 m/s without changing mass. By what factor does its kinetic energy change?',
     steps: [
       'Divide the final speed by the initial speed. The ratio is 3/2 and carries no unit.',
@@ -59,12 +61,12 @@ export default [
       [0.36, 'A bare number in this box is a percent. Convert a fraction to percent or append the unit “ratio”.'],
     ],
     solution: 'The speed ratio is 0.60. The energy ratio is 0.60 × 0.60 = 0.36, or 36% of the previous energy.',
-    verify: 'For a speed fraction between zero and one, squaring reduces it further. The remaining energy fraction is smaller than the speed fraction.',
+    verify: 'A speed fraction between zero and one shrinks when squared. Adding cargo for the second run would also change the mass. The speed fraction alone would then be insufficient.',
     reference: {label: 'OpenStax University Physics I §7.3, work and energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem'},
   },
   {
     id: '03-04',
-    connection: 'A force plateau that lasts twice as long contributes twice as much to the time average. Give every millisecond the same weight.',
+    connection: 'Multiply each constant force by the time it acts. The resulting signed area under the force trace is an impulse. The mean force delivers the same total impulse over the full interval.',
     example: 'A brake applies 30 N for 2 ms and then 10 N for 6 ms in the same direction. What is the mean force magnitude over both intervals?',
     steps: [
       'The areas are (30 N)(2 ms) = 60 N·ms and (10 N)(6 ms) = 60 N·ms. The shorter stage contributes just as much as the longer one.',
@@ -77,9 +79,10 @@ export default [
     mistakes: [
       [-16, 'An equal average of the two heights gives each stage the same duration. Compare the widths of the plateaus.'],
       [-48, 'The signed sum still has units of force times time. Divide by the total time.'],
+      [16, 'That is the time average of the magnitudes. The two forces point opposite ways, so their impulses partly cancel in the signed mean.'],
     ],
     solution: 'The signed areas are −120 and +72 N·ms. Their sum is −48 N·ms over 12 ms. Dividing gives −4 N.',
-    verify: 'A constant −4 N for the same 12 ms gives the identical signed area. The peak force still differs.',
+    verify: 'A constant −4 N for the same 12 ms gives the identical signed impulse. Its peak magnitude is smaller. Matching the impulse leaves the peak load undetermined.',
     reference: {label: 'OpenStax University Physics I §9.2, impulse and collisions', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions'},
   },
 ] satisfies MathCase[]

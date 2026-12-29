@@ -56,9 +56,9 @@ export function cylinder(v:Values,t=1) {
   choiceIndex(v.valve,1)
   range(t)
   const V=lerp(V0,positive(v.volume)*1e-3,t),T=lerp(T0,positive(v.temperature),t)
-  const n=v.valve?ideal(N,T0,V0)*V/(R*T):N
-  const p=ideal(n,T,V)
-  return {V,T,p,n,gauge:p-positive(v.surroundings)*1000}
+  const p=v.valve?ideal(N,T0,V0):ideal(N,T,V)
+  const n=v.valve?p*V/(R*T):N
+  return {V,T,p,n,gauge:transitionGap(p,positive(v.surroundings)*1000)}
 }
 const piston=measurementRig({
   id:'09-01',title:'What stays inside the cylinder?',
@@ -77,11 +77,14 @@ const piston=measurementRig({
   counterexample:'A larger cylinder can have unchanged pressure even with its valve shut. Doubling absolute temperature and volume together keeps their ratio unchanged.',
   solve:(v,t)=>{
     const z=cylinder(v,t),at=(u:number)=>cylinder(v,u)
+    const change=transitionGap(z.n,N),amount=Math.abs(change)
     return {
-      metrics:[metric('p','Absolute pressure','kPa',z.p/1e3,4),metric('gauge','Gauge pressure','kPa',z.gauge/1e3,4),metric('n','Gas inventory','mol',z.n,6),metric('change','Change in inventory','mol',z.n-N,6),metric('volume','Volume','L',z.V*1000,4),metric('temperature','Temperature','K',z.T,3)],
+      metrics:[metric('p','Absolute pressure','kPa',z.p/1e3,4),metric('gauge','Gauge pressure','kPa',z.gauge/1e3,4),metric('n','Gas inventory','mol',z.n,6),metric('change','Change in inventory','mol',change,6),metric('volume','Volume','L',z.V*1000,4),metric('temperature','Temperature','K',z.T,3)],
       plots:[pv(states(at),z,states(u=>cylinder({...v,valve:1-v.valve},u))),plot('Amount inside the boundary','Path completed','%','Gas','mol',[series('In cylinder',0,100,x=>at(x/100).n)],100*t)],
       description:`At ${fmt(z.V*1000,4)} L and ${fmt(z.T,3)} K the ${v.valve?'regulated':'sealed'} cylinder contains ${fmt(z.n,6)} mol at ${fmt(z.p/1e3,4)} kPa absolute. Gauge pressure is ${fmt(z.gauge/1e3,4)} kPa.`,
-      feedback:v.valve?Math.abs(z.n-N)<1e-9?'No net gas exchange is required at this state. Compare volume and absolute temperature ratios.':`The regulator has ${z.n>N?'added':'removed'} ${fmt(Math.abs(z.n-N),6)} mol to hold the starting pressure.`:z.gauge<0?'The gas is below outside pressure. The actuator holds the piston there, and the absolute pressure remains positive.':'The sealed charge keeps every mole. Compare the temperature ratio with the volume ratio to predict pressure.'
+      feedback:v.valve?change===0?'No net gas exchange is required at this state. Compare volume and absolute temperature ratios.':`The regulator has ${change>0?'added':'removed'} ${amount<5e-7?amount.toExponential(2):fmt(amount,6)} mol to hold the starting pressure.`:
+        z.gauge===0?'The gas pressure matches the outside pressure. The gauge reads zero and the absolute pressure is positive.':
+        z.gauge<0?'The gas is below outside pressure. The actuator holds the piston there, and the absolute pressure remains positive.':'The sealed charge keeps every mole. Compare the temperature ratio with the volume ratio to predict pressure.'
     }
   }
 })
@@ -123,7 +126,7 @@ const paths=measurementRig({
       metrics:readings(z),
       plots:[plot('Three pressure paths','Volume','L','Pressure','kPa',curves,z.V*1000),account(states(u=>gasProcess(v,u)),t)],
       description:`${labels[v.process]} path. The gas occupies ${fmt(z.V*1000,4)} L at ${fmt(z.T,3)} K. ${transfers(z)}`,
-      feedback:Math.abs(z.V-V0)<1e-12?'All three paths begin at the same point. Increase or reduce the volume to separate them.':v.process===2?z.W>0?'With no incoming heat, expansion work comes from stored energy. The gas cools.':'Compression raises stored energy by the work supplied to the insulated gas.':v.process===0?'At constant temperature, an ideal gas keeps its internal energy. Its signed heat and work are equal.':'Pressure stays constant. The signed work equals the rectangular area, and the gas temperature tracks the volume.'
+      feedback:transitionGap(z.V,V0)===0?'All three paths begin at the same point. Increase or reduce the volume to separate them.':v.process===2?z.W>0?'With no incoming heat, expansion work comes from stored energy. The gas cools.':'Compression raises stored energy by the work supplied to the insulated gas.':v.process===0?'At constant temperature, an ideal gas keeps its internal energy. Its signed heat and work are equal.':'Pressure stays constant. The signed work equals the rectangular area, and the gas temperature tracks the volume.'
     }
   }
 })

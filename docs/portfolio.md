@@ -42,3 +42,7 @@ MM_TEST_URL=http://127.0.0.1:5274 npm run e2e -- tests/browser/portfolio.spec.ts
 ```
 
 The fixtures exercise all three projects, both briefs, older archive fields, equivalent quantities, mismatched routes, unavailable records, a revision arriving before its original, and draft changes in both sync orders. Browser tests use temporary local profiles. They do not establish production account availability or verify a physical installation.
+
+## Reviewing the first submission from a revision
+
+Open the original responses in a revised project. The saved copy retains the design, explanation, typed calculation and tradeoff. The review reconstructs the original questions, choices and units using that brief, and checks the first four points again. It does not manufacture a separate attempt or a replay position when the first submission is missing. In an editable revision, inspecting the earlier settings preserves the answers to the changed brief. A submitted review remains read-only.

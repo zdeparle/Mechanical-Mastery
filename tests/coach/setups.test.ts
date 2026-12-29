@@ -89,3 +89,21 @@ test('worked comparisons use consistent units and separate a standard uncertaint
   const studs=(await guideFor('08-02'))!.probes.find(p=>p.topic==='gauge')!
   for(const L of [30,60])assert(studs.explanation.includes(String(L*400/1000)))
 })
+
+test('a shared topic can require different engineering checks in the same skill',async()=>{
+  const topic=async(skill:string,slot:Slot,setup:Item['setup'],pattern:string)=>pick({skill,slot,setup},pattern)
+  assert.equal(await topic('08-01','apply','alternate','constraint'),'gear-window')
+  assert.equal(await topic('08-01','debug','alternate','event'),'tooth-rate')
+  assert.equal(await topic('09-01','exit','alternate','boundary'),'electric-work')
+  assert.equal(await topic('09-01','mixed','workshop','boundary'),'thermometers')
+  assert.equal(await topic('10-03','concept','workshop','elevation'),'pressure-rise')
+  assert.equal(await topic('10-03','debug','alternate','work'),'shaft-head')
+  assert.equal(await topic('12-04','debug','workshop','validation'),'mesh')
+  // An explicitly tagged answer still takes its ordinary route in an earlier form.
+  assert.equal(await topic('12-04','debug','primary','validation'),'validation')
+  const wheel=(await guideFor('08-01'))!.probes.find(p=>p.topic==='tooth-rate')!
+  const {settings,reading}=trialReading(await loadRig('08-01'),wheel)
+  const contactRate=settings.speed*settings.driver/60
+  assert(Math.abs(Math.abs(reading.value)*settings.driven/60-contactRate)<1e-10)
+  assert.equal(wheel.right,String(contactRate))
+})
