@@ -1,4 +1,5 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises'
+import {publishEdition} from './text-edition'
 import {createHash} from 'node:crypto'
 
 type Chunk={file:string,imports?:string[],css?:string[],assets?:string[]}
@@ -24,11 +25,11 @@ export async function buildOffline(source:string){
   const readers=(await readdir('dist/films')).filter(p=>/^\d\d-0[1-4]\.read\.json$/.test(p)).map(s=>'/films/'+s)
   const core=await readFile('scripts/service-worker.js','utf8')
   const hash=createHash('sha256').update(JSON.stringify(files)).update(core)
-  for(const f of readers)hash.update(await readFile('dist'+f))
-  hash.update(await readFile('dist/handbook.json')).update(policy).update(source)
+  const textFiles=await publishEdition(await readFile('dist/handbook.json','utf8'),readers)
+  hash.update(JSON.stringify(textFiles)).update(policy).update(source)
   const revision=hash.digest('hex').slice(0,16)
   const shell=source.replace('<!--spread-->','<main class="page narrow"><p>Opening the workshop from this device…</p></main>')
-  const boot='const session='+JSON.stringify({revision,shell,policy,required:[...required],files:[...files,...readers,'/handbook.json','/mark.svg','/films/manifest.json']})+'\n'
+  const boot='const session='+JSON.stringify({revision,shell,policy,required:[...required],files:[...files,...textFiles,'/mark.svg']})+'\n'
   await writeFile('dist/sw.js',boot+core)
   console.log('Offline shell · '+required.size+' public assets. Private endpoints excluded.')
 }

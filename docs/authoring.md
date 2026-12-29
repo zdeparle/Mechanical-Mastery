@@ -50,6 +50,8 @@ The complete working example is the `06-03` record generated above. Follow these
 8. [Coach comparisons](../src/course/coach/chapters/06.ts) connect the observed response to one further decision. The user can check the decision against a computed reading. Keep a neutral question for inconclusive evidence. The [selection checks](../tests/coach/guides.test.ts) cover these cases.
 9. [Mystery faults](../src/course/faults.ts) ask the learner to infer a change from two recorded values. In the rail case, positions 0.25 m and 0.75 m give the same local drop. The force at A separates the explanations. When two changes match both readings, accept either as possible and ask the learner to identify every compatible setting before making another measurement. Verify each proposed input and every compatible answer in [the fault checks](../tests/core/fault.test.ts).
 
+9. [Camera extensions](rail.md) are voluntary problems within the same skill. The [four entries](../scripts/rail-cases.ts) in `extensions` name every route, question, view, model and test. A new cut list or contact state belongs in these checks. Keep the course counts unchanged when adding an optional case.
+
 ## Validate and publish
 
 ```sh

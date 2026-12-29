@@ -85,7 +85,6 @@ function solve(support: Support, loading: Loading, v: Values) {
     throw new RangeError('The load position must lie between zero and the span, including both ends.')
 
   const bending = P !== 0 && a !== 0 && (!simple || a !== L)
-  const near = Math.min(a, L - a)
   let left = P,
     right = 0,
     M = 0,
@@ -103,10 +102,9 @@ function solve(support: Support, loading: Loading, v: Values) {
     right = direction * q.right
     M = direction * q.M
     if (bending) {
-      // Set the derivative of the cubic on the longer segment to zero.
-      // u is measured from the farther support. x is always from the left.
-      const u = Math.sqrt(((L - near) * (L + near)) / 3)
-      x = a === L / 2 ? a : a < L / 2 ? L - u : u
+      const stationary = q.maximumStation()
+      if(stationary===null) throw new RangeError('The loaded span has no stationary point.')
+      x = stationary
       const atZeroSlope = checked(q.deflection(x) / 1000, true)
       // Factored product avoids subtracting near-equal squares at a support.
       under = a === L / 2 ? direction * atZeroSlope : (P * (a * (L - a)) ** 2) / (3 * L * EI)

@@ -13,7 +13,10 @@ export const count = (key:string,label:string,unit:string,min:number,max:number)
 export const preset = (name:string, values:Values):Preset => ({name, values})
 export const metric = (key:string,label:string,unit:string,value:number,digits=2):Metric =>
   ({key,label,unit,value:finite(value),digits})
-export const pointSeries = (label:string,points:Point[]):Series => ({label,points})
+export function pointSeries(label:string,points:Point[],sampleLabels?:readonly string[]):Series {
+  if(sampleLabels&&sampleLabels.length!==points.length)throw RangeError('Use one label per sample.')
+  return sampleLabels?{label,points,sampleLabels}:{label,points}
+}
 export function series(label:string, start:number, end:number, f:(x:number)=>number,n=40):Series {
   return {label,points:Array.from({length:n+1},(_,i):Point=>{
     const x=i===n ? end : start+(end-start)*i/n

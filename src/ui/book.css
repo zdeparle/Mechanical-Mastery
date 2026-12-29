@@ -151,6 +151,7 @@ input[type=range]::-moz-range-thumb{height:18px;width:18px;border-radius:50%;bac
 .slider>input[type=range],.slider small{grid-column:1/-1}
 .slider .manual{display:inline-flex;gap:.46em;align-items:baseline}
 .slider .manual input[type=text]{font-size:max(16px,1em);font-family:var(--mono);width:5.6em;padding:.28em .45em;text-align:right;background:transparent}
+.slider .full-reading input[type=text]{width:calc(11ch + 1em)}
 .slider.compact{display:flex;gap:1.5em}
 .slider.compact label{white-space:nowrap}
 .slider.compact input{flex:1}

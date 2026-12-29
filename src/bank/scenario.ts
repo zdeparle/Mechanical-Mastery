@@ -30,7 +30,19 @@ const paired: Partial<Record<Slot,string[]>> = {
 }
 
 const chapterTest=(slot:Slot)=>slot==='test1'||slot==='test2'
-const hasAlternate=(skill:string,slot:Slot)=>slot==='transfer'||Boolean(Object.hasOwn(paired,slot)&&paired[slot]?.includes(skill))
+// These branches keep the original response on both opening forms. The
+// notebook may look for one before either form has been used in practice.
+const retakes:Record<string,string>={
+  '06-03-exit':'Size a crossbar for a thread guide',
+  '09-01-debug':'Compare two air sampling volumes',
+  '09-02-debug':'Complete a bellows calibration record',
+  '09-03-exit':'Find the final heat transfer in a mixer cycle',
+}
+export function practiceRetakeTitle(skill:string,slot:Slot){
+  const id=skill+'-'+slot
+  return Object.hasOwn(retakes,id)?retakes[id]:undefined
+}
+const hasAlternate=(skill:string,slot:Slot)=>slot==='transfer'||!!practiceRetakeTitle(skill,slot)||Boolean(Object.hasOwn(paired,slot)&&paired[slot]?.includes(skill))
 
 /** A review can seek a new setup without granting credit for a second family. */
 export function setupIds(skill:string,slot:Slot):string[] {
@@ -114,5 +126,5 @@ export function setupLabel(item:Item):string {
   if(item.slot==='transfer'&&transfers[item.skill])return transfers[item.skill][setup==='alternate'?1:0]
   if(setup==='data')return item.figure?.kind==='plot'?'Recorded trace':'Data table'
   if(setup==='prose')return 'Written brief'
-  return setup==='alternate'?'Alternate setup':'Original setup'
+  return setup==='alternate'?practiceRetakeTitle(item.skill,item.slot)??'Alternate setup':'Original setup'
 }

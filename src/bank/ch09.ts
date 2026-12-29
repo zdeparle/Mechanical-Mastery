@@ -1,7 +1,7 @@
 
 import { ideal, gasConstant } from '../rigs/physics'
 import { carnot, entropyGain, linearWork, stored } from './relations'
-import { book, twoApplications, examRetake, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -57,7 +57,7 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       `The stroke opens ${area} × ${stroke/10} = ${added} cm³ of extra space. Including the pocket, V₂ = ${dead+added} cm³.`,
       {label:'Final volume',min:0,source:workRef})
   },
-  debug:({pick})=>{
+  debug:practiceRetake(({pick})=>{
     const p=pick(98,100,95), reading=pick(-20,-35,-12)
     return calc(
       `An evacuated test cell reads ${reading} kPa on a gauge vented to the room. Room pressure is ${p} kPa absolute. Correct the entry for the cell’s absolute pressure.`,
@@ -68,7 +68,55 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       'Absolute pressure equals the local reference plus the signed gauge reading.',
       `The cell pressure is ${-reading} kPa below ${p} kPa. Its absolute pressure is ${p+reading} kPa.`,
       {source:mech+'14-2-measuring-pressure',label:'Absolute pressure',min:0,purpose:'interpretation'})
-  },
+  },({b,pick})=>{
+    const instrument='An acoustic test chamber contains still, uniform air. The analysis software changes the volume it samples without disturbing the air.'
+    const totals=['Air mass in the sample','Sample volume','Mean molecule count in the sample']
+    const readings=['Air temperature','Absolute pressure','Air mass per unit volume']
+    const tracer=pick(false,false,false,false,true)
+    if(tracer){
+      const setup='The air in a test room contains a trace of neon. Temperature, pressure and composition are uniform. A laser samples a box drawn in software without disturbing the air.'
+      if(b)return many(
+        `${setup} The operator doubles all three edge lengths. The box still fits in the room. Which entries grow eightfold?`,
+        ['Amount of gas in moles','Neon mass inside the box','Volume enclosed by the box'],[
+          [readings[0],'The instrument sees a larger region of the same room. The thermometer reading is uniform throughout.','intensive'],
+          [readings[1],'The operator changed a software boundary. No piston moved and the room pressure stayed fixed.','intensive'],
+          [readings[2],'The gas mass grows with the volume. Divide the two totals to check the reported density.','intensive']],
+        'Fit copies of the original box inside the new one. How many fit along each edge?',
+        'Use a single small box to decide what each copy adds to the gas and tracer inventories.',
+        'Two copies along each of three edges give 2 × 2 × 2 = 8 boxes. Volume, moles of gas and neon mass add across them. Temperature, pressure and density describe the same local gas state in each box.',
+        {purpose:'interpretation'})
+      return many(
+        `${setup} The operator halves all three edge lengths. Which entries keep their previous values?`,
+        ['Neon mole fraction','Volume per kilogram of air','Absolute pressure'],[
+          [totals[0],'The smaller box still contains the same mixture, but it includes less of it. Compare the two enclosed volumes.','extensive'],
+          [totals[1],'Halving each edge changes the volume in three directions. Multiply the three length ratios.','extensive'],
+          [totals[2],'The molecular concentration stays fixed. The mean number in the entire box also depends on how many liters it encloses.','extensive']],
+        'Distinguish the number of gas molecules in the box from the fraction of them that are neon.',
+        'Halving three edges reduces the volume to one eighth. Track both parts of each ratio as the sample shrinks.',
+        'The smaller box contains one eighth of the original volume, mass and mean molecule count. Dividing moles of neon by total moles gives the same fraction in either box. Volume per kilogram also stays fixed, and pressure is uniform.',
+        {purpose:'interpretation'})
+    }
+    if(b)return many(
+      `${instrument} The sample shrinks from 8 L to 2 L. Which entries fall to one quarter of their previous values?`,
+      totals,[
+        [readings[0],'The smaller region is at the same temperature as the rest of the chamber. Redrawing its boundary removes no heat.','intensive'],
+        [readings[1],'The air has neither expanded nor been compressed. A pressure tap would still give the same reading.','intensive'],
+        [readings[2],'Both mass and volume have fallen to a quarter. Divide the new mass by the new volume.','intensive']],
+      'Picture four equal regions side by side. The software now includes just one.',
+      'Ask whether the reported number adds across four regions or describes conditions inside each region.',
+      'One of the four regions holds one quarter of the volume, air mass and average molecule count. Temperature and pressure are uniform. Dividing the smaller mass by the smaller volume gives the original density.',
+      {purpose:'interpretation'})
+    return many(
+      `${instrument} The sample grows from 0.5 L to 1.5 L. Which entries keep their original values?`,
+      readings,[
+        [totals[0],'At uniform density, the extra space brings more air into the sample. The total mass in the chamber stays fixed.','extensive'],
+        [totals[1],'The chamber walls stay put. The sample boundary now encloses three times its former volume.','extensive'],
+        [totals[2],'Each equal volume contains the same average number of molecules. The larger sample counts three such volumes.','extensive']],
+      'Compare the air inside the first half liter with the air in each additional half liter.',
+      'Which entries describe a local state and which sum over the entire sample?',
+      'Air temperature and absolute pressure are uniform. The sample now contains three times the air mass in three times the volume, so mass per unit volume also stays fixed. Its mean molecule count triples.',
+      {purpose:'interpretation'})
+  }),
   exit:({pick})=>{
     const m=pick(8,6,12), V=pick(5,9,15)
     return calc(
@@ -278,7 +326,7 @@ const gas=book(gasRef,gasRule,{
       `p = ${n} × 8.31446 × ${T} / ${V} ≈ ${fmt(p)} kPa. This reading is referenced to vacuum.`,
       {label:'Absolute pressure',min:0})
   },
-  debug:({pick})=>{
+  debug:practiceRetake(({pick})=>{
     const room=pick(100,96,98), gauge=pick(80,120,140), T=pick(360,330,375), f=T/300
     const p=(gauge+room)*f-room
     return calc(
@@ -290,7 +338,20 @@ const gas=book(gasRef,gasRule,{
       'Add room pressure before applying the temperature ratio. Subtract it from the final absolute pressure.',
       `The initial absolute pressure is ${gauge+room} kPa. Heating gives ${fmt(p+room)} kPa absolute. Relative to the room that is ${fmt(p)} kPa gauge.`,
       {label:'Final gauge reading',min:-room,purpose:'interpretation'})
-  },
+  },({b})=>{
+    const volume=b?180:120,p=b?96:120
+    const marks=[volume,3*volume/4,volume/2,volume/3]
+    const readings=marks.map(v=>p*volume/v)
+    return sketch(
+      `A sealed calibration bellows holds air at room temperature. The initial pressure is ${p} kPa absolute at ${volume} mL. A technician compresses the bellows and waits for the air to return to room temperature at each mark. Complete the absolute pressure record in order of compression.`,
+      'Volume (mL)',marks,'Absolute pressure','kPa',readings,[
+        [marks.map(()=>p),'A constant pressure would require the gas to cool as its volume falls. Check the temperature at the time of each reading.','process'],
+        [[p,1.75*p,2.5*p,3*p],'A straight line on a pressure–volume plot joins the endpoints but misses the intermediate readings. Test the pressure at half the original volume.','shape']],
+      'Compare the gas charge and the temperature at the four reading times.',
+      'At each mark the same amount of gas has returned to the same temperature. Check the product of pressure and volume.',
+      `The product pV stays at ${p} × ${volume} = ${p*volume} kPa·mL at the reading times. Divide by ${marks.slice(1).join(', ')} mL in turn. Including the starting point, the record reads ${readings.join(', ')} kPa absolute. Halving the volume doubles the pressure.`,
+      {source:processes,min:0})
+  }),
   exit:({pick})=>{
     const p=pick(150,120,180), V=pick(4,6,3), T=pick(360,330,390), ratio=pick(1.5,2,1.4)
     const pressure=p*T/(300*ratio)
@@ -449,7 +510,7 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
       `Average pressure is ${(p+q)/2} kPa. Over ${d} L, the gas delivers ${fmt(W)} J.`,
       {label:'Work by gas',purpose:'interpretation',source:workRef,figure:plot('Volume (L)','Pressure (kPa)',[[a,p],[a+d,q]],'Slow expansion from left to right. Pressures are absolute.')})
   },
-  exit:({pick})=>{
+  exit:practiceRetake(({pick})=>{
     const a=pick(2,1.5,3), factor=pick(2,3,1.5), p=pick(150,200,120)
     const W=p*a*Math.log(factor)
     return calc(
@@ -462,7 +523,21 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
       'Heat must equal the work by the gas. Integrate p = p₁V₁/V to obtain W = p₁V₁ ln(V₂/V₁).',
       `The gas delivers ${fmt(a*p)} ln(${factor}) ≈ ${fmt(W)} J. Because ΔU = 0, the bath must supply +${fmt(W)} J to the gas.`,
       {label:'Heat into gas',source:processes})
-  },
+  },({b})=>{
+    const power=b?45:88,time=b?8:5,loss=b?210:120,pulse=b?-320:230
+    const shaft=power*time,first=stored(-loss,-shaft),total=first+pulse
+    const change=-total,reversed=-stored(-loss,shaft)-pulse
+    const second=pulse>0?`adds ${pulse} J of heat`:`removes another ${-pulse} J of heat`
+    return vector(
+      `A motor delivers ${power} W through a shaft to water in a rigid, sealed mixer for ${time} s. The jacket removes ${loss} J during that run. After the shaft stops, the jacket ${second}. A final jacket step restores the original state with the shaft locked. For that last step only, give the signed change in the water’s internal energy and the signed heat transfer into the water.`,
+      [['Final change in internal energy','J',change],['Final heat into contents','J',change]],[
+        [[total,total],'That pair carries the accumulated change forward. The last step has to restore the original energy.','cycle'],
+        [[change,0],'Locking the shaft stops mechanical work. The jacket can still transfer heat across the fixed wall.','work'],
+        [[reversed,reversed],'The motor supplies energy to the contents. Check the sign assigned to work by the contents in the first step.','sign']],
+      'Draw the boundary around the contents. Which way does the shaft carry energy across it?',
+      'Use ΔU = Q − W. Add the first two changes, then close the cycle. The rigid wall and locked shaft do no work on the last step.',
+      `The motor puts in ${power} × ${time} = ${shaft} J. The first change is ${shaft} − ${loss} = ${first} J. The next is ${pulse} J, so the contents are ${Math.abs(total)} J ${total>0?'above':'below'} their starting energy. Restoring that state requires ΔU = ${change} J. The final work is zero, so Q = ${change} J. The jacket ${change>0?'heats':'cools'} the contents.`)
+  }),
   transfer:twoApplications(({pick})=>{
     const P=pick(35,24,40), t=pick(90,120,60), loss=pick(300,450,250)
     return calc(

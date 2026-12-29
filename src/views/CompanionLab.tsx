@@ -63,12 +63,12 @@ function SectionLab({figure,storage,capture}:ActionProps){
     <p>At fixed area the second moment is 400h²/12 in mm⁴, with depth h in millimeters. How much sag can you remove before the bar touches the bracket?</p>
     <div className="actions"><button className="primary" onClick={()=>capture({...figure.preset,height:h,width:b},1)}>Compare with example</button>
       <button className="subtle" onClick={()=>set(ref)}><RotateCcw size={16}/> Restore example</button>
-      <Link href="/harder/06-03">Open the full bracket problem</Link></div>
+      <Link href={'/harder/06-03?from=scene&depth='+h}>Open the full bracket problem</Link></div>
   </div>
 }
 function CameraLab({r,figure,storage,capture,reset}:ActionProps){
   const [v,set]=useSaved<Values>(storage,figure.preset)
-  const tr=useTransport(v.position,12,x=>set(prev=>({...prev,position:x})))
+  const tr=useTransport(v.position,12,x=>set(prev=>({...prev,position:x})),storage)
   const values={...v,position:tr.t}
   const update=(v:Values)=>{tr.pause();set(old=>({...old,...v}))}
   const restore=()=>{tr.pause();reset();set(figure.preset)}

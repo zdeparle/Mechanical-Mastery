@@ -11,7 +11,9 @@ import {Home} from './views/Home'
 import {useAccount} from './account/client'
 const Daily=lazy(()=>import('./views/Daily').then(m=>({default:m.Daily})))
 const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
-const Bracket=lazy(()=>import('./views/RailAnalysis').then(m=>({default:m.Bracket})))
+const RailSurvey=lazy(()=>import('./views/RailSurvey').then(m=>({default:m.RailSurvey})))
+const RailStand=lazy(()=>import('./views/RailStand').then(m=>({default:m.RailStand})))
+const Bracket=lazy(()=>import('./views/Bracket').then(m=>({default:m.Bracket})))
 
 const Lab=lazy(()=>import('./views/Lab').then(m=>({default:m.Lab})))
 const MathReview=lazy(()=>import('./views/MathReview').then(m=>({default:m.MathReview})))
@@ -51,7 +53,11 @@ function Page(){
   if(section==='today'&&id==='session'&&!mode)return <Daily/>
   if(['','today','welcome'].includes(section)&&!id&&!mode)return <Home/>
   if(section==='lesson'&&id==='06-03'&&!mode&&!query.has('step'))return <Rail/>
-  if(section==='harder'&&id==='06-03'&&!mode)return <Bracket/>
+  if(section==='harder'&&id==='06-03'&&!mode){
+    if(query.get('part')==='gauge')return <RailSurvey/>
+    if(query.get('part')==='stop')return <RailStand/>
+    return <Bracket/>
+  }
   if(section==='index'&&!id)return <div className="page narrow stack"><Tag>Mechanical Mastery</Tag><h1>Index</h1><IndexList/></div>
   if(section==='lab'&&(!id||skillFor(id))&&!mode||section==='challenge'&&skillFor(id)&&id.endsWith('-04')&&!mode)return <Lab id={id} challenge={section==='challenge'}/>
   if(section==='math'&&(!id||skillFor(id))&&!mode)return <MathReview id={id}/>
@@ -73,7 +79,7 @@ function Page(){
   return <Missing/>
 }
 export function App(){
-  const {section,id,path,url,hash}=useRoute()
+  const {section,id,path,url,hash,query}=useRoute()
   const [prefs]=usePrefs()
   const dark=useMedia('(prefers-color-scheme:dark)')
   const db=useVault(),access=useAccount()
@@ -89,7 +95,11 @@ export function App(){
   },[dark,prefs.theme,prefs.motion,prefs.hand,prefs.read])
   useLayoutEffect(()=>{
     const topic=skillFor(id)?id==='06-03'?'Night shoot':titleFor(id):''
-    const label=section==='tools'&&id==='converter'?'Unit converter':titles[section]??(topic?'':'Workshop')
+    const label=section==='tools'&&id==='converter'?'Unit converter':
+      section==='harder'&&id==='06-03'&&query.get('part')==='flanges'?'A narrower rail':
+      section==='harder'&&id==='06-03'&&query.get('part')==='gauge'?'One gauge, two readings':
+      section==='harder'&&id==='06-03'&&query.get('part')==='stop'?'The third support':
+      titles[section]??(topic?'':'Workshop')
     document.title=[label,topic,'Mechanical Mastery'].filter(Boolean).join(' · ')
     const changed=previous.current&&previous.current!==url
     previous.current=url

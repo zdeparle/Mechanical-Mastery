@@ -85,7 +85,8 @@ const fits=book(fitsRef,fitRule,{
       'μm',gap,[
         [100,'Both parts warm by the same amount but their lengths and expansion rates differ.','thermal'],
         [100-(T-20)*D*alpha/1000,'The opening expands with the surrounding material. Include the frame contribution.','boundary'],
-        [100+(T-20)*(S*23+D*alpha)/1000,'A wider opening adds clearance. A wider guide consumes clearance.','sign']],
+        [100+(T-20)*(S*23+D*alpha)/1000,'A wider opening adds clearance. A wider guide consumes clearance.','sign'],
+        [100+T*(S*23-D*alpha)/1000,'The drawing dimensions apply at 20 °C. Use the rise from that condition for each part.','reference']],
       'Treat the opening as though it were filled by a plug of frame material while the frame expands.',
       'Calculate each final width as original width times (1 + αΔT), then subtract guide from opening. Keep extra digits.',
       `The frame opens to ${fmt(opening*1000,9)} mm. The guide grows to ${fmt(width*1000,9)} mm. Their difference is ${fmt(gap,7)} μm, a small interference in this free-expansion model.`,
@@ -231,7 +232,8 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       'mm',worst,[
         [.3-.04-limit,'Every spacer can be thick in the same build. Count the bound once per spacer.','multiplicity'],
         [.3-.04+limit*n,'Thicker spacers take up more length. They reduce the remaining space.','sign'],
-        [.3-Math.hypot(.04,Math.sqrt(n)*limit),'A statistical combination cannot guarantee every allowed pairing. The dimensions here are hard limits.','uncertainty']],
+        [.3-Math.hypot(.04,Math.sqrt(n)*limit),'A statistical combination cannot guarantee every allowed pairing. The dimensions here are hard limits.','uncertainty'],
+        [.3-.04,'This would fit a nominal spacer stack in the smallest pocket. Opposite deviations can cancel, but every spacer could also be thick at once.','cancellation']],
       'The smallest pocket and all the thick spacers can occur together.',
       'Subtract the sum of the individual half-widths from the nominal endplay.',
       `Nominal endplay is 0.30 mm. The stack can consume 0.04 + ${n} × ${limit} = ${fmt(.04+n*limit)} mm, leaving ${fmt(worst)} mm.`,

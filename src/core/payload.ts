@@ -1,6 +1,9 @@
 import {validToolDraft} from '../tools/schema.js'
+import {validShop} from '../rail/bracketSchema.js'
+import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAssessment,validDecision} from '../design/schema.js'
+import {validProjectRecord} from '../projects/schema.js'
 
 /** The import and sync boundaries share a positive list of record types.
  * Validate untrusted values before they can become application state. */
@@ -76,11 +79,16 @@ function pick(v:unknown){
 function validValue(key:string,value:unknown):boolean{
   const [type,id]=key.split(':')
   const v=value
+  if(type==='project'||type==='portfolio')return validProjectRecord(key,v)
   if(v===null)return !['submit','answer','seen'].includes(type)
   switch(type){
     case 'first-position':return num(v,0,1)
     case 'rail-gap':return num(v,0,100)
     case 'bracket-depth':return num(v,6,24)
+    case 'bracket-shop':return key===type&&validShop(v)
+    case 'rail-survey':return key===type&&validSurvey(v)
+    case 'rail-stand':return key===type&&validStand(v)
+    case 'bracket-checked':return key===type&&object(v)&&num(v.height,6,24)&&one(v.verdict,'none','build')&&text(v.proof,6500)
     case 'bracket-proof':case 'mistake-note':case 'reflection':return text(v,6500)
     case 'bracket-decision':return one(v,'','none','build')
     case 'bracket-limit':return v===.5||v===.55||v===.75
@@ -135,8 +143,6 @@ function validValue(key:string,value:unknown):boolean{
       &&optional(v.checked,bool)&&optional(v.assessment,x=>validAssessment(x)&&x.feasible===v.passed)
     case 'draft-review':return skill(id)&&fields(v,['decision','evidence','assumption','test'],text)&&bool(v.checked)
       &&optional(v.answer,validDecision)&&optional(v.supported,bool)&&optional(v.basis,settings)
-    case 'project':return one(id,'rover','ghost','cooling')&&text(v.edition)&&settings(v.values)&&bool(v.revised)&&num(v.t,0,1)&&text(v.defense)&&text(v.numeric)
-    case 'portfolio':return v.id===id&&one(v.project,'rover','ghost','cooling')&&route(v.route)&&text(v.title)&&text(v.summary)&&object(v.draft)&&object(v.score)&&bool(v.pass)
     case 'rail-v2':return take(v)&&int(v.stage,1,4)&&confidence(v.confidence)&&one(v.view,'drawing','film')&&one(v.prediction,'','support','middle','unsure')&&
       num(v.mag,1,12)&&int(v.hint,0,6)&&num(v.exploded,0,1)&&bool(v.section)&&num(v.probe,-1,1)&&list(v.previous,take,0,50)&&
       (v.last===null||take(v.last))&&(v.firstTrial===null||take(v.firstTrial))&&text(v.explanation)&&bool(v.comparison)&&bool(v.showedWhy)&&text(v.reflection)

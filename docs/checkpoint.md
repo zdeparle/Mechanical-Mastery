@@ -17,6 +17,10 @@ The first preview saves work in this browser. Later builds also support [account
 9. Open `/#/tools`. Choose the beam calculator, select **Camera rail** and swap width and depth. Verify the original 3.125 mm and new 0.1953125 mm. Carry the pair into the lab. Pause the flat run at 20%, return to the calculator and apply the frame. Verify that the camera reads 0.405 mm while the largest movement occurs closer to midspan.
 10. At `/tools/converter?unit=mm&to=in`, enter 25.4 and swap units. Check the source value and the return calculation. At `/tools/pipe?case=custom`, enter zero speed. Pressure loss should vanish and the friction factor should be unavailable.
 
+11. At `/harder/06-03?part=gauge`, check the readings and select **Find the low point**. Try a stop there. The scanner still detects 0.509875 mm near 358 mm. Select **Try the quarter mark** to see why holding both ends down would require a negative reaction.
+12. In `/harder/06-03`, reject every solid rectangle with a calculated minimum of 543 µm. Try the flanged design. Switch to custom cuts, select 10.6 mm and check the order. Add side liners and measure the interference.
+13. At `/projects/ghost`, compare the first crest with crest 12 and look for a predicted peak beyond the recorded interval. Enter a 2% damping ratio and a 100.7 Hz natural frequency. Compare the release with the separate force test. Inspect a revised design’s surface before looking at its final ringing.
+
 ## What to distinguish
 
 Numerical tests check calculations under stated assumptions. A second calculation is not an independent professional sign-off. Browser tests use simulated viewport sizes. No claim is made about a real device without an observed run. The written scene reader is separate from the movie inventory. Only published, metadata-checked movies count toward the release target.

@@ -444,7 +444,8 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
     'Series force follows equilibrium at the joint. Parallel extension follows the plate motion. Fixed stops constrain the sum of elastic and thermal length changes.'), ()=>match(
     'Three separate changes are made to one uniform elastic tie. Match each change to the resulting axial stiffness.',
     [['Double only the area','Twice the original stiffness'],['Double only the length','Half the original stiffness'],['Double both area and length','Original stiffness']],
-    'The area and length enter opposite sides of the ratio. Keep the material fixed.',
+    [[0,1,'The area and length enter opposite sides of the ratio. Keep the material fixed.'],
+     [1,2,'At the same force a longer tie stretches farther. To preserve stiffness when length doubles, the area must change too.','strength-stiffness']],
     'Write stiffness as EA/L and compare each modified expression with the original.',
     'The last modification changes numerator and denominator by the same factor.',
     'Doubling the area doubles force per unit extension. Doubling the length halves it. Applying both changes restores the original ratio.')),

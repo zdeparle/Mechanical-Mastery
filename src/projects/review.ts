@@ -3,13 +3,10 @@ import { rover } from './rover'
 import { ghost } from './ghost'
 import { coolingCase } from './cooling'
 import { validValues, type Case, type ProjectKey, type Report, type Values } from './types'
+import { address, draftShape, edition, identifier } from './schema'
 
-export const edition = 'studio-1'
+export { address, edition, identifier, isProject } from './schema'
 export const cases = { rover, ghost, cooling: coolingCase }
-export const isProject = (id: string): id is ProjectKey => Object.hasOwn(cases, id)
-export const address = (id: ProjectKey, run = '') => '/projects/' + id + (run ? '?run=' + run : '')
-export const identifier = (s: unknown): s is string =>
-  typeof s === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(s)
 export type Statement = { choice: number; numeric: string; defense: string; endorsed: boolean }
 export type Preserved = { values: Values; revised: boolean; sourceId?: string }
 export type Draft = Preserved &
@@ -61,46 +58,26 @@ export const fresh = (c: Case): Draft => ({
 export function statement(d: Statement): Statement {
   return { choice: d.choice, numeric: d.numeric, defense: d.defense, endorsed: d.endorsed }
 }
-function validStatement(a: Statement) {
-  return (
-    a &&
-    Number.isInteger(a.choice) &&
-    a.choice >= -1 &&
-    a.choice < 3 &&
-    typeof a.numeric === 'string' &&
-    a.numeric.length <= 100 &&
-    typeof a.defense === 'string' &&
-    a.defense.length <= 3000 &&
-    typeof a.endorsed === 'boolean'
-  )
+// The numerical question has a fixed unit on each original brief. A draft can
+// contain an unfinished answer. Its embedded, submitted original cannot.
+const originalUnits = new Map<ProjectKey, string>()
+function originalUnit(id: ProjectKey) {
+  const unit = originalUnits.get(id)
+  if (unit) return unit
+  const c = cases[id]()
+  const current = c.run(c.start).test.unit
+  originalUnits.set(id, current)
+  return current
 }
 /** Import only declared fields. Never execute a formula, render markup or navigate using stored input. */
-export function readDraft(id: ProjectKey, input: unknown): Draft | null {
+export function readDraft(id: ProjectKey, input: unknown, submission?: string): Draft | null {
   try {
+    if (!draftShape(id, input, submission)) return null
     const d = input as Draft
-    if (
-      !d ||
-      d.edition !== edition ||
-      typeof d.revised !== 'boolean' ||
-      !validStatement(d) ||
-      !Number.isFinite(d.t) ||
-      d.t < 0 ||
-      d.t > 1
-    )
-      return null
     const c = cases[id](d.revised)
     const select = (v: Values) => validValues(c.controls, v)
-    const baseline = d.baseline
-    if (baseline != null && (!baseline || typeof baseline.revised !== 'boolean')) return null
-    if (baseline?.sourceId !== undefined && !identifier(baseline.sourceId)) return null
-    const origin = d.origin
-    if (origin?.assisted !== undefined && typeof origin.assisted !== 'boolean') return null
-    if (
-      (origin != null) !== d.revised ||
-      (d.revised && !origin) ||
-      (origin && (!identifier(origin.id) || !validStatement(origin.answer) || origin.answer.choice < 0))
-    )
-      return null
+    const { baseline, origin } = d
+    if (origin && 'error' in parseQuantity(origin.answer.numeric, originalUnit(id))) return null
     return {
       ...statement(d),
       edition,
@@ -167,9 +144,9 @@ export function submit(
   attempt: number,
   assisted: boolean,
 ): Submission {
-  if (!identifier(id) || !Number.isSafeInteger(attempt) || attempt < 1)
+  if (!identifier(id) || !Number.isSafeInteger(attempt) || attempt < 1 || typeof assisted !== 'boolean')
     throw new RangeError('Unknown submission.')
-  const draft = readDraft(project, input)
+  const draft = readDraft(project, input, id)
   if (!draft) throw new RangeError('This draft needs a fresh set of inputs.')
   const c = cases[project](draft.revised),
     report = c.run(draft.values)

@@ -2,7 +2,8 @@ import {floorTime} from './testTime'
 import {selectPractice,type PracticeBrief} from './practice'
 import {isPracticeSlot} from '../bank/blueprint'
 import {chapters,skills,skillFor,titleFor} from '../course/catalog'
-import {answerText,getItem,grade,scenarioId,setupId,setupIds} from '../bank'
+import {getItem,grade,scenarioId,setupId,setupIds} from '../bank'
+import {responseKey,sameResponse} from './exposure'
 import type {Answer,Item,Slot,Form,Grade} from '../bank/types'
 import {attempted,exposed,reviewChoices,dayAt} from './study'
 import type {Activity,Attempt,Book,Confidence,Submission} from './study'
@@ -129,17 +130,8 @@ export function duplicates(item:Item,history:Attempt[]){
 const learningSlot=(slot:Slot)=>isPracticeSlot(slot)||slot==='transfer'
 const cycle=20
 
-// Only prefer a familiar setup if the actual answer has to change. Option
-// identifiers can be shuffled, so compare their meanings. For quantities
-// and designs an alternative valid answer may also satisfy the new limits.
-function reusableAnswer(from:Item,to:Item) {
-  if(from.kind!==to.kind)return false
-  if((from.kind==='multi'||from.kind==='fbd')&&(to.kind==='multi'||to.kind==='fbd')){
-    const picked=(m:typeof from)=>m.choices.filter(c=>m.key.includes(c.id)).map(c=>c.label).sort()
-    return JSON.stringify(picked(from))===JSON.stringify(picked(to))
-  }
-  if('choices' in from)return answerText(from,from.key)===answerText(to,to.key)
-  return grade(to,from.key).correct
+export function familiarAnswer(item:Item,history:readonly Attempt[]){
+  return history.some(row=>exposed(row)&&sameResponse(row.item,item))
 }
 
 /** Used for both preview and delivery, with the current history at issue
@@ -150,16 +142,23 @@ export function canPreferRecheck(item:Item,history:readonly Attempt[],pool:reado
   for(const row of history){
     if(row.item.id!==item.id||!exposed(row))continue
     if(scenarioId(row.item)===scenario)return false
-    if(setupId(row.item)===setup&&(row.hints||row.reveal||reusableAnswer(row.item,item)))return false
+    if(setupId(row.item)!==setup)continue
+    if(row.hints||row.reveal||sameResponse(row.item,item))return false
+    // A targeted seed has a stricter condition than earned credit. Avoid
+    // steering toward even a nearby calculation that accepts the old key
+    // within tolerance or a design that allows the previous settings.
+    if(row.item.kind===item.kind&&!('choices' in item)&&grade(item,row.item.key).correct)return false
   }
   return true
 }
 export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false){
   const rows=history.filter(a=>a.item.skill===spec.skill&&a.item.slot===spec.slot)
-  const used=new Map<string,number>(),setups=new Set<string>()
+  const used=new Map<string,number>(),setups=new Set<string>(),responses=new Set<string>()
   for(const a of rows){
     if(!attempted(a)&&!a.hints&&!a.reveal)continue
     const key=scenarioId(a.item)
+    const response=responseKey(a.item)
+    if(response)responses.add(response)
     setups.add(setupId(a.item))
     used.set(key,Math.max(used.get(key)??0,a.at))
   }
@@ -168,11 +167,16 @@ export async function freshItem(spec:Request,history:Attempt[],start=0,strictFor
   // fixed test form, and search both forms for ordinary learning activities.
   const forms:Form[]=strictForm?[form]:[form,form==='A'?'B':'A']
   const preferSetup=!strictForm&&setupIds(spec.skill,spec.slot).some(k=>!setups.has(k))
-  let unused:Item|undefined,oldest:Item|undefined,stamp=Infinity
+  let unused:Item|undefined,familiar:Item|undefined,oldest:Item|undefined,stamp=Infinity
   for(const f of forms)for(let j=0;j<cycle;j++){
     const item=await getItem(spec.skill,spec.slot,start+j,f)
     const seen=used.get(scenarioId(item))
     if(seen===undefined){
+      const response=responses.size?responseKey(item):undefined
+      if(response&&responses.has(response)){
+        familiar??=item
+        continue
+      }
       if(!preferSetup||!setups.has(setupId(item)))return item
       unused??=item
       continue
@@ -182,6 +186,7 @@ export async function freshItem(spec:Request,history:Attempt[],start=0,strictFor
   // Exhausted pools return the least recently seen case. The evidence
   // calculation will continue to treat it as practice.
   if(unused)return unused
+  if(familiar)return familiar
   if(!oldest)throw RangeError('No cases available for this question.')
   return oldest
 }
@@ -210,12 +215,12 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
     const used=pool.filter(q=>q.skill===spec.skill).map(q=>q.slot)
     // A depleted family cannot advance a recall. Search the other scheduled
     // practice families before falling back to a clearly labelled repeat.
-    if(spec.alternatives&&['review','repair','transfer'].includes(plan.kind)&&(used.includes(item.slot)||duplicates(item,prior))){
+    if(spec.alternatives&&['review','repair','transfer'].includes(plan.kind)&&(used.includes(item.slot)||duplicates(item,prior)||familiarAnswer(item,prior))){
       let repeat:Item|undefined
       for(const slot of spec.alternatives){
         if(slot===item.slot||used.includes(slot)||!learningSlot(slot))continue
         const other=await freshItem({skill:spec.skill,slot},prior)
-        if(!duplicates(other,prior))return other
+        if(!duplicates(other,prior)&&!familiarAnswer(other,prior))return other
         repeat??=other
       }
       if(used.includes(item.slot)&&repeat)return repeat

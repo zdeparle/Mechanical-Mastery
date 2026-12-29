@@ -4,6 +4,7 @@ import {Link,useRoute} from '../core/route'
 import {useSaved,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import type {LessonRecord} from '../course/book'
+import {publicText} from '../core/publicText'
 import {courseVersion} from '../course/catalog'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
@@ -29,7 +30,7 @@ async function data(path:string){
 
 /** The release manifest is the publication boundary. Empty entries never create media elements. */
 async function filmFor(s:LessonRecord):Promise<VideoEdition|null>{
-  const index:FilmManifest=await data('/films/manifest.json')
+  const index:FilmManifest=await data(publicText('/films/manifest.json'))
   if(index.schema!==1||!Array.isArray(index.films))throw Error('Unknown film index')
   const entry=index.films.find(row=>row.id===s.id)
   if(entry){
@@ -48,7 +49,7 @@ export function Companion({id}:{id:string}){
 }
 
 function Book({s}:{s:LessonRecord}){
-  const text=useAsync(s.id,async()=>readManuscript(await data(s.media.companion),s.id))
+  const text=useAsync(s.id,async()=>readManuscript(await data(publicText(s.media.companion)),s.id))
   const edition=useAsync(s.id,()=>filmFor(s))
   const {query}=useRoute()
   const [choice,choose]=useState<'text'|'film'|undefined>()

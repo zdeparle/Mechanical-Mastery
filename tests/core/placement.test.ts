@@ -4,7 +4,7 @@ import {assemble,diagnosticQuestion,examPlan,finish,nextProbe,placementPlan,resp
 import {dayAt,evidenceFor,type Attempt,DAY} from '../../src/core/study'
 import {dayPlan} from '../../src/core/daily'
 import {reportGuide} from '../../src/core/report'
-import {getItem,grade,scenarioId,setupId} from '../../src/bank'
+import {getItem,grade,scenarioId,setupId,setupIds} from '../../src/bank'
 import {familiarOnly,testOption,reviewLabel} from '../../src/core/transfer'
 import {skills} from '../../src/course/catalog'
 
@@ -114,7 +114,18 @@ test('exhausted practice suggests only an unused test setup and keeps the retent
       e.setups.push(setupId(item))
       e.rows.push({item,reveal:true,grade:{status:'unanswered'}} as Attempt)
     }
-    for(const slot of ['mixed','debug','exit','apply','transfer'] as const)for(const n of [0,1])await seen(slot,n)
+    const practice=['mixed','debug','exit','apply','transfer'] as const
+    for(const slot of practice)for(const n of [0,1])await seen(slot,n)
+    // A few ordinary applications first appear beyond the opening pair.
+    // Their availability must suppress the referral to reserved tests.
+    for(const slot of practice){
+      const remaining=()=>setupIds(id,slot).some(k=>!e.setups.includes(k))
+      if(!remaining())continue
+      assert(!familiarOnly(e))
+      assert.equal(testOption(e),undefined)
+      for(let seed=2;seed<20&&remaining();seed++)await seen(slot,seed)
+      assert(!remaining(),id+' '+slot)
+    }
     assert(familiarOnly(e))
     assert.equal(reviewLabel(e),'Familiar practice')
     assert.equal(testOption(e)?.href,'/test/'+id.slice(0,2)+'?form=A')

@@ -1,11 +1,11 @@
-import {canPreferRecheck,freshItem,type Plan,type RecheckHint} from '../core/sheets'
+import {canPreferRecheck,familiarAnswer,freshItem,type Plan,type RecheckHint} from '../core/sheets'
 import {exposed,sortAttempts,uniqueAttempts,type Attempt} from '../core/study'
 import {guideFor,type Guide} from '../course/coach'
 import {titleFor} from '../course/catalog'
 import type {Form,Item} from '../bank/types'
 import {getItem} from '../bank'
 import type {PracticeSlot} from '../bank/blueprint'
-import {setupId,scenarioId} from '../bank/scenario'
+import {practiceRetakeTitle,setupId,scenarioId} from '../bank/scenario'
 import {direct,miss,relation,type Entry,type Relation} from './cases'
 import {taskTitle} from './steps'
 import {comparison,connection} from './connections'
@@ -93,6 +93,7 @@ function explanation(coverage:Relation,novelty:Novelty,exposure:Pick['exposure']
     const past=exposure==='solution'?'You opened this solution before.':exposure==='hint'?'You used a hint on this problem.':'You’ve answered this problem before.'
     return past+' All practice cases here have appeared. This repeat can refresh your memory but cannot add first-try evidence.'
   }
+  if(exposure==='answer')return 'The question has changed, but the same answer still fits this setup. Use it for practice. It cannot add first-try evidence.'
   const reason=connection?connection+(direct(coverage)?' It checks the same step.':' It checks related work only.'):
     coverage==='task'?'The same task gives you another chance to check that decision.':
     coverage==='step'?'A different task tests the same step.':
@@ -114,7 +115,8 @@ async function choose(entry:Entry,rows:Attempt[],guide:Guide|null,form:Form):Pro
     const seen=history.filter(exposed)
     const previous=seen.filter(a=>scenarioId(a.item)===question)
     const novelty:Novelty=previous.length?'repeat':seen.some(a=>setupId(a.item)===setup)?'variant':'setup'
-    const exposure=previous.length?previous.some(a=>a.reveal)?'solution':previous.some(a=>a.hints)?'hint':'answer':undefined
+    const reused=novelty==='variant'&&familiarAnswer(item,seen)
+    const exposure=previous.length?previous.some(a=>a.reveal)?'solution':previous.some(a=>a.hints)?'hint':'answer':reused?'answer':undefined
     const coverage=relation(entry.a,item)
     const near=nearby(guide,entry,item)
     const link=connection(entry.a.item,item)??comparison(entry.a.item,item)
@@ -124,7 +126,7 @@ async function choose(entry:Entry,rows:Attempt[],guide:Guide|null,form:Form):Pro
     // nearest useful comparison and be explicit about its limitations.
     // Preserve a delayed task if equally good ordinary practice exists.
     const rank=[
-      Number(novelty==='repeat'),
+      novelty==='repeat'?2:Number(reused),
       direct(coverage)?0:coverage==='related'?1:link?2:near?3:4,
       Number(novelty!=='setup'),
       Number(shift&&!transfer),
@@ -152,17 +154,22 @@ async function choose(entry:Entry,rows:Attempt[],guide:Guide|null,form:Form):Pro
     return evaluate(slot,item,history)
   }))
   let best=options.sort((a,b)=>compare(a.rank,b.rank))[0]
-  if(best.pick.novelty==='repeat'||direct(best.pick.relation))return best
+  if(direct(best.pick.relation)&&!best.pick.exposure)return best
   // A new apparatus can ask for a different decision. If that happened,
   // look behind the ordinary setup preference for a fresh calculation of
   // the actual step. Only a seed and a form travel to the sheet factory.
   for(const slot of recheckSlots){
     const history=rows.filter(a=>a.item.slot===slot&&exposed(a))
-    if(!history.length)continue
+    // Some later practice setups add a construction or a calculation
+    // absent from both opening forms. Look for that demand even on a
+    // learner's first visit, subject to the ordinary exposure checks.
+    const retake=practiceRetakeTitle(skill,slot)
+    if(!history.length&&!retake)continue
     const known=new Set(history.map(r=>setupId(r.item)))
     for(let seed=0;seed<20;seed++){
       const item=await getItem(skill,slot,seed,form)
-      if(!known.has(setupId(item))||!direct(relation(entry.a,item))||!canPreferRecheck(item,history))continue
+      if(!known.has(setupId(item))&&!(retake&&item.setup==='alternate'))continue
+      if(!direct(relation(entry.a,item))||!canPreferRecheck(item,history))continue
       const candidate=evaluate(slot,item,history,{seed,form})
       if(compare(candidate.rank,best.rank)<0)best=candidate
       break
@@ -187,7 +194,7 @@ export async function recheckPlan(entries:readonly Entry[],history:readonly Atte
     const choices=await Promise.all(inputs.map(r=>choose(r.e,r.history,r.guide,form)))
     // Sheets have one shared form. Minimize repeats across the set, then
     // compare the fit for each entry in queue order.
-    const rank=[choices.filter(c=>c.pick.novelty==='repeat').length,
+    const rank=[choices.filter(c=>c.pick.exposure).length,choices.filter(c=>c.pick.novelty==='repeat').length,
       choices.filter(c=>!direct(c.pick.relation)).length,...choices.flatMap(c=>c.rank)]
     return {form,rank,choices}
   }))

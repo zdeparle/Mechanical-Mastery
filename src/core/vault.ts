@@ -36,6 +36,16 @@ function openDb(){
 export class Vault{
   private records=new Map<string,Entry>()
   private held=new Map<string,Held>()
+  // Only keep tokens for records with a deferred edit, such as a
+  // playing experiment. Local changes to another control are mergeable.
+  // A foreign revision, import or account switch cancels the old writer.
+  private localEdits=new Map<string,symbol>()
+  currentWriter(key:string){
+    const token=this.localEdits.get(key)??Symbol()
+    const scope=this.scope
+    this.localEdits.set(key,token)
+    return ()=>this.scope===scope&&this.localEdits.get(key)===token
+  }
   get setAside(){return this.held.size}
   recovery(){return rescueCopy(this.scope,[...this.held.values()])}
   // Incompatible rows stay put. If a valid edit ever needs the same key,
@@ -55,7 +65,7 @@ export class Vault{
   evidenceSnapshot=()=>this.evidenceVersion
   sheetSnapshot=()=>this.sheetVersion
   private resetIndex(){
-    this.records.clear();this.pending.clear();this.held.clear()
+    this.records.clear();this.pending.clear();this.held.clear();this.localEdits.clear()
     this.evidenceVersion++;this.sheetVersion++
   }
   private db?:IDBDatabase
@@ -151,12 +161,13 @@ export class Vault{
       if(announce){this.notify();this.channel?.postMessage({id:this.id,switch:true})}
     }
   }
-  private accept(e:Entry,pending:boolean,authoritative=false){
+  private accept(e:Entry,pending:boolean,authoritative=false,local=false){
     const old=this.records.get(e.key)
     const ack=old?.rev===e.rev&&!pending&&this.pending.has(e.key)
     if(!ack&&!newer(e,old)&&!(authoritative&&e.key.startsWith('submit:')&&e.rev!==old?.rev))return false
     this.records.set(e.key,e)
     if(e.rev!==old?.rev){
+      if(!local)this.localEdits.delete(e.key)
       if(/^(answer|submit|seen):/.test(e.key))this.evidenceVersion++
       if(/^(sheet|submit):/.test(e.key))this.sheetVersion++
     }
@@ -228,7 +239,7 @@ export class Vault{
       if(this.problem!==message){this.problem=message;this.notify()}
       return false
     }
-    if(!this.accept(e,pending))return false
+    if(!this.accept(e,pending,false,true))return false
     this.persist(e,pending);this.notify()
     if(pending)this.onDirty?.()
     return true

@@ -140,7 +140,9 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     {source:physics+'10-3-relating-angular-and-translational-quantities'}), ()=>match(
     'A test roller has a mark on its rim. Match each instant to the nonzero acceleration components in the fixed frame.',
     [['Starting from rest with α positive','Tangential only'],['Steady nonzero speed','Inward only'],['Spinning and speeding up','Tangential and inward']],
-    'A change in speed and a change in direction contribute along perpendicular axes.',
+    [[0,1,'A change in speed and a change in direction contribute along perpendicular axes.'],
+     [0,2,'At the instant of release the mark has zero speed. Check which term depends on the speed squared before assigning both components.','radial'],
+     [1,2,'At steady speed the velocity changes direction at a fixed magnitude. Compare the tangential acceleration then with its value while the roller gains speed.','derivative-order']],
     'Check whether ω and α vanish separately.',
     'Tangential acceleration has magnitude |α|r and inward acceleration has magnitude ω²r.',
     'From rest only the tangential term survives. At steady speed only the inward term survives. A spinning roller gaining speed has both contributions.')),
@@ -624,7 +626,7 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
     {source:harmonic}), ()=>match(
     'Three carriages are released from a positive displacement at zero speed. Match each ideal damping ratio to its free response.',
     [['ζ = 0','Repeats at fixed amplitude'],['ζ = 0.25','Crosses equilibrium with shrinking peaks'],['ζ = 1','Returns without crossing at critical damping']],
-    'A decaying oscillation can cross equilibrium many times. Check which damping ratio removes oscillation entirely.',
+    [[0,1,'Both oscillations cross equilibrium. Compare the peak heights one cycle apart. With positive damping the carriage loses mechanical energy each cycle.','decay']],
     'Separate zero damping, positive damping below one and critical damping.',
     'At ζ = 1 the ideal response from rest approaches equilibrium on its original side.',
     'With no damping, stored energy cycles without loss. At 0.25 some energy leaves each cycle. Critical damping removes the repeated crossings for this release condition.')),

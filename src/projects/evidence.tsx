@@ -9,6 +9,7 @@ export type Comparison = {
   first: Submission | null
   latest: Submission | null
   reference: Submission | null
+  originalAvailable: boolean
   missing: boolean
   data: ReturnType<typeof compareDesign> | null
 }
@@ -60,7 +61,10 @@ export function ComparisonPanel({
         (latest && first.id !== latest.id ? (
           <Link href={compareRoute(c.id, latest.id)}>Compare the first and latest reviews</Link>
         ) : (
-          <p>This is your first submission. Choose Edit a copy to test a second design against it.</p>
+          <p>
+            This is your first submission available here. Choose Edit a copy to test a second design against
+            it.
+          </p>
         ))}
       {baseline && data && (
         <>
@@ -75,6 +79,9 @@ export function ComparisonPanel({
             )}
           </p>
           <small>{settings(c, baseline.values)}</small>
+          {baseline.sourceId && !reference && (
+            <small>The saved settings can still be compared. The matching review is unavailable.</small>
+          )}
           <p>
             <b>Current · {c.revised ? 'Revised' : 'Original'} brief</b> ·{' '}
             {review ? 'Attempt ' + review.attempt : 'Working draft'}
@@ -129,9 +136,13 @@ export function ComparisonPanel({
       {!baseline && !review && (
         <small>Keep these settings, change one control and compare the resulting measurements.</small>
       )}
-      {review && draft.origin && draft.origin.id !== first?.id && reference?.id !== draft.origin.id && (
-        <Link href={compareRoute(c.id, review.id, draft.origin.id)}>Compare with the linked original</Link>
-      )}
+      {review &&
+        context.originalAvailable &&
+        draft.origin &&
+        draft.origin.id !== first?.id &&
+        reference?.id !== draft.origin.id && (
+          <Link href={compareRoute(c.id, review.id, draft.origin.id)}>Compare with the linked original</Link>
+        )}
     </section>
   )
 }

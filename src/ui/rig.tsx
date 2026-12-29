@@ -16,7 +16,7 @@ export function useBench(r:Rig,key=benchKey(r.id)){
   const [state,set]=useSaved<BenchState>(key,freshBench(r))
   const [message,warn]=useState('')
   const patch=(delta:Partial<BenchState>)=>set(old=>({...old,...delta}))
-  const playback=useTransport(state.t,r.duration,t=>patch({t}))
+  const playback=useTransport(state.t,r.duration,t=>patch({t}),key)
   const values=useMemo(()=>{try{return r.normalize(state.values)}catch{return r.defaults}},[r,state.values])
   const apply=(next:Values,t=1,more:Partial<BenchState>={})=>{
     try{
@@ -25,7 +25,7 @@ export function useBench(r:Rig,key=benchKey(r.id)){
       patch({values:v,t,...more});warn('')
     }catch(e){warn(e instanceof Error?e.message:'This combination is outside the model. Try a preset.')}
   }
-  const change=(key:string,value:number)=>apply({...values,[key]:value},state.t===0?1:playback.t)
+  const change=(key:string,value:number)=>apply({...values,[key]:value},playback.t)
   const reset=()=>{playback.pause();playback.speed(1);set(freshBench(r));warn('')}
   const results=useMemo(()=>{
     try{return {result:r.solve(values,playback.t),reference:state.baseline?r.solve(state.baseline,playback.t):null}}
@@ -67,7 +67,7 @@ export function RigPlayback({b}:{b:Bench}){
   return <div className="rigplay">
     <div className="row"><button aria-label={p.playing?'Pause':p.t>=1?'Replay':'Play'} className="icon" onClick={p.toggle}>{p.playing?<Pause size={20}/>:p.t>=1?<RotateCcw size={20}/>:<Play size={20}/>}</button>
     <input type="range" min={0} max={1} step=".001" value={p.t} aria-label="Run position" aria-valuetext={digits(100*p.t,1)+' percent'} onChange={e=>p.seek(e.currentTarget.valueAsNumber)}/>
-    <output>{digits(100*p.t,0)}%</output></div>
+    <output aria-live="off">{readable(100*p.t,1)}%</output></div>
     <div className="between"><button className="subtle" onClick={()=>{p.speed(-p.rate);if(!p.playing)p.seek(p.rate>0&&p.t===0?1:p.rate<0&&p.t===1?0:p.t)}}>{p.rate<0?<ChevronsLeft/>:<ChevronsRight/>}{p.rate<0?'Reverse':'Forward'}</button>
       <Select label="Playback speed" value={Math.abs(p.rate)} set={v=>p.speed(Math.sign(p.rate)*v)} options={[[.25,'¼×'],[.5,'½×'],[1,'1×']]}/>
     </div>
@@ -113,17 +113,18 @@ export function TableReadout({plot}:{plot:Plot}){
     <h3 className="minor">{plot.title}</h3>
     <p className="caption">{plot.xLabel} {plot.xUnit} · {plot.yLabel} {plot.yUnit}</p>
     {size>1&&<Slider label="Sample" min={1} max={size} step={1} value={row+1} set={v=>set(v-1)}/>}
-    <div className="scroll"><table><thead><tr><th>Trace</th><th>{plot.xLabel}</th><th>{plot.yLabel}</th></tr></thead>
-      <tbody>{plot.series.map((s,i)=>{
-        const pair=s.points[Math.round(row*(s.points.length-1)/Math.max(1,size-1))]
-        return <tr key={i}><td>{s.label}</td><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
+    <div className="scroll"><table aria-label={plot.title+' · selected sample'}><thead><tr><th scope="col">Trace</th><th scope="col">{plot.xLabel}</th><th scope="col">{plot.yLabel}</th></tr></thead>
+      <tbody aria-live={plot.series.some(s=>s.sampleLabels)?'polite':undefined} aria-atomic="true">{plot.series.map((s,i)=>{
+        const index=Math.round(row*(s.points.length-1)/Math.max(1,size-1))
+        const pair=s.points[index],label=s.sampleLabels?.[index]
+        return <tr key={i}><th scope="row">{s.label}{label&&<small> · {label}</small>}</th><td>{pair?value(pair[0])+' '+plot.xUnit:'—'}</td><td>{pair?value(pair[1])+' '+plot.yUnit:'—'}</td></tr>
       })}</tbody>
     </table></div>
     <Fold title="All sample values">
       <p className="caption">Each trace follows its own sample order. A returning curve may visit the same horizontal coordinate twice.</p>
       {plot.series.map((s,i)=><div key={i} className="scroll table-series" role="region" tabIndex={0} aria-label={s.label}>
         <table><caption>{s.label}</caption><thead><tr><th>#</th><th>{plot.xLabel} {plot.xUnit}</th><th>{plot.yLabel} {plot.yUnit}</th></tr></thead>
-          <tbody>{s.points.map(([x,y],i)=><tr key={i}><th>{i+1}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
+          <tbody>{s.points.map(([x,y],i)=><tr key={i}><th scope="row">{i+1}{s.sampleLabels?.[i]&&<small> · {s.sampleLabels[i]}</small>}</th><td>{value(x)}</td><td>{value(y)}</td></tr>)}</tbody>
         </table></div>)}
     </Fold>
   </div>

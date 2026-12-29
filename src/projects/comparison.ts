@@ -3,8 +3,6 @@ import { readable } from '../rigs/format'
 import {
   address,
   cases,
-  edition,
-  identifier,
   openSubmission,
   statement,
   type Draft,
@@ -14,48 +12,9 @@ import {
 } from './review'
 import type { Case, Metric, ProjectKey, Report, RowCell, Table, Values } from './types'
 import { table } from './types'
+import type { ReviewRow } from './portfolio'
 
-type Row = {
-  id: string
-  title: string
-  summary: string
-  at: number
-  revised: boolean
-  data: unknown
-}
-
-/** Keep an explicit tie-breaker. Two devices may submit in the same millisecond.
- * Only a valid snapshot can supply playback inputs or control comparisons.
- */
-export function archiveRows(id: ProjectKey, all: Entry<Submission>[]): Row[] {
-  return all
-    .flatMap(({ key, at, value: data }) => {
-      if (
-        !data ||
-        data.project !== id ||
-        !identifier(data.id) ||
-        key !== 'portfolio:' + data.id ||
-        data.edition !== edition ||
-        typeof data.draft?.revised !== 'boolean' ||
-        typeof data.title !== 'string' ||
-        typeof data.summary !== 'string'
-      )
-        return []
-      return [
-        { id: data.id, title: data.title, summary: data.summary, at, revised: data.draft.revised, data },
-      ]
-    })
-    .sort((a, b) => b.at - a.at || (b.id > a.id ? 1 : b.id < a.id ? -1 : 0))
-}
-
-export function boundaryRun(project: ProjectKey, rows: Row[], latest = false) {
-  for (let n = 0; n < rows.length; n++) {
-    const row = rows[latest ? n : rows.length - 1 - n]
-    const run = openSubmission(project, row.data)
-    if (run && run.id === row.id) return run
-  }
-  return null
-}
+export { archiveRows, boundaryRun } from './portfolio'
 
 export const preserve = (run: Submission): Preserved => ({
   sourceId: run.id,
@@ -89,13 +48,13 @@ export function projectEntryId(
 export function selection(
   project: ProjectKey,
   query: string | null,
-  rows: Row[],
+  rows: ReviewRow[],
   first: Submission | null,
   current: string,
 ): Submission | null {
   if (!query) return null
-  const row = rows.find((v) => v.id === query)
-  const candidate = query === 'first' ? first : row ? openSubmission(project, row.data) : null
+  const id = query === 'first' ? first?.id : query
+  const candidate = rows.find((v) => v.id === id)?.data
   return candidate && candidate.project === project && candidate.id !== current ? candidate : null
 }
 

@@ -363,7 +363,8 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       'kPa',p,[
         [upstream-g*dz,'This covers the climb. The faster outlet also needs additional kinetic energy.','velocity-head'],
         [upstream+(v*v-u*u)/2,'The outlet is higher. Include the potential energy gained.','elevation'],
-        [upstream+(v*v-u*u)/2+g*dz,'Climbing consumes pressure head just as speeding up does.','sign']],
+        [upstream+(v*v-u*u)/2+g*dz,'Climbing consumes pressure head just as speeding up does.','sign'],
+        [upstream+(u*u-v*v)/2-g*dz,'The outlet has more kinetic energy per unit mass. With no pump, both the climb and the speed increase reduce the pressure available at the outlet.','pressure-speed']],
       'The water both climbs and speeds up. Both changes draw on pressure energy.',
       'Use p₂ = p₁ + ρ(v₁² − v₂²)/2 − ρgΔz.',
       `The speed increase costs ${(u*u-v*v)/2} kPa and the climb costs ${fmt(g*dz)} kPa. Subtract both from ${upstream} kPa for ${fmt(p)} kPa gauge.`,

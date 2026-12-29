@@ -1,7 +1,7 @@
 import {localWorkspace} from './server/dev.ts'
 import {defineConfig} from 'vite'
 import type {Plugin} from 'vite'
-import {createReadStream,statSync} from 'node:fs'
+import {createReadStream,statSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 
 /** Local proof reels stay in the private build directory. Never copy them into dist. */
@@ -28,9 +28,15 @@ function screeningRoom():Plugin{
     })
   }}
 }
-export default defineConfig({
+function readingId(){
+  const id=readFileSync('.cache/reading-id','utf8').trim()
+  if(!/^[a-f0-9]{16}$/.test(id))throw Error('Run npm run audit:content before building the workshop.')
+  return id
+}
+export default defineConfig(({command})=>({
   plugins:[screeningRoom(),localWorkspace()],
   server:{host:'127.0.0.1',fs:{deny:['.env','.env.*','*.{crt,pem,key,sqlite,sqlite-journal,db}','**/.git/**','**/.server/**','**/.renders/**','**/.cache/**']},watch:{ignored:['**/.renders/**','**/.cache/**','**/.server/**']}},
   build:{manifest:true,target:'es2022',assetsInlineLimit:1500},
-  define:{'__BUILD__':JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,8)||'local')}
-})
+  define:{'__BUILD__':JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA?.slice(0,8)||'local'),
+    '__READING_ID__':JSON.stringify(command==='build'?readingId():'dev')}
+}))

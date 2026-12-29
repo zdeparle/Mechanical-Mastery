@@ -107,7 +107,7 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  const required={tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
+  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
   const minimum={examples:69,mathFeedback:108,probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
@@ -286,6 +286,42 @@ try{
   await btn(learner,'Use this frame').click()
   await learner.locator('[data-result="under-load"]').getByText('0.405',{exact:true}).waitFor()
   console.log('Transferred the paused frame and recovered the local movement at 10 cm')
+  stage='scanner and support'
+  await learner.goto('/harder/06-03?part=gauge')
+  await btn(learner,'Check the readings').click()
+  await btn(learner,'Find the low point').click()
+  await learner.getByRole('link',{name:'Test a stop here'}).click()
+  await btn(learner,'Start with the probe position').click()
+  await learner.getByText(/Part of the span exceeds 0.50 mm/).waitFor()
+  await learner.locator('#stand-controls').evaluate(el=>el.scrollIntoView({block:'start'}))
+  await capture(learner,'stand')
+  await btn(learner,'Try the quarter mark').click()
+  await learner.getByText('B lifts off',{exact:true}).waitFor()
+  await learner.getByText(/seat cannot pull/).filter({hasText:'1.171875 mm'}).waitFor()
+  stage='camera cut list'
+  await learner.goto('/harder/06-03?part=flanges')
+  await btn(learner,'Custom · 0.1 mm').click()
+  await learner.getByRole('combobox',{name:/Choose from/}).selectOption('10.6')
+  await learner.getByLabel('Cut this size').check()
+  await btn(learner,'Check the order').click()
+  await learner.getByText(/remaining sag allowance is 6.3 µm/).waitFor()
+  await learner.locator('#size-title').evaluate(el=>el.scrollIntoView({block:'start'}))
+  await capture(learner,'flanges')
+  console.log('Verified the scanner handoff, end lift and a custom cut under the bracket')
+  stage='printer fit and independent force test'
+  await learner.goto('/projects/ghost')
+  const crest=learner.getByRole('combobox',{name:'Compare crest 0 with'})
+  await crest.selectOption('12')
+  await learner.getByText(/beyond the 120 ms record/).waitFor()
+  await crest.selectOption('8')
+  for(const [name,value] of [['Fit damping ratio','2'],['Fit natural frequency','100.7']]){
+    const field=learner.getByRole('textbox',{name:name+' value',exact:true})
+    await field.fill(value)
+    await field.press('Enter')
+  }
+  await learner.locator('summary').filter({hasText:'Separate force test'}).press('Enter')
+  await learner.getByRole('region',{name:'Separate force test on the selected head'}).waitFor()
+  console.log('Verified the simulated toolhead fit and the separate force test')
   await learner.context().close()
   accounts.splice(accounts.indexOf(learner),1)
   console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')

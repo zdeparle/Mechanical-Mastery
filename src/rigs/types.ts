@@ -21,7 +21,12 @@ export interface Metric {
   digits: number
 }
 export type Point = [number, number]
-export interface Series { label: string; points: Point[] }
+export interface Series {
+  label: string
+  points: Point[]
+  /** Distinguish samples sharing a coordinate, e.g. the two limits at a shear jump. */
+  sampleLabels?:readonly string[]
+}
 export interface Plot {
   title: string
   xLabel: string

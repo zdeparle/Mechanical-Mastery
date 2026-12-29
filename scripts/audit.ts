@@ -1,3 +1,6 @@
+import {article,parseHandbook,type Index} from '../src/course/handbook'
+import {textEdition} from './text-edition'
+import {checkRailCases} from './rail-cases'
 import {checkTools} from './audit-tools'
 import {readFile,writeFile,mkdir,access} from 'node:fs/promises'
 import {strict as assert} from 'node:assert'
@@ -31,7 +34,7 @@ function visit(id:string){
   node.prerequisites.forEach(visit)
   active.delete(id);complete.add(id)
 }
-const counts={...await checkTools(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
+const counts={...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
   faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
@@ -42,9 +45,12 @@ const ids=new Set<string>(),settings=new Set<string>(),probes=new Set<string>()
 const stems=new Map<string,string>()
 const similar=new Set<string>(),pairs=new Set<string>()
 const inventory=await read<FilmManifest>('public/films/manifest.json')
+const handbook:Index=[],readingPaths:string[]=[]
 const forms=['A','B'] as const
 for(const s of skills){
   const l=await getLesson(s.id)
+  handbook.push(article(l))
+  readingPaths.push(l.media.companion)
   const {rig:r,guide:g}=l
   assert(g,'No guide for '+s.id)
   assert.equal(g.id,s.id)
@@ -215,5 +221,7 @@ for(const project of ['rover','ghost','cooling']){
 }
 const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, inverse calculations, design checks, assessment coverage and sampled answer keys. Human review is recorded separately.'}
 await mkdir('.cache',{recursive:true});await writeFile('.cache/inventory.json',JSON.stringify(report,null,2))
+const {id:readingId}=await textEdition(JSON.stringify(parseHandbook(handbook)),readingPaths)
+await writeFile('.cache/reading-id',readingId)
 console.log(JSON.stringify(report,null,2))
 if(strict)assert.equal(counts.films,48,'A release needs 48 verified film editions. Continue using the preview branch.')

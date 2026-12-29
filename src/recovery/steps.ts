@@ -1,5 +1,5 @@
 import type {Item} from '../bank/types'
-import {setupId,setupLabel} from '../bank/scenario'
+import {practiceRetakeTitle,setupId,setupLabel} from '../bank/scenario'
 import {isPracticeSlot} from '../bank/blueprint'
 import {titleFor} from '../course/catalog'
 
@@ -356,8 +356,8 @@ const local:Record<string,Detail>={
   '02-02':{continuity:['change','Slope through a turning point']},
   '02-03':{path:['change','Distance and signed area'],boundary:['model','Amount remaining in the tank']},
   '03-01':{boundary:['balance','Forces on the chosen body'],inertia:['balance','Forces during coasting']},
-  '03-02':{inversion:['change','Speed change and elapsed time'],boundary:['balance','Which body feels the force']},
-  '03-03':{inversion:['energy','Input and useful output'],rate:['energy','Power and delivered energy']},
+  '03-02':{inversion:['change','Speed change and elapsed time'],boundary:['balance','Which body feels the force'],'velocity-force':['balance','Direction of the net force during braking']},
+  '03-03':{inversion:['energy','Input and useful output'],rate:['energy','Power and delivered energy'],'net-work':['energy','Work of the supporting force during descent']},
   '03-04':{boundary:['energy','Impulse on each body'],inversion:['energy','Mass and shared velocity']},
   '04-01':{sign:['direction','Sense of rotation'],projection:['balance','Force component and lever arm'],inversion:['balance','Arm length and balancing force']},
   '04-02':{boundary:['balance','Permitted support reactions'],reverse:['balance','Which end carries more load'],inversion:['balance','Moment arms of the applied loads']},
@@ -365,16 +365,16 @@ const local:Record<string,Detail>={
   '04-04':{inversion:['limits','Friction coefficient and sliding limit']},
   '05-01':{inversion:['materials','Force per unit area'],boundary:['materials','Specimen and grip movement'],reference:['materials','Starting gauge length'], 'area-scale':['geometry','Area of the loaded section']},
   '05-02':{inversion:['materials','Modulus and slope'],reference:['materials','Unloaded gauge length'],offset:['materials','Offset for proof stress']},
-  '05-03':{inversion:['materials','Stiffness and extension'],boundary:['materials','Flexibility of the test frame'],reference:['materials','Original stiffness']},
+  '05-03':{inversion:['materials','Stiffness and extension'],boundary:['materials','Flexibility of the test frame'],reference:['materials','Original stiffness'],'strength-stiffness':['materials','Length and stiffness of an elastic tie']},
   '05-04':{inversion:['materials','Twist and torsional stiffness']},
-  '06-01':{sign:['direction','Signed shear at a beam cut']},
+  '06-01':{sign:['direction','Signed shear at a beam cut'],couple:['balance','Shear and moment jumps at a point couple']},
   '06-02':{reference:['geometry','Distances within the section'],axis:['geometry','Offset from a section’s reference axis']},
   '06-03':{inversion:['materials','Flexural rigidity and sag'],load:['balance','Change in the applied force']},
   '06-04':{inversion:['materials','Length and buckling load']},
-  '07-01':{path:['motion','Total angular travel'],inversion:['motion','Path speed at different radii']},
+  '07-01':{path:['motion','Total angular travel'],inversion:['motion','Path speed at different radii'],'derivative-order':['motion','Tangential acceleration at steady speed'],radial:['motion','Inward acceleration at startup']},
   '07-02':{resistance:['motion','Resisting torque'],inversion:['motion','Torque and angular acceleration'],'net-force':['motion','Resultant torque']},
   '07-03':{angle:['motion','Angular frequency and hertz'],inversion:['motion','Mass, stiffness and natural frequency']},
-  '07-04':{reference:['motion','Fraction of motion remaining'],inversion:['motion','Frequency and damping'],coefficient:['motion','Damping factor']},
+  '07-04':{reference:['motion','Fraction of motion remaining'],inversion:['motion','Frequency and damping'],coefficient:['motion','Damping factor'],decay:['motion','Peak heights with and without damping']},
   '08-01':{inversion:['motion','Input and output ratio'],reference:['energy','Fraction of output delivered'],event:['motion','Turns and tooth engagements'],boundary:['energy','Location in the gear train']},
   '08-02':{inversion:['materials','Preload and bolt flexibility'],reference:['materials','Change from installed preload'],boundary:['materials','Torque calibration conditions']},
   '08-03':{inversion:['materials','Applied pull and preload'],reference:['materials','Load increment above preload'],boundary:['balance','Which part carries the load']},
@@ -388,11 +388,11 @@ const local:Record<string,Detail>={
   '10-03':{reference:['flow','Pressure difference and pressure level'],inversion:['energy','Hydraulic and input powers']},
   '10-04':{reference:['flow','Reading the operating point'],inversion:['flow','Flow and loss coefficient'],shape:['flow','Shape of a loss curve']},
   '11-01':{contact:['heat','Thermal contact'],inversion:['heat','Resistance and temperature drop'],reference:['heat','Temperatures on each face']},
-  '11-02':{coefficient:['heat','Convection coefficient'],reference:['heat','Surface and air temperatures'],'area-scale':['heat','Exposed surface area']},
+  '11-02':{coefficient:['heat','Convection coefficient'],reference:['heat','Surface and air temperatures'],'area-scale':['heat','Exposed surface area'],sign:['direction','Direction of heat across a surface']},
   '11-03':{reference:['heat','Coated fraction'],inversion:['heat','Emissivity and radiation'],'area-scale':['heat','Area exchanging radiation']},
   '11-04':{reference:['heat','Temperature above ambient'],inversion:['heat','Time constant and decay rate'],'area-scale':['heat','Exposed cooling area']},
   '12-01':{reference:['limits','Tight and loose limits'],inversion:['limits','Clearance lost per degree']},
-  '12-02':{reference:['limits','Nominal gap and its limits'],boundary:['limits','Contributions to a tolerance stack'],shape:['evidence','Variance and standard uncertainty'],range:['limits','Width of the allowed interval']},
+  '12-02':{reference:['limits','Nominal gap and its limits'],boundary:['limits','Contributions to a tolerance stack'],shape:['evidence','Variance and standard uncertainty'],range:['limits','Width of the allowed interval'],cancellation:['limits','Opposing deviations and the worst-case stack']},
   '12-03':{surface:['limits','Finish at a supported face'],reference:['limits','Nominal and worn tool size'],inversion:['limits','Size before and after shrinkage'],support:['limits','Manufacturing support'],range:['limits','Dimensional range']},
   '12-04':{reference:['evidence','Reference measurement'],rate:['evidence','Sensitivity to one input'],range:['evidence','Range of available evidence']}
 }
@@ -415,8 +415,31 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
   },
   '01-03/origin':{diagnostic:['change','Travel time for a round trip']},
   '01-03/reference':{test2:['direction','Relative approach of two carts']},
+  '02-01/sign':{
+    'concept*':['change','Time order of two observations'],
+    'exit*':['change','Speed magnitude on opposite slopes'],
+    test2:['evidence','Direction and scale of the encoder readings']
+  },
+  '02-02/initial-condition':{
+    test1:['change','Starting position for a tangent estimate'],
+    test2:['change','Velocity at the start of the move'],
+    transfer:['change','Initial and current pressure rates']
+  },
+  '02-04/constraint':{
+    diagnostic:['limits','Distinguishing a limit from an objective'],
+    apply:['limits','Speed cap on a triangular move'],
+    debug:['limits','A stationary point outside the permitted interval'],
+    test2:['limits','Testing each trial against both limits'],
+    'mixed*':['limits','Ranking feasible settings with a second objective']
+  },
   '03-02/boundary':{'transfer*':['balance','Forces in steady and accelerating runs']},
   '03-02/inversion':{'transfer*':['balance','Mass from two force readings']},
+  '03-04/boundary':{
+    debug:['energy','Impulse on the cart and on the wall'],
+    transfer:['energy','Horizontal momentum of the pair','pair'],
+    exam:['energy','Horizontal momentum of the pair','pair'],
+    'exam*':['energy','Horizontal momentum of the pair','pair']
+  },
   '04-03/boundary':{'mixed*':['balance','External loads on a link']},
   '04-03/model-scope':{
     concept:['model','Loads for which a truss member carries no force'],
@@ -445,6 +468,17 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
     test2:['geometry','Centroid after removing material']
   },
   '07-01/sign':{debug:['direction','Direction of radial acceleration']},
+  '07-01/path':{
+    diagnostic:['motion','Signed sweep through a full turn'],
+    concept:['motion','Travel per turn at different radii']
+  },
+  '07-01/radius':{
+    concept:['motion','Rim speed and acceleration at different radii'],
+    debug:['motion','Angular acceleration on a steadily spinning roller'],
+    transfer:['motion','Pulley diameter and distance per turn'],
+    exam:['motion','Speed command at a changing roll radius'],
+    'exam*':['motion','Film speed at the current outer radius']
+  },
   '07-02/sign':{test1:['motion','Inertia of masses on opposite sides of an axis']},
   '07-03/inversion':{apply:['motion','Period and frequency']},
   '07-04/inversion':{
@@ -457,6 +491,12 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
     'mixed*':['materials','Torque factor and preload','torque'],exam:['materials','Torque factor and preload','torque']
   },
   '08-03/boundary':{exam:['model','Modeling contact loss','contact'],'exam*':['model','Modeling contact loss','contact']},
+  '08-03/preload':{
+    diagnostic:['materials','Initial compression before a separating load','closed'],
+    apply:['materials','Increment and total bolt tension'],
+    debug:['materials','Bolt tension after the joint opens'],
+    mixed:['materials','Starting tension on a bolt load curve']
+  },
   '08-03/constraint':{
     transfer:['limits','Required remaining compression'],test2:['limits','Bolt tension limit'],
     exam:['model','Motion allowed by a restraint']
@@ -487,6 +527,9 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
   '10-01/reference':{mixed:['flow','Level difference across a U-tube']},
   '10-02/inversion':{mixed:['flow','Density and gas volume rate']},
   '10-03/factor':{debug:['flow','Darcy and Fanning factors'],transfer:['flow','Coefficient of dynamic pressure']},
+  '10-03/work':{
+    debug:['flow','Kinetic energy per unit weight'],exam:['energy','Shaft work in a pump balance']
+  },
   '10-04/reference':{debug:['flow','Flow in the requested branch'],transfer:['flow','Change in pump curve intercept']},
   '10-04/boundary':{
     diagnostic:['flow','Head supplied at a given flow'],concept:['flow','What determines branch resistance'],
@@ -497,10 +540,16 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
     transfer:['flow','Required flow through a filter'],test2:['limits','Meeting flow and head requirements'],
     exam:['flow','Controlled pressure and adjustable flow']
   },
+  '11-04/steady':{
+    diagnostic:['heat','Temperature after a long unpowered rest'],
+    apply:['heat','Remaining temperature gap after one time constant','finite'],
+    test2:['heat','Remaining temperature gap after one time constant','finite']
+  },
   '12-01/sign':{mixed:['limits','Near and far gaps of an offset shaft']},
   '12-01/reference':{
     debug:['limits','Limits of a one-sided tolerance'],test1:['limits','Basic size and deviations'],
-    test2:['heat','Temperature change and final temperature'],mixed:['limits','Gap after eccentricity']
+    test2:['heat','Temperature change and final temperature'],mixed:['limits','Gap after eccentricity'],
+    transfer:['heat','Rise from the drawing temperature']
   },
   '12-02/boundary':{mixed:['evidence','Measurement system and functional tolerance'],'exam*':['limits','Limits of the acceptance interval']},
   '12-02/sign':{test2:['evidence','Signs when combining independent variances']},
@@ -513,6 +562,7 @@ const distinctions:Record<string,Partial<Record<string,[Cause,string,shared?:str
     transfer:['limits','Width removed by a cut'],'transfer*':['limits','Inside and outside tool paths']
   },
   '12-03/range':{apply:['limits','Full width of printed paths'],test2:['limits','Variation in blank width']},
+  '12-03/tool-access':{exam:['limits','Access for removing temporary supports']},
   '12-04/uncertainty':{
     diagnostic:['evidence','Gauge accuracy'],exit:['evidence','Hard bounds on the discrepancy'],
     test1:['evidence','Independent standard uncertainties']
@@ -593,7 +643,7 @@ const tasks:Record<string,Titles>={
 }
 const column={concept:0,apply:1,debug:2,exit:3,mixed:4} as const
 export function taskTitle(item:Item):string {
-  if (item.slot==='transfer')return setupLabel(item)
+  if (item.slot==='transfer'||practiceRetakeTitle(item.skill,item.slot)&&setupId(item).endsWith(':alternate'))return setupLabel(item)
   if (isPracticeSlot(item.slot))return tasks[item.skill]?.[column[item.slot]]??titleFor(item.skill)
   return titleFor(item.skill)
 }

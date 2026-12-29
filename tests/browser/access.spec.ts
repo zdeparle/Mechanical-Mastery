@@ -8,7 +8,7 @@ const pages=[
   '/reference/01-02','/reference/glossary','/about','/notebook','/settings','/account',
   '/math','/math/06-03','/tools','/tools/converter','/tools/beam','/tools/stress','/tools/torsion',
   '/tools/gas','/tools/process?case=adiabatic','/tools/pipe?case=custom','/tools/heat?case=cooling','/tools/projectile-calc',
-  '/projects/ghost','/projects/cooling','/projects/rover','/harder/06-03','/status',
+  '/projects/ghost','/projects/cooling','/projects/rover','/harder/06-03','/harder/06-03?part=flanges','/harder/06-03?part=gauge','/harder/06-03?part=stop','/status',
 ]
 // Chromium runs the automated semantics sweep. Cross-engine checks in
 // learner.spec.ts also exercise keyboard, reduced motion and touch layouts.

@@ -14,6 +14,8 @@ The 12 chapter manuscripts under `src/course/coach/chapters` contain 258 short c
 4. The selector reads only the skill, optional family slot, status, correctness flag and optional pattern. It needs no raw response, question text, figure, seed, form, numeric key, solution or worked hint.
 5. Each suggested prerequisite is a direct edge in the published course graph and includes a reason that refers to the operation at hand. The first skill has no prerequisite. The repair page can offer a separate problem on that foundation.
 
+The practice sheet changes its repair link to **Check the prerequisite** only when the skill has a prerequisite and an earlier first miss on a different task points to the same reviewed decision. This can happen in one study session. The opening skill offers a short repair instead. A guess, hint, retry, previously exposed answer or tied timestamp cannot prompt that change. Reopening an earlier answer does not import a later mistake into its advice. For example, leaving out pump shaft work and using the wrong coefficient in a speed term both involve the energy equation, but each needs a different check. The [mistake notebook](retrieval.md) describes how the saved grading rules establish a match. The follow-up selector itself still uses the restricted inputs above.
+
 ## Response and restart
 
 Two concrete alternatives and an uncertainty option are available by keyboard. The order of the first two is stable within an attempt. Selecting an option leaves the explanation hidden. **Compare my reasoning** moves focus to the comparison and reveals the physical reasoning, a specific experiment and links to the corresponding lab and lesson explanation. **Try the comparison again** restores the empty choices and puts focus on the first option. Resuming another page does not move focus automatically.
@@ -31,6 +33,8 @@ The shared vault keeps one entry at `coach:<skill>:<attempt.id>` with just the c
 - Use `via` for the usual foundation and override it where a different prerequisite supports a specific operation.
 
 ## Verification
+
+Across 11,520 generated questions, the current suite submits 64,664 synthetic misses, including 1,596 partial responses. It encounters 828 distinct skill and signal pairs. Eighteen families also produce misses with no specific signal. These counts describe grader and comparison coverage. They contain no learner records.
 
 Run `node --import tsx --test tests/coach/*.test.ts` and `node_modules/.bin/tsc --noEmit` from the repository root. The coach checks sample 480 question families across both forms and 12 seeds each. They exercise authored errors, sign reversals, powers of ten, untagged and partial outcomes, fallback topics, stored replies and all simulated readings. They compare every displayed unit and numerical reference, check the control increments and confirm the trials leave the lab defaults untouched. A restricted-input test rejects any attempt by the selector to read hidden question material. Markup checks cover all disclosure states and choices.
 

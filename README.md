@@ -37,6 +37,7 @@ npm audit
 | `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md), [coach comparisons](docs/coach.md) and [mystery faults](docs/faults.md) |
 | `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
 | `src/design` | [Design decisions, numerical margins and saved comparisons](docs/design.md) |
+| `src/rail` | [The camera, scanning probe, lifting support and two constrained designs](docs/rail.md) |
 | `src/tools` | [Mechanics](docs/mechanics-tools.md), [gas, flow and heat](docs/thermal-tools.md), [unit conversion](docs/converter.md) and the [rail handoff](docs/calculators.md#moving-between-the-calculator-and-the-rail) |
 | `src/core/inverse.ts` and `src/course/targets.ts` | [Calculator questions and the bounded search](docs/calculators.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
@@ -44,7 +45,7 @@ npm audit
 | `src/recovery` | [Selection and evidence in the mistake notebook](docs/retrieval.md) |
 | `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |
 | `api`, `server` and `src/account` | [Account storage and recovery](docs/continuity.md), local SQLite, private sync and deletion |
-| `src/projects` | Film-set rail, motion control and thermal design projects |
+| `src/projects` | [Rover rail, motion control and thermal design projects](docs/projects.md), with [review and replay records](docs/portfolio.md) |
 | `src/views` and `src/ui` | Pages and common controls |
 | `media` | Scene manuscripts, voice and movie build tools |
 | `public/films` | Publishable written companions and verified media inventory |

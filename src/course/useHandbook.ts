@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {parseHandbook,article} from './handbook'
 import type {Index} from './handbook'
+import {publicText} from '../core/publicText'
 import {skills} from './catalog'
 
 let request:Promise<Index>|undefined,ready:Index|undefined
@@ -9,7 +10,7 @@ async function read(){
     const {getLesson}=await import('./book')
     return parseHandbook(await Promise.all(skills.map(async s=>article(await getLesson(s.id)))))
   }
-  const res=await fetch('/handbook.json')
+  const res=await fetch(publicText('/handbook.json'))
   if(!res.ok)throw Error('The handbook could not load. Check your connection.')
   return parseHandbook(await res.json())
 }

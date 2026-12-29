@@ -78,7 +78,7 @@ function Example({a,title}:{a:Attempt,title:string}){
 
 function PracticeNote({a}:{a:Attempt}){
   const why=a.confidence==='guess'?'you marked it as a guess':a.hints?'you had a hint':
-    a.reveal?'the solution was open':a.try>1?'you revised an earlier answer':'the problem had appeared before'
+    a.reveal?'the solution was open':a.try>1?'you revised an earlier answer':'this question or its answer had appeared on the same setup before'
   return <p>A further answer was correct on {day(a.at)}. It counts as practice because {why}.</p>
 }
 
@@ -91,7 +91,7 @@ function Evidence({row:e}:{row:Entry}){
     <h3 className="minor">{label[e.status]}</h3>
     {e.cause==='unknown'?<p>This response leaves several possible explanations. A fresh version of the task can check it again.</p>:
       <p>One step to check · <strong>{e.step}</strong>. Your answer alone can’t tell us why you chose it.</p>}
-    {repeated&&<p>The same clue appeared on a fresh first attempt at a different task. Compare what you did in both cases.</p>}
+    {repeated&&<p>A fresh first attempt on another task points to the same step. Compare what you did in both cases.</p>}
     {e.status==='checked'&&success&&<p>On {day(success.at)} you answered {relation(a,success.item)==='task'?'another version of this task':'a different problem testing the same step'} correctly on the first try, with no recorded hint, solution view or marked guess.{sameSetup?' The setup was familiar.':''}</p>}
     {e.status==='regressed'&&success&&setback&&<p>You answered a fresh question on this step correctly on {day(success.at)}. A later miss on {day(setback.at)} makes it worth another check. Both answers stay on record.</p>}
     {e.status==='mixed'&&<p>Two fresh answers from the same sitting point in different directions. Try this step again on its own.</p>}

@@ -8,6 +8,7 @@ import {drawCamera,type CameraOptions} from '../rigs/camera'
 import {Canvas,Fold,Journal,Mark,Modal,Slider,Tag,saveRun} from '../ui/base'
 import {ConfidenceSelect,Select,useTransport} from '../ui/controls'
 import {Roof,Studio} from './Studio'
+import {gaugeLink,stopPath} from '../rail/transfer'
 import {MathPanel} from './MathReview'
 import {CrossSection,Why} from './RailAnalysis'
 import './rail.css'
@@ -17,6 +18,32 @@ const constraints='Keep the 100 N camera at the center mark. Use this same one-m
 const ideas: [Idea,string][]=[['turn','Rotate the rail'],['flip','Flip it end for end'],['move','Move the camera'],['own','Try my own idea']]
 const answers:[Prediction,string][]=[['support','Near a support'],['middle','At the center']]
 const details=['','Compare two positions before the shot.','Follow the roofline through the camera.','Keep the shot steady without adding steel.','Compare the two takes and explain the change.']
+function shotClues(s:Setup){
+  switch(s.stage){
+    case 1:return [s.prediction?'What do the supports prevent the bar from doing at either end?':'Set the carriage anywhere on the rail. Pick your prediction or use “I don’t know yet” to see the shot.']
+    case 2:return [
+      'Start at the left support. As the camera rolls toward the middle, watch where the near roof crosses the guide.',
+      'The lens stays level. If the lens moves down, a fixed point on the roof appears higher in the frame.',
+      'Stop at 500 mm and compare the drop with 0.50 mm. Which change could keep the camera at this mark without adding steel?'
+    ]
+    case 3:return [
+      'Look straight at the cut end. Which dimension points up toward the camera?',
+      'What happens to the vertical depth when the broad face becomes the side?',
+      'Choose Rotate the rail and run the shot at 500 mm. Compare the heights of the two sections.'
+    ]
+    case 4:
+      if(s.last&&passes(s.last))return [
+        'At the center mark, compare the two support forces before and after the turn. Does either one change?',
+        'Read the section. How far is the top face from the neutral axis in each orientation?',
+        'Every strip is now four times as far from the neutral axis. Its area stays the same. What happens when you square that distance?'
+      ]
+      return [
+        s.last?diagnosis(s.last):'Check the position and the vertical depth of the bar.',
+        'Keep the camera halfway between A and B. Can you make the rail taller without changing the amount of steel?',
+        'Try another fix. Rotate the rail about its long axis and leave the carriage at 500 mm.'
+      ]
+  }
+}
 export function Rail(){
   const [s,set]=useSaved<Setup>("rail-v2",{...original,position:vault.get<number>("first-position")??original.position})
   const patch=(v:Partial<Setup>)=>set(p=>({...p,...v}))
@@ -24,7 +51,7 @@ export function Rail(){
   const [hint,showHint]=useState(false),[enlarge,zoom]=useState(false),[reset,confirm]=useState(false)
   const [saved,report]=useState('')
   const [motion,animate]=useState<{lift:number,rotation:number}>()
-  const tr=useTransport(s.position,12,x=>patch({position:x}))
+  const tr=useTransport(s.position,12,x=>patch({position:x}),'rail-v2')
   const reduced=useReduced()
   const frame=useRef(0)
   const top=useRef<HTMLDivElement>(null)
@@ -62,7 +89,9 @@ export function Rail(){
   function transition(next:Partial<Setup>,target:'section'|'start'='start'){
     destination.current=target
     tr.pause()
-    patch({position:x,...next});report('')
+    const moving=next.stage!==undefined&&next.stage!==s.stage
+    if(moving)showHint(false)
+    patch({position:x,...next,...(moving?{hint:0}:{})});report('')
   }
   const view=(value:Setup['view'])=>{
     if(value===s.view)return
@@ -104,7 +133,7 @@ export function Rail(){
   }
   function restart(){
     destination.current='start'
-    tr.pause();set(original);confirm(false);report('')
+    tr.pause();set(original);confirm(false);showHint(false);report('')
   }
   const caption=s.stage===2?'First take':s.stage===3?'Adjust the rail':success?'Second take':'Check the shot'
   const leftTitle=initial?<>Where will the camera dip <em>the most?</em></>:change?<>How would you <em>steady it?</em></>:after?(success?<>The roof holds <em>its mark.</em></>:<>What else could <em>you change?</em></>):<>The biggest dip is <em>at the center.</em></>
@@ -112,13 +141,13 @@ export function Rail(){
   const action=change?<button className="primary" disabled={!!motion} onClick={test}>Run the shot <ArrowRight/></button>:success?
     <button className="primary" onClick={()=>transition({section:true,view:'drawing',exploded:0},'section')}>Read the section <ArrowRight/></button>:
     <button className="primary" onClick={adjust}>{after?'Try another fix':'Adjust the rail'} <ArrowRight/></button>
+  const steps=shotClues(s)
+  const level=Math.max(1,Math.min(steps.length,s.hint||1))
+  const guidance=steps[level-1]
   const handleHint=()=>{
-    if(!hint&&(!initial||s.prediction))patch({hint:Math.min(3,s.hint+1)})
+    if(!hint&&s.hint!==level)patch({hint:level})
     showHint(!hint)
   }
-  const guidance=initial&&!s.prediction?'Set the carriage anywhere on the rail. Pick your prediction first, or use “I don’t know yet” to see the shot.':
-    initial?'Think about what the supports prevent the bar from doing at each end.':s.stage===2?'Start the carriage at the left support. Through the lens, watch the near roof. It rises as the level camera drops.':
-    s.hint<2?'Look straight at the cut end. What changes when the broad face becomes the side?':s.hint===2?'Turn the rail about its long axis. Keep the camera over the center mark.':'Choose Rotate the rail and run the shot at 500 mm. Compare the heights of the two sections.'
   const dial=<Slider compact hideValue label="Camera position" min={0} max={1} value={x} step={.01} disabled={!!motion} format={v=>digits(v*1000,0)+' mm from A'} set={v=>tr.seek(v)}/>
   const timeLabel=tr.playing?'0:'+String(Math.floor(tr.t*12)).padStart(2,'0'):'0:12'
   const drawing=<Canvas label={textLabel} draw={(c,w,h)=>drawCamera(c,w,h,options)}/>
@@ -172,7 +201,7 @@ export function Rail(){
       <button className="link" onClick={handleHint} aria-expanded={hint}>Hint</button>
     </div>
     <div className="rail-foot flow">
-      {hint&&<div role="status" className="inkline stack-tight"><p>{guidance}</p>{!initial&&s.hint<3&&<button className="link" onClick={()=>patch({hint:s.hint+1})}>Next clue</button>}</div>}
+      {hint&&<div role="status" className="inkline stack-tight"><p>{guidance}</p>{level<steps.length&&<button className="link" onClick={()=>patch({hint:level+1})}>Next clue</button>}</div>}
       {initial&&<div className="row between"><button className="link" onClick={()=>observe('unsure')}>I don’t know yet</button><ConfidenceSelect value={s.confidence} set={v=>patch({confidence:v})}/></div>}
       {showResult&&<section className="stack">
         <div className="between">
@@ -213,9 +242,11 @@ export function Rail(){
         <div className="actions">
           <Link href="/lesson/06-03/text">Read the worked lesson</Link>
           <Link href="/watch/06-03">Follow the demonstration</Link>
-          <Link href={labQuery} onClick={()=>vault.put('take:06-03',{values:{edge:+s.edge,flip:+s.flip,position:x,magnification:s.mag},
-            t:1,view:'machine',baseline:null,baselineTitle:'',explode:s.exploded,azimuth:24})}>Open full workshop</Link>
+          <Link href={labQuery} onClick={()=>{tr.pause();vault.put('take:06-03',{values:{edge:+s.edge,flip:+s.flip,position:x,magnification:s.mag},
+            t:1,view:'machine',baseline:null,baselineTitle:'',explode:s.exploded,azimuth:24})}}>Open full workshop</Link>
           <Link href="/quiz/06-03">Take the quiz</Link>
+          <Link href={gaugeLink(s.edge,x,'lesson')} onClick={()=>tr.pause()}>Compare the camera with a scanner</Link>
+          <Link href={stopPath} onClick={()=>tr.pause()}>Try a third support</Link>
           {session&&<Link href="/watch/06-03">Return to the film</Link>}
         </div>
         {!initial&&<div className="between">

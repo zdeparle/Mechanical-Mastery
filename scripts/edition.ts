@@ -1,4 +1,5 @@
 import {strict as assert} from 'node:assert'
+import {railCases} from './rail-cases'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {getLesson} from '../src/course/book'
@@ -68,6 +69,7 @@ export async function edition(id:string){
   const inspection={initial,conditions:cases[id].conditions.map(condition=>({condition,trial:tryCondition(rig,initial,condition)}))}
   const data={
     math:await loadMath(id),inspection,
+    ...(id==='06-03'?{extensions:railCases}:{}),
     schema:1,id,course:lesson.version,title:lesson.title,
     objective:lesson.objective,prerequisites:lesson.prerequisites,
     instruction:lesson.instructions,decision:lesson.decision,guide,stepChecks:stepChecks(id),

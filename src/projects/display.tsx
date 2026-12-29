@@ -3,6 +3,7 @@ import { Link, digits, readable } from '../core/route'
 import { Fold, Tag } from '../ui/base'
 import { Equation } from '../ui/math'
 import { Data, Metrics, settings } from './readouts'
+import { CrestGuide, PrinterResults } from './printer'
 import { Frame } from './replay'
 import { ValueInput } from '../ui/rig'
 import { address, type Draft, type Preserved, type Submission } from './review'
@@ -179,8 +180,8 @@ function Controls({
         {render('fitHz', 'fitZ')}
         <p>
           Current fit error is <b>{digits(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less.
-          Use the simulated crests in the table.
         </p>
+        <CrestGuide values={v} matched={report.limits[0].pass} />
         <h3>Change the drive</h3>
         {render('mass', 'stiffness', 'profile')}
         {v.profile === 0 ? (
@@ -258,8 +259,14 @@ export function Desk({
         <div className="flow">
           <section className="head-rule stack" style={{ width: '100%' }}>
             <h2>Test results</h2>
-            <Data table={report.tables[main]} />
-            <Metrics now={report.result} base={before?.result} />
+            {c.id === 'ghost' ? (
+              <PrinterResults report={report} before={before} />
+            ) : (
+              <>
+                <Data table={report.tables[main]} />
+                <Metrics now={report.result} base={before?.result} />
+              </>
+            )}
             <Limits report={report} reveal={!patch} />
           </section>
           <ComparisonPanel
@@ -300,6 +307,7 @@ export function Desk({
             <>
               <h3>Submitted settings</h3>
               <p>{settings(c, draft.values)}</p>
+              {c.id === 'ghost' && <CrestGuide values={draft.values} matched={report.limits[0].pass} />}
             </>
           )}
           {children}
@@ -320,12 +328,14 @@ export function Desk({
 export function SavedReview({
   run,
   originalAssisted,
+  originalAvailable = true,
   c,
   report,
   seen,
 }: {
   run: Submission
   originalAssisted?: boolean
+  originalAvailable?: boolean
   c: Case
   report: Report
   seen: () => void
@@ -368,8 +378,12 @@ export function SavedReview({
         </h3>
         {original && draft.origin && (
           <p>
-            <Link href={address(c.id, draft.origin.id)}>Original review</Link> ·{' '}
-            {readable(original.points, 2)} / 4.{' '}
+            {originalAvailable ? (
+              <Link href={address(c.id, draft.origin.id)}>Original review</Link>
+            ) : (
+              'Original review (saved copy)'
+            )}{' '}
+            · {readable(original.points, 2)} / 4.{' '}
             {originalAssisted === undefined
               ? 'No record of help on the original brief is available.'
               : originalAssisted

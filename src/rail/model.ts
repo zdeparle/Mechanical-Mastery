@@ -16,20 +16,37 @@ export function beam(b = 40, h = 10, a = 0.5, P = 100, L = 1, E = 200e9) {
     const shape=(k-u)*(k+u)+2*k*v
     return 1000 * P * v * u * shape / (6*L*E*i)
   }
+  /** Derivative of downward deflection, in mm/m. The two cubic
+   * segments have a common slope through the load point. */
+  const slope=(x:number)=>{
+    if(!(x>=0&&x<=L))throw new RangeError('Position is outside the span.')
+    const [u,v,k,sign]=x<=a ? [x,c,a,1] : [L-x,a,c,-1]
+    return sign*1000*P*v*(k*(L+v)-3*u*u)/(6*L*E*i)
+  }
   const sag = deflection(a)
   const stress = M*(h/2000)/i/1e6
   if (!(i>0) || ![i,stress,sag,M,left,right].every(Number.isFinite)) throw new RangeError('Check magnitude and units.')
-  return {I:i*1e12,left,right,M,stress,sag,deflection}
+  /** The peak lies where slope vanishes on the longer segment.
+   * Measure u from the far support. A load applied directly through a
+   * support leaves the full span straight, so there is no unique station. */
+  const maximumStation=()=>{
+    if(P===0||a===0||a===L)return null
+    if(a===L/2)return a
+    const near=Math.min(a,c)
+    const u=Math.sqrt((L-near)*(L+near)/3)
+    return a<L/2?L-u:u
+  }
+  return {I:i*1e12,left,right,M,stress,sag,deflection,slope,maximumStation}
 }
 /** For fixed A, I=A h²/12. Return height in mm for the opening case. */
 export function minimumHeight(area:number, allowedSag:number){
-  if(!(area>0 && allowedSag>0)) throw new RangeError('Use positive area and target sag.')
+  if(![area,allowedSag].every(Number.isFinite)||!(area>0 && allowedSag>0)) throw new RangeError('Use positive area and target sag.')
   return 10*Math.sqrt(beam(area/10,10).sag/allowedSag)
 }
 
 /** Symmetrically separate equal laminae. mm and mm^4. Illustrates geometry only. */
 export function stripMoment(b:number,h:number,count:number,gap:number){
-  if(!Number.isInteger(count)||count<2||count>1000||!(gap>=0)||!(b>0&&h>0)) throw new RangeError('Invalid strip geometry')
+  if(![b,h,gap].every(Number.isFinite)||!Number.isInteger(count)||count<2||count>1000||!(gap>=0)||!(b>0&&h>0)) throw new RangeError('Invalid strip geometry')
   const dy=h/count
   const strips=Array.from({length:count},(_,i)=>{
     const y=(i-(count-1)/2)*(dy+gap)
@@ -41,9 +58,12 @@ export function stripMoment(b:number,h:number,count:number,gap:number){
 
 /** Ideal symmetric I-section with equal flanges. Ignores shear and instabilities. */
 export function flanged(h:number,tf:number,tw:number,area=400){
-  if(!(tf>0 && tw>0 && h>2*tf && area>=h*tw)) throw new RangeError('Incompatible web or flanges')
+  if(![h,tf,tw,area].every(Number.isFinite)||!(tf>0 && tw>0 && h>2*tf && area>=h*tw)) throw new RangeError('Incompatible web or flanges')
   const web=h-2*tf,b=(area-tw*web)/(2*tf)
-  const I=(b*h**3-(b-tw)*web**3)/12
+  // Sum the web and the two positive flange contributions. Subtracting
+  // two wide rectangles loses precision for very thin, broad flanges.
+  const I=tw*web**3/12+2*b*tf*(tf**2/12+((h-tf)/2)**2)
+  if(![b,I].every(x=>Number.isFinite(x)&&x>0)) throw RangeError('Check the units and size of the section.')
   const ref=beam()
   return {b,I,area:2*tf*b+tw*web,sag:ref.sag*ref.I/I,stress:ref.M*1000*h/(2*I)}
 }

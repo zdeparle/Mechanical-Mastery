@@ -37,7 +37,7 @@ test('a first visit can reopen the current text, handbook, reader and lab after 
         return entries.flat().map(u=>u.pathname+u.search)
       })
       expect(cached.length).toBeGreaterThan(0)
-      expect(cached.filter(p=>!/^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|films\/(?:manifest|\d\d-\d\d\.read)\.json|handbook\.json|mark\.svg)$/.test(p))).toEqual([])
+      expect(cached.filter(p=>!/^\/(?:assets\/[\w.-]+\.(?:css|js|woff2)|readings\/[a-f0-9]{16}\/(?:films\/(?:manifest|\d\d-\d\d\.read)\.json|handbook\.json)|mark\.svg)$/.test(p))).toEqual([])
     }finally{await context.close()}
   })
 })
@@ -64,11 +64,45 @@ test('a handbook request started before installation and completed after control
   }finally{allow()}
   const entry=page.locator('main#content article a[href="/reference/06-03"]').first()
   await expect(entry).toBeVisible()
-  await expect.poll(()=>page.evaluate(async()=>!!await caches.match('/handbook.json')),{timeout:6500}).toBe(true)
+  const url=(await started).url()
+  expect(new URL(url).pathname).toMatch(/^\/readings\/[a-f0-9]{16}\/handbook\.json$/)
+  await expect.poll(()=>page.evaluate(async url=>!!await caches.match(url),url),{timeout:6500}).toBe(true)
   await page.unroute('**/handbook.json')
   await page.context().setOffline(true)
   try{
     await page.reload({waitUntil:'domcontentloaded'})
     await expect(entry).toBeVisible()
   }finally{await page.context().setOffline(false)}
+})
+
+test('a previously cached reading cannot substitute for the current text or displace a saved note',async({page,browserName})=>{
+  test.skip(browserName!=='chromium'||!!process.env.MM_TEST_URL,'Use a production cache on an isolated origin.')
+  const path='/watch/07-02?mode=read'
+  await page.goto(path)
+  const main=page.locator('main#content')
+  const answer=main.getByRole('textbox')
+  const note='I need to compare torque and rotational inertia.'
+  const older='An earlier edition of the pulley paragraph.'
+  const ready=()=>page.waitForFunction(()=>!!navigator.serviceWorker.controller&&document.documentElement.dataset.offline==='ready')
+  await answer.fill(note)
+  await ready()
+  const before=await main.innerText()
+  await page.evaluate(async line=>{
+    const name=(await caches.keys()).find(k=>k.startsWith('mechanical-mastery-public:'))!
+    const box=await caches.open(name)
+    const url='/films/07-02.read.json'
+    const data=await (await fetch(url)).json()
+    data.chapters[0].lines[0]=line
+    await box.put(url,Response.json(data))
+  },older)
+  for(const disconnected of [false,true]){
+    await page.context().setOffline(disconnected)
+    try{
+      await page.reload({waitUntil:'domcontentloaded'})
+      await expect(answer).toHaveValue(note)
+      await expect(main).not.toContainText(older)
+      expect(await main.innerText()).toBe(before)
+      if(!disconnected)await ready()
+    }finally{await page.context().setOffline(false)}
+  }
 })

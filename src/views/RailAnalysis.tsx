@@ -1,13 +1,8 @@
-import {useState} from 'react'
-import {ChevronRight,ArrowRight} from 'lucide-react'
-import {Link,digits,readable} from '../core/route'
+import {Link,digits} from '../core/route'
 import {beam,bendingAt,stripMoment} from '../rail/model'
-import {restricted,lens,type Setup} from '../core/take'
+import {lens,type Setup} from '../core/take'
 import {useSaved} from '../core/vault'
-import {Action,Back,Fold,Slider,Tag} from '../ui/base'
-import {Select} from '../ui/controls'
-import {useJourney} from '../core/shelf'
-import {parseQuantity} from '../bank/units'
+import {Action,Fold,Slider,Tag} from '../ui/base'
 import {Equation} from '../ui/math'
 
 export function CrossSection({s,patch}:{s:Setup,patch:(v:Partial<Setup>)=>void}){
@@ -20,14 +15,14 @@ export function CrossSection({s,patch}:{s:Setup,patch:(v:Partial<Setup>)=>void})
     <div className="split">
       <div className="stack">
         <h2>{b} × {h} mm</h2>
-        <p>The cut follows the camera. The upper fibers shorten under a downward load. Follow the mark toward the bottom. Where does compression give way to tension?</p>
+        <p>{model.M===0?'The camera is directly over a support. The load and the reaction share a line, so the bending moment vanishes. Slide the camera into the span to see the fibers take up the load.':'The cut follows the camera. The upper fibers shorten as the rail sags. Follow the mark toward the bottom. Where does compression give way to tension?'}</p>
         <Slider label="Height from the neutral axis" value={y} min={-h/2} max={h/2} step={h/40} unit="mm" set={v=>patch({probe:2*v/h})}/>
         <div className="ledger" aria-live="polite">
           <div><span className="mini">Signed stress</span><h3>{stress>0?'+':''}{digits(stress,3)} MPa</h3></div>
           <div><span className="mini">Fiber at the mark</span><h3>{stress===0?'Zero stress':stress>0?'Tension':'Compression'}</h3></div>
         </div>
         <Equation value={String.raw`\sigma_x=-\frac{M y}{I}`}/>
-        <p>Up from the neutral axis is positive. The minus sign makes the stress negative in the top fibers. With M in N·mm, y in mm and I in mm⁴, the result is N/mm² or MPa.</p>
+        <p>Up from the neutral axis is positive. A positive sagging moment gives compression above that axis. With M in N·mm, y in mm and I in mm⁴, the result is N/mm² or MPa.</p>
       </div>
       <div className="stack">
         <h3>One load, two sections</h3>
@@ -95,50 +90,4 @@ export function Why({s,patch}:{s:Setup,patch:(v:Partial<Setup>)=>void}){
     <div className="actions"><Action href="/quiz/06-03">Check my reasoning</Action><Link className="link" href="/lesson/06-03/text">Worked example</Link><Link className="link" href="/harder/06-03">Give me a harder build</Link></div>
     <div className="actions"><Link href="/learn/foundations">Teach me from the beginning</Link><Link href="/placement">Test what I know</Link></div>
   </section>
-}
-
-export function Bracket(){
-  const [h,setHeight]=useSaved('bracket-depth',18)
-  const [verdict,vote]=useSaved('bracket-decision','')
-  const [proof,write]=useSaved('bracket-proof','')
-  const [test,check]=useState(false)
-  const [limit,select]=useSaved('bracket-limit',.5)
-  const r=restricted(h,limit)
-  const result=parseQuantity(proof,'mm')
-  const correct=!('error' in result)&&Math.abs(result.value-r.best.sag)<=.001&&verdict==='none'
-  useJourney({id:'06-03',route:'/harder/06-03',name:'Under the bracket',detail:'Can a solid rail fit the space and meet the shot limit?',minutes:8})
-  return <div className="page flow">
-    <Back href="/lesson/06-03">Night shoot</Back>
-    <Tag>Design change / 06.03</Tag>
-    <h1>Under the bracket</h1>
-    <p className="lead">The director has added a bracket. Your solid rectangular rail must fit under 24 mm of clearance. Keep all 400 mm² of steel. Can you hold center sag to 0.50 mm?</p>
-    <div className="split head-rule">
-      <div className="stack">
-        <h2 className="subhead">Choose a section</h2>
-        <p>Keep the same 1 m span, two simple supports, 200 GPa steel and 100 N at midspan. Width follows from area divided by height.</p>
-        <Slider label="Vertical height" min={6} max={24} step={.1} value={h} set={setHeight} unit="mm" edit/>
-        <dl className="ledger"><div><dt>Width</dt><dd>{digits(r.b,3)} mm</dd></div><div><dt>Center sag</dt><dd>{digits(r.model.sag,4)} mm</dd></div><div><dt>Second moment</dt><dd>{digits(r.model.I)} mm⁴</dd></div></dl>
-        <p>Choosing a height below 6 mm would leave even less depth. You can prove what happens for the entire range of positive heights from the formula.</p>
-        <Equation value={String.raw`b=A/h,\qquad I=Ah^2/12`}/>
-      </div>
-      <div className="stack">
-        <h2 className="subhead">Defend your decision</h2>
-        <fieldset className="choices"><legend>Which order should the shop receive?</legend>
-          {[['build','Cut the rectangle I selected'],['none','No feasible solid rectangle']].map(([v,l])=><label key={v}><input type="radio" name="decision" checked={verdict===v} onChange={()=>{vote(v);check(false)}}/>{l}</label>)}
-        </fieldset>
-        <label className="field">Smallest achievable sag in mm, to three decimals<input value={proof} inputMode="decimal" onChange={e=>{write(e.target.value);check(false)}}/></label>
-        <button className="primary" disabled={!verdict||!proof.trim()} onClick={()=>check(true)}>Check decision <ArrowRight/></button>
-        {test&&<p role="status" className="inkline">{'error' in result?result.error:correct?'The limit rules out every solid rectangle. At fixed area the largest h gives the largest I. Even that one exceeds the limit.':verdict==='build'?'Compare the sag of your section with 0.50 mm. Can the shop gain any more height?':'One failed section is only one trial. Which height gives the greatest second moment, and how far does that rail sag?'}</p>}
-        <Fold title="Show the proof">
-          <p>The area is fixed, so I grows with h². Use all 24 mm. The width is 400/24 = {digits(r.best.I*12/24**3,4)} mm. This gives {digits(r.best.I,0)} mm⁴ and {digits(r.best.sag,6)} mm of sag. A passing solid needs at least {digits(restricted(24).minH,2)} mm of height.</p>
-        </Fold>
-      </div>
-    </div>
-    <Fold title="Change one constraint" open={test&&correct?true:undefined}>
-      <div className="stack"><Select label="Alternative sag limit" value={limit} set={select} options={[[.5,'0.50 mm'],[.55,'0.55 mm'],[.75,'0.75 mm']]}/>
-      <p>At {digits(limit)} mm, the solid needs at least {digits(r.minH)} mm of depth. {r.possible?'It can fit.':'It still will not fit.'} Your {readable(h)} mm section {r.passes?'passes.':'misses that target.'}</p>
-      <p>Alternatively, relax the solid-rectangle rule. Put two 4 mm flanges of width {readable(r.flange.b)} mm on a 4 mm web, with 24 mm overall depth. The same 400 mm² now gives I = {digits(r.flange.I,1)} mm⁴ and sag of {digits(r.flange.sag,3)} mm. Before machining, check shear, local buckling, attachment and the available width.</p></div>
-    </Fold>
-    <Link className="link" href="/projects/rover">Try a moving load <ChevronRight size={18}/></Link>
-  </div>
 }

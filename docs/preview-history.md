@@ -64,3 +64,9 @@ On that hosted revision, all 177 route checks passed. The protected browser run 
 ### Hosted math and recovery · 02:03 UTC
 
 [Commit d8aa6c2c](https://github.com/zdeparle/Mechanical-Mastery/commit/d8aa6c2ca34f37af7fef1af3724bd759190e00d9) reached the protected branch as `dpl_D2eaxf81BLhapg3trwe4bYvaPKSn`. A clean checkout passed 697 tests. Playwright passed 187 checks with 32 deliberate skips for local media or duplicate runs. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52430006718) passed on Linux. All 226 hosted responses matched their expected result. The protected account rehearsal completed 26 successful workspace requests, including a handoff to another browser, removal of the temporary account and a signed-out check.
+
+### Hosted engineering tools · 02:46 UTC
+
+[Commit 62fa28a6](https://github.com/zdeparle/Mechanical-Mastery/commit/62fa28a67a913e761e5c8995ce6cebce1deae712) reached the protected branch as `dpl_DtaLsPyTh19FPbjWCDoMTCchAQWo`. The earlier calculator links open nine engineering tools with 23 setups, 69 worked examples and 44 conversion categories. Both orientation settings and a paused camera reading can move between calculator and lab.
+
+A clean build passed 818 tests. The three browsers passed 237 checks with 42 deliberate skips. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52435651667) passed. All 236 hosted responses matched their expected status. The account rehearsal completed 29 successful workspace requests, including offline resumption, a second browser and removal of the disposable account.

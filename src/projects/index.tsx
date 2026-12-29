@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Save } from 'lucide-react'
 import { Link, go, shortDate, useRoute } from '../core/route'
-import { uid, useSaved, useVault, vault } from '../core/vault'
+import { uid, useVault } from '../core/vault'
 import { useJourney } from '../core/shelf'
 import { Action, Back, Fold, Journal, Mark, Tag } from '../ui/base'
 import { Desk, SavedReview, Specs, Worked } from './display'
 import { Data, Metrics } from './readouts'
 import {
-  archiveRows,
   baselineReview,
   originalSupport,
   boundaryRun,
@@ -17,6 +16,8 @@ import {
   projectEntryId,
   selection,
 } from './comparison'
+import { portfolio, workspace } from './portfolio'
+import { DraftNotice, reason, UnavailableReviews } from './availability'
 import { pointAt, visitRoute } from './timeline'
 import { directionCheck } from './feedback'
 import { parseQuantity } from '../bank/units'
@@ -29,8 +30,6 @@ import {
   identifier,
   invalidReason,
   isProject,
-  openSubmission,
-  readDraft,
   revision,
   submit,
   type Draft,
@@ -42,9 +41,6 @@ import type { Case, ProjectKey, Report } from './types'
 const projects: ProjectKey[] = ['rover', 'ghost', 'cooling']
 const skills = { rover: '06-03', ghost: '07-04', cooling: '11-04' }
 const helpKey = (c: Case) => 'projectHelp:' + c.id + ':' + Number(c.revised) + ':' + edition
-function listSaved(id: ProjectKey) {
-  return archiveRows(id, vault.list<Submission>('portfolio:'))
-}
 function focusSection(id: string) {
   const section = document.getElementById(id)
   section?.focus({ preventScroll: true })
@@ -65,6 +61,7 @@ export function Projects({ id }: { id: string }) {
 }
 function Directory({ missing }: { missing: boolean }) {
   const db = useVault()
+  const history = portfolio(db.list('portfolio:'))
   return (
     <div className="page flow">
       <Back href="/lab">Workshop</Back>
@@ -79,9 +76,9 @@ function Directory({ missing }: { missing: boolean }) {
       </header>
       <div className="flow">
         {projects.map((id) => {
-          const c = cases[id](),
-            draft = readDraft(id, db.get('project:' + id))
-          const rows = listSaved(id)
+          const c = cases[id]()
+          const saved = workspace(id, (key) => db.entry(key), history)
+          const latest = history.rows.find((row) => row.data.project === id)
           return (
             <section className="spread head-rule" key={id}>
               <div className="stack-tight">
@@ -89,8 +86,13 @@ function Directory({ missing }: { missing: boolean }) {
                 <h2>{c.title}</h2>
                 <p>{c.intro}</p>
                 <Action href={address(id)}>
-                  {draft ? (draft.revised ? 'Resume revised design' : 'Resume design') : 'Open project'}
+                  {saved.draft
+                    ? saved.draft.revised
+                      ? 'Resume revised design'
+                      : 'Resume design'
+                    : 'Open project'}
                 </Action>
+                <DraftNotice saved={saved} />
               </div>
               <div className="stack">
                 <h3>Useful experiments</h3>
@@ -102,14 +104,13 @@ function Directory({ missing }: { missing: boolean }) {
                     <ArrowRight size={18} />
                   </Link>
                 ))}
-                {rows.length > 0 && (
-                  <Link href={address(id, rows[0].id)}>Last review · {shortDate(rows[0].at)}</Link>
-                )}
+                {latest && <Link href={latest.data.route}>Last review · {shortDate(latest.at)}</Link>}
               </div>
             </section>
           )
         })}
       </div>
+      <UnavailableReviews items={history.unavailable} />
       <Link href="/progress">Open the project shelf</Link>
     </div>
   )
@@ -264,35 +265,37 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   const cursor = useRef(1)
   const submitted = useRef(false)
   const base = useMemo(() => cases[id](), [id])
-  const [raw, save] = useSaved<Draft>('project:' + id, fresh(base))
-  const writable = useMemo(() => readDraft(id, raw), [id, raw])
-  const saved = selected && identifier(selected) ? db.get('portfolio:' + selected) : undefined
-  const review = useMemo(() => openSubmission(id, saved), [id, saved])
-  const draft = review?.draft ?? writable ?? fresh(base)
+  const history = portfolio(db.list('portfolio:'))
+  const entries = history.rows.filter((r) => r.data.project === id)
+  const unavailable = history.unavailable.filter((r) => r.project === id)
+  const saved = workspace(id, (key) => db.entry(key), history)
+  const candidate = identifier(selected) ? history.byId.get(selected) : undefined
+  const review = candidate?.project === id ? candidate : null
+  const draft = review?.draft ?? saved.draft ?? fresh(base)
   const c = useMemo(() => (draft.revised ? cases[id](true) : base), [id, base, draft.revised])
   // readDraft copies inputs at the trust boundary. Keep the full solver and
   // the two 241-row print tables stable while a learner types an explanation.
   const controlKey = JSON.stringify(draft.values)
   const report = useMemo(() => c.run(draft.values), [c, controlKey])
   const [message, alert] = useState('')
-  const entries = listSaved(id)
   const first = boundaryRun(id, entries)
   const latest = review && review.id === first?.id ? boundaryRun(id, entries, true) : null
   const requested = review ? query.get('compare') : null
   const clear = requested === 'none'
   const selectedRun = requested && !clear ? selection(id, requested, entries, first, review?.id ?? '') : null
   const baseline = requested ? (selectedRun ? preserve(selectedRun) : null) : draft.baseline
-  const source = baseline?.sourceId ? db.get('portfolio:' + baseline.sourceId) : undefined
+  const source = baseline?.sourceId ? history.byId.get(baseline.sourceId) : undefined
   const storedReference = useMemo(
     () => baselineReview(id, baseline, source, review?.id),
     [id, JSON.stringify(baseline), source, review?.id],
   )
   const reference = selectedRun ?? storedReference
   const origin = draft.origin
-  const originalEntry = origin ? db.get('portfolio:' + origin.id) : undefined
+  const originalEntry = origin ? history.byId.get(origin.id) : undefined
+  const originalAvailable = !!originalEntry
   const originalAssisted = useMemo(
     () => originalSupport(id, origin, originalEntry),
-    [id, origin, originalEntry],
+    [id, JSON.stringify(origin), originalEntry],
   )
   const missing =
     !clear && !!requested && !selectedRun && !(requested === 'first' && first?.id === review?.id)
@@ -301,13 +304,13 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     () => (baseline ? compareDesign(c, draft.values, report, baseline) : null),
     [c, report, baselineKey],
   )
-  const context = { first, latest, reference, missing, data }
+  const context = { first, latest, reference, missing, data, originalAvailable }
   const point = review ? pointAt(query.get('at'), report, draft.t) : draft.t
   useEffect(() => {
     if (hash === '#project-comparison' || hash === '#project-replay') focusSection(hash.slice(1))
   }, [hash])
   const route = review ? visitRoute(review, query.get('at'), report, reference, hash, clear) : address(id)
-  const available = selected === null || review?.id === selected
+  const available = selected === null ? !!saved.key : review?.id === selected
   useJourney(
     {
       id: skills[id],
@@ -322,19 +325,38 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     },
     available,
   )
-  if (!available)
+  if (!available) {
+    const issue = unavailable.find((v) => v.id === selected)
     return (
       <div className="page flow">
         <Back href="/projects">Design projects</Back>
-        <h1>Review unavailable</h1>
-        <p>
-          This review is missing from the current profile or belongs to another model version. Your draft is
-          unchanged.
-        </p>
-        <Action href={address(id)}>Open {base.title}</Action>
+        {selected === null ? (
+          <>
+            <h1>Draft unavailable</h1>
+            <DraftNotice saved={saved} />
+          </>
+        ) : (
+          <>
+            <h1>Review unavailable</h1>
+            <p>
+              {issue
+                ? reason[issue.reason]
+                : 'This review could not be found for this project in the current profile.'}{' '}
+              Your draft is unchanged.
+            </p>
+            <Action href={address(id)}>Open {base.title}</Action>
+            <Link href="/settings#data">Check saved data or import a copy</Link>
+          </>
+        )}
+        <Link href="/progress">Project shelf</Link>
       </div>
     )
-  const patch = (diff: Partial<Draft>) => save((old) => ({ ...(readDraft(id, old) ?? fresh(base)), ...diff }))
+  }
+  const patch = (diff: Partial<Draft>) => {
+    const active = workspace(id, (key) => db.entry(key), history)
+    if (active.key && active.key === saved.key)
+      db.put(active.key, { ...(active.draft ?? fresh(base)), ...diff })
+  }
   const compare = (v: Preserved | null, source?: Submission) => {
     if (review) {
       go(compareRoute(id, review.id, source?.id ?? 'none'))
@@ -344,8 +366,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
     if (source) requestAnimationFrame(() => focusSection('project-comparison'))
   }
   const choose = (next: Draft) => {
-    save(next)
-    go(address(id))
+    if (saved.key && db.put(saved.key, next)) go(address(id))
   }
   const markHelp = () => {
     if (db.get(helpKey(c)) !== true) db.put(helpKey(c), true)
@@ -377,14 +398,15 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
         </Tag>
         <h1>{c.title}</h1>
         <p className="lead">{c.job}</p>
-        {!review && c.revised && draft.origin && (
+        {!review && c.revised && draft.origin && originalAvailable && (
           <Link href={address(id, draft.origin.id)}>Read the original decision</Link>
         )}
-        {!review && !writable && (
-          <p role="status">
-            The prior draft used different settings. A fresh setup is ready. Saved reviews stay on the shelf.
+        {!review && draft.origin && !originalAvailable && (
+          <p>
+            The original settings and answers are saved in this draft. The separate review is unavailable.
           </p>
         )}
+        {!review && <DraftNotice saved={saved} />}
       </header>
       {review && (
         <>
@@ -394,30 +416,35 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           <SavedReview
             run={review}
             originalAssisted={originalAssisted}
+            originalAvailable={originalAvailable}
             c={c}
             report={report}
             seen={markHelp}
           />
-          <div className="stack-tight">
-            <div className="actions">
-              {!c.revised && (
-                <button className="primary" onClick={() => choose(revision(review))}>
-                  Try the changed brief <ArrowRight size={17} />
+          {saved.key ? (
+            <div className="stack-tight">
+              <div className="actions">
+                {!c.revised && (
+                  <button className="primary" onClick={() => choose(revision(review))}>
+                    Try the changed brief <ArrowRight size={17} />
+                  </button>
+                )}
+                <button
+                  className="secondary"
+                  onClick={() => choose({ ...draft, t: 1, endorsed: false, baseline: preserve(review) })}
+                >
+                  Edit a copy
                 </button>
-              )}
-              <button
-                className="secondary"
-                onClick={() => choose({ ...draft, t: 1, endorsed: false, baseline: preserve(review) })}
-              >
-                Edit a copy
-              </button>
-              <Link href={address(id)}>Return to current draft</Link>
+                <Link href={address(id)}>Return to current draft</Link>
+              </div>
+              <small>
+                Starting a changed brief or editing a copy replaces the working draft. Submitted decisions are
+                preserved.
+              </small>
             </div>
-            <small>
-              Starting a changed brief or editing a copy replaces the working draft. Submitted decisions are
-              preserved.
-            </small>
-          </div>
+          ) : (
+            <DraftNotice saved={saved} />
+          )}
           <Worked c={c} submitted={report} seen={markHelp} />
         </>
       )}
@@ -439,7 +466,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
             <div className="stack">
               {entries.map((entry) => (
                 <div key={entry.id} className="stack-tight">
-                  <Link href={address(id, entry.id)}>{entry.title}</Link>
+                  <Link href={entry.data.route}>{entry.title}</Link>
                   <small>
                     {shortDate(entry.at)} · {entry.summary}
                   </small>
@@ -447,11 +474,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
                     <button
                       className="link"
                       onClick={() => {
-                        const run = openSubmission(id, db.get('portfolio:' + entry.id))
-                        if (!run) {
-                          alert('This review is unavailable in the current version.')
-                          return
-                        }
+                        const run = entry.data
                         compare(preserve(run), run)
                         alert('Comparing with ' + run.title)
                       }}
@@ -465,6 +488,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
             <p role="status">{message}</p>
           </Fold>
         )}
+        <UnavailableReviews items={unavailable} />
         <div className="stack-tight sub-rule">
           <h3>Related lessons</h3>
           {c.lessons.map(([skill, name]) => (
@@ -484,7 +508,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           <button
             className="link"
             onClick={() => {
-              save(fresh(base))
+              choose(fresh(base))
             }}
           >
             Replace draft with original brief

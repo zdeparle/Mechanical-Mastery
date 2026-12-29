@@ -4,6 +4,7 @@ import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
 import {beamPath,surfaceFor} from '../core/surfaces'
 import {useSaved,uid,useVault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
+import {gaugeLink} from '../rail/transfer'
 import {DesignReview} from '../design'
 import type {SavedRun} from '../core/shelf'
 import {chapters,chapterFor,titleFor} from '../course/catalog'
@@ -144,6 +145,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
           </div>)}
         </Fold>}
         <div className="stack-tight sub-rule">
+          {id==='06-03'&&['beam','lab'].includes(surface.source)&&<Link href={gaugeLink(!!v.edge,v.position*b.playback.t,surface.source==='beam'?'beam':'lab')} onClick={()=>b.playback.pause()}>Compare this frame with a full-span scan</Link>}
           <Link href={surface.guided('explain')} onClick={()=>b.playback.pause()}>Explain this reading</Link>
           {surface.source==='rail'&&<Link href="/lesson/06-03">Return to the original take</Link>}
           {surface.source==='lesson'&&<Link href={surface.guided('try')} onClick={()=>b.playback.pause()}>Return with these settings</Link>}

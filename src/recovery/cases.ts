@@ -3,7 +3,8 @@ import {grade} from '../bank/grade'
 import {scenarioId,setupId} from '../bank/scenario'
 import {attempted,first,sortAttempts,unaided} from '../core/study'
 import type {Attempt,Book,Evidence} from '../core/study'
-import {assessedStep,sameStep,type Cause} from './steps'
+import type {Cause} from './steps'
+import {authoredRule,decisionFor,matchingRule,sameError} from './decisions'
 
 export type Status='open'|'checked'|'regressed'|'mixed'|'future'
 export type Relation='task'|'step'|'related'|'skill'|'different'
@@ -19,7 +20,7 @@ export type Entry={
   cause:Cause
   step:string
   status:Status
-  /** An unguessed first miss on a different task with this exact signal. */
+  /** An unguessed first miss on a different task with the same reviewed decision. */
   repeated?:Attempt
   /** The most recent directly comparable success and setback, where available. */
   success?:Attempt
@@ -57,7 +58,6 @@ function numericRule(a:Attempt) {
   if(a.item.kind==='number'&&(signal==='sign'||signal==='scale')&&
     !authoredRule(a))return signal
 }
-const authoredRule=(a:Attempt)=>!!a.grade.pattern&&a.item.errors.some(e=>e.pattern===a.grade.pattern)
 function comparableNumeric(from:Item,to:Item,signal:'sign'|'scale'){
   if(from.kind!=='number'||to.kind!=='number'||setupId(from)!==setupId(to)||from.field.unit!==to.field.unit)return false
   const x=to.values[0]
@@ -77,7 +77,7 @@ export function relation(a:Attempt,to:Item):Relation {
   const signal=a.grade.pattern
   const generic=numericRule(a)
   const target=generic?comparableNumeric(from,to,generic):signal
-    ?authoredRule(a)&&to.errors.some(e=>e.pattern===signal)&&sameStep(from,to,signal)
+    ?!!matchingRule(a,to)
     :same&&setupId(from)===setupId(to)&&from.kind===to.kind&&(!from.purpose||!to.purpose||from.purpose===to.purpose)
   if (!target||!responseFits(from,to))return target||same?'related':'skill'
   return same?'task':'step'
@@ -87,6 +87,17 @@ export const direct=(kind:Relation)=>kind==='task'||kind==='step'
 const unguessedMiss=(a:Attempt)=>first(a)&&miss(a)&&a.confidence!=='guess'
 const nextCase=(a:Attempt,b:Attempt)=>b.question!==a.question&&b.id!==a.id&&
   (a.item.id!==b.item.id||scenarioId(a.item)!==scenarioId(b.item))
+
+/** Only pass first attempts from the evidence projection. The notebook
+ * can point to both members of a pair. A coach looks strictly backwards
+ * from the answer being discussed, even on a reopened sheet. */
+export function repeatedClue(a:Attempt,firsts:readonly Attempt[],earlierOnly=false){
+  if(!unguessedMiss(a))return
+  const rule=authoredRule(a)
+  if(!rule||decisionFor(a.item,rule).cause==='unknown')return
+  return firsts.find(b=>(!earlierOnly||b.at<a.at)&&b.item.id!==a.item.id&&
+    b.question!==a.question&&unguessedMiss(b)&&sameError(a,b))
+}
 
 /** Read only the graded rows from the original evidence projection. This
  * preserves the application's clock, duplicate, hint and prior-exposure rules.
@@ -110,7 +121,7 @@ function entriesFor(e:Evidence,resolved:ReadonlySet<string>):Entry[] {
   function base(a:Attempt,status:Status):Entry {
     const generic=numericRule(a)
     const detail=generic==='sign'?{cause:'direction' as const,step:'Sign of the reported value'}:
-      generic==='scale'?{cause:'units' as const,step:'Scale of the reported value'}:assessedStep(a.item,authoredRule(a)?a.grade.pattern:undefined)
+      generic==='scale'?{cause:'units' as const,step:'Scale of the reported value'}:decisionFor(a.item,authoredRule(a))
     return {a,status,...detail,fresh:status!=='future'&&firstIds.has(a.id),
       certain:a.confidence==='sure',resolved:resolved.has(a.id),
       due:status!=='future'&&e.due,dueDay:status==='future'?undefined:e.dueDay,
@@ -122,17 +133,15 @@ function entriesFor(e:Evidence,resolved:ReadonlySet<string>):Entry[] {
     result.original=firstByQuestion.get(a.question)
     if (last&&last.try>a.try)result.revision=last
     const certainSignal=result.fresh&&unguessedMiss(a)
-    if (certainSignal&&a.grade.pattern&&result.cause!=='unknown'&&authoredRule(a)) {
-      result.repeated=wrong.find(b=>b.grade.pattern===a.grade.pattern&&
-        b.item.id!==a.item.id&&b.question!==a.question&&authoredRule(b)&&sameStep(a.item,b.item,a.grade.pattern!))
-    }
+    if (certainSignal)result.repeated=repeatedClue(a,wrong)
     const fits=(b:Attempt)=>direct(relation(a,b.item))&&nextCase(a,b)
     const later=wins.find(b=>b.at>a.at&&fits(b))
     const prior=wins.find(b=>b.at<a.at&&fits(b))
     // A different error on a question that could also test this step
     // cannot be used as evidence that this particular error returned.
+    const generic=numericRule(a)
     const again=wrong.find(b=>b.at>a.at&&
-      (!a.grade.pattern||a.grade.pattern===b.grade.pattern)&&fits(b))
+      (!a.grade.pattern||sameError(a,b)||generic&&generic===numericRule(b))&&fits(b))
     const loss=again??(certainSignal?a:undefined)
     if (later&&(!loss||later.at>loss.at)) {
       result.status='checked'

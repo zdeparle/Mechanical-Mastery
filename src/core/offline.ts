@@ -4,7 +4,9 @@ function publicPath(name:string){
   try{
     const url=new URL(name)
     if(url.origin!==location.origin||url.search||url.hash)return
-    if(/^\/(?:assets\/[\w.-]+\.(?:js|css|woff2)|films\/(?:\d\d-\d\d\.read|manifest)\.json|handbook\.json|mark\.svg)$/.test(url.pathname))return url.pathname
+    if(/^\/(?:assets\/[\w.-]+\.(?:js|css|woff2)|mark\.svg)$/.test(url.pathname))return url.pathname
+    if(url.pathname.startsWith('/readings/'+__READING_ID__+'/')&&
+      /^\/readings\/[a-f0-9]{16}\/(?:films\/(?:\d\d-\d\d\.read|manifest)\.json|handbook\.json)$/.test(url.pathname))return url.pathname
   }catch{/* Ignore non-URL timing entries. */}
 }
 
@@ -18,10 +20,11 @@ export async function offline(){
     await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
     const registration=await navigator.serviceWorker.ready
     const pending=new Set<string>()
-    let copying=false,again=false
-    const collect=(list:PerformanceEntry[])=>{
+    const entry=new URL(import.meta.url).pathname
+    let copying=false,again=false,requested=false
+    const collect=(list:PerformanceEntry[],rescan=false)=>{
       for(const e of list){
-        if(e.entryType!=='resource'||(e as PerformanceResourceTiming).workerStart>0)continue
+        if(e.entryType!=='resource'||(!rescan&&(e as PerformanceResourceTiming).workerStart>0))continue
         const path=publicPath(e.name)
         if(path)pending.add(path)
       }
@@ -46,13 +49,24 @@ export async function offline(){
         }
       }
       const deadline=window.setTimeout(()=>finish(false),15000)
-      channel.port1.onmessage=e=>finish(e.data==='stored')
+      channel.port1.onmessage=e=>{
+        const serving=navigator.serviceWorker.controller
+        if(!requested&&(e.data==='stored'||e.data==='different')){
+          requested=true
+          // A version transition can complete after ready resolves. The
+          // controllerchange handler checks the new worker's own cache.
+          void registration.update().catch(()=>{})
+        }
+        finish(e.data==='current'&&serving===worker)
+      }
       channel.port1.onmessageerror=()=>finish(false)
-      try{worker.postMessage({type:'used-assets',paths},[channel.port2])}
+      try{worker.postMessage({type:'used-assets',paths,entry},[channel.port2])}
       catch{finish(false)}
     }
     const scan=()=>{
-      collect(performance.getEntriesByType('resource'))
+      // Resources handled by an older worker can still be absent from
+      // this edition's cache when the new worker takes over.
+      collect(performance.getEntriesByType('resource'),true)
       capture()
     }
     if(typeof PerformanceObserver!=='undefined'){

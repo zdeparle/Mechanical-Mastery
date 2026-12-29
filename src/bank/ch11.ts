@@ -202,7 +202,8 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       `A ${area} m² lid runs at ${Ts} °C in air at ${Ta} °C. With h = ${h} W/(m²·K), find the outward heat rate.`,
       'W',Q,[
         [h*(Ts-Ta),'That describes one square meter. Scale the flux to this lid.','area-scale'],
-        [h*area*Ts,'A lid at air temperature would reject zero watts. Subtract the air reading.','reference']],
+        [h*area*Ts,'A lid at air temperature would reject zero watts. Subtract the air reading.','reference'],
+        [-Q,'A negative outward rate means heat enters the lid. Compare the two temperatures to decide which surface loses energy.','sign']],
       'Find the temperature difference across the air layer next to the lid.',
       'Multiply h by the exposed area to get watts per kelvin, then multiply by the temperature difference.',
       `The temperature difference is ${Ts-Ta} K. The lid rejects ${h} × ${area} × ${Ts-Ta} = ${fmt(Q)} W. The result is positive because the lid is hotter.`,
@@ -362,7 +363,8 @@ const glow=book(surfaces,enclosing,{
       'W',Q,[
         [radiation(eps,A,Ts,0),'This is the plate’s emission alone. Subtract the absorbed wall radiation.','emission-net'],
         [radiation(eps,A,Ts-Tw,0),'Raise each absolute temperature to the fourth power before subtracting.','temperature-power'],
-        [Q/eps,'A black surface would give that rate. Apply the panel’s emissivity.','emissivity']],
+        [Q/eps,'A black surface would give that rate. Apply the panel’s emissivity.','emissivity'],
+        [Q/(eps*eps),'Dividing the black-surface rate by emissivity gives more radiation than a black surface would deliver here. Check which factor limits the rate.','inversion']],
       'The warmer panel emits more than it absorbs. Expect a positive result.',
       'Multiply εσA by the difference between the fourth powers.',
       `Q̇ = ${eps} × σ × ${A} × (${Ts}⁴ − 300⁴) ≈ ${fmt(Q)} W. The net rate falls to zero as the temperatures meet.`,
@@ -535,7 +537,8 @@ const transient=book('https://pages.mtu.edu/~fmorriso/cm3120/lectures/2021_CM312
       '°C',T,[
         [initial/Math.E,'The decaying quantity is temperature above the room. Shift the zero of your trace to ambient.','reference'],
         [(initial-room)/Math.E,'This is the remaining rise above ambient. The thermometer also includes the room temperature.','reference'],
-        [room+(initial-room)*(1-1/Math.E),'That fraction has already been lost. The question asks what remains.','fraction']],
+        [room+(initial-room)*(1-1/Math.E),'That fraction has already been lost. The question asks what remains.','fraction'],
+        [room,'Room temperature is the long-time limit. After one time constant a fraction of the initial temperature gap remains.','steady']],
       'Mark ambient on the thermometer and measure the initial gap above it.',
       'One time constant leaves e⁻¹, about 36.8% of the initial gap.',
       `T = ${room} + (${initial} − ${room})e⁻¹ ≈ ${T.toFixed(2)} °C. Another time constant shrinks the remaining excess by the same fraction.`,

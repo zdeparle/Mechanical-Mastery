@@ -3,7 +3,7 @@ import {ArrowRight,Flag,Check} from 'lucide-react'
 import {vault,useVault,usePrefs,useReduced} from '../core/vault'
 import {Link,go,readable,safeRoute} from '../core/route'
 import {amend,edit,submit,getReport,openSheet,probe,assist,gradePractice,markExplanation,variant,repairTarget} from '../core/cards'
-import {duplicates,expired,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate,questionId} from '../core/sheets'
+import {duplicates,expired,familiarAnswer,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate,questionId} from '../core/sheets'
 import type {Sheet,Response} from '../core/sheets'
 import {useBook,useJourney,historyRows} from '../core/shelf'
 import {attempted,calendarLabel} from '../core/study'
@@ -20,7 +20,7 @@ import {RepairProbe} from './Coach'
 import {TransferOption} from './Transfer'
 import {PaperAnalysis,purposes} from './PaperAnalysis'
 import {purposeLabel} from '../bank/blueprint'
-import {casebook,direct,relation} from '../recovery/cases'
+import {casebook,direct,relation,repeatedClue} from '../recovery/cases'
 
 const address=(s:Sheet)=>'/session/'+s.id
 const backToLab=(path:string)=>safeRoute(path)&&/^\/(lab|challenge)\//.test(path)
@@ -155,11 +155,18 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
   const [prefs]=usePrefs(),reduced=useReduced()
   const a=q.graded
   const known=a&&e.firsts.some(r=>r.id===a.id)
-  const signal=a?.grade.pattern
-  const repeated=signal&&e.patterns.includes(signal)
-  const revealedElsewhere=duplicates(q.item,historyRows().filter(r=>r.question!==questionId(s)))
+  const repeated=known&&repeatedClue(a,e.firsts,true)
+  const foundation=repeated&&q.item.prerequisites.length>0
+  // A later reveal on another sheet cannot turn an earned first answer
+  // into a retry. An exposure recorded at hand-in survives clock changes.
+  const original=q.first??a
+  const elsewhere=historyRows().filter(r=>r.question!==questionId(s)&&
+    (!original||original.prior==='question'||r.at<=original.at))
+  const seen=!known&&duplicates(q.item,elsewhere)
+  const familiar=!known&&!seen&&familiarAnswer(q.item,elsewhere)
   return <div className="stack">
-    {revealedElsewhere&&<small>This problem has appeared before. It can refresh your memory, but it can’t add fresh evidence.</small>}
+    {seen&&<small>This problem has appeared before. It can refresh your memory, but it can’t add fresh evidence.</small>}
+    {familiar&&<small>You’ve worked on this decision in the same setup. Use this version for practice. It can’t add fresh evidence.</small>}
     {a&&<div className="stack-tight inkline" role="status">
       <h2 className="subhead">{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h2><p>{a.grade.feedback}</p>
       <small>{known&&a.confidence!=='guess'?'First try without help':a.confidence==='guess'?'Marked as a guess':'Practice with support or a repeated case'}</small>
@@ -167,9 +174,9 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
     </div>}
     {a&&!a.grade.correct&&!q.reveal&&<div className="actions">
       <button className="secondary" onClick={()=>patch({graded:null,confidence:''})}>Revise my answer</button>
-      <Link href={'/repair/'+a.item.skill+'?back='+encodeURIComponent(repairTarget(s))}>{repeated?'Check the prerequisite':'Try a short repair'}</Link>
+      <Link href={'/repair/'+a.item.skill+'?back='+encodeURIComponent(repairTarget(s))}>{foundation?'Check the prerequisite':'Try a short repair'}</Link>
     </div>}
-    {repeated&&!a?.grade.correct&&<p>This response and one on a different problem fit the same possible error. Try a prerequisite check or continue here.</p>}
+    {repeated&&!q.reveal&&<p>This response and one on a different problem fit the same possible error. {foundation?'Try a prerequisite check or continue here.':'Compare the two responses in your mistake notebook or try a short repair.'}</p>}
     {!a?.grade.correct&&!q.reveal&&<div className="stack-tight coach">
       {q.item.hints.slice(0,q.hints).map((h,i)=><p className="sheet" key={i}>{h}</p>)}
       <div className="actions">

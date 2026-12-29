@@ -1,6 +1,7 @@
 import {scenarioId,setupId,setupIds} from '../bank/scenario'
 import type {Answer,Grade,Item,Slot} from '../bank/types'
 import {chapterFor,skills,skillFor,titleFor} from '../course/catalog'
+import {responseKey,sameResponse} from './exposure'
 export const DAY=86400000
 export type Confidence='sure'|'maybe'|'guess'|''
 export type Activity='lesson'|'review'|'mix'|'placement'|'chapter'|'cumulative'|'repair'|'transfer'
@@ -44,7 +45,9 @@ export function withPrior(a:Attempt,history:Attempt[]):Attempt{
   const rows=history.filter(r=>r.id!==a.id&&r.item.id===a.item.id&&exposed(r))
   if(!rows.length)return a
   const setting=setupId(a.item),key=scenarioId(a.item)
-  if(rows.some(r=>scenarioId(r.item)===key))return {...a,prior:'question'}
+  // The existing question flag also records that the precise response
+  // was available for this task, even if the question changed its givens.
+  if(rows.some(r=>scenarioId(r.item)===key||sameResponse(r.item,a.item)))return {...a,prior:'question'}
   return rows.some(r=>setupId(r.item)===setting)?{...a,prior:'setup'}:a
 }
 export const first=(r:Attempt)=>attempted(r)&&r.prior!=='question'&&!r.hints&&!r.reveal&&r.try===1
@@ -67,35 +70,42 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
   const future=timeline.filter(a=>a.at>now)
   const rows=timeline.filter(a=>a.at<=now)
   const exposures=seen.filter(e=>e.skill===id&&e.at<=now)
-  const used=new Set<string>(),families=new Set<string>(),history=new Map<string,Set<string>>()
+  const used=new Set<string>(),responses=new Set<string>(),families=new Set<string>(),history=new Map<string,Set<string>>()
   const eligible:Attempt[]=[],firsts:Attempt[]=[],newApplications:Attempt[]=[],delayed:Attempt[]=[]
   // The same fixture with new numbers is a new question, but not a new
   // application. A second apparatus can show transfer within one family.
   const setups=new Set<string>()
-  const supportAt=new Map<string,number>(),shownAt=new Map<string,number>()
+  const supportAt=new Map<string,number>(),shownAt=new Map<string,number>(),answerAt=new Map<string,number>()
   for(const r of rows)if(r.hints||r.reveal){
     const setup=setupId(r.item),scenario=scenarioId(r.item)
     supportAt.set(setup,Math.min(supportAt.get(setup)??Infinity,r.at))
     shownAt.set(scenario,Math.min(shownAt.get(scenario)??Infinity,r.at))
+    const response=responseKey(r.item)
+    if(response)answerAt.set(response,Math.min(answerAt.get(response)??Infinity,r.at))
   }
   let application=false,independent:number|undefined,retained:number|undefined,transfer:number|undefined,dueDay:number|undefined
   let day=0,index=0,base=0,session='',repair:Attempt|undefined,checkAgain:Attempt|undefined,lastCheck=-Infinity
   for(const a of rows){
     if(!exposed(a))continue
-    const key=scenarioId(a.item),setup=setupId(a.item)
-    const fresh=!used.has(key),unfamiliar=!a.prior&&!setups.has(setup)&&(supportAt.get(setup)??Infinity)>a.at
+    // Reconstruct exposure from saved snapshots as well. Older records can
+    // lack the prior flag, and a second device can add an earlier answer.
+    const key=scenarioId(a.item),setup=setupId(a.item),response=responseKey(a.item)
+    const fresh=!used.has(key)&&(!response||!responses.has(response))
+    const unfamiliar=!a.prior&&!setups.has(setup)&&(supportAt.get(setup)??Infinity)>a.at
+    const helped=(shownAt.get(key)??Infinity)<=a.at||!!response&&(answerAt.get(response)??Infinity)<=a.at
     used.add(key)
+    if(response)responses.add(response)
     setups.add(setup)
     // Help on a due recall postpones that one check. It is practice, so
     // don't advance the interval or infer an error from a requested hint.
     if(fresh&&dueDay!==undefined&&a.day>=dueDay&&['review','transfer','repair'].includes(a.activity)&&
-      ((shownAt.get(key)??Infinity)<=a.at||a.confidence==='guess'&&a.grade.correct)){
+      (helped||a.confidence==='guess'&&a.grade.correct)){
       dueDay=a.day+1
       checkAgain=a
     }
     // An offline device can sync a hint in the same millisecond as an
     // answer on another device. Lexical order of IDs cannot confer credit.
-    if(!fresh||!first(a)||(shownAt.get(key)??Infinity)<=a.at)continue
+    if(!fresh||!first(a)||helped)continue
     firsts.push(a)
     const later=independent!==undefined&&a.session!==session&&a.day-day>=7&&a.at-independent>=7*DAY
     if(later)delayed.push(a)

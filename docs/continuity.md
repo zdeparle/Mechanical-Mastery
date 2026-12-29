@@ -30,6 +30,8 @@ Trying a sensor position or replay control preserves an explanation. A change to
 
 The public service worker caches a build-specific list of static resources and visited course material. It can reopen a saved test from the exact question snapshots in the vault. Initial installation and content never opened on this device can require a connection. API responses, movies, range requests and learner records stay out of the service worker cache. The browser also checks public requests that began before the worker took control and finished afterwards, including the calculator handbook. If a copy fails, the browser reports limited offline coverage and tries again when the connection returns. One prior public bundle is retained for open tabs.
 
+The written chapters, film index and handbook share a content fingerprint. Changed text gets a new public path under `/readings/`. The active worker must confirm it knows the current entry script before the browser marks the offline copy ready. When control changes, the page checks resources it already loaded. One previous cache remains for a tab that is still open. No account data or learner answers enter this store.
+
 Old `mm-theme` and `mm-best-scores` keys are untouched. Import accepts workshop archive versions 1 and 2. Version 1 entries without a revision get a deterministic revision. Validation checks the whole archive, entry types and bounds before merging. A future schema must have a reader and migration tests before any writer emits it. To recover a damaged workspace, export it first, test the last known good export in an isolated guest browser, verify a saved result and a note, then import into the intended scope. Keep both files until the resulting workspace has been checked.
 
 ## Calculator records
@@ -37,6 +39,16 @@ Old `mm-theme` and `mm-best-scores` keys are untouched. Import accepts workshop 
 The eight general calculators save a separate draft per setup. A draft keeps the text as entered, its source units, menu choices, example number and an optional set of inputs for comparison. Both results are recalculated when the page opens. An unfinished number can be resumed. A display change never rewrites the stored coefficient. The unit converter is a scratch tool. Its link can specify the unit pair, while the typed quantity stays out of the URL, storage and account.
 
 The camera handoff saves a separate lab record at `beam:06-03`. Copying a second setup into the lab replaces that particular record. The free lab, original shot, lesson exercise and inverse question each have their own settings. Returning a paused frame requires selecting **Use this frame** to apply it. To keep a run permanently, name and save it in the lab first.
+
+## Leaving a moving experiment
+
+In a lab or lesson, leaving while a machine is running saves the current frame. Returning opens it paused. The experiment inside a written scene has its own playhead. Closing the scene’s lab leaves the free lab untouched. Saving a baseline on the same screen can coexist with this delayed position update. A newer revision of that record from another tab, device or import cancels the pending position update. Switching or clearing accounts also cancels it. The deferred writer stays in memory and adds nothing to the saved record format.
+
+## Camera experiments
+
+A link from the camera to the scanner carries the orientation and instantaneous position. A link onward to the stop carries the two positions. Return destinations come from an allowlist. Apply the copied frame explicitly to replace settings on the new bench. Typed predictions, notes and saved comparisons stay out of these URLs. The displayed position rounds to six fractional millimeters while the calculation keeps the full value.
+
+The `rail-survey`, `rail-stand` and `bracket-shop` records keep the reading pair and parking answer, support prediction and setup, and separate stock and custom orders respectively. The original solid rectangle has its own height, proof and limit. These records pass through the same validation as an account merge. [Saved projects](portfolio.md) separately check whether the installed model can reproduce each recorded result.
 
 ## Returning from the original site
 

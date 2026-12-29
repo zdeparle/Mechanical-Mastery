@@ -14,7 +14,11 @@ const secondMoment=source('Engineering Statics, parallel axis theorem','https://
 export function beamCut(load:number,a:number,x:number) {
   range(a);range(x)
   const {left,right}=reactions(nonnegative(load),1,a)
-  return {left,right,V:x<a ? left : -right,M:left*x-load*Math.max(0,x-a),peak:left*a}
+  // During a scrub 0.70 × 0.40 and a typed 0.28 differ by one
+  // binary unit. Resolve the jump before computing or displaying it.
+  const side=transitionGap(x,a)
+  const at=side===0?a:x
+  return {left,right,x:at,V:side<0?left:-right,M:side<=0?left*at:right*(1-at),peak:left*a}
 }
 const cutting=rig({
   id:'06-01',title:'A cut through the track',
@@ -32,19 +36,19 @@ const cutting=rig({
   derive:'Isolate the left part. The load enters the vertical balance as the cut crosses a, but its lever arm starts at zero. The two straight moment segments meet under the load. Their slopes equal shear.',
   counterexample:'Apply a pure couple there instead. Its finite torque makes the moment diagram jump without changing shear locally.',
   solve:({load,position:a,cut},t)=>{
-    const x=cut*t, {left,right,V,M,peak}=beamCut(load,a,x)
+    const {x,left,right,V,M,peak}=beamCut(load,a,cut*t)
     return {
-      metrics:[metric('V','Cut shear','N',V),metric('M','Cut moment','N·m',M,3),metric('peak','Peak moment','N·m',peak),metric('x','Cut position','m',x,3),metric('left','A reaction','N',left),metric('right','B reaction','N',right)],
+      metrics:[metric('V','Cut shear','N',V),metric('M','Cut moment','N·m',M,3),metric('peak','Peak moment','N·m',peak),metric('x','Cut position','m',x,x!==a&&fmt(x,3)===fmt(a,3)?5:3),metric('left','A reaction','N',left),metric('right','B reaction','N',right)],
       plots:[
-        plot('Shear across the load','Cut x','m','V','N',[pointSeries('Shear',[[0,left],[a,left],[a,-right],[1,-right]])],x),
+        plot('Shear across the load','Cut x','m','V','N',[pointSeries('Shear',[[0,left],[a,left],[a,-right],[1,-right]],['Inside A','Just left of the load','Just right of the load','Inside B'])],x),
         plot('Moment changes slope','Cut x','m','M','N·m',[pointSeries('Moment',[[0,0],[a,peak],[1,0]])],x)
       ],
-      description:`The carriage load acts at ${fmt(a)} m. At ${fmt(x,3)} m on the rail, shear is ${fmt(V)} N and sagging moment is ${fmt(M,3)} N·m.`,
+      description:`The carriage load acts at ${fmt(a,5)} m. At ${fmt(x,5)} m on the rail, shear is ${fmt(V)} N and sagging moment is ${fmt(M,3)} N·m.`,
       feedback:load===0?'The load is off. No self-weight is included, so all reactions and cut actions vanish.':x<a?'Only support A sits on your piece. Each step right adds the same amount of moment per meter.':x===a?'Here the shear has dropped by the full load. The load has zero lever arm about this cut, so moment stays continuous at its peak.':'Both A and the carriage load act on this piece. Their resultant points down and the moment falls toward zero at B.'
     }
   },
   paint:(p,{load,position:a,cut},t,{baseline})=>{
-    const x=cut*t, {left,right,V,M,peak}=beamCut(load,a,x)
+    const {x,left,right,V,M,peak}=beamCut(load,a,cut*t)
     const X=(u:number)=>100+760*u
     const wheel=X(a),cursor=X(x)
     if(baseline) p.ghost([[X(baseline.position),67],[X(baseline.position),208]])
@@ -85,7 +89,7 @@ const cutting=rig({
     p.circle(cursor,v(V),7,accent,ink);p.circle(cursor,m(M),7,accent,ink)
     p.tag('V   '+fmt(V)+' N',290,401,iris,28)
     p.tag('M   '+fmt(M)+' N·m',681,401,gold,28)
-    p.value('x   '+fmt(x,3)+' m',wheel>480?235:725,61,accent,28)
+    p.value('x   '+fmt(x,5)+' m',wheel>480?235:725,61,accent,28)
   }
 })
 

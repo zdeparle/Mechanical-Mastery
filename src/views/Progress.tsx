@@ -4,6 +4,7 @@ import {reviewLabel} from '../core/transfer'
 import {taskName,todayRoute,type Today} from '../core/daily'
 import {ArrowRight,Check} from 'lucide-react'
 import {Link,shortDate,safeRoute} from '../core/route'
+import type {Entry} from '../core/records'
 import {useVault} from '../core/vault'
 import {useBook} from '../core/shelf'
 import type {BuildReview,SavedRun} from '../core/shelf'
@@ -17,7 +18,7 @@ import {RunIndex} from './Lab'
 import {ResultList,InProgress} from './Practice'
 import {setupLabel} from '../bank'
 import {recoverySummary} from '../recovery/cases'
-import {Select} from '../ui/controls'
+import {Select,useAsync} from '../ui/controls'
 
 function SkillEvidence({e}:{e:Evidence}){
   const id=e.skill,worked=e.rows.filter(r=>attempted(r)).length
@@ -55,23 +56,25 @@ function SkillEvidence({e}:{e:Evidence}){
     </section>
   </div>
 }
-type Portfolio={id:string,project:string,title:string,route:string,pass:boolean,summary:string}
+function SavedProjects({entries}:{entries:Entry[]}){
+  const {value:reader,error,retry}=useAsync('portfolio',()=>import('../projects/Shelf'))
+  if(error)return <><h2>Project shelf</h2>
+    <p role="status">The project models could not load. Your saved reviews are still here.</p>
+    <button className="secondary" onClick={retry}>Check saved designs again</button>
+  </>
+  return reader?<><h2>Project shelf</h2><reader.PortfolioShelf entries={entries}/></>
+    :<p role="status">Checking saved designs…</p>
+}
 export function Shelf(){
   const db=useVault()
   const designs=db.list<BuildReview>('design:')
-  const projects=db.list<Portfolio>('portfolio:')
+  const projects=db.list('portfolio:')
   const runs=db.list<SavedRun>('run:').map(row=>row.value!)
   const earned=runs.filter(r=>r.success&&r.skill==='06-03')
-  return <section className="stack head-rule"><h2>Project shelf</h2>
+  return <section className="stack head-rule">
+    {projects.length?<SavedProjects entries={projects}/>:<h2>Project shelf</h2>}
     {!projects.length&&!designs.length&&!earned.length&&<p>Save your first design to replay it here. Keep a failed run too, so you can see what fixed it.</p>}
     {earned.length>0&&<Link href={'/lab/06-03?run='+earned[0].id}>Night shoot · Replay the shot</Link>}
-    {projects.map(({value:v,at,key})=>v&&safeRoute(v.route)&&<div className="stack-tight" key={key}>
-      <Link className="ruled-row" href={v.route}><span>{v.title}<small>{shortDate(at)} · {v.pass?'Meets the brief':'Needs revision'}</small><small>{v.summary}</small></span><ArrowRight size={18}/></Link>
-      <div className="actions">
-        <Link className="link" href={v.route+'&at=decision#project-replay'}>Replay the decision</Link>
-        <Link className="link" href={v.route+'&compare=first#project-comparison'}>Compare with the first design</Link>
-      </div>
-    </div>)}
     {designs.map(({value:d,key,at})=>d&&<Fold key={key} title={d.title+' / '+(d.passed?'Meets brief':'Needs revision')}>
       <p className="fine">{shortDate(at)} · {d.twist?'Changed requirement':'Original brief'}</p>
       {d.assessment&&<p>{[d.assessment.comparison,d.assessment.calculation,d.assessment.tested].filter(Boolean).length} of 3 decisions supported by the evidence{d.assessment.supported?' · Used guidance':''}.</p>}

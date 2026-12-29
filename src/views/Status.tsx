@@ -17,6 +17,19 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'When one reading is misleading',
+    changes:[
+      ['/harder/06-03?part=gauge','Find the lowest point','One gauge follows the lens. Another scans the whole rail. Can one instrument give the all clear while the other trips?'],
+      ['/harder/06-03?part=stop','Add a third support','How much of the camera’s weight does the new stop carry? Move the carriage to the quarter mark and watch what happens at the far end.'],
+      ['/harder/06-03','Check the height restriction','The new bracket leaves only 24 mm above the base. Calculate the smallest possible sag before sending the job to the shop.'],
+      ['/harder/06-03?part=flanges','Order a cut','Check the available sizes. Add side liners or a heavier camera cable and decide whether the order still works.'],
+      ['/lab/06-01','Read both sides of a cut','Select the second and third shear samples at the same position. Why does the force jump while the bending moment stays continuous?'],
+      ['/projects/ghost','Inspect the face of a print','Compare two crests to estimate damping. Then look for a flaw that the final vibration reading could miss.'],
+      ['/mistakes','Revisit a missed step','The notebook looks for a new problem that asks for the same decision. If a related question tests a different step, you’ll see what changed.'],
+      ['/progress','Reopen a project','See which saved submissions can be replayed and which need the original model.']
+    ]
+  },
+  {
     title:'Bring your own measurements',
     changes:[
       ['/tools','Open the engineering tools','Look up a calculation outside a lesson. Each setup keeps its own inputs. Save a result to compare it with a change.'],
@@ -162,6 +175,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
+      {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}
       {!!v.counts.examples&&<p>Choose from {v.counts.examples} worked setups in the general calculators. Each lets you replace the inputs and keep a result for comparison.</p>}
       {!!v.counts.contrasts&&<p>In each lab, change one input and compare two readings. The {v.counts.contrasts} follow-up cases show what can happen under different conditions.</p>}
       {!!v.counts.matches&&<p>The calculator examples have {v.counts.matches} verified settings across {v.counts.targets} machines. {v.counts.multiple} examples admit more than one setting.</p>}

@@ -83,15 +83,20 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
   const [local, setLocal] = useState(value)
   const player = useTransport(onStop ? value : local, c.playSeconds, onStop ?? setLocal)
   const [clip, setClip] = useState<{ start: number; end: number; ready: boolean } | null>(null)
+  // A named jump is deliberate. Leave the live region quiet while the
+  // transport plays or the learner uses the slider's own value feedback.
+  const [jump, setJump] = useState<{ at: number; name: string; report: Report } | null>(null)
   const t = player.t
   useLayoutEffect(() => {
     if (cursor) cursor.current = t
   }, [t, cursor])
-  const seek = (at: number) => {
+  const seek = (at: number, name?: string) => {
     setClip(null)
+    setJump(c.id === 'ghost' && name ? { at, name, report } : null)
     player.seek(at)
   }
   const begin = (at: number) => {
+    setJump(null)
     const window = clipWindow(at)
     player.seek(window.start)
     player.speed(0.25)
@@ -127,6 +132,13 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
       <p>{c.trace}</p>
       <Metrics now={report.live(t)} base={baseline?.live(t)} />
       <p className="inkline">{report.caption(t)}</p>
+      {c.id === 'ghost' && (
+        <span className="sr" role="status" aria-atomic="true">
+          {jump && jump.report === report && jump.at === t && !player.playing
+            ? `${jump.name} · ${time}. ${report.caption(t)}`
+            : ''}
+        </span>
+      )}
       {baseline && <p className="caption">Baseline at the same time · {baseline.caption(t)}</p>}
       <div
         className="row"
@@ -140,6 +152,7 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
           aria-label={player.playing ? 'Pause' : complete ? 'Replay' : 'Play'}
           onClick={() => {
             setClip(null)
+            setJump(null)
             player.toggle()
           }}
         >
@@ -185,7 +198,7 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
       </div>
       <div className="actions">
         {report.events?.map(([at, name]) => (
-          <button type="button" key={name} className="link" onClick={() => seek(at)}>
+          <button type="button" key={name} className="link" onClick={() => seek(at, name)}>
             {name}
           </button>
         ))}
@@ -193,7 +206,11 @@ export function Frame({ c, report, baseline, value, onStop, review, cursor, main
       {main && (
         <div className="stack-tight">
           <div className="actions">
-            <button type="button" className="secondary" onClick={() => seek(report.decision.at)}>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => seek(report.decision.at, 'Decisive frame')}
+            >
               Inspect decisive frame
             </button>
             <button type="button" className="link" onClick={() => begin(t)}>

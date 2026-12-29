@@ -27,6 +27,14 @@ export function twoApplications(first: Family, next: Family): Family {
     ? {...next(context),version:2,setup:'alternate'}
     : first({...context,b:context.pick(false,true)})
 }
+/** A second practice setup for an existing calculation. Keep each form's
+ * first two seeds and all original three- or four-value sequences. Their
+ * periods with this selector are 15 and 20, inside the bank's search bound. */
+export function practiceRetake(first:Family,next:Family):Family {
+  return context=>context.pick(false,false,true,false,true)
+    ? {...next(context),version:2,setup:'alternate'}
+    : first(context)
+}
 /** The cumulative forms draw complementary skills. Keep both original forms
  * on seed zero. On the next delivery keep the purpose, change the decision,
  * then return to the first setup with the other original conditions. */
@@ -103,10 +111,20 @@ export function order(stem: string, steps: string[], mistake: string, h1: string
   return {kind:'order',stem,choices:choices(steps),key,errors:[{answer:key.slice().reverse(),clue:mistake}],
     hints:[h1,h2],solution,purpose:'model',...options}
 }
-export function match(stem: string, pairs: [string,string][], mistake: string, h1: string, h2: string, solution: string, options: Settings={}): Draft {
+/** Two specific rows exchanged, with all other assignments intact. Record
+ * the complete permutation so a different error on one row alone cannot
+ * trigger a targeted clue. Row numbers refer to the authored order. */
+type Swap=[first:number,second:number,clue:string,pattern?:string]
+export function match(stem: string, pairs: [string,string][], mistake: string|Swap[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
   const key = pairs.map((_,i)=>String(i))
+  const swaps:Swap[]=typeof mistake==='string'?[[0,1,mistake]]:mistake
+  const errors=swaps.map(([first,second,clue,pattern])=>{
+    if(first===second||!key[first]||!key[second])throw RangeError('Choose two different rows in the matching task.')
+    const answer=key.map((id,i)=>i===first?key[second]:i===second?key[first]:id)
+    return pattern?{answer,clue,pattern}:{answer,clue}
+  })
   return {kind:'match',stem,left:pairs.map(p=>p[0]),choices:choices(pairs.map(p=>p[1])),key,
-    errors:[{answer:[key[1],key[0],...key.slice(2)],clue:mistake}],
+    errors,
     hints:[h1,h2],solution,purpose:'interpretation',...options}
 }
 export function design(stem: string, simulator: string, params: number[], controls: Control[], key: number[], wrong: Distractor<number[]>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {

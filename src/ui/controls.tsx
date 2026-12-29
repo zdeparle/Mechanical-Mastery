@@ -1,6 +1,6 @@
 import {useState,useEffect,useRef,useLayoutEffect} from 'react'
 import {Pause,Play,RotateCcw,Maximize,Minimize} from 'lucide-react'
-import {useReduced} from '../core/vault'
+import {useReduced,vault} from '../core/vault'
 import type {ReactNode,RefObject} from 'react'
 
 export function Select<T extends string|number>({label,options,value,set}:{label:string,options:readonly (readonly [T,string])[],value:T,set:(value:T)=>void}){
@@ -8,17 +8,44 @@ export function Select<T extends string|number>({label,options,value,set}:{label
 }
 export const ConfidenceSelect=({value,set}:{value:''|'guess'|'maybe'|'sure',set:(v:''|'guess'|'maybe'|'sure')=>void})=>
   <div className="row"><small>Confidence</small><Select label="How sure are you?" options={[[ 'guess','Guessing' ],['maybe','Fairly sure'],['sure','Certain']]} value={value} set={v=>set(value===v?'':v)}/></div>
-export function useTransport(value:number,seconds:number,onStop:(value:number)=>void){
+export function useTransport(value:number,seconds:number,onStop:(value:number)=>void,recordKey?:string){
   const [t,set]=useState(value)
   const [playing,toggle]=useState(false)
   const [rate,speed]=useState(1)
   const live=useRef(t),save=useRef(onStop)
   live.current=t;save.current=onStop
   const reduced=useReduced()
-  const pause=()=>{toggle(false);save.current(live.current)}
+  // A moving bench writes once when it stops. Keep the writer bound to
+  // the starting record so a late close cannot overwrite a new device's
+  // edit, a cleared workspace, or the next signed-in learner's settings.
+  const pending=useRef<((value:number)=>void)|null>(null)
+  const stop=(at:number,leaving=false)=>{
+    const write=pending.current
+    pending.current=null
+    if(write)write(at)
+    else if(!leaving)save.current(at)
+  }
+  const pause=()=>{toggle(false);stop(live.current)}
+  useLayoutEffect(()=>{
+    if(!recordKey)return
+    const leave=()=>{
+      if(!pending.current)return
+      toggle(false)
+      stop(live.current,true)
+    }
+    // Navigation runs before route subscribers render the new page.
+    // A dialog can also close without navigation.
+    window.addEventListener('popstate',leave,true)
+    window.addEventListener('pagehide',leave)
+    return ()=>{
+      window.removeEventListener('popstate',leave,true)
+      window.removeEventListener('pagehide',leave)
+      stop(live.current,true)
+    }
+  },[recordKey])
   const seek=(v:number,persist=true)=>{
     const at=Math.min(1,Math.max(0,v));set(at);live.current=at
-    if(persist){toggle(false);save.current(at)}
+    if(persist){toggle(false);stop(at)}
   }
   useLayoutEffect(()=>{if(!playing){set(value);live.current=value}},[value,playing])
   useEffect(()=>{
@@ -37,6 +64,10 @@ export function useTransport(value:number,seconds:number,onStop:(value:number)=>
     return ()=>{cancelAnimationFrame(token);document.removeEventListener('visibilitychange',stop)}
   },[playing,rate,seconds,reduced])
   const play=(restart=false)=>{
+    if(recordKey){
+      const current=vault.currentWriter(recordKey)
+      pending.current=at=>{if(current())onStop(at)}
+    }
     if(restart||rate>0&&live.current>=.9999||rate<0&&live.current<=.0001)seek(rate<0?1:0,false)
     toggle(true)
   }

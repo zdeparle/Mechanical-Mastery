@@ -1,6 +1,6 @@
 import { beam } from '../rail/model'
 import { euler, ix, reactions } from '../rigs/physics'
-import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, practiceRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const support = 'Prismatic elastic member on a pin and roller. Small deflections, no self-weight, shear deformation or dynamic effects. Loads act vertically through the section center.'
@@ -72,7 +72,7 @@ const rail = book(tables,support,{
       `At fixed area I grows by ${ratio**2}×, but c grows by ${ratio}×. Peak stress falls to 1/${ratio} and sag to 1/${ratio**2} of the old values. The transverse reactions are unchanged.`,
       {source:bending,purpose:'interpretation'})
   },
-  exit: ({pick}) => {
+  exit: practiceRetake(({pick}) => {
     const P=pick(240,210,300,150), L=pick(1.2,1.6,.8,1)
     const m=beam(20,30,L/2,P,L)
     return calc(
@@ -86,7 +86,27 @@ const rail = book(tables,support,{
       'Use M = PL/4, I = bh³/12 and c = h/2. Convert N·m to N·mm.',
       `Each support carries ${P/2} N. M = ${fmt(m.M)} N·m. Using mm, I = 45 000 mm⁴ and c = 15 mm, so Mc/I = ${fmt(m.M*1000)} × 15 / 45 000 = ${fmt(m.stress)} N/mm² = ${fmt(m.stress)} MPa. The two faces have opposite signs.`,
       {label:'Peak magnitude',min:0,source:bending})
-  },
+  },({b})=>{
+    const area=b?480:500, span=b?800:750, load=b?72:60, seat=b?25:28
+    const sagLimit=b?.34:.30,stressLimit=b?10.3:10
+    const bySag=Math.sqrt(load*span**3/(4*200000*area*sagLimit))
+    const byStress=1.5*load*span/(area*stressLimit)
+    const first=Math.ceil(Math.max(bySag,byStress)), last=Math.floor(area/seat)
+    const reading=(h:number)=>beam(area/h,h,span/2000,load,span/1000)
+    const m=reading(first),shallow=first-1,narrow=last+1
+    return design(
+      `A thread guide pulls down with ${load} N at the center of a steel crossbar spanning ${span} mm. The guide needs a flat seat at least ${seat} mm wide. Choose the vertical depth of a solid rectangular section with area ${area} mm² and E = 200 GPa. Limit center sag to ${sagLimit.toFixed(2)} mm and bending stress magnitude to ${stressLimit} MPa.`,
+      'rail',[area,load,span/1000,sagLimit,stressLimit,seat],[slider('Vertical depth','mm',10,24,1,12)],[first],[
+        [[shallow],byStress>bySag
+          ?`The sag passes at ${shallow} mm, but the outer fibers reach ${fmt(reading(shallow).stress)} MPa. Check the stress limit separately.`
+          :`The bending stress passes at ${shallow} mm. The guide still drops ${fmt(reading(shallow).sag)} mm. Check the displacement limit separately.`,'stress-sag'],
+        [[narrow],`The bar bends very little here, but the seat is only ${fmt(area/narrow)} mm wide. Check how much width remains as you add depth.`,'constraint'],
+      ],
+      'Try one shallow section and one deep section. Which reading gets worse as the depth grows?',
+      'For depth h and fixed area A, the width is A/h and I = Ah²/12. Use the center load to find the least depth that meets both bending limits.',
+      `Any whole depth from ${first} through ${last} mm works. In N and mm, the center sag PL³/(4EAh²) requires h ≥ ${fmt(bySag)} mm. The stress 3PL/(2Ah) requires h ≥ ${fmt(byStress)} mm. The seat sets h ≤ ${fmt(area/seat)} mm. At ${first} mm, the bar is ${fmt(area/first)} mm wide with ${fmt(m.sag)} mm of sag and ${fmt(m.stress)} MPa of peak bending stress.`,
+      {purpose:'calculation'})
+  }),
   transfer:twoApplications(({pick}) => {
     const d=pick(.32,.24,.45,.18,.27), limit=pick(.5,.4,.6,.3,.45), L=pick(1,2,1.5,.8,1.2)
     const max=L*Math.cbrt(limit/d)
@@ -315,7 +335,7 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
   mixed:twoApplications(({b})=>match(
     `While reviewing a ${b?'gantry':'catwalk'} diagram, pair each feature with its direct cause. Use interior points away from supports.`,
     [['Jump in shear only','Transverse point load'],['Jump in moment only','Applied point couple'],['Sloping linear shear throughout an interval','Uniform nonzero load']],
-    'A force adds to the shear sum immediately. A free couple adds moment without any net vertical force.',
+    [[0,1,'A point force changes shear immediately. A free couple changes moment without adding a net vertical force.','couple']],
     'Draw a short slice enclosing each concentrated action.',
     'As the slice shrinks, ordinary distributed loading contributes a vanishing force. A point force or couple still contributes a finite change.',
     'A point force jumps shear, a point couple jumps moment and uniform distributed loading gives constant shear slope.'), ()=>match(

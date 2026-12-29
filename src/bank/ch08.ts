@@ -366,8 +366,9 @@ const contact=book(bolted,axialJoint,{
       `The gearbox mount starts with ${P} kN of preload. A separating pull of ${F} kN acts with C = ${C}. Find the bolt tension and remaining clamp force.`,
       [['Tension','kN',bolt/1000,{min:0}],['Clamp','kN',clamp/1000,{min:0}]],[
         [[P+F,P],'The whole increment would reach the bolt only after contact opens. Check the change in compression.','load-share'],
-        [[C*F,(1-C)*F],'Those are changes in force. Apply them to the unloaded joint’s two initial readings.','preload'],
-        [[P+C*F,P-C*F],'The fraction that relieves compression is 1 − C. Check that tension minus clamp equals the outside pull.','load-share']],
+        [[C*F,(1-C)*F],'The first value is the increase in bolt tension. Add it to the installed tension. Check the remaining compression separately.','preload'],
+        [[P+C*F,P-C*F],'The fraction that relieves compression is 1 − C. Check that tension minus clamp equals the outside pull.','load-share'],
+        [[P+C*F,0],'The installed tension already compressed the members before the pull began. Check how much of that compression the pull relieves.','preload']],
       'Start with equal bolt tension and member compression.',
       'Increase tension by CF and reduce compression by (1 − C)F. Stop if compression reaches zero.',
       `The bolt now carries ${P} + ${fmt(C*F)} = ${fmt(bolt/1000)} kN. The faces retain ${P} − ${fmt((1-C)*F)} = ${fmt(clamp/1000)} kN. The difference is ${F} kN, as required.`)

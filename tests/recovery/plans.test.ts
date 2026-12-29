@@ -6,7 +6,8 @@ import {assemble,canPreferRecheck,duplicates} from '../../src/core/sheets'
 import {exposed,type Attempt} from '../../src/core/study'
 import {parseArchive,transferable} from '../../src/core/records'
 import {casebook,direct,recheckOrigin,recheckPlan,recheckSlots,relation,shortlist,
-  assessedStep,stepFor,taskTitle,type Entry,type Recheck} from '../../src/recovery'
+  stepFor,taskTitle,type Entry,type Recheck} from '../../src/recovery'
+import {authoredRule,decisionFor,matchingRule} from '../../src/recovery/decisions'
 import {comparison,connection} from '../../src/recovery/connections'
 import {answer,at,record} from './examples'
 
@@ -82,7 +83,7 @@ test('a fresh setup or question is available after the first error in every fami
       assert.ok(targeted.some(t=>scenarioId(t)===scenarioId(item)))
       assert.equal(reviewed.status,'checked')
       assert.equal(reviewed.success?.id,candidate.id)
-      if(a.grade.pattern)assert.ok(item.errors.some(e=>e.pattern===a.grade.pattern))
+      if(a.grade.pattern)assert.ok(matchingRule(a,item))
       else assert.equal(original.id,item.id)
     }else{
       assert.equal(reviewed.status,'open')
@@ -140,8 +141,13 @@ test('every direct comparison can actually elicit the same tagged response in th
       }
       // Use the delivered item's scoring rule rather than assuming that a
       // matching metadata string describes a reachable incorrect response.
-      assert.ok(next.errors.some(e=>e.pattern===signal&&grade(next,e.answer).pattern===signal),signature)
-      assert.deepEqual(assessedStep(source,signal),assessedStep(next,signal),signature)
+      const before=authoredRule(miss),target=matchingRule(miss,next)
+      assert.ok(before&&target&&target.pattern,signature)
+      assert.equal(before.pattern,signal,signature)
+      const actual=grade(next,target.answer)
+      assert.equal(actual.pattern,target.pattern,signature)
+      assert.equal(actual.feedback,target.clue,signature)
+      assert.deepEqual(decisionFor(source,before),decisionFor(next,target),signature)
     }
   }
   t.diagnostic(seen.size+' distinct setup and error positions · '+matched+' direct checks')
@@ -166,7 +172,7 @@ test('the full seed cycle has a readable possible cause for every tagged respons
       seen.add(title);applications.set(id,seen)
     }else titles.add(title)
   }
-  assert.equal(titles.size,240)
+  assert.equal(titles.size,244)
   assert.equal(applications.size,48)
   assert.ok([...applications.values()].every(names=>names.size===2))
   assert.equal(stepFor('unknown-token').cause,'unknown')

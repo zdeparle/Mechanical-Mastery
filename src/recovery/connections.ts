@@ -1,6 +1,6 @@
 import type {Item} from '../bank/types'
 import type {PracticeSlot} from '../bank/blueprint'
-import {setupId} from '../bank/scenario'
+import {practiceRetakeTitle,setupId} from '../bank/scenario'
 
 /** A reserved question may have no exact counterpart in ordinary practice.
  * Each column connects that source to a useful piece of the work, without
@@ -299,8 +299,20 @@ const tasks:Record<string,[Connection,Connection,Connection,Connection]>={
   ]
 }
 const column={diagnostic:0,test1:1,test2:2,exam:3} as const
+// The ordinary slot has a separate opening question. Its comparison may
+// name equipment or conditions absent from the later setup.
+const retakes:Record<string,[Item['slot'],string]>={
+  '06-03-exit':['test2','A thread guide needs a different support. Check whether one cross section meets the full drawing.'],
+  '09-01-debug':['test1','The software changes the region of air used for a measurement. Compare the entries in both records.'],
+  '09-02-debug':['test2','A bellows compresses a sealed charge. Check each reading as the volume changes.'],
+  '09-03-exit':['test2','Follow a mixer through a complete cycle and account for the last transfer across its wall.'],
+}
 export function connection(from:Item,to:Item) {
   if(from.skill!==to.skill||!Object.hasOwn(column,from.slot))return
+  if(practiceRetakeTitle(to.skill,to.slot)&&setupId(to).endsWith(':alternate')){
+    const pair=retakes[to.id]
+    return pair?.[0]===from.slot?pair[1]:undefined
+  }
   const pair=tasks[from.skill]?.[column[from.slot as keyof typeof column]]
   if(pair?.[0]===to.slot)return pair[1]
 }
