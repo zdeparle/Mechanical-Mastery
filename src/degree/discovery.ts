@@ -9,6 +9,16 @@ const aliases:Record<string,string>={
   computing:'python python3 programming',graphics:'cad gd t drafting engineering drawing',
   linear:'matrices matrix algebra',solids:'strength of materials solid mechanics mechanics of solids',
   diffeq:'differential equations diff eq odes',fluids:'fluid dynamics',fea:'fem finite elements',
+  'thermo/02':'steam tables vapor quality vapour dryness fraction','thermo/05':'polytropic adiabatic isothermal',
+  'thermo/08':'control volume filling mixing chamber','thermo/09':'Carnot COP heat pump efficiency',
+  'thermo/10':'exergy second law lost work Gouy Stodola','thermo/12':'gas turbine engine',
+  'thermo/13':'steam turbine refrigeration refrigerant','thermo/14':'CHP combined heat and power',
+  'fracture/07':'Paris law crack propagation','fracture/08':'POD inspection','fracture/14':'drive link fatigue fractography',
+  'materials/04':'Schmid Hall Petch','materials/06':'lever rule eutectic','materials/07':'Jominy steel TTT CCT',
+  'materials/09':'fracture mechanics stress intensity','materials/10':'Paris law Miner damage',
+  'materials/11':'Maxwell model viscoelasticity','materials/13':'rule of mixtures Voigt Reuss',
+  'numerical/02':'Gaussian elimination LU','numerical/09':'Simpson trapezoid','numerical/10':'RK4 Runge Kutta',
+  'vibrations/05':'transmissibility','vibrations/11':'tuned mass damper','fea/08':'CST triangle','fea/14':'pin joint lug FEA',
   'calc2/14':'Taylor series Maclaurin','graphics/08':'gd t true position mmc','linear/13':'SVD PCA pseudoinverse'
 }
 const clean=(s:string)=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')

@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'12', title:'Otto, Diesel and Brayton cycles',
+  question:'If compression raises the temperature before heat is added, why can increasing compression improve efficiency and still reduce net output?',
+  goals:['Build state tables for ideal gas cycles under air-standard assumptions.','Relate compression ratio, pressure ratio and cutoff ratio to different physical processes.','Distinguish maximum efficiency from maximum net specific work.'],
+  needs:['Isentropic ideal-gas ratios and constant specific heats.','Differentiation of powers and reciprocals.'],workshop:'09-04',
+  sections:[
+    s('Replace combustion with a defined heat input',
+      t('The cold-air-standard model uses a fixed-composition ideal gas with constant heat capacities. Heat addition represents combustion and heat rejection returns the working fluid to its initial state. This abstraction leaves out chemistry, gas exchange, friction and variable properties.'),
+      t('Number an Otto cycle from the start of compression. Compress isentropically from 1 to 2, add heat at fixed volume to 3, expand isentropically to 4 and reject heat at fixed volume to 1. The compression ratio is r = v₁/v₂.'),
+      t('Both isentropic legs span the same volume ratio, so T₂/T₁ = T₃/T₄ = rᵏ⁻¹. Use cv for both constant-volume heats and simplify their ratio.',String.raw`\eta_O=1-\frac{T_4-T_1}{T_3-T_2}=1-\frac{1}{r^{k-1}}`)),
+    s('Let the piston move during heat addition',
+      t('The ideal Diesel cycle adds heat at constant pressure. Define cutoff ratio rc = v₃/v₂. At fixed pressure T₃/T₂ = rc. Expansion back to the original volume now spans v₄/v₃ = r/rc.'),
+      t('Calculate compression and expansion temperatures using their different volume ratios. Heat input is cp(T₃ − T₂) while rejection is cv(T₄ − T₁). Combining them gives',String.raw`\eta_D=1-\frac{1}{r^{k-1}}\frac{r_c^k-1}{k(r_c-1)}`),
+      t('For rc greater than one and k greater than one, the last factor exceeds one. At equal r the ideal Diesel efficiency is below the ideal Otto value. Real engines may operate at very different compression ratios. The comparison alone cannot rank their fuel use.')),
+    s('Count compressor work in a gas turbine',
+      t('For an ideal Brayton cycle, compression and expansion are isentropic. Heat enters and leaves at two constant pressures. With no pressure loss the compressor and turbine have matching pressure ratios rp = p₂/p₁ = p₃/p₄.'),
+      t('Put a = rp raised to (k − 1)/k. Then T₂ = aT₁ and T₄ = T₃/a. The specific work available after driving the compressor is the difference of two large quantities.',String.raw`\eta_B=1-\frac{1}{a},\qquad \frac{w_{\rm net}}{c_p}=T_3(1-1/a)-T_1(a-1)`),
+      t('At fixed T₁ and T₃, differentiate the work expression with respect to a. The slope T₃/a² − T₁ vanishes at a = √(T₃/T₁). The second derivative is negative. Efficiency increases with a throughout the feasible heat-addition range, even after net work peaks.'))
+  ],
+  worked:[
+    ex('Recover the Otto states','Take T₁ = 300 K, r = 8, k = 1.4 and T₃ = 1800 K. Estimate T₂, T₄ and thermal efficiency.',[
+      t('The compression temperature ratio is 8^0.4 = 2.2974. T₂ is 689.2 K. T₄ is 1800/2.2974 = 783.5 K.'),
+      t('The heat ratio is (783.5 − 300)/(1800 − 689.2) ≈ 0.4353. Efficiency is 56.47%.')],
+      'The two constant-volume strokes use the same cv, so it cancels in the ratio.'),
+    ex('Apply a finite cutoff','An ideal Diesel cycle has r = 16, rc = 2 and k = 1.4. Find the expansion volume ratio and thermal efficiency.',[
+      t('The heat addition doubles the specific volume. The following expansion ratio is 16/2 = 8.'),
+      t('The correction factor is (2^1.4 − 1)/1.4 = 1.1707. Dividing by 16^0.4 and subtracting from one gives about 61.38%.')],
+      'The Otto expression at r = 16 would give about 67.01%.'),
+    ex('Subtract the compressor demand','An ideal Brayton model has T₁ = 300 K, T₃ = 1350 K, rp = 8, k = 1.40 and cp = 1.005 kJ/(kg·K). Find net work per kilogram.',[
+      t('The temperature ratio is 8^(2/7) = 1.8114. Compression ends at 543.43 K and expansion at 745.26 K.'),
+      t('Net work is 1.005[(1350 − 745.26) − (543.43 − 300)] ≈ 363.1 kJ/kg.')],
+      'Dividing by heat input 1.005(1350 − 543.43) gives about 44.8%.')
+  ],
+  practice:[
+    num('Under cold-air-standard assumptions, find the Otto efficiency as a fraction for compression ratio 8 and k = 1.4.','Thermal efficiency','',1-1/Math.pow(8,.4),.0005,'Use the ratio of specific volumes raised to k − 1.',[
+      t('Evaluate 1 − 1/8^0.4 = 0.5647.')],
+      'Use a dimensionless fraction or enter the equivalent percentage.'),
+    num('During constant-pressure heat addition in an ideal Diesel cycle the gas warms from 600 to 1200 K. Find the cutoff ratio.','Cutoff ratio','',2,.001,'At fixed pressure specific volume is proportional to absolute temperature.',[
+      t('The cutoff ratio is v₃/v₂ = T₃/T₂ = 1200/600 = 2.')],
+      'Compression ratio is a different pair of volumes.'),
+    decide('With fixed inlet and maximum temperatures, an ideal Brayton cycle moves just past its maximum-work pressure ratio while still adding heat. What happens as the ratio rises further?',[
+      ['Efficiency rises and net specific work falls.','The efficiency and work expressions have different slopes beyond the maximum.'],['Both must rise because the cycle is more efficient.','The heat input per kilogram can decrease.'],['Both immediately become zero.','The maximum-work point lies inside the feasible range.']],0,'Differentiate each expression with respect to the temperature ratio a.',[
+      t('The efficiency slope is 1/a². The work slope divided by cp is T₃/a² − T₁, which has become negative.')],
+      'Efficiency is a ratio. Net work also depends on the heat input.'),
+    num('A Brayton model has compressor temperatures 300 and 520 K and turbine temperatures 1250 and 750 K. Take constant cp = 1.005 kJ/(kg·K). Find net specific work delivered by the shaft pair with adiabatic components and negligible port kinetic energy.','Net specific work','kJ/kg',281.4,.05,'Subtract the compression rise from the expansion drop.',[
+      t('The net temperature difference is 500 − 220 = 280 K. Multiplication by cp gives 281.4 kJ/kg.')],
+      'The turbine alone would deliver 502.5 kJ/kg.',[[502.5,'Reserve part of the turbine work for the compressor.']])
+  ],
+  assignment:assignment('Choose the pressure ratio for a limited flow','An ideal Brayton cycle has T₁ = 300 K and T₃ = 1200 K. Take cp = 1.0 kJ/(kg·K) and k = 1.4. Compare two compressor temperature ratios a = 2 and a = 3 at a fixed 2.0 kg/s. Ignore pressure losses.',
+    ['Recover the required pressure ratios for each choice.','Find T₂, T₄, heat input, net power and efficiency for each.','Select a setting for maximum power and another for minimum heat per unit work. Explain why the equipment limits still matter.'],
+    [t('Invert the isentropic relation to obtain rp = a^3.5. The two pressure ratios are 11.31 and 46.77.'),
+     t('At a = 2, T₂ = T₄ = 600 K. Heat input is 600 kJ/kg, or 1200 kW. Net power is 600 kW at 50% efficiency. At a = 3, T₂ = 900 K and T₄ = 400 K. Heat input is 300 kJ/kg, or 600 kW. Net power is 400 kW at 66.7% efficiency.'),
+     t('Choose a = 2 for power. It equals √(1200/300). The larger ratio needs less heat per unit work in this ideal comparison. Check compressor staging, pressure capability and real efficiencies before claiming either operating point is attainable.')]),
+  readings:[reading("MIT Unified Engineering · The internal combustion engine","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node26.html",'Follow the equal compression and expansion ratios through both isentropic legs.'),reading("Purdue ME 200 · Air-standard Diesel cycle","https://engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec37_Reading_Wassgren.pdf",'Identify the two volumes that define cutoff.'),reading("MIT Unified Engineering · Brayton cycle","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html",'Derive the temperature at maximum net work for fixed minimum and maximum temperatures.')]
+} satisfies Week

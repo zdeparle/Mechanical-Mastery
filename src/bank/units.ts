@@ -217,6 +217,18 @@ add('electric flux',[1,'N·m²/C|V·m'])
 add('magnetic flux density',[1,'T|tesla|Wb/m²'],[.001,'mT'],[1e-6,'μT'],[1e-9,'nT'])
 add('magnetic flux',[1,'Wb|weber|V·s|T·m²'],[.001,'mWb'],[1e-6,'μWb'])
 add('inductance',[1,'H|henry|henries|Wb/A'],[.001,'mH'],[1e-6,'μH'])
+// Distinguish the measured quantities even when their dimensions coincide.
+// The length in a stress intensity factor is under a square root.
+add('stress intensity',[1,'Pa·√m|Pa·sqrt(m)'],[1e3,'kPa·√m|kPa·sqrt(m)'],
+  [1e6,'MPa·√m|MPa·sqrt(m)'],[1e6*Math.sqrt(.001),'MPa·√mm|MPa·sqrt(mm)'])
+add('energy per area',[1,'J/m²'],[1e3,'kJ/m²'],[1e4,'J/cm²'],[1e6,'J/mm²'])
+add('crack extension per cycle',[1,'m/cycle'],[1e-3,'mm/cycle'],[1e-6,'μm/cycle'],[1e-9,'nm/cycle'])
+add('torsional stiffness',[1,'N·m/rad'],[1e3,'kN·m/rad'],[1e-3,'N·mm/rad'],
+  [180/Math.PI,'N·m/°|N·m/deg'],[.18/Math.PI,'N·mm/°|N·mm/deg'])
+add('compliance',[1,'m/N'],[1e-3,'mm/N|m/kN'],[1e-6,'mm/kN|μm/N'],[1e-9,'μm/kN|nm/N'])
+add('mass times eccentricity',[1,'kg·m'],[.001,'kg·mm|g·m'],[1e-6,'g·mm'],[1e-9,'mg·mm'])
+add('molar flux',[1,'mol/(m²·s)|mol/m²/s'],[.001,'mmol/(m²·s)'],[1e-6,'μmol/(m²·s)'])
+add('mass flux',[1,'kg/(m²·s)|kg/m²/s'],[.001,'g/(m²·s)'],[1e-6,'mg/(m²·s)'])
 // Keyboard spellings for symbols that can be hard to type on a phone.
 add('temperature',[1,'Celsius',273.15],[5/9,'Fahrenheit',273.15-32*5/9],[5/9,'Rankine'])
 add('temperature difference',[1,'delta K|delta C|delta °C'],[5/9,'delta F|delta °F|delta R|delta °R'])
@@ -292,6 +304,14 @@ const menus:Record<string,string[]> = {
   'magnetic flux density':['T','mT','μT'],
   'magnetic flux':['Wb','mWb','μWb'],
   'inductance':['H','mH','μH'],
+  'stress intensity':['MPa·√m','MPa·√mm','kPa·√m','Pa·√m'],
+  'energy per area':['J/m²','kJ/m²','J/cm²'],
+  'crack extension per cycle':['m/cycle','mm/cycle','μm/cycle','nm/cycle'],
+  'torsional stiffness':['N·m/rad','N·mm/rad','N·m/°','kN·m/rad'],
+  'compliance':['m/N','mm/N','mm/kN','μm/N','μm/kN'],
+  'mass times eccentricity':['kg·m','kg·mm','g·mm','mg·mm'],
+  'molar flux':['mol/(m²·s)','mmol/(m²·s)','μmol/(m²·s)'],
+  'mass flux':['kg/(m²·s)','g/(m²·s)','mg/(m²·s)'],
 }
 export function unitChoices(unit:string):string[] {
   const key=normalize(unit)

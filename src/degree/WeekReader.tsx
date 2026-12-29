@@ -7,6 +7,7 @@ import {Equation} from '../ui/formula'
 import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
+import {termUrl} from './term'
 import {weeks} from './editions'
 import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
@@ -121,7 +122,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link><Worksheet course={course} week={u}/></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link><Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>

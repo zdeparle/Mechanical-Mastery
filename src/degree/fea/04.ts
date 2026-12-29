@@ -1,0 +1,89 @@
+import type {Week} from '../types'
+
+export default {
+  id:'04', title:'Distributed loads, thermal strain and order',
+  question:'Which nodal loads reproduce the work of a distributed force, and why can heating create a nodal force pair on a free bar?',
+  goals:['Integrate consistent element loads and test their virtual work.','Treat a prescribed thermal strain as an initial strain with a signed equivalent load.','Distinguish adding elements from increasing interpolation order.'],
+  needs:['Linear shape functions and virtual work','Free thermal strain','Polynomial integration'],
+  workshop:'05-03',
+  sections:[
+    {title:'Match work for every available displacement pattern',steps:[
+        {text:'Replacing a line load by forces at the nodes must reproduce its work under every test field in the chosen element space. For a two-node linear bar, a uniform test displacement checks the total force and a linearly increasing test checks its first moment along the bar.'},
+        {text:'For a line load interpolated between end intensities q₁ and q₂ over length ℓ, integrate each shape function times the load. Load units are force per length.',math:String.raw`\mathbf f_q=\frac{\ell}{6}\begin{bmatrix}2q_1+q_2\\q_1+2q_2\end{bmatrix}`},
+        {text:'A load growing from zero to q₂ contributes one third of its total to the left node and two thirds to the right. An equal split preserves the resultant but changes the work under a stretching test field.'},
+      ]},
+    {title:'Separate total strain from elastic strain',steps:[
+        {text:'For a uniform temperature increment ΔT, thermal strain εₜ equals αΔT. The displacement gradient measures total strain. Only the portion remaining after subtracting free thermal strain enters the linear stress law.',math:String.raw`\sigma=E(Bu-\varepsilon_T),\qquad \varepsilon_T=\alpha\Delta T`},
+        {text:'Substituting the stress into virtual work and moving the known strain term to the load side gives an equivalent vector. For a constant two-node element it is a self-equilibrated pair.',math:String.raw`\mathbf f_T=\int_0^\ell B^TEA\varepsilon_T\,dx=EA\varepsilon_T\begin{bmatrix}-1\\1\end{bmatrix}`},
+        {text:'This is an algebraic representation of thermal strain. It creates the free expansion of a singly anchored bar without creating a net force. With both ends fixed, displacements vanish, the supports react against the equivalent pair and the actual stress is compressive for positive heating.'},
+        {text:'Predict the signs in this restrained example. The modulus is in MPa and the last result is the right reaction in newtons.',program:{source:String.raw`E, A = 70000, 50
+free_strain = 20e-6 * 30
+stress = E * (0 - free_strain)
+print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total strain leaves a negative elastic strain under heating. The right support pushes back toward the left.'}},
+      ]},
+    {title:'Increase approximation order deliberately',steps:[
+        {text:'Subdivide elements to reduce their characteristic size h, or increase polynomial order p inside each element. A three-node quadratic bar uses endpoint and midpoint displacements. In a normalized coordinate s from 0 to 1 its three shape functions are listed in spatial order.',math:String.raw`N_1=(1-s)(1-2s),\qquad N_2=4s(1-s),\qquad N_3=s(2s-1)`},
+        {text:'Check the values at s = 0, 0.5 and 1. Integrating these functions distributes a uniform load in the ratio 1 to 4 to 1. The midpoint test motion contributes work even when both endpoint motions are zero.'},
+        {text:'For constant EA and uniform line load the exact displacement is quadratic. A correctly integrated quadratic element can represent it on a smooth span. Put a node at a material discontinuity or concentrated force so the approximation can accommodate a slope change.'},
+      ]},
+  ],
+  worked:[
+    {title:'Replace a triangular loading',prompt:'A two-node bar of length 180 mm experiences axial line load rising linearly from zero to 6 N/mm. Compute both consistent nodal loads and test the virtual work when the right end moves 0.1 mm and the left remains fixed.',
+      steps:[
+        {text:'The resultant is half of 180(6) = 540 N. The formula gives 180 N at left and 360 N at right.'},
+        {text:'The nodal virtual work is 360(0.1) = 36 N·mm.'},
+        {text:'The distributed work is the integral of 6s times 0.1s over 180 ds, giving the same 36 N·mm.'},
+      ],check:'Splitting the load equally would give only 27 N·mm for this virtual motion despite passing the total force check.'},
+    {title:'Compare free and restrained heating',prompt:'A 500 mm bar with E = 200 GPa, A = 80 mm² and α = 12 μm/(m·K) is heated by 40 K. Compare a fixed left end with a free right end against two fixed ends.',
+      steps:[
+        {text:'Free thermal strain is 0.00048. The equivalent nodal pair has magnitude 200000(80)(0.00048) = 7680 N.'},
+        {text:'Allowing the right end to move gives 0.240 mm extension, zero elastic strain and zero stress.'},
+        {text:'Fixing both ends gives total strain zero. Elastic strain is −0.00048 and stress is −96 MPa.'},
+      ],check:'The fixed bar carries 7680 N of compression. Left reaction on the bar is positive and right reaction negative, balancing with zero net axial force.'},
+  ],
+  practice:[
+    {kind:'number',label:'Right nodal force',unit:'N',value:240,abs:0.1,slips:[
+        {value:210,feedback:'This is half the resultant. A growing load does more work at the right node.'},
+      ],prompt:'A linear two-node bar of length 120 mm has line load increasing from 2 to 5 N/mm. Find the consistent force at its right node.',hint:'Integrate the load times the shape function that increases from zero to one.',
+      solution:[
+        {text:'The right share is 120(2 + 2 × 5)/6 = 240 N.'},
+        {text:'The left share is 120(2 × 2 + 5)/6 = 180 N.'},
+      ],check:'Together they give 420 N, the length times the average intensity.'},
+    {kind:'number',label:'Restrained thermal stress',unit:'MPa',value:42,abs:0.03,slips:[
+        {value:-42,feedback:'This sign would correspond to restrained heating. Cooling causes the bar to pull on its supports.'},
+      ],prompt:'A uniform bar is fixed at both ends and cooled by 30 K. Let E = 70 GPa and α = 20 μm/(m·K). Find signed axial stress, taking tension as positive.',hint:'Cooling produces a negative free strain. The actual total strain is zero.',
+      solution:[
+        {text:'The thermal strain is −0.00060.'},
+        {text:'Elastic strain is 0 − (−0.00060) = +0.00060. Stress is 70000(0.00060) = +42 MPa.'},
+      ],check:'An end released to contract would restore the free motion and reduce the ideal stress to zero.'},
+    {kind:'choice',correct:0,options:[
+        {text:'Place an element boundary at the step and preserve displacement continuity.',feedback:'The two neighboring elements can have different strains while transmitting the same axial force.'},
+        {text:'Average the area and use one constant strain everywhere.',feedback:'A single strain at one averaged area loses the actual strain jump.'},
+        {text:'Constrain both sides of the area step to zero displacement.',feedback:'An internal change of area does not add an external support.'},
+      ],prompt:'A bar changes cross-sectional area abruptly halfway along its length under an end force. Which first change is most useful when a single polynomial element gives a smooth strain across the step?',hint:'Determine which physical quantity must remain continuous at the step when no point load acts there.',
+      solution:[
+        {text:'Axial force must match across the transition, while strain is force divided by EA.'},
+        {text:'A shared node permits the displacement slope to change without introducing a gap.'},
+      ],check:'This axial representation can reproduce section averages. A local stress concentration at the shoulder still needs additional geometry.'},
+    {kind:'number',label:'Midpoint load',unit:'N',value:400,abs:0.05,slips:[
+        {value:200,feedback:'Equal thirds preserve total load but fail the independent midpoint virtual motion.'},
+      ],prompt:'A quadratic bar with a midpoint node spans 200 mm. For uniform 3 N/mm axial line load, find the consistent midpoint force.',hint:'Integrate the midpoint shape 4s(1 − s) over the unit interval.',
+      solution:[
+        {text:'The midpoint shape has integral 4(1/2 − 1/3) = 2/3.'},
+        {text:'The load is two thirds of 3(200), giving 400 N.'},
+      ],check:'The two end nodes each receive 100 N, recovering 600 N in total.'},
+  ],
+  assignment:{title:'Audit a heated tie under self-loading',brief:'A 300 mm bar of EA = 300000 N is fixed at the left and free at the right. Apply a uniform +2 N/mm axial line load and a temperature change giving free strain +0.0004. Assume small strain, constant properties and no other loads.',
+    deliverables:['Compute the mechanical and thermal nodal vectors for one linear element. Solve for end displacement and reaction.','Compare the element elastic force with the true force at the center and at both ends.','Use the exact field to predict the displacement of a midpoint node in one quadratic element. Quantify the difference from linear interpolation.'],
+    review:[
+        {text:'Mechanical loads are (+300,+300) N and thermal terms (−120,+120) N. Right displacement is 420/(300000/300) = 0.420 mm. The reaction is −420 − (300 − 120) = −600 N.'},
+        {text:'The element elastic force is 300000(0.420/300 − 0.0004) = 300 N. The exact force is 600 − 2x N for x in mm. The constant estimate is exact at the center and differs by 300 N at either end.'},
+        {text:'Integrate total strain to obtain u(x) = (600x − x²)/300000 + 0.0004x in mm. At 150 mm the exact displacement is 0.285 mm. A quadratic element can represent the entire field.'},
+        {text:'Linear interpolation gives 0.210 mm at the midpoint, 0.075 mm too low, despite exact end displacement and force balance.'},
+      ]},
+  readings:[
+    {title:'University of Florida EML 4507, weighted residual and energy methods',url:'https://web.mae.ufl.edu/nkim/IntroFEA/Chapter2.pdf',lookFor:'Check how interpolation determines consistent loading in a one-dimensional weak form.'},
+    {title:'University of Florida EML 4507, spring, bar and truss elements',url:'https://web.mae.ufl.edu/nkim/IntroFEA/Chapter1.pdf',lookFor:'Compare mechanical and thermal load contributions to a bar formulation.'},
+    {title:'University of Illinois, axial loading and thermal effects',url:'https://mechref.engr.illinois.edu/sol/axial.html',lookFor:'Relate thermal expansion, constraint and elastic stress.'},
+  ],
+} satisfies Week

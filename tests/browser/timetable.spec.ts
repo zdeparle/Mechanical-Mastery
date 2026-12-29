@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test'
+import {AxeBuilder} from '@axe-core/playwright'
+
+test('a phone reader can study in parallel and return to the next untried problem',async({page:p,browserName})=>{
+  await p.setViewportSize({width:360,height:780})
+  await p.goto('/courses')
+  await p.getByRole('link',{name:'Weekly timetable',exact:true}).click()
+  await expect(p).toHaveURL(/term=1&week=1$/)
+  await expect(p.getByRole('heading',{name:'One cart, two units'})).toBeVisible()
+  const physics=p.getByRole('region',{name:/Physics I/})
+  await physics.getByRole('link',{name:'Try problem 1'}).click()
+  const first=p.locator('#problem-1')
+  await first.locator('input').fill('−2.5 m/s²')
+  await first.getByRole('button',{name:'Check answer'}).click()
+  await expect(first.getByText('Correct',{exact:true})).toBeVisible()
+  await p.getByRole('link',{name:'Week 01 timetable'}).click()
+  await expect(physics.getByRole('link',{name:'Try problem 2'})).toBeVisible()
+  await expect(physics).toContainText('1 correct on the first try')
+  await expect(physics).not.toContainText('−2.5')
+  await p.getByText('Compare your reasoning',{exact:true}).click()
+  await expect(p.getByText(/The triangular area/)).toBeVisible()
+  await p.getByRole('link',{name:'Next week'}).click()
+  await expect(p.getByRole('heading',{name:'Count the intervals'})).toBeVisible()
+  await expect(p.getByText(/There are ten time intervals/)).not.toBeVisible()
+  await p.getByRole('combobox',{name:'Week'}).selectOption('7')
+  await expect(physics.getByRole('link',{name:'Midterm A'})).toHaveAttribute('href','/courses/physics1/mid-a')
+  await p.getByRole('combobox',{name:'Term',exact:true}).selectOption('3')
+  await p.getByRole('combobox',{name:'Week'}).selectOption('14')
+  await expect(p.getByRole('region',{name:'Materials science'}).getByRole('link',{name:'Final B'})).toHaveAttribute('href','/courses/materials/final-b')
+  await p.reload()
+  await expect(p.getByRole('heading',{name:'Select and verify a lightweight support'})).toBeVisible()
+  await expect(p.getByRole('combobox',{name:'Term',exact:true})).toHaveValue('3')
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+  if(browserName==='chromium'){
+    const audit=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()
+    expect(audit.violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])).toEqual([])
+  }
+})

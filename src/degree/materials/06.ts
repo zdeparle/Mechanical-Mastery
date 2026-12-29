@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'06', title:'Binary phase diagrams and solidification',
+  question:'One alloy contains 40% of a striped eutectic region. Does that mean 40% of the alloy is the second solid phase?',
+  goals:['Read phase compositions from a horizontal tie line.','Derive phase fractions from a conserved component inventory.','Separate the amount of eutectic material from the amounts of the phases inside it.'],
+  needs:['Mass fractions and simultaneous equations.','Equilibrium and phase boundaries.'],
+  sections:[
+    s('Give each axis and boundary a job',
+      t('A binary equilibrium phase diagram at fixed pressure shows the stable phases as temperature and composition change. Here the horizontal coordinate C is the mass percent of component B. Mark the overall alloy composition C₀ on that axis. A vertical line through it represents heating or cooling a closed alloy without changing its total composition.'),
+      t('Above the liquidus the alloy is liquid. Below the solidus no equilibrium liquid remains. Between them a two-phase field may contain one solid and liquid. Within a two-phase field draw a horizontal line at the stated temperature. Its intersections with the boundaries give the compositions of the coexisting phases.'),
+      t('An endpoint answers what is in a phase. The position of the overall composition between the endpoints tells us how much of each phase is present. A second solid may appear on cooling across a solvus as the solubility in the first falls.')),
+    s('Derive the inverse lever rule',
+      t('Suppose α and β coexist with compositions Cα and Cβ, with Cα less than Cβ. Name the fractions fα and fβ on a mass basis. Total mass and mass of B give two independent equations.',String.raw`f_\alpha+f_\beta=1,\qquad C_0=f_\alpha C_\alpha+f_\beta C_\beta`),
+      t('Eliminate one fraction. Each fraction uses the distance from the overall composition to the opposite endpoint. If the alloy composition approaches Cα, the α fraction approaches one.',String.raw`f_\alpha=\frac{C_\beta-C_0}{C_\beta-C_\alpha},\qquad f_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`),
+      t('The same algebra on a mole-fraction axis returns molar amounts on that chosen basis. To obtain volume fractions from mass fractions, divide each mass by its phase density and normalize. Do not identify a micrograph area fraction directly with a mass fraction.')),
+    s('Track a packet of liquid across a eutectic',
+      t('In a simple eutectic system a liquid at the eutectic composition can transform into two solid phases at one temperature under equilibrium conditions. For an alloy on the α-rich side, primary α forms before the remaining liquid reaches the eutectic composition.'),
+      t('Immediately above the reaction, find the fractions of primary α and remaining liquid. In an idealized microstructure with no redistribution afterward, that remaining liquid becomes the eutectic constituent. It contains both α and β. Immediately below, use the α–β tie line to recover total fractions of each solid.'),
+      t('Equilibrium assumes sufficient redistribution. During rapid solidification, diffusion through an earlier solid may be too slow and its composition can vary from core to edge. A phase diagram supplies a reference for the direction of change. It supplies no grain size or cooling time.'))
+  ],
+  worked:[
+    ex('Close a two-phase balance','An alloy has 35 wt% B. At the chosen temperature α has 20 wt% and β has 80 wt%. Find the mass of each phase in 8.00 kg.',[
+      t('The β fraction is (35 − 20)/(80 − 20) = 0.25. Thus 2.00 kg is β and 6.00 kg is α.'),
+      t('The B inventories are 1.60 kg in β and 1.20 kg in α. Their sum is 2.80 kg.')],
+      'The bulk label gives 0.35 × 8.00 = 2.80 kg B independently.'),
+    ex('Identify the striped constituent','Use a hypothetical eutectic with Cα = 10, Cₑ = 60 and Cβ = 90 wt% B. An alloy has C₀ = 30. Neglect further solid-state changes.',[
+      t('Above the eutectic, the residual liquid fraction is (30 − 10)/(60 − 10) = 0.40. The other 0.60 is primary α.'),
+      t('Below the eutectic, the total β fraction is (30 − 10)/(90 − 10) = 0.25. The eutectic contains this 0.25 β plus 0.15 α on the whole-specimen basis.')],
+      'The β fraction inside the striped material is 0.25/0.40 = 0.625.'),
+    ex('Change the reporting basis','A solid contains 50 mass% of each phase. Densities are 4.0 and 8.0 g/cm³. Find the volume fraction of the denser phase, assuming additive phase volumes and no voids.',[
+      t('Choose 8.0 g of each phase. Their volumes are 2.0 and 1.0 cm³.'),
+      t('The denser phase occupies 1.0/3.0 = 0.333 of the volume.')],
+      'The lighter material occupies more space for the same mass.')
+  ],
+  practice:[
+    num('A two-phase alloy has C₀ = 42 wt% B. The α and β endpoints are 30 and 70 wt% B. Find mass percent β.','β fraction','%',30,.05,'Use the lever arm from α to the overall composition.',[
+      t('The ratio is (42 − 30)/(70 − 30) = 0.30, giving 30%.')],
+      'Most of the alloy is α because C₀ is closer to the α endpoint.',[[70,'That is the α fraction.']]),
+    decide('At a fixed temperature inside one α + β field, the bulk composition moves toward the β endpoint. What changes in equilibrium at this pressure?',[
+      ['The β amount increases while both phase compositions stay at their endpoints.','The same tie line now carries different weights.'],['Both phases must become equally richer in B.','At this temperature the boundary intersections have not changed.'],['The phase fractions stay fixed.','Then the original composition balance would still apply.']],0,'Hold the horizontal tie line fixed.',[
+      t('The endpoints fix the phase compositions. A larger fraction of the B-rich phase is required to raise the average.')],
+      'This argument holds until the edge of the two-phase field.'),
+    num('A 3.00 kg alloy just above a eutectic has primary α at 5 wt% B and liquid at 45 wt% B. The alloy contains 15 wt% B. How much liquid remains?','Liquid mass','kg',.75,.001,'Compute its fraction before multiplying by mass.',[
+      t('The liquid fraction is (15 − 5)/(45 − 5) = 0.25. Multiply by 3.00 kg to get 0.750 kg.')],
+      'The primary α mass is 2.25 kg.'),
+    num('A specimen has 20% primary α by mass. The remaining eutectic constituent is 55% β by mass. There is no other β. What is the total β mass percent?','Overall β fraction','%',44,.05,'Identify what portion of the specimen has the stated internal composition.',[
+      t('The eutectic accounts for 80% of the mass. Multiply 0.80 by 0.55 for an overall fraction of 0.440 or 44.0%.')],
+      'β cannot exceed the entire eutectic fraction.')
+  ],
+  assignment:assignment('Reconcile the metallography report','A hypothetical binary alloy has 28 wt% B. At the eutectic temperature the phase compositions are Cα = 8, Cₑ = 48 and Cβ = 88 wt% B. Treat these as the limiting tie lines immediately above and below the reaction. The final phases have densities 4.00 g/cm³ for α and 6.00 g/cm³ for β. Ignore porosity and further transformation.',
+    ['Sketch the two tie lines and label the primary and eutectic mass fractions.','Find the total mass fraction of β and independently reconstruct the bulk B composition.','A representative random metallographic section gives 18% β area. Compare to an appropriate prediction and discuss sampling.'],
+    [t('Above the reaction, (28 − 8)/(48 − 8) gives 0.500 liquid. Half the specimen is primary α and the rest becomes eutectic in this model.'),
+     t('Below, the β mass fraction is (28 − 8)/(88 − 8) = 0.250. The reconstructed composition is 0.75 × 8 + 0.25 × 88 = 28 wt% B.'),
+     t('The β volume fraction is (0.25/6)/(0.75/4 + 0.25/6) = 0.1818. The 18% area estimate agrees closely with this expectation for representative sections. Compare multiple fields and section locations before claiming a precise match.')]),
+  readings:[reading("DoITPoMS · Phase Diagrams and Solidification","https://www.doitpoms.ac.uk/tlplib/phase-diagrams/index.php",'Follow a cooling path through a two-phase field and locate the tie lines.'),reading("MIT OpenCourseWare · 35. Binary Phase Diagrams: Limited Solubility","https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/solid-solutions/35-binary-phase-diagrams-limited-solubility/",'Distinguish an invariant reaction from the adjoining two-phase regions.'),reading("DoITPoMS · Solidification of Alloys","https://www.doitpoms.ac.uk/tlplib/solidification_alloys/index.php",'Identify where diffusion in the growing solid can change the observed composition profile.')]
+} satisfies Week

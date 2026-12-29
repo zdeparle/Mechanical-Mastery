@@ -21,6 +21,12 @@ Each of the eight terms leads toward an engineering decision. Some subjects that
 
 The [plan](../src/degree/catalog.ts) defines 34 subjects and the order in which they build on each other. The [published index](../src/degree/editions.ts) contains only available material. The build log reports those counts separately from the 48 workshop lessons. A listed subject in preparation contributes zero completed coursework. The plan concerns engineering and supporting sciences. General education choices and university-specific requirements vary.
 
+## Planning a term
+
+The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each week of the first three terms also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
+
+The link stores only the term and week. Attempts, help and drafts come from the current profile. Opening a solution never counts as an independent success. An assignment with writing remains a draft for self-assessment.
+
 ## A week of study
 
 1. Read the opening question. On paper, identify the system, coordinates, units and relevant model limits.

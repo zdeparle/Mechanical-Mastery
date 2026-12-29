@@ -1,0 +1,85 @@
+import type {Week} from '../types'
+
+export default {
+  id:'04', title:'Energy release, toughness and validity',
+  question:'Two fracture tests return different critical loads on specimens of the same alloy. When can they be compared through a material resistance?',
+  goals:['Relate energy release to a measured compliance change.','Translate between energy release and opening intensity under a stated constraint.','Screen a proposed toughness interpretation against crack size, ligament and plasticity.'],
+  needs:['Elastic energy and potential energy','Derivatives of compliance','Mode I stress intensity'],
+  sections:[
+    {title:'Track energy at a moving crack front',steps:[
+        {text:'Define G as the decrease in total potential energy per increase in projected crack area, with the chosen external loading conditions held fixed. Use a single front of length B advancing by da across a specimen so that the increase in projected area is B da. The two newly exposed surfaces are represented by this one projected crack area convention.'},
+        {text:'For a linearly elastic specimen with compliance C(a) = displacement divided by load, the strain energy at a fixed load P is P²C/2. External force potential contributes −P²C. Their sum decreases when the crack makes the specimen more compliant.',math:String.raw`G=-\frac{1}{B}\frac{d\Pi}{da}=\frac{P^2}{2B}\frac{dC}{da}`},
+        {text:'Under prescribed displacement δ the stored energy is δ²/(2C). Differentiating at fixed δ gives the same instantaneous expression with P = δ/C. As a crack advances, the load history differs between a fixed-force and a fixed-grip experiment.'},
+        {text:'Keep the area convention aligned with the derivative. For example, simultaneous growth at both ends of a central through crack changes projected area by 2B da when a is the half-length.'},
+      ]},
+    {title:'Connect energy and intensity',steps:[
+        {text:'For isotropic linear elasticity under mode I, energy release equals the square of intensity divided by an effective modulus. Express K in Pa·√m and modulus in Pa for energy per area in J/m².',math:String.raw`G=\frac{K_I^2}{E'},\qquad E'=E\ \text{in plane stress},\qquad E'=\frac{E}{1-\nu^2}\ \text{in plane strain}`},
+        {text:'At the same K, the plane strain value of G is lower by a factor of 1 − ν². This elastic relation alone cannot predict how changing thickness affects a measured critical toughness. Local plastic deformation and constraint can also change fracture resistance.'},
+        {text:'For stable ductile tearing the resistance R can rise with crack extension. At a crossing G = R, examine the slopes for the prescribed control mode. A small advance with G growing faster than R can drive further growth. A rising resistance can arrest a small advance when the driving force falls below it.'},
+      ]},
+    {title:'Check whether a single parameter can carry the result',steps:[
+        {text:'Ahead of a mode I crack, a first estimate of the distance where a plane stress elastic opening field reaches uniaxial yield follows by equating K/√(2πr) to the yield strength Sᵧ. This is an order-of-magnitude scale. Actual plastic-zone boundaries depend on the full stress state.',math:String.raw`r_y=\frac{1}{2\pi}\left(\frac{K_I}{S_y}\right)^2`},
+        {text:'Compare that scale with the crack length and remaining ligament. Through-thickness constraint requires further assessment. A thick specimen may support a plane strain region away from its free surfaces, while thin regions can yield through much of the thickness.'},
+        {text:'A candidate critical intensity should be reported as conditional when geometry, load-displacement behavior, preparation or size checks remain unresolved. Reporting a valid plane strain fracture toughness requires meeting the applicable test procedure. Extensive plasticity can call for elastic-plastic measures such as J and a resistance curve.'},
+      ]},
+  ],
+  worked:[
+    {title:'Use a compliance calibration',prompt:'A specimen with a single front 10 mm long has dC/da = 2.0 × 10⁻⁶ per newton at the measured crack size, using metres for both extension and crack length. Find G at 5 kN.',
+      steps:[
+        {text:'The compliance derivative has units (m/N)/m = 1/N. Set B = 0.010 m.'},
+        {text:'The release rate is 5000²(2.0 × 10⁻⁶)/(2 × 0.010) = 2500 J/m².'},
+        {text:'If the load were halved at this same crack size, G would fall to 625 J/m².'},
+      ],check:'The result has units N/m, dimensionally equal to J/m². An extra factor of two for the two faces would contradict the given area convention.'},
+    {title:'Test whether the ligament is large relative to yielding',prompt:'At an estimated K of 40 MPa·√m, yield strength is 400 MPa. Compare the plane stress first-yield distance with a remaining ligament of 3 mm.',
+      steps:[
+        {text:'The ratio K/Sᵧ is 0.10 √m. Squaring and dividing by 2π gives 0.00159 m.'},
+        {text:'The resulting 1.59 mm is more than half of the available ligament.'},
+        {text:'This estimate challenges the assumption of a small nonlinear region. A linear elastic intensity alone is weak evidence for predicting final separation in this geometry.'},
+      ],check:'The first-yield calculation uses a simplified stress component. Its value is useful for questioning scale separation, even though actual plastic flow redistributes stress.'},
+  ],
+  practice:[
+    {kind:'number',label:'Energy release rate',unit:'J/m²',value:2000,abs:0.3,slips:[
+        {value:2,feedback:'This numerical value is in kJ/m². Convert it to joules per square metre.'},
+      ],prompt:'In plane stress take K = 20 MPa·√m and E = 200 GPa. Find elastic energy release rate.',hint:'Convert both stress quantities to pascals before squaring K.',
+      solution:[
+        {text:'The effective modulus is 200 × 10⁹ Pa.'},
+        {text:'Compute (20 × 10⁶)²/(200 × 10⁹) = 2000 J/m².'},
+      ],check:'Doubling intensity at fixed modulus would quadruple the energy release.'},
+    {kind:'number',label:'Plane strain release rate',unit:'J/m²',value:1820,abs:0.5,slips:[
+        {value:2000,feedback:'This uses the plane stress modulus. Include the plane strain correction.'},
+      ],prompt:'An isotropic material has E = 200 GPa and ν = 0.30. At K = 20 MPa·√m, find G for plane strain.',hint:'An increased effective modulus divides the same intensity squared.',
+      solution:[
+        {text:'The plane stress value would be 2000 J/m².'},
+        {text:'Multiply by 1 − 0.30² = 0.91 to get 1820 J/m².'},
+      ],check:'At a Poisson ratio of zero the two elastic formulas coincide.'},
+    {kind:'choice',correct:1,options:[
+        {text:'A transferable plane strain toughness for every thickness.',feedback:'The observed nonlinearity and missing validity checks undermine that interpretation.'},
+        {text:'A conditional result that needs further validity or elastic-plastic assessment.',feedback:'The load and crack state may require a resistance-curve approach and a suitable testing procedure.'},
+        {text:'A unique material yield strength.',feedback:'Stress intensity includes a square root of length and cannot be identified with a yield stress.'},
+      ],prompt:'A specimen shows substantial stable extension and a large nonlinear load-displacement region before peak load. The laboratory has not checked size and validity requirements. What label is justified for an intensity calculated at peak load?',hint:'Distinguish a number calculated from load and geometry from a qualified material property.',
+      solution:[
+        {text:'The specimen response is evidence about this test under its own constraints.'},
+        {text:'Review the crack length at the evaluation point and whether a single elastic parameter applies. Examine test validity before transferring a property.'},
+      ],check:'Repeated measurements on identical invalid geometry can be precise while preserving the same interpretation error.'},
+    {kind:'number',label:'First-yield scale',unit:'mm',value:0.397887,abs:0.001,slips:[
+        {value:2.5,feedback:'This is the squared length scale in mm before the angular factor in the crack-tip field.'},
+      ],prompt:'Use the plane stress first-yield estimate with K = 25 MPa·√m and Sᵧ = 500 MPa. Find the distance in mm.',hint:'Square the ratio of intensity to strength, divide by 2π and convert metres to millimetres.',
+      solution:[
+        {text:'The squared ratio is (25/500)² = 0.0025 m.'},
+        {text:'Dividing by 2π gives about 0.0003979 m, or 0.398 mm.'},
+      ],check:'The distance remains a screening scale. An actual plastic region requires a more detailed stress and yielding model.'},
+  ],
+  assignment:{title:'Compare load control with fixed grips',brief:'For a single 20 mm crack front, a locally linear compliance calibration gives 0.010, 0.012 and 0.014 mm/kN at crack sizes 9, 10 and 11 mm. At 10 mm the load is 8 kN. Compare maintaining that load with holding the corresponding displacement fixed as the crack extends to 11 mm. Use the same derivative throughout this interval. Illustrative resistance rises from 3200 to 3500 J/m².',
+    deliverables:['Calculate dC/da in SI units and G at 10 mm.','At 11 mm determine force and G under both controls. Compare each with the specified resistance.','Explain what the comparison can and cannot say about stability or growth direction without a fuller resistance curve.'],
+    review:[
+        {text:'The compliance slope is 0.002 (mm/kN)/mm, or 2 × 10⁻⁶ per newton. At 8 kN, G = 3200 J/m², matching the starting resistance.'},
+        {text:'At fixed force G stays 3200 J/m² because the local slope is unchanged. The initial displacement is 8(0.012) = 0.096 mm. Fixed grips therefore give 0.096/0.014 ≈ 6.857 kN at 11 mm.'},
+        {text:'Fixed-grip G falls to 3200(6/7)² ≈ 2351 J/m². Both values at 11 mm lie below the stated resistance, with the larger deficit under fixed grips.'},
+        {text:'This is a comparison of trial extended states. It does not establish that the crack will propagate through that millimetre. A local stability claim needs the resistance slope and control behavior throughout the relevant interval.'},
+      ]},
+  readings:[
+    {title:'MIT 2.002, linear elastic fracture mechanics',url:'https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/resources/lec18/',lookFor:'Connect energy release rate, constraint and stress intensity.'},
+    {title:'MIT 3.35, nonlinear elastic fracture mechanics',url:'https://ocw.mit.edu/courses/3-35-fracture-and-fatigue-fall-2003/resources/nlefm/',lookFor:'Examine when a nonlinear fracture parameter can represent a crack-tip field.'},
+    {title:'MIT 3.11, fracture mechanics',url:'https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_frac/',lookFor:'Identify how stored energy and external work depend on the chosen control condition.'},
+  ],
+} satisfies Week

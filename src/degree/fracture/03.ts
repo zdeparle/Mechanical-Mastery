@@ -1,0 +1,86 @@
+import type {Week} from '../types'
+
+export default {
+  id:'03', title:'Stress concentrations and crack intensity',
+  question:'Why does a finite stress concentration factor stop being a useful measure as an ideal notch becomes a sharp crack?',
+  goals:['Distinguish a finite notch amplification from crack-tip stress intensity.','Use the correct crack dimension, reference stress and geometry factor.','Invert a mode I screen for critical flaw size and test its sensitivity.'],
+  needs:['Stress and force per unit area','Square roots and inverse relations','Geometry of central and edge defects'],
+  workshop:'05-01',
+  sections:[
+    {title:'Name the defect and the loading mode',steps:[
+        {text:'A smooth notch has a finite root radius. In linear elasticity a concentration factor Kₜ relates a specified local stress to a specified nominal stress. For an ellipse in a large plate, elongating the opening across the tensile load can make that concentration very large as the tip radius shrinks.'},
+        {text:'An ideal sharp crack instead has a near-tip elastic field whose leading stress varies as the inverse square root of distance r. For symmetric opening along the axis immediately ahead of the tip, the amplitude is the mode I stress intensity factor.',math:String.raw`\sigma_{\rm opening}(r,0)\sim\frac{K_I}{\sqrt{2\pi r}}`},
+        {text:'Mode I separates crack faces, mode II slides them within the plane of the cross section and mode III tears them in the out-of-plane direction. A test for pure opening requires a loading and crack orientation consistent with that mode. Mixed loading needs a compatible fracture criterion.'},
+        {text:'The elastic asymptote cannot represent unbounded physical stress at a real tip. Plastic flow and other local processes matter close to it. Stress intensity can characterize the surrounding field when the nonlinear region is small compared with crack and ligament dimensions.'},
+      ]},
+    {title:'Match the geometry factor and stress convention',steps:[
+        {text:'For many opening cases a dimensionless factor Y carries the effect of boundaries, crack shape and loading. The factor must be used with the crack definition and nominal stress in its calibration.',math:String.raw`K_I=Y\sigma\sqrt{\pi a}`},
+        {text:'A central through crack in a very wide plate under remote tension has total length 2a and ideal Y = 1. A single edge crack uses its depth a from the edge. For a shallow edge crack in a sufficiently wide plate under uniform tension a frequently used limiting approximation is Y ≈ 1.12.'},
+        {text:'If stress is in MPa and a in metres, the result is in MPa·√m. To convert MPa·√mm to MPa·√m, multiply by √0.001. A notch magnification should enter separately only if the chosen crack solution actually calls for a local stress input.'},
+      ]},
+    {title:'Invert the screen with care',steps:[
+        {text:'A provisional opening criterion compares K with a suitable critical value Kc at the relevant temperature, thickness, orientation, environment and loading rate. For constant Y and positive tensile stress, solve directly for critical a.',math:String.raw`a_c=\frac1\pi\left(\frac{K_c}{Y\sigma}\right)^2,\qquad \sigma_c=\frac{K_c}{Y\sqrt{\pi a}}`},
+        {text:'With a geometry factor that varies appreciably with crack size, solve the original equation for a within the published range of the geometry solution. A constant-Y extrapolation can be badly misleading when the ligament becomes short.'},
+        {text:'At fixed geometry a doubled crack dimension increases K by √2, while a doubled stress doubles K. The critical size falls to a quarter if stress doubles. Also check net-section collapse and whether linear elasticity remains credible.'},
+      ]},
+  ],
+  worked:[
+    {title:'Read a central crack report',prompt:'A wide sheet has a central through crack reported as 10 mm tip to tip. Uniform remote tension is 120 MPa. Find K using the infinite-plate approximation.',
+      steps:[
+        {text:'The half-length is 5 mm, so a = 0.005 m in the desired units. Here Y = 1.'},
+        {text:'Stress intensity is 120√(π × 0.005) ≈ 15.04 MPa·√m.'},
+        {text:'Entering 10 mm as a instead would produce 21.27 MPa·√m, larger by √2.'},
+      ],check:'Using mm throughout gives about 475.6 MPa·√mm. Dividing by √1000 recovers the metre-based result.'},
+    {title:'Locate a provisional growth boundary',prompt:'An edge crack is idealized with constant Y = 1.12 at 150 MPa. For the exercise use Kc = 35 MPa·√m and assume the approximation holds over the trial range. What critical depth is predicted and where is a 4 mm flaw relative to it?',
+      steps:[
+        {text:'Set Yσ = 168 MPa. The critical size is (35/168)²/π ≈ 0.013816 m, or 13.82 mm.'},
+        {text:'At 4 mm depth the intensity is about 18.83 MPa·√m, below the criterion.'},
+        {text:'The ratio of intensities is the square root of the ratio of depths. A linear extrapolation in depth would give an incorrect remaining size interval.'},
+      ],check:'This describes an instantaneous fracture screen. The cycle count to reach the boundary requires a growth law and loading history.'},
+  ],
+  practice:[
+    {kind:'number',label:'Opening intensity',unit:'MPa·√m',value:17.47463,abs:0.01,slips:[
+        {value:24.713,feedback:'This uses the full length in a formula defined with the half-length.'},
+      ],prompt:'A very wide sheet has a 6 mm total central through crack normal to a uniform 180 MPa remote tensile stress. Use Y = 1. Find mode I intensity.',hint:'Halve the reported tip-to-tip length before converting to metres.',
+      solution:[
+        {text:'Use a = 0.003 m.'},
+        {text:'The result is 180√(π × 0.003) ≈ 17.475 MPa·√m.'},
+      ],check:'A crack of twice the total length would raise intensity to about 24.71 MPa·√m.'},
+    {kind:'choice',correct:2,options:[
+        {text:'Using a peak stress always gives a precise conservative bound.',feedback:'Double counting a geometric effect gives no controlled estimate of the intended solution.'},
+        {text:'The dimensions of Y must change from length to stress.',feedback:'Y is dimensionless for the stated formulation.'},
+        {text:'The reference stress has changed and a concentration may have been counted twice.',feedback:'The geometry solution is tied to a particular loading and normalization.'},
+      ],prompt:'A handbook gives a Y factor based on remote gross-section tension. A report instead uses peak stress at the same modeled hole and multiplies by that Y. What is the main concern?',hint:'Check what geometric influence is already built into the calibrated factor.',
+      solution:[
+        {text:'Recover the stress definition used for the given crack and hole geometry.'},
+        {text:'Either supply that remote stress or obtain a crack solution calibrated for the actual local field.'},
+      ],check:'A dimensional check alone cannot reveal this error because both stress inputs have the same units.'},
+    {kind:'number',label:'Critical crack depth',unit:'mm',value:7.77124,abs:0.005,slips:[
+        {value:0.007771,feedback:'That numerical result is in metres. The requested output is in millimetres.'},
+      ],prompt:'Assume constant Y = 1.2 and remote tension 160 MPa. With illustrative Kc = 30 MPa·√m, find the crack dimension a at the equality in mm.',hint:'Square the ratio of toughness to Y times stress, then divide by π.',
+      solution:[
+        {text:'The critical depth is (30/192)²/π m.'},
+        {text:'Converting yields about 7.771 mm.'},
+      ],check:'Substitution of 0.007771 m gives essentially 30 MPa·√m.'},
+    {kind:'number',label:'New critical depth',unit:'mm',value:4.5,abs:0.01,slips:[
+        {value:6,feedback:'This scales depth with the inverse first power of stress. The square root in intensity requires an inverse square.'},
+      ],prompt:'An ideal constant-Y model gives critical depth 8 mm at 120 MPa tension. Increase tension to 160 MPa without changing Y or toughness. Find the updated critical depth.',hint:'The critical intensity fixes the product of stress and square root of depth.',
+      solution:[
+        {text:'The stress increases by 160/120 = 4/3.'},
+        {text:'Multiply 8 mm by (3/4)² to obtain 4.50 mm.'},
+      ],check:'The larger stress permits a smaller critical flaw, consistent with the opening model.'},
+  ],
+  assignment:{title:'Review a flaw-size interval',brief:'An edge flaw is estimated to be 6 to 8 mm deep. Stress lies between 145 and 155 MPa, and the applicable dimensionless geometry factor lies between 1.18 and 1.22. Treat all combinations as possible over the measured range and use an illustrative criterion Kc = 28 MPa·√m. Assume pure opening and small-scale yielding for the calculations.',
+    deliverables:['Find the interval of stress intensity. Decide whether all admissible cases satisfy the criterion.','At the largest stress and factor, invert the relation for the limiting depth and compare with the measured range.','A second examination narrows the interval to 6.2 to 6.6 mm. Recheck the upper intensity and state what further information a return-to-service decision would require.'],
+    review:[
+        {text:'The low corner gives 1.18(145)√(π × 0.006) ≈ 23.49 MPa·√m. The high corner gives 1.22(155)√(π × 0.008) ≈ 29.98 MPa·√m. The criterion lies inside this range.'},
+        {text:'The limiting depth at the upper stress and factor is about 6.979 mm. The original depth interval spans the boundary.'},
+        {text:'At 6.6 mm the upper intensity becomes about 27.23 MPa·√m. This narrower interval clears only the stated instantaneous model.'},
+        {text:'Verify flaw-sizing uncertainty, factor applicability, residual stress, material data, constraint, growth and future exposure. An engineering disposition requires the applicable review process and cannot rest on this single idealization.'},
+      ]},
+  readings:[
+    {title:'MIT 2.002, crack-tip stress intensity',url:'https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/resources/lec17_ex_prob/',lookFor:'Check the dimension and loading conventions in a crack-tip stress intensity problem.'},
+    {title:'MIT 2.002, linear elastic fracture mechanics',url:'https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/resources/lec18/',lookFor:'Trace the conditions for a stress intensity description.'},
+    {title:'MIT 3.11, fracture mechanics',url:'https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_frac/',lookFor:'Compare smooth-notch amplification and an ideal sharp crack.'},
+  ],
+} satisfies Week

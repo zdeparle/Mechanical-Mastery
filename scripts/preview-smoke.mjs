@@ -162,7 +162,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:189,courseExamples:504,courseProblems:833,fullSequences:13,courseMidterms:18,courseFinals:18,courseExamQuestions:576,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:294,courseExamples:770,courseProblems:1281,fullSequences:21,courseMidterms:28,courseFinals:28,courseExamQuestions:896,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -198,15 +198,23 @@ try{
   await a.goto('/')
   await a.getByRole('link',{name:'Try a lesson',exact:true}).waitFor()
   await capture(a,'welcome')
+  stage='camera prediction'
   await a.goto('/lesson/06-03')
   await btn(a,'Test prediction').waitFor()
   await capture(a,'camera')
   await a.getByLabel('At the center',{exact:true}).check()
   await btn(a,'Test prediction').click()
   await btn(a,'Adjust the rail').click()
-  await a.getByLabel('Rotate the rail',{exact:true}).check()
+  stage='camera rotation'
+  const rotate=a.getByLabel('Rotate the rail',{exact:true})
+  await rotate.check()
+  if(!await rotate.isChecked())throw Error('rotation')
+  stage='run rotated rail at center'
   await btn(a,'Run the shot').click()
-  await btn(a,'Read the section').click()
+  stage='camera comparison'
+  await a.getByRole('heading',{name:/The roof holds/}).first().waitFor({timeout:30000})
+  stage='camera cross section'
+  await btn(a,'Read the section').click({timeout:30000})
   await a.getByText(/Same mass. One sixteenth/).waitFor()
   await a.goto('/today')
   await a.getByText('Start this session',{exact:true}).waitFor()
@@ -264,6 +272,35 @@ try{
   await a.evaluate(()=>window.scrollTo(0,0))
   await capture(a,'chemistry')
   console.log('Verified fixture clearances, current integration and saved progress in two new subjects')
+  stage='weekly timetable'
+  await a.goto('/courses?term=1&week=1')
+  await a.getByRole('heading',{name:'One cart, two units'}).waitFor()
+  await capture(a,'timetable')
+  await a.getByRole('combobox',{name:'Term',exact:true}).selectOption('4')
+  await a.getByRole('combobox',{name:'Week',exact:true}).selectOption('14')
+  await a.getByRole('link',{name:'Audit a cogeneration plant'}).click()
+  stage='thermal systems'
+  const balance=a.locator('#problem-1')
+  await balance.locator('input').fill('2.3 MW')
+  await btn(balance,'Check answer').click()
+  await balance.getByText('Correct',{exact:true}).waitFor()
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'thermodynamics')
+  await a.getByRole('link',{name:'Week 14 timetable'}).click()
+  await a.getByRole('region',{name:'Thermodynamics',exact:true}).getByRole('link',{name:'Try problem 2'}).waitFor()
+  stage='finite elements'
+  await a.goto('/courses/fea/14')
+  const loadCheck=a.locator('.program').first()
+  await loadCheck.getByRole('textbox',{name:'What line does this print?'}).fill('12000')
+  await btn(loadCheck,'Check output').click()
+  await loadCheck.getByText('Exact match',{exact:true}).waitFor()
+  await loadCheck.evaluate(el=>el.closest('section')?.scrollIntoView({block:'start'}))
+  await capture(a,'lug')
+  const meanStress=a.locator('#problem-1')
+  await meanStress.locator('input').fill('0.040 GPa')
+  await btn(meanStress,'Check answer').click()
+  await meanStress.getByText('Correct',{exact:true}).waitFor()
+  console.log('Verified the term schedule, power and stress conversions and a discretized load integral')
   stage='course final'
   await a.goto('/courses/physics1/final-a')
   await btn(a,'Start Final A').click()

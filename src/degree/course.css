@@ -95,3 +95,14 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .paper-choose label{width:min(100%,32rem);min-width:0}
 .paper-choose select{width:100%;min-width:0;text-overflow:ellipsis}
 .paper-choose small{flex-basis:100%;color:var(--gray)}
+
+.timetable .plan-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:end;gap:1.2rem}
+.timetable .plan-controls{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(8.5rem,1fr);gap:1rem;max-width:40rem}
+.timetable .plan-controls :is(label,select){width:100%;min-width:0;max-width:100%}
+.timetable section h2{font-size:clamp(1.6rem,2.6vw,2.65rem);margin-top:.25em}
+.timetable section h2 a{text-decoration-thickness:1px;text-underline-offset:.15em}
+.timetable .mini{overflow-wrap:anywhere}
+.timetable .actions{row-gap:.5rem;column-gap:1.2rem}
+.timetable .actions a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.3rem}
+@media(max-width:840px){.timetable .plan-heading{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.timetable .plan-controls{grid-template-columns:minmax(0,1fr)}}

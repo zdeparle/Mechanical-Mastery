@@ -12,6 +12,8 @@ import {examLink,resume} from './paper'
 import {history} from './desk'
 import {shortDate} from '../core/route'
 import {StudyRecord} from './StudyRecord'
+import {readTerm,termUrl} from './term'
+import {TermPlan} from './TermPlan'
 import './course.css'
 
 const Exam=lazy(()=>import('./Exam'))
@@ -84,6 +86,7 @@ function Outline({course:c}:{course:Course}){
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">A week groups several study sessions. Each open week includes readings, examples, practice and an application.</p>
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
+        <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
         <Link href="/math">Review the math</Link>
         {c.id==='calc2'&&<Link href="/courses/physics1">Study Physics I alongside</Link>}
         {c.id==='physics1'&&<Link href="/courses/calc2">Study Calculus II alongside</Link>}
@@ -132,7 +135,7 @@ function Sequence(){
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
-    <div className="actions"><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
+    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
@@ -154,7 +157,7 @@ function Sequence(){
         {terms.map((title,i)=>{
           const rows=found.filter(c=>c.term===i+1)
           return rows.length>0&&<section className="head-rule stack" key={title}>
-            <Tag>Term {i+1}</Tag><h2>{title}</h2>
+            <div className="between"><Tag>Term {i+1}</Tag><Link href={termUrl(i+1,1)}>Term {i+1} timetable</Link></div><h2>{title}</h2>
             <ul className="term-list">{rows.map(c=>{
               const n=available(c.id)
               const contents=<><span className="stack-tight"><strong>{c.title}</strong><small>{c.question}</small></span><small className="mono">{label(n)}</small>{!!n&&<ArrowUpRight size={18}/>}</>
@@ -176,9 +179,13 @@ function Reader({row}:{row:WeekEntry}){
   return <Suspense fallback={<Loader label="Opening coursework…"/>}><Article/></Suspense>
 }
 export function Courses({id,mode}:{id:string,mode:string}){
+  const {query}=useRoute()
+  const timetable=!id&&!mode&&query.has('term')
+  const {term,week}=readTerm(query)
   const c=findCourse(id)
   const row=weeks.find(w=>w.course===id&&w.id===mode)
-  useEffect(()=>{document.title=[row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,c])
+  useEffect(()=>{document.title=[timetable?'Term '+term+' · Week '+week:row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,c,timetable,term,week])
+  if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>

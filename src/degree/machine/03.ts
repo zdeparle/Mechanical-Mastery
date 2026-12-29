@@ -1,0 +1,85 @@
+import type {Week} from '../types'
+
+export default {
+  id:'03', title:'Compression spring geometry and rate',
+  question:'Why does a slight increase in wire diameter make a coil much stiffer, and when can that change increase wire stress?',
+  goals:['Derive spring rate from torsion of the wire.','Distinguish active turns, mean coil diameter and wire diameter.','Evaluate corrected shear stress under a force limit and a travel limit.'],
+  needs:['Torsion of a solid circular shaft','Elastic strain energy','Powers and ratios'],
+  workshop:'05-04',
+  sections:[
+    {title:'A compression spring stores energy in twisted wire',steps:[
+        {text:'For a round-wire, close-coiled helix, let d be the wire diameter, D the mean coil diameter and N the number of active turns. The mean circle passes through the center of the wire. Its diameter is the unloaded outside diameter minus d. The spring index C equals D/d.'},
+        {text:'Imagine cutting the wire away from an end turn. An axial force F acts roughly D/2 from the cut, producing a twisting moment in the wire. Ignoring helix angle, direct shear energy and end effects gives an active wire length of about πDN and the following strain energy.',math:String.raw`T=\frac{FD}{2},\qquad J=\frac{\pi d^4}{32},\qquad U=\frac{T^2\pi DN}{2GJ}`},
+        {text:'Equate that energy to half the product of force and axial deflection x in a linear spring loaded from zero. G measures shear stiffness. Entering G in MPa with both diameters in mm gives k in N/mm.',math:String.raw`x=\frac{8FD^3N}{Gd^4},\qquad k=\frac{F}{x}=\frac{Gd^4}{8D^3N}`},
+      ]},
+    {title:'Specify the ends before counting turns',steps:[
+        {text:'An end turn that seats against a flat support can transfer load without twisting like the interior coils. Use the active count from the specified end treatment. A common idealization for squared and ground ends assigns two turns to the ends and the rest to the active body.'},
+        {text:'Increasing active turns at fixed D and d adds compliant wire in series. The rate falls while the shear stress under a given force stays nearly the same. Check whether the longer stack can still fit when all coils touch.'},
+        {text:'For small independent geometric changes, the first-order sensitivities show why rate measurements on finished springs can be valuable. If the outside diameter is fixed, changing wire size also changes the mean diameter.',math:String.raw`\frac{\Delta k}{k}\approx\frac{\Delta G}{G}+4\frac{\Delta d}{d}-3\frac{\Delta D}{D}-\frac{\Delta N}{N}`},
+      ]},
+    {title:'Distinguish force control from imposed compression',steps:[
+        {text:'The straight-wire torsion estimate omits the curvature of the helix and transverse shear. For conventional round-wire compression springs use the following Wahl estimate of peak shear on the inner side of the coil. The factor here already includes a direct shear contribution.',math:String.raw`\tau=K_W\frac{8FD}{\pi d^3},\qquad K_W=\frac{4C-1}{4C-4}+\frac{0.615}{C}`},
+        {text:'Under fixed force, thicker wire strongly reduces nominal shear. At fixed travel, force itself grows with the fourth power of d. Substituting F = kx leaves a nominal shear proportional to d for fixed D, N, G and x. Recalculate the curvature correction when C changes.'},
+        {text:'These estimates assume elastic response without turn contact, significant lateral bowing or dynamic amplification. Verify the stress convention used by a supplied allowable before applying a correction. A supplier curve may already account for the spring geometry.'},
+      ]},
+  ],
+  worked:[
+    {title:'Choose the correct diameter and count',prompt:'A squared and ground spring has 27 mm outside diameter, 3 mm wire and ten total turns. Take eight active turns and G = 80 GPa. Determine its change in length and energy at 120 N from zero load.',
+      steps:[
+        {text:'The mean diameter is 27 − 3 = 24 mm. The index is 8. Use G = 80000 N/mm².'},
+        {text:'The rate is 80000(3⁴)/(8 × 24³ × 8) ≈ 7.324 N/mm.'},
+        {text:'Compression is 120/7.324 ≈ 16.38 mm and energy is 120(16.384)/2 = 983.04 N·mm, or 0.983 J.'},
+      ],check:'Taking all ten turns as active would give 25% more deflection. Confirm the end treatment before blaming a low measured rate on the material.'},
+    {title:'Compare stress conventions',prompt:'A second spring with 4 mm wire and mean diameter 32 mm carries 125 N. Estimate the maximum corrected shear and compare it with a 180 MPa limit specified on that basis.',
+      steps:[
+        {text:'The index is 8. The twisting moment in the wire is 125(16) = 2000 N·mm.'},
+        {text:'The nominal torsional stress is 16(2000)/(π × 4³) ≈ 159.2 MPa. The Wahl factor is 31/28 + 0.615/8 ≈ 1.184.'},
+        {text:'The corrected estimate is 188.4 MPa. It exceeds the specified limit even though the straight torsion estimate is lower.'},
+      ],check:'The applied force is unchanged by adding the correction. The difference describes a local stress distribution that the simple rate model cannot resolve.'},
+  ],
+  practice:[
+    {kind:'number',label:'Axial rate',unit:'N/mm',value:3.75,abs:0.005,slips:[
+        {value:2.81743,feedback:'Using the outside diameter lengthens the moment arm and the estimated wire length.'},
+      ],prompt:'A spring has 3 mm wire, 33 mm outside diameter, eight active turns and G = 80 GPa. Find its axial rate.',hint:'Follow the centerline of the coiled wire when estimating wire length and moment arm.',
+      solution:[
+        {text:'The mean diameter is 33 − 3 = 30 mm.'},
+        {text:'The rate is 80000(3⁴)/(8 × 30³ × 8) = 3.75 N/mm.'},
+      ],check:'A 60 N load would compress this ideal spring by 16 mm.'},
+    {kind:'number',label:'Corrected shear',unit:'MPa',value:301.508,abs:0.15,slips:[
+        {value:254.648,feedback:'This gives the straight-wire estimate before accounting for curvature and transverse shear.'},
+      ],prompt:'A round-wire spring with d = 2 mm and D = 16 mm carries 50 N. Calculate peak shear with the stated Wahl correction.',hint:'Compute the spring index before rounding the numerical factor.',
+      solution:[
+        {text:'At C = 8, the correction is 1.184018.'},
+        {text:'Multiply 8(50)(16)/(π × 2³) by that factor to obtain about 301.51 MPa.'},
+      ],check:'The correction exceeds unity, as expected for the locally more highly stressed inner side.'},
+    {kind:'choice',correct:1,options:[
+        {text:'It decreases to about 75% of its original value.',feedback:'That inverse-cube scaling applies when force is held fixed.'},
+        {text:'It increases by 10%.',feedback:'The fourth power in force leaves one positive power of wire diameter after division by d cubed.'},
+        {text:'It increases by about 46%.',feedback:'This is the change in force. Wire section resistance also increases.'},
+      ],prompt:'A stop imposes the same compression on two ideal springs of equal G, mean diameter and active count. Wire diameter increases by 10%. Ignoring the curvature correction, how does stress change?',hint:'Eliminate the unknown force using the rate expression before comparing diameters.',
+      solution:[
+        {text:'With fixed compression, force scales as d⁴.'},
+        {text:'Nominal stress scales as F/d³, leaving a factor of 1.10.'},
+      ],check:'A force-limited actuator could fail to reach the original stop with the thicker wire.'},
+    {kind:'number',label:'Active turns',unit:'count',value:6,abs:0.005,slips:[
+        {value:8,feedback:'Eight might represent a total turn count if two end turns are inactive.'},
+      ],prompt:'Choose the ideal active turn count for 3 mm wire wound to a 30 mm mean diameter. Require 5 N/mm with G = 80 GPa.',hint:'Move the active count to the left side of the rate equation.',
+      solution:[
+        {text:'Solve for N by dividing Gd⁴ by 8D³k.'},
+        {text:'The result is 80000(81)/(8 × 27000 × 5) = 6 active turns.'},
+      ],check:'An otherwise identical eight-active-turn spring is softer by the ratio 6/8.'},
+  ],
+  assignment:{title:'Choose the active length of a return spring',brief:'Compare seven, eight and nine active turns on 4 mm wire with a mean diameter of 28 mm and G = 80 GPa. Each spring has two additional inactive turns and free length 58 mm. Estimate solid length as total turns times wire diameter. At 160 N require compression from 10 to 12 mm and at least 3 mm remaining before solid. The peak corrected shear limit is 230 MPa. Assume guided quasistatic motion.',
+    deliverables:['Tabulate rate, travel, remaining clearance and peak stress for all three candidates.','Choose a spring and examine a 1 mm reduction in free length at unchanged force.','Exchange the force command for an 11 mm compression command. Compare forces and explain why the largest stress can shift to a different candidate.'],
+    review:[
+        {text:'The rates from seven to nine active turns are about 16.660, 14.577 and 12.958 N/mm. The corresponding deflections are 9.604, 10.976 and 12.348 mm.'},
+        {text:'The clearances are 12.396, 7.024 and 1.652 mm. Each spring reaches about 216.2 MPa at 160 N. Only the eight-turn spring meets all requirements. Its clearance falls to 6.024 mm with the shorter free length.'},
+        {text:'At 11 mm travel the forces are about 183.3, 160.35 and 142.53 N. The seven-turn candidate now carries the largest force and reaches approximately 247.6 MPa. The nine-turn spring reaches the clearance limit of 3 mm.'},
+        {text:'A decision made under one type of command needs rechecking after the actuator or stop is changed. Identify which quantity the real assembly actually controls.'},
+      ]},
+  readings:[
+    {title:'University of Washington ME 356, helical springs',url:'https://faculty.washington.edu/vkumar/me356/helical_sp.pdf',lookFor:'Relate the wire torque and active length to the axial stiffness expression.'},
+    {title:'Fairfield University MEEG 3311, mechanical springs',url:'https://www.faculty.fairfield.edu/wdornfeld/ME311/MEEG3311MachineDesignNotes10.pdf',lookFor:'Check end configurations and the convention used for the stress correction.'},
+    {title:'University of Illinois, shear stress and strain in torsion',url:'https://mechref.engr.illinois.edu/sol/torsion.html',lookFor:'Recover the polar moment and surface shear used in the nominal estimate.'},
+  ],
+} satisfies Week

@@ -37,3 +37,21 @@ test('tiny values and tolerances survive display, equivalent units and grading n
   assert.equal(studyNumber(-3e-24),'−3e-24')
   assert.equal(studyNumber(-0),'0')
 })
+
+test('fracture, transport and design quantities respect powers of length and angle conventions',()=>{
+  for(const [raw,target,value] of [
+    ['8 MPa√m','MPa·√mm',8*Math.sqrt(1000)],['8 MPa sqrt(mm)','MPa·√m',8/Math.sqrt(1000)],
+    ['8 kPa·√m','Pa sqrt(m)',8000],['0.42 kJ/m²','J/m²',420],['1.5 J/cm²','kJ/m²',15],
+    ['2 μm/cycle','mm/cycle',.002],['25 nm/cycle','m/cycle',25e-9],
+    ['1 N·m/°','N·m/rad',180/Math.PI],['10 N mm/deg','N·mm/rad',10*180/Math.PI],
+    ['4 mm/kN','μm/N',4],['15 μm/kN','m/N',15e-9],['8 g·mm','kg·m',8e-6],
+    ['2.3 μmol/(m²·s)','mol/(m²·s)',2.3e-6],['18 mg/(m²·s)','g/(m²·s)',.018]
+  ] as const){
+    const answer=parseQuantity(raw,target)
+    assert('value'in answer,raw)
+    assert(Math.abs(answer.value/value-1)<1e-12,raw)
+    for(const u of unitChoices(target))assert('value'in parseQuantity('1 '+u,target),u)
+  }
+  for(const [raw,target] of [['5 MPa','MPa·√m'],['12 kg·m²','kg·m'],['2 N·m','N·m/rad'],['10 mm','m/cycle'],['1 N/mm','mm/N'],['8 J','J/m²']])
+    assert('error'in parseQuantity(raw,target),raw)
+})

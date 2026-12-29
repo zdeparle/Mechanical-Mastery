@@ -19,6 +19,20 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Study one week across a whole term',
+    changes:[
+      ['/courses?term=1&week=1','Open the weekly timetable','Study calculus, mechanics, computing and design together. Return to your next untried problem or open a saved assignment.'],
+      ['/courses/thermo/14','Audit a cogeneration plant','Check an 80% recovery claim against the heat demand on a second shift.'],
+      ['/courses/materials/14','Choose a lightweight tie','Find the smallest acceptable stock section. Repeat the decision after a change in payload.'],
+      ['/courses/numerical/09','Recover an impact impulse','Test whether a short force pulse can fall between samples and escape a numerical integral.'],
+      ['/courses/statistics/14','Separate two process effects','Use a blocked experiment to see whether changing one setting alters the effect of another.'],
+      ['/courses/machine/14','Review a drive under load','Trace a heavier payload through the shaft, belt, bearings and motor.'],
+      ['/courses/fea/14','Review a finite element result','Integrate the pin load with Python and decide which reported stress is meaningful.'],
+      ['/courses/fracture/14','Investigate a cracked drive link','Compare the fracture surface and operating record with the limits of a previous inspection.'],
+      ['/courses?term=3&week=14','Find the third-term finals','Choose a paper in differential equations, Physics II, mechanics of materials or materials science.']
+    ]
+  },
+  {
     title:'From a camera drawing to a cooling plate',
     changes:[
       ['/courses/graphics/14','Check a camera fixture','Work from the bore and pin limits to the smallest clearance. Decide what the drawing proves and what still needs a load test.'],

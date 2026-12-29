@@ -1,0 +1,84 @@
+import type {Week} from '../types'
+
+export default {
+  id:'07', title:'Eccentric fastener and weld groups',
+  question:'Which fastener or section of weld sees the greatest shear when a bracket load misses the group center?',
+  goals:['Reduce an offset load to a force and a signed couple.','Superpose direct and rotational shear vectors in an ideal fastener group.','Extend the elastic distribution to a weld throat and check force and moment closure.'],
+  needs:['Planar moments about a point','Vector components and length','Centroids and integration'],
+  workshop:'04-01',
+  sections:[
+    {title:'Choose a model for the interface',steps:[
+        {text:'Consider a rigid plate carrying a force in its own plane. With frictional restraint neglected, suppose every identical fastener is engaged in bearing and has the same linear in-plane stiffness. A small translation of the plate gives each fastener the same displacement and direct shear.'},
+        {text:'Choose the group centroid as origin. Replace the applied force at its original point by the same force at the centroid and a couple positive counterclockwise. Define the vectors below as loads transmitted from plate to support. Forces on the plate have the opposite sign.',math:String.raw`M=x_P F_y-y_P F_x,\qquad \mathbf f_i^{\,d}=\frac{\mathbf F}{n}`},
+        {text:'A preloaded friction joint before slip uses a different load model. Hole clearance can delay bearing engagement, and a flexible plate can concentrate force near the load. State what is known about these conditions before assuming equal direct load.'},
+      ]},
+    {title:'Model the small rotation',steps:[
+        {text:'A positive small rotation moves a fastener at coordinates (x,y) along the tangent proportional to (−y,x). Elastic compatibility makes the rotational shear magnitude proportional to the distance from the centroid. The constant follows by requiring the group to transmit the applied couple.'},
+        {text:'For identical fasteners the sum Jg has units of length squared. Sum the force components at each fastener before finding its magnitude. The rotational terms sum to zero force because the coordinates are measured from the centroid.',math:String.raw`J_g=\sum_i(x_i^2+y_i^2),\qquad \mathbf f_i=\frac{\mathbf F}{n}+\frac{M}{J_g}(-y_i,x_i)`},
+        {text:'A farthest fastener carries the highest pure rotational component. Adding direct shear can strengthen or oppose it, so several equally distant fasteners can have different demands. For dissimilar linear stiffnesses the centroid and rotational sum must be stiffness weighted.'},
+      ]},
+    {title:'Replace points by a continuous throat',steps:[
+        {text:'Idealize a narrow weld of constant effective throat thickness t as a line with total length L. The throat area element is t ds. Choose the line centroid and form the polar area integral over the throat.',math:String.raw`A_w=tL,\qquad J_w=t\int_L(x^2+y^2)\,ds,\qquad \boldsymbol{\tau}=\frac{\mathbf F}{A_w}+\frac{M}{J_w}(-y,x)`},
+        {text:'The factor t changes the units of the integral from length cubed to length to the fourth. Using line force per unit length instead is equivalent if you divide by the throat thickness once at the end.'},
+        {text:'This in-plane elastic group estimate omits local toe and root effects, residual stress, end details and out-of-plane bending. Use only a compatible specified screening criterion. A nominal throat value is insufficient to establish fatigue life or a qualified welding procedure.'},
+      ]},
+  ],
+  worked:[
+    {title:'An offset hanging load',prompt:'Four fasteners occupy (±30, ±40) mm about their centroid. A vertical 4 kN downward force acts at x = +75 mm. Identify the greatest transmitted fastener resultant.',
+      steps:[
+        {text:'The direct load is (0, −1000) N per fastener. The couple is −300000 N·mm and the group sum is 4(30² + 40²) = 10000 mm².'},
+        {text:'At (+30,+40), the rotational force is (1200, −900) N. Adding direct shear gives (1200, −1900) N, with magnitude about 2247 N.'},
+        {text:'Both right fasteners have that magnitude. At the left pair the vertical component is only −100 N, with the same 1200 N horizontal magnitude.'},
+      ],check:'The two right vertical components and two left vertical components sum to −4000 N. Opposite horizontal components cancel while contributing to the clockwise moment.'},
+    {title:'Check the ends of a straight weld',prompt:'An ideal vertical line weld spans y = −50 to +50 mm at x = 0 with 4 mm effective throat. A 2 kN horizontal force to the right acts at y = +25 mm. Find the endpoint shear stresses.',
+      steps:[
+        {text:'Area is 400 mm². Direct shear is 5 MPa in +x. The couple is −50000 N·mm.'},
+        {text:'The polar integral is 4(100³/12) ≈ 333333 mm⁴. The rotational x component at the upper end is +7.5 MPa and at the lower end −7.5 MPa.'},
+        {text:'The totals are +12.5 and −2.5 MPa. The upper end governs the magnitude. Local shear near the lower end reverses direction.'},
+      ],check:'The average of the two endpoint values is 5 MPa, recovering the original force for a linear stress distribution.'},
+  ],
+  practice:[
+    {kind:'number',label:'Applied moment',unit:'N·m',value:-84,abs:0.05,slips:[
+        {value:-60,feedback:'The rightward force above the centroid creates a clockwise moment as well.'},
+      ],prompt:'An in-plane force with components (+600, −900) N acts at (+80,+20) mm about a group center. Find the signed transmitted moment, positive counterclockwise.',hint:'Account for both components of force and their different perpendicular arms.',
+      solution:[
+        {text:'The downward force contributes 0.080(−900) = −72 N·m.'},
+        {text:'The horizontal contribution is −0.020(600) = −12 N·m, giving −84 N·m.'},
+      ],check:'Each individual force would rotate the isolated plate clockwise about the centroid.'},
+    {kind:'number',label:'Fastener resultant',unit:'N',value:1250,abs:0.5,slips:[
+        {value:1750,feedback:'The two contributions are perpendicular. Add them as vectors.'},
+      ],prompt:'Two identical fasteners at (0, ±40) mm transmit a force (0, −2000) N and an additional counterclockwise couple of 60 N·m about the centroid. Find the upper fastener force magnitude.',hint:'The rotational load on this fastener is horizontal and the direct load is vertical.',
+      solution:[
+        {text:'A pair of opposite horizontal forces separated by 80 mm must have magnitude 60000/80 = 750 N.'},
+        {text:'The direct vertical share is 1000 N. Resultant magnitude is √(750² + 1000²) = 1250 N.'},
+      ],check:'The opposite fastener has the same magnitude and opposite horizontal component.'},
+    {kind:'choice',correct:2,options:[
+        {text:'Yes, the bolt stiffnesses are equal.',feedback:'Equal stiffness gives equal force only under equal elastic displacement after engagement.'},
+        {text:'Yes, when the applied force passes through the centroid.',feedback:'Zero applied moment does not close a clearance gap.'},
+        {text:'No, the current contact set must be resolved first.',feedback:'Only an engaged bearing surface can push on the plate through its hole.'},
+      ],prompt:'A rigid plate attaches through four equally stiff bolts, but only one bolt touches its hole wall under a small horizontal movement. Friction is negligible. Can the equal-share bearing model be used immediately?',hint:'Identify which elements can actually develop a reaction under this movement.',
+      solution:[
+        {text:'Compatibility includes any gap that must close before an elastic force develops.'},
+        {text:'Resolve the unilateral contacts and equilibrium. Additional bolts may engage as translation or rotation increases.'},
+      ],check:'A lone contact may be unable to equilibrate a general force and moment. The plate can continue moving before reaching equilibrium.'},
+    {kind:'number',label:'Peak throat shear',unit:'MPa',value:20,abs:0.05,slips:[
+        {value:40,feedback:'The centroid-to-end distance is 40 mm, even though the weld is 80 mm long.'},
+      ],prompt:'A straight vertical weld of 80 mm length and 3 mm throat transmits a pure in-plane couple of 64 N·m. Use the line model to find the largest shear magnitude.',hint:'The maximum distance from the line centroid is one half of the length.',
+      solution:[
+        {text:'The polar area integral is 3(80³)/12 = 128000 mm⁴.'},
+        {text:'Peak stress is 64000(40)/128000 = 20 MPa.'},
+      ],check:'The end stresses oppose each other and integrate to zero net force under a pure couple.'},
+  ],
+  assignment:{title:'Reposition a bracket load',brief:'Four identical engaged fasteners at (±40, ±30) mm transmit a 6 kN downward force. A bracket can place its line of action at x = +60 or +30 mm. Each fastener has an illustrative elastic group limit of 2.50 kN resultant. Ignore friction and out-of-plane effects.',
+    deliverables:['Show the vector result at each corner for both options.','Reconstruct the applied wrench from your corner forces and select a feasible offset.','Find the largest positive continuous offset at the given limit and identify one physical reason a real group could deviate.'],
+    review:[
+        {text:'For 60 mm the couple is −360000 N·mm. Horizontal components have magnitude 1080 N. Right vertical components are −2940 N and left components −60 N. The peak is about 3.132 kN.'},
+        {text:'For 30 mm the horizontal magnitudes are 540 N and vertical components are −2220 N at right and −780 N at left. The peak is about 2.285 kN. This option passes. Both cases give −6000 N total vertical force.'},
+        {text:'For an offset e in mm, each right-hand force has magnitude √((18e)² + (1500 + 24e)²) N. Set this equal to 2500 N to find the positive boundary near 37.7 mm.'},
+        {text:'The direct forces have zero net moment about the centroid. Rotational components recover the full couple. Clearance, plate flexibility or unequal bearing stiffness can invalidate the assumed distribution.'},
+      ]},
+  readings:[
+    {title:'MIT Fundamentals of Design, structural connections',url:'https://pergatory.mit.edu/2.007/resources/FUNdaMENTALs%20Book%20pdf/FUNdaMENTALs%20Topic%209.PDF',lookFor:'Trace force transfer through fasteners, plates and welded connections.'},
+    {title:'NASA Reference Publication 1228, Fastener Design Manual',url:'https://ntrs.nasa.gov/citations/19900009424',lookFor:'Examine the use of vector addition in an eccentrically loaded fastener group.'},
+  ],
+} satisfies Week

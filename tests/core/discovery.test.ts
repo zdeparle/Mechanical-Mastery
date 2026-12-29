@@ -9,6 +9,8 @@ test('the public index reaches current weeks and specific passages by title and 
   for(const [q,path] of [
     ['physics 1','/courses/physics1'],['CalCulus 2','/courses/calc2'],['Taylor series','/courses/calc2/14'],
     ['winding-drive','/courses/computing/14#assignment'],['an update order','/courses/computing/12#example-1'],
+    ['CHP','/courses/thermo/14'],['steam tables','/courses/thermo/02'],['Hall Petch','/courses/materials/04'],
+    ['CST triangle','/courses/fea/08'],['tuned mass damper','/courses/vibrations/11'],['RK4','/courses/numerical/10'],
     ['SVD','/courses/linear/13'],['gd&t','/courses/graphics'],['check the hidden screw seat','/courses/graphics/03#assignment']
   ])assert.equal(findStudy(q)[0]?.href,path,q)
   assert.deepEqual(findStudy('   '),[])
