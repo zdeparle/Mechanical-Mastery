@@ -22,7 +22,7 @@ The original twelve types remain available. Length, area, volume, mass, force, p
 | Fluids | 7 | 44 | Use density to relate centistokes to centipoise at one temperature. |
 | Heat and thermodynamics | 12 | 47 | Compare a coolant rise in Fahrenheit degrees with a thermometer reading. |
 
-There are 269 menu entries. Some share a scale, including cP and mPa·s. Counts such as teeth and paths have no alternate scale. The menus keep those counts in their own calculators.
+There are 270 menu entries. Some share a scale, including cP and mPa·s. Counts such as teeth and paths have no alternate scale. The menus keep those counts in their own calculators.
 
 ## Engineering conventions
 
@@ -39,7 +39,7 @@ The single unit vocabulary lives in `src/bank/units.ts`. The standalone catalog 
 
 For lengths, all current scale factors are integer multiples of a nanometer. Dividing once after multiplication where that count is a safe integer keeps 1 ft, 12 in and 304.8 mm on the same coordinate. Smaller fractions and very large values retain direct factors. The four temperature scales share explicit anchors at absolute zero and 0 °C to avoid cancellation errors. Finite floating-point arithmetic still limits extreme magnitudes. A nonfinite result or a nonzero linear conversion that underflows to zero raises a range error.
 
-- `tests/tools/converter-units.test.ts` checks each selector against independent SI factors, then all 2,097 ordered pairs at three inputs each, including reverse readings, written units and links. Reference values check shared dimensions, both horsepower conventions, gallons, Btu factors, centipoise, centistokes, conventional pressure columns and fourth powers.
+- `tests/tools/converter-units.test.ts` checks each selector against independent SI factors, then all 2,120 ordered pairs at three inputs each, including reverse readings, written units and links. Reference values check shared dimensions, both horsepower conventions, gallons, Btu factors, centipoise, centistokes, conventional pressure columns and fourth powers.
 - `tests/tools/converter.test.ts` checks the original coverage, all 44 example results, physical distinctions, pasted aliases, malformed entries and query parameters, extreme values and exact double swaps. It resolves 60 convertible unit spellings across all 48 labs and 23 calculator cases. The shutter example in lesson 02-02 checks 40% of move time against the model’s reported 1.6 seconds. The 10-04 pump drive instead uses a percentage of rated speed.
 - `tests/browser/converter.spec.ts` runs five journeys across Chromium, Firefox and WebKit. Chromium exercises every worked example at 320 px, checks a light invalid state and dark expanded state with axe, and checks for horizontal overflow with forced colors and enlarged main text. All engines check the fourth-power status link, keyboard editing, comparison rows, unit repairs, privacy of typed values and long numbers from 320 to 1920 px. These are automated browser checks. They do not measure learner outcomes or replace a screen reader walkthrough.
 

@@ -29,7 +29,7 @@ test('the legacy twelve quantity types and their readings are present with expli
   const original={
     length:'m mm cm km in ft yd mi',area:'m² mm² cm² in² ft²',volume:'m³ L mL in³ ft³',mass:'kg g t lbm oz slug',
     force:'N kN MN lbf kip kgf',pressure:'Pa kPa MPa GPa bar atm psi ksi mmHg',
-    energy:'J kJ MJ Wh kWh cal kcal Btu',power:'W kW MW hp Btu/h ft·lbf/s',
+    energy:'J kJ MJ Wh kWh MWh cal kcal Btu',power:'W kW MW hp Btu/h ft·lbf/s',
     torque:'N·m kN·m lbf·ft lbf·in kgf·m',speed:'m/s km/h mph ft/s knot',flow:'m³/s L/s L/min ft³/s',temperature:'°C °F K °R'
   }
   for(const [id,list] of Object.entries(original))for(const unit of list.split(' ')){

@@ -22,7 +22,10 @@ export async function publicEntry(){
     }
     if(type==='courses'){
       include('src/degree/Courses.tsx')
-      if(id&&mode){
+      if(id&&mode?.startsWith('lab-')){
+        include('src/degree/labs/Investigation.tsx')
+        include('src/degree/labs/'+id+'/'+mode.slice(4)+'.ts')
+      }else if(id&&mode){
         include('src/degree/WeekReader.tsx')
         include('src/degree/'+id+'/'+mode+'.ts')
       }

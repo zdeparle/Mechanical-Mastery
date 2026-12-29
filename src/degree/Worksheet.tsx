@@ -1,7 +1,7 @@
-import {useEffect,useState} from 'react'
+import {useEffect,useState,type ReactNode} from 'react'
 import {createPortal,flushSync} from 'react-dom'
 import {Printer} from 'lucide-react'
-import type {Week} from './types'
+import type {Exercise,Week} from './types'
 import type {Course} from './catalog'
 import {Equation} from '../ui/formula'
 
@@ -9,21 +9,24 @@ type Props={course:Course,week:Week}
 
 // Build the printable document from public prompts. Never copy the live form,
 // which may contain notes, selected answers, grading and revealed solutions.
+export function PaperProblems({tasks}:{tasks:Exercise[]}){
+  return <>{tasks.map((task,i)=><section key={i}>
+    <h2>Problem {i+1}</h2>
+    <p>{task.prompt}</p>
+    {task.math&&<Equation value={task.math}/>}
+    {task.kind==='choice'?<ol type="A">{task.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>:
+      <div className="study-print-entry">{task.label}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
+    <div className="study-print-lines" aria-hidden="true"><i/><i/>{task.math&&<i/>}</div>
+  </section>)}</>
+}
 function BlankSheet({course,week}:Props){
   const a=week.assignment
-  return <article className="study-print">
+  return <article className="study-print" data-long={week.practice.length>=5||undefined}>
     <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Term {course.term} / Week {week.id}</span></div>
     <p className="study-print-course">{course.title}</p>
     <h1>{week.title}</h1>
     <p>Show the assumptions, units and one check on each result. Explain each choice.</p>
-    {week.practice.map((task,i)=><section key={i}>
-      <h2>Problem {i+1}</h2>
-      <p>{task.prompt}</p>
-      {task.math&&<Equation value={task.math}/>}
-      {task.kind==='choice'?<ol type="A">{task.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>:
-        <div className="study-print-entry">{task.label}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
-      <div className="study-print-lines" aria-hidden="true"><i/><i/>{task.math&&<i/>}</div>
-    </section>)}
+    <PaperProblems tasks={week.practice}/>
     <section>
       <p className="study-print-course">Take-home assignment</p>
       <h2>{a.title}</h2>
@@ -36,6 +39,10 @@ function BlankSheet({course,week}:Props){
 }
 
 export function Worksheet(props:Props){
+  return <PrintBlank><BlankSheet {...props}/></PrintBlank>
+}
+
+export function PrintBlank({children}:{children:ReactNode}){
   const [printing,setPrinting]=useState(false)
   useEffect(()=>{
     const done=()=>setPrinting(false)
@@ -48,6 +55,6 @@ export function Worksheet(props:Props){
   }
   return <>
     <button type="button" className="link worksheet-button" onClick={print}><Printer size={17} aria-hidden/> Print blank worksheet</button>
-    {printing&&createPortal(<BlankSheet {...props}/>,document.body)}
+    {printing&&createPortal(children,document.body)}
   </>
 }

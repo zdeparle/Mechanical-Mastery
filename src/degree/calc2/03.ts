@@ -303,7 +303,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `3.3 · Trigonometric Substitution',
+      title: 'OpenStax Calculus Volume 2, §3.3 · Trigonometric Substitution',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-3-trigonometric-substitution',
       lookFor:
         'For each identity, identify the angle range before taking a square root. Compare a definite calculation with one that requires returning to x.',

@@ -101,7 +101,13 @@ async function checkArticle(){
     if(await staticWeek.locator('.program samp').first().textContent()!=='3.519')throw Error('static program')
     await staticWeek.locator('#assignment summary').press('Enter')
     await staticWeek.locator('#assignment details p').first().waitFor()
-    console.log('Read the Python week and checked an assignment without JavaScript')
+    await p.goto('/courses/calc2/lab-01')
+    await staticWeek.locator('summary').filter({hasText:'Open the model'}).press('Enter')
+    await staticWeek.locator('#record table').waitFor()
+    if(await staticWeek.locator('#record tbody tr').count()!==7)throw Error('static observations')
+    await staticWeek.locator('#report > details > summary').press('Enter')
+    await staticWeek.locator('#report > details p').first().waitFor()
+    console.log('Read the Python week, checked an assignment and opened an investigation without JavaScript')
   }finally{await context.close()}
 }
 async function valve(p,photo=false){
@@ -162,7 +168,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:392,courseExamples:1022,courseProblems:1701,fullSequences:28,courseMidterms:38,courseFinals:38,courseExamQuestions:1216,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:434,courseExamples:1148,courseProblems:1883,fullSequences:31,courseMidterms:50,courseFinals:50,courseExamQuestions:1600,courseInvestigations:112,investigationTasks:448,investigationRows:817,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -246,6 +252,32 @@ try{
   await capture(a,'calculus')
   await a.locator('#idea-1').evaluate(h=>h.scrollIntoView({block:'start'}))
   await capture(a,'derivation')
+  stage='pulse investigation'
+  await a.getByRole('link',{name:'Data investigation',exact:true}).click()
+  const prediction=a.getByLabel('Initial prediction')
+  await prediction.waitFor()
+  await a.evaluate(()=>window.scrollTo(0,0))
+  await capture(a,'pulse')
+  await prediction.fill('The readings alone do not fix the energy integral.')
+  await btn(a,'Open the record').click()
+  await a.locator('#record table').waitFor()
+  await a.locator('#record').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'observations')
+  const power=a.getByRole('textbox',{name:'Pulse amplitude (W)'})
+  await power.fill('40000 mW')
+  await power.press('Enter')
+  await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+  await a.goto('/courses/physics1/lab-02#record')
+  await btn(a,'Analyze selected rows').click()
+  await a.getByLabel('Response y').selectOption('2')
+  for(const i of [1,3])await a.getByRole('checkbox',{name:'Use row '+i,exact:true}).check()
+  await a.locator('.analysis-reading').getByText('−0.08',{exact:true}).waitFor()
+  await a.locator('.residuals summary').press('Enter')
+  await a.locator('.residuals tbody tr').nth(1).getByText('Held out').waitFor()
+  await a.locator('.residuals tbody tr').last().getByText('Extrapolation').waitFor()
+  await a.locator('.analysis-reading').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(a,'residuals')
+  console.log('Checked an integrated pulse and the separation of fitted, withheld and extrapolated observations')
   stage='course programming'
   await a.goto('/courses/computing/01')
   const program=a.locator('.program').first()
@@ -307,7 +339,7 @@ try{
   await a.getByRole('region',{name:'Fluid mechanics',exact:true}).getByRole('link',{name:'Revisit problem 2'}).waitFor()
   for(const [course,entry] of [
     ['measure','0.54 kW'],['manufacture','20 μm'],['circuits','0.0075 V'],
-    ['controls','158 μm'],['robotics','650 mm'],['mechatronics','400 μs']
+    ['controls','158 μm'],['robotics','650 mm'],['mechatronics','400 μs'],['heat','100 K/kW'],['practice','1800'],['energy','240000 W']
   ]){
     stage='fourteenth week of '+course
     await a.goto('/courses/'+course+'/14')
@@ -318,7 +350,7 @@ try{
     await a.evaluate(()=>window.scrollTo(0,0))
     await capture(a,course)
   }
-  console.log('Checked a corrected flow split and six final-week design calculations in alternate units')
+  console.log('Checked a corrected flow split and nine final-week design calculations including alternate units')
   stage='finite elements'
   await a.goto('/courses/fea/14')
   const loadCheck=a.locator('.program').first()
@@ -597,6 +629,20 @@ try{
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
     await btn(a,'Review the assignment').click()
+    stage='private investigation'
+    await a.goto('/courses/physics1/lab-02')
+    const modelNote='A stripe fixed to the bench gives a reference for the translation.'
+    const reportNote='Reserve the last two frames to check the model.'
+    await a.getByLabel('Initial prediction').fill(modelNote)
+    await btn(a,'Open the record').click()
+    await btn(a,'Analyze selected rows').click()
+    await a.getByRole('checkbox',{name:'Use row 2',exact:true}).check()
+    const caseAnswer=a.locator('#problem-1 input').first()
+    await caseAnswer.fill('-800 mm/s²')
+    await caseAnswer.press('Enter')
+    await a.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+    await a.getByRole('textbox',{name:'Your report',exact:true}).fill(reportNote)
+    await btn(a,'Review my reasoning').click()
     stage='private course paper'
     await a.goto('/courses/calc2/mid-a')
     await btn(a,'Start Midterm A').click()
@@ -646,6 +692,15 @@ try{
     await btn(b,'Hide review').waitFor()
     if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!=='Check both limits of the integral.')throw Error('assignment transfer')
     console.log('Verified the assignment and review on a second device')
+    stage='resumed investigation'
+    await b.goto('/courses/physics1/lab-02')
+    await btn(b,'Hide report review').waitFor()
+    await b.locator('#prediction').getByText(modelNote,{exact:true}).waitFor()
+    if(await b.getByRole('textbox',{name:'Your report',exact:true}).inputValue()!==reportNote||
+       !await b.getByRole('checkbox',{name:'Use row 2',exact:true}).isChecked()||
+       await b.getByRole('checkbox',{name:'Use row 1',exact:true}).isChecked())throw Error('investigation transfer')
+    await b.locator('#problem-1').getByText('Correct',{exact:true}).waitFor()
+    console.log('Recovered prediction, selected rows, independent calculation, report and review on another device')
     stage='resumed midterm'
     await b.goto('/courses/calc2#exams')
     await b.getByRole('link',{name:/Resume Calculus II/}).click()

@@ -324,13 +324,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `6.3 · Taylor and Maclaurin Series',
+      title: 'OpenStax Calculus Volume 2, §6.3 · Taylor and Maclaurin Series',
       url: 'https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series',
       lookFor:
         'In the remainder theorem, distinguish the unknown intermediate point from an interval-wide derivative bound.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `6.4 · Working with Taylor Series',
+      title: 'OpenStax Calculus Volume 2, §6.4 · Working with Taylor Series',
       url: 'https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series',
       lookFor:
         'Derive the first four binomial coefficients and check how substituting or integrating changes the next omitted power.',

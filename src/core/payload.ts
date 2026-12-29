@@ -106,7 +106,15 @@ function validValue(key:string,value:unknown):boolean{
       if(key.split(':').length!==4)return false
       if(part==='notes')return text(v,12000)
       if(part==='review')return bool(v)
-      return /^q[1-9]\d?-[0-9a-f]{12}$/.test(part)&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
+      const lab=/^lab-[a-f0-9]{12}-(prediction|opened|analysis|report|review|guided|q[1-5])$/.exec(part)
+      if(lab){
+        if(lab[1]==='prediction')return text(v,2400)
+        if(lab[1]==='report')return text(v,12000)
+        if(lab[1]==='analysis')return object(v)&&Object.keys(v).length===3&&int(v.x,0,5)&&int(v.y,0,5)
+          &&text(v.mask,24)&&/^[01]{5,24}$/.test(v.mask)
+        if(!lab[1].startsWith('q'))return bool(v)
+      }
+      return (!!lab||/^q[1-9]\d?-[0-9a-f]{12}$/.test(part))&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
         &&int(v.tries,0,100000)&&bool(v.help)&&bool(v.reveal)&&one(v.first,'open','met','miss','guided')
         &&(v.tries===0?v.first==='open'&&!v.submitted:v.first!=='open'&&!!v.submitted)
     }

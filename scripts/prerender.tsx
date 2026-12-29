@@ -1,5 +1,7 @@
 import {buildOffline} from './offline'
-import {CatalogReading,CourseReading,WeekReading} from './course-reading'
+import {investigations} from '../src/degree/investigations'
+import {labUrl} from '../src/degree/labs/record'
+import {CatalogReading,CourseReading,WeekReading,LabReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -32,7 +34,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<title>'+escape(title)+' · Mechanical Mastery</title>',
     '<meta name="description" content="'+escape(description)+'">',
     '<meta property="og:title" content="'+escape(title)+' · Mechanical Mastery">',
-    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/\d\d$/.test(path)?'article':'website')+'">',
+    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:lab-)?\d\d$/.test(path)?'article':'website')+'">',
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
@@ -122,6 +124,12 @@ for(const course of courses){
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
       <WeekReading course={course} unit={unit} next={rows[i+1]}/>)
   }
+}
+for(const row of investigations){
+  const lab=await row.read()
+  const course=courses.find(c=>c.id===row.course)!
+  await page(labUrl(row),row.title+' · '+course.title,lab.question,
+    <LabReading course={course} row={row} lab={lab}/>)
 }
 await page('/404','Page not found','This page is not in this edition.',<><h1>Page not found</h1><a href="/learn">Find a lesson</a></>)
 await writeFile('dist/handbook.json',JSON.stringify(parseHandbook(handbook)))

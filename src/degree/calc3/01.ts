@@ -301,18 +301,18 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `2.1 · Vectors in the Plane',
+      title: 'OpenStax Calculus Volume 3, §2.1 · Vectors in the Plane',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane',
       lookFor:
         'Compare component addition with head-to-tail addition. Keep the starting and ending points in order.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `2.2 · Vectors in Three Dimensions',
+      title: 'OpenStax Calculus Volume 3, §2.2 · Vectors in Three Dimensions',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions',
       lookFor: 'Check how a three-dimensional displacement separates a point from a direction.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `2.3 · The Dot Product',
+      title: 'OpenStax Calculus Volume 3, §2.3 · The Dot Product',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product',
       lookFor:
         'Trace the angle identity through the projection formula. Identify which result is scalar and which is a vector.',

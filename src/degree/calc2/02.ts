@@ -304,7 +304,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `3.2 · Trigonometric Integrals',
+      title: 'OpenStax Calculus Volume 2, §3.2 · Trigonometric Integrals',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-2-trigonometric-integrals',
       lookFor:
         'Mark the factor supplying each differential before you expand. Then try the product-to-sum examples with one frequency changed.',

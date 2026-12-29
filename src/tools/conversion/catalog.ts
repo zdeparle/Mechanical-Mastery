@@ -108,7 +108,7 @@ export const sections:{name:string,entries:Quantity[]}[]=[
       'Keep the sign of the slope. A negative pressure rate means pressure falls during the observation.',
       ['A leak test',-.12,'psi/s','kPa/s','Pressure falls at 0.12 psi/s for 10 seconds. What pressure change would a logger in kPa show?',
         'The slope is about −0.827 kPa/s. Holding that slope for 10 seconds gives a change of about −8.27 kPa.']),
-    quantity('energy','Energy, heat and work','03-03','J','kWh|MJ|J|mJ|kJ|Wh|cal|kcal|Btu|ft·lbf (work)|N·m (work)',
+    quantity('energy','Energy, heat and work','03-03','J','kWh|MJ|J|mJ|kJ|Wh|MWh|cal|kcal|Btu|ft·lbf (work)|N·m (work)',
       'Energy accumulates over time. A kilowatt-hour is a kilowatt delivered for one hour. Btu uses the International Table definition and cal the thermochemical definition.',
       ['A heater run',.75,'kWh','MJ','A 1.5 kW heater runs at full power for 30 minutes. How much electrical energy enters it?',
         'Half an hour at 1.5 kW gives 0.75 kWh. Multiplying 1,500 W by 1,800 seconds confirms 2.7 MJ.']),

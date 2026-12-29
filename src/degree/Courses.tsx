@@ -7,6 +7,8 @@ import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
 import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
 import {weeks} from './editions'
+import {investigations} from './investigations'
+import {labUrl} from './labs/record'
 import {papers} from './papers'
 import {examLink,resume} from './paper'
 import {history} from './desk'
@@ -16,6 +18,7 @@ import {readTerm,termUrl} from './term'
 import {TermPlan} from './TermPlan'
 import './course.css'
 
+const Investigation=lazy(()=>import('./labs/Investigation'))
 const Exam=lazy(()=>import('./Exam'))
 function CoursePapers({course}:{course?:string}){
   useVault()
@@ -69,6 +72,28 @@ function Revision({row}:{row:WeekEntry}){
   const notes=db.get<string>(workbookKey(row.course,row.id,'notes'))
   return <small>{count?count+' of '+row.problems.length+' problems tried':row.problems.length+' problems'} · {notes?.trim()?'Assignment started':'Take-home assignment'}</small>
 }
+function CaseList({course}:{course?:string}){
+  const subjects=courses.filter(c=>(!course||course===c.id)&&investigations.some(r=>r.course===c.id))
+  const [selected,select]=useState(subjects[0]?.id)
+  const visible=investigations.filter(r=>r.course===(course??selected))
+  if(!visible.length)return null
+  return <section id="investigations" className="head-rule stack">
+    <h2>Data investigations</h2>
+    <p>Make a prediction, analyze a set of synthetic observations and defend a decision. Download the data or fit a line here. Your report is self-assessed.</p>
+    {!course&&<div className="paper-choose">
+      <label className="field">Investigation subject
+        <select value={selected} onChange={e=>select(e.target.value)}>
+          {subjects.map(c=><option key={c.id} value={c.id}>Term {c.term} · {c.title}</option>)}
+        </select>
+      </label>
+      <small role="status">{visible.length} investigations in {findCourse(selected)?.title} · {investigations.length} across {subjects.length} subjects</small>
+    </div>}
+    <div>{visible.map(r=><Link key={r.course+r.week} className="ruled-row" href={labUrl(r)}>
+      <span>{r.title}<small>Week {r.week} · {r.rows} observations · {r.tasks} problems</small></span>
+      <ArrowRight size={18} aria-hidden/>
+    </Link>)}</div>
+  </section>
+}
 function Outline({course:c}:{course:Course}){
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
   return <article className="page degree flow">
@@ -85,6 +110,7 @@ function Outline({course:c}:{course:Course}){
         <h2>How to study</h2>
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">A week groups several study sessions. Each open week includes readings, examples, practice and an application.</p>
+        {investigations.some(r=>r.course===c.id)&&<Link href="#investigations">Data investigations</Link>}
         {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
         <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
         <Link href="/math">Review the math</Link>
@@ -103,6 +129,7 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
+    <CaseList course={c.id}/>
     <CoursePapers course={c.id}/>
   </article>
 }
@@ -135,7 +162,7 @@ function Sequence(){
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
-    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
+    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#investigations">Data investigations</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
@@ -168,6 +195,7 @@ function Sequence(){
         {!found.length&&<div className="head-rule stack"><p>No subject matches that search. Try a broader term such as “energy”.</p><button className="link" onClick={()=>search('')}>Show the full index</button></div>}
       </div>
     </div>
+    <CaseList/>
     <CoursePapers/>
   </div>
 }
@@ -184,11 +212,13 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const {term,week}=readTerm(query)
   const c=findCourse(id)
   const row=weeks.find(w=>w.course===id&&w.id===mode)
-  useEffect(()=>{document.title=[timetable?'Term '+term+' · Week '+week:row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,c,timetable,term,week])
+  const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
+  useEffect(()=>{document.title=[timetable?'Term '+term+' · Week '+week:study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,study,c,timetable,term,week])
   if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
+  if(study)return <Suspense fallback={<Loader label="Opening investigation…"/>}><Investigation row={study}/></Suspense>
   if(row)return <Reader row={row}/>
   return <section className="page narrow stack"><h1>This week isn’t available</h1><p>Only open weeks can be studied in this edition.</p><Action href="/courses">See open courses</Action></section>
 }

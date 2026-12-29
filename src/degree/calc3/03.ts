@@ -310,23 +310,23 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `3.1 · Vector-Valued Functions and Space Curves',
+      title: 'OpenStax Calculus Volume 3, §3.1 · Vector-Valued Functions and Space Curves',
       url: 'https://openstax.org/books/calculus-volume-3/pages/3-1-vector-valued-functions-and-space-curves',
       lookFor:
         'Keep the domain of the parameter attached to a space curve, especially when one projection repeats.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `3.2 · Calculus of Vector-Valued Functions',
+      title: 'OpenStax Calculus Volume 3, §3.2 · Calculus of Vector-Valued Functions',
       url: 'https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions',
       lookFor: 'Trace the component integrals and the role of a vector initial value.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `3.3 · Arc Length and Curvature',
+      title: 'OpenStax Calculus Volume 3, §3.3 · Arc Length and Curvature',
       url: 'https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature',
       lookFor: 'Derive a tangent from a unit-speed path and compare both curvature formulas.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `3.4 · Motion in Space',
+      title: 'OpenStax Calculus Volume 3, §3.4 · Motion in Space',
       url: 'https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space',
       lookFor:
         'Resolve acceleration into tangential and principal-normal parts and check the sign convention.',

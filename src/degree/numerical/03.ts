@@ -274,7 +274,7 @@ print(jacobi_y, y)`,
   },
   readings: [
     {
-      title: 'Netlib · Templates for the Solution of Linear Systems, `2.2',
+      title: 'Netlib · Templates for the Solution of Linear Systems, §2.2',
       url: 'https://www.netlib.org/templates/templates.pdf#page=17',
       lookFor: 'Trace one simultaneous and one sequential update on the same linear system.',
     },

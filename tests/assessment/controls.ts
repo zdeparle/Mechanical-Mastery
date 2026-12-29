@@ -1,0 +1,82 @@
+import a from '../../src/degree/assess/controls/mid-a'
+import b from '../../src/degree/assess/controls/mid-b'
+import c from '../../src/degree/assess/controls/final-a'
+import d from '../../src/degree/assess/controls/final-b'
+import {verify,N,C,root as R,sqrt,PI,hypot,exp,atan,sin} from './reference'
+import {solve} from './vector'
+const deg=PI/180
+verify('Control',a,[
+ N(solve([1,-4,-1.5],[3,1,6*(3-.2)])[0]),
+ C(2,'The derivative of −bω|ω| on the negative branch is 2bω, equal to −6b.'),
+ N(R(x=>5/2*(3-x)-x,0,4)),
+ N(R(t=>exp(-(t-.08)/.25)-.02,.08,2)),
+ C(1,'The cubic array has first-column signs positive, positive, negative and positive. Descartes excludes positive real roots.'),
+ N(R(k=>(-1)*1+k*4,0,2)),
+ N(R(t=>138*deg+12*t*.001-PI,0,150)),
+ C(3,'A static load of 21 N exceeds 18 N by three and makes equilibrium impossible.'),
+ N(R(v=>.080*(v-.08*60)/2-.002*60-.16,0,20)),
+ C(0,'A second-coordinate initial condition grows while the first can remain identically zero.'),
+ N(.30*2*6/(12*3)),
+ N(R(k=>sqrt(8+k)-sqrt(8*k/5),1,100))
+])
+verify('Control',b,[
+ C(1,'At 25 mm the sensor output is ten volts and the comparator residual vanishes.'),
+ N((6*.00001-4.8*sin(.00001))/.00001),
+ N(R(y=>y+3*.50*(y+.40),-1,1)),
+ C(3,'The step transform has a negative initial slope, two stable poles and a static limit of one.'),
+ N(R(k=>7*14-8-k,0,200)),
+ C(2,'The open-loop value at −3 is −2K/9, reaching −1 at K = 4.5.'),
+ N(1+1),
+ N(R(f=>(f+14)/4-5*(1-.2),0,6)),
+ C(0,'The initial step with G=16/(s²+16) includes an undamped cosine and never settles.'),
+ N(R(k=>36-4*(5+k),0,10)),
+ N(R(db=>.25*10**(db/20)-1,0,40)),
+ N(1000/((80*.10001+200*.10001**2-80*.09999-200*.09999**2)/.00002))
+])
+const z=R(z=>atan(15/z)-atan(z/15)-40*deg,.1,15)
+const [l1,l2]=solve([1,0,15-3],[3,1,56-4])
+if(l1!==12)throw new Error('observer trace')
+verify('Control',c,[
+ N(z),
+ C(1,'The only discontinuous input enters the proportional branch and the integral derivative. The integral state is continuous.'),
+ N(R(k=>6+3*k-4*9,0,20)),
+ N(l2),
+ C(3,'A continuous excursion can cross the error bound and return between consecutive logged samples.'),
+ N(R(k=>.8-.4*k,0,8)),
+ N(2/((.8*3.01**2-.8*2.99**2)/.02)),
+ C(2,'A grid maximum is only a lower bound on the all-frequency supremum.'),
+ N(R(n=>2*(3+n)/7-1,0,5)),
+ C(0,'Training and verification observations cease to be independent once tuning has used the verification traces.'),
+ N(100*exp(-6*PI/8)),
+ C(2,'The two limit gains are 10 at DC and 1 at infinity. The lower pole supplies more lag than the zero recovers at crossover.'),
+ N([1,2,1,-6,5].filter((s,i,a)=>i>0&&a[i-1]*s<0).length),
+ N(1.5+.1*(4*2+6*(Math.min(5,3*2+1.5)-3*2-1.5))),
+ C(1,'A real cubic with that pair and trace −10 would have a linear coefficient of 37 rather than the available 24.'),
+ N(R(g=>3*2*g/12-1,0,4)),
+ N((PI-126*deg-.012*18)/deg),
+ C(3,'A similarity transformation from plant and estimate to plant and error leaves blocks with eigenvalues given by both pole pairs.'),
+ N(hypot(...solve([.4,.8,.20],[-.8,.4,0]))+.040*hypot(.60,.80)/sqrt(.8)),
+ N(hypot(3*sqrt(.2),-2*sqrt(.3),sqrt(.5)))
+])
+verify('Control',d,[
+ C(1,'The high frequency slope ratio gives eighteen over two and the lower zero provides the leading phase.'),
+ N(R(i=>3*(-.4)+i+.50-2.8,0,6)),
+ N(solve([-1.6,-1,0],[2,-5,6])[0]),
+ C(0,'The uncontrollable second row has only −5 on its diagonal in the open and closed systems.'),
+ N(R(e=>-2*e-4*.30-6*e,-1,0)),
+ N((.004*25+.12)/(.020*25+.50)),
+ N(R(k=>exp(-.5)*(1+2*k/5)-2*k/5,0,20)),
+ C(3,'The initial displacement is a separate homogeneous contribution to the total response of a linear oscillator.'),
+ N(hypot(...solve([1,2,-.12],[-2,1,0]))),
+ C(2,'A clips. B has no clipping and uses equality at both allowed limits.'),
+ N(R(t=>1-exp(-t/120)-.90,0,900)-R(t=>1-exp(-t/120)-.10,0,900)),
+ N(R(k=>.08*k*hypot(1,5)/hypot(1,.20)-1,0,20)),
+ C(1,'The characteristic permits a sinusoidal solution at 3 rad/s that persists in time.'),
+ N(R(k=>-1+2*k+6,-10,10)),
+ N(7*(1+5)),
+ C(3,'Immediate feedback gives −0.20. With delayed feedback the roots are conjugates with modulus greater than one.'),
+ N(R(w=>60-w*hypot(8,w),0,20)),
+ N([2,-1,1.5].reduce((i,e)=>{const v=2*e+i;return (v>4&&e>0)||(v< -4&&e<0)?i:i+.5*e},1)),
+ C(0,'The states displaced by a constant in the first coordinate are indistinguishable from the measured velocity.'),
+ N(R(t=>.32+.040+6*t/2000-.45,0,200))
+])

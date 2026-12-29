@@ -285,7 +285,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `6.6 · Surface Integrals',
+      title: 'OpenStax Calculus Volume 3, §6.6 · Surface Integrals',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals',
       lookFor:
         'Compare the parameter-area scale in a scalar surface integral with the oriented vector area used for flux. Reverse the parameter order to check the sign.',

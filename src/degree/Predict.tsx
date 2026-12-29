@@ -9,6 +9,8 @@ export function Predict({example:p}:{example:Program}){
   const [copy,result]=useState('')
   const code=useRef<HTMLElement>(null)
   const id=useId()
+  const lines=p.output.split('\n').length
+  const update=(text:string)=>{edit(text);show(undefined)}
   async function copyCode(){
     try{
       await navigator.clipboard.writeText(p.source+'\n')
@@ -32,15 +34,16 @@ export function Predict({example:p}:{example:Program}){
       e.preventDefault()
       show(value.trim()===p.output?'match':'different')
     }}>
-      <label htmlFor={id}>What line does this print?</label>
-      <input type="text" id={id} value={value} onChange={e=>{edit(e.target.value);show(undefined)}} spellCheck={false} autoCapitalize="off" maxLength={170}/>
+      <label htmlFor={id}>{lines>1?'What does this print? Enter one line per row.':'What line does this print?'}</label>
+      {lines>1?<textarea id={id} rows={Math.min(8,lines+1)} value={value} onChange={e=>update(e.target.value)} spellCheck={false} autoCapitalize="off" maxLength={1200}/>:
+        <input type="text" id={id} value={value} onChange={e=>update(e.target.value)} spellCheck={false} autoCapitalize="off" maxLength={170}/>}
       <div className="actions">
         <button type="submit" disabled={!value.trim()} className="secondary">Check output</button>
         <button type="button" className="link" onClick={()=>show('shown')}>Show output</button>
       </div>
     </form>
     {check&&<div role="status" className="inkline stack-tight">
-      <strong>{check==='match'?'Exact match':check==='shown'?'Printed line':'Compare your text with the printed line'}</strong>
+      <strong>{check==='match'?'Exact match':check==='shown'?(lines>1?'Printed output':'Printed line'):'Compare your text with the printed line'}</strong>
       <samp>{p.output}</samp><p>{p.explain}</p>
       <small>This ungraded comparison checks the printed text, including rounding and spaces within the line.</small>
     </div>}

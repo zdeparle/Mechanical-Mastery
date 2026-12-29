@@ -313,18 +313,18 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `7.1 · Parametric Equations',
+      title: 'OpenStax Calculus Volume 2, §7.1 · Parametric Equations',
       url: 'https://openstax.org/books/calculus-volume-2/pages/7-1-parametric-equations',
       lookFor: 'Check how the rolling-circle construction combines center translation and rim rotation.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `7.2 · Calculus of Parametric Curves',
+      title: 'OpenStax Calculus Volume 2, §7.2 · Calculus of Parametric Curves',
       url: 'https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves',
       lookFor:
         'Follow the extra division by dx/du in a second derivative. Compare the differentials used for area and length.',
     },
     {
-      title: 'OpenStax University Physics Volume 1, `10.3 · Angular and Translational Quantities',
+      title: 'OpenStax University Physics Volume 1, §10.3 · Angular and Translational Quantities',
       url: 'https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities',
       lookFor:
         'Relate inward and tangential components to angular speed and acceleration. Keep the angles in radians.',

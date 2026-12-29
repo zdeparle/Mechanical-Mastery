@@ -8,6 +8,7 @@ import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
 import {termUrl} from './term'
+import {investigationFor,labUrl} from './labs/record'
 import {weeks} from './editions'
 import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
@@ -20,7 +21,7 @@ export function Steps({rows}:{rows:Step[]}){
     {program&&<Predict example={program}/>}
   </div>)}</div>
 }
-function Checkpoint({task,slot,index}:{task:Exercise,slot:string,index:number}){
+export function Checkpoint({task,slot,index,guided=false}:{task:Exercise,slot:string,index:number,guided?:boolean}){
   const [work,save]=useSaved<Work>(slot,fresh)
   const [warning,alert]=useState('')
   const id=useId()
@@ -29,7 +30,7 @@ function Checkpoint({task,slot,index}:{task:Exercise,slot:string,index:number}){
   const check=()=>{
     const next=evaluate(task,work.entry)
     alert(next.state==='invalid'?next.note:'')
-    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry)))
+    if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry),guided))
   }
   return <section className="head-rule stack" id={'problem-'+(index+1)}>
     <h3>Problem {index+1}</h3>
@@ -58,7 +59,7 @@ function Checkpoint({task,slot,index}:{task:Exercise,slot:string,index:number}){
       {result&&<div className="inkline stack-tight">
         <strong>{result.state==='correct'?'Correct':'Try again'}</strong>
         <p>{result.note}</p>
-        <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'You used the hint or solution before your first answer.'}</small>
+        <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'You used help before your first answer.'}</small>
       </div>}
     </div>
     {work.reveal&&<div className="sheet stack">
@@ -113,6 +114,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
 
 export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
   const course=findCourse(row.course)!
+  const study=investigationFor(row.course,row.id)
   const next=weeks.find(r=>r.course===row.course&&Number(r.id)===Number(row.id)+1)
   const other=row.course==='calc2'?'physics1':row.course==='physics1'?'calc2':''
   const parallel=weeks.find(r=>r.course===other&&r.id===row.id)
@@ -122,7 +124,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
       <Tag>Term {course.term} / Week {row.id}</Tag>
       <h1>{u.title}</h1>
       <p className="lead">{u.question}</p>
-      <div className="actions"><Link href="#problems">Go to problems</Link><Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
+      <div className="actions"><Link href="#problems">Go to problems</Link>{study&&<Link href={labUrl(study)}>Data investigation</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link></div>
     </div>
     <div className="degree-spread">
       <Sidebar row={row} unit={u}/>
@@ -149,6 +151,10 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
             <p>Try each problem on paper. Hints and solutions are always available. The first attempt record distinguishes work done with help.</p></div>
           {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i}/>)}
         </section>
+        {study&&<section className="head-rule stack-tight"><Tag>Data investigation</Tag>
+          <h2><Link href={labUrl(study)}>{study.title}</Link></h2>
+          <p>Analyze {study.rows} synthetic observations and write a short report. You can download the data and a blank worksheet.</p>
+        </section>}
         <Assignment row={row} a={u.assignment}/>
         <section id="readings" className="head-rule stack">
           <h2>Further reading</h2>

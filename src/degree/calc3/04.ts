@@ -285,23 +285,23 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `2.6 · Quadric Surfaces',
+      title: 'OpenStax Calculus Volume 3, §2.6 · Quadric Surfaces',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-6-quadric-surfaces',
       lookFor:
         'Compare traces in the three coordinate planes to distinguish a saddle, a dome and a cylinder.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.1 · Functions of Several Variables',
+      title: 'OpenStax Calculus Volume 3, §4.1 · Functions of Several Variables',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables',
       lookFor: 'Separate the graph from its footprint and the contour from its height label.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.2 · Limits and Continuity',
+      title: 'OpenStax Calculus Volume 3, §4.2 · Limits and Continuity',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity',
       lookFor: 'Contrast a failed path test with a radial bound valid for every direction.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.3 · Partial Derivatives',
+      title: 'OpenStax Calculus Volume 3, §4.3 · Partial Derivatives',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives',
       lookFor:
         'Follow the order of differentiation in each mixed partial and check the continuity hypothesis.',

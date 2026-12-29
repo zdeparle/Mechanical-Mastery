@@ -299,18 +299,18 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `4.4 · Tangent Planes and Linear Approximations',
+      title: 'OpenStax Calculus Volume 3, §4.4 · Tangent Planes and Linear Approximations',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations',
       lookFor:
         'Inspect the remainder criterion for differentiability and the role of continuous partial derivatives.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.5 · The Chain Rule',
+      title: 'OpenStax Calculus Volume 3, §4.5 · The Chain Rule',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule',
       lookFor: 'List each route from the independent parameter to the output before combining derivatives.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.6 · Directional Derivatives and the Gradient',
+      title: 'OpenStax Calculus Volume 3, §4.6 · Directional Derivatives and the Gradient',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient',
       lookFor: 'Compare a directional derivative per unit distance with a path derivative per unit time.',
     },

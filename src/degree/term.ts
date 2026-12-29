@@ -1,4 +1,5 @@
 import {courses,href,terms,weekId,weeksInTerm} from './catalog'
+import {investigationFor} from './labs/record'
 import {weeks} from './editions'
 import {papers} from './papers'
 import type {Work} from './mark'
@@ -19,7 +20,7 @@ export function blocks(term:number,week:number){
     const unit=weeks.find(w=>w.course===course.id&&w.id===code)
     const path=unit?href(course.id,unit.id):undefined
     const exams=unit&&exam?papers.filter(p=>p.current&&p.course===course.id&&p.id.startsWith(exam+'-')):[]
-    return {course,unit,path,exams}
+    return {course,unit,path,exams,study:investigationFor(course.id,code)}
   })
 }
 

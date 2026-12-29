@@ -4,6 +4,7 @@ import {Link,go} from '../core/route'
 import {useVault} from '../core/vault'
 import {terms,weeksInTerm,weekId,openingWeeks} from './catalog'
 import {problemKey,workbookKey,type Work} from './mark'
+import {labUrl} from './labs/record'
 import {history} from './desk'
 import {examLink,resume} from './paper'
 import {termUrl,blocks,progress} from './term'
@@ -56,7 +57,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
         </div>}
       </aside>
       <div className="flow">
-        {rows.map(({course,unit,path,exams,notes,next,revise,attempted,first})=>
+        {rows.map(({course,unit,path,exams,study,notes,next,revise,attempted,first})=>
           <section key={course.id} className="stack-tight head-rule" aria-label={course.title}>
             <span className="mini">{course.title}</span>
             {unit&&path?<><h2><Link href={path}>{unit.title}</Link></h2>
@@ -67,6 +68,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
                 {revise>=0&&<Link href={path+'#problem-'+(revise+1)}>Revisit problem {revise+1}</Link>}
                 <Link href={path+'#assignment'}>{notes?'Continue assignment':'Assignment'}</Link>
               </div>
+              {study&&<Link href={labUrl(study)}>Investigation · {study.title}</Link>}
               {!!exams.length&&<div className="actions">
                 {exams.map(p=>{
                   const same=(s:{course:string,form:string})=>s.course===p.course&&s.form===p.id

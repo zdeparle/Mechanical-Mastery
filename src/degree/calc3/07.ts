@@ -276,18 +276,18 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `5.1 · Double Integrals over Rectangular Regions',
+      title: 'OpenStax Calculus Volume 3, §5.1 · Double Integrals over Rectangular Regions',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions',
       lookFor: 'Follow the area weighting in a rectangular Riemann sum through both orders of integration.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `5.2 · Double Integrals over General Regions',
+      title: 'OpenStax Calculus Volume 3, §5.2 · Double Integrals over General Regions',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions',
       lookFor:
         'Describe a region using both vertical and horizontal slices. Identify where a boundary changes formula.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `5.3 · Double Integrals in Polar Coordinates',
+      title: 'OpenStax Calculus Volume 3, §5.3 · Double Integrals in Polar Coordinates',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates',
       lookFor: 'Connect the extra radial factor to the area of a thin annular sector.',
     },

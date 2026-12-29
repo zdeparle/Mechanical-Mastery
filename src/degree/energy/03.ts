@@ -1,0 +1,58 @@
+import type {Week} from '../types'
+import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
+
+export default {
+  id:'03', title:'Exergy and the cost of irreversibility',
+  question:'A plant discards equal rates of heat through a warm water pipe and a hot exhaust stack. Which stream offers more opportunity to recover work?',
+  goals:['Define a reference environment and calculate physical flow exergy.','Locate destroyed work potential from entropy generation.','Distinguish heat from a reservoir from heat recovered as a stream cools.'],
+  needs:['Entropy balance for a steady control volume.','Absolute temperature, specific heat and enthalpy.'],workshop:'09-04',
+  sections:[
+    s('Choose a reference environment',
+      t('A tank of water at room temperature contains internal energy. Its temperature alone gives no way to drive a heat engine rejecting to that same room. Exergy measures the maximum useful work as a system reaches equilibrium with a specified environment through ideal reversible processes.'),
+      t('Consider a steady stream brought to environmental pressure p₀ and temperature T₀ without a change of chemical composition. The thermal and mechanical part of its specific flow exergy combines an enthalpy difference with the entropy carried to the environment.',String.raw`b=(h-h_0)-T_0(s-s_0)+\frac{V^2}{2}+gz`),
+      t('Use consistent specific energy units for every term and define a reference height. A complete fuel calculation would also need chemical exergy. A heating value is an energy measure and cannot automatically replace that input.')),
+    s('Keep losses and destruction distinct',
+      t('Consider steady operation, one environmental reference and heat entering through fixed boundary temperatures Tk. Count shaft work positive outward. The first law combined with T₀ times the entropy balance gives the exergy balance.',String.raw`\sum_{\rm in}\dot m b+\sum_k\left(1-\frac{T_0}{T_k}\right)\dot Q_k=\sum_{\rm out}\dot m b+\dot W+\dot B_{\rm dest}`),
+      t('Irreversibility destroys work potential at a rate proportional to generated entropy. This term cannot be negative. Heat dumped to an environment at T₀ carries no exergy across that boundary. A warm stream leaving a device can still carry exergy away.',String.raw`\dot B_{\rm dest}=T_0\dot S_{\rm gen}\geq 0`),
+      t('Moving the control surface to include final cooling may turn an outgoing stream term into additional destruction. Name the boundary before ranking the sources of lost work.')),
+    s('Follow the source temperature as it falls',
+      t('A reservoir can supply heat at fixed temperature. A finite stream generally cannot. For an incompressible liquid with constant cp, negligible pressure change and no speed or elevation change, integrate dh = cp dT and ds = cp dT/T.'),
+      t('Between inlet temperature T₁ and lower outlet temperature T₂, both above T₀, the decrease in flow exergy is the most work that ideal recovery with the environment could yield.',String.raw`\dot B_1-\dot B_2=\dot m c_p\left[(T_1-T_2)-T_0\ln(T_1/T_2)\right]`),
+      t('Using the entire energy change at the inlet temperature overstates this limit. The last kilojoule comes from the coolest part of the stream.'))
+  ],
+  worked:[
+    ex('Compare two heat supplies','Two ideal reservoirs each supply 200 kW. One is at 360 K and one at 600 K. The environment is 300 K. Compare exergy rates.',[
+      t('For the lower source use 200(1 − 300/360) = 33.33 kW.'),
+      t('For the higher source use 200(1 − 300/600) = 100 kW. The second offers three times the ideal work potential.')],
+      'Both sources still transfer the same energy per second.'),
+    ex('Audit an industrial heater','An insulated enclosure receives 12 kW electrical work and supplies 12 kW as heat at 400 K. Ignore every other crossing. Use T₀ = 300 K.',[
+      t('Work enters with its full 12 kW of exergy. The useful heat carries out 12(1 − 300/400) = 3 kW of exergy.'),
+      t('Destruction is 9 kW. Independently the entropy balance gives 12/400 = 0.030 kW/K generated. Multiply by 300 K to recover 9 kW.')],
+      'Complete conversion of input energy into useful heat can coexist with large destruction of work potential.'),
+    ex('Cool a finite liquid stream','A liquid stream with heat capacity rate 2 kW/K cools from 450 to 350 K. Use T₀ = 300 K and the constant-pressure approximation.',[
+      t('Thermal energy removed is 2 × 100 = 200 kW. The entropy decrease is 2 ln(450/350) ≈ 0.50263 kW/K.'),
+      t('The exergy decrease is 200 − 300 × 0.50263 ≈ 49.21 kW.')],
+      'Treating all heat as available at 450 K would give 66.67 kW.')
+  ],
+  practice:[
+    num('A source at 450 K supplies 150 kW across a boundary at that temperature. With T₀ = 300 K find the exergy supplied by heat.','Exergy rate','kW',50,.01,'Multiply by the reversible work fraction.',[
+      t('The work fraction is 1 − 300/450 = 1/3. The supplied exergy rate is 50 kW.')],
+      'The other 100 kW would be rejected in the ideal heat engine.',[[150,'Heat at finite temperature carries less exergy than its energy content.']]),
+    num('A component generates entropy at 60 W/K with surroundings at 300 K. Find the destroyed exergy rate in kilowatts.','Destruction','kW',18,.002,'Use the environmental temperature.',[
+      t('300 K × 60 W/K is 18,000 W = 18 kW.')],
+      'Both entropy generation and exergy destruction must be nonnegative.'),
+    num('Relative to the same-composition environmental state, a flow has h − h₀ = 210 kJ/kg and s − s₀ = 0.50 kJ/(kg·K). Neglect speed and elevation and take T₀ = 300 K. Find the specific physical exergy.','Specific exergy','kJ/kg',60,.01,'Subtract T₀ times the entropy difference.',[
+      t('The entropy term is 150 kJ/kg. The remainder is 60 kJ/kg.')],
+      'At 1 kg/s this would carry 60 kW of physical exergy.'),
+    decide('An exhaust stream still above ambient leaves an adiabatic turbine with 35 kW of physical exergy. What belongs in the turbine balance?',[
+      ['35 kW of exergy destruction.','An outgoing stream can be used in a downstream process.'],['A 35 kW outgoing stream term.','The destruction term must be inferred separately from imbalance or entropy generation.'],['No term, because no heat crosses the wall.','Mass crosses the control volume with its own work potential.']],1,'Trace what actually passes the chosen boundary.',[
+      t('For one steady adiabatic stream, destruction equals the inlet exergy rate less outgoing exergy and net shaft power.')],
+      'A heat recovery unit downstream could make use of part of that 35 kW.')
+  ],
+  assignment:assignment('Locate the avoidable loss','Two streams exchange heat in an insulated unit with no work. A hot liquid of capacity rate 3 kW/K cools from 460 to 380 K. A cold liquid of capacity rate 4 kW/K warms from 300 to 360 K. Both have constant specific heat and negligible pressure loss. T₀ = 300 K.',
+    ['Close the energy balance. Compute total entropy generation and exergy destruction.','Calculate both stream exergy changes and check their sum independently.','Specify a change that could reduce destruction and explain whether increasing area alone could do it with every end state fixed.'],
+    [t('Both sides account for 240 kW. Generated entropy is 3 ln(380/460) + 4 ln(360/300) ≈ 0.1561 kW/K. At 300 K this destroys about 46.84 kW.'),
+     t('Hot-side exergy release is 240 − 900 ln(460/380) ≈ 68.05 kW. The cold side gains 240 − 1200 ln(360/300) ≈ 21.21 kW. The difference agrees to rounding.'),
+     t('The entropy rates are fixed by the four states and flow rates. Changing area alone with those quantities fixed cannot alter the balance. Revisit the temperature levels, match streams more closely or investigate work recovery with changed boundary interactions.')]),
+  readings:[reading("MIT Unified Engineering · 6.5 Irreversibility, Entropy Changes, and Lost Work","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node48.html",'Connect entropy generation with lost work relative to the environment.'),reading("MIT Unified Engineering · 6.7 Examples of Lost Work in Engineering Processes","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node50.html",'Compare control surfaces when separating exported exergy from destruction.'),reading("MIT Unified Engineering · 5.4 Entropy Changes in an Ideal Gas","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node40.html",'Check the entropy change of a gas when both temperature and pressure vary.')]
+} satisfies Week

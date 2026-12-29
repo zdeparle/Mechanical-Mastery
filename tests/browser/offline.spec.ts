@@ -6,6 +6,7 @@ const cases=[
   ['/reference','article a[href="/reference/06-03"]'],
   ['/courses/physics1/01','#problem-1 input'],
   ['/courses/computing/14','.program button'],
+  ['/courses/calc2/lab-01#record','#record table'],
   ['/courses/calc2/mid-a','button.primary'],
   ['/watch/07-02?mode=read','textarea'],
   ['/math/01-02','input[type=text]'],

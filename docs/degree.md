@@ -23,7 +23,7 @@ The [plan](../src/degree/catalog.ts) defines 34 subjects and the order in which 
 
 ## Planning a term
 
-The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each week of the first five terms also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
+The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups the subjects offered in the same week. Each week of the first six terms also has a short question connecting at least two subjects. Try the question on paper, then expand the reasoning. In weeks seven and fourteen, each available midterm or final appears beside its subject. Select a running paper to resume it, or a submitted paper to inspect the latest review. Use the syllabus for earlier submissions.
 
 The link stores only the term and week. Attempts, help and drafts come from the current profile. Opening a solution never counts as an independent success. An assignment with writing remains a draft for self-assessment.
 
@@ -36,6 +36,18 @@ The link stores only the term and week. Attempts, help and drafts come from the 
 5. Use the section readings to investigate an assumption or a second method. A linked workshop experiment is a chance to test a prediction in a model.
 
 Use physical equipment with appropriate supervision. A simulated trial only tests the stated model. An engineering program also needs team experience, supervised fabrication, physical experiments, design critique and assessed communication.
+
+## Working with supplied data
+
+Start with [the heater pulse](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/lab-01) or [the moving camera](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/lab-02). Write an optional prediction before opening the record. Every table identifies its synthetic origin, the measurement convention and the assumptions behind the exercise. The academic work here is interpreting and testing a model. Hands-on laboratory experience also requires setting up instruments, collecting measurements and working under appropriate supervision.
+
+Select **Analyze selected rows** to choose two columns. Keep the observations you plan to use for independent checks out of the fit. The summary uses only selected rows and reports the sample standard deviation when it exists. The straight line minimizes squared vertical deviations with equal weights. Check whether that model makes physical sense. Two distinct points always determine a line. They give no independent evidence that it predicts the next observation.
+
+Open **Compare predictions with all rows** to inspect observed minus predicted values. The analysis identifies predictions outside the fitted range. An observation can be withheld and still lie inside that range. If a column contains codes or trial numbers, give a physical reason before treating it as a continuous variable.
+
+Use the CSV for the complete observation table. It contains the fixed column headings and numerical readings, including any rows left out of a fit. **Download my report** saves a separate text file with your prediction, current answers and report. It leaves the answer key out. Print a blank investigation for pencil work. Review the written argument yourself against the supplied reasoning. The software can check a numerical result without establishing that the argument behind it is sound.
+
+The [investigation index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#investigations) links to the individual records. Each has its own address, printable sheet and static reader. Open a record online before using its cached copy offline. The calculation history, selection and report belong to the current profile. A change of data or exercise edition keeps earlier work separate from new answers.
 
 ## Studying away from a screen
 
@@ -50,6 +62,12 @@ Use [the authored record](../src/degree/types.ts) and [the first calculus week](
 Supply separate solutions to the numerical practice in `tests/weekly/<subject>.ts` and check the results in the requested units. The test runner rejects a missing solution set. The earlier computing, graphics and chemistry suites live in `tests/core`.
 
 Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` for the curriculum audit and tests. The audit checks prerequisites, titles, week order, coverage, answer parsing, distractors and strict KaTeX rendering. Review arithmetic independently as well. The index uses a separate key for each problem's givens, choices and answer contract. A changed problem cannot inherit the first attempt from an earlier version. Private assignments are separate by subject and week. Practice outcomes stay separate from the workshop evidence model.
+
+## Publishing an investigation
+
+Use [the investigation type](../src/degree/labs/types.ts) and place the week in `src/degree/labs/<subject>/<week>.ts`. Describe how each number was generated, identify the quantities and units, and state which rows may be used to determine parameters. Give a check that could contradict the proposed explanation. Distinguish interpolation, extrapolation and independent testing. Include a report with explicit deliverables and a review that follows from the observations.
+
+Put independent calculations under [tests/investigations](../tests/investigations). Derive the results from the published rows. Rebuild the index with `npm run courses:index`, then run `npm run check` and `npm run check:programs`. Exercise data export, narrow tables, row selection, printing, static reading, offline recovery and private synchronization in the browser.
 
 ## Taking a course paper
 
@@ -67,6 +85,6 @@ A student can type equivalent units, leave working notes, mark confidence and fl
 
 ## Teaching a calculation in Python
 
-The [computing course](../src/degree/computing/01.ts) starts with ordinary arithmetic. Students predict the output of a short, self-contained Python 3 example, compare the exact printed line and read the explanation. The prediction carries no credit. They can copy the code for a local experiment. The website treats typed predictions as text. It never passes them to an interpreter.
+The [computing course](../src/degree/computing/01.ts) starts with ordinary arithmetic. Students predict the output of a short, self-contained Python 3 example, compare the printed output line by line and read the explanation. The prediction carries no credit. They can copy the code for a local experiment. The website treats typed predictions as text. It never passes them to an interpreter.
 
 Use the Python standard library only. Include all input data in the snippet. Do not read local files, access the network or use a learner’s answer in the snippet. Run `npm run check:programs` with Python 3 installed. The developer check executes only the fixed examples in isolated Python processes, compares their output against the lesson and requires at least two per computing week. [Numerical regression tests](../tests/core/computing.test.ts) separately compute each numerical practice answer and the bounds in the drive project.

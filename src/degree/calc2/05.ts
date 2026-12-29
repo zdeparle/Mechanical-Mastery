@@ -324,13 +324,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `3.7 · Improper Integrals',
+      title: 'OpenStax Calculus Volume 2, §3.7 · Improper Integrals',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals',
       lookFor:
         'Trace both limits at an interior singularity. Identify exactly which comparison direction proves each conclusion.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `3.6 · Numerical Integration',
+      title: 'OpenStax Calculus Volume 2, §3.6 · Numerical Integration',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration',
       lookFor:
         'Compare midpoint, trapezoidal and Simpson bounds for the same function. Check the derivative order and whether the interval count must be even.',

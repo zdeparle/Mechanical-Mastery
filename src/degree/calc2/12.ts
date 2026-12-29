@@ -299,13 +299,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `5.5 · Alternating Series',
+      title: 'OpenStax Calculus Volume 2, §5.5 · Alternating Series',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series',
       lookFor:
         'Identify the two converging subsequences in the alternating test. Compare consecutive grouping with a genuine rearrangement.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `5.6 · Ratio and Root Tests',
+      title: 'OpenStax Calculus Volume 2, §5.6 · Ratio and Root Tests',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests',
       lookFor:
         'Check when applying a test to term magnitudes settles the signed series and when it leaves a conditional case open.',

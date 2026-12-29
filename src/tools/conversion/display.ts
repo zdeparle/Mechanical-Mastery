@@ -18,7 +18,7 @@ const names:Record<string,string>={
   'psi':'pound-force per square inch','Pa':'pascal','hPa':'hectopascal','mPa':'millipascal','μPa':'micropascal',
   'kPa':'kilopascal','MPa':'megapascal','GPa':'gigapascal','bar':'bar','mbar':'millibar','atm':'standard atmosphere',
   'ksi':'kip per square inch','Torr':'torr','mmHg':'conventional millimeter of mercury','inHg':'conventional inch of mercury',
-  'kWh':'kilowatt-hour','Wh':'watt-hour','J':'joule','mJ':'millijoule','kJ':'kilojoule','MJ':'megajoule',
+  'MWh':'megawatt-hour','kWh':'kilowatt-hour','Wh':'watt-hour','J':'joule','mJ':'millijoule','kJ':'kilojoule','MJ':'megajoule',
   'cal':'thermochemical calorie','kcal':'thermochemical kilocalorie','Btu':'British thermal unit (IT)',
   'ft·lbf (work)':'foot-pound of work','N·m (work)':'newton-meter of work','hp':'mechanical horsepower',
   'W':'watt','mW':'milliwatt','kW':'kilowatt','MW':'megawatt','PS':'metric horsepower',

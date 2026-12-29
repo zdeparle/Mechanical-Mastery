@@ -35,9 +35,9 @@ export function evaluate(task:Exercise,answer:string):Check{
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
 }
 
-export function record(work:Work,result:Check):Work{
+export function record(work:Work,result:Check,guided=false):Work{
   if(result.state==='invalid'||work.entry===work.submitted)return work
-  const first=work.first!=='open'?work.first:work.help||work.reveal?'guided':result.state==='correct'?'met':'miss'
+  const first=work.first!=='open'?work.first:guided||work.help||work.reveal?'guided':result.state==='correct'?'met':'miss'
   return {...work,first,tries:work.tries+1,submitted:work.entry}
 }
 

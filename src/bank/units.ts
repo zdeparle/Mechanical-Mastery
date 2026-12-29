@@ -65,7 +65,7 @@ add('specific volume', [1,'m³/kg'],[1e-3,'L/kg|cm³/g'],[1e-6,'cm³/kg'])
 add('quadratic head loss coefficient',[1,'m/(m³/s)²|s²/m⁵'],[1e6,'m/(L/s)²'],[60000**2,'m/(L/min)²'])
 add('force', [1,'N|newton|newtons|kg·m/s²'],[1e3,'kN|kilonewtons'],[1e6,'MN'],[1e-3,'mN'])
 add('moment', [1,'N·m|N-m|m·N|newton·meters|newton·meter|kN·mm|kg·m²/s²'],[1e3,'kN·m|kN-m'],[1e-3,'N·mm|mm·N|N-mm'],[.01,'N·cm|cm·N'])
-add('energy', [1,'J|joule|joules|W·s|Pa·m³|kPa·L'],[1e3,'kJ|kW·s|kPa·m³|MPa·L'],[1e-3,'mJ'],[1e6,'MJ'],[3600,'W·h'],[3.6e6,'kW·h'])
+add('energy', [1,'J|joule|joules|W·s|Pa·m³|kPa·L'],[1e3,'kJ|kW·s|kPa·m³|MPa·L'],[1e-3,'mJ'],[1e6,'MJ'],[3600,'W·h'],[3.6e6,'kW·h'],[3.6e9,'MW·h'])
 add('impulse', [1,'N·s|kg·m/s'],[1e3,'kN·s'],[1e-3,'N·ms|mN·s'])
 add('power', [1,'W|watt|watts|J/s|N·m/s'],[1e-3,'mW'],[1e3,'kW|kJ/s'],[1e6,'MW'])
 add('force per length', [1,'N/m'],[1e3,'N/mm|kN/m'],[1e6,'kN/mm|MN/m'])
@@ -227,6 +227,7 @@ add('torsional stiffness',[1,'N·m/rad'],[1e3,'kN·m/rad'],[1e-3,'N·mm/rad'],
   [180/Math.PI,'N·m/°|N·m/deg'],[.18/Math.PI,'N·mm/°|N·mm/deg'])
 add('compliance',[1,'m/N'],[1e-3,'mm/N|m/kN'],[1e-6,'mm/kN|μm/N'],[1e-9,'μm/kN|nm/N'])
 add('mass times eccentricity',[1,'kg·m'],[.001,'kg·mm|g·m'],[1e-6,'g·mm'],[1e-9,'mg·mm'])
+add('mass ratio',[1,'kg/kg|g/g'],[1e-3,'g/kg'],[1e-6,'mg/kg'])
 add('molar flux',[1,'mol/(m²·s)|mol/m²/s'],[.001,'mmol/(m²·s)'],[1e-6,'μmol/(m²·s)'])
 add('mass flux',[1,'kg/(m²·s)|kg/m²/s'],[.001,'g/(m²·s)'],[1e-6,'mg/(m²·s)'])
 // Keyboard spellings for symbols that can be hard to type on a phone.
@@ -267,7 +268,7 @@ const menus:Record<string,string[]> = {
   'quadratic head loss coefficient':['m/(L/min)²','m/(L/s)²','m/(m³/s)²'],
   'force':['N','kN','mN','lbf','kip'],
   'moment':['N·m','N·mm','kN·m','in·lbf','ft·lbf'],
-  'energy':['J','kJ','MJ','W·h','kW·h'],
+  'energy':['J','kJ','MJ','W·h','kW·h','MW·h'],
   'impulse':['N·s','kN·s','N·ms','kg·m/s'],
   'power':['W','kW','mW','hp'],
   'force per length':['N/m','N/mm','kN/m','kN/mm','lbf/in'],
@@ -310,6 +311,7 @@ const menus:Record<string,string[]> = {
   'torsional stiffness':['N·m/rad','N·mm/rad','N·m/°','kN·m/rad'],
   'compliance':['m/N','mm/N','mm/kN','μm/N','μm/kN'],
   'mass times eccentricity':['kg·m','kg·mm','g·mm','mg·mm'],
+  'mass ratio':['kg/kg','g/kg','mg/kg'],
   'molar flux':['mol/(m²·s)','mmol/(m²·s)','μmol/(m²·s)'],
   'mass flux':['kg/(m²·s)','g/(m²·s)','mg/(m²·s)'],
 }

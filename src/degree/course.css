@@ -55,7 +55,8 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .reader .program pre{background:var(--wash);margin:0;max-width:100%;padding:1.15rem;line-height:1.6;tab-size:4;overflow-wrap:normal}
 .reader .program :is(code,samp){font:500 .92rem/1.62 var(--mono)}
 .reader .program samp{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--teal)}
-.reader .program input{font-family:var(--mono)}
+.reader .program :is(input,textarea){font-family:var(--mono)}
+.static-course .program samp{white-space:pre-wrap}
 .degree.problem :is(input,textarea){max-width:100%;min-width:0}
 .degree.problem .field input{width:100%}
 .degree.problem .ruled-row>span{overflow-wrap:anywhere}
@@ -106,3 +107,8 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 .timetable .actions a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.3rem}
 @media(max-width:840px){.timetable .plan-heading{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.timetable .plan-controls{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .study-print[data-long] section{margin-top:8pt;padding-top:6pt}
+  .study-print[data-long] .study-print-entry{margin-top:8pt}
+  .study-print[data-long] .study-print-lines i{height:15pt}
+}

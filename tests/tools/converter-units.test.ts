@@ -33,7 +33,7 @@ const factors:Record<string,number>={
   Pa:1,psi:6894.757293168361,kPa:1e3,hPa:100,mPa:.001,MPa:1e6,GPa:1e9,'N/mm²':1e6,bar:1e5,
   mbar:100,atm:101325,ksi:6894757.293168361,'kgf/cm²':98066.5,Torr:101325/760,mmHg:133.322387415,inHg:3386.388640341,
   'Pa/s':1,'kPa/s':1e3,'psi/s':6894.757293168361,'MPa/s':1e6,
-  J:1,kWh:3.6e6,MJ:1e6,mJ:.001,kJ:1e3,Wh:3600,cal:4.184,kcal:4184,Btu:btu,'ft·lbf (work)':ftlb,'N·m (work)':1,
+  J:1,MWh:1e6*60*60,kWh:3.6e6,MJ:1e6,mJ:.001,kJ:1e3,Wh:3600,cal:4.184,kcal:4184,Btu:btu,'ft·lbf (work)':ftlb,'N·m (work)':1,
   W:1,hp:745.6998715822702,kW:1e3,mW:.001,MW:1e6,PS:735.49875,'Btu/h':.2930710701722222,'ft·lbf/s':ftlb,
   'N/m':1,'N/mm':1000,'kN/m':1e3,'kN/mm':1e6,'lbf/in':lbf/inch,'lbf/ft':lbf/foot,
   'N·s/m':1,'lbf·s/in':lbf/inch,'kN·s/m':1e3,'lbf·s/ft':lbf/foot,
@@ -67,12 +67,12 @@ function close(actual:number,wanted:number,note:string){
     note+' gave '+actual+' instead of '+wanted)
 }
 
-test('all 44 quantities and 269 unit labels have independently specified reference scales',()=>{
+test('all 44 quantities and 270 unit labels have independently specified reference scales',()=>{
   const labels=quantities.flatMap(q=>q.units)
   assert.equal(quantities.length,44)
   assert.equal(new Set(quantities.map(q=>q.id)).size,44)
   assert.equal(new Set(quantities.map(q=>unitDetails(q.si)!.dimension)).size,44)
-  assert.equal(labels.length,269)
+  assert.equal(labels.length,270)
   assert.deepEqual(new Set(labels),new Set(Object.keys(factors)))
   for(const q of quantities){
     assert.equal(factors[q.si],1)
@@ -91,7 +91,7 @@ test('all 44 quantities and 269 unit labels have independently specified referen
   }
 })
 
-test('each of 2,097 ordered pairs supports starting links, input with unit, swaps and consistent alternate readings',t=>{
+test('each of 2,120 ordered pairs supports starting links, input with unit, swaps and consistent alternate readings',t=>{
   let pairs=0
   for(const q of quantities)for(const from of q.units)for(const to of q.units){
     const label=from+' to '+to
@@ -128,11 +128,12 @@ test('each of 2,097 ordered pairs supports starting links, input with unit, swap
     pairs++
   }
   t.diagnostic(pairs+' ordered pairs × 3 reference values')
-  assert.equal(pairs,2097)
+  assert.equal(pairs,2120)
 })
 
 test('published reference values distinguish similar symbols and different systems',()=>{
   const values:[number,string,string,number][]=[
+    [1,'MWh','kWh',1000],[.25,'MWh','MJ',900],
     [1,'cP','Pa·s',.001],[1,'cSt','m²/s',1e-6],[1,'Btu/(lb·°F)','J/(kg·K)',4186.8],
     [1,'Btu/(h·ft²·°F)','W/(m²·K)',5.678263],[1,'Btu/(h·ft·°F)','W/(m·K)',1.730735],
     [1,'Btu/(h·ft²)','W/m²',3.154591],[1,'slug','kg',14.5939],[1,'lbf·s/ft²','Pa·s',47.88026],

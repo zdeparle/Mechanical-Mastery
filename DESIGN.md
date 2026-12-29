@@ -30,6 +30,12 @@ The challenge is “Why does the shot drift?” The first decision asks “Where
 
 Write as if pointing at the machine. Introduce terms where the learner needs them. State the geometry, sign, units, constraints and limits that make a numerical answer possible. Use real readings and avoid generic praise, stock transitions and slogans. A repair should indicate a specific next move and allow a fresh check. Review each hint, question, empty state, script and caption separately. Never imply verified learning gains or human approval.
 
+## Coursework on paper and on screen
+
+Open a week with a specific engineering question. Put assumptions and units next to the calculation they constrain. Keep the derivation, example and independent attempt distinct. Teach through the consequence of a decision. A student comparing two estimates should be able to see what changed and what held still.
+
+The investigation starts with a prediction and opens into a ruled observation table. Keep quantities aligned, carry units in the headings and identify synthetic data in words. Label each fitted, withheld and extrapolated value in text. At narrow widths the table owns horizontal scrolling. Printing must keep data and instructions legible while leaving all saved answers and reviews off the blank worksheet.
+
 ## Review before release
 
 Inspect the working spread, footage, exploded assembly, stress probe and return to paper at 390 and 1440 px. Record a continuous comparison. Check 360, 768 and 1586 px, grayscale, keyboard, static fallback, zoom, reduced motion and high contrast. Review a quiz and evidence page beside the opening. Inspect contact, load paths, silhouette, hatching and projection at full scale. Compare against C first and B for the film. Log concrete changes, authorship, source, license and the actual scope of verification. Preserve the independent review record.

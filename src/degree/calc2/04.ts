@@ -305,13 +305,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `3.4 · Partial Fractions',
+      title: 'OpenStax Calculus Volume 2, §3.4 · Partial Fractions',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions',
       lookFor:
         'Compare repeated linear factors with irreducible quadratic factors. Count the unknown coefficients before solving.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `3.5 · Other Strategies for Integration',
+      title: 'OpenStax Calculus Volume 2, §3.5 · Other Strategies for Integration',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-5-other-strategies-for-integration',
       lookFor:
         'Practice checking a table or symbolic answer by differentiation on the interval where the original integral is defined.',

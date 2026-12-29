@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {evaluate} from '../../src/degree/mark'
+import {investigations} from '../../src/degree/investigations'
 import {weeks} from '../../src/degree/editions'
 import {papers} from '../../src/degree/papers'
 import type {Exercise} from '../../src/degree/types'
@@ -31,6 +32,12 @@ test('weekly problems accept equivalent units and diagnose the same mistakes aft
     for(const [i,q] of w.practice.entries())inspect(row.course+'/'+w.id+'/'+(i+1),q)
   }
 })
+test('investigation calculations and misconceptions survive unit conversions',async()=>{
+  for(const row of investigations){
+    const lab=await row.read()
+    for(const [i,q] of lab.tasks.entries())inspect(row.course+'/lab-'+row.week+'/'+(i+1),q)
+  }
+})
 test('exam questions preserve signed values and give consistent feedback in every offered unit',async()=>{
   for(const paper of papers){
     const p=await paper.read()
@@ -39,6 +46,7 @@ test('exam questions preserve signed values and give consistent feedback in ever
 })
 test('symbol meanings respect the requested physical quantity',()=>{
   for(const [text,unit,x] of [
+    ['3600 MJ','MW·h',1],['0.025 kg/kg','g/kg',25],['1.5 MWh','kWh',1500],
     ['1.25e−9 C','nC',1.25],['0.0000125 F','μF',12.5],['1.6e−19 coulomb','coulomb',1.6e-19],
     ['1.6e−19 J','eV',1.6/1.602176634],['32 F','°C',0],['0 C','K',273.15],
     ['2.5 kJ/mol','J/mol',2500],['100 mmol/L','mol/m³',100],['0.025 M/s','mmol/(L·s)',25],

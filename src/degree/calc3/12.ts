@@ -296,13 +296,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `6.4 · Green’s Theorem',
+      title: 'OpenStax Calculus Volume 3, §6.4 · Green’s Theorem',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem',
       lookFor:
         'Track which side of each boundary contains the region. Compare the circulation and outward-flux forms.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `6.5 · Divergence and Curl',
+      title: 'OpenStax Calculus Volume 3, §6.5 · Divergence and Curl',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl',
       lookFor:
         'Compute the three curl components and divergence separately before interpreting local rotation or expansion.',

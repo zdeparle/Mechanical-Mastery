@@ -301,19 +301,19 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `5.3 · Divergence and Integral Tests',
+      title: 'OpenStax Calculus Volume 2, §5.3 · Divergence and Integral Tests',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests',
       lookFor:
         'Sketch the rectangles just beyond the last retained index. Compare the two integral limits used for a remainder.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `5.4 · Comparison Tests',
+      title: 'OpenStax Calculus Volume 2, §5.4 · Comparison Tests',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests',
       lookFor:
         'Separate the hypotheses of direct and limit comparison, especially when the quotient tends to zero.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `5.6 · Ratio and Root Tests',
+      title: 'OpenStax Calculus Volume 2, §5.6 · Ratio and Root Tests',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests',
       lookFor:
         'Identify when a ratio simplifies factorials, when an nth root removes a power, and when the resulting limit decides nothing.',

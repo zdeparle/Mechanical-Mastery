@@ -304,13 +304,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `5.1 · Sequences',
+      title: 'OpenStax Calculus Volume 2, §5.1 · Sequences',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-1-sequences',
       lookFor:
         'Compare an oscillating bounded sequence with a monotone bounded one. Identify the hypothesis that proves convergence.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `5.2 · Infinite Series',
+      title: 'OpenStax Calculus Volume 2, §5.2 · Infinite Series',
       url: 'https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series',
       lookFor:
         'Rebuild each infinite sum from its finite partial sum. Check the first surviving and first omitted indices.',

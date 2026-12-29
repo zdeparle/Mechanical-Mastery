@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {weeks} from '../src/degree/editions'
+import {investigations} from '../src/degree/investigations'
 import {papers} from '../src/degree/papers'
 import type {Step} from '../src/degree/types'
 
@@ -25,6 +26,10 @@ for(const row of weeks){
   const examples=verify(row.title,groups.flat())
   if(row.course==='computing')assert(examples>=2,row.title)
   count+=examples
+}
+for(const row of investigations){
+  const lab=await row.read()
+  count+=verify(row.title,[...lab.context,...lab.tasks.flatMap(t=>t.solution),...lab.report.review])
 }
 for(const paper of papers){
   const {questions}=await paper.read()

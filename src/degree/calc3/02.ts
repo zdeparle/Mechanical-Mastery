@@ -304,13 +304,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `2.4 · The Cross Product',
+      title: 'OpenStax Calculus Volume 3, §2.4 · The Cross Product',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product',
       lookFor:
         'Connect the cross product orientation to the area and torque examples. Reverse one vector and inspect each sign.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `2.5 · Equations of Lines and Planes in Space',
+      title: 'OpenStax Calculus Volume 3, §2.5 · Equations of Lines and Planes in Space',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space',
       lookFor:
         'Compare the parametric line and point-normal plane forms. Check the cases in which no division is allowed.',

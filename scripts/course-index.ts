@@ -28,7 +28,7 @@ function steps(rows:Step[]){
     assert(step.text.trim());math(step.math)
     if(step.program){
       const {source,output,explain}=step.program
-      assert(source.trim()&&source.length<3000&&output.trim()&&output.length<170&&!output.includes('\n')&&explain.trim())
+      assert(source.trim()&&source.length<3000&&output.trim()&&output.length<=1200&&output.split('\n').length<=12&&output.split('\n').every(s=>s.length<=170)&&explain.trim())
       programs++
     }
   }
@@ -143,3 +143,51 @@ for(const [path,body] of [['src/degree/papers.ts',pages],['src/degree/topics.ts'
   else assert(readFileSync(path,'utf8')===body,'Assessment manifest needs npm run courses:index.')
 }
 console.log({openPapers:live.size,archivedPapers:issued.size-live.size,examQuestions:exercises-studyTasks,examEquations:equations-studyMath})
+
+// Investigations ship separately. The public index contains the title and
+// counts only, and a dynamic import for the case the learner actually opens.
+const cases:string[]=[],names=new Set<string>()
+let observations=0
+const countBefore=exercises,programsBefore=programs,mathBefore=equations
+const folder='src/degree/labs'
+for(const subject of readdirSync(folder,{withFileTypes:true})){
+  if(subject.isDirectory())assert(seen.has(subject.name),'Unknown lab subject '+subject.name)
+}
+for(const {id:course} of courses){
+  const dir=folder+'/'+course
+  if(!existsSync(dir))continue
+  const files=readdirSync(dir).filter(f=>f.endsWith('.ts')).sort()
+  assert.equal(files.length,4,course+' needs four investigations')
+  for(const f of files){
+    const path=dir+'/'+f
+    const week=f.slice(0,2)
+    assert(/^\d\d\.ts$/.test(f)&&Number(week)>0&&Number(week)<=(weeksCount.get(course)??0),path)
+    const item:import('../src/degree/labs/types').Investigation=(await import('../'+path)).default
+    const {title,question,predict,record:r,context,tasks,report,readings}=item
+    assert(title.trim()&&!names.has(title)&&question.trim()&&predict.trim(),path)
+    names.add(title)
+    assert(context.length>=2,path)
+    steps(context)
+    assert(r.title.trim()&&r.method.trim()&&r.columns.length>=2&&r.columns.length<=6,path)
+    assert(r.columns.every(c=>c.trim()&&!/^[=+@-]|[\r\n\t]/.test(c.trim()))&&new Set(r.columns).size===r.columns.length,path)
+    assert(r.rows.length>=5&&r.rows.length<=24,path)
+    for(const row of r.rows)assert(row.length===r.columns.length&&row.every(Number.isFinite),path)
+    observations+=r.rows.length
+    assert(tasks.length>=3&&tasks.length<=5&&tasks.some(q=>q.kind==='choice')&&
+      tasks.filter(q=>q.kind==='number').length>=2&&tasks.some(q=>q.kind==='number'&&q.slips?.length),path)
+    const questions=tasks.map(q=>exercise(q))
+    assert(report.title&&report.brief&&report.deliverables.length>=2&&report.review.length>=3,path)
+    steps(report.review)
+    assert(readings.length&&readings.every(r=>r.title.trim()&&r.lookFor.trim()&&new URL(r.url).protocol==='https:'),path)
+    // A new reading URL or feedback edit should not wipe a student's report.
+    const content=[question,predict,context,r,questions,report.brief,report.deliverables]
+    const edition=createHash('sha256').update(text(content)).digest('hex').slice(0,12)
+    const fields={course,week,title,edition,rows:r.rows.length,tasks:tasks.length}
+    cases.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./labs/"+course+'/'+week+"').then(m=>m.default)},")
+  }
+}
+const sampleIndex="// Generated from the supplied-data investigations.\nimport type {InvestigationEntry} from './labs/types'\nexport const investigations:InvestigationEntry[]=[\n"+cases.join('\n')+'\n]\n'
+const caseFile='src/degree/investigations.ts'
+if(process.argv.includes('--write'))writeFileSync(caseFile,sampleIndex)
+else assert.equal(readFileSync(caseFile,'utf8'),sampleIndex,'Run npm run courses:index to refresh the investigations.')
+console.log({investigations:cases.length,observations,labTasks:exercises-countBefore,labPrograms:programs-programsBefore,labEquations:equations-mathBefore})

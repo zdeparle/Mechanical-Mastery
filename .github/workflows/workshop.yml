@@ -14,7 +14,8 @@ jobs:
     # This project uses the free standard runner for a public repository.
     if: github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Keep the full three-engine run together as the published course library grows.
+    timeout-minutes: 40
     env:
       CI: true
     steps:

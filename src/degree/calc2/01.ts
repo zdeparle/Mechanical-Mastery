@@ -301,7 +301,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `3.1 · Integration by Parts',
+      title: 'OpenStax Calculus Volume 2, §3.1 · Integration by Parts',
       url: 'https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts',
       lookFor:
         'Trace the product rule into the definite formula. Cover each choice of u and dv and make your own before reading on.',

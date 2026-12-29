@@ -293,13 +293,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `4.7 · Maxima/Minima Problems',
+      title: 'OpenStax Calculus Volume 3, §4.7 · Maxima/Minima Problems',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems',
       lookFor:
         'Follow a closed-region example through the interior, edges and corner checks. Distinguish existence from local classification.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `4.8 · Lagrange Multipliers',
+      title: 'OpenStax Calculus Volume 3, §4.8 · Lagrange Multipliers',
       url: 'https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers',
       lookFor:
         'Check why a nonzero constraint gradient matters and compare solutions of the multiplier equations with the original constraint.',

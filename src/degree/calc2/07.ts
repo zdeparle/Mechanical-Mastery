@@ -316,13 +316,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `2.5 · Physical Applications',
+      title: 'OpenStax Calculus Volume 2, §2.5 · Physical Applications',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-5-physical-applications',
       lookFor:
         'Contrast layer lift distance with pressure depth. In each setup, identify the units of the differential contribution.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `2.6 · Moments and Centers of Mass',
+      title: 'OpenStax Calculus Volume 2, §2.6 · Moments and Centers of Mass',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-6-moments-and-centers-of-mass',
       lookFor: 'Trace the midpoint of a thin strip into its first moment and check the reference axis.',
     },

@@ -290,13 +290,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `6.7 · Stokes’ Theorem',
+      title: 'OpenStax Calculus Volume 3, §6.7 · Stokes’ Theorem',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem',
       lookFor:
         'Compare an oriented spanning disk with a curved surface sharing its boundary. Check signs with the right-hand rule.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `6.8 · The Divergence Theorem',
+      title: 'OpenStax Calculus Volume 3, §6.8 · The Divergence Theorem',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem',
       lookFor:
         'Identify the closed volume, including any excluded interior surface, before replacing flux by the volume integral.',

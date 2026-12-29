@@ -19,6 +19,18 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Data investigations and the sixth term',
+    changes:[
+      ['/courses#investigations','Choose an investigation','Make a prediction, work with a synthetic data set and write a report. Save the observations as a CSV or compare a fitted line with rows you held back.'],
+      ['/courses/calc2/lab-01','How much energy is in one pulse?','Integrate a power model and check it against the energy counter. Decide how much of the answer depends on what happened between readings.'],
+      ['/courses/physics1/lab-02','Is the bead slowing down?','Use a stripe on the wall to separate the motion of a bead from the motion of a camera. Predict the last two frames.'],
+      ['/courses?term=6&week=14','Release the reversing drive','The cold tracking test passed. Calculate what happens to the drive when it reaches operating temperature.'],
+      ['/courses/heat/14','Qualify a sealed enclosure','The cabinet changes the air speed around a camera controller. Find the power that the electronics can dissipate under the new conditions.'],
+      ['/courses/practice/14','Review an investment','Check whether the proposed upgrade meets its service requirements before ranking it by cost.'],
+      ['/courses/energy/14','Which boiler must stay?','Divide the campus load between steam and hot water. Price a heat pump and check how much backup the campus needs during a winter outage.']
+    ]
+  },
+  {
     title:'Five terms of engineering coursework',
     changes:[
       ['/courses?term=5&week=14','Study a cooling loop from four perspectives','Compare the two branch flows, verify pump efficiency, specify a reducer and judge the manufacturing evidence for a bearing carrier.'],
@@ -281,6 +293,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.courseInvestigations&&<p><Link href="/courses#investigations">Data investigations</Link> include {v.counts.courseInvestigations} studies across {v.counts.investigationSubjects} subjects. They contain {v.counts.investigationRows} rows of synthetic observations, {v.counts.investigationTasks} analysis problems and one written report per study.</p>}
       {!!v.counts.courseMidterms&&<p>{v.counts.fullSequences} subjects have all 14 weeks open. <Link href="/courses#exams">Course assessments</Link> include {v.counts.courseMidterms} midterm forms and {v.counts.courseFinals} final forms with {v.counts.courseExamQuestions} questions in total.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
       {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}

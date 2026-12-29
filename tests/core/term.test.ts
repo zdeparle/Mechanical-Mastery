@@ -28,7 +28,7 @@ test('all 112 timetable views point once to each available unit and current pape
   assert.deepEqual(forms.sort(),papers.filter(p=>p.current).map(p=>p.course+'/'+p.id).sort())
   for(const query of ['term=0&week=15','term=3e0&week=-1','term=-3&week=+6','term=9&week=NaN'])
     assert.deepEqual(readTerm(new URLSearchParams(query)),{term:1,week:1})
-  for(const t of [1,2,3,4,5])assert.equal(connections[t].length,weeksInTerm)
+  for(const t of [1,2,3,4,5,6])assert.equal(connections[t].length,weeksInTerm)
   for(const rows of Object.values(connections))for(const [title,prompt,solution] of rows){
     assert(title.trim()&&prompt.length>=60&&solution.length>=50,title)
   }

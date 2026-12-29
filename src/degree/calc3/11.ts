@@ -290,17 +290,17 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `6.1 · Vector Fields',
+      title: 'OpenStax Calculus Volume 3, §6.1 · Vector Fields',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields',
       lookFor: 'Compare the displacement along a prescribed path with the direction supplied by a field.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `6.2 · Line Integrals',
+      title: 'OpenStax Calculus Volume 3, §6.2 · Line Integrals',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals',
       lookFor: 'Identify the scalar speed factor in one integral and the signed dot product in the other.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `6.3 · Conservative Vector Fields',
+      title: 'OpenStax Calculus Volume 3, §6.3 · Conservative Vector Fields',
       url: 'https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields',
       lookFor:
         'Check the domain before declaring path independence. Practice recovering the unknown function in a partial antiderivative.',

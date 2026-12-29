@@ -98,14 +98,14 @@ export default {
     brief:'A probe passes a spherical moon tangentially at a center distance of 2400 km. The moon has radius 1500 km and μ = 2.40 × 10¹² m³/s². Command a speed from 880 through 940 m/s in whole meters per second. The actual speed differs by at most 5 m/s. The probe must stay at least 120 km above the surface. Treat the initial position and direction as exact and neglect other forces.',
     deliverables:[
       'For an exact speed of 900 m/s, decide which turning point this is. Find the opposite radius, altitude, speed and elapsed time to that point.',
-      'Derive how the minimum radius varies with the initial tangential speed in the allowed band. Does a 900 m/s command guarantee the required altitude under the stated error?',
+      'Derive the formal periapsis radius for the allowed speed band. Check whether every predicted turning point is outside the moon. Does a 900 m/s command guarantee the required altitude under the stated error?',
       'Choose the smallest permissible command that does. Quantify the remaining worst-case altitude margin and name one model uncertainty that could consume it.',
     ],
     review:[
       {text:'The local circular speed is 1000 m/s. Even the largest possible launch is slower. With zero radial speed, gravity curves the path inward more sharply than a circle at this radius would require. The initial point is apoapsis.'},
       {text:'Let rₐ be 2400 km and q the actual speed divided by 1000 m/s. Use energy at apoapsis and the sum of turning radii.',math:String.raw`a=\frac{r_a}{2-q^2},\qquad r_p=r_a\frac{q^2}{2-q^2}`},
       {text:'At 900 m/s, a ≈ 2016.81 km and rₚ ≈ 1633.61 km. The altitude is 133.61 km. Conservation of angular momentum gives about 1322.22 m/s. Half the elliptical period gives about 5808 s to periapsis.'},
-      {text:'The radius increases with q throughout this positive band. At 895 m/s the minimum altitude is about 103.42 km. A 900 m/s command therefore fails the worst-case test.'},
+      {text:'The formal periapsis radius increases with q throughout this positive band. The lowest possible actual speed, 875 m/s, gives 1488.61 km. The probe would hit the 1500 km surface before reaching that mathematical turning point. At 895 m/s the minimum altitude is about 103.42 km. A 900 m/s command therefore fails the worst-case test.'},
       {text:'Solve for the actual speed that gives rₚ = 1620 km. It is 897.7584 m/s. Add the 5 m/s error allowance and round up to 903 m/s. At the low endpoint of 898 m/s the altitude is about 121.46 km, leaving only 1.46 km. A radial velocity error or a larger local surface radius could reduce that margin.'},
     ],
   },

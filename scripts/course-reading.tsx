@@ -1,5 +1,8 @@
 import katex from 'katex'
 import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
+import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
+import {labUrl,investigationFor} from '../src/degree/labs/record'
+import {Observations,DataDownload} from '../src/degree/labs/Table'
 import {weeks} from '../src/degree/editions'
 import type {Step,Week} from '../src/degree/types'
 import type {WeekEntry} from '../src/degree/mark'
@@ -25,6 +28,10 @@ export function CatalogReading(){
   </>
 }
 
+function CaseLink({course,week}:{course:string,week:string}){
+  const item=investigationFor(course,week)
+  return item?<a href={labUrl(item)}>Investigation · {item.title}</a>:null
+}
 export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
   return <>
     <a href="/courses">All courses</a>
@@ -33,6 +40,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
       <small>Week {r.id} · {r.problems.length} problems</small>
       <h2><a href={href(c.id,r.id)}>{r.title}</a></h2><p>{r.question}</p>
+      <CaseLink course={c.id} week={r.id}/>
     </div>)}
     <p>Enable JavaScript to keep your work, compare attempts and sit an exam.</p>
   </>
@@ -50,7 +58,7 @@ function Steps({rows}:{rows:Step[]}){
     {p&&<div className="program stack">
       <p className="mini">Python 3</p>
       <pre className="scroll" tabIndex={0} aria-label="Python example"><code>{p.source}</code></pre>
-      <details className="stack-tight"><summary>Check the printed line</summary><samp>{p.output}</samp><p>{p.explain}</p></details>
+      <details className="stack-tight"><summary>{p.output.includes('\n')?'Check the printed output':'Check the printed line'}</summary><samp>{p.output}</samp><p>{p.explain}</p></details>
     </div>}
   </div>)}</div>
 }
@@ -63,6 +71,7 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
     </header>
     <nav className="actions" aria-label="In this week">
       <a href="#examples">Worked examples</a><a href="#problems">Problem set</a>
+      <CaseLink course={course.id} week={w.id}/>
       <a href="#assignment">Take-home assignment</a><a href="#readings">Further reading</a>
     </nav>
     <section className="stack head-rule">
@@ -106,5 +115,50 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
       <a href={href(course.id)}>Syllabus</a>
       {next&&<a href={href(course.id,next.id)}>Next week · {next.title}</a>}
     </nav>
+  </article>
+}
+
+export function LabReading({row,course,lab}:{row:InvestigationEntry,course:Course,lab:Investigation}){
+  return <article className="flow degree static-course">
+    <header className="stack">
+      <a href={href(row.course,row.week)}>{course.title} / Week {row.week}</a>
+      <p className="mini">Investigation · {row.rows} synthetic observations</p>
+      <h1>{lab.title}</h1><p className="lead">{lab.question}</p>
+    </header>
+    <section className="stack head-rule" id="prediction"><h2>Before you look</h2><p>{lab.predict}</p></section>
+    <details>
+      <summary>Open the model and observations</summary>
+      <div className="flow">
+        <section id="model"><h2>Model and assumptions</h2><Steps rows={lab.context}/></section>
+        <section id="record" className="stack head-rule">
+          <h2>{lab.record.title}</h2><p>{lab.record.method}</p>
+          <DataDownload row={row} r={lab.record}/>
+          <div className="scroll" role="region" tabIndex={0} aria-label="Recorded values"><Observations r={lab.record} print/></div>
+        </section>
+        <section id="problems" className="stack">
+          <h2>Analysis</h2>
+          {lab.tasks.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
+            <h3>Problem {i+1}</h3><p>{q.prompt}</p>
+            {q.math&&<Formula value={q.math}/>}
+            {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{q.options.map(o=><li key={o.text}>{o.text}</li>)}</ol>}
+            <details><summary>Hint</summary><p>{q.hint}</p></details>
+            <details><summary>Show solution</summary>
+              <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
+              <Steps rows={q.solution}/><p>{q.check}</p>
+            </details>
+          </section>)}
+        </section>
+        <section className="stack head-rule" id="report">
+          <h2>{lab.report.title}</h2><p>{lab.report.brief}</p>
+          <ol>{lab.report.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
+          <details><summary>Review my reasoning</summary><Steps rows={lab.report.review}/></details>
+        </section>
+        <section id="readings" className="stack head-rule">
+          <h2>Further reading</h2>
+          {lab.readings.map(r=><div key={r.url} className="stack-tight"><a href={r.url} rel="noreferrer">{r.title}</a><p>{r.lookFor}</p></div>)}
+        </section>
+      </div>
+    </details>
+    <a href={href(course.id)}>Course syllabus</a>
   </article>
 }

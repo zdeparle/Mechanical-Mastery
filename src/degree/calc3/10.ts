@@ -292,7 +292,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `5.6 · Calculating Centers of Mass and Moments of Inertia',
+      title: 'OpenStax Calculus Volume 3, §5.6 · Calculating Centers of Mass and Moments of Inertia',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia',
       lookFor:
         'Compare the mass center with the geometric centroid, then track the squared distance to each axis in the inertia integrals.',

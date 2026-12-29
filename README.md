@@ -12,6 +12,8 @@ Try [the first Python lesson](https://mechanical-mastery-git-rebuild-785528-zach
 
 To work on paper, open a week and select **Print blank worksheet**. To find a worked example, search the [course index](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#sequence) by concept or machine. The public reading pages include the assignments and examples even when JavaScript is unavailable.
 
+Try a [data investigation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses#investigations). Predict how a moving camera will affect a measured trajectory, reserve observations to test the prediction and save a report. The [course guide](docs/degree.md#working-with-supplied-data) explains how to fit a line, download the synthetic data or work on paper.
+
 ## Run the workshop
 
 Use Node 24 and npm. A clean installation uses the committed lockfile.

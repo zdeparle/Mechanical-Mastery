@@ -307,22 +307,22 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `2.1 · Areas between Curves',
+      title: 'OpenStax Calculus Volume 2, §2.1 · Areas between Curves',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-1-areas-between-curves',
       lookFor: 'Find every intersection and mark where the upper boundary changes.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `2.2 · Determining Volumes by Slicing',
+      title: 'OpenStax Calculus Volume 2, §2.2 · Determining Volumes by Slicing',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-2-determining-volumes-by-slicing',
       lookFor: 'Compare cross sections of the same base with different prescribed shapes.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `2.3 · Cylindrical Shells',
+      title: 'OpenStax Calculus Volume 2, §2.3 · Cylindrical Shells',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-3-volumes-of-revolution-cylindrical-shells',
       lookFor: 'Identify the radius and height separately, especially for an offset axis.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `2.4 · Arc Length and Surface Area',
+      title: 'OpenStax Calculus Volume 2, §2.4 · Arc Length and Surface Area',
       url: 'https://openstax.org/books/calculus-volume-2/pages/2-4-arc-length-of-a-curve-and-surface-area',
       lookFor:
         'Follow the chord length into the formula for a surface of revolution. Check which end faces need separate treatment.',

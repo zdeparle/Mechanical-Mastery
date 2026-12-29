@@ -285,7 +285,7 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `5.7 · Change of Variables in Multiple Integrals',
+      title: 'OpenStax Calculus Volume 3, §5.7 · Change of Variables in Multiple Integrals',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals',
       lookFor:
         'Verify the direction of the Jacobian in each substitution and identify where one-to-one coverage is needed.',

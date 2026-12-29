@@ -306,19 +306,19 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `7.3 · Polar Coordinates',
+      title: 'OpenStax Calculus Volume 2, §7.3 · Polar Coordinates',
       url: 'https://openstax.org/books/calculus-volume-2/pages/7-3-polar-coordinates',
       lookFor:
         'Compare positive and negative radius labels and trace a rose through one complete physical traversal.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `7.4 · Area and Arc Length in Polar Coordinates',
+      title: 'OpenStax Calculus Volume 2, §7.4 · Area and Arc Length in Polar Coordinates',
       url: 'https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates',
       lookFor:
         'Separate the sector-area derivation from the parametric length derivation. The derivative of radius enters only the latter.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `7.5 · Conic Sections',
+      title: 'OpenStax Calculus Volume 2, §7.5 · Conic Sections',
       url: 'https://openstax.org/books/calculus-volume-2/pages/7-5-conic-sections',
       lookFor:
         'Relate eccentricity and the focus-to-directrix distance to the coefficients of a polar conic.',

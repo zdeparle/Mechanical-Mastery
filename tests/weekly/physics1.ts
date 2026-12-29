@@ -143,6 +143,8 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '11':()=>{
    const mu=2.4e12,r=2.4e6
    const peri=(v:number)=>root(x=>.5*(r*v/x)**2-mu/x-.5*v*v+mu/r,1e6,2.2e6)
+   assert(peri(875)<1500e3)
+   near(peri(875)/1000,1488.61,.005)
    near(peri(900),1633613.445,.0005)
    near(peri(895)/1e3-1500,103.42,.005)
    near(peri(898)/1e3-1500,121.46,.005)
@@ -153,6 +155,10 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '12':()=>{
    const c=4*log(2)/.4,k=2*(c*c/16+(5*PI)**2)
    const amp=(f:number)=>1e3/hypot(k-2*(2*PI*f)**2,c*2*PI*f)
+   const tuned=(damping:number)=>1e3/(damping*5*PI)
+   near(tuned(c),9.18448,.000005)
+   assert(tuned(c)<9.7)
+   near(root(d=>tuned(d)-9.7,6,7),6.5631,.00005)
    near(amp(2.5),9.1705,.00005)
    const fpeak=root(f=>amp(f+1e-6)-amp(f-1e-6),2.4,2.6)
    near(fpeak,2.48474,.000005);near(amp(fpeak),9.1845,.00005)

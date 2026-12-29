@@ -1,4 +1,6 @@
 import {courses,findCourse,href} from './catalog'
+import {investigations} from './investigations'
+import {labUrl} from './labs/record'
 import {topics} from './topics'
 
 type Topic={course:string,href:string,title:string,caption:string,words:string[],order:number}
@@ -9,6 +11,24 @@ const aliases:Record<string,string>={
   computing:'python python3 programming',graphics:'cad gd t drafting engineering drawing',
   linear:'matrices matrix algebra',solids:'strength of materials solid mechanics mechanics of solids',
   diffeq:'differential equations diff eq odes',fluids:'fluid dynamics',fea:'fem finite elements',
+  heat:'heat transfer thermal engineering mass transport',practice:'economics engineering ethics engineering economy',
+  energy:'energy systems thermal engineering power plants HVAC heating cooling',
+  'energy/01':'load duration capacity factor operating profile','energy/02':'HHV LHV combustion air fuel ratio',
+  'energy/03':'exergy destruction availability lost work','energy/04':'compressor maps turbine efficiency operating point',
+  'energy/05':'Brayton gas turbine cycle','energy/06':'Rankine steam cycle bleed fraction',
+  'energy/07':'HRSG heat recovery steam generator','energy/08':'CHP combined heat power',
+  'energy/09':'refrigeration evaporator throttle COP subcooling','energy/10':'heat pump COP seasonal bins balance point',
+  'energy/11':'HVAC psychrometrics dew point humidity ratio condensate','energy/12':'TES ice storage chilled water',
+  'energy/13':'district heating pump affinity laws','energy/14':'district heating steam plant electrification',
+  'heat/02':'critical insulation radius Fourier law contact resistance','heat/03':'heat generation finite difference method',
+  'heat/04':'extended surface fin efficiency','heat/05':'Biot number thermal time constant',
+  'heat/06':'Fourier number semi infinite transient conduction','heat/07':'Nusselt number Prandtl laminar external flow',
+  'heat/08':'constant wall flux temperature entrance length','heat/09':'Rayleigh Grashof Richardson numbers',
+  'heat/10':'Stefan Boltzmann emissivity view factor','heat/11':'boiling critical heat flux film condensation',
+  'heat/12':'LMTD NTU counterflow exchanger effectiveness','heat/13':'Fick diffusion Schmidt Sherwood number',
+  'practice/03':'net present value NPV','practice/05':'incremental internal rate of return IRR',
+  'practice/09':'EVPI expected value perfect information','practice/11':'life cycle assessment LCA',
+  'practice/12':'CPM critical path','practice/13':'conflict of interest ethics',
   circuits:'circuit analysis electronics fundamentals',
   'circuits/02':'KCL KVL Kirchhoff','circuits/04':'Thevenin Norton equivalents','circuits/06':'time constant RC RL',
   'circuits/07':'RLC damping','circuits/08':'rms reactance impedance','circuits/09':'low pass Bode cutoff filters',
@@ -58,6 +78,14 @@ for(const [id,number,title,question,headings,examples,assignment] of topics){
   headings.forEach((heading,i)=>append('#idea-'+(i+1),label+' · Reading',heading,[heading,title,wordsFor(id)]))
   examples.forEach((example,i)=>append('#example-'+(i+1),label+' · Example',example,[example,title,wordsFor(id)]))
   append('#assignment',label+' · Assignment',assignment,[assignment,title,wordsFor(id)])
+}
+for(const r of investigations){
+  const subject=findCourse(r.course)!
+  indexed.push({course:r.course,href:labUrl(r),title:r.title,caption:subject.title+' · Week '+r.week+' · Investigation',
+    words:[clean(r.title),'investigation data lab',clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
+}
+function openingTitle(course:string,week:string){
+  return topics.find(([id,w])=>course===id&&week===w)?.[2]??''
 }
 function matches(layer:string,word:string){
   // In particular, "Physics I" must not also match "Physics II".

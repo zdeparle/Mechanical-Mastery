@@ -274,18 +274,18 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 3, `2.7 · Cylindrical and Spherical Coordinates',
+      title: 'OpenStax Calculus Volume 3, §2.7 · Cylindrical and Spherical Coordinates',
       url: 'https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates',
       lookFor:
         'Translate a point between the two angle conventions and verify the sign of its vertical component.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `5.4 · Triple Integrals',
+      title: 'OpenStax Calculus Volume 3, §5.4 · Triple Integrals',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals',
       lookFor: 'Look at the base projection implied by each order of integration.',
     },
     {
-      title: 'OpenStax Calculus Volume 3, `5.5 · Triple Integrals in Cylindrical and Spherical Coordinates',
+      title: 'OpenStax Calculus Volume 3, §5.5 · Triple Integrals in Cylindrical and Spherical Coordinates',
       url: 'https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates',
       lookFor:
         'Follow the cylindrical and spherical scale factors and confirm the angle names before comparing formulas.',

@@ -98,18 +98,19 @@ export default {
   ],
   assignment:{
     title:'Challenge a fitted vibration model',
-    brief:'A stage of known moving mass 2.00 kg rings freely after a tap. Three successive positive crest heights measured from equilibrium are 12.0, 6.00 and 3.00 mm at times 0.10, 0.50 and 0.90 s. Fit a single linear spring and viscous damper. In a separate fixed-base trial a sinusoidal 1.00 N peak force at 2.50 Hz produces a measured steady amplitude of 10.0 ± 0.3 mm. Treat the mass, decay record, drive force and frequency as exact in this model check. Treat the amplitude uncertainty as a hard bound.',
+    brief:'A stage of known moving mass 2.00 kg rings freely after a tap. Three successive positive crest heights measured from equilibrium are 12.0, 6.00 and 3.00 mm at times 0.10, 0.50 and 0.90 s. Fit a single linear spring and viscous damper. In a separate trial on a nominally fixed base, a sinusoidal 1.00 N peak force at 2.50 Hz produces a steady displacement whose fundamental component relative to the laboratory has peak amplitude of 10.0 ± 0.3 mm. Treat the mass, decay record, drive force and frequency as exact in this model check. Treat the amplitude uncertainty as a hard bound.',
     deliverables:[
       'Infer decay rate, damped and undamped angular frequencies, stiffness, damping coefficient and damping ratio. Show which data would still be insufficient without a known mass.',
       'Calculate the direct-force displacement peak frequency, the predicted amplitude there and the amplitude at the measured drive frequency.',
-      'Decide whether the second trial fits the first model. Give two candidate explanations and a further measurement that could help distinguish them.',
+      'Decide whether the second trial fits the first model. Could changing only the linear stiffness close the gap? Give two other explanations and a measurement that could distinguish them.',
     ],
     review:[
       {text:'Each 0.400 s period halves the crest. Thus σ = ln 2/0.400 = 1.73287 s⁻¹ and ωd = 2π/0.400 = 15.70796 rad/s. Adding the squared decay rate to the squared damped frequency gives ωₙ ≈ 15.80326 rad/s.'},
       {text:'The model gives k ≈ 499.486 N/m, c ≈ 6.93147 N·s/m and ζ ≈ 0.10965. Free motion alone determines ratios k/m and c/m. Scaling all three parameters together would preserve it.'},
       {text:'The direct-force displacement peak is at about 2.48474 Hz with amplitude 9.1845 mm. At 2.50 Hz the predicted amplitude is 9.1705 mm. Round after evaluating the difference k − mΩ².'},
       {text:'The measurement interval is 9.7 to 10.3 mm. Even the fitted model’s maximum at this force lies below the interval, so a slight frequency mismatch alone cannot explain it. This conclusion depends on the stipulated exact inputs.'},
-      {text:'An amplitude-dependent stiffness or a moving support could change the result. Measure support motion while repeating the test at several force amplitudes. A fixed linear model predicts proportional stage amplitude at a fixed frequency. Record phase as an additional independent check.'},
+      {text:'Even tuning the spring to cancel the inertial term leaves the damping term. At 2.50 Hz the greatest possible amplitude for any linear stiffness is 1/(6.93147 × 5π) m, about 9.18448 mm. To reach 9.7 mm by changing the damper and retuning the spring would require c ≤ 1/(0.0097 × 5π) ≈ 6.5631 N·s/m.'},
+      {text:'The effective damping could be smaller under continuous drive, or base vibration could supply an additional input. Measure base and stage motion relative to the same laboratory reference, including phase relative to the force. If base motion is negligible, compare decay rates across amplitudes and test whether the fitted damping predicts the measured phase.'},
     ],
   },
   readings:[

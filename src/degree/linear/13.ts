@@ -268,7 +268,7 @@ export default {
       lookFor: 'Compare exact, least-squares and minimum-norm recovery.',
     },
     {
-      title: 'MIT 18.06 · Principal component analysis, `7.4',
+      title: 'MIT 18.06 · Principal component analysis, §7.4',
       url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4d876a9159e32543eb0d73b4d4382f4c_MIT18_06S10ZoomNotes.pdf#page=52',
       lookFor:
         'Locate the centering step and connect the principal directions to variance and low-rank approximation.',

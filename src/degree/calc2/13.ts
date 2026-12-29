@@ -309,13 +309,13 @@ export default {
   },
   readings: [
     {
-      title: 'OpenStax Calculus Volume 2, `6.1 · Power Series and Functions',
+      title: 'OpenStax Calculus Volume 2, §6.1 · Power Series and Functions',
       url: 'https://openstax.org/books/calculus-volume-2/pages/6-1-power-series-and-functions',
       lookFor:
         'Find the center, establish the open interval first, then evaluate each candidate endpoint in the original sum.',
     },
     {
-      title: 'OpenStax Calculus Volume 2, `6.2 · Properties of Power Series',
+      title: 'OpenStax Calculus Volume 2, §6.2 · Properties of Power Series',
       url: 'https://openstax.org/books/calculus-volume-2/pages/6-2-properties-of-power-series',
       lookFor:
         'Trace the index shift when differentiating. Compare the radius with the full convergence interval after integration.',
