@@ -100,7 +100,7 @@ export default {
       check:'A change to stakeholder priorities may justify revisiting weights. Document it separately from the arrival of another design.',
     }},
     {week:'07',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A candidate carousel must index through 45° and report ready within 1.20 s. The average speed over the moving interval is bounded between 50 and 65 degrees per second, including acceleration. Release and latch actions add at most 0.17 s and a separate verification dwell adds 0.16 s. Assume these actions are serial and the adverse limits can occur together. What is the signed guaranteed margin in milliseconds, defined as limit minus worst duration?',
       label:'Time margin', unit:'ms', value:-30, abs:0.1,
       slips:[

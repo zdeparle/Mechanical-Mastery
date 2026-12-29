@@ -6,6 +6,22 @@ export default {
   question:'Two grains carry the same axial stress. Why does one start to slip while its neighbor still responds elastically?',
   goals:['Resolve a uniaxial stress onto a candidate slip system.','Explain how obstacles affect the motion of dislocations.','Fit and test a grain-size strengthening law in consistent units.'],
   needs:['Unit vectors and dot products.','Normal and shear traction on a cut.'],workshop:'05-04',
+  onPaper: {
+    after: 'Use a grain-size correlation as a fit',
+    title: 'Inferring grain size from two coupons',
+    ask: 'Can both readings be explained by a positive, finite grain size? A teaching fit gives yield stress σ = 120 + 300/√d with σ entered in MPa and grain size d in μm. Two coupons read 150 and 90 MPa. Treat the readings as exact for this algebraic check.',
+    steps: [
+      {
+        text: 'Isolate the inverse square root and keep its sign restriction. At every finite positive size the model predicts a stress above its intercept.',
+        math: '\\frac1{\\sqrt d}=\\frac{\\sigma-120}{300}>0',
+      },
+      {
+        text: 'At 150 MPa the right side is 0.10. Inverting gives √d = 10 and d = 100 μm. At 90 MPa the right side is −0.10, which admits no physical size under this model.',
+      },
+    ],
+    verify:
+      'Squaring too early produces 100 μm for both coupons. Substitution gives 150 MPa in both cases. The lower reading calls for a check of the fit and test conditions before inferring grain size.',
+  },
   sections:[
     s('Cut the crystal on a slip plane',
       t('Slip changes the relative position of neighboring parts of a crystal along a direction in a plane. Let the load direction be e, the plane normal n and the slip direction s, each a unit vector. A valid slip direction lies in the plane, so n and s are perpendicular.'),

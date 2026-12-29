@@ -6,6 +6,23 @@ export default {
   question:'A coil draws 2 A from a 24 V sinusoidal source. Why can the meter report less than 48 W of heating?',
   goals:['Convert a sinusoid to an RMS phasor with a declared phase reference.','Use complex impedance to solve a steady series circuit.','Separate average power from apparent and reactive power.'],
   needs:['Complex arithmetic, trigonometric averages and derivatives.','Capacitor and inductor laws.'],workshop:'02-03',
+  onPaper: {
+    after: 'Can a wattmeter distinguish a leading current from a lagging one?',
+    title: 'Identify a sealed series load',
+    ask: 'Can voltage, current and real power identify the reactive element? A sealed load contains a resistor in series with either an ideal capacitor or an ideal inductor. At 600 rad/s it draws 2 A RMS from 26 V RMS and absorbs 20 W. Decide what is identifiable before using a further observation that current lags voltage.',
+    steps: [
+      {
+        text: 'The resistor absorbs all of the real power. The voltage and current magnitudes give the length of the impedance phasor.',
+        math: 'R=\\frac{20}{2^2}=5\\ \\Omega,\\qquad |Z|=\\frac{26}{2}=13\\ \\Omega',
+      },
+      {
+        text: 'Both possible signs of the reactance fit those readings. Current lag selects the positive sign and therefore the inductive model.',
+        math: '\\begin{aligned}X&=\\pm\\sqrt{13^2-5^2}=\\pm12\\ \\Omega\\\\L&=\\frac{12}{600}\\ \\mathrm H=20\\ \\mathrm{mH}\\end{aligned}',
+      },
+    ],
+    verify:
+      'A capacitor of 1/(600 × 12) F, about 139 μF, would give the opposite phase sign at the same current and power. A change in frequency could distinguish the two models independently.',
+  },
   sections:[
     s('Separate the oscillation from the amplitude',
       t('In sinusoidal steady state, a linear time-invariant circuit driven at one angular frequency responds at that same frequency once natural transients have decayed. Use cosine as the reference and let j² = −1. The real part of a rotating complex quantity reconstructs the physical signal.'),

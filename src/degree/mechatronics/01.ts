@@ -70,7 +70,7 @@ export default {
         {text:'Eighty millimeters per second is 80 micrometers per millisecond.'},
         {text:'Multiplying by 0.45 ms bounds the displacement by 36 μm.'},
       ],check:'A reversal can reduce the magnitude of the net displacement. Total distance traveled still cannot exceed 36 μm in this interval.'},
-    {kind:'number',label:'Remaining error allowance',unit:'μm',value:12,abs:0.05,slips:[
+    {kind:'number',label:'Remaining error allowance',unit:'μm',value:12,abs:0,context:'length limit',slips:[
         {value:48,feedback:'This is the amount already committed before adding reading error.'},
       ],prompt:'An inclusive tracking limit is 60 μm. Charge worst-case magnitudes of 13 μm for feedback error, 18 for compliance, 7 for calibration and 10 for sample age. How much remains for reading error?',hint:'The terms are deterministic bounds with no guaranteed cancellation.',
       solution:[

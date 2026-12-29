@@ -108,7 +108,7 @@ export default {
       check:'The exact decay remains positive. A stable numerical sequence can still oscillate across a physical boundary when the step is too large.',
     }},
     {week:'02',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'The Python lists t = [0, 2, 5, 6, 10] in milliseconds and x = [0, 6, 15, 11, 21] in millimeters describe observed positions. A routine forms the signed secant velocity on each consecutive pair. It tags each pair at its time midpoint. At what timestamp does the largest secant velocity magnitude occur?',
       label:'Timestamp of largest speed magnitude', unit:'ms', value:5.5, abs:0.006,
       slips:[

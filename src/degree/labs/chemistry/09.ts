@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import {reported} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
@@ -36,7 +37,7 @@ export default {
     ],
   },
   tasks: [
-    reported(num(
+    withWords(reported(num(
       'Using the corrected run 1 endpoints, estimate the first-order constant in reciprocal seconds.',
       'First-order constant',
       's⁻¹',
@@ -56,7 +57,7 @@ export default {
           'A signal blank survives even when no tracer remains. Subtract 20 mV before evaluating the ratio.',
         ],
       ],
-    ),'nonperiodic rate'),
+    ),'nonperiodic rate')),
     num(
       'Fit the second-order constant to the same endpoints, using mol/L in the reciprocal law.',
       'Second-order constant',

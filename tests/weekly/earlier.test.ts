@@ -62,7 +62,8 @@ test('issued papers retain their original numerical keys and choice indices acro
   assert(old.length>=135)
   for(const pub of old){
     const prior=await pub.read()
-    const rotation=rotations.find(r=>r.id===pub.course+'/'+pub.id)
+    // The paper after the question rotation can itself be archived for written units.
+    const rotation=rotations.find(r=>r.id===pub.course+'/'+pub.id&&r.after!==pub.edition)
     const now=await current.find(r=>r.course===pub.course&&r.id===pub.id)!.read()
     assert.equal(prior.questions.length,now.questions.length)
     for(const [i,{task:q,week}] of prior.questions.entries()){

@@ -50,7 +50,7 @@ export default {
       ['Final acceptance of the facsimile workflow.','The user outcome remains untested.'],['Conditional detailed design with a named legibility test.','The timing analysis can justify further work while the reader question stays open.'],['Set the timing result aside until readers are tested.','Different evidence supports different decisions.']],1,'Identify the scope of this review.',[
       t('The reader result could reopen concept selection. Place it before a commitment that depends on the camera.')],'An open item needs a decision consequence.'),
     num('A receiver accepts 510 lines/s against a required 480 lines/s. Report spare rate as a percentage of receiver capacity.','Spare capacity','%',5.88235294117647,.001,'Use capacity in the denominator.',[
-      t('100 × 30/510 ≈ 5.882%.')],'Dividing by demand answers a different question.',[[6.25,'This expresses extra capacity relative to demand.']])
+      t('The receiver has 510 − 480 = 30 lines/s to spare. Relative to its full capacity, that is 30/510 ≈ 5.882%.')],'Dividing by demand answers a different question.',[[6.25,'This expresses extra capacity relative to demand.']])
   ],
   assignment:assignment('Chair the preliminary design review','Use the reference bridge. Let capture speed vary from 48 to 52 mm/s. Each ramp takes at most 0.22 s, serial file handling at most 4.8 s and exposure at most 0.45 ms. The camera accepts up to 530 lines/s. Position pitch is 0.100 mm. Treat the bounds as compatible. No reader trial is available.',
     ['Submit one page with a functional diagram and three worst-direction checks.','Identify the weakest assumption for each check and a measurement that could refute it.','Give a review disposition and an explicit fallback trigger.'],[

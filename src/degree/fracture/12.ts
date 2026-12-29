@@ -76,8 +76,8 @@ print(round(two + three, 4))`,output:'0.972',explain:'Three possible choices of 
       ],prompt:'Independent competing lifetime mechanisms have constant hazards 0.001 and 0.002 per hour. Either causes first failure. Find the percentage surviving 100 h.',hint:'Multiply the conditional survival of both latent mechanisms or add their hazards before exponentiating.',
       solution:[
         {text:'Combined hazard is 0.003 per hour.'},
-        {text:'The survival percentage is 100 exp(−0.003 × 100) ≈ 74.082%.'},
-      ],check:'This equals 100 exp(−0.1) exp(−0.2), matching the independent first-failure model.'},
+        {text:'After 100 h, the survival probability is exp(−0.003 × 100) ≈ 0.74082, or 74.082%.'},
+      ],check:'Survival requires both independent mechanisms to last 100 h. Their survival probabilities multiply to exp(−0.1) exp(−0.2) ≈ 0.74082.'},
   ],
   assignment:{title:'Choose between another branch and a better interface',brief:'A machine must complete a mission without repair. The controller works with probability 0.990. Independent of it, a common interface works with probability 0.995. Either of two branches can supply the full load. Given controller and interface success, branches independently succeed with probability 0.96 each. The required system reliability is at least 0.985. Compare adding a third identical branch with improving the shared interface to 0.998.',
     deliverables:['Calculate baseline reliability and both redesign results. Preserve full precision at the requirement.','Determine the maximum possible success probability with the original controller and interface, even with perfect branches.','Identify one change in duty that would invalidate the branch model and specify the data to request before recommending a design.'],

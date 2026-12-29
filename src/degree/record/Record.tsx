@@ -10,7 +10,7 @@ import {editionNote,resume} from '../paper'
 import {papers} from '../papers'
 import {reviews} from '../reviews'
 import {sheetPath} from '../review/plan'
-import {recallPath} from '../recall/record'
+import {reviewPath} from '../recall/record'
 import {useToday} from '../recall/Reminder'
 import {termUrl} from '../term'
 import {courseRecord,recordPath,courseAt,type CourseRecord,type WeeklyRecord,type QuestionTallies} from './track'
@@ -69,10 +69,16 @@ function StudyActions({record:r}:{record:CourseRecord}){
       <div className="stack-tight">
         <Link href={entryPath(c.id)}>Prerequisite check</Link>
         <small>{checks.filter(f=>f.tried).length} of {checks.length} tried · {checks.filter(f=>f.skipped).length} skipped · {checks.filter(f=>f.follow).length} follow-ups tried</small>
-        <Link href={recallPath}>Practice from memory</Link>
+        <Link href={reviewPath(c.id)}>Practice from memory</Link>
         <small>{r.ready} ready · {r.returned} answered · {r.skipped} skipped</small>
       </div>
     </Fold>
+    {r.connected.length>0&&<Fold title="Across courses">
+      <div className="stack-tight">
+        <p>{r.connected.reduce((n,q)=>n+q.checked,0)} of {r.connected.length*2} questions checked. Each pair connects an earlier course to a problem here.</p>
+        <Link href={href(c.id)+'#connections'}>See paired problems</Link>
+      </div>
+    </Fold>}
     <Fold title="Lab and design work">
       <div className="stack-tight">
         <p>Investigations · {r.lab.tried} of {r.lab.total} problems checked. You got {r.lab.first} right without help on your first try.</p>
@@ -153,6 +159,14 @@ function Week({week:w}:{week:WeeklyRecord}){
         <small>{lab.report?'Report started':'No report saved'}{lab.released>0?' · '+quantity(lab.forecasts,'forecast')+' saved before '+quantity(lab.released,'reveal'):''}</small>
         <Questions set={lab.questions}/>
       </div>}
+      {w.links.map(l=><div key={l.path} className="stack-tight">
+        <h4>Across courses</h4>
+        <Link href={l.path}>{l.row.title}</Link>
+        {l.items.map((q,i)=><Link key={i} href={l.path+'#problem-'+(i+1)}>
+          Problem {i+1} · {q.first==='met'?'Correct without help':q.first==='miss'?'Missed on first try':q.first==='guided'?'Checked with help':q.guided?'Help opened':'No check yet'}{q.editing?' · Unchecked edit':''}
+        </Link>)}
+        {l.older.map((v,i)=><Link href={v.path} key={v.path}>Earlier work · {v.row.title}{l.older.length>1?' · Copy '+(i+1):''}</Link>)}
+      </div>)}
       {pair&&<div className="stack-tight">
         <h4>Extended problem</h4>
         <Link href={pair.path}>{pair.title}</Link>
@@ -222,7 +236,7 @@ export default function Record({course:c}:{course:Course}){
     <nav className="actions head-rule" aria-label="Other study options">
       <Link href="/courses">All courses</Link>
       <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
-      <Link href={recallPath}>Practice from memory</Link>
+      <Link href={reviewPath(c.id)}>Practice from memory</Link>
       {reviews.some(sheet=>sheet.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
     </nav>
   </article>

@@ -1,4 +1,4 @@
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -46,7 +46,7 @@ export default {
     num('A centered horizontal pair has pitch 48 mm on a 76 mm plate. Each diameter is 8 mm. Find the side ligament from either outside hole edge to the closest side of the plate.','Ligament','mm',10,.001,'Find the outside center margin, then subtract one radius.',[t('The center margin is (76 − 48)/2 = 14 mm. Subtract 4 mm to get 10 mm.')],'The full width is 10 + 4 + 48 + 4 + 10 mm.'),
     decide('The center of a hole is related to the intersection of a rectangle’s construction diagonals. Its present x coordinate is useful during inspection. How should that coordinate appear in the sketch?',[
       ['A second fixed driving value','This can conflict with the midpoint relation after a width edit.'],['A reference measurement','This can display the resulting coordinate as the rectangle changes.'],['An additional fixed point coincident with the center','This would anchor the point as the diagonals move.']],1,'The existing relation already controls the location.',[t('Measure the derived coordinate without adding a new independent input.')],'For production, decide separately which dimensions and controls belong on the drawing.'),
-    num('A pair of diameter 6 mm holes must stay centered at a fixed 55 mm pitch. Require at least 4 mm of material to the nearest side of each outside hole. Find the minimum plate width.','Width','mm',69,.001,'Each side needs one radius and the required ligament.',[t('The width must be at least 55 + 2 × (3 + 4) = 69 mm.')],'At that width both side ligaments are exactly 4 mm.')
+    reported(num('A pair of diameter 6 mm holes must stay centered at a fixed 55 mm pitch. Require at least 4 mm of material to the nearest side of each outside hole. Find the minimum plate width.','Width','mm',69,0,'Each side needs one radius and the required ligament.',[t('The width must be at least 55 + 2 × (3 + 4) = 69 mm.')],'At that width both side ligaments are exactly 4 mm.'), 'length limit')
   ],
   assignment:assignment('Build a sketch that survives a family of sizes','A rectangular plate has a lower-left origin and two equal 8 mm diameter holes. The centers lie on one horizontal construction line with a 50 mm pitch. Keep the pair centered in width and height. Require every hole boundary to remain at least 5 mm from each outer edge.',[
     'Create a constrained sketch or a coordinate table driven by width and height. Distinguish driving inputs, construction geometry and reported dimensions.',

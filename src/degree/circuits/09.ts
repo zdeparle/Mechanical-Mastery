@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -43,9 +44,9 @@ export default {
       'The unloaded estimate of 159.15 Hz would miss the change in both gain and bandwidth.')
   ],
   practice:[
-    num('Find the unloaded low-pass corner for R = 1.0 kΩ and C = 1.0 μF in cycles per second.','Corner frequency','Hz',1000/(2*Math.PI),.02,'Convert 1/RC from radians per second.',[
+    withWords(num('Find the unloaded low-pass corner for R = 1.0 kΩ and C = 1.0 μF in cycles per second.','Corner frequency','Hz',1000/(2*Math.PI),.02,'Convert 1/RC from radians per second.',[
       t('The time constant is 0.0010 s. Divide 1000 by 2π to get 159.15 Hz.')],
-      'A tenfold increase in capacitance would divide this result by ten.',[[1000,'You found the angular corner in rad/s.']]),
+      'A tenfold increase in capacitance would divide this result by ten.',[[1000,'You found the angular corner in rad/s.']])),
     num('An ideal unity-DC-gain RC low-pass operates at twice its corner frequency. Find the magnitude of the output-to-input voltage ratio.','Gain','V/V',1/Math.sqrt(5),.0005,'Use the full expression with ωRC = 2.',[
       t('The magnitude is 1/√(1 + 2²) = 0.4472.')],
       'The high-frequency asymptote of 0.50 is still approximate here.'),

@@ -5,6 +5,26 @@ export default {
   question:'When half the specimens are still running as the test ends, how much life information is available?',
   goals:['Write survival, failure probability and conditional hazard for a specified population.','Build a Kaplan–Meier estimate from failures and right-censored observations.','Fit a constant hazard model from total exposure and state its assumptions.'],
   needs:['Conditional probability and products','Logarithms and exponentials','Units of a rate'],
+  onPaper: {
+    after: 'Test a constant-rate alternative',
+    title: 'A seal already in service',
+    ask: 'What is the estimated constant hazard when units enter at different ages? Three seals have independent exponential lifetimes with a common rate. A is observed from age 0 h and fails at 20 h. B enters at age 10 h and is censored at 50 h. C enters at age 30 h and fails at 70 h. Only seals surviving to their scheduled entry ages join the register. Entry and censoring schedules are independent of lifetimes.',
+    steps: [
+      {
+        text: 'Condition on survival to entry age a. A failure at age t contributes a density divided by the chance of reaching a. A censored observation contributes a survival ratio.',
+        math: '\\begin{aligned}\\frac{f(t)}{S(a)}&=\\lambda e^{-\\lambda(t-a)}\\\\\\frac{S(t)}{S(a)}&=e^{-\\lambda(t-a)}\\end{aligned}',
+      },
+      {
+        text: 'Add only time under observation. B contributes exposure up to its scheduled removal even though no failure is recorded.',
+        math: '\\begin{aligned}T_e&=(20-0)+(50-10)+(70-30)\\\\&=100\\ \\mathrm{unit\\,h}\\end{aligned}',
+      },
+      {
+        text: 'The likelihood is proportional to λ² exp(−100λ) with age in hours. Two failures in 100 unit-hours give a fitted hazard of 0.020 h⁻¹.',
+      },
+    ],
+    verify:
+      'Count the risk set just before age 20 h. Only A and B are under observation. Adding all three exit ages would credit 40 unit-hours that the register never observed.',
+  },
   sections:[
     {title:'Define the clock and endpoint',steps:[
         {text:'Let T be the operating time from entry into a defined state until the first occurrence of a specified failure. This could be time to leakage above a threshold or cycles to a measured crack size. A test that repairs and restarts one machine produces a different type of record.'},

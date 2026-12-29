@@ -169,7 +169,7 @@ export default {
       check:'The decision describes these exact recorded moves. A separate requirement for uncertainty margin or another load case would need additional checks.',
     }},
     {week:'04',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A position reference steps from zero to 8.0 mm. The measured position follows the exact law below from rest, with t in seconds. The specified rise time is the elapsed time from 10% to 90% of the achieved final position. Find that rise time in milliseconds.',
       math:String.raw`y(t)=7.20(1-e^{-t/0.12})\ \mathrm{mm}`,
       label:'Rise time', unit:'ms', value:120*Math.log(9), abs:0.03,
@@ -269,7 +269,7 @@ export default {
       check:'The quadratic also passes the real second-order unit-circle tests. Its values at +1 and −1 are 2.20 and 0.90, and its constant term is below one.',
     }},
     {week:'07',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'The return ratio of a unity negative-feedback loop is given below. Find its unique positive gain crossover frequency. Assume radians per second throughout.',
       math:String.raw`L(s)=\frac{60}{s(s+8)}`,
       label:'Gain crossover', unit:'rad/s', value:6, abs:0.003,

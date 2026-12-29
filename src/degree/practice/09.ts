@@ -15,6 +15,25 @@ export default {
     'Form a fixed-plus-variable cost expression and screen capacity constraints.',
     'Compute expected values and invert conditional probabilities using Bayes’ rule.',
   ],
+  onPaper: {
+    after: 'When a useful measurement has no decision value',
+    title: 'The price of a demand forecast',
+    ask: 'Is a 10-credit forecast worth buying before choosing a production cell? Quiet and busy demand are equally likely. Cell A costs 30 credits in a quiet period and 90 in a busy one. Cell B costs 60 in either state. In quiet periods the forecast says quiet 80% of the time. In busy periods it says busy 80% of the time. Minimize expected cost over one period.',
+    steps: [
+      {
+        text: 'Without the forecast both choices cost 60 in expectation. Each correct state and report pair has joint probability 0.50 × 0.80 = 0.40. Each mismatched pair has probability 0.10.',
+      },
+      {
+        text: 'For a quiet report, A contributes 0.4 × 30 + 0.1 × 90 = 21 credits. Reverse the probabilities for a busy report. Both rows include the report probability.',
+        math: '\\begin{array}{c|rr}\\text{Report}& A & B\\\\\\hline\\text{Quiet}&21&30\\\\\\text{Busy}&39&30\\end{array}',
+      },
+      {
+        text: 'Choose A after a quiet report and B after a busy one. Expected operating cost falls to 21 + 30 = 51 credits. The fee brings it to 61, so decline the offer.',
+      },
+    ],
+    verify:
+      'A perfect forecast would cost 45 credits in operation before fees. The fallible signal saves 9 credits, within the perfect-information ceiling of 15. A fee below 9 would change the decision.',
+  },
   sections: [
     {
       title: 'Find the switch in a deterministic comparison',

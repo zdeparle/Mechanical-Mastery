@@ -62,7 +62,7 @@ export default {
         {text:'Limits define acceptable dimensions. They can support a bounded calculation if conforming parts are guaranteed.'},
         {text:'Yield requires a model of how often combinations occur, including shifts and shared causes.'},
       ],check:'Measurements over batches and time can reveal clustering that a single pooled sample hides.'},
-    {kind:'number',label:'Maximum spacer half-width',unit:'mm',value:0.035,abs:0.0005,slips:[
+    {kind:'number',label:'Maximum spacer half-width',unit:'mm',value:0.035,abs:0,context:'length limit',slips:[
         {value:0.07,feedback:'This is the remaining contribution at the gap. The spacer change has twice that effect.'},
       ],prompt:'A gap must lie in 0.18 to 0.42 mm and is centered at 0.30 mm. Other contributors use 0.050 mm of worst-case half-width. A chosen spacer dimension has sensitivity −2. Find the largest allowable half-width on that dimension.',hint:'Divide the remaining assembly variation by the magnitude of the spacer sensitivity.',
       solution:[

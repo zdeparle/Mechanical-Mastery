@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -5,13 +6,13 @@ export default [
   {
     week:"01", anchor:3, objective:"Convert sample mass to the amount of a constituent using formula subscripts.",
     checks:[
-      numerical("A dry 30.0 g sample is 85.0% Al₂O₃ by mass. The remaining material contains no aluminum. Use 102 g/mol for Al₂O₃. How many moles of aluminum atoms are in the sample?",
+      withWords(numerical("A dry 30.0 g sample is 85.0% Al₂O₃ by mass. The remaining material contains no aluminum. Use 102 g/mol for Al₂O₃. How many moles of aluminum atoms are in the sample?",
         "Aluminum amount", "mol", .5, .0005,
         "First isolate the mass of oxide. Each formula unit contains more than one aluminum atom.", [
           text("The oxide mass is 0.850 × 30.0 = 25.5 g. Dividing by 102 g/mol gives 0.250 mol of formula units."),
           text("Each unit contains two Al atoms. Their amount is 2 × 0.250 = 0.500 mol."),
         ], "The corresponding oxygen amount is 0.750 mol, preserving the 2 to 3 atom ratio.",
-        [[.25, "This is the amount of Al₂O₃ formula units. Each supplies two aluminum atoms."]]),
+        [[.25, "This is the amount of Al₂O₃ formula units. Each supplies two aluminum atoms."]])),
       decide("A formula unit of a salt contains two metal atoms and three identical X groups. Each X group contains four oxygen atoms. How many moles of oxygen atoms accompany one mole of metal atoms?", [
           ["12 mol","This many oxygen atoms occur per formula unit, which also has two metal atoms."],
           ["6 mol","Twelve oxygen atoms accompany two metal atoms in each unit."],

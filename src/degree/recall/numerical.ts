@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -73,13 +74,13 @@ export default [
           text("Continuity and opposite endpoint signs guarantee at least one crossing."),
           text("The slope can be arbitrarily small near a crossing. A force mismatch alone does not fix the horizontal distance to it."),
         ], "At 0.001 N/mm a 0.03 N residual could occur 30 mm from a linear model’s root."),
-      numerical("A smooth monotone force residual has a root in a known interval. Its slope magnitude is at least 15 N/mm everywhere there. An estimate in the same interval has residual −0.09 N. What distance error ceiling in micrometers follows from the slope bound?",
+      withWords(numerical("A smooth monotone force residual has a root in a known interval. Its slope magnitude is at least 15 N/mm everywhere there. An estimate in the same interval has residual −0.09 N. What distance error ceiling in micrometers follows from the slope bound?",
         "Error ceiling", "µm", 6, .005,
         "A distance of one millimeter would have to change the residual by at least 15 N.", [
           text("The mean value theorem gives an error ceiling of residual magnitude divided by the minimum slope magnitude."),
           text("The bound is 0.09/15 = 0.006 mm, or 6 µm."),
         ], "A straight residual line with slope magnitude 15 N/mm would attain this bound exactly.",
-        [[.006, "The distance 0.006 is in millimeters. Multiply by 1000 for micrometers."]]),
+        [[.006, "The distance 0.006 is in millimeters. Multiply by 1000 for micrometers."]])),
     ]
   },
   {
@@ -193,13 +194,13 @@ export default [
           text("The one-step local error scales as h⁵. Each half-length step contributes approximately one thirty-second of that amount."),
           text("Over the same interval the two contributions add at leading order, giving 2/32 = 1/16."),
         ], "A jump in the applied load inside the step would call the smooth expansion into question."),
-      numerical("Over one smooth time interval the same initial state gives 1.2460 mm from one classical fourth-order Runge–Kutta step and 1.2430 mm from two half steps. Assume the leading error law holds. Estimate the magnitude of the discretization error in the refined result in micrometers.",
+      withWords(numerical("Over one smooth time interval the same initial state gives 1.2460 mm from one classical fourth-order Runge–Kutta step and 1.2430 mm from two half steps. Assume the leading error law holds. Estimate the magnitude of the discretization error in the refined result in micrometers.",
         "Estimated refined error", "µm", .2, .005,
         "The coarse error over the interval is about sixteen times the refined error.", [
           text("The two predictions differ by 0.0030 mm, or 3.0 µm. This difference represents about fifteen times the refined error."),
           text("Divide by 15 to get 0.20 µm. This estimates the local error introduced on this interval."),
         ], "A leading-order correction would move the refined value downward to 1.2428 mm. This estimate depends on the assumed leading error law.",
-        [[3, "The two predictions differ by 3 µm. That difference contains the larger coarse-step error as well."]]),
+        [[3, "The two predictions differ by 3 µm. That difference contains the larger coarse-step error as well."]])),
     ]
   },
   {

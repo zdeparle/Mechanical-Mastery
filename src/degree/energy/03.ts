@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -46,9 +47,9 @@ export default {
     num('A source at 450 K supplies 150 kW across a boundary at that temperature. With T₀ = 300 K find the exergy supplied by heat.','Exergy rate','kW',50,.01,'Multiply by the reversible work fraction.',[
       t('The work fraction is 1 − 300/450 = 1/3. The supplied exergy rate is 50 kW.')],
       'The other 100 kW would be rejected in the ideal heat engine.',[[150,'Heat at finite temperature carries less exergy than its energy content.']]),
-    num('A component generates entropy at 60 W/K with surroundings at 300 K. Find the destroyed exergy rate in kilowatts.','Destruction','kW',18,.002,'Use the environmental temperature.',[
+    withWords(num('A component generates entropy at 60 W/K with surroundings at 300 K. Find the destroyed exergy rate in kilowatts.','Destruction','kW',18,.002,'Use the environmental temperature.',[
       t('300 K × 60 W/K is 18,000 W = 18 kW.')],
-      'Both entropy generation and exergy destruction must be nonnegative.'),
+      'Both entropy generation and exergy destruction must be nonnegative.')),
     num('Relative to the same-composition environmental state, a flow has h − h₀ = 210 kJ/kg and s − s₀ = 0.50 kJ/(kg·K). Neglect speed and elevation and take T₀ = 300 K. Find the specific physical exergy.','Specific exergy','kJ/kg',60,.01,'Subtract T₀ times the entropy difference.',[
       t('The entropy term is 150 kJ/kg. The remainder is 60 kJ/kg.')],
       'At 1 kg/s this would carry 60 kW of physical exergy.'),

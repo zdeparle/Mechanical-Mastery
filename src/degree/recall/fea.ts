@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -145,13 +146,13 @@ export default [
   {
     week:"08", anchor:3, objective:"Use an affine displacement patch to test interpolation and assembled equilibrium separately.",
     checks:[
-      numerical("A constant-strain triangle patch should reproduce u = 0.004x − 0.002y + 0.020 mm with x and y in millimeters. Boundary nodes are prescribed this affine field. A free interior node at (8, 3) mm is solved at u = 0.043 mm. Find computed minus exact displacement there in micrometers.",
+      withWords(numerical("A constant-strain triangle patch should reproduce u = 0.004x − 0.002y + 0.020 mm with x and y in millimeters. Boundary nodes are prescribed this affine field. A free interior node at (8, 3) mm is solved at u = 0.043 mm. Find computed minus exact displacement there in micrometers.",
         "Signed discrepancy", "μm", -3, .005,
         "Evaluate the full field including the rigid translation at the interior coordinate.", [
           text("At this node the exact horizontal displacement is 0.032 − 0.006 + 0.020 = 0.046 mm."),
           text("The discrepancy is 0.043 − 0.046 = −0.003 mm or −3 μm."),
         ], "Dropping the rigid translation would preserve strain but corrupt this displacement comparison.",
-        [[17, "This removes the translation from the reference field alone. It belongs in the exact nodal displacement."]]),
+        [[17, "This removes the translation from the reference field alone. It belongs in the exact nodal displacement."]])),
       decide("A patch of conforming linear triangles has identical homogeneous elastic properties and no body force. An affine displacement field is imposed on all boundary nodes. Which test best probes the assembled equations at the free interior nodes?", [
           ["Clamp the interior nodes and compare only strains.","This tests local interpolation while preventing the solver from predicting any interior displacement."],
           ["Solve for the interior motion and compare with the affine field.","With a constant stress solution the interior degrees should reproduce the field and balance internal forces."],

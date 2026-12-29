@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -46,13 +47,13 @@ export default [
   {
     week:"03", anchor:3, objective:"Choose a one-to-one trigonometric substitution and recover the correct square-root sign.",
     checks:[
-      numerical("A follower traces the upper half of a circle of radius 4 cm from x = −2 cm to x = 2 cm. Its travel in centimeters is given below with x in centimeters. How far does it move?",
+      withWords(numerical("A follower traces the upper half of a circle of radius 4 cm from x = −2 cm to x = 2 cm. Its travel in centimeters is given below with x in centimeters. How far does it move?",
         "Travel", "cm", 4*Math.PI/3, .005,
         "Choose angles for which the cosine stays positive.", [
           text("With x = 4 sin θ the limits become −π/6 and π/6. Here the root is 4 cos θ and dx = 4 cos θ dθ."),
           text("The quotient leaves a constant 4. The total angle π/3 gives 4π/3 ≈ 4.19 cm."),
         ], "The arc must be longer than the 4 cm straight chord.",
-        [[4, "The horizontal span is 4 cm. Following the curve also requires vertical travel."]], String.raw`s=\int_{-2}^{2}\frac{4}{\sqrt{16-x^2}}\,dx`),
+        [[4, "The horizontal span is 4 cm. Following the curve also requires vertical travel."]], String.raw`s=\int_{-2}^{2}\frac{4}{\sqrt{16-x^2}}\,dx`)),
       decide("On a circular cam let x = 5 sin θ, with θ increasing from 2π/3 to 5π/6. The machinist needs the nonnegative offset √(25 − x²). Which expression stays correct along this segment?", [
           ["−5 cos θ","The cosine is negative throughout this quadrant."],
           ["5 cos θ","This branch gives a negative offset on the given interval."],

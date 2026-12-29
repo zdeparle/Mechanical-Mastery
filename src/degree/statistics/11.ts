@@ -15,6 +15,26 @@ export default {
     'Calculate centered sums, sample variances and correlations.',
     'Interpret a t interval and differentiate a quadratic objective.',
   ],
+  onPaper: {
+    after: 'Estimate what the line leaves unexplained',
+    title: 'Repeated readings at three settings',
+    ask: 'Does repeat variation explain most of the scatter around this fitted line? Apply three centered input levels in randomized order, with independent repeats at each. In order of input level −1, 0, +1, the response pairs are (2.9, 3.1), (1.9, 2.1) and (2.9, 3.1) mV. Fit a straight line with a free intercept.',
+    steps: [
+      {
+        text: 'The endpoint means are equal and the design is symmetric. The fitted slope is zero and the line is at the overall mean of 8/3 mV.',
+      },
+      {
+        text: 'First measure scatter within each pair. Every observation lies 0.1 mV from its own pair mean.',
+        math: 'SS_{\\rm repeat}=6(0.1)^2=0.06\\ \\mathrm{mV^2}',
+      },
+      {
+        text: 'Now compare the three pair means with the fitted line. Each mean represents two observations. Deviations of the three means from the line account for most of the observed scatter.',
+        math: '\\begin{aligned}SS_{\\rm lack\\ of\\ fit}&=2\\left[\\left(\\tfrac13\\right)^2+\\left(-\\tfrac23\\right)^2+\\left(\\tfrac13\\right)^2\\right]\\\\&=\\tfrac43\\ \\mathrm{mV^2}\\end{aligned}',
+      },
+    ],
+    verify:
+      'Squaring the six individual residuals and adding gives about 1.3933 mV², the sum of the two parts. A fresh randomized run could test whether the dip at the middle setting repeats. These data alone do not select a new curve.',
+  },
   sections: [
     {
       title: 'Fit the conditional mean response',

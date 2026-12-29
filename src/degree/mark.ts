@@ -1,5 +1,6 @@
 import {quantityParts} from '../bank/units'
 import {drawingLimit,exactKey,instruction,readQuantity} from './discrete'
+import {wordEntry,wordHint} from './unitWords'
 import type {Exercise} from './types'
 
 export type Work={
@@ -23,15 +24,16 @@ export function studyNumber(value:number,significant=10){
 }
 
 export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
-  if(q.discrete)return instruction(q)
-  if(q.context==='length limit')return 'Give the exact limit in '+q.unit+'. If the conversion repeats, keep at least 12 significant digits.'
+  const words=wordHint(q)
+  if(q.discrete)return instruction(q)+words
+  if(q.context==='length limit')return 'Give the exact limit in '+q.unit+'. If the conversion repeats, keep at least 12 significant digits.'+words
   const unit=q.unit?' '+q.unit:''
   const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
   const note=q.context==='nonperiodic rate'?' Use reciprocal time units such as 1/s or 1/min.':
     q.context==='length ratio'?' You can also use mm/m or μm/m.':
     q.context==='revolutions'?' You can also use degrees or radians.':''
   const tolerance=q.abs===0&&!q.rel?'Give the exact result.':'Tolerance ±'+studyNumber(q.abs,6)+unit+rel+'.'
-  return tolerance+(q.unit?' A bare value uses '+q.unit+'.':'')+note
+  return tolerance+(q.unit?' A bare value uses '+q.unit+'.':'')+note+words
 }
 
 /** A conversion shown only after a check. Pass the submitted text, never a
@@ -69,7 +71,7 @@ export function evaluate(task:Exercise,answer:string):Check{
   if('error' in parsed)return {state:'invalid',note:parsed.error}
   const tolerance={abs:task.abs,rel:task.rel??0}
   const correct=task.discrete?parsed.whole===exactKey(task):
-    task.context==='length limit'?drawingLimit(answer,task.value,task.unit):close(parsed.value,task.value,tolerance)
+    task.context==='length limit'?drawingLimit(wordEntry(task,answer),task.value,task.unit):close(parsed.value,task.value,tolerance)
   if(correct)return {state:'correct',note:task.check}
   // A diagnostic value can be a repeating decimal even when the drawing
   // limit is exact. It can select feedback only after the answer missed.
@@ -87,7 +89,7 @@ export function record(work:Work,result:Check,guided=false):Work{
 
 export const workbookKey=(course:string,week:string,part:string)=>'coursework:'+course+':'+week+':'+part
 export type WeekEntry={
-  course:string,id:string,title:string,question:string,examples:number,
+  course:string,id:string,title:string,question:string,examples:number,onPaper?:string,
   former?:Record<number,string[]>,problems:string[],read:()=>Promise<import('./types').Week>
 }
 export const problemKey=(row:WeekEntry,i:number)=>workbookKey(row.course,row.id,'q'+(i+1)+'-'+row.problems[i])

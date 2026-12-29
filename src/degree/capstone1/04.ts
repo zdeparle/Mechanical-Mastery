@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -48,8 +49,8 @@ export default {
     decide('A camera rejects a trigger while busy. The system still writes a full-sized file by repeating the previous line. Which interface change makes the defect detectable?',[
       ['Raise the nominal count of pixels in each recorded line.','More pixels alone cannot identify a repeated line.'],['Trace each trigger through exposure to the saved row.','Independent counts and associations expose the omission.'],['Compare the byte count of each file with its target size.','A repeated line can preserve the exact byte count.']],1,'Trace one request through all handoffs.',[
       t('Compare the expected position list with actual exposures and their stored rows before the file receives an accepted status.')],'A reference scale image can then test the spatial mapping.'),
-    num('Allocate an 80 µm worst-case X limit among datum 20, scale 15, timing 10 and structure 20 µm. What remains for all other terms?','Remaining allowance','μm',15,.001,'Subtract the sum of the magnitudes.',[
-      t('The four terms total 65 µm. The balance is 15 µm.')],'Correlated errors can all point in the same direction.')
+    reported(num('Allocate an 80 µm worst-case X limit among datum 20, scale 15, timing 10 and structure 20 µm. What remains for all other terms?','Remaining allowance','μm',15,0,'Subtract the sum of the magnitudes.',[
+      t('The four terms total 65 µm. The balance is 15 µm.')],'Correlated errors can all point in the same direction.'), 'length limit')
   ],
   assignment:assignment('Publish an interface drawing','A variant uses position triggers 0.100 mm apart up to 55 mm/s. Each of 4,000 transverse samples occupies two bytes. From an empty queue the receiver can pause for 0.20 s and then drain at 5.5 MB/s total. Count arrivals in the half-open pause interval, with the restart instant assigned to service. Use continuous rates for recovery. Take 1 MB as one million bytes. Timing variation after fixed-delay correction is bounded by 0.15 ms.',
     ['Draw the position, exposure, storage and fault paths.','Size the raw queue and compute the recovery interval at the fastest speed.','Test the 10 µm timing allocation and identify a missing service guarantee.'],[

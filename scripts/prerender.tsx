@@ -10,7 +10,9 @@ import {tutorials} from '../src/degree/tutorials'
 import {reviews} from '../src/degree/reviews'
 import {deriveAt} from '../src/degree/derivations'
 import {sheetPath} from '../src/degree/review/plan'
-import {SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
+import {pairedProblems} from '../src/degree/connections/pairs'
+import {casePath} from '../src/degree/connections/record'
+import {PairReading,SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -43,7 +45,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<title>'+escape(title)+' · Mechanical Mastery</title>',
     '<meta name="description" content="'+escape(description)+'">',
     '<meta property="og:title" content="'+escape(title)+' · Mechanical Mastery">',
-    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:(?:lab|case)-)?\d\d$/.test(path)?'article':'website')+'">',
+    '<meta property="og:type" content="'+(path.startsWith('/lesson/')||/^\/courses\/[^/]+\/(?:(?:(?:lab|case)-)?\d\d|from-[a-z0-9-]+)$/.test(path)?'article':'website')+'">',
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
@@ -145,6 +147,10 @@ for(const course of courses){
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
       <WeekReading course={course} unit={unit} problem={await deriveAt(course.id,row.id)?.read()} next={rows[i+1]} guide={guidance?.[i]} tutorial={walkthroughs?.[i]}/>)
   }
+}
+for(const row of pairedProblems){
+  const pair=await row.read()
+  await page(casePath(row),pair.title+' · Across courses',pair.setup,<PairReading pair={pair}/>)
 }
 for(const row of investigations){
   const lab=await row.read()

@@ -1,8 +1,9 @@
 import {parseQuantity,quantityParts,unitDetails} from '../bank/units'
+import {wordEntry} from './unitWords'
 import type {DiscreteRule,Exercise} from './types'
 
 type Numeric=Extract<Exercise,{kind:'number'}>
-type Field=Pick<Numeric,'unit'|'discrete'|'context'>
+type Field=Pick<Numeric,'unit'|'discrete'|'context'|'unitWords'>
 type Reading={value:number,whole?:bigint|null}|{error:string}
 
 /** Keep authors' counts distinct from ratios and from other counted objects. */
@@ -98,6 +99,7 @@ export function instruction({unit,discrete:rule}:Field){
 
 /** Exam preflight may inspect only the public field, never the solution. */
 export function readQuantity(field:Field,raw:string):Reading{
+  raw=wordEntry(field,raw)
   if(!field.discrete)return parseQuantity(raw,field.unit,field.context)
   const parts=quantityParts(raw)
   if('error' in parts)return parts

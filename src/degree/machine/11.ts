@@ -6,6 +6,27 @@ export default {
   goals:['Turn transmission loads into bearing reactions and section resultants.','Screen a rotating shaft for alternating bending, steady torque and alignment.','Compare individual bearing rating life with the load and thermal accommodation of the assembly.'],
   needs:['Beam reactions and deflection','Circular section bending and torsion','Mean stress and fatigue strength'],
   workshop:'06-03',
+  onPaper: {
+    after: 'Keep the mesh and bearings aligned',
+    title: 'A larger shaft under a heavier gear load',
+    ask: 'Does the revised assembly meet all three limits? A uniform, simply supported solid shaft carries a gear at midspan. Its radial load rises by 50% independently of the torque. Diameter increases from 20 to 22 mm. The linear fatigue check adds two terms. Their initial values are 0.60 for alternating bending and 0.20 for steady torque. Deflection is 0.080 mm and each radial ball bearing has a basic rating life of 13,000 h. Require utilization ≤ 1, deflection ≤ 0.100 mm and individual life ≥ 4,000 h. Keep torque, speed, fatigue allowables, elastic modulus, span, stress concentration factors and bearing ratings fixed. Ignore other loads.',
+    steps: [
+      {
+        text: 'Only the bending term receives the load multiplier. Both stress terms scale with inverse diameter cubed.',
+        math: 'U=(1.5\\times0.60+0.20)\\left(\\frac{20}{22}\\right)^3\\approx0.826',
+      },
+      {
+        text: 'Center deflection scales with load divided by the second moment. Both shaft checks pass.',
+        math: '\\delta=0.080(1.5)\\left(\\frac{20}{22}\\right)^4\\approx0.082\\ \\mathrm{mm}',
+      },
+      {
+        text: 'Each radial reaction increases by the full load factor. The unchanged ball bearings miss the life requirement.',
+        math: 'L_{10h,\\rm new}=\\frac{13000}{1.5^3}\\approx3852\\ \\mathrm h',
+      },
+    ],
+    verify:
+      'Balance moments about either support. The opposite reaction is half the gear force, regardless of shaft diameter. A stiffer shaft alone cannot restore the bearing life in this model.',
+  },
   sections:[
     {title:'Find what the bearings must transmit',steps:[
         {text:'Start at the gear or pulley. Tangential force at a pitch radius r follows from torque divided by r. Add radial, axial and preload components where relevant. A belt may transmit a modest torque through the difference in two tensions while their sum creates a much larger radial load.'},

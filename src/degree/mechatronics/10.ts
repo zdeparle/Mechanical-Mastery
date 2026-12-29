@@ -6,6 +6,25 @@ export default {
   goals:['Translate a PI law into an explicit read, compute, limit and update sequence.','Keep actuator limits, rate limits and anti-windup logic on the same applied command.','Initialize controller state at mode transfer and test quantization effects with a trace.'],
   needs:['Negative position feedback','Discrete integration','Clipping and piecewise functions'],
   workshop:'05-03',
+  onPaper: {
+    after: 'Test the arithmetic and the handoff',
+    title: 'Small current increments in a controller',
+    ask: 'When can an output trace first expose a rounding error? At the start of each tick, report the integral state to the nearest 0.1 A. Then add 0.04 A to the state. Start at zero. Compare full internal precision with firmware that rounds each increment to 0.1 A before accumulation. No other command terms or limits are active.',
+    steps: [
+      {
+        text: 'Call the full-precision controller P and the one that rounds increments Q. The stored state in P changes after tick one. Every attempted addition in Q becomes zero.',
+      },
+      {
+        text: 'List the states before the output operation. Both implementations still issue the same first two commands.',
+        math: '\\begin{array}{c|ccc}\\text{Tick}&1&2&3\\\\\\hline\\text{State of P (A)}&0&0.04&0.08\\\\\\text{Output of P (A)}&0&0&0.1\\\\\\text{Output of Q (A)}&0&0&0\\end{array}',
+      },
+      {
+        text: 'The first visible mismatch is on tick three. A test that stops after the first two outputs would pass both versions.',
+      },
+    ],
+    verify:
+      'Reverse the increment to −0.04 A. The correct third output becomes −0.1 A and the faulty path still emits zero. Logging both the state and the command distinguishes lost precision from an output delay.',
+  },
   sections:[
     {title:'Specify the update order',steps:[
         {text:'Use a position error in millimeters and an actuator request in amperes. Let Kₚ have units of amperes per millimeter and Kᵢ have units of amperes per millimeter per second. Store the integral contribution z in amperes so its size can be compared directly with the drive limit.'},
@@ -55,7 +74,7 @@ print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds 
       ],check:'Updating the state first on the second sample would send 1.5 A instead. The trace detects the difference even though both implementations use the same gains.'},
   ],
   practice:[
-    {kind:'number',label:'Integral increment',unit:'mA',value:12,abs:0.01,slips:[
+    {kind:'number',unitWords:'v1',label:'Integral increment',unit:'mA',value:12,abs:0.01,slips:[
         {value:6,feedback:'This is the numerical rate in amperes per second, before applying duration.'},
       ],prompt:'Kᵢ is 30 A per millimeter per second, error is positive 0.20 mm and period is 2 ms. No limit binds. Find the integral increment in milliamperes.',hint:'Convert the sample period to seconds before combining it with the continuous gain.',
       solution:[

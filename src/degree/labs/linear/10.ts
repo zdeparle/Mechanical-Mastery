@@ -87,7 +87,7 @@ export default {
         t(
           'The initial vector is (75,25) − 75(1,−1). After six cycles the stationary part remains and the deviation is multiplied by 0.60⁶.',
         ),
-        t('The ready percentage is 75(1 − 0.60⁶) = 71.5008%, or 71.501%.'),
+        t('Divide the ready entry by the total of 100. The ready fraction is 0.75(1 − 0.60⁶) = 0.715008, or 71.501% to three decimals.'),
       ],
       'Cycle five gives only 69.168%, so the threshold is crossed on cycle six.',
       [
@@ -137,7 +137,7 @@ export default {
         'Let a and b be alternate ready-output coefficients. The two rows give 50a + 50b = 55 and 20a + 80b = 34. Thus a = 0.90 and b = 0.20. Complement each coefficient for the service row.',
       ),
       t(
-        'Balance gives 0.10R = 0.20S, so the stationary ready fraction is two thirds. The departure multiplier is 0.70 and the six-cycle estimate is (200/3)(1 − 0.70⁶) ≈ 58.823%. This misses the target even as a mean.',
+        'Balance gives 0.10R = 0.20S, so the stationary ready fraction is two thirds. The departure multiplier is 0.70. After six cycles the predicted ready fraction is (2/3)(1 − 0.70⁶) ≈ 58.823%. This misses the target even as a mean.',
       ),
       t(
         'These two mixed starts now serve as fitting data for the alternate matrix. Obtain additional mixtures and consecutive-cycle records before accepting that model. A guarantee about actual tool counts also needs a variation model.',

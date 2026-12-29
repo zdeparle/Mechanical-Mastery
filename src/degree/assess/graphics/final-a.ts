@@ -264,7 +264,7 @@ export default {
       check:'Both endpoints are clear. At the critical angle the pad center is (27, 36) mm, exactly 5 mm from the post center.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'At the worst permissible sizes an ideal straight round pin has diameter 14.980 mm and a parallel round bore has diameter 15.036 mm. Their axes are displaced laterally by 0.015 mm in x and 0.020 mm in y. Find the smallest local radial gap. Assume both axes remain parallel along the mating length. Report micrometers.',
       label:'Minimum local gap', unit:'μm', value:3, abs:0.004,
       slips:[
@@ -296,7 +296,7 @@ export default {
       check:'A real review could revisit calibration, setup or point validity. Under the stated exact-point assumption those separate issues are excluded.',
     }},
     {week:'13',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A gap must lie between 0.180 and 0.240 mm inclusive. The inspection rule permits acceptance only when the entire interval formed by the reading plus or minus a documented absolute error bound lies within the specification. Two parts read 0.194 and 0.231 mm. With one common bound applied separately to each result, what is the largest bound that permits both to be accepted? Give micrometers.',
       label:'Largest admissible error bound', unit:'μm', value:9, abs:0, context:'length limit',
       slips:[

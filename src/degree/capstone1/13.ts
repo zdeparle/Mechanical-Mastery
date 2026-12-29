@@ -50,7 +50,7 @@ export default {
       ['Independent confirmation of the added term.','The point directly influenced the change.'],['Development evidence requiring a fresh evaluation set.','The reserved point has entered the fit.'],['Proof that all corners satisfy the limit.','No other corner was observed.']],1,'Trace how the model was selected.',[
       t('Save the original failure, version the changed fit and reserve new points before looking at them.')],'A second calculation on the same point cannot restore independence.'),
     num('Thirty independent equal-probability jobs have zero observed failures. Report the exact one-sided 95% upper confidence limit on failure probability as a percent.','Upper limit','%',9.5033852855,.002,'Use α = 0.05 and n = 30.',[
-      t('100[1 − 0.05^(1/30)] ≈ 9.503%.')],'A zero observed rate does not imply a zero population rate.')
+      t('At the upper endpoint p, the chance of zero failures is (1 − p)³⁰ = 0.05. Solve for p = 1 − 0.05^(1/30) ≈ 0.095034, or 9.503%.')],'A zero observed rate does not imply a zero population rate.')
   ],
   assignment:assignment('Freeze a verification protocol','Plan a simulated review of R2 and R4 at 20, 22 and 24 °C, two speeds and two chart placements. Use three independent reseatings per combination and nine held-out fiducials per pass. The comparison bounds are 6 µm for position and 0.04 s for duration. File identity errors are recorded per job.',
     ['Calculate the run count and the two guarded thresholds.','Define test order, missing-data rules, calibration separation and the saved record.','If every job passes, assess whether this alone establishes an error probability below 5% at one-sided 95% confidence.'],[

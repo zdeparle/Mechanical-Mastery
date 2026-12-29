@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -233,13 +234,13 @@ export default [
           text("Replace both appearances of A by the same nominal value plus the same deviation. Both nominal and deviation terms cancel."),
           text("The gap follows B alone in this idealized model. Changes in A affect neither limiting value."),
         ], "Two distinct parts called A₁ and A₂ would generally require separate tolerances."),
-      numerical("A gap is nominally 0.34 mm and must stay between 0.20 and 0.44 mm. Other contributors together can shift it by ±0.040 mm. A spacer deviation appears with coefficient −1.5. All extreme combinations are possible. What largest symmetric spacer half-width preserves the limits?",
-        "Spacer half-width", "μm", 40, .01,
+      reported(numerical("A gap is nominally 0.34 mm and must stay between 0.20 and 0.44 mm. Other contributors together can shift it by ±0.040 mm. A spacer deviation appears with coefficient −1.5. All extreme combinations are possible. What largest symmetric spacer half-width preserves the limits?",
+        "Spacer half-width", "μm", 40, 0,
         "Which side of the gap interval has less room for error?", [
           text("The upper side has only 0.10 mm of headroom while the lower has 0.14 mm. Other deviations spend 0.040 mm of either allowance."),
           text("The spacer receives 0.060 mm of gap contribution, so its half-width can be 0.060/1.5 = 0.040 mm or 40 μm."),
         ], "The resulting extreme gaps are 0.24 and 0.44 mm. The upper side just binds.",
-        [[80/1.5, "This reserves half the entire interval about its center. The actual nominal gap sits closer to the upper limit."]]),
+        [[80/1.5, "This reserves half the entire interval about its center. The actual nominal gap sits closer to the upper limit."]]), 'length limit'),
     ]
   },
   {

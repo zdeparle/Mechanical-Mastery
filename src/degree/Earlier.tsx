@@ -7,6 +7,7 @@ import prompts from './earlier.json'
 import {originalAnswer,type EarlierPrompt,type previous} from './previous'
 
 const why:Record<string,string>={
+  unitWords:'You can now enter the unit in words or use its symbol.',
   precision:'This question now asks for an exact result. Check the unit and the number of whole increments.',
   unit:'This question now states its units more precisely. Check your result in the revised field.',
   measurement:'The accepted ways to report this quantity have changed. Check the units in the current question.',

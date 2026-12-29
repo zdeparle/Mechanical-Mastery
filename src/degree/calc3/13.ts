@@ -17,6 +17,23 @@ export default {
     'Integrate over a planar or polar parameter region.',
   ],
   workshop: '11-02',
+  onPaper: {
+    after: 'Graphs over the horizontal plane',
+    title: 'Flow through a curved screen',
+    ask: 'What is the net volume flow through a screen shaped by z = 2 − x² over −1 ≤ x ≤ 1 and 0 ≤ y ≤ 1? Orient it upward. Use numerical coordinates in meters and the velocity (3x, 4y, −2) in m/s. Integrate over the curved screen only.',
+    steps: [
+      {
+        text: 'The surface slopes along x alone. Use the upward vector area per unit horizontal area. It already contains the slope factor. Motion parallel to y contributes nothing.',
+        math: '\\mathbf v\\cdot(-z_x,-z_y,1)=(3x)(2x)-2=6x^2-2',
+      },
+      {
+        text: 'The y interval has unit length. The x component contributes +4 m³/s, exactly canceling the −4 m³/s from the downward velocity.',
+        math: '\\begin{aligned}\\Phi&=\\int_{-1}^{1}(6x^2-2)\\,dx\\\\&=\\left[2x^3-2x\\right]_{-1}^{1}=0\\end{aligned}',
+      },
+    ],
+    verify:
+      'Flow reverses its sign through the screen at x = ±1/√3 m. The middle strip contributes about −1.54 m³/s and the outer strips together contribute +1.54 m³/s. A zero net reading hides local transfer in both directions.',
+  },
   sections: [
     {
       title: 'Two tangent directions describe a patch',

@@ -77,7 +77,7 @@ export default {
       solution:[
         {text:'The operating minutes are 8(60)(250) = 120000.'},
         {text:'Multiplying by 12 gives 1440000 spring cycles.'},
-      ],check:'The motor can experience a different number of direction changes even over this same year.'},{count:['cycle','cycles','service cycles']}),
+      ],check:'The motor can experience a different number of direction changes even over this same year.'},{count:['cycle','cycles','service cycles','load cycle','load cycles','cycles per year','cycles/year','load cycles per year']}),
   ],
   assignment:{title:'Choose an architecture for a sample positioner',brief:'A horizontal carriage must move 0.30 m in 0.50 s from rest to rest, with equal constant acceleration and deceleration magnitudes over 0.10 s at each end. Total translating mass is 8 kg and resistance is 12 N. Required absolute endpoint error at the carriage is at most 0.080 mm from either direction after settling. Candidates A, B and C have compatible output envelopes of 85, 90 and 100 N through 0.80 m/s in both directions. Verified endpoint error bounds in the stated duty are 0.060, 0.100 and 0.070 mm. Assume all meet the energy-return requirement.',
     deliverables:['Determine peak speed, forward force, braking force and largest mechanical power magnitude. Screen the candidates.','Among feasible designs compare normalized low-mass and service scores. A scores 0.85 and 0.50, B scores 0.95 and 0.95, and C scores 0.60 and 0.90. Test low-mass weights between 0.50 and 0.70.','A revised payload increases total mass to 10 kg with no other changes. Repeat the force screen and describe an endpoint test to repeat after a payload change.'],

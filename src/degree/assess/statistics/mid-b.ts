@@ -120,7 +120,7 @@ export default {
       check:'The upper endpoint exceeds the measured sample spread. The chi-square pivot for variance depends on the normal, independent sampling assumption.',
     }},
     {week:'01',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'An encoder is checked in four independent readings against a fixed reference. Signed deviations in micrometers are −3, 1, 1 and 5. Estimate repeatability by the usual sample standard deviation about the measured mean, using n − 1.',
       label:'Sample standard deviation', unit:'μm', value:Math.sqrt(32/3), abs:0.004,
       slips:[

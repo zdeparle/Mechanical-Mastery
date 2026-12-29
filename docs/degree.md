@@ -51,6 +51,26 @@ The contents number sections from the top of the current lesson. As you scroll, 
 
 In [Fluid Mechanics, week three](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/fluids/03#idea-4), the new gate problem comes second, immediately after the pressure integral. Its address ends in `#idea-4`. The buoyancy argument that used to come second keeps its original `#idea-2` address. A link written in a notebook before the edit still takes the reader to buoyancy.
 
+## Try it on paper
+
+Every course has a short ungraded calculation inside a lesson. Use **Try it on paper** on the syllabus or in that week’s contents. Each prompt asks for a decision before you see the solution. The last step checks the result by another method, a physical bound or a special case. For example, in [the rolling drum](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/09#on-paper), compare the work done at the free end of a cord with the sum of translational and rotational work at the center.
+
+A native disclosure keeps the answer closed until you choose to read it. No response, grade, hint or review date is stored. This also works with scripting disabled. The [independent checks](../tests/paper/references.ts) and [benchmarks](../tests/paper/benchmarks.ts) cover 173 numerical results. The browser walk in [check-lesson-links.ts](../scripts/check-lesson-links.ts) opens all 34 calculations in both versions of the reader.
+
+## Across courses
+
+Choose **Across courses** on a syllabus to see how an earlier method will be used and where the current subject leads. The 68 links between prerequisites and later subjects each have two original problems about the same machine or experiment. Try either question first. After checking both answers or opening their solutions, explain which idea carries over and which assumption changed. You can also print both questions without solutions.
+
+For example, [the dosing cylinder](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/thermo/from-calc2) connects the work integral in week 7 of Calculus II to a gas energy balance in week 4 of Thermodynamics. A spring-force integral accounts for one part of the work. The piston must also push air out of its way. The two questions use different strokes so an error on the first answer leaves the second solvable.
+
+Each question keeps its own draft, first check, corrections and use of hints. The destination course record shows the two results together. An early look at the answer counts as help. Checking the pair gives feedback on this application. It makes no claim about the rest of either course.
+
+### Editing a pair
+
+Write one module per prerequisite under [connections/problems](../src/degree/connections/problems). Keep the measurements needed for both questions in the shared setup. Provide a hint, a worked solution and a way to test each result. Use the comparison at the end to address the physical distinction between the models. [Independent calculations](../tests/connections/pairs.test.ts) cover the 99 numerical answers and the 37 choices.
+
+Before editing an issued module, copy it beside the original with a hyphen and its 12-character edition appended to the name. Keep the [publication list](../scripts/connection-editions.json). Run `npm run courses:index`. The indexer checks that every published case remains available. Against a compiled local preview on port 5275, `node --import tsx scripts/check-connections.ts 5275` exercises each pair in both readers, on phones and on paper.
+
 ## Pause within a worked example
 
 Try [the heat pulse](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#guide-4) or [the moving carriage](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#guide-4). Read the givens, choose the next step and explain it on paper before pressing **Check my reasoning**. Read the comparison, follow the first part of the calculation and make the second decision. **Skip and read** works at either stop. **Work through the steps** always opens the uninterrupted solution. In the reading version, compare answers on paper and open the remaining steps separately.
@@ -81,7 +101,7 @@ For the browser and print check, serve the compiled app on a local port such as 
 
 ## Your course record
 
-Open **Course record** on a syllabus, in a lesson or on the weekly timetable. **Change course** selects another term and subject. **Up next** links to an open paper first, then a question ready for recall, a problem you edited, an assignment you marked, a guided example in progress or another piece of coursework. A filter can narrow the list to unchecked edits, first attempts that need review, written work, investigations or extended problems.
+Open **Course record** on a syllabus, in a lesson or on the weekly timetable. **Change course** selects another term and subject. **Up next** links to an open paper first, then a question ready for recall, a problem you edited, an assignment you marked, a guided example in progress or another piece of coursework. If you have several open papers, the nearest running deadline takes priority. Memory practice opened from a course record stays in that subject. A forecast or a two-part plan counts as work in progress even before the first calculation. Finish the set for week 9 and the next lesson is week 10, even if you began in the middle of a course. Earlier weeks remain available. Use the filters to find unchecked edits, first attempts that need review, written work, investigations, linked questions, formula problems or extended problems.
 
 A record counts a weekly problem once, even if you answer it several times. A correct answer after an earlier hint remains a guided first try. Opening a worked example has no effect on the total. Choose **Download study record** to save counts, links and review labels. The text omits your answer values, notes, drafts, exam questions and solutions. Anyone who opens the link sees their own record. A browser with scripting disabled shows the syllabus.
 
@@ -146,6 +166,10 @@ Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` 
 Run `node --import tsx scripts/check-lesson-links.ts 5275` against the local preview to compare the complete interactive reader, the script-free reading pages and the address ledger at a width of 320 pixels. Append subject identifiers after the port for a smaller check. In a reordered week the script also opens an earlier fragment with the keyboard, verifies the heading and checks the current navigation marker. The [reader tests](../tests/browser/reader-position.spec.ts) cover Back, manual scrolling and switching viewport size.
 
 ## Answer units
+
+Some questions accept either the engineering symbol or the unit written out. The field tells you which words it accepts. In [the orbital speed problem](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/11#problem-5), both `7200 km/h` and `7200 kilometres per hour` mean the same thing. In [the cart exercise](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/robotics/from-mechatronics), an interval in microseconds can be checked against a whole-millisecond requirement without first rounding the reading.
+
+[Written units](../src/degree/unitWords.ts) use a fixed vocabulary for each published field. Words may be capitalized. Uppercase and lowercase symbols keep their original meanings. A cycle rate, a nonperiodic rate, a count of edges per second and an angular velocity have different meanings. Earlier questions retain their original accepted units, prompts and marking rules.
 
 A bare number takes the unit next to the field. Include a unit to work in a different scale. For example, a cooling rate of −90 K/min is −1.5 K/s. A temperature on its own cannot specify a cooling rate. Percentage points denote a difference between rates expressed in percent. A rise from 60% to 63% is three percentage points, or a five percent increase relative to the original rate.
 

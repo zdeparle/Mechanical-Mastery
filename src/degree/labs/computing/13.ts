@@ -40,7 +40,7 @@ export default {
       'Processing time slope',
       's/part',
       316 / 41.5,
-      0.00055,
+      0.0005,
       'Calculate the two means across training runs only and use centered products.',
       [
         t(

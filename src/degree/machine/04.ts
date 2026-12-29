@@ -68,7 +68,7 @@ export default {
         {text:'Alternating utilization is 80/200 = 0.40. This leaves 0.60 for mean loading.'},
         {text:'Multiply by B to recover 240 MPa.'},
       ],check:'The peak at this setting is 320 MPa. A lower independent peak limit would govern instead.'},
-    {kind:'number',label:'Maximum nominal compression',unit:'mm',value:6.5,abs:0.005,slips:[
+    {kind:'number',label:'Maximum nominal compression',unit:'mm',value:6.5,abs:0,context:'length limit',slips:[
         {value:7,feedback:'This exhausts the clearance before allowing for the assembly error.'},
       ],prompt:'An assembled spring can have 0.5 mm more initial compression than nominal. Free-to-solid motion is 18 mm, required reserve is 3 mm and maximum added stroke is 8 mm. Find the highest nominal initial compression allowed by clearance.',hint:'Include the build error at the end that closes the final gap.',
       solution:[

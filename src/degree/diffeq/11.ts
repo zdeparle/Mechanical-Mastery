@@ -16,6 +16,22 @@ export default {
     'Apply integration by parts and orthogonal projection.',
     'Recognize the nullspace of a singular linear system.',
   ],
+  onPaper: {
+    after: 'Check the sign of the spectral parameter',
+    title: 'A rod with a partly cooled end',
+    ask: 'Test kL = π/4 and k = 0. Which admits a nonzero mode? A uniform rod on 0 ≤ x ≤ L has −X″ = k²X. At the left end X′(0) = 0. At the right a linear heat loss gives LX′(L) + (π/4)X(L) = 0. Take L positive.',
+    steps: [
+      {
+        text: 'For positive k, start with A cos(kx) + B sin(kx). The left condition sets B = 0. Differentiate the surviving cosine before applying the right condition. Write z = kL.',
+        math: '-z\\sin z+\\frac{\\pi}{4}\\cos z=0',
+      },
+      {
+        text: 'At z = π/4 the sine and cosine are equal, so the balance holds. For k = 0 return to the differential equation. The solution is linear, and the left condition makes it constant. The right condition then forces that constant to zero.',
+      },
+    ],
+    verify:
+      'With a positive cosine amplitude, the right end has positive temperature excess and a negative outward slope, consistent with heat loss. If both ends were insulated, a nonzero constant mode would survive.',
+  },
   sections: [
     {
       title: 'Two conditions can fail to be independent',

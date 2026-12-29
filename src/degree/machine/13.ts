@@ -62,8 +62,8 @@ export default {
       solution:[
         {text:'Solve 0.90ⁿ ≤ 0.05. The logarithmic ratio is about 28.43.'},
         {text:'Round upward to 29 independent missions with zero failures.'},
-      ],check:'The probabilities at 28 and 29 are about 0.0523 and 0.0471, respectively.'},{count:['mission','missions','trial','trials','success','successes']}),
-    {kind:'number',label:'Largest acceptable reading magnitude',unit:'μm',value:72,abs:0.02,slips:[
+      ],check:'The probabilities at 28 and 29 are about 0.0523 and 0.0471, respectively.'},{count:['mission','missions','trial','trials','success','successes','unit mission','unit missions','complete unit missions']}),
+    {kind:'number',label:'Largest acceptable reading magnitude',unit:'μm',value:72,abs:0,context:'length limit',slips:[
         {value:88,feedback:'That outer reading can include an actual magnitude of 96 μm.'},
       ],prompt:'A design requires actual endpoint error within ±80 μm. A measurement has bounded error ±8 μm. Find the largest displayed error magnitude that guarantees compliance under the bound.',hint:'Place the entire measurement interval within the acceptance limits.',
       solution:[

@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -193,13 +194,13 @@ export default [
           text("The inductor law gives current slope v/L. A constant negative voltage produces a linear decrease."),
           text("Time to zero is LI₀ divided by voltage magnitude. Doubling that magnitude halves the required time."),
         ], "The area under the opposing voltage curve is unchanged in volt-seconds."),
-      numerical("A winding’s ideal inductance is 18 mH and its current is +0.30 A. A measured constant voltage of −9 V appears across the inductance alone until current reaches zero. Current enters the voltage reference’s positive terminal. Find the decay duration in milliseconds.",
+      withWords(numerical("A winding’s ideal inductance is 18 mH and its current is +0.30 A. A measured constant voltage of −9 V appears across the inductance alone until current reaches zero. Current enters the voltage reference’s positive terminal. Find the decay duration in milliseconds.",
         "Time to zero", "ms", .6, .0005,
         "Use the signed change from +0.30 A to zero.", [
           text("The slope is −9/0.018 = −500 A/s. The current must change by −0.30 A."),
           text("Duration is (−0.30)/(−500) = 0.00060 s, or 0.600 ms."),
         ], "The voltage-time magnitude is 9 × 0.00060 = 0.0054 V·s, equal to LI₀.",
-        [[.0006, "This is the time in seconds. The requested entry uses milliseconds."]]),
+        [[.0006, "This is the time in seconds. The requested entry uses milliseconds."]])),
     ]
   },
   {
@@ -233,13 +234,13 @@ export default [
           text("The left midpoint voltage is excitation times the lower arm divided by the sum of that side’s resistances."),
           text("Increasing only the upper-left resistance increases the denominator. The left voltage falls while the right stays fixed."),
         ], "Moving the active element to the lower-left arm would reverse the sign."),
-      numerical("An unloaded four-arm bridge has 6 V across top and bottom, with bottom grounded. Three arms are 300 Ω each. The lower-left arm rises to 306 Ω. Find the exact left-minus-right midpoint voltage in millivolts.",
+      withWords(numerical("An unloaded four-arm bridge has 6 V across top and bottom, with bottom grounded. Three arms are 300 Ω each. The lower-left arm rises to 306 Ω. Find the exact left-minus-right midpoint voltage in millivolts.",
         "Bridge output", "mV", 18000/606, .005,
         "Compute the two divider voltages separately, retaining the changed denominator.", [
           text("The right midpoint is 3 V. The left is 6 × 306/(300 + 306) V."),
           text("Their difference is 18/606 V, or about +29.703 mV."),
         ], "The first-order quarter-bridge estimate is +30 mV. The slightly larger denominator makes the exact output smaller.",
-        [[30, "This is the first-order approximation. The exact divider includes the resistance change in its denominator."]]),
+        [[30, "This is the first-order approximation. The exact divider includes the resistance change in its denominator."]])),
     ]
   },
   {

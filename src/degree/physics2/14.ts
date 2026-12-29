@@ -205,7 +205,7 @@ export default {
         'A different phase could produce alternating high and low values at the same spacing, demonstrating phase sensitivity.',
     },
     {
-      kind: 'number',
+      kind: 'number',unitWords:'edges-v1',
       label: 'Edge rate',
       unit: 'Hz',
       value: 40000,

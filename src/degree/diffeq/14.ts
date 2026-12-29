@@ -173,7 +173,7 @@ export default {
       check: 'A fixed end can exert force but does no mechanical work because its velocity is zero.',
     },
     {
-      kind: 'number',
+      kind: 'number',unitWords:'v1',
       label: 'Frequency',
       unit: 'Hz',
       value: 75,

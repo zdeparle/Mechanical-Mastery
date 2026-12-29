@@ -208,7 +208,7 @@ export default {
       check:'At the outermost cone angle the radial limit is 2√2. The contact circle then has radius 2 and height 2, consistent with the shifted sphere.',
     }},
     {week:'05',task:reported({
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A moving point lies on both smooth surfaces shown and currently passes through (1, 1, 1). The coordinates are dimensionless and x increases at 0.300 per second. Determine the signed rate of change of its z coordinate. Use the two constraints simultaneously.',
       math:String.raw`x^2+y^2+z^2=3,\qquad 2x-y+3z=4`,
       label:'Signed z rate', unit:'1/s', value:-0.225, abs:0.0003,

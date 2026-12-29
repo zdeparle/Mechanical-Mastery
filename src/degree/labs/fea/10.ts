@@ -41,7 +41,7 @@ export default {
       [2,'That is the earlier estimate. The last printed difference has been rounded at a comparable scale.']
     ]),
     num('Retain p equal to two from the first four rows and use the final two fine exports. What limiting displacement does the fixed-order formula estimate?',
-      'Fixed-order extrapolation','μm',100.00033333,0.00002,
+      'Fixed-order extrapolation','μm',100.00033333,0.000005,
       'The denominator for the correction is four minus one. Keep more digits for this arithmetic comparison than the export resolves.',[
       t('The final displayed value is 99.999 μm. The last difference is positive 0.004 μm.'),
       t('Add one third of that difference to obtain 100.000333 μm. The requested arithmetic precision is not a physical accuracy claim.'),

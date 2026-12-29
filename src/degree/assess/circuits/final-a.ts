@@ -244,7 +244,7 @@ export default {
       check:'The combined gain at the individual-stage corner is below 1/√2. The overall half-power frequency for the buffered pair is therefore lower than the individual corner.',
     }},
     {week:'07',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A series RLC free response is underdamped, with measured damped frequency 600 Hz and damping ratio 0.50. Determine the frequency in hertz where the same linear circuit draws maximum current under a fixed-amplitude sinusoidal voltage sweep. Assume constant total resistance.',
       label:'Peak-current frequency', unit:'Hz', value:600/Math.sqrt(.75), abs:0.8,
       slips:[
@@ -292,7 +292,7 @@ export default {
       check:'At this frequency the largest sinusoidal amplitude meeting the slew limit is about 1.59 V peak. Static headroom alone would allow more.',
     }},
     {week:'13',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A 3.65 kHz cosine interference tone reaches a real-valued ideal sampler running at 1.60 kHz. Assume no analog attenuation and uniform sample timing. Find the nonnegative baseband frequency of its alias in hertz.',
       label:'Alias frequency', unit:'Hz', value:450, abs:0.5,
       slips:[

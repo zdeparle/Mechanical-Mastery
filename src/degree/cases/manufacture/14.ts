@@ -13,7 +13,7 @@ export default {
         'Mean shrinkage', '%', 100*(60.700-59.947)/60.700, 0.0006,
         'Compare the mean conditioned span with the cavity that produced it.', [
           t('Find the linear contraction along the measured direction.', String.raw`\Delta L_A=60.700-59.947=0.753\ \mathrm{mm}`),
-          t('Normalize by the pre-shrinkage dimension.', String.raw`s_A=100(0.753/60.700)=1.24053\%`),
+          t('Normalize by the pre-shrinkage dimension.', String.raw`s_A=\frac{0.753}{60.700}\approx1.24053\%`),
         ], 'Cavity B has a larger finished part dimension and therefore a smaller shrinkage in this direction.', [
           [100*.753/59.947, 'The reference span is the mold dimension. Dividing by the finished dimension defines a different percentage.'],
           [100*(60.7-59.988)/60.7, 'Pooling both cavities hides their different shrinkage behavior.'],

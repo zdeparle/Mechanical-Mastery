@@ -1,4 +1,4 @@
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -86,13 +86,13 @@ export default [
   {
     week:"05", anchor:3, objective:"Check mosaic coverage after deducting shared overlaps and distinguish coverage from reliable registration.",
     checks:[
-      numerical("A proposed document mosaic uses four aligned image tiles, each 175 mm wide along X. Adjacent tiles share the same overlap and there is no cropping. What largest overlap per join still covers a continuous 610 mm width?",
-        "Overlap", "mm", 30, .02,
+      reported(numerical("A proposed document mosaic uses four aligned image tiles, each 175 mm wide along X. Adjacent tiles share the same overlap and there is no cropping. What largest overlap per join still covers a continuous 610 mm width?",
+        "Overlap", "mm", 30, 0,
         "Four tiles share three internal joins.", [
           text("Before overlaps their widths sum to 700 mm. Only 90 mm can be counted twice while preserving a 610 mm union."),
           text("Divide that allowance among three joins. Each can share 30 mm."),
         ], "One full tile plus three advances of 145 mm gives exactly 610 mm. This verifies coverage alone.",
-        [[22.5, "This divides by the tile count. The first tile covers its full width before any join is made."]]),
+        [[22.5, "This divides by the tile count. The first tile covers its full width before any join is made."]]), 'length limit'),
       decide("A tiled image includes overlap bands containing perfectly periodic marks every 5 mm in X. There are several indistinguishable shifts by whole periods inside the search interval. Which addition would most directly resolve the X ambiguity?", [
           ["A unique fiducial shared by the two tiles","Its correspondence can distinguish shifts that place every repeated mark in the same relative position."],
           ["More pixels per period on the same pattern","Finer sampling can refine each candidate shift without telling one identical period from another."],
@@ -234,13 +234,13 @@ export default [
           text("The reported value allows true sizes from 10.015 to 10.035 mm. The upper specification cuts through this range."),
           text("The measurement cannot verify compliance or prove oversize. A tighter independently justified bound could change the result."),
         ], "A reading of exactly 10.020 mm with the same error bound would meet the inclusive upper guard."),
-      numerical("The allowed feature deviation is −25 to +35 μm. A gauge’s signed error, defined as reading minus true value, lies between −4 and +7 μm. What is the greatest indicated deviation whose entire true interval stays inside specification?",
-        "Maximum indicated deviation", "μm", 31, .01,
+      reported(numerical("The allowed feature deviation is −25 to +35 μm. A gauge’s signed error, defined as reading minus true value, lies between −4 and +7 μm. What is the greatest indicated deviation whose entire true interval stays inside specification?",
+        "Maximum indicated deviation", "μm", 31, 0,
         "At what gauge error is the true value largest for a fixed reading?", [
           text("True deviation equals reading minus error. The highest possible true value is the reading plus 4 μm when the gauge reads low."),
           text("Require reading + 4 ≤ 35. At the largest allowed indication of +31 μm the true interval runs from +24 to +35 μm."),
         ], "The +7 μm high-reading error governs the opposite specification edge, where true size may be lower than indicated.",
-        [[28, "Subtracting seven protects against a low-reading error of seven. The actual low-reading magnitude is bounded by four."]]),
+        [[28, "Subtracting seven protects against a low-reading error of seven. The actual low-reading magnitude is bounded by four."]]), 'length limit'),
     ]
   },
   {

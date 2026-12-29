@@ -6,6 +6,22 @@ export default {
   question:'A glider on a balance shows zero pitching moment. If its nose is raised slightly, which way will the aerodynamic moment act?',
   goals:['Distinguish a zero moment from a restoring slope.','Transfer a moment curve between two chordwise reference points.','Estimate a stick-fixed neutral point and the effect of a change in loading.'],
   needs:['Pitching moment signs and reference transfer.','Small perturbations about an equilibrium.'],workshop:'04-01',
+  onPaper: {
+    after: 'Solve for trim separately',
+    title: 'Finding a trim point with a movable mass',
+    ask: 'Can moving the center of gravity achieve both trim and restoring pitch response? A fixed-control tunnel model has nose-up moment coefficient Cm = −0.015 + (h − 0.30)CN about a center of gravity at chord fraction h measured aft. The normal-force coefficient CN has positive slope with incidence throughout the test range. Require trim at 0.20 ≤ CN ≤ 0.70 and a strictly negative moment slope with incidence.',
+    steps: [
+      {
+        text: 'The normal-force slope is positive. A negative moment slope requires h < 0.30, with the center of gravity ahead of the neutral point.',
+        math: '\\frac{dC_m}{d\\alpha}=(h-0.30)\\frac{dC_N}{d\\alpha}<0',
+      },
+      {
+        text: 'Every permitted value of CN is positive. With h below 0.30, both terms in the moment are negative throughout the interval. None can give zero moment. At h = 0.30 the moment stays at −0.015.',
+      },
+    ],
+    verify:
+      'At h = 0.35 the moment does vanish at CN = 0.30, but the slope is positive. A rise in incidence produces a nose-up increment. The fixed-control model needs another change before it can meet both requirements.',
+  },
   sections:[
     s('Name the axis and the conditions held fixed',
       t('Use a teaching model of a rigid glider in a low-speed tunnel. Measure h aft along a reference chord in chord lengths from the leading edge. Take positive pitching moment as nose-up and normal force as positive toward the upper surface. Keep the controls fixed.'),

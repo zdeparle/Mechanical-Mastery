@@ -19,7 +19,7 @@ export default {
       discrete(num('If any repeats are known early enough to avoid starving the scanner, what is the greatest number of failed attempts the batch can absorb within 540 s and still deliver 30 acceptances?','Failures allowed','',2,0,'Convert the deadline into an integer number of full attempts, including startup and final check.',[
         t('The station has at most 540 − 9 − 8 = 523 s of available imaging. It can finish 32 complete 16 s cycles.'),
         t('After reserving 30 successful outcomes, that leaves two failed attempts.')],
-        'A thirty-third attempt would finish at 545 s.'),{count:['failure','failures','attempt','attempts']}),
+        'A thirty-third attempt would finish at 545 s.'),{count:['failure','failures','failed attempt','failed attempts','unsuccessful attempt','unsuccessful attempts']}),
       decide('Which operating evidence would most directly challenge the promised 529 s schedule under realistic conditions?',[
         ['The old tray model weighs slightly more.','Weight matters only through its effect on time or validity in this service model.'],['Rejections arrive only after the batch ends.','The original model relies on repeat requests arriving while the queue still has work.'],['The customer requests a copy of the timing diagram.','That changes no stated operating condition.']],1,'Ask which event makes replacement work available.',[
           t('If the repeat list does not appear until the initial line is empty, a second fill and drain delay can enter the service clock.')],

@@ -5,6 +5,7 @@ import {begin,elapsedTime,resolvePaper,resultFor,sealedAt} from '../../src/degre
 import {evaluate} from '../../src/degree/mark'
 import type {Exercise} from '../../src/degree/types'
 import changes from './rotations.json'
+import words from './unit-word-editions.json'
 
 test('elapsed time describes completed seconds, including brief and single-minute sittings',()=>{
   assert.equal(elapsedTime(4200,4600),'Less than a second')
@@ -69,8 +70,11 @@ test('a revised exam replaces exactly the reviewed questions and can still reope
     const [course,form]=id.split('/')
     const earlier=papers.find(p=>p.edition===before)
     assert(earlier&&!earlier.current,id)
-    const today=resolvePaper(papers,course,form,null)
-    assert(today&&today.edition===after,id)
+    const next=words.find(w=>w.id===id&&w.before===after)
+    const live=resolvePaper(papers,course,form,null)
+    assert(live&&live.edition===(next?.after??after),id)
+    const today=papers.find(p=>p.course===course&&p.id===form&&p.edition===after)
+    assert(today&&today.current===!next,id)
     const original=await earlier.read()
     const current=await today.read()
     const saved=begin(earlier,'original',false,1_800_000_000_000)

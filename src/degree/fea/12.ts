@@ -53,7 +53,7 @@ export default {
         {text:'The free shape is x/L. Its squared average along the length is one third.'},
         {text:'The free consistent coefficient is 12/3 = 4 kg.'},
       ],check:'If both ends moved identically, the off-diagonal terms would contribute to recovering the full 12 kg.'},
-    {kind:'number',label:'First frequency',unit:'Hz',value:31.83099,abs:0.005,slips:[
+    {kind:'number',unitWords:'v1',label:'First frequency',unit:'Hz',value:31.83099,abs:0.005,slips:[
         {value:200,feedback:'This is angular frequency in rad/s. Divide by the angle in a complete cycle.'},
       ],prompt:'An undamped generalized vibration eigenvalue is 40000 s⁻². Find the corresponding frequency in hertz.',hint:'The eigenvalue is the square of angular frequency.',
       solution:[

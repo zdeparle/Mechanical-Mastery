@@ -50,7 +50,7 @@ export default {
         {text:'The unbalance is 50 × 10⁻⁶ kg·m.'},
         {text:'Multiplication by 400² gives 8.0 N.'},
       ],check:'At half this speed the force would be 2.0 N.'},
-    {kind:'number',label:'High-speed displacement limit',unit:'μm',value:25,abs:0.02,slips:[
+    {kind:'number',unitWords:'v1',label:'High-speed displacement limit',unit:'μm',value:25,abs:0.02,slips:[
         {value:0,feedback:'The force grows as speed squared. The constant-force high-frequency conclusion does not carry over.'},
       ],prompt:'An ideal single-mode support has total translating mass 8 kg and unbalance 200 g·mm. Find the limiting displacement amplitude in micrometers as speed ratio becomes large.',hint:'Divide numerator and denominator of the dimensionless response by r².',
       solution:[

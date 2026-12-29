@@ -1,0 +1,360 @@
+[
+  {
+    "id": "calc2/mid-b",
+    "before": "1a973d57f3c870fa",
+    "after": "e053c06c128ba693",
+    "previous": false,
+    "slots": [
+      11
+    ],
+    "examples": [
+      "centimeters"
+    ]
+  },
+  {
+    "id": "computing/final-b",
+    "before": "b8013677a1bf6a54",
+    "after": "6678fdeef7ad41a9",
+    "previous": false,
+    "slots": [
+      7
+    ],
+    "examples": [
+      "milliseconds"
+    ]
+  },
+  {
+    "id": "graphics/final-a",
+    "before": "6355082ba2c1502f",
+    "after": "67eeee8dd81b0114",
+    "previous": true,
+    "slots": [
+      17,
+      19
+    ],
+    "examples": [
+      "micrometers",
+      "micrometers"
+    ]
+  },
+  {
+    "id": "graphics/final-b",
+    "before": "2988f0de4536deb3",
+    "after": "c3a5afdf11a53715",
+    "previous": true,
+    "slots": [
+      11,
+      17
+    ],
+    "examples": [
+      "micrometers",
+      "degrees Celsius"
+    ]
+  },
+  {
+    "id": "graphics/mid-a",
+    "before": "1c09b2be1f17d524",
+    "after": "7a3de6b85a49ceb4",
+    "previous": true,
+    "slots": [
+      6,
+      12
+    ],
+    "examples": [
+      "micrometers",
+      "micrometers"
+    ]
+  },
+  {
+    "id": "graphics/mid-b",
+    "before": "1827f03377d915cd",
+    "after": "79a4d3c74825e843",
+    "previous": true,
+    "slots": [
+      6
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "calc3/final-b",
+    "before": "7846b7336f42673f",
+    "after": "edb9ce90cd9a6602",
+    "previous": true,
+    "slots": [
+      13
+    ],
+    "examples": [
+      "per second"
+    ]
+  },
+  {
+    "id": "calc3/mid-a",
+    "before": "d57d256cfdb9943b",
+    "after": "17a3a54c7d40e0de",
+    "previous": true,
+    "slots": [
+      8
+    ],
+    "examples": [
+      "centimeters"
+    ]
+  },
+  {
+    "id": "calc3/mid-b",
+    "before": "5381b710daf36718",
+    "after": "85beee0bfb058660",
+    "previous": false,
+    "slots": [
+      4,
+      10
+    ],
+    "examples": [
+      "micrometers per millimeter",
+      "inverse seconds"
+    ]
+  },
+  {
+    "id": "chemistry/final-a",
+    "before": "89bbbe8ea00d9eff",
+    "after": "4008d5d246a0dcfc",
+    "previous": true,
+    "slots": [
+      7,
+      11,
+      20
+    ],
+    "examples": [
+      "millijoules",
+      "moles",
+      "nanometers"
+    ]
+  },
+  {
+    "id": "numerical/final-b",
+    "before": "a698e86e337703d5",
+    "after": "2934aed5a4d292f7",
+    "previous": true,
+    "slots": [
+      5,
+      18
+    ],
+    "examples": [
+      "milliseconds",
+      "micrometers"
+    ]
+  },
+  {
+    "id": "circuits/final-a",
+    "before": "d4f64939acaa6f1b",
+    "after": "0fa9b14d94d9b2e4",
+    "previous": false,
+    "slots": [
+      16,
+      19
+    ],
+    "examples": [
+      "hertz",
+      "hertz"
+    ]
+  },
+  {
+    "id": "statistics/final-a",
+    "before": "348acc02d5e1f888",
+    "after": "df8c54ca02be6463",
+    "previous": true,
+    "slots": [
+      10
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "statistics/final-b",
+    "before": "12c73e76cb160088",
+    "after": "198dc44dbd3c1565",
+    "previous": true,
+    "slots": [
+      5
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "statistics/mid-b",
+    "before": "fa53e52e351e1b6b",
+    "after": "4567f0347480bc58",
+    "previous": true,
+    "slots": [
+      8
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "mechanisms/final-b",
+    "before": "87e659715da13a38",
+    "after": "22107c6e83d6c398",
+    "previous": true,
+    "slots": [
+      7
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "measure/final-b",
+    "before": "af9dd4a64e7d283d",
+    "after": "73dd0f2e8131cadf",
+    "previous": true,
+    "slots": [
+      11
+    ],
+    "examples": [
+      "milliseconds"
+    ]
+  },
+  {
+    "id": "measure/mid-b",
+    "before": "e1d6e00c79462f6f",
+    "after": "17cd06b48b2b10bb",
+    "previous": true,
+    "slots": [
+      6
+    ],
+    "examples": [
+      "millivolts"
+    ]
+  },
+  {
+    "id": "manufacture/final-a",
+    "before": "cecfcb42dd2d6dac",
+    "after": "e01bf5e8c3226078",
+    "previous": true,
+    "slots": [
+      6
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "manufacture/final-b",
+    "before": "28b0205b70db4339",
+    "after": "e5bd8c1213822222",
+    "previous": true,
+    "slots": [
+      16
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "controls/final-b",
+    "before": "ebd9cc7395144e43",
+    "after": "7808334121f25831",
+    "previous": true,
+    "slots": [
+      11,
+      17
+    ],
+    "examples": [
+      "milliseconds",
+      "radians per second"
+    ]
+  },
+  {
+    "id": "machine/final-b",
+    "before": "32865f8598d907e3",
+    "after": "33f6a27867082d50",
+    "previous": true,
+    "slots": [
+      12
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "mechatronics/final-a",
+    "before": "f8f73634a871efd0",
+    "after": "aa7b413b52cd4ca7",
+    "previous": true,
+    "slots": [
+      7,
+      13
+    ],
+    "examples": [
+      "microseconds",
+      "millisecond"
+    ]
+  },
+  {
+    "id": "mechatronics/final-b",
+    "before": "2a94a65ee928d76a",
+    "after": "0bdb4541c6921cb9",
+    "previous": true,
+    "slots": [
+      20
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "capstone1/mid-b",
+    "before": "0a9d1f306b008a57",
+    "after": "2b9b64d1440a32ce",
+    "previous": false,
+    "slots": [
+      7
+    ],
+    "examples": [
+      "milliseconds"
+    ]
+  },
+  {
+    "id": "fracture/final-a",
+    "before": "3f845db27257c53f",
+    "after": "e44378a2a63a20e4",
+    "previous": true,
+    "slots": [
+      14
+    ],
+    "examples": [
+      "micrometers"
+    ]
+  },
+  {
+    "id": "capstone2/final-a",
+    "before": "35b987a94341f625",
+    "after": "7d6e1c0aea09af76",
+    "previous": true,
+    "slots": [
+      13,
+      14
+    ],
+    "examples": [
+      "milliseconds",
+      "accepted blocks per minute"
+    ]
+  },
+  {
+    "id": "capstone2/mid-b",
+    "before": "55aee1c432804c8b",
+    "after": "47ffd2859a27ba25",
+    "previous": true,
+    "slots": [
+      9
+    ],
+    "examples": [
+      "millisecond"
+    ]
+  }
+]

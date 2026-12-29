@@ -12,7 +12,10 @@ import type {ReviewPage} from '../src/degree/review/schema'
 import {sheetPath} from '../src/degree/review/plan'
 import {recallSets} from '../src/degree/returns'
 import {entryPath} from '../src/degree/entry/record'
-import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
+import {casePath} from '../src/degree/connections/record'
+import {pairedProblems} from '../src/degree/connections/pairs'
+import type {Pair} from '../src/degree/connections/types'
+import {courses,findCourse,terms,href,openingWeeks,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
 import {isDesign,scanner,fromLesson} from '../src/degree/project/brief'
 import {Requirements} from '../src/degree/project/Requirements'
@@ -25,6 +28,7 @@ import {Observations,DataDownload} from '../src/degree/labs/Table'
 import {displayed} from '../src/degree/choices'
 import {weeks} from '../src/degree/editions'
 import type {Step,Week} from '../src/degree/types'
+import {OnPaper} from '../src/degree/OnPaper'
 import type {WeekEntry} from '../src/degree/mark'
 import {studyNumber,answerGuide} from '../src/degree/mark'
 
@@ -67,11 +71,54 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
       <small>Week {r.id} · {r.problems.length} problems</small>
       <h2><a href={href(c.id,r.id)}>{r.title}</a></h2><p>{r.question}</p>
+      {r.onPaper&&<a href={href(c.id,r.id)+'#on-paper'}>Try it on paper · {r.onPaper}</a>}
       <CaseLink course={c.id} week={r.id}/>
       {deriveAt(c.id,r.id)&&<a href={href(c.id,r.id)+'#derive'}>Derive a formula · {deriveAt(c.id,r.id)?.title}</a>}
     </div>)}
+    <PairLinks id={c.id}/>
     <p>Enable JavaScript to keep your work, compare attempts and sit an exam.</p>
   </>
+}
+
+function PairLinks({id,week}:{id:string,week?:string}){
+  const rows=pairedProblems.filter(r=>r.from===id&&(!week||r.before===week)||r.to===id&&(!week||r.after===week))
+  if(!rows.length)return null
+  return <section id="connections" className="stack head-rule">
+    <h2>Across courses</h2>
+    {rows.map(r=><a key={r.edition} href={casePath(r)}>{findCourse(r.from===id?r.to:r.from)!.title} · {r.title}</a>)}
+  </section>
+}
+
+export function PairReading({pair}:{pair:Pair}){
+  const lessons=[[pair.from,pair.before],[pair.to,pair.after]]
+  return <article className="flow degree static-course">
+    <header className="stack">
+      <a href={href(pair.to)+'#connections'}>{findCourse(pair.to)!.title}</a>
+      <p className="mini">Across courses</p><h1>{pair.title}</h1>
+      <strong>Use for both problems</strong><p>{pair.setup}</p>
+    </header>
+    {[pair.recall,pair.apply].map((q,i)=>{
+      const [id,week]=lessons[i]
+      return <section className="head-rule stack" key={id} id={'problem-'+(i+1)}>
+        <p className="mini">Problem {i+1}</p><h2>{findCourse(id)!.title}</h2>
+        <p>{q.prompt}</p>
+        {q.math&&<Formula value={q.math}/>}
+        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+        <details><summary>Hint</summary><p>{q.hint}</p></details>
+        <details><summary>Show solution</summary>
+          <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
+          <Steps rows={q.solution}/><p>{q.check}</p>
+        </details>
+        <a href={href(id,week)}>Read week {week} · {openingWeeks[id][Number(week)-1]}</a>
+      </section>
+    })}
+    <section className="head-rule stack">
+      <h2>What carries over?</h2>
+      <p>{pair.compare}</p>
+      <details><summary>Compare the models</summary><p>{pair.reason}</p></details>
+      <small>Work on paper and open each explanation when you are ready. This reader keeps no scores.</small>
+    </section>
+  </article>
 }
 
 function Formula({value}:{value:string}){
@@ -127,6 +174,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
       <h1>{w.title}</h1><p className="lead">{w.question}</p>
     </header>
     <nav className="actions" aria-label="In this week">
+      {w.onPaper&&<a href="#on-paper">Try it on paper</a>}
       <a href="#examples">Worked examples</a>
       {tutorial&&<a href={'#guide-'+tutorial.example}>Try example {tutorial.example} step by step</a>}
       <a href="#problems">Problem set</a>
@@ -141,6 +189,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
     </section>
     {w.sections.map((s,i)=><section className="stack" id={readingId(course.id,w.id,i)} key={s.title}>
       <h2>{s.title}</h2><Steps rows={s.steps}/>
+      {w.onPaper?.after===s.title&&<OnPaper item={w.onPaper}><Steps rows={w.onPaper.steps}/></OnPaper>}
     </section>)}
     <section id="examples" className="flow">
       <h2>Worked examples</h2>
@@ -198,6 +247,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem}:{course:
         </>}
       </details>
     </section>
+    <PairLinks id={course.id} week={w.id}/>
     <section id="readings" className="stack head-rule">
       <h2>Further reading</h2>
       {w.readings.map(r=><div key={r.url} className="stack-tight"><a rel="noreferrer" href={r.url}>{r.title}</a><p>{r.lookFor}</p></div>)}

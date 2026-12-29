@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -45,13 +46,13 @@ export default [
   {
     week:"03", anchor:1, objective:"Recover signed work and potential-energy change when the moving charge is negative.",
     checks:[
-      numerical("A particle with charge −4.0 μC moves from a point at −3 V to one at +12 V in a static electric field. What signed work does the electric field do? Express the result in millijoules.",
+      withWords(numerical("A particle with charge −4.0 μC moves from a point at −3 V to one at +12 V in a static electric field. What signed work does the electric field do? Express the result in millijoules.",
         "Field work", "mJ", .06, .00005,
         "Work by the field is the negative of the change in electric potential energy.", [
           text("The potential change is +15 V. Multiplying by the negative charge gives a potential-energy change of −60 μJ."),
           text("The field does +60 μJ, equivalent to +0.060 mJ."),
         ], "A negative charge can gain kinetic energy while moving toward a higher electric potential.",
-        [[-.06, "This is the signed change of potential energy. Field work has the opposite sign."]]),
+        [[-.06, "This is the signed change of potential energy. Field work has the opposite sign."]])),
       decide("An electron moves slowly from a higher electric potential to a lower one. An external agent balances the electric force and the kinetic energy stays constant. No other forces act. What is the sign of the agent’s work?", [
           ["Negative","Moving a positive charge this way would lower its potential energy. The electron has the opposite sign."],
           ["Positive","The negative charge undergoes a negative voltage change, so its potential energy rises."],
@@ -185,13 +186,13 @@ export default [
   {
     week:"10", anchor:3, objective:"Identify series resonance from cancellation of inductive and capacitive reactance.",
     checks:[
-      numerical("A sinusoidal source drives a series circuit containing a 40 mH ideal inductor, a 10 μF ideal capacitor and a positive constant resistance. At what frequency in cycles per second do the two reactances cancel?",
+      withWords(numerical("A sinusoidal source drives a series circuit containing a 40 mH ideal inductor, a 10 μF ideal capacitor and a positive constant resistance. At what frequency in cycles per second do the two reactances cancel?",
         "Frequency", "Hz", 1/(2*Math.PI*Math.sqrt(.04*1e-5)), .05,
         "Set the magnitudes ωL and 1/(ωC) equal.", [
           text("The cancellation condition gives ω² = 1/(LC). Convert the component values to 0.040 H and 0.000010 F."),
           text("The angular frequency is about 1581 rad/s. Dividing by 2π gives 251.65 Hz."),
         ], "At that rate each reactance has magnitude about 63.25 Ω. Their imaginary parts have opposite signs.",
-        [[1/Math.sqrt(.04*1e-5), "This is the angular frequency. A cycle contains 2π radians."]]),
+        [[1/Math.sqrt(.04*1e-5), "This is the angular frequency. A cycle contains 2π radians."]])),
       decide("An ideal series RLC circuit with positive resistance is driven by a sinusoidal voltage of fixed amplitude. A technician doubles the resistance and leaves L and C unchanged. What changes at the current-amplitude peak?", [
           ["The peak frequency stays fixed and peak current halves.","Only the real part of the impedance changes at cancellation."],
           ["The peak frequency doubles and peak current stays fixed.","The inductive and capacitive reactances still cancel at their old frequency."],

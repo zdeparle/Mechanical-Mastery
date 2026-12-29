@@ -44,7 +44,7 @@ export default {
     tasks:[
       num('What bulk solute percentage by mass does the image record imply?','Inferred solute content','%',8.786674459380478,.012,
         'Start with a cubic centimetre. Convert the two phase volumes to masses and weigh the solute content of each.',
-        [t('The β mass is 0.315 × 5.20 = 1.638 g and the α mass is 0.685 × 7.60 = 5.206 g. Their solute masses must be added before normalization.',String.raw`100\frac{0.24(1.638)+0.04(5.206)}{1.638+5.206}=8.787\%`)],
+        [t('The β mass is 0.315 × 5.20 = 1.638 g and the α mass is 0.685 × 7.60 = 5.206 g. Their solute masses must be added before normalization.',String.raw`\frac{0.24(1.638)+0.04(5.206)}{1.638+5.206}\approx8.787\%`)],
         'The implied mass fraction of β is below its volume fraction, so the composition lies below a direct area-weighted average.'),
       decide('How should the review treat this second lot?',[
         ['Adopt the composition printed on the lot certificate.','That unique prediction conflicts with a second datum also assumed exact.'],

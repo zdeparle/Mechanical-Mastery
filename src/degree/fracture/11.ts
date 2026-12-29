@@ -50,7 +50,7 @@ export default {
       ],prompt:'For a two-parameter Weibull population of any positive shape, what percentage has failed by t = η?',hint:'The ratio t/η is exactly one. Compute the complement of survival.',
       solution:[
         {text:'The survival exponent is −1 regardless of β.'},
-        {text:'The failure fraction is 100[1 − exp(−1)] ≈ 63.212%.'},
+        {text:'The failure fraction is 1 − exp(−1) ≈ 0.63212, or 63.212%.'},
       ],check:'Because more than half have failed, the median occurs earlier than η.'},
     {kind:'number',label:'B10 life',unit:'h',value:324.593,abs:0.1,slips:[
         {value:1517.43,feedback:'This solves for 10% surviving, corresponding to 90% failed.'},

@@ -71,7 +71,7 @@ print(x, x-4, x+4)`,output:'25017.0 25013.0 25021.0',explain:'A positive calibra
         {text:'The standard deviation of the mean from repeatability is 9 divided by the square root of nine, or 3 μm.'},
         {text:'Combining 3 and 4 μm in quadrature gives 5 μm.'},
       ],check:'Even infinitely many repeats leave the 4 μm common contribution under this model.'},
-    {kind:'number',label:'Largest accepted corrected reading',unit:'mm',value:12.016,abs:0.0001,slips:[
+    {kind:'number',label:'Largest accepted corrected reading',unit:'mm',value:12.016,abs:0,context:'length limit',slips:[
         {value:12.024,feedback:'This moves the measurement threshold outward and would allow true values above the limit.'},
       ],prompt:'A dimension must lie within 11.990 to 12.020 mm inclusive. The remaining error after correction is bounded by 4 μm. Under the whole-interval rule, how high can the corrected reading be?',hint:'The upper limit has to accommodate the unfavorable remaining error.',
       solution:[

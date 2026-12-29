@@ -6,6 +6,26 @@ export default {
   goals:['Choose a closed material system or an open boundary and account for momentum crossing it.','Resolve direct and oblique impacts using a normal restitution law.','Predict the speed or drive force of a vehicle gaining or losing mass.'],
   needs:['Vector momentum and impulse','Integration over a short time interval','Relative velocity in one inertial frame'],
   workshop:'03-04',
+  onPaper: {
+    after: 'Where will a collecting cart finish?',
+    title: 'Where the conveyor power goes',
+    ask: 'Does all the extra drive power become kinetic energy of the product? A belt carries granules at 3 m/s. Each second it captures 4 kg arriving at 1 m/s in the same direction. Assume steady throughput, complete capture and no vertical motion, bearing drag or change in belt speed.',
+    steps: [
+      {
+        text: 'Compute the force needed to change the horizontal momentum of the incoming stream. The motor supplies the corresponding force at belt speed.',
+        math: '\\begin{aligned}F&=\\dot m(v-u)=4(3-1)=8\\ \\mathrm N\\\\P_{\\rm drive}&=Fv=24\\ \\mathrm W\\end{aligned}',
+      },
+      {
+        text: 'The granules already arrive with kinetic energy. Count that incoming energy when computing the increase.',
+        math: '\\Delta\\dot K=\\tfrac12\\dot m(v^2-u^2)=16\\ \\mathrm W',
+      },
+      {
+        text: 'The remaining 8 W is dissipated during capture as the particles and moving surface reach a common speed.',
+      },
+    ],
+    verify:
+      'In the belt frame each kilogram loses ½(3 − 1)² = 2 J of relative kinetic energy. At 4 kg/s that gives 8 W. Matching the incoming speed to the belt removes both the loss and the extra drive load.',
+  },
   sections:[
     {title:'Choose a system before integrating',steps:[
         {text:'For a fixed set of particles the time integral of external force equals the change in their total momentum. Internal contact forces exchange momentum between particles in equal and opposite amounts. They can still change kinetic energy through deformation, heat or sound.',math:String.raw`\mathbf J_{\rm ext}=\int_{t_1}^{t_2}\sum\mathbf F_{\rm ext}\,dt=\sum_i m_i(\mathbf v_{i2}-\mathbf v_{i1})`},

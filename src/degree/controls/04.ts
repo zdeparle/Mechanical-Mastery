@@ -112,7 +112,7 @@ print(first, last_bad+1)`,
         {
           text: 'Matching coefficients gives ωₙ = 10 rad/s and ζ = 10/(2·10) = 0.5. The damped frequency is 5√3 ≈ 8.660 rad/s.',
         },
-        { text: 'The peak occurs at π/(5√3) ≈ 0.3628 s. The overshoot is 100exp(−π/√3) ≈ 16.30%.' },
+        { text: 'The peak occurs at π/(5√3) ≈ 0.3628 s. The fractional overshoot is exp(−π/√3) ≈ 0.1630, or 16.30%.' },
       ],
       check:
         'The final value is one and the first maximum is about 1.163. A percentage should be formed from the change, not the absolute origin of a sensor.',

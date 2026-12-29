@@ -10,6 +10,26 @@ export default {
   ],
   needs:['Section forces on left and right pieces','Integration of piecewise functions','Stationary points and one-sided limits'],
   workshop:'02-03',
+  onPaper: {
+    after: 'Search for the true maximum',
+    title: 'The two sides of a drive couple',
+    ask: 'Where is the greatest absolute bending moment in a 4 m span carrying only a 12 N·m counterclockwise couple at x = 1 m? The pin at the left end is at x = 0. A captive roller at the right can react upward or downward. Ignore beam weight and take sagging moment as positive.',
+    steps: [
+      {
+        text: 'Take upward reactions as positive and sum moments about the left pin. The right support must push down.',
+        math: '\\begin{aligned}4R_B+12&=0\\\\R_B&=-3\\ \\mathrm N,\\quad R_A=3\\ \\mathrm N\\end{aligned}',
+      },
+      {
+        text: 'With shear defined as the slope of the moment diagram, it stays at +3 N on both sides. The couple changes the moment without changing the shear. Read both limits at the drive.',
+        math: '\\begin{aligned}M(1^-)&=(3)(1)=3\\ \\mathrm{N\\,m}\\\\M(1^+)&=3-12=-9\\ \\mathrm{N\\,m}\\end{aligned}',
+      },
+      {
+        text: 'The moment increases linearly on each open interval. Both ends have zero moment. The largest magnitude is 9 N·m immediately to the right of the drive.',
+      },
+    ],
+    verify:
+      'Cut from the right instead. The downward reaction acts through 3 m and gives the same 9 N·m magnitude. Searching only where shear vanishes would miss the critical section.',
+  },
   sections:[
     {title:'Read the signs from a small element',steps:[
       {text:'Let x increase rightward and take the distributed intensity w as positive downward. On a retained left segment use positive shear downward and positive bending moment counterclockwise. Now isolate a short element between x and x + Δx. Its left face has the opposite arrows.'},

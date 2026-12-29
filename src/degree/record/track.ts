@@ -2,20 +2,22 @@ import type {Vault} from '../../core/vault'
 import {courses,href,type Course} from '../catalog'
 import {weeks} from '../editions'
 import {problemKey,workbookKey,type WeekEntry} from '../mark'
-import {practiceWork} from '../first'
+import {pairedProblems} from '../connections/pairs'
+import {connectionProgress} from '../connections/record'
+import {practiceEntry} from '../first'
 import {previous} from '../previous'
 import {writing} from '../assignments'
 import {copyKey,guideKey,assignments,summary,type Copy,type Reflection} from '../writing/record'
 import {entryKey,type Response} from '../entry/record'
 import {readiness} from '../readiness'
 import {investigationFor,labKey,labUrl} from '../labs/record'
-import {caseFor,caseProgress,caseUrl,copyUrl} from '../cases/record'
+import {caseFor,caseKey,caseProgress,caseUrl,copyUrl,changed,type StageWork} from '../cases/record'
 import {exampleId,exampleProgress,guidedAt} from '../tutorial/record'
 import {byWeek} from '../recall/queue'
 import {deriveAt} from '../derivations'
 import {formulaProgress} from '../algebra/record'
 import {trail,early,roundPath} from '../recall/record'
-import type {Script} from '../paper'
+import {pendingOrder,type Script} from '../paper'
 
 type Book=Pick<Vault,'get'|'entry'>
 export {recordPath} from './path'
@@ -26,9 +28,11 @@ export const courseAt=(term:number,preferred:string)=>{
 }
 function counts(db:Book,keys:string[],path:string,former?:Record<number,string[]>){
   const items=keys.map((key,i)=>{
-    const w=practiceWork(db,key)
+    const entry=practiceEntry(db,key)
+    const w=entry?.value
     const prior=previous(db,key,former?.[i+1])
     return {number:i+1,path:path+'#problem-'+(i+1),older:prior.length,
+      at:w?.tries&&entry?entry.at:-1,
       outcome:w?.first??'open',
       editing:!!w&&w.entry!==w.submitted,
       tried:!!w?.tries,usedHelp:!!(w?.help||w?.reveal),
@@ -39,7 +43,7 @@ function counts(db:Book,keys:string[],path:string,former?:Record<number,string[]
   const guided=checked.filter(i=>i.outcome==='guided')
   const first=checked.filter(i=>i.outcome==='met')
   const revealed=items.filter(i=>!i.tried&&i.usedHelp)
-  return {items,total:keys.length,tried:checked.length,missed:missed.length,guided:guided.length,first:first.length,
+  return {items,total:keys.length,tried:checked.length,at:Math.max(-1,...checked.map(q=>q.at)),missed:missed.length,guided:guided.length,first:first.length,
     revealed:revealed.length,earlier:items.reduce((n,i)=>n+i.older,0)}
 }
 
@@ -73,16 +77,35 @@ function investigation(db:Book,unit:WeekEntry){
     const e=db.get<{text:string}>(labKey(row,`release${n}`))
     return e?[e]:[]
   })
-  return {title:row.title,path,questions,report,prediction,released:released.length,trials:row.trials,
+  const pending=([1,2] as const).slice(0,row.trials).flatMap(n=>{
+    const draft=db.entry<string>(labKey(row,`forecast${n}`))
+    if(!draft?.value?.trim()||db.get(labKey(row,`release${n}`)))return []
+    return [{at:draft.at,path:path+'#forecast'}]
+  }).sort((a,b)=>b.at-a.at)[0]
+  return {title:row.title,path,questions,report,prediction,released:released.length,trials:row.trials,pending,
     forecasts:released.filter(r=>r.text.trim()).length}
 }
 
 function extended(db:Book,unit:WeekEntry){
   const row=caseFor(unit.course,unit.id)
   if(!row)return
-  const {stages}=caseProgress(db,row)
+  const {stages,editions}=caseProgress(db,row)
   const review=stages.find(s=>s.review)?.review
-  return {title:row.title,path:review?copyUrl(review):caseUrl(row),
+  const drafts:{path:string,at:number}[]=[]
+  for(const copy of editions){
+    const address=editions.length>1?copyUrl(copy):caseUrl(copy)
+    const plan=db.entry<string>(caseKey(copy,'plan'))
+    const main=db.get<StageWork>(caseKey(copy,'main'))
+    if(plan?.value?.trim()&&!main?.first&&!main?.viewed)drafts.push({at:plan.at,path:address+'#plan'})
+    for(const part of ['main','transfer'] as const){
+      const draft=db.entry<StageWork>(caseKey(copy,part))
+      const value=draft?.value
+      if(draft&&value&&(value.first?changed(value):value.argument.trim()||value.entries.some(v=>v.trim())||value.hints.some(Boolean)||value.viewed))
+        drafts.push({at:draft.at,path:address+'#'+part})
+    }
+  }
+  const pending=drafts.sort((a,b)=>b.at-a.at)[0]
+  return {title:row.title,path:review?copyUrl(review):caseUrl(row),pending,
     checked:stages.filter(s=>s.checked).length,first:stages.filter(s=>s.independent).length}
 }
 
@@ -96,18 +119,19 @@ export function detailsFor(db:Book,row:WeekEntry,today:number){
   const report=assignment(db,row)
   const lab=investigation(db,row)
   const pair=extended(db,row)
+  const links=pairedProblems.filter(r=>r.to===row.course&&r.after===row.id).map(r=>connectionProgress(db,r))
   const topic=byWeek.get(row)
   const memory=topic?trail(db,topic).map(r=>({
     part:r.variant,answered:!!r.answer,skipped:!!r.answer?.value.skipped,helped:!!r.answer?.value.helped,
     early:early(r),path:r.opened?roundPath(r):undefined,due:r.due,opened:!!r.opened,
     ready:!r.answer&&(!!r.opened||r.due<=today)
   })):[]
-  const revisit=!!(formula?.revisit||set.missed+set.guided+set.revealed+report.revisit||
+  const revisit=!!(links.some(link=>link.first<link.checked)||formula?.revisit||set.missed+set.guided+set.revealed+report.revisit||
     lab&&(lab.questions.missed+lab.questions.guided+lab.questions.revealed)||pair&&pair.checked>pair.first)
-  const active=!!(formula&&formula.at>=0||example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
-    lab&&(lab.questions.items.some(i=>i.opened)||lab.prediction||lab.report||lab.released)||
-    pair?.checked||memory.length)
-  return {row,path,set,report,lab,pair,memory,revisit,active,example,formula}
+  const active=!!(links.some(link=>link.at>=0)||formula&&formula.at>=0||example&&example.at>=0||set.items.some(i=>i.opened)||report.started||report.seen||
+    lab&&(lab.pending||lab.questions.items.some(i=>i.opened)||lab.prediction||lab.report||lab.released)||
+    pair?.pending||pair?.checked||memory.length)
+  return {row,path,set,report,lab,pair,links,memory,revisit,active,example,formula}
 }
 export type WeeklyRecord=ReturnType<typeof detailsFor>
 export type QuestionTallies=WeeklyRecord['set']
@@ -119,7 +143,7 @@ export function combine(sets:QuestionTallies[]){
 }
 export function courseRecord(db:Book,c:Course,history:ExamLog,today:number){
   const rows=weeks.filter(w=>w.course===c.id).map(w=>detailsFor(db,w,today))
-  const active=history.active.filter(a=>a.course===c.id).sort((a,b)=>b.observed-a.observed)
+  const active=history.active.filter(a=>a.course===c.id).sort(pendingOrder)
   const finished=history.finished.filter(a=>a.course===c.id).sort((a,b)=>b.finished-a.finished)
   const entry=readiness.find(e=>e.course===c.id)
   const checks=entry?entry.skills.map((_,i)=>{
@@ -132,7 +156,8 @@ export function courseRecord(db:Book,c:Course,history:ExamLog,today:number){
   const memory=rows.flatMap(w=>w.memory)
   const examples=rows.flatMap(r=>r.example?[r.example]:[])
   const formulae=rows.flatMap(w=>w.formula?[w.formula]:[])
-  return {c,rows,active,finished,checks,
+  const connected=rows.flatMap(r=>r.links)
+  return {c,rows,active,finished,checks,connected,
     formulae:formulae.length,derived:formulae.filter(q=>q.submitted).length,derivedFirst:formulae.filter(q=>q.independent).length,
     decisions:examples.reduce((n,e)=>n+e.tried,0),
     passedOver:examples.reduce((n,e)=>n+e.skipped,0),

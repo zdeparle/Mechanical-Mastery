@@ -105,7 +105,7 @@ export default {
       check:'The final park position lies just beyond zero. Resetting the display at rest would shift the coordinate reference.',
     }},
     {week:'02',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A 32-bit free-running timer advances at 4 MHz. A simulated event starts at count 4 294 967 120 and ends at count 224. Elapsed time is known to be below 1 ms. Find the elapsed time in microseconds.',
       label:'Elapsed time', unit:'μs', value:100, abs:0.01,
       slips:[
@@ -202,7 +202,7 @@ export default {
       check:'If heat extraction were negligible within each very short period, the ripple could be small. Equal mean loss alone does not establish that regime.',
     }},
     {week:'05',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A teaching rig samples once per millisecond beginning at 0 ms. A consumer resumes at exactly 7.5 ms after a pause starting before the first sample. Its queue retains the last three samples and drops the oldest on overflow. The consumer takes the oldest retained sample and applies it at 8.2 ms. Find its age at use.',
       label:'Sample age', unit:'ms', value:3.2, abs:0.005,
       slips:[

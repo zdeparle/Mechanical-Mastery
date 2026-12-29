@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
+import {physicalReference} from './physicalReference'
 import {existsSync} from 'node:fs'
 import {weeks} from '../../src/degree/editions'
 import {evaluate} from '../../src/degree/mark'
@@ -34,7 +35,7 @@ for(const course of new Set(weeks.map(row=>row.course))){
         if(task.kind!=='number')continue
         const ref=list?list[count]:indexed![i+1]
         assert(Number.isFinite(ref),task.prompt)
-        const answer=String(ref)+' '+task.unit
+        const answer=String(physicalReference(task,ref))+' '+task.unit
         assert.equal(evaluate(task,answer).state,'correct',task.prompt+' → '+answer)
         for(const slip of task.slips||[]){
           const reply=evaluate(task,String(slip.value))

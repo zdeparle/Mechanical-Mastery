@@ -197,7 +197,7 @@ print(mid, max(gap))`,
       prompt:
         'The full output span is 4 V. At one common input the rising and falling readings are 2.31 and 2.37 V. Express their full separation as a percentage of span.',
       hint: 'Divide the absolute output difference by the specified span before converting to percent.',
-      solution: [{ text: 'The separation is 0.06 V. Its percentage of span is 100·0.06/4 = 1.5%.' }],
+      solution: [{ text: 'The separation is 0.06 V. Divide by the 4 V span to get 0.06/4 = 0.015 = 1.5%.' }],
       check: 'A midpoint model would show offsets of opposite signs and half this magnitude.',
     },
     {

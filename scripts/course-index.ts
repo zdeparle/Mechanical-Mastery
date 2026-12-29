@@ -5,7 +5,9 @@ import katex from 'katex'
 import {courses,weeksInTerm,weekId,terms,openingWeeks} from '../src/degree/catalog'
 import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
+import {checkWordRule} from '../src/degree/unitWords'
 import {publishedAddresses} from './reading-addresses'
+import {indexConnections} from './connection-index'
 import {indexDerivations} from './derivation-index'
 import {publicTitle,sequence} from '../src/degree/labs/sequence'
 
@@ -16,7 +18,7 @@ const questionsBefore:Record<string,{prompt:string,reason:string}>=JSON.parse(re
 const labEditions:Record<string,{content:string,edition:string,questions:string[]}>=JSON.parse(readFileSync('scripts/lab-editions.json','utf8'))
 for(const [s,old] of Object.entries(questionsBefore)){
   const fields=/^coursework:([a-z0-9]+):(\d\d):(?:q(\d+)-([a-f0-9]{12})|lab-([a-f0-9]{12})-q(\d+))$/.exec(s)
-  assert(fields&&old.prompt&&['unit','prompt','options','precision','measurement'].includes(old.reason),s)
+  assert(fields&&old.prompt&&['unit','prompt','options','precision','measurement','unitWords'].includes(old.reason),s)
   const [,id,week,n,weekly,investigation,k]=fields
   const list=former[id+'/'+week+(n?'':'/lab')]??={}
   ;(list[Number(n||k)]??=[]).push(weekly||investigation)
@@ -26,6 +28,7 @@ const text=JSON.stringify
 let exercises=0,equations=0,examples=0,readings=0,programs=0
 const records:string[]=[]
 const topics:string[]=[]
+const onPaper=new Set<string>()
 const sectionAddresses=publishedAddresses()
 const publications:string[]=[]
 const issued=new Set<string>()
@@ -56,6 +59,7 @@ function exercise(q:Exercise,archived=false){
   steps(q.solution)
   assert.equal(evaluate(q,'').state,'invalid')
   if(q.kind==='number'){
+    checkWordRule(q)
     if(q.context){
       const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm','μm']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
@@ -74,7 +78,7 @@ function exercise(q:Exercise,archived=false){
   }
   exercises++
   // Retire a response when the givens, options or scoring contract change.
-  const key=q.kind==='choice'?[q.options.map(o=>o.text),q.correct]:[q.label,q.unit,q.value,q.abs,q.rel,...(q.discrete?[q.discrete]:[]),...(q.context?[q.context]:[])]
+  const key=q.kind==='choice'?[q.options.map(o=>o.text),q.correct]:[q.label,q.unit,q.value,q.abs,q.rel,...(q.discrete?[q.discrete]:[]),...(q.context?[q.context]:[]),...(q.unitWords?[q.unitWords]:[])]
   return createHash('sha256').update(text([q.prompt,q.math,key])).digest('hex').slice(0,12)
 }
 
@@ -99,6 +103,14 @@ for(const course of courses){
     assert.equal(row.title,openingWeeks[id][index],id+' syllabus differs from week '+row.id)
     assert(row.title&&row.question&&row.goals.length>=2&&row.needs.length&&row.sections.length>=2&&row.worked.length>=2&&row.practice.length>=3&&row.readings.length,dir+'/'+file)
     for(const part of row.sections){assert(part.title&&part.steps.length>=2);steps(part.steps)}
+    if(row.onPaper){
+      const q=row.onPaper
+      assert(!onPaper.has(id)&&q.ask.trim()&&q.title.trim()&&q.verify.trim(),id+'/'+row.id)
+      assert.equal(row.sections.filter(s=>s.title===q.after).length,1,q.after)
+      assert(q.steps.length>=2&&q.steps.some(s=>s.math)&&q.steps.every(s=>!s.program),q.title)
+      steps(q.steps)
+      onPaper.add(id)
+    }
     for(const ex of row.worked){assert(ex.title&&ex.prompt&&ex.check);steps(ex.steps);examples++}
     const a=row.assignment
     assert(a.title&&a.brief&&a.deliverables.length>=2)
@@ -107,11 +119,12 @@ for(const course of courses){
     const problems=row.practice.map(q=>exercise(q))
     // Index only the public titles. Omit assessment content, prompts, answers and submissions.
     sectionAddresses.add(id,row.id,row.sections.map(s=>s.title))
-    topics.push('  '+text([id,row.id,row.title,row.question,row.sections.map(s=>s.title),row.worked.map(s=>s.title),a.title])+',')
-    const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems,former:former[id+'/'+row.id]}
+    topics.push('  '+text([id,row.id,row.title,row.question,row.sections.map(s=>s.title),row.worked.map(s=>s.title),a.title,...(row.onPaper?[row.onPaper.title]:[])])+',')
+    const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,onPaper:row.onPaper?.title,problems,former:former[id+'/'+row.id]}
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
 }
+assert.equal(onPaper.size,courses.length,'Each course should have one paper check')
 sectionAddresses.finish(process.argv.includes('--write'))
 const code="// Built by scripts/course-index.ts from validated weekly lessons.\nimport type {WeekEntry} from './mark'\nexport const weeks:WeekEntry[]=[\n"+records.join('\n')+'\n]\n'
 if(process.argv.includes('--write'))writeFileSync(target,code)
@@ -163,7 +176,7 @@ for(const paper of live)assert(live.has(paper.slice(0,-1)+(paper.endsWith('a')?'
 for(const key of earlier)assert(issued.has(key),'Keep the previously issued paper under src/degree/assess/'+key+'.ts')
 const pages="// Generated with the weekly catalog.\nimport type {Publication} from './paper'\nexport const papers:Publication[]=[\n"+publications.join('\n')+'\n]\n'
 const registry=JSON.stringify([...issued].sort(),null,2)+'\n'
-const discover="// Generated from public weekly titles. No test questions.\nexport const topics:[string,string,string,string,string[],string[],string][]=[\n"+topics.join('\n')+'\n]\n'
+const discover="// Generated from public weekly titles. No test questions.\nexport const topics:[string,string,string,string,string[],string[],string,string?][]=[\n"+topics.join('\n')+'\n]\n'
 for(const [path,body] of [['src/degree/papers.ts',pages],['src/degree/topics.ts',discover],[ledger,registry]]){
   if(process.argv.includes('--write'))writeFileSync(path,body)
   else assert(readFileSync(path,'utf8')===body,'Assessment manifest needs npm run courses:index.')
@@ -522,3 +535,4 @@ refreshSheet('src/degree/review/versions.ts','// Generated by the course index. 
 refreshSheet('src/degree/reviews.ts',"// Generated from subject study sheets.\nimport type {ReviewSet} from './review/schema'\nexport const reviews:ReviewSet[]=[\n"+sheets.join('\n')+'\n]\n')
 console.log({studySheets:sheets.length,promptsForReview,reviewEquations})
 await indexDerivations(process.argv.includes('--write'))
+await indexConnections(process.argv.includes('--write'),exercise)

@@ -184,7 +184,7 @@ export default {
       check:'At equality the alternating component uses about 0.3667 and the mean uses one third of the available line scale.',
     }},
     {week:'08',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'At 20 °C a polymer strip is 39.94 mm wide inside an aluminum groove 40.00 mm wide. Linear expansion coefficients are 80 and 23 μm/(m·K) respectively. Both parts warm uniformly by 35 K. Using independent free-expansion dimensions, compute the signed hot width clearance in micrometers as groove minus strip. Ignore constraint before contact.',
       label:'Signed clearance', unit:'μm', value:60+35*(40*.023-39.94*.080), abs:0.04,
       slips:[

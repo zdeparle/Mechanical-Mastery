@@ -792,6 +792,20 @@ try{
     await bar.locator('.checked-conversion').filter({hasText:'600 με'}).waitFor()
     await bar.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
     await capture(a,'strain')
+    stage='private cross-course answers'
+    const dosingPair='/courses/thermo/from-calc2'
+    await a.goto(dosingPair)
+    await a.locator('#problem-1 input').fill('99.6 N')
+    await a.locator('#problem-1 input').press('Enter')
+    await a.locator('#problem-1 [role=status]').filter({hasText:'Try again'}).waitFor()
+    await a.locator('#problem-1 input').fill('0.0924 kN')
+    await a.locator('#problem-1 input').press('Enter')
+    await a.locator('#problem-1 [role=status]').filter({hasText:'Correct'}).waitFor()
+    await a.locator('#problem-2 input').fill('47.202 J')
+    await a.locator('#problem-2 input').press('Enter')
+    await a.locator('#setup').filter({hasText:'2 of 2 checked · 1 correct'}).waitFor()
+    await a.evaluate(()=>window.scrollTo(0,0))
+    await capture(a,'dosing')
     stage='private symbolic work'
     const algebra='/courses/physics1/01#derive'
     const revised='2*(3*d-T*(2*u+v))/T^2'
@@ -950,6 +964,14 @@ try{
     await savedQuestion.locator('summary').press('Enter')
     if(await savedQuestion.getByRole('textbox').inputValue()!==scratch)throw Error('study notes transfer')
     console.log('Recovered the exact panel count, study notes and marked question with the answer hidden')
+    stage='verified cross-course answers'
+    await b.goto(dosingPair)
+    await b.locator('#setup').filter({hasText:'2 of 2 checked · 1 correct'}).waitFor()
+    await b.locator('#problem-1 summary').filter({hasText:'Compare with your first answer'}).press('Enter')
+    await b.locator('#problem-1 .past-answer').filter({hasText:'99.6 N'}).waitFor()
+    if(await b.locator('#problem-1 input').inputValue()!=='0.0924 kN')throw Error('cross-course correction')
+    if(await b.locator('#problem-2 input').inputValue()!=='47.202 J')throw Error('cross-course application')
+    console.log('Recovered two cross-course problems with the first miss and the correction in different units')
     stage='verified symbolic work'
     await b.goto(algebra)
     const checkedFormula=b.locator('#derive')

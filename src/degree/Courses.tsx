@@ -15,6 +15,8 @@ import {entryPath} from './entry/record'
 import {extended} from './extended'
 import {caseProgress,caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
+import {Connections} from './connections/Links'
+import {pairedProblems} from './connections/pairs'
 import {papers} from './papers'
 import {editionNote,examLink,resume} from './paper'
 import {history} from './desk'
@@ -34,6 +36,7 @@ const Recall=lazy(()=>import('./recall/Recall'))
 const StudySheet=lazy(()=>import('./review/Review'))
 const RecordPage=lazy(()=>import('./record/Record'))
 const Notebook=lazy(()=>import('./project/Notebook'))
+const PairReader=lazy(()=>import('./connections/PairReader'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
 const Extended=lazy(()=>import('./cases/Extended'))
 const Investigation=lazy(()=>import('./labs/Investigation'))
@@ -140,6 +143,7 @@ function ExtendedList({course}:{course?:string}){
 }
 function Outline({course:c}:{course:Course}){
   const rows=listed(c.id),syllabus=openingWeeks[c.id]
+  const check=rows.find(row=>row.onPaper)
   const formulae=derivations.filter(row=>row.course===c.id)
   return <article className="page degree flow">
     <Back href="/courses">All courses</Back>
@@ -151,6 +155,7 @@ function Outline({course:c}:{course:Course}){
         <Link href={entryPath(c.id)}>Check prerequisites</Link>
         <Link href={href(c.id,'01')}>Start week 1</Link>
         <Link href={recordPath(c.id)}>Course record</Link>
+        <Link href="#connections">Across courses</Link>
         {reviews.some(r=>r.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
       </div>
       {c.prerequisites.length>0&&<p className="actions">Before this course {c.prerequisites.map(id=><Link key={id} href={href(id)}>{findCourse(id)?.title}</Link>)}</p>}
@@ -183,6 +188,13 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
+    {check&&<section className="head-rule stack">
+      <Tag>Try it on paper</Tag>
+      <Link className="term-line" href={href(c.id,check.id)+'#on-paper'}>
+        <span className="mono">Week {check.id}</span>
+        <strong>{check.onPaper}</strong><ArrowRight size={18} aria-hidden/>
+      </Link>
+    </section>}
     {!!formulae.length&&<section id="derivations" className="head-rule stack">
       <Tag>Symbolic practice</Tag>
       <h2>Derive a formula</h2>
@@ -192,6 +204,7 @@ function Outline({course:c}:{course:Course}){
         <strong>{q.title}</strong><ArrowRight size={18} aria-hidden/>
       </Link>)}</div>
     </section>}
+    <Connections id={c.id}/>
     <CaseList course={c.id}/>
     <ExtendedList course={c.id}/>
     <CoursePapers course={c.id}/>
@@ -287,8 +300,9 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const check=mode==='readiness'?readiness.find(r=>r.course===id):undefined
   const row=weeks.find(w=>w.course===id&&w.id===mode)
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
+  const connection=pairedProblems.find(r=>r.to===id&&mode==='from-'+r.from)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[sheet?'Study sheet':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook,recall,record,sheet])
+  useEffect(()=>{document.title=[sheet?'Study sheet':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:connection?.title??problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,connection,c,timetable,term,week,notebook,recall,record,sheet])
   if(sheet&&c)return <Suspense fallback={<Loader label="Opening the study sheet…"/>}><StudySheet key={c.id} course={c} library={sheet}/></Suspense>
   if(record&&c)return <Suspense fallback={<Loader label="Opening your course record…"/>}><RecordPage key={c.id} course={c}/></Suspense>
   if(recall)return <Suspense fallback={<Loader label="Opening your review schedule…"/>}><Recall/></Suspense>
@@ -298,6 +312,7 @@ export function Courses({id,mode}:{id:string,mode:string}){
   if(c&&!mode)return <Outline course={c}/>
   if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
   if(check)return <Suspense fallback={<Loader label="Opening prerequisite check…"/>}><Readiness row={check}/></Suspense>
+  if(connection)return <Suspense fallback={<Loader label="Opening both problems…"/>}><PairReader row={connection}/></Suspense>
   if(problem)return <Suspense fallback={<Loader label="Opening extended problem…"/>}><Extended row={problem}/></Suspense>
   if(study)return <Suspense fallback={<Loader label="Opening investigation…"/>}><Investigation row={study}/></Suspense>
   if(row)return <Reader row={row}/>

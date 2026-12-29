@@ -1,4 +1,4 @@
-import {discrete} from '../discrete'
+import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -46,8 +46,8 @@ export default {
       t('400/0.100 = 4,000 equal cells.')],'The two boundary edges are not extra samples.',[[4001,'That count fits a convention with samples at both endpoints.']]),{count:['sample','samples','cell','cells']}),
     discrete(num('A 600 × 400 mm scan uses 0.10 mm square cells. How many million samples are in the image? Use decimal millions.','Millions of samples','',24,.0001,'Multiply counts in the two directions, then scale.',[
       t('6,000 × 4,000 = 24,000,000 samples.')],'Color channels can change file size without changing the spatial count.'),'millions'),
-    num('R2 allows 80 µm absolute error. A known measurement bound is 9 µm. What is the largest measured error magnitude that establishes a pass?','Guarded threshold','μm',71,.01,'Reserve the measurement bound inside the tolerance.',[
-      t('The central magnitude must be no greater than 80 − 9 = 71 µm.')],'Equality is allowed by the project rule.'),
+    reported(num('R2 allows 80 µm absolute error. A known measurement bound is 9 µm. What is the largest measured error magnitude that establishes a pass?','Guarded threshold','μm',71,0,'Reserve the measurement bound inside the tolerance.',[
+      t('The central magnitude must be no greater than 80 − 9 = 71 µm.')],'Equality is allowed by the project rule.'), 'length limit'),
     decide('The full 600 × 400 mm field meets both nominal pitch limits in R1. The designated reader identifies 11 of the 12 revision labels unaided under the agreed procedure. R6 requires all twelve. What should the team record for this trial?',[
       ['R1 passes despite a failure of R6.','The two records address different claims.'],['R6 passes because coverage is complete.','One of twelve required identifications is missing.'],['R1 fails because a mark was missed.','Focus or contrast could be responsible even on a correct grid.']],0,'Check each row against its own observable.',[
       t('Eleven identifications fall short of twelve. Preserve both the image and the response.')],'Do not alter the chart after viewing an unfavorable result.')

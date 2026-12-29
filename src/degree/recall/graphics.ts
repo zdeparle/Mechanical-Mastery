@@ -1,3 +1,5 @@
+import {reported} from '../discrete'
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -113,13 +115,13 @@ export default [
           text("For rigid circular features the center of the pin can move within a disk of radius equal to the difference of radii."),
           text("A full sweep across that disk measures its diameter. Half of 0.072 mm gives 0.036 mm."),
         ], "A centered pin has equal surface gaps of 0.036 mm on opposite sides."),
-      numerical("A rigid guide hole ranges from 16.040 to 16.070 mm in diameter. An ideal circular shaft ranges from 15.990 to 16.010 mm. With perfectly parallel axes and no other errors, find the smallest one-sided gap when centered, in micrometers.",
+      withWords(numerical("A rigid guide hole ranges from 16.040 to 16.070 mm in diameter. An ideal circular shaft ranges from 15.990 to 16.010 mm. With perfectly parallel axes and no other errors, find the smallest one-sided gap when centered, in micrometers.",
         "Minimum gap", "µm", 15, .01,
         "Choose the tightest diameter combination before converting to a radius.", [
           text("The smallest bore and largest shaft leave 16.040 − 16.010 = 0.030 mm across both sides."),
           text("Half the difference is 0.015 mm, or 15 µm, on each side."),
         ], "A 15 µm sideways move at this limiting size pair would close one gap exactly.",
-        [[30, "This is the minimum diameter difference. There are two equal gaps across the section."]]),
+        [[30, "This is the minimum diameter difference. There are two equal gaps across the section."]])),
     ]
   },
   {
@@ -145,13 +147,13 @@ export default [
   {
     week:"08", anchor:2, objective:"Convert allowable positional variation at maximum material into a radial axis limit.",
     checks:[
-      numerical("An ideal round hole must be 14.000 to 14.080 mm in diameter. Its position specification allows a Ø0.060 mm zone at maximum material condition. Actual diameter is 14.050 mm. In a fixed datum frame, how far radially may its parallel axis miss the basic target?",
-        "Maximum offset", "mm", .055, .00005,
+      reported(numerical("An ideal round hole must be 14.000 to 14.080 mm in diameter. Its position specification allows a Ø0.060 mm zone at maximum material condition. Actual diameter is 14.050 mm. In a fixed datum frame, how far radially may its parallel axis miss the basic target?",
+        "Maximum offset", "mm", .055, 0,
         "Find the smallest permitted hole before calculating extra diameter.", [
           text("The hole has 0.050 mm more diameter than at maximum material. Its permitted position-zone diameter is 0.060 + 0.050 = 0.110 mm."),
           text("The radius of this zone is 0.055 mm. This is the largest allowed axis offset."),
         ], "Actual hole diameter minus the available zone diameter equals 13.940 mm, the same boundary obtained at minimum hole size.",
-        [[.11, "The available zone diameter is twice the allowed distance from the target axis."]]),
+        [[.11, "The available zone diameter is twice the allowed distance from the target axis."]]), 'length limit'),
       decide("A straight ideal hole is at its smallest permitted diameter. Its position allowance is Ø0.10 mm at maximum material condition in a fixed datum frame. The parallel axis misses its target by +0.04 mm in each of two perpendicular directions. Does it pass this position check?", [
           ["Yes, both components are below 0.05 mm.","That test would accept the corners of a square outside the circular zone."],
           ["Yes, an internal feature gains bonus at its smallest diameter.","The smallest hole contains the most material and has no size bonus."],

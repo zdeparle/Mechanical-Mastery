@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
@@ -39,7 +40,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    withWords(num(
       'Using only the eight calibration events, find the mean of B minus A in nanoseconds.',
       'Origin difference',
       'ns',
@@ -52,7 +53,7 @@ export default {
       ],
       'Applying the correction translates the mean difference to zero without changing the spread.',
       [[-1e9, 'The requested offset is B minus A. The sign reverses when applying it as a correction to B.']],
-    ),
+    )),
     num(
       'Compute the calibration RMS spread about that mean to three decimals using the centered values.',
       'Calibration spread',

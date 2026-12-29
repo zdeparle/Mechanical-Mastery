@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
@@ -55,7 +56,7 @@ print(direct, factored, integer)`,'0.0 2e+16 20000000000000001','With integer in
     decide('A clearance near its 0.010 mm limit must be resolved using two dimensions recorded to 0.1 mm. Which change would supply more measurement information?',[
       ['Display the two readings to eight more places.','Formatting cannot recreate data the instrument discarded.'],['Remeasure to a sufficiently small error bound.','The original dimensions can no longer resolve the clearance at the required scale.'],['Store the original values in metres instead.','A different unit carries the same lost information.']],1,'Identify the stage where the digits disappeared.',[t('The problem occurs before the arithmetic. Assess the measuring system and reacquire the critical dimension.')],'A calibration check needs a reference that resolves the relevant change.'),
     num('A thin sleeve has a 40 mm inner radius and a 0.03 mm radial thickness. Use the factored expression to find its material cross-sectional area.','Area','mm²',Math.PI*.03*80.03,.0001,'Keep the radial thickness as a separate input.',[t('The material area is π × 0.03 × (80 + 0.03), about 7.54265 mm².')],'The leading thin-ring estimate 2πRh is just below the full area.'),
-    num('A check against zero permits an absolute difference of 5 × 10⁻⁵ m. Express that allowance in micrometers.','Absolute allowance','μm',50,.0001,'One meter contains one million micrometers.',[t('Multiply the value in meters by 10⁶ to get 50 μm.')],'This is also 0.05 mm.')
+    withWords(num('A check against zero permits an absolute difference of 5 × 10⁻⁵ m. Express that allowance in micrometers.','Absolute allowance','μm',50,.0001,'One meter contains one million micrometers.',[t('Multiply the value in meters by 10⁶ to get 50 μm.')],'This is also 0.05 mm.'))
   ],
   assignment:assignment('A regression suite for a washer model','A program receives the bore radius and positive radial thickness in millimeters. It must return material area in mm². A previous version rounded both radii to tenths of a millimeter before subtracting their squared values.',[
     'Implement direct and factored expressions. Reproduce the behavior of the previous version for R = 20 and h = 0.02 mm.',

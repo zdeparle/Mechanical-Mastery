@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -70,7 +71,7 @@ export default {
         ],
       ],
     ),
-    num(
+    withWords(num(
       'Find the largest omitted edge width that would remove at most 1% of the full modeled force. Report in micrometers.',
       'Permissible omission',
       'μm',
@@ -88,7 +89,7 @@ export default {
           'An area fraction would also be a force fraction for uniform pressure. This model concentrates force toward the edge.',
         ],
       ],
-    ),
+    )),
     decide(
       'What conclusion does the last part of the record justify?',
       [

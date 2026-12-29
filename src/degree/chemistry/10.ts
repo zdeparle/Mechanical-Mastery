@@ -6,6 +6,27 @@ export default {
   question:'A closed mixture looks unchanged for hours. Could both the forward and reverse reactions still be running?',
   goals:['Write a dimensionless reaction quotient.','Predict the net direction by comparing Q and K.','Solve an equilibrium material balance and reject impossible roots.'],
   needs:['Reaction extent, gas mixtures and concentrations.','Quadratic equations and logarithms.'],
+  onPaper: {
+    after: 'Constrain the algebra by the inventory',
+    title: 'Counting product after dilution',
+    ask: 'Can the amount of B rise while its concentration falls? An ideal solution at equilibrium for A ⇌ 2B contains 0.25 mol A and 0.50 mol B in 1.00 L. Double its volume with inert solvent at fixed temperature. Assume complete mixing before appreciable reaction. Use activities equal to concentrations divided by 1 mol/L and assume no other reaction.',
+    steps: [
+      {
+        text: 'Initially K = 0.50²/0.25 = 1. Dilution halves both concentrations before any reaction. The immediate quotient falls below K, so the reaction produces more B.',
+        math: 'Q=\\frac{0.25^2}{0.125}=0.50',
+      },
+      {
+        text: 'Each A unit can supply two B units. Twice the amount of A plus the amount of B stays at 1 mol, now spread over 2 L. Let a and b denote the numerical concentrations in mol/L after equilibration.',
+        math: '2a+b=0.50,\\qquad \\frac{b^2}{a}=1',
+      },
+      {
+        text: 'Substitute a = b² and keep the positive root. The new B concentration is about 0.309 mol/L. In 2 L this represents 0.618 mol.',
+        math: '2b^2+b-0.50=0,\\qquad b=\\frac{\\sqrt5-1}{4}',
+      },
+    ],
+    verify:
+      'The amount of A drops by about 0.059 mol. The gain of 0.118 mol B is twice that loss, as required by the reaction.',
+  },
   sections:[
     s('Balance the rates',
       t('In a reversible system at equilibrium, forward and reverse rates match. Molecules still interchange. The net rate and macroscopic concentration changes vanish. An unchanging reading can also come from slow kinetics or a steady flow with balanced inputs and outputs.'),

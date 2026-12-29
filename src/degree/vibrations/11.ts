@@ -6,6 +6,26 @@ export default {
   goals:['Derive the two-coordinate frequency response of a dynamic absorber.','Locate an undamped antiresonance and distinguish it from the coupled natural frequencies.','Compare nominal cancellation with off-design primary motion and absorber stroke.'],
   needs:['Matrix equations of harmonic motion','Undamped modes and frequency response','Complex multiplication and division'],
   workshop:'10-04',
+  onPaper: {
+    after: 'Design for a band, a stroke and a transient',
+    title: 'An absorber across a range of speeds',
+    ask: 'Does the steady primary amplitude stay within 35 mm throughout 7 to 9 rad/s? A 4 kg mass on a 400 N/m spring receives a harmonic force of 1 N peak. A 1 kg absorber attaches through a 100 N/m spring and 1 N·s/m damper. The primary support has no damping. Samples at 7, 8 and 9 rad/s all pass.',
+    steps: [
+      {
+        text: 'Use the undamped coupled frequencies to locate regions worth sampling. With numerical SI values, setting the undamped determinant to zero gives a lower frequency near 7.81 rad/s.',
+        math: '4\\Omega^4-900\\Omega^2+40000=0',
+      },
+      {
+        text: 'Restore the damping before calculating motion. Write q for the complex attachment stiffness, D for the determinant and X for the primary displacement phasor.',
+        math: '\\begin{aligned}q&=100+i\\Omega\\\\D&=(400-4\\Omega^2)(q-\\Omega^2)-q\\Omega^2\\\\|X|&=\\frac{|q-\\Omega^2|}{|D|}\\quad\\text{for a 1 N drive}\\end{aligned}',
+      },
+      {
+        text: 'At the three original speeds the amplitudes are 9.18, 26.84 and 3.16 mm. An additional sample at 7.8 rad/s gives 53.32 mm. That single violation settles the question.',
+      },
+    ],
+    verify:
+      'At 7.8 rad/s, subtracting the two displacement phasors gives a relative amplitude Ω²/|D| ≈ 81.24 mm for the 1 N drive. Refine both response measures around candidate peaks. The sample that disproves compliance need not be the exact maximum.',
+  },
   sections:[
     {title:'Add a second place for energy to go',steps:[
         {text:'Let a primary mass M be attached to fixed ground by spring K and acted on by a direct harmonic force of complex peak F. Attach mass m to the primary through a spring k and damper c in parallel. Use absolute displacements X and Y as complex amplitudes. The attachment sees relative travel Y − X.'},

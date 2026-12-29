@@ -1,5 +1,5 @@
 import {resume} from '../paper'
-import {recallPath} from '../recall/record'
+import {reviewPath} from '../recall/record'
 import {entryPath} from '../entry/record'
 import {href} from '../catalog'
 import type {CourseRecord,WeeklyRecord} from './track'
@@ -12,6 +12,7 @@ export const groups={
   writing:'Writing marked for review',
   lab:'Investigations',
   project:'Extended problems',
+  linked:'Across courses',
   formula:'Formula problems'
 }
 export type Group=keyof typeof groups
@@ -19,9 +20,10 @@ export function groupFor(row:WeeklyRecord,key:Group){
   switch(key){
     case 'all':return true
     case 'unfinished':return row.set.tried<row.set.total
+    case 'linked':return row.links.length>0
     case 'formula':return !!row.formula
-    case 'first':return !!(row.formula?.submitted&&row.formula.revisit||row.set.missed+row.set.guided||row.lab&&(row.lab.questions.missed+row.lab.questions.guided)||row.pair&&row.pair.first<row.pair.checked)
-    case 'edit':return !!(row.formula?.submitted&&row.formula.editing)||row.set.items.some(q=>q.editing)||!!row.lab?.questions.items.some(q=>q.editing)
+    case 'first':return !!(row.links.some(q=>q.first<q.checked)||row.formula?.submitted&&row.formula.revisit||row.set.missed+row.set.guided||row.lab&&(row.lab.questions.missed+row.lab.questions.guided)||row.pair&&row.pair.first<row.pair.checked)
+    case 'edit':return row.links.some(q=>q.editing)||!!(row.formula?.submitted&&row.formula.editing)||row.set.items.some(q=>q.editing)||!!row.lab?.questions.items.some(q=>q.editing)
     case 'writing':return row.report.revisit>0
     case 'lab':return !!row.lab
     case 'project':return !!row.pair
@@ -33,14 +35,20 @@ export function nextStep(book:CourseRecord){
   const paper=book.active[0]
   if(paper)return {action:'Resume '+paperName(paper.form),path:resume(paper),
     reason:paper.deadline?'The timer continues while you are away. If time has elapsed, open the submitted report.':'You have an open paper. Finish it when you can set aside time to check your work.'}
-  if(book.ready)return {action:'Practice from memory',path:recallPath,
-    reason:quantity(book.ready,'question')+(book.ready===1?' is':' are')+' ready for this subject. The schedule can mix in questions from other subjects.'}
+  if(book.ready)return {action:'Practice from memory',path:reviewPath(book.c.id),
+    reason:quantity(book.ready,'question')+(book.ready===1?' is':' are')+' ready for this subject. Try one before reopening the lesson.'}
   for(const row of book.rows){
     for(const group of [row.set,row.lab?.questions]){
       const edit=group?.items.find(q=>q.editing)
       if(edit)return {action:'Open week '+row.row.id+(group===row.set?'':' investigation')+', problem '+edit.number,
         path:edit.path,reason:'You have an unchecked change. Compare it with the question before submitting it.'}
     }
+  }
+  const link=book.connected.filter(q=>q.editing).sort((a,b)=>b.at-a.at)[0]
+  if(link){
+    const i=link.items.findIndex(q=>q.editing)
+    return {action:'Check problem '+(i+1),path:link.path+'#problem-'+(i+1),
+      reason:link.row.title+' · You have an unchecked answer. Check which model applies before you submit.'}
   }
   const draft=book.rows.filter(r=>r.formula?.editing).sort((a,b)=>b.formula!.at-a.formula!.at)[0]
   if(draft?.formula)return {action:'Continue week '+draft.row.id+' formula',path:draft.formula.path,
@@ -52,11 +60,40 @@ export function nextStep(book:CourseRecord){
     .sort((a,b)=>b.example!.at-a.example!.at)[0]
   if(ongoing)return {action:'Continue week '+ongoing.row.id+' guided example',path:ongoing.example!.path,
     reason:'Explain your next step before comparing it with the worked solution.'}
-  const unfinished=book.rows.find(r=>r.set.tried>0&&r.set.tried<r.set.total)
+  const openPair=book.connected.filter(q=>q.checked===1).sort((a,b)=>b.at-a.at)[0]
+  if(openPair){
+    const i=openPair.items.findIndex(q=>!q.tried)
+    return {action:'Try problem '+(i+1),path:openPair.path+'#problem-'+(i+1),
+      reason:openPair.row.title+' · Try the other question about this machine, then compare your models.'}
+  }
+  const inProgress=book.rows.flatMap(r=>[
+    ...(r.lab?.pending?[{...r.lab.pending,action:'Continue the forecast',reason:r.lab.title+' · Check your prediction before revealing the next measurements.'}]:[]),
+    ...(r.pair?.pending?[{...r.pair.pending,action:'Continue the two-part problem',reason:r.pair.title+' · Reopen the case where you left it.'}]:[])
+  ]).sort((a,b)=>b.at-a.at)[0]
+  const latest=book.rows.filter(r=>r.set.tried>0).sort((a,b)=>b.set.at-a.set.at||b.row.id.localeCompare(a.row.id))[0]
+  if(inProgress&&(!latest||inProgress.at>=latest.set.at)){
+    return {action:inProgress.action,reason:inProgress.reason,path:inProgress.path}
+  }
+  const unfinished=latest&&latest.set.tried<latest.set.total?latest:undefined
   if(unfinished){
     const next=unfinished.set.items.find(q=>!q.tried)!
     return {action:'Open week '+unfinished.row.id+', problem '+next.number,path:next.path,
       reason:next.usedHelp?'Try the steps on paper. Your first check will retain the earlier help.':'Try the next problem before opening the hint or solution.'}
+  }
+  if(latest){
+    const following=book.rows.slice(book.rows.indexOf(latest)+1).find(r=>r.set.tried<r.set.total)
+    if(following){
+      const first=following.set.items.find(q=>!q.tried)!
+      return following.set.tried?{action:'Continue week '+following.row.id,path:first.path,
+        reason:'You last checked the full set for week '+latest.row.id+'. Pick up the next unfinished set here.'}:
+        {action:'Read week '+following.row.id,path:following.path,
+        reason:'You checked every problem in week '+latest.row.id+'. '+following.row.question}
+    }
+    const gap=book.rows.find(r=>r.set.tried<r.set.total)
+    if(gap){
+      return {action:'Revisit week '+gap.row.id,path:gap.set.items.find(q=>!q.tried)!.path,
+        reason:'You reached the end of the weekly sets. Try an earlier unanswered question to check the ground you skipped.'}
+    }
   }
   const start=book.rows.find(r=>!r.set.tried)
   if(start)return {action:'Read week '+start.row.id,path:start.path,
@@ -109,6 +146,8 @@ export function description(record:CourseRecord){
       for(const item of r.lab.questions.items)lines.push('  Problem '+item.number+' · '+problemLabel(item))
       lines.push(r.lab.report?'  Report started':'  No report saved')
     }
+    for(const l of r.links)lines.push('  Across courses · '+l.row.title,l.path,
+      '  '+l.checked+' of 2 checked · '+l.first+' correct on the first try without help'+(l.editing?' · Unchecked edit':''))
     if(r.pair)lines.push('  Extended problem · '+r.pair.checked+' of 2 parts checked, '+r.pair.first+' right without help on the first check.',r.pair.path)
   }
   lines.push('','Exams · '+record.active.length+' open, '+record.finished.length+' submitted',href(c.id)+'#exams',

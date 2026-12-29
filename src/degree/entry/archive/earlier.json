@@ -145,5 +145,26 @@
         "label": "Velocity gradient"
       }
     ]
+  },
+  {
+    "course": "calc3",
+    "index": 2,
+    "title": "Weight position by distributed mass",
+    "edition": "9a6464eb686f",
+    "checks": [
+      {
+        "prompt": "A strip occupies 0 ≤ x ≤ 6 cm. Its linear mass density is (2 + x) g/cm with x in centimeters. How far from x = 0 is its center of mass?",
+        "label": "Center location",
+        "unit": "cm"
+      },
+      {
+        "prompt": "A uniform plate has a mass of 8 kg and its center at x = 5 cm. A 2 kg piece centered at x = 8 cm is removed. Which expression gives the remaining center coordinate in centimeters?",
+        "options": [
+          "(8 × 5 − 2 × 8)/8",
+          "(8 × 5 − 2 × 8)/6",
+          "(8 × 5 + 2 × 8)/10"
+        ]
+      }
+    ]
   }
 ]

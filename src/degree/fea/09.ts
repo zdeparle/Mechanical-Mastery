@@ -5,6 +5,27 @@ export default {
   question:'How can a four-node element pass a center check while part of its mapping folds over or a deformation costs no energy?',
   goals:['Map coordinates and gradients between a reference square and a physical element.','Apply tensor-product quadrature and check its exactness.','Recognize inverted mappings, underintegration modes and parasitic shear.'],
   needs:['Chain rule and two-by-two determinants','Polynomial quadrature','Plane strain-displacement matrices'],
+  onPaper: {
+    after: 'Tell excess stiffness from a missing constraint',
+    title: 'The energy of a square element',
+    ask: 'How much strain energy does center-only integration miss? A four-node square maps x = 20ξ and y = 20η in mm from −1 ≤ ξ, η ≤ 1. Thickness is 1 mm. In small-strain plane stress, use E = 2000 MPa and ν = 0. Prescribe the bilinear displacement field u = 0, v = 0.020ξη mm. Use no stabilization.',
+    steps: [
+      {
+        text: 'Divide each parent-coordinate derivative by 20 mm to obtain a physical gradient. The shear component here is engineering shear.',
+        math: '\\begin{aligned}\\varepsilon_x&=0,\\qquad \\varepsilon_y=0.001\\xi\\\\\\gamma_{xy}&=0.001\\eta\\end{aligned}',
+      },
+      {
+        text: 'At the center both varying strains vanish. At every two-by-two Gauss location their squares are 10⁻⁶/3. With ν = 0, the shear modulus is E/2.',
+        math: '\\begin{aligned}w&=\\tfrac12(E\\varepsilon_y^2+G\\gamma_{xy}^2)\\\\&=0.0005\\ \\mathrm{N/mm^2}\\end{aligned}',
+      },
+      {
+        text: 'The four weights are one and the Jacobian determinant is 400 mm². One central sample misses all of the energy.',
+        math: 'U=4(400)(1)(0.0005)=0.8\\ \\mathrm{N\\,mm}',
+      },
+    ],
+    verify:
+      'The area averages of ξ² and η² on this square are both 1/3, so exact integration gives the same 0.8 N·mm. The element geometry is regular. The missing energy comes from where the strains were sampled.',
+  },
   sections:[
     {title:'Use the same weights for shape and displacement',steps:[
         {text:'Number the corners of a reference square counterclockwise from (−1,−1). Let ξᵢ and ηᵢ be their signed coordinates. Each bilinear shape function equals one at its own corner and zero at the other three. The isoparametric construction uses those weights for geometry and for field interpolation.',math:String.raw`N_i=\tfrac14(1+\xi_i\xi)(1+\eta_i\eta),\qquad x=\sum_i N_ix_i,\qquad u=\sum_i N_i u_i`},

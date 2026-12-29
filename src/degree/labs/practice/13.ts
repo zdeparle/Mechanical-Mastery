@@ -82,7 +82,7 @@ export default {
       [
         t('The draft uses 8 × 8 = 64 in place of the independent latch count.'),
         t(
-          'Computing 100 × (1 − 0.05^(1/64)) gives 4.57%. That smaller number addresses an unsupported trial model.',
+          'Treating all 64 trials as independent gives an upper endpoint of 1 − 0.05^(1/64) ≈ 0.04573, or 4.57%. That smaller number addresses an unsupported trial model.',
         ),
       ],
       'Even independent single-cycle outcomes would concern a different event from failing a complete eight-cycle sequence.',

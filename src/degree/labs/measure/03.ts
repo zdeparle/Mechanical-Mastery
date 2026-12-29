@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -54,7 +55,7 @@ export default {
         ],
       ],
     ),
-    num(
+    withWords(num(
       'Combine all three terms. Report the standard uncertainty of corrected thickness in micrometres.',
       'Combined thickness uncertainty',
       'μm',
@@ -74,7 +75,7 @@ export default {
           'The alignment value is a half-width of a rectangular distribution. Divide its variance contribution by three.',
         ],
       ],
-    ),
+    )),
     num(
       'Calculate the guarded lower value I − 2uᵢ using first-order propagation.',
       'Lower value',

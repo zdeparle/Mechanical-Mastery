@@ -34,6 +34,15 @@ export function editionNote(index:readonly Publication[],attempt:Script){
   return !source?' · Edition unavailable':source.current?'':' · Earlier edition'
 }
 
+/** A more recently opened untimed attempt must never hide a running clock.
+ * Tie breaks keep the same paper first on every device. */
+export function pendingOrder(a:Script,b:Script){
+  const first=a.deadline||Infinity,second=b.deadline||Infinity
+  if(first!==second)return first-second
+  return b.observed-a.observed||b.started-a.started||
+    (a.id===b.id?0:a.id<b.id?-1:1)
+}
+
 export const paperKey=(id:string)=>'coursepaper:'+id
 export const handInKey=(id:string)=>'coursegrade:'+id
 export const examLink=(course:string,id:string,run?:string)=>'/courses/'+course+'/'+id+(run?'?paper='+run:'')

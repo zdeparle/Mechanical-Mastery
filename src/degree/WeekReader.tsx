@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useId,useRef,useState} from 'react'
+import {Fragment,lazy,Suspense,useEffect,useId,useRef,useState} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
@@ -9,6 +9,7 @@ import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
 import {isDesign,fromLesson} from './project/brief'
+import {Connections,ReviewLinks} from './connections/Links'
 import {entryPath} from './entry/record'
 import {guidedAt,exampleId} from './tutorial/record'
 import {Guide} from './tutorial/Guide'
@@ -25,6 +26,7 @@ import {weeks} from './editions'
 import {evaluate,answerGuide,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
 import {Predict} from './Predict'
+import {OnPaper} from './OnPaper'
 import {previous} from './previous'
 import {copyKey} from './writing/record'
 import {WeeklyReminder} from './recall/Reminder'
@@ -43,7 +45,7 @@ export function Steps({rows}:{rows:Step[]}){
     {program&&<Predict example={program}/>}
   </div>)}</div>
 }
-export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,slot:string,index:number,guided?:boolean,former?:string[]}){
+export function Checkpoint({task,slot,index,guided=false,former,heading}:{task:Exercise,slot:string,index:number,guided?:boolean,former?:string[],heading?:string}){
   const db=useVault()
   const prior=previous(db,slot,former)
   const seenHelp=prior.some(e=>e.value.help||e.value.reveal)
@@ -69,7 +71,7 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
     if(next.state!=='invalid')save(w=>record(w,evaluate(task,w.entry),guided||seenHelp))
   }
   return <section className="head-rule stack" id={'problem-'+(index+1)}>
-    <h3>Problem {index+1}</h3>
+    {heading?<div className="stack-tight"><Tag>Problem {index+1}</Tag><h2>{heading}</h2></div>:<h3>Problem {index+1}</h3>}
     {prior.length>0&&<Suspense fallback={<small>Reading earlier work…</small>}><Earlier records={prior}/></Suspense>}
     {(guided||seenHelp)&&work.first==='open'&&<small>You've seen supporting information for this question. Your first answer will count as guided practice.</small>}
     <p id={id}>{task.prompt}</p>
@@ -110,7 +112,7 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
       </div>
     </Fold>}
     {work.reveal&&<div className="sheet stack">
-      <h4>Worked solution</h4>
+      {heading?<h3>Worked solution</h3>:<h4>Worked solution</h4>}
       <Steps rows={task.solution}/>
       <p className="caption">{task.check}</p>
     </div>}
@@ -200,7 +202,10 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   const contents=<>
     <nav ref={menu} className="stack-tight week-contents" aria-label="In this week">
       <span className="mini">This week</span>
-      {unit.sections.map((s,i)=><Link key={s.title} data-order={String(i+1).padStart(2,'0')} href={'#'+readingId(row.course,row.id,i)}>{s.title}</Link>)}
+      {unit.sections.map((s,i)=><Fragment key={s.title}>
+        <Link data-order={String(i+1).padStart(2,'0')} href={'#'+readingId(row.course,row.id,i)}>{s.title}</Link>
+        {unit.onPaper?.after===s.title&&<Link href="#on-paper">Try it on paper</Link>}
+      </Fragment>)}
       <Link href="#examples">Worked examples</Link>
       {example&&<Link className="guided-link" href={'#'+exampleId(example.example)} onClick={event=>{
         // Reopening the same fragment does not fire a new hashchange.
@@ -250,10 +255,12 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
           <h2>This week’s goals</h2>
           <ul>{u.goals.map(s=><li key={s}>{s}</li>)}</ul>
           <Fold title="What should I know first?"><ul>{u.needs.map(s=><li key={s}>{s}</li>)}</ul>
+            <ReviewLinks course={row.course} week={row.id}/>
             <Link href="/learn/foundations">Review foundations</Link></Fold>
         </section>
         {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
           <h2>{title}</h2><Steps rows={steps}/>
+          {u.onPaper?.after===title&&<OnPaper item={u.onPaper}><Steps rows={u.onPaper.steps}/></OnPaper>}
         </section>)}
         <section id="examples" className="flow">
           <h2>Worked examples</h2>
@@ -286,6 +293,7 @@ export function WeekReader({row,unit:u,formula}:{row:WeekEntry,unit:Week,formula
           <h2><Link href={caseUrl(extended)}>{extended.title}</Link></h2>
           <p>Develop a model, check your answers together and defend your reasoning when one condition changes.</p>
         </section>}
+        <Connections id={row.course} week={row.id}/>
         <section id="readings" className="head-rule stack">
           <h2>Further reading</h2>
           {u.readings.map(r=><div className="stack-tight" key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.title} <ArrowUpRight size={16}/></a><p>{r.lookFor}</p></div>)}

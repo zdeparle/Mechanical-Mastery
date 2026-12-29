@@ -15,6 +15,26 @@ export default {
     'Use complex exponentials to represent a cosine as positive and negative frequencies.',
     'Calculate peak, mean square and RMS for a sinusoid and convert time units.',
   ],
+  onPaper: {
+    after: 'How can a real tone disappear from its own bin?',
+    title: 'The central bin of a Hann spectrum',
+    ask: 'What fraction of the total mean square lies in bin 3 of the one-sided spectrum? Sample xₙ = 2 cos(2π·3n/16) m/s² for n = 0 through 15 at 16 samples/s. Apply a periodic Hann window, an unscaled forward transform and one-sided density normalization. There is no noise or drift.',
+    steps: [
+      {
+        text: 'Without the window the spectrum has magnitude 16 at bins 3 and 13. The periodic Hann is ½ − ½ cos(2πn/16). Writing its cosine as two exponentials gives a central coefficient of 1/2 and a shift by one bin on each side with coefficient −1/4.',
+        math: '(|Y_2|,|Y_3|,|Y_4|)=(4,8,4)\\ \\mathrm{m/s^2}',
+      },
+      {
+        text: 'The sum of squared weights is 3N/8 = 6. All three bins are interior, so double their squared magnitudes in the one-sided density.',
+        math: '\\begin{aligned}P_k&=\\frac{2|Y_k|^2}{16(6)}\\\\(P_2,P_3,P_4)&=\\left(\\tfrac13,\\tfrac43,\\tfrac13\\right)\\frac{(\\mathrm{m/s^2})^2}{\\mathrm{Hz}}\\end{aligned}',
+      },
+      {
+        text: 'Each bin spans 1 Hz. The three contributions sum to 2 (m/s²)². The center bin contains only (4/3)/2 = 2/3 of that mean square.',
+      },
+    ],
+    verify:
+      'A sinusoid with peak 2 m/s² has RMS √2 m/s² over complete cycles. That agrees with the three-bin integral. Dividing the central amplitude by coherent gain answers a different question about peak amplitude.',
+  },
   sections: [
     {
       title: 'Choose a record length for the question',

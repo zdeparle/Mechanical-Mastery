@@ -85,7 +85,7 @@ export default {
       check:'At 87 dB the rejection ratio is about 22,387. Dividing 40 × 0.400 V by that ratio gives 0.715 mV RMS. A one-decibel reduction puts it just over the limit.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A bipolar 12-bit converter maps −2.048 V to code 0 and covers [−2.048, +2.048) V with equal half-open bins. Each bin includes its lower limit. Codes increase with voltage. A steady sample returns code 1638. Report the midpoint estimate in millivolts.',
       label:'Bin midpoint', unit:'mV', value:-409.5, abs:0.01,
       slips:[

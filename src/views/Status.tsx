@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Carry an idea into another course',
+    changes:[
+      ['/courses/thermo/from-calc2','How much energy stays in a dosing cylinder?','Integrate a changing spring force. On the next stroke, account for all the work done by the gas.'],
+      ['/courses/statics/from-physics1','Where should the tow eye go?','Start with the available friction under a stand. Move the attachment point and decide which foot unloads.'],
+      ['/courses/robotics/from-mechatronics','Did the wheel reverse?','Find out how long a controller can wait between readings. Recover the signed turn when the encoder rolls through zero.'],
+      ['/courses/practice/from-manufacture','What is a better die worth?','Price a run of badges by the number accepted. Compare two yields and find what the saved press time is worth today.'],
+      ['/courses/capstone2/from-capstone1','Can the jig place the next mark?','Decide which measurements share the same error and what three new readings establish about placement.']
+    ]
+  },
+  {
     title:'Take a fresh exam',
     changes:[
       ['/courses/statics/final-a','Will the carriage slide or tip?','In question 5 the drive pulls above the floor and applies a couple at the same time. Find the first limit.'],
@@ -403,8 +413,10 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.paperChecks&&<p>In {v.counts.paperChecks} lessons, you can <Link href="/courses/physics1/09#on-paper">try a calculation on paper</Link> before opening the worked steps. Each includes a way to check the result. These exercises are ungraded.</p>}
       {!!v.counts.formulaProblems&&<p><Link href="/courses/physics1/01#derive">Formula problems</Link> give you {v.counts.formulaProblems} derivations in {v.counts.formulaSubjects} subjects. Write a symbolic expression, check its units and compare your reasoning with a worked solution.</p>}
       {!!v.counts.studySheets&&<p><Link href="/courses/calc2/review">Study sheets</Link> offer {v.counts.studyPrompts} questions across {v.counts.studySheets} courses. Print the questions and worked notes separately.</p>}
+      {!!v.counts.courseConnections&&<p><Link href="/courses/thermo/from-calc2">Across courses</Link> connects {v.counts.courseConnections} pairs of subjects. Each case starts with an earlier method, then changes the problem. Check both answers to compare what carries over.</p>}
       {!!v.counts.guidedExamples&&<p><Link href="/courses/calc2/01#guide-4">Guided examples</Link> give you {v.counts.exampleDecisions} places to try a step before reading its solution. There are {v.counts.guidedExamples} examples in {v.counts.guidedSubjects} subjects.</p>}
       {!!v.counts.assignmentGuides&&<p>There are {v.counts.assignmentGuides} take-home assignments with a sample argument to critique. The review notes cover {v.counts.evidencePoints} specific checks across {v.counts.subjectsWithGuides} subjects.</p>}
       {!!v.counts.reviewQuestions&&<p><Link href="/courses/recall">Practice from memory</Link> has {v.counts.reviewQuestions} fresh questions for {v.counts.reviewWeeks} weeks in {v.counts.reviewSubjects} subjects. Your schedule uses the date of your own work.</p>}

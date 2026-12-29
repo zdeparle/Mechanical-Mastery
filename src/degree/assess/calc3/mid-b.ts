@@ -56,7 +56,7 @@ export default {
       check:'The chord has length √29/3 m. The calculated time slightly exceeds the chord travel time at 0.500 m/s.',
     }},
     {week:'04',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A fitted dome has height h as shown. The numerical inputs x and y are coordinates in millimeters and h is in micrometers. Holding x fixed at 2 mm, find the signed slope with respect to y at y = 3 mm. Report the numerical value in micrometers per millimeter.',
       math:String.raw`h(x,y)=12\sqrt{1-x^2/16-y^2/36}`,
       label:'Slope', unit:'μm/mm', value:-Math.sqrt(2), abs:0.002,
@@ -155,7 +155,7 @@ export default {
       check:'On y = x the correction behaves like x²/4. That approaches zero at the same order as the bound.',
     }},
     {week:'05',task:reported({
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'Two controller settings x and y drift while a constraint implicitly sets an output z. At t = 0 the state is (1, 2, 1), and the rates of x and y are 0.300 and −0.200 per second. Find the signed instantaneous rate of z in inverse seconds.',
       math:String.raw`x e^{z-1}+yz^2=3`,
       label:'Output rate', unit:'1/s', value:-0.02, abs:0.00003,

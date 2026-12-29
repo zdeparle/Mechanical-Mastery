@@ -6,6 +6,24 @@ export default {
   question:'A short hose contains several elbows and a throttling valve. Is straight-pipe friction the dominant loss?',
   goals:['Choose a friction model from Reynolds number and relative roughness.','Compute distributed and fitting losses using each component’s velocity basis.','Check a proposed diameter against a pressure budget.'],
   needs:['The mechanical-energy balance between two sections.','Mean velocity from volume rate and area.'],workshop:'10-03',
+  onPaper: {
+    after: 'Add fittings on the correct velocity basis',
+    title: 'Choosing a bore for an oil line',
+    ask: 'Which bore meets a 15 kPa straight-run pressure budget, 8 mm or 12 mm? A flow controller holds 20 mL/s through a 5 m horizontal circular tube. Oil density is 850 kg/m³ and viscosity is 0.050 Pa·s. Assume steady, fully developed Newtonian flow. Exclude fittings.',
+    steps: [
+      {
+        text: 'Use Q = 2 × 10⁻⁵ m³/s. Recalculate both speed and Reynolds number when the diameter changes. In order of increasing bore, the Reynolds numbers are both well within the laminar range.',
+        math: '\\begin{aligned}U&=\\frac{4Q}{\\pi D^2}\\\\Re&=\\frac{4\\rho Q}{\\pi\\mu D}\\approx54.1\\ \\text{or}\\ 36.1\\end{aligned}',
+      },
+      {
+        text: 'Insert the laminar Darcy factor into the pressure loss. One power of diameter cancels when the factor is recomputed.',
+        math: '\\Delta p=\\frac{64}{Re}\\frac LD\\frac{\\rho U^2}{2}=\\frac{128\\mu LQ}{\\pi D^4}',
+      },
+      { text: 'The 8 mm tube loses about 49.74 kPa. The 12 mm tube loses 9.82 kPa and meets the budget.' },
+    ],
+    verify:
+      'The loss ratio must be (12/8)⁴ = 5.0625 using unrounded results. Holding the friction factor fixed would give a fifth power. If the flow controller is removed, solve for the new operating point.',
+  },
   sections:[
     s('Relate a pressure gradient to wall stress',
       t('For a straight circular tube of constant diameter in fully developed horizontal flow, pressure drop times end area balances wall shear times wetted perimeter and length. Isolate the pressure drop and define the Darcy friction factor f.',String.raw`\Delta p_f=4|\tau_w|\frac{L}{D},\qquad h_f=f\frac{L}{D}\frac{U^2}{2g},\qquad f=\frac{8|\tau_w|}{\rho U^2}`),

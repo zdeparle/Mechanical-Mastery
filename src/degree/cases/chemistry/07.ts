@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
@@ -11,7 +12,7 @@ export default {
       'A paper model starts with 0.900 mol of A and 0.300 mol of inert gas in a closed ideal mixture. Two forward changes are possible. Two A molecules combine to form one D, or one A rearranges to one B with the same elemental composition. All species remain gaseous. Temperature stays fixed. Gas pressure equals a constant external pressure. Only pressure–volume work occurs. The final gas volume is 80.0% of the initial volume. All rejected heat melts part of an initially solid 65.0 g indicator at its melting point. Its latent heat is 180 kJ/kg. At the end 90.0% of its mass is liquid. Ignore other heat capacities. Use the stated enthalpies per mole of reaction as written.',
     math: String.raw`\begin{array}{ll}2A\to D & \Delta_r H=-32.0\ \mathrm{kJ/mol}\\ A\to B & \Delta_r H=-12.0\ \mathrm{kJ/mol}\end{array}`,
     tasks: [
-      num(
+      withWords(num(
         'How many moles of D formed?',
         'D formed',
         'mol',
@@ -37,7 +38,7 @@ export default {
             'Two A disappear per D, but each D remains in the gas. The net count drops by one.',
           ],
         ],
-      ),
+      )),
       num(
         'What percentage of the original A molecules have become B?',
         'A feed converted to B',

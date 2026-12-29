@@ -42,7 +42,7 @@ print([round(g, 1) for g in gaps])`,output:'[63.4, -5.0, 82.8]',explain:'Both en
       ],check:'With only 20 mm initial clearance the same sufficient bound would give 5.6 mm. That case would require finer checking rather than an automatic collision label.'},
   ],
   practice:[
-    {kind:'number',label:'Inflated obstacle radius',unit:'mm',value:52,abs:0.02,slips:[
+    {kind:'number',label:'Inflated obstacle radius',unit:'mm',value:52,abs:0,context:'length limit',slips:[
         {value:50,feedback:'This omits the possible 2 mm center error toward the obstacle.'},
       ],prompt:'A circular tool of radius 12 mm must pass a disk of radius 35 mm with 3 mm minimum surface clearance. Tool-center uncertainty is bounded by 2 mm in any direction. Find the required planned center distance.',hint:'Add the physical radii once, then include clearance and the adverse position error.',
       solution:[

@@ -17,19 +17,26 @@ assert(wanted.length&&selection.every(c=>wanted.some(([id])=>id===c)))
 const addresses:Record<string,string[]>=JSON.parse(readFileSync('scripts/reading-addresses.json','utf8'))
 const browser=await chromium.launch()
 const issues:string[]=[]
-let count=0,links=0,shifted=0
+let count=0,links=0,shifted=0,paperChecks=0
 try{
   const open=(javaScriptEnabled:boolean)=>browser.newPage({
     baseURL:'http://127.0.0.1:'+port,viewport:{width:320,height:740},serviceWorkers:'block',
     reducedMotion:'reduce',javaScriptEnabled
   })
-  const interactive=await open(true)
-  const staticPage=await open(false)
-  for(const p of [interactive,staticPage]){
-    p.setDefaultTimeout(9500)
-    p.on('pageerror',e=>issues.push('page error '+e.message.slice(0,100)))
-  }
-  for(const [course,week,,,titles] of wanted){
+  // Keep the browser history and math layout cache bounded on long runs.
+  let interactive:Page|undefined,staticPage:Page|undefined
+  for(const [course,week,,,titles,,,onPaper] of wanted){
+    if(!interactive||!staticPage||count%42===0){
+      await interactive?.close()
+      await staticPage?.close()
+      interactive=await open(true)
+      staticPage=await open(false)
+      for(const p of [interactive,staticPage]){
+        p.setDefaultTimeout(20000)
+        p.setDefaultNavigationTimeout(30000)
+        p.on('pageerror',e=>issues.push('page error '+e.message.slice(0,100)))
+      }
+    }
     const base=href(course,week)
     const key=course+'/'+week
     const positions=titles.map((t,i)=>[readingId(course,week,i),t] as const)
@@ -45,7 +52,19 @@ try{
       await p.evaluate(()=>document.fonts.ready.then(()=>true))
       if(live)await p.locator('nav[aria-label="In this week"] a[href$="#'+target+'"]').waitFor({state:'attached'})
       await p.locator('section#'+target+' h2').waitFor()
-      const data=await p.evaluate(async active=>{
+      if(onPaper){
+        const prompt=p.locator('#on-paper')
+        assert.equal(await prompt.count(),1,url)
+        assert.equal(await prompt.locator('h3').textContent(),onPaper,url)
+        assert(!await prompt.locator('.paper-verify').isVisible(),url)
+        const marker=prompt.locator('summary')
+        await marker.press('Enter')
+        await prompt.locator('.paper-verify').waitFor()
+        await p.evaluate(()=>document.fonts.ready.then(()=>true))
+        assert(await prompt.locator('.equation math').count()>0,url)
+        if(live)paperChecks++
+      }
+      const data=await p.evaluate(()=>{
         const entries=Array.from(document.querySelectorAll('section[id^="idea-"]'))
         const readings=entries.map(s=>[s.id,s.querySelector('h2')?.textContent])
         const menu=Array.from(document.querySelectorAll('nav[aria-label="In this week"] a'))
@@ -55,20 +74,22 @@ try{
         if(document.documentElement.scrollWidth>innerWidth+1)findings.push('page '+document.documentElement.scrollWidth)
         for(const s of entries){
           if(s.querySelector('.katex-error'))findings.push(s.id+' invalid expression')
-          for(const node of s.querySelectorAll('p,h2,.equation,pre')){
+          for(const node of s.querySelectorAll('p,h2,h3,summary,.equation,pre')){
             const rect=node.getBoundingClientRect()
             if(!rect.width)continue
             if(rect.left< -1||rect.right>innerWidth+1)findings.push(s.id+' '+node.tagName+' width '+rect.width)
-            if(active&&node.matches('.equation')&&node.scrollWidth>node.clientWidth+1&&!node.matches('.scroll[tabindex="0"]'))
+            if(node.matches('.equation')&&node.scrollWidth>node.clientWidth+1&&!node.matches('.scroll[tabindex="0"]'))
               findings.push(s.id+' inaccessible equation')
           }
         }
         return {readings,menu,findings}
-      },live)
+      })
       if(!data.readings.length)console.log(url,'page stopped',issues.slice(-3),(await p.locator('body').innerText()).slice(0,120))
       assert.deepEqual(data.readings,positions,url+' '+(live?'interactive':'static'))
       if(live){
         assert.deepEqual(data.menu,positions,url)
+        // Opening an answer can move the anchor. Return explicitly before checking the reading position.
+        if(onPaper)await p.locator('#'+target).evaluate(el=>el.scrollIntoView({block:'start'}))
         const menu=p.locator('nav[aria-label="In this week"]')
         await menu.locator('a[href="#'+target+'"][aria-current="location"]').waitFor({state:'attached'})
         assert.equal(await menu.locator('[aria-current]').count(),1,url)
@@ -92,5 +113,5 @@ try{
     if(week==='14')console.log(course,count,'weeks',links,'links',shifted,'reordered',issues.length,'issues')
   }
 }finally{await browser.close()}
-console.log({count,links,shifted,issues:issues.length})
+console.log({count,links,shifted,paperChecks,issues:issues.length})
 if(issues.length){console.log(issues.join('\n'));process.exitCode=1}

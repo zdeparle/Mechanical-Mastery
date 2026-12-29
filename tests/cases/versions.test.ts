@@ -52,6 +52,33 @@ test('all issued two-part exercises open in their own wording with the first che
           const {discrete:prior,abs:a,rel:r,unit:u,...oldTask}=q
           const key=old.course+'/'+old.week+'/'+part+'/'+(i+1)
           const gain=key==='circuits/14/transfer/1'
+          const width=key==='graphics/07/transfer/1'
+          const failures=key==='capstone1/07/main/3'
+          const revisedMath:Record<string,[number,string,string]>={
+            'materials/07/transfer/1':[0,String.raw`100\frac{0.24(1.638)+0.04(5.206)}{1.638+5.206}=8.787\%`,
+              String.raw`\frac{0.24(1.638)+0.04(5.206)}{1.638+5.206}\approx8.787\%`],
+            'manufacture/14/main/1':[1,String.raw`s_A=100(0.753/60.700)=1.24053\%`,
+              String.raw`s_A=\frac{0.753}{60.700}\approx1.24053\%`]
+          }
+          if(revisedMath[key]){
+            const [step,from,to]=revisedMath[key]
+            assert.equal(oldTask.solution[step].math,from)
+            assert.equal(liveTask.solution[step].math,to)
+            oldTask.solution=oldTask.solution.map((s,index)=>index===step?{...s,math:to}:s)
+          }
+          if(key==='chemistry/07/main/1'){
+            assert.equal(q.unitWords,undefined)
+            assert.equal(t.unitWords,'v1')
+            oldTask.unitWords=t.unitWords
+          }
+          if(width){
+            assert.equal(q.context,undefined)
+            assert.equal(t.context,'length limit')
+            assert.equal(q.value,24.05)
+            assert.equal(abs,0)
+            assert(a>abs)
+            oldTask.context=t.context
+          }
           if(gain){
             assert.equal(q.value,310/23)
             assert.equal(t.value,q.value)
@@ -72,6 +99,12 @@ test('all issued two-part exercises open in their own wording with the first che
           }
           if(gain){
             assert.deepEqual([prior,r],[discrete,rel])
+          }else if(width){
+            assert.deepEqual([prior,r],[discrete,rel])
+          }else if(failures&&prior){
+            assert.deepEqual(prior,{count:['failure','failures','attempt','attempts']})
+            assert.deepEqual(discrete,{count:['failure','failures','failed attempt','failed attempts','unsuccessful attempt','unsuccessful attempts']})
+            assert.deepEqual([a,r],[abs,rel])
           }else if(discrete&&!prior){
             assert.equal(abs,0)
             assert.equal(rel??0,0)

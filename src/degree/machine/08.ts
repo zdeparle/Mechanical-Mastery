@@ -46,7 +46,7 @@ export default {
       ],check:'The total deformation still accommodates 0.030 mm. A load acting through that same compliant path would also produce more displacement.'},
   ],
   practice:[
-    {kind:'number',label:'Smallest signed clearance',unit:'μm',value:-6,abs:0.05,slips:[
+    {kind:'number',unitWords:'v1',label:'Smallest signed clearance',unit:'μm',value:-6,abs:0.05,slips:[
         {value:6,feedback:'Positive values represent clearance. Here the largest shaft exceeds the smallest bore.'},
       ],prompt:'A bore lies between 24.998 and 25.010 mm and a shaft between 24.990 and 25.004 mm. Assuming perfect circles and all pairings, find the minimum signed diametral clearance in micrometres.',hint:'The tightest pair has the smallest hole and largest mating shaft.',
       solution:[

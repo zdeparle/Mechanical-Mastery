@@ -86,7 +86,7 @@ export default {
       check:'A raw boss of adequate diameter can still fail locally if the final axis lies close to its boundary.',
     }},
     {week:'12',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'For a stable process producing normally distributed dimensions, specification limits are 49.85 and 50.15 mm. Within-subgroup standard deviation is 0.025 mm. Assume it stays fixed. How far may the process mean move in either direction from 50.00 mm while keeping Cpk at least 1.40? Report the magnitude in micrometers.',
       label:'Maximum mean offset', unit:'μm', value:45, abs:0.02,
       slips:[

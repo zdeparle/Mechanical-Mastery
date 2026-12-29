@@ -308,7 +308,7 @@ export default {
       check:'Current changes sign at the midpoint. A real inductive drive would need a finite transition around that reversal.',
     }},
     {week:'14',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'An indexed teaching fixture must hold position for every frame in a five-frame exposure. Hard position uncertainty is ±0.012 mm per frame and the allowable true magnitude is 0.08 mm. Observed signed errors are +0.040, −0.050, +0.067, −0.062 and +0.055 mm. All reference and timing checks pass. Find the smallest signed margin in micrometers, defined as limit minus worst compatible magnitude.',
       label:'Minimum margin', unit:'μm', value:1, abs:0.01,
       slips:[

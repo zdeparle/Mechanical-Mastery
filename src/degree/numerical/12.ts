@@ -15,6 +15,27 @@ export default {
     'Solve a linear system and integrate an initial-value problem.',
     'Use a centered approximation to a second derivative and estimate an observed order.',
   ],
+  onPaper: {
+    after: 'Verify the equations, then the resolution',
+    title: 'The midpoint of a discrete boundary problem',
+    ask: 'Will the computed value at the midpoint lie above or below the exact solution? On the dimensionless interval 0 ≤ x ≤ 1, set u = x³(1 − x) and f = −u″. Impose zero endpoint values. Use centered second differences on an even number of equal panels of width h.',
+    steps: [
+      {
+        text: 'Call the discrete negative second derivative A. Expanding the quartic at x ± h leaves the fourth-derivative term exactly. Here u⁽⁴⁾ = −24.',
+        math: "Au=-u''-\\frac{h^2}{12}u^{(4)}=f+2h^2",
+      },
+      {
+        text: 'Subtract the equations for the computed vector and the sampled exact solution. The residual becomes the forcing for a new boundary problem.',
+        math: 'e=u_h-u,\\qquad Ae=f-(f+2h^2)=-2h^2',
+      },
+      {
+        text: 'The quadratic x(1 − x) is zero at both endpoints and A maps it exactly to 2. Scale it to solve for the error. The midpoint falls below the exact value.',
+        math: '\\begin{aligned}e(x_i)&=-h^2x_i(1-x_i)\\\\e(1/2)&=-h^2/4\\end{aligned}',
+      },
+    ],
+    verify:
+      'With two panels, the forcing f = 12x² − 6x vanishes at the only interior node. The discrete solution there is zero. The exact value is 1/16, giving the predicted error of −1/16.',
+  },
   sections: [
     {
       title: 'Locate the missing information',

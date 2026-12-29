@@ -6,6 +6,26 @@ export default {
   question:'If compression raises the temperature before heat is added, why can increasing compression improve efficiency and still reduce net output?',
   goals:['Build state tables for ideal gas cycles under air-standard assumptions.','Relate compression ratio, pressure ratio and cutoff ratio to different physical processes.','Distinguish maximum efficiency from maximum net specific work.'],
   needs:['Isentropic ideal-gas ratios and constant specific heats.','Differentiation of powers and reciprocals.'],workshop:'09-04',
+  onPaper: {
+    after: 'Let the piston move during heat addition',
+    title: 'The missing expansion volume',
+    ask: 'What is the expansion ratio of this ideal Diesel cycle, and what efficiency follows? The working gas is ideal, with fixed mass, constant heat capacities, k = 1.4 and T₁ = 310 K. The compression ratio is 6 and the cutoff ratio is 1.5. Both adiabatic strokes are reversible.',
+    steps: [
+      {
+        text: 'Set v₂ to one volume unit. Then v₁ = 6 and constant-pressure heating ends at v₃ = 1.5. The expansion ends at v₄ = v₁, so its volume ratio is only 6/1.5 = 4.',
+      },
+      {
+        text: 'Use the appropriate volume ratio for each isentropic stroke. During heating, absolute temperature rises in proportion to volume.',
+        math: '\\begin{aligned}T_2&=310(6^{0.4})\\approx634.8\\ \\mathrm K\\\\T_3&=1.5T_2\\approx952.2\\ \\mathrm K\\\\T_4&=T_3/4^{0.4}\\approx546.9\\ \\mathrm K\\end{aligned}',
+      },
+      {
+        text: 'Heat enters at constant pressure and leaves at constant volume. The ratio of heat rejected to heat added includes cᵥ/cₚ = 1/k.',
+        math: '\\eta=1-\\frac{T_4-T_1}{1.4(T_3-T_2)}\\approx46.69\\%',
+      },
+    ],
+    verify:
+      'Combining the two isentropic relations gives T₄/T₁ = 1.5^1.4 ≈ 1.764. As the cutoff ratio approaches one, the expansion ratio approaches the compression ratio.',
+  },
   sections:[
     s('Replace combustion with a defined heat input',
       t('The cold-air-standard model uses a fixed-composition ideal gas with constant heat capacities. Heat addition represents combustion and heat rejection returns the working fluid to its initial state. This abstraction leaves out chemistry, gas exchange, friction and variable properties.'),

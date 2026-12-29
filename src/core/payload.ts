@@ -134,7 +134,7 @@ function validValue(key:string,value:unknown):boolean{
           &&text(v.mask,24)&&/^[01]{5,24}$/.test(v.mask)
         if(!lab[1].startsWith('q'))return bool(v)
       }
-      return (!!lab||/^q[1-9]\d?-[0-9a-f]{12}$/.test(part))&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
+      return (!!lab||/^link-[0-9a-f]{12}-q[12]$/.test(part)||/^q[1-9]\d?-[0-9a-f]{12}$/.test(part))&&object(v)&&text(v.entry,100)&&text(v.submitted,100)
         &&int(v.tries,0,100000)&&bool(v.help)&&bool(v.reveal)&&one(v.first,'open','met','miss','guided')
         &&(v.tries===0?v.first==='open'&&!v.submitted:v.first!=='open'&&!!v.submitted)
     }

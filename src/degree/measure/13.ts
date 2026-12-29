@@ -151,7 +151,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
       ],
       check:
         'A missingness mechanism related to the treatment outcome could bias an otherwise correct count.',
-    },{count:['contrast','contrasts','pair','pairs']}),
+    },{count:['contrast','contrasts','pair','pairs','paired contrast','paired contrasts','independent paired contrasts','complete pair','complete pairs']}),
     {
       kind: 'choice',
       prompt:

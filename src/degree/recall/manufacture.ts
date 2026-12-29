@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -246,13 +247,13 @@ export default [
   {
     week:"13", anchor:1, objective:"Translate stage capacity and yield to a common good-output rate before locating the bottleneck.",
     checks:[
-      numerical("Station A can start 100 blanks per hour and passes 80% to B. Station B can start 70 received pieces per hour and accepts 90%. Assume steady average yields, independent capacity limits, no rework and adequate buffering. What is the maximum sustainable average number of accepted parts per hour?",
+      withWords(numerical("Station A can start 100 blanks per hour and passes 80% to B. Station B can start 70 received pieces per hour and accepts 90%. Assume steady average yields, independent capacity limits, no rework and adequate buffering. What is the maximum sustainable average number of accepted parts per hour?",
         "Accepted output", "parts/h", 63, .005,
         "Determine how many starts at B the first station could supply.", [
           text("A can supply 80 acceptable inputs per hour. B can process only 70 of those each hour, so upstream starts must be paced accordingly."),
           text("B accepts 90% of its 70 starts. Maximum average output is 63 good parts per hour."),
         ], "Sustaining 70 starts at B requires 87.5 starts per hour at A, within A’s capacity.",
-        [[72, "Multiplying A’s full capacity by both yields assumes B can process 80 inputs per hour. Its capacity is only 70."]]),
+        [[72, "Multiplying A’s full capacity by both yields assumes B can process 80 inputs per hour. Its capacity is only 70."]])),
       decide("Two serial stations run at steady average rates. A supplies at most 60 good inputs per hour to B, which can process 90 per hour and accepts every input. No rework occurs. Which change alone raises the line’s maximum output?", [
           ["Raise B’s capacity to 100 per hour.","B already has idle capacity when A runs at its limit."],
           ["Add a larger buffer without changing either rate.","A buffer can smooth variability but cannot create a higher long-run supply from A."],

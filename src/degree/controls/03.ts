@@ -188,7 +188,7 @@ print(round(display, 4), round(hidden, 4))`,
       check: 'A damped spring released from rest can move and settle with no continued external force.',
     },
     reported({
-      kind: 'number',
+      kind: 'number',unitWords:'v1',
       label: 'Closed-loop pole',
       unit: 's⁻¹',
       value: -9,

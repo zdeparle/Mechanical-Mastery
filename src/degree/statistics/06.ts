@@ -239,7 +239,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
       hint: 'Write the ratio of the two standard errors and set it equal to 1/3.',
       solution: [{ text: 'Solve √(16/n) = 1/3. Squaring gives 16/n = 1/9, so n = 144.' }],
       check: 'The square roots of the two sample sizes are 4 and 12.',
-    },{count:['part','parts','observation','observations']}),
+    },{count:['part','parts','observation','observations','sample','samples','independent parts','independent observations']}),
   ],
   assignment: {
     title: 'Spend one hundred readings',

@@ -6,6 +6,27 @@ export default {
   goals:['Differentiate a path with respect to physical time through a common progress coordinate.','Choose duration from exact extrema of a rest-to-rest polynomial.','Translate joint effort bounds into admissible path accelerations at a known state.'],
   needs:['Chain rule and extrema of a polynomial','Inverse dynamics','Positive and negative torque limits'],
   workshop:'02-03',
+  onPaper: {
+    after: 'Intersect torque inequalities along a path',
+    title: 'Torque at a joint reversal',
+    ask: 'Can you make a path speed of 1.2 s⁻¹ feasible at s = 0.5 by changing the path acceleration there? A single joint follows q(s) = 2(s − 0.5)² rad with dimensionless progress s. Its inertia is 0.5 kg·m² and its required bias torque is +0.5 N·m at this point. The permitted torque range is −3 to +3 N·m. Ignore other loads.',
+    steps: [
+      {
+        text: 'The joint reaches a turning point. Its path derivative vanishes while its second derivative remains 4 rad. The chain rule removes the term containing the adjustable path acceleration.',
+        math: "\\ddot q=q'(s)\\ddot s+q''(s)\\dot s^2=4\\dot s^2",
+      },
+      {
+        text: 'Using numerical SI values, the required torque exceeds the upper limit. Changing path acceleration at the same progress speed cannot fix it.',
+        math: '\\tau=0.5+0.5(4)(1.2)^2=3.38\\ \\mathrm{N\\,m}',
+      },
+      {
+        text: 'Limit the incoming progress speed before reaching this point.',
+        math: '|\\dot s|\\le\\sqrt{\\frac{3-0.5}{2}}\\ \\mathrm{s^{-1}}\\approx1.118\\ \\mathrm{s^{-1}}',
+      },
+    ],
+    verify:
+      'Near the turn, constant progress speed gives q = 2(1.2t)² with t measured from the turn in seconds. Its initial velocity is zero and its acceleration is 5.76 rad/s². That acceleration explains the torque demand.',
+  },
   sections:[
     {title:'Separate geometry from timing',steps:[
         {text:'A path q(s) specifies a configuration for each progress value s between 0 and 1. A time law s(t) says when the robot reaches each configuration. Choosing the same progress variable for every joint preserves the geometric coordination of the planned path.'},

@@ -10,6 +10,8 @@ import {type Entry,parseArchive,transferable} from '../src/core/records'
 import {batchLimit,maxBody} from '../src/account/protocol'
 import {synchronize,validateBatch,type Journal} from '../server/sync'
 import {weeks} from '../src/degree/editions'
+import {pairedProblems} from '../src/degree/connections/pairs'
+import {questionKey} from '../src/degree/connections/record'
 import {derivations} from '../src/degree/derivations'
 import {formulaKey} from '../src/degree/algebra/record'
 import {workbookKey,problemKey} from '../src/degree/mark'
@@ -63,6 +65,10 @@ for(const row of weeks){
   add(sheetKey(row.course,row.id,'note'),prose(540))
   for(const old of earlierSheetKeys(row.course,row.id))add(old,prose(540))
   add(workbookKey(row.course,row.id,'sheet-mark'),true)
+}
+for(const current of pairedProblems)for(const row of [current,...(current.previous??[])]){
+  practice(questionKey(row,1))
+  practice(questionKey(row,2))
 }
 for(const row of derivations){
   const q=await row.read()
@@ -156,5 +162,5 @@ do{
   if(!result.more)break
 }while(cursor<journal.revision)
 assert.equal(recovered.size,rows.size)
-console.log({weeks:weeks.length,derivations:derivations.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,guidedExamples:byLesson.size,records:rows.size,
+console.log({weeks:weeks.length,crossCourseQuestions:pairedProblems.length*2,derivations:derivations.length,guidedAssignments:writing.reduce((n,r)=>n+r.items.length,0),reviewPairs:topics.length,guidedExamples:byLesson.size,records:rows.size,
   archiveBytes:Buffer.byteLength(archive),journalBytes:raw.length,compressedBytes:stored.length,batches,downloads})

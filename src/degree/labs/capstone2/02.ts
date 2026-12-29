@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
@@ -52,7 +53,7 @@ export default {
       'The allowed assembled gap error has a separate limit.',
       [[6, 'That leaves the largest mount reading unguarded. Include its 4 μm bound.']],
     ),
-    num(
+    withWords(num(
       'For same-ID pairs 1 through 4, find the largest possible absolute gap error in micrometres.',
       'Largest guarded gap error',
       'μm',
@@ -75,7 +76,7 @@ export default {
         ],
         [67, 'This is the upper end for pair 4. Pair 1 has a larger negative extreme.'],
       ],
-    ),
+    )),
     num(
       'Reassign the first four cassettes without reuse. What is the smallest achievable worst guarded gap error?',
       'Best worst error',

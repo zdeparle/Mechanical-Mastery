@@ -6,6 +6,26 @@ export default {
   question:'A simulation reports a trip at 0.6 seconds. How much of that delay belongs to the machine and how much belongs to the simulation?',
   goals:['Advance a state with forward Euler while evaluating the rate at the old state.','Bracket a threshold crossing and estimate the time inside a step.','Check stability and compare a step refinement against an independent solution.'],
   needs:['Rates, slopes and exponential decay','Python functions and loops'],workshop:'01-02',
+  onPaper: {
+    after: 'Look between the rows',
+    title: 'The last partial step of a slide test',
+    ask: 'Which runs should report a crossing? A slide starts at x = 1 m and moves at −1 m/s. Detect the first position at or below 0.10 m. Advance by 0.40 s steps, once to a horizon of 0.85 s and once to 1.00 s. Include the horizon itself.',
+    steps: [
+      {
+        text: 'Handle an initial reading already at or below the threshold before entering the loop. Here the first three times are 0, 0.40 and 0.80 s. The positions are 1.00, 0.60 and 0.20 m.',
+      },
+      {
+        text: 'Shorten the last step to the time remaining before updating the state. The short run ends at 0.15 m with no event. The long run reaches 0 m and brackets the crossing.',
+        math: '\\begin{aligned}\\Delta t&=\\min(0.40\\ \\mathrm s,T-t)\\\\x_{\\rm next}&=x+v\\Delta t\\end{aligned}',
+      },
+      {
+        text: 'Interpolate only inside the bracket on the long run.',
+        math: 't_*=\\left[0.80+0.20\\frac{0.20-0.10}{0.20-0}\\right]\\mathrm s=0.90\\ \\mathrm s',
+      },
+    ],
+    verify:
+      'Solve 1 − t = 0.10 with t in seconds. The result lies between the two horizons. A solver that takes its last full step out to 1.20 s could report a real crossing during the wrong observation period.',
+  },
   sections:[
     s('Keep the old state until the update is complete',
       t('A freely spinning rotor with viscous drag obeys I dω/dt = −bω. The inertia I is positive and b is a positive constant. Divide by I to obtain a rate in rad/s². The time constant τ = I/b tells how long the exact speed takes to drop to 1/e of its starting value.'),

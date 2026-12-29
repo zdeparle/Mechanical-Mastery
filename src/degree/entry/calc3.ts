@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {reported} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
@@ -74,12 +75,12 @@ export default [
       ]
     },
     checks: [
-      numerical('A strip occupies 0 ≤ x ≤ 6 cm. Its linear mass density is (2 + x) g/cm with x in centimeters. How far from x = 0 is its center of mass?',
+      withWords(numerical('A strip occupies 0 ≤ x ≤ 6 cm. Its linear mass density is (2 + x) g/cm with x in centimeters. How far from x = 0 is its center of mass?',
         'Center location', 'cm', 3.6, 0.001, 'The numerator weights each small mass by its coordinate.',
         [text('The mass is the integral of 2 + x over the strip, giving 12 + 18 = 30 g.'),
          text('The first moment is the integral of 2x + x², giving 36 + 72 = 108 g·cm. Divide by 30 g to get 3.6 cm.')],
         'The uniform 12 g contribution balances at 3 cm. The rising 18 g contribution balances at 4 cm. Their weighted mean lies between those points.',
-        [[3, 'The midpoint would fit a uniform strip. Mass per unit length rises to the right.'], [4, 'The rising part alone balances at 4 cm. Include the uniform component.']]),
+        [[3, 'The midpoint would fit a uniform strip. Mass per unit length rises to the right.'], [4, 'The rising part alone balances at 4 cm. Include the uniform component.']])),
       decide('A uniform plate has a mass of 8 kg and its center at x = 5 cm. A 2 kg piece centered at x = 8 cm is removed. Which expression gives the remaining center coordinate in centimeters?',
         [['(8 × 5 − 2 × 8)/8', 'The numerator changes correctly, but 8 kg includes the removed piece.'],
          ['(8 × 5 − 2 × 8)/6', 'Subtract both the removed first moment and the removed mass.'],

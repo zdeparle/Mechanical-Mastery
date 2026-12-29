@@ -6,6 +6,23 @@ export default {
   goals:['Convert station capacities to a common good-output basis.','Apply Little’s law with a consistent population and boundary.','Charge scrap, rework and fixed costs to accepted output.'],
   needs:['Products of conditional fractions','Rates and reciprocal times','Averages over a steady interval'],
   workshop:'08-01',
+  onPaper: {
+    after: 'Account for rework and repeated cost',
+    title: 'A second visit to the inspection bench',
+    ask: 'Does allowing one retest increase the number of units accepted per hour? A cell can start 86 units/h. Its inspection bench handles 95 visits/h. Normally 75% pass once and all others are scrapped. A new policy retests each initially rejected unit exactly once, recovering half. Assume unchanged initial yield, steady averages, equal visit durations, ample buffering and no added processing outside inspection.',
+    steps: [
+      {
+        text: 'With one visit per start, the cell ships 86 × 0.75 = 64.5 accepted units/h. Retesting raises the yield while adding work for the bench.',
+        math: '\\begin{aligned}\\text{Visits per start}&=1+0.25=1.25\\\\\\text{Yield}&=0.75+0.25(0.50)=0.875\\end{aligned}',
+      },
+      {
+        text: 'The bench now constrains the start rate. The gain is only two accepted units per hour.',
+        math: '\\begin{aligned}R_{\\rm start}&=\\min\\left(86,\\frac{95}{1.25}\\right)=76\\ \\mathrm{h^{-1}}\\\\R_{\\rm good}&=0.875(76)=66.5\\ \\mathrm{h^{-1}}\\end{aligned}',
+      },
+    ],
+    verify:
+      'Follow 190 inspection visits. They cover 152 first checks and 38 repeats. The 114 first-pass successes plus 19 recovered units yield 133 accepted units in two hours. Keeping 86 starts/h would require 107.5 visits/h.',
+  },
   sections:[
     {title:'Trace one start through the route',steps:[
         {text:'A process yield is the fraction of entering units that leave a stage as good product for the next stage. With no rework, multiply successive conditional yields to obtain the overall accepted fraction. These are conditional on getting that far, so no independence assumption is needed for the chain rule.'},

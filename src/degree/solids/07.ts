@@ -5,6 +5,27 @@ export default {
   question:'If two pieces are to bend as one beam, how much force must each connector transfer?',
   goals:['Derive longitudinal shear flow from the changing axial force in part of a beam.','Distinguish a flow per unit length from stress at a cut and force in a connector.','Locate high shear in a web and choose a fastener pitch under an explicit load-sharing assumption.'],
   needs:['Shear and bending moment diagrams','First and second moments of area','Elastic flexure about a principal axis'],
+  onPaper: {
+    after: 'Recover stress where the material is',
+    title: 'Shear across a flange seam',
+    ask: 'What happens to shear flow and width-averaged stress where a 50 mm flange meets a 5 mm web? In a fully bonded beam of one material the isolated top flange has area 500 mm² and centroid 30 mm above the neutral axis. Take I = 1.5 × 10⁶ mm⁴, shear magnitude 3 kN and elementary beam theory.',
+    steps: [
+      {
+        text: 'Move a horizontal cut toward the junction from each side. The extra sliver of web below the seam contributes vanishing area in the limit. Both cuts therefore approach the same first moment.',
+        math: 'Q=(500)(30)=15{,}000\\ \\mathrm{mm^3}',
+      },
+      {
+        text: 'The transferred force per unit beam length is continuous in this model.',
+        math: '|q|=\\frac{|V|Q}{I}=\\frac{3000(15{,}000)}{1.5\\times10^6}=30\\ \\mathrm{N/mm}',
+      },
+      {
+        text: 'Use the local width on each side. The narrower web carries the same flow across one tenth of the width.',
+        math: '\\begin{aligned}|\\bar\\tau_f|&=\\frac{30}{50}=0.60\\ \\mathrm{MPa}\\\\|\\bar\\tau_w|&=\\frac{30}{5}=6.0\\ \\mathrm{MPa}\\end{aligned}',
+      },
+    ],
+    verify:
+      'Over 10 mm of beam length, either average predicts 300 N transferred. This change in width averages cannot establish the pointwise stress at the corner.',
+  },
   sections:[
     {title:'Isolate one layer over a short length',steps:[
       {text:'Take a homogeneous prismatic beam and mark a horizontal cut. Above it is an area A′. Use y from the neutral axis, positive upward. Integrating the axial bending stress over just that area gives a horizontal force, even though the whole cross section has zero net axial force.',math:String.raw`Q=\int_{A'}y\,dA=A'\bar y,\qquad N'=-\frac{M Q}{I}`},

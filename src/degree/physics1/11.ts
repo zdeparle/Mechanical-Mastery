@@ -92,7 +92,7 @@ export default {
         {text:'The new semimajor axis is half the sum of 2r and 6r, giving 4r.'},
         {text:'Kepler’s period law then gives a factor of eight in time.',math:String.raw`T=2.00\,\mathrm h\,(4)^{3/2}=16.0\,\mathrm h`},
       ],check:'A circle at radius 4r would have this same period even though the ellipse changes speed during the orbit.'},
-    {kind:'number',label:'Speed at farthest approach',unit:'km/h',value:7200,abs:0.1,
+    {kind:'number',unitWords:'v1',label:'Speed at farthest approach',unit:'km/h',value:7200,abs:0.1,
       prompt:'At its nearest point a probe is 4000 km from a body’s center and moves at 5.00 km/s. At its farthest point the center distance is 10000 km. With central gravity alone, find the speed there in kilometers per hour.',
       hint:'Velocity is transverse at both turning radii. Conserve the product of radius and speed, then convert time units.',
       slips:[{value:2,feedback:'That is the speed in km/s. Convert the number of kilometers traveled per hour.'}],

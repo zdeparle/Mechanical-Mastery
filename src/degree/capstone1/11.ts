@@ -49,7 +49,7 @@ export default {
     num('With a healthy supply, two conditionally independent channels miss 2% and 3% of simulated faults respectively. What percentage do both miss under that condition?','Conditional misses','%',.06,.0001,'Multiply the fractions before converting to percent.',[
       t('0.02 × 0.03 = 0.0006, or 0.06%.')],'The result is conditional on the healthy supply.'),
     num('A shared cause defeats both channels in 1% of all trials. In the remaining trials the independent miss rates are 2% and 3%. Find the overall percentage of joint misses.','Joint miss rate','%',1.0594,.0001,'Weight the conditional result by 0.99 and add the common path.',[
-      t('100 × (0.01 + 0.99 × 0.0006) = 1.0594%.')],'The common path sets a floor of 1%.')
+      t('Add the shared loss to joint misses on the remaining trials. The probability is 0.01 + 0.99 × 0.0006 = 0.010594, or 1.0594%.')],'The common path sets a floor of 1%.')
   ],
   assignment:assignment('Present a fault review','A simulated stale-position event occurs at 55 mm/s with 12 mm of modeled runway. Delay can reach 0.10 s at constant speed. Guaranteed modeled deceleration after that delay is 220 mm/s². The actual start can be 1 mm farther forward than the recorded position used to compute that runway. File identity and illumination both use the same controller state.',
     ['Draw two consequence chains and one shared dependency.','Calculate the modeled overrun including position error.','Specify an architectural change and a purely simulated challenge that could expose a remaining defect.'],[

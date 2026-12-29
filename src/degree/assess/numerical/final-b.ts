@@ -74,7 +74,7 @@ export default {
       check:'The analytic endpoint 2 exp(0.2) − 1.2 is about 1.2428055. The small gap measures local integration error, separate from roundoff.',
     }},
     {week:'11',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'Two uncoupled positive amplitudes satisfy y₁′ = −8y₁ and y₂′ = −160y₂ with time in seconds. One fixed forward Euler step is used for both. Find the largest common time increment that keeps both new amplitudes nonnegative and no larger than their previous values for every positive initial state. Give milliseconds.',
       label:'Time increment', unit:'ms', value:6.25, abs:0.008,
       slips:[
@@ -289,7 +289,7 @@ export default {
       check:'The updated position is 0.642857 m. Its change divided by 0.20 s agrees with the new velocity, as required by backward Euler.',
     }},
     {week:'12',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A boundary-value solver gives tip displacement estimates 2.4000, 2.4600 and 2.4750 mm on uniform grids of 8, 16 and 32 intervals. Under the single leading power-law error model suggested by the three grids, estimate the absolute discretization error of the 32-interval result in micrometers.',
       label:'Fine-grid error estimate', unit:'μm', value:5, abs:0.007,
       slips:[

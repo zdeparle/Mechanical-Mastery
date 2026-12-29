@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -43,9 +44,9 @@ export default {
       'A passive series resistance reduces the first current maximum.')
   ],
   practice:[
-    num('A series RLC circuit has L = 10 mH and C = 1 μF. Find the undamped natural frequency in cycles per second.','Natural frequency','Hz',10000/(2*Math.PI),.1,'Convert angular frequency by dividing by 2π.',[
+    withWords(num('A series RLC circuit has L = 10 mH and C = 1 μF. Find the undamped natural frequency in cycles per second.','Natural frequency','Hz',10000/(2*Math.PI),.1,'Convert angular frequency by dividing by 2π.',[
       t('The inverse square root of LC gives 10,000 rad/s. The cyclic frequency is 1591.55 Hz.')],
-      'The period is about 0.628 ms.',[[10000,'This is the angular frequency in rad/s.']]),
+      'The period is about 0.628 ms.',[[10000,'This is the angular frequency in rad/s.']])),
     num('What total series resistance gives critical damping for L = 50 mH and C = 20 μF?','Critical resistance','Ω',100,.05,'Set the damping ratio to one.',[
       t('Compute 2√(0.050/0.000020) = 100 Ω.')],
       'Count the winding and source resistance toward this total.'),

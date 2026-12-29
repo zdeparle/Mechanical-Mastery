@@ -4,6 +4,7 @@ import katex from 'katex'
 import {weeks} from '../../src/degree/editions'
 import {papers} from '../../src/degree/papers'
 import {evaluate} from '../../src/degree/mark'
+import {physicalReference} from '../weekly/physicalReference'
 import {recallSets} from '../../src/degree/returns'
 import type {Proof} from './proof/common'
 import {readFileSync} from 'node:fs'
@@ -44,12 +45,13 @@ for(const {course:id,read,items} of recallSets){
       for(const s of [q,...q.solution])if(s.math)katex.renderToString(s.math,{throwOnError:true,strict:'error',displayMode:true,trust:false})
       assert.equal(evaluate(q,'').state,'invalid',tag)
       if(q.kind==='number'){
-        assert.ok((q.discrete?q.abs===0:q.abs>0)&&Number.isFinite(q.value)&&q.label,tag)
+        assert.ok((q.discrete||q.context==='length limit'?q.abs===0:q.abs>0)&&Number.isFinite(q.value)&&q.label,tag)
         assert.equal(q.slips?.length,1,tag)
         const slip=q.slips![0]
         for(const [a,b,expected] of [[saved.answer,q.value,'correct'],[saved.slip,slip.value,'miss']] as const){
           assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=Math.max(1e-10*Math.max(Math.abs(a),Math.abs(b)),1e-6*q.abs),tag+' computed '+a+' vs key '+b)
-          for(const x of [String(a),String(a)+' '+q.unit]){
+          const actual:number=expected==='correct'?physicalReference(q,a):a
+          for(const x of [String(actual),String(actual)+' '+q.unit]){
             const result=evaluate(q,x)
             assert.equal(result.state,expected,tag+' '+x+' '+result.note)
             assert.equal(result.note,expected==='correct'?q.check:slip.feedback,tag)

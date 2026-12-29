@@ -11,6 +11,27 @@ export default {
   ],
   needs:['Signed torque about an axis and mass moment of inertia','Impulse, momentum and external interactions','Static and kinetic friction models','A rightward force acts at the bottom of a disk. Write τ_z = xF_y − yF_x. Negative y makes the torque positive, which means counterclockwise in the x–y plane.'],
   workshop:'07-01',
+  onPaper: {
+    after: 'Separate translation from spin',
+    title: 'Cord travel on a rolling drum',
+    ask: 'How much work does the pull do while the drum center advances 0.60 m to the right? The drum rolls without slipping on a fixed floor. Its rolling radius is 0.20 m. A horizontal cord unwinds without slipping from the top of a concentric hub of radius 0.05 m. A constant 8 N force pulls the cord to the right.',
+    steps: [
+      {
+        text: 'Use the outer radius for the rolling constraint. Take clockwise turn as positive for this calculation.',
+        math: '\\Delta\\theta=\\frac{\\Delta x}{R}=\\frac{0.60}{0.20}=3\\ \\mathrm{rad}',
+      },
+      {
+        text: 'At the top tangent, hub rotation carries the cord in the same direction as the center. This adds to the length drawn out by translation.',
+        math: 's=\\Delta x+r\\Delta\\theta=0.60+0.15=0.75\\ \\mathrm m',
+      },
+      {
+        text: 'Use the displacement of the cord at the point where the pull acts.',
+        math: 'W=Fs=(8)(0.75)=6\\ \\mathrm J',
+      },
+    ],
+    verify:
+      'Split the pull into a force at the center and a couple of 0.40 N·m. Their contributions are 4.8 J and 1.2 J. A pull to the right from the lower tangent would reverse the rotational contribution and deliver only 3.6 J over the same advance.',
+  },
   sections:[
     {title:'Watch the point that touches the ground',steps:[
       {text:'Take x to the right, y upward and positive angular velocity counterclockwise. A wheel center C moves right with velocity V. The rim point at the bottom also moves relative to C. Its rotational velocity is to the right for positive spin.',math:String.raw`v_{\rm bottom}=V+R\omega,\qquad v_{\rm top}=V-R\omega`},

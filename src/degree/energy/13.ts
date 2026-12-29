@@ -50,7 +50,7 @@ export default {
       t('Hydraulic output is 175 × 0.020 = 3.5 kW. Electrical demand is 3.5/0.70 = 5 kW.')],
       'Motor input must exceed hydraulic output at this efficiency.',[[3.5,'The water receives only the hydraulic part of motor input.']]),
     num('A variable-speed pump serves a purely quadratic network with constant combined efficiency. What percentage of input power is saved by halving flow?','Power saved','%',87.5,.01,'Find the fraction remaining before calculating savings.',[
-      t('Power scales with flow cubed. The remaining fraction is 1/8. Savings are 100 × (1 − 1/8) = 87.5%.')],
+      t('Power scales with flow cubed. The remaining fraction is 1/8. The fraction saved is 1 − 1/8 = 0.875, or 87.5%.')],
       'This estimate requires no fixed differential.',[[12.5,'This is the percentage still used.']]),
     decide('A tall building has a filled closed water circuit of nearly constant density. A report adds the entire elevation gain to the pump head for every circuit traversal. How should this term be reviewed?',[
       ['Add elevation gain twice for the two risers.','One leg descends.'],['Evaluate local pressure despite zero net elevation.','The water returns to its starting elevation while local pressures can vary greatly.'],['Ignore all pressure changes in both vertical legs.','Friction and local static pressure differences remain.']],1,'Trace a complete path back to its starting point.',[

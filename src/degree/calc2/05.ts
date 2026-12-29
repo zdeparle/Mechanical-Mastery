@@ -18,6 +18,26 @@ export default {
     'Find the area under 1/√x from ε to 1 before letting ε fall to zero. Check the sign of the endpoint term. Removing a strip must reduce the area below 2.',
   ],
   workshop: '12-03',
+  onPaper: {
+    after: 'Translate an accuracy request into a panel count',
+    title: 'Four or eight panels for the power record?',
+    ask: 'You estimate energy over two seconds with the composite Simpson rule. Each power reading can be off by as much as 0.02 W, and all errors could have the same sign. If you use eight equal panels instead of four, can you guarantee that the reading errors contribute less than 0.03 J to the energy estimate? Ignore quadrature error.',
+    steps: [
+      {
+        text: 'The four-panel grid has h = 0.5 s. Include h/3 when adding the positive quadrature weights. The resulting weights have units of time.',
+        math: '\\sum_i w_i=\\frac{0.5}{3}(1+4+2+4+1)=2\\ \\mathrm s',
+      },
+      {
+        text: 'The largest possible error occurs when every sample is high by 0.02 W or every sample is low by that amount. Both signs are allowed.',
+        math: '\\left|\\sum_iw_i e_i\\right|\\le(0.02\\ \\mathrm W)(2\\ \\mathrm s)=0.04\\ \\mathrm J',
+      },
+      {
+        text: 'The bound is attainable. It exceeds 0.03 J, and doubling the panel count leaves the sum of the weights unchanged.',
+      },
+    ],
+    verify:
+      'Simpson quadrature integrates a constant exactly. Add 0.02 W everywhere to a 1 W record and either grid returns 2.04 J. That is 0.04 J above the true 2 J. Refinement alone cannot eliminate the bias.',
+  },
   sections: [
     {
       title: 'Replace the endpoint with a variable',

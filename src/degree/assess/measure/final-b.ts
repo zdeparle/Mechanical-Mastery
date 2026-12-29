@@ -166,7 +166,7 @@ export default {
       check:'For example, a motor and pump can trade losses while the measured overall efficiency stays the same.',
     }},
     {week:'04',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A tachometer has a unity-static-gain first-order response. During steady sinusoidal modulation of a positive shaft speed at 5 Hz, its output lags the reference modulation by 30°. There is no transport delay or other filter. Infer the time constant in milliseconds.',
       label:'Time constant', unit:'ms', value:1000*Math.tan(Math.PI/6)/(10*Math.PI), abs:0.015,
       slips:[

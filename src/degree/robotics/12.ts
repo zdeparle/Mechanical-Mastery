@@ -42,7 +42,7 @@ export default {
       ],check:'At the softer setting the robot deflects 1.0 mm and the surface 0.5 mm under 30 N. Their sum recovers the imposed overlap.'},
   ],
   practice:[
-    reported({kind:'number',label:'Normalized derivative gain',unit:'s⁻¹',value:18,abs:0.01,slips:[
+    reported({kind:'number',unitWords:'v1',label:'Normalized derivative gain',unit:'s⁻¹',value:18,abs:0.01,slips:[
         {value:9,feedback:'The damping term includes twice the damping ratio times natural angular frequency.'},
       ],prompt:'Use the acceleration-form tracking law with ωₙ = 12 rad/s and ζ = 0.75. Find Kd in inverse seconds.',hint:'Match the coefficient of the first derivative of error to the standard second-order equation.',
       solution:[

@@ -63,7 +63,7 @@ export default {
       solution:[
         {text:'The second link must meet the first at the pin. The third and fourth must meet it there as well.'},
         {text:'This gives three binary joints and six scalar position restrictions.'},
-      ],check:'Relative rotations remain free unless another connection restrains them.'},{count:['joint','joints','binary joint','binary joints']}),
+      ],check:'Relative rotations remain free unless another connection restrains them.'},{count:['joint','joints','binary joint','binary joints','revolute joint','revolute joints','binary revolute joint','binary revolute joints']}),
     {kind:'choice',correct:1,options:[
         {text:'Two. Each gear can rotate independently.',feedback:'That would ignore the engaged contact relating their pitch motions.'},
         {text:'One. Either gear sets the other angle.',feedback:'The gear relation removes one independent rotation from the two supported bodies.'},
@@ -73,7 +73,7 @@ export default {
         {text:'Ground and two gears give six moving coordinates. The two fixed axes remove four.'},
         {text:'The engaged mesh adds one independent relation, leaving one input rotation.'},
       ],check:'With a finite backlash gap there can be a short interval with neither driving flank in contact.'},
-    {kind:'number',label:'Minimum center distance',unit:'mm',value:25,abs:0.01,slips:[
+    {kind:'number',label:'Minimum center distance',unit:'mm',value:25,abs:0,context:'length limit',slips:[
         {value:165,feedback:'This is the maximum spacing for the extended assembly. The minimum occurs at internal tangency.'},
       ],prompt:'Two links of lengths 95 and 70 mm connect a common moving pin to two known centers. Find the minimum distance between the centers for an assembly.',hint:'Check both external and internal tangency of the circles.',
       solution:[

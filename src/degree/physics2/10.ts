@@ -16,6 +16,27 @@ export default {
     'Use the elementary exponential response of a first-order system.',
     'Read a sinusoid’s amplitude and phase, and resolve a vector along two perpendicular axes.',
   ],
+  onPaper: {
+    after: 'Compute the steady sinusoidal response',
+    title: 'Voltage limits inside a resonant circuit',
+    ask: 'What is the largest RMS source voltage that meets a 9 V RMS limit on each reactive element? A sinusoidal source initially set to 3 V RMS drives an ideal series RLC circuit at resonance. Resistance is 6 Ω. The inductor and capacitor each have reactance magnitude 24 Ω. Keep frequency fixed.',
+    steps: [
+      {
+        text: 'Take current as the phase reference. At resonance the reactances cancel in the series impedance, leaving a real resistance.',
+        math: '\\tilde I=\\frac{3}{6+i(24-24)}=0.50\\ \\mathrm A',
+      },
+      {
+        text: 'Each element sees the full series current. Both voltage magnitudes exceed the limit even though their phasor sum is zero.',
+        math: '\\tilde V_L=12i\\ \\mathrm V,\\qquad \\tilde V_C=-12i\\ \\mathrm V',
+      },
+      {
+        text: 'Limit the current first. At resonance the source supplies precisely the resistive drop.',
+        math: '\\begin{aligned}I_{\\max}&=\\frac9{24}\\ \\mathrm A=0.375\\ \\mathrm A\\\\V_{s,\\max}&=6I_{\\max}=2.25\\ \\mathrm V\\end{aligned}',
+      },
+    ],
+    verify:
+      'At this setting the source supplies 2.25 × 0.375 = 0.84375 W. The resistor dissipates exactly that power. The ideal reactive elements exchange energy with no net absorption over a cycle.',
+  },
   sections: [
     {
       title: 'Recover the current history from flux linkage',

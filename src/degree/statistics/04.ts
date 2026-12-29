@@ -238,7 +238,7 @@ print([round(x, 6) for x in for_shape])`,
       label: 'Survival probability',
       unit: '',
       value: Math.exp(-0.5),
-      abs: 0.00055,
+      abs: 0.0005,
       slips: [
         {
           value: Math.exp(-2.5),

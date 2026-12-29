@@ -216,7 +216,7 @@ export default {
       check:'The correction increases the observed amplitude by about 11%. The assumed relation alone supplies no endpoint life.',
     }},
     {week:'09',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'For a mild sliding-wear model the dimensionless coefficient is 2 × 10⁻⁵, normal load 100 N, sliding distance 3000 m and hardness 1.5 GPa. The removed volume is assumed uniform over 200 mm². Calculate the average depth lost in micrometers.',
       math:String.raw`V=kWs/H`,
       label:'Mean depth loss', unit:'μm', value:20, abs:0.02,

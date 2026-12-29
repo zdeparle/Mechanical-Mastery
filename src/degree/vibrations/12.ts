@@ -44,7 +44,7 @@ export default {
       ],check:'A midpoint displacement sensor would also be blind to this mode. A good measurement location must balance motion sensitivity against loading.'},
   ],
   practice:[
-    {kind:'number',label:'Fundamental frequency',unit:'Hz',value:25,abs:0.01,slips:[
+    {kind:'number',unitWords:'v1',label:'Fundamental frequency',unit:'Hz',value:25,abs:0.01,slips:[
         {value:50,feedback:'This uses a single span for the wavelength. The fixed-end fundamental fits half a wave.'},
       ],prompt:'A 2.0 m taut string has tension 100 N and line density 0.010 kg/m. Both ends are fixed. Find the fundamental frequency in hertz.',hint:'The first wavelength is twice the length. Divide wave speed by that wavelength.',
       solution:[

@@ -153,7 +153,7 @@ export default {
       check:'The five batches per supplier identify within-supplier scatter. With only one batch from each supplier, the two variance components would be confounded.',
     }},
     {week:'14',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A balanced two-level factorial experiment varies coolant flow A and fixture stiffness B. Mean deflections in micrometers are given as rows A low, high and columns B low, high. Compute the signed AB interaction effect defined as half the difference between the effect of raising A at high B and the effect of raising A at low B.',
       math:String.raw`\begin{array}{c|cc}&B_-&B_+\\\hline A_-&24&18\\ A_+&16&20\end{array}`,
       label:'Interaction effect', unit:'μm', value:5, abs:0.008,

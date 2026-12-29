@@ -31,7 +31,7 @@ export default {
   worked:[
     ex('Check a methane product ledger','Methane receives 20% excess dry air in the complete-reaction model. Find the dry oxygen percentage.',[
       t('Each mole gets 2.4 mol O₂ and 9.024 mol N₂. Products are 1 mol CO₂, 2 mol H₂O, 0.4 mol O₂ and 9.024 mol N₂.'),
-      t('The dry total is 10.424 mol. Oxygen is 100 × 0.4/10.424 ≈ 3.84% dry.')],
+      t('The dry total is 10.424 mol. The oxygen mole fraction on this dry basis is 0.4/10.424 ≈ 3.84%.')],
       'On a wet basis the two moles of vapor increase the denominator to 12.424 mol. The same 0.4 mol O₂ then gives about 3.22%.'),
     ex('Convert an air requirement to mass','Find the theoretical air mass per mass of methane using molar masses of 16, 32 and 28 g/mol for methane, oxygen and nitrogen.',[
       t('Supplying 2 mol O₂ for one mole of methane also brings in 7.52 mol N₂. Their mass is 2 × 32 + 7.52 × 28 = 274.56 g.'),

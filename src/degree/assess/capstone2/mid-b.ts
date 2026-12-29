@@ -133,7 +133,7 @@ export default {
       check:'A valid new completion should still advance the intended request exactly once.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A projector must darken within 46 ms of losing registration. Assume registration stays lost until darkness and every sample detects the loss while it persists. Its state machine requires two consecutive failed samples with nominal spacing T. Each interval may stretch by 1.5 ms. Detection to dark takes at most 16 ms. What is the largest whole-millisecond nominal spacing that satisfies the limit at every sample phase?',
       label:'Nominal interval', unit:'ms', value:13, abs:0, discrete:'milliseconds',
       slips:[

@@ -196,7 +196,7 @@ print(for_steps)`,
       check: 'A linear spring with zero preload is a special case where the secant and tangent coincide.',
     },
     {
-      kind: 'number',
+      kind: 'number',unitWords:'v1',
       label: 'Electrical time constant',
       unit: 'ms',
       value: 2,

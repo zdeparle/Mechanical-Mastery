@@ -168,3 +168,38 @@ test('a corrected unit keeps the earlier response out of the active schedule',as
   await expect(p.locator('main')).not.toContainText('Pump samples')
   await expect(p.locator('main')).not.toContainText('277.15 K')
 })
+
+test('the course record reaches a due question outside the mixed three without opening it ahead of time',async({page:p})=>{
+  await p.setViewportSize({width:360,height:740})
+  for(const code of ['calc2','physics1','chemistry','controls']){
+    const topic=topics.find(t=>t.set.course===code&&t.week==='01')!
+    await p.goto('/courses/'+code+'/01#problem-'+topic.anchor)
+    const block=p.locator('#problem-'+topic.anchor)
+    await block.getByRole('button',{name:'Show solution'}).click()
+    await expect(block.getByText('Worked solution',{exact:true})).toBeVisible()
+  }
+  await p.goto(path)
+  await expect(p.locator('.recall-line')).toHaveCount(3)
+  await expect(p.locator('main')).toContainText('1 more available')
+  await p.goto('/courses/controls?view=record')
+  await p.locator('.record-next .primary').press('Enter')
+  const scope=path+'?subject=controls'
+  await expect(p).toHaveURL(scope)
+  await expect(p.locator('.recall-line')).toHaveCount(1)
+  await expect(button(p,'Start question 1')).toBeVisible()
+  const id=roundId({topic:topics.find(t=>t.set.course==='controls'&&t.week==='01')!,variant:'a'})
+  await p.goto(scope+'&round='+id)
+  await expect(p.locator('main')).toContainText('isn’t open')
+  await button(p,'Start question 1').press('Enter')
+  await expect(p).toHaveURL(scope+'&round='+id)
+  await expect(p.locator('h1')).toHaveText('Try from memory')
+  await p.reload()
+  await link(p,'Review schedule').press('Enter')
+  await expect(p).toHaveURL(scope)
+  await expect(button(p,'Resume question 1')).toBeVisible()
+  await link(p,'All courses · Mixed practice').click()
+  await expect(p).toHaveURL(path)
+  await expect(p.locator('.recall-line')).toHaveCount(3)
+  await expect(button(p,'Resume question 1')).toBeVisible()
+  await expect(p.locator('html')).toHaveJSProperty('scrollWidth',360)
+})

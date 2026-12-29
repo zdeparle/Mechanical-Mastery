@@ -94,7 +94,7 @@ export default [
         [[969, "This discounts the 60 kW auxiliary demand by generator efficiency. Those auxiliaries draw electrical power after conversion."]]),
       decide("At unchanged turbine work and mass rate, off-design compressor work rises from 60% to 70% of turbine work. Ignore other losses. By what fraction does the original net shaft power fall?", [
           ["One quarter","The available share falls from 40% to 30% of the original turbine power, a loss of 10 out of 40."],
-          ["One tenth","Ten percentage points of turbine power is the absolute change. The question compares with the smaller net output."],
+          ["One tenth","The net share of turbine power drops by ten percentage points. Measure that loss against the original net shaft power, which was 40% of turbine power."],
           ["One sixth","This divides the compressor increase by the original compressor work, a different reference."],
         ], 0, "Normalize turbine output to 100 units and track power left for the load.", [
           text("Originally 40 units reached the load. The higher compressor demand leaves 30 units."),

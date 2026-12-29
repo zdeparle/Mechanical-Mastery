@@ -31,7 +31,7 @@ test('each listed reading comes from a public unit, with no assessment or submis
   assert.deepEqual(topics.map(t=>t[0]+'/'+t[1]),weeks.map(w=>w.course+'/'+w.id))
   for(const [i,entry] of topics.entries()){
     const w=weeks[i],u=await w.read()
-    assert.deepEqual(entry,[w.course,w.id,u.title,u.question,u.sections.map(s=>s.title),u.worked.map(e=>e.title),u.assignment.title])
+    assert.deepEqual(entry,[w.course,w.id,u.title,u.question,u.sections.map(s=>s.title),u.worked.map(e=>e.title),u.assignment.title,...(u.onPaper?[u.onPaper.title]:[])])
   }
   const available=new Set(weeks.map(w=>w.course))
   for(const c of courses){

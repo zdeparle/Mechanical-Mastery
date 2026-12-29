@@ -5,6 +5,8 @@ import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {readingId} from './reading-id'
 import {topics} from './topics'
+import {pairedProblems} from './connections/pairs'
+import {casePath} from './connections/record'
 import {deriveAt} from './derivations'
 
 type Topic={course:string,href:string,title:string,caption:string,words:string[],order:number}
@@ -91,7 +93,7 @@ const open=new Set(topics.map(r=>r[0]))
 for(const c of courses)if(open.has(c.id))indexed.push({
   course:c.id,href:href(c.id),title:c.title,caption:'Course · Term '+c.term,words:[wordsFor(c.id),clean(c.question)],order:indexed.length
 })
-for(const [id,number,title,question,headings,examples,assignment] of topics){
+for(const [id,number,title,question,headings,examples,assignment,onPaper] of topics){
   const subject=findCourse(id)!
   const label=subject.title+' · Week '+number
   const append=(fragment:string,slot:string,title:string,parts:string[])=>indexed.push({
@@ -99,6 +101,7 @@ for(const [id,number,title,question,headings,examples,assignment] of topics){
   })
   append('',label,title,[title,aliases[id+'/'+number]??'',question,wordsFor(id)])
   headings.forEach((heading,i)=>append('#'+readingId(id,number,i),label+' · Reading',heading,[heading,title,wordsFor(id)]))
+  if(onPaper)append('#on-paper',label+' · Try it on paper',onPaper,[onPaper,'try it on paper',title,wordsFor(id)])
   examples.forEach((example,i)=>append('#example-'+(i+1),label+' · Example',example,[example,title,wordsFor(id)]))
   const formula=deriveAt(id,number)
   if(formula)append('#derive',label+' · Derive a formula',formula.title,[formula.title,'derive a formula symbolic expression',title,wordsFor(id)])
@@ -113,6 +116,11 @@ for(const r of extended){
   const subject=findCourse(r.course)!
   indexed.push({course:r.course,href:caseUrl(r),title:r.title,caption:subject.title+' · Week '+r.week+' · Extended problem',
     words:[clean(r.title),'extended problem case study',clean(openingTitle(r.course,r.week)),wordsFor(r.course)],order:indexed.length})
+}
+for(const r of pairedProblems){
+  const a=findCourse(r.from)!,b=findCourse(r.to)!
+  indexed.push({course:r.to,href:casePath(r),title:r.title,caption:'Across courses · '+a.title+' to '+b.title,
+    words:[clean(r.title),'across courses paired problems',clean(openingTitle(r.from,r.before)+' '+openingTitle(r.to,r.after)),wordsFor(r.from)+' '+wordsFor(r.to)],order:indexed.length})
 }
 function openingTitle(course:string,week:string){
   return topics.find(([id,w])=>course===id&&week===w)?.[2]??''

@@ -199,7 +199,7 @@ export default {
       check:'Record the seat identifier with every reading so the analysis can preserve the grouping.',
     }},
     {week:'05',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'The error envelope of a sorter gate measured from its latest timing edge is 0.9 exp(−8t) mm with t in seconds. Release must wait until the envelope is at most 0.04 mm. The timer can fire up to 7 ms early and its setting uses whole milliseconds. Find the smallest admissible setting.',
       label:'Timer setting', unit:'ms', value:397, abs:0, discrete:'milliseconds',
       slips:[
@@ -214,7 +214,7 @@ export default {
       check:'At the minimum setting an early release happens after 390 ms, which is beyond the fitted crossing.',
     }},
     {week:'09',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A classroom sorter makes 180 primary attempts at 1.3 s each. Exactly twelve of the blocks require a 2.1 s retry. The other blocks pass on the first attempt. Three retries fail and those blocks are rejected. Include 38 s of setup and 20 s of cleanup. There is no overlap. Find accepted blocks per minute over the complete service interval.',
       label:'Accepted block rate', unit:'blocks/min', value:177*60/(180*1.3+12*2.1+58), abs:0.015,
       slips:[

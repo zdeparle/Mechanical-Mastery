@@ -102,7 +102,7 @@ export default {
       check:'The small equilibrium quotient is consistent with a positive standard Gibbs change. A still smaller quotient could drive the reaction forward.',
     }},
     {week:'02',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A model optical detector records a 2.40 eV photon absorbed by each of 0.500 μmol of identical centers. One photon is absorbed per center. Use 1 eV = 1.602 × 10⁻¹⁹ J and Avogadro constant 6.022 × 10²³ mol⁻¹. Find the total absorbed energy in millijoules.',
       label:'Absorbed energy', unit:'mJ', value:2.4*1.602e-19*.5e-6*6.022e23*1e3, abs:0.14,
       slips:[
@@ -168,7 +168,7 @@ export default {
       check:'If the jumps also stay fixed, examine the one-dimensional assumption and measurement boundaries before assigning a cause.',
     }},
     {week:'04',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'An accounting record for the sole reaction 2X + Y₂ → 2XY starts with 8.0 mol X and 6.0 mol Y₂. The final mass of the entire inventory is unchanged. The total count of moles of molecular or atomic species falls from 14.0 to 10.8 mol. Find the remaining amount of X.',
       label:'Remaining X', unit:'mol', value:1.6, abs:0.004,
       slips:[
@@ -313,7 +313,7 @@ export default {
       check:'The total dissolved mass places no unique bound on peak penetration without a model or measurement of its spatial distribution.',
     }},
     {week:'14',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'An ideal, fully occupied monatomic body-centered cubic solid has mass density 7.50 g/cm³ and molar mass 60.0 g/mol. Adopt a hard-sphere contact model along the body diagonal and Avogadro constant 6.022 × 10²³ mol⁻¹. Infer the atomic radius in nanometers.',
       label:'Model radius', unit:'nm', value:Math.sqrt(3)/4*Math.cbrt(120/(7.5*6.022e23))*1e7, abs:0.00025,
       slips:[

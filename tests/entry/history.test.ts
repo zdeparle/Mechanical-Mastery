@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import katex from 'katex'
 import assert from 'node:assert/strict'
 import {transferable,type Entry} from '../../src/core/records'
 import {entryKey} from '../../src/degree/entry/record'
@@ -76,7 +77,16 @@ test('earlier reviews retain options, timing, hints and original units without f
     assert(earlierRounds(db)[0].helped)
     assert.equal(trail(db,live)[0].due,dayAt(later+100,480)+1)
     db.add(slot(b,'opened'),{from:later+100,due:dayAt(later+100,480)+7,offset:480},at+8*DAY-1)
-    assert.equal(earlierRounds(db).length,2)
+    const rounds=earlierRounds(db)
+    assert.equal(rounds.length,2)
+    for(const row of rounds){
+      const check=old.checks[row.round.variant==='a'?0:1]
+      assert.deepEqual(row.task,check)
+      if('math' in check&&check.math){
+        const markup=katex.renderToString(check.math,{displayMode:true,output:'mathml',throwOnError:true,strict:'error',trust:false})
+        assert.match(markup,/<math\b/)
+      }
+    }
     assert.equal(trail(db,live).length,1)
   }
 })

@@ -258,7 +258,7 @@ export default [
         "Upper endpoint", "%", 90, .01,
         "Assign unresolved outcomes only when constructing an explicit extreme.", [
           text("At most 41 + 4 = 45 specimens could have succeeded. The five confirmed failures cannot change categories."),
-          text("Use the original 50 as denominator. The upper endpoint is 100 × 45/50 = 90%."),
+          text("Use the original 50 as denominator. The upper endpoint is 45/50 = 0.90, or 90%."),
         ], "The lower endpoint is 82%. This is a range of possible cohort results, not a population confidence interval.",
         [[100*41/46, "This drops unresolved specimens and measures success among completed records. It gives neither endpoint for the original cohort."]]),
     ]
@@ -272,7 +272,7 @@ export default [
           text("The annual net saving must reach 7700/(1/1.10 + 1/1.10²) ≈ USD 4436.67. Each year supplies 5n − 170 in USD."),
           text("Solving gives n ≥ 921.333… . The first feasible whole annual count is 922."),
         ], "At 921 parts the annual net is USD 4435. At 922 it is USD 4440. Those values straddle the requirement.",
-        [[804, "This spreads the initial cost evenly over two years without discounting. Positive interest raises the required annual saving."]]),{count:['part','parts','parts/year','parts/yr','parts per year']}),
+        [[804, "This spreads the initial cost evenly over two years without discounting. Positive interest raises the required annual saving."]]),{count:['part','parts','parts/year','parts/yr','parts per year','accepted part','accepted parts','accepted parts per year','accepted parts/year','accepted parts/yr']}),
       decide("Two analysts reproduce the same positive present worth for a fixture. Both use the same contested estimate of accepted output. Which next test addresses the remaining decision uncertainty most directly?", [
           ["Find the output that makes net worth zero and compare with independent demand evidence.","The threshold identifies when the decision reverses. Independent evidence tests the common input."],
           ["Repeat the arithmetic with more decimal places using the same output forecast.","Extra precision can check rounding. It leaves the disputed sales assumption unchanged."],

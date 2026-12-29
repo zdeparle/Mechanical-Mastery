@@ -175,7 +175,7 @@ export default {
       check:'With x = u² the total becomes the integral of 2/(1 + u²) from zero to infinity. Its value π is below the combined bound of four.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A cutting tool follows a vertical profile given below, where x and y are numerical coordinates in centimeters. The tool stays on the profile from x = 0 to x = π/3. Find its path length.',
       math:String.raw`y=\ln(\cos x)`,
       label:'Path length', unit:'cm', value:Math.log(2+Math.sqrt(3)), abs:0.002,

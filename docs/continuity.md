@@ -101,6 +101,16 @@ The two versions of each brief use separate `draft-review:` keys. The optional o
 
 A capstone draft also saves its working position when the learner navigates away during playback. A submitted project and the worked example each have a separate clock. Replacing a draft pauses the departing replay before the next one can use that clock.
 
+## New ways to enter a quantity
+
+A change to the accepted vocabulary can change the grade. A student might have saved a response the earlier form could not parse. A later form can accept that wording while leaving the earlier paper untouched. The written-unit change issued 28 updated papers. It preserved copies of the earlier prerequisite, return, weekly, investigation and two-part checks affected by the change. The earlier cart case can be reopened even after a new version has been checked. An old response on its own never supplies an independent check of the revised question.
+
+## Two subjects, one machine
+
+For a pair of linked questions, each answer belongs to the later course, the week in which the method is applied, the issued case and the question number. This lets a learner check an answer in one browser and finish the other on a second device. The draft can change after a check. The first result stays with the original wording and the record of any help. An export includes both entries. Printing a blank copy includes neither.
+
+When the case changes, the reader can reopen earlier work from the current pair. A request for an unknown edition leaves the old answers untouched. Opening the current edition for the first time starts two fresh questions.
+
 ## Semester coursework
 
 Each field in a weekly unit uses the same profile and export path as the workshop. A local draft is available to a guest on this device. A signed-in learner can reopen the assignment on a second device after synchronization. The problem key includes the subject, week, problem number and a digest of the question and scoring conditions. The first recorded outcome is retained when a learner revises a response. An edit to feedback alone does not invalidate it.

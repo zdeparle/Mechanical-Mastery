@@ -39,6 +39,7 @@ test('every exact answer agrees with a separate calculation at the native scale'
     assert.equal(q.abs,0)
     assert.equal(q.rel??0,0)
     const valid=[String(q.value),q.value+' '+q.unit]
+    if(rule==='milliseconds'&&q.unitWords==='v1')valid.push(n+' milliseconds',n*1000+' microseconds')
     const invalid=[n+' strain',n+' bolts',n+(rule==='millimeters'?' mm²':' mm')]
     if(rule==='milliseconds')valid.push(n*1e3+' μs',n/1e3+' s')
     if(rule==='millimeters')valid.push(n*1e3+' μm',n/1e3+' m')
@@ -55,7 +56,7 @@ test('every exact answer agrees with a separate calculation at the native scale'
     if(rule==='millions')valid.push(n+' samples',n/1e6+' million samples',n/1e6+' Msamples')
     if(rule!=='ratio')invalid.push(q.value*100+'%')
     const field=new Proxy(q,{get(t,p){
-      if(!['unit','kind','discrete'].includes(String(p)))throw Error('Preflight read '+String(p))
+      if(!['unit','kind','discrete','unitWords'].includes(String(p)))throw Error('Preflight read '+String(p))
       return Reflect.get(t,p)
     }})
     for(const entry of valid){

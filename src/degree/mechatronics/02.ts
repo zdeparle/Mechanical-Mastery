@@ -59,7 +59,7 @@ for t, level in enumerate([0, 1, 0, 1, 1, 1, 1]):
         {text:'The divided clock is 1 MHz. One millisecond contains 1,000 ticks.'},
         {text:'An inclusive sequence of this length ends at 999.'},
       ],check:'The resulting event frequency is 1,000 Hz.'},{count:['code','register value','TOP']}),
-    {kind:'number',label:'Elapsed time',unit:'μs',value:86,abs:0.05,slips:[
+    {kind:'number',unitWords:'v1',label:'Elapsed time',unit:'μs',value:86,abs:0.05,slips:[
         {value:85,feedback:'The transition from 65,535 to zero consumes a tick as well.'},
       ],prompt:'A free-running 16-bit unsigned timer ticks once per microsecond. It reads 65,500 at event A and 50 at a later event B. The interval is less than one full wrap. How long elapsed?',hint:'A 16-bit counter has 65,536 distinct values.',
       solution:[

@@ -6,6 +6,26 @@ export default {
   question:'A wet instrument window dries faster in a draft. When would doubling the fan speed barely change the drying rate?',
   goals:['Distinguish diffusive flux from transport by the mixture velocity.','Relate a concentration gradient to a molar rate and a latent heat load.','Separate external film resistance from diffusion through a coating.'],
   needs:['Species balances and gradients.','Boundary layers and dimensionless convection coefficients.'],workshop:'10-02',
+  onPaper: {
+    after: 'Locate the resistance that actually matters',
+    title: 'Can the coating explain the drying rate?',
+    ask: 'Can any passive coating fit this drying record? The total concentration difference is 0.60 mol/m³, the gas coefficient is 0.020 m/s and the reported outward flux is 0.015 mol/(m²·s). Assume steady dilute transfer through a uniform coating and gas film in series, equal areas, unit partition coefficient, no internal source and positive finite diffusivity.',
+    steps: [
+      {
+        text: 'The two layers carry one flux. Dividing the full concentration drop by the flux gives the combined resistance.',
+        math: 'R_{\\rm total}=\\frac{0.60}{0.015}=40\\ \\mathrm{s/m}',
+      },
+      {
+        text: 'The gas film alone requires more resistance than the inferred total.',
+        math: 'R_{\\rm coat}=R_{\\rm total}-\\frac1{k_m}=40-50=-10\\ \\mathrm{s/m}',
+      },
+      {
+        text: 'For positive thickness the coating resistance δ/D must be positive. Stop the fit and check the concentration basis, exposed area and gas coefficient.',
+      },
+    ],
+    verify:
+      'Remove the coating in the model. Even that upper limit gives 0.020 × 0.60 = 0.012 mol/(m²·s), below the reported flux. A resistance measurement alone cannot identify which assumption failed.',
+  },
   sections:[
     s('Follow one species through a mixture',
       t('Choose x positive from the wet surface into the gas. Let cA be the molar concentration of species A. Across a plane fixed in the room, the total molar flux includes transport by the molar-average mixture velocity u and diffusion relative to that velocity.'),

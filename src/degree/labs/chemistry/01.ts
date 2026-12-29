@@ -1,3 +1,4 @@
+import {withWords} from '../../unitWords'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -33,7 +34,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    withWords(num(
       'How many moles of X are present in the first four portions together?',
       'Dry amount',
       'mol',
@@ -46,7 +47,7 @@ export default {
       ],
       'Using an initial hydrated mass here would assign water to the dry salt inventory.',
       [[0.4333, 'Use the pooled dry mass. The initial mass includes 21.996 g of water.']],
-    ),
+    )),
     num(
       'What percentage of the pooled X formula units belonged to the seven-water form?',
       'Formula-unit percentage',

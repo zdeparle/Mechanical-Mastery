@@ -1,0 +1,52 @@
+import {test,expect} from '@playwright/test'
+import {pairedProblems} from '../../src/degree/connections/pairs'
+import {casePath,versionPath} from '../../src/degree/connections/record'
+
+test('an orbital speed accepts a written unit while an acceleration leaves the attempt unused',async({page:p})=>{
+  await p.setViewportSize({width:320,height:750})
+  await p.goto('/courses/physics1/11#problem-5')
+  const q=p.locator('#problem-5')
+  const input=q.getByRole('textbox')
+  await expect(q).toContainText('“kilometers per hour”')
+  await input.fill('7200 kilometers per hour squared')
+  await input.press('Enter')
+  await expect(q.getByRole('alert')).toBeVisible()
+  await expect(q.getByRole('status')).toBeEmpty()
+  await input.fill('7200 kilometres per hour')
+  await input.press('Enter')
+  await expect(q.getByRole('status')).toContainText('Correct')
+  await p.reload()
+  await expect(input).toHaveValue('7200 kilometres per hour')
+  await expect(q.getByRole('status')).toContainText('Correct')
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+})
+
+test('the cart interval preserves the earlier unit convention and keeps corrections in their own edition',async({page:p})=>{
+  const row=pairedProblems.find(r=>r.from==='mechatronics'&&r.to==='robotics')!
+  const earlier=row.previous!.find(v=>v.edition==='a154ac0b4542')!
+  const legacy=versionPath(row,earlier)
+  const q=p.locator('#problem-1'),input=q.getByRole('textbox')
+  await p.goto(legacy)
+  await expect(p.locator('header .inkline')).toContainText('Earlier edition')
+  await expect(q).not.toContainText('“milliseconds”')
+  await input.fill('355 milliseconds')
+  await input.press('Enter')
+  await expect(q.getByRole('alert')).toBeVisible()
+  await input.fill('354 ms')
+  await input.press('Enter')
+  await expect(q.getByRole('status')).toContainText('Try again')
+  await p.getByRole('link',{name:'Open the current pair'}).press('Enter')
+  await expect(p).toHaveURL(casePath(row))
+  await expect(q).toContainText('“milliseconds”')
+  await expect(input).toHaveValue('')
+  await input.fill('355000 microseconds')
+  await input.press('Enter')
+  await expect(q.getByRole('status')).toContainText('Correct')
+  await p.getByRole('link',{name:/Reopen earlier work/}).press('Enter')
+  await expect(p).toHaveURL(legacy)
+  await expect(input).toHaveValue('354 ms')
+  await expect(q.getByRole('status')).toContainText('Try again')
+  await p.goto(casePath(row))
+  await expect(input).toHaveValue('355000 microseconds')
+  await expect(q.getByRole('status')).toContainText('Correct')
+})

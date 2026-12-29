@@ -228,7 +228,7 @@ print(fold)`,
       label: 'Residual peak',
       unit: 'mV',
       value: 100 / Math.sqrt(65),
-      abs: 0.00055,
+      abs: 0.0005,
       slips: [
         {
           value: 100 / 65,

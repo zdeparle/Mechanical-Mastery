@@ -6,6 +6,26 @@ export default {
   question:'The bridge wins the team vote. What change in the archive’s priorities would reverse that result?',
   goals:['Score feasible options against disclosed outcome scales.','Find a ranking reversal analytically.','Compare a ranking gap with uncertainty and the value of the next test.'],
   needs:['Normalized weights and linear interpolation.','Constraint screening before preference scoring.'],workshop:'02-04',
+  onPaper: {
+    after: 'Choose what to learn next',
+    title: 'Two ratings tied to one adjustment',
+    ask: 'Can uncertainty reverse this concept choice? Both options pass all mandatory checks. Relative to the current concept, a redesign changes the service rating by 4 + a points and the maintenance rating by −1 − a points. One adjustment determines a between −3 and 3. The service weight w can independently vary from 0.40 to 0.70. The maintenance weight is 1 − w. Higher scores are better.',
+    steps: [
+      {
+        text: 'Carry the same adjustment through both terms. A positive difference favors the redesign.',
+        math: '\\begin{aligned}D&=w(4+a)+(1-w)(-1-a)\\\\&=5w-1+(2w-1)a\\end{aligned}',
+      },
+      {
+        text: 'For a fixed weight, the worst adjustment can be found at an endpoint. Each resulting line in w also reaches a minimum at an endpoint. Check the four feasible corners.',
+        math: '\\begin{array}{c|rr}&a=-3&a=3\\\\\\hline w=0.40&1.6&0.4\\\\w=0.70&1.3&3.7\\end{array}',
+      },
+      {
+        text: 'The smallest supported lead is 0.4 points. Under the stated ranges the redesign remains ahead.',
+      },
+    ],
+    verify:
+      'Combining the worst service gain of 1 with the worst maintenance change of −4 would require the same adjustment to equal −3 and +3 at once. Testing that impossible combination could reverse the recommendation.',
+  },
   sections:[
     s('Keep a veto distinct from a preference',
       t('Return to the screening sheet. A revised area camera now clears both pitch checks. The bridge and area concepts have each cleared the geometric screens. Neither has demonstrated legibility yet. Carry that condition as an open gate on both.'),

@@ -13,7 +13,7 @@ export default {
   ],
   needs: [
     'Discount an annual series with geometric growth.',
-    'Interpret percentage change as a ratio of successive quantities.',
+    'Find the fractional change by dividing the new value by the previous positive value and subtracting one. Express the change as a percentage.',
   ],
   sections: [
     {

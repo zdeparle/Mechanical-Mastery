@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -233,13 +234,13 @@ export default [
           text("The quotient averages squared frequencies with nonnegative mass weights. Its minimum is the lowest squared frequency."),
           text("An 83 Hz trial therefore supplies an upper bound, with no lower bound strong enough here to certify 80 Hz."),
         ], "A valid trial at 79 Hz would prove failure for this model, even if that trial were approximate."),
-      numerical("A trial shape in a conservative structure is expanded in mass-normalized modes. Its squared coefficients are in the ratio 3 to 1 at 10 and 30 Hz respectively. All other coefficients vanish. Find the Rayleigh frequency in hertz.",
+      withWords(numerical("A trial shape in a conservative structure is expanded in mass-normalized modes. Its squared coefficients are in the ratio 3 to 1 at 10 and 30 Hz respectively. All other coefficients vanish. Find the Rayleigh frequency in hertz.",
         "Trial frequency", "Hz", Math.sqrt(300), .005,
         "The weighted average applies to squared frequencies.", [
           text("Using a common conversion from hertz to radians per second makes the factor (2π)² cancel after converting back to hertz."),
           text("Weight the squares in the stated ratio.", String.raw`f_R=\sqrt{\frac{3(10)^2+1(30)^2}{4}}=\sqrt{300}\ \mathrm{Hz}`),
         ], "The result is above 10 Hz and below 30 Hz. Removing the higher-mode contribution returns 10 Hz.",
-        [[15, "This averages the frequencies directly. The stiffness-to-mass ratio represents squared angular frequency."]]),
+        [[15, "This averages the frequencies directly. The stiffness-to-mass ratio represents squared angular frequency."]])),
     ]
   },
   {

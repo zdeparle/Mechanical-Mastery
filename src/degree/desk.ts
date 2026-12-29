@@ -1,6 +1,6 @@
 import {vault,uid} from '../core/vault'
 import {testClock} from '../core/testTime'
-import {begin,due,paperKey,handInKey,sealedAt,type Publication,type Script,type ScriptRow} from './paper'
+import {begin,due,pendingOrder,paperKey,handInKey,sealedAt,type Publication,type Script,type ScriptRow} from './paper'
 
 export function startPaper(pub:Publication,timed:boolean){
   const paper=begin(pub,uid(),timed,Date.now())
@@ -37,5 +37,5 @@ export function expirePapers(){
 export function history(course?:string){
   const finished=vault.list<Script>('coursegrade:').map(r=>r.value!).filter(p=>!course||p.course===course)
   const active=vault.list<Script>('coursepaper:').map(r=>r.value!).filter(p=>(!course||p.course===course)&&!p.finished&&!vault.entry(handInKey(p.id)))
-  return {finished,active}
+  return {finished:finished.sort((a,b)=>b.finished-a.finished),active:active.sort(pendingOrder)}
 }

@@ -246,7 +246,7 @@ export default {
       check:'The tooth-passing frequency doubles even though cutting speed and nominal removal rate stay fixed.',
     }},
     {week:'12',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A dimensional check has a historical mean of 12.000 mm and individual standard deviation of 0.018 mm. Use a fixed upper subgroup-mean limit of historical mean plus three standard errors for groups of nine independent measurements. A new subgroup mean is 12.023 mm. Find the signed amount by which this mean exceeds the upper limit. Report micrometers, positive above the limit.',
       label:'Signed excess', unit:'μm', value:5, abs:0.02,
       slips:[

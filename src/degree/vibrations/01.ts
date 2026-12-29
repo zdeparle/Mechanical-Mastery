@@ -65,7 +65,7 @@ export default {
         {text:'The static extension changes by mg/k.'},
         {text:'Writing y = y₀ + x cancels the constant force. The dynamic equation has unchanged m and k.'},
       ],check:'A progressive spring could change tangent stiffness when the equilibrium shifts.'},
-    {kind:'number',label:'Undamped natural frequency',unit:'Hz',value:5.03292,abs:0.003,slips:[
+    {kind:'number',unitWords:'v1',label:'Undamped natural frequency',unit:'Hz',value:5.03292,abs:0.003,slips:[
         {value:31.6228,feedback:'This is the angular frequency in radians per second. Divide it by 2π to get hertz.'},
       ],prompt:'A fixture has effective mass 12 kg and tangent stiffness 12 kN/m in the observed coordinate. Find the small-motion natural frequency in cycles per second.',hint:'Convert stiffness to N/m and first recover an angular frequency.',
       solution:[

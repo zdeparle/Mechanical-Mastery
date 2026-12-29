@@ -70,7 +70,7 @@ export default {
       check:'Two production streams could have identical early return records and completely different survival after the warranty window.',
     }},
     {week:'11',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A simple linear regression with intercept predicts wear y in micrometers from sliding distance x in kilometers. Training summaries are x̄ = 6, ȳ = 14, Sxx = 40 and Sxy = 60 in the corresponding units. A new test at 9 km records 17.2 μm. Find the signed prediction residual, defined as observation minus the fitted value.',
       label:'New residual', unit:'μm', value:-1.3, abs:0.003,
       slips:[

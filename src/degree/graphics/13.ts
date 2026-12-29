@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -42,7 +43,7 @@ export default {
       'Even infinitely many ideal repeats leave the shared 4 μm contribution.')
   ],
   practice:[
-    num('An inclusive size band is 9.970 to 10.030 mm. The agreed decision interval extends 0.008 mm either side of the corrected reading. Find the smallest reading that can be accepted by containment.','Smallest reading','mm',9.978,.00001,'Move inward from the low limit.',[t('The lower edge y − 0.008 must reach at least 9.970 mm. Therefore y ≥ 9.978 mm.')],'The upper end of the acceptance band is 10.022 mm.'),
+    reported(num('An inclusive size band is 9.970 to 10.030 mm. The agreed decision interval extends 0.008 mm either side of the corrected reading. Find the smallest reading that can be accepted by containment.','Smallest reading','mm',9.978,0,'Move inward from the low limit.',[t('The lower edge y − 0.008 must reach at least 9.970 mm. Therefore y ≥ 9.978 mm.')],'The upper end of the acceptance band is 10.022 mm.'), 'length limit'),
     decide('The size specification is [39.98, 40.02] mm. A corrected 40.03 mm result has decision interval [40.02, 40.04] mm. Under the lesson’s rule, what is the disposition?',[
       ['Accept','Most of the interval lies outside the band.'],['Reject as disjoint','There is one shared endpoint at the inclusive upper limit.'],['Hold for review','The intervals overlap but the result interval is not contained.']],2,'Include the endpoint shared by the two closed intervals.',[t('A value of 40.02 mm is still allowed. Higher values in the result interval are outside. The rule returns hold.')],'A lower result endpoint strictly above 40.02 mm would be disjoint.'),
     num('The sample standard deviation is 12 μm from 16 independent readings. Estimate the standard uncertainty of the mean due to repeatability alone.','Standard uncertainty','μm',3,.001,'Divide by the square root of the number of readings.',[t('The estimated contribution is 12/√16 = 3 μm.')],'This estimate excludes calibration and setup effects.'),

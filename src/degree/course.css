@@ -13,6 +13,19 @@
 .opening-pair .primary{font-size:1rem;text-align:left}
 .degree-spread{grid-template-columns:minmax(0,1fr) minmax(0,2.25fr)}
 .degree-spread>*{min-width:0}
+.degree.paired h1{max-width:27ch;font-size:clamp(2.45rem,5.3vw,5.25rem)}
+.paired .degree-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.paired .degree-spread>aside p{font-size:1.08em;text-wrap:pretty}
+.paired #setup,.paired .stack{min-width:0;overflow-wrap:anywhere}
+.paired .paired-return{display:none}
+@media(max-width:840px){
+  .paired .degree-spread{grid-template-columns:minmax(0,1fr)}
+  .paired .paired-return{display:inline-block}
+  .paired header .between{row-gap:.5rem}
+  .degree.paired h1{font-size:clamp(2.15rem,7.7vw,3.5rem);text-wrap:balance}
+  .paired .degree-spread>aside{gap:.7rem}
+  .paired .degree-spread>aside nav{font-size:.94em}
+}
 .degree .mini{letter-spacing:.05em}
 .degree ul,.degree ol{padding-left:1.2em;margin:0}
 .degree li+li{margin-top:.5em}
@@ -45,7 +58,7 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
 }
 .reader .week-contents a[data-order]::before{content:attr(data-order) / ""}
 .reader .week-contents a[href="#examples"]{margin-top:.7rem}
-.reader .week-contents a.guided-link{color:var(--gray);font-size:.92em}
+.reader .week-contents a[href="#on-paper"],.reader .week-contents a.guided-link{color:var(--gray);font-size:.92em}
 .reader .week-contents a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 .reader .week-contents a[aria-current]{border-inline-start-color:currentColor;color:var(--oxide);font-weight:650}
 .reader .week-contents a[aria-current]::before{color:inherit}
@@ -53,6 +66,20 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
   .reader .degree-spread>aside .week-contents{flex-flow:column nowrap;gap:.21rem}
   .reader .week-contents a{padding:.45em .12em .45em .5em}
 }
+.degree .on-paper{
+  min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem;
+  margin-block-start:1rem;padding-block:1.5rem 1.1rem;border-block:1px solid var(--rule);
+  scroll-margin-top:1.25rem;overflow-wrap:anywhere
+}
+.on-paper .mini{color:var(--oxide)}
+.degree .on-paper details{margin:0;min-width:0}
+.degree .on-paper summary{
+  width:fit-content;line-height:1.5;min-height:2.75rem;padding:.55rem 0;
+  cursor:pointer;font-weight:650;text-underline-offset:.24em;text-decoration:underline
+}
+.degree .on-paper summary::marker{color:var(--oxide)}
+.degree .on-paper .steps-reading{padding-block:.75rem 1.3rem;display:grid;gap:1.12rem}
+.on-paper .paper-verify{padding-inline-start:1.1rem;border-inline-start:3px solid var(--oxide);margin-bottom:.5rem}
 .reader .sheet{min-width:0}
 .reader input[type=text],.reader textarea{min-width:0;width:100%}
 .reader input[type=text]{max-width:24rem}
@@ -113,6 +140,12 @@ a.term-line:hover strong{text-decoration:underline;text-underline-offset:.2em}
   .study-print-entry span{flex:1;max-width:200pt;border-bottom:.6pt solid}
   .study-print-lines i{display:block;border-bottom:.4pt solid #aaa;height:18pt}
   .study-print-return{margin-top:10pt}
+  .pair-print{padding:2mm 3mm}
+  .pair-print h1{font-size:20pt}
+  .pair-print section{margin-top:8pt;padding-top:6pt}
+  .pair-print .study-print-lines i{height:15pt}
+  .pair-print .study-print-entry{margin-top:7pt}
+  .pair-print .study-print-return{margin-top:7pt}
 }
 
 .paper-choose{display:flex;flex-wrap:wrap;align-items:baseline;gap:.65rem 1.3rem}

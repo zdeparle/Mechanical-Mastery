@@ -6,6 +6,25 @@ export default {
   question:'The scanner meets its drawing requirements. Why might a technician still choose the wrong revision?',
   goals:['Distinguish verification of a technical feature from validation of a service.','Design a counterbalanced comparison with realistic difficult cases.','Measure successful service and report the limits of a fictional study.'],
   needs:['Paired differences and sampling units.','The R6 reader criterion and R7 batch definition.'],workshop:'12-04',
+  onPaper: {
+    after: 'Respect differences between people',
+    title: 'Two reviewers switch workflows',
+    ask: 'How much of the apparent saving comes from practice? Two reviewers perform matched, successful tasks. Reviewer 1 takes 80 s with the old workflow and then 60 s with the new one. Reviewer 2 takes 74 s with the new workflow and then 78 s with the old one. Assume common additive effects of workflow and practice. Ignore random variation and any method-specific carryover.',
+    steps: [
+      {
+        text: 'Use old time minus new time for both reviewers. The observed savings are 20 s and 4 s. The second run favors the new method for reviewer 1 and the old method for reviewer 2.',
+      },
+      {
+        text: 'Let d be the saving from the workflow and p the saving from practice. Reversing order changes the sign of the practice term in the comparison.',
+        math: 'd+p=20\\ \\mathrm s,\\qquad d-p=4\\ \\mathrm s',
+      },
+      {
+        text: 'Average the two differences to obtain d = 12 s. Half their difference gives p = 8 s. Running the old method first for everyone would have credited the new method with both effects.',
+      },
+    ],
+    verify:
+      'Remove the 8 s speedup from each second run by adding it back. The adjusted comparisons are 80 − 68 and 86 − 74 s. Two reviewers cannot establish that this common effect holds across other roles or failed tasks.',
+  },
   sections:[
     s('Give the reader a real task',
       t('At the final review the technician must find the revision mark associated with a particular sheet. The archive clerk must retrieve the correct file. A sharp image with the wrong link can defeat both tasks. The engineering record therefore needs evidence about the image, its identity and its use.'),

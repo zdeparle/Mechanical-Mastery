@@ -17,6 +17,23 @@ export default {
     'Diagonalize a symmetric matrix and classify a quadratic form.',
     'Differentiate sine and cosine twice with respect to time.',
   ],
+  onPaper: {
+    after: 'Find free vibrations with a mass matrix',
+    title: 'Two carts a quarter cycle after release',
+    ask: 'Where are two free carts a quarter of a relative vibration period after release? Their masses are 3 and 5 kg. They share an ideal spring, with no external horizontal force or damping. The common shape is (1, 1) and the oscillatory shape is (5, −3). Release the carts at rest, displaced (7, −1) mm from equilibrium.',
+    steps: [
+      {
+        text: 'Resolve the displacement into the two shapes. Subtract the second coordinate equation from the first to obtain 8b = 8 mm. Therefore b = 1 mm and a = 2 mm.',
+        math: 'a\\begin{bmatrix}1\\\\1\\end{bmatrix}+b\\begin{bmatrix}5\\\\-3\\end{bmatrix}=\\begin{bmatrix}7\\\\-1\\end{bmatrix}\\ \\mathrm{mm}',
+      },
+      {
+        text: 'The common translation has no restoring force and starts with zero speed. Its amplitude stays fixed. The oscillatory amplitude follows a cosine that vanishes at a quarter period.',
+        math: '\\mathbf x(T/4)=(2,2)\\ \\mathrm{mm}',
+      },
+    ],
+    verify:
+      'The mass-center displacement starts at [3 × 7 + 5 × (−1)]/8 = 2 mm and must stay there. Using the ordinary mean of 3 mm would violate this constraint.',
+  },
   sections: [
     {
       title: 'Turn pin locations into extension equations',

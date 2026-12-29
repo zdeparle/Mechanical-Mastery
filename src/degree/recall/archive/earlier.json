@@ -749,5 +749,446 @@
         "label": "Position"
       }
     ]
+  },
+  {
+    "course": "graphics",
+    "week": "08",
+    "anchor": 2,
+    "edition": "0449a35a0283",
+    "reason": "The earlier check allowed rounding at a drawing limit. The current version checks the specified size exactly.",
+    "checks": [
+      {
+        "prompt": "An ideal round hole must be 14.000 to 14.080 mm in diameter. Its position specification allows a Ø0.060 mm zone at maximum material condition. Actual diameter is 14.050 mm. In a fixed datum frame, how far radially may its parallel axis miss the basic target?",
+        "unit": "mm",
+        "label": "Maximum offset"
+      },
+      {
+        "prompt": "A straight ideal hole is at its smallest permitted diameter. Its position allowance is Ø0.10 mm at maximum material condition in a fixed datum frame. The parallel axis misses its target by +0.04 mm in each of two perpendicular directions. Does it pass this position check?",
+        "options": [
+          "Yes, both components are below 0.05 mm.",
+          "Yes, an internal feature gains bonus at its smallest diameter.",
+          "No, the radial miss exceeds 0.05 mm."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "measure",
+    "week": "03",
+    "anchor": 5,
+    "edition": "654110a1eba1",
+    "reason": "The earlier check allowed rounding at a drawing limit. The current version checks the specified size exactly.",
+    "checks": [
+      {
+        "prompt": "A part is accepted by rule only if corrected length plus twice combined standard uncertainty is no greater than 12.050 mm. Independent additive standard uncertainties are 3 and 4 µm. What is the largest corrected length this rule accepts?",
+        "unit": "mm",
+        "label": "Acceptance boundary"
+      },
+      {
+        "prompt": "A procedure declares compliance when the entire reported uncertainty interval lies inside the tolerance, noncompliance when it lies wholly outside, and otherwise requests review. A measurement gives [9.96, 10.04] mm against [9.90, 10.00] mm. Which outcome follows?",
+        "options": [
+          "Request review",
+          "Declare compliance",
+          "Declare noncompliance"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "capstone1",
+    "week": "05",
+    "anchor": 3,
+    "edition": "bb240739c399",
+    "reason": "The earlier check allowed rounding at a drawing limit. The current version checks the specified size exactly.",
+    "checks": [
+      {
+        "prompt": "A proposed document mosaic uses four aligned image tiles, each 175 mm wide along X. Adjacent tiles share the same overlap and there is no cropping. What largest overlap per join still covers a continuous 610 mm width?",
+        "unit": "mm",
+        "label": "Overlap"
+      },
+      {
+        "prompt": "A tiled image includes overlap bands containing perfectly periodic marks every 5 mm in X. There are several indistinguishable shifts by whole periods inside the search interval. Which addition would most directly resolve the X ambiguity?",
+        "options": [
+          "A unique fiducial shared by the two tiles",
+          "More pixels per period on the same pattern",
+          "A brighter exposure of the repeated marks"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "machine",
+    "week": "12",
+    "anchor": 4,
+    "edition": "7660215d4f70",
+    "reason": "The earlier check allowed rounding at a drawing limit. The current version checks the specified size exactly.",
+    "checks": [
+      {
+        "prompt": "A geometric loop uses the same measured dimension A twice with opposite signs, giving ideal gap g = A + B − A. Ignore form and orientation errors. If A alone varies within its limits, how does the gap change?",
+        "options": [
+          "Its uncertainty gains two independent contributions.",
+          "It does not change.",
+          "Its worst-case half-width grows by twice the variation in A."
+        ]
+      },
+      {
+        "prompt": "A gap is nominally 0.34 mm and must stay between 0.20 and 0.44 mm. Other contributors together can shift it by ±0.040 mm. A spacer deviation appears with coefficient −1.5. All extreme combinations are possible. What largest symmetric spacer half-width preserves the limits?",
+        "unit": "μm",
+        "label": "Spacer half-width"
+      }
+    ]
+  },
+  {
+    "course": "capstone1",
+    "week": "12",
+    "anchor": 3,
+    "edition": "6eb2ba4cd0f3",
+    "reason": "The earlier check allowed rounding at a drawing limit. The current version checks the specified size exactly.",
+    "checks": [
+      {
+        "prompt": "A part feature must lie between 9.970 and 10.030 mm inclusive. The reported value may differ from true size by up to 0.010 mm either way. A part reads 10.025 mm. Under a rule requiring the entire possible interval inside tolerance, what is supported?",
+        "options": [
+          "Verified compliance",
+          "Verified oversize",
+          "Compliance remains unresolved"
+        ]
+      },
+      {
+        "prompt": "The allowed feature deviation is −25 to +35 μm. A gauge’s signed error, defined as reading minus true value, lies between −4 and +7 μm. What is the greatest indicated deviation whose entire true interval stays inside specification?",
+        "unit": "μm",
+        "label": "Maximum indicated deviation"
+      }
+    ]
+  },
+  {
+    "course": "practice",
+    "week": "14",
+    "anchor": 4,
+    "edition": "7623ce175c38",
+    "reason": "This copy used a shorter list of names for the counted items. Your original answer stays here.",
+    "checks": [
+      {
+        "prompt": "A qualified upgrade costs USD 7700 now. For exactly two years it saves USD 5 per accepted part but adds USD 170 of maintenance at each year-end. Annual accepted output is the same in both years, with savings credited at year-end. At 10% effective annual discounting, what smallest whole annual output gives nonnegative net present worth?",
+        "unit": "",
+        "label": "Accepted parts per year"
+      },
+      {
+        "prompt": "Two analysts reproduce the same positive present worth for a fixture. Both use the same contested estimate of accepted output. Which next test addresses the remaining decision uncertainty most directly?",
+        "options": [
+          "Find the output that makes net worth zero and compare with independent demand evidence.",
+          "Repeat the arithmetic with more decimal places using the same output forecast.",
+          "Average the two matching present-worth estimates and retain the existing forecast."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "calc2",
+    "week": "03",
+    "anchor": 3,
+    "edition": "9144b0becf44",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A follower traces the upper half of a circle of radius 4 cm from x = −2 cm to x = 2 cm. Its travel in centimeters is given below with x in centimeters. How far does it move?",
+        "math": "s=\\int_{-2}^{2}\\frac{4}{\\sqrt{16-x^2}}\\,dx",
+        "label": "Travel",
+        "unit": "cm"
+      },
+      {
+        "prompt": "On a circular cam let x = 5 sin θ, with θ increasing from 2π/3 to 5π/6. The machinist needs the nonnegative offset √(25 − x²). Which expression stays correct along this segment?",
+        "options": [
+          "−5 cos θ",
+          "5 cos θ",
+          "5 sin θ"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "graphics",
+    "week": "06",
+    "anchor": 3,
+    "edition": "7e84924518b3",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A pin moves from contact on one side of a circular bore to contact on the opposite side, keeping its axis parallel to the bore. Its center travels 0.072 mm along a diameter. How far from the centered position can the axis move before first contact?",
+        "options": [
+          "0.036 mm",
+          "0.072 mm",
+          "0.144 mm"
+        ]
+      },
+      {
+        "prompt": "A rigid guide hole ranges from 16.040 to 16.070 mm in diameter. An ideal circular shaft ranges from 15.990 to 16.010 mm. With perfectly parallel axes and no other errors, find the smallest one-sided gap when centered, in micrometers.",
+        "label": "Minimum gap",
+        "unit": "µm"
+      }
+    ]
+  },
+  {
+    "course": "chemistry",
+    "week": "01",
+    "anchor": 3,
+    "edition": "62f69292d740",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A dry 30.0 g sample is 85.0% Al₂O₃ by mass. The remaining material contains no aluminum. Use 102 g/mol for Al₂O₃. How many moles of aluminum atoms are in the sample?",
+        "label": "Aluminum amount",
+        "unit": "mol"
+      },
+      {
+        "prompt": "A formula unit of a salt contains two metal atoms and three identical X groups. Each X group contains four oxygen atoms. How many moles of oxygen atoms accompany one mole of metal atoms?",
+        "options": [
+          "12 mol",
+          "6 mol",
+          "4 mol"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "physics2",
+    "week": "03",
+    "anchor": 1,
+    "edition": "74ca99be3bde",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A particle with charge −4.0 μC moves from a point at −3 V to one at +12 V in a static electric field. What signed work does the electric field do? Express the result in millijoules.",
+        "label": "Field work",
+        "unit": "mJ"
+      },
+      {
+        "prompt": "An electron moves slowly from a higher electric potential to a lower one. An external agent balances the electric force and the kinetic energy stays constant. No other forces act. What is the sign of the agent’s work?",
+        "options": [
+          "Negative",
+          "Positive",
+          "Zero"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "physics2",
+    "week": "10",
+    "anchor": 3,
+    "edition": "3b14429ea43a",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A sinusoidal source drives a series circuit containing a 40 mH ideal inductor, a 10 μF ideal capacitor and a positive constant resistance. At what frequency in cycles per second do the two reactances cancel?",
+        "label": "Frequency",
+        "unit": "Hz"
+      },
+      {
+        "prompt": "An ideal series RLC circuit with positive resistance is driven by a sinusoidal voltage of fixed amplitude. A technician doubles the resistance and leaves L and C unchanged. What changes at the current-amplitude peak?",
+        "options": [
+          "The peak frequency stays fixed and peak current halves.",
+          "The peak frequency doubles and peak current stays fixed.",
+          "The peak frequency halves and peak current doubles."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "solids",
+    "week": "02",
+    "anchor": 2,
+    "edition": "af2d1350cb04",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A metal specimen extends under axial tension, but a rigid sleeve completely prevents transverse contraction. Can a lateral strain of zero establish that the material’s Poisson ratio is zero?",
+        "options": [
+          "Yes, the strain ratio is zero for any load path.",
+          "No, the sleeve can sustain transverse reactions.",
+          "Yes, provided the axial response is elastic."
+        ]
+      },
+      {
+        "prompt": "An isotropic round coupon under small uniaxial compression has axial strain −0.0012 and Poisson ratio 0.30. The unloaded diameter is 25 mm and the sides are free. What is the signed diameter change in micrometers? Take growth as positive.",
+        "label": "Diameter change",
+        "unit": "µm"
+      }
+    ]
+  },
+  {
+    "course": "numerical",
+    "week": "04",
+    "anchor": 3,
+    "edition": "f0531c3ad764",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A continuous calibration residual changes sign over a bracket. At an interior estimate its magnitude is 0.03 N. No lower bound on slope is available. What can be guaranteed?",
+        "options": [
+          "The coordinate error is at most 0.03 mm.",
+          "A root lies in the bracket, but the small residual alone gives no distance certificate.",
+          "The root is unique because endpoint signs differ."
+        ]
+      },
+      {
+        "prompt": "A smooth monotone force residual has a root in a known interval. Its slope magnitude is at least 15 N/mm everywhere there. An estimate in the same interval has residual −0.09 N. What distance error ceiling in micrometers follows from the slope bound?",
+        "label": "Error ceiling",
+        "unit": "µm"
+      }
+    ]
+  },
+  {
+    "course": "numerical",
+    "week": "10",
+    "anchor": 3,
+    "edition": "db9dbac55b27",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A smooth initial-value problem is advanced over one interval by classical fourth-order Runge–Kutta. One full step and two half steps start from identical exact data. Neglect higher-order terms. How does the combined leading error of the two half steps compare to the full step?",
+        "options": [
+          "One thirty-second as large",
+          "One sixteenth as large",
+          "One eighth as large"
+        ]
+      },
+      {
+        "prompt": "Over one smooth time interval the same initial state gives 1.2460 mm from one classical fourth-order Runge–Kutta step and 1.2430 mm from two half steps. Assume the leading error law holds. Estimate the magnitude of the discretization error in the refined result in micrometers.",
+        "label": "Estimated refined error",
+        "unit": "µm"
+      }
+    ]
+  },
+  {
+    "course": "circuits",
+    "week": "10",
+    "anchor": 4,
+    "edition": "5d4d5fbf0669",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "The same ideal winding initially carries the same positive current in two tests. A constant negative voltage is held directly across the inductance, using passive references, until the current reaches zero. Test B doubles the opposing voltage magnitude. What happens to the decay time?",
+        "options": [
+          "It halves.",
+          "It doubles.",
+          "It stays fixed because the initial energy is the same."
+        ]
+      },
+      {
+        "prompt": "A winding’s ideal inductance is 18 mH and its current is +0.30 A. A measured constant voltage of −9 V appears across the inductance alone until current reaches zero. Current enters the voltage reference’s positive terminal. Find the decay duration in milliseconds.",
+        "label": "Time to zero",
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "course": "circuits",
+    "week": "12",
+    "anchor": 2,
+    "edition": "cf5dffb15b8e",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A balanced resistance bridge has equal arms, positive excitation at the top and ground at the bottom. Output is the left midpoint minus the right. Only the upper-left resistance increases slightly. Which way does the output move?",
+        "options": [
+          "Positive, because the left upper voltage drop increases",
+          "It stays zero because the excitation stays fixed",
+          "Negative, because the left midpoint falls"
+        ]
+      },
+      {
+        "prompt": "An unloaded four-arm bridge has 6 V across top and bottom, with bottom grounded. Three arms are 300 Ω each. The lower-left arm rises to 306 Ω. Find the exact left-minus-right midpoint voltage in millivolts.",
+        "label": "Bridge output",
+        "unit": "mV"
+      }
+    ]
+  },
+  {
+    "course": "measure",
+    "week": "06",
+    "anchor": 3,
+    "edition": "5b9e96070fc4",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "An ideal 10-bit ADC maps a 5 V span into equal-width bins. A replacement covers the same span with 12 bits. What happens to the voltage width of one bin?",
+        "options": [
+          "It halves.",
+          "It becomes one quarter as wide.",
+          "It decreases by 20%."
+        ]
+      },
+      {
+        "prompt": "An ideal 11-bit converter covers −2.048 to +2.048 V in equal-width bins. A linear sensor chain converts displacement to voltage at 0.50 V/mm. What displacement corresponds to one bin width in micrometers?",
+        "label": "Displacement step",
+        "unit": "µm"
+      }
+    ]
+  },
+  {
+    "course": "manufacture",
+    "week": "13",
+    "anchor": 1,
+    "edition": "41ec92465f85",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "Station A can start 100 blanks per hour and passes 80% to B. Station B can start 70 received pieces per hour and accepts 90%. Assume steady average yields, independent capacity limits, no rework and adequate buffering. What is the maximum sustainable average number of accepted parts per hour?",
+        "label": "Accepted output",
+        "unit": "parts/h"
+      },
+      {
+        "prompt": "Two serial stations run at steady average rates. A supplies at most 60 good inputs per hour to B, which can process 90 per hour and accepts every input. No rework occurs. Which change alone raises the line’s maximum output?",
+        "options": [
+          "Raise B’s capacity to 100 per hour.",
+          "Add a larger buffer without changing either rate.",
+          "Raise A’s good supply to 70 per hour."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "vibrations",
+    "week": "12",
+    "anchor": 3,
+    "edition": "263971ac1b38",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A lossless two-mode model has distinct positive natural frequencies. An admissible trial shape gives a Rayleigh frequency of 83 Hz. The requirement is a fundamental frequency of at least 80 Hz. Which conclusion follows from this estimate alone?",
+        "options": [
+          "The model passes by at least 3 Hz.",
+          "The evidence leaves the requirement unresolved.",
+          "The model fails because the trial shape is approximate."
+        ]
+      },
+      {
+        "prompt": "A trial shape in a conservative structure is expanded in mass-normalized modes. Its squared coefficients are in the ratio 3 to 1 at 10 and 30 Hz respectively. All other coefficients vanish. Find the Rayleigh frequency in hertz.",
+        "label": "Trial frequency",
+        "unit": "Hz"
+      }
+    ]
+  },
+  {
+    "course": "fea",
+    "week": "08",
+    "anchor": 3,
+    "edition": "07a8feadaa70",
+    "reason": "The checker now accepts the written unit used in the prompt. Earlier responses keep their original wording.",
+    "checks": [
+      {
+        "prompt": "A constant-strain triangle patch should reproduce u = 0.004x − 0.002y + 0.020 mm with x and y in millimeters. Boundary nodes are prescribed this affine field. A free interior node at (8, 3) mm is solved at u = 0.043 mm. Find computed minus exact displacement there in micrometers.",
+        "label": "Signed discrepancy",
+        "unit": "μm"
+      },
+      {
+        "prompt": "A patch of conforming linear triangles has identical homogeneous elastic properties and no body force. An affine displacement field is imposed on all boundary nodes. Which test best probes the assembled equations at the free interior nodes?",
+        "options": [
+          "Clamp the interior nodes and compare only strains.",
+          "Solve for the interior motion and compare with the affine field.",
+          "Compare only the total reaction with zero."
+        ]
+      }
+    ]
   }
 ]

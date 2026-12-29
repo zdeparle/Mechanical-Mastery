@@ -85,7 +85,7 @@ export default {
       check:'The critical point is two pad spacings from the fixed pad at the chosen limit. That doubles 0.015 mm into 0.030 mm before the separate shift is added.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A cylindrical shaft has diameter limits 40.018 to 40.032 mm at the specified assembly temperature. A ring has bore limits 39.992 to 40.006 mm at that temperature. For an ideal concentric pair before elastic deformation, what is the greatest radial overlap? Give a positive magnitude in micrometers.',
       label:'Maximum radial overlap', unit:'μm', value:20, abs:0.02,
       slips:[

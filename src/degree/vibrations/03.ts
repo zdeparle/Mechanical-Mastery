@@ -41,7 +41,7 @@ export default {
       ],check:'The force measurement adds independent scale information. A longer noise-free trace of the original free motion would leave the same ambiguity.'},
   ],
   practice:[
-    {kind:'number',label:'Damped cyclic frequency',unit:'Hz',value:8,abs:0.005,slips:[
+    {kind:'number',unitWords:'v1',label:'Damped cyclic frequency',unit:'Hz',value:8,abs:0.005,slips:[
         {value:10,feedback:'Five peak samples including both endpoints contain four intervals.'},
       ],prompt:'Two positive displacement peaks are separated by four complete cycles in 0.500 s. Find the damped frequency in cycles per second.',hint:'Use the number of periods between the selected peaks and divide by elapsed time.',
       solution:[

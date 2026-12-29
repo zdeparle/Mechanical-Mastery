@@ -1,3 +1,4 @@
+import {withWords} from '../unitWords'
 import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
@@ -34,13 +35,13 @@ export default [
           text("The familiar negative transverse-to-axial strain ratio measures Poisson’s ratio in a uniaxial stress test."),
           text("Here a constraint enforces zero transverse strain. The resulting transverse stresses can suppress contraction even for a positive Poisson ratio."),
         ], "Removing the sleeve and repeating a small elastic test with free sides would expose the lateral response."),
-      numerical("An isotropic round coupon under small uniaxial compression has axial strain −0.0012 and Poisson ratio 0.30. The unloaded diameter is 25 mm and the sides are free. What is the signed diameter change in micrometers? Take growth as positive.",
+      withWords(numerical("An isotropic round coupon under small uniaxial compression has axial strain −0.0012 and Poisson ratio 0.30. The unloaded diameter is 25 mm and the sides are free. What is the signed diameter change in micrometers? Take growth as positive.",
         "Diameter change", "µm", 9, .005,
         "Use the negative ratio of lateral strain to axial strain.", [
           text("The transverse strain is −0.30(−0.0012) = +0.00036. Compression makes the coupon wider here."),
           text("Multiply by 25 mm to get +0.009 mm, or +9 µm."),
         ], "The fractional diameter change is smaller in magnitude than the axial strain by a factor of 0.30.",
-        [[-9, "The diameter grows under this compression. The definition of Poisson ratio includes a minus sign."]]),
+        [[-9, "The diameter grows under this compression. The definition of Poisson ratio includes a minus sign."]])),
     ]
   },
   {

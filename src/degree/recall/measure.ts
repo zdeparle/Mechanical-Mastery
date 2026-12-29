@@ -1,3 +1,5 @@
+import {reported} from '../discrete'
+import {withWords} from '../unitWords'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -45,13 +47,13 @@ export default [
   {
     week:"03", anchor:5, objective:"Apply a specified guard band to an upper limit and distinguish lack of acceptance from a confirmed violation.",
     checks:[
-      numerical("A part is accepted by rule only if corrected length plus twice combined standard uncertainty is no greater than 12.050 mm. Independent additive standard uncertainties are 3 and 4 µm. What is the largest corrected length this rule accepts?",
-        "Acceptance boundary", "mm", 12.04, .00005,
+      reported(numerical("A part is accepted by rule only if corrected length plus twice combined standard uncertainty is no greater than 12.050 mm. Independent additive standard uncertainties are 3 and 4 µm. What is the largest corrected length this rule accepts?",
+        "Acceptance boundary", "mm", 12.04, 0,
         "Combine the standard uncertainties before applying the multiplier.", [
           text("The root sum of squares is 5 µm. Twice this is a guard band of 10 µm, or 0.010 mm."),
           text("Subtract that amount from 12.050 mm to get 12.040 mm. The inclusive rule accepts equality."),
         ], "At 12.041 mm the upper comparison becomes 12.051 mm, beyond the limit.",
-        [[12.036, "A linear sum of the two contributions gives a larger band than the specified independent standard-uncertainty model."]]),
+        [[12.036, "A linear sum of the two contributions gives a larger band than the specified independent standard-uncertainty model."]]), 'length limit'),
       decide("A procedure declares compliance when the entire reported uncertainty interval lies inside the tolerance, noncompliance when it lies wholly outside, and otherwise requests review. A measurement gives [9.96, 10.04] mm against [9.90, 10.00] mm. Which outcome follows?", [
           ["Request review","The measurement interval contains values inside the tolerance and values above it."],
           ["Declare compliance","The upper part of the reported interval extends past the permitted maximum."],
@@ -113,13 +115,13 @@ export default [
           text("Each added bit doubles the code count for the same voltage interval."),
           text("Dividing the unchanged span by four times as many bins gives one quarter of the earlier width."),
         ], "The smaller step improves ideal quantization. The analog noise and accuracy still need independent checks."),
-      numerical("An ideal 11-bit converter covers −2.048 to +2.048 V in equal-width bins. A linear sensor chain converts displacement to voltage at 0.50 V/mm. What displacement corresponds to one bin width in micrometers?",
+      withWords(numerical("An ideal 11-bit converter covers −2.048 to +2.048 V in equal-width bins. A linear sensor chain converts displacement to voltage at 0.50 V/mm. What displacement corresponds to one bin width in micrometers?",
         "Displacement step", "µm", 4, .0005,
         "Use the entire bipolar span and count all possible codes.", [
           text("The 4.096 V span contains 2048 bins. The voltage step is 0.002 V."),
           text("Dividing by 0.50 V/mm gives 0.004 mm or 4 µm. Noise may make the usable resolution coarser than this bin width."),
         ], "A 1 mm ideal input change spans 0.50 V or 250 bins. This gives the same 4 µm per bin.",
-        [[2, "Using only the positive half of the range would halve the computed bin width."]]),
+        [[2, "Using only the positive half of the range would halve the computed bin width."]])),
     ]
   },
   {

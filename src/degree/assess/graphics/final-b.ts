@@ -169,7 +169,7 @@ export default {
       check:'A higher margin on one gate cannot compensate for a failed independent gate. Record each acceptance condition with its own evidence.',
     }},
     {week:'04',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'An external dimension H is the sum of three separately made lengths. The assembly target is 100.00 ± 0.20 mm. The first two lengths are 20.00 ± 0.035 and 30.00 ± 0.055 mm. The third has nominal 50.04 mm with a symmetric ±t tolerance. What is the greatest t that guarantees the assembly target in all independent combinations? Give micrometers.',
       label:'Maximum symmetric half-tolerance', unit:'μm', value:70, abs:0, context:'length limit',
       slips:[
@@ -265,7 +265,7 @@ export default {
       check:'At 62.40 mm actual spacing, removing the largest obstruction leaves 59.10 mm for a 57.60 mm stack and the specified 1.50 mm clearance.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. Find the highest pin temperature in degrees Celsius that meets the requirement under this model.',
       label:'Maximum pin temperature', unit:'°C', value:20+.020/(20*12e-6), abs:0.11,
       slips:[

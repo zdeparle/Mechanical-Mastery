@@ -6,6 +6,23 @@ export default {
   question:'Can a tank with enough stored energy for a full afternoon still leave the cooling plant short at noon?',
   goals:['Estimate usable energy for sensible and latent heat stores.','Apply charge, hold and discharge losses exactly once.','Construct a feasible dispatch that respects capacity and rate limits.'],
   needs:['Specific heat, phase change and changes of internal energy.','Integration of piecewise constant loads.'],workshop:'11-04',
+  onPaper: {
+    after: 'Locate the inventory meter',
+    title: 'Can a longer charge fill the gap?',
+    ask: 'Can a thermal store supply 48 kWh of cooling without help from a chiller at delivery? It starts empty and holds at most 65 kWh internally. One hold retains 90% of the stored cooling. Discharge delivers 80% of the inventory used. Charging time before the hold is unlimited. Ignore other losses and rate limits.',
+    steps: [
+      {
+        text: 'Work backward from the meter at the load. Remove the discharge loss first to find the inventory needed just before delivery.',
+        math: 'E_{\\rm after\\ hold}=\\frac{48}{0.80}=60\\ \\mathrm{kWh}',
+      },
+      {
+        text: 'Allow for the earlier hold loss. The required pre-hold inventory exceeds the entire tank capacity. Extending the charging window cannot make the plan feasible.',
+        math: 'E_{\\rm before\\ hold}=\\frac{60}{0.90}\\approx66.67\\ \\mathrm{kWh}',
+      },
+    ],
+    verify:
+      'Run the best case forward. A full tank delivers 65 × 0.90 × 0.80 = 46.8 kWh, leaving a shortfall of 1.2 kWh. A lower charge efficiency would raise the energy bill without changing that delivery ceiling.',
+  },
   sections:[
     s('Measure storage against a delivery temperature',
       t('For a chilled-water tank define positive inventory as cooling still available to a load. Cold water gains energy when it warms, so the inventory of useful cooling falls. Choose a charged supply temperature and a return temperature. State the highest outlet temperature the load can accept during discharge.'),

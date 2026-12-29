@@ -217,7 +217,7 @@ print(round(remaining, 3), round(radians(50)/wc, 5))`,
         'A stable result for this open-loop pole count requires precisely two net counterclockwise turns.',
     },
     {
-      kind: 'number',
+      kind: 'number',unitWords:'v1',
       label: 'Pure delay boundary',
       unit: 'ms',
       value: (1000 * Math.PI) / 24,

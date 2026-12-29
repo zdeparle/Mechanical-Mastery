@@ -19,7 +19,8 @@ export type Answer=Response&{wait:1|7,offset:number}
 export type Round={topic:Topic,variant:Variant,from:number,due:number,opened?:Entry<Opening>&{value:Opening},answer?:Entry<Answer>&{value:Answer}}
 export const recallPath='/courses/recall'
 export const roundId=(r:Pick<Round,'topic'|'variant'>)=>r.topic.edition+'-'+r.variant
-export const roundPath=(r:Round)=>recallPath+'?round='+roundId(r)
+export const reviewPath=(subject?:string)=>subject?recallPath+'?subject='+encodeURIComponent(subject):recallPath
+export const roundPath=(r:Round,subject?:string)=>reviewPath(subject)+(subject?'&':'?')+'round='+roundId(r)
 export const slot=(r:Pick<Round,'topic'|'variant'>,part:Part)=>workbookKey(r.topic.set.course,r.topic.week,'recall-'+roundId(r)+'-'+part)
 export const anchorKey=(t:Topic)=>problemKey(t.row,t.anchor-1)
 export const startKey=(t:Topic)=>workbookKey(t.set.course,t.week,'recall-'+t.edition+'-start')

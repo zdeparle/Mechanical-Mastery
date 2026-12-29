@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
@@ -101,12 +102,12 @@ export default {
     brief:
       'A replacement rail locates both pocket and throat from a mounting face. A common shift of up to 0.11 mm moves both centers together. The throat may also be displaced by up to 0.09 mm either way relative to the pocket. Only the nominal foot width F may change, within 23.90 to 24.15 mm. Keep its ±0.05 mm tolerance, the other width ranges and both requirements.',
     tasks: [
-      num(
+      reported(num(
         'Find the smallest nominal foot width that satisfies both requirements on all replacement rails.',
         'Nominal foot',
         'mm',
         24.05,
-        0.000051,
+        0,
         'Write one lower bound from overlap and one upper bound from pocket clearance. Measure the stem room after all relative shifts.',
         [
           t(
@@ -123,7 +124,7 @@ export default {
             'The mounting-face shift cancels in the relative center distance. This width also consumes too much pocket clearance.',
           ],
         ],
-      ),
+      ), 'length limit'),
       decide(
         'Keeping the width limits, which additional information preserves the revised capture argument?',
         [

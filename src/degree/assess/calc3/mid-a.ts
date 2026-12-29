@@ -124,7 +124,7 @@ export default {
       check:'The region has area 1/3. Since cos(y³) stays between cos 1 and 1, the positive answer must be less than 1/3.',
     }},
     {week:'02',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'Two long straight tool paths are modeled as infinite lines with independent parameters. Coordinates are in centimeters. Find the shortest distance between the paths, measured between any point of one line and any point of the other.',
       math:String.raw`L_1:(1,0,0)+t(1,1,0),\qquad L_2:(0,3,4)+s(1,0,1)`,
       label:'Closest separation', unit:'cm', value:8/Math.sqrt(3), abs:0.005,

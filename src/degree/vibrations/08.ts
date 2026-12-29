@@ -41,7 +41,7 @@ export default {
       ],check:'Changing the sampling rate while controlling the analog passband can expose an alias that appears stable in the first record.'},
   ],
   practice:[
-    {kind:'number',label:'Third-order frequency',unit:'Hz',value:90,abs:0.01,slips:[
+    {kind:'number',unitWords:'v1',label:'Third-order frequency',unit:'Hz',value:90,abs:0.01,slips:[
         {value:30,feedback:'This is the once-per-turn component. Three equal events per revolution occur at three times that rate.'},
       ],prompt:'A rotor turns steadily at 1800 rpm. Find the frequency in hertz of a disturbance occurring three times per revolution.',hint:'Convert rpm to revolutions per second before multiplying by the order.',
       solution:[

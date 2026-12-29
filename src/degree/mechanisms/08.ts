@@ -6,6 +6,23 @@ export default {
   goals:['Calculate a belt tension range from torque, wrap and friction.','Compare traction limits with bearing load in belt and friction drives.','Derive raising and lowering torque for a square thread and test sensitivity to friction.'],
   needs:['Free bodies with Coulomb friction','Natural logarithms and exponentials','Mechanical work per revolution'],
   workshop:'08-02',
+  onPaper: {
+    after: 'Unwrap a screw thread',
+    title: 'What the belt can tell us about the lift',
+    ask: 'Can we find lifting efficiency and shaft side load before measuring pretension? A screw raises 1.2 kN steadily, advances 5 mm per turn and needs 2 N·m at the screw shaft. An ideal belt drives its 40 mm radius pulley at 180 rpm. Assume parallel spans pulling in the same direction.',
+    steps: [
+      {
+        text: 'Three turns per second give a lift speed of 0.015 m/s and an angular speed of 6π rad/s. Compare useful power at the load with power at the screw shaft.',
+        math: '\\begin{aligned}P_{\\rm out}&=(1200)(0.015)=18\\ \\mathrm W\\\\P_{\\rm in}&=2(6\\pi)\\approx37.70\\ \\mathrm W\\\\\\eta&=P_{\\rm out}/P_{\\rm in}\\approx47.75\\%\\end{aligned}',
+      },
+      {
+        text: 'Torque gives the tension difference. The transverse shaft load needs the sum. Without another tension relation the side load remains unknown.',
+        math: 'T_1-T_2=\\frac{2}{0.040}=50\\ \\mathrm N',
+      },
+    ],
+    verify:
+      'One turn lifts the load through 0.005 m, doing 6 J. The shaft supplies 2 × 2π J per turn. This gives the same efficiency without using speed. Raising both belt tensions equally keeps the torque fixed and increases the side load.',
+  },
   sections:[
     {title:'Separate the sum and difference of belt tensions',steps:[
         {text:'Consider an ideal flat belt over a circular pulley. At steady speed the tight span carries tension T₁ and the slack span T₂. The pulley torque follows from the difference. Power equals that difference times belt speed when gross slip is absent.',math:String.raw`M=(T_1-T_2)r,\qquad P=(T_1-T_2)v`},

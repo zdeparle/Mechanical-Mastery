@@ -102,7 +102,7 @@ export default {
       check:'The perpendicular configuration could provide 48 N·m in this idealization. The required moment is below that maximum, so the inverse sine is feasible.',
     }},
     {week:'12',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'The distance from a locating station to a floating bearing is 500 mm. Relative to the locating station, uniform shaft growth tends to move the floating end outward, and housing growth moves its seat outward. The shaft warms 35 K at 12 μm/(m·K), while the housing warms 25 K at 22 μm/(m·K). Initial shaft position relative to the seat is +0.020 mm. Find final signed position relative to the seat in micrometers, positive outward. Assume free travel.',
       label:'Final position', unit:'μm', value:-45, abs:0.06,
       slips:[

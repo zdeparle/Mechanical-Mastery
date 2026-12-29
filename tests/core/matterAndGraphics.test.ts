@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {weeks} from '../../src/degree/editions'
 import {evaluate} from '../../src/degree/mark'
+import {physicalReference} from '../weekly/physicalReference'
 
 // Reference solutions in the requested units, separate from the course modules.
 // Each line covers the numerical work of one week, in problem order.
@@ -48,7 +49,7 @@ for(const [course,expected] of Object.entries({chemistry,graphics:geometry})){
       for(const [j,task] of numbers.entries()){
         const answer=expected[i][j]
         assert(Math.abs(task.value/answer-1)<1e-9,task.prompt)
-        assert.equal(evaluate(task,answer+' '+task.unit).state,'correct',task.prompt)
+        assert.equal(evaluate(task,physicalReference(task,answer)+' '+task.unit).state,'correct',task.prompt)
         assert.equal(evaluate(task,'0').state,'miss',task.prompt)
       }
     }

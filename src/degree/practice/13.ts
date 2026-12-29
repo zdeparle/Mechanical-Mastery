@@ -188,7 +188,7 @@ print([round(p, 4) for p in lower])`,
       label: 'Lower confidence bound',
       unit: '%',
       value: 100 * 0.05 ** (1 / 24),
-      abs: 0.0055,
+      abs: 0.005,
       slips: [
         {
           value: 100,
@@ -198,7 +198,7 @@ print([round(p, 4) for p in lower])`,
       prompt:
         'All 24 independent, comparable specimens in a fixed complete study reach the target. Under a common Bernoulli success probability, find the one-sided 95% exact lower confidence bound in percent to two decimals.',
       hint: 'Solve the all-success probability equation with α = 0.05.',
-      solution: [{ text: 'Compute 100 times 0.05 raised to 1/24. The lower bound is about 88.27%.' }],
+      solution: [{ text: 'Solve p²⁴ = 0.05. The lower endpoint is 0.05^(1/24) ≈ 0.882654, or 88.27% to two decimals.' }],
       check: 'Raising the unrounded fractional result to the 24th power gives 0.05.',
     },
     {

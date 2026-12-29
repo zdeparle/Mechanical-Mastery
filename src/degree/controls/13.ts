@@ -15,6 +15,23 @@ export default {
     'Evaluate complex transfer functions and convert peak sinusoidal amplitudes through a linear system.',
     'Interpret the stability of a negative feedback loop and its internal modes.',
   ],
+  onPaper: {
+    after: 'Describe the uncertainty before claiming robustness',
+    title: 'Two plants inside one uncertainty bound',
+    ask: 'Does a failed small-gain test mean every allowed plant is unstable? Use unity negative feedback with a unity controller and nominal plant 1/s in normalized time. Multiply the plant by 1 + 2Δ, where Δ is a real constant with |Δ| ≤ 1. Retain the physical state x with ẋ = (1 + 2Δ)u and y = x even at zero gain.',
+    steps: [
+      {
+        text: 'Nominal feedback puts the pole at −1. The weight is 2, so at zero frequency the sufficient bound is already exceeded.',
+        math: 'T_0(s)=\\frac{1}{s+1},\\qquad |2T_0(0)|=2',
+      },
+      {
+        text: 'Recover the perturbed closed-loop pole directly. Both endpoints satisfy the uncertainty bound. At one endpoint the state decays and at the other it grows.',
+        math: '\\begin{aligned}s+1+2\\Delta&=0\\\\\\Delta=+1&\\ \\Rightarrow\\ s=-3\\\\\\Delta=-1&\\ \\Rightarrow\\ s=+1\\end{aligned}',
+      },
+    ],
+    verify:
+      'At Δ = −1/2, the input gain vanishes. An initial state of the integrator then persists. This is the boundary separating the two regimes. The unstable member defeats a family-wide guarantee, while the stable member rules out a universal failure claim.',
+  },
   sections: [
     {
       title: 'Place each disturbance in the equations',

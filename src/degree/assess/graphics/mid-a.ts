@@ -86,7 +86,7 @@ export default {
       check:'Moving one side contact along x introduces a second distinct yaw equation. With seating maintained, that geometry can locate the remaining planar rotation.',
     }},
     {week:'06',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A circular aluminum bore has its smallest reference diameter 25.020 mm at 20 °C. A matching steel shaft has its largest reference diameter 25.000 mm there. In operation the bore reaches 40 °C and the shaft 100 °C. Use free linear expansion with the given coefficients and exact temperatures. Find the minimum signed operating diametral clearance in micrometers. Ignore form and alignment error.',
       math:String.raw`\alpha_b=23\times10^{-6}\ \mathrm{K^{-1}},\qquad\alpha_s=12\times10^{-6}\ \mathrm{K^{-1}}`,
       label:'Operating diametral clearance', unit:'μm', value:7.5092, abs:0.01,
@@ -183,7 +183,7 @@ export default {
       check:'This revision assumes the absolute second-center limit may be derived from the other two. If it has its own mating function, reconcile that requirement separately.',
     }},
     {week:'05',task:{
-      kind:'number',
+      kind:'number',unitWords:'v1',
       prompt:'A rigid side fence is defined in plan by two locating pads. Their normal offsets from the intended straight line are +0.010 mm at x = 0 and −0.020 mm at x = 60 mm. Treat the line through their actual points as the realized reference. A stop projects to x = 180 mm. Find the signed y offset there in micrometers, with positive y in the same sense as the pad offsets.',
       label:'Reference offset at stop', unit:'μm', value:-80, abs:0.09,
       slips:[
