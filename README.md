@@ -39,6 +39,8 @@ npm audit
 | `src/design` | [Design decisions, numerical margins and saved comparisons](docs/design.md) |
 | `src/core/inverse.ts` and `src/course/targets.ts` | [Calculator questions and the bounded search](docs/calculators.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
+| `src/refresh` and `src/inspection` | [Just-in-time math](docs/math.md) and [predictions from the current lab](docs/inspection.md) |
+| `src/recovery` | [Selection and evidence in the mistake notebook](docs/retrieval.md) |
 | `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |
 | `api`, `server` and `src/account` | [Account storage and recovery](docs/continuity.md), local SQLite, private sync and deletion |
 | `src/projects` | Film-set rail, motion control and thermal design projects |

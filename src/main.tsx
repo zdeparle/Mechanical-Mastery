@@ -1,3 +1,4 @@
+import {previousLink} from './core/previous'
 import {keepReading} from './core/readingStart'
 import {offline} from './core/offline'
 import {observeDeadlines} from './core/deadlines'
@@ -6,7 +7,14 @@ import {createRoot} from 'react-dom/client'
 import {App} from './App'
 import {vault} from './core/vault'
 import './ui/book.css'
+function restoreBookmark(){
+  const to=previousLink(location.pathname,location.hash)
+  if(to)history.replaceState(history.state,'',to)
+}
 async function open(){
+  restoreBookmark()
+  window.addEventListener('hashchange',restoreBookmark)
+  if(import.meta.hot)import.meta.hot.dispose(()=>window.removeEventListener('hashchange',restoreBookmark))
   try{await vault.initialize()}catch{vault.problem='Your saved desk could not open. Reload before changing your work, or export anything you can see.'}
   accounts.initialize()
   const stopDeadlines=observeDeadlines()

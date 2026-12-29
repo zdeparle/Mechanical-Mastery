@@ -20,9 +20,11 @@ import {RepairProbe} from './Coach'
 import {TransferOption} from './Transfer'
 import {PaperAnalysis,purposes} from './PaperAnalysis'
 import {purposeLabel} from '../bank/blueprint'
+import {casebook,direct,relation} from '../recovery/cases'
 
 const address=(s:Sheet)=>'/session/'+s.id
 const backToLab=(path:string)=>safeRoute(path)&&/^\/(lab|challenge)\//.test(path)
+const backToNotebook=(path:string)=>safeRoute(path)&&(path==='/mistakes'||path.startsWith('/mistakes?'))
 const labels={lesson:'Lesson quiz',review:'Recall',transfer:'Application',placement:'Starting point',chapter:'Chapter test',cumulative:'Cumulative exam',repair:'Check the repair',mix:'Practice'}
 export function Session({id}:{id:string}){
   useVault()
@@ -76,7 +78,7 @@ function Desk({s}:{s:Sheet}){
   const graded=!!q.graded||q.reveal
   return <div className="page flow problem">
     <div className="between marks">
-      <Back href={s.returnTo.startsWith('/today/session?')&&safeRoute(s.returnTo)?s.returnTo:'/practice'}>Save & leave</Back>
+      <Back href={(s.returnTo.startsWith('/today/session?')&&safeRoute(s.returnTo))||backToNotebook(s.returnTo)?s.returnTo:'/practice'}>Save & leave</Back>
       <div className="row">
         <span className="mini">{labels[s.kind]}{testMode(s.kind)?' / Form '+s.form:''}</span>
         {s.deadline!==0&&<span className={'mono '+(remaining<60?'oxide':'')} role="timer">{stamp(remaining)} left</span>}
@@ -186,6 +188,9 @@ function PracticeSummary({s}:{s:Sheet}){
   const clean=rows.filter(r=>book[r.item.skill].eligible.some(x=>x.id===r.id))
   const result=score(rows)
   const back=s.returnTo&&safeRoute(s.returnTo)?s.returnTo:''
+  const notebook=s.kind==='repair'&&backToNotebook(back)
+  const ids=notebook?new Set(new URLSearchParams(s.origin.split('?')[1]).get('recheck')?.split('~')):undefined
+  const entries=ids?casebook(book).filter(e=>ids.has(e.a.id)):[]
   const resume=async()=>{
     try{
       const target=new URL(back,location.origin)
@@ -198,7 +203,21 @@ function PracticeSummary({s}:{s:Sheet}){
     <Tag>{s.title}</Tag><h1>What changed?</h1>
     <p className="lead">{clean.length} of {s.questions.length} correct on a fresh, unaided first attempt. {result.partial?result.partial+' with partial credit. ':''}{s.questions.some(q=>q.hints||q.reveal)?'You also used the coach. Keep those cases for another try.':''}</p>
     {s.questions.some((_,i)=>book[id].checkAgain?.question===questionId(s,i))&&<p className="inkline">Your review stays at the same interval. We’ll use a different problem on {calendarLabel(book[id].dueDay!)} so you can try it from memory.</p>}
-    {['review','repair','transfer'].includes(s.kind)&&<TransferOption skill={book[id]}/>}
+    {notebook&&entries.length>0&&<section className="stack-tight head-rule">
+      <h2 className="subhead">What this checked</h2>
+      {s.questions.map((q,i)=>{
+        const e=entries.find(r=>r.a.item.skill===q.item.skill)
+        if(!e)return null
+        const fresh=clean.some(a=>a.id===q.first?.id)
+        const related=!direct(relation(e.a,q.item))
+        const note=!fresh?'This response adds no independent success.':
+          related?'You solved a related problem. It checks a different decision.':
+          e.status==='checked'&&e.success?.id===q.first?.id?'This answer independently checked the earlier step.':
+          'The notebook compares this answer with the other checks on this step.'
+        return <p key={i}><strong>{titleFor(q.item.skill)}</strong> · {note}</p>
+      })}
+    </section>}
+    {['review','repair','transfer'].includes(s.kind)&&(!notebook||s.questions.length===1)&&<TransferOption skill={book[id]}/>}
     {s.brief?.question&&<section className="head-rule stack-tight"><h2 className="subhead">Compare the first two decisions</h2>
       <p>{s.brief.question}</p>
       <p>Read the two solutions below. What would you look for first if you met either machine again?</p></section>}
@@ -208,7 +227,7 @@ function PracticeSummary({s}:{s:Sheet}){
       {q.reasoning&&<p>{q.reasoning}</p>}
       <p>{book[q.item.skill].state}{book[q.item.skill].dueDay!==undefined?' · Next check '+calendarLabel(book[q.item.skill].dueDay!):''}</p>
     </Fold>)}</div>
-    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?'Continue the session':backToLab(back)?'Return to my setup':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
+    <div className="actions">{back&&back.startsWith('/session/')?<button className="primary" onClick={resume}>Try another version</button>:back?<Action href={back}>{back.startsWith('/today/session?')?'Continue the session':backToLab(back)?'Return to my setup':backToNotebook(back)?'Return to the notebook':'Return to the repair'}</Action>:s.kind==='lesson'?<Action href={'/lesson/'+id+'?step=reflect'}>Compare with my prediction</Action>:<Action href="/today">Return to my desk</Action>}
       {book[id].repair&&<Link href={'/repair/'+id}>Check the step I missed</Link>}
       <Link href="/practice">Choose more practice</Link>
     </div>

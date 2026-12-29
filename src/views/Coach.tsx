@@ -84,7 +84,7 @@ function Witness({probe:p}:{probe:Probe}){
   const {rig,settings,at,reading,warning}=value
   const takeToLab=()=>{
     const id=saveRun(p.skill,'Coach · '+reading.label,settings,{time:at,route:current()})
-    go('/lab/'+p.skill+'?run='+id+'&at=reading')
+    if(id)go('/lab/'+p.skill+'?run='+id+'&at=reading')
   }
   return <div className="stack-tight">
     <p><b>{reading.label}</b> · {digits(reading.value,reading.digits)} {reading.unit}</p>

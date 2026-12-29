@@ -1,0 +1,85 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '04-01',
+    connection: 'A moment arm is the shortest distance from the pivot to the line of force. Which trigonometric function gives it depends on where the angle starts.',
+    example: 'A line of force passes through the end of a 24 cm handle at 30° to the handle. How far is that line from the pivot at the other end?',
+    steps: [
+      'Drop a perpendicular from the pivot to the force line. The handle is the hypotenuse. The required side lies opposite the given angle.',
+      'In degree mode, sin(30°) = 0.5. The distance is 24 cm × 0.5 = 12 cm.',
+    ],
+    prompt: 'At the end of a 32 cm handle the pull is 30° away from perpendicular to the handle. Find the shortest distance from the pivot at the other end to the line of pull.',
+    unit: 'cm', answer: 32 * Math.cos(Math.PI/6), tolerance: 0.01, domain: 'positive',
+    range: [24, 32], scale: 'A nearly perpendicular pull uses most of the handle. Its moment arm cannot be longer than the handle.',
+    hint: 'The marked angle starts at the normal. Subtract it from a right angle before using sine.',
+    mistakes: [
+      [16, 'That sine treats the angle as measured from the handle. The reference line here is perpendicular to it.'],
+      [32, 'Full length applies exactly at a right angle to the handle. This pull is tilted away.'],
+    ],
+    solution: 'The acute angle to the handle is 90° − 30° = 60°. The arm is 32 cm × sin(60°) = 32 cm × cos(30°) ≈ 27.71 cm.',
+    verify: 'As the tilt from perpendicular goes to zero, the cosine tends to one and the full handle becomes available.',
+    reference: {label: 'Engineering Statics, moment of force', url: 'https://engineeringstatics.org/moment-of-force.html'},
+  },
+  {
+    id: '04-02',
+    connection: 'Two support readings can appear together in more than one equation. Adding or subtracting entire equations removes an unknown with matching coefficients.',
+    example: 'Two scales read A and B in newtons. Their sum is 90 N and A − B is 14 N. Find A.',
+    steps: [
+      'Add the equations. The terms +B and −B cancel, leaving 2A = 90 N + 14 N = 104 N.',
+      'Divide both sides by two. Scale A reads 52 N.',
+    ],
+    prompt: 'Two upward reactions L and R satisfy L + R = 360 N. A second reading gives L − R = 84 N. Take upward as positive. Find R.',
+    unit: 'N', answer: 138, tolerance: 0.01,
+    range: [120, 155], scale: 'Half the total is 180 N. The right reaction lies below that midpoint by about half the difference.',
+    hint: 'Subtract the entire second equation from the first. Use parentheses around L − R.',
+    mistakes: [
+      [222, 'Adding the equations isolates the left reaction. To keep R, make the two L terms cancel.'],
+      [276, 'The subtraction leaves R minus negative R. How many copies of the right reaction is that?'],
+    ],
+    solution: '(L + R) − (L − R) = 360 N − 84 N. Thus 2R = 276 N and R = 138 N.',
+    verify: 'The remaining reaction is 222 N. Their difference is 84 N with the left side larger, as specified.',
+    reference: {label: 'Engineering Statics, planar rigid body equilibrium', url: 'https://engineeringstatics.org/Chapter_05-2d-rigid-body-equilibrium.html'},
+  },
+  {
+    id: '04-03',
+    connection: 'The pitch of a straight truss member follows from its rise and horizontal run. Use the run of that member even if the drawing labels the whole span.',
+    example: 'A brace climbs 0.60 m over a horizontal run of 0.80 m. At what angle above horizontal does it sit?',
+    steps: [
+      'Its tangent is rise divided by run, 0.60 m ÷ 0.80 m = 0.75. The length units cancel.',
+      'Use inverse tangent in degree mode to recover the acute angle. arctan(0.75) ≈ 36.87°.',
+    ],
+    prompt: 'A roof peak sits directly above the midpoint of a level 6 m span and 2 m above it. Find the acute angle that the straight left rafter makes with the horizontal.',
+    unit: '°', answer: Math.atan(2/3)*180/Math.PI, tolerance: 0.01, domain: 'positive',
+    range: [25, 40], scale: 'The rise is less than the run, so the angle is below 45°. The rise is still well over half the run.',
+    hint: 'Trace just the left half of the roof. Which part of the full span lies below that rafter?',
+    mistakes: [
+      [Math.atan(1/3)*180/Math.PI, 'Using the entire span puts the peak over the far support. The peak here is centered.'],
+      [Math.atan(3/2)*180/Math.PI, 'Dividing run by rise gives the angle from vertical. Start at the horizontal.'],
+      [Math.atan(2/3), 'That reading fits radians. Append rad or switch the calculator to degrees.'],
+    ],
+    solution: 'The left rafter runs 6 m ÷ 2 = 3 m and rises 2 m. Its angle is arctan(2/3) ≈ 33.69°.',
+    verify: 'Multiplying the 3 m run by the tangent of the recovered angle gives the 2 m rise again.',
+    reference: {label: 'Engineering Statics, method of joints', url: 'https://engineeringstatics.org/method-of-joints.html'},
+  },
+  {
+    id: '04-04',
+    connection: 'Sliding and tipping use different limit equations. A fraction of a limit lets you compare them without comparing a force directly with a moment.',
+    example: 'A test reaches 60 N against a 100 N force limit and 45 N·m against a 60 N·m moment limit. Which fraction is larger?',
+    steps: [
+      'Divide each reading by its own limit. The force uses 60/100 = 60% and the moment uses 45/60 = 75%.',
+      'The moment has used the larger fraction. Only the ratios share a scale.',
+    ],
+    prompt: 'A stage test gives 126 N against a 180 N sliding limit and 204 N·m against a 240 N·m tipping limit. Both demands are positive. Which demand uses the larger fraction of its limit? Report that fraction as a percentage.',
+    unit: '%', answer: 85, tolerance: 0.01, domain: 'positive',
+    range: [75, 95], scale: 'The moment is above three quarters of its limit. The force is below three quarters. Neither demand reaches its limit.',
+    hint: 'Pair each demand with a limit in the same units. Convert the larger quotient to percent.',
+    mistakes: [
+      [70, 'That is the sliding fraction. Compare it with the tipping fraction before selecting the larger one.'],
+      [15, 'That is the unused fraction for tipping. The question asks for the part already used.'],
+    ],
+    solution: 'The sliding fraction is 126/180 = 0.70. The tipping fraction is 204/240 = 0.85. Tipping has reached 85% of its limit.',
+    verify: 'The tipping moment still has 36 N·m available, or 15% of its limit. This comparison describes the given loading only.',
+    reference: {label: 'Engineering Statics, slipping versus tipping', url: 'https://engineeringstatics.org/Chapter_09-slipping-vs--tipping.html'},
+  },
+] satisfies MathCase[]

@@ -1,0 +1,88 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '12-01',
+    connection: 'A drawing may give unequal allowances above and below a nominal size. Rewriting them about the interval midpoint keeps the same acceptable parts.',
+    example: 'A pin has nominal diameter 12 mm, with an upper allowance of +0.08 mm and a lower allowance of −0.02 mm. What symmetric callout gives the same limits?',
+    steps: [
+      'The limits are 11.98 and 12.08 mm. Their average is 12.03 mm.',
+      'The limits are 0.10 mm apart, so each is 0.05 mm from the center. The callout is 12.03 ± 0.05 mm.',
+    ],
+    prompt: 'A slide is dimensioned at 32 mm with deviations of +0.04 mm and −0.12 mm. What center dimension would preserve both endpoints if the tolerance were written with equal plus and minus values?',
+    unit: 'mm', answer: 31.96, tolerance: 0.001, domain: 'positive',
+    range: [31.90, 31.99], scale: 'The lower allowance is larger, so the midpoint must fall below nominal and above the lower limit.',
+    hint: 'Average the two signed deviations. Add that mean shift to the nominal dimension.',
+    mistakes: [
+      [32, 'That keeps the nominal value. Unequal allowances move the center of the allowed interval.'],
+      [0.08, 'That is half the interval width. The center is the dimension halfway between the endpoints.'],
+      [31.92, 'This uses the full sum of deviations as a shift. The center shifts by their average.'],
+    ],
+    solution: 'The lower limit is 31.88 mm and the upper limit is 32.04 mm. Their average is 31.96 mm.',
+    verify: 'Applying ±0.08 mm to 31.96 mm reproduces both drawing limits. This says nothing about which dimensions production favors.',
+    reference: {label: 'University of Washington, arithmetic tolerance stacks', url: 'https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7'},
+  },
+  {
+    id: '12-02',
+    connection: 'For a difference, the largest value of the part being subtracted produces the smallest result. Match endpoints by what they do to the gap.',
+    example: 'A slot spans 16.04 to 16.10 mm and a key spans 15.92 to 15.96 mm. If any pair can occur, what is the smallest gap?',
+    steps: [
+      'The gap is slot width minus key width. Select the narrowest slot and widest key.',
+      'Subtract opposite endpoints. The minimum gap is 16.04 mm − 15.96 mm = 0.08 mm.',
+    ],
+    prompt: 'A fixture opening can measure from 21.06 to 21.18 mm. Its insert can measure from 20.97 to 21.01 mm. Assuming every pair is possible, what is the greatest total clearance, defined as opening minus insert?',
+    unit: 'mm', answer: 0.21, tolerance: 0.001, domain: 'positive',
+    range: [0.18, 0.25], scale: 'The widest opening is a little under 21.2 mm and the narrowest insert is just below 21 mm. Their gap is close to two tenths of a millimeter.',
+    hint: 'Start with the widest opening. A larger subtracted dimension shrinks the result. Choose the insert that lets the gap grow.',
+    mistakes: [
+      [0.17, 'Pairing both upper endpoints gives the thickest insert. A thinner insert leaves more space.'],
+      [0.05, 'The narrowest opening and widest insert give the minimum. Swap both choices for the maximum.'],
+      [0.105, 'That splits the available space between two sides. The requested total spans both.'],
+    ],
+    solution: 'The largest clearance uses 21.18 mm minus 20.97 mm, giving 0.21 mm.',
+    verify: 'Adding the clearance to the narrowest insert reconstructs the widest opening. Correlated production limits could rule out this particular pair.',
+    reference: {label: 'University of Washington, arithmetic tolerance stacks', url: 'https://faculty.washington.edu/fscholz/DATAFILES/Rtolerancing/TOLSTACK.pdf#page=7'},
+  },
+  {
+    id: '12-03',
+    connection: 'A slicer counts complete extrusion paths. When a width must meet a minimum, rounding to the nearest integer can leave material missing.',
+    example: 'Each path adds exactly 0.40 mm of usable wall width. How many paths are needed for at least 1.70 mm?',
+    steps: [
+      'Divide the minimum width by width per path. The ratio is 1.70/0.40 = 4.25.',
+      'Take the ceiling, the smallest integer at least that large. Five paths give 2.00 mm while four give only 1.60 mm.',
+    ],
+    prompt: 'An ideal wall gains exactly 0.46 mm per complete path, with no overlap or edge correction. What is the minimum whole number of paths needed for at least 2.85 mm of width?',
+    unit: 'paths', answer: 7, tolerance: 0, domain: 'count',
+    range: [5, 8], scale: 'Each path adds just under half a millimeter. The wall needs close to three millimeters.',
+    hint: 'Compute the width available from the lower integer. Move up only if that width misses the minimum.',
+    mistakes: [
+      [6, 'Rounding to the nearest integer can undershoot. Multiply this path count by the width of one path.'],
+      [2.85/0.46, 'The quotient is a lower bound. The slicer in this example accepts whole paths only.'],
+      [8, 'That reaches the required width. Check whether one fewer path would also reach it.'],
+    ],
+    solution: 'The required count is at least 2.85/0.46 ≈ 6.196. Rounding upward gives 7 complete paths.',
+    verify: 'Six paths give 2.76 mm and seven give 3.22 mm. The real printed width would need measurement.',
+    reference: {label: 'Prusa Research, modeling with 3D printing in mind', url: 'https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135'},
+  },
+  {
+    id: '12-04',
+    connection: 'With zero fixed, only the slope can change. A least-squares fit chooses the slope that minimizes the sum of squared vertical errors.',
+    example: 'A zeroed sensor gives 170 and 380 ppm of strain at temperature rises of 10 and 20 K. Fit a line through the origin with equal weight on the two strain readings.',
+    steps: [
+      'For the numerator, pair each rise with its strain. The products sum to 10 × 170 + 20 × 380 = 9300 K·ppm.',
+      'Divide by the sum of squared rises, 10² + 20² = 500 K². The slope is 9300/500 = 18.6 ppm/K.',
+    ],
+    prompt: 'A simulated fixture gives 200 ppm strain at a 10 K rise and 720 ppm at a 30 K rise. Fit through zero with equal weight on strain errors. Find the slope by dividing the sum of rise times strain by the sum of squared rises.',
+    unit: 'ppm/K', answer: 23.6, tolerance: 0.01,
+    range: [20, 24], scale: 'The two readings individually suggest slopes of 20 and 24 ppm/K. A fit through zero should land between them.',
+    hint: 'Form two products, one for each reading. In the denominator square each temperature rise before adding.',
+    mistakes: [
+      [22, 'Averaging the individual slopes equally gives this value. Equal weight on strain errors gives the longer temperature interval more leverage.'],
+      [26, 'The line through the two readings has this slope, but it misses the fixed zero. Keep the intercept at zero.'],
+      [24, 'That uses the larger rise alone. Include both products and both squared rises.'],
+    ],
+    solution: 'The numerator is 10 × 200 + 30 × 720 = 23 600 K·ppm. The denominator is 10² + 30² = 1000 K². Their ratio is 23.6 ppm/K.',
+    verify: 'Observed minus fitted strains are −36 and +12 ppm. Multiplying by the corresponding rises gives equal and opposite terms. A fit to simulated readings still needs an independent physical check.',
+    reference: {label: 'NASA, Standard for Models and Simulations', url: 'https://standards.nasa.gov/standard/nasa/nasa-std-7009'},
+  },
+] satisfies MathCase[]

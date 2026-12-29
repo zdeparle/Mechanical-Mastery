@@ -1,0 +1,85 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '09-01',
+    connection: 'Temperature ratios in the ideal gas law need an absolute zero. A Celsius reading has a shifted origin, so convert each reading before dividing.',
+    example: 'A cylinder warms from 0°C to 20°C. What is the ratio of final to initial absolute temperature?',
+    steps: [
+      'Add 273.15 to each Celsius reading to get 273.15 K and 293.15 K.',
+      'The ratio is 293.15/273.15 ≈ 1.073. A zero Celsius reading is a perfectly usable starting temperature.',
+    ],
+    prompt: 'The gas in a piston warms from 25°C to 85°C. Convert both readings to kelvin by adding 273.15. Find final absolute temperature divided by initial absolute temperature.',
+    unit: 'ratio', answer: 358.15/298.15, tolerance: 0.001, domain: 'positive',
+    range: [1.1, 1.3], scale: 'The increase is about sixty kelvins on an initial temperature near three hundred. Expect an increase of about one fifth.',
+    hint: 'A temperature difference is unchanged by the offset, but a quotient depends on where its zero lies.',
+    mistakes: [
+      [3.4, 'That divides the two Celsius readings directly. Move both onto a scale that starts at absolute zero.'],
+      [60/298.15, 'That is the fractional increase. The requested numerator is the entire final temperature.'],
+    ],
+    solution: 'The endpoints are 298.15 K and 358.15 K. The kelvins cancel in 358.15/298.15 ≈ 1.201.',
+    verify: 'The ratio is greater than one, as warming requires. Multiplying the initial absolute temperature by it adds about 60 K.',
+    reference: {label: 'OpenStax University Physics II, ideal gas', url: 'https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas'},
+  },
+  {
+    id: '09-02',
+    connection: 'An isothermal work calculation uses a natural logarithm. Its input is a positive, unitless volume ratio. Swapping the two volumes reverses the sign.',
+    example: 'A volume increases from 2 L to 6 L. Evaluate the natural log of final volume over initial volume.',
+    steps: [
+      'Divide first. The liters cancel and leave 6/2 = 3.',
+      'The natural log asks which exponent on e gives that ratio. ln(3) ≈ 1.099. The expansion gives a positive value.',
+    ],
+    prompt: 'A piston compresses a gas from 1.8 L to 450 mL. A liter contains 1000 mL. Form the ratio of final volume to initial volume. What is its natural logarithm?',
+    unit: 'ratio', answer: Math.log(0.25), tolerance: 0.001,
+    range: [-1.6, -1.1], scale: 'The piston reduces volume to a quarter. Two halvings each contribute about −0.7 to the natural logarithm.',
+    hint: 'Put both volumes in milliliters. Keep the smaller final volume on top and use the ln key.',
+    mistakes: [
+      [Math.log(4), 'That sign would fit an expansion. Check which of the two volumes is in the numerator.'],
+      [Math.log10(0.25), 'A base-ten log gives this value. Use the logarithm with base e.'],
+      [0.25, 'The volume fraction is the input to the logarithm. One calculator operation remains.'],
+    ],
+    solution: 'The initial volume is 1800 mL. The ratio is 450/1800 = 0.25. Taking ln(0.25) gives about −1.386.',
+    verify: 'Exponentiating undoes the logarithm. Raising e to about −1.386 gives a quarter, consistent with compression.',
+    reference: {label: 'OpenStax University Physics II, first law', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics'},
+  },
+  {
+    id: '09-03',
+    connection: 'A state quantity returns to its starting value after a complete cycle. Its signed changes must add to zero even when heat and work cross the boundary.',
+    example: 'Stored energy changes by +30 J and then −12 J. What final change would restore the initial energy?',
+    steps: [
+      'After two legs the accumulated change is +30 J − 12 J = +18 J.',
+      'Choose the opposite change for the last leg. A change of −18 J returns the total to zero.',
+    ],
+    prompt: 'A cylinder returns to its starting state after four legs. Internal energy changes by −0.12 kJ, +45 J and −30 J in the first three. Using 1000 J per kilojoule, find the signed internal energy change on the fourth leg.',
+    unit: 'J', answer: 105, tolerance: 0.01,
+    range: [90, 120], scale: 'The first large drop is only partly offset by the next two legs together. The final change should restore roughly a hundred joules.',
+    hint: 'First express all changes in joules. The unknown must cancel the signed sum of the others.',
+    mistakes: [
+      [-105, 'That is the accumulated change after the first three legs. To restore the state, undo it.'],
+      [0, 'The full cycle has zero net change. The last leg alone must offset everything that came before.'],
+    ],
+    solution: 'The first leg changes energy by −120 J. The subtotal is −120 + 45 − 30 = −105 J. The last leg must contribute +105 J.',
+    verify: 'The four changes add to zero. That gives the last change in stored energy without determining heat and work separately.',
+    reference: {label: 'OpenStax University Physics II, first law', url: 'https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics'},
+  },
+  {
+    id: '09-04',
+    connection: 'Equal heat transfers at two reservoir temperatures carry different entropy changes. Dividing by the lower absolute temperature gives the larger magnitude.',
+    example: 'A hot reservoir at 500 K gives 150 J to a cold reservoir at 250 K. Both temperatures stay fixed. What is their combined entropy change?',
+    steps: [
+      'Heat entering a reservoir is positive. The hot reservoir changes by −150/500 = −0.3 J/K and the cold one by +150/250 = +0.6 J/K.',
+      'Multiply 150 J by the difference of reciprocal temperatures or add the two changes. Both give +0.3 J/K.',
+    ],
+    prompt: 'Two fixed-temperature reservoirs exchange 180 J directly from 450 K to 300 K, with no other transfers. Each entropy change equals signed heat received divided by absolute temperature. Find the combined entropy change.',
+    unit: 'J/K', answer: 0.2, tolerance: 0.001,
+    range: [0.1, 0.3], scale: 'The receiving reservoir gains a little over half a joule per kelvin. The hotter one loses a little less. Their sum should be positive and small.',
+    hint: 'Assign a minus sign to the donor’s heat. Divide each signed heat by its own temperature before adding.',
+    mistakes: [
+      [1.2, 'Dividing heat by the temperature difference combines the temperatures too early. Compute two separate quotients.'],
+      [1, 'Adding magnitudes treats both reservoirs as receivers. Which one actually loses heat?'],
+    ],
+    solution: 'The combined change is 180 J × [1/(300 K) − 1/(450 K)]. This gives +0.6 − 0.4 = +0.2 J/K.',
+    verify: 'The two energy changes cancel. The entropy changes would cancel too if both reservoirs had the same temperature.',
+    reference: {label: 'OpenStax University Physics II, entropy', url: 'https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy'},
+  },
+] satisfies MathCase[]

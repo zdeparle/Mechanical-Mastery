@@ -17,6 +17,7 @@ import {ConfidenceSelect} from '../ui/controls'
 import {Instrument,ModelNote,TableReadout,useBench,Inputs,ValueInput} from '../ui/rig'
 import {Preparation} from './Learn'
 import {Reading} from './Reading'
+import {MathPanel} from './MathReview'
 import './learn.css'
 
 const stages=['predict','try','explain','worked','practice','quiz','reflect'] as const
@@ -235,6 +236,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
         <Fold title="Review the example" whenOpened={()=>{patch({finishHint:true});see(id,'worked')}}><Example guide={g}/></Fold></div>
       <div className="stack"><Finish g={g} s={s} patch={patch}/>{next('quiz','Close notes & start quiz')}</div>
     </div>:step==='quiz'?<Action href={'/quiz/'+id}>Start the quiz</Action>:<Reflection g={g} s={s} patch={patch}/>}
+    {!read&&<MathPanel id={id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>}
     {surface.source==='calculator'&&<p className="inkline">These settings are shared with your calculator. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
     <div className="between head-rule"><div className="actions"><Link href={'/lab/'+id}>Free play</Link><Link href={'/watch/'+id}>Scene by scene</Link><Link href={'/reference/'+id}>Equation & calculator</Link></div>
     {!read&&<button className="link" onClick={()=>toggle(!showOpen)}>{showOpen?'Hide terms':'Terms in this lesson'}</button>}</div>

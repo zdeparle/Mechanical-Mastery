@@ -1,3 +1,4 @@
+import {validMath} from '../refresh/schema.js'
 import {validAssessment,validDecision} from '../design/schema.js'
 
 /** The import and sync boundaries share a positive list of record types.
@@ -113,6 +114,7 @@ function validValue(key:string,value:unknown):boolean{
       (v.origin===''||route(v.origin))&&(v.returnTo===''||route(v.returnTo))&&bool(v.review)&&list(v.questions,response,1,24)&&int(v.index,0,v.questions.length-1)
     case 'submit':return v.id===id&&times(v.at)&&list(v.rows,attempt,1,24)&&text(v.title)&&one(v.kind,'placement','chapter','cumulative')&&one(v.form,'A','B')&&bool(v.timed)&&optional(v.limitSeconds,x=>v.timed===true&&int(x,1,86400))&&one(v.reason,'submitted','expired')&&num(v.seconds,0)
     case 'answer':return v.id===id&&attempt(v)
+    case 'math':return skill(id)&&key==='math:'+id&&validMath(v)
     case 'units':return skill(id)&&Object.keys(v).length<=64&&Object.entries(v).every(([k,x])=>/^[io][.][a-z0-9_-]{1,40}$/i.test(k)&&text(x,60))
     case 'target':return skill(id)&&int(v.version,1,1)&&bool(v.custom)&&text(v.control,50)&&text(v.metric,50)&&text(v.target,100)&&text(v.trial,100)&&text(v.estimate,100)
     case 'run':return v.id===id&&skill(v.skill)&&text(v.title)&&settings(v.values)&&optional(v.note,text)&&optional(v.route,route)&&optional(v.failed,text)&&optional(v.time,x=>num(x,0,1))

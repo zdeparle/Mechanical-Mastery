@@ -8,6 +8,7 @@ import {skills,chapters} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
 import {article,parseHandbook,type Index} from '../src/course/handbook'
 import {Written} from './reading'
+import {mathTitles,loadMath} from '../src/refresh/catalog'
 import type {Manuscript} from '../media/types'
 
 const origin='https://mechanical-mastery.vercel.app'
@@ -62,8 +63,26 @@ for(const key of ['learn','lab','reference'] as const){
     </section>)}
   </>)
 }
+await page('/math','Math refreshers','Start with a worked calculation, then test a different case in any of the 48 lessons.',<>
+  <h1>Math refreshers</h1>
+  {chapters.map(c=><section className="stack head-rule" key={c.id}>
+    <h2>{c.name}</h2>{c.lessons.map(s=><a key={s.id} href={'/math/'+s.id}>{mathTitles[s.id]}</a>)}
+  </section>)}
+</>)
 for(const s of skills){
   const l=await getLesson(s.id)
+  const math=await loadMath(s.id)
+  await page('/math/'+s.id,math.title,math.connection,<>
+    <a href="/math">Math refreshers</a><h1>{math.title}</h1><p>{math.connection}</p>
+    <section className="stack"><h2>Worked example</h2><p>{math.example}</p>
+      <ol>{math.steps.map((line,i)=><li key={i}>{line}</li>)}</ol></section>
+    <section className="stack"><h2>Try it</h2><p>{math.prompt}</p>
+      <details className="fold"><summary>Hint</summary><p>{math.hint}</p></details>
+      <details className="fold"><summary>Solution</summary><p>{math.solution}</p><p>{math.verify}</p>
+        <a href={math.reference.url} rel="noreferrer">{math.reference.label}</a></details>
+    </section>
+    <a href={'/lesson/'+s.id+'/text'}>Read the lesson · {s.title}</a>
+  </>)
   handbook.push(article(l))
   const path='/lesson/'+s.id
   const name=s.id==='06-03'?'Night shoot':l.rig.title

@@ -8,6 +8,7 @@ import {drawCamera,type CameraOptions} from '../rigs/camera'
 import {Canvas,Fold,Journal,Mark,Modal,Slider,Tag,saveRun} from '../ui/base'
 import {ConfidenceSelect,Select,useTransport} from '../ui/controls'
 import {Roof,Studio} from './Studio'
+import {MathPanel} from './MathReview'
 import {CrossSection,Why} from './RailAnalysis'
 import './rail.css'
 
@@ -208,6 +209,7 @@ export function Rail(){
         <div className="between"><h2>{name}</h2><div className="row"><Mark id="06-03" title={name}/><Journal id="06-03" title={name}/></div></div>
         <p className="lead">A camera rides along a steel rail over a miniature city. At the center, the camera must stay within 0.50 mm of its unloaded height. The bar is the only one on set.</p>
         <Fold title="What does this model leave out?"><p>A pin and a roller support a uniform rail 1.000 m apart. A downward load of 100 N moves slowly between them. The steel has an elastic modulus of 200 GPa. We calculate a sequence of static positions. We neglect self-weight, torsion, shear deformation, friction and inertia. Two unloaded extensions keep the wheels on the track. A real carriage spreads its load, and driving it hard could start an oscillation.</p></Fold>
+        <MathPanel id="06-03" onOpen={()=>{if(tr.playing)tr.pause()}}/>
         <div className="actions">
           <Link href="/lesson/06-03/text">Read the worked lesson</Link>
           <Link href="/watch/06-03">Follow the demonstration</Link>
@@ -218,7 +220,7 @@ export function Rail(){
         </div>
         {!initial&&<div className="between">
           <button className="subtle" onClick={()=>confirm(true)}><RotateCcw size={17}/>Start another take</button>
-          <button className="subtle" onClick={()=>{saveRun('06-03','Night shoot · '+digits(x*1000,0)+' mm',{position:x,edge:+s.edge,magnification:s.mag,flip:+s.flip},{route:'/lesson/06-03'});report('Saved to Workshop')}}>{saved?<><Check size={18}/>{saved}</>:'Save this setup'}</button>
+          <button className="subtle" onClick={()=>{const id=saveRun('06-03','Night shoot · '+digits(x*1000,0)+' mm',{position:x,edge:+s.edge,magnification:s.mag,flip:+s.flip},{route:'/lesson/06-03'});report(id?'Saved to Workshop':'')}}>{saved?<><Check size={18}/>{saved}</>:'Save this setup'}</button>
         </div>}
       </section>
     </div>

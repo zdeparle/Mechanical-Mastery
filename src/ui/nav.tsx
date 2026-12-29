@@ -13,12 +13,20 @@ export function Logo(){
   </Link>
 }
 export const primary=[['today','Today'],['learn','Lessons'],['lab','Workshop'],['practice','Practice'],['progress','Progress']]
-export const more=[['reference','Equations & calculators'],['reference/glossary','Glossary'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
+export const more=[['reference','Equations & calculators'],['reference/glossary','Glossary'],['math','Math refreshers'],['notebook','Notes & clips'],['mistakes','Mistake notebook'],['projects','Design projects'],['settings','Settings & data'],['about','Method & privacy'],['status','Build log']]
 export function IndexList({close}:{close?:()=>void}){
   const [term,set]=useState('')
   const query=term.trim()
   const {value,error:indexError}=useHandbook(!!query)
   const matches=subjects(query,value)
+  const [titles,updateTitles]=useState<Record<string,string>>({})
+  useEffect(()=>{
+    if(!query||Object.keys(titles).length)return
+    let current=true
+    import('../refresh/catalog').then(data=>{if(current)updateTitles(data.mathTitles)}).catch(()=>{})
+    return ()=>{current=false}
+  },[!!query])
+  const mathMatches=query?Object.entries(titles).filter(([id,title])=>hits(title+' '+id,query)):[]
   const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
     ['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
   const links=primary.concat(more,query?tools:[]).filter(([,label])=>hits(label,query))
@@ -30,7 +38,10 @@ export function IndexList({close}:{close?:()=>void}){
       {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
       {links.map(([path,name])=><Link href={'/'+path} key={path} onClick={close}>{name}<ChevronRight size={17}/></Link>)}
       {matches.map(s=><div key={s.id}><Link href={'/lesson/'+s.id} onClick={close}><small>{s.id.replace('-','.')}</small> <span>{s.title}</span></Link>{query&&<Link className="mini" href={'/reference/'+s.id} onClick={close} aria-label={'Formula · '+s.title}>Formula</Link>}<Link href={'/lab/'+s.id} onClick={close} aria-label={'Lab · '+s.title}>Lab</Link></div>)}
-      {!matches.length&&!links.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
+      {mathMatches.map(([id,title])=><Link href={'/math/'+id} key={'math-'+id} onClick={close}>
+        <span><small>Math · {id.replace('-','.')}</small> {title}</span><ChevronRight size={17}/>
+      </Link>)}
+      {!matches.length&&!links.length&&!mathMatches.length&&<p>No entries match that search. Try one word or open the <Link href="/reference" onClick={close}>equation index</Link>.</p>}
     </div>
   </>
 }
@@ -73,7 +84,7 @@ export function Header(){
         {menu?<X size={23}/>:<><span className="mobile-menu"><Menu/></span>
         {section===''&&!db.get('journey')&&db.scope==='guest'?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
       </button>
-      {menu&&<nav className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button aria-haspopup="dialog" onClick={()=>{trigger.current?.focus();setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
+      {menu&&<nav tabIndex={-1} className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button aria-haspopup="dialog" onClick={()=>{trigger.current?.focus();setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
     </div>
     {search&&<Modal title="Index" close={()=>setSearch(false)}><IndexList close={()=>setSearch(false)}/></Modal>}
   </header>

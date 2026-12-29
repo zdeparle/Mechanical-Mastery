@@ -103,6 +103,7 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
   }
   function replay(){
     const key=run||saveRun(r.id,'Fault · '+title,target.values,{time:1,note:note.text.slice(0,1000)})
+    if(!key)return
     if(!run)patch({run:key})
     go('/lab/'+r.id+'?run='+key)
   }

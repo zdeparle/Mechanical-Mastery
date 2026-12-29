@@ -1,0 +1,86 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '11-01',
+    connection: 'Two heat paths in parallel see the same temperature difference. The heat each passes per kelvin is its conductance, the reciprocal of resistance.',
+    example: 'Two paths of 2 K/W and 6 K/W connect the same pair of surfaces in parallel. Find their combined resistance.',
+    steps: [
+      'Invert both resistances. The conductances add to 1/2 + 1/6 = 2/3 W/K.',
+      'Invert the sum to return to resistance. The combined value is 1.5 K/W.',
+    ],
+    prompt: 'Two independent heat paths connect the same hot and cold plates in parallel. Their constant resistances are 3 K/W and 12 K/W. What single resistance would pass the same total heat per second?',
+    unit: 'K/W', answer: 2.4, tolerance: 0.01, domain: 'positive',
+    range: [2, 3], scale: 'The easier path alone offers 3 K/W. The second path adds a little heat flow for the same temperature difference, lowering the combined resistance.',
+    hint: 'Add watts per kelvin for the two paths. Take the reciprocal once more to get kelvins per watt.',
+    mistakes: [
+      [15, 'Direct addition describes paths traversed one after the other. These two paths each span the entire temperature difference.'],
+      [5/12, 'This is the combined conductance. The requested resistance has reciprocal units.'],
+    ],
+    solution: 'The total conductance is 1/3 + 1/12 = 5/12 W/K. Its reciprocal is 12/5 = 2.4 K/W.',
+    verify: 'With a 12 K difference, the branches pass 4 W and 1 W. The combined 5 W gives 12 K ÷ 5 W = 2.4 K/W.',
+    reference: {label: 'MIT Unified Engineering, thermal resistance circuits', url: 'https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node118.html'},
+  },
+  {
+    id: '11-02',
+    connection: 'A fin tip runs cooler than its base. Fin efficiency weights the fin area by how much it contributes compared with an equally large surface at the base temperature.',
+    example: 'A fin exposes 60 cm² with efficiency 70%. What area at base temperature would contribute equally under the same airflow?',
+    steps: [
+      'Change the percentage to a dimensionless multiplier of 0.70.',
+      'The equivalent area is 0.70 × 60 cm² = 42 cm². Only the fin area receives that weight.',
+    ],
+    prompt: 'A cooler has 48 cm² of exposed bare base and 160 cm² of exposed fins. Fin efficiency is 75%. With a common convection coefficient, what total area at base temperature would transfer the same heat?',
+    unit: 'cm²', answer: 168, tolerance: 0.01, domain: 'positive',
+    range: [150, 190], scale: 'All the exposed base counts. The fins contribute roughly three quarters of their surface, bringing the sum well below the full geometric area.',
+    hint: 'Separate the exposed base from the fins. Multiply only the fin area by its efficiency before adding.',
+    mistakes: [
+      [156, 'Weighting the entire area also discounts the bare base. That surface is already at the reference temperature.'],
+      [208, 'The geometric area counts every fin patch at base temperature. The efficiency accounts for cooler fin regions.'],
+      [120, 'That is the contribution of the fins alone. The exposed base also transfers heat.'],
+    ],
+    solution: 'The fin contribution is 0.75 × 160 cm² = 120 cm². The exposed base adds 48 cm² for a total of 168 cm².',
+    verify: 'At full fin efficiency the total would be 208 cm². At zero efficiency only the 48 cm² base would count.',
+    reference: {label: 'BYU ME 340, fin performance and overall resistance', url: 'https://www.et.byu.edu/~vps/ME340/TABLES/3.6.3.pdf'},
+  },
+  {
+    id: '11-03',
+    connection: 'Net radiation depends on a difference of fourth powers of absolute temperatures. Divide both temperatures by the same reference before raising the ratios to a power.',
+    example: 'A surface is at 400 K and its surroundings at 200 K. What fraction of the surface’s fourth power remains after subtracting the surroundings’ fourth power?',
+    steps: [
+      'Measure both relative to the surface temperature. The ratios are 1 and 200/400 = 1/2.',
+      'The fraction is 1 − (1/2)⁴ = 15/16, or 93.75%. The scale in kelvins cancels.',
+    ],
+    prompt: 'A surface is at 375 K in surroundings at 300 K. Raise both temperatures to the fourth power. Subtract the cooler result from the hotter one. What percentage of the hotter result remains?',
+    unit: '%', answer: 59.04, tolerance: 0.01, domain: 'positive',
+    range: [50, 70], scale: 'The cooler temperature is four fifths of the hotter one. Its fourth power is a little under half as large.',
+    hint: 'Set the hotter value to one by dividing both temperatures by it. Raise the cooler fraction to the fourth power before subtracting.',
+    mistakes: [
+      [40.96, 'This is the cooler fourth power relative to the hotter one. The question asks for the difference that remains.'],
+      [0.16, 'Raising the temperature difference to the fourth power loses the separate contributions. Raise each temperature first.'],
+      [20, 'That percentage uses a linear temperature difference. Include all four factors in the cooler term.'],
+    ],
+    solution: 'The temperature ratio is 300/375 = 0.8. Squaring twice gives 0.64 and then 0.4096. The remaining fraction is 1 − 0.4096 = 0.5904, or 59.04%.',
+    verify: 'The remaining and subtracted fractions sum to 100%. Equal absolute temperatures would leave no difference.',
+    reference: {label: 'MIT Unified Engineering, ideal radiators', url: 'https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node134.html'},
+  },
+  {
+    id: '11-04',
+    connection: 'During exponential cooling, excess temperature above the surroundings decays toward zero. The thermometer itself approaches the surroundings temperature.',
+    example: 'A body cools from 70°C toward 20°C. If the excess decays exponentially, how many time constants pass before the thermometer reads 45°C?',
+    steps: [
+      'The excess falls from 50 to 25 kelvins, a fraction of 1/2.',
+      'For exponential decay that fraction equals e raised to minus the number of time constants. The count is −ln(1/2) ≈ 0.693.',
+    ],
+    prompt: 'A body starts at 86°C in a fixed 26°C room. Its excess above room temperature follows exponential decay with a 40 s time constant. The remaining fraction equals exp(−time / time constant). When will the body reach 41°C?',
+    unit: 's', answer: 40*Math.log(4), tolerance: 0.01, domain: 'positive',
+    range: [45, 65], scale: 'The excess falls to one quarter. That takes two halvings, each a little shorter than one time constant.',
+    hint: 'Subtract room temperature from both readings. Take the natural log of the final excess divided by the initial excess.',
+    mistakes: [
+      [-40*Math.log(41/86), 'That ratio would describe a room at zero Celsius. Use only the temperature above this room.'],
+      [-40*Math.log(4), 'The logarithm of a fraction is negative. Solve for elapsed time including the minus sign in the exponent.'],
+    ],
+    solution: 'Excess drops from 60 to 15 kelvins. The time is −40 s × ln(15/60) ≈ 55.45 s.',
+    verify: 'Two successive halvings take the excess from 60 to 30 to 15 kelvins. Restoring the room temperature gives 41°C.',
+    reference: {label: 'BYU ME 340, lumped capacitance and Biot number', url: 'https://www.et.byu.edu/~vps/ME340/TABLES/5.1.pdf'},
+  },
+] satisfies MathCase[]

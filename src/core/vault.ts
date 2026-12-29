@@ -1,6 +1,7 @@
 import {useCallback,useSyncExternalStore} from 'react'
 import type {Dispatch,SetStateAction} from 'react'
-import {newer,validEntry,validKey} from './records'
+import {newer,transferable,validKey} from './records'
+import {decodeJournal,hold,incoming,isHeld,rescueCopy,storedRow,type Held} from './localRecords'
 import type {Entry,Archive} from './records'
 
 const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
@@ -18,7 +19,7 @@ const storage={
   scan(prefix:string){const rr:string[]=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))rr.push(k)}}catch{/* IDB may still work. */}return rr}
 }
 type Subscriber=()=>void
-export type Stored={path:string,record:Entry,pending:boolean}
+export type {Stored} from './localRecords'
 const req=<T>(r:IDBRequest<T>)=>new Promise<T>((ok,fail)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error)})
 function openDb(){
   return new Promise<IDBDatabase>((ok,fail)=>{
@@ -34,6 +35,19 @@ function openDb(){
 }
 export class Vault{
   private records=new Map<string,Entry>()
+  private held=new Map<string,Held>()
+  get setAside(){return this.held.size}
+  recovery(){return rescueCopy(this.scope,[...this.held.values()])}
+  // Incompatible rows stay put. If a valid edit ever needs the same key,
+  // preserve the old data on this device before writing its replacement.
+  private retain(row:Held){
+    this.held.set(row.source+':'+row.path,row)
+  }
+  private rememberError(source:Held['source'],path:string,raw:unknown){
+    const saved=source==='journal'&&typeof raw==='string'?decodeJournal(raw):raw
+    if(isHeld(this.scope,path,saved)){this.retain(saved);return}
+    this.held.set(source+':'+path,hold(this.scope,uid(),source,path,raw))
+  }
   private listeners=new Set<Subscriber>()
   private version=0
   private evidenceVersion=0
@@ -41,7 +55,7 @@ export class Vault{
   evidenceSnapshot=()=>this.evidenceVersion
   sheetSnapshot=()=>this.sheetVersion
   private resetIndex(){
-    this.records.clear();this.pending.clear()
+    this.records.clear();this.pending.clear();this.held.clear()
     this.evidenceVersion++;this.sheetVersion++
   }
   private db?:IDBDatabase
@@ -77,7 +91,7 @@ export class Vault{
       this.channel.onmessage=({data})=>{
         if(data?.id===this.id)return
         if(data?.switch){this.onScope?.();return}
-        if(data.scope!==this.scope||!validEntry(data.record))return
+        if(!incoming(this.scope,data))return
         if(this.accept(data.record,data.pending,data.authoritative))this.notify()
       }
     }
@@ -85,10 +99,8 @@ export class Vault{
       if(event.key===scopeKey&&event.newValue!==this.scope)this.onScope?.()
       const prefix=fallback+this.scope+'/'
       if(!event.key?.startsWith(prefix)||!event.newValue)return
-      try{
-        const data=JSON.parse(event.newValue)
-        if(validEntry(data.record)&&this.accept(data.record,data.pending,data.authoritative))this.notify()
-      }catch{/* Ignore another browser's damaged journal. */}
+      const data=decodeJournal(event.newValue)
+      if(storedRow(this.scope,event.key.slice(fallback.length),data)&&this.accept(data.record,data.pending,data.authoritative))this.notify()
     })
     this.notify()
   }
@@ -97,14 +109,21 @@ export class Vault{
     const prefix=scope+'/'
     if(this.db){
       const tx=this.db.transaction('entries','readonly')
-      const rows=await req<Stored[]>(tx.objectStore('entries').getAll(IDBKeyRange.bound(prefix,prefix+'\uffff')))
-      for(const row of rows)if(validEntry(row.record))this.accept(row.record,row.pending)
+      const rows=await req<{path:string}[]>(tx.objectStore('entries').getAll(IDBKeyRange.bound(prefix,prefix+'\uffff')))
+      if(this.scope!==scope)return
+      for(const row of rows){
+        if(typeof row?.path!=='string'||!row.path.startsWith(prefix))continue
+        if(storedRow(scope,row.path,row))this.accept(row.record,row.pending)
+        else this.rememberError('database',row.path,row)
+      }
     }
     for(const key of storage.scan(fallback+prefix)){
-      try{
-        const row=JSON.parse(storage.get(key)??'')
-        if(validEntry(row.record)&&this.accept(row.record,row.pending,row.authoritative)&&this.db)this.persist(row.record,row.pending,row.authoritative,false)
-      }catch{/* Leave a recoverable journal untouched. */}
+      const raw=storage.get(key)
+      if(raw===null)continue
+      const path=key.slice(fallback.length)
+      const row=decodeJournal(raw)
+      if(!storedRow(scope,path,row)){this.rememberError('journal',path,raw);continue}
+      if(this.accept(row.record,row.pending,row.authoritative)&&this.db)this.persist(row.record,row.pending,row.authoritative,false)
     }
   }
   async switchTo(scope:string,forgetPrevious=false){
@@ -149,7 +168,17 @@ export class Vault{
     const row={path:scope+'/'+e.key,record:e,pending,authoritative}
     const journal=fallback+row.path
     const backup=JSON.stringify(row)
-    const saved=storage.set(journal,backup)
+    const old=storage.get(journal)
+    let protectedOld=true
+    if(old!==null&&!storedRow(scope,row.path,decodeJournal(old))){
+      const kept=hold(scope,uid(),'journal',row.path,old)
+      protectedOld=storage.set(fallback+kept.path,JSON.stringify(kept))
+      if(protectedOld){
+        this.held.delete('journal:'+row.path)
+        this.retain(kept)
+      }
+    }
+    const saved=protectedOld&&storage.set(journal,backup)
     if(broadcast)this.channel?.postMessage({id:this.id,scope,record:e,pending,authoritative})
     if(!this.db){
       if(!saved)this.problem='Your browser has no storage space left. Export your work now.'
@@ -160,12 +189,27 @@ export class Vault{
       const tx=db.transaction('entries','readwrite')
       const st=tx.objectStore('entries')
       const read=st.get(row.path)
+      let kept:Held|undefined
       read.onsuccess=()=>{
-        const existing=read.result as Stored|undefined
-        if(!existing||newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&e.key.startsWith('submit:')))st.put(row)
+        const existing:unknown=read.result
+        if(existing===undefined)st.put(row)
+        else if(!storedRow(scope,row.path,existing)){
+          // One transaction guarantees a failed backup cannot erase the original.
+          kept=hold(scope,uid(),'database',row.path,existing)
+          st.add(kept)
+          st.put(row)
+        }else if(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&e.key.startsWith('submit:')))st.put(row)
         else if(scope===this.scope&&this.accept(existing.record,existing.pending))this.notify()
       }
-      tx.oncomplete=()=>{if(storage.get(journal)===backup)storage.remove(journal);resolve()}
+      tx.oncomplete=()=>{
+        if(saved&&storage.get(journal)===backup)storage.remove(journal)
+        if(kept&&scope===this.scope){
+          this.held.delete('database:'+row.path)
+          this.retain(kept)
+          this.notify()
+        }
+        resolve()
+      }
       tx.onabort=tx.onerror=()=>reject(tx.error)
     }).catch(()=>{
       if(!saved){this.problem='Autosave failed. Export your progress before leaving the page.';this.notify()}
@@ -179,6 +223,11 @@ export class Vault{
     if(key.startsWith('submit:')&&prev)return false
     const e={key,rev:uid(),at:Math.max(clock(),(prev?.at??0)+1),value}
     const pending=this.scope!=='guest'
+    if(!transferable(e)){
+      const message='This edit could not be saved. Your previous entry is still available. Check the values or export your work.'
+      if(this.problem!==message){this.problem=message;this.notify()}
+      return false
+    }
     if(!this.accept(e,pending))return false
     this.persist(e,pending);this.notify()
     if(pending)this.onDirty?.()
@@ -188,7 +237,7 @@ export class Vault{
     let count=0
     const pending=!server&&this.scope!=='guest'
     for(const e of entries){
-      if(!validEntry(e)||!this.accept(e,pending,server))continue
+      if(!transferable(e)||!this.accept(e,pending,server))continue
       this.persist(e,pending,server);count++
     }
     if(count){this.notify();if(pending)this.onDirty?.()}

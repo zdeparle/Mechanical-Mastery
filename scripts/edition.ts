@@ -3,6 +3,8 @@ import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {getLesson} from '../src/course/book'
 import {targets} from '../src/course/targets'
+import {loadMath} from '../src/refresh/catalog'
+import {cases,inspectChange,tryCondition} from '../src/inspection/inspect'
 import {evaluate,goal} from '../src/design/evaluate'
 import {conditions,margins} from '../src/design/conditions'
 import type {Rig} from '../src/rigs/types'
@@ -62,7 +64,10 @@ export async function edition(id:string){
     response:error.answer,clue:error.clue
   }))))
   const evidence='tests/guides/'+(['01','04','06'].includes(chapter)?'lead':chapter)+'.test.ts'
+  const initial=inspectChange(rig)
+  const inspection={initial,conditions:cases[id].conditions.map(condition=>({condition,trial:tryCondition(rig,initial,condition)}))}
   const data={
+    math:await loadMath(id),inspection,
     schema:1,id,course:lesson.version,title:lesson.title,
     objective:lesson.objective,prerequisites:lesson.prerequisites,
     instruction:lesson.instructions,decision:lesson.decision,guide,stepChecks:stepChecks(id),
@@ -79,7 +84,7 @@ export async function edition(id:string){
       questionSource:'src/bank/ch'+chapter+'.ts',scriptSource:'media/episodes/'+id+'.ts',
       calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',faultSource:'src/course/faults.ts',
       designSources:rig.challenge?['src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
-      numericalTests:[evidence,...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
+      numericalTests:[evidence,'tests/refresh/numerical.test.ts','tests/inspection/equations.test.ts',...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
     approval:{status:lesson.approval,humanReviewer:null,externalEngineeringApproval:false}
   }
   return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16)}

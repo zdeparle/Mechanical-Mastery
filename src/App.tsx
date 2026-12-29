@@ -13,6 +13,7 @@ const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
 const Bracket=lazy(()=>import('./views/RailAnalysis').then(m=>({default:m.Bracket})))
 
 const Lab=lazy(()=>import('./views/Lab').then(m=>({default:m.Lab})))
+const MathReview=lazy(()=>import('./views/MathReview').then(m=>({default:m.MathReview})))
 const Learn=lazy(()=>import('./views/Learn').then(m=>({default:m.Learn})))
 const Lesson=lazy(()=>import('./views/Lesson').then(m=>({default:m.Lesson})))
 const Fault=lazy(()=>import('./views/Fault').then(m=>({default:m.Fault})))
@@ -36,7 +37,7 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   }
   render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
 }
-const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',math:'Math refreshers',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
 export function Missing(){
   return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
 }
@@ -50,6 +51,7 @@ function Page(){
   if(section==='harder'&&id==='06-03'&&!mode)return <Bracket/>
   if(section==='index'&&!id)return <div className="page narrow stack"><Tag>Mechanical Mastery</Tag><h1>Index</h1><IndexList/></div>
   if(section==='lab'&&(!id||skillFor(id))&&!mode||section==='challenge'&&skillFor(id)&&id.endsWith('-04')&&!mode)return <Lab id={id} challenge={section==='challenge'}/>
+  if(section==='math'&&(!id||skillFor(id))&&!mode)return <MathReview id={id}/>
   if(section==='learn'&&['','foundations','map'].includes(id)&&!mode)return <Learn/>
   if(section==='lesson'&&skillFor(id)&&['','text'].includes(mode))return <Lesson id={id} read={mode==='text'}/>
   if(!mode&&(['exam','placement','practice','mix'].includes(section)&&!id||['quiz','review','repair'].includes(section)&&skillFor(id)||section==='test'&&skillFor(id+'-01')||section==='session'&&/^[A-Za-z0-9_-]{8,90}$/.test(id)))return <Practice/>
@@ -102,6 +104,9 @@ export function App(){
   if(db.scope!=='guest'&&access.user?.id!==db.scope)return <main><Loader label="Opening your saved workspace…"/></main>
   return <>
     <Header/>
+    {db.setAside>0&&section!=='settings'&&<p className="sheet" role="status">
+      {db.setAside===1?'One saved entry needs attention.':db.setAside+' saved entries need attention.'} Your other work is available. <Link href="/settings#data">Review saved data</Link>
+    </p>}
     {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}
     <main id="content" ref={main} tabIndex={-1}>
       <PageBoundary key={db.scope+url.split('#')[0]}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>

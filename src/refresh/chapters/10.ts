@@ -1,0 +1,85 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '10-01',
+    connection: 'A vented gauge reports pressure relative to the surrounding air. Atmospheric pressure is the offset between its zero and the absolute scale.',
+    example: 'A local barometer reads 98 kPa absolute. A pipe gauge reads +15 kPa. What is the absolute pipe pressure?',
+    steps: [
+      'At zero gauge pressure the pipe would already be at 98 kPa absolute.',
+      'Add the signed gauge reading to that baseline. The result is 98 kPa + 15 kPa = 113 kPa absolute.',
+    ],
+    prompt: 'Local atmospheric pressure is 99 kPa absolute. An inlet gauge referenced to that air reads −8500 Pa. Find the absolute inlet pressure in kPa. Use 1000 Pa per kPa.',
+    unit: 'kPa', answer: 90.5, tolerance: 0.01, domain: 'positive',
+    range: [85, 95], scale: 'Atmospheric pressure is near a hundred kilopascals. The inlet sits a little under ten kilopascals below it.',
+    hint: 'Convert the signed gauge reading to kilopascals. A negative gauge reading puts the inlet below the air pressure.',
+    mistakes: [
+      [107.5, 'Adding the size of the drop moves the inlet pressure above atmospheric. Keep the original gauge sign.'],
+      [-8.5, 'That is still a pressure relative to the room. Shift to the absolute zero by adding the local atmospheric pressure.'],
+    ],
+    solution: 'The gauge reads −8500 Pa ÷ 1000 Pa/kPa = −8.5 kPa. The absolute pressure is 99 kPa + (−8.5 kPa) = 90.5 kPa.',
+    verify: 'Subtracting local atmospheric pressure from the absolute reading returns the negative gauge pressure.',
+    reference: {label: 'OpenStax University Physics I, fluids and pressure', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure'},
+  },
+  {
+    id: '10-02',
+    connection: 'A branch meter might display liters per minute while a collection test counts milliliters each second. Convert the volume and the clock in opposite directions.',
+    example: 'A steady stream delivers 1.2 L/min. How many milliliters pass in a second?',
+    steps: [
+      'In one minute, 1.2 L is 1200 mL. The volume unit got smaller so its count grew.',
+      'Share the 1200 mL over 60 s. The rate is 20 mL/s.',
+    ],
+    prompt: 'A steady coolant branch fills a measuring cup at 75 mL/s. Express this flow in liters per minute. Use 1000 mL per liter and 60 s per minute.',
+    unit: 'L/min', answer: 4.5, tolerance: 0.01, domain: 'positive',
+    range: [3, 6], scale: 'A rate between 50 and 100 mL each second fills several one-liter bottles in a minute.',
+    hint: 'Find the volume collected in a whole minute first. Convert that volume to liters.',
+    mistakes: [
+      [0.075, 'That is the volume in liters for one second. The target clock interval contains sixty of those seconds.'],
+      [4500, 'That is the milliliter count per minute. Change its volume unit to liters.'],
+    ],
+    solution: 'In 60 s the stream delivers 75 × 60 = 4500 mL. Dividing by 1000 mL/L gives 4.5 L each minute, or 4.5 L/min.',
+    verify: 'Ten seconds would collect 750 mL. Six such cups make 4.5 L.',
+    reference: {label: 'OpenStax University Physics I, fluid dynamics', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics'},
+  },
+  {
+    id: '10-03',
+    connection: 'Velocity head uses speed squared. When two speeds are close, a difference of squares is easy to check as a small difference times a sum.',
+    example: 'Two speeds are 2.1 and 1.9 m/s. Find the first speed squared minus the second speed squared.',
+    steps: [
+      'Use the identity a² − b² = (a − b)(a + b). The difference is 0.2 m/s and the sum is 4.0 m/s.',
+      'Multiplying gives 0.8 m²/s². Squaring just the difference would miss the sum.',
+    ],
+    prompt: 'Speed falls from 3.2 to 2.8 m/s. The signed change in velocity head is the final speed squared minus the initial speed squared, divided by twice gravity. Use g = 10 m/s² for this estimate. Find the change in meters.',
+    unit: 'm', answer: -0.12, tolerance: 0.001,
+    range: [-0.16, -0.08], scale: 'The speed falls by less than half a meter per second. Multiplying that small change by the sum and dividing by twice gravity gives a drop on the scale of a tenth of a meter.',
+    hint: 'Form final minus initial and final plus initial. Multiply those two quantities before dividing by twice gravity.',
+    mistakes: [
+      [0.008, 'The square of a difference is always nonnegative. The difference of squares can go below zero when speed falls.'],
+      [-0.24, 'The numerator looks consistent with the decrease. The denominator needs twice the gravitational acceleration.'],
+    ],
+    solution: 'The change in squared speed is (2.8 − 3.2)(2.8 + 3.2) = −2.4 m²/s². Divide by 20 m/s² to leave −0.12 m.',
+    verify: 'The final and initial velocity heads are 0.392 m and 0.512 m. Their difference is negative. This term alone does not measure the pipe loss.',
+    reference: {label: 'OpenStax University Physics I, Bernoulli’s equation', url: 'https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation'},
+  },
+  {
+    id: '10-04',
+    connection: 'At a trial flow, subtract the required head from the pump head. This signed gap is a residual. A sign change brackets a crossing of continuous curves.',
+    example: 'A continuous, strictly falling residual is +0.6 m at 4 L/min, +0.1 m at 5 L/min and −0.4 m at 6 L/min. Which adjacent readings contain its zero?',
+    steps: [
+      'The residual stays positive at the first two readings. The last pair has opposite signs.',
+      'The zero lies between 5 and 6 L/min. The midpoint, 5.5 L/min, is the next trial for bisection.',
+    ],
+    prompt: 'Pump head minus required head falls continuously and strictly with flow. It equals +1.4 m at 8 L/min, −0.2 m at 10 L/min and −1.6 m at 12 L/min. Bisect the tightest bracket from these readings. What flow should you try next?',
+    unit: 'L/min', answer: 9, tolerance: 0.01, domain: 'positive',
+    range: [8, 10], scale: 'Only the first two flows give residuals of opposite sign. The next midpoint must be inside their interval.',
+    hint: 'First discard the end of the range that shares a sign with the middle reading. Average the remaining flow values.',
+    mistakes: [
+      [10, 'That bisects the original range. The middle reading already tells you which half to keep.'],
+      [9.75, 'A straight line through the two residuals crosses here. Bisection asks for the midpoint regardless of the residual sizes.'],
+      [11, 'Both ends of that half have negative residuals. Keep opposite signs at the ends.'],
+    ],
+    solution: 'Residuals change sign between 8 and 10 L/min. The midpoint is (8 + 10)/2 = 9 L/min.',
+    verify: 'This is a trial flow. Only a new residual reading can show which part of the bracket to keep next or whether the zero has been found.',
+    reference: {label: 'Purdue ME 308, pump operating point', url: 'https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/Pumps_OperatingPoint_Reading.pdf'},
+  },
+] satisfies MathCase[]

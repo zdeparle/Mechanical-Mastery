@@ -1,3 +1,4 @@
+import {PreviousScores} from './PreviousScores'
 import {AccountPanel} from '../account/Panel'
 import {useState,useRef} from 'react'
 import {useVault,usePrefs,useSaved,defaults,vault} from '../core/vault'
@@ -9,10 +10,13 @@ import {Modal,Tag} from '../ui/base'
 import {Select} from '../ui/controls'
 
 export function downloadArchive(){
-  const data=JSON.stringify(vault.export())
+  downloadFile(vault.export(),'mechanical-mastery')
+}
+function downloadFile(contents:unknown,name:string){
+  const data=JSON.stringify(contents)
   const url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
   const a=document.createElement('a')
-  a.href=url;a.download='mechanical-mastery-'+new Date().toISOString().slice(0,10)+'.json'
+  a.href=url;a.download=name+'-'+new Date().toISOString().slice(0,10)+'.json'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
@@ -30,12 +34,24 @@ function DataPanel(){
     }catch(e){warn(e instanceof SyntaxError?'That file is not readable JSON. Your saved work is unchanged.':e instanceof Error?e.message:'The file couldn’t be read.')}
     finally{if(file.current)file.current.value=''}
   }
+  const recover=()=>{
+    const file=db.recovery()
+    if(file.entries.length)downloadFile(file,'mechanical-mastery-local-recovery')
+    const saved=file.entries.length
+    say('Recovery file · '+saved+' '+(saved===1?'entry':'entries')+(file.omitted?' · '+file.omitted+' excluded because the data or profile could not be verified.':'.'))
+  }
   const clear=async()=>{
     try{await db.clear();ask(false);say('Guest progress cleared on this device.')}
     catch{warn('We couldn’t clear the data. Close other tabs and try again.')}
   }
   return <section className="stack head-rule" id="data">
     <h2>Your data</h2>
+    {db.setAside>0&&<section className="stack-tight inkline">
+      <h3>Saved entries that couldn’t open · {db.setAside}</h3>
+      <p>These entries may be damaged or from a different edition. They stay in this browser, separate from your progress, normal export and account sync.</p>
+      <p>Save a private recovery file before clearing local data. It contains the original text where readable. Keep it for inspection or a later repair. This file can’t be imported as progress.</p>
+      <button className="link" onClick={recover}>Download recovery file</button>
+    </section>}
     <p>Save an export before clearing this browser or changing devices. It contains answers, notes and settings. Keep it somewhere private.</p>
     <div className="actions">
       <button className="secondary" onClick={downloadArchive}>Export my work</button>
@@ -50,6 +66,7 @@ function DataPanel(){
     </div></Modal>}
     {reset&&<Modal title="Clear guest work?" close={()=>ask(false)}><div className="stack">
       <p>This removes your guest notes, settings, test answers and progress from this browser. Keep a copy if you’ll need to undo it.</p>
+      {db.setAside>0&&<p>This will also remove the entries set aside for recovery. <button className="link" onClick={recover}>Download recovery file</button></p>}
       <div className="actions"><button className="primary" onClick={downloadArchive}>Export first</button><button className="link" onClick={clear}>Clear guest data</button><button className="link" onClick={()=>ask(false)}>Cancel</button></div>
     </div></Modal>}
   </section>
@@ -74,6 +91,7 @@ export function Settings(){
       <div className="flow">
         <AccountPanel/>
         <DataPanel/>
+        <PreviousScores/>
         <Link href="/status">Check this edition</Link>
       </div>
     </div>

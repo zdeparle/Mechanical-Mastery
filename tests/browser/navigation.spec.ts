@@ -31,7 +31,9 @@ test('Search takes focus on request, closes to its trigger and leaves printable 
 })
 
 test('Keyboard users can leave the phone menu or open the index without losing their place',async({page,browserName})=>{
-  await page.setViewportSize({width:360,height:800})
+  // The navigation overflows here. Firefox can add a tab stop on a
+  // scrollable container, even with focusable child links.
+  await page.setViewportSize({width:360,height:600})
   await page.goto('/practice')
   const button=page.getByRole('button',{name:/Account and workshop menu/i})
   const menu=page.getByRole('navigation',{name:'All areas'})

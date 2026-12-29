@@ -8,6 +8,7 @@ import type {LessonRecord} from '../course/book'
 import {useBench,ModelNote} from '../ui/rig'
 import {surfaceFor} from '../core/surfaces'
 import {Measure} from './Measure'
+import {MathPanel} from './MathReview'
 import {GoalSeek} from './GoalSeek'
 import {Action,Back,Fold,Mark,Journal,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
@@ -31,6 +32,7 @@ function Calculator({l}:{l:LessonRecord}){
           <Action href={surface.guided('explain')}>Follow the explanation</Action><Link href={'/lesson/'+l.id+'/text'}>Read the example</Link>
         </div>
         {l.guide&&<Fold title="Terminology">{l.guide.glossary.map(([term,d])=><p key={term}><b>{term}</b> · {d}</p>)}</Fold>}
+        <MathPanel id={r.id} onOpen={()=>{if(b.playback.playing)b.playback.pause()}}/>
         <GoalSeek b={b}/>
       </article>
       <div className="flow">
@@ -52,7 +54,7 @@ function ReferenceIndex({glossary}:{glossary:boolean}){
   return <div className="page narrow flow">
     <Tag>Handbook</Tag>
     <h1>{glossary?'Glossary':'Equations & calculators'}</h1>
-    <div className="actions"><Link href={glossary?'/reference':'/reference/glossary'}>{glossary?'Use the calculators':'Look up a term'}</Link><Link href="/learn">Course guide</Link></div>
+    <div className="actions"><Link href={glossary?'/reference':'/reference/glossary'}>{glossary?'Use the calculators':'Look up a term'}</Link><Link href="/math">Math refreshers</Link><Link href="/learn">Course guide</Link></div>
     <label className="line-search"><Search size={20}/><input type="search" aria-label={glossary?'Search glossary':'Find equations'} value={q} onChange={e=>set(e.target.value)} placeholder="Moment, heat, force…"/></label>
     {(glossary?!terms.length:!results.length)&&<p>No entries match. <button className="link" onClick={()=>set('')}>Clear search</button></p>}
     {glossary?<dl className="term-list flow">{terms.map(({id,t,d},index)=><div className="stack-tight head-rule" key={id+t+index}>

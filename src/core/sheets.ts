@@ -2,11 +2,14 @@ import {floorTime} from './testTime'
 import {selectPractice,type PracticeBrief} from './practice'
 import {isPracticeSlot} from '../bank/blueprint'
 import {chapters,skills,skillFor,titleFor} from '../course/catalog'
-import {getItem,grade,scenarioId,setupId,setupIds} from '../bank'
+import {answerText,getItem,grade,scenarioId,setupId,setupIds} from '../bank'
 import type {Answer,Item,Slot,Form,Grade} from '../bank/types'
-import {attempted,reviewChoices,dayAt} from './study'
+import {attempted,exposed,reviewChoices,dayAt} from './study'
 import type {Activity,Attempt,Book,Confidence,Submission} from './study'
-export type Request={skill:string,slot:Slot,form?:Form,alternatives?:Slot[]}
+/** A transient preference for an existing case. The sheet saves the actual
+ * generated Item, never the preference or a caller-supplied question. */
+export type RecheckHint={seed:number,form:Form}
+export type Request={skill:string,slot:Slot,form?:Form,alternatives?:Slot[],recheck?:RecheckHint}
 export type Plan={kind:Activity,title:string,minutes:number,form:Form,items:Request[],timed:boolean,origin?:string,brief?:PracticeBrief,mystery?:boolean,returnTo?:string}
 export type Response={
   item:Item,answer:Answer,confidence:Confidence,flag:boolean,unsure:boolean,
@@ -123,6 +126,34 @@ export const validate=(q:Response):Grade=>grade(q.item,q.unsure?initialAnswer(q.
 export function duplicates(item:Item,history:Attempt[]){
   return history.some(a=>a.item.id===item.id&&(attempted(a)||a.hints||a.reveal)&&scenarioId(a.item)===scenarioId(item))
 }
+const learningSlot=(slot:Slot)=>isPracticeSlot(slot)||slot==='transfer'
+const cycle=20
+
+// Only prefer a familiar setup if the actual answer has to change. Option
+// identifiers can be shuffled, so compare their meanings. For quantities
+// and designs an alternative valid answer may also satisfy the new limits.
+function reusableAnswer(from:Item,to:Item) {
+  if(from.kind!==to.kind)return false
+  if((from.kind==='multi'||from.kind==='fbd')&&(to.kind==='multi'||to.kind==='fbd')){
+    const picked=(m:typeof from)=>m.choices.filter(c=>m.key.includes(c.id)).map(c=>c.label).sort()
+    return JSON.stringify(picked(from))===JSON.stringify(picked(to))
+  }
+  if('choices' in from)return answerText(from,from.key)===answerText(to,to.key)
+  return grade(to,from.key).correct
+}
+
+/** Used for both preview and delivery, with the current history at issue
+ * time. An older saved answer, hint or solution may have just arrived. */
+export function canPreferRecheck(item:Item,history:readonly Attempt[],pool:readonly Item[]=[]){
+  if(!learningSlot(item.slot)||pool.some(p=>p.id===item.id))return false
+  const setup=setupId(item),scenario=scenarioId(item)
+  for(const row of history){
+    if(row.item.id!==item.id||!exposed(row))continue
+    if(scenarioId(row.item)===scenario)return false
+    if(setupId(row.item)===setup&&(row.hints||row.reveal||reusableAnswer(row.item,item)))return false
+  }
+  return true
+}
 export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false){
   const rows=history.filter(a=>a.item.skill===spec.skill&&a.item.slot===spec.slot)
   const used=new Map<string,number>(),setups=new Set<string>()
@@ -138,7 +169,7 @@ export async function freshItem(spec:Request,history:Attempt[],start=0,strictFor
   const forms:Form[]=strictForm?[form]:[form,form==='A'?'B':'A']
   const preferSetup=!strictForm&&setupIds(spec.skill,spec.slot).some(k=>!setups.has(k))
   let unused:Item|undefined,oldest:Item|undefined,stamp=Infinity
-  for(const f of forms)for(let j=0;j<20;j++){
+  for(const f of forms)for(let j=0;j<cycle;j++){
     const item=await getItem(spec.skill,spec.slot,start+j,f)
     const seen=used.get(scenarioId(item))
     if(seen===undefined){
@@ -160,6 +191,15 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
   const pool:Item[]=[]
   const make=async(spec:Request)=>{
     const prior=history.filter(h=>h.item.skill===spec.skill)
+    if(plan.kind==='repair'){
+      if(!learningSlot(spec.slot))throw RangeError('Use practice or application questions for a repair.')
+      const preferred=spec.recheck
+      if(preferred&&Number.isSafeInteger(preferred.seed)&&preferred.seed>=0&&preferred.seed<cycle&&
+        (preferred.form==='A'||preferred.form==='B')){
+        const candidate=await getItem(spec.skill,spec.slot,preferred.seed,preferred.form)
+        if(canPreferRecheck(candidate,prior,pool))return candidate
+      }
+    }
     if(plan.kind==='placement'&&pool.length===0){
       const opening=await diagnosticQuestion([],history)
       if(opening)return opening
@@ -173,7 +213,7 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
     if(spec.alternatives&&['review','repair','transfer'].includes(plan.kind)&&(used.includes(item.slot)||duplicates(item,prior))){
       let repeat:Item|undefined
       for(const slot of spec.alternatives){
-        if(slot===item.slot||used.includes(slot)||!['concept','apply','debug','mixed','exit','transfer'].includes(slot))continue
+        if(slot===item.slot||used.includes(slot)||!learningSlot(slot))continue
         const other=await freshItem({skill:spec.skill,slot},prior)
         if(!duplicates(other,prior))return other
         repeat??=other

@@ -26,6 +26,20 @@ The public service worker caches a build-specific list of static resources and v
 
 Old `mm-theme` and `mm-best-scores` keys are untouched. Import accepts workshop archive versions 1 and 2. Version 1 entries without a revision get a deterministic revision. Validation checks the whole archive, entry types and bounds before merging. A future schema must have a reader and migration tests before any writer emits it. To recover a damaged workspace, export it first, test the last known good export in an isolated guest browser, verify a saved result and a note, then import into the intended scope. Keep both files until the resulting workspace has been checked.
 
+## Returning from the original site
+
+A visit to `/#/tools` opens the new equation and calculator index. Recognized topic and experiment bookmarks open the related lesson, lab or reference entry. An ordinary section link still points to its heading. Bookmark handling never changes a browser storage key.
+
+In a guest workspace on the original origin, **Settings → Earlier workshop on this browser** offers any recognized earlier theme and best quiz scores. Applying the theme requires a choice. The earlier quizzes stored only the highest rounded result on this browser. They cannot establish who took a quiz or which questions were answered. Those scores never appear as skill evidence, transfer with a guest copy or enter a normal archive. A protected preview on a separate origin cannot see the public site's local data.
+
+## When a local entry cannot open
+
+The reader verifies the workspace, key, revision and value of each stored entry and journal record. Messages from adjacent tabs pass the same payload checks. A malformed record from the current workspace stays separate from normal study data and sync. The reader preserves a local copy before replacing a damaged field with a usable edit. The count in Settings stays visible on the next visit.
+
+1. Choose **Export my work** to keep the readable entries. Then choose **Download recovery file** to inspect the entries set aside on this device. Keep both files private.
+2. The recovery file has its own `mechanical-mastery-recovery` format. Its entries identify the original field and whether it came from the database or journal. The omitted count records values that could not be safely represented. This file cannot be imported as coursework.
+3. Check the ordinary export in an isolated guest browser before clearing anything. Read any recoverable notes as plain text. Re-enter information deliberately. If an entry belongs to a later edition, keep the files for that edition's reader.
+
 ## Sync contract
 
 - The browser batches local edits and checks for changes on reconnect. A manual sync is available at any time. A transient failure preserves outstanding revisions for retry. Session expiry reopens the guest workspace and leaves unsent records scoped to that account.

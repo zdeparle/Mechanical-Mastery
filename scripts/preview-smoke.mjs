@@ -107,13 +107,18 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  const required={lessons:48,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
-  const minimum={probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const required={lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
+  const minimum={mathFeedback:108,probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
   stage='public routes'
+  await a.goto('/#/tools')
+  await a.waitForURL('**/reference')
+  await a.getByRole('heading',{name:'Equations & calculators',exact:true}).waitFor()
+  await a.locator('article a[href="/reference/06-03"]').first().waitFor()
+  await capture(a,'calculators')
   await a.goto('/')
   await a.getByRole('link',{name:'Try a lesson',exact:true}).waitFor()
   await capture(a,'welcome')
@@ -177,6 +182,30 @@ try{
   await learner.getByText('Check a simulated reading',{exact:true}).click()
   await learner.getByText('Check one step',{exact:true}).evaluate(h=>h.scrollIntoView({block:'center'}))
   await capture(learner,'coach')
+  stage='math refresher'
+  await learner.goto('/math/01-02')
+  const answer=learner.getByRole('textbox',{name:'Answer in cm',exact:true})
+  await answer.fill('15 cm')
+  await answer.press('Enter')
+  await learner.getByText(/Which way does it point/).waitFor()
+  await answer.fill('−0.15 m')
+  await answer.press('Enter')
+  await learner.getByText(/Within tolerance/).waitFor()
+  await learner.reload()
+  await learner.getByText(/Within tolerance/).waitFor()
+  await answer.evaluate(a=>a.scrollIntoView({block:'center'}))
+  await capture(learner,'math')
+  stage='rail comparison'
+  await learner.goto('/lab/06-03')
+  await learner.locator('summary').filter({hasText:'What would change?'}).press('Enter')
+  const panel=learner.getByRole('group',{name:'Predict one change',exact:true})
+  await panel.getByRole('radio',{name:'Rise',exact:true}).press('Space')
+  await btn(learner,'Compare readings').press('Enter')
+  await panel.locator('[data-inspection-result="fall"]').waitFor()
+  await panel.getByText('9.375 MPa',{exact:true}).waitFor()
+  await panel.evaluate(r=>r.scrollIntoView({block:'center'}))
+  await capture(learner,'inspection')
+  console.log('Verified an old calculator bookmark, a saved math correction and the change in rail stress')
   stage='inverse calculation'
   await learner.goto('/reference/06-03#find-setting')
   await btn(learner,'Search the range').click()

@@ -7,6 +7,9 @@ import {guideFor as coachFor,trialReading} from '../src/course/coach'
 import {investigation} from '../src/core/fault'
 import {checkStep,stepChecks} from '../src/course/stepFeedback'
 import {targets} from '../src/course/targets'
+import {mathTitles,loadMath} from '../src/refresh/catalog'
+import {checkMath} from '../src/refresh/check'
+import {inspectChange,cases,tryCondition,contrastFor as contrastCase} from '../src/inspection/inspect'
 import {probeFor,seek} from '../src/core/inverse'
 import {evaluate,assess,justified} from '../src/design/evaluate'
 import {contrastFor,blueprint} from '../src/bank/blueprint'
@@ -28,7 +31,7 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
-  faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,
+  faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
@@ -50,6 +53,23 @@ for(const s of skills){
     assert(check.status==='check'&&check.message===question,s.id+' ambiguous calculation feedback')
     counts.stepChecks++
   }
+  const math=await loadMath(s.id)
+  assert.equal(math.title,mathTitles[s.id])
+  assert.equal(checkMath(math,'answer',String(math.answer)).kind,'fits',s.id+' math refresher')
+  for(const [value] of math.mistakes){
+    assert.notEqual(checkMath(math,'answer',String(value)).kind,'fits',s.id+' math feedback')
+    counts.mathFeedback++
+  }
+  counts.refreshers++
+  const inspection=inspectChange(r)
+  assert(inspection.from!==inspection.to&&inspection.basis&&inspection.limit&&inspection.explanation,s.id+' inspection')
+  assert.notEqual(contrastCase(r,inspection).next.outcome,inspection.outcome,s.id+' needs a contrasting case')
+  for(const condition of cases[s.id].conditions){
+    const alternative=tryCondition(r,inspection,condition)
+    assert(alternative.explanation&&alternative.limit&&condition.title)
+    counts.contrasts++
+  }
+  counts.inspections++
   const target=targets[s.id]
   assert(target?.prompt&&target.interpret,s.id+' needs an inverse problem')
   const {control,point}=probeFor(r,r.defaults,1,target.input,target.metric)
@@ -149,6 +169,9 @@ for(const s of skills){
 }
 counts.comparisons=pairs.size
 assert.equal(counts.targets,48)
+assert.equal(counts.refreshers,48)
+assert.equal(counts.inspections,48)
+assert.equal(counts.contrasts,96)
 assert.equal(counts.briefs,24)
 counts.families=ids.size
 counts.probes=probes.size

@@ -1,0 +1,85 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '03-01',
+    connection: 'The cable points along an inclined line on the sled. Divide each leg of its direction triangle by the diagonal to get a fraction of the pull.',
+    example: 'A 35 N pull points 3 squares right for every 4 squares up on a square grid. What is the upward component?',
+    steps: [
+      'The direction triangle has a diagonal of √(3² + 4²) = 5 squares. Four fifths of the diagonal corresponds to the vertical leg.',
+      'Multiply the pull by that fraction. Upward force is (4/5)(35 N) = 28 N.',
+    ],
+    prompt: 'A cable pulls with 65 N toward an anchor 12 cm left and 5 cm above its attachment. Find the horizontal component of the force on the attachment, taking right as positive.',
+    unit: 'N', answer: -60, tolerance: 0.01,
+    range: [-65, -50], scale: 'The cable points mostly left. Its horizontal component is negative and slightly smaller in magnitude than the full pull.',
+    hint: 'Use the signed horizontal offset divided by the straight cable length. The two lengths must use the same unit.',
+    mistakes: [
+      [25, 'The short upward leg gives the vertical force. Follow the longer leg toward the left.'],
+      [60, 'That size fits the horizontal leg. The cable pulls the attachment toward the anchor. Which sign points that way?'],
+    ],
+    solution: 'The diagonal is √(12² + 5²) = 13 cm. The horizontal fraction is −12/13. Multiplying by 65 N gives −60 N.',
+    verify: 'The upward component is 25 N. Combining the perpendicular components recovers the 65 N pull.',
+    reference: {label: 'OpenStax University Physics I §5.7, free-body diagrams', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams'},
+  },
+  {
+    id: '03-02',
+    connection: 'A force probe may have both a scale factor and a zero offset. Undo the offset before converting its reading to the force in the motion equation.',
+    example: 'A probe adds 3 counts to a signal of 4 counts per newton. What force produced a reading of 23 counts?',
+    steps: [
+      'At zero force the probe still reads 3 counts. Remove that offset to leave 23 − 3 = 20 counts.',
+      'Divide by the sensitivity. The counts cancel in 20 counts ÷ (4 counts/N) = 5 N.',
+    ],
+    prompt: 'A signed load sensor reads −7 counts at zero. Each newton to the right adds 6 counts. Its linear response extends in both directions. What signed force gives −61 counts, with right positive?',
+    unit: 'N', answer: -9, tolerance: 0.01,
+    range: [-12, -7], scale: 'The reading sits about 60 counts below zero force. At a few counts per newton, expect roughly ten newtons leftward.',
+    hint: 'Subtract the value at zero force, including its minus sign. Then divide the change by the sensitivity.',
+    mistakes: [
+      [-61/6, 'That ratio treats the probe as if it read zero with no load. First find the difference from the unloaded reading.'],
+      [-68/6, 'Removing a negative offset adds its magnitude. Put the unloaded reading in parentheses before subtracting.'],
+    ],
+    solution: 'The load changes the signal by −61 − (−7) = −54 counts. Divide by 6 counts/N to obtain −9 N.',
+    verify: 'Run the calibration forward. A force of −9 N adds −54 counts to the initial −7 and recovers the observed −61.',
+    reference: {label: 'OpenStax University Physics I §5.3, Newton’s second law', url: 'https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law'},
+  },
+  {
+    id: '03-03',
+    connection: 'At fixed mass, kinetic energy follows speed squared. Comparing two runs as a ratio removes the unknown mass.',
+    example: 'A sled increases speed from 2 to 3 m/s without changing mass. By what factor does its kinetic energy change?',
+    steps: [
+      'Divide the final speed by the initial speed. The ratio is 3/2 and carries no unit.',
+      'The same mass and one-half appear in both energies. Only the squared speed ratio remains, (3/2)² = 2.25.',
+    ],
+    prompt: 'A loaded sled begins its second run at 60% of its starting speed on the first run. Mass is unchanged. What percentage of the first run’s initial kinetic energy does it start with?',
+    unit: '%', answer: 36, tolerance: 0.01, domain: 'positive',
+    range: [25, 45], scale: 'Half speed would give a quarter of the energy. A little more than half speed gives a little more than a quarter.',
+    hint: 'Change percent to a fraction before squaring. Report the energy that remains.',
+    mistakes: [
+      [60, 'Copying the speed percentage would work for a linear dependence. How many speed factors occur in the energy?'],
+      [64, 'That is the percentage lost. The question asks what remains in the sled.'],
+      [0.36, 'A bare number in this box is a percent. Convert a fraction to percent or append the unit “ratio”.'],
+    ],
+    solution: 'The speed ratio is 0.60. The energy ratio is 0.60 × 0.60 = 0.36, or 36% of the previous energy.',
+    verify: 'For a speed fraction between zero and one, squaring reduces it further. The remaining energy fraction is smaller than the speed fraction.',
+    reference: {label: 'OpenStax University Physics I §7.3, work and energy', url: 'https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem'},
+  },
+  {
+    id: '03-04',
+    connection: 'A force plateau that lasts twice as long contributes twice as much to the time average. Give every millisecond the same weight.',
+    example: 'A brake applies 30 N for 2 ms and then 10 N for 6 ms in the same direction. What is the mean force magnitude over both intervals?',
+    steps: [
+      'The areas are (30 N)(2 ms) = 60 N·ms and (10 N)(6 ms) = 60 N·ms. The shorter stage contributes just as much as the longer one.',
+      'Divide the combined 120 N·ms by the full 8 ms. The mean is 15 N.',
+    ],
+    prompt: 'On a signed force trace, the sled sees −40 N for 3 ms followed immediately by +8 N for 9 ms. Both levels are constant. What is the signed mean force over the complete record?',
+    unit: 'N', answer: -4, tolerance: 0.01,
+    range: [-8, -1], scale: 'The positive force lasts three times as long but is only one fifth as large. Expect a small negative mean.',
+    hint: 'Multiply each signed level by its duration. Keep milliseconds in both the weighted sum and the divisor.',
+    mistakes: [
+      [-16, 'An equal average of the two heights gives each stage the same duration. Compare the widths of the plateaus.'],
+      [-48, 'The signed sum still has units of force times time. Divide by the total time.'],
+    ],
+    solution: 'The signed areas are −120 and +72 N·ms. Their sum is −48 N·ms over 12 ms. Dividing gives −4 N.',
+    verify: 'A constant −4 N for the same 12 ms gives the identical signed area. The peak force still differs.',
+    reference: {label: 'OpenStax University Physics I §9.2, impulse and collisions', url: 'https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions'},
+  },
+] satisfies MathCase[]

@@ -3,22 +3,20 @@ import {TransferOption} from './Transfer'
 import {reviewLabel} from '../core/transfer'
 import {taskName,todayRoute,type Today} from '../core/daily'
 import {ArrowRight,Check} from 'lucide-react'
-import {Link,go,shortDate,safeRoute} from '../core/route'
-import {useVault,useSaved,vault} from '../core/vault'
-import {useBook,historyRows} from '../core/shelf'
+import {Link,shortDate,safeRoute} from '../core/route'
+import {useVault} from '../core/vault'
+import {useBook} from '../core/shelf'
 import type {BuildReview,SavedRun} from '../core/shelf'
 import {calendarLabel,attempted,reviewList,summary,unaided} from '../core/study'
-import type {Attempt,Bookmark,Evidence} from '../core/study'
+import type {Bookmark,Evidence} from '../core/study'
 import {chapters,skills,titleFor} from '../course/catalog'
 import {Action,Back,Fold,Tag} from '../ui/base'
 import type {Note} from '../ui/base'
 import {ReviewItem,statusText} from '../ui/problem'
 import {RunIndex} from './Lab'
 import {ResultList,InProgress} from './Practice'
-import {startSheet} from '../core/cards'
-import type {Slot} from '../bank'
-import {answerText,setupLabel} from '../bank'
-import {RepairProbe} from './Coach'
+import {setupLabel} from '../bank'
+import {recoverySummary} from '../recovery/cases'
 import {Select} from '../ui/controls'
 
 function SkillEvidence({e}:{e:Evidence}){
@@ -95,7 +93,7 @@ export function Progress({id}:{id:string}){
   const book=useBook()
   const [filter,set]=useState('all')
   if(id)return <SkillEvidence e={book[id]}/>
-  const m=summary(book),due=reviewList(book,48)
+  const m=summary(book),due=reviewList(book,48),rechecks=recoverySummary(book)
   const touched=Object.values(book).filter(e=>e.last)
   return <div className="page flow">
     <Tag>Progress / Your evidence</Tag>
@@ -121,7 +119,8 @@ export function Progress({id}:{id:string}){
           <h2>What needs another look?</h2>
           {due.length?<div>{due.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}><span>{titleFor(r.skill)}<small>{reviewLabel(r)} · {calendarLabel(r.dueDay!)}</small></span><ArrowRight size={16}/></Link>)}</div>:<p>Nothing due today.</p>}
           <p>{m.missed?m.recovered+' of '+m.missed+' skills with a miss later had a fresh, independent success.':'There are no missed first attempts to revisit yet.'}</p>
-          {m.patterns>0&&<p>Responses on {m.patterns} skills fit repeated error patterns. A short prerequisite check can help narrow down what happened.</p>}
+          {rechecks.missed>0&&<p>{rechecks.checked} of {rechecks.missed} missed first attempts have a later, unaided success on the same step. A single answer can check several entries.</p>}
+          {rechecks.repeated>0&&<p><Link href="/mistakes?view=repeated&resolved=1">Compare {rechecks.repeated} entries with a repeated clue</Link>. A short prerequisite check can help narrow down what happened.</p>}
           <Link href="/mistakes">Mistake notebook</Link>
         </section>
         <InProgress/><ResultList/>
@@ -143,44 +142,7 @@ export function Progress({id}:{id:string}){
     </div>
   </div>
 }
-function Mistake({a,e}:{a:Attempt,e:Evidence}){
-  const [opened,show]=useState(false)
-  const [resolved,set]=useSaved('resolved:'+a.id,false)
-  const [reason,note]=useSaved('mistake-note:'+a.id,'')
-  const [error,warn]=useState('')
-  const retry=async()=>{
-    const it=a.item
-    const slot:Slot=['test1','test2','exam','diagnostic','transfer'].includes(it.slot)?'mixed':it.slot
-    try{
-      const sheet=await startSheet({kind:'repair',minutes:3,title:titleFor(it.skill),items:[{skill:it.skill,slot}],timed:false,form:it.form==='A'?'B':'A'})
-      go('/session/'+sheet.id)
-    }catch{warn('The question could not load. Please try again.')}
-  }
-  const after=e.eligible.find(r=>r.at>a.at)
-  return <Fold title={shortDate(a.at)+' · '+titleFor(a.item.skill)+' / '+(resolved?'Marked resolved':after?'Later success':'Revisit')} whenOpened={()=>show(true)}>
-    {opened&&<><ReviewItem a={a}/>
-    <RepairProbe attempt={a}/></>}
-    {a.grade.pattern&&e.patterns.includes(a.grade.pattern)&&<p className="inkline">Your response on another problem followed the same pattern. Try the comparison above to see which step needs attention.</p>}
-    <label className="field">What would you check next time?<textarea maxLength={2000} rows={3} value={reason} onChange={e=>note(e.target.value)}/></label>
-    {after&&<p>Independent success on a fresh case · {shortDate(after.at)}</p>}
-    <div className="actions"><button className="primary" onClick={retry}>Try again</button>
-      <Link href={'/lesson/'+a.item.skill+'?step=explain'}>Show the governing idea</Link>
-      <button className="link" onClick={()=>set(!resolved)}>{resolved?'Reopen':'I’ve resolved this'}</button>
-    </div>{error&&<p role="alert">{error}</p>}
-  </Fold>
-}
-export function Mistakes(){
-  const db=useVault(),book=useBook()
-  const [showAll,choose]=useState(false)
-  const all=historyRows().filter(a=>attempted(a)&&!a.grade.correct).toReversed()
-  const rows=all.filter(r=>showAll||!db.get('resolved:'+r.id))
-  return <div className="page narrow flow problem">
-    <Back href="/practice">Practice</Back><Tag>Field notes</Tag><h1>Mistake notebook</h1>
-    <p>Each entry keeps the exact case and your answer. Marking one resolved tidies the notebook. A fresh problem checks the skill.</p>
-    <label className="row"><input type="checkbox" checked={showAll} onChange={e=>choose(e.target.checked)}/>Include resolved entries</label>
-    {rows.length?<div>{rows.map(a=><Mistake key={a.id} a={a} e={book[a.item.skill]}/>)}</div>:<p>{all.length?'All your mistakes are marked resolved.':'No mistakes recorded yet.'} <Link href="/practice">Try a problem</Link></p>}
-  </div>
-}
+export {Mistakes} from '../recovery/Mistakes'
 export function Notebook(){
   const db=useVault()
   const [q,set]=useState('')

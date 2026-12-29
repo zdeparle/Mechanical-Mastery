@@ -8,12 +8,24 @@ import {getLesson} from '../course/book'
 type Inventory={version:string,built:string,counts:Record<string,number>}
 const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
+  ['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
   ['briefs','Design briefs',24],['targets','Inverse calculations',48],
   ['families','Question families',480],['chapterForms','Chapter test forms',24],['examForms','Cumulative exam forms',2],
   ['faults','Mystery faults',48],['coached','Skills with follow-up questions',48],
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'Check the reasoning behind a result',
+    changes:[
+      ['/math/01-02','Work out the sign','Find a missing length from a diagonal. The arithmetic gives a magnitude. A coordinate direction supplies the sign.'],
+      ['/math/06-03','Change units on a section property','Convert a fourth power of length and test your answer in a different unit.'],
+      ['/lab/06-03','Try a change at the rail','Open “What would change?” under the instrument. Predict a reading, compare two runs, then move to the support and reconsider.'],
+      ['/lab/10-03','Find a gap in the pipe data','Compare conditions and decide when the model can report a useful value.'],
+      ['/mistakes','Choose a second attempt','Filter your previous mistakes and try fresh questions that test the same decision. The notebook identifies cases where only related practice is available.'],
+      ['/math','Find the math you need','Search 48 short exercises. Your estimates and working answers stay available when you return.'],
+    ]
+  },
   {
     title:'Work backward from a measurement',
     changes:[
@@ -67,7 +79,10 @@ async function inventory():Promise<Inventory>{
     const manifest=await fetch('/films/manifest.json').then(r=>r.json())
     const readers=import.meta.glob('/public/films/*.read.json')
     const [{targets},{stepChecks},{contrastFor}]=await Promise.all([import('../course/targets'),import('../course/stepFeedback'),import('../bank/blueprint')])
+    const [{mathTitles},{cases:changes}]=await Promise.all([import('../refresh/catalog'),import('../inspection/inspect')])
     return {version:'local',built:'',counts:{chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
+      refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
+      contrasts:Object.values(changes).reduce((n,change)=>n+change.conditions.length,0),
       targets:Object.keys(targets).length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
       stepChecks:skills.reduce((n,s)=>n+stepChecks(s.id).length,0),comparisons:skills.reduce((n,s)=>n+contrastFor(s.id).length,0)/2,
       faults:Object.keys(cases).length,coached:coaches.filter(Boolean).length,probes:coaches.reduce((sum,c)=>sum+(c?.probes.length??0),0),
@@ -132,6 +147,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
+      {!!v.counts.contrasts&&<p>In each lab, change one input and compare two readings. The {v.counts.contrasts} follow-up cases show what can happen under different conditions.</p>}
       {!!v.counts.matches&&<p>The calculator examples have {v.counts.matches} verified settings across {v.counts.targets} machines. {v.counts.multiple} examples admit more than one setting.</p>}
       {!!v.counts.comparisons&&<p>Practice can pair related decisions in {v.counts.comparisons} ways. The last steps in the lessons recognize {v.counts.stepChecks} intermediate results or common errors.</p>}
       {!!v.counts.probes&&<p>After an error, the coach can choose from {v.counts.probes} short follow-up questions. Each includes a result from the relevant simulation.</p>}

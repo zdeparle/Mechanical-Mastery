@@ -2,7 +2,7 @@ import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react'
 import type {CSSProperties,ReactNode} from 'react'
 import {ArrowLeft,ArrowRight,Bookmark,Check,ChevronDown,Maximize2,Minimize2,NotebookPen,X} from 'lucide-react'
 import {Link,current} from '../core/route'
-import {useSaved,vault} from '../core/vault'
+import {useSaved,vault,uid} from '../core/vault'
 export function Modal({title,children,close,wide=false}:{title:string,children:ReactNode,close:()=>void,wide?:boolean}){
   const ref=useRef<HTMLDialogElement>(null)
   const titleId=useId()
@@ -119,7 +119,6 @@ export function FocusButton({active,toggle}:{active:boolean,toggle:(v:boolean)=>
 }
 
 export function saveRun(skill:string,title:string,values:Record<string,number>,extra:Record<string,unknown>={}){
-  const id=crypto.randomUUID()
-  vault.put('run:'+id,{id,skill,title,values,...extra})
-  return id
+  const id=uid()
+  return vault.put('run:'+id,{id,skill,title,values,...extra})?id:''
 }

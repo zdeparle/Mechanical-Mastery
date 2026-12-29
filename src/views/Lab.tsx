@@ -9,8 +9,9 @@ import type {SavedRun} from '../core/shelf'
 import {chapters,chapterFor,titleFor} from '../course/catalog'
 import type {Rig} from '../rigs'
 import {Action,Back,Fold,Mark,Journal,Tag,saveRun} from '../ui/base'
-import {Inputs,Instrument,ModelNote,TableReadout,useBench} from '../ui/rig'
+import {Inputs,Instrument,ModelNote,TableReadout,useBench,type Bench} from '../ui/rig'
 import {WithLesson} from '../ui/load'
+import {useAsync} from '../ui/controls'
 
 export function Lab({id,challenge=false}:{id:string,challenge?:boolean}){
   return id?<WithLesson id={id}>{s=><Station rig={s.rig} challenge={challenge}/>}</WithLesson>:<Workshops/>
@@ -41,6 +42,14 @@ function Workshops(){
     </section>)}</div></div>
   </div>
 }
+function Inspection({b}:{b:Bench}){
+  const {value:InspectChange,error,retry}=useAsync('inspection',async()=>(await import('../inspection')).InspectChange)
+  if(error)return <div className="stack-tight">
+    <p role="alert">The comparison could not load. Your experiment is still here.</p>
+    <button type="button" className="link" onClick={retry}>Retry comparison</button>
+  </div>
+  return InspectChange?<InspectChange b={b}/>:<p role="status">Opening the comparison…</p>
+}
 function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const {query}=useRoute()
   const [changed]=useSaved('twist:'+r.id,false)
@@ -52,6 +61,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const stored=runs.find(row=>row.value?.id===surface.replay)?.value
   const reading=surface.source==='replay'&&query.get('at')==='reading'&&stored
   const [name,setName]=useState(''),[alert,say]=useState('')
+  const [inspect,showInspection]=useState(false)
   const open=(run:SavedRun,replay=false)=>{
     b.apply(run.values,replay?0:typeof run.time==='number'?run.time:1)
     say('Loaded '+run.title)
@@ -88,7 +98,15 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
     </div>}
     <div className="bench-layout">
       <div className="flow">
-        <Instrument b={b}/>
+        <div className="stack" style={{order:-2}}>
+          <Instrument b={b}/>
+          {!challenge&&<Fold title="What would change?" whenOpened={()=>{
+            if(b.playback.playing)b.playback.pause()
+            showInspection(true)
+          }}>
+            {inspect&&<Inspection key={surface.key} b={b}/>}
+          </Fold>}
+        </div>
         <div className="stack">
           <p className="inkline">{result.feedback}</p>
           <div className="actions">

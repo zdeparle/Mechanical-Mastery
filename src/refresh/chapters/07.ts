@@ -1,0 +1,86 @@
+import type {MathCase} from '../catalog'
+
+export default [
+  {
+    id: '07-01',
+    connection: 'A motor label gives turns per minute. The arc-length relation needs radians, and the toolhead clock runs in seconds. Convert both parts of the rate.',
+    example: 'A pulley turns at +90 rpm. What is its angular velocity in radians per second?',
+    steps: [
+      'Divide by 60 seconds per minute. The pulley turns at +1.5 revolutions per second.',
+      'Each turn sweeps 2π radians. The angular velocity is +3π rad/s, about +9.42 rad/s.',
+    ],
+    prompt: 'A feed motor turns clockwise at 210 rpm. Take counterclockwise as positive. Give its signed angular velocity in radians per second.',
+    unit: 'rad/s', answer: -7*Math.PI, tolerance: 0.01,
+    range: [-25, -18], scale: 'The motor makes between three and four clockwise turns each second. Each turn spans a little over six radians.',
+    hint: 'Put the direction sign on the revolutions first. Multiply by radians per turn and divide by seconds per minute.',
+    mistakes: [
+      [-3.5, 'That is the rate in turns per second. One whole turn sweeps more than one radian.'],
+      [7*Math.PI, 'That speed has the right size. Which sense of rotation was defined as positive?'],
+      [-420*Math.PI, 'The angle is now in radians but the time still spans a minute. Report the angle for one second.'],
+    ],
+    solution: 'The signed speed is −210 rev/min. Divide by 60 and multiply by 2π to get −7π rad/s, about −21.99 rad/s.',
+    verify: 'In two seconds the angle is −14π radians, or seven complete clockwise turns.',
+    reference: {label: 'OpenStax University Physics I §10.2, angular acceleration', url: 'https://openstax.org/books/university-physics-volume-1/pages/10-2-rotation-with-constant-angular-acceleration'},
+  },
+  {
+    id: '07-02',
+    connection: 'Rotor data may use grams and centimeters. In a mass moment of inertia the mass converts once while the distance converts twice.',
+    example: 'A drive rotor is listed at 80 g·cm². Express its inertia in kg·mm².',
+    steps: [
+      'Convert each gram to 0.001 kg. Convert each cm² to 100 mm².',
+      'The combined multiplier is 0.001 × 100 = 0.1. The inertia is 8 kg·mm².',
+    ],
+    prompt: 'A pulley data sheet gives a mass moment of inertia of 365 g·cm². Convert it to kg·mm² using 1000 g per kilogram and 10 mm per centimeter.',
+    unit: 'kg·mm²', answer: 36.5, tolerance: 0.01, domain: 'positive',
+    range: [30, 40], scale: 'The mass conversion shrinks the number by three powers of ten. The squared length restores two of them.',
+    hint: 'Write the conversion as one mass ratio times two identical length ratios. Cancel grams and both centimeters.',
+    mistakes: [
+      [3.65, 'A single length factor leaves one centimeter in the product. Convert the second length as well.'],
+      [36500, 'That converts the area factor alone. The mass still needs to move from grams to kilograms.'],
+    ],
+    solution: 'Multiply 365 by (1/1000) × 10². The mass moment of inertia is 36.5 kg·mm².',
+    verify: 'Working back, convert kilograms to grams and divide the square millimeters by a hundred. The original 365 g·cm² returns.',
+    reference: {label: 'OpenStax University Physics I §10.7, rotational dynamics', url: 'https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation'},
+  },
+  {
+    id: '07-03',
+    connection: 'On a fading vibration trace, compare peaks on the same side of equilibrium. The time between those peaks measures a full cycle even as the heights shrink.',
+    example: 'Five consecutive positive peaks span 80 ms from first to last. What average frequency does that imply?',
+    steps: [
+      'Five positive peaks enclose four complete cycles. Each takes 80 ms ÷ 4 = 20 ms on average.',
+      'One cycle per 0.020 s gives 50 cycles per second, or 50 Hz.',
+    ],
+    prompt: 'A toolhead trace shows 7 consecutive positive peaks. The first occurs at 14 ms and the last at 89 ms. Find the average oscillation frequency in hertz between those peaks.',
+    unit: 'Hz', answer: 80, tolerance: 0.01, domain: 'positive',
+    range: [65, 95], scale: 'Six cycles fit into less than a tenth of a second. Each takes a little more than ten milliseconds.',
+    hint: 'Start the cycle count at zero on the first positive peak. Convert the full time span to seconds.',
+    mistakes: [
+      [7/0.075, 'Counting the first peak as a cycle adds an interval that started before the record. Count the gaps instead.'],
+      [0.08, 'That number fits cycles per millisecond. How many such intervals occur in one second?'],
+    ],
+    solution: 'Seven positive peaks enclose six cycles. Their span is 89 − 14 = 75 ms, or 0.075 s. The frequency is 6/0.075 = 80 Hz.',
+    verify: 'Each cycle takes 12.5 ms on average. Six such intervals added to the first timestamp end at 89 ms.',
+    reference: {label: 'OpenStax University Physics I §15.5, damped oscillations', url: 'https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations'},
+  },
+  {
+    id: '07-04',
+    connection: 'A delayed copy of a periodic signal can arrive more than one cycle late. To compare positions within a cycle, set aside complete turns and keep the remainder.',
+    example: 'A repeating command has period 12 ms. A second copy starts 15 ms later. What is its lag within one cycle?',
+    steps: [
+      'Remove one whole 12 ms period. The remainder is 3 ms, or one quarter of a cycle.',
+      'Count lag as positive. One quarter of 360° is a lag of 90°.',
+    ],
+    prompt: 'A printer drive repeats every 8 ms. A copy of that command is delayed by 21 ms. Report the lag in degrees from 0° up to but excluding 360°. Count delay as positive.',
+    unit: '°', answer: 225, tolerance: 0.01, domain: 'phase',
+    range: [180, 270], scale: 'Two whole periods fit in the delay. The leftover time is between one half and three quarters of another period.',
+    hint: 'Subtract whole periods until the remainder is shorter than one period. Divide the remainder by the period before converting turns to degrees.',
+    mistakes: [
+      [945, 'That is the full accumulated angle. Remove complete turns to give the lag within one cycle.'],
+      [-135, 'That angle lands at the same phase. Add a complete turn to put it in the requested interval.'],
+      [135, 'That is the forward angle from the delayed copy back to the original phase. Measure lag in the stated direction.'],
+    ],
+    solution: 'After two periods the remainder is 21 − 2 × 8 = 5 ms. The lag is (5/8) × 360° = 225°.',
+    verify: 'Adding another 8 ms of delay leaves this angle unchanged. The physical wait would still be longer.',
+    reference: {label: 'NASA NTRS 19950024365, input shaping and residual vibration', url: 'https://ntrs.nasa.gov/citations/19950024365'},
+  },
+] satisfies MathCase[]
