@@ -172,10 +172,10 @@ export default {
       prompt:'An initially unstressed laminated strip bends under a nonzero constant moment. Plane sections remain plane, the bond is perfect and there is no free strain mismatch. At an interface away from the neutral axis, move from modulus E to 4E. What happens to axial strain and stress magnitude?',
       correct:1,
       options:[
-        {text:'Stress stays continuous and strain falls to one quarter.',feedback:'Perfect bonding imposes continuity of longitudinal displacement and hence of axial strain along this interface.'},
-        {text:'Strain is continuous and stress magnitude quadruples.',feedback:'The two sides share their distance from the neutral axis. Their axial stress follows the local modulus.'},
-        {text:'Strain and stress both grow by a factor of four.',feedback:'The curvature and distance to the neutral axis prescribe a common axial strain at the interface.'},
-        {text:'Strain and axial stress both stay continuous.',feedback:'The axial stress runs parallel to this interface. Interface traction continuity alone does not equate it across layers.'},
+        {text:'Strain falls to one quarter. Stress magnitude is continuous.',feedback:'Perfect bonding imposes continuity of longitudinal displacement and hence of axial strain along this interface.'},
+        {text:'Strain is continuous. Stress magnitude quadruples.',feedback:'The two sides share their distance from the neutral axis. Their axial stress follows the local modulus.'},
+        {text:'Strain quadruples. Stress magnitude quadruples.',feedback:'The curvature and distance to the neutral axis prescribe a common axial strain at the interface.'},
+        {text:'Strain is continuous. Stress magnitude is continuous.',feedback:'The axial stress runs parallel to this interface. Interface traction continuity alone does not equate it across layers.'},
       ],
       hint:'Consider the length of one material line lying along the bond, then apply each layer’s constitutive law.',
       solution:[

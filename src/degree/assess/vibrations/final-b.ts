@@ -41,10 +41,10 @@ export default {
       prompt:'An unforced mass m > 0 satisfies m ẍ + kx³ = 0 with k > 0. What does a first-order linearization at x = 0 imply about small oscillations?',
       correct:2,
       options:[
-        {text:'It predicts a fixed positive small-oscillation frequency.',feedback:'The tangent stiffness 3kx² is zero at equilibrium. The coefficient k has units of force per length cubed, so √(k/m) alone cannot be a frequency.'},
-        {text:'The vanished linear stiffness proves nonlinear instability.',feedback:'The potential energy kx⁴/4 has a local minimum. The linearization alone is inconclusive about this nonlinear restoring action.'},
-        {text:'Zero tangent stiffness leaves oscillations to the cubic term.',feedback:'The linearized force vanishes even though the exact restoring force is nonzero away from the origin.'},
-        {text:'No finite starting displacement can return toward zero.',feedback:'The restoring acceleration opposes any nonzero displacement for k > 0.'},
+        {text:'The linear model has a positive frequency set by k and m.',feedback:'The tangent stiffness 3kx² is zero at equilibrium. The coefficient k has units of force per length cubed, so √(k/m) alone cannot be a frequency.'},
+        {text:'The zero linear stiffness implies an unstable equilibrium.',feedback:'The potential energy kx⁴/4 has a local minimum. The linearization alone is inconclusive about this nonlinear restoring action.'},
+        {text:'The linear model has no restoring force. The cubic term supplies it.',feedback:'The linearized force vanishes even though the exact restoring force is nonzero away from the origin.'},
+        {text:'The zero linear stiffness rules out return from a finite displacement.',feedback:'The restoring acceleration opposes any nonzero displacement for k > 0.'},
       ],
       hint:'Evaluate both the force derivative and the stored energy near the unloaded equilibrium.',
       solution:[
@@ -58,10 +58,10 @@ export default {
       prompt:'An undamped structure is projected onto one real mode for a harmonic load with nonzero modal force away from resonance. Rescale the shape to 3φ while holding physical force fixed. Recompute modal mass, stiffness and load consistently. How does the physical displacement from this mode change?',
       correct:0,
       options:[
-        {text:'It stays fixed as the modal coordinate falls to one third.',feedback:'Quadratic mass and stiffness factors cancel with the two linear shape factors in physical response.'},
-        {text:'It triples because the mode shape is three times as large.',feedback:'The modal equation changes its force and inertia with normalization too.'},
-        {text:'It falls to one ninth because modal mass grows by nine.',feedback:'Both force projection and observation use the shape linearly.'},
-        {text:'Its resonant frequency rises by three because modal stiffness grows by nine.',feedback:'Modal mass grows by the same factor, leaving the stiffness-to-mass ratio fixed.'},
+        {text:'Displacement stays fixed as the modal coordinate falls to one third.',feedback:'Quadratic mass and stiffness factors cancel with the two linear shape factors in physical response.'},
+        {text:'Displacement triples as the modal coordinate stays fixed.',feedback:'The modal equation changes its force and inertia with normalization too.'},
+        {text:'Displacement falls to one third as the modal coordinate falls to one ninth.',feedback:'The modal dynamic stiffness rises ninefold, and the projected force triples. Account for both changes when finding the modal coordinate.'},
+        {text:'Displacement rises ninefold as the modal coordinate triples.',feedback:'The projected force triples, but both modal stiffness and mass grow ninefold. Divide the new force by the new dynamic stiffness.'},
       ],
       hint:'Track the shape once in force projection, twice in the quadratic forms and once at the observation point.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A steady sweep predicts a large order-two response near 2100 rpm. A second trial ramps the drive rapidly through the same range, starting with nonzero vibration. What does the steady result alone establish about peak travel during the ramp?',
       correct:1,
       options:[
-        {text:'The same peak is guaranteed because the same speed is reached.',feedback:'The oscillator may not have time to settle at each frequency and has an initial transient.'},
-        {text:'The sweep identifies a frequency to investigate during the ramp.',feedback:'The response also depends on the ramp rate, initial phase and motion history.'},
-        {text:'The shorter crossing time places the ramp peak below the steady peak.',feedback:'Initial vibration and previously built response can reinforce the drive. No bound follows from crossing speed alone.'},
-        {text:'Positive viscous damping eliminates the transient response.',feedback:'Positive damping causes free motion to decay over time. It does not remove it instantly.'},
+        {text:'Reaching 2100 rpm reproduces the steady peak travel.',feedback:'The oscillator may not have time to settle at each frequency and has an initial transient.'},
+        {text:'The response near 2100 rpm merits a separate transient check.',feedback:'The response also depends on the ramp rate, initial phase and motion history.'},
+        {text:'Less time near 2100 rpm puts the ramp peak below the steady peak.',feedback:'Initial vibration and previously built response can reinforce the drive. No bound follows from crossing speed alone.'},
+        {text:'Damping removes the initial vibration by the time the drive reaches 2100 rpm.',feedback:'Positive damping causes free motion to decay over time. It does not remove it instantly.'},
       ],
       hint:'Ask how much of a steady forcing cycle and decay time the machine spends in each speed interval.',
       solution:[
@@ -172,10 +172,10 @@ export default {
       prompt:'A positive sinusoidal force amplitude is held constant as a single linear oscillator is driven above its undamped natural frequency. Damping is viscous and positive. Force is the phase reference. Which pair of statements describes the steady response?',
       correct:2,
       options:[
-        {text:'Displacement lag is below 90° and mean force power is negative.',feedback:'Above the natural frequency the real part of force-to-displacement stiffness is negative, and a passive damper requires positive mean input power.'},
-        {text:'Displacement lag is exactly 180° and mean input power is zero.',feedback:'At any finite positive speed positive damping adds an imaginary stiffness component.'},
-        {text:'Displacement lag is between 90° and 180° and mean input power is positive.',feedback:'The dynamic stiffness lies in the second quadrant, while average force power supplies viscous losses.'},
-        {text:'Displacement leads force by 90° and velocity lags force by 180°.',feedback:'Positive damping cannot absorb net energy from a force exactly opposite velocity for this one-input steady state.'},
+        {text:'Displacement lags by 0° to 90° and mean input power is negative.',feedback:'Above the natural frequency the real part of force-to-displacement stiffness is negative, and a passive damper requires positive mean input power.'},
+        {text:'Displacement lags by 90° to 180° and mean input power is negative.',feedback:'The phase range fits. In steady motion the damper dissipates energy every cycle. Which way must the average power flow?'},
+        {text:'Displacement lags by 90° to 180° and mean input power is positive.',feedback:'The dynamic stiffness lies in the second quadrant, while average force power supplies viscous losses.'},
+        {text:'Displacement lags by 0° to 90° and mean input power is positive.',feedback:'The sign of the work is consistent with dissipation. Check the sign of the real part of the dynamic stiffness above resonance.'},
       ],
       hint:'Use the signs of the real and imaginary parts of force per displacement, then check the cycle energy balance.',
       solution:[
@@ -268,10 +268,10 @@ export default {
       prompt:'An undamped oscillator of mass m starts at rest at equilibrium. Compare two excitations with the same impulse J > 0, an ideal impulse and a constant force lasting a full natural period. What follows about the subsequent free motion?',
       correct:1,
       options:[
-        {text:'Both leave the same amplitude because the force integrals are equal.',feedback:'A finite-duration force acts while the spring can deliver its own impulse. The applied force integral alone is insufficient.'},
-        {text:'The amplitudes are J/(mωₙ) for the impulse and zero for the full-period force.',feedback:'The short input changes velocity essentially at fixed position. The long one returns the oscillator to its original state at removal.'},
-        {text:'The long record leaves the larger free amplitude because it acts for more time.',feedback:'Duration matters through phase. A complete cycle cancels the residual in this idealization.'},
-        {text:'Neither can produce motion because the oscillator has no damping.',feedback:'Damping dissipates energy. It is not required for the oscillator to respond to force.'},
+        {text:'The impulse leaves J/(mωₙ) and the full-period force leaves J/(mωₙ).',feedback:'A finite-duration force acts while the spring can deliver its own impulse. The applied force integral alone is insufficient.'},
+        {text:'The impulse leaves J/(mωₙ) and the full-period force leaves zero.',feedback:'The short input changes velocity essentially at fixed position. The long one returns the oscillator to its original state at removal.'},
+        {text:'The impulse leaves zero and the full-period force leaves J/(mωₙ).',feedback:'An impulse acts too quickly for the spring to counter it. Over a full period the spring can return the mass to rest.'},
+        {text:'The impulse leaves zero and the full-period force leaves zero.',feedback:'Continuous displacement across an impulse still allows a jump in velocity. What free amplitude follows from that velocity?'},
       ],
       hint:'For the short input apply impulse–momentum. For the long input find the state at the exact instant the step is removed.',
       solution:[
@@ -285,10 +285,10 @@ export default {
       prompt:'Two equal masses m > 0 move on a line, joined by a spring k > 0 with no grounding constraint or damping. Which statement describes the normal modes and angular frequencies?',
       correct:3,
       options:[
-        {text:'Both have frequency √(k/m) because both masses touch the spring.',feedback:'The spring develops force only from relative deformation. Common translation carries no restoring energy.'},
-        {text:'Only the in-phase motion has a positive frequency.',feedback:'The in-phase shape stretches the spring by zero.'},
-        {text:'The frequency of opposite motion vanishes because total momentum can be zero.',feedback:'Center-of-mass momentum can vanish while the internal spring stores and releases energy.'},
-        {text:'Common motion has zero frequency and relative motion has √(2k/m).',feedback:'The spring changes length by twice either coordinate amplitude in opposite motion.'},
+        {text:'Common motion and relative motion both have frequency √(k/m).',feedback:'The spring develops force only from relative deformation. Common translation carries no restoring energy.'},
+        {text:'Common motion has frequency √(2k/m) and relative motion has zero frequency.',feedback:'The in-phase shape stretches the spring by zero.'},
+        {text:'Common motion and relative motion both have zero frequency.',feedback:'A zero net force leaves the center of mass free. Relative displacement still stretches the spring.'},
+        {text:'Common motion has zero frequency and relative motion has frequency √(2k/m).',feedback:'The spring changes length by twice either coordinate amplitude in opposite motion.'},
       ],
       hint:'Add the equations to study the center coordinate and subtract to study separation.',
       solution:[

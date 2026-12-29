@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -45,9 +46,9 @@ export default {
       ['An immediate elastic load','Its spring can provide this.'],['A finite relaxation time','The ratio η/E supplies one.'],['A nonzero equilibrium stress','Its exponential tends to zero.']],2,'Evaluate the long-time limit of the Maxwell response.',[
       t('A spring in parallel with a relaxing branch is one way to provide persistent elastic resistance at fixed strain.')],
       'A finite record alone cannot prove the asymptotic limit.'),
-    num('Assume a constant strain rate of 2.00 × 10⁻⁸ per second over 10.0 h. Find the accumulated strain increment in microstrain.','Increment','με',720,.5,'Convert hours to seconds and strain to millionths.',[
+    reported(num('Assume a constant strain rate of 2.00 × 10⁻⁸ per second over 10.0 h. Find the accumulated strain increment in microstrain.','Increment','με',720,.5,'Convert hours to seconds and strain to millionths.',[
       t('The increment is 2.00 × 10⁻⁸ × 36,000 = 0.000720, equal to 720 microstrain.')],
-      'This increment excludes any initial elastic strain.')
+      'This increment excludes any initial elastic strain.'),'length ratio')
   ],
   assignment:assignment('Challenge a constant-gap clamp model','A simulated clamp with fixed insert strain reads 160 N at t = 0 and 96 N at t = 120 s. The force at 240 s is reserved for a check and reads 70 N. Assume fixed cross section, a single Maxwell mode and no other load path initially.',
     ['Infer the time constant from the first two records and predict force at 240 s.','Quantify the residual and infer a time constant from the second interval alone.','Give a competing model and one observation that separates a material effect from movement of the fixture.'],

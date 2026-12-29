@@ -194,7 +194,7 @@ export default [
           text("Addition gives the same result in either order. Interactions that change crack closure or later response would need further evidence."),
         ], "A zero-count block contributes zero wherever it appears."),
       numerical("A teaching model accumulates damage linearly. A prior block consumed 18,000 cycles of a 90,000-cycle reference life. The next block’s reference life is 250,000 cycles. How many cycles of the next block bring the model’s total damage index to 0.50?",
-        "Cycles in next block", "", 75000, .5,
+        "Cycles in next block", "load cycles", 75000, .5,
         "Subtract the life fraction already consumed from the target index.", [
           text("The first block contributes 18,000/90,000 = 0.20. The second must add 0.30."),
           text("At 250,000 cycles per unit index, 0.30 corresponds to 75,000 cycles."),

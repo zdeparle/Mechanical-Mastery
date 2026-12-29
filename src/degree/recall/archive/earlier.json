@@ -570,5 +570,184 @@
         ]
       }
     ]
+  },
+  {
+    "course": "materials",
+    "week": "10",
+    "anchor": 2,
+    "edition": "44267097930f",
+    "reason": "The revised question identifies the physical cycles in the estimate.",
+    "checks": [
+      {
+        "prompt": "A simplified fatigue model sums the cycle count in each block divided by the reference life at that block’s conditions. Two histories contain identical low and high blocks in opposite order. What can this model predict about the difference?",
+        "options": [
+          "Equal modeled damage, with actual sequence effects unresolved.",
+          "More damage when the high block comes first.",
+          "More damage when the high block comes last."
+        ]
+      },
+      {
+        "prompt": "A teaching model accumulates damage linearly. A prior block consumed 18,000 cycles of a 90,000-cycle reference life. The next block’s reference life is 250,000 cycles. How many cycles of the next block bring the model’s total damage index to 0.50?",
+        "unit": "",
+        "label": "Cycles in next block"
+      }
+    ]
+  },
+  {
+    "course": "fracture",
+    "week": "07",
+    "anchor": 4,
+    "edition": "28381e97ecd5",
+    "reason": "The revised question identifies the physical cycles in the estimate.",
+    "checks": [
+      {
+        "prompt": "Within one synthetic calibration interval, crack depth a grows according to the law below. Use this fit only between 1 and 4 mm with constant test conditions. Estimate the number of cycles for that growth.",
+        "math": "\\frac{da}{dN}=0.0002\\left(\\frac{a}{1\\ \\mathrm{mm}}\\right)^{3/2}\\frac{\\mathrm{mm}}{\\mathrm{cycle}}",
+        "unit": "",
+        "label": "Cycles"
+      },
+      {
+        "prompt": "A Paris fit has positive exponent three at a specified stress ratio. A proposed test begins inside its calibrated intensity-range interval and finishes above it. What does the available fit support on its own?",
+        "options": [
+          "Extending the same slope until final fracture",
+          "Estimating only the portion inside the calibrated interval",
+          "Stopping all growth at the upper calibration boundary"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "physics1",
+    "week": "12",
+    "anchor": 3,
+    "edition": "37821444d61e",
+    "reason": "The revised question distinguishes decay rates from frequency.",
+    "checks": [
+      {
+        "prompt": "Positive peaks of a freely vibrating, viscously damped single mode are 8, 6 and 4.5 mm at successive cycles. Treat these readings as exact. If the same model holds, which next positive peak is consistent?",
+        "options": [
+          "3.0 mm",
+          "3.375 mm",
+          "2.5 mm"
+        ]
+      },
+      {
+        "prompt": "A linear underdamped stage rings freely with viscous damping. Two positive crests exactly 3.0 s apart have amplitudes of 18 mm and 4 mm above equilibrium. Find the positive exponential decay rate β in the amplitude factor exp(−βt).",
+        "unit": "s⁻¹",
+        "label": "Decay rate"
+      }
+    ]
+  },
+  {
+    "course": "solids",
+    "week": "11",
+    "anchor": 1,
+    "edition": "a8e1d2ebeb24",
+    "reason": "The revised question accepts equivalent ratios of two lengths.",
+    "checks": [
+      {
+        "prompt": "A small-strain rectangular rosette reports +160, +290 and −40 microstrain along 0°, +45° and +90° from positive x toward positive y. Find the signed engineering shear strain γ in microstrain.",
+        "unit": "με",
+        "label": "Engineering shear"
+      },
+      {
+        "prompt": "A rosette’s two axial grids report equal strain. Its +45° grid reads less than either axial grid. With positive angles from x toward y and small strains, what follows?",
+        "options": [
+          "Engineering shear is zero.",
+          "Engineering shear is negative.",
+          "Engineering shear is positive."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "calc2",
+    "week": "02",
+    "anchor": 4,
+    "edition": "b6ae7e4539b9",
+    "reason": "The new signal question asks which phase matches a measured negative mean.",
+    "checks": [
+      {
+        "prompt": "A sensor multiplies two signals sampled continuously at uniform phase over a whole turn. Which pair leaves a nonzero mean at the output?",
+        "options": [
+          "cos θ and sin θ",
+          "cos θ and cos 2θ",
+          "cos θ and cos(θ + π/3)"
+        ]
+      },
+      {
+        "prompt": "A 2 Ω heater carries current 2 + 3 sin θ amperes. Phase θ advances uniformly. What is the mean power over a turn if instantaneous power is resistance times current squared?",
+        "unit": "W",
+        "label": "Mean power"
+      }
+    ]
+  },
+  {
+    "course": "calc2",
+    "week": "12",
+    "anchor": 3,
+    "edition": "59e44a40e840",
+    "reason": "The revised problem distinguishes exact partial sums from rounded readings.",
+    "checks": [
+      {
+        "prompt": "An ideal deflection correction starts at n = 1 with +81 µm. Subsequent terms alternate signs, with magnitudes 81/n² µm. What is the fewest terms the first-omitted-term bound requires for an absolute error of at most 1 µm?",
+        "unit": "",
+        "label": "Retained terms"
+      },
+      {
+        "prompt": "A computed force after adding a positive term is 17.2 N. The next correction is −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?",
+        "options": [
+          "16.6 to 17.2 N",
+          "17.2 to 17.8 N",
+          "16.9 to 17.5 N"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "physics1",
+    "week": "09",
+    "anchor": 4,
+    "edition": "b28280ae9293",
+    "reason": "The revised question specifies how the two sliders move relative to the fixture.",
+    "checks": [
+      {
+        "prompt": "A freely turning fixture has fixed inertia 0.12 kg·m² plus two small 0.50 kg sliders at radius 0.40 m. It spins at +6 rad/s. A symmetric internal mechanism draws the sliders to 0.20 m. Neglect external axial torque and treat the sliders as points. What is the final angular velocity?",
+        "unit": "rad/s",
+        "label": "Angular velocity"
+      },
+      {
+        "prompt": "A freely spinning device doubles its axial moment of inertia by moving internal parts outward. There is no external torque about the fixed axis. Compare the rotational kinetic energy before and after, once all parts are again locked to the device.",
+        "options": [
+          "It doubles.",
+          "It stays constant.",
+          "It falls to half."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "calc2",
+    "week": "13",
+    "anchor": 2,
+    "edition": "be1d20a8bf3b",
+    "reason": "The new readout reverses the interval mapping and asks which endpoint gives a finite sum.",
+    "checks": [
+      {
+        "prompt": "A response fit has the following series for a dimensionless setting u. At which boundary settings does the series converge?",
+        "math": "\\sum_{n=1}^{\\infty}\\frac1n\\left(\\frac{u-5}{2}\\right)^n",
+        "options": [
+          "Only u = 7",
+          "Only u = 3",
+          "Both u = 3 and u = 7"
+        ]
+      },
+      {
+        "prompt": "A sensor model uses the series below with x the numerical position in millimeters. Starting at x = 8 and increasing x, what is the largest position at which the series converges?",
+        "math": "\\sum_{n=1}^{\\infty}\\frac{(x-8)^{2n}}{9^n n^2}",
+        "unit": "mm",
+        "label": "Position"
+      }
+    ]
   }
 ]

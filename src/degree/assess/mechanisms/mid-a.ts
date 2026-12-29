@@ -10,10 +10,10 @@ export default {
       prompt:'At one free pin in a planar linkage three otherwise distinct rigid links meet, with free relative rotation and no other contact at the pin. In a generic mobility count based on binary one-degree-of-freedom joints, how should that single common pin be represented?',
       correct:2,
       options:[
-        {text:'One binary joint, imposing two scalar position constraints',feedback:'That joins only two of the three attachment points. The third link still needs its point fixed to the common location.'},
-        {text:'Three independent binary joints, imposing six scalar position constraints',feedback:'The third pairwise coincidence follows from the first two. Counting all three pairs independently would double-count constraints.'},
-        {text:'Two binary joints, imposing four independent scalar position constraints',feedback:'Choose one attachment point as reference. The other two must match it in each of two planar coordinates.'},
-        {text:'One rigid connection, removing all relative rotations',feedback:'The pin leaves independent relative rotations. A welded connection would impose additional angle constraints.'},
+        {text:'One binary joint imposing two independent position constraints.',feedback:'That joins only two of the three attachment points. The third link still needs its point fixed to the common location.'},
+        {text:'Three binary joints imposing six independent position constraints.',feedback:'The third pairwise coincidence follows from the first two. Counting all three pairs independently would double-count constraints.'},
+        {text:'Two binary joints imposing four independent position constraints.',feedback:'Choose one attachment point as reference. The other two must match it in each of two planar coordinates.'},
+        {text:'One rigid connection suppressing relative rotation between the links.',feedback:'The pin leaves independent relative rotations. A welded connection would impose additional angle constraints.'},
       ],
       hint:'Count independent equalities between three separate planar attachment points before counting any angular constraints.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'Two involute external spur gears with fixed base circles run at slightly increased center distance. The active involute contact remains valid. Ignore friction and dynamic effects. At unchanged pinion torque, which pair of observations follows?',
       correct:3,
       options:[
-        {text:'The tooth ratio changes and the normal mesh force falls.',feedback:'The tooth counts and base-circle moment arm are unchanged. The operating radii adjust together.'},
-        {text:'The working pressure angle decreases and the tangential force rises.',feedback:'For fixed base radii, increasing center distance reduces the cosine of the operating angle. The larger working radius reduces tangential force at fixed torque.'},
-        {text:'The normal force increases in the same proportion as center distance.',feedback:'The normal line of action is tangent to the fixed base circle. Its lever arm about the pinion center stays fixed.'},
-        {text:'The normal force stays unchanged while the working pressure angle increases.',feedback:'The torque fixes force through the base radius. The fixed base-radius sum divided by a larger center distance reduces the angle cosine.'},
+        {text:'The speed ratio changes and the tooth normal force falls.',feedback:'The tooth counts and base-circle moment arm are unchanged. The operating radii adjust together.'},
+        {text:'The working pressure angle falls and tangential force rises.',feedback:'For fixed base radii, increasing center distance reduces the cosine of the operating angle. The larger working radius reduces tangential force at fixed torque.'},
+        {text:'A larger center distance raises the normal force in the same ratio.',feedback:'The normal line of action is tangent to the fixed base circle. Its lever arm about the pinion center stays fixed.'},
+        {text:'Normal force stays fixed and the working pressure angle rises.',feedback:'The torque fixes force through the base radius. The fixed base-radius sum divided by a larger center distance reduces the angle cosine.'},
       ],
       hint:'Identify the perpendicular lever arm of the normal force, then use the base circles to reconstruct the operating pressure angle.',
       solution:[
@@ -156,10 +156,10 @@ export default {
       math:String.raw`f(u)=10u^3-15u^4+6u^5`,
       correct:0,
       options:[
-        {text:'Third derivative, or jerk',feedback:'The first two derivatives vanish at both ends. The third derivative is 60 in the normalized rise and zero in the neighboring dwell at each join.'},
-        {text:'First derivative, or velocity',feedback:'The derivative has factors u² and (1 − u)², so its endpoint values match the dwells.'},
-        {text:'Second derivative, or acceleration',feedback:'The second derivative vanishes at both endpoints. Its derivative changes abruptly there.'},
-        {text:'Fourth derivative, with the first three continuous',feedback:'The cubic leading term at u = 0 already supplies a nonzero third derivative at the start of the rise.'},
+        {text:'The third time derivative of displacement.',feedback:'The first two derivatives vanish at both ends. The third derivative is 60 in the normalized rise and zero in the neighboring dwell at each join.'},
+        {text:'The first time derivative of displacement.',feedback:'The derivative has factors u² and (1 − u)², so its endpoint values match the dwells.'},
+        {text:'The second time derivative of displacement.',feedback:'The second derivative vanishes at both endpoints. Its derivative changes abruptly there.'},
+        {text:'The fourth time derivative of displacement.',feedback:'The cubic leading term at u = 0 already supplies a nonzero third derivative at the start of the rise.'},
       ],
       hint:'Compare one-sided endpoint values of successive normalized derivatives with the zero derivatives in the dwells.',
       solution:[

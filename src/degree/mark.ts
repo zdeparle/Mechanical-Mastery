@@ -1,4 +1,5 @@
-import {exactKey,instruction,readQuantity} from './discrete'
+import {quantityParts} from '../bank/units'
+import {drawingLimit,exactKey,instruction,readQuantity} from './discrete'
 import type {Exercise} from './types'
 
 export type Work={
@@ -23,9 +24,39 @@ export function studyNumber(value:number,significant=10){
 
 export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
   if(q.discrete)return instruction(q)
+  if(q.context==='length limit')return 'Give the exact limit in mm. If the conversion repeats, keep at least 12 significant digits.'
   const unit=q.unit?' '+q.unit:''
   const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
-  return 'Tolerance ±'+studyNumber(q.abs,6)+unit+rel+'.'+(q.unit?' A bare value uses '+q.unit+'.':'')
+  const note=q.context==='nonperiodic rate'?' Use reciprocal time units such as 1/s or 1/min.':
+    q.context==='length ratio'?' You can also use mm/m or μm/m.':
+    q.context==='revolutions'?' You can also use degrees or radians.':''
+  const tolerance=q.abs===0&&!q.rel?'Give the exact result.':'Tolerance ±'+studyNumber(q.abs,6)+unit+rel+'.'
+  return tolerance+(q.unit?' A bare value uses '+q.unit+'.':'')+note
+}
+
+/** A conversion shown only after a check. Pass the submitted text, never a
+ * live draft. The unit scale depends on the field, not the answer key. */
+export function convertedReading(task:Exercise,answer:string){
+  if(task.kind!=='number')return
+  const parts=quantityParts(answer)
+  if('error' in parts||!parts.suffix||parts.suffix===task.unit)return
+  const input=readQuantity(task,answer)
+  if('error' in input)return
+  const zero=readQuantity(task,'0 '+parts.suffix)
+  const one=readQuantity(task,'1 '+parts.suffix)
+  if('error' in zero||'error' in one||zero.value===0&&one.value===1)return
+  const label=(n:number)=>studyNumber(n,12)+(task.unit?' '+task.unit:' as a ratio')
+  let per='0 '+parts.suffix+' ≈ '+label(zero.value)+'.'
+  if(zero.value===0&&one.value>0){
+    const factor=one.value<1?1/one.value:one.value
+    const rounded=Number(factor.toPrecision(10))
+    const approx=Math.abs(factor-rounded)>factor*8*Number.EPSILON?'about ':''
+    per='To convert '+parts.suffix+' to '+(task.unit||'a ratio')+', '+
+      (one.value<1?'divide':'multiply')+' by '+approx+studyNumber(factor)+'.'
+  }
+  // A rounded representation could make an off-grid input look exact.
+  if(input.whole===null||task.context==='length limit')return {per}
+  return {per,reading:label(input.value)}
 }
 
 export function evaluate(task:Exercise,answer:string):Check{
@@ -37,8 +68,11 @@ export function evaluate(task:Exercise,answer:string):Check{
   const parsed=readQuantity(task,answer)
   if('error' in parsed)return {state:'invalid',note:parsed.error}
   const tolerance={abs:task.abs,rel:task.rel??0}
-  if(task.discrete?parsed.whole===exactKey(task):close(parsed.value,task.value,tolerance))return {state:'correct',note:task.check}
-  const slip=task.slips?.find(s=>close(parsed.value,s.value,tolerance))
+  const matches=(value:number)=>task.context==='length limit'
+    ?drawingLimit(answer,value)
+    :close(parsed.value,value,tolerance)
+  if(task.discrete?parsed.whole===exactKey(task):matches(task.value))return {state:'correct',note:task.check}
+  const slip=task.slips?.find(s=>matches(s.value))
   if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
 }

@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -64,14 +65,14 @@ export default {
         {text:'Use xFᵧ − yFₓ. The first term is −2.4 N·m and the second contribution is −4.0 N·m.'},
         {text:'Their sum is −6.4 N·m. With the chosen axes the torque points into the page.'},
       ],check:'Both contributions are clockwise, so cancellation would signal a sign error.'},
-    {kind:'number',label:'Angular travel',unit:'rev',value:9,abs:0.01,
+    reported({kind:'number',label:'Angular travel',unit:'rev',value:9,abs:0.01,
       prompt:'A spindle ramps uniformly from rest to 720 rpm in 1.50 s. How many revolutions occur during the ramp?',
       hint:'Use the average angular speed for a straight ramp. Express the time and the speed in compatible units.',
       slips:[{value:18,feedback:'That would require the final speed for the full ramp. Account for the initial rest.'}],
       solution:[
         {text:'The final speed is 12 rev/s. Constant angular acceleration makes the average 6 rev/s.'},
         {text:'Multiply by 1.50 s to obtain 9 revolutions, or 18π radians.'},
-      ],check:'With angular acceleration 16π rad/s² the formula for displacement from rest gives the same 18π radians.'},
+      ],check:'With angular acceleration 16π rad/s² the formula for displacement from rest gives the same 18π radians.'},'revolutions'),
     {kind:'number',label:'Mass moment of inertia',unit:'kg·m²',value:0.12,abs:0.0005,
       prompt:'A 3.0 kg uniform slender bar is 0.60 m long. A perpendicular shaft crosses the bar 0.10 m from its midpoint. Find inertia about that shaft, ignoring the shaft mass.',
       hint:'Start with the axis through the center. The shift distance is measured from the center, even if the bar extends unequally on the two sides.',

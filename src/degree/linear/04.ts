@@ -126,29 +126,41 @@ export default {
   practice: [
     {
       kind: 'choice',
-      prompt: 'Using the convention PA = LU, which two triangular systems solve Ax = b?',
+      prompt:
+        'Three strain channels follow b = Ax in scaled units. A stored factorization has PA = LU and puts the channels in order 3, 1, 2. In their original order the readings change by (0, 0, +8). What signed change does the solver infer for the third input x₃?',
+      math: String.raw`L=\begin{pmatrix}1&0&0\\1/2&1&0\\-1/4&1/2&1\end{pmatrix},\quad U=\begin{pmatrix}3&0&1\\0&2&1\\0&0&2\end{pmatrix}`,
       options: [
         {
-          text: 'Ly = b, then Ux = Pb.',
+          text: '+4 units',
           feedback:
-            'The second system must receive the intermediate y. The right side belongs in the first system after permutation.',
+            'Leaving the change in row three gives this value. The third channel moves to the first row before elimination.',
         },
         {
-          text: 'Uy = Pb, then Lx = y.',
-          feedback: 'This would reconstruct ULx = Pb, reversing the factor order.',
+          text: '−2 units',
+          feedback:
+            'This follows from moving the change to row two. That would undo the stated row permutation.',
         },
         {
-          text: 'Ly = Pb, then Ux = y.',
-          feedback: 'Substituting the second equation into the first reconstructs LUx = Pb.',
+          text: '+2 units',
+          feedback:
+            'The first permuted row receives the change. Both multipliers in the last row of L then contribute to the final input.',
         },
       ],
       correct: 2,
-      hint: 'Multiply the original equation on the left by P and identify the inside product in L(Ux).',
+      hint:
+        'Write the changes in the stored row order. After the forward solve, which row of U determines x₃ on its own?',
       solution: [
-        { text: 'The permuted system is LUx = Pb. Set y = Ux, solve forward for y and backward for x.' },
+        {
+          text: 'Subtract the two calibration equations. The permuted change is (8, 0, 0). The first two rows of the forward solve give 8 and −4.',
+          math: String.raw`L y=P\,\Delta b,\qquad y_1=8,\quad y_2=-8/2`,
+        },
+        {
+          text: 'Solve the last row of L, then the last row of U. The other two input changes can wait.',
+          math: String.raw`y_3=8/4-(-4)/2=4,\qquad 2\Delta x_3=4`,
+        },
       ],
       check:
-        'When no pivot swaps are needed, P is the identity. The order of the two substitutions stays the same.',
+        'Back substitution gives Δx = (2, −3, 2). Multiplying by U gives (8, −4, 4) and then by L gives (8, 0, 0). Restoring the channel order recovers (0, 0, 8).',
     },
     {
       kind: 'number',

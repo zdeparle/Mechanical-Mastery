@@ -2,12 +2,17 @@ import {parseQuantity,quantityParts,unitDetails} from '../bank/units'
 import type {DiscreteRule,Exercise} from './types'
 
 type Numeric=Extract<Exercise,{kind:'number'}>
-type Field=Pick<Numeric,'unit'|'discrete'>
+type Field=Pick<Numeric,'unit'|'discrete'|'context'>
 type Reading={value:number,whole?:bigint|null}|{error:string}
 
 /** Keep authors' counts distinct from ratios and from other counted objects. */
 export function discrete(question:Numeric,rule:DiscreteRule):Numeric{
   return {...question,abs:0,rel:undefined,discrete:rule}
+}
+
+/** Specify what the unit means in this edition of the problem. */
+export function reported(question:Numeric,context:NonNullable<Numeric['context']>):Numeric{
+  return {...question,context}
 }
 
 type Scale={numerator:number,denominator:number}
@@ -26,6 +31,12 @@ function scale(rule:DiscreteRule,target:string,suffix:string):Scale|undefined{
     const u=unitDetails(name||target)
     if(!u)return
     if(rule==='bytes'&&u.dimension==='data size')return {numerator:u.scale,denominator:8}
+    // Integer conversion in nanoseconds, nanometers or square micrometers.
+    // Every registered alias is an integer at its respective scale.
+    if(rule==='milliseconds'&&u.dimension==='time'||rule==='millimeters'&&u.dimension==='length')
+      return {numerator:Math.round(u.scale*1e9),denominator:1e6}
+    if(rule==='ten-square-mm'&&u.dimension==='area')return u.scale>=1
+      ?{numerator:u.scale*1e5,denominator:1}:{numerator:Math.round(u.scale*1e12),denominator:1e7}
     if(rule==='seconds'&&u.dimension==='time')return u.scale<1
       ?{numerator:1,denominator:Math.round(1/u.scale)}:{numerator:u.scale,denominator:1}
   }
@@ -34,14 +45,42 @@ function scale(rule:DiscreteRule,target:string,suffix:string):Scale|undefined{
 /** Convert the submitted decimal before rounding to binary floating point.
  * The shared parser bounds nonzero values and the length of the coefficient.
  * Zero has no such exponent bound, so short-circuit it before exponentiation. */
-function native(literal:string,by:Scale){
+function fraction(literal:string,by:Scale):[bigint,bigint]{
   const [decimal,power='0']=literal.toLowerCase().split('e')
   const digits=BigInt(decimal.replace('.',''))
-  if(!digits)return 0n
+  if(!digits)return [0n,1n]
   const places=(decimal.split('.')[1]?.length??0)-Number(power)
   const n=digits*BigInt(by.numerator)*10n**BigInt(Math.max(-places,0))
   const d=BigInt(by.denominator)*10n**BigInt(Math.max(places,0))
+  return [n,d]
+}
+function native(literal:string,by:Scale){
+  const [n,d]=fraction(literal,by)
   return n%d===0n?n/d:null
+}
+
+/** A drawing limit has a finite decimal representation in millimeters.
+ * Convert both lengths to nanometers without rounding the typed value.
+ * An equivalent reading in a unit such as inches can be a repeating
+ * decimal. Only that conversion gets room for 12 significant digits. */
+export function drawingLimit(answer:string,mm:number){
+  const parts=quantityParts(answer)
+  if('error' in parts)return false
+  const from=unitDetails(parts.suffix||'mm')
+  if(from?.dimension!=='length')return false
+  const scale=Math.round(from.scale*1e9)
+  const limit=native(String(mm),{numerator:1e6,denominator:1})
+  if(limit===null||!Number.isSafeInteger(scale)||scale<=0||scale/1e9!==from.scale)
+    throw RangeError('Check the precision of the length conversion.')
+  const [n,d]=fraction(parts.literal,{numerator:scale,denominator:1})
+  const target=d*limit
+  if(n===target)return true
+  let factor=BigInt(scale)
+  while(factor%2n===0n)factor/=2n
+  while(factor%5n===0n)factor/=5n
+  if(limit%factor===0n)return false
+  const delta=n<target?target-n:n-target
+  return delta*200_000_000_000n<=(target<0n?-target:target)
 }
 
 export function instruction({unit,discrete:rule}:Field){
@@ -49,12 +88,15 @@ export function instruction({unit,discrete:rule}:Field){
   if(typeof rule==='object')return 'Enter an exact integer, alone or with the unit “'+rule.count[rule.count.length>1?1:0]+'”.'
   if(rule==='millions')return 'Give an exact sample count. A bare value means millions of samples.'
   if(rule==='ratio')return 'Enter an exact integer ratio or its equivalent percentage.'
+  if(rule==='milliseconds')return 'Give the exact setting in whole milliseconds. A bare value uses ms.'
+  if(rule==='millimeters')return 'Give the exact length in whole millimeters. A bare value uses mm.'
+  if(rule==='ten-square-mm')return 'Give the exact stock area in multiples of 10 mm². A bare value uses mm².'
   return (rule==='bytes'?'Give the exact number of bytes.':'Give the exact time in whole seconds.')+' A bare value uses '+unit+'.'
 }
 
 /** Exam preflight may inspect only the public field, never the solution. */
 export function readQuantity(field:Field,raw:string):Reading{
-  if(!field.discrete)return parseQuantity(raw,field.unit)
+  if(!field.discrete)return parseQuantity(raw,field.unit,field.context)
   const parts=quantityParts(raw)
   if('error' in parts)return parts
   const by=scale(field.discrete,field.unit,parts.suffix)

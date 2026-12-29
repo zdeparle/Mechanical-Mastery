@@ -39,6 +39,9 @@ function add(dimension: string, ...groups: [number, string, number?][]) {
 }
 // Logarithmic acidity and the fictional currency of teaching problems.
 add('acidity',[1,'pH'])
+add('preference score',[1,'score points|score point|points|point'])
+add('model dipole',[1,'dipole units|dipole unit|model units|model unit'])
+add('unmet requests per test',[1,'requests/test|requests per test|request/test|request per test|requests|request'])
 add('teaching cost',[1,'cost units|cost unit'])
 add('teaching cost per part',[1,'cost units/part|cost units per part|cost unit/part'])
 add('teaching cost per year',[1,'cost units/year|cost units per year|cost units/yr'])
@@ -51,6 +54,14 @@ add('ratio', [1,'|ratio|strain|m/m|mm/mm'],[1e-2,'%|percent'],[1e-6,'με|micros
 add('fraction of rated speed',[1e-2,'% rated|% of rated speed'],[1,'fraction of rated speed'])
 add('fraction of movement',[1e-2,'% of move'],[1,'fraction of move'])
 add('magnification',[1,'×|x'])
+add('alignment attempts',[1,'attempts|attempt'])
+add('expected units',[1,'units|unit'])
+add('completed jobs',[1,'jobs|job|completions|completion|jobs per 1000|completions per 1000 jobs'])
+add('effective coil turns',[1,'active turns|active turn|coils|coil'])
+add('accepted production',[1,'accepted parts|accepted part|part'])
+add('load cycles',[1,'load cycles|load cycle|cycle'])
+add('missed flaws',[1,'misses|miss|missed flaw|missed flaws'])
+add('duty blocks',[1,'blocks|block'])
 add('length', [1,'m|meter|meters|metre|metres'],[1e-3,'mm|millimeters|millimetres'],[1e-6,'μm|microns'],[1e-9,'nm'],[.01,'cm'],[1e3,'km'],[.0254,'in|inch|inches'],[.3048,'ft|feet'])
 add('area', [1,'m²'],[1e-6,'mm²'],[1e-4,'cm²'],[.0254**2,'in²'])
 add('volume', [1,'m³'],[1e-3,'L|l|liters|litres|dm³'],[1e-6,'mL|ml|cm³|cc'],[1e-9,'mm³'])
@@ -467,7 +478,10 @@ export function quantityParts(raw:string) {
   return {literal:match[1],given,suffix:match[2].trim()}
 }
 
-export function parseQuantity(raw: string, unit: string): Parsed {
+/** A saved assessment retains the unit rules it had when first issued. */
+export type ReportingContext='length ratio'|'revolutions'|'nonperiodic rate'|'length limit'
+
+export function parseQuantity(raw: string, unit: string,context?: ReportingContext): Parsed {
   // Only US currency prompts accept leading currency notation. Keep the
   // same decimal, range and separator rules as every engineering value.
   if(unit.startsWith('USD')&&typeof raw==='string'&&raw.length<=100){
@@ -483,12 +497,24 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   const target = convert.get(normalize(unit))
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
-  let from = convert.get(normalize(suffix))
+  const key=normalize(suffix)
+  let from = convert.get(key)
+  if(context==='length ratio'&&target.dimension==='ratio'&&from?.dimension==='length slope')
+    from={...from,dimension:'ratio'}
+  if(context==='revolutions'&&unit==='rev'&&/^(revolution|revolutions)$/i.test(key))
+    from=target
+  if(context==='nonperiodic rate'&&target.dimension==='frequency'&&from?.dimension==='frequency'
+     &&!['1/s','s-1','min-1','1/min','h-1','1/h'].includes(key))
+    return {error:'Hertz counts cycles per second. This rate describes change over time. Use 1/s, 1/min or 1/h.',pattern:'unit'}
   if((target.dimension==='teaching cost per year'||target.dimension==='teaching cost per part')&&from?.dimension==='teaching cost')from=target
   if(target.dimension==='length slope'&&from?.dimension==='ratio'&&['m/m','mm/mm','ratio','%','percent'].includes(normalize(suffix)))
     from={...from,dimension:target.dimension}
   if(target.dimension==='voltage gain'&&from?.dimension==='ratio'&&['ratio','%','percent'].includes(suffix))
     from={...from,dimension:target.dimension}
+  if(target.dimension==='effective coil turns'&&['turn','turns','count','counts'].includes(suffix))from=target
+  if((target.dimension==='expected units'||target.dimension==='missed flaws')&&['count','counts'].includes(suffix))from=target
+  if(target.dimension==='accepted production'&&suffix==='parts')from=target
+  if(target.dimension==='load cycles'&&['cycles','count','counts'].includes(suffix))from=target
   if(target.dimension==='electric charge'&&suffix==='C')from=convert.get('coulomb')
   if(target.dimension==='capacitance'&&suffix==='F')from=convert.get('farad')
   if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target
@@ -519,7 +545,9 @@ export function parseQuantity(raw: string, unit: string): Parsed {
     from = {dimension:target.dimension, scale:from.scale, offset:0}
   }
   if (!from || !normalize(suffix) || from.dimension!==target.dimension) return {
-    error: unit ? 'Check the unit for ' + target.dimension + '. Use ' + unit + ' or an equivalent unit.' : 'Enter a dimensionless ratio or a percentage.',
+    error: target.dimension==='kinematic viscosity'&&['m2/s','mm2/s','cm2/s'].includes(normalize(unit))
+      ? 'Check the dimensions. Use '+unit+' or an equivalent area per time.'
+      : unit ? 'Check the unit for ' + target.dimension + '. Use ' + unit + ' or an equivalent unit.' : 'Enter a dimensionless ratio or a percentage.',
     pattern:'unit'
   }
   const value=scaledValue(given,from,target)

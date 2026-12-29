@@ -55,7 +55,7 @@ export default {
         {text:'The clamps can store elastic energy and draw a bowed face into contact with the plate.'},
         {text:'On release the perimeter can lift. Map the free surface with the required support and probe force, and retain the clamped result as a diagnostic.'},
       ],check:'A part can touch a flat plate everywhere under load yet rock on a bench after release.'},
-    {kind:'number',label:'Break-even quantity in parts',unit:'',value:450,abs:0.01,slips:[
+    {kind:'number',label:'Break-even quantity in parts',unit:'accepted parts',value:450,abs:0.01,slips:[
         {value:600,feedback:'Use the difference between variable rates as the saving on each unit.'},
       ],prompt:'Route A costs 500 plus 14 per accepted part. Route B costs 4,100 plus 6 per accepted part. Both cover the same inspection plan and one tool life. At what quantity are totals equal?',hint:'Find how many unit savings repay the additional fixed charge.',
       solution:[

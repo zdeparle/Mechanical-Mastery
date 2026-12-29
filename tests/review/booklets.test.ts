@@ -5,7 +5,8 @@ import {courses} from '../../src/degree/catalog'
 import {reviews} from '../../src/degree/reviews'
 import {studyProgress} from '../../src/degree/StudyRecord'
 import {courseRecord} from '../../src/degree/record/track'
-import {selectRange,selectPages,printedPages,sheetKey,sheetPath} from '../../src/degree/review/plan'
+import {createHash} from 'node:crypto'
+import {selectRange,selectPages,printedPages,sheetKey,sheetPath,earlierSheetKeys} from '../../src/degree/review/plan'
 import type {Review} from '../../src/degree/review/schema'
 import {transferable,parseArchive,type Entry} from '../../src/core/records'
 import {synchronize,validateBatch,type Journal} from '../../server/sync'
@@ -58,6 +59,38 @@ for(const b of reviews)test(b.course+' · independent checks and ranges in print
   }
   assert.equal(selectRange(new URLSearchParams('set=constructor')),'all')
   assert.deepEqual(selectPages(pages,'marked',new Set()),[])
+})
+
+test('a note stays with its question and a mark stays with its week across editions',async()=>{
+  let old=0
+  for(const b of reviews)for(const page of await b.read()){
+    const week=page.week
+    const current=sheetKey(b.course,week,'note')
+    const original='coursework:'+b.course+':'+week+':sheet-note'
+    const former=earlierSheetKeys(b.course,week)
+    assert.equal(former.length,page.earlier?.length??0)
+    const keys=[current,...former]
+    assert.equal(new Set(keys).size,keys.length)
+    assert(keys.includes(original))
+    assert.equal(sheetKey(b.course,week,'mark'),original.replace('sheet-note','sheet-mark'))
+    const questions=[page.question,...page.earlier??[]]
+    assert.equal(new Set(questions).size,keys.length)
+    const changes=keys.map((key,i)=>{
+      if(key!==original)assert.equal(key,original+'-'+createHash('sha256').update(questions[i]).digest('hex').slice(0,12))
+      return {key,value:'Personal work for '+questions[i],at:12+i,rev:'revision'+i}
+    })
+    assert(changes.every(transferable))
+    assert(!transferable({...changes[0],key:original+'-abcdefg12345'}))
+    assert(!transferable({...changes[0],value:'x'.repeat(2401)}))
+    if(!former.length)continue
+    old+=former.length
+    const journal:Journal={id:'sheet',revision:0,entries:[]}
+    assert(synchronize(journal,validateBatch({account:journal.id,cursor:0,changes})).changed)
+    const entries=journal.entries.map(r=>r.entry)
+    assert.deepEqual(parseArchive(JSON.stringify({app:'mechanical-mastery',schema:2,entries})),entries)
+    for(const [i,key] of keys.entries())assert.equal(entries.find(e=>e.key===key)?.value,changes[i].value)
+  }
+  assert(old>=125)
 })
 
 test('notes and marks transfer, reopen and remain separate from assessed work',()=>{

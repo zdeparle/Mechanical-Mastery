@@ -39,10 +39,10 @@ export default {
       prompt:'A micrometer certificate gives a reference correction at 20 °C and an expanded uncertainty with coverage factor 2. A team measures a warm aluminum bar at unknown temperature. The target is the length the bar would have at 20 °C with no applied load. Which claim is supported?',
       correct:0,
       options:[
-        {text:'Thermal expansion still requires a quantified allowance.',feedback:'The instrument comparison does not determine the thermal state of this bar.'},
-        {text:'The corrected indication equals the target length.',feedback:'A correction to the instrument cannot undo unknown expansion of the workpiece.'},
-        {text:'Doubling the number of readings halves the thermal correction.',feedback:'Repeated measurements at the same temperature preserve the systematic expansion.'},
-        {text:'The certificate’s stated uncertainty covers the entire use condition by definition.',feedback:'The certificate applies to its specified calibration conditions. The reported measurand has an additional reference-temperature requirement.'},
+        {text:'The bar’s thermal expansion needs a separate allowance.',feedback:'The instrument comparison does not determine the thermal state of this bar.'},
+        {text:'The instrument correction gives the bar’s 20 °C length.',feedback:'A correction to the instrument cannot undo unknown expansion of the workpiece.'},
+        {text:'Twice as many readings halve the bar’s thermal correction.',feedback:'Repeated measurements at the same temperature preserve the systematic expansion.'},
+        {text:'The stated certificate uncertainty covers this warm-bar result.',feedback:'The certificate applies to its specified calibration conditions. The reported measurand has an additional reference-temperature requirement.'},
       ],
       hint:'Separate the instrument indication from the reference state requested for the workpiece.',
       solution:[
@@ -57,10 +57,10 @@ export default {
       math:String.raw`y_j=(1+k)p_j+b`,
       correct:3,
       options:[
-        {text:'Both offset and gain errors cancel.',feedback:'A common multiplier factors out of a difference and remains on the pressure difference.'},
-        {text:'Both offset and gain errors double.',feedback:'Subtraction eliminates an identical additive contribution.'},
-        {text:'Only an additive offset remains.',feedback:'The common offset enters with opposite algebraic signs.'},
-        {text:'Offset cancels with gain error left over.',feedback:'The multiplier acts on the entire pressure difference.'},
+        {text:'The offset cancels and the gain error cancels.',feedback:'A common multiplier factors out of a difference and remains on the pressure difference.'},
+        {text:'The offset doubles and the gain error doubles.',feedback:'Subtraction eliminates an identical additive contribution.'},
+        {text:'The offset remains and the gain error cancels.',feedback:'The common offset enters with opposite algebraic signs.'},
+        {text:'The offset cancels and the gain error remains.',feedback:'The multiplier acts on the entire pressure difference.'},
       ],
       hint:'Subtract the two actual measurement equations before assigning uncertainty components.',
       solution:[
@@ -105,10 +105,10 @@ export default {
       prompt:'A check standard has stable historical mean 20.000 mm and a fixed upper control limit of 20.006 mm. The next check reads 20.008 mm. Production parts have a separate specification of 20.000 ± 0.050 mm. A prespecified rule flags a single check above the historical upper limit. What is the appropriate inference?',
       correct:2,
       options:[
-        {text:'The product tolerance makes 20.008 mm an ordinary check.',feedback:'The reference series and production parts answer different questions. Use the historical control rule for the standard.'},
-        {text:'Reject the production lot measured since the previous check as out of tolerance.',feedback:'A reference signal warrants investigation. It supplies no exact values for the affected parts.'},
-        {text:'Review decisions affected by the reference deviation.',feedback:'The observed reference value exceeds its own fixed limit, independent of product limits.'},
-        {text:'Recompute the limit including this result before deciding whether it signals.',feedback:'Changing the prespecified limit after seeing the observation invalidates this control decision.'},
+        {text:'Clear the check using the wider production tolerance.',feedback:'The reference series and production parts answer different questions. Use the historical control rule for the standard.'},
+        {text:'Reject the lot measured since the previous check.',feedback:'A reference signal warrants investigation. It supplies no exact values for the affected parts.'},
+        {text:'Review the product decisions affected by the check result.',feedback:'The observed reference value exceeds its own fixed limit, independent of product limits.'},
+        {text:'Recalculate the limit with this reading before testing it.',feedback:'Changing the prespecified limit after seeing the observation invalidates this control decision.'},
       ],
       hint:'Identify what was measured and what population supplied the limit.',
       solution:[
@@ -233,10 +233,10 @@ export default {
       prompt:'A converter takes one uniformly spaced sample at a time, cycling in order through four input channels at 40,000 conversions/s in total. Here a conversion is any one reading on the shared converter. There is no simultaneous hold. Each channel can contain frequencies above its own Nyquist limit. What follows?',
       correct:0,
       options:[
-        {text:'Each channel gets 10 kHz with 25 μs between successive conversions.',feedback:'One conversion occurs every 25 μs, with four conversions per channel revisit.'},
-        {text:'Each channel is sampled at 40 kHz with zero skew.',feedback:'The aggregate rate is shared among four channels.'},
-        {text:'Each channel is sampled at 10 kHz with simultaneous acquisition of all four samples.',feedback:'Sequential conversion without a simultaneous hold assigns distinct times.'},
-        {text:'Digital low-pass filtering alone can recover all out-of-band tones after sampling.',feedback:'A tone that folds onto a wanted component cannot generally be separated from it by filtering the sampled record.'},
+        {text:'The converter advances every 25 μs, revisiting each channel every 100 μs (10 kHz).',feedback:'One conversion occurs every 25 μs, with four conversions per channel revisit.'},
+        {text:'The converter revisits each channel every 25 μs (40 kHz) with zero timing skew.',feedback:'The aggregate rate is shared among four channels.'},
+        {text:'The converter samples the four channels simultaneously every 100 μs (10 kHz).',feedback:'Sequential conversion without a simultaneous hold assigns distinct times.'},
+        {text:'A digital low-pass after sampling recovers the out-of-band tones on each channel.',feedback:'A tone that folds onto a wanted component cannot generally be separated from it by filtering the sampled record.'},
       ],
       hint:'Write the sequence of acquisition times for the first five conversions.',
       solution:[
@@ -266,10 +266,10 @@ export default {
       prompt:'A real signal consists only of a constant offset and a pure alternating sequence (+A, −A, +A, −A, …), recorded with an even sample count and a rectangular window. In converting its two-sided DFT power to a one-sided representation, how should its two occupied bins be handled?',
       correct:3,
       options:[
-        {text:'Double DC and keep the Nyquist bin unchanged.',feedback:'The DC bin has no distinct negative-frequency partner.'},
-        {text:'Keep DC unchanged and double the Nyquist bin.',feedback:'For even sample count the Nyquist index and its negative identify the same bin.'},
-        {text:'Double both bins to account for discarded negative frequencies.',feedback:'These two special bins already represent all their own power.'},
-        {text:'Keep both powers unchanged because each bin is its own conjugate partner.',feedback:'Doubling either endpoint would increase the integrated energy above the original mean square.'},
+        {text:'Double DC power and retain Nyquist power.',feedback:'The DC bin has no distinct negative-frequency partner.'},
+        {text:'Retain DC power and double Nyquist power.',feedback:'For even sample count the Nyquist index and its negative identify the same bin.'},
+        {text:'Double DC power and double Nyquist power.',feedback:'These two special bins already represent all their own power.'},
+        {text:'Retain DC power and retain Nyquist power.',feedback:'Doubling either endpoint would increase the integrated energy above the original mean square.'},
       ],
       hint:'In a DFT of length N, compare each occupied index k to (N − k) modulo N.',
       solution:[

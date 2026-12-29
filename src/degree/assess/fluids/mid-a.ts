@@ -41,10 +41,10 @@ export default {
       prompt:'A vertical rectangular inspection cover is completely below the surface of a static liquid of constant density. Initially the gas over the liquid and the dry side of the cover are at the same pressure. Raise only the gas pressure over the liquid, holding the free-surface elevation fixed. How does the resultant net pressure force change?',
       correct:3,
       options:[
-        {text:'The force stays unchanged under the linear depth profile.',feedback:'The slope stays constant, but there is a new uniform term on one side.'},
-        {text:'The force increases and its line moves deeper.',feedback:'Adding the same increment everywhere gives proportionately more weight to the shallower end.'},
-        {text:'The force increases through the original center of pressure.',feedback:'Uniform pressure has its own line of action at the area centroid.'},
-        {text:'The force increases and its line moves toward the area centroid.',feedback:'The added component acts above the old resultant, at the centroid itself.'},
+        {text:'The force stays fixed and acts along its original line.',feedback:'The slope stays constant, but there is a new uniform term on one side.'},
+        {text:'The force rises and its line shifts toward the deeper edge.',feedback:'Adding the same increment everywhere gives proportionately more weight to the shallower end.'},
+        {text:'The force rises and its line stays at the original depth.',feedback:'Uniform pressure has its own line of action at the area centroid.'},
+        {text:'The force rises and its line approaches the area centroid.',feedback:'The added component acts above the old resultant, at the centroid itself.'},
       ],
       hint:'Decompose the new pressure diagram into the original one and an added patch.',
       solution:[

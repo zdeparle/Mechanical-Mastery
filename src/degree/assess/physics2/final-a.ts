@@ -72,10 +72,10 @@ export default {
       prompt:'An infinitesimal positive test charge is at rest exactly midway between two identical fixed positive charges on the x axis. Ignore gravity. If the test charge is displaced slightly, what initial behavior follows along the source axis and along a perpendicular line through the midpoint?',
       correct:1,
       options:[
-        {text:'Restoring in both directions because the field at the midpoint is zero',feedback:'A zero field fixes the equilibrium, but the signs after displacement depend on direction. Along the perpendicular line both forces point partly away.'},
-        {text:'Restoring along x and repelling along the perpendicular line',feedback:'Moving toward one source increases its opposing repulsion. Away from the axis both perpendicular components reinforce the transverse displacement.'},
-        {text:'Repelling along x and restoring along the perpendicular line',feedback:'Nearer positive sources repel more strongly. On the source axis this pushes a small displacement back toward the midpoint.'},
-        {text:'Neutral in both directions because the charges have equal magnitude',feedback:'The cancellation of the two vectors occurs at the midpoint itself. A displacement generally changes magnitudes or directions.'},
+        {text:'Restoring along x and restoring across the axis',feedback:'A zero field fixes the equilibrium, but the signs after displacement depend on direction. Along the perpendicular line both forces point partly away.'},
+        {text:'Restoring along x and repelling across the axis',feedback:'Moving toward one source increases its opposing repulsion. Away from the axis both perpendicular components reinforce the transverse displacement.'},
+        {text:'Repelling along x and restoring across the axis',feedback:'Nearer positive sources repel more strongly. On the source axis this pushes a small displacement back toward the midpoint.'},
+        {text:'Neutral along x and neutral across the axis',feedback:'The cancellation of the two vectors occurs at the midpoint itself. A displacement generally changes magnitudes or directions.'},
       ],
       hint:'Move the test charge first toward one source along x. Then put it above the midpoint and add the vertical components by symmetry.',
       solution:[
@@ -152,10 +152,10 @@ export default {
       prompt:'A quadrature readout issues four counts per 20 μm scale period. An engineer therefore claims every 5 μm feature on the scale must be optically resolved, and absolute position error must be below 5 μm. Which assessment is justified from the stated information?',
       correct:2,
       options:[
-        {text:'Both statements follow from the number of counts per period.',feedback:'A count interval alone gives no optical contrast or calibration evidence.'},
-        {text:'Only the optical-resolution statement follows.',feedback:'The electronics can interpolate a periodic waveform without imaging an isolated feature that small.'},
-        {text:'The 5 μm count increment establishes neither claim.',feedback:'Counts quantify nominal displacement per event. Aperture, contrast, scale errors and calibration affect the other claims.'},
-        {text:'One count bounds the absolute error alone.',feedback:'Even if quantization were the sole rounding uncertainty, the stated data do not exclude scale factor, interpolation or alignment errors.'},
+        {text:'Optical resolution is established. The error bound is established.',feedback:'A count interval alone gives no optical contrast or calibration evidence.'},
+        {text:'Optical resolution is established. The error bound remains unverified.',feedback:'The electronics can interpolate a periodic waveform without imaging an isolated feature that small.'},
+        {text:'Optical resolution remains unverified. The error bound remains unverified.',feedback:'Counts quantify nominal displacement per event. Aperture, contrast, scale errors and calibration affect the other claims.'},
+        {text:'Optical resolution remains unverified. The error bound is established.',feedback:'Even if quantization were the sole rounding uncertainty, the stated data do not exclude scale factor, interpolation or alignment errors.'},
       ],
       hint:'Separate three questions. How much travel generates one counted edge? What image contrast remains? What links counts to actual position?',
       solution:[
@@ -186,10 +186,10 @@ export default {
       prompt:'Two straight wires pierce the page carrying equal and opposite steady currents in vacuum. A simple closed curve in the page encloses both wires and no other current. What does the magnetostatic circulation law alone establish about the magnetic field B?',
       correct:1,
       options:[
-        {text:'The magnetic field vanishes at every point of the path.',feedback:'Zero net circulation permits local fields that differ in magnitude and direction around the path.'},
-        {text:'The line integral of the tangential magnetic field is zero.',feedback:'The signed enclosed currents cancel. No additional symmetry was given that would make the integrand constant.'},
-        {text:'The integral of the magnetic field magnitude over arc length vanishes.',feedback:'The circulation law uses a signed tangential projection. The magnitude does not include that cancellation.'},
-        {text:'The magnetic flux through every patch bounded by part of the path vanishes.',feedback:'Enclosed current controls a line integral. It does not determine magnetic flux through arbitrary patches.'},
+        {text:'The field itself vanishes at each point on the curve.',feedback:'Zero net circulation permits local fields that differ in magnitude and direction around the path.'},
+        {text:'The signed tangential component integrates to zero around the curve.',feedback:'The signed enclosed currents cancel. No additional symmetry was given that would make the integrand constant.'},
+        {text:'The field magnitude integrates to zero around the curve.',feedback:'The circulation law uses a signed tangential projection. The magnitude does not include that cancellation.'},
+        {text:'The flux vanishes through any surface patch sharing an edge with the curve.',feedback:'Enclosed current controls a line integral. It does not determine magnetic flux through arbitrary patches.'},
       ],
       hint:'Use the signed current enclosed by the entire loop. Ask whether any symmetry permits recovering a local value from the integral.',
       solution:[

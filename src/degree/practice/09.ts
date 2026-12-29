@@ -131,7 +131,7 @@ print(before, informed, before-informed)`,
     {
       kind: 'number',
       label: 'Break-even units',
-      unit: '',
+      unit: 'units',
       value: 1500,
       abs: 0.001,
       slips: [

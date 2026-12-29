@@ -66,7 +66,7 @@ print(life(0.001, 0.002), life(0.002, 0.003))`,output:'332671 147379',explain:'T
         {text:'Locate the crack sizes corresponding to 8 and 20 MPa·√m under the given loading.'},
         {text:'Evaluate only the supported interval with this law and obtain data or a justified model for the two missing regimes.'},
       ],check:'Check peak intensity and net-section demand independently throughout the proposed interval.'},
-    {kind:'number',label:'Cycles for the interval',unit:'count',value:567904,abs:15,slips:[
+    {kind:'number',label:'Cycles for the interval',unit:'load cycles',value:567904,abs:15,slips:[
         {value:1135808,feedback:'The terminal inverse-square-root term is half the starting value. Keep both terms in the difference.'},
       ],prompt:'Use Y = 1, tensile stress range 100 MPa, m = 3 and C = 10⁻¹¹ for growth in m/cycle with ΔK in MPa·√m. Find cycles from a = 1 to 4 mm assuming the fit covers that interval.',hint:'Convert both crack dimensions to metres before using their inverse square roots.',
       solution:[

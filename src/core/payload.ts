@@ -119,7 +119,7 @@ function validValue(key:string,value:unknown):boolean{
       if(part.startsWith('writing-'))return validWriting(key,v)
       if(fixedPractice(key))return object(v)&&Object.keys(v).length===2&&text(v.submitted,100)
         &&!!v.submitted.trim()&&one(v.first,'miss','met','guided')
-      if(part==='sheet-note')return text(v,2400)
+      if(/^sheet-note(?:-[a-f0-9]{12})?$/.test(part))return text(v,2400)
       if(part==='sheet-mark')return bool(v)
       if(part==='notes')return text(v,12000)
       if(part==='review')return bool(v)

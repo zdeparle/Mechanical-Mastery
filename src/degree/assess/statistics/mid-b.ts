@@ -9,10 +9,10 @@ export default {
       prompt:'Three torque transducers measure the same reference shaft ten times each at a fixed true torque. Only transducer A has a mean reading consistently above the reference. All three have closely matched small within-instrument scatter. Which statement best describes the evidence?',
       correct:3,
       options:[
-        {text:'The three small spreads establish equally accurate mean readings.',feedback:'Repeatability alone does not control offset. A tightly repeated reading can remain biased.'},
-        {text:'Thirty readings represent thirty independent transducers from production.',feedback:'Repeated use of one device supplies repeated readings from that device, not new independent devices.'},
-        {text:'Collecting more readings removes the observed offset on A.',feedback:'Averaging independent zero-mean noise reduces random scatter. A persistent additive shift remains.'},
-        {text:'A may combine good repeatability with a systematic offset at this reference point.',feedback:'A stable displacement of the center can coexist with low scatter. Additional references would test whether the offset changes across the range.'},
+        {text:'The similar spreads show equally accurate means at this torque.',feedback:'Repeatability alone does not control offset. A tightly repeated reading can remain biased.'},
+        {text:'The readings represent thirty independent production instruments.',feedback:'Repeated use of one device supplies repeated readings from that device, not new independent devices.'},
+        {text:'More repeats on transducer A will average away its offset.',feedback:'Averaging independent zero-mean noise reduces random scatter. A persistent additive shift remains.'},
+        {text:'The tight spread on A is consistent with a bias at this torque.',feedback:'A stable displacement of the center can coexist with low scatter. Additional references would test whether the offset changes across the range.'},
       ],
       hint:'Separate the mean error from the variation around that mean. Identify the object being sampled independently.',
       solution:[
@@ -40,7 +40,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'Independent modules in a test stand each have a 0.15 chance of needing replacement during the test. A tray holds two replacement modules for a set of six installed modules. Each installed module can require at most one replacement and no replacement itself fails. Find the expected number of unmet replacement requests per test, counting zero when the tray suffices.',
-      label:'Expected unmet count per test', unit:'', value:6*.15-2+2*.85**6+6*.15*.85**5, abs:0.00006,
+      label:'Expected unmet count per test', unit:'requests/test', value:6*.15-2+2*.85**6+6*.15*.85**5, abs:0.00006,
       slips:[
         {value:0.9,feedback:'This is expected total demand before using the two replacements.'},
         {value:1-.85**6-6*.15*.85**5-15*.15**2*.85**4,feedback:'This is the chance of any shortage. A test can have more than one unmet request.'},
@@ -75,10 +75,10 @@ export default {
       prompt:'A scaled position X is uniform on [−1, 1]. A second quantity is Y = X². Which statement describes their relationship?',
       correct:1,
       options:[
-        {text:'They are independent because positive and negative positions balance.',feedback:'The magnitude of X completely determines Y. For example Y below 0.25 forces the magnitude of X below 0.5.'},
-        {text:'Their covariance is zero even though Y is determined by X.',feedback:'The odd moments vanish by symmetry. Zero covariance does not remove nonlinear dependence.'},
-        {text:'Their correlation is exactly one because the relation has no noise.',feedback:'Perfect positive linear correlation requires an increasing affine relation. The square folds the two signs together.'},
-        {text:'Their covariance is positive because Y is nonnegative.',feedback:'Covariance uses a centered cross-product. The sign of Y by itself cannot determine it.'},
+        {text:'X and Y are independent on this symmetric interval.',feedback:'The magnitude of X completely determines Y. For example Y below 0.25 forces the magnitude of X below 0.5.'},
+        {text:'X and Y have zero covariance and nonlinear dependence.',feedback:'The odd moments vanish by symmetry. Zero covariance does not remove nonlinear dependence.'},
+        {text:'X and Y have a correlation coefficient of +1.',feedback:'Perfect positive linear correlation requires an increasing affine relation. The square folds the two signs together.'},
+        {text:'X and Y have positive covariance on this interval.',feedback:'Covariance uses a centered cross-product. The sign of Y by itself cannot determine it.'},
       ],
       hint:'Use symmetry to compute the first and third moments. Then check what a known value of X implies about Y.',
       solution:[
@@ -172,10 +172,10 @@ export default {
       prompt:'A proposed control limit uses a normal approximation to the number of failed checks in 100 independent trials at a fixed failure probability of 0.002. The limit concerns a rare upper-tail event. What is the strongest approach here?',
       correct:2,
       options:[
-        {text:'Apply a normal approximation above 30 trials.',feedback:'The shape depends on the success probability too. The expected count is far below one.'},
-        {text:'Model the count by a normal distribution with mean 100 and variance 0.002.',feedback:'Those are trial count and probability. They are not the count distribution’s mean and variance.'},
-        {text:'Compute the binomial tail directly under the stated model.',feedback:'The exact discrete model is available. Its mass is heavily concentrated near zero, where a continuous symmetric approximation can mislead.'},
-        {text:'Replace the rare-event probability by 0.5 to obtain a symmetric reference count.',feedback:'Changing the event probability changes the physical model and the tail being estimated.'},
+        {text:'Use a normal tail since the trial count exceeds 30.',feedback:'The shape depends on the success probability too. The expected count is far below one.'},
+        {text:'Use a normal tail with mean 100 and variance 0.002.',feedback:'Those are trial count and probability. They are not the count distribution’s mean and variance.'},
+        {text:'Use the binomial tail for n = 100 and p = 0.002.',feedback:'The exact discrete model is available. Its mass is heavily concentrated near zero, where a continuous symmetric approximation can mislead.'},
+        {text:'Use a symmetric binomial tail with probability 0.5.',feedback:'Changing the event probability changes the physical model and the tail being estimated.'},
       ],
       hint:'Estimate the expected number of failures and the chance of observing no failures. Compare that shape with a continuous symmetric curve.',
       solution:[

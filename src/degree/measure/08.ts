@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -127,7 +128,7 @@ print(axial, bending)`,
     },
   ],
   practice: [
-    {
+    reported({
       kind: 'number',
       label: 'Axial strain',
       unit: 'με',
@@ -146,7 +147,7 @@ print(axial, bending)`,
         { text: 'The relative change is 0.35/350 = 0.001. Dividing by two gives 0.0005, or 500 με.' },
       ],
       check: 'A positive resistance change corresponds to tension with the stated positive gauge factor.',
-    },
+    },'length ratio'),
     {
       kind: 'choice',
       prompt:

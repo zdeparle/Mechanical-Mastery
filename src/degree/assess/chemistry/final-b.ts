@@ -9,10 +9,10 @@ export default {
       prompt:'A sealed binary liquid solution warms without evaporation, reaction or phase separation. Its volume rises by 2%, while the solute and solvent masses are unchanged. Which pair of changes follows from the definitions of molarity and molality?',
       correct:3,
       options:[
-        {text:'Both decrease by the same factor as the density.',feedback:'Molality uses solvent mass, which did not change. Only a concentration per unit solution volume follows this change in density.'},
-        {text:'Molarity stays constant and molality falls.',feedback:'The volume increases while mass stays fixed. Check which denominator belongs to each concentration.'},
-        {text:'Molarity and molality both stay fixed.',feedback:'A fixed solute amount still occupies a larger solution volume.'},
-        {text:'Molarity falls while molality stays fixed.',feedback:'The amount per solution volume falls. The amount per kilogram of solvent is unchanged.'},
+        {text:'Molarity falls. Molality falls by the same fraction.',feedback:'Molality uses solvent mass, which did not change. Only a concentration per unit solution volume follows this change in density.'},
+        {text:'Molarity stays fixed. Molality falls.',feedback:'The volume increases while mass stays fixed. Check which denominator belongs to each concentration.'},
+        {text:'Molarity stays fixed. Molality stays fixed.',feedback:'A fixed solute amount still occupies a larger solution volume.'},
+        {text:'Molarity falls. Molality stays fixed.',feedback:'The amount per solution volume falls. The amount per kilogram of solvent is unchanged.'},
       ],
       hint:'Write both amounts per denominator. Mark which denominator is measured in liters and which is measured in kilograms.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A proposed structural drawing shows two equivalent outer oxygen atoms attached to a central atom. A single Lewis contributor places a single bond and a negative formal charge on the left oxygen, and a double bond and zero formal charge on the right. A second equally weighted contributor swaps these assignments. Use both drawings to represent a single delocalized electronic state with equivalent oxygen sites. What follows?',
       correct:1,
       options:[
-        {text:'The molecule spends half its time as each drawing, with a localized negative charge switching sides.',feedback:'Resonance contributors describe one electronic state. Their weights do not prescribe switching in time.'},
-        {text:'Both bonds are equivalent, with a formal average bond order of 1.5 in the two-contributor model.',feedback:'The arithmetic average for either site is one half of one plus two. The equivalent sites share the electronic distribution.'},
-        {text:'The oxygen drawn with a single bond has the longer bond in the real ion.',feedback:'Both drawings have equal weight and the sites are equivalent. No measurement distinguishes a permanently single-bonded site.'},
-        {text:'Averaging the two drawings cancels the negative charge.',feedback:'Changing the location of the negative formal charge does not alter its total.'},
+        {text:'Bond orders one and two exchange sites for equal periods of time.',feedback:'Resonance contributors describe one electronic state. Their weights do not prescribe switching in time.'},
+        {text:'Each bond has formal average order 1.5 in the two-contributor model.',feedback:'The arithmetic average for either site is one half of one plus two. The equivalent sites share the electronic distribution.'},
+        {text:'The single bond in the first drawing remains longer in the real ion.',feedback:'Both drawings have equal weight and the sites are equivalent. No measurement distinguishes a permanently single-bonded site.'},
+        {text:'The two contributors give zero average net charge on the oxygen pair.',feedback:'Changing the location of the negative formal charge does not alter its total.'},
       ],
       hint:'Exchange the labels on the equivalent sites. Average the bond counts while preserving the full charge of the species.',
       solution:[
@@ -248,10 +248,10 @@ export default {
       prompt:'A reaction at fixed temperature and pressure has standard reaction Gibbs energy below zero. The current activity quotient Q exceeds its equilibrium constant K. Under unconstrained infinitesimal chemical change, which net direction lowers Gibbs energy at this composition?',
       correct:0,
       options:[
-        {text:'Reverse, because the current reaction Gibbs energy is positive.',feedback:'With Q/K above one, RT ln(Q/K) is positive. A negative extent increment lowers G.'},
-        {text:'Forward, because the standard reaction Gibbs energy is negative.',feedback:'The standard value describes unit activities. The current quotient changes the driving force.'},
-        {text:'Neither, because the sign tests conflict and cancel exactly.',feedback:'Cancellation occurs at Q = K. The premise places the composition above that value.'},
-        {text:'Forward, because K must exceed one.',feedback:'A large K may favor products at equilibrium, but Q is even larger at this composition.'},
+        {text:'Reverse. The reaction Gibbs energy at the stated composition is positive.',feedback:'With Q/K above one, RT ln(Q/K) is positive. A negative extent increment lowers G.'},
+        {text:'Forward. The standard reaction Gibbs energy is negative.',feedback:'The standard value describes unit activities. The current quotient changes the driving force.'},
+        {text:'Neither. The standard and composition terms cancel at this composition.',feedback:'Cancellation occurs at Q = K. The premise places the composition above that value.'},
+        {text:'Forward. The equilibrium constant exceeds one.',feedback:'A large K may favor products at equilibrium, but Q is even larger at this composition.'},
       ],
       hint:'Combine the standard-state expression with the equilibrium relation to obtain a single logarithm involving the present quotient.',
       solution:[
@@ -280,10 +280,10 @@ export default {
       prompt:'A concentration falls from 100 to 60 units in one hour, then from 60 to 36 units in the next hour at the same temperature. Another record at a different temperature shows the same hourly fraction remaining. Only these records are available. What claim is supported?',
       correct:3,
       options:[
-        {text:'The reaction is an elementary unimolecular event at both temperatures.',feedback:'A first-order trend can arise from several mechanisms. Few measurements cannot establish an elementary step.'},
-        {text:'A constant zero-order rate exactly fits all three concentrations.',feedback:'The absolute loss in the second hour is 24 units while the first hour loses 40. A zero-order law would require equal losses.'},
-        {text:'The activation energy of every microscopic step is zero.',feedback:'An equal fractional loss does not identify the activation energies or prefactors of individual steps.'},
-        {text:'The first record is consistent with first-order loss over the observed interval.',feedback:'Both equal time intervals have the same fractional loss. This supports a first-order fit without uniquely identifying the mechanism.'},
+        {text:'The two records identify a unimolecular elementary reaction.',feedback:'A first-order trend can arise from several mechanisms. Few measurements cannot establish an elementary step.'},
+        {text:'The first three concentrations fit a zero-order rate law.',feedback:'The absolute loss in the second hour is 24 units while the first hour loses 40. A zero-order law would require equal losses.'},
+        {text:'The two records show zero activation energy for each step.',feedback:'An equal fractional loss does not identify the activation energies or prefactors of individual steps.'},
+        {text:'The first three concentrations fit a first-order rate law.',feedback:'Both equal time intervals have the same fractional loss. This supports a first-order fit without uniquely identifying the mechanism.'},
       ],
       hint:'Compare absolute and fractional changes over equal times. Then separate a rate law that fits from an explanation of its mechanism.',
       solution:[

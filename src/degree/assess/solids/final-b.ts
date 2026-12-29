@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -84,7 +85,7 @@ export default {
       ],
       check:'Even if the principal strains coincide, their spacing is uniquely zero. In that special case their individual directions are undefined.',
     }},
-    {week:'02',task:{
+    {week:'02',task:reported({
       kind:'number',
       prompt:'A 75 mm extensometer spans two zones of a coupon. One 15 mm zone averages 2200 microstrain and the rest averages 450 microstrain. Both ends also translate to the right by the same rigid-body movement of 0.30 mm. Find the strain indicated by the extensometer in microstrain.',
       label:'Gauge strain', unit:'με', value:800, abs:1,
@@ -98,7 +99,7 @@ export default {
         {text:'The rigid-body movement is common to both ends. Only the relative motion changes the length.',math:String.raw`\bar\varepsilon=0.060/75=0.000800=800\ \mu\varepsilon`},
       ],
       check:'Although the short zone occupies only one fifth of the length, it supplies over half the gauge extension.',
-    }},
+    },'length ratio')},
     {week:'12',task:{
       kind:'number',
       prompt:'A thin cylinder with closed ends has mean radius 60 mm, thickness 1.5 mm and pressure difference 2 MPa, larger inside. The barrel carries all end thrust. A torque also creates 15 MPa in-plane shear between axial and hoop directions. Find the larger in-plane principal stress in the wall away from end effects. Ignore radial stress.',
@@ -120,10 +121,10 @@ export default {
       prompt:'A straight tension tie spans two supports. During a uniform temperature rise, a positioning system increases the support separation by exactly the tie’s free thermal growth. The tie began stress-free and remains aligned. What happens to its total and mechanical axial strains? Assume small changes and a positive expansion coefficient.',
       correct:2,
       options:[
-        {text:'Free expansion makes both strains zero.',feedback:'The ends move apart. Their separation change gives a positive total engineering strain.'},
-        {text:'Both strains equal the free thermal strain.',feedback:'Mechanical strain is only the part left after subtracting the free thermal contribution.'},
-        {text:'Total strain equals free thermal strain with no mechanical strain.',feedback:'The supports prescribe precisely the unconstrained growth, so no elastic extension must be supplied.'},
-        {text:'Mechanical strain is compressive and cancels the thermal growth.',feedback:'That cancellation would require fixed separation. The supports here move apart.'},
+        {text:'Total strain is zero. Mechanical strain is zero.',feedback:'The ends move apart. Their separation change gives a positive total engineering strain.'},
+        {text:'Total strain is the free thermal strain. Mechanical strain has that same value.',feedback:'Mechanical strain is only the part left after subtracting the free thermal contribution.'},
+        {text:'Total strain is the free thermal strain. Mechanical strain is zero.',feedback:'The supports prescribe precisely the unconstrained growth, so no elastic extension must be supplied.'},
+        {text:'Total strain is zero. Mechanical strain cancels the free thermal strain.',feedback:'That cancellation would require fixed separation. The supports here move apart.'},
       ],
       hint:'Compare the actual change in support separation with the change that the released tie would undergo.',
       solution:[

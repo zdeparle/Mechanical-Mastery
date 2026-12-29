@@ -74,10 +74,10 @@ export default {
       math:String.raw`C\dot T=P-G(T-T_\infty)`,
       correct:3,
       options:[
-        {text:'Whenever P is positive',feedback:'The equilibrium may still lie below the threshold.'},
-        {text:'Whenever the equilibrium temperature equals the threshold',feedback:'Exponential approach to the limiting value does not reach it in finite time from below.'},
-        {text:'Whenever the time constant C/G is shorter than one second',feedback:'The time constant controls pace. The limiting temperature determines whether the threshold can be reached.'},
-        {text:'When T∞ + P/G is strictly greater than the threshold',feedback:'The solution moves toward equilibrium without overshoot. A threshold between initial temperature and equilibrium is crossed once.'},
+        {text:'The applied heat rate satisfies P > 0.',feedback:'The equilibrium may still lie below the threshold.'},
+        {text:'The limiting temperature T∞ + P/G equals the threshold.',feedback:'Exponential approach to the limiting value does not reach it in finite time from below.'},
+        {text:'The thermal time constant C/G is less than one second.',feedback:'The time constant controls pace. The limiting temperature determines whether the threshold can be reached.'},
+        {text:'The limiting temperature T∞ + P/G exceeds the threshold.',feedback:'The solution moves toward equilibrium without overshoot. A threshold between initial temperature and equilibrium is crossed once.'},
       ],
       hint:'First solve for the temperature where heat production equals rejection.',
       solution:[
@@ -125,10 +125,10 @@ export default {
       prompt:'Two solids of distinct positive conductivities kA and kB meet at a perfect stationary plane interface without storage or generation. Coordinate x runs from A to B. Which condition holds for steady, nonzero one-dimensional heat flow?',
       correct:2,
       options:[
-        {text:'The temperature jumps while each side has the same slope.',feedback:'A temperature jump at nonzero flux requires an interfacial resistance outside the perfect-contact assumption.'},
-        {text:'Both slopes are zero whenever kA differs from kB.',feedback:'Different conductivities can carry a common nonzero flux by developing different gradients.'},
-        {text:'Temperature and heat flux match across the slope change.',feedback:'Perfect contact removes the jump while conservation balances conducted heat on both sides.'},
-        {text:'The flux on B equals the flux on A multiplied by kB/kA.',feedback:'That assumes equal gradients. An unbalanced flux would require energy accumulation or a source at the interface.'},
+        {text:'Temperature jumps across the interface and the two slopes match.',feedback:'A temperature jump at nonzero flux requires an interfacial resistance outside the perfect-contact assumption.'},
+        {text:'The change of conductivity forces the slope to vanish on each side.',feedback:'Different conductivities can carry a common nonzero flux by developing different gradients.'},
+        {text:'The slopes differ, with matching temperatures and matching heat fluxes.',feedback:'Perfect contact removes the jump while conservation balances conducted heat on both sides.'},
+        {text:'Heat flux changes across the interface by the factor kB/kA.',feedback:'That assumes equal gradients. An unbalanced flux would require energy accumulation or a source at the interface.'},
       ],
       hint:'Draw a thin control volume straddling the boundary.',
       solution:[
@@ -157,10 +157,10 @@ export default {
       prompt:'Two uniform parallel conduction paths of equal length carry heat between isothermal faces at different temperatures. Path A occupies one quarter of the total face area and has four times the conductivity of path B. Path B occupies the other three quarters. Neglect edge losses, contact resistance and lateral flow. What fraction of total heat rate passes through A?',
       correct:1,
       options:[
-        {text:'One quarter because its area sets the flow fraction',feedback:'The conductivity of each path affects its conductance.'},
-        {text:'Four sevenths from a 4 to 3 conductance ratio',feedback:'The fourfold conductivity advantage more than offsets A’s smaller area. Its conductance is four thirds that of B.'},
-        {text:'Four fifths because the conductivity ratio is four to one',feedback:'The two paths have unequal areas. Weight each conductivity by its active area.'},
-        {text:'Three quarters because path B has the lower conductivity',feedback:'The fraction follows the ratio of parallel conductances to their sum.'},
+        {text:'One quarter',feedback:'The conductivity of each path affects its conductance.'},
+        {text:'Four sevenths',feedback:'The fourfold conductivity advantage more than offsets A’s smaller area. Its conductance is four thirds that of B.'},
+        {text:'Four fifths',feedback:'The two paths have unequal areas. Weight each conductivity by its active area.'},
+        {text:'Three quarters',feedback:'The fraction follows the ratio of parallel conductances to their sum.'},
       ],
       hint:'Compute kA/L for each path before comparing heat rates.',
       solution:[

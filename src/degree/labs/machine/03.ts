@@ -27,7 +27,7 @@ export default {
   },
   tasks:[
     num('How many active turns are implied by the initial force increment through 8 mm?',
-      'Initial active turns','',5,0.01,
+      'Initial active turns','active turns',5,0.01,
       'Use the increment above installed preload and subtract one wire diameter from outside diameter.',[
       t('The rise from 12 to 44 N across 8 mm gives 4 N/mm. The mean coil diameter is 20 mm.'),
       t('The geometry contributes 80,000 times 2 to the fourth power divided by eight times 20 cubed, or 20 N/mm. Dividing by the measured rate gives five active turns.'),
@@ -35,7 +35,7 @@ export default {
       [3.63636,'Dividing the total force at 8 mm by additional travel charges the preload to the new stroke.']
     ]),
     num('What effective active count follows from the slope between 8 and 14 mm?',
-      'Late active turns','',4,0.01,
+      'Late active turns','active turns',4,0.01,
       'Use the same material and mean diameter. Fit the late region without forcing it through the unloaded origin.',[
       t('A continuation of the initial line predicts 68 N at 14 mm. The recorded endpoint is 74 N.'),
       t('The late slope is 30 N divided by 6 mm, or 5 N/mm. The implied active count is four.'),

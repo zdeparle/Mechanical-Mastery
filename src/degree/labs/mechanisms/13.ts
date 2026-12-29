@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -24,14 +25,14 @@ export default {
     ]
   },
   tasks:[
-    num('How many revolutions contribute to rolling exposure during one full cycle?',
+    reported(num('How many revolutions contribute to rolling exposure during one full cycle?',
       'Rolling travel per cycle','rev',3900,0.1,
       'Multiply each speed magnitude by its own duration, including the return.',[
       t('The six contributions are 1,800, 300, 0, 1,200, 300 and 300 revolutions.'),
       t('They sum to 3,900 revolutions in six elapsed minutes.'),
     ],'The 8 kN dwell contributes time but has no revolutions in this model.',[
       [900,'The signed total describes position change. Rolling contact also occurs during the reverse segments.']
-    ]),
+    ]),'revolutions'),
     num('What constant load over the same rolling revolutions gives the same cumulative rating-life exposure?',
       'Equivalent dynamic load','kN',3.036241,0.002,
       'Weight each cubed load by revolutions, then take the cube root of the weighted mean.',[

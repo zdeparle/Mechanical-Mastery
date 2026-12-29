@@ -9,10 +9,10 @@ export default {
       prompt:'Two chillers claim the same cooling capacity. One catalog coefficient of performance uses compressor power only. The other includes its condenser fan and coolant pump. What comparison would establish which installation needs less purchased electricity for a specified day of cooling?',
       correct:3,
       options:[
-        {text:'Rank the listed coefficients without adjustment.',feedback:'The denominators include different electrical loads.'},
-        {text:'Use the larger rated cooling capacity as a proxy for lower daily energy.',feedback:'Capacity is a rate limit. It does not describe how efficient the machine is at the imposed loads.'},
-        {text:'Average the two coefficients and divide peak cooling by the result.',feedback:'A shared coefficient cannot distinguish the alternatives and a peak hour does not specify a day.'},
-        {text:'Compare all electrical loads over the same cooling schedule.',feedback:'The delivered service is held fixed and each complete electrical total can then be compared.'},
+        {text:'Compare the two published coefficients at their rated conditions.',feedback:'The denominators include different electrical loads.'},
+        {text:'Treat matched cooling capacities as evidence of equal daily energy.',feedback:'Capacity is a rate limit. It does not describe how efficient the machine is at the imposed loads.'},
+        {text:'Divide peak cooling demand by the mean of the catalog coefficients.',feedback:'A shared coefficient cannot distinguish the alternatives and a peak hour does not specify a day.'},
+        {text:'Compare total electrical energy under the same daily cooling schedule.',feedback:'The delivered service is held fixed and each complete electrical total can then be compared.'},
       ],
       hint:'Mark the service point and the purchase meter on a sketch of each installation.',
       solution:[
@@ -57,10 +57,10 @@ export default {
       prompt:'A compressor map gives efficiency versus corrected flow from 2.0 to 4.0 kg/s on one corrected speed line. A proposed operating point on that line needs 1.8 kg/s. The fitted polynomial returns 78% there, but no stability boundary or other low-flow data are supplied. What follows?',
       correct:1,
       options:[
-        {text:'The polynomial proves the operating point is stable at 78%.',feedback:'A smooth fitted value is not independent low-flow evidence.'},
-        {text:'The fit cannot validate either performance or stability at 1.8 kg/s.',feedback:'Both efficiency and operation at the point are unconfirmed by the specified data.'},
-        {text:'The point is proved unstable because it is outside the measured interval.',feedback:'Missing data alone do not establish where instability begins.'},
-        {text:'Use the 2.0 kg/s efficiency unchanged because the speed matches.',feedback:'Efficiency can vary along a speed line. Clamping the coordinate hides the extrapolation.'},
+        {text:'Report stable operation at the fitted efficiency of 78%.',feedback:'A smooth fitted value is not independent low-flow evidence.'},
+        {text:'Leave both efficiency and stability open at the requested flow.',feedback:'Both efficiency and operation at the point are unconfirmed by the specified data.'},
+        {text:'Report instability below the end of the measured speed line.',feedback:'Missing data alone do not establish where instability begins.'},
+        {text:'Transfer the measured efficiency at 2.0 kg/s to the requested flow.',feedback:'Efficiency can vary along a speed line. Clamping the coordinate hides the extrapolation.'},
       ],
       hint:'Distinguish an available equation from the interval over which it was tested.',
       solution:[
@@ -105,10 +105,10 @@ export default {
       prompt:'A combined plant burns fuel in a gas turbine. An unfired heat recovery unit transfers exhaust heat to a steam loop that produces additional shaft work. Both cycles and the recovery unit lie inside the efficiency boundary. Which input belongs in the denominator of overall fuel-to-net-electric efficiency?',
       correct:2,
       options:[
-        {text:'Fuel energy plus heat transferred to steam.',feedback:'Heat passed between the two included cycles is already part of the fuel energy ledger.'},
-        {text:'Heat transferred to steam alone.',feedback:'This would measure a different subsystem and omit gas-turbine fuel.'},
-        {text:'The external fuel rate on one declared heating-value basis.',feedback:'Exhaust-to-steam transfer is internal to the defined boundary.'},
-        {text:'The sum of generator outputs and recovered steam enthalpy flow.',feedback:'These are products or internal transfers, not the external fuel supplied.'},
+        {text:'Fuel energy rate plus heat transfer rate to steam',feedback:'Heat passed between the two included cycles is already part of the fuel energy ledger.'},
+        {text:'Heat transfer rate from exhaust to the steam loop',feedback:'This would measure a different subsystem and omit gas-turbine fuel.'},
+        {text:'External fuel mass rate times the stated heating value',feedback:'Exhaust-to-steam transfer is internal to the defined boundary.'},
+        {text:'Combined generator power plus recovered steam enthalpy flow',feedback:'These are products or internal transfers, not the external fuel supplied.'},
       ],
       hint:'Draw one boundary around both cycles and identify the incoming fuel crossing.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A regenerative gas-turbine study predicts turbine exhaust at 630 K and compressor discharge at 670 K before heat exchange. No external heat or work is supplied to a proposed passive recuperator. Can it preheat the compressor discharge using this exhaust?',
       correct:0,
       options:[
-        {text:'No. The exhaust enters colder than the compressed air.',feedback:'A passive exchanger cannot deliver heat from the colder inlet stream to the hotter inlet stream in this two-stream setting.'},
-        {text:'Yes. A large enough area permits a temperature reversal.',feedback:'Greater area approaches the passive exchanger limit. It cannot reverse the sign of the driving temperature difference.'},
-        {text:'Yes. The large exhaust heat capacity alone guarantees useful preheat.',feedback:'Capacity rate limits the amount transferred after the direction is established.'},
-        {text:'No. The streams would have to be at equal pressure.',feedback:'A separating wall permits heat transfer at different pressures. The temperature ordering is the issue.'},
+        {text:'No. The incoming exhaust is cooler than the incoming air.',feedback:'A passive exchanger cannot deliver heat from the colder inlet stream to the hotter inlet stream in this two-stream setting.'},
+        {text:'Yes. A larger exchange area can reverse the temperature ordering.',feedback:'Greater area approaches the passive exchanger limit. It cannot reverse the sign of the driving temperature difference.'},
+        {text:'Yes. Sufficient exhaust heat capacity can provide the preheat.',feedback:'Capacity rate limits the amount transferred after the direction is established.'},
+        {text:'No. Heat recovery requires both streams at the same pressure.',feedback:'A separating wall permits heat transfer at different pressures. The temperature ordering is the issue.'},
       ],
       hint:'Compare inlet temperatures before using an effectiveness relation.',
       solution:[

@@ -6,8 +6,10 @@ export default [
   {week: '02', rationale: 'A scalar triple product with two proportional vectors vanishes. Directly shifting a z-axis origin leaves x and y unchanged.'},
   {week: '03', rationale: 'Orthogonality gives a fourth-power speed inequality. At constant speed the bound scales inversely as square root of curvature.',
     quantities: [[Math.sqrt(18/8)/Math.sqrt(18/2),.5]]},
-  {week: '04', rationale: 'The product bound follows by squaring the difference between coordinate magnitudes. The diagonal attains equality at every nonzero scale.',
-    quantities: [[(9/Math.hypot(3,3))/Math.hypot(3,3),.5]]},
+  {
+    week: "04", rationale: "Evaluate both rays at two radii. Pair each angle with its quarter-turn image to verify cancellation independent of radius.",
+    quantities: [[(.01**2-.01**2)/(2*.01**2),0],[.01**2/.01**2,1],[(1e-8-1e-8)/(2e-8),0],[1e-8/1e-8,1],[Math.cos(.38)+Math.cos(.38+Math.PI),0]],
+  },
   {week: '05', rationale: 'Reinsert the recovered local rate and gradient into each chain rule. The two motion terms have equal magnitudes and opposite signs.',
     quantities: [[(7-1)/2,3],[(7+1)/(.4*2),10],[3+.4*10,7],[3-.4*10,-1]]},
   {week: '06', rationale: 'Complete the square in x(c − x). For the resulting quadratic a centered difference recovers the derivative exactly.',
@@ -16,8 +18,10 @@ export default [
     quantities: [[(1/Math.sqrt(2))**2,.5],[.5**2,.25],[(1-.5**2)/.5**2,3]]},
   {week: '08', rationale: 'Divide the solid angle by the complete sphere’s solid angle. The radial integral cancels.',
     quantities: [[(1-Math.cos(Math.PI/2))/2,.5],[(1-Math.cos(Math.PI/3))/2,.25]]},
-  {week: '09', rationale: 'The image is [0,1] times [−1,1]. Each half has area two, so signed integration cancels and unsigned integration counts twice.',
-    quantities: [[(1-0)*(1+1),2],[Math.abs(-2)+Math.abs(2),4],[-2+2,0]]},
+  {
+    week: "09", rationale: "Integrate the strip width explicitly and compute the endpoint separation by coordinate differences in the image.",
+    quantities: [[(3-1)*(3-1),4],[Math.hypot(3-1,3**2-1**2),Math.sqrt(68)]],
+  },
   {week: '10', rationale: 'When squared distances are subtracted, y² cancels. A point exactly on one axis supplies a limiting test.',
     quantities: [[2*(3+3)**2,72],[72/(4*2*3),3]]},
   {week: '11', rationale: 'The vertical segments contribute nothing. On the two horizontal edges the force has magnitudes zero and one, respectively.',
@@ -26,6 +30,8 @@ export default [
     quantities: [[2*Math.PI*7*(3/7),6*Math.PI],[2*Math.PI*2*(-3/2),-6*Math.PI]]},
   {week: '13', rationale: 'For slope three the area factor is the square root of ten. The normal’s vertical component is the reciprocal factor.',
     quantities: [[-3*.7*Math.sqrt(10)/Math.sqrt(10),-2.1]]},
-  {week: '14', rationale: 'With radii one and three each circular circulation is circumference times radius. Their difference equals twice the annular area.',
-    quantities: [[2*Math.PI*3*3-2*Math.PI,16*Math.PI],[2*Math.PI*(9-1),16*Math.PI]]},
+  {
+    week: "14", rationale: "Subtract each shared term from the corresponding cell total and compare with the divergence over both cells. Correcting the second shared flux restores cancellation.",
+    quantities: [[7-5,2],[-3-(-4.8),1.8],[7-3,4],[4-(2+1.8),.2],[(7-5)+(-3+5),4]],
+  },
 ] satisfies Review[]

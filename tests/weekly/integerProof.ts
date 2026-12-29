@@ -225,3 +225,7 @@ paper('capstone2/final-a#19',2*30*720*(12000+1800000/20))
 claim('capstone1/02#2',600*400*10**2)
 const clock=[52,51,50,55,null,54,52,53,47]
 paper('computing/final-b#9',clock.findIndex((x,i)=>i>=2&&clock.slice(i-2,i+1).every(f=>f!=null&&f>50)))
+paper('capstone2/final-a#13',first(ms=>.9*Math.exp(-8*(ms-7)/1e3)<=.04))
+paper('capstone2/mid-b#9',first(ms=>16+2*(ms+1.5)>46)-1)
+paper('mechanisms/final-b#18',first(mm=>mm>6&&5000/(8*(mm-6))<=35&&5000/(3*(mm-6))<=70))
+paper('materials/final-b#20',first(n=>8000/(10*n)<=100&&8000*(200/(1e5*100)+400/(7e4*10*n))<=.6))

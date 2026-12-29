@@ -75,10 +75,10 @@ export default {
       prompt:'A fixed mass of ideal gas expands quasistatically from 400 kPa absolute and 0.12 m³ to 100 kPa absolute and 0.24 m³. A notebook labels the path both isothermal and polytropic with exponent 2. Which conclusion follows from the endpoints?',
       correct:1,
       options:[
-        {text:'Quarter pressure at double volume supports both labels.',feedback:'That pressure change is consistent with an exponent of two only. An ideal isotherm would halve the pressure.'},
-        {text:'The endpoints allow exponent 2 with unequal temperatures.',feedback:'The pressure ratio is the square of the inverse volume ratio. The two pressure-volume products differ.'},
-        {text:'Only the isothermal label fits because pressure decreases as volume rises.',feedback:'A falling pressure alone does not fix temperature. Compare the pressure-volume products.'},
-        {text:'The record proves the entire path followed the exponent-2 law.',feedback:'Many curves join the same endpoints. Intermediate readings are needed to establish the path.'},
+        {text:'The fourfold pressure drop fits both proposed paths.',feedback:'That pressure change is consistent with an exponent of two only. An ideal isotherm would halve the pressure.'},
+        {text:'The states fit exponent 2 and have different temperatures.',feedback:'The pressure ratio is the square of the inverse volume ratio. The two pressure-volume products differ.'},
+        {text:'The pressure drop fits an isotherm and rules out exponent 2.',feedback:'A falling pressure alone does not fix temperature. Compare the pressure-volume products.'},
+        {text:'The states establish exponent 2 throughout the expansion.',feedback:'Many curves join the same endpoints. Intermediate readings are needed to establish the path.'},
       ],
       hint:'Use separate invariants for the two proposed paths. Distinguish an endpoint check from proof over the full stroke.',
       solution:[
@@ -171,10 +171,10 @@ export default {
       prompt:'An insulated valve in steady flow has no shaft work and negligible speed and elevation changes. A single-phase real fluid enters and pressure falls. Without outlet properties, which statement must follow?',
       correct:0,
       options:[
-        {text:'The specific enthalpy remains the same.',feedback:'The steady energy balance equates the two enthalpies under the stated assumptions.'},
-        {text:'The temperature must decrease.',feedback:'A real-fluid temperature response along an isenthalp depends on the state and fluid.'},
-        {text:'Specific internal energy remains the same.',feedback:'Pressure times specific volume can change even at constant enthalpy.'},
-        {text:'The fluid must enter the liquid–vapor region.',feedback:'The downstream pressure and enthalpy must be compared with the phase boundary. A pressure drop alone is insufficient.'},
+        {text:'Outlet specific enthalpy matches its inlet value.',feedback:'The steady energy balance equates the two enthalpies under the stated assumptions.'},
+        {text:'Outlet temperature falls below inlet temperature.',feedback:'A real-fluid temperature response along an isenthalp depends on the state and fluid.'},
+        {text:'Outlet specific internal energy matches its inlet value.',feedback:'Pressure times specific volume can change even at constant enthalpy.'},
+        {text:'The outlet lies inside the liquid–vapor region.',feedback:'The downstream pressure and enthalpy must be compared with the phase boundary. A pressure drop alone is insufficient.'},
       ],
       hint:'Write the steady-flow energy balance before choosing an equation of state or phase region.',
       solution:[

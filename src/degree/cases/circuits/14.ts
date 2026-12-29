@@ -39,10 +39,10 @@ export default {
   transfer:{
     brief:'A redesign raises the sampling rate to 1250 samples/s. To share an input amplifier, the designer also moves the same filter after that amplifier. The unfiltered sensor voltage now enters a variable positive gain G followed by the same 1.650 V addition and the original amplifier swing limits. The later filter has unity DC gain. Use the same input and one-second record.',
     tasks:[
-      num('What is the largest dimensionless gain guaranteed to keep the first amplifier linear for every phase pair?','Gain ratio','',13.478260869565217,.006,
+      num('Estimate the upper bound on voltage gain that keeps the first amplifier linear for every phase pair. Report the bound in V/V to five decimal places.','Gain ratio','V/V',13.478260869565217,.000005,
         'Check the largest positive and negative unfiltered signals against the distances from 1.650 V to the two swing limits.',
-        [t('The input extremes are +115 mV and −103 mV. Both output directions have 1.550 V available, so the larger magnitude controls.',String.raw`G\le\min\left(\frac{1.550}{0.115},\frac{1.550}{0.103}\right)=13.4783`)],
-        'At this gain the lower excursion is about 0.262 V and the upper one reaches 3.200 V.',
+        [t('The input extremes are +115 mV and −103 mV. Both output directions have 1.550 V available, so the larger magnitude controls.',String.raw`G\le\min\left(\frac{1.550}{0.115},\frac{1.550}{0.103}\right)=\frac{310}{23}\approx13.47826`)],
+        'At the exact bound the upper peak reaches 3.200 V. A setting of 13.478 V/V stays inside the range. At 13.479 V/V the upper peak clips.',
         [[1.55/.103,'This checks only the negative extreme. The positive DC offset consumes additional headroom on the other side.']]),
       decide('Which configuration can now support separate amplitude estimates for both known tones?',[
         ['Fit 22 and 272 Hz at gain 12.','Both tones arrive through linear stages and occupy distinct sampled frequencies. Correct the filter response at the original physical frequencies.'],

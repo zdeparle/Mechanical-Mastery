@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -141,10 +142,10 @@ export default {
       math:String.raw`c(x,y)=\frac{1-\cos(xy)}{x^2+y^2}`,
       correct:0,
       options:[
-        {text:'The limit is zero because 0 ≤ 1 − cos u ≤ u²/2 and 2|xy| ≤ x² + y² give a uniform bound.',feedback:'Those inequalities bound the correction by one eighth of the squared radius in every direction.'},
-        {text:'The limit is zero because it vanishes along both coordinate axes.',feedback:'Two paths alone cannot control other approaches, even though the limit here does equal zero.'},
-        {text:'The limit is one half by applying the familiar limit of (1 − cos u)/u² with u = xy.',feedback:'The denominator is the squared radius. Include the extra factor (xy)²/(x² + y²).'},
-        {text:'No finite limit exists because the denominator vanishes and the expression is undefined at the origin.',feedback:'The value at the point is irrelevant to the limit. Compare rates of decay in the numerator and denominator.'},
+        {text:'Zero. Combine 0 ≤ 1 − cos u ≤ u²/2 with 2|xy| ≤ x² + y² to squeeze the quotient.',feedback:'Those inequalities bound the correction by one eighth of the squared radius in every direction.'},
+        {text:'Zero. Along each coordinate axis the numerator vanishes for the entire approach.',feedback:'Two paths alone cannot control other approaches, even though the limit here does equal zero.'},
+        {text:'One half. Apply the limit of (1 − cos u)/u² directly with u = xy.',feedback:'The denominator is the squared radius. Include the extra factor (xy)²/(x² + y²).'},
+        {text:'No finite limit. At the origin the denominator is zero and the quotient is undefined.',feedback:'The value at the point is irrelevant to the limit. Compare rates of decay in the numerator and denominator.'},
       ],
       hint:'Bound the trigonometric numerator by a power of its argument. Then compare both the numerator and denominator to powers of radial distance.',
       solution:[
@@ -153,7 +154,7 @@ export default {
       ],
       check:'On y = x the correction behaves like x²/4. That approaches zero at the same order as the bound.',
     }},
-    {week:'05',task:{
+    {week:'05',task:reported({
       kind:'number',
       prompt:'Two controller settings x and y drift while a constraint implicitly sets an output z. At t = 0 the state is (1, 2, 1), and the rates of x and y are 0.300 and −0.200 per second. Find the signed instantaneous rate of z in inverse seconds.',
       math:String.raw`x e^{z-1}+yz^2=3`,
@@ -168,7 +169,7 @@ export default {
         {text:'Insert the state and the measured rates.',math:String.raw`0=0.300-0.200+5\dot z\quad\Rightarrow\quad\dot z=-0.0200\ \mathrm{s^{-1}}`},
       ],
       check:'The velocity (0.300, −0.200, −0.0200) is perpendicular to the constraint gradient (1, 1, 5), as a tangent motion must be.',
-    }},
+    },'nonperiodic rate')},
     {week:'06',task:{
       kind:'choice',
       prompt:'A solver searches for the minimum of f subject to g = 0 by requiring the objective gradient to be a scalar multiple of the constraint gradient. It reports no candidate. What is the correct interpretation for this problem on the real plane?',

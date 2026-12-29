@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -19,7 +20,7 @@ export default {
       ],
       check:'The recovered bond forces sum to 28 kN. Edge concentrations still cannot be recovered from these averages.',
     }},
-    {week:'02',task:{
+    {week:'02',task:reported({
       kind:'number',
       prompt:'At the top of a uniaxial cycle, a 250 mm gauge length has extended 0.425 mm and the engineering stress is 210 MPa. A straight unloading trace reaches 90 MPa at 0.275 mm extension and continues with that slope to zero stress. Find the residual engineering strain in microstrain.',
       label:'Residual strain', unit:'με', value:650, abs:1,
@@ -34,7 +35,7 @@ export default {
         {text:'Subtract the remaining elastic recovery from the lower reading.',math:String.raw`\varepsilon_r=\frac{0.275-90(0.00125)}{250}=0.000650=650\ \mu\varepsilon`},
       ],
       check:'The unloading modulus is 200 GPa. Restoring a stress of 210 MPa would add 1050 microstrain to the residual.',
-    }},
+    },'length ratio')},
     {week:'03',task:{
       kind:'choice',
       prompt:'A stress-free uniform straight bar has constant positive thermal expansion coefficient. The left end is fixed and the right slides without axial resistance. Cross sections warm uniformly, with temperature change rising linearly from zero on the left to 40 K on the right. With no axial loads, what does the one-dimensional model predict?',
@@ -168,10 +169,10 @@ export default {
       prompt:'A homogeneous I-beam carries nonzero vertical shear. Compare levels just above and below the junction of a wide top flange and a narrow web. In the elementary section-average formula, what happens to magnitudes as the cut moves into the web? Ignore corner fields.',
       correct:2,
       options:[
-        {text:'Shear flow falls in proportion to width. Average stress is unchanged.',feedback:'The upper cap loses no finite area at this boundary. Its first moment is continuous.'},
-        {text:'Flow and average stress both drop to zero.',feedback:'The upper flange has a finite first moment at the junction, and the web transmits its shear.'},
-        {text:'Flow is continuous. Average shear stress rises as the available width narrows.',feedback:'V, Q and I have the same limiting values. Dividing that flow by a smaller width increases average stress.'},
-        {text:'Flow rises as width narrows. Average stress also rises by that same factor.',feedback:'The width enters the section-average stress expression after the calculation of flow.'},
+        {text:'Flow falls in proportion to width. Average stress is continuous.',feedback:'The upper cap loses no finite area at this boundary. Its first moment is continuous.'},
+        {text:'Flow falls to zero. Average stress also falls to zero.',feedback:'The upper flange has a finite first moment at the junction, and the web transmits its shear.'},
+        {text:'Flow is continuous. Average stress rises as the section narrows.',feedback:'V, Q and I have the same limiting values. Dividing that flow by a smaller width increases average stress.'},
+        {text:'Flow rises as the section narrows. Average stress rises by that same factor.',feedback:'The width enters the section-average stress expression after the calculation of flow.'},
       ],
       hint:'Track the limiting first moment of the cap, followed by the local width available to carry the flow.',
       solution:[

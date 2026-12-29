@@ -127,7 +127,7 @@ export default [
     week:"07", anchor:4, objective:"Integrate the change in crack-growth rate with size instead of extending an initial slope throughout the interval.",
     checks:[
       numerical("Within one synthetic calibration interval, crack depth a grows according to the law below. Use this fit only between 1 and 4 mm with constant test conditions. Estimate the number of cycles for that growth.",
-        "Cycles", "", 5000, .1,
+        "Cycles", "load cycles", 5000, .1,
         "Integrate reciprocal growth rate with respect to depth, using the numerical depth in millimeters.", [
           text("Let x = a/(1 mm). The incremental count is 5000 x to the power −3/2 times dx."),
           text("Integrate between the supplied depths.", String.raw`N=5000\int_1^4 x^{-3/2}\,dx=10000(1-1/2)=5000`),

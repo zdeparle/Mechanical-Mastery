@@ -178,29 +178,39 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A simple closed path in vacuum encloses zero net current in a magnetostatic problem. Nearby return leads lie outside the path. What follows for the magnetic field B?',
-      hint: 'Identify the quantity fixed by the magnetostatic circulation law.',
+        'A long round wire in air carries steady current uniformly along +z. A uniform external field also points along +z. Two circles outside the wire have radii r and 3r, centers on its axis and normal +z. Assume nonmagnetic materials. How do magnetic circulation and disk flux change from small to large?',
+      hint:
+        'Separate the field tangent to each circle from the field normal to its disk. Which part does each integral sample?',
       options: [
         {
-          text: 'The line integral of the field along the closed path vanishes.',
-          feedback: 'Ampère’s law fixes this circulation from the net enclosed current.',
+          text: 'Circulation stays fixed and flux increases ninefold.',
+          feedback:
+            'Both paths enclose the same current. The uniform axial field crosses nine times the area.',
         },
         {
-          text: 'The field vanishes everywhere along the path.',
-          feedback: 'External currents can produce a nonzero field with zero net circulation.',
+          text: 'Circulation triples and flux increases ninefold.',
+          feedback:
+            'The circumference triples, but the wire’s tangential field drops to one third at the larger radius.',
         },
         {
-          text: 'Magnetic flux through the spanning surface vanishes.',
-          feedback: 'The circulation and the flux use different field components and different integrals.',
+          text: 'Circulation stays fixed and flux increases threefold.',
+          feedback:
+            'Flux uses the disk area. Tripling the radius triples two dimensions of that area.',
         },
       ],
       correct: 0,
       solution: [
         {
-          text: 'With steady fields the closed line integral is μ₀ times enclosed current. Zero net current fixes this integral even when positive and negative contributions vary around the path.',
+          text: 'The positive path runs counterclockwise as seen from +z. The wire’s field circles the axis. Each path links the same current I.',
+          math: String.raw`\oint\mathbf B\cdot d\boldsymbol\ell=\mu_0 I`,
+        },
+        {
+          text: 'Only the external field of magnitude B₀ crosses the disks. Its direction is perpendicular to both circular paths.',
+          math: String.raw`\Phi(r)=B_0\pi r^2,\qquad \Phi(3r)=9\Phi(r)`,
         },
       ],
-      check: 'A small loop in a uniform magnetic field has zero circulation but can have nonzero flux.',
+      check:
+        'Reverse only the current. The circulation changes sign on both paths while the positive flux through each disk stays fixed.',
     },
     {
       kind: 'number',

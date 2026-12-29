@@ -10,10 +10,10 @@ export default {
       prompt:'Sorter S4 was tested with firmware 3.1. The approved 3.2 changes only the delay between recognizing a block and driving a gate. The team can trace both versions. Which disposition preserves the strongest defensible evidence for 3.2?',
       correct:2,
       options:[
-        {text:'Transfer mechanical and dynamic evidence on the unchanged assembly.',feedback:'Recognition timing changes the gate position when a block arrives.'},
-        {text:'Transfer the sorting rate after deleting runs with a recorded jam.',feedback:'The modified delay can affect jams. Deleting them would condition the result on success.'},
-        {text:'Keep pocket measurements and retest sorting and jams on 3.2.',feedback:'Pocket geometry is independent of firmware. The other outcomes involve event timing.'},
-        {text:'Retire the S4 records, including the inspected pocket widths.',feedback:'Retaining versioned records allows an impact review of each measured property.'},
+        {text:'Retain mechanical and dynamic results for the unchanged assembly.',feedback:'Recognition timing changes the gate position when a block arrives.'},
+        {text:'Retain the sorting rate after excluding runs with jams.',feedback:'The modified delay can affect jams. Deleting them would condition the result on success.'},
+        {text:'Retain pocket measurements and repeat sorting and jam tests.',feedback:'Pocket geometry is independent of firmware. The other outcomes involve event timing.'},
+        {text:'Retire the S4 results including the measured pocket widths.',feedback:'Retaining versioned records allows an impact review of each measured property.'},
       ],
       hint:'Trace one observation that could change if a gate command moved earlier.',
       solution:[
@@ -106,10 +106,10 @@ export default {
       prompt:'A gate model fitted on early free-decay peaks predicts constant ratios between successive positive peaks. In verified late measurements these ratios alternate between 0.4 and 0.9, well beyond the uncertainty in peak location or height. What should the team carry into the settling review?',
       correct:3,
       options:[
-        {text:'Average the two ratios and retain the original settling guarantee.',feedback:'A mean ratio can hide a persistent slow sequence or a larger late excursion.'},
-        {text:'Attribute the variation to Coulomb friction and accept the model after subtracting a constant.',feedback:'Several mechanisms can alter peak ratios. The measurements do not identify one.'},
-        {text:'Keep the early fit and declare every later peak a missing-data event.',feedback:'The late observations passed the stated instrumentation check.'},
-        {text:'Withhold the one-mode guarantee and test late motion under the intended operating conditions.',feedback:'The late pattern challenges the constant-ratio prediction used to justify the bound.'},
+        {text:'Keep the settling guarantee using the mean of the two ratios.',feedback:'A mean ratio can hide a persistent slow sequence or a larger late excursion.'},
+        {text:'Keep the fit after subtracting a constant for assumed Coulomb friction.',feedback:'Several mechanisms can alter peak ratios. The measurements do not identify one.'},
+        {text:'Treat the late observations as missing data and keep the original fit.',feedback:'The late observations passed the stated instrumentation check.'},
+        {text:'Withhold the one-mode guarantee and test late motion under intended operating conditions.',feedback:'The late pattern challenges the constant-ratio prediction used to justify the bound.'},
       ],
       hint:'Separate a failed prediction from an explanation of the failure.',
       solution:[
@@ -154,10 +154,10 @@ export default {
       prompt:'Before a sorter qualification series, an independent check standard must read within 0.08 mm of reference and the build identity must be complete. After the morning check passed, a bracket was exchanged without a serial record. The next check differs by 0.11 mm. Which response follows the entry rule?',
       correct:1,
       options:[
-        {text:'Qualify the readings after subtracting 0.11 mm from each.',feedback:'A single failed check does not validate a constant correction or identify the bracket.'},
-        {text:'Pause until build identity and reference agreement are restored.',feedback:'Both entry conditions are open. Trace the affected interval and qualify only after documented recovery.'},
-        {text:'Approve tests with errors below 0.08 mm and discard the rest.',feedback:'The 0.08 mm limit belongs to an independent check, not to outcome selection.'},
-        {text:'Use the morning result until the day ends and note the exchange at closeout.',feedback:'The physical change invalidates the assumed continuity of that morning check.'},
+        {text:'Correct each reading by 0.11 mm and continue qualification.',feedback:'A single failed check does not validate a constant correction or identify the bracket.'},
+        {text:'Restore build identity and reference agreement before resuming qualification.',feedback:'Both entry conditions are open. Trace the affected interval and qualify only after documented recovery.'},
+        {text:'Retain trials with errors below 0.08 mm and discard the rest.',feedback:'The 0.08 mm limit belongs to an independent check, not to outcome selection.'},
+        {text:'Carry the morning result through closeout and log the exchange then.',feedback:'The physical change invalidates the assumed continuity of that morning check.'},
       ],
       hint:'Identify each prerequisite that changed between the valid and failed checks.',
       solution:[

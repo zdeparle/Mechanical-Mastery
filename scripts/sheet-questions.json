@@ -1,0 +1,1555 @@
+{
+  "calc2/01": [
+    "A test archive contains stiffness k(x) = F′(x) and the force at x = L. How can you recover the signed work from 0 to L without reconstructing F point by point?"
+  ],
+  "calc2/02": [
+    "A force F₀ cos θ acts along a velocity v₀ cos(θ − φ). At constant angular rate, which part of the instantaneous power survives a full turn?"
+  ],
+  "calc2/03": [
+    "For a positive radius a, how would you change variables in the integral of 1/√(a² − (x − c)²) across an interval that straddles c?"
+  ],
+  "calc2/04": [
+    "In 1/[(x + a)(x + b)], the two positive constants are almost equal. What happens to the partial fractions and to the original function as b approaches a?"
+  ],
+  "calc2/05": [
+    "A normalized pulse has shape t⁻ᵖ with p > 0 on 0 < t ≤ 1. When can its area be finite while a standard trapezoidal error certificate still fails?"
+  ],
+  "calc2/06": [
+    "A passage radius varies linearly from a to b along length L. If you use the mean radius for every disk, which way does the volume estimate err?"
+  ],
+  "calc2/07": [
+    "A vertical rectangular gate starts at the liquid surface. A uniform pressure difference p₀ is added to the hydrostatic load. How does the line of action move?"
+  ],
+  "calc2/08": [
+    "A pen repeats the same smooth path using half the time at every corresponding point. What changes in speed, acceleration and trace length?"
+  ],
+  "calc2/09": [
+    "Two star-shaped boundaries have nonnegative radii r(θ) and r(θ) + d. What area does a constant radial increment d add over one turn?"
+  ],
+  "calc2/10": [
+    "In a numerical iteration each step has magnitude at most q times its predecessor. How can the last measured step bound the distance still to travel?"
+  ],
+  "calc2/11": [
+    "Mode n contributes n⁻ᵖ with p > 0. A band starts at N and ends at 2N − 1. What can the total in successive doubled bands tell you about convergence?"
+  ],
+  "calc2/12": [
+    "In an alternating sum the next omitted term is negative with magnitude b. How would you center an estimate to halve the largest error allowed by the alternating bound?"
+  ],
+  "calc2/13": [
+    "A power series contains z³ⁿ/5ⁿ for n = 0, 1, … . How do you find its real convergence interval when most coefficient ratios are undefined?"
+  ],
+  "calc2/14": [
+    "A linear calibration uses the tangent at a. If the magnitude of the second derivative never exceeds M, what input distance can guarantee output error at most ε?"
+  ],
+  "physics1/01": [
+    "A carriage passes positions x₋, x₀ and x₊ at equal time intervals h. What combination estimates the acceleration at the middle reading, even if the carriage moves backward?"
+  ],
+  "physics1/02": [
+    "Two particles begin free flight simultaneously at different heights. How do you decide whether they meet before either reaches the floor?"
+  ],
+  "physics1/03": [
+    "Two blocks touch on a smooth level track. A horizontal push P on the rear block accelerates both. How does swapping their order change the contact force?"
+  ],
+  "physics1/04": [
+    "A flat turn of radius R already demands an inward acceleration v²/R. What tangential deceleration can a carried object share with its platform without sliding?"
+  ],
+  "physics1/05": [
+    "A cart of mass m receives constant positive net mechanical power P. During which interval does it spend more time, speeding from v to 2v or from 2v to 3v?"
+  ],
+  "physics1/06": [
+    "At x = 0 a conservative potential has both zero slope and zero curvature. How can you distinguish stability from instability if the leading change is ax⁴?"
+  ],
+  "physics1/07": [
+    "A glider receives a rightward net impulse J. In the lab it speeds up from u to v while moving right. How fast must a rightward observer move to see a decrease in kinetic energy?"
+  ],
+  "physics1/08": [
+    "A rotor speeds up under a known constant drive torque and slows down when the drive is removed. How could the two measured angular accelerations reveal its inertia despite bearing drag?"
+  ],
+  "physics1/09": [
+    "A wheel rests on a smooth horizontal plane. Where above the center should a rightward horizontal impulse act for the bottom point to have zero velocity immediately afterward?"
+  ],
+  "physics1/10": [
+    "Two elastic ties start just taut and unloaded. They support a rigid plate. A guide keeps it level and carries no vertical load. Why might the thinner tie carry more tension?"
+  ],
+  "physics1/11": [
+    "A satellite passes from one circular orbit to a lower circular orbit around the same planet. How can its final speed be higher when its total mechanical energy falls?"
+  ],
+  "physics1/12": [
+    "A steady sinusoidal force drives a viscously damped mass and spring. If displacement lags the force by a quarter cycle, what is the mean input power?"
+  ],
+  "physics1/13": [
+    "A single rightward pulse on a uniform string is compressed to half its duration with its transverse height and shape preserved. How does the transmitted energy change?"
+  ],
+  "physics1/14": [
+    "A straight tube is open at both ends. Which longitudinal resonances would an ideal pressure microphone at the midpoint miss?"
+  ],
+  "computing/01": [
+    "A rotary display stores a signed integer position c as complete turn index q and nonnegative offset r. If one turn spans N counts, which Python operations preserve this representation through zero?"
+  ],
+  "computing/02": [
+    "The Python slice x[1::3] keeps samples from a uniformly spaced time record. Which timestamps should accompany the result, and how do you find its duration?",
+    "A motion log keeps every other position, including the first and last. Can the sum of absolute steps increase? When does the shortened log give exactly the same travel?"
+  ],
+  "computing/03": [
+    "Two readings include the same unknown additive shift plus separate errors each bounded by u. How wide should a program make the interval for the true difference?"
+  ],
+  "computing/04": [
+    "An iteration updates x by adding α(P − kx)/k. Its residual keeps changing sign. What distinguishes a converging correction from a persistent oscillation?",
+    "Two linear spring solvers stop at the same absolute force tolerance. One spring is five times as stiff. Do both solves guarantee the same bound on extension error?"
+  ],
+  "computing/05": [
+    "A Python helper promises to return a corrected sensor list and leave the original readings alone. Why could saving before = readings fail to expose an accidental in-place edit?",
+    "A function should return the largest absolute deflection in a nonempty list. It initializes its running maximum just once when the file loads. Which two calls expose the defect?"
+  ],
+  "computing/06": [
+    "A piecewise linear calibration gives output y at increasing input x. When may a program invert a reading by swapping the columns and interpolating?"
+  ],
+  "computing/07": [
+    "A time log has valid pressure rows where the flow channel is blank. How can you preserve the evidence for a calculation of hydraulic power?",
+    "Every row of a test file refers to one distinct item. Some results are blank. How can a program report the fraction of all tested items that passed without assuming why readings disappeared?"
+  ],
+  "computing/08": [
+    "A bisection loop keeps the same two distinct floating-point endpoints even after an update. How could this happen while the mathematical midpoint still lies strictly inside?"
+  ],
+  "computing/09": [
+    "A program checks vertical equilibrium with a force residual R and a moment residual M about x = 0. How must the moment residual change when the origin moves right by d?"
+  ],
+  "computing/10": [
+    "A continuous residual has the same positive sign at both ends of an interval. An interior evaluation is negative. What can a solver guarantee now?"
+  ],
+  "computing/11": [
+    "Every recorded force is high by the same bias b. What error does this add to a trapezoidal impulse estimate on an irregular time grid?"
+  ],
+  "computing/12": [
+    "A simulated speed decays by v′ = −v/τ. Starting at v₀ > 0, which predicts the larger remaining speed, one Euler step of size h or two half steps?"
+  ],
+  "computing/13": [
+    "A least-squares calibration with a free intercept has zero mean residual on its fitting data. Does this rule out a curved response?"
+  ],
+  "computing/14": [
+    "Software reports cycle efficiency from interval energy records. What must happen if one interval is split into two records that preserve its total input and output energies?"
+  ],
+  "graphics/01": [
+    "A camera mount can settle downward and rotate slightly. Which two displacement readings let you recover both contributions to the motion of a distant lens?"
+  ],
+  "graphics/02": [
+    "The same straight edge appears in front, top and right views, with no view showing its true length. How can you recover the length using only the three projected lengths?"
+  ],
+  "graphics/03": [
+    "A plate has flat-bottom pockets cut from opposite faces. When is subtracting both depths from the plate thickness a valid way to find the remaining web?",
+    "A section crosses two parallel faces of a wall at a slant. The shortest distance between the cut traces appears larger than the wall thickness. How can both readings be correct?"
+  ],
+  "graphics/04": [
+    "Two mounting slots must keep a tight pitch but may move together. Their center coordinates are currently controlled separately from the same edge. Which dimension should drive the revision?",
+    "A width enters a gap with a minus sign. Its upper deviation is three times the magnitude of its lower deviation. Which end of the gap range moves farther from nominal?"
+  ],
+  "graphics/05": [
+    "A plate seats on three points and touches a straight side fence at only one point. Why can a second contact on the same fence matter even though its normal is parallel to the first?",
+    "Two primary pads at equal height define a baseline. A third sits h above them at perpendicular distance b from that line. Why can moving this pad closer to the line amplify a location error?"
+  ],
+  "graphics/06": [
+    "A free shaft and bore have the same expansion coefficient and undergo the same uniform temperature change. What happens to their diametral clearance?"
+  ],
+  "graphics/07": [
+    "On a rectangular patch one diagonal’s corners read +h and the other two read −h. Can subtracting a tilted plane reduce the vertical range?",
+    "A rectangular face has equal readings at all four corners and a higher reading at its center. Can a tilted plane fit those five points into a smaller vertical band?"
+  ],
+  "graphics/08": [
+    "For a perfectly straight bore axis and a fixed cylindrical position zone, can the axis be inside at both ends yet outside halfway along?"
+  ],
+  "graphics/09": [
+    "A slot’s length L may change while its right end must stay aligned with a fixed stop at x = b. How should a center-based sketch respond to a length edit?"
+  ],
+  "graphics/10": [
+    "A straight bore should stay open as its boss thickens. How does the change in solid volume reveal a blind cut that stops at the old back face?"
+  ],
+  "graphics/11": [
+    "A round follower of radius r moves with its center on an arc of radius L about a pivot. A straight wall is distance d from the pivot. When is clearance smallest?",
+    "A carriage moves on a straight rail. A tool slide on the carriage moves in the same direction. If only the absolute tool position is measured, can that reading determine both slide positions?"
+  ],
+  "graphics/12": [
+    "A drawing revision keeps the hole diameter and printed coordinate unchanged but switches the locating edge. What must be verified before reusing the old inspection program?",
+    "Both a pin and its bore grow by the same amount in a drawing revision. Same-revision sets still fit. Can the assembly list allow free mixing of old and new parts?"
+  ],
+  "graphics/13": [
+    "An inspection rule requires the entire interval y ± U to fit within limits L and H. How large can U be before even a perfectly centered reading cannot pass?"
+  ],
+  "graphics/14": [
+    "Sliding a camera carrier right increases its left service gap and decreases its right service gap by the same amount. How can a reviewer tell if adjustment alone can meet both minima?"
+  ],
+  "calc3/01": [
+    "A ray reflects from a plane. Its normal component reverses and its tangential component stays fixed. How do you compute the outgoing vector from an incoming vector v and any plane normal n?"
+  ],
+  "calc3/02": [
+    "Two analysts choose different origins on the same straight shaft. Why must their signed moments of one force about the shaft agree?"
+  ],
+  "calc3/03": [
+    "A tool point follows a smooth spatial curve. Its acceleration magnitude may not exceed A. At curvature κ > 0, what speed is compatible with a prescribed tangential acceleration aₜ?"
+  ],
+  "calc3/04": [
+    "Define f = xy/√(x² + y²) away from the origin and set f(0,0) = 0. Do the two zero partial derivatives there imply a horizontal tangent plane?",
+    "For f = (x² − y²)/(x² + y²), every circle centered at the origin has mean value zero. Can setting f(0,0) to that mean make f continuous?"
+  ],
+  "calc3/05": [
+    "Two probes cross the same point at the same instant with opposite velocities ±v along x. How can their temperature rates separate local warming from a spatial gradient?"
+  ],
+  "calc3/06": [
+    "A smooth optimal design x(c) maximizes f subject to g = c. If ∇f = λ∇g there, what change in optimum does a small increase in c predict?"
+  ],
+  "calc3/07": [
+    "A circular sheet of radius R carries uniform loading per area. At what radius should you split it into an inner disk and outer annulus carrying equal totals?"
+  ],
+  "calc3/08": [
+    "A solid ball is centered at the origin. What fraction of its volume lies within polar angle α of the positive z-axis?"
+  ],
+  "calc3/09": [
+    "The square −1 ≤ u,v ≤ 1 maps by x = u² and y = v. Why would integrating the absolute Jacobian over the whole square double the image area?",
+    "In scaled coordinates a map sends (u,v) to (u, v + u²). The image of a square has curved edges. How can you tell whether a uniform coating on it needs more material?"
+  ],
+  "calc3/10": [
+    "A body’s moments of inertia are known about parallel axes at x = +a and x = −a. How can their difference locate the center of mass along x?"
+  ],
+  "calc3/11": [
+    "A probe travels out and back on exactly the same curve in a fixed force field. Does zero total work on this journey prove the field is conservative?"
+  ],
+  "calc3/12": [
+    "In a planar region with one hole a smooth velocity field has zero divergence. What is the relation between outward flux at the outer edge and flux into the hole?"
+  ],
+  "calc3/13": [
+    "A uniform vertical velocity field crosses a curved graph z = g(x,y). What area determines its net upward flux?"
+  ],
+  "calc3/14": [
+    "An upward-oriented curved annular sheet has an outer and an inner rim. A technician traverses both counterclockwise from above. How do these readings combine to give flux of curl?",
+    "A code stores outward face fluxes for two neighboring volume cells. Both cell balances close separately. What additional check makes their sum a valid balance over the combined volume?"
+  ],
+  "linear/01": [
+    "A force balance fixes the sum of two support loads but leaves their difference free. Which linear combinations of the two loads still have unique values?"
+  ],
+  "linear/02": [
+    "A matrix A maps commands to displacement. You find a nonzero vector n perpendicular to every column. How can you rule out a target b with one dot product?"
+  ],
+  "linear/03": [
+    "A black box has the form T(x) = Ax + b with unknown constant bias b. How can two opposite input trials reveal the bias and the response along a chosen direction?"
+  ],
+  "linear/04": [
+    "A solver stores PA = LU. Which triangular solves and permutation recover x from Aᵀx = b without factoring again?"
+  ],
+  "linear/05": [
+    "A constraint system admits n − r independent motions. A new scalar constraint is proposed. How many of those motions can one linear equation remove?",
+    "Three real mixing fractions must sum to one and lie between zero and one. A designer instead records changes about an interior nominal mixture. Do these changes form a vector subspace?"
+  ],
+  "linear/06": [
+    "A sensor matrix has a one-dimensional left nullspace spanned by y. Which smallest change to the readings b makes the system consistent?"
+  ],
+  "linear/07": [
+    "A linear map reverses orientation. Could reporting both the input and output in the same left-handed basis make the map preserve orientation?"
+  ],
+  "linear/08": [
+    "A filter replaces b with its orthogonal projection onto the columns of Q. What should happen if the software processes the result again?",
+    "Two length sensors must agree. A fitting routine minimizes the sum of squared numerical changes. Does converting just the second sensor from millimeters to micrometers preserve the corrected length?"
+  ],
+  "linear/09": [
+    "An ordinary least-squares fit contains the same measurement row twice. What does that duplication do to the fitted coefficients?"
+  ],
+  "linear/10": [
+    "A planar linear update sends each of two independent vectors to a known multiple of itself. Why can you predict its effect on any starting state?"
+  ],
+  "linear/11": [
+    "A diagonalizable update has an eigenvalue larger than one, but one observed trajectory decays. How could both observations be correct?"
+  ],
+  "linear/12": [
+    "A symmetric positive definite stiffness K gives equilibrium Kq = f. What happens to total potential if you perturb that equilibrium by an arbitrary nonzero vector h?"
+  ],
+  "linear/13": [
+    "A sensor map has a weak but nonzero singular direction. What happens to the inferred input when a small reading error points along its left singular vector?",
+    "A truncated inverse discards one weak but positive singular value. Even with exact measurements, which part of the true input fails to return when the reduced inverse acts on the readings?"
+  ],
+  "linear/14": [
+    "An ideal pin-jointed structure has extension map e = Cq and positive member stiffnesses in D. How do you identify motions with zero linearized stiffness without assembling the stiffness matrix?",
+    "A pin at the origin is joined to fixed anchors at (−a, 0) and (+a, 0) by two inextensible bars of length a. Does a vertical vector in the linearized nullspace imply a finite vertical move?"
+  ],
+  "chemistry/01": [
+    "A dry powder contains only compounds A and B. You know the mass fraction of one element in each pure compound. When does its measured bulk mass fraction determine the blend?",
+    "A model hydrate loses only its water. How can the original mass and the dry mass reveal the number of water molecules per dry formula unit?"
+  ],
+  "chemistry/02": [
+    "An excited atom can reach the same lower state directly or through an intermediate level. How does the direct photon’s wavelength compare with those of the two successive photons?",
+    "A detector registers one count per absorbed photon. Two narrow spectral lines give equal counts. The longer wavelength is 50% greater than the shorter one. Do they deposit equal energies?"
+  ],
+  "chemistry/03": [
+    "A planar model has three equal bond dipoles separated by 120°. One dipole gains magnitude δ without changing direction. What is the new net dipole?"
+  ],
+  "chemistry/04": [
+    "If every coefficient of a balanced reaction is tripled, what happens to the extent required to describe the same change of inventory?"
+  ],
+  "chemistry/05": [
+    "Two rigid compartments contain different ideal gases at a common temperature. At the same final temperature, what total pressure follows when both gases occupy the combined volume?",
+    "A sealed ideal gas in a rigid chamber warms until its gauge pressure doubles. With constant atmospheric pressure, does the absolute temperature double?"
+  ],
+  "chemistry/06": [
+    "A closed gas expands against constant external pressure p and ends at its initial pressure p. How much of the heat entering it appears as increased internal energy?",
+    "A gas expands at high pressure and returns to its initial volume at lower pressure. The connecting stages hold volume fixed. What net heat must enter if the gas returns to its initial state?"
+  ],
+  "chemistry/07": [
+    "A solid contracts on melting. At a nearby higher pressure, would its equilibrium melting temperature rise or fall?",
+    "Samples of the same known mass and pure material melt at one pressure. Constant input powers and melting times differ. Can a common unknown heat loss be separated from latent heat?"
+  ],
+  "chemistry/08": [
+    "A single liquid solution expands as it warms. Which changes among mass fraction, molality and molarity when the masses and chemical identities stay fixed?",
+    "Two liquid batches contain the same solvent and one common solute. Given their molalities, which masses should weight the average to predict the final molality?"
+  ],
+  "chemistry/09": [
+    "A concentration drops from C to C/2 and later to C/4. How would the two elapsed intervals distinguish first-order from second-order disappearance?"
+  ],
+  "chemistry/10": [
+    "The equilibria A + B ⇌ C and C + D ⇌ E have constants K₁ and K₂ at the same temperature. Which constant applies to the overall reaction?"
+  ],
+  "chemistry/11": [
+    "For a sparingly soluble salt MX in contact with excess solid, how does an existing supply of X⁻ affect the equilibrium activity of M⁺?"
+  ],
+  "chemistry/12": [
+    "At fixed temperature, two mixtures have reaction quotients K times f and K divided by f, with f > 1. Which has the greater magnitude of reaction Gibbs energy?"
+  ],
+  "chemistry/13": [
+    "A cell reaction is rewritten with twice every coefficient. What happens to standard cell voltage and standard reaction Gibbs energy?"
+  ],
+  "chemistry/14": [
+    "A cubic crystal expands so every cell edge increases by a fraction ε. What happens to the ideal crystal density if occupancy stays fixed?"
+  ],
+  "statics/01": [
+    "A force on a rigid link is drawn farther along its own line of action. Which part of the equilibrium calculation changes, and what physical claim would go too far?",
+    "Two unit guide directions meet at 60°. A force is the sum of two multiples of those directions. Does its dot product with the first direction recover that first multiplier?"
+  ],
+  "statics/02": [
+    "Two cords rise from a ring to the left and right at different angles to the horizontal. They hold a vertical weight. Which cord carries greater tension?"
+  ],
+  "statics/03": [
+    "A spatial load reduces to a nonzero force R and a moment M. Can moving the force to another line remove the entire couple?",
+    "A rigid strip carries a downward force P at its left end and a smaller upward force Q at its right end. Where does the equivalent single vertical force act?"
+  ],
+  "statics/04": [
+    "A planar body has a pin at A and a roller whose reaction line passes through A. Can these supports balance a pure applied couple?",
+    "A light platform rests on two upward-only supports. A downward load W lies between them. As a counterclockwise couple grows from zero, which support unloads and at what couple?"
+  ],
+  "statics/05": [
+    "A shaft runs in two ideal radial bearings along x. The applied forces sum to zero but leave an external couple about x. Is the shaft in static equilibrium?"
+  ],
+  "statics/06": [
+    "A beam of length L carries a uniform downward load w on its left half and the same intensity upward on its right half. How should the full loading be reduced?"
+  ],
+  "statics/07": [
+    "A planar truss section crosses two horizontal chords and one inclined diagonal. The chord forces never intersect at a finite point. How could you recover the diagonal force directly?",
+    "A loaded truss joint has two nonparallel bars. A third bar is added between this joint and another one. Can the first joint alone still determine all three signed member forces?"
+  ],
+  "statics/08": [
+    "Two frictionless jaws push on opposite faces of a free part with equal horizontal forces. Their lines of action are vertically separated. Can the part remain in equilibrium?"
+  ],
+  "statics/09": [
+    "Moving right across a beam station, shear drops by S and bending moment rises by B. What concentrated force and couple would explain the changes?"
+  ],
+  "statics/10": [
+    "A span segment has uniform downward intensity w > 0 and equal bending moments at both ends. Where is the greatest signed moment inside it?"
+  ],
+  "statics/11": [
+    "A pull P at angle θ above horizontal is applied to a block on a level surface. If tipping is excluded, which angle minimizes the force for impending rightward slip?",
+    "Two level contact patches support known positive normal forces. A horizontal pull acts along their common contact line. Does equilibrium determine the friction on each patch?"
+  ],
+  "statics/12": [
+    "A flat belt on a fixed drum has a known sum S of its two tensions. What largest torque magnitude can it sustain before slipping?"
+  ],
+  "statics/13": [
+    "A calculation rotates two perpendicular section axes through the same point. What combination of their area moments can expose a calculation error?"
+  ],
+  "statics/14": [
+    "An ideal linkage has one coordinate q. A horizontal actuator applies force F at x(q), and a weight W acts at height y(q). If x′ vanishes while y′ does not, can a finite F hold this configuration?"
+  ],
+  "diffeq/01": [
+    "A normalized signal satisfies y′ = t − y with y(0) = 0. The first Euler step predicts no change. Is the signal actually constant over that step?"
+  ],
+  "diffeq/02": [
+    "A state obeys y′ = −kyᵖ for y > 0 with k,p > 0. Starting at y₀ > 0, when does the state actually reach zero in finite time?"
+  ],
+  "diffeq/03": [
+    "Two instruments obey y′ + p(t)y = q(t) with the same unknown forcing and different initial readings. How does their separation evolve?"
+  ],
+  "diffeq/04": [
+    "A displacement oscillates freely while its peaks decay. For an underdamped linear oscillator, what frequency follows from the spacing between consecutive zero crossings?",
+    "A free mass on a spring has positive viscous damping. The displacement can grow in magnitude after crossing equilibrium. Can its total mechanical energy increase during that part of the motion?"
+  ],
+  "diffeq/05": [
+    "Two responses to different inputs were measured with the same nonzero initial displacement and velocity. How can you predict the response to both inputs together with those same initial conditions?",
+    "A mass on a spring with viscous damping receives a sinusoidal force of fixed amplitude. Which positive driving frequency maximizes the steady velocity amplitude?"
+  ],
+  "diffeq/06": [
+    "A command starts at zero, rises with slope b until time a, then holds the attained value. Which delayed term stops the rise without introducing a jump?"
+  ],
+  "diffeq/07": [
+    "The response to a unit step is s(t). How can you predict the output of the same system for a rectangular input of height A lasting T, starting at zero?"
+  ],
+  "diffeq/08": [
+    "For x′ = Ax + g(t), a fixed vector w satisfies wᵀA = 0. How can you predict the weighted total wᵀx without solving for every state?"
+  ],
+  "diffeq/09": [
+    "At a planar equilibrium the Jacobian determinant is negative. What can you conclude before computing the individual eigenvalues?"
+  ],
+  "diffeq/10": [
+    "Near x = 0, the equation y″ + x²y = 0 has an ordinary power series. Which coefficients can be nonzero when y(0) = 1 and y′(0) = 0?"
+  ],
+  "diffeq/11": [
+    "Consider −X″ = λX on 0 < x < L with X′ zero at both ends. Can zero be an eigenvalue, and can any eigenvalue be negative?"
+  ],
+  "diffeq/12": [
+    "A force with period T reverses sign halfway through each cycle, so f(t + T/2) = −f(t). Which Fourier coefficients must vanish?"
+  ],
+  "diffeq/13": [
+    "A uniform rod of length L has fixed zero end temperatures. One sine mode n is observed at two times. How can you infer thermal diffusivity from its amplitude change?"
+  ],
+  "diffeq/14": [
+    "An ideal infinite string starts with displacement f(x). Which initial transverse velocity sends the entire shape rightward at speed c without a leftward copy?",
+    "A fixed string vibrates in one mode. At a permanent node a sensor reports zero motion. Can the local wave energy per unit length be positive there?"
+  ],
+  "physics2/01": [
+    "Two positive point charges Q₁ and Q₂ sit a distance L apart. Where on the line joining them can a positive test charge have zero electric force?"
+  ],
+  "physics2/02": [
+    "A point charge q is inside an imaginary cube in vacuum. If it moves from the center toward one face without crossing the cube, which flux statements survive?"
+  ],
+  "physics2/03": [
+    "A voltage profile along x has a strict local minimum. Which sign of charge has a stable resting point there if constrained to that track?"
+  ],
+  "physics2/04": [
+    "A position sensor reports the difference of two capacitances divided by their sum. Both channels acquire the same extra parallel capacitance Cₚ. Which part of the reading changes?"
+  ],
+  "physics2/05": [
+    "A uniform wire and a thinner section of the same material carry the same steady current. What happens to heat generation per unit length and per unit volume if area halves?",
+    "A sensor reports steady element temperatures T₁ and T₂ at currents I and 2I. With a fixed thermal path and nearly constant element resistance, how can the readings estimate bath temperature?"
+  ],
+  "physics2/06": [
+    "An RC sensor approaches an unknown constant final voltage. How can three equally spaced voltage samples give its time constant without knowing that final value?"
+  ],
+  "physics2/07": [
+    "A transverse voltage includes a fixed meter offset and a Hall contribution proportional to signed field B. Which combination of readings isolates the Hall part?"
+  ],
+  "physics2/08": [
+    "An infinitely long hollow cylindrical shell carries uniform axial current density in its wall. What is the magnetic field in its empty bore?"
+  ],
+  "physics2/09": [
+    "A coil returns to its original orientation and location after moving through a static nonuniform field. Must its induced emf have been zero throughout?"
+  ],
+  "physics2/10": [
+    "A series RLC circuit is driven with fixed rms voltage. Two distinct positive angular frequencies yield the same rms current. What does their product tell you?"
+  ],
+  "physics2/11": [
+    "A pulse of energy U strikes a stationary surface normally in vacuum. How does the impulse differ between perfect absorption and perfect reflection back along the incident path?",
+    "A uniform plane wave covers an ideal flat mirror. The angle between the mirror normal and the line back to the source increases from zero to θ. How does the normal force change at fixed intensity?"
+  ],
+  "physics2/12": [
+    "A real object and screen are separated by L. Where can a thin converging lens form a sharp real image, and when do the two candidate positions merge?"
+  ],
+  "physics2/13": [
+    "Two coherent waves have unequal intensities I₁ and I₂. How much contrast can a complete phase sweep produce using visibility V = (Imax − Imin)/(Imax + Imin)?"
+  ],
+  "physics2/14": [
+    "A four-edge encoder has scale pitch p and a counter limited to fₘₐₓ edges per second. How does halving the pitch affect the largest readable speed and nominal travel per edge?",
+    "A quadrature encoder cycles through AB states 00, 10, 11, 01 in the positive direction. A logger records 10 then 01 with exactly one intermediate state missed. Which signed displacements fit?"
+  ],
+  "solids/01": [
+    "A round pin in double shear carries force P from a central tongue of thickness t. At what pin diameter d do the mean pin shear and the projected bearing magnitude in the tongue coincide?"
+  ],
+  "solids/02": [
+    "A tensile test reports slopes of force against travel for the crosshead and the specimen gauge. How can you recover the stiffness of everything outside the gauge?"
+  ],
+  "solids/03": [
+    "A round bar tapers linearly in diameter from a to b. What constant diameter gives the same extension at the same tensile load, length and modulus?"
+  ],
+  "solids/04": [
+    "Several vertical elastic rods suspend a horizontal rigid bar. Where should a single added downward force act to increase the rod extensions equally without a guide?"
+  ],
+  "solids/05": [
+    "A solid circular shaft of radius a becomes a tube of the same material, length and mass. Its bore radius is a. What happens to twist and surface shear under the same torque?"
+  ],
+  "solids/06": [
+    "A symmetric sandwich beam has two identical skins of area A and modulus E. Each skin centroid lies a distance c from the midplane. What part of bending rigidity does the pair supply?",
+    "A rectangular beam has a centered rectangular bore half as wide and half as deep as the beam. What fractions of mass per length and rigidity about the horizontal centroidal axis remain?"
+  ],
+  "solids/07": [
+    "A homogeneous rectangular beam carries nonzero transverse shear. What fraction of the shear force passes through the central half of its depth?"
+  ],
+  "solids/08": [
+    "Three successive beam stations have equal spacing h and vertical displacements v₁, v₂ and v₃. How can a survey isolate constant curvature even if the support line tilts?"
+  ],
+  "solids/09": [
+    "A horizontal force at A moves point B downward. What could a downward force at B tell you about horizontal motion at A?"
+  ],
+  "solids/10": [
+    "At a point the in-plane principal stresses are tensile S and compressive −C, both S and C positive. Can a plane have zero normal stress yet carry shear?"
+  ],
+  "solids/11": [
+    "Two strain grids lie at +θ and −θ from the same x axis. Which part of a small in-plane strain field survives subtraction, and what choice of θ gives the strongest signal?"
+  ],
+  "solids/12": [
+    "An ideal thin closed cylinder carries all end thrust in its own wall. Can its axial strain be much smaller than half the hoop strain even though its axial stress is half the hoop stress?"
+  ],
+  "solids/13": [
+    "A plane stress state starts with fixed axial tension σ below yield. Only the in-plane shear increases. Under von Mises yielding, how much shear magnitude remains available?"
+  ],
+  "solids/14": [
+    "What minimum effective slenderness would keep the ideal Euler stress at or below a material’s compressive proportional limit σₚ?"
+  ],
+  "materials/01": [
+    "A uniform tie has permissible stress S and modulus E. At a specified positive tensile force, what limit on fractional extension makes the strength and stiffness area requirements coincide?"
+  ],
+  "materials/02": [
+    "Two first-order peaks of one cubic phase are indexed (110) and (211). What angular ratio would test the indexing without knowing the cell edge or the wavelength?",
+    "Two first-order peaks of one cubic phase are indexed (110) and (211). What relation between their reported scattering angles would test the indexing without knowing cell edge or wavelength?"
+  ],
+  "materials/03": [
+    "A substitutional lattice model gives the ratio z of vacant sites to occupied sites. How large is the relative error if someone quotes z itself as the fraction of all sites vacant?"
+  ],
+  "materials/04": [
+    "In uniaxial tension, the load direction has projection magnitude c perpendicular to both a slip direction and its plane normal. How large can the Schmid factor be at this c?"
+  ],
+  "materials/05": [
+    "A solid has positive solute flux toward the right at both faces of a thin slice. How can the mean concentration still be falling?"
+  ],
+  "materials/06": [
+    "On a fixed tie line with endpoints Cα < Cβ, how does uncertainty in overall composition C₀ propagate into the predicted mass fraction of β?"
+  ],
+  "materials/07": [
+    "During pearlite formation, a packet of austenite becomes only ferrite and cementite. How can one recover the carbon concentration of that parent packet from the daughter phases?",
+    "A record starts with austenite. During the first stage 35% by mass becomes pearlite. The next stage converts 80% of the remaining austenite to martensite. How much austenite remains?"
+  ],
+  "materials/08": [
+    "A uniformly stretching gauge receives two successive extensions. Each engineering strain is reported relative to length at the start of its own stage. Which strain measures can be added directly?"
+  ],
+  "materials/09": [
+    "A linear elastic specimen with compliance C opens by u = FC at constant tensile force F. If crack advance increases compliance, what share of the external work becomes available for crack growth?"
+  ],
+  "materials/10": [
+    "A Paris growth model has exponent three. At fixed stress range and geometry factor, compare the cycles for growth from depth a to 4a with those from 4a to 16a."
+  ],
+  "materials/11": [
+    "A relaxed Maxwell element is stretched at a constant positive strain rate r. What stress does it approach if the ramp continues within the model?"
+  ],
+  "materials/12": [
+    "A polymer at fixed strain carries load in two independent parallel Maxwell modes. How should their stress fractions be combined to estimate the total retained fraction?"
+  ],
+  "materials/13": [
+    "A two-material model uses the same volume fractions in parallel and series. Can the equal-stress modulus exceed the equal-strain modulus?"
+  ],
+  "materials/14": [
+    "A rectangular beam has fixed width b and adjustable depth h. Loading and supports fix the minimum bending rigidity EI. What material index favors low mass at a fixed length?"
+  ],
+  "dynamics/01": [
+    "Two moving points stay a distance L apart. If their relative speed is u, can the projection of their relative acceleration along the tie vanish?"
+  ],
+  "dynamics/02": [
+    "A cart rides on top of a smooth track at the bottom of a circular dip. Which force must change if speed increases at that same point, even when tangential acceleration is zero?",
+    "A cart crosses the bottom of a dip at two speeds. The force sensor under the cart has an unknown constant offset. Can you still recover the radius of curvature?"
+  ],
+  "dynamics/03": [
+    "A tension force pulls a moving particle toward a fixed eye while its radius shrinks. How can the force increase kinetic energy while leaving angular momentum about the eye unchanged?",
+    "A particle turns about a fixed eye. Its radius decreases, then returns to its starting value. Must a pull directed toward the eye have done zero total work?"
+  ],
+  "dynamics/04": [
+    "A drive has both a forward force limit and a mechanical power ceiling. How do you locate the speed where the largest possible force starts to fall?",
+    "A drive reaches the speed where it changes from force-limited to power-limited. How long does the next doubling of speed take compared with the trip from rest to that crossing?"
+  ],
+  "dynamics/05": [
+    "Two smooth particles collide obliquely. Does a zero coefficient of restitution mean they leave with identical velocity vectors?",
+    "A puck overtakes a smooth wall that moves away at a steady speed. Can the puck separate from the wall after impact while still moving forward in the laboratory?"
+  ],
+  "dynamics/06": [
+    "A rigid plate moves in a plane. You know the velocity at A and the angular velocity. How do you obtain the velocity of a pin B fixed to the plate without locating a rotation center?",
+    "A marker on a rigid arm lies one third of the way from A to B. A camera tracks only the two ends. What combination of the measured velocities predicts the marker velocity?"
+  ],
+  "dynamics/07": [
+    "A straight radial slot turns at constant angular velocity about a fixed center. A bead slides steadily along it. Where does its transverse acceleration come from?",
+    "In two runs a sleeve passes the same radius in a rotating radial slot, once outward and once inward at equal slide speeds. Which acceleration difference isolates the effect of sliding?"
+  ],
+  "dynamics/08": [
+    "You know the inertia about one off-center axis. How do you transfer it to a second parallel axis when neither passes through the mass center?",
+    "A sealed body has known mass. Its inertias are measured about parallel axes at x = +a and x = −a. How can you locate its mass center along x without knowing its central inertia?"
+  ],
+  "dynamics/09": [
+    "How do you eliminate a planar link’s unknown pin force from its moment equation if the pin rides on an accelerating carriage?",
+    "Two uniform rods of different lengths lie horizontally to the right of separate end pins. Both pins start accelerating upward equally. Which rod starts turning faster under gravity?"
+  ],
+  "dynamics/10": [
+    "A wheel rolls on a belt moving right. How can static friction transfer power to the wheel without sliding at contact?"
+  ],
+  "dynamics/11": [
+    "Why can an ideal fixed hinge be omitted from an angular impulse calculation yet remain essential to the body’s linear momentum balance?",
+    "A straight rod at rest is struck obliquely while hinged at one end. Which component of the hinge impulse can you determine without the rod’s inertia or the strike location?"
+  ],
+  "dynamics/12": [
+    "For a rigid body, how can steady angular velocity components in body axes still require torque about the mass center?",
+    "Three sensors report torque components in rotating body axes. How can you check their combined power without differentiating the orientation of the axes?"
+  ],
+  "dynamics/13": [
+    "An ideal one-coordinate mechanism changes a damper’s length x as a function of angle q. Why does reversing its local motion ratio leave the effective angular damping unchanged?"
+  ],
+  "dynamics/14": [
+    "A shaft torque record is sampled at equal angles through a turn with varying positive speed. How should you weight the samples for work and for an RMS heating estimate?"
+  ],
+  "thermo/01": [
+    "A vessel log gives density, specific volume and temperature for a uniform pure substance. How many independent intensive readings does that list contain?"
+  ],
+  "thermo/02": [
+    "A saturation table provides liquid and vapor enthalpies. Why does a fixed enthalpy measurement uncertainty make quality harder to resolve as those entries approach one another?"
+  ],
+  "thermo/03": [
+    "At fixed absolute pressure, temperature and tank volume, how does a compressibility factor below unity change the mass inferred from the ideal-gas estimate?",
+    "Two gases fill equal tanks at the same absolute pressure and temperature. Their tabulated compressibility factors match. Do the tanks contain the same number of moles and the same mass?"
+  ],
+  "thermo/04": [
+    "A rigid insulated package contains an electric heater and a gas. How would moving the boundary from the whole package to the gas alone change the name of the energy transfer?"
+  ],
+  "thermo/05": [
+    "A closed gas follows pVⁿ = constant. As n approaches one, why can the apparent zero divided by zero in the work formula still give finite expansion work?"
+  ],
+  "thermo/06": [
+    "Why is a second pressure-work term an error when the control-volume inlet already uses specific enthalpy?",
+    "An engineer changes the zero of specific internal energy in a property table. A tank is filling from that fluid. How can the energy entering per kilogram change without changing the predicted heating?"
+  ],
+  "thermo/07": [
+    "How can you reject an impossible static enthalpy rise in a passive diffuser before calculating outlet speed?"
+  ],
+  "thermo/08": [
+    "When can two inlet temperatures be averaged using mass-flow weights, and what breaks that shortcut if one stream condenses?"
+  ],
+  "thermo/09": [
+    "A refrigerator removes heat from one fixed-temperature reservoir and rejects it to a hotter one. How does required ideal work change when only the hot temperature increases?",
+    "A refrigerator removes a fixed amount of heat per cycle at a fixed cold temperature. How does the minimum work change if the rejection temperature rises?"
+  ],
+  "thermo/10": [
+    "When a steady stream leaves with more entropy than it entered, how much of that increase was produced inside the device?",
+    "A steady device receives heat through a conducting wall. The stream states stay fixed. How does including the wall in the control volume change the entropy generation you report?"
+  ],
+  "thermo/11": [
+    "At a specified outlet pressure, why does higher actual outlet enthalpy than the isentropic value penalize both a turbine and a compressor?",
+    "A cooled compressor reaches the same outlet state as a reversible adiabatic compressor from the same inlet. Does matching that outlet establish equal shaft work and zero entropy generation?"
+  ],
+  "thermo/12": [
+    "At fixed compressor inlet and turbine inlet temperatures, what temperature relation identifies maximum ideal net work per kilogram?",
+    "At a pressure ratio giving maximum net work per kilogram, a Brayton plant’s mass flow decreases as pressure ratio increases. Would a small reduction in pressure ratio raise or lower net power?"
+  ],
+  "thermo/13": [
+    "A refrigerator’s compressor-discharge enthalpy is entered too high. Why might the balance among compressor input, condenser rejection and evaporator duty still close?"
+  ],
+  "thermo/14": [
+    "A process stream cools while remaining above ambient. Why does valuing every kilojoule at the inlet temperature overstate the available work?"
+  ],
+  "numerical/01": [
+    "A sensor reports a ratio x just above unity. The quantity of interest is y = x² − 1. What relative uncertainty in y survives even a perfect implementation?"
+  ],
+  "numerical/02": [
+    "You kept the pivoted factors PA = LU and found a residual r = b − Ay for a proposed solution y. How can you repair y without factoring A again?",
+    "A solver reuses rounded factors of A to improve a trial solution. How can the remaining force imbalance tell you whether the correction worked?"
+  ],
+  "numerical/03": [
+    "A symmetric matrix has one eigenvalue of strictly greatest magnitude. Can normalized power iteration report zero eigenpair residual for a different mode?"
+  ],
+  "numerical/04": [
+    "A monotone force balance has a root in a known interval. At one trial the reported residual has an absolute error bound ε. When can you discard half the interval at this midpoint?",
+    "At the midpoint of a closed root bracket for a strictly increasing continuous force residual, the reading has error at most ε. Which half can you keep if the error interval touches zero?"
+  ],
+  "numerical/05": [
+    "One residual in a coupled Newton solve is converted from metres to millimetres. Must the full Newton correction change, and could a damped iteration take a different step?"
+  ],
+  "numerical/06": [
+    "A weighted fit uses the line y = a + b(x − c). Which center c separates the constant and slope columns, and what does a estimate there?"
+  ],
+  "numerical/07": [
+    "Extend the final straight segment of a table one quarter of its length beyond the last sample. How much can bounded errors in the two ordinates affect this prediction?"
+  ],
+  "numerical/08": [
+    "You need the velocity at the first timestamp. How much more can bounded position errors affect a second-order three-point forward stencil than a centered stencil with the same spacing?",
+    "At the start of a position record you have samples at 0, h and 3h. The 2h reading is lost. Can two forward secants still recover the initial velocity exactly for constant acceleration?"
+  ],
+  "numerical/09": [
+    "For an integral over a symmetric interval of half-width d, how far from its center should two equally weighted samples lie to integrate all cubics exactly?"
+  ],
+  "numerical/10": [
+    "Why does step doubling for a fourth-order time integrator use a divisor of 15 to correct the two half steps, yet a fifth root to adjust the next step size?",
+    "An integrator takes N accepted steps of unequal duration over time T. In a nonexpanding model, how can each step spend a share of one final absolute error budget B?"
+  ],
+  "numerical/11": [
+    "For y′ = −ay with a > 0, which positive trapezoidal time steps can make a positive state negative even though the numerical magnitude decays?",
+    "A decaying mode has numerical error recurrence eₙ₊₁ = g eₙ + dₙ. How does the long-run error from equal alternating disturbances compare with a constant bias of the same magnitude?"
+  ],
+  "numerical/12": [
+    "A linear boundary problem specifies u(0) and u(L) = B. Two launches with slopes s₁ and s₂ give distinct endpoint errors g₁ and g₂. How can you choose a third slope without repeated guesswork?",
+    "Two exact integrations of the same linear second-order boundary problem start at a prescribed value with different slopes. Both hit the same final value. How many slopes can satisfy the end condition?"
+  ],
+  "numerical/13": [
+    "A uniform thermal grid uses explicit Euler. One end cell sees a fixed wall half a grid spacing away and a neighboring center one spacing away. What limits its step for nonnegative weights?",
+    "An explicit thermal end cell sees one neighbor and a wall through a coating. As coating resistance falls, how does the largest time step with nonnegative weights change?"
+  ],
+  "numerical/14": [
+    "A continuous cost decreases strictly to its minimum and increases strictly afterward. Which feasible catalog entries must you compare, and is the nearer one always best?"
+  ],
+  "circuits/01": [
+    "A device absorbs a positive charge Q at voltage V₁ and returns the same charge at voltage V₂. Does zero net charge imply zero net electrical energy?",
+    "A meter integrates port power over a cycle in which net transferred charge is zero. The voltage channel has a constant additive offset. How much does it bias the reported cycle energy?"
+  ],
+  "circuits/02": [
+    "A sense node connects through three positive resistances to three fixed voltages. If only the highest voltage rises by ΔV, how much does the sense voltage rise?"
+  ],
+  "circuits/03": [
+    "A source holds node a above b by V. Each node connects to ground through its own resistor. A current source injects I into a from ground. How do both node voltages respond when I changes?",
+    "Two signal wires carry fixed currents through separate resistors to a node with one return resistor to ground. How does raising the return resistance change their voltage difference?"
+  ],
+  "circuits/04": [
+    "A linear resistive source has positive output resistance R. A load resistance kR draws less than peak power, with k > 1. What smaller load draws the same power?"
+  ],
+  "circuits/05": [
+    "A positive constant current flows into the positive reference terminal of a capacitor whose initial voltage is negative. When does the field stop releasing energy?",
+    "A capacitor passes from −V to +V under a positive current that can vary in time. Does unchanged final stored energy mean there was no energy transfer during the passage?"
+  ],
+  "circuits/06": [
+    "Three equally spaced readings A, B and C come from a single exponential approach to a constant. How can you infer the time constant without knowing that constant?"
+  ],
+  "circuits/07": [
+    "In a series RLC circuit the capacitance doubles while R and L stay fixed. If both free responses ring, what happens to the envelope decay time and the spacing between peaks?"
+  ],
+  "circuits/08": [
+    "Two parallel branches draw equal RMS currents, one leading and one lagging the common voltage by the same angle θ. What current and average power does the source supply?",
+    "A parallel compensator is adjusted to minimize source current at a fixed voltage. Can a current magnitude measured just above the minimum tell which way to adjust the compensator?"
+  ],
+  "circuits/09": [
+    "A series RC circuit has separate unloaded outputs across R and C with drop polarities following the current. How can both voltage gains exceed one half at the same frequency?"
+  ],
+  "circuits/10": [
+    "During the fraction D of each period that a switch conducts, its current rises linearly from zero to I. What average conduction loss follows from a constant channel resistance R?",
+    "Two switch models have the same mean resistance over a pulse of rising current. In one model resistance is higher early, in the other it is higher late. Which dissipates more?"
+  ],
+  "circuits/11": [
+    "A noninverting amplifier returns fraction β of its output to the minus input. By what fraction does its gain fall below the ideal 1/β if its open-loop gain is A?",
+    "A noninverting amplifier is tested at several feedback fractions β. What pattern in measured closed-loop gain G would support a constant finite open-loop gain A?"
+  ],
+  "circuits/12": [
+    "An initially equal bridge has a top-left arm that rises by fraction x and a bottom-right arm that falls by the same fraction. Does a high-impedance reader see exactly zero?"
+  ],
+  "circuits/13": [
+    "A receiver sees the driver ground at a voltage δ above its own ground. With no other errors, which signed ground shifts preserve both guaranteed logic levels?",
+    "A receiver’s high and low thresholds must stay a fixed distance apart. Where should you place the threshold pair to tolerate the largest disturbance of either polarity?"
+  ],
+  "circuits/14": [
+    "A bridge produces s volts per newton and a drifting input offset b. Does doubling amplifier gain halve both the force per converter bin and the apparent force from the drift?"
+  ],
+  "statistics/01": [
+    "Two readings of each part share its true value and a constant calibration offset. How can their differences reveal the size of random reading error?"
+  ],
+  "statistics/02": [
+    "Two flags are independent within each production line. If both flags are more common on one line than the other, must they remain independent in the pooled output?",
+    "Two inspectors label parts from two lines. Their agreement rates within each line are known. Can a pooled agreement rate reveal what fraction of reviewed parts came from the first line?"
+  ],
+  "statistics/03": [
+    "A search for a marked item pauses after k unsuccessful independent trials. Each new trial still has success probability p. What is the chance of finishing within the next m trials?",
+    "A search pauses after k misses. Once it resumes, what is the probability that the first success lands on the second new trial, and which trial number goes into the original log?"
+  ],
+  "statistics/04": [
+    "Two Weibull lifetime models have the same median m but different positive shapes β. Must they also share a time scale η?"
+  ],
+  "statistics/05": [
+    "Two positive channels share an uncertain multiplier. Why can treating their readings as independent overstate the uncertainty of the ratio X/Y?"
+  ],
+  "statistics/06": [
+    "Each reading in a run contains the same random shift plus an independent error. Can averaging enough readings from that run make its mean arbitrarily precise across repeated runs?",
+    "A lab reports variance of individual readings about their run means and variance of run means across independent runs. How can you estimate the precision floor for a single very long run?"
+  ],
+  "statistics/07": [
+    "A calibration correction reduces variance but introduces a constant bias. How small must its bias be to outperform an unbiased estimate under mean squared error?"
+  ],
+  "statistics/08": [
+    "At a continuous symmetric null distribution, a researcher chooses the one-sided alternative pointing toward the observed shift and uses nominal level α. How often does the rule reject under the null?"
+  ],
+  "statistics/09": [
+    "Each specimen receives pass or fail from two screens. Which specimens determine the difference in pass rates, and how many trials enter a conditional test?",
+    "Two screens each passed 90% of the same specimens. The pairing was lost. What range of agreement rates is compatible with those two summaries?"
+  ],
+  "statistics/10": [
+    "Two independent surveys have identical cell proportions in a contingency table. The second has four times as many observations. How do Pearson’s statistic and Cramér’s V compare?"
+  ],
+  "statistics/11": [
+    "At the average input of a fitted line, what is the ratio of the interval width for one new response to that for the mean response at the same confidence level?",
+    "A calibration line was fitted at n fixed inputs. You will predict the average of m new readings at the original input mean. Can increasing m alone drive prediction uncertainty to zero?"
+  ],
+  "statistics/12": [
+    "The fitted response is a + bx + cz + dxz. If z is replaced by distance from a reference z₀, how do the apparent x coefficient and the interaction change?"
+  ],
+  "statistics/13": [
+    "Three fixed treatments have unequal sample counts. You want the mean response of the first treatment minus the equally weighted average of the other two. Should the larger group get extra weight?",
+    "Treatment 1 will be compared with the equally weighted average of treatments 2 and 3. With equal costs and variances, should you divide the available measurements equally among all three?"
+  ],
+  "statistics/14": [
+    "A two-factor experiment measures all four ±1 corners and the center. Can it distinguish curvature in A from curvature in B?"
+  ],
+  "fluids/01": [
+    "A Newtonian film lies between parallel walls at velocities U₁ and U₂. A common velocity is added to both. What changes in the shear and in the net rate of work supplied by the walls?",
+    "A Newtonian film lies between parallel walls at unequal velocities U₁ and U₂. Add a common nonzero velocity along the walls. What changes in the shear and net rate of work supplied by the walls?"
+  ],
+  "fluids/02": [
+    "Two taps in the same liquid feed a U-tube with denser fill. If the interfaces are level but the left tap is higher, which tap has greater pressure?"
+  ],
+  "fluids/03": [
+    "A vertical rectangular gate starts at a liquid surface. An added uniform gas pressure acts above the liquid while pressure on the dry side stays fixed. Where does the resultant move?",
+    "A vertical hatch separates a liquid from a pressurized dry chamber. If chamber pressure matches liquid pressure at the hatch center, can pressure still turn the hatch about its horizontal centerline?"
+  ],
+  "fluids/04": [
+    "A steady planar field has u = −Ωy and v = Ωx with Ω constant. Does a parcel accelerate even though its speed stays fixed?",
+    "Fluid circles an axis in an ideal steady vortex with tangential speed inversely proportional to radius. Can a parcel turn continuously even where local vorticity is zero?"
+  ],
+  "fluids/05": [
+    "A section has equal areas of forward and reverse flow at the same speed. Must the section also carry zero net mass?"
+  ],
+  "fluids/06": [
+    "Two equal halves of an outlet carry uniform axial speeds U + d and U − d. If both speeds are replaced by their mean, which momentum rate is lost?"
+  ],
+  "fluids/07": [
+    "A steady flow passes between equal-area stations in a descending pipe. The recorded static pressures are equal. What became of the elevation head?"
+  ],
+  "fluids/08": [
+    "The top wall of a horizontal slot moves at U while the lower wall is fixed. How strong must a favorable pressure gradient be before the fluid starts driving the top wall forward?"
+  ],
+  "fluids/09": [
+    "A scale model has length ratio λ relative to a prototype in the same gravity. What kinematic viscosity ratio would permit matching both Froude and Reynolds numbers?",
+    "A model must match viscous and gravity effects at the speed of its larger prototype. At λ times prototype length, what ratios of kinematic viscosity and effective gravity are required?"
+  ],
+  "fluids/10": [
+    "Over a smooth flat plate in a uniform stream, how far from the leading edge has half the total laminar skin-friction drag accumulated?"
+  ],
+  "fluids/11": [
+    "A fitting coefficient is given on the smaller pipe’s mean velocity. How must it change to express the same head loss using the larger pipe’s velocity?",
+    "A tee feeds a side branch of the same diameter as the inlet. A catalog reports the branch loss coefficient on branch speed. How do you express it on inlet speed at the same flow split?"
+  ],
+  "fluids/12": [
+    "A pump with curve H₀ − aQ² feeds a system requiring static lift Z plus KQ². If shaft speed increases by factor s, must the installed flow increase by that same factor?"
+  ],
+  "fluids/13": [
+    "For a perfect gas of known stagnation temperature T₀ and local Mach number M, which temperature sets the local sound speed? How large is the error from substituting T₀?"
+  ],
+  "fluids/14": [
+    "Two cooling branches start at the same temperature. Can their combined return temperature reveal which branch receives too little flow?",
+    "A cooler logs both branch outlet temperatures and the temperature after the streams mix. When do those three readings determine the fraction of flow in the first branch?"
+  ],
+  "mechanisms/01": [
+    "Two rigid links of lengths a and b meet at a pin. Their outer ends are fixed a + b apart. Why can a transverse pin velocity satisfy the linearized constraints even though the pin cannot travel?",
+    "Two equal links form a shallow V between anchors. The spacing falls just short of twice the link length. If the shortfall quadruples, does the pin height above the anchor line quadruple?"
+  ],
+  "mechanisms/02": [
+    "For a four-bar with full crank rotation, why can two input angles suffice to find the worst transmission force for a constant output moment?",
+    "The smallest and largest crank-pin distances from the output pivot are known. When do these two poses demand equally large coupler forces for the same output moment?"
+  ],
+  "mechanisms/03": [
+    "A crank points right at angle zero. Its slider travels on a parallel line e above the pivot and lies to the right of the crank pin. What is the initial slider velocity for positive angular speed?",
+    "An offset slider is to the right of its crank pin in both horizontal crank positions. Which dimensions can you recover from the two slider coordinates alone?"
+  ],
+  "mechanisms/04": [
+    "A cam gives a cycloidal rise of lift h over angle β. Halfway through the rise, what follower acceleration remains if the cam itself has angular acceleration α?",
+    "A cam rises by h in time T at fixed angular speed. Its normalized lift is 3u² − 2u³ plus a small positive multiple of u²(1 − u)², with u = t/T. Does that term affect acceleration at t = T/2?"
+  ],
+  "mechanisms/05": [
+    "A frictionless external involute pair has fixed input torque. As the working pressure angle increases, what happens to the separating load if engagement is maintained?",
+    "Two tooth pairs share load on an ideal involute spur mesh. Does the measured pinion torque determine the force on the more heavily loaded tooth?"
+  ],
+  "mechanisms/06": [
+    "A simple planetary sun rotates positively while its ring turns backward. What backward ring speed holds the carrier stationary without locking either gear?",
+    "A planetary sun and ring turn in opposite directions. Their signed speeds and the carrier speed are known. Given the sun tooth count, how can speed data rule out a proposed standard gearset?"
+  ],
+  "mechanisms/07": [
+    "An elastic line contact has a semi-elliptical pressure profile across its full strip width. How does the peak pressure compare with force divided by nominal strip area?",
+    "An elastic contact strip has a semi-elliptical pressure profile. A detector marks the central part above a known pressure threshold. Can the marked width and total width reveal the peak?"
+  ],
+  "mechanisms/08": [
+    "An ideal flat belt transmits torque M at radius r. Both spans pull in nearly the same direction. For a maximum tight-to-slack tension ratio R, what is the smallest approximate shaft load?",
+    "A flat belt carries fixed torque on a pulley. The two spans pull at a fixed angle to one another. Does lowering both tensions equally reduce the resultant on the shaft?"
+  ],
+  "mechanisms/09": [
+    "Two sections of a solid round shaft carry the same torque. The first is half as long as the second and has half its diameter. Which contributes more to total twist?",
+    "Two equal-diameter shafts of different materials carry the same torque in series. The shorter is half as long but contributes 60% of the total twist. How do their shear moduli compare?"
+  ],
+  "mechanisms/10": [
+    "A shaft spins at signed rate ω while the direction of a constant-magnitude bending moment rotates about the shaft at signed rate Ω. How often does a material point see a full bending cycle?",
+    "A shaft turns at a known positive speed. The bending direction turns more slowly in magnitude. Can the cycle rate recorded by a surface gauge distinguish a following load from an opposing one?"
+  ],
+  "mechanisms/11": [
+    "A cylindrical friction fit carries an axial force equal to fraction f of its pure axial limit. What fraction of its pure torsional limit remains?",
+    "A fit carries sinusoidal axial force and torque at the same frequency. Each peaks at 80% of its own isolated limit. Can a quarter-cycle shift between them change the gross-slip prediction?"
+  ],
+  "mechanisms/12": [
+    "The shaft and housing have the same temperature rise. Must the floating support accommodate zero relative travel?",
+    "A shaft and its housing see the same uniform temperature rise. The housing span has two materials in series. How can the length split remove relative growth at the floating bearing?"
+  ],
+  "mechanisms/13": [
+    "A ball bearing alternates between two steady equivalent loads. If one load is three times the other, how many revolutions at each load would contribute equal rolling fatigue damage?",
+    "A ball bearing spends equal numbers of revolutions at loads 20% above and below a positive mean. Does steady operation at the mean match the calculated rolling fatigue exposure?"
+  ],
+  "mechanisms/14": [
+    "A spur gear’s usable face width increases by 44% while its pitch radius, torque, center station and shaft supports stay fixed. Which nominal loads and stresses change?",
+    "A spur gear is widened toward the right bearing without moving its left edge. With uniform face loading and unchanged torque, does each support still carry the same transverse force as before?"
+  ],
+  "measure/01": [
+    "A recording has a steady level μ plus a fluctuation of zero mean and RMS value r. Which value should be reported as RMS of the complete signal?"
+  ],
+  "measure/02": [
+    "Two ordinary least-squares lines through the same scattered calibration points fit response on input and input on response. Why can the latter differ from the algebraic inverse of the first?"
+  ],
+  "measure/03": [
+    "Two readings contain the same uncertain additive reference R. How much reference uncertainty remains in a corrected difference Y = aX₁ − bX₂ if each raw reading includes R once?",
+    "A signal includes an unknown reference drift R with sensitivity 1.2. A monitor sees the same R with sensitivity 0.8 and no useful signal. What multiple of the monitor should be subtracted?"
+  ],
+  "measure/04": [
+    "A sinusoidal response of a first-order probe is divided by its static gain. What relationship must hold between its amplitude ratio M and phase φ at the same frequency?"
+  ],
+  "measure/05": [
+    "For a pure sinusoidal signal, how does the error from a small sample-time shift differ at a rising zero crossing and at a positive peak?"
+  ],
+  "measure/06": [
+    "A recorded signal is sampled at rate fₛ. Every fourth sample is retained. At what frequency does an original tone at 0.30fₛ appear after this change if there is no filtering?"
+  ],
+  "measure/07": [
+    "A rectangular record doubles in length at fixed sampling rate. For the same coherent interior sinusoid, what happens to the spectral density at its occupied bin and the integrated line power?"
+  ],
+  "measure/08": [
+    "A +45° shaft grid has gain 1 + e and the −45° grid has gain 1 − e. If both experience common strain c in addition to pure shear, what bias enters the inferred shear?",
+    "Two shaft strain grids have different positive channel gains. Torque can be reversed without changing common strain. Can paired readings reveal the gain ratio without knowing the torque?"
+  ],
+  "measure/09": [
+    "A thermometer’s steady reading is linear in the square of excitation current. What reading would be inferred at zero current from measurements at I and 2I?",
+    "A thermometer’s zero-current reading was inferred by fitting a line against current squared. A third current has its square halfway between the originals. What reading would support the fit?"
+  ],
+  "measure/10": [
+    "A pressure-based throat meter uses a measured throat diameter d and pipe diameter D. If both are high by the same fraction e, what is the resulting flow bias?"
+  ],
+  "measure/11": [
+    "One motion record contains a fundamental displacement and a third harmonic with one sixth its peak amplitude. Which line dominates the acceleration spectrum?",
+    "The third harmonic of displacement has one fifth the fundamental amplitude. An accelerometer records equal peaks at both frequencies. What relative channel sensitivity could explain this?"
+  ],
+  "measure/12": [
+    "Two operators each read the same two parts. What contrast isolates the part-dependent change in operator disagreement from fixed part and operator offsets?"
+  ],
+  "measure/13": [
+    "Each block compares A and B on matched units. The second reading carries an extra offset d from warm-up. How does balancing the two possible orders affect the mean A minus B contrast?"
+  ],
+  "measure/14": [
+    "A rule requires measured efficiency η minus twice its standard uncertainty to reach minimum L. How can you tell if improving one channel alone could possibly suffice?",
+    "A pump review sets a maximum standard uncertainty in efficiency. Two equal-cost upgrades promise different reductions in separate channel contributions. How do you choose which upgrade to fund?"
+  ],
+  "manufacture/01": [
+    "Route A costs less per start than route B, but its accepted fraction is lower. How can you decide which has the smaller variable cost per accepted part?",
+    "A supplier offers to screen blanks before a costly finish pass. If the screen perfectly predicts final acceptance, how much can it cost per start before the offer loses money?"
+  ],
+  "manufacture/02": [
+    "All dimensions of a casting region double. Under Chvorinov’s model with exponent two, how do the freezing time and the volume to be fed scale?",
+    "A rectangular casting grows wider and longer at fixed thickness. Only the two broad faces cool in the model. Does its freezing time grow with the additional volume requiring feed?"
+  ],
+  "manufacture/03": [
+    "A cylindrical billet is compressed uniformly in two equal reductions of height measured in millimetres. At constant flow stress, which half consumes more plastic work?"
+  ],
+  "manufacture/04": [
+    "A right-angle bend has fixed outside leg dimensions measured to a virtual sharp corner. If inside radius increases at constant sheet thickness and bend factor, must the blank get longer?"
+  ],
+  "manufacture/05": [
+    "A steady orthogonal cut has cutting force C, speed v, chip speed w, chip thickness h and width b. Can you find energy per removed volume without the original layer thickness?"
+  ],
+  "manufacture/06": [
+    "An external turning model multiplies original circumference by radial depth and axial travel to estimate removed volume. Does this overstate or understate removal?"
+  ],
+  "manufacture/07": [
+    "Two matched wear records obey vTⁿ = C with 0 < n < 1. Does a higher cutting speed increase the distance that one edge covers before reaching the threshold?"
+  ],
+  "manufacture/08": [
+    "A thermoformed part has a known starting volume. Its finished floor thickness is measured separately. How can you estimate average wall thickness without treating the floor as wall material?",
+    "A supplier reports average thickness for a formed tray and measures the floor separately. If the inferred mean wall thickness exceeds a minimum requirement, has every wall patch passed?"
+  ],
+  "manufacture/09": [
+    "A rectangular compact densifies at fixed solid mass and composition. Its longitudinal and transverse length ratios are known. Can the thickness ratio be recovered without assuming isotropic shrinkage?"
+  ],
+  "manufacture/10": [
+    "Two parallel lap joints join the same rigid end pieces and see the same shear displacement. If their areas are equal but one path is twice as stiff, how does the load split?"
+  ],
+  "manufacture/11": [
+    "In a fixture, two side locators have parallel normals and sit one above the other at the same station. A base already constrains height, roll and pitch. Why might yaw remain free?"
+  ],
+  "manufacture/12": [
+    "With fixed process spread and two specification limits, how much does moving the mean away from the midpoint reduce the centering-sensitive capability index?",
+    "Two stable normal processes meet the same specification limits and have the same positive Cpk. One is centered and one is off center. Which has the smaller total fraction outside the limits?"
+  ],
+  "manufacture/13": [
+    "A stable cell has both accepted and scrap exits. Their average times in the cell differ. How should each group contribute to total average inventory?",
+    "A cell’s eventual rejects spend longer inside than its accepted units. Why can their share of average inventory exceed their share of departures?"
+  ],
+  "manufacture/14": [
+    "How many independent inspections are needed so that seeing no defects puts a one-sided upper confidence bound at or below a target defect probability p?",
+    "With two available inspections and an imperfect detector, which plan is less likely to report no defects at a given positive defect rate, inspecting two different parts or inspecting one part twice?"
+  ],
+  "heat/01": [
+    "A slab spans x = 0 to x = L. Its temperature rises with x at the left face and falls with x at the right face. Can heat leave through both faces at once?",
+    "A slab loses heat through both faces. Measured temperature slopes have equal magnitude and opposite signs. Does the heat split equally between the faces if conductivity varies across the slab?"
+  ],
+  "heat/02": [
+    "At what radius in a uniform hollow cylinder does the steady temperature lie halfway between its two boundary values?"
+  ],
+  "heat/03": [
+    "A uniformly generating slab of thickness L has fixed face temperatures T₁ and T₂ with T₂ higher. How large must the imposed difference be to move the peak all the way to the hotter face?"
+  ],
+  "heat/04": [
+    "A straight insulated-tip fin has length 2L. If the same material makes two separate fins of length L and identical cross section, which arrangement draws more heat through the fin bases?",
+    "A long fin can be replaced by two shorter fins. The separate short-fin ratings add to more heat than the long-fin rating. What could still make the two-fin design worse on a fixed base?"
+  ],
+  "heat/05": [
+    "A body initially at ambient receives a constant heat input P. In a single-temperature model, what do its initial slope and final rise reveal independently?",
+    "A block warms under constant power, then cools with the power off. At the same temperature above ambient you know both signed slopes. Can you infer its heat capacity without reaching equilibrium?"
+  ],
+  "heat/06": [
+    "For a plane wall cooled symmetrically by convection, why does its slowest thermal mode approach the lumped time constant when the Biot number is small?"
+  ],
+  "heat/07": [
+    "The streamwise length of a laminar flat plate doubles while free-stream speed halves. Width stays fixed. Does total heat removal from one isothermal face change?"
+  ],
+  "heat/08": [
+    "A stream’s temperature gap to a fixed tube wall falls to one quarter of its inlet magnitude by the exit. What fraction of the total heating occurs in the first half?",
+    "A uniform tube has a fixed wall temperature. Measurements give wall-to-stream gaps at the inlet, halfway point and exit. How can they test whether the two halves have equal conductance?"
+  ],
+  "heat/09": [
+    "A fan reverses its direction next to a hot vertical plate while keeping its speed. Can equal Richardson numbers justify the same heat-transfer coefficient?",
+    "Two warm vertical panels in the same fluid have equal Richardson numbers and the same temperature excess. One is four times taller. Does matching this one ratio make their boundary layers similar?"
+  ],
+  "heat/10": [
+    "Two large parallel plates have the same emissivity ε and different fixed temperatures. Is the net exchange simply ε times the blackbody result?",
+    "Two large parallel gray plates of equal emissivity are held at different temperatures. A thin screen of the same emissivity floats between them. What steady temperature does it reach?"
+  ],
+  "heat/11": [
+    "A wall with positive heat capacity has a fixed heat input equal to its removal rate. If the removal curve slopes downward with wall temperature there, what happens to a small positive perturbation?",
+    "A modeled wall loses heat to a boiling liquid and to a backing plate. The boiling curve has negative slope near equilibrium. How much backing conductance makes small temperature disturbances decay?"
+  ],
+  "heat/12": [
+    "Equal heat-capacity rates enter a counterflow exchanger at different temperatures. How effective must it be for the cold outlet to be warmer than the hot outlet?"
+  ],
+  "heat/13": [
+    "A binary mixture carries species A forward with its bulk velocity while A diffuses backward. How fast must the mixture move for A to have zero net molar flux through a fixed plane?"
+  ],
+  "heat/14": [
+    "A case loses heat by convection and radiation. How can you estimate its new equilibrium after a small increase in power, without solving a fresh fourth-degree balance?"
+  ],
+  "vibrations/01": [
+    "A preloaded spring has extension s(q) with zero first derivative at equilibrium. Must its contribution to small-motion stiffness vanish?"
+  ],
+  "vibrations/02": [
+    "A critically damped oscillator starts at positive displacement x₀. How negative must its initial velocity be for the free response to cross equilibrium?",
+    "At an observed equilibrium crossing of a critically damped oscillator, displacement is zero but velocity is nonzero. Which acceleration should a simultaneous measurement show?"
+  ],
+  "vibrations/03": [
+    "Two same-sign positive peaks of a decaying mode are both recorded above their true amplitudes by the same additive offset. Which way does the fitted decay rate move?",
+    "Three consecutive extrema alternate above, below and above the unknown rest position. Can their signed readings reveal a decay rate without first measuring that position?"
+  ],
+  "vibrations/04": [
+    "A viscously damped oscillator sees constant harmonic force amplitude. Which pair of distinct positive drive frequencies on opposite sides of resonance give the same peak velocity?",
+    "A viscously damped oscillator sees constant harmonic force amplitude. Which pair of distinct drive frequencies on opposite sides of the velocity peak give equal velocity amplitudes?"
+  ],
+  "vibrations/05": [
+    "At the nonzero frequency ratio where mass and base displacement amplitudes are equal, must the mount’s relative travel vanish?",
+    "At a measured isolation threshold the mass and base have equal displacement amplitudes. Can a measured phase lag tell you how far the mount must travel?"
+  ],
+  "vibrations/06": [
+    "In the same lightly damped one-mode support, why can rotating unbalance give its largest displacement above the natural frequency while a fixed force amplitude peaks below?"
+  ],
+  "vibrations/07": [
+    "An undamped oscillator initially at rest receives two identical positive impulses separated by half a natural period. What motion remains after the second impulse?",
+    "An underdamped oscillator starts at equilibrium at rest. An impulse is repeated after half a damped period. Why does the second equal impulse leave a forward velocity?"
+  ],
+  "vibrations/08": [
+    "A periodic force reverses sign exactly every half-period, so F(t + T/2) = −F(t). Which Fourier coefficients must vanish?",
+    "A machine repeats the same force pulse three times per shaft turn, exactly one third of a turn apart. Which shaft orders can be present if the pulses are identical?"
+  ],
+  "vibrations/09": [
+    "If a mode shape is multiplied by a nonzero factor s, what happens to modal mass and the modal coordinate of an initial release?",
+    "A measured mode vanishes at the middle carriage of a three-carriage model. Can you normalize its shape to unit displacement there? Which convention remains usable?"
+  ],
+  "vibrations/10": [
+    "A Rayleigh model assigns equal positive damping ratios at two distinct modal frequencies. At which intermediate frequency does its ratio reach a minimum?"
+  ],
+  "vibrations/11": [
+    "A tuned mass absorber acts on a harmonically forced primary mass. Which damper destroys the ideal displacement zero, a damper from primary to ground or one between masses?",
+    "In a steady harmonic model, a tuned auxiliary mass holds the driven primary still. Does a viscous damper between primary and ground dissipate power while the auxiliary mass oscillates?"
+  ],
+  "vibrations/12": [
+    "A trial deflection combines the first mass-normalized mode with a small amount e of the second. How does the frequency estimate depend on the sign and size of e?"
+  ],
+  "vibrations/13": [
+    "At exactly ωₙh = 2, an undamped central-difference calculation has a root of magnitude one. Why can a tiny error still grow without bound?"
+  ],
+  "vibrations/14": [
+    "Two identical supports have common and opposite modes (1, 1) and (1, −1). Which choice of ground damping coefficients keeps the two modal equations independent?",
+    "Two supports of masses 3 kg and 1 kg have modes (1, 1) and (1, −3). Does connecting each support to ground through an identical viscous damper preserve independent modal equations?"
+  ],
+  "controls/01": [
+    "A proportional loop adds feedforward force r/P₀ for target r using nominal compliance P₀. What steady tracking error remains if actual compliance is P?"
+  ],
+  "controls/02": [
+    "With armature inductance negligible and terminal voltage held fixed, why does a small increase in motor speed produce extra resisting torque?"
+  ],
+  "controls/03": [
+    "An offset can enter before or after a sensor gain H in a negative feedback loop. If it enters before H, what extra factor appears in its transfer to true output?"
+  ],
+  "controls/04": [
+    "A unit-step response first peaks at time tₚ, overshooting its final value by fraction Mₚ. Which real decay rate and damped frequency follow directly from that peak?",
+    "A delayed step response first overshoots by fraction M. Can you infer damping ratio from that peak if the pure delay ahead of the system is unknown?"
+  ],
+  "controls/05": [
+    "The cubic s³ + as² + bs + c has fixed a, b > 0. As c rises through ab, which roots cross the imaginary axis?",
+    "A second-order mode has constant positive stiffness. A tuning change reduces its effective damping through zero. How can stability be lost without a pole passing through the origin?"
+  ],
+  "controls/06": [
+    "For a unity negative feedback loop K/[(s + a)(s + b)] with real b > a > 0, why can a tiny gain change separate a repeated pole noticeably?",
+    "Near a double root, the characteristic equation has the local form (s + a)² + b(K − K₀) = 0. If gain uncertainty is cut by a factor of nine, how much does worst-case pole separation shrink?"
+  ],
+  "controls/07": [
+    "At a unity-magnitude crossover, how does a small positive phase margin translate into the magnitude of sensitivity at that frequency?"
+  ],
+  "controls/08": [
+    "A unit-DC-gain lead network has pole frequency four times its zero frequency. How must a scalar loop gain change to keep crossover at their geometric mean?",
+    "A lead stage is centered at the old gain crossover. After retuning to keep that crossing, high-frequency controller gain may at most triple. How large can the pole-to-zero frequency ratio be?"
+  ],
+  "controls/09": [
+    "A PI controller with back-calculation clips at an upper limit u. With constant positive error e, at what requested effort v can the integral stop changing while clipping persists?"
+  ],
+  "controls/10": [
+    "A spring stage uses state feedback plus a reference gain for unit steady tracking. If both poles double in magnitude along their original rays, what happens to the initial step effort?"
+  ],
+  "controls/11": [
+    "A double-integrator observer gets the true applied acceleration but measures position with a constant additive bias n. Can innovation vanish while the estimated position remains wrong?"
+  ],
+  "controls/12": [
+    "A sampled integrator x′ = bu receives proportional feedback uₖ = −Kxₖ. Each new command arrives halfway through its sample interval. What recurrence captures the timing exactly?"
+  ],
+  "controls/13": [
+    "A physical disturbance adds d at the output of a unity negative feedback loop. At the same frequency the sensor adds n = −d. With zero reference, what reaches the controller and the true output?"
+  ],
+  "controls/14": [
+    "A servo model holds constant velocity between samples. If both endpoint positions lie in a fixed tolerance band around a constant command, can the model leave that band between samples?",
+    "A position target ramps at a fixed rate. The plant holds a constant velocity between samples. If signed errors at both endpoints lie inside a fixed band, can the true error escape that band?"
+  ],
+  "machine/01": [
+    "A level carriage repeats the same rest-to-rest stroke in half the time by uniformly compressing the motion schedule. How do inertial power and power against constant resistance scale?"
+  ],
+  "machine/02": [
+    "A tie carries a fixed bending moment M as an actuator increases axial tension F. How much tension can the section take under an absolute normal stress limit R?"
+  ],
+  "machine/03": [
+    "A close-coiled spring and its installed compression are scaled up by the same factor s. Material, active turn count and end treatment stay unchanged. Does wire shear grow with the required force?"
+  ],
+  "machine/04": [
+    "Two compression cycles end at the same peak stress. One begins at a higher stress. Which fares better on a linear shear fatigue diagram?"
+  ],
+  "machine/05": [
+    "Two bolted joints start at the same preload and suffer the same permanent loss of stack height. Why can the more compliant assembly retain more clamp?"
+  ],
+  "machine/06": [
+    "Two joints have different retained preloads and the same bolt load fraction. Both stay closed over the same tension cycle. Does the full range across their bolt readings give the fatigue amplitude?"
+  ],
+  "machine/07": [
+    "The positions of all fasteners double about their centroid. The applied in-plane force and moment stay fixed. How do direct and rotational loads change at each fastener?"
+  ],
+  "machine/08": [
+    "A mounting path must absorb a residual mismatch e without exceeding reaction R. In a separate load case it must carry working force W with deflection at most δ. Can one linear stiffness meet both?"
+  ],
+  "machine/09": [
+    "Both rotors of an isolated slipping clutch gain the same signed speed offset before engagement. Does that change the energy dissipated as they synchronize?"
+  ],
+  "machine/10": [
+    "A motor spends fraction f of a cycle at torque magnitude T and the rest holding at torque magnitude H. How much high-torque duty can a continuous equivalent limit L cover if H < L < T?"
+  ],
+  "machine/11": [
+    "An individual ball bearing runs faster after a redesign. With the same basic dynamic rating, by what factor must its equivalent load change to keep the same basic rating life in hours?"
+  ],
+  "machine/12": [
+    "Two nominal offsets enter a gap as x minus y. Both have the same measured standard deviation σ. What does the shared variation do to the gap spread?"
+  ],
+  "machine/13": [
+    "Two groups of n units each all pass the same mission. If combining them was planned, how does the lower confidence bound for 2n independent results relate to the bound from one group?"
+  ],
+  "machine/14": [
+    "A heavier carriage follows the same motion at fixed reduction. For an ideal drive with unchanged resistance, how can motor torque increase without changing the pulley’s radial load?"
+  ],
+  "fea/01": [
+    "An axial coupon of known length and area is tested in unknown linear grips. If only total extension is observed, can many force levels identify both Young’s modulus and grip compliance?"
+  ],
+  "fea/02": [
+    "A solver holds a node at a specified displacement. An extra force acts along that same constrained coordinate. What changes at free nodes and at the support?"
+  ],
+  "fea/03": [
+    "Why can the recovered support force of an axially loaded bar differ from the force inferred from strain in the first linear element?"
+  ],
+  "fea/04": [
+    "A bar mesh has two axial elements of unequal lengths. They share the same material, area and uniform temperature rise. Why can the shared node move even when its assembled thermal load is zero?"
+  ],
+  "fea/05": [
+    "A truss bar runs from a fixed support to a guided pin. The pin can move only along a line at angle θ to the bar. What stiffness does the pin feel in that direction?"
+  ],
+  "fea/06": [
+    "Why do equal end forces alone miss part of a uniform transverse load on a cubic beam element, even when they reproduce its total force and moment?"
+  ],
+  "fea/07": [
+    "In isotropic plane strain, the two in-plane normal stresses equal S and shear is zero. How does the recovered third stress affect von Mises stress?"
+  ],
+  "fea/08": [
+    "All in-plane dimensions of one linear triangle double, but thickness, material and prescribed nodal displacement vectors stay fixed. How do its strains, stored energy and holding forces change?"
+  ],
+  "fea/09": [
+    "On the reference square from −1 to 1 in each direction, which integrand does a two-by-two Gauss rule capture exactly, ξ²η² or ξ⁴? Each has total degree four."
+  ],
+  "fea/10": [
+    "A fixed displacement reading first rises and then falls as mesh size halves twice. Can those three results support a single leading error term with positive order?"
+  ],
+  "fea/11": [
+    "A steady thermal mesh uses one node for a convecting end. Which two additions keep the predicted heat loss invariant when the entire temperature scale shifts from Celsius to kelvin?"
+  ],
+  "fea/12": [
+    "A mode export multiplies every component of one shape by −3. The solver now lists nine times the modal mass. What should happen to modal stiffness and natural frequency?"
+  ],
+  "fea/13": [
+    "A slider on a linear support has just passed its modeled rigid stop because a finite penalty is used. Can the amount of numerical penetration predict the error in the stop reaction?"
+  ],
+  "fea/14": [
+    "The support forces in a lug simulation balance the total pin load. What additional check is possible if every prescribed pin traction is radial to the bore center?"
+  ],
+  "mechatronics/01": [
+    "A stage is checked against a fixed target every T seconds. Both ends of each gap pass an absolute error limit e. What continuous error bound follows if stage speed never exceeds V in magnitude?"
+  ],
+  "mechatronics/02": [
+    "A digital input qualifies on its Nth consecutive high, sampled every T. Can a pulse lasting slightly longer than (N − 1)T still go unrecognized?"
+  ],
+  "mechatronics/03": [
+    "A wrapping position counter has an even modulus M. What bound on signed count change guarantees unique recovery from two readings when either travel direction is possible?"
+  ],
+  "mechatronics/04": [
+    "With an unchanged voltage span and a single RC charging path, how much extra acquisition time does each added converter bit require after a full-span step if settling must reach half a bin?"
+  ],
+  "mechatronics/05": [
+    "A sensor and a controller agree within 26 µs after synchronization. Their relative rate error is at most 18 parts per million. How long can the pair meet an inclusive 80 µs timestamp error budget?"
+  ],
+  "mechatronics/06": [
+    "A motor rotates positively with negative current and constant winding resistance. Under steady current, at what speed does electrical power at the terminals change from import to export?"
+  ],
+  "mechatronics/07": [
+    "Two switching programs produce equal mean motor current. Current ramps linearly between its two extrema each cycle. If one doubles the peak-to-peak ripple, what happens to copper loss?"
+  ],
+  "mechatronics/08": [
+    "A winding alternates equal intervals of steady heat generation and zero generation. What repeated peak is possible if constant heating would eventually give a rise H above ambient?"
+  ],
+  "mechatronics/09": [
+    "A steady motor test uses equal positive and negative speeds. Can the two measured torques separate a constant load torque from an additive torque-sensor bias?"
+  ],
+  "mechatronics/10": [
+    "A servo’s requested current lies within the absolute limits but exceeds this sample’s permitted increase. Under directional clamping, should a positive integral increment be stored?"
+  ],
+  "mechatronics/11": [
+    "A direct-drive stage needs a 27% reduction in peak current slew. With fixed travel and the same smooth path shape, what minimum duration factor achieves this in the ideal model?"
+  ],
+  "mechatronics/12": [
+    "An index is captured at count cᵢ, but a program associates its coordinate with the later stopped count cₛ. What is the signed reporting error for every subsequent count?"
+  ],
+  "mechatronics/13": [
+    "A load reading follows a motor reading by an uncertain time up to h. During that gap the load can only advance at a speed between 0 and V. How does this narrow the healthy load-minus-motor interval?"
+  ],
+  "mechatronics/14": [
+    "A simulated stage follows a constant-speed reference. Both endpoints of a time gap h meet a verified tracking bound b. Which speed determines the allowance needed inside the gap?"
+  ],
+  "energy/01": [
+    "For a source that follows demand up to rating K, how can a load-duration record tell you the first reduction in backup energy per extra kilowatt of rating?"
+  ],
+  "energy/02": [
+    "Complete combustion of a hydrocarbon is followed by a leak that admits dry air to the exhaust. Can full dry exhaust composition alone tell how much air entered before the reaction?"
+  ],
+  "energy/03": [
+    "Can a stream colder than its surroundings yield useful work as it warms to ambient at constant pressure? Explain the sign of its thermal exergy."
+  ],
+  "energy/04": [
+    "Two rotor stations show the same tangential fluid velocity relative to the blades. Must the specific work vanish if radii differ?"
+  ],
+  "energy/05": [
+    "In an air-standard Brayton cycle with equal pressure ratios r and fixed component efficiencies, how high can the ratio rise before the compressor consumes the entire turbine output?"
+  ],
+  "energy/06": [
+    "A steam cycle gains net work when reheat is added. How much extra condenser rejection can accompany a positive increase in heat supply before efficiency starts falling?"
+  ],
+  "energy/07": [
+    "An exhaust boiler already runs at its minimum evaporator pinch. Can raising feedwater enthalpy upstream of the economizer let it produce more steam at unchanged gas inlet and steam conditions?"
+  ],
+  "energy/08": [
+    "At fixed plant fuel, a steam diversion sacrifices electricity for a known amount of heat. What fraction of that heat must reach an eligible process for the diversion to save primary energy?"
+  ],
+  "energy/09": [
+    "An internal fan and an external fan draw equal electrical power. With other conditions fixed, how much more does the internal fan add to total refrigeration electricity use?"
+  ],
+  "energy/10": [
+    "A heat pump upgrade adds a fixed increment to heating COP in one of two temperature bins. The bins deliver equal useful heat. In which bin does the same increment save more electricity?"
+  ],
+  "energy/11": [
+    "Unsaturated moist air expands to lower total pressure and returns to its original temperature. There is no exchange or separation of water. What happens to dew point and relative humidity?"
+  ],
+  "energy/12": [
+    "A store retains fraction r each hour, then gains C kWh internally at the hour boundary. Starting empty, could it miss a desired inventory forever even with no discharge?"
+  ],
+  "energy/13": [
+    "A pump maintains a fixed terminal pressure difference while overcoming quadratic loss. How can the pressure split predict the percentage power saving from a small percentage reduction in flow?"
+  ],
+  "energy/14": [
+    "A campus has two simultaneous heat demands. Recovery serves only the cooler loop. A second source can supply either. Which tests establish whether both loads can be served in an ideal allocation?"
+  ],
+  "practice/01": [
+    "A change eliminates one reject while keeping accepted output fixed. Which savings put a ceiling on what the shop should pay for that improvement on this order?"
+  ],
+  "practice/02": [
+    "Two periods have different effective rates. The same tooling reserve is placed at the start, with an extra deposit after the first period. Does swapping the rates change the ending value?"
+  ],
+  "practice/03": [
+    "Two service proposals bill A after year one. One adds gA each year and the other increases the preceding bill by fraction g. If the first two bills match, when do their present costs first diverge?"
+  ],
+  "practice/04": [
+    "A supplier offers a higher net resale guarantee at contract end for a level premium paid each year-end. Which annual premium would exactly consume that added recovery?"
+  ],
+  "practice/05": [
+    "A hypothetical project has cash flows of −625, +1350 and −729 USD at consecutive dates starting today. A search for sign changes in net worth finds none. Can a return still exist?"
+  ],
+  "practice/06": [
+    "A unit price rises faster than the general price index. By what fraction must usage fall to hold the real annual bill constant from one year to the next?"
+  ],
+  "practice/07": [
+    "In a classroom tax model, a larger final depreciation deduction lowers taxable operating income. If the machine sells on that same date at a fixed price, what happens to total cash on the date?"
+  ],
+  "practice/08": [
+    "A machine will run through year two. A revised offer raises only its resale estimate at the end of year one. How do both marginal costs and the combined present cost respond?"
+  ],
+  "practice/09": [
+    "Given a forecast, capacity B saves H in a busy season but costs L extra in a quiet one relative to A. How strong must the updated busy-season probability be to justify B?"
+  ],
+  "practice/10": [
+    "A design’s avoided resource cost appears in benefits. What happens to net benefit and the benefit-cost ratio if the same amount is moved to a reduction in cost?"
+  ],
+  "practice/11": [
+    "Can one more delivery raise the average climate burden of a reusable carrier system if every carrier has exactly n uses available?"
+  ],
+  "practice/12": [
+    "Two tasks in series each show the same positive total float before a merge. Both need extra work. How much of that float can be used without delaying the merge?"
+  ],
+  "practice/13": [
+    "Two independent readers check each specimen at its target life. All readings agree on success. Does doubling the number of readers justify doubling n in a binomial lower bound on survival?"
+  ],
+  "practice/14": [
+    "A design study improves on today’s qualified option by G if successful. If it fails, delay makes the fallback worth L less than choosing now. What success probability would justify the study fee H?"
+  ],
+  "capstone1/01": [
+    "A new archive setting saves s seconds on every first pass but adds k repeats per batch. If every extra repeat costs c seconds of station time, what makes the change faster?"
+  ],
+  "capstone1/02": [
+    "A file samples cell centers at pitch p. A reader assigns coordinate zero to the first sample but keeps pitch p. What error pattern would separate this mistake from a pitch calibration error?"
+  ],
+  "capstone1/03": [
+    "A revised archive workflow takes longer within both clean and faint sheet classes, yet its pilot mean falls. How can you test whether a different class mix explains the apparent gain?"
+  ],
+  "capstone1/04": [
+    "The signed X displacement of a scanner head is measured at transverse offsets +a and −a. How can a pair of simultaneous readings distinguish common translation from a small counterclockwise yaw?"
+  ],
+  "capstone1/05": [
+    "A scanner has a pass deadline T. Given field length L, maximum line rate f, pitch p, exposure duration τ and travel limit d per exposure, how much serial time can be left for the rest of the pass?"
+  ],
+  "capstone1/06": [
+    "A time score gives 100 points at and below a fast anchor and zero at and above a slow anchor. Between them it is linear. Can adding the same delay to both concepts change their score gap?"
+  ],
+  "capstone1/07": [
+    "A design estimate uses the arithmetic mean of two positive speeds on equal halves of a capture stroke. Is its time margin conservative? Which speed belongs in the peak line-rate check?"
+  ],
+  "capstone1/08": [
+    "A scanner calibration cancels bridge sag at central payload P₀. If a changed payload P acts at the same point, what signed X error from sag remains in the image?"
+  ],
+  "capstone1/09": [
+    "For a forward ramp, fixed belt force F, shaft inertia J, acceleration a and drive efficiency η, does shrinking the pulley always reduce required input torque?"
+  ],
+  "capstone1/10": [
+    "An optical thermometer reports the exact arithmetic mean temperature rise of equal-area patches. If each rise is nonnegative, what local upper bound follows from that reading alone?"
+  ],
+  "capstone1/11": [
+    "In a simulated archive fault study, each of two monitors has a known probability of missing a stale file. Without evidence on their dependence, how small or large can their joint miss rate be?"
+  ],
+  "capstone1/12": [
+    "An instrument adds one unknown fixed offset to both installed pad heights plus a separate bounded error at each reading. What measurement allowance belongs in the pad height difference?"
+  ],
+  "capstone1/13": [
+    "A frozen calibration passes at both ends of a reserved chart strip. What evidence could extend that position check to every point along the strip?"
+  ],
+  "capstone1/14": [
+    "An archive scanner review gives two signed registration errors as linear functions of the same uncertain shim thickness. Can opposing sensitivities justify a smaller reserve for their sum?"
+  ],
+  "robotics/01": [
+    "A planar two-link arm holds its second link at a prescribed absolute heading. Which circle contains every possible tip position while the first joint turns?"
+  ],
+  "robotics/02": [
+    "Three labeled, noncollinear points have identical pairwise separations in two planar metric frames. What quick test detects a reflection before fitting a proper rigid transform?"
+  ],
+  "robotics/03": [
+    "A rigid body has nonzero angular velocity ω. Can the velocity of a single known material point identify instantaneous screw pitch without knowing the axis location?"
+  ],
+  "robotics/04": [
+    "A planar robot has a tool centered on the last link’s axis. Can tip positions at many joint settings distinguish a longer final link from an equal extra forward tool offset?"
+  ],
+  "robotics/05": [
+    "A planar two-link arm of equal link lengths a has unlimited shoulder motion, but its relative elbow angle is bounded in magnitude by β below a half turn. What inner disk is excluded from point reach?"
+  ],
+  "robotics/06": [
+    "Hold the relative elbow angle of a planar two-link arm and rotate the shoulder by 90°. What happens to the principal speed gains and to the directions where those gains apply?"
+  ],
+  "robotics/07": [
+    "A solver subtracts a damped inverse correction from a proposed secondary joint step to preserve a primary task. Along one nonzero singular direction, does the resulting step leave the task fixed?"
+  ],
+  "robotics/08": [
+    "A rigid tool spins around a stationary wrist. Its tip pushes a moving workpiece and transfers power. How can the same wrench transfer power when referred to a point with zero linear speed?"
+  ],
+  "robotics/09": [
+    "A two-link arm straightens, losing one direction of tip velocity. With massless links and positive point masses at the elbow and tip, does the joint inertia matrix have to lose rank too?"
+  ],
+  "robotics/10": [
+    "Could uniformly stretching a robot’s traversal time increase the magnitude of joint torque at one point on a fixed path, even as acceleration magnitude falls?"
+  ],
+  "robotics/11": [
+    "Both endpoint configurations of a simulated arm have known obstacle gaps. How can both gaps be used with a bound B on total travel of each material point to screen a path segment?"
+  ],
+  "robotics/12": [
+    "A robot drives into a compliant surface. The static force rises linearly with commanded overlap. Can the slope alone identify the stiffness of both the robot and the surface?"
+  ],
+  "robotics/13": [
+    "A differential drive moves forward by L, turns in place by +90°, backs up by L, then turns in place by −90°. What does each wheel’s signed distance total reveal about the final position?"
+  ],
+  "robotics/14": [
+    "For a horizontal two-link arm with constant elbow angle, why should integrated shoulder power vanish over a frictionless rest-to-rest transfer even if both joints exert substantial torque?"
+  ],
+  "aero/01": [
+    "One report gives lift coefficient on planform area and drag coefficient on frontal area for the same tunnel run. How can the physical force ratio be recovered?"
+  ],
+  "aero/02": [
+    "Under geometric scaling in the same fluid, how do lift force and pitching moment scale when speed is adjusted to match chord Reynolds number and the relevant coefficients stay fixed?"
+  ],
+  "aero/03": [
+    "A constant bias b is added to the lower-minus-upper pressure coefficient at every chord position. Which pitching moment about a point on the chord remains unchanged in the thin-section model?"
+  ],
+  "aero/04": [
+    "In steady planar incompressible flow, two different cuts connect the same ordered endpoints. When must their signed volume flows per unit span agree even if the cuts have different lengths?"
+  ],
+  "aero/05": [
+    "An ideal cylinder in uniform flow carries circulation. How can the pressure difference between the bottom and the top recover the sign and magnitude of the ideal lift per span?"
+  ],
+  "aero/06": [
+    "A thin airfoil has constant quarter-chord moment as incidence varies. What slope should appear if the same nose-up moment coefficient is plotted against lift coefficient about a station farther aft?"
+  ],
+  "aero/07": [
+    "How far above its zero-lift angle must an elliptically loaded finite wing fly to match a given positive lift coefficient from the same section in two-dimensional flow?"
+  ],
+  "aero/08": [
+    "Two smooth rectangular plates have equal wetted area on one face. In the same uniform flow, how does making one longer and narrower affect its predicted laminar skin friction?"
+  ],
+  "aero/09": [
+    "Can momentum thickness still increase as wall shear tends to zero in a decelerating boundary layer? Which term controls its growth there?"
+  ],
+  "aero/10": [
+    "Two equally wide wake strips have different uniform downstream speeds. At recovered pressure, does replacing both speeds by their arithmetic mean bias the momentum estimate of drag?"
+  ],
+  "aero/11": [
+    "Two subsonic runs in the same ideal gas match both static and total pressure. Static temperature is higher in the second run. Which of Mach number, dynamic pressure and speed change?"
+  ],
+  "aero/12": [
+    "A steady level model gains weight with unchanged wing area, air density and parabolic drag polar. How do its speed of minimum drag and drag at that speed scale with weight?"
+  ],
+  "aero/13": [
+    "A fixed-control glider model gains a constant positive increment in nose-up moment coefficient with no change to its normal force curve. What happens to trim and static margin?"
+  ],
+  "aero/14": [
+    "Two matched tunnel runs share a support tare and the same two zero readings. Assuming linear drift, how much of the uncertainty in those zeros carries into the difference of corrected drag forces?"
+  ],
+  "fracture/01": [
+    "Two channels share a clock. B records a response after A. How large must the recorded gap be to show that the physical event behind B strictly followed the one behind A?"
+  ],
+  "fracture/02": [
+    "A tensile ligament ends on a flat sloping face. Its normal makes angle β with the load axis. Which area gives the average axial stress just before separation?"
+  ],
+  "fracture/03": [
+    "An elastic crack model reports the opening stress ahead of a sharp tip at two distances. What distance dependence would support a single mode I intensity over that interval?"
+  ],
+  "fracture/04": [
+    "A central through crack grows symmetrically at both ends. How does the energy release formula change if compliance is tabulated against full length rather than half-length?"
+  ],
+  "fracture/05": [
+    "A revised notch lowers the fatigue factor but raises effective tensile mean stress. With unchanged nominal amplitude, which revised mean gives the same Goodman equivalent amplitude?"
+  ],
+  "fracture/06": [
+    "Under linear damage accumulation, a startup cycle and a production cycle have different constant-amplitude lives. How many extra production cycles erase the benefit of removing one startup cycle?"
+  ],
+  "fracture/07": [
+    "An open crack follows a Paris law with exponent three under a constant stress range and geometry factor. What size marks half the predicted cycles between two observed sizes?"
+  ],
+  "fracture/08": [
+    "Two inspections have known miss probabilities for the same population of flaws. Without evidence about dependence, what range of joint miss probabilities can the two rates support?"
+  ],
+  "fracture/09": [
+    "Two equal hot dwells have different constant tensile stresses. If secondary creep rate scales with the square of stress, how much strain is missed by using the time-averaged stress?"
+  ],
+  "fracture/10": [
+    "A fixed-duration test finishes with no failures. In a constant-hazard model, what rate would give only a 5% probability of seeing this clean record?"
+  ],
+  "fracture/11": [
+    "Three equally spaced points on a logarithmic time axis have estimated survivals strictly between zero and one. What relation would a two-parameter Weibull model predict among those values?"
+  ],
+  "fracture/12": [
+    "Three independent channels with equal reliability feed a majority voter. If a voter failure ends the mission, how reliable must it be for this arrangement to outperform one channel alone?"
+  ],
+  "fracture/13": [
+    "Every uncontrolled trigger causes a loss. Given a trigger probability and a fixed chance of successful response after detection, what detection probability meets a proposed loss ceiling?"
+  ],
+  "fracture/14": [
+    "A tie has a through-thickness edge crack. The intensity solution uses original area. At a known crack size which load reaches a limit first, nominal ligament yield or an opening criterion?"
+  ],
+  "capstone2/01": [
+    "A simulated scanner stores one sample per cell. Software swaps the row and column counts but reads the same flat file in row order. Which quick check exposes the change before comparing images?"
+  ],
+  "capstone2/02": [
+    "The archive scanner has individually acceptable supports. Matched sets meet the height-difference limit. What stronger test is needed before any support in this inspected stock can replace any other?"
+  ],
+  "capstone2/03": [
+    "Two markers define a linear clock conversion. For an event halfway between them on an exact master clock, how large can the timing residual be if each secondary timestamp has error bounded by b?"
+  ],
+  "capstone2/04": [
+    "An indication minus its offset lies in a positive interval. The calibration slope also has a positive bounded interval. Which combinations give the extreme corrected positions?"
+  ],
+  "capstone2/05": [
+    "A simulated lens trace has three successive maxima equally spaced in time. All readings share an offset. Can the single-mode decay factor per cycle be estimated without knowing that offset?"
+  ],
+  "capstone2/06": [
+    "A simulated archive accepts at most one image per attempt. A client retries a timed-out write under the same attempt ID. What should the replay check if the earlier write may have succeeded?"
+  ],
+  "capstone2/07": [
+    "A simulated line of temperature sensors includes both edges. A justified bound limits how fast true temperature rise varies with position. How much could the hottest spot exceed the largest sample?"
+  ],
+  "capstone2/08": [
+    "Three reference marks are equally spaced on one scan. Which contrast of their signed position errors removes both a common translation and a uniform scale error?"
+  ],
+  "capstone2/09": [
+    "During one exposure the carriage velocity changes linearly from forward speed u to backward speed w. Both speeds are positive magnitudes. What path length belongs in the image-motion screen?"
+  ],
+  "capstone2/10": [
+    "In a two-temperature, two-load scanner comparison, which timing pattern cancels a common linear drift in the measured interaction, even if the absolute readings still drift?"
+  ],
+  "capstone2/11": [
+    "Two height targets on a simulated rigid bracket each have a displacement error bound u. How does the prediction bound change when the optical point lies above both targets?"
+  ],
+  "capstone2/12": [
+    "One fictional reviewer finishes many matched tasks and another finishes few. How can mean time saved per task favor the new workflow while mean time saved per reviewer favors the old one?"
+  ],
+  "capstone2/13": [
+    "A simulated archive retains rejected attempts as well as accepted jobs. How many extra attempts fit after reserving storage for one try per planned sheet and a fixed calibration packet?"
+  ],
+  "capstone2/14": [
+    "A scanner review lists several simulated revisions. Each required check has a passing record somewhere. How can the reviewer tell whether any one revision supports release for the complete matrix?"
+  ]
+}

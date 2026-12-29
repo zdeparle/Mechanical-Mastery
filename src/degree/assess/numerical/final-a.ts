@@ -126,10 +126,10 @@ export default {
       prompt:'A second-order centered finite-difference model imposes u(0) = 3 and u′(1) = 0. A boundary node lies exactly at x = 1, with uniform spacing h. A ghost point is introduced only for the right boundary. Which relation imposes the stated derivative with a centered stencil?',
       correct:2,
       options:[
-        {text:'Set the boundary value to zero.',feedback:'A zero value is a Dirichlet condition and differs from a zero derivative.'},
-        {text:'Set the ghost value equal to the boundary value.',feedback:'This forces a zero one-sided difference between the boundary and ghost point. The centered stencil uses symmetric neighbors.'},
-        {text:'Use the first interior neighbor as the ghost value.',feedback:'The two symmetric values cancel in the centered derivative at the boundary node.'},
-        {text:'Set the ghost value to the negative of the interior neighbor.',feedback:'An antisymmetric extension centers a zero value. A zero normal slope calls for symmetric values.'},
+        {text:'Set the value at the boundary node to zero.',feedback:'A zero value is a Dirichlet condition and differs from a zero derivative.'},
+        {text:'Copy the boundary value into the ghost node.',feedback:'This forces a zero one-sided difference between the boundary and ghost point. The centered stencil uses symmetric neighbors.'},
+        {text:'Copy the adjacent interior value into the ghost node.',feedback:'The two symmetric values cancel in the centered derivative at the boundary node.'},
+        {text:'Negate the adjacent interior value at the ghost node.',feedback:'An antisymmetric extension centers a zero value. A zero normal slope calls for symmetric values.'},
       ],
       hint:'Write the centered approximation at node N using one node to its left and one to its right.',
       solution:[
@@ -173,10 +173,10 @@ export default {
       prompt:'A smooth residual is f(x) = (x − 3)² on [2, 5]. An implementation refuses to search because the two endpoint signs agree. Which statement is accurate?',
       correct:0,
       options:[
-        {text:'Each Newton step from x ≠ 3 halves the current error.',feedback:'The even multiplicity prevents a sign reversal. The Newton correction is half the current offset.'},
-        {text:'The residual has no root because the sign test failed.',feedback:'The sign test is sufficient for a continuous crossing. It cannot exclude a zero touched without crossing.'},
-        {text:'Bisection with the ordinary sign rule retains the root in every half interval.',feedback:'Both sides of the root have the same sign. The usual sign rule cannot select the containing half.'},
-        {text:'Ordinary Newton steps converge quadratically because this is a polynomial.',feedback:'The derivative is zero at the root, so the simple-root assumption for quadratic convergence fails.'},
+        {text:'From an iterate other than 3, a Newton step halves the current error.',feedback:'The even multiplicity prevents a sign reversal. The Newton correction is half the current offset.'},
+        {text:'The matching endpoint signs exclude a root on this interval.',feedback:'The sign test is sufficient for a continuous crossing. It cannot exclude a zero touched without crossing.'},
+        {text:'The bisection sign rule identifies which half contains the root.',feedback:'Both sides of the root have the same sign. The usual sign rule cannot select the containing half.'},
+        {text:'The polynomial form gives ordinary Newton updates quadratic convergence.',feedback:'The derivative is zero at the root, so the simple-root assumption for quadratic convergence fails.'},
       ],
       hint:'Factor the residual and compute one symbolic Newton update away from the zero.',
       solution:[
@@ -206,10 +206,10 @@ export default {
       prompt:'A fitted line uses an ordinary intercept and slope. Its residuals on the training observations sum to zero and have zero dot product with the training abscissas. A second-degree model gives a smaller training sum of squares. Which conclusion is justified?',
       correct:1,
       options:[
-        {text:'The line is physically correct because the residual mean is zero.',feedback:'The intercept normal equation enforces zero training mean. It does not establish the mechanism.'},
-        {text:'The normal equations support the fit without testing prediction.',feedback:'The two orthogonality checks establish least-squares stationarity. Nested models can improve training error automatically.'},
-        {text:'The quadratic predicts new readings more accurately.',feedback:'Extra flexibility cannot worsen the optimum training error. Prediction on unseen data is a separate comparison.'},
-        {text:'Every observation lies exactly on the line because both dot products vanish.',feedback:'A nonzero vector can be perpendicular to both design columns when the number of observations exceeds their rank.'},
+        {text:'The zero mean confirms the physical model behind the line.',feedback:'The intercept normal equation enforces zero training mean. It does not establish the mechanism.'},
+        {text:'The two dot products verify the fitted line’s normal equations.',feedback:'The two orthogonality checks establish least-squares stationarity. Nested models can improve training error automatically.'},
+        {text:'The smaller training sum identifies the quadratic as the better predictor.',feedback:'Extra flexibility cannot worsen the optimum training error. Prediction on unseen data is a separate comparison.'},
+        {text:'The two zero dot products place every observation on the line.',feedback:'A nonzero vector can be perpendicular to both design columns when the number of observations exceeds their rank.'},
       ],
       hint:'Ask what the stationarity conditions force on residuals and what information remains outside those conditions.',
       solution:[
@@ -272,10 +272,10 @@ export default {
       prompt:'A particle receives a narrow force pulse with known edges and nonzero impulse. All other forces vanish. Both a full step and two half steps miss the pulse at every stage and give nearly identical states. How should the solver be checked?',
       correct:3,
       options:[
-        {text:'Accept on agreement of the two discretizations.',feedback:'Both discretizations missed the same forcing. Their agreement supplies no evidence about its impulse.'},
-        {text:'Use a higher formal order at the same unsampled times.',feedback:'Order theory requires a resolved smooth input. Reweighting the same zero samples still gives zero forcing.'},
-        {text:'Reduce the reported error by the step-doubling factor once more.',feedback:'The missing pulse is shared bias, so rescaling a tiny difference cannot recover its contribution.'},
-        {text:'Check momentum change against the known impulse.',feedback:'Include the forcing in the stage evaluations and compare the integrated impulse with an independent physical balance.'},
+        {text:'Accept the step pair on the strength of their agreement.',feedback:'Both discretizations missed the same forcing. Their agreement supplies no evidence about its impulse.'},
+        {text:'Raise the formal order while retaining the same stage times.',feedback:'Order theory requires a resolved smooth input. Reweighting the same zero samples still gives zero forcing.'},
+        {text:'Apply the step-doubling correction factor to the error estimate again.',feedback:'The missing pulse is shared bias, so rescaling a tiny difference cannot recover its contribution.'},
+        {text:'Check momentum change against an independently integrated force pulse.',feedback:'Include the forcing in the stage evaluations and compare the integrated impulse with an independent physical balance.'},
       ],
       hint:'Ask what information is present in either discrete calculation. Could both estimates miss the same event?',
       solution:[

@@ -74,10 +74,10 @@ export default {
       prompt:'Reverse both element connectivity and local axis direction for a two-node elastic truss member. Keep physical node locations, motions and material fixed. What changes when the results are assembled in the original global node order?',
       correct:1,
       options:[
-        {text:'The signed elongation reverses while stiffness is unchanged.',feedback:'The nodal difference and its projection axis both reverse.'},
-        {text:'Elongation, axial stress and assembled stiffness are unchanged.',feedback:'Both reversals cancel in the extension and the force is scattered to its original physical points.'},
-        {text:'The stress stays fixed but the global coupling terms reverse.',feedback:'Each coupling term contains two direction factors, which reverse together.'},
-        {text:'Reversing local numbering produces negative axial stiffness.',feedback:'The length in the stiffness is a positive distance. Connectivity places the two ends.'},
+        {text:'Elongation and stress reverse sign. The assembled stiffness stays fixed.',feedback:'The nodal difference and its projection axis both reverse.'},
+        {text:'Elongation and stress stay fixed. The assembled stiffness stays fixed.',feedback:'Both reversals cancel in the extension and the force is scattered to its original physical points.'},
+        {text:'Elongation and stress stay fixed. The assembled coupling terms reverse sign.',feedback:'Each coupling term contains two direction factors, which reverse together.'},
+        {text:'Elongation and stress stay fixed. The assembled axial stiffness becomes negative.',feedback:'The length in the stiffness is a positive distance. Connectivity places the two ends.'},
       ],
       hint:'Write the scalar projection before and after changing both labels.',
       solution:[
@@ -125,10 +125,10 @@ export default {
       prompt:'An elastic mesh predicts the same end displacement as a closed-form beam expression to 0.1%. The measured displacement is 18% larger. Both the expression and the model use a fixed root. Which next comparison would test a specific physical explanation for the discrepancy?',
       correct:2,
       options:[
-        {text:'Tighten solver tolerance until the predicted value moves toward the test.',feedback:'Tolerance must control equation error. It is not a physical compliance parameter.'},
-        {text:'Declare validation successful using the agreement with the expression.',feedback:'Both descriptions share a boundary assumption that the experiment might violate.'},
-        {text:'Measure root compliance and test it in a new load case.',feedback:'Independent support data and a separate prediction can test the missing-compliance hypothesis.'},
-        {text:'Adjust the modulus to match this one record and call the new model verified.',feedback:'A fitted modulus could compensate for root flexibility and would need an independent check.'},
+        {text:'Tighten the equation tolerance and compare the tip result with this test.',feedback:'Tolerance must control equation error. It is not a physical compliance parameter.'},
+        {text:'Use the beam expression to validate the model against this test.',feedback:'Both descriptions share a boundary assumption that the experiment might violate.'},
+        {text:'Measure root compliance separately and predict motion under another load.',feedback:'Independent support data and a separate prediction can test the missing-compliance hypothesis.'},
+        {text:'Fit the modulus to this record and use the fit to verify the model.',feedback:'A fitted modulus could compensate for root flexibility and would need an independent check.'},
       ],
       hint:'Ask which measurement could distinguish a moving support from a flexible beam.',
       solution:[

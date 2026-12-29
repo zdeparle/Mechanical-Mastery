@@ -40,10 +40,10 @@ export default {
       prompt:'A linear calibration A sends two commands to five channels, and a linear reduction B maps these to three displayed readings. A has independent columns. Which condition is necessary and sufficient to recover every command uniquely from the display?',
       correct:2,
       options:[
-        {text:'B must have five independent columns.',feedback:'A map into three coordinates cannot have five independent columns. It needs to preserve only the reachable channel vectors.'},
-        {text:'B must have three independent rows.',feedback:'A full-row-rank reduction can still erase a nonzero direction in the range of A.'},
-        {text:'No nonzero reachable channel vector can lie in null(B).',feedback:'Then B erases no nonzero output of A. As A already distinguishes commands, the composite also distinguishes them.'},
-        {text:'The product AB must be the identity on the command coordinates.',feedback:'With these sizes AB is undefined. Applying A first gives the product BA.'},
+        {text:'The five columns of B are linearly independent.',feedback:'A map into three coordinates cannot have five independent columns. It needs to preserve only the reachable channel vectors.'},
+        {text:'The three rows of B are linearly independent.',feedback:'A full-row-rank reduction can still erase a nonzero direction in the range of A.'},
+        {text:'The range of A intersects null(B) only at zero.',feedback:'Then B erases no nonzero output of A. As A already distinguishes commands, the composite also distinguishes them.'},
+        {text:'The product AB equals the command-space identity.',feedback:'With these sizes AB is undefined. Applying A first gives the product BA.'},
       ],
       hint:'Suppose two commands give identical displays. Track the difference of their channel vectors through each map.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A real 4 by 7 matrix A has rank three. A new row is appended that is independent of its existing rows. No columns are added. How do the dimensions of the input nullspace and output left nullspace change?',
       correct:0,
       options:[
-        {text:'The input nullity falls from four to three. The left nullity remains one.',feedback:'The rank increases by one and the number of outputs also increases by one. The number of inputs stays fixed.'},
-        {text:'Both nullities fall by one.',feedback:'The new row also creates an extra output coordinate. Account for the enlarged output dimension.'},
-        {text:'The input nullity stays four. The left nullity rises to two.',feedback:'The new constraint is independent, so its addition changes rank.'},
-        {text:'The input nullity rises from four to five. The left nullity falls to zero.',feedback:'An additional independent homogeneous condition removes one input direction. It does not create another.'},
+        {text:'Input nullity 4 → 3. Left nullity 1 → 1.',feedback:'The rank increases by one and the number of outputs also increases by one. The number of inputs stays fixed.'},
+        {text:'Input nullity 4 → 3. Left nullity 1 → 0.',feedback:'The new row also creates an extra output coordinate. Account for the enlarged output dimension.'},
+        {text:'Input nullity 4 → 4. Left nullity 1 → 2.',feedback:'The new constraint is independent, so its addition changes rank.'},
+        {text:'Input nullity 4 → 5. Left nullity 1 → 0.',feedback:'An additional independent homogeneous condition removes one input direction. It does not create another.'},
       ],
       hint:'Apply rank-nullity before and after the change, once to A and once to its transpose.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A technician changes units on the second equation of Ax = b, multiplying the entire second row of A by 1000 but leaving the second entry of b unchanged. Assume the original system is consistent, b₂ ≠ 0 and exact arithmetic. Which conclusion follows?',
       correct:1,
       options:[
-        {text:'This is an invertible row scaling that preserves the solution set.',feedback:'An equation includes both sides. Only the coefficients were scaled in this case.'},
-        {text:'No old solution satisfies the scaled row with its unchanged right side.',feedback:'An original solution now gives 1000b₂ on the left but still requires b₂ on the right. These differ under the stated assumption.'},
-        {text:'Row scaling forces the edited system to have infinitely many solutions.',feedback:'A nonzero row multiplier preserves coefficient rank. Consistency and uniqueness depend on the rest of the system.'},
-        {text:'Dividing the second unknown by 1000 restores the original solution set.',feedback:'The edit affects one equation, whereas changing one unknown alters every row involving its column.'},
+        {text:'Each old solution still satisfies the rescaled equation.',feedback:'An equation includes both sides. Only the coefficients were scaled in this case.'},
+        {text:'Each old solution now fails the second equation.',feedback:'An original solution now gives 1000b₂ on the left but still requires b₂ on the right. These differ under the stated assumption.'},
+        {text:'The rescaled system necessarily has infinitely many solutions.',feedback:'A nonzero row multiplier preserves coefficient rank. Consistency and uniqueness depend on the rest of the system.'},
+        {text:'Dividing the second unknown by 1000 restores the old solutions.',feedback:'The edit affects one equation, whereas changing one unknown alters every row involving its column.'},
       ],
       hint:'Insert any original solution into the edited second equation. Keep the two sides of that equation separate.',
       solution:[

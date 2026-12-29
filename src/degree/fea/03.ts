@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -40,13 +41,13 @@ export default {
       ],check:'The constant element force is the average exact force. Mistaking it for the support force would halve the required reaction.'},
   ],
   practice:[
-    {kind:'number',label:'Element strain',unit:'με',value:250,abs:0.2,slips:[
+    reported({kind:'number',label:'Element strain',unit:'με',value:250,abs:0.2,slips:[
         {value:83.333,feedback:'The left end moves toward negative x. This adds to the increase in length.'},
       ],prompt:'The two endpoints of a 240 mm linear bar have signed displacements −0.020 and +0.040 mm in increasing x order. Find strain in microstrain.',hint:'Subtract the left displacement including its sign.',
       solution:[
         {text:'The relative displacement is 0.040 − (−0.020) = 0.060 mm.'},
         {text:'Strain is 0.060/240 = 0.00025, or 250 microstrain.'},
-      ],check:'Moving both ends +1 mm would leave the same strain.'},
+      ],check:'Moving both ends +1 mm would leave the same strain.'},'length ratio'),
     {kind:'choice',correct:1,options:[
         {text:'0.30 mm, equal to the actual displacement.',feedback:'An added nonzero variation would change the prescribed value.'},
         {text:'Zero for a fixed prescribed value.',feedback:'All admissible variations leave prescribed motion unchanged.'},

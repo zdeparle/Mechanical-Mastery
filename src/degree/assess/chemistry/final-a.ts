@@ -123,10 +123,10 @@ export default {
       math:String.raw`\begin{array}{rl}\mathrm{A}^{3+}+3e^-\rightarrow\mathrm{A(s)} & +0.36\ \mathrm V\\ \mathrm{B}^{2+}+2e^-\rightarrow\mathrm{B(s)} & -0.24\ \mathrm V\end{array}`,
       correct:2,
       options:[
-        {text:'+0.12 V and 6 electrons',feedback:'The anode entry is written as a reduction. Reverse its sign when using it for oxidation.'},
-        {text:'+1.44 V and 6 electrons',feedback:'Scaling the half-reaction scales its charge and free energy together. Voltage remains intensive.'},
-        {text:'+0.60 V and 6 electrons',feedback:'Subtract the tabulated anode reduction potential. Two A ions accept the electrons released by three B atoms.'},
-        {text:'+0.60 V and 5 electrons',feedback:'The electron transfers must match on both sides. Adding two and three does not balance them.'},
+        {text:'Cell voltage +0.12 V, transfer 6 e⁻',feedback:'The anode entry is written as a reduction. Reverse its sign when using it for oxidation.'},
+        {text:'Cell voltage +1.44 V, transfer 6 e⁻',feedback:'Scaling the half-reaction scales its charge and free energy together. Voltage remains intensive.'},
+        {text:'Cell voltage +0.60 V, transfer 6 e⁻',feedback:'Subtract the tabulated anode reduction potential. Two A ions accept the electrons released by three B atoms.'},
+        {text:'Cell voltage +0.60 V, transfer 5 e⁻',feedback:'The electron transfers must match on both sides. Adding two and three does not balance them.'},
       ],
       hint:'Use the least common multiple of the electron counts. Keep potential differences separate from the amount of charge moved.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A report attributes a large increase in the total thermal resistance of a laminated heat spreader to poorer bulk conduction after aging. Independent measurements show that the thickness, area and bulk conductivity of every layer are unchanged. Use a steady one-dimensional series model with identical external boundary conditions. What further evidence most directly tests the report?',
       correct:0,
       options:[
-        {text:'Compare interface jumps per unit heat rate before and after aging.',feedback:'The fixed bulk terms leave interface resistance as the variable series contribution. A jump divided by heat rate measures that contribution.'},
-        {text:'Measure only the new density and infer conductivity from it.',feedback:'Density alone does not determine thermal transport. Bulk conductivity has already been measured.'},
-        {text:'Compare the two outer surface temperatures without measuring heat flow.',feedback:'A temperature difference alone cannot distinguish resistance changes from heat-rate changes or locate the added drop.'},
-        {text:'Classify each layer as metallic or ionic and rank the two states.',feedback:'A bonding model can suggest trends but cannot locate an added resistance inside an otherwise unchanged stack.'},
+        {text:'Measure each interface temperature drop per unit heat rate in the two states.',feedback:'The fixed bulk terms leave interface resistance as the variable series contribution. A jump divided by heat rate measures that contribution.'},
+        {text:'Estimate each new conductivity from layer density in the aged state.',feedback:'Density alone does not determine thermal transport. Bulk conductivity has already been measured.'},
+        {text:'Compare outer-face temperature differences at unknown heat rates in the two states.',feedback:'A temperature difference alone cannot distinguish resistance changes from heat-rate changes or locate the added drop.'},
+        {text:'Rank the two states by classifying each layer as metallic or ionic.',feedback:'A bonding model can suggest trends but cannot locate an added resistance inside an otherwise unchanged stack.'},
       ],
       hint:'Write the sum of each layer’s thickness over conductivity times area. Identify which additional terms can still change.',
       solution:[
@@ -284,10 +284,10 @@ export default {
       prompt:'In ideal buffer records at fixed temperature, samples P and Q have equal volume and the same weak acid and conjugate base. P contains 10 mmol of each form, Q contains 40 mmol of each. Each independently receives the equivalent of 2 mmol of strong acid, with negligible volume change. Using the stoichiometric neutralization followed by the buffer-ratio approximation, which statement follows?',
       correct:1,
       options:[
-        {text:'Both begin at equal pH and show identical pH decreases.',feedback:'The initial ratios match. Consuming the same amount of base changes the smaller reservoir fractionally more.'},
-        {text:'Both begin at equal pH and P shows the larger pH decrease.',feedback:'The post-change base-to-acid ratios are 8/12 and 38/42. The smaller ratio gives the lower pH.'},
-        {text:'Q begins at higher pH and shows the smaller decrease.',feedback:'The initial base-to-acid ratios are both one. Higher absolute inventory changes capacity without changing the initial ideal ratio.'},
-        {text:'P begins at lower pH and both show identical decreases.',feedback:'Initial pH depends on the ratio in this model. Equal additions change those ratios by different amounts.'},
+        {text:'Equal initial pH. The pH drops are equal.',feedback:'The initial ratios match. Consuming the same amount of base changes the smaller reservoir fractionally more.'},
+        {text:'Equal initial pH. The pH drop is larger in P.',feedback:'The post-change base-to-acid ratios are 8/12 and 38/42. The smaller ratio gives the lower pH.'},
+        {text:'Higher initial pH in Q. The pH drop is smaller in Q.',feedback:'The initial base-to-acid ratios are both one. Higher absolute inventory changes capacity without changing the initial ideal ratio.'},
+        {text:'Lower initial pH in P. The pH drops are equal.',feedback:'Initial pH depends on the ratio in this model. Equal additions change those ratios by different amounts.'},
       ],
       hint:'Subtract the added acid amount from the conjugate-base inventory and add it to the weak-acid inventory. Compare the resulting ratios.',
       solution:[

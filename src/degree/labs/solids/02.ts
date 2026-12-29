@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -41,14 +42,14 @@ export default {
     ],'The same ratio follows from −60 με and 200 με at 8 kN.',[
       [-0.3,'The transverse strain is negative in tension. The definition includes a minus sign.']
     ]),
-    num('At 8 kN how much does the signed bending strain at A change, setup 2 minus setup 1?',
+    reported(num('At 8 kN how much does the signed bending strain at A change, setup 2 minus setup 1?',
       'Bending change at face A','με',-80,0.1,
       'The half difference changes sign when the stronger longitudinal reading moves to the opposite face.',[
       t('Setup 1 has corrected strains 240 and 160 με, so bending contributes +40 με at A.'),
       t('Setup 2 has 160 and 240 με, giving −40 με at A. The change is −80 με.'),
     ],'Both means remain 200 με. The two alignments give the same estimated uniform axial strain at this force.',[
       [-40,'This is the second bending component before subtracting the first.']
-    ]),
+    ]),'length ratio'),
     decide('At each nonzero load, the magnitude of the bending strain at either face must be at most 10 percent of the mean axial strain. Which disposition follows?',[
       ['Accept setup 2 because A reads less after reseating.','That face reads less because the sign reverses. The magnitude remains large.'],
       ['Reject the elastic modulus because the two face slopes differ.','The prescribed opposing-face model explains unequal slopes with the same axial modulus.'],

@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -205,13 +206,13 @@ export default [
   {
     week:"11", anchor:1, objective:"Recover engineering shear from three normal strain readings and keep its factor of two distinct.",
     checks:[
-      numerical("A small-strain rectangular rosette reports +160, +290 and −40 microstrain along 0°, +45° and +90° from positive x toward positive y. Find the signed engineering shear strain γ in microstrain.",
+      reported(numerical("A small-strain rectangular rosette reports +160, +290 and −40 microstrain along 0°, +45° and +90° from positive x toward positive y. Find the signed engineering shear strain γ in microstrain.",
         "Engineering shear", "με", 460, .05,
         "Subtract the average of the two axial readings from the diagonal reading.", [
           text("The axial average is (160 − 40)/2 = 60 microstrain. The +45° reading exceeds that by 230 microstrain."),
           text("The diagonal excess equals half the engineering shear. Doubling gives γ = +460 microstrain."),
         ], "A grid at −45° would report 60 − 230 = −170 microstrain. The difference of diagonal readings recovers +460.",
-        [[230, "The excess is the tensor shear component. Engineering shear is twice that value."]]),
+        [[230, "The excess is the tensor shear component. Engineering shear is twice that value."]]),'length ratio'),
       decide("A rosette’s two axial grids report equal strain. Its +45° grid reads less than either axial grid. With positive angles from x toward y and small strains, what follows?", [
           ["Engineering shear is zero.","Equal axial readings make the cosine contribution vanish, leaving the diagonal reading sensitive to shear."],
           ["Engineering shear is negative.","At +45° the signed half-shear adds to the axial mean, which is above the measured value."],

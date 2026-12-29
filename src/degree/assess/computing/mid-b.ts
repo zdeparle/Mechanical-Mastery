@@ -78,10 +78,10 @@ export default {
       prompt:'A function must return a new list of corrected positions in millimeters while leaving the original list intact for an audit. Each position x needs the same offset b added. Which implementation strategy satisfies this contract for any finite input list, including an empty list?',
       correct:1,
       options:[
-        {text:'Assign result = values, add b to each result[i], then return result.',feedback:'Both names refer to the same list. Changing an element through result also changes values.'},
-        {text:'Start with result = [], append x + b for each x in values, then return result after the loop.',feedback:'The output has its own storage and a return after the loop handles an empty list correctly.'},
-        {text:'Append x + b to a new list and return it inside the loop after the first append.',feedback:'This stops after one sample. An empty list would also skip the return and yield None.'},
-        {text:'Print each corrected value and return the unmodified input list.',feedback:'The caller needs a corrected list as a value. Printed messages do not replace a return value.'},
+        {text:'Set result = values. Add b to each result entry in place. Return result.',feedback:'Both names refer to the same list. Changing an element through result also changes values.'},
+        {text:'Start with an empty list. Append x + b per pass. Return the list after the loop.',feedback:'The output has its own storage and a return after the loop handles an empty list correctly.'},
+        {text:'Start with an empty list. Append x + b per pass. Return the list inside the loop.',feedback:'This stops after one sample. An empty list would also skip the return and yield None.'},
+        {text:'Print x + b on each pass. Return the original list after the loop.',feedback:'The caller needs a corrected list as a value. Printed messages do not replace a return value.'},
       ],
       hint:'Trace the function on two readings, then on no readings. Inspect both the returned list and the original after the call.',
       solution:[
@@ -112,10 +112,10 @@ export default {
       prompt:'Two sensors start together on one exact clock and should report at integer multiples of 10 ms. Their separate files contain times A = [0, 10, 20, 40] and B = [0, 10, 30, 40] in milliseconds. A calculation needs simultaneous observed pairs. No interpolated values are permitted. What should the import routine do?',
       correct:2,
       options:[
-        {text:'Zip all four rows by index since both files have four entries.',feedback:'The third pair would match 20 ms to 30 ms, combining states from different instants.'},
-        {text:'Stop after 10 ms at the first break in simultaneous readings.',feedback:'The clock was shared and did not reset. The observed rows at 40 ms still align.'},
-        {text:'Pair 0, 10 and 40 ms by timestamp, keeping 20 and 30 ms as unmatched rows.',feedback:'Exact timestamp matching retains every observed pair without silently inventing the absent readings.'},
-        {text:'Fill each absent reading with its preceding value and mark the full set observed.',feedback:'A held value is a model of missing data. The calculation permits observed pairs only.'},
+        {text:'Match all four rows by position, pairing A at 20 ms with B at 30 ms.',feedback:'The third pair would match 20 ms to 30 ms, combining states from different instants.'},
+        {text:'Pair 0 and 10 ms, then stop when the two timestamp lists diverge.',feedback:'The clock was shared and did not reset. The observed rows at 40 ms still align.'},
+        {text:'Pair 0, 10 and 40 ms, leaving 20 and 30 ms unmatched.',feedback:'Exact timestamp matching retains every observed pair without silently inventing the absent readings.'},
+        {text:'Pair all five times, counting the previous value at each gap as observed.',feedback:'A held value is a model of missing data. The calculation permits observed pairs only.'},
       ],
       hint:'Write the times side by side in increasing order and mark where both files contain an observation at exactly the same instant.',
       solution:[
@@ -163,10 +163,10 @@ export default {
       prompt:'A loop corrects a pressure estimate using p_new = p + α(target − p) with fixed target, exact arithmetic and nonzero initial error. The gain α equals 1.25. If the signed initial error is target − p = +16 kPa, what describes its subsequent behavior?',
       correct:0,
       options:[
-        {text:'The sign alternates and magnitude drops to one quarter.',feedback:'Subtract the update from the old error. The multiplier 1 − 1.25 is −0.25.'},
-        {text:'The sign stays positive and magnitude drops to one quarter.',feedback:'A gain above one overshoots the target on every update.'},
-        {text:'The error grows by a factor of 1.25 per step.',feedback:'The gain multiplies the correction added to p. The remaining error has a different multiplier.'},
-        {text:'The error alternates between +16 and −16 kPa forever.',feedback:'That pattern requires a multiplier of −1, corresponding to gain two.'},
+        {text:'Each update reverses the error sign and quarters its magnitude.',feedback:'Subtract the update from the old error. The multiplier 1 − 1.25 is −0.25.'},
+        {text:'Each update preserves the positive sign and quarters the error magnitude.',feedback:'A gain above one overshoots the target on every update.'},
+        {text:'Each update increases the error magnitude by a factor of 1.25.',feedback:'The gain multiplies the correction added to p. The remaining error has a different multiplier.'},
+        {text:'Each update reverses the error sign and keeps its 16 kPa magnitude.',feedback:'That pattern requires a multiplier of −1, corresponding to gain two.'},
       ],
       hint:'Write target − p_new in terms of target − p. Inspect the sign and magnitude of the multiplier separately.',
       solution:[

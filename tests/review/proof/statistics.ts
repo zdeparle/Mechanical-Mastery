@@ -8,13 +8,13 @@ export default [
   },
   {
     week: '02',
-    rationale: 'Subtracting the product of marginal rates leaves the product of the two line shares and the two rate differences, strictly positive here.',
-    quantities: [[.5*(.1**2+.3**2),.05],[(.1+.3)/2,.20],[.2*.2,.04],[.5*.5*(.3-.1)**2,.01]],
+    rationale: 'Each reviewed part belongs to one line. The probability of matching labels is the sum of the joint match-and-line probabilities. This does not require the two inspectors to work independently.',
+    quantities: [[(.86-.8)/(.96-.8),.375],[375*.96,360],[625*.80,500],[(360+500)/1000,.86]],
   },
   {
     week: '03',
-    rationale: 'Sum the three mutually exclusive placements of the first future hit and compare with the complementary probability of three misses.',
-    quantities: [[.8*.2,.16],[.8**2*.2,.128],[.2+.16+.128,.488],[1-.8**3,.488]],
+    rationale: 'The probability of five consecutive misses and a hit includes the initial four misses. Divide by the probability of those four observed misses to rebase the probability at the pause.',
+    quantities: [[.65*.35,.2275],[.65**5*.35,.041,.0005],[.65**5*.35/.65**4,.2275],[4+2,6]],
   },
   {
     week: '04',
@@ -28,8 +28,8 @@ export default [
   },
   {
     week: '06',
-    rationale: 'An independent run mean of 16 has variance 9 + 64/16. Averaging four such means divides that whole quantity by four.',
-    quantities: [[Math.sqrt(9+64/64),3.16,.005],[(9+64/16)/4,3.25],[Math.sqrt(3.25),1.80,.005]],
+    rationale: 'Within-run centering removes a common offset. Independent recording noise contributes its variance divided by repeat count to each mean. Recover the shared variance by subtracting this term from the across-run variance.',
+    quantities: [[36/9,4],[13-36/9,9],[Math.sqrt(13-36/9),3]],
   },
   {
     week: '07',
@@ -43,8 +43,8 @@ export default [
   },
   {
     week: '09',
-    rationale: 'Give all 68 concordant pairs either outcome. Both marginal totals change by the same amount, leaving their difference and the conditional sample unchanged.',
-    quantities: [[(9-3)/80,.075],[9+3,12],[12*.5,6],[80-12,68]],
+    rationale: 'Count the union of failures once to find the double passes, then add the double failures. The bounds are attainable by constructing coincident or disjoint sets of five out of fifty.',
+    quantities: [[1-2*.10,.80],[50-2*5,40],[50-2*5+2*5,50],[50-2*5+2*2,44],[44/50,.88]],
   },
   {
     week: '10',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'The two widths share the critical t value and the residual scale. At the sample center the slope contributes no uncertainty.',
-    quantities: [[2/Math.sqrt(15),.516,.0005],[2*Math.sqrt(1+1/15),2.066,.0005],[Math.sqrt(1+1/15)*Math.sqrt(15),4]],
+    rationale: 'The fitted value at the design center and the new average use disjoint independent errors. Their coefficient vectors have squared lengths 1/n and 1/m. Add their variances.',
+    quantities: [[3/Math.sqrt(25),.6],[3*Math.sqrt(1/25+1/25),.85,.005]],
   },
   {
     week: '12',
@@ -63,12 +63,12 @@ export default [
   },
   {
     week: '13',
-    rationale: 'Apply weights 1, −1/2 and −1/2 to the independent group means. Their estimated variances are 1.5, 3 and 1, respectively.',
-    quantities: [[18-(10+14)/2,6],[12/8+12/4/4+12/12/4,2.5],[18-(4*10+12*14)/(4+12),5]],
+    rationale: 'Apply Cauchy–Schwarz to the absolute contrast weights divided by square-root counts and to the square-root counts. The lower bound is the variance times the squared sum of absolute weights over the total count. Equality gives the stated allocation.',
+    quantities: [[16*(1/12+1/24+1/24),8/3],[16*(1/8+1/32+1/32),3],[16*(1+.5+.5)**2/24,8/3]],
   },
   {
     week: '14',
-    rationale: 'The difference of predictions is 3(A² − B²). It vanishes at the original design points and equals 3 at the proposed additional setting.',
+    rationale: 'Observe that each squared column takes the same values at all five original settings. One off-axis point separates those columns. A separate lack-of-fit test also requires pure error and more distinct settings than fitted parameters.',
     quantities: [[12+3*(-1)**2,15],[12+3*0**2,12],[3*(1**2-0**2),3]],
   },
 ] satisfies Review[]

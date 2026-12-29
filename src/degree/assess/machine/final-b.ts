@@ -10,10 +10,10 @@ export default {
       prompt:'A long guide and its supporting frame share a fixed reference at the left end. Under a uniform temperature rise, the guide would grow farther to the right than the frame. A second rigid axial locator is now proposed at the right end. The design must still locate the guide laterally at both ends. Which arrangement best avoids an additional axial thermal reaction in the ideal model?',
       correct:1,
       options:[
-        {text:'Use a second rigid axial locator and make both axial seats stiffer.',feedback:'Greater restraint can raise compatibility forces when free growth differs.'},
-        {text:'Hold the left datum and allow axial travel at the right lateral support.',feedback:'The guide can then realize its differential growth while preserving the lateral function.'},
-        {text:'Replace the lateral supports with axial end stops.',feedback:'This removes the required lateral location and does not address the differential growth demand.'},
-        {text:'Use two axial locators separated as widely as possible to reduce the free mismatch.',feedback:'Differential expansion grows with the length between fixed points under a uniform temperature change.'},
+        {text:'Keep the left datum and stiffen both axial seats at the ends of the guide.',feedback:'Greater restraint can raise compatibility forces when free growth differs.'},
+        {text:'Keep the left datum and let the right lateral support slide axially.',feedback:'The guide can then realize its differential growth while preserving the lateral function.'},
+        {text:'Replace each lateral support with a rigid axial stop at that end.',feedback:'This removes the required lateral location and does not address the differential growth demand.'},
+        {text:'Place the two rigid axial locators as far apart as the supports allow.',feedback:'Differential expansion grows with the length between fixed points under a uniform temperature change.'},
       ],
       hint:'Compare the free change in the distance between locator planes for the two members.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'The same transverse load can be supported by either of two nominally suitable bearings in a drive. One calculation predicts the required basic rolling life for each bearing under its own load. What additional issue must be resolved before an opposing pair of axial locating bearings can be treated as an equivalent replacement for a locating-and-floating arrangement?',
       correct:3,
       options:[
-        {text:'The sum of the rolling load ratings of both bearings',feedback:'Life depends on each actual equivalent load and duty. Adding ratings cannot solve axial compatibility.'},
-        {text:'The magnitude of the applied external thrust load',feedback:'Axial reactions can appear from preload or differential growth even without external axial force.'},
-        {text:'The shaft direction corresponding to positive torque',feedback:'The axial constraint model concerns relative displacement and expansion, not the sign assigned to shaft torque.'},
-        {text:'Preload and axial compatibility through thermal changes',feedback:'Restraining both ends can introduce internal load that changes the equivalent bearing loads and life.'},
+        {text:'The combined radial rating of the bearing pair',feedback:'Life depends on each actual equivalent load and duty. Adding ratings cannot solve axial compatibility.'},
+        {text:'The external thrust at the two bearing positions',feedback:'Axial reactions can appear from preload or differential growth even without external axial force.'},
+        {text:'The sign of drive torque relative to axial thrust',feedback:'The axial constraint model concerns relative displacement and expansion, not the sign assigned to shaft torque.'},
+        {text:'The preload from setting and differential expansion',feedback:'Restraining both ends can introduce internal load that changes the equivalent bearing loads and life.'},
       ],
       hint:'Imagine warming the shaft while the housing remains near its assembly temperature and no thrust is applied.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'Add 50% more active coils to a compression spring at fixed material, wire diameter, mean diameter and correction factor. Both designs stay clear of solid height. At the same positive force, what happens to nominal deflection and corrected shear stress?',
       correct:2,
       options:[
-        {text:'Deflection and stress both increase 50%.',feedback:'More active turns add flexibility. At a given force the local torsional moment on the wire remains the same.'},
+        {text:'Deflection rises 50% and stress rises 50%.',feedback:'More active turns add flexibility. At a given force the local torsional moment on the wire remains the same.'},
         {text:'Deflection falls to two thirds and stress stays fixed.',feedback:'Rate falls to two thirds. Deflection at fixed force is the inverse of rate.'},
-        {text:'Deflection rises 50% and corrected shear stress stays fixed.',feedback:'The rate varies inversely with active count, while local force-to-stress conversion depends on geometry and force.'},
-        {text:'Both fall to two thirds.',feedback:'The unchanged wire and coil diameters give unchanged local stress for the prescribed load.'},
+        {text:'Deflection rises 50% and stress stays fixed.',feedback:'The rate varies inversely with active count, while local force-to-stress conversion depends on geometry and force.'},
+        {text:'Deflection falls to two thirds and stress falls to two thirds.',feedback:'The unchanged wire and coil diameters give unchanged local stress for the prescribed load.'},
       ],
       hint:'Compare the force-controlled response using both the rate equation and the local stress equation.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'An indexing carriage passes a calculated motor-torque check and measured speed requirement. Its brake temperature limit is on the hottest lining immediately after repeated stops at the specified maximum duty. The only thermal evidence is an average outer-housing temperature during a single stop. What does that support?',
       correct:0,
       options:[
-        {text:'The mechanical checks stand while peak lining temperature remains open.',feedback:'The observed location, averaging and duty all differ from the thermal requirement.'},
-        {text:'The design meets the lining limit because the housing average was below it.',feedback:'A spatial and temporal average can miss a short local peak.'},
-        {text:'Testing a second isolated stop is sufficient if the two housing readings agree.',feedback:'Repeatability of isolated housing measurements does not establish accumulated heat at the lining.'},
-        {text:'The motor speed result establishes a brake failure.',feedback:'Available drive torque alone does not establish the thermal response of a separate brake.'},
+        {text:'Retain the mechanical results and leave peak lining temperature unresolved.',feedback:'The observed location, averaging and duty all differ from the thermal requirement.'},
+        {text:'Compare that housing average directly with the peak lining limit.',feedback:'A spatial and temporal average can miss a short local peak.'},
+        {text:'Use agreement between two isolated housing readings to qualify the brake.',feedback:'Repeatability of isolated housing measurements does not establish accumulated heat at the lining.'},
+        {text:'Use the measured carriage speed to establish the peak lining temperature.',feedback:'Speed alone leaves brake energy, cooling between stops and heat partition into the lining unresolved.'},
       ],
       hint:'Compare the location, statistic and operating history in the requirement with those in the record.',
       solution:[
@@ -204,10 +204,10 @@ export default {
       prompt:'A bolt and compressed stack have the same initial preload in two virtual designs. The second bolt is axially more compliant, the member stiffness is unchanged, and the same positive external separating load is applied below both opening thresholds. Under the centered linear model, which pair of changes follows?',
       correct:1,
       options:[
-        {text:'The added bolt load and member unloading both decrease.',feedback:'Their sum must equal the applied separating force. They cannot both decrease at fixed P.'},
-        {text:'Bolt load rises less and member compression falls more.',feedback:'The smaller bolt stiffness reduces C. The complementary fraction increases.'},
-        {text:'Both load increments are unchanged because initial preload is fixed.',feedback:'Preload establishes the starting forces. Stiffness governs how they change under separation.'},
-        {text:'Bolt load increases faster because a softer bolt stretches more easily.',feedback:'The increase of tension for a given separation displacement depends on the smaller bolt stiffness.'},
+        {text:'Bolt tension rises less and member compression falls less.',feedback:'Their sum must equal the applied separating force. They cannot both decrease at fixed P.'},
+        {text:'Bolt tension rises less and member compression falls more.',feedback:'The smaller bolt stiffness reduces C. The complementary fraction increases.'},
+        {text:'Bolt tension rises more and member compression falls more.',feedback:'The two changes add to the same applied load. Larger changes in both forces would require more separating load.'},
+        {text:'Bolt tension rises more and member compression falls less.',feedback:'The increase of tension for a given separation displacement depends on the smaller bolt stiffness.'},
       ],
       hint:'Follow the fraction C and its complement under a decrease of kb.',
       solution:[
@@ -237,10 +237,10 @@ export default {
       prompt:'A centered joint with preload Fi and closed-joint load fraction C cycles from zero external separating force P to a peak above opening. Bolt and members stay elastic. Contact carries compression only and no alternate load path exists. How should peak bolt force be found?',
       correct:3,
       options:[
-        {text:'Continue using Fi + CP after interface compression becomes negative.',feedback:'That extension would require tensile traction from a contact that can carry compression only.'},
-        {text:'Hold the bolt at its opening force from the instant of separation onward.',feedback:'Once the interface has opened the bolt alone carries subsequent increases in external force.'},
-        {text:'Add the original preload to the full separating force after opening.',feedback:'With no clamped interface there is no compressive reaction balancing an additional preload force.'},
-        {text:'Use Fi + CP until separation, then use the external load P alone.',feedback:'The closed solution meets the open branch at Fi/(1 − C). Above it the bolt balances P alone.'},
+        {text:'Use Fi + CP before opening and Fi + CP after opening.',feedback:'That extension would require tensile traction from a contact that can carry compression only.'},
+        {text:'Use Fi + CP before opening and the force at separation after opening.',feedback:'Once the interface has opened the bolt alone carries subsequent increases in external force.'},
+        {text:'Use Fi + CP before opening and Fi + P after opening.',feedback:'With no clamped interface there is no compressive reaction balancing an additional preload force.'},
+        {text:'Use Fi + CP before opening and P after opening.',feedback:'The closed solution meets the open branch at Fi/(1 − C). Above it the bolt balances P alone.'},
       ],
       hint:'Impose both force balance and nonnegative compression. At which load would continuing the closed expression violate contact?',
       solution:[
@@ -285,10 +285,10 @@ export default {
       prompt:'Identical instantaneous pulses add fixed positive heat to a lumped rotor. Exponential cooling acts between pulses, with positive finite heat capacity and conductance and constant ambient. What happens to the steady periodic peak rise above ambient if pulse spacing is halved?',
       correct:2,
       options:[
-        {text:'It stays fixed because energy per stop is fixed.',feedback:'Less time between stops leaves more residual energy when the next pulse begins.'},
-        {text:'It quadruples because energy depends on speed squared.',feedback:'The problem keeps energy per pulse fixed. Only the cooling interval changes.'},
-        {text:'It rises by a factor strictly between one and two.',feedback:'The exact ratio is one plus the exponential decay factor over the shorter interval.'},
-        {text:'It doubles exactly because average power doubles.',feedback:'The instantaneous peak includes a discrete jump above the average. Its ratio also depends on interval compared with time constant.'},
+        {text:'The new peak equals the old peak.',feedback:'Less time between stops leaves more residual energy when the next pulse begins.'},
+        {text:'The new peak exceeds twice the old peak.',feedback:'Average heat input doubles. Compare the periodic peak ratio with one plus the fraction of the previous rise retained over the new interval.'},
+        {text:'The new peak lies strictly between the old peak and twice that value.',feedback:'The exact ratio is one plus the exponential decay factor over the shorter interval.'},
+        {text:'The new peak equals twice the old peak.',feedback:'The instantaneous peak includes a discrete jump above the average. Its ratio also depends on interval compared with time constant.'},
       ],
       hint:'Let the post-stop temperature rise equal the previous residual rise plus the new pulse increment.',
       solution:[

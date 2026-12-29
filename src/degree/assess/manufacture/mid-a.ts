@@ -27,10 +27,10 @@ export default {
       math:String.raw`\begin{array}{c|cccc}\text{region}&\text{thin web}&\text{junction}&\text{neck}&\text{reservoir}\\\hline t_f\ (\mathrm s)&30&95&72&126\end{array}`,
       correct:1,
       options:[
-        {text:'The longer-lived reservoir assures junction feeding.',feedback:'A reservoir cannot feed through a blocked path.'},
-        {text:'The frozen neck cuts off liquid feed while the junction is still freezing.',feedback:'The critical path closes 23 s before the junction finishes.'},
-        {text:'The thin web can supply the junction through the final 65 seconds.',feedback:'The web finishes freezing at 30 s and is outside the specified feed path.'},
-        {text:'A lower pouring mass would automatically restore the feed path.',feedback:'Changing mass alone supplies no revised evidence about the neck freezing time.'},
+        {text:'The reservoir stays liquid long enough to feed the junction to 95 s.',feedback:'A reservoir cannot feed through a blocked path.'},
+        {text:'The neck blocks feeding during the last 23 s of junction freezing.',feedback:'The critical path closes 23 s before the junction finishes.'},
+        {text:'The thin web supplies liquid during the final 65 s of junction freezing.',feedback:'The web finishes freezing at 30 s and is outside the specified feed path.'},
+        {text:'Reducing the poured mass would keep the neck open through 95 s.',feedback:'Changing mass alone supplies no revised evidence about the neck freezing time.'},
       ],
       hint:'Order the times along the actual path between reservoir and junction.',
       solution:[
@@ -77,10 +77,10 @@ export default {
       prompt:'In steady orthogonal cutting, use the tool frame for all speeds. Chip width and density equal their incoming values. Chip thickness is twice the uncut thickness. How does outgoing chip speed along the rake face compare with incoming speed?',
       correct:3,
       options:[
-        {text:'Chip speed doubles because the chip is thicker.',feedback:'A thicker moving section transports more mass at the same speed.'},
-        {text:'Chip speed equals incoming speed because the material is incompressible.',feedback:'Equal density still allows different speeds through different cross sections.'},
-        {text:'The speed ratio cannot be known without cutting force.',feedback:'Both mass flow sections are given and the density cancels.'},
-        {text:'Chip speed is half the incoming speed.',feedback:'Equal mass rate with twice the outgoing area requires half the speed.'},
+        {text:'The chip leaves at twice the incoming speed.',feedback:'A thicker moving section transports more mass at the same speed.'},
+        {text:'The chip leaves at the incoming speed.',feedback:'Equal density still allows different speeds through different cross sections.'},
+        {text:'The speed ratio requires a cutting force reading.',feedback:'Both mass flow sections are given and the density cancels.'},
+        {text:'The chip leaves at half the incoming speed.',feedback:'Equal mass rate with twice the outgoing area requires half the speed.'},
       ],
       hint:'Compare the volumes of incoming and outgoing material crossing their normal sections in one second.',
       solution:[
@@ -125,10 +125,10 @@ export default {
       prompt:'A purchasing comparison uses fixed setup charges plus constant variable cost per accepted unit. Both routes satisfy the drawing. Route A has fixed cost 1800 and variable cost 18 per unit. Route B has fixed cost 6000 and variable cost 11 per unit. A firm order is for 520 units. A possible future order of 200 units could reuse the same setup at no extra charge. No probability or cancellation penalty is provided. Which conclusion follows?',
       correct:0,
       options:[
-        {text:'A costs less at 520 units, B at 720 with one setup.',feedback:'The crossover at 600 accepted units lies between 520 and 720.'},
-        {text:'A costs less at both quantities because setup is cheaper.',feedback:'The variable savings of B reach 5040 at 720 units, exceeding the setup difference.'},
-        {text:'B costs less for the firm order because its variable cost is lower.',feedback:'At 520 units the savings have not yet recovered its higher setup charge.'},
-        {text:'A probability-weighted choice is determined by the stated data.',feedback:'The second order is possible but its occurrence probability has not been specified.'},
+        {text:'With one setup, A costs less at 520 units and B costs less at 720.',feedback:'The crossover at 600 accepted units lies between 520 and 720.'},
+        {text:'The lower setup charge makes A cheaper at 520 and at 720 units.',feedback:'The variable savings of B reach 5040 at 720 units, exceeding the setup difference.'},
+        {text:'The lower unit charge makes B cheaper on the firm 520-unit order.',feedback:'At 520 units the savings have not yet recovered its higher setup charge.'},
+        {text:'The two order sizes suffice to rank the routes by expected cost.',feedback:'The second order is possible but its occurrence probability has not been specified.'},
       ],
       hint:'Find the total cost difference as a function of accepted quantity.',
       solution:[
@@ -158,10 +158,10 @@ export default {
       prompt:'Two simulated press strokes reach the same final geometry. The first has a higher peak force and smaller area under its force–travel curve than the second. Both curves are nonnegative and travel is measured at the workpiece. Which conclusion follows?',
       correct:2,
       options:[
-        {text:'The first stroke requires greater forming work because its peak is higher.',feedback:'Peak force gives one ordinate. Energy requires integration over travel.'},
-        {text:'Both strokes require the same work because geometry is identical.',feedback:'The measured curves may reflect different friction or deformation paths. Their stated areas differ.'},
-        {text:'The first demands more peak force capacity and less work per stroke at the workpiece.',feedback:'Peak force and integrated work constrain different parts of the press performance.'},
-        {text:'The first has lower peak mechanical power.',feedback:'Peak power also depends on the instantaneous travel speed.'},
+        {text:'The higher peak makes the first stroke require more forming work.',feedback:'Peak force gives one ordinate. Energy requires integration over travel.'},
+        {text:'The matching final geometry makes the work equal on both strokes.',feedback:'The measured curves may reflect different friction or deformation paths. Their stated areas differ.'},
+        {text:'The greater peak force accompanies less work in the first stroke.',feedback:'Peak force and integrated work constrain different parts of the press performance.'},
+        {text:'The smaller area gives the first stroke lower peak mechanical power.',feedback:'Peak power also depends on the instantaneous travel speed.'},
       ],
       hint:'Identify the independent variable under each measured curve.',
       solution:[

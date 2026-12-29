@@ -9,10 +9,10 @@ export default {
       prompt:'A rigid insulated tank initially contains gas at rest. An inlet opens to a high-pressure line, then closes, with no outflow. The gas settles again. Inlet specific enthalpy stays constant. Neglect kinetic and gravitational terms, wall storage and nonflow work. What follows?',
       correct:2,
       options:[
-        {text:'The final specific internal energy equals the inlet enthalpy for any initial mass.',feedback:'This simplification omits the initial energy and mass. It is valid for an initially evacuated tank under the stated conditions.'},
-        {text:'The stored enthalpy increase equals the inlet internal energy times the added mass.',feedback:'The stationary tank stores internal energy. Flow work belongs to the entering stream.'},
-        {text:'The total internal energy increase equals inlet enthalpy times the added mass.',feedback:'Time integration of the inlet enthalpy flux gives the added energy. No boundary work occurs at a rigid receiver wall.'},
-        {text:'Insulation keeps specific internal energy fixed.',feedback:'The incoming mass transfers energy even though heat transfer vanishes.'},
+        {text:'Final specific internal energy equals the inlet enthalpy per unit mass.',feedback:'This simplification omits the initial energy and mass. It is valid for an initially evacuated tank under the stated conditions.'},
+        {text:'Total enthalpy rises by inlet specific internal energy times added mass.',feedback:'The stationary tank stores internal energy. Flow work belongs to the entering stream.'},
+        {text:'Total internal energy rises by inlet specific enthalpy times added mass.',feedback:'Time integration of the inlet enthalpy flux gives the added energy. No boundary work occurs at a rigid receiver wall.'},
+        {text:'The insulation keeps final specific internal energy at its initial value.',feedback:'The incoming mass transfers energy even though heat transfer vanishes.'},
       ],
       hint:'Identify the property stored in a rigid receiver and the additional work term associated with mass crossing the inlet.',
       solution:[
@@ -87,10 +87,10 @@ export default {
       prompt:'At a fixed pressure, a pure fluid has saturation temperature 150 °C and saturated enthalpies 630 and 2750 kJ/kg. A compressed-liquid table gives 586 kJ/kg at 140 °C and a superheated table gives 2775 kJ/kg at 160 °C. A sample at this pressure has h = 1800 kJ/kg. Which procedure is valid?',
       correct:3,
       options:[
-        {text:'Interpolate linearly between 140 and 160 °C to find the temperature.',feedback:'That interval crosses the two-phase region. A single linear temperature interpolation cannot model the latent enthalpy change.'},
-        {text:'Use the liquid table alone and extrapolate until 1800 kJ/kg is reached.',feedback:'The target exceeds the saturated-liquid enthalpy at the given pressure. The liquid table ends at the boundary.'},
-        {text:'Use the vapor table alone and extrapolate back to 1800 kJ/kg.',feedback:'The target lies below the saturated-vapor endpoint. It does not describe a superheated vapor at this pressure.'},
-        {text:'Use 150 °C and interpolate quality between the two saturation enthalpies.',feedback:'The target lies inside the two-phase interval at the given pressure. Heat addition there changes quality at fixed saturation temperature.'},
+        {text:'Interpolate temperature between the entries at 140 and 160 °C.',feedback:'That interval crosses the two-phase region. A single linear temperature interpolation cannot model the latent enthalpy change.'},
+        {text:'Extend the liquid table from 140 °C until enthalpy reaches 1800 kJ/kg.',feedback:'The target exceeds the saturated-liquid enthalpy at the given pressure. The liquid table ends at the boundary.'},
+        {text:'Extend the vapor table from 160 °C back to 1800 kJ/kg.',feedback:'The target lies below the saturated-vapor endpoint. It does not describe a superheated vapor at this pressure.'},
+        {text:'At 150 °C interpolate quality using 630 and 2750 kJ/kg as endpoints.',feedback:'The target lies inside the two-phase interval at the given pressure. Heat addition there changes quality at fixed saturation temperature.'},
       ],
       hint:'At fixed pressure, compare the target enthalpy with the two saturated endpoint enthalpies before interpolating.',
       solution:[
@@ -168,10 +168,10 @@ export default {
       prompt:'A steady cogeneration plant receives 1000 kW of heat and supplies 300 kW of net electricity. At first 450 kW of process heat is useful. Demand then falls to 250 kW. The unused 200 kW is dumped to ambient while the heat input and electrical output stay fixed. How do electric yield and the fraction of input delivered as useful services change?',
       correct:0,
       options:[
-        {text:'Electric yield stays at 30%. The useful fraction falls from 75% to 55%.',feedback:'Only heat that satisfies demand counts as useful. Rejecting the excess leaves the electrical service unchanged.'},
-        {text:'Electric yield rises to 50%. The useful fraction stays at 75%.',feedback:'No extra heat is converted into electricity. It is dumped to ambient.'},
-        {text:'Electric yield stays at 30%. The useful fraction stays at 75%.',feedback:'The thermal stream leaving the plant may be unchanged, but only 250 kW now serves a load.'},
-        {text:'Electric yield falls to 10%. The useful fraction falls to 35%.',feedback:'The reduction applies to process demand alone. Subtracting it from electrical output would count the loss twice.'},
+        {text:'Electric yield is 30% and the useful fraction is 55%.',feedback:'Only heat that satisfies demand counts as useful. Rejecting the excess leaves the electrical service unchanged.'},
+        {text:'Electric yield is 50% and the useful fraction is 75%.',feedback:'No extra heat is converted into electricity. It is dumped to ambient.'},
+        {text:'Electric yield is 30% and the useful fraction is 75%.',feedback:'The thermal stream leaving the plant may be unchanged, but only 250 kW now serves a load.'},
+        {text:'Electric yield is 10% and the useful fraction is 35%.',feedback:'The reduction applies to process demand alone. Subtracting it from electrical output would count the loss twice.'},
       ],
       hint:'Define useful services at the point of delivery. Keep the external input unchanged for both ratios.',
       solution:[
@@ -215,10 +215,10 @@ export default {
       prompt:'A steady-flow report includes the enthalpy flow at both ports of a pump and also adds pressure times volume rate at the inlet and subtracts it at the outlet. It lists shaft input separately. The port enthalpy data use h = u + pv. Which repair preserves the correct pressure-work accounting?',
       correct:1,
       options:[
-        {text:'Keep both pressure-rate terms and remove the shaft input.',feedback:'Pressure work at ports is separate from the torque transmitted through the shaft. Removing shaft input would lose a physical transfer.'},
-        {text:'Keep enthalpy and shaft input, dropping both added port terms.',feedback:'Enthalpy already includes the pressure work per unit mass at each port.'},
-        {text:'Replace enthalpy by internal energy and remove pressure-work terms.',feedback:'This would drop the pressure work entirely. The internal-energy form needs explicit port work.'},
-        {text:'Retain pressure work at entry alone.',feedback:'Both inlet and outlet enthalpies combine internal energy with pressure work. Either extra term double counts.'},
+        {text:'Keep enthalpy and both port terms. Drop shaft input.',feedback:'Pressure work at ports is separate from the torque transmitted through the shaft. Removing shaft input would lose a physical transfer.'},
+        {text:'Keep enthalpy and shaft input. Drop both added port terms.',feedback:'Enthalpy already includes the pressure work per unit mass at each port.'},
+        {text:'Use internal energy and shaft input. Drop both port terms.',feedback:'This would drop the pressure work entirely. The internal-energy form needs explicit port work.'},
+        {text:'Keep enthalpy and shaft input. Add the inlet pressure work.',feedback:'Both inlet and outlet enthalpies combine internal energy with pressure work. Either extra term double counts.'},
       ],
       hint:'Expand each enthalpy into internal energy plus pressure times specific volume. Identify repeated products.',
       solution:[
@@ -294,10 +294,10 @@ export default {
       prompt:'A candidate Rankine cycle has higher predicted net thermal efficiency than the baseline. The turbine outlet enthalpy is 2180 kJ/kg at a pressure with saturated-liquid and saturated-vapor enthalpies 200 and 2600 kJ/kg. The comparison requires outlet vapor quality of at least 0.88. How should this candidate be treated?',
       correct:2,
       options:[
-        {text:'Accept because net efficiency already includes the pump demand.',feedback:'The quality criterion is independent of whether the efficiency calculation includes pump work.'},
-        {text:'Accept because exit enthalpy is above the saturated-liquid value.',feedback:'That only establishes a nonzero vapor fraction. It does not enforce the specified lower bound.'},
-        {text:'Exclude under the present criterion because exit quality is 0.825.',feedback:'The outlet lies inside the saturation interval, below the required vapor mass fraction.'},
-        {text:'Defer the decision until outlet entropy is also available.',feedback:'At known pressure any valid two-phase specific property with distinct saturated endpoints can establish the mass fraction.'},
+        {text:'Accept on net efficiency because the calculation includes pump work.',feedback:'The quality criterion is independent of whether the efficiency calculation includes pump work.'},
+        {text:'Accept since 2180 kJ/kg exceeds the liquid value of 200 kJ/kg.',feedback:'That only establishes a nonzero vapor fraction. It does not enforce the specified lower bound.'},
+        {text:'Exclude since the exit quality of 0.825 falls short of 0.88.',feedback:'The outlet lies inside the saturation interval, below the required vapor mass fraction.'},
+        {text:'Defer until exit entropy can confirm compliance with the 0.88 limit.',feedback:'At known pressure any valid two-phase specific property with distinct saturated endpoints can establish the mass fraction.'},
       ],
       hint:'Locate the outlet between the two saturation enthalpies. Apply the constraint before comparing efficiency among feasible cycles.',
       solution:[

@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -172,7 +173,7 @@ print(round(display, 4), round(hidden, 4))`,
       ],
       check: 'A damped spring released from rest can move and settle with no continued external force.',
     },
-    {
+    reported({
       kind: 'number',
       label: 'Closed-loop pole',
       unit: 's⁻¹',
@@ -190,7 +191,7 @@ print(round(display, 4), round(hidden, 4))`,
       hint: 'Form 1 + PC and clear the open-loop denominator.',
       solution: [{ text: 'The characteristic equation is s + 4 + 5 = 0. Its root is −9 s⁻¹.' }],
       check: 'The predicted transient contains a decaying factor exp(−9t).',
-    },
+    },'nonperiodic rate'),
     {
       kind: 'choice',
       prompt:

@@ -78,10 +78,10 @@ export default {
       prompt:'A helper called rate(volume_l, time_s) must return mean flow in L/min using only its two arguments. Both arguments are finite numbers. Volume must be nonnegative and elapsed time must be positive. Invalid inputs must raise ValueError. Which suite of tests best distinguishes the intended behavior from a missing time conversion, an accidental ban on zero volume and acceptance of an invalid time?',
       correct:2,
       options:[
-        {text:'Check zero flow at (0, 30) and (0, 60), with neither call raising an exception.',feedback:'Zero volume cannot expose a factor-of-sixty error and these tests never exercise invalid time.'},
-        {text:'Check (1, 60) and (2, 120) for a return value of 1 L/min on each call.',feedback:'These valid cases check time conversion. Neither tests the zero-volume boundary or invalid duration.'},
-        {text:'Check (3, 30) → 6 and (0, 30) → 0, requiring ValueError at (3, 0) and (3, −1).',feedback:'A nonzero rate exposes conversion, the zero case protects the allowed boundary and both invalid times test rejection.'},
-        {text:'Check (0, 0) for any exception and (1, 1) for a positive return value.',feedback:'An accidental division by zero would satisfy the first check. A positive rate in the wrong units would satisfy the second.'},
+        {text:'Require zero flow and normal return at (0, 30) and (0, 60).',feedback:'Zero volume cannot expose a factor-of-sixty error and these tests never exercise invalid time.'},
+        {text:'Require 1 L/min and normal return at (1, 60) and (2, 120).',feedback:'These valid cases check time conversion. Neither tests the zero-volume boundary or invalid duration.'},
+        {text:'Require (3, 30) → 6, (0, 30) → 0 and the specified exception at (3, 0) and (3, −1).',feedback:'A nonzero rate exposes conversion, the zero case protects the allowed boundary and both invalid times test rejection.'},
+        {text:'Require an exception of any type at (0, 0) and positive flow at (1, 1).',feedback:'An accidental division by zero would satisfy the first check. A positive rate in the wrong units would satisfy the second.'},
       ],
       hint:'Choose examples where a missing conversion changes the result, where zero is legal and where the requested exception is the only correct outcome.',
       solution:[
@@ -162,10 +162,10 @@ export default {
       prompt:'An iteration seeks a force balance within 0.10 N. The update formula is x_new = x + α r(x), where r is the force residual. A tiny positive α yields a displacement change below 0.001 mm on the first update, but the new force residual is 28 N. How should the program classify this state?',
       correct:1,
       options:[
-        {text:'Converged, because the displacement is changing by less than the displayed precision.',feedback:'Display resolution is not the specified force tolerance. A tiny gain can hide a large imbalance.'},
-        {text:'Unresolved, since a tiny step can hide a substantial force residual.',feedback:'The new force imbalance is far above the stated limit. A small step alone does not certify a solution.'},
-        {text:'Divergent, because the first step did not reach equilibrium.',feedback:'A large remaining residual after one step alone does not establish a diverging sequence. Compare successive values.'},
-        {text:'Converged if α is reduced until the displacement change rounds to zero.',feedback:'That can freeze the state while the original force equation remains unsatisfied.'},
+        {text:'Converged. The step is smaller than the displacement display can resolve.',feedback:'Display resolution is not the specified force tolerance. A tiny gain can hide a large imbalance.'},
+        {text:'Unresolved. The step size masks a force error above tolerance.',feedback:'The new force imbalance is far above the stated limit. A small step alone does not certify a solution.'},
+        {text:'Divergent. The first update leaves a force imbalance.',feedback:'A large remaining residual after one step alone does not establish a diverging sequence. Compare successive values.'},
+        {text:'Converged once a smaller gain makes the displayed step zero.',feedback:'That can freeze the state while the original force equation remains unsatisfied.'},
       ],
       hint:'Name the quantity the specification bounds and compare its units with the units of the update test.',
       solution:[

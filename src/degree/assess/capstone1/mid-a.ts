@@ -25,10 +25,10 @@ export default {
       prompt:'A teacher asks that a printed route stay within 0.60 mm of its digital centerline at each of twelve specified map landmarks after board reseating. A calibrated overlay has a hard comparison error of ±0.08 mm at each point. Which proposed acceptance rule directly verifies that requirement on a tested board?',
       correct:1,
       options:[
-        {text:'Accept when the mean absolute overlay error across the twelve points is at most 0.52 mm.',feedback:'An average can conceal one location outside the stated pointwise limit.'},
-        {text:'After reseating, require each of the twelve absolute overlay errors to be ≤0.52 mm.',feedback:'The check includes the actual service coordinate, each required point and the adverse comparison error.'},
-        {text:'Accept when the largest motor encoder deviation plus 0.08 mm is at most 0.60 mm.',feedback:'The encoder cannot establish board reseating, pen offset or the final printed line location.'},
-        {text:'Accept when all twelve observed errors have the same sign and absolute values below 0.60 mm.',feedback:'Uniform sign is not required and the measurement bound still needs allowance.'},
+        {text:'After reseating, limit the mean absolute overlay error across the twelve marks to 0.52 mm.',feedback:'An average can conceal one location outside the stated pointwise limit.'},
+        {text:'After reseating, limit the absolute overlay error at each of the twelve marks to 0.52 mm.',feedback:'The check includes the actual service coordinate, each required point and the adverse comparison error.'},
+        {text:'After reseating, limit the maximum absolute motor encoder deviation to 0.52 mm.',feedback:'The encoder cannot establish board reseating, pen offset or the final printed line location.'},
+        {text:'After reseating, require twelve like-signed overlay errors with magnitudes below 0.60 mm.',feedback:'Uniform sign is not required and the measurement bound still needs allowance.'},
       ],
       hint:'Name the measured output, reference event, number of comparisons and treatment of uncertainty.',
       solution:[
@@ -72,10 +72,10 @@ export default {
       prompt:'Two routes to marking a board have been proposed. A pen carriage meets the stated line width but exceeds the maximum allowed station length by 30 mm. A moving-board carriage fits the length, but its line-width trial has not been run. Both width and length are mandatory. How should the feasibility screen record these concepts?',
       correct:3,
       options:[
-        {text:'Rank both immediately using appearance scores and revisit length and width later.',feedback:'Preference scores cannot establish compliance with mandatory constraints.'},
-        {text:'Mark both as proven failures, since neither has a complete passing record.',feedback:'An absent test leaves an unresolved comparison. It does not show that the moving-board carriage violates width.'},
-        {text:'Approve the moving-board design on its demonstrated fit alone.',feedback:'It still lacks the required evidence on line width.'},
-        {text:'Fail the pen carriage on length and hold the moving board for a width test.',feedback:'A known violation calls for revision. A missing measurement calls for a discriminating test.'},
+        {text:'Rank the pen carriage and moving board by appearance now.',feedback:'Preference scores cannot establish compliance with mandatory constraints.'},
+        {text:'Reject the pen carriage for length and the moving board for width.',feedback:'An absent test leaves an unresolved comparison. It does not show that the moving-board carriage violates width.'},
+        {text:'Reject the pen carriage for length and approve the moving board.',feedback:'It still lacks the required evidence on line width.'},
+        {text:'Reject the pen carriage and await the moving board’s width test.',feedback:'A known violation calls for revision. A missing measurement calls for a discriminating test.'},
       ],
       hint:'For each mandatory requirement label the available record as a passing comparison, a failing comparison or an untested condition.',
       solution:[

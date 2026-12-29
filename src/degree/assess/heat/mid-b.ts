@@ -59,10 +59,10 @@ export default {
       math:String.raw`\dot Q=M\tanh(mL),\qquad \eta_f=\tanh(mL)/(mL),\qquad m,M>0`,
       correct:2,
       options:[
-        {text:'Heat rate doubles and efficiency stays fixed.',feedback:'The temperature excess falls along the added length, so it does not perform as an isothermal extension.'},
-        {text:'Heat rate and efficiency both decrease.',feedback:'The hyperbolic tangent increases with length for positive m.'},
-        {text:'Heat rate rises by less than double and efficiency falls.',feedback:'The rate approaches M while isothermal reference area keeps growing.'},
-        {text:'Heat rate stays fixed and efficiency halves exactly.',feedback:'The infinite-fin limit is approached gradually. For finite positive length the added area still increases heat transfer.'},
+        {text:'The rate doubles and the efficiency stays fixed.',feedback:'The temperature excess falls along the added length, so it does not perform as an isothermal extension.'},
+        {text:'The rate falls and the efficiency falls.',feedback:'The hyperbolic tangent increases with length for positive m.'},
+        {text:'The rate increases by less than a factor of two and efficiency falls.',feedback:'The rate approaches M while isothermal reference area keeps growing.'},
+        {text:'The rate stays fixed and the efficiency halves.',feedback:'The infinite-fin limit is approached gradually. For finite positive length the added area still increases heat transfer.'},
       ],
       hint:'Use the double-angle identity for the hyperbolic tangent.',
       solution:[
@@ -124,10 +124,10 @@ export default {
       prompt:'An insulated cylindrical cable has a fixed inner surface temperature above ambient. Its external insulation radius r is initially below k/h, where k is insulation conductivity and h is a constant outer convection coefficient. For a small increase in r that stays below k/h, what happens to steady heat loss per length in this ideal model?',
       correct:3,
       options:[
-        {text:'It falls because added thickness raises total resistance.',feedback:'The additional area decreases the convection term. Evaluate the net change.'},
-        {text:'It is unchanged because the two resistance changes cancel.',feedback:'They balance in the derivative at only one critical radius.'},
-        {text:'It falls because the outer area increases.',feedback:'Increasing area reduces the exterior convection resistance at fixed h.'},
-        {text:'It rises as convection resistance falls more than conduction resistance grows.',feedback:'The total resistance has negative derivative on this side of its minimum.'},
+        {text:'Loss falls. The added conduction resistance outweighs the change in convection.',feedback:'The additional area decreases the convection term. Evaluate the net change.'},
+        {text:'Loss stays fixed. The decrease in convection resistance offsets the added insulation.',feedback:'They balance in the derivative at only one critical radius.'},
+        {text:'Loss falls. Greater outer area raises the resistance to convection at fixed h.',feedback:'Increasing area reduces the exterior convection resistance at fixed h.'},
+        {text:'Loss rises. The decrease in convection resistance exceeds the added conduction resistance.',feedback:'The total resistance has negative derivative on this side of its minimum.'},
       ],
       hint:'Differentiate total resistance per length with respect to outer radius.',
       solution:[

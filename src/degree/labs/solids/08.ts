@@ -24,7 +24,7 @@ export default {
     ]
   },
   tasks:[
-    num('Find the small-angle slope of the line joining the two support elevations.',
+    num('Find the signed angle of the line joining the support elevations. Use the small-angle approximation and report the angle in milliradians.',
       'Chord slope','mrad',-0.5,0.001,
       'Use the elevation difference across the entire 1.20 m span.',[
       t('Elevation changes by −0.600 mm over 1.20 m.'),

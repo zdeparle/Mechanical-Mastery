@@ -73,10 +73,10 @@ export default {
       prompt:'The plotter team records an 11 s automatic mark cycle. The client’s requirement is that an educator deliver 35 accepted maps per lesson and return the single station to a reusable state. Which process study directly tests the client outcome?',
       correct:0,
       options:[
-        {text:'Count accepted maps each lesson from setup through cleanup.',feedback:'The observation boundary and delivered unit match the stated educational service.'},
-        {text:'Run 35 automatic motions without boards and multiply the motion time by 35.',feedback:'This omits acceptance, handling and the resource needed for reset.'},
-        {text:'Measure the shortest completed mark cycle and assume every request takes that time.',feedback:'The shortest motion is not representative of mix, retries or service overhead.'},
-        {text:'Count accepted motor commands and subtract only the encoder faults.',feedback:'A valid command does not establish an accepted finished route on a reusable board.'},
+        {text:'Count approved maps in lessons timed from setup through cleanup.',feedback:'The observation boundary and delivered unit match the stated educational service.'},
+        {text:'Estimate lesson demand from the time for 35 unloaded motions.',feedback:'This omits acceptance, handling and the resource needed for reset.'},
+        {text:'Estimate production from the shortest measured marking cycle.',feedback:'The shortest motion is not representative of mix, retries or service overhead.'},
+        {text:'Count accepted motor commands after deducting encoder faults.',feedback:'A valid command does not establish an accepted finished route on a reusable board.'},
       ],
       hint:'Match the observation window and accepted unit to the exact service statement.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'The route-plotter review is based on a light pen carriage and an approved pen-contact force. The drawing package now specifies a heavier cartridge on a longer offset. Interface dimensions still fit. The review rule requires every changed load or error term to be recalculated and its verification case identified. Which decision is supported?',
       correct:1,
       options:[
-        {text:'Carry approval forward on the unchanged mating dimensions.',feedback:'Fit alone does not address increased inertia, bending load or the effect of angular error at a longer offset.'},
-        {text:'Recalculate affected loads and errors and link tests to the new design.',feedback:'The changed mass and lever arm affect several existing assumptions even when the mechanical interface still fits.'},
-        {text:'Restart every decision from the original interviews and ignore unchanged evidence.',feedback:'The rule calls for tracing affected terms. Unchanged records can remain with their stated applicability.'},
-        {text:'Raise the motor torque limit and retain all earlier registration evidence automatically.',feedback:'Increased torque would not resolve the longer offset’s error contribution or verify the new structural loading.'},
+        {text:'Carry forward the design approval using the unchanged mating dimensions.',feedback:'Fit alone does not address increased inertia, bending load or the effect of angular error at a longer offset.'},
+        {text:'Update the affected calculations and link their checks to this revision.',feedback:'The changed mass and lever arm affect several existing assumptions even when the mechanical interface still fits.'},
+        {text:'Retire the previous review and restart requirements work with user interviews.',feedback:'The rule calls for tracing affected terms. Unchanged records can remain with their stated applicability.'},
+        {text:'Increase the torque allowance and carry forward the existing registration results.',feedback:'Increased torque would not resolve the longer offset’s error contribution or verify the new structural loading.'},
       ],
       hint:'Trace which equations and measurements depend on mass and on the offset from the measured coordinate.',
       solution:[
@@ -186,10 +186,10 @@ export default {
       prompt:'A bridge is stiffened until its predicted vertical sag is below 0.06 mm. The client’s separate requirement is horizontal ink-location error. The pen is mounted at a tilted angle and its holder can rotate elastically. Which further analysis makes the structural result relevant to horizontal error?',
       correct:0,
       options:[
-        {text:'Relate sag and tilt to the pen’s horizontal shift on the board.',feedback:'The relevant output is a coordinate transformation from structural motions to the actual mark location.'},
-        {text:'Treat every micrometer of vertical movement as one micrometer of horizontal error.',feedback:'The coupling depends on orientation, offset and contact behavior. A one-to-one transfer is not given.'},
-        {text:'Exclude vertical sag from the horizontal error model.',feedback:'A tilted or rotating pen can move laterally when its contact geometry changes.'},
-        {text:'Divide the predicted vertical sag by the plotted route length.',feedback:'That ratio gives no dimensional horizontal error or calibrated contact geometry.'},
+        {text:'Map sag and holder rotation into horizontal motion at pen contact.',feedback:'The relevant output is a coordinate transformation from structural motions to the actual mark location.'},
+        {text:'Transfer vertical sag directly into horizontal error using a unit ratio.',feedback:'The coupling depends on orientation, offset and contact behavior. A one-to-one transfer is not given.'},
+        {text:'Assign zero horizontal sensitivity to changes in vertical sag.',feedback:'A tilted or rotating pen can move laterally when its contact geometry changes.'},
+        {text:'Normalize vertical sag by route length to estimate horizontal error.',feedback:'That ratio gives no dimensional horizontal error or calibrated contact geometry.'},
       ],
       hint:'Trace the motion from the measured structural point to the point that deposits ink.',
       solution:[
@@ -234,10 +234,10 @@ export default {
       prompt:'Two feasible plotter concepts receive aggregate scores of 78 and 74. Each score can vary independently by ±3 points under the current data, with priorities held fixed. Which conclusion and next action are warranted?',
       correct:3,
       options:[
-        {text:'The 78-point concept wins all permitted comparisons because it leads by four.',feedback:'The adverse combination can reduce the leading score while raising the other by a total of six.'},
-        {text:'The 74-point concept should win because it has greater upside.',feedback:'Both have the same uncertainty radius. The intervals do not establish a unique winner.'},
-        {text:'Average the two concepts into a tie without keeping the underlying criteria.',feedback:'The measured gap contains information, and the uncertain contributions should guide the next test.'},
-        {text:'Test the decisive uncertain criterion since the gap spans −2 to +10.',feedback:'The current lower bound crosses zero, so the preferred concept is sensitive to the unresolved evidence.'},
+        {text:'Select the 78-point design on the strength of its four-point lead.',feedback:'The adverse combination can reduce the leading score while raising the other by a total of six.'},
+        {text:'Select the 74-point design for its greater potential increase.',feedback:'Both have the same uncertainty radius. The intervals do not establish a unique winner.'},
+        {text:'Pool the two scores and treat the designs as tied.',feedback:'The measured gap contains information, and the uncertain contributions should guide the next test.'},
+        {text:'Check the uncertain inputs that could reverse the nominal ranking.',feedback:'The current lower bound crosses zero, so the preferred concept is sensitive to the unresolved evidence.'},
       ],
       hint:'Form a difference interval using opposing endpoints of the two uncertain scores.',
       solution:[
@@ -283,10 +283,10 @@ export default {
       prompt:'Two simulated monitors estimate carriage position independently in software but share one unverified encoder and power rail. A review treats the two risks of reporting the wrong position as independent. Which gap matters most?',
       correct:1,
       options:[
-        {text:'The two functions should use the same software to eliminate disagreement.',feedback:'Identical processing cannot detect common errors in the shared physical measurement.'},
-        {text:'Both estimates depend on the same unverified hardware.',feedback:'Shared sensing and supply dependencies can defeat an independence assumption even when the algorithms differ.'},
-        {text:'Two outputs that agree during normal motion prove independent monitoring.',feedback:'Agreement can occur because both computations share the same faulty input.'},
-        {text:'Polling faster would separate the two channels’ failure risks.',feedback:'Faster observation cannot restore missing supply voltage or recover information absent from both channels.'},
+        {text:'Independence requires identical processing to prevent disagreement.',feedback:'Identical processing cannot detect common errors in the shared physical measurement.'},
+        {text:'Common sensing and power permit one fault to affect both estimates.',feedback:'Shared sensing and supply dependencies can defeat an independence assumption even when the algorithms differ.'},
+        {text:'Agreement during normal motion supports treating the failure risks as independent.',feedback:'Agreement can occur because both computations share the same faulty input.'},
+        {text:'A higher polling rate would separate the two position failure risks.',feedback:'Faster observation cannot restore missing supply voltage or recover information absent from both channels.'},
       ],
       hint:'Trace each reported quantity back through its sensing and power dependencies.',
       solution:[

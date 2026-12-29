@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -9,10 +10,10 @@ export default {
       prompt:'A straight slender link has ideal pins at both ends and only two equal, opposite, collinear end loads. The analyst wants change in pin-to-pin distance under small tensile loading. Local bearing stress and lateral instability are outside this question. Which initial model is sufficient for that output in a uniform prismatic link?',
       correct:1,
       options:[
-        {text:'A rigid link with six free rigid-body motions',feedback:'The end separation is fixed in a rigid model, so tensile compliance is absent.'},
-        {text:'An axial bar with the given length, area and elastic modulus',feedback:'Axial extension can be benchmarked by the uniform one-dimensional strain field.'},
-        {text:'An isolated spring at one pin with arbitrary fitted stiffness',feedback:'The target is compliance between both endpoints. The model needs a physical or measured stiffness relation.'},
-        {text:'A solid contact model of stresses at the pins',feedback:'The limited output and two-force assumptions allow a simpler axial benchmark. Local pin behavior is a separate question.'},
+        {text:'A rigid link free to translate and rotate as a body',feedback:'The end separation is fixed in a rigid model, so tensile compliance is absent.'},
+        {text:'An axial bar using the link length, area and elastic modulus',feedback:'Axial extension can be benchmarked by the uniform one-dimensional strain field.'},
+        {text:'A local spring at one pin with an arbitrary stiffness',feedback:'The target is compliance between both endpoints. The model needs a physical or measured stiffness relation.'},
+        {text:'A solid model confined to contact stresses around one pin',feedback:'The limited output and two-force assumptions allow a simpler axial benchmark. Local pin behavior is a separate question.'},
       ],
       hint:'Identify the deformation contributing to the requested output under the exact load path.',
       solution:[
@@ -74,10 +75,10 @@ export default {
       prompt:'A free planar truss node connects to two fixed anchors through two bars with positive axial stiffness. With no initial axial force, the unit direction vectors of the bars become nearly parallel. In the geometrically linear model, which change is expected?',
       correct:0,
       options:[
-        {text:'Transverse stiffness weakens and vanishes at collinearity.',feedback:'The two rank-one contributions approach the same direction, leaving the perpendicular direction poorly restrained.'},
-        {text:'The transverse stiffness approaches the sum of both axial stiffnesses.',feedback:'A perpendicular displacement has almost no projection onto either bar axis.'},
-        {text:'Each bar supplies two stiffness directions in the plane.',feedback:'An axial bar supplies one directional stiffness contribution at the free node.'},
-        {text:'The near-singular stiffness proves compression buckling has occurred.',feedback:'The model has no prestress. This mechanism comes from geometry and support directions.'},
+        {text:'Transverse stiffness tends to zero as the bars align.',feedback:'The two rank-one contributions approach the same direction, leaving the perpendicular direction poorly restrained.'},
+        {text:'Transverse stiffness tends to the sum of both axial stiffnesses.',feedback:'A perpendicular displacement has almost no projection onto either bar axis.'},
+        {text:'Each bar provides stiffness along two independent directions.',feedback:'An axial bar supplies one directional stiffness contribution at the free node.'},
+        {text:'The weak transverse response indicates a compression buckling mode.',feedback:'The model has no prestress. This mechanism comes from geometry and support directions.'},
       ],
       hint:'Inspect strain energy for a trial displacement perpendicular to the common limiting direction.',
       solution:[
@@ -122,10 +123,10 @@ export default {
       prompt:'A two-node axial bar has matrix k[[1, −1], [−1, 1]] with k > 0. No displacements are prescribed. Equal and opposite end loads are applied. Which statement best describes the static linear system?',
       correct:3,
       options:[
-        {text:'No solution exists because the matrix is singular.',feedback:'Self-balanced loads lie in the range of the rank-one bar matrix. The absolute position remains free.'},
-        {text:'There is a unique solution because the resultant applied force is zero.',feedback:'Force compatibility does not remove the rigid translation mode.'},
-        {text:'Both nodes stay fixed because the two forces cancel.',feedback:'The forces act at different nodes. A nonzero extension is required to balance them.'},
-        {text:'The extension is unique despite a free rigid translation.',feedback:'The null vector is (1, 1) and the applied load vector is orthogonal to it.'},
+        {text:'The end loads admit no equilibrium displacement field.',feedback:'Self-balanced loads lie in the range of the rank-one bar matrix. The absolute position remains free.'},
+        {text:'Both end displacements and the extension are uniquely determined.',feedback:'Force compatibility does not remove the rigid translation mode.'},
+        {text:'Both end displacements vanish, leaving zero extension.',feedback:'The forces act at different nodes. A nonzero extension is required to balance them.'},
+        {text:'The extension is determined while common translation remains free.',feedback:'The null vector is (1, 1) and the applied load vector is orthogonal to it.'},
       ],
       hint:'Separate changes of length from motion that leaves the strain zero.',
       solution:[
@@ -134,7 +135,7 @@ export default {
       ],
       check:'An unbalanced load would present a different issue. No static equilibrium would exist for the unsupported body.',
     }},
-    {week:'03',task:{
+    {week:'03',task:reported({
       kind:'number',
       prompt:'A prismatic bar is fixed at x = 0, free at x = L and carries uniform axial line load q = 800 N/m toward +x. Take L = 1.0 m and EA = 2.0 MN. One linear axial element uses the consistent nodal load. Find the signed error in its strain at x = L/4, defined as element strain minus exact continuum strain.',
       label:'Strain error', unit:'με', value:-100, abs:0.1,
@@ -149,16 +150,16 @@ export default {
         {text:'Subtract in the requested order and report microstrain.',math:String.raw`10^6(\epsilon_h-\epsilon_{\rm exact})=-100\ \mathrm{\mu\varepsilon}`},
       ],
       check:'At midspan the two strains coincide. Agreement at one point cannot resolve the gradient along the element.',
-    }},
+    },'length ratio')},
     {week:'04',task:{
       kind:'choice',
       prompt:'A uniform positive temperature increase acts on an initially stress-free, constant-area linear bar with both longitudinal end displacements fixed at zero. Positive α and E are constant. Which element result follows when free thermal strain is included?',
       correct:2,
       options:[
-        {text:'Zero stress because the displacement gradient is zero.',feedback:'The elastic strain is total strain minus thermal strain. The thermal part is nonzero.'},
-        {text:'Tensile stress +EαΔT because the material wants to expand.',feedback:'The restraints prevent growth and the mechanical strain is negative.'},
-        {text:'Compressive stress −EαΔT with equal and opposite support reactions.',feedback:'The imposed extension vanishes, so elastic strain cancels the free positive thermal strain.'},
-        {text:'A positive extension αΔTL with zero stress.',feedback:'That would require a free end or another means to accommodate expansion.'},
+        {text:'Zero stress with both end displacements fixed.',feedback:'The elastic strain is total strain minus thermal strain. The thermal part is nonzero.'},
+        {text:'Tensile stress +EαΔT with opposing end reactions.',feedback:'The restraints prevent growth and the mechanical strain is negative.'},
+        {text:'Compressive stress −EαΔT with opposing end reactions.',feedback:'The imposed extension vanishes, so elastic strain cancels the free positive thermal strain.'},
+        {text:'Zero stress with a free extension of αΔTL.',feedback:'That would require a free end or another means to accommodate expansion.'},
       ],
       hint:'Split total strain into thermal and stress-producing parts.',
       solution:[

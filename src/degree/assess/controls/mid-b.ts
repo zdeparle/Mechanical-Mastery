@@ -10,10 +10,10 @@ export default {
       prompt:'A stable linear position loop uses y in millimeters and a sensor reading 0.40y in volts. The controller subtracts this sensor voltage from a reference voltage. Integral action makes that voltage error zero in steady operation without saturation. If a motion request of 10 mm is accidentally sent as 10 V, what true final displacement follows from these assumptions?',
       correct:1,
       options:[
-        {text:'4 mm because the reference is multiplied by the sensor gain',feedback:'At zero error the sensor output must equal the reference voltage. Solve the sensor relation for displacement.'},
-        {text:'25 mm because zero comparator error requires a 10 V sensor reading',feedback:'The desired 10 mm command should have been converted to 4 V.'},
-        {text:'10 mm because zero loop error guarantees the intended engineering units',feedback:'The comparator enforces a voltage equality. Its command conversion determines the underlying physical target.'},
-        {text:'0 mm because integral action cancels the reference',feedback:'The integrator acts on the mismatch. It need not drive true displacement to zero.'},
+        {text:'4 mm',feedback:'At zero error the sensor output must equal the reference voltage. Solve the sensor relation for displacement.'},
+        {text:'25 mm',feedback:'The desired 10 mm command should have been converted to 4 V.'},
+        {text:'10 mm',feedback:'The comparator enforces a voltage equality. Its command conversion determines the underlying physical target.'},
+        {text:'0 mm',feedback:'The integrator acts on the mismatch. It need not drive true displacement to zero.'},
       ],
       hint:'Write the two voltages at the summing junction for the erroneous command.',
       solution:[
@@ -58,9 +58,9 @@ export default {
       math:String.raw`G(s)=\frac{6(1-s/3)}{(s+1)(s+6)}`,
       correct:3,
       options:[
-        {text:'The output jumps immediately to −2 and remains there.',feedback:'The transfer is strictly proper. Its negative leading coefficient sets initial slope, not a finite step.'},
-        {text:'The output starts upward and settles at −1.',feedback:'The DC gain is positive, and the high-frequency numerator coefficient is negative.'},
-        {text:'A positive zero gives an initial fall followed by divergence.',feedback:'The poles at −1 and −6 give a bounded decaying transient. A right-half-plane zero can instead cause inverse motion.'},
+        {text:'It jumps to −2 and then rises toward +1.',feedback:'The transfer is strictly proper. Its negative leading coefficient sets initial slope, not a finite step.'},
+        {text:'It starts at zero, moves upward and settles at +1.',feedback:'The high-frequency numerator coefficient is negative. Find the initial slope separately from the static gain.'},
+        {text:'It starts at zero, moves downward and settles at −1.',feedback:'The sign of the initial slope fits. Evaluate the transfer at s = 0 to check the final direction.'},
         {text:'It starts at zero, moves downward and settles at +1.',feedback:'The initial slope is −2 in the chosen units, while static gain is +1.'},
       ],
       hint:'For a unit step write Y = G/s. Use the initial slope and final value separately.',
@@ -93,10 +93,10 @@ export default {
       math:String.raw`L(s)=\frac{K(s+1)}{s(s+2)(s+6)}`,
       correct:2,
       options:[
-        {text:'K = 4.5 is excluded because two denominator factors are negative.',feedback:'Two negative denominator factors give a positive product. The numerator is negative at this point.'},
-        {text:'K = 0 places the pole because −3 lies between two open-loop poles.',feedback:'At zero gain the roots are 0, −2 and −6.'},
-        {text:'K = 4.5 places the pole because the real loop value then equals −1.',feedback:'The negative numerator and positive denominator give the correct sign, and this gain fixes the magnitude.'},
-        {text:'The real-axis branch locates the pole independently of the positive gain.',feedback:'A point on a root locus generally fixes a particular gain through magnitude.'},
+        {text:'No nonnegative K places a pole at −3.',feedback:'Two negative denominator factors give a positive product. The numerator is negative at this point.'},
+        {text:'K = 0 places a pole at −3.',feedback:'At zero gain the roots are 0, −2 and −6.'},
+        {text:'K = 4.5 places a pole at −3.',feedback:'The negative numerator and positive denominator give the correct sign, and this gain fixes the magnitude.'},
+        {text:'Every positive K places a pole at −3.',feedback:'A point on a root locus generally fixes a particular gain through magnitude.'},
       ],
       hint:'Substitute the signed test point directly, including every pole and zero factor.',
       solution:[
@@ -141,10 +141,10 @@ export default {
       math:String.raw`G(s)=\frac{16}{s^2+16}`,
       correct:0,
       options:[
-        {text:'The output oscillates indefinitely around one.',feedback:'The undamped poles leave a nondecaying cosine in the response.'},
-        {text:'The output settles to one because G(0) = 1.',feedback:'Check the poles of sY(s) before invoking the final value theorem.'},
-        {text:'The output grows linearly because the step adds a pole at zero.',feedback:'A single zero-frequency step pole supplies a constant term. The other terms oscillate at 4 rad/s.'},
-        {text:'The response is identically zero because there is no damping.',feedback:'The input drives the undamped oscillator even though no damping force acts.'},
+        {text:'The output keeps oscillating around one.',feedback:'The undamped poles leave a nondecaying cosine in the response.'},
+        {text:'The output decays toward one after an overshoot.',feedback:'Check the poles of sY(s) before invoking the final value theorem.'},
+        {text:'The output grows in proportion to time.',feedback:'A single zero-frequency step pole supplies a constant term. The other terms oscillate at 4 rad/s.'},
+        {text:'The output oscillates around zero with a fixed amplitude.',feedback:'The step supplies a constant offset. Evaluate the constant term in the partial fractions of G(s)/s.'},
       ],
       hint:'Factor the step transform into constant and oscillatory components.',
       solution:[

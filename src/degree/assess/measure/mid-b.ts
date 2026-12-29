@@ -24,10 +24,10 @@ export default {
       prompt:'During a return visit the output of an otherwise linear displacement channel differs from its original calibration by +0.020 V at 0 mm, +0.050 V at 10 mm and +0.080 V at 20 mm. Assume exact reference positions. Which simple calibration change accounts for these three deviations?',
       correct:3,
       options:[
-        {text:'Only an upward offset change of 0.050 V',feedback:'A common offset cannot explain the difference between the end deviations.'},
-        {text:'Only a slope increase of 0.004 V/mm',feedback:'A slope change alone has zero effect at 0 mm.'},
-        {text:'An upward offset of 0.020 V and a slope reduction of 0.003 V/mm',feedback:'The changes increase with travel, so the slope change must be positive.'},
-        {text:'An upward offset of 0.020 V and a slope increase of 0.003 V/mm',feedback:'The intercept and slope of the observed change match all three points.'},
+        {text:'Offset change +0.050 V and slope change 0.000 V/mm.',feedback:'A common offset cannot explain the difference between the end deviations.'},
+        {text:'Offset change 0.000 V and slope change +0.004 V/mm.',feedback:'A slope change alone has zero effect at 0 mm.'},
+        {text:'Offset change +0.020 V and slope change −0.003 V/mm.',feedback:'The changes increase with travel, so the slope change must be positive.'},
+        {text:'Offset change +0.020 V and slope change +0.003 V/mm.',feedback:'The intercept and slope of the observed change match all three points.'},
       ],
       hint:'Treat the difference between visits as its own linear function of input.',
       solution:[
@@ -119,10 +119,10 @@ export default {
       prompt:'A report claims a chain of calibration to a stated reference. It includes a certificate for the laboratory standard but lists neither the procedure nor the uncertainty for transferring the value from that standard to the working instrument. What evidence is most directly missing?',
       correct:2,
       options:[
-        {text:'More significant digits in the working instrument readout',feedback:'Display digits give no evidence for the undocumented transfer.'},
-        {text:'A statement that both instruments share the same manufacturer',feedback:'A common supplier does not document the comparison or its uncertainty.'},
-        {text:'A transfer record with test conditions, corrections and uncertainty',feedback:'This closes the missing link between the identified standard and the result.'},
-        {text:'A large number of repeated measurements using the working instrument alone',feedback:'Repeated indications cannot establish agreement with an external reference.'},
+        {text:'A display record showing extra digits on the working instrument.',feedback:'Display digits give no evidence for the undocumented transfer.'},
+        {text:'A supplier record linking both instruments to the same manufacturer.',feedback:'A common supplier does not document the comparison or its uncertainty.'},
+        {text:'A comparison record covering conditions, corrections and uncertainty.',feedback:'This closes the missing link between the identified standard and the result.'},
+        {text:'A repeatability record from multiple trials on the working instrument.',feedback:'Repeated indications cannot establish agreement with an external reference.'},
       ],
       hint:'Trace how a value moves from the named reference to the instrument producing the report.',
       solution:[

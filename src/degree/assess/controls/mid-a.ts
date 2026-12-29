@@ -75,10 +75,10 @@ export default {
       math:String.raw`p(s)=s^3+2s^2+3s+10`,
       correct:1,
       options:[
-        {text:'Zero, because every coefficient is positive',feedback:'Positive coefficients exclude a positive real root but can still admit a conjugate pair with positive real parts.'},
-        {text:'Two, forming a complex conjugate pair',feedback:'The Routh first column has two sign changes and positive coefficients exclude positive real roots.'},
-        {text:'One, because the first column contains one negative entry',feedback:'Count sign changes on entering and leaving the negative entry.'},
-        {text:'Three, because the constant term exceeds the linear coefficient',feedback:'The magnitudes of two coefficients alone do not give a root count.'},
+        {text:'Zero roots',feedback:'Positive coefficients exclude a positive real root but can still admit a conjugate pair with positive real parts.'},
+        {text:'Two roots',feedback:'The Routh first column has two sign changes and positive coefficients exclude positive real roots.'},
+        {text:'One root',feedback:'Count sign changes on entering and leaving the negative entry.'},
+        {text:'Three roots',feedback:'The magnitudes of two coefficients alone do not give a root count.'},
       ],
       hint:'Construct the Routh first column and count consecutive sign changes.',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'A position servo with accurate sensing can apply at most ±18 N. At the target, a spring requires 14 N of holding force. A disturbance adds up to 7 N in the same opposing direction. No other support acts. What follows in the worst case?',
       correct:3,
       options:[
-        {text:'Integral action guarantees exact regulation because the disturbance is constant.',feedback:'Integral action cannot supply more physical force than the actuator permits.'},
-        {text:'Higher proportional gain alone removes the missing force.',feedback:'The command may grow, but the delivered force is capped.'},
-        {text:'The sensor calibration is the limiting factor because the command is static.',feedback:'The supplied sensor is accurate. A static force balance is enough to identify the limit.'},
-        {text:'Holding the target is impossible with a 3 N force deficit.',feedback:'The two opposing loads require more force than the available actuator can supply.'},
+        {text:'The servo holds with 4 N in reserve once the integrator rejects the disturbance.',feedback:'Integral action cannot supply more physical force than the actuator permits.'},
+        {text:'The servo holds with no force in reserve if the position gain is high enough.',feedback:'The command may grow, but the delivered force is capped.'},
+        {text:'The servo holds with 11 N in reserve because the load offsets the spring force.',feedback:'A disturbance in the same opposing direction adds to the required spring force. Write the static balance at the target.'},
+        {text:'The servo falls 3 N short of the force needed to hold position.',feedback:'The two opposing loads require more force than the available actuator can supply.'},
       ],
       hint:'Before selecting gains, set velocity and acceleration to zero and balance forces.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       math:String.raw`\dot x_1=-2x_1+u,\quad\dot x_2=3x_2+u,\quad y=x_1`,
       correct:0,
       options:[
-        {text:'The measured transfer 1/(s + 2) hides an unstable internal mode.',feedback:'The measured coordinate ignores x₂, whose homogeneous response grows like exp(3t).'},
-        {text:'Both driven states contribute poles to the measured transfer.',feedback:'A driven state can be absent from the output if it has no path to that output.'},
-        {text:'The entire model is asymptotically stable because the measured impulse response decays.',feedback:'A single output can conceal growing state motion.'},
-        {text:'The measured transfer is zero because the two input terms cancel.',feedback:'The output directly reads the first state only. There is no subtraction of state responses.'},
+        {text:'The transfer is 1/(s + 2) and the internal dynamics are unstable.',feedback:'The measured coordinate ignores x₂, whose homogeneous response grows like exp(3t).'},
+        {text:'The transfer is 1/[(s + 2)(s − 3)] and the internal dynamics are unstable.',feedback:'A driven state can be absent from the output if it has no path to that output.'},
+        {text:'The transfer is 1/(s + 2) and the internal dynamics are asymptotically stable.',feedback:'A single output can conceal growing state motion.'},
+        {text:'The transfer is 1/[(s + 2)(s + 3)] and the internal dynamics are asymptotically stable.',feedback:'The coefficient +3 produces growth in x₂. The two equations share the same input, but neither state drives the other.'},
       ],
       hint:'Derive the measured transfer and inspect the two homogeneous state equations independently.',
       solution:[

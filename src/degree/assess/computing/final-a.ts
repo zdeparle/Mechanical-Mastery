@@ -29,10 +29,10 @@ export default {
       math:String.raw`\begin{bmatrix}1&1\\0&0.60\end{bmatrix}\begin{bmatrix}L\\R\end{bmatrix}=\begin{bmatrix}200\\150\end{bmatrix}`,
       correct:2,
       options:[
-        {text:'The solution is acceptable if both row residuals vanish.',feedback:'Zero algebraic residual does not guarantee that each contact can deliver its required direction.'},
-        {text:'The matrix is singular since a zero coefficient appears in the moment row.',feedback:'The diagonal entries are both nonzero. The second row determines R before the first determines L.'},
-        {text:'The unique solution demands tension at the left support contact.',feedback:'The moment row requires 250 N at the right. The left force would have to pull down with 50 N.'},
-        {text:'Set the negative reaction to zero and retain the other computed force unchanged.',feedback:'Clipping one reaction without changing the model violates vertical force balance. Reconsider contact or restraint.'},
+        {text:'The two equations balance, so the support arrangement is feasible.',feedback:'Zero algebraic residual does not guarantee that each contact can deliver its required direction.'},
+        {text:'The zero in the moment row makes the support equations singular.',feedback:'The diagonal entries are both nonzero. The second row determines R before the first determines L.'},
+        {text:'The equations require the left support to pull down on the platform.',feedback:'The moment row requires 250 N at the right. The left force would have to pull down with 50 N.'},
+        {text:'The negative reaction can be clipped to zero while retaining the other force.',feedback:'Clipping one reaction without changing the model violates vertical force balance. Reconsider contact or restraint.'},
       ],
       hint:'Solve the moment row first. Then test each recovered reaction against the unilateral contact restriction.',
       solution:[
@@ -79,10 +79,10 @@ export default {
       prompt:'A scanner samples a perfectly quadratic position law x(t) = 2t² + t meters at t = 0, 0.08 and 0.20 s. An implementation calls the slope between the outer points the velocity at the middle observation. How should an independent test interpret that result?',
       correct:0,
       options:[
-        {text:'It equals the exact velocity at 0.10 s and exceeds the exact velocity at 0.08 s by 0.08 m/s.',feedback:'The outer secant is centered at the midpoint of its times. A quadratic has an exactly linear velocity.'},
-        {text:'It equals the velocity at 0.08 s because there is one sample on either side.',feedback:'Equal counts of observations on each side do not establish symmetric timing.'},
-        {text:'It gives the velocity at 0.20 s since the last point determines the total displacement.',feedback:'That would assign an interval average to the endpoint of an accelerating trajectory.'},
-        {text:'It reads low because the early sample has a smaller instantaneous speed.',feedback:'Secant bias depends on time placement and curvature. Here the center of the used interval occurs later.'},
+        {text:'The secant gives v(0.10 s), which is 0.08 m/s above v(0.08 s).',feedback:'The outer secant is centered at the midpoint of its times. A quadratic has an exactly linear velocity.'},
+        {text:'The secant gives v(0.08 s), midway through the sample list.',feedback:'Equal counts of observations on each side do not establish symmetric timing.'},
+        {text:'The secant gives v(0.20 s), the speed at the final observation.',feedback:'That would assign an interval average to the endpoint of an accelerating trajectory.'},
+        {text:'The secant falls below v(0.08 s), pulled down by the early slow motion.',feedback:'Secant bias depends on time placement and curvature. Here the center of the used interval occurs later.'},
       ],
       hint:'Compute the secant explicitly, then compare it with the exact derivative at the middle observation and at the time midpoint.',
       solution:[
@@ -128,10 +128,10 @@ export default {
       prompt:'A load-cell calibration was fitted to twelve reference levels. A separate complete sweep was held back. After inspecting the held-back residuals the analyst used those values to choose one of five polynomial orders. What is the most defensible next step before quoting an independent error estimate for the chosen model?',
       correct:3,
       options:[
-        {text:'Use the held-out error as independent evidence of the winning fit.',feedback:'Those observations affected model selection. The chosen order depends on the errors observed on that sweep.'},
-        {text:'Refit and report the smallest error achieved on all observations as the expected error on new runs.',feedback:'An in-sample error can improve by fitting fluctuations that will not repeat in new data.'},
-        {text:'Subtract the mean residual on the held-back sweep and quote its remaining scatter as independent accuracy.',feedback:'Using that sweep to adjust the offset gives it another role in model development and removes a possible systematic error.'},
-        {text:'Freeze the model and error metric, then evaluate them on a new sweep kept out of tuning.',feedback:'The previous sweep served as validation for the order. A new independent run can assess the frozen choice.'},
+        {text:'Use the sweep that selected the order to report the winning error.',feedback:'Those observations affected model selection. The chosen order depends on the errors observed on that sweep.'},
+        {text:'Use the pooled records to refit the model and report the minimum error.',feedback:'An in-sample error can improve by fitting fluctuations that will not repeat in new data.'},
+        {text:'Use the selection sweep to remove mean bias and report residual scatter.',feedback:'Using that sweep to adjust the offset gives it another role in model development and removes a possible systematic error.'},
+        {text:'Use a fresh sweep to evaluate the fixed model by a prespecified metric.',feedback:'The previous sweep served as validation for the order. A new independent run can assess the frozen choice.'},
       ],
       hint:'Ask whether any decision about the final predictor depended on the observations being advertised as an independent check.',
       solution:[
@@ -177,10 +177,10 @@ export default {
       prompt:'A solver may perform at most 20 updates. The first 19 states after updating all fail the residual test. Update 20 produces a residual exactly equal to the allowed inclusive limit. One implementation declares failure whenever its counter equals 20. What should a corrected implementation report for this run?',
       correct:1,
       options:[
-        {text:'Failure because the update count has reached the limit.',feedback:'The cap permits the twentieth update. There is no reason to discard an acceptable result from it.'},
-        {text:'Success because the twentieth update meets the inclusive test.',feedback:'The final updated state satisfies the inclusive limit. Checking that state distinguishes a valid last step from a capped failure.'},
-        {text:'Success after 19 updates because the comparison should occur before incrementing the counter.',feedback:'The nineteenth updated state was explicitly outside the allowed tolerance. Count completed state changes.'},
-        {text:'One more update is required to demonstrate strict improvement.',feedback:'Equality meets the stated condition and an extra update would exceed the allowed work.'},
+        {text:'Failure after 20 updates. The cap has been reached.',feedback:'The cap permits the twentieth update. There is no reason to discard an acceptable result from it.'},
+        {text:'Success after 20 updates. The last state qualifies.',feedback:'The final updated state satisfies the inclusive limit. Checking that state distinguishes a valid last step from a capped failure.'},
+        {text:'Success after 19 updates. Check before incrementing the count.',feedback:'The nineteenth updated state was explicitly outside the allowed tolerance. Count completed state changes.'},
+        {text:'Undecided after 20 updates. Another improvement is required.',feedback:'Equality meets the stated condition and an extra update would exceed the allowed work.'},
       ],
       hint:'Separate permission for another update from acceptance of the state already reached. Check the comparison at equality.',
       solution:[
@@ -245,10 +245,10 @@ export default {
       prompt:'A controller reports a signed residual of −2 N for x < 3 mm and +1 N for x ≥ 3 mm. Bisection begins at [0, 5] mm. The bracket narrows rapidly and keeps opposite signs at its ends. What result is justified for this exact model?',
       correct:3,
       options:[
-        {text:'The change of sign puts the root at exactly 3 mm.',feedback:'At 3 mm the stated residual is +1 N. Check whether any input actually returns zero.'},
-        {text:'The shrinking bracket drives the midpoint residual to zero.',feedback:'The residual magnitude never falls below one anywhere in this model.'},
-        {text:'Increasing precision will eventually produce a zero.',feedback:'Finite precision is not the cause of this gap in the range. The model is discontinuous.'},
-        {text:'It locates a switch at 3 mm without finding a zero.',feedback:'A sign bracket establishes a root for a continuous residual. Here the two branches leave a jump over zero.'},
+        {text:'The limiting bracket identifies a root at 3 mm.',feedback:'At 3 mm the stated residual is +1 N. Check whether any input actually returns zero.'},
+        {text:'The midpoint residual tends to zero as the interval shrinks.',feedback:'The residual magnitude never falls below one anywhere in this model.'},
+        {text:'Higher numerical precision will produce a zero residual.',feedback:'Finite precision is not the cause of this gap in the range. The model is discontinuous.'},
+        {text:'The limiting bracket locates the jump past zero at 3 mm.',feedback:'A sign bracket establishes a root for a continuous residual. Here the two branches leave a jump over zero.'},
       ],
       hint:'List the set of possible residual values. Compare the assumptions of the sign-change argument with the actual branch definition.',
       solution:[
@@ -294,10 +294,10 @@ export default {
       prompt:'A machine records interval energy in joules for each one-second interval. One corrupted field becomes None. The file still has its original timestamps. During the gap the drive might export or import energy. No bound on the interval power is provided. Which result can the analyst reproduce without introducing a new physical assumption?',
       correct:2,
       options:[
-        {text:'A unique total from replacing the missing value by zero.',feedback:'Zero imposes a no-transfer assumption for the missing interval. The record supplies no such observation.'},
-        {text:'A lower bound equal to the sum of all known entries.',feedback:'The missing interval might have negative energy, which could reduce the total below that subtotal.'},
-        {text:'A signed subtotal for known intervals with the gap identified.',feedback:'The measured contribution remains reproducible. A complete total needs more evidence about the missing interval.'},
-        {text:'An upper bound based on the largest observed neighboring power.',feedback:'Past neighboring readings do not establish a hard maximum for the unobserved interval.'},
+        {text:'Report the recorded sum as the file total, taking the gap as zero.',feedback:'Zero imposes a no-transfer assumption for the missing interval. The record supplies no such observation.'},
+        {text:'Report the recorded sum as a lower bound on the file total.',feedback:'The missing interval might have negative energy, which could reduce the total below that subtotal.'},
+        {text:'Report the signed sum for observed intervals and flag the missing second.',feedback:'The measured contribution remains reproducible. A complete total needs more evidence about the missing interval.'},
+        {text:'Report an upper bound using the larger neighboring power for the gap.',feedback:'Past neighboring readings do not establish a hard maximum for the unobserved interval.'},
       ],
       hint:'Separate a subtotal over the observed domain from the desired total over the complete domain. Determine what limits the missing contribution.',
       solution:[

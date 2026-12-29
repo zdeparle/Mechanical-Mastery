@@ -73,10 +73,10 @@ export default {
       prompt:'Two sorter records carry the same assembly drawing revision. Test photographs show a metal gate in one series and a polymer gate in the other. The proposed claim concerns stopping distance. Which record must be resolved before pooling results?',
       correct:0,
       options:[
-        {text:'Installed gate, mass and drive settings in each series.',feedback:'These define the inertial load and commanded motion behind a stopping-distance result.'},
-        {text:'Only the time at which each copy of the drawing was printed.',feedback:'A print date does not identify installed hardware.'},
-        {text:'The block colors and bin names listed on the demonstration schedule.',feedback:'Classification labels cannot establish the gate dynamics.'},
-        {text:'The number of supervisors who observed each series.',feedback:'Observation count cannot replace the missing article identity.'},
+        {text:'Which gate, mass and drive settings each series used.',feedback:'These define the inertial load and commanded motion behind a stopping-distance result.'},
+        {text:'When each drawing copy for the two series was printed.',feedback:'A print date does not identify installed hardware.'},
+        {text:'Which block colors and bin names each series used.',feedback:'Classification labels cannot establish the gate dynamics.'},
+        {text:'How many supervisors observed each of the two series.',feedback:'Observation count cannot replace the missing article identity.'},
       ],
       hint:'Identify the physical quantities whose change could alter the claimed outcome.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A sorter gate needs replacement after a jam. After a like-for-like replacement, the service plan requires routing and recovery checks before the unit may return to service. Which entry would allow another team to reconstruct that decision?',
       correct:3,
       options:[
-        {text:'The new catalog number and the latest passing demonstration video.',feedback:'These omit the installed identity, failure and recovery evidence.'},
-        {text:'The old run count and a statement that the gate feels smoother.',feedback:'A tactile comparison does not exercise routing and recovery.'},
-        {text:'A revised drawing with the jam record removed after the repair.',feedback:'The failure and original configuration are part of the service history.'},
-        {text:'Unit and gate IDs, jam, repair, check records and decision.',feedback:'That chain links the physical change to the exact evidence supporting renewed service.'},
+        {text:'Catalog number of the replacement and video of the latest successful demonstration.',feedback:'These omit the installed identity, failure and recovery evidence.'},
+        {text:'Prior run count and the technician’s assessment of improved gate smoothness.',feedback:'A tactile comparison does not exercise routing and recovery.'},
+        {text:'Updated assembly drawing with the original jam removed from the service history.',feedback:'The failure and original configuration are part of the service history.'},
+        {text:'Unit and gate identifiers, jam, repair, required checks and return decision.',feedback:'That chain links the physical change to the exact evidence supporting renewed service.'},
       ],
       hint:'Follow the failure record to the decision that returned the same unit to use.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'Three mandatory sorter checks are frozen. Routing and recovery pass on the target build. The guarded clearance interval straddles its minimum, and no concession is allowed. Which release conclusion follows?',
       correct:1,
       options:[
-        {text:'Release on the two successful checks.',feedback:'The three conditions form a conjunction, so votes have no meaning here.'},
-        {text:'Hold release pending evidence that clearance meets its limit.',feedback:'The covered evidence allows values on either side of the required minimum.'},
-        {text:'Report a confirmed clearance failure and discard the passing records.',feedback:'The interval still contains acceptable values. Keep the independent valid evidence.'},
-        {text:'Restrict use to the best observed clearance while retaining the original claim.',feedback:'An observed value cannot replace a minimum bound across the stated scope.'},
+        {text:'Authorize release on the two favorable checks.',feedback:'The three conditions form a conjunction, so votes have no meaning here.'},
+        {text:'Hold release until the clearance limit is demonstrated.',feedback:'The covered evidence allows values on either side of the required minimum.'},
+        {text:'Declare clearance failed and discard the two passing records.',feedback:'The interval still contains acceptable values. Keep the independent valid evidence.'},
+        {text:'Keep the claim but specify the best observed clearance.',feedback:'An observed value cannot replace a minimum bound across the stated scope.'},
       ],
       hint:'Classify each result as demonstrated, contradicted or unresolved before combining them.',
       solution:[
@@ -200,7 +200,7 @@ export default {
     {week:'05',task:{
       kind:'number',
       prompt:'The error envelope of a sorter gate measured from its latest timing edge is 0.9 exp(−8t) mm with t in seconds. Release must wait until the envelope is at most 0.04 mm. The timer can fire up to 7 ms early and its setting uses whole milliseconds. Find the smallest admissible setting.',
-      label:'Timer setting', unit:'ms', value:397, abs:0.0001,
+      label:'Timer setting', unit:'ms', value:397, abs:0, discrete:'milliseconds',
       slips:[
         {value:390,feedback:'The setting must cover possible early firing as well as nominal decay.'},
         {value:396,feedback:'The earliest actual time lies just before the calculated crossing at this setting.'},
@@ -233,10 +233,10 @@ export default {
       prompt:'The sorter pauses with a block between bins. A saved request is valid, but the sensor cannot say whether the block fell into a bin during the hold. Recovery must account for that block, verify any accepted delivery and prevent duplicate acceptance. Which rule meets all three conditions?',
       correct:3,
       options:[
-        {text:'Resend the gate command and count the next completion.',feedback:'A completed action could be repeated with a later block present.'},
-        {text:'Mark the request accepted whenever a prior gate command exists.',feedback:'A command establishes intent. It supplies no evidence of actual delivery.'},
-        {text:'Reset the counter and discard the unresolved identifier.',feedback:'Discarding identity prevents detection of duplicate or missing outcomes.'},
-        {text:'Reconcile the pending ID with the bin and log before accepting once.',feedback:'Physical evidence and a unique commit rule address both delivery and duplication.'},
+        {text:'Reissue the command and credit the next completion to the pending ID.',feedback:'A completed action could be repeated with a later block present.'},
+        {text:'Credit the pending ID if the log shows a prior gate command.',feedback:'A command establishes intent. It supplies no evidence of actual delivery.'},
+        {text:'Discard the pending ID and reset the counter for the next block.',feedback:'Discarding identity prevents detection of duplicate or missing outcomes.'},
+        {text:'Verify delivery against the bin and log before crediting the pending ID once.',feedback:'Physical evidence and a unique commit rule address both delivery and duplication.'},
       ],
       hint:'Consider a power interruption immediately after physical delivery but before recording it.',
       solution:[
@@ -281,10 +281,10 @@ export default {
       prompt:'A sorter gate missed a bin. During repair the team both stiffened its mounting plate and reduced gate speed. The next six runs passed. Which follow-up would best discriminate the plate explanation from the speed explanation?',
       correct:1,
       options:[
-        {text:'Repeat six runs on the combined change and attribute any improvement to stiffness.',feedback:'Both candidate causes still change together.'},
-        {text:'Repeat all four plate and speed combinations under matched loads.',feedback:'The separate and joint interventions can test the predicted mechanism and its consequence.'},
-        {text:'Retire the original assembly and compare the new results with the design target.',feedback:'Performance against a target cannot isolate which intervention mattered.'},
-        {text:'Measure free vibration of the new plate alone and infer the earlier missed-bin count.',feedback:'An isolated mode measurement cannot establish routing under the original conditions.'},
+        {text:'Repeat six combined-change runs and credit any improvement to the plate.',feedback:'Both candidate causes still change together.'},
+        {text:'Compare all four combinations of plate and speed under matched loads.',feedback:'The separate and joint interventions can test the predicted mechanism and its consequence.'},
+        {text:'Compare the new assembly to its target after retiring the original.',feedback:'Performance against a target cannot isolate which intervention mattered.'},
+        {text:'Predict missed bins from free vibration of the new plate alone.',feedback:'An isolated mode measurement cannot establish routing under the original conditions.'},
       ],
       hint:'Look for the two combinations that the existing record never tested.',
       solution:[

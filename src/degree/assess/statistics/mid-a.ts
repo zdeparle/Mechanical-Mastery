@@ -26,10 +26,10 @@ export default {
       prompt:'On a randomly selected work order let A mean a bracket is supplied and B mean a seal is supplied. Records give P(A) = 0.60, P(B) = 0.30 and P(A or B or both) = 0.72. What do these values imply?',
       correct:2,
       options:[
-        {text:'The events are disjoint because the union is below one.',feedback:'Disjoint events would have union probability 0.90. The supplied union is smaller because some orders contain both items.'},
-        {text:'The events are negatively associated because the intersection is smaller than either marginal.',feedback:'Any intersection is at most each marginal. Dependence is tested by comparison with the product of the marginals.'},
-        {text:'The events are independent and can occur together.',feedback:'The intersection is 0.18, exactly the product 0.60 × 0.30.'},
-        {text:'The events are dependent because some orders contain neither item.',feedback:'Independence concerns the intersection and the marginals. The union can be below one.'},
+        {text:'The requests occur on disjoint sets of work orders.',feedback:'Disjoint events would have union probability 0.90. The supplied union is smaller because some orders contain both items.'},
+        {text:'Orders with a bracket have a lower seal rate than other orders.',feedback:'Any intersection is at most each marginal. Dependence is tested by comparison with the product of the marginals.'},
+        {text:'The requests overlap at the rate expected for independent events.',feedback:'The intersection is 0.18, exactly the product 0.60 × 0.30.'},
+        {text:'The orders with neither item indicate dependent requests.',feedback:'Independence concerns the intersection and the marginals. The union can be below one.'},
       ],
       hint:'Recover the joint occurrence probability using the union identity before testing independence.',
       solution:[

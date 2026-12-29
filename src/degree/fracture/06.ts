@@ -46,7 +46,7 @@ export default {
         {text:'Total amplitude is 0.005. Elastic amplitude is 400/200000 = 0.002.'},
         {text:'The difference is 0.003, or 0.30%.'},
       ],check:'The elastic and plastic amplitudes sum to the original 0.50% amplitude.'},
-    {kind:'number',label:'Cycles to endpoint',unit:'count',value:5000,abs:1,slips:[
+    {kind:'number',label:'Cycles to endpoint',unit:'load cycles',value:5000,abs:1,slips:[
         {value:10000,feedback:'That value is the number of reversals. Each complete cycle has two.'},
       ],prompt:'Assume a plastic-dominated calibration εₐ,ₚ = 0.30(2Nf)^−0.5. For εₐ,ₚ = 0.0030, find cycles Nf to the stated endpoint.',hint:'Solve for the number of reversals first.',
       solution:[

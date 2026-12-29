@@ -90,10 +90,10 @@ export default {
       prompt:'A shop’s work orders are either routine or urgent. Within either group, requests for balancing and requests for inspection occur independently. Both requests are more likely on urgent orders, and each group has positive probability. What follows about the requests across all orders?',
       correct:1,
       options:[
-        {text:'They remain independent because independence holds within each group.',feedback:'The two conditional rates move together across order types. Mixing the groups can induce association.'},
-        {text:'They have positive association because both are more common in the same group.',feedback:'For two groups the marginal covariance equals the product of the two positive rate shifts times the product of group shares.'},
-        {text:'They become disjoint once order type is ignored.',feedback:'The urgent class has positive rates for both and independence within class, so it contributes jointly positive probability.'},
-        {text:'The two order classes induce a negative association.',feedback:'The number of types does not set the sign. The conditional rate changes point in the same direction.'},
+        {text:'The requests remain independent when orders are pooled.',feedback:'The two conditional rates move together across order types. Mixing the groups can induce association.'},
+        {text:'The pooled requests show a positive association.',feedback:'For two groups the marginal covariance equals the product of the two positive rate shifts times the product of group shares.'},
+        {text:'The pooled requests become mutually exclusive.',feedback:'The urgent class has positive rates for both and independence within class, so it contributes jointly positive probability.'},
+        {text:'The pooled requests show a negative association.',feedback:'The number of types does not set the sign. The conditional rate changes point in the same direction.'},
       ],
       hint:'Let the urgent share be p and denote the two increases in request probability by positive differences. Expand the joint probability as a mixture.',
       solution:[
@@ -139,10 +139,10 @@ export default {
       prompt:'A study randomly samples eight suppliers from a well-defined large supplier population. Five independently sampled batches from each supplier are measured. The objective is to estimate how much variation comes from supplier to supplier and how much occurs among batches within a supplier. Which model directly addresses that objective?',
       correct:3,
       options:[
-        {text:'A single regression on the numerical supplier label',feedback:'Supplier numbers are identifiers. Their arithmetic order has no measured meaning.'},
-        {text:'A pooled variance of all 40 readings with supplier labels discarded',feedback:'Pooling removes the information needed to separate between-supplier and within-supplier variation.'},
-        {text:'A fixed-effects test treating the eight names as the entire target list',feedback:'This can compare those particular mean responses. The stated goal is a population variance component.'},
-        {text:'A one-way random-effects model with supplier intercepts and within-supplier errors',feedback:'Supplier sampling and repeated independent batches support estimation of separate population components under the model assumptions.'},
+        {text:'Regress the 40 batch readings on the numerical supplier code.',feedback:'Supplier numbers are identifiers. Their arithmetic order has no measured meaning.'},
+        {text:'Estimate one pooled variance from the 40 unlabeled batch readings.',feedback:'Pooling removes the information needed to separate between-supplier and within-supplier variation.'},
+        {text:'Fit eight fixed supplier means and test contrasts among those suppliers.',feedback:'This can compare those particular mean responses. The stated goal is a population variance component.'},
+        {text:'Fit random supplier intercepts with a separate batch error term.',feedback:'Supplier sampling and repeated independent batches support estimation of separate population components under the model assumptions.'},
       ],
       hint:'Distinguish comparison of named means from estimating variability among randomly selected levels.',
       solution:[
@@ -187,10 +187,10 @@ export default {
       prompt:'A two-sided test of zero mean shift yields p = 0.18 at a preplanned 5% significance level. The matching 95% confidence interval is −0.6 to +3.0 mm. Shifts beyond ±1.0 mm matter for the assembly. Which report is justified?',
       correct:2,
       options:[
-        {text:'The probability of a zero shift is 18%.',feedback:'A p-value is computed assuming the null. It is not a posterior probability of the null hypothesis.'},
-        {text:'The two conditions are equivalent within ±1.0 mm because the interval contains zero.',feedback:'The interval also contains shifts larger than the positive practical limit. Equivalence needs evidence within the chosen bounds.'},
-        {text:'This test does not reject zero, and the data still allow a practically important positive shift.',feedback:'Zero lies in the interval and the upper end exceeds 1.0 mm. Both statements can hold together.'},
-        {text:'The mean shift exceeds 1.0 mm because the interval extends to 3.0 mm.',feedback:'The interval also includes zero and smaller positive shifts. It cannot establish that the threshold was crossed.'},
+        {text:'The p-value assigns an 18% probability to zero shift.',feedback:'A p-value is computed assuming the null. It is not a posterior probability of the null hypothesis.'},
+        {text:'The interval includes zero and establishes equivalence within ±1.0 mm.',feedback:'The interval also contains shifts larger than the positive practical limit. Equivalence needs evidence within the chosen bounds.'},
+        {text:'The interval includes both zero and shifts above +1.0 mm.',feedback:'Zero lies in the interval and the upper end exceeds 1.0 mm. Both statements can hold together.'},
+        {text:'The upper endpoint establishes a shift above 1.0 mm.',feedback:'The interval also includes zero and smaller positive shifts. It cannot establish that the threshold was crossed.'},
       ],
       hint:'Check the interval against the point null and then against both edges of the practical tolerance.',
       solution:[
@@ -234,10 +234,10 @@ export default {
       prompt:'An accelerometer outputs 20,000 readings from a single short record. Neighboring values have strong positive autocorrelation and a slow drift is visible. An analyst quotes the sample standard deviation divided by √20000 as the uncertainty of a long-run process mean. What is the main problem?',
       correct:0,
       options:[
-        {text:'Dependence and drift can invalidate the independent, common-mean calculation.',feedback:'The covariance of nearby readings can inflate mean uncertainty. Drift also challenges whether this record represents the target mean.'},
-        {text:'The formula is exact once the record contains more than a thousand readings.',feedback:'Large raw sample size does not establish independence or stationarity.'},
-        {text:'Use 20 000 as the divisor of the standard deviation.',feedback:'For independent readings variance divides by the count. A standard deviation uses its square root. Neither removes positive covariance.'},
-        {text:'Sorting the record before computing its mean would remove the dependence.',feedback:'A reordering leaves the mean and spread unchanged. Sorting would discard the evidence in time order.'},
+        {text:'The calculation assumes independent readings with a common mean.',feedback:'The covariance of nearby readings can inflate mean uncertainty. Drift also challenges whether this record represents the target mean.'},
+        {text:'The record exceeds 1000 readings, making the calculation exact.',feedback:'Large raw sample size does not establish independence or stationarity.'},
+        {text:'The calculation should divide the standard deviation by 20 000.',feedback:'For independent readings variance divides by the count. A standard deviation uses its square root. Neither removes positive covariance.'},
+        {text:'The record needs sorting before averaging to remove the correlation.',feedback:'A reordering leaves the mean and spread unchanged. Sorting would discard the evidence in time order.'},
       ],
       hint:'Write the variance of a sum including the covariance terms. Then consider what the slow drift says about the sampling period.',
       solution:[
@@ -298,10 +298,10 @@ export default {
       prompt:'A regression team repeatedly compares candidate models on a reserved validation set and selects the one with the lowest validation error. It then advertises that same error as an independent estimate of the selected model’s future performance. What is the most defensible next step?',
       correct:2,
       options:[
-        {text:'Claim independence on the basis that the cases were excluded from coefficient fitting.',feedback:'Model choice also uses outcome data. Repeated comparison makes the chosen model depend on these cases.'},
-        {text:'Refit every candidate to the validation set before comparing their errors there.',feedback:'Evaluation on cases used for fitting adds another source of optimism.'},
-        {text:'Evaluate the frozen procedure on new representative cases.',feedback:'A separate assessment set protects the performance estimate from the earlier selection decisions.'},
-        {text:'Report only the training residual mean because it is exactly reproducible.',feedback:'Training residual means can be constrained by the fitting equations and do not measure future predictive accuracy.'},
+        {text:'Use the validation error since coefficient fitting excluded those cases.',feedback:'Model choice also uses outcome data. Repeated comparison makes the chosen model depend on these cases.'},
+        {text:'Refit the candidates on the validation cases and compare errors there.',feedback:'Evaluation on cases used for fitting adds another source of optimism.'},
+        {text:'Freeze the selected procedure and test it on new representative cases.',feedback:'A separate assessment set protects the performance estimate from the earlier selection decisions.'},
+        {text:'Use the training residual mean since the original fit reproduces it.',feedback:'Training residual means can be constrained by the fitting equations and do not measure future predictive accuracy.'},
       ],
       hint:'Trace every decision that used the reserved outcomes, including choices between predictors and transformations.',
       solution:[

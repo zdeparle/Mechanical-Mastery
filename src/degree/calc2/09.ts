@@ -83,6 +83,13 @@ export default {
           text: 'For 0 < e < 1 the locus is an ellipse. At e = 1 it is a parabola. For e > 1 it is a hyperbola, and the side restriction matters. The other side requires the corresponding absolute distance to the directrix.',
         },
         {
+          text: 'Work backward from two measurements. An ellipse with this orientation has radius 2 cm at angle zero and 6 cm at angle π. At those angles the cosine is +1 and −1. Both equations must describe the same numerator ed.',
+          math: String.raw`2(1+e)=6(1-e),\qquad e=\tfrac12`,
+        },
+        {
+          text: 'With lengths in centimeters, ed = 3, so the directrix is x = 6. At angle π/2 the predicted radius is 3 cm. That third reading would test the inferred model. The point there is 6 cm from the directrix and 3 cm from the focus.',
+        },
+        {
           text: 'Use only directions with positive denominator in this representation. A denominator tending to zero signals unbounded distance. Check that the computed point lies on the assumed side of the line.',
         },
       ],

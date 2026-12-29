@@ -38,7 +38,7 @@ export default {
     num('A sensor is rated 2.5 mV/V at 600 N. With 4.0 V excitation and zero offset, find the differential voltage at 450 N. Assume linear response.','Differential voltage','mV',7.5,.001,'Find rated output, then apply the load fraction.',[
       t('Rated output is 10 mV. Three quarters of rated force gives 7.50 mV.')],
       'The units mV/V cancel one factor of excitation voltage.',[[10,'That is the rated output. Scale it by the applied load fraction.']]),
-    num('Differential input can range from −10 to +10 mV including all errors. The output reference is 1.50 V. The usable interval is 0.15 to 3.10 V. Find the largest positive gain that stays inside both ends.','Gain','',135,.005,'Compute the available swing on each side of the reference.',[
+    num('Differential input can range from −10 to +10 mV including all errors. The output reference is 1.50 V. The usable interval is 0.15 to 3.10 V. Find the largest positive gain that stays inside both ends.','Gain','V/V',135,.005,'Compute the available swing on each side of the reference.',[
       t('The negative side permits 1.35 V and the positive side permits 1.60 V. The stricter quotient is 1.35/0.010 = 135.')],
       'At gain 135 the high output reaches just 2.85 V.',[[160,'The return stroke would fall below the low limit.']]),
     num('An increasing-force calibration gives 0.40 V at 100 N and 2.40 V at 900 N. Find the force indicated by 1.20 V under a linear calibration.','Indicated force','N',420,.05,'Measure the fraction of voltage span above the lower reference.',[

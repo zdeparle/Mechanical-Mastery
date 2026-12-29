@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -54,7 +55,7 @@ export default {
       ],
       check:'The squared length 35² + 8² equals 27.4² + 23.2² when the traction is resolved in the seam basis.',
     }},
-    {week:'11',task:{
+    {week:'11',task:reported({
       kind:'number',
       prompt:'Three strain grids at 0°, −45° and 90° from x read +420, +370 and −80 microstrain. The axes are right-handed with positive angle counterclockwise in the plane. What is the engineering shear strain γxy? A common additive offset may be present in all three readings.',
       label:'Engineering shear strain', unit:'με', value:-400, abs:0.8,
@@ -68,7 +69,7 @@ export default {
         {text:'Subtract twice the diagonal reading from the sum of the two axial readings. The coefficient sum of any offset is zero.',math:String.raw`\gamma_{xy}=420-80-2(370)=-400\ \mu\varepsilon`},
       ],
       check:'A diagonal grid at +45° with the same offset would read −30 microstrain. The difference of the diagonal readings is −400 microstrain.',
-    }},
+    },'length ratio')},
     {week:'01',task:{
       kind:'choice',
       prompt:'A tensile strip contains a small transverse through-hole. A report multiplies a tabulated concentration factor based on gross section stress by the larger net section stress. Both nominal stresses refer to the same load. How should the report be interpreted in the stated linear elastic model?',
@@ -170,10 +171,10 @@ export default {
       prompt:'Two straight elastic ties start stress-free between rigid parallel plates. The plates can translate axially while staying parallel. A would expand more freely than B during uniform heating. There is no external axial resultant. Both ties can carry compression without buckling. What follows?',
       correct:0,
       options:[
-        {text:'A compresses mechanically, B stretches mechanically, and their forces are equal and opposite.',feedback:'The shared extension falls between the two free extensions. Axial equilibrium forces the two internal resultants to cancel.'},
-        {text:'Both carry zero force because the plates can translate freely.',feedback:'The common separation cannot realize two different free extensions at once.'},
-        {text:'A stretches mechanically, B compresses mechanically, and their stresses have equal magnitudes.',feedback:'A grows more when released. The bond constraint reduces that growth. Equal forces would also require equal areas to imply equal stresses.'},
-        {text:'Both compress mechanically by the same strain because the plates prevent rotation.',feedback:'Preventing relative rotation prescribes the same total extension. Thermal strains differ and net compression would need a reaction.'},
+        {text:'A is in compression and B in tension, at equal force magnitudes.',feedback:'The shared extension falls between the two free extensions. Axial equilibrium forces the two internal resultants to cancel.'},
+        {text:'A and B are unloaded because the plates can move apart.',feedback:'The common separation cannot realize two different free extensions at once.'},
+        {text:'A is in tension and B in compression, at equal stress magnitudes.',feedback:'A grows more when released. The bond constraint reduces that growth. Equal forces would also require equal areas to imply equal stresses.'},
+        {text:'A and B develop the same compressive strain as the plates stay parallel.',feedback:'Preventing relative rotation prescribes the same total extension. Thermal strains differ and net compression would need a reaction.'},
       ],
       hint:'Represent each force as stiffness times common extension minus free growth. Use a zero force sum.',
       solution:[
@@ -187,10 +188,10 @@ export default {
       prompt:'A straight beam has a perfectly joined change in flexural rigidity from EI on the left to 3EI on the right. A concentrated downward force acts exactly there. The internal moment is nonzero and no external couple is applied at the junction. In Euler–Bernoulli theory, which change occurs across it?',
       correct:3,
       options:[
-        {text:'Rotation jumps and curvature stays continuous.',feedback:'The connection has no hinge or break in the tangent. A jump in rigidity affects curvature at fixed moment.'},
-        {text:'Moment jumps and both displacement and rotation jump.',feedback:'A point force gives a shear jump. A moment jump would need a concentrated couple.'},
-        {text:'Shear stays continuous and curvature triples.',feedback:'The force changes shear. Higher rigidity reduces curvature under the same moment.'},
-        {text:'Shear jumps, slope stays continuous and curvature scales by 1/3.',feedback:'Force equilibrium gives the shear jump. Moment continuity and the change in rigidity set the curvature ratio.'},
+        {text:'Rotation jumps. The two curvatures match.',feedback:'The connection has no hinge or break in the tangent. A jump in rigidity affects curvature at fixed moment.'},
+        {text:'Moment jumps. Displacement and rotation both jump.',feedback:'A point force gives a shear jump. A moment jump would need a concentrated couple.'},
+        {text:'Shear is continuous. Curvature on the right is triple that on the left.',feedback:'The force changes shear. Higher rigidity reduces curvature under the same moment.'},
+        {text:'Shear jumps. Slope is continuous. Curvature on the right is a third of that on the left.',feedback:'The point force makes shear jump. The intact beam keeps a common slope and moment. Tripling EI takes curvature on the right to one third of the left value.'},
       ],
       hint:'Write local equilibrium for a vanishingly short part around the change. Apply the moment–curvature law on each side.',
       solution:[
@@ -236,10 +237,10 @@ export default {
       prompt:'At a point in a thin sheet under plane stress the in-plane principal stresses are +135 and +45 MPa. Which pair gives peak in-plane shear magnitude followed by maximum shear magnitude over all plane orientations?',
       correct:2,
       options:[
-        {text:'45 MPa and 45 MPa',feedback:'The free thickness direction adds a third principal stress of zero below both in-plane values.'},
-        {text:'90 MPa and 135 MPa',feedback:'These are principal differences. Maximum shear magnitudes are half the corresponding differences.'},
-        {text:'45 MPa and 67.5 MPa',feedback:'The in-plane range is 90 MPa. Including the zero thickness stress increases the largest principal difference to 135 MPa.'},
-        {text:'67.5 MPa and 90 MPa',feedback:'The in-plane extremes are both positive. Neither the thickness direction nor the in-plane mean defines their difference.'},
+        {text:'In-plane 45 MPa, overall 45 MPa',feedback:'The free thickness direction adds a third principal stress of zero below both in-plane values.'},
+        {text:'In-plane 90 MPa, overall 135 MPa',feedback:'These are principal differences. Maximum shear magnitudes are half the corresponding differences.'},
+        {text:'In-plane 45 MPa, overall 67.5 MPa',feedback:'The in-plane range is 90 MPa. Including the zero thickness stress increases the largest principal difference to 135 MPa.'},
+        {text:'In-plane 67.5 MPa, overall 90 MPa',feedback:'The in-plane extremes are both positive. Neither the thickness direction nor the in-plane mean defines their difference.'},
       ],
       hint:'List all three principal stresses, including the value required by the traction-free faces.',
       solution:[
@@ -285,10 +286,10 @@ export default {
       prompt:'A beam seam carries a positive shear flow that increases steadily along the beam. A calculation assigns each connector the flow at its own station times the tributary pitch. For a linearly increasing flow and an interior connector exactly centered between the two tributary boundaries, how does this estimate compare with integrating the flow?',
       correct:1,
       options:[
-        {text:'It underestimates the load contributed by the interval ahead.',feedback:'The region behind the connector has an equal reduction when the profile is linear and the interval symmetric.'},
-        {text:'It is exact because the station flow equals the interval mean.',feedback:'The varying part is odd about the connector and integrates to zero over the symmetric interval.'},
-        {text:'It is too large because the connector also carries load from the preceding interval.',feedback:'The assigned tributary region already accounts for both sides. Counting a previous interval would double count force.'},
-        {text:'Its error can only be assessed after specifying seam width.',feedback:'Shear flow already represents total force per unit length. Width would be needed to recover stress.'},
+        {text:'The full load is underestimated because the flow rises ahead of the connector.',feedback:'The station value underestimates the contribution ahead. It overestimates the contribution behind by the same amount for this linear profile.'},
+        {text:'The estimate is exact because the station flow equals the mean over the pitch.',feedback:'The varying part is odd about the connector and integrates to zero over the symmetric interval.'},
+        {text:'The full load is overestimated because the estimate includes flow behind the connector.',feedback:'The assigned region extends to both sides. The higher flow ahead of the connector offsets the lower flow behind it.'},
+        {text:'The error in the full load depends on the width of the seam.',feedback:'Shear flow already represents total force per unit length. Width would be needed to recover stress.'},
       ],
       hint:'Center a local coordinate at the connector. Integrate a constant plus a linear term between equal and opposite limits.',
       solution:[

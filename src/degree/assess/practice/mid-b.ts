@@ -9,10 +9,10 @@ export default {
       prompt:'A project needs 900 accepted castings this term. Route A costs 12 USD per start with 75% accepted and capacity of 1100 starts. Route B costs 16 USD per start with 90% accepted and capacity of 1050 starts. Use these yields as deterministic planning ratios. No supplemental supply, rework or overtime is available. Which decision respects the requirement?',
       correct:3,
       options:[
-        {text:'Select A because it has the lower cost per start.',feedback:'An inexpensive start is useful only if enough starts can produce the required accepted quantity.'},
-        {text:'Treat A and B as equal because both have more than 900 start slots.',feedback:'Accepted quantity is lower than start capacity on both routes.'},
-        {text:'Reject both routes because neither has 1200 start slots.',feedback:'The required starts depend on route yield. B needs fewer starts than A.'},
-        {text:'Retain B alone because it can deliver 900 accepted pieces within capacity.',feedback:'B needs 1000 starts. A would need 1200, exceeding its available 1100.'},
+        {text:'Select A for its lower cost per start.',feedback:'An inexpensive start is useful only if enough starts can produce the required accepted quantity.'},
+        {text:'Retain both routes using their available start slots.',feedback:'Accepted quantity is lower than start capacity on both routes.'},
+        {text:'Reject both routes against a requirement of 1200 starts.',feedback:'The required starts depend on route yield. B needs fewer starts than A.'},
+        {text:'Select B using the yield-adjusted requirement for starts.',feedback:'B needs 1000 starts. A would need 1200, exceeding its available 1100.'},
       ],
       hint:'Divide the service quantity by each yield and compare with the corresponding start capacity.',
       solution:[
@@ -89,10 +89,10 @@ export default {
       prompt:'Parts cost 80 USD each in year-zero purchasing power and are expected to stay at that real price. Quantities are specified separately. Which pair of forecasts and rates is internally consistent when the general price index rises by 3% annually?',
       correct:2,
       options:[
-        {text:'Hold price at 80 in every year and discount using the money rate with inflation included.',feedback:'This mixes a constant-price forecast with a rate for payment-year dollars.'},
-        {text:'Escalate price by 3% annually and discount using a real rate.',feedback:'This includes inflation in the payments but leaves it out of the accumulation factor.'},
-        {text:'Hold price at 80 in constant dollars and discount with the corresponding real rate.',feedback:'Both the quantities valued and the discount factor then refer to year-zero purchasing power.'},
-        {text:'Escalate price by 3% and add three percentage points to the money discount rate again.',feedback:'The money rate already includes general inflation under the stated convention.'},
+        {text:'Hold price at 80 USD and apply the money rate.',feedback:'This mixes a constant-price forecast with a rate for payment-year dollars.'},
+        {text:'Raise price 3% annually and apply the real rate.',feedback:'This includes inflation in the payments but leaves it out of the accumulation factor.'},
+        {text:'Hold price at 80 USD and apply the real rate.',feedback:'Both the quantities valued and the discount factor then refer to year-zero purchasing power.'},
+        {text:'Raise price 3% annually and apply the money rate plus three percentage points.',feedback:'The money rate already includes general inflation under the stated convention.'},
       ],
       hint:'Ask whether both the price forecast and rate include the same price-index growth.',
       solution:[
@@ -136,10 +136,10 @@ export default {
       prompt:'A spreadsheet reports a division by zero for a four-year geometric payment series whose escalation and discount are both exactly 6% per year. First payment is 1060 USD at year 1. What is the correct present cost?',
       correct:1,
       options:[
-        {text:'0 USD because equal percentages cancel the payments.',feedback:'Equal growth factors cancel each other, leaving a finite discounted cost for every payment.'},
-        {text:'4000 USD because each dated payment has a present value of 1000 USD.',feedback:'The first payment discounts to 1000 USD and each later ratio of growth to discount equals one.'},
-        {text:'4240 USD because the first annual invoice can be repeated four times without discount.',feedback:'Escalation starts after the first payment. One factor of 1.06 remains in the denominator.'},
-        {text:'An unbounded cost because the geometric-series denominator vanishes.',feedback:'There are only four finite terms. Evaluate them directly at the limiting rate.'},
+        {text:'Cost of 0 USD',feedback:'Equal growth factors cancel each other, leaving a finite discounted cost for every payment.'},
+        {text:'Cost of 4000 USD',feedback:'The first payment discounts to 1000 USD and each later ratio of growth to discount equals one.'},
+        {text:'Cost of 4240 USD',feedback:'Escalation starts after the first payment. One factor of 1.06 remains in the denominator.'},
+        {text:'No finite cost',feedback:'There are only four finite terms. Evaluate them directly at the limiting rate.'},
       ],
       hint:'Write the payment and discount exponents for a single general year.',
       solution:[

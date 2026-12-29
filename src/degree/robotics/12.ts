@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -39,13 +40,13 @@ export default {
       ],check:'At the softer setting the robot deflects 1.0 mm and the surface 0.5 mm under 30 N. Their sum recovers the imposed overlap.'},
   ],
   practice:[
-    {kind:'number',label:'Normalized derivative gain',unit:'s⁻¹',value:18,abs:0.01,slips:[
+    reported({kind:'number',label:'Normalized derivative gain',unit:'s⁻¹',value:18,abs:0.01,slips:[
         {value:9,feedback:'The damping term includes twice the damping ratio times natural angular frequency.'},
       ],prompt:'Use the acceleration-form tracking law with ωₙ = 12 rad/s and ζ = 0.75. Find Kd in inverse seconds.',hint:'Match the coefficient of the first derivative of error to the standard second-order equation.',
       solution:[
         {text:'The derivative coefficient is 2ζωₙ.'},
         {text:'It equals 2(0.75)(12) = 18 per second.'},
-      ],check:'Multiplying this by rate error gives acceleration, as required inside the acceleration command.'},
+      ],check:'Multiplying this by rate error gives acceleration, as required inside the acceleration command.'},'nonperiodic rate'),
     {kind:'number',label:'Static contact force',unit:'N',value:24,abs:0.02,slips:[
         {value:36,feedback:'This assigns the full displacement to the environment and ignores robot compliance.'},
       ],prompt:'A robot of stiffness 80 N/mm and a contact of stiffness 40 N/mm experience 0.90 mm commanded overlap. Find the ideal static normal force.',hint:'Use the two elastic deflections whose sum equals the overlap.',

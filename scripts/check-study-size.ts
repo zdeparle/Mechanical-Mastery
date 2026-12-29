@@ -11,6 +11,7 @@ import {batchLimit,maxBody} from '../src/account/protocol'
 import {synchronize,validateBatch,type Journal} from '../server/sync'
 import {weeks} from '../src/degree/editions'
 import {workbookKey,problemKey} from '../src/degree/mark'
+import {sheetKey,earlierSheetKeys} from '../src/degree/review/plan'
 import {firstKey} from '../src/degree/first'
 import {investigations} from '../src/degree/investigations'
 import {labKey} from '../src/degree/labs/record'
@@ -57,7 +58,8 @@ for(const row of weeks){
   add(copyKey(row),{text:first,reviewed:false})
   add(workbookKey(row.course,row.id,'notes'),first.slice(0,700)+prose(500))
   add(workbookKey(row.course,row.id,'review'),true)
-  add(workbookKey(row.course,row.id,'sheet-note'),prose(540))
+  add(sheetKey(row.course,row.id,'note'),prose(540))
+  for(const old of earlierSheetKeys(row.course,row.id))add(old,prose(540))
   add(workbookKey(row.course,row.id,'sheet-mark'),true)
 }
 for(const item of byLesson.values())for(const phase of ['start','pause'] as const){

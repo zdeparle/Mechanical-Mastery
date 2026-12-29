@@ -9,8 +9,10 @@ export default [
     quantities: [[-2*3*.2*.1,-.12],[-2*(-3)*.2*.1,.12]]},
   {week: '04', rationale: 'Recompute both ratios from the individual capacitances. A common added charge-storage path cancels in the numerator only.',
     quantities: [[(15-9)/(15+9),.25],[(18-12)/(18+12),.2],[18-12,6]]},
-  {week: '05', rationale: 'Hold current and resistivity fixed while reducing area. Power per length scales as inverse area and volumetric production as inverse squared area.',
-    quantities: [[1/.5,2],[1/.5**2,4]]},
+  {
+    week: "05", rationale: "Eliminating the coefficient leaves the intercept at zero current. The third rise follows from the difference of squares.",
+    quantities: [[(4*24.4-25.6)/3,24],[25.6+(9-4)*(25.6-24.4)/(4-1),27.6]],
+  },
   {week: '06', rationale: 'The difference of two successive terms of an exponential progression has the same common ratio as the original deviation.',
     quantities: [[(2.8-2.2)/(2.2-1),.5],[(2.8-2.2)*.5,.30]]},
   {week: '07', rationale: 'Separate the odd and even parts of the measured voltage. Reassemble each reading with its proper sign.',
@@ -21,12 +23,16 @@ export default [
     quantities: [[-.5*2+(1/3)*3,0]]},
   {week: '10', rationale: 'The sum of reactances factors as (ω₁ + ω₂)[L − 1/(ω₁ω₂C)]. Test normalized L and C.',
     quantities: [[(.5-1/.5)+(2-1/2),0],[.5*2,1]]},
-  {week: '11', rationale: 'Use energy divided by wave speed for the incident impulse. The return pulse contributes an equal and opposite outgoing momentum.',
-    quantities: [[.90e-3/3e8*1e12,3],[2*.90e-3/3e8*1e12,6]]},
+  {
+    week: "11", rationale: "The outgoing tangential momentum equals the incoming value. The normal component changes sign, and the incident ray bundle shrinks in proportion to the projected area.",
+    quantities: [[Math.cos(Math.PI/4)**2,0.5],[Math.cos(Math.PI/4),1/Math.sqrt(2)]],
+  },
   {week: '12', rationale: 'At a four-focal-length spacing the discriminant vanishes. Exchanging object and image distances inverts the absolute magnification.',
     quantities: [[4**2-4*4,0],[-2/2,-1],[(3/5)*(5/3),1]]},
   {week: '13', rationale: 'Use the coherent field amplitudes to compute both extrema independently. Their normalized difference determines visibility.',
     quantities: [[(Math.sqrt(4)+1)**2,9],[(Math.sqrt(4)-1)**2,1],[(9-1)/(9+1),.8]]},
-  {week: '14', rationale: 'One period supplies four equal increments. Multiplying the increment by admissible edge frequency gives speed in consistent length units.',
-    quantities: [[32/4,8],[32e-6/4*25000,.20],[16e-6/4*25000,.10]]},
+  {
+    week: "14", rationale: "On the four-state cycle the endpoint is opposite the start. Advancing two steps or retreating two steps reaches that endpoint. Moving one step each way gives zero net motion.",
+    quantities: [[(1+2)%4,3],[(1-2+4)%4,3],[36*2/4,18],[-36*2/4,-18]],
+  },
 ] satisfies Review[]

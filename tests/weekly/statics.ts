@@ -40,6 +40,9 @@ export const oracles:Record<string,()=>Record<number,number>>={
    return {1:.1*(80+50),2:300*.38-300*.5,4:100*.10*cos(atan2(4,3))}
  },
  '04':()=>{
+   const moment=(down:number)=>-.4*down-60*.2
+   near(root(moment,-60,0),-30);near(moment(30),-24)
+   near(.4*30-60*.2,0)
    const R=(x:number,h:number)=>(.96+1.6*x+h)/2.4
    near(R(.4,-.4),.5);near(R(3.2,.4),2.7)
    near(root(x=>R(x,.4)-2.55,2,3.2),2.975)

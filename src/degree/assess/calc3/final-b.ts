@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -78,10 +79,10 @@ export default {
       math:String.raw`\mathbf F(x,y)=(2xy+e^x,\ ax^2+\cos y)`,
       correct:3,
       options:[
-        {text:'a = 0 because the y component should have no x dependence.',feedback:'The x component depends on y. The other cross partial must match that dependence.'},
-        {text:'a = 2 to copy the coefficient of xy.',feedback:'Differentiating x² introduces its own factor of two. Compare the cross partials after differentiation.'},
-        {text:'No value since the exponential and cosine terms are different.',feedback:'The exponential depends only on x and the cosine only on y. Neither survives the relevant cross derivative.'},
-        {text:'a = 1 because the required cross derivatives agree.',feedback:'Differentiating this scalar in x and y reproduces both force components with a = 1.'},
+        {text:'a = 0',feedback:'The x component depends on y. The other cross partial must match that dependence.'},
+        {text:'a = 2',feedback:'Differentiating x² introduces its own factor of two. Compare the cross partials after differentiation.'},
+        {text:'No such a',feedback:'The exponential depends only on x and the cosine only on y. Neither survives the relevant cross derivative.'},
+        {text:'a = 1',feedback:'Differentiating this scalar in x and y reproduces both force components with a = 1.'},
       ],
       hint:'Take the two cross partials and require equality at every point of the plane. Check the domain condition.',
       solution:[
@@ -206,7 +207,7 @@ export default {
       ],
       check:'At the outermost cone angle the radial limit is 2√2. The contact circle then has radius 2 and height 2, consistent with the shifted sphere.',
     }},
-    {week:'05',task:{
+    {week:'05',task:reported({
       kind:'number',
       prompt:'A moving point lies on both smooth surfaces shown and currently passes through (1, 1, 1). The coordinates are dimensionless and x increases at 0.300 per second. Determine the signed rate of change of its z coordinate. Use the two constraints simultaneously.',
       math:String.raw`x^2+y^2+z^2=3,\qquad 2x-y+3z=4`,
@@ -222,7 +223,7 @@ export default {
         {text:'Add the equations to remove the y rate.',math:String.raw`4\dot z=-0.900\quad\Rightarrow\quad\dot z=-0.225\ \mathrm{s^{-1}}`},
       ],
       check:'The y rate is −0.075 per second. The recovered velocity is parallel to (4, −1, −3), the cross product direction of the two normals.',
-    }},
+    },'nonperiodic rate')},
     {week:'09',task:{
       kind:'number',
       prompt:'An affine map sends the triangular parameter region u ≥ 0, v ≥ 0, u + v ≤ 1 to a physical region D. Evaluate the integral over D. Both coordinates are dimensionless.',
@@ -280,10 +281,10 @@ export default {
       prompt:'A project requires maximizing the smooth objective f(x, y) = xy over nonnegative x and y with x + y strictly less than 2. Which conclusion correctly accounts for the boundary condition?',
       correct:2,
       options:[
-        {text:'The maximum is 1 at (1, 1).',feedback:'The equality x + y = 2 is excluded. Check feasibility before accepting the boundary candidate.'},
-        {text:'The maximum is 0 at the origin because it is the only stationary point.',feedback:'A feasible point such as (0.5, 0.5) already gives a positive product.'},
-        {text:'The supremum is 1 and no feasible point attains it.',feedback:'Equal coordinates approaching 1 from below approach the bound. Strict feasibility prevents equality.'},
-        {text:'The objective is unbounded above because the region is not closed.',feedback:'The region is bounded and both coordinates remain below 2. Openness need not imply unlimited objective values.'},
+        {text:'The largest product is 1, attained at (1, 1).',feedback:'The equality x + y = 2 is excluded. Check feasibility before accepting the boundary candidate.'},
+        {text:'The largest product is 0, attained at the origin.',feedback:'A feasible point such as (0.5, 0.5) already gives a positive product.'},
+        {text:'The products approach a supremum of 1 but never attain it.',feedback:'Equal coordinates approaching 1 from below approach the bound. Strict feasibility prevents equality.'},
+        {text:'The products have no finite upper bound on this region.',feedback:'The region is bounded and both coordinates remain below 2. Openness need not imply unlimited objective values.'},
       ],
       hint:'Bound the product using the coordinate sum. Distinguish an attainable value from a limit along feasible points.',
       solution:[

@@ -74,10 +74,10 @@ export default {
       prompt:'An electric heating peak and a process cooling peak each last one hour. Only separate load-duration curves are available. A proposal sizes simultaneous heat recovery from those peak values. Which additional information matters most before accepting the credit?',
       correct:1,
       options:[
-        {text:'The combined number of peak hours on the two sorted curves.',feedback:'The durations are already known. They do not show whether the peaks occur in the same hour.'},
-        {text:'Time-matched loads and temperatures, with storage limits.',feedback:'Recovery needs overlap or feasible storage, plus a temperature path that can serve the load.'},
-        {text:'The average of the two peak powers.',feedback:'The average does not describe coincidence or which temperature level is available.'},
-        {text:'A finer subdivision of each sorted curve without restoring timestamps.',feedback:'Additional sorted values still lose the pairing between loads at a given instant.'},
+        {text:'The sum of the two peak durations from the sorted records',feedback:'The durations are already known. They do not show whether the peaks occur in the same hour.'},
+        {text:'Paired duty and temperature histories with storage limits',feedback:'Recovery needs overlap or feasible storage, plus a temperature path that can serve the load.'},
+        {text:'The mean of the two peak duties over their peak intervals',feedback:'The average does not describe coincidence or which temperature level is available.'},
+        {text:'Separate duration curves with finer resolution in each high-load region',feedback:'Additional sorted values still lose the pairing between loads at a given instant.'},
       ],
       hint:'Check what must be true in one operating interval for recovered energy to change a purchase.',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'A water loop must maintain 60 kPa across its remote terminal. Other pressure losses scale as flow squared and equal 120 kPa at nominal flow. Assume constant wire-to-water efficiency. At half nominal flow, what fraction of the original pump electrical power is required?',
       correct:2,
       options:[
-        {text:'One eighth, using a cubic power law for the entire loop.',feedback:'Only the flow-dependent pressure component obeys this cubic power scaling.'},
-        {text:'One half, because the terminal pressure stays fixed.',feedback:'The terminal contribution stays fixed in pressure, but the pipe losses fall with flow.'},
-        {text:'One quarter, because both total pressure rise and flow halve.',feedback:'The fixed terminal term and reduced pipe losses give a pressure ratio of one half.'},
-        {text:'Three quarters, because the total pressure falls by only the lost pipe component.',feedback:'Power depends on both pressure and volume flow. They change together.'},
+        {text:'One eighth',feedback:'Only the flow-dependent pressure component obeys this cubic power scaling.'},
+        {text:'One half',feedback:'The terminal contribution stays fixed in pressure, but the pipe losses fall with flow.'},
+        {text:'One quarter',feedback:'The fixed terminal term and reduced pipe losses give a pressure ratio of one half.'},
+        {text:'Three quarters',feedback:'Power depends on both pressure and volume flow. They change together.'},
       ],
       hint:'Reconstruct the required pressure at the reduced flow before comparing power.',
       solution:[
@@ -154,10 +154,10 @@ export default {
       prompt:'A campus design report says a proposed heat pump can meet the total annual heat demand. Its outlet limit is 58 °C. Space heating requires 50 °C, while a separate laboratory water circuit must receive 70 °C. No booster, mixing with a hotter stream or upgraded laboratory equipment is included. What is the strongest supported conclusion?',
       correct:0,
       options:[
-        {text:'The proposed heat pump cannot meet the laboratory temperature.',feedback:'An annual energy match cannot supply a temperature above the available outlet bound.'},
-        {text:'Annual heating energy is sufficient evidence if the compressor can run longer.',feedback:'Longer operation moves more energy at the available temperature but does not raise the stated outlet ceiling.'},
-        {text:'Increasing the laboratory water flow guarantees 70 °C delivery.',feedback:'Increasing flow changes a rate or temperature difference, without creating a hotter source.'},
-        {text:'The 58 °C outlet proves the system also fails every 50 °C space-heating interval.',feedback:'The space-heating temperature is potentially available. Capacity and distribution still need independent checks.'},
+        {text:'The laboratory circuit remains above the available supply temperature.',feedback:'An annual energy match cannot supply a temperature above the available outlet bound.'},
+        {text:'Running longer can cover both services at the stated supply limit.',feedback:'Longer operation moves more energy at the available temperature but does not raise the stated outlet ceiling.'},
+        {text:'Increasing laboratory flow can deliver water at the required 70 °C.',feedback:'Increasing flow changes a rate or temperature difference, without creating a hotter source.'},
+        {text:'The supply ceiling also rules out the 50 °C space-heating service.',feedback:'The space-heating temperature is potentially available. Capacity and distribution still need independent checks.'},
       ],
       hint:'Test each service separately against the source’s available temperature before using annual energy totals.',
       solution:[
@@ -187,10 +187,10 @@ export default {
       prompt:'Extracting steam increases useful process heat by 300 kW while decreasing net generator output by 60 kW. Fuel input at the combined plant stays fixed. The alternative boiler delivers heat at 0.85 efficiency. Replacement electricity is generated at 0.40 fuel efficiency. All displaced services have matched demand. How does total fuel use change with extraction?',
       correct:2,
       options:[
-        {text:'It rises by about 150 kW because electricity falls.',feedback:'This counts only replacement electricity and misses boiler fuel avoided.'},
-        {text:'It falls by about 353 kW because boiler heat is displaced.',feedback:'The replacement electricity consumes additional fuel under the stated comparison.'},
-        {text:'It falls by about 203 kW after the replacement electricity is included.',feedback:'The boiler fuel saving is about 353 kW and the electricity penalty is 150 kW of fuel.'},
-        {text:'It falls by 240 kW from the difference of the useful energy rates.',feedback:'Useful heat and electricity have different reference conversion efficiencies. Compare their fuel consequences.'},
+        {text:'An increase of about 150 kW of fuel input',feedback:'This counts only replacement electricity and misses boiler fuel avoided.'},
+        {text:'A decrease of about 353 kW of fuel input',feedback:'The replacement electricity consumes additional fuel under the stated comparison.'},
+        {text:'A decrease of about 203 kW of fuel input',feedback:'The boiler fuel saving is about 353 kW and the electricity penalty is 150 kW of fuel.'},
+        {text:'A decrease of about 240 kW of fuel input',feedback:'Useful heat and electricity have different reference conversion efficiencies. Compare their fuel consequences.'},
       ],
       hint:'Keep heat and electricity services fixed by assigning each change to its external substitute.',
       solution:[
@@ -234,10 +234,10 @@ export default {
       prompt:'A regenerative cycle sends fraction y of the full boiler flow to an open feedwater heater between two turbine stages. The remaining flow expands to the condenser. Each turbine stage has a quoted enthalpy drop per kilogram passing through that stage. How should the turbine work per kilogram entering the first stage be evaluated?',
       correct:1,
       options:[
-        {text:'Multiply both stage drops by 1 − y.',feedback:'The extracted mass still passes through the entire first stage.'},
-        {text:'Use the full first drop plus (1 − y) times the second drop.',feedback:'Only the remaining fraction receives the low-pressure expansion.'},
-        {text:'Use the full first drop plus y times the second drop.',feedback:'Here y is the flow removed before the second stage.'},
-        {text:'Use both full drops after allowing for feedwater return.',feedback:'Return of mixed water downstream cannot restore the missed expansion work for bleed steam.'},
+        {text:'Weight both drops by the remaining fraction 1 − y.',feedback:'The extracted mass still passes through the entire first stage.'},
+        {text:'Weight the first drop by 1 and the second by 1 − y.',feedback:'Only the remaining fraction receives the low-pressure expansion.'},
+        {text:'Weight the first drop by 1 and the second by y.',feedback:'Here y is the flow removed before the second stage.'},
+        {text:'Weight both drops by the full inlet fraction 1.',feedback:'Return of mixed water downstream cannot restore the missed expansion work for bleed steam.'},
       ],
       hint:'Account for mass crossing each turbine stage separately.',
       solution:[
@@ -281,10 +281,10 @@ export default {
       prompt:'Two unsaturated moist-air streams mix adiabatically at fixed pressure with negligible work and kinetic changes. The mixture stays above freezing. An initial calculation with all water in the vapor phase gives a supersaturated result. How should the equilibrium outlet be found?',
       correct:3,
       options:[
-        {text:'Keep the calculated temperature and discard excess vapor without an energy term.',feedback:'Condensation changes the enthalpy balance and produces a liquid stream.'},
-        {text:'Average the relative humidities and keep the original mixed enthalpy.',feedback:'Relative humidity is a nonlinear property rather than a conserved water mass ratio.'},
-        {text:'Set humidity ratio to the lesser inlet value and assume the rest disappears.',feedback:'The outlet water ledger must account for all incoming water as vapor or liquid.'},
-        {text:'Balance dry air, water and energy with saturated air and condensate.',feedback:'An equilibrium state with excess water allows liquid, which carries mass and enthalpy.'},
+        {text:'Keep the trial temperature and clip vapor to saturation at that temperature.',feedback:'Condensation changes the enthalpy balance and produces a liquid stream.'},
+        {text:'Average the inlet relative humidities at the calculated mixed enthalpy.',feedback:'Relative humidity is a nonlinear property rather than a conserved water mass ratio.'},
+        {text:'Use the lower inlet humidity ratio for a single gaseous outlet.',feedback:'The outlet water ledger must account for all incoming water as vapor or liquid.'},
+        {text:'Solve dry-air, water and energy balances for saturated air plus liquid.',feedback:'An equilibrium state with excess water allows liquid, which carries mass and enthalpy.'},
       ],
       hint:'Ask which phase was excluded by the first calculation.',
       solution:[

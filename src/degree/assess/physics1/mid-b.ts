@@ -43,10 +43,10 @@ export default {
       prompt:'Block A of mass 4 kg sits on a smooth 30° ramp. Block B of mass 3 kg sits on a smooth 60° ramp on the opposite side of the same peak. A single taut light cord passes over a fixed ideal pulley at the peak. The spans run along the slopes. Angles are above horizontal. What follows when the system is released?',
       correct:1,
       options:[
-        {text:'A descends with acceleration g/7 because it has more mass.',feedback:'Only the component of each weight along its ramp drives motion.'},
-        {text:'B descends with acceleration (3 sin 60° − 4 sin 30°)g/7.',feedback:'The steeper ramp gives B the larger downhill pull. Both masses contribute to the inertia.'},
-        {text:'B descends with acceleration (3 sin 60° − 4 sin 30°)g/3.',feedback:'The moving cord also accelerates A. Its inertia appears in the denominator.'},
-        {text:'Both stay at rest because the cord tensions are equal.',feedback:'Equal tension does not guarantee that each downslope component of weight is balanced.'},
+        {text:'A accelerates down its ramp at (4 − 3)g/7.',feedback:'Only the component of each weight along its ramp drives motion.'},
+        {text:'B accelerates down its ramp at (3 sin 60° − 4 sin 30°)g/7.',feedback:'The steeper ramp gives B the larger downhill pull. Both masses contribute to the inertia.'},
+        {text:'B accelerates down its ramp at (3 sin 60° − 4 sin 30°)g/3.',feedback:'The moving cord also accelerates A. Its inertia appears in the denominator.'},
+        {text:'The two blocks remain at rest under equal cord tensions.',feedback:'Equal tension does not guarantee that each downslope component of weight is balanced.'},
       ],
       hint:'Give the cord one positive direction, from A up its ramp to B down its ramp. Project both force balances onto that direction.',
       solution:[

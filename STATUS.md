@@ -16,6 +16,10 @@ Each of the 34 courses has an optional [prerequisite check](docs/degree.md#choos
 
 The current unit and wording review covers graded responses in weekly lessons, investigations and exams. A revised answer field preserves earlier work under its original prompt. Archived papers retain the version a student opened. The [grader checks](tests/weekly/updated-units.test.ts) cover every current numerical field and test equivalent units independently.
 
+The latest teaching pass connects the first two courses to later mechanics. It covers sensor bias, area on a curved surface, banked turns, oblique impacts, load variation in a cable and energy in a traveling wave. [Independent comparisons](tests/weekly/bridges.test.ts) use numerical integration, conservation laws and direct substitutions. The study sheets have 141 editorial revisions. The 125 questions with new prompts preserve earlier notes beside the original wording.
+
+The choice review examined 748 multiple-choice questions across 136 current exams. It revised 478 sets of choices, preserving the intended correct option in each one. The [paper ledger](src/degree/assess/issued.json) retains 422 older papers. The grading checks now distinguish strain from a slope on an unrelated field, nonperiodic rates from frequencies, and a drawing limit from a rounded conversion. The [unit tests](tests/weekly/reporting.test.ts) exercise both valid and misleading entries.
+
 An earlier first-term review made 185 changes across 56 weekly lessons. These include the drag experiment’s applied load, the pressure node in the acoustics assignment, the center of pressure on a hinged gate, the geometry of a section cut and failure tests for a Python energy balance. That pass left the grade keys and earlier responses unchanged.
 
 Across 34 open subjects, 476 weekly units contain 1,302 worked examples, 2,051 practice problems, 1,325 reading entries and 476 take-home assignments. Each week has a blank printable problem set. The [timetable](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses?term=1&week=1) groups subjects by term and week. Its 112 additional questions connect subjects in the eight terms. Search includes sections, examples, assignments and terms such as Cpk, Routh–Hurwitz, Couette flow and NPSH. Static readers include derivations, solutions and assignment reviews.
@@ -28,7 +32,7 @@ The [course record](docs/degree.md#your-course-record) covers all 34 subjects. E
 
 The [study sheets](docs/degree.md#studying-for-a-midterm-or-final) include 476 ungraded questions across 34 subjects. Each explanation identifies when the method applies, gives a check and points to a reading in the corresponding lesson. Print questions and worked notes separately. Private notes and marks sync through the learner’s profile.
 
-The [exact-answer checks](tests/weekly/exact.test.ts) cover 160 questions. These include the first sufficient sample size, the number of physical components, a discrete event time and six storage calculations. A separate test computes each key in its native unit. The revised checker keeps the original submission and prevents common unit mismatches on 12 further questions about pH and fictional costs.
+The [exact-answer checks](tests/weekly/exact.test.ts) cover 164 questions. These include the first sufficient sample size, the number of physical components, a discrete event time and six storage calculations. A separate test computes each key in its native unit. The revised checker keeps the original submission and prevents common unit mismatches on 12 further questions about pH and fictional costs.
 
 The editorial review covered all 476 lessons, including the numerical reasoning, sign conventions and units in 1,302 worked examples. One correction separates a 63.435° principal direction from the 126.87° doubled angle. Another associates the midpoint of a quantizer bin with code 308 even though the right endpoint belongs to code 309.
 

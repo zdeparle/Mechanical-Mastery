@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -36,19 +37,19 @@ export default {
     ],check:'The measured strain ratio is five, but the stress ratio is about 2.33. Poisson coupling matters even on principal axes.'},
   ],
   practice:[
-    {kind:'number',label:'Engineering shear',unit:'με',value:-360,abs:.1,prompt:'A uniform rectangular rosette at 0°, +45° and 90° reports 300, 20 and 100 microstrain. Report signed engineering shear in millionths.',
+    reported({kind:'number',label:'Engineering shear',unit:'με',value:-360,abs:.1,prompt:'A uniform rectangular rosette at 0°, +45° and 90° reports 300, 20 and 100 microstrain. Report signed engineering shear in millionths.',
       hint:'Subtract the contribution of both coordinate directions from twice the diagonal reading.',slips:[{value:-180,feedback:'That value is the tensor shear component. Engineering shear is twice as large.'}],
-      solution:[{text:'The mean of the two normal strains is 200 microstrain. The diagonal differs by −180.'},{text:'Doubling that difference gives γₓᵧ = −360 microstrain.'}],check:'A −45° gauge would read 380 microstrain under the same uniform field.'},
-    {kind:'number',label:'Greater in-plane strain',unit:'με',value:450,abs:.1,prompt:'A strain field has εₓ = 350, εᵧ = 50 and engineering shear γₓᵧ = 400, all in millionths. Find the greater in-plane principal strain.',
+      solution:[{text:'The mean of the two normal strains is 200 microstrain. The diagonal differs by −180.'},{text:'Doubling that difference gives γₓᵧ = −360 microstrain.'}],check:'A −45° gauge would read 380 microstrain under the same uniform field.'},'length ratio'),
+    reported({kind:'number',label:'Greater in-plane strain',unit:'με',value:450,abs:.1,prompt:'A strain field has εₓ = 350, εᵧ = 50 and engineering shear γₓᵧ = 400, all in millionths. Find the greater in-plane principal strain.',
       hint:'Use half the shear and half the normal difference inside the square root.',slips:[{value:250,feedback:'The radius gives the difference from the mean. Add the mean strain to find the upper extreme.'}],
-      solution:[{text:'The mean is 200. The radius is the hypotenuse of 150 and 200, or 250.'},{text:'The upper principal strain is 200 + 250 = 450 microstrain.'}],check:'Its partner is −50 microstrain. Together they preserve the trace of 400 microstrain.'},
+      solution:[{text:'The mean is 200. The radius is the hypotenuse of 150 and 200, or 250.'},{text:'The upper principal strain is 200 + 250 = 450 microstrain.'}],check:'Its partner is −50 microstrain. Together they preserve the trace of 400 microstrain.'},'length ratio'),
     {kind:'choice',prompt:'At a point in a plane, strain grids at 0°, 45° and 90° to the x axis all have the same unknown additive offset. Which quantity can be recovered from their readings alone?',
       options:[{text:'Mean normal strain.',feedback:'The common shift transfers directly to the mean.'},{text:'The larger principal strain.',feedback:'The center of the principal pair shifts, affecting its larger value.'},{text:'Engineering shear strain in xy.',feedback:'The coefficients 2, −1 and −1 sum to zero, canceling the common offset.'}],correct:2,
       hint:'Insert an identical extra term into each reading and simplify.',
       solution:[{text:'The shear expression becomes 2(b + u) − (a + u) − (c + u). The u terms cancel.'},{text:'The mean changes by u. Its recovery requires a separate reference.'}],check:'Independent errors on each grid do not cancel in this way.'},
-    {kind:'number',label:'Worst-case shear error',unit:'με',value:32,abs:.05,prompt:'Each of three rectangular rosette readings has an independently bounded error of ±8 microstrain. Find the largest possible absolute error in reconstructed engineering shear in millionths.',
+    reported({kind:'number',label:'Worst-case shear error',unit:'με',value:32,abs:.05,prompt:'Each of three rectangular rosette readings has an independently bounded error of ±8 microstrain. Find the largest possible absolute error in reconstructed engineering shear in millionths.',
       hint:'Consider signs of all three errors that drive the shear estimate in the same direction.',slips:[{value:0,feedback:'Cancellation would follow from an identical common offset. The three errors can differ here.'}],
-      solution:[{text:'A +8 error in the diagonal contributes +16. Errors of −8 in both axial grids add another +16.'},{text:'The total reaches 32 microstrain. Reversing all signs gives the opposite bound.'}],check:'This is a worst-case interval. A probabilistic estimate would need a noise model.'},
+      solution:[{text:'A +8 error in the diagonal contributes +16. Errors of −8 in both axial grids add another +16.'},{text:'The total reaches 32 microstrain. Reversing all signs gives the opposite bound.'}],check:'This is a worst-case interval. A probabilistic estimate would need a noise model.'},'length ratio'),
   ],
   assignment:{title:'Check a heated instrument panel',brief:'Three grids at 0°, 45° and 90° report total strains of 620, 720 and 20 microstrain. The surface is traction-free. Use isotropic E = 200 GPa, ν = 0.30 and α = 12 microstrain/K. The uniform temperature rose 10 K. Instrument effects have been corrected. Assume small elastic strain.',
     deliverables:['Separate mechanical and thermal strain. Find the in-plane mechanical principal strains and the angle of greatest extension.','Report the three mechanical stress components on the x and y axes and predict total strain at −45°.','If the temperature rise is uncertain by ±2 K but the total strain readings are exact, bound the stress error and explain which outputs are unaffected.'],

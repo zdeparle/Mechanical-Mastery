@@ -26,10 +26,10 @@ export default {
       prompt:'A projector hub bore reads 18.016 mm with a ±0.004 mm error bound. Its part limit is 18.000 to 18.015 mm inclusive. The assembled clearance is demonstrably in range. Contract rules require both the part and assembly limits and permit no automatic concession. How should the assembly be recorded?',
       correct:1,
       options:[
-        {text:'Accept both limits because the measured assembly passes.',feedback:'A favorable mate can mask a discrepant hub.'},
-        {text:'Preserve the passing clearance result pending a bore decision.',feedback:'The bore interval crosses its upper limit and cannot yet resolve the part requirement.'},
-        {text:'Confirm that the bore is oversize and discard it on that evidence.',feedback:'Values down to 18.012 mm are consistent with the reading.'},
-        {text:'Accept the part because its uncertainty interval overlaps the allowable range.',feedback:'An overlap leaves some plausible true dimensions outside the limit.'},
+        {text:'Accept both limits on the strength of the assembly result.',feedback:'A favorable mate can mask a discrepant hub.'},
+        {text:'Keep the clearance pass and leave the bore decision open.',feedback:'The bore interval crosses its upper limit and cannot yet resolve the part requirement.'},
+        {text:'Reject the bore as oversize on the measured diameter.',feedback:'Values down to 18.012 mm are consistent with the reading.'},
+        {text:'Accept the bore because its interval overlaps the part tolerance.',feedback:'An overlap leaves some plausible true dimensions outside the limit.'},
       ],
       hint:'Evaluate the full bore interval against the part limits before considering the mate.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A projection sequence must display exactly one registered pattern per request and record one matching completion. The first test shows 50 requests and 50 completions. Which extra check directly tests both parts of the invariant?',
       correct:3,
       options:[
-        {text:'Confirm that the mean interval between completion timestamps is constant.',feedback:'Regular spacing can accompany repetition of the wrong pattern.'},
-        {text:'Verify that the final displayed pattern matches the final request.',feedback:'The final state can hide earlier duplicates.'},
-        {text:'Compare the sum of requested angles to the sum of encoder positions.',feedback:'Offsetting errors leave sums unchanged. An encoder position alone does not identify the visible pattern.'},
-        {text:'Verify one observed pattern and one matching completion per request.',feedback:'A per-request trace can reveal duplicate completions, dropped requests and wrong displays.'},
+        {text:'Check for equal spacing between successive entries in the completion log.',feedback:'Regular spacing can accompany repetition of the wrong pattern.'},
+        {text:'Compare the final visible pattern with the final requested pattern.',feedback:'The final state can hide earlier duplicates.'},
+        {text:'Compare the sum of requested angles with the encoder sum.',feedback:'Offsetting errors leave sums unchanged. An encoder position alone does not identify the visible pattern.'},
+        {text:'Match each request to one visible result and one corresponding completion.',feedback:'A per-request trace can reveal duplicate completions, dropped requests and wrong displays.'},
       ],
       hint:'Construct two different event lists with the same length.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A projector restarts a sequence after a reset. Its first post-reset pattern request has the same sequence number as a delayed pre-reset completion. What change directly prevents that stale completion from advancing the new job?',
       correct:0,
       options:[
-        {text:'Accept one completion matching the request in a newly identified job.',feedback:'Checking both identifiers and clearing the pending request prevents stale and repeated transitions.'},
-        {text:'Reset the sequence counter to one after every recovery.',feedback:'A reused sequence number already caused the ambiguity.'},
-        {text:'Wait one mean response time before enabling the next job.',feedback:'A mean supplies no upper bound on delayed completions.'},
-        {text:'Store completions in arrival order until the next request appears.',feedback:'Arrival order cannot establish which job issued a delayed request.'},
+        {text:'Consume one completion matching both the new job ID and request number.',feedback:'Checking both identifiers and clearing the pending request prevents stale and repeated transitions.'},
+        {text:'Reset the request counter to one each time the projector restarts.',feedback:'A reused sequence number already caused the ambiguity.'},
+        {text:'Allow one mean response interval to pass before starting the next job.',feedback:'A mean supplies no upper bound on delayed completions.'},
+        {text:'Queue completions in arrival order until the next request arrives.',feedback:'Arrival order cannot establish which job issued a delayed request.'},
       ],
       hint:'Specify which piece of information distinguishes two uses of sequence number one.',
       solution:[
@@ -135,7 +135,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A projector must darken within 46 ms of losing registration. Assume registration stays lost until darkness and every sample detects the loss while it persists. Its state machine requires two consecutive failed samples with nominal spacing T. Each interval may stretch by 1.5 ms. Detection to dark takes at most 16 ms. What is the largest whole-millisecond nominal spacing that satisfies the limit at every sample phase?',
-      label:'Nominal interval', unit:'ms', value:13, abs:0.0001,
+      label:'Nominal interval', unit:'ms', value:13, abs:0, discrete:'milliseconds',
       slips:[
         {value:15,feedback:'The total available monitoring interval must also cover the stretch of each sample period.'},
         {value:14,feedback:'An upper bound on a whole-millisecond setting must be rounded down.'},
@@ -168,10 +168,10 @@ export default {
       prompt:'During projector qualification the alignment reference moves between the pretest and post-test checks. The shift exceeds the allowed check drift and its time of occurrence is unknown. Which decision preserves an interpretable record?',
       correct:2,
       options:[
-        {text:'Apply half the shift to every sample and report the original series.',feedback:'That correction assumes a time history the evidence cannot establish.'},
-        {text:'Retain only the trials that met the limit with a large margin.',feedback:'Outcome-based selection can change the claimed performance.'},
-        {text:'Flag the full interval, restore the reference and repeat the tests.',feedback:'The failed bracket makes the affected interval uncertain. Both traces belong in the record.'},
-        {text:'Date the shift to the last trial before the closing check.',feedback:'Detection time does not locate the onset of drift.'},
+        {text:'Correct the whole series by half the observed reference shift.',feedback:'That correction assumes a time history the evidence cannot establish.'},
+        {text:'Retain the trials that passed with a large margin.',feedback:'Outcome-based selection can change the claimed performance.'},
+        {text:'Flag the interval, restore the reference and repeat the tests.',feedback:'The failed bracket makes the affected interval uncertain. Both traces belong in the record.'},
+        {text:'Assign the shift to the last trial before the closing check.',feedback:'Detection time does not locate the onset of drift.'},
       ],
       hint:'Ask how early the reference could have moved.',
       solution:[

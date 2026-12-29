@@ -9,6 +9,7 @@ import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect} from '../ui/controls'
 import {Equation} from '../ui/formula'
 import {Steps} from './WeekReader'
+import {Conversion} from './Conversion'
 import {weeks} from './editions'
 import {findCourse,href} from './catalog'
 import {reviews} from './reviews'
@@ -257,6 +258,7 @@ function Review({p,exam}:{p:Script,exam:Assessment}){
               <h3>{correct?uncertain?'Correct guess':'Correct':mark.state==='empty'?'Unanswered':mark.state==='invalid'?'Entry problem':surprise?'Missed with high confidence':'Incorrect'}</h3>
               <p>{task.prompt}</p>{task.math&&<Equation value={task.math}/>}
               <p><b>Your answer</b> · {answerLabel(task,row.entry)}{task.kind==='number'&&task.unit&&row.entry.trim()?' (field in '+task.unit+')':''}</p>
+              <Conversion task={task} entry={row.entry}/>
               {!correct&&<p className="inkline">{mark.note}</p>}
               {row.notes&&<Fold title="Working notes"><p style={{whiteSpace:'pre-wrap'}}>{row.notes}</p></Fold>}
               <Fold title="Worked solution">

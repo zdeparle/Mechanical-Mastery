@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -61,13 +62,13 @@ export default {
         {text:'A permanent offset across the joint is consistent with local slip or seating. Recoverable bending alone would vanish after unloading.'},
         {text:'Independent interface and output readings under controlled force can distinguish a local event from an instrument change.'},
       ],check:'A threshold consistent with slip supports that mechanism. Check other causes and the actual surface state before assigning a definitive cause.'},
-    {kind:'number',label:'Total pulley travel',unit:'rev',value:800000,abs:1,slips:[
+    reported({kind:'number',label:'Total pulley travel',unit:'rev',value:800000,abs:1,slips:[
         {value:0,feedback:'Net angular position returns to its initial value. Rolling contacts still experience travel in both directions.'},
       ],prompt:'Each one-way stroke uses exactly two pulley turns. A service interval includes 200000 complete out-and-back cycles. Find total absolute pulley revolutions for exposure accounting.',hint:'Work from total traveled distance, including both directions.',
       solution:[
         {text:'Each complete cycle contributes four turns in absolute travel.'},
         {text:'Multiplying by 200000 gives 800000 revolutions of exposure.'},
-      ],check:'A life model for frequent reversal still needs suitability checks. Absolute travel alone need not capture local rolling damage.'},
+      ],check:'A life model for frequent reversal still needs suitability checks. Absolute travel alone need not capture local rolling damage.'},'revolutions'),
   ],
   assignment:{title:'Release review for a reversing inspection carriage',brief:'A 10 kg carriage travels 100 mm each way. Each stroke starts from rest, accelerates uniformly for 0.10 s, cruises for 0.10 s, brakes symmetrically to rest and dwells for 0.10 s at zero motor torque. Resistance is 12 N during travel. Pulley radius is 25 mm, pulley inertia 0.001 kg·m² and rotor inertia 0.0004 kg·m². Compare ideal reductions 2, 4 and 6. Motor limits are 100 rad/s, 0.80 N·m peak and 0.50 N·m RMS. Two parallel spans pull the pulley toward the same side with a constant total of 400 N. The pulley sits midway between identical radial ball bearings of C = 0.40 kN. Ignore other transverse loads. Use the basic revolution screen over three million complete cycles. A base joint transmits this 400 N shear across one plane with μ = 0.20. A simultaneous total separating load of 0.50 kN divides equally between two bolts with retained preload 1.20 to 1.50 kN each and stiffness fraction 0.20. A separate vertical probe spring cycles once per round trip during dwell and adds no horizontal load. Its rate is 20 N/mm, initial compression 2.0 ± 0.2 mm, added stroke 1.0 mm and shear slope 3 MPa/N. Require 35 N minimum force and use fatigue intercepts 100 MPa alternating and 300 MPa mean for this exposure.',
     deliverables:['Select a ratio by calculating motion, span loads, signed torques, RMS demand and peak speed. Check the bearing revolution budget.','Check the joint and spring at the adverse build conditions. Identify the weakest supported assumption and propose a test.','Increase the total moving mass to 12 kg while keeping resistance and trajectory fixed. Recheck the selected motor and affected interfaces. State which design claims remain unresolved.'],

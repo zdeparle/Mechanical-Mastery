@@ -26,10 +26,10 @@ export default {
       prompt:'A linkage sketch places point C exactly 30 mm from both A and B. The fixed points are A = (−18, 0) and B = (18, 0). A valid rebuild flips C below the baseline, causing a physical collision. Which review finding correctly identifies the issue?',
       correct:3,
       options:[
-        {text:'One continuous freedom remains because there are two possible C locations.',feedback:'Two isolated feasible points do not form a continuous motion. The distances fix each branch locally.'},
-        {text:'Two solutions indicate incompatible radii in the sketch.',feedback:'The two 30 mm circles intersect in two points. Both satisfy the given distances exactly.'},
-        {text:'The fix is to duplicate both driving distances so the solver enforces them twice.',feedback:'Duplicate equations provide no new information about which side of the baseline is required.'},
-        {text:'There are two discrete branches, so the required side of AB needs checking.',feedback:'The dimensions determine the magnitude of the height. The sign needs explicit design intent or a rebuild check.'},
+        {text:'The flip indicates a remaining continuous degree of freedom.',feedback:'Two isolated feasible points do not form a continuous motion. The distances fix each branch locally.'},
+        {text:'The flip indicates a conflict between the two radii.',feedback:'The two 30 mm circles intersect in two points. Both satisfy the given distances exactly.'},
+        {text:'The flip can be prevented by duplicating the distance constraints.',feedback:'Duplicate equations provide no new information about which side of the baseline is required.'},
+        {text:'The flip selects the other solution. Check the side of AB.',feedback:'The dimensions determine the magnitude of the height. The sign needs explicit design intent or a rebuild check.'},
       ],
       hint:'Intersect the two distance circles on paper and compare the signs of the two candidate heights.',
       solution:[
@@ -189,10 +189,10 @@ export default {
       prompt:'Two ideal internal holes have identical size limits and basic coordinates on different parts. The same diameter position tolerance is printed on each. One uses the maximum material condition modifier and the other applies regardless of feature size. Both actual openings grow by 0.030 mm from their smallest permitted size while staying within size limits. Datums are fixed. Which comparison is correct?',
       correct:0,
       options:[
-        {text:'Only the first gains 0.030 mm of diametral position allowance.',feedback:'For the specified internal feature the departure from the smallest size adds to the MMC position allowance. The other control stays fixed.'},
-        {text:'Both gain 0.030 mm because both have more physical clearance.',feedback:'A physical opening change affects mating clearance, but the extra geometric tolerance is available only under the stated material modifier.'},
-        {text:'The first gains 0.060 mm because positional error is twice a radial shift.',feedback:'The input change is already a diameter difference. Doubling it again would overstate the bonus.'},
-        {text:'The first loses 0.030 mm because a larger hole contains more material.',feedback:'A larger internal opening leaves less material. The maximum material condition occurs at the smaller permitted hole diameter.'},
+        {text:'First hole gains 0.030 mm. Second has no change.',feedback:'For the specified internal feature the departure from the smallest size adds to the MMC position allowance. The other control stays fixed.'},
+        {text:'First hole gains 0.030 mm. Second gains 0.030 mm.',feedback:'A physical opening change affects mating clearance, but the extra geometric tolerance is available only under the stated material modifier.'},
+        {text:'First hole gains 0.060 mm. Second has no change.',feedback:'The input change is already a diameter difference. Doubling it again would overstate the bonus.'},
+        {text:'First hole loses 0.030 mm. Second has no change.',feedback:'A larger internal opening leaves less material. The maximum material condition occurs at the smaller permitted hole diameter.'},
       ],
       hint:'Keep size and location separate. Identify which control explicitly relates a change of actual hole diameter to the allowed location zone.',
       solution:[
@@ -237,10 +237,10 @@ export default {
       prompt:'A design family contains a rectangular sliding key and two holes. A customer parameter changes only the key’s length. The first hole stays 8 mm from the left end. The second must stay 18 mm from the right end. Both lie on the midwidth line, and the corner rounds change independently. Which feature plan best preserves this behavior?',
       correct:1,
       options:[
-        {text:'Extend the extrusion and pattern the second hole from the first at the original pitch.',feedback:'A fixed pitch prevents the second hole from following the right end as the key length changes.'},
-        {text:'Locate from the two end planes and the midwidth plane independently of the rounds.',feedback:'Each end offset survives a length edit. Independent round edits leave the locating references intact, subject to geometric feasibility.'},
-        {text:'Locate the second hole from the tangent point of a right-end corner round.',feedback:'The tangent point can move when the round changes even if the functional end plane stays fixed.'},
-        {text:'Scale the completed model uniformly about the left end to obtain each new length.',feedback:'Scaling changes the hole diameters and both specified offsets as well as the length.'},
+        {text:'Keep the second hole at the original pitch from the first hole on the midwidth line.',feedback:'A fixed pitch prevents the second hole from following the right end as the key length changes.'},
+        {text:'On the midwidth line, locate the first hole from the left end and the second from the right.',feedback:'Each end offset survives a length edit. Independent round edits leave the locating references intact, subject to geometric feasibility.'},
+        {text:'Set the second hole’s offset from the long edge’s point of tangency with the right round.',feedback:'The tangent point can move when the round changes even if the functional end plane stays fixed.'},
+        {text:'Scale the finished key about the left end to move the holes as its length changes.',feedback:'Scaling changes the hole diameters and both specified offsets as well as the length.'},
       ],
       hint:'Choose references that correspond to the functional dimensions. Ask whether altering a blend radius should change a hole location.',
       solution:[
@@ -252,7 +252,7 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A guided slide carries a straight insertion pin. Before engagement, the full pin and an axial driver must fit between the bore entrance and a parallel wall. Their aligned lengths are 42.0 ± 0.2 mm and 15.0 ± 0.4 mm. They sit end to end during insertion. A bracket projecting from the wall occupies 3.0 ± 0.3 mm of that space. Maintain at least 1.50 mm additional axial clearance. Find the smallest actual wall-to-entrance distance guaranteeing this motion. No tilting, overlap or compression is possible.',
-      label:'Minimum actual access distance', unit:'mm', value:62.4, abs:0.065,
+      label:'Minimum actual access distance', unit:'mm', value:62.4, abs:0, context:'length limit',
       slips:[
         {value:61.5,feedback:'This adds the nominal stack and clearance. All three lengths can reach their upper limits.'},
         {value:59.1,feedback:'This allows the driver and pin but omits the wall bracket projection.'},

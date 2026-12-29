@@ -217,7 +217,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
     {
       kind: 'number',
       label: 'Efficiency standard uncertainty',
-      unit: '%',
+      unit: 'percentage points',
       value: 4,
       abs: 0.005,
       slips: [
@@ -228,7 +228,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
         },
       ],
       prompt:
-        'A pump efficiency estimate is 80%. Independent relative standard uncertainties in hydraulic output and shaft input are 3% and 4%. Report the first-order absolute standard uncertainty of efficiency in percentage points, entering 1% for one percentage point.',
+        'A pump efficiency estimate is 80%. Independent relative standard uncertainties in hydraulic output and shaft input are 3% and 4%. Report the first-order absolute standard uncertainty of efficiency in percentage points.',
       hint: 'Combine relative uncertainties in quadrature, then multiply by the nominal efficiency.',
       solution: [
         {

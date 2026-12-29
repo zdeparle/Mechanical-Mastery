@@ -73,10 +73,10 @@ export default {
       prompt:'An ideal capacitor and ideal inductor are in a switched network. Both capacitance and inductance are positive and constant. Through the switching instant, capacitor current and inductor voltage stay bounded. Which state information must carry across the switch?',
       correct:1,
       options:[
-        {text:'Capacitor current and inductor voltage are continuous.',feedback:'Bounded values may jump. Their short-time integrals set changes in the energy-storage states.'},
-        {text:'Capacitor voltage and inductor current are continuous.',feedback:'Their changes equal scaled integrals of bounded inputs over an interval shrinking to zero.'},
-        {text:'Only the sum of electric and magnetic energies is continuous.',feedback:'The assumptions enforce continuity of each state individually, which provides more information than an energy sum.'},
-        {text:'Each voltage and current in the network stays at its previous value.',feedback:'A resistor current or inductor voltage can change abruptly when the network changes.'},
+        {text:'Capacitor current and inductor voltage stay continuous.',feedback:'Bounded values may jump. Their short-time integrals set changes in the energy-storage states.'},
+        {text:'Capacitor voltage and inductor current stay continuous.',feedback:'Their changes equal scaled integrals of bounded inputs over an interval shrinking to zero.'},
+        {text:'Individual states may jump while total stored energy stays continuous.',feedback:'The assumptions enforce continuity of each state individually, which provides more information than an energy sum.'},
+        {text:'The switch leaves each branch voltage and current continuous.',feedback:'A resistor current or inductor voltage can change abruptly when the network changes.'},
       ],
       hint:'Integrate each storage law over an interval that shrinks around the switching time.',
       solution:[
@@ -106,10 +106,10 @@ export default {
       prompt:'A series RLC loop is disconnected from its source and left as a closed loop with positive resistance. Capacitor voltage and inductor current are defined using passive signs with the same loop current. Which statement about the subsequent free response holds for any positive component values?',
       correct:3,
       options:[
-        {text:'The capacitor energy decreases at every instant.',feedback:'Energy can transfer from the inductor back to the capacitor during a free response.'},
-        {text:'Both stored energies are constant because the source is disconnected.',feedback:'The resistor dissipates power whenever current is nonzero.'},
-        {text:'Having two storage elements forces an oscillatory current.',feedback:'Sufficient series resistance yields critical or overdamped motion without repeated oscillation.'},
-        {text:'Field energy is nonincreasing because it changes at rate −Ri².',feedback:'The storage elements exchange energy and the resistor removes it at a nonnegative rate.'},
+        {text:'The capacitor’s energy falls throughout the free response.',feedback:'Energy can transfer from the inductor back to the capacitor during a free response.'},
+        {text:'Each field keeps its initial energy after the source is removed.',feedback:'The resistor dissipates power whenever current is nonzero.'},
+        {text:'The two fields exchange energy in an oscillating loop current.',feedback:'Sufficient series resistance yields critical or overdamped motion without repeated oscillation.'},
+        {text:'The total energy stored in both fields changes at a rate of −Ri².',feedback:'The storage elements exchange energy and the resistor removes it at a nonnegative rate.'},
       ],
       hint:'Multiply the source-free loop voltage equation by loop current. Identify the derivatives of the two stored energies.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'An ideal wire joins labeled points p and q. A 2 kΩ resistor connects p to ground and a 3 kΩ resistor connects q to ground. An ideal 4 mA source injects from ground into p. Which description is correct at steady state?',
       correct:2,
       options:[
-        {text:'The resistors are in series and each carries 4 mA.',feedback:'Current can divide at their common nonreference node. Both opposite ends also meet at ground.'},
-        {text:'Different labels identify separate electrical nodes.',feedback:'An ideal wire of zero resistance fixes the potentials equal. Connectivity determines the node count.'},
-        {text:'Both resistors share the same voltage and the source current divides between them.',feedback:'Their two terminal nodes are identical, so this is a parallel combination.'},
-        {text:'The ideal wire bypasses both resistors and keeps their common voltage at zero.',feedback:'The wire joins the upper terminals only. It does not connect either upper terminal directly to ground.'},
+        {text:'The resistors form a series path carrying 4 mA each.',feedback:'Current can divide at their common nonreference node. Both opposite ends also meet at ground.'},
+        {text:'The labels p and q mark two separate electrical nodes.',feedback:'An ideal wire of zero resistance fixes the potentials equal. Connectivity determines the node count.'},
+        {text:'The 4 mA splits between two parallel resistors.',feedback:'Their two terminal nodes are identical, so this is a parallel combination.'},
+        {text:'The wire shorts both resistors to ground potential.',feedback:'The wire joins the upper terminals only. It does not connect either upper terminal directly to ground.'},
       ],
       hint:'Collapse the ideal wire into one electrical node and identify the node pair at the ends of each resistor.',
       solution:[

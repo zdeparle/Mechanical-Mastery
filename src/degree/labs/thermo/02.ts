@@ -45,8 +45,8 @@ export default {
       [0.21,'That is the largest gap in quality. Multiply it by the enthalpy difference between the two phases.'],
       [38,'That is the shortfall at 8 s. The largest change in quality occurs one row earlier.']
     ]),
-    num('For the four held-out enthalpies, use volume from exactly 2 s earlier. What is the maximum absolute prediction error using the displayed numbers?',
-      'Largest delayed-model miss','kJ/kg',0,0.05,
+    num('For the four held-out enthalpies, use volume from exactly 2 s earlier. Using the displayed numbers, report the maximum absolute prediction error to the nearest 0.1 kJ/kg.',
+      'Largest delayed-model miss','kJ/kg',0,0,
       'Pair the enthalpy at 10 s with the volume at 8 s. Continue through the final enthalpy row.',[
       t('The preceding volume fractions for the last four enthalpies are 0.77, 0.87, 0.74 and 0.51.'),
       t('They predict 354, 374, 348 and 302 kJ/kg. All four residuals are zero at the displayed precision.'),

@@ -126,10 +126,10 @@ export default {
       prompt:'A ring carrying W > 0 hangs from equal straight cables rising to two fixed anchors at equal height. Shorten both cables symmetrically so their angle θ above horizontal tends to zero. What follows under ideal static balance?',
       correct:3,
       options:[
-        {text:'The tension approaches W/2 because there are two cables.',feedback:'Each cable always supplies W/2 vertically, but only part of its tension acts vertically.'},
-        {text:'The tension tends to zero because the cables become horizontal.',feedback:'A smaller vertical fraction requires a larger tension to carry the same weight.'},
-        {text:'The horizontal component of each pull tends to zero as the two cancel.',feedback:'The components are equal and opposite at every angle. Their individual magnitudes need separate evaluation.'},
-        {text:'Each vertical pull stays W/2 as tension grows without bound.',feedback:'Vertical equilibrium fixes each vertical component. The fraction of tension available vertically approaches zero.'},
+        {text:'The magnitude of each tension approaches W/2.',feedback:'Each cable always supplies W/2 vertically, but only part of its tension acts vertically.'},
+        {text:'The magnitude of each tension approaches zero.',feedback:'A smaller vertical fraction requires a larger tension to carry the same weight.'},
+        {text:'Each horizontal component approaches zero as the two cancel.',feedback:'The components are equal and opposite at every angle. Their individual magnitudes need separate evaluation.'},
+        {text:'Each vertical component stays at W/2 as the tension grows without bound.',feedback:'Vertical equilibrium fixes each vertical component. The fraction of tension available vertically approaches zero.'},
       ],
       hint:'Resolve the two forces along and across the symmetry line. Consider what must stay fixed as the angle changes.',
       solution:[

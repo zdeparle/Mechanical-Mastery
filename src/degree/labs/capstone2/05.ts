@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
@@ -42,7 +43,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    reported(num(
       'Find the exponential decay rate α of revision 1 using the first and last peaks. Enter the value in inverse seconds.',
       'Decay rate',
       's⁻¹',
@@ -64,7 +65,7 @@ export default {
           'That is the logarithmic decrement for one cycle. Divide by the period in seconds.',
         ],
       ],
-    ),
+    ),'nonperiodic rate'),
     num(
       'At cruise entry, what relative speed bound does the fitted envelope give for revision 1?',
       'Initial speed bound',

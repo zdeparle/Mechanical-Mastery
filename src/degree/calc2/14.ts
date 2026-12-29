@@ -54,6 +54,25 @@ export default {
       ],
     },
     {
+      title: 'What cancels between two sensors?',
+      steps: [
+        {
+          text: 'Suppose two sensors read a smooth profile f at positions a + h and a − h, where h is positive. Can you average them to estimate the reading at the midpoint? Expand to third order at a. Write the two remainders separately.',
+          math: String.raw`\begin{aligned}f(a\pm h)&=f(a)\pm h f'(a)+\tfrac12h^2 f''(a)\\&\quad\pm\tfrac16 h^3 f'''(a)+R_\pm\end{aligned}`,
+        },
+        {
+          text: 'Add the two expressions and halve the result. The first and third derivatives cancel. A curved profile leaves a systematic offset. If you know the curvature at the center you can subtract its contribution.',
+          math: String.raw`\frac{f(a+h)+f(a-h)}{2}-f(a)=\frac{h^2}{2}f''(a)+\frac{R_++R_-}{2}`,
+        },
+        {
+          text: 'Suppose the fourth derivative has magnitude at most M throughout the interval. Each remainder is at most Mh⁴/24 in magnitude. The average has the same bound. The two unknown derivative values can occur at different points, and their signs can agree.',
+        },
+        {
+          text: 'Try f(x) = x⁴ centered at zero. Both sensors give h⁴. The midpoint value and curvature are zero. The fourth derivative equals 24, so the actual error reaches the bound at every spacing.',
+        },
+      ],
+    },
+    {
       title: 'Recognize the recurring expansions',
       steps: [
         {

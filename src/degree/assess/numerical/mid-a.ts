@@ -10,10 +10,10 @@ export default {
       prompt:'A camera model computes the dimensionless sag 1 − cos θ for a small nonzero angle in radians. A floating-point cosine rounds to 1 while sin(θ/2) and its square remain representable. Which expression is algebraically equivalent and avoids this cancellation?',
       correct:0,
       options:[
-        {text:'Twice the square of sin(θ/2)',feedback:'The half-angle identity keeps the small quantity in a product without subtracting near-equals.'},
-        {text:'Half the square of sin θ',feedback:'This agrees at leading order only. It introduces an additional factor of cos²(θ/2).'},
-        {text:'The square of (1 − cos(θ/2))',feedback:'This still subtracts near-equals and scales as the fourth power of θ.'},
-        {text:'The square of sin θ divided by (1 − cos θ)',feedback:'The denominator has the original cancellation. The quotient simplifies to 1 + cos θ where defined.'},
+        {text:'2 sin²(θ/2)',feedback:'The half-angle identity keeps the small quantity in a product without subtracting near-equals.'},
+        {text:'½ sin²(θ)',feedback:'This agrees at leading order only. It introduces an additional factor of cos²(θ/2).'},
+        {text:'[1 − cos(θ/2)]²',feedback:'This still subtracts near-equals and scales as the fourth power of θ.'},
+        {text:'sin²(θ)/(1 − cos θ)',feedback:'The denominator has the original cancellation. The quotient simplifies to 1 + cos θ where defined.'},
       ],
       hint:'Use a double-angle identity. Check both the leading small-angle term and equality at a larger test angle.',
       solution:[
@@ -77,10 +77,10 @@ export default {
       prompt:'A root is bracketed on [0.2, 0.8] for a continuous residual. The physical model is valid only on this interval. At the current point a Newton proposal gives −0.1. Which step preserves both the physical domain and a sign-changing bracket? Assume one simple root and an available midpoint evaluation.',
       correct:3,
       options:[
-        {text:'Accept the Newton proposal if its step is smaller than the current bracket width.',feedback:'A small move from near an endpoint can still cross the domain boundary. The proposed point is inadmissible.'},
-        {text:'Reflect the proposal to +0.1 and evaluate the model there.',feedback:'The reflected point is still below the minimum physical coordinate of 0.2.'},
-        {text:'Advance to the endpoint with the smaller residual and discard the other endpoint.',feedback:'A single endpoint loses the enclosing sign information and may provide no progress.'},
-        {text:'Bisect the sign-changing interval until the root test passes.',feedback:'The midpoint is in the valid domain. This fallback preserves containment and reduces interval width.'},
+        {text:'Use −0.1 if the step length is less than 0.6.',feedback:'A small move from near an endpoint can still cross the domain boundary. The proposed point is inadmissible.'},
+        {text:'Reflect −0.1 across zero and test the value at 0.1.',feedback:'The reflected point is still below the minimum physical coordinate of 0.2.'},
+        {text:'Keep the endpoint with the smaller residual magnitude and drop its partner.',feedback:'A single endpoint loses the enclosing sign information and may provide no progress.'},
+        {text:'Test 0.5 and continue by bisection if it is not a root.',feedback:'The midpoint is in the valid domain. This fallback preserves containment and reduces interval width.'},
       ],
       hint:'A safeguarded step needs a valid function evaluation and evidence that the root is still enclosed.',
       solution:[

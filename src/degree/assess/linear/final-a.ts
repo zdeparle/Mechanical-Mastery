@@ -77,10 +77,10 @@ export default {
       math:String.raw`x_1-x_2=4,\qquad x_2-x_3=-1,\qquad x_3-x_1=-2`,
       correct:0,
       options:[
-        {text:'The recorded differences do not sum to zero, so the loop is inconsistent.',feedback:'All three left sides add to zero, while the measured differences sum to one. The loop does not close.'},
-        {text:'There is one free global translation and an exact relative configuration.',feedback:'A free common translation cannot repair a disagreement between measured differences.'},
-        {text:'Choose x₁ = 0 and use the first two equations to obtain a unique solution to all three.',feedback:'Fixing the origin removes a translation freedom but leaves the third difference inconsistent.'},
-        {text:'Drop the third right side with its dependent row.',feedback:'Dependent coefficient rows can supply important consistency checks on independently recorded data.'},
+        {text:'Reject the exact log. The signed differences fail to close.',feedback:'All three left sides add to zero, while the measured differences sum to one. The loop does not close.'},
+        {text:'Accept the log up to a common translation of the three positions.',feedback:'A free common translation cannot repair a disagreement between measured differences.'},
+        {text:'Fix x₁ at zero. The first two rows then determine a solution of all three.',feedback:'Fixing the origin removes a translation freedom but leaves the third difference inconsistent.'},
+        {text:'Drop the third measurement along with its dependent coefficient row.',feedback:'Dependent coefficient rows can supply important consistency checks on independently recorded data.'},
       ],
       hint:'Add all three equations without solving for the coordinates. A closed difference chain must sum to zero.',
       solution:[
@@ -94,7 +94,7 @@ export default {
       kind:'number',
       prompt:'A two-coordinate elastic model has total potential Π in N·mm, with displacement q in mm. The stiffness matrix K is in N/mm and the force vector f in N. Find the minimum value of the total potential over all real q. The reference at q = 0 is zero.',
       math:String.raw`\Pi(q)=\tfrac12q^TKq-f^Tq,\qquad K=\begin{bmatrix}6&2\\2&4\end{bmatrix},\qquad f=(10,0)^T`,
-      label:'Minimum potential', unit:'N·mm', value:-10, abs:0.012,
+      label:'Minimum potential', unit:'mJ', value:-10, abs:0.012,
       slips:[
         {value:10,feedback:'The strain energy is positive. Include the negative potential of the applied force when forming total potential.'},
         {value:-20,feedback:'This includes the load term alone. The deformed structure stores positive elastic energy.'},
@@ -162,10 +162,10 @@ export default {
       math:String.raw`K=C^TDC,\qquad Kq=f`,
       correct:3,
       options:[
-        {text:'The positive bar stiffnesses give this frame a unique equilibrium.',feedback:'Member stiffness can act only through member extension. The stated displacement stretches no bar to first order.'},
-        {text:'There are infinitely many equilibria differing by v.',feedback:'That would require a compatible load. The nonzero virtual work along v rules out even a particular equilibrium here.'},
-        {text:'A sufficiently large common multiplier on D restores equilibrium.',feedback:'Scaling D leaves Cv equal to zero and cannot add stiffness in this direction.'},
-        {text:'The load works along a free motion, precluding equilibrium.',feedback:'Every force Kq is orthogonal to v. The prescribed nonzero work violates that necessary condition.'},
+        {text:'There is one equilibrium, set by the positive member stiffnesses.',feedback:'Member stiffness can act only through member extension. The stated displacement stretches no bar to first order.'},
+        {text:'Equilibria form a family differing by multiples of v.',feedback:'That would require a compatible load. The nonzero virtual work along v rules out even a particular equilibrium here.'},
+        {text:'Scaling up the member stiffnesses by a common factor can restore equilibrium.',feedback:'Scaling D leaves Cv equal to zero and cannot add stiffness in this direction.'},
+        {text:'The specified load does work along v, so static equilibrium is impossible.',feedback:'Every force Kq is orthogonal to v. The prescribed nonzero work violates that necessary condition.'},
       ],
       hint:'Multiply the equilibrium equation by vᵀ and use Cv = 0 before attempting a solve.',
       solution:[
@@ -197,10 +197,10 @@ export default {
       math:String.raw`P=\begin{bmatrix}1&1\\0&0\end{bmatrix}`,
       correct:2,
       options:[
-        {text:'It is valid because applying P twice gives exactly the same point as applying it once.',feedback:'Idempotence establishes a projection. It does not force the projecting direction to be perpendicular to the range.'},
-        {text:'It is valid because P maps all vectors to the x axis, which is itself a subspace.',feedback:'Many linear maps can land on that axis. A nearest-point map must also leave an orthogonal residual.'},
-        {text:'It fails because (0, 1) lies closer to the origin than to its image (1, 0).',feedback:'The residual at the mapped point has a nonzero x component. This projection is oblique.'},
-        {text:'It fails because P is singular.',feedback:'An orthogonal projection onto a proper subspace is also singular. Symmetry is the missing condition here.'},
+        {text:'Valid. A second application of P leaves the first image fixed.',feedback:'Idempotence establishes a projection. It does not force the projecting direction to be perpendicular to the range.'},
+        {text:'Valid. The entire image lies in the x-axis subspace.',feedback:'Many linear maps can land on that axis. A nearest-point map must also leave an orthogonal residual.'},
+        {text:'Invalid. For (0, 1), the origin is closer than the image (1, 0).',feedback:'The residual at the mapped point has a nonzero x component. This projection is oblique.'},
+        {text:'Invalid. Singularity of P would preclude a nearest-point map.',feedback:'An orthogonal projection onto a proper subspace is also singular. Symmetry is the missing condition here.'},
       ],
       hint:'Test the point directly above the origin. Compare the computed distance with the perpendicular distance to the x axis.',
       solution:[
@@ -247,10 +247,10 @@ export default {
       prompt:'A real 3 by 3 matrix has characteristic polynomial (λ − 2)²(λ + 1). Row reduction gives rank(A − 2I) = 2. What does this imply about the available eigenvectors?',
       correct:1,
       options:[
-        {text:'There are three independent real eigenvectors because all roots of the characteristic polynomial are real.',feedback:'A repeated real eigenvalue can have fewer independent vectors than its algebraic multiplicity.'},
-        {text:'Only two independent eigenvectors are available in total, so the matrix cannot be diagonalized.',feedback:'The eigenspace for 2 is one-dimensional. The simple eigenvalue −1 supplies exactly one further direction.'},
-        {text:'The eigenspace for 2 has dimension two because the shifted matrix has rank two.',feedback:'The eigenspace is the nullspace of the shift. Rank and nullity add to three here.'},
-        {text:'No real eigenvectors exist for 2 because a pivot remains in the shifted matrix.',feedback:'One missing pivot gives a free coordinate and hence a nonzero eigenvector.'},
+        {text:'The real roots provide a basis of three independent eigenvectors.',feedback:'A repeated real eigenvalue can have fewer independent vectors than its algebraic multiplicity.'},
+        {text:'Two independent eigenvectors exist, but a third is impossible.',feedback:'The eigenspace for 2 is one-dimensional. The simple eigenvalue −1 supplies exactly one further direction.'},
+        {text:'Rank two of A − 2I gives two independent eigenvectors for λ = 2.',feedback:'The eigenspace is the nullspace of the shift. Rank and nullity add to three here.'},
+        {text:'The remaining pivots in A − 2I rule out real eigenvectors for λ = 2.',feedback:'One missing pivot gives a free coordinate and hence a nonzero eigenvector.'},
       ],
       hint:'Use the nullity of A − 2I for the geometric multiplicity. Compare it with the repeated root in the characteristic polynomial.',
       solution:[
@@ -296,10 +296,10 @@ export default {
       prompt:'A reviewer argues that any two real matrices with determinant one amplify each input perturbation by the same factor. Which comparison disproves this claim while preserving both determinants?',
       correct:0,
       options:[
-        {text:'Compare the identity with diag(100, 0.01) on the input (1, 0). The output lengths are 1 and 100.',feedback:'Both determinants equal one. A large gain in one direction can be balanced by contraction in another.'},
-        {text:'Compare the identity with diag(100, 1) on the input (1, 0). The output lengths are 1 and 100.',feedback:'The second determinant equals 100. This violates the premise of equal unit determinants.'},
-        {text:'Compare the identity with a rotation on any unit vector. The two output lengths are identical.',feedback:'A pair that happens to preserve all lengths cannot establish the result for every area-preserving transformation.'},
-        {text:'Compare the identity with the zero matrix. The second output always vanishes.',feedback:'The zero matrix is singular and has determinant zero. It cannot test the stated unit-determinant claim.'},
+        {text:'Compare the identity and diag(100, 0.01) on (1, 0). The lengths are 1 and 100.',feedback:'Both determinants equal one. A large gain in one direction can be balanced by contraction in another.'},
+        {text:'Compare the identity and diag(100, 1) on (1, 0). The lengths are 1 and 100.',feedback:'The second determinant equals 100. This violates the premise of equal unit determinants.'},
+        {text:'Compare the identity and a rotation on (1, 0). The lengths are 1 and 1.',feedback:'A pair that happens to preserve all lengths cannot establish the result for every area-preserving transformation.'},
+        {text:'Compare the identity and the zero matrix on (1, 0). The lengths are 1 and 0.',feedback:'The zero matrix is singular and has determinant zero. It cannot test the stated unit-determinant claim.'},
       ],
       hint:'Find one map that stretches one basis direction and compensates along the other. Check the determinant before comparing response to a fixed vector.',
       solution:[

@@ -25,10 +25,10 @@ export default {
       prompt:'A vertical surface warmer than still air produces an upward buoyant boundary layer. An externally driven parallel stream can be directed either upward or downward at the same speed. A screening calculation gives |Ri| near one for both. Which interpretation is justified?',
       correct:0,
       options:[
-        {text:'Buoyancy aids one flow and opposes the other, so rates may differ.',feedback:'The magnitude only establishes comparable forcing scales. It does not encode the relative direction.'},
-        {text:'Both runs must have identical heat transfer because their Reynolds numbers agree.',feedback:'At comparable buoyant and forced scales the orientation relative to gravity matters.'},
-        {text:'The downward run must have zero transfer because |Ri| equals one.',feedback:'The ratio compares scales. It is not an exact pointwise cancellation of velocity or heat flux.'},
-        {text:'Natural convection alone suffices for both runs because the panel is vertical.',feedback:'The imposed stream has comparable strength according to the given screen.'},
+        {text:'Allow different rates. Buoyancy assists the upward stream and opposes the downward stream.',feedback:'The magnitude only establishes comparable forcing scales. It does not encode the relative direction.'},
+        {text:'Use equal rates. Matching speed gives the two boundary layers the same Reynolds number.',feedback:'At comparable buoyant and forced scales the orientation relative to gravity matters.'},
+        {text:'Set the downward rate to zero. The opposing contributions cancel at unit Richardson number.',feedback:'The ratio compares scales. It is not an exact pointwise cancellation of velocity or heat flux.'},
+        {text:'Use free convection for both rates. Heating a vertical plate makes buoyancy the dominant force.',feedback:'The imposed stream has comparable strength according to the given screen.'},
       ],
       hint:'Compare each stream direction with the motion expected from buoyancy alone.',
       solution:[
@@ -91,10 +91,10 @@ export default {
       prompt:'A report describes a passive parallel-flow exchanger with equal inlet positions. The hot stream cools from 120 to 65 °C and the cold stream warms from 30 to 80 °C. Both have positive heat capacity rates. Assume steady single-phase flow, constant positive conductance and no external heat or work. What is the most direct inconsistency?',
       correct:1,
       options:[
-        {text:'The cold outlet is cooler than the hot inlet.',feedback:'That ordering is expected in many passive exchangers.'},
-        {text:'The outlet temperature order has reversed even though both streams progress in the same direction.',feedback:'The positive inlet difference in parallel flow decays toward zero without changing sign.'},
-        {text:'The streams have unequal temperature changes.',feedback:'Different heat capacity rates allow unequal temperature changes at equal heat transfer.'},
-        {text:'The four temperatures could be made consistent with parallel flow by increasing UA enough.',feedback:'Increasing conductance approaches equality in the parallel-flow limit without reversing the sign.'},
+        {text:'The cold outlet at 80 °C is below the hot inlet at 120 °C.',feedback:'That ordering is expected in many passive exchangers.'},
+        {text:'The cold outlet at 80 °C is above the hot outlet at 65 °C.',feedback:'The positive inlet difference in parallel flow decays toward zero without changing sign.'},
+        {text:'The cold stream gains 50 °C while the hot stream drops 55 °C.',feedback:'Different heat capacity rates allow unequal temperature changes at equal heat transfer.'},
+        {text:'The exchanger needs a larger UA to achieve the reported outlet pair.',feedback:'Increasing conductance approaches equality in the parallel-flow limit without reversing the sign.'},
       ],
       hint:'Use the sign of the local hot-minus-cold temperature difference along a common flow axis.',
       solution:[
@@ -139,10 +139,10 @@ export default {
       prompt:'A steady plane wall with internal heat generation has computed outward heat fluxes 1.2 and 1.8 kW/m² at the two faces. The integrated source is 3.5 kW per square meter of face area. Every lateral boundary is insulated. Which assessment follows when these values are treated as exact?',
       correct:3,
       options:[
-        {text:'The computed wall passes because both outward fluxes are positive.',feedback:'The direction is plausible, but total heat rejection also needs to match the source.'},
-        {text:'The computed wall passes because the larger outward flux should exceed half the generated power.',feedback:'A local split condition cannot replace the full energy balance.'},
-        {text:'The correct test is to subtract the smaller outward magnitude from the larger.',feedback:'Both reported values already use their respective outward normals. They add in a whole-wall balance.'},
-        {text:'The computed wall has an unclosed energy rate of 0.5 kW/m², contradicting the stated steady model.',feedback:'The source exceeds total outward flux, leaving a positive residual.'},
+        {text:'Accept the model. The 1.2 and 1.8 kW/m² fluxes both carry heat out.',feedback:'The direction is plausible, but total heat rejection also needs to match the source.'},
+        {text:'Accept the model. The 1.8 kW/m² flux exceeds half the 3.5 kW/m² source.',feedback:'A local split condition cannot replace the full energy balance.'},
+        {text:'Reject the model. The two outward fluxes give a net loss of 0.6 kW/m².',feedback:'Both reported values already use their respective outward normals. They add in a whole-wall balance.'},
+        {text:'Reject the model. The source exceeds the outward heat loss by 0.5 kW/m².',feedback:'The source exceeds total outward flux, leaving a positive residual.'},
       ],
       hint:'Use one control volume around the entire wall. The face signs are already outward.',
       solution:[
@@ -187,10 +187,10 @@ export default {
       prompt:'A natural-convection model for a vertical wall specifies Ra = gβΔTL³/(να) and Nu = CRa¹ᐟ⁴, with constant properties, positive fixed temperature difference and a common range of validity. A second wall has the same width but twice the height. With vertical height as L for both, which scaling follows?',
       correct:1,
       options:[
-        {text:'Mean h doubles and heat rate quadruples.',feedback:'Increasing height raises Nu but also increases the length in h = kNu/L.'},
-        {text:'Mean h scales by 2⁻¹ᐟ⁴ and heat rate by 2³ᐟ⁴.',feedback:'The dimensionless coefficient grows with L to the three-quarter power while area grows linearly.'},
-        {text:'Mean h scales by 2³ᐟ⁴ and heat rate by 2⁷ᐟ⁴.',feedback:'This treats the dimensionless Nusselt number itself as h. Divide by the new length.'},
-        {text:'Mean h stays unchanged and heat rate doubles.',feedback:'The stated natural-convection correlation retains a length dependence at fixed properties.'},
+        {text:'Multiply mean h by 2 and heat rate by 4.',feedback:'Increasing height raises Nu but also increases the length in h = kNu/L.'},
+        {text:'Multiply mean h by 2⁻¹ᐟ⁴ and heat rate by 2³ᐟ⁴.',feedback:'The dimensionless coefficient grows with L to the three-quarter power while area grows linearly.'},
+        {text:'Multiply mean h by 2³ᐟ⁴ and heat rate by 2⁷ᐟ⁴.',feedback:'This treats the dimensionless Nusselt number itself as h. Divide by the new length.'},
+        {text:'Multiply mean h by 1 and heat rate by 2.',feedback:'The stated natural-convection correlation retains a length dependence at fixed properties.'},
       ],
       hint:'Track the power of L through Rayleigh number, Nusselt number, coefficient and area in order.',
       solution:[
@@ -219,10 +219,10 @@ export default {
       prompt:'A small opaque diffuse gray sensor with emissivity between zero and one, excluding both endpoints, sees only a larger isothermal black enclosure. Assume a transparent gap. Which statement is correct?',
       correct:2,
       options:[
-        {text:'Each factor equals one in the two-surface enclosure.',feedback:'The concave enclosure can see itself. Reciprocity also accounts for unequal areas.'},
-        {text:'The sensor receives irradiation equal to its own emissivity times the enclosure’s blackbody emissive power.',feedback:'The incident irradiation is set by the enclosure. Sensor absorptivity acts after radiation arrives.'},
-        {text:'Sensor-to-wall factor is one and wall-to-sensor factor is sensor area over wall area.',feedback:'This satisfies area-weighted reciprocity and leaves the remainder for enclosure self-view.'},
-        {text:'The smaller sensor sees only its own area fraction of the enclosure radiation.',feedback:'The sensor faces the full enclosing field. The small reverse view controls the fraction leaving the enclosure toward the sensor.'},
+        {text:'The sensor sees the entire enclosure, and the enclosure directs its entire output to the sensor.',feedback:'The concave enclosure can see itself. Reciprocity also accounts for unequal areas.'},
+        {text:'The enclosure irradiates the sensor at its blackbody emissive power multiplied by sensor emissivity.',feedback:'The incident irradiation is set by the enclosure. Sensor absorptivity acts after radiation arrives.'},
+        {text:'The sensor sees the enclosure with factor one. The reverse factor is sensor area divided by enclosure area.',feedback:'This satisfies area-weighted reciprocity and leaves the remainder for enclosure self-view.'},
+        {text:'The sensor receives the enclosure’s blackbody irradiation reduced by the sensor-to-enclosure area ratio.',feedback:'The sensor faces the full enclosing field. The small reverse view controls the fraction leaving the enclosure toward the sensor.'},
       ],
       hint:'Apply reciprocity with the view factor specified from the sensor side.',
       solution:[

@@ -3,8 +3,8 @@ import type {Review} from '../../../src/degree/review/schema'
 export default [
   {
     week: '01',
-    rationale: 'Charge in coulombs times volts gives joules. A signed sum of the two energy transfers agrees with the voltage difference times the charge.',
-    quantities: [[.006*3.5,.021],[.006*2,.012],[.006*(3.5-2),.009]],
+    rationale: 'Expand the product of measured voltage and actual current. Subtract the true power before integration to isolate the offset. Volts times millicoulombs give millijoules.',
+    quantities: [[.15*4,.6],[.15*(-4),-.6],[.15*(4-3),.15]],
   },
   {
     week: '02',
@@ -13,23 +13,23 @@ export default [
   },
   {
     week: '03',
-    rationale: 'The parallel resistance for common voltage shifts is 2 kΩ. Holding the source voltage difference requires the changes to be equal.',
-    quantities: [[.6*(3*6)/(3+6),1.2],[1.2/3,.4],[1.2/6,.2]],
+    rationale: 'Continuity fixes the current in the return. Check with the signal voltage pair before and after changing a return from zero to 25 Ω, subtracting at each setting.',
+    quantities: [[.003*400-.005*200,.2],[(.003+.005)*25,.2],[1.4-1.2,.2]],
   },
   {
     week: '04',
-    rationale: 'Supply currents are 5 and 15 mA respectively. Multiplying each by its load voltage gives the same power.',
+    rationale: 'The normalized power k/(1+k)² is invariant under inverting k. Evaluate each terminal voltage by division and calculate the two load powers using their respective resistances.',
     quantities: [[6*900/1200,4.5],[6*100/400,1.5],[4.5**2/900,.0225],[1.5**2/100,.0225]],
   },
   {
     week: '05',
-    rationale: 'Integrating the linear power history through the crossing gives the negative of the original half-CV-squared energy.',
-    quantities: [[40e-6*1.5/.0003,.2],[-1.5*.0003,-.00045],[.5*.00045*.2,45e-6,1e-12],[.5*40e-6*1.5**2,45e-6,1e-12]],
+    rationale: 'Integrate v C dv on either side of zero. Charge increases monotonically while the work integral changes sign. The mean voltage over each equal charge transfer is half the corresponding signed endpoint voltage.',
+    quantities: [[16*(3+3),96],[.5*16*3**2,72],[16*3,48],[48*(-1.5)+48*1.5,0]],
   },
   {
     week: '06',
-    rationale: 'Summing the geometric tail yields a limit whose three successive differences from the readings are 3.2, 1.6 and 0.8 V.',
-    quantities: [[(3.4-2.6)/(2.6-1),.5],[3/Math.log(2),4.33,.005],[3.4+.5*(3.4-2.6),3.8],[1+1.6/(1-.5),4.2]],
+    rationale: 'The first increment fixes the geometric tail once its ratio is known. Sum the infinite tail and verify the resulting limit independently by extrapolating from the last observation.',
+    quantities: [[(3.4-2.6)/(2.6-1),.5],[3/Math.log(2),4.33,.005],[3.4+.5*(3.4-2.6),3.8],[1.6/(1-.5),3.2],[1+1.6/(1-.5),4.2],[3.4+(.5*.8)/(1-.5),4.2]],
   },
   {
     week: '07',
@@ -38,23 +38,23 @@ export default [
   },
   {
     week: '08',
-    rationale: 'Project both currents onto the real voltage axis and add the independently computed average branch powers.',
-    quantities: [[2*.2*Math.cos(Math.PI/3),.2],[10*.2,2],[10*.2*Math.cos(Math.PI/3),1]],
+    rationale: 'At fixed real current the magnitude is the hypotenuse formed with the quadrature component. Equal positive and negative quadrature residuals therefore produce indistinguishable readings.',
+    quantities: [[Math.hypot(.40,.10-.30),.447,.0005],[Math.hypot(.40,.50-.30),.447,.0005],[Math.hypot(.4,.30-.30),.4]],
   },
   {
     week: '09',
-    rationale: 'A common current makes the resistor voltage real and the capacitor voltage purely imaginary in the current reference. Pythagoras then gives the squared gain identity.',
-    quantities: [[Math.hypot(.5,.5),.707,.0005],[2*(.5**2+.5**2),1],[.5-.5,0]],
+    rationale: 'Divide the two impedances by their series sum. Multiplication by the conjugate gives the two component pairs. Their quadrature components cancel in the sum and their squared magnitudes add to one.',
+    quantities: [[.75**2/(1+.75**2),.36],[.75/(1+.75**2),.48],[1/(1+.75**2),.64],[Math.hypot(.36,.48),.60],[Math.hypot(.64,.48),.80],[.60+.80,1.4],[.60**2+.80**2,1]],
   },
   {
     week: '10',
-    rationale: 'Independent Simpson integration of the quadratic current-squared history is exact. The omitted term equals resistance times duty times the on-interval variance.',
-    quantities: [[.6*.2*(4*.45**2+.9**2)/6,.0324],[.6*.2*.45**2,.0243],[1-.0243/.0324,.25]],
+    rationale: 'Add I²R times the interval length separately for each order. Subtraction factors into two differences. When either resistance or current stays fixed the order has no effect.',
+    quantities: [[3*(.20+.10*4),1.8],[3*(.10+.20*4),2.7],[3*(.20-.10)*(4-1),.9]],
   },
   {
     week: '11',
-    rationale: 'Use the inferred output to calculate the returned voltage. The loop equation then independently reconstructs the same output.',
-    quantities: [[990*.1/(1+990*.1),.99],[1-.99/1,.01],[.1-.1*.99,.001],[.001*990,.99]],
+    rationale: 'The sensed input is β times the output. Dividing the amplifier equation by nonzero output isolates the inverse gain. Check the inferred open-loop gain on two distinct measurements.',
+    quantities: [[1/20-.04,.01],[1/10-.09,.01],[1/.01,100],[1/.012,83.33333333333333]],
   },
   {
     week: '12',
@@ -63,8 +63,8 @@ export default [
   },
   {
     week: '13',
-    rationale: 'Substitute each boundary directly into the limiting voltage. The unidirectional increase in both voltages improves one margin as it spends the other.',
-    quantities: [[2.2-2.7,-.5],[.6-.25,.35],[.25+.4,.65]],
+    rationale: 'The two margins sum to H minus L minus the threshold width. Their minimum cannot exceed half that sum and reaches the bound when both are equal.',
+    quantities: [[(3.1-.3-1.2)/2,.8],[.3+.8,1.1],[3.1-.8,2.3],[3.1-(2.3+.1),.7]],
   },
   {
     week: '14',

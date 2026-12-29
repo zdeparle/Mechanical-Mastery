@@ -320,10 +320,10 @@ export default {
       math:String.raw`\sum_{n=1}^{\infty}\frac{\sin(n\pi/2)}{n}`,
       correct:3,
       options:[
-        {text:'It converges absolutely because every even term vanishes.',feedback:'The remaining odd reciprocals still form a divergent series of magnitudes.'},
-        {text:'It diverges because the absolute values contain a harmonic tail.',feedback:'Divergence of the absolute series does not determine whether signed terms cancel.'},
-        {text:'It diverges by the term test because sine has no limit.',feedback:'Division by n forces the original terms to zero even while their numerators oscillate.'},
-        {text:'Odd reciprocals alternate, giving conditional convergence.',feedback:'The signed nonzero terms decrease in magnitude to zero. Their absolute values dominate half of a harmonic series.'},
+        {text:'Absolutely convergent. The zeros at even indices make the magnitudes summable.',feedback:'The remaining odd reciprocals still form a divergent series of magnitudes.'},
+        {text:'Divergent. Summing the magnitudes of the odd terms gives a divergent series.',feedback:'Divergence of the absolute series does not determine whether signed terms cancel.'},
+        {text:'Divergent. The sine factor oscillates, so the terms fail the zero-limit test.',feedback:'Division by n forces the original terms to zero even while their numerators oscillate.'},
+        {text:'Conditionally convergent. The nonzero terms are alternating odd reciprocals.',feedback:'The signed nonzero terms decrease in magnitude to zero. Their absolute values dominate half of a harmonic series.'},
       ],
       hint:'Write the first eight terms explicitly. Group the zero terms with their preceding neighbors and test the resulting magnitudes separately.',
       solution:[

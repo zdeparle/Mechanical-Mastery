@@ -40,10 +40,10 @@ export default {
       prompt:'A force transducer reports the direction angles of a cable with the positive x and y axes as 60° and 120° respectively, using angles measured from 0° to 180°. The cable pulls toward increasing z. What angle does the pull make with the positive z axis?',
       correct:3,
       options:[
-        {text:'0°, since the two reported cosines cancel.',feedback:'Direction cosines combine by the sum of their squares. Opposite signs on different axes do not cancel.'},
-        {text:'60°, by symmetry between the three axes.',feedback:'Three components of magnitude one half would give a squared length of only three quarters.'},
-        {text:'135°, since the y component is negative.',feedback:'The magnitude of the remaining component permits this branch, but the given z direction excludes it.'},
-        {text:'45°, since the z cosine is +1/√2.',feedback:'Squaring the x and y direction cosines accounts for half the squared length. The sign of z picks the correct root.'},
+        {text:'0°',feedback:'Direction cosines combine by the sum of their squares. Opposite signs on different axes do not cancel.'},
+        {text:'60°',feedback:'Three components of magnitude one half would give a squared length of only three quarters.'},
+        {text:'135°',feedback:'The magnitude of the remaining component permits this branch, but the given z direction excludes it.'},
+        {text:'45°',feedback:'Squaring the x and y direction cosines accounts for half the squared length. The sign of z picks the correct root.'},
       ],
       hint:'Interpret the cosines as components of a unit vector and use the sign of the missing component.',
       solution:[
@@ -171,10 +171,10 @@ export default {
       prompt:'A planar rigid boom is pinned at O. A single cable attaches at A and pulls along a known line. The only other load is a point weight through G. The cable line and the weight line intersect at Q, distinct from O, and are nonparallel. Assume static equilibrium with nonzero tension. What must be true of the pin reaction?',
       correct:1,
       options:[
-        {text:'Its line follows OA through the structural attachment.',feedback:'The applied weight supplies a third force. A two-force member argument does not apply to the entire boom.'},
-        {text:'Its line of action passes through both O and Q.',feedback:'Taking moments about Q eliminates the cable and the weight. The pin force must have zero moment about Q.'},
-        {text:'It acts vertically since the only applied load is a weight.',feedback:'The nonvertical cable also pulls horizontally and must be balanced.'},
-        {text:'Its horizontal component can be chosen freely if the vertical component balances the weight.',feedback:'Both force components are fixed by equilibrium once the cable force is known.'},
+        {text:'The reaction line must pass through O and the attachment A.',feedback:'The applied weight supplies a third force. A two-force member argument does not apply to the entire boom.'},
+        {text:'The reaction line must pass through O and the intersection Q.',feedback:'Taking moments about Q eliminates the cable and the weight. The pin force must have zero moment about Q.'},
+        {text:'The reaction line must be vertical through O.',feedback:'The nonvertical cable also pulls horizontally and must be balanced.'},
+        {text:'The horizontal reaction at O is free once its vertical part balances the weight.',feedback:'Both force components are fixed by equilibrium once the cable force is known.'},
       ],
       hint:'Choose a point about which two known force lines contribute zero moment. Determine what that requires of the third line.',
       solution:[
@@ -188,10 +188,10 @@ export default {
       prompt:'A link in a planar machine has frictionless end pins P and Q and negligible weight. A motor stator attached to the link exerts a prescribed nonzero pure couple on it. No other external loads act on the link. Which description of the pin forces is required by static equilibrium?',
       correct:3,
       options:[
-        {text:'Both pin forces are directed along PQ.',feedback:'Collinear forces through the two pins have no moment about either pin and cannot balance the motor couple.'},
-        {text:'The pin forces have different magnitudes to create the required moment.',feedback:'The applied couple has zero resultant force. The pin forces must sum to zero.'},
-        {text:'One pin transmits the full motor moment and the other is unloaded.',feedback:'An ideal pin transmits force while allowing relative rotation. It cannot supply an independent reaction couple.'},
-        {text:'Equal and opposite pin forces form the balancing couple.',feedback:'A pure moment requires zero net force and a nonzero lever arm between the two balancing actions.'},
+        {text:'The pins exert collinear forces along the line PQ.',feedback:'Collinear forces through the two pins have no moment about either pin and cannot balance the motor couple.'},
+        {text:'The pins exert forces of unequal magnitude to generate the moment.',feedback:'The applied couple has zero resultant force. The pin forces must sum to zero.'},
+        {text:'One pin supplies a reaction couple while the other carries no load.',feedback:'An ideal pin transmits force while allowing relative rotation. It cannot supply an independent reaction couple.'},
+        {text:'The pins exert equal and opposite forces on separated parallel lines.',feedback:'A pure moment requires zero net force and a nonzero lever arm between the two balancing actions.'},
       ],
       hint:'Use the force equation first, then the moment equation about P. Keep the applied motor couple on the free body.',
       solution:[
@@ -286,10 +286,10 @@ export default {
       prompt:'A designer counts m bars, j joints and r external reaction components in a planar pin-jointed truss. The count satisfies m + r = 2j. An unloaded interior joint has exactly two attached bars and their axes are collinear. No support restrains this joint. What does this imply in first-order truss analysis?',
       correct:0,
       options:[
-        {text:'A first-order mechanism remains since the joint can move transversely.',feedback:'The length change of each incident bar is the projection of the joint displacement on its own axis. Both projections vanish for a transverse motion.'},
-        {text:'Every member force is unique because the count is exact.',feedback:'An equal equation and unknown count does not establish independence of the equations.'},
-        {text:'Both collinear bars carry zero force, leaving a stable remainder.',feedback:'The bars may carry equal axial force. Equilibrium of this joint cannot test a transverse displacement.'},
-        {text:'The joint can balance an arbitrary transverse test force because the neighboring members can change from tension to compression.',feedback:'Reversing an axial force on either bar leaves its transverse component zero.'},
+        {text:'The joint has a transverse first-order mechanism.',feedback:'The length change of each incident bar is the projection of the joint displacement on its own axis. Both projections vanish for a transverse motion.'},
+        {text:'The truss count establishes a unique set of bar forces.',feedback:'An equal equation and unknown count does not establish independence of the equations.'},
+        {text:'The two bars are unloaded and the remaining structure is stable.',feedback:'The bars may carry equal axial force. Equilibrium of this joint cannot test a transverse displacement.'},
+        {text:'Opposing tension and compression can balance a transverse force at the joint.',feedback:'Reversing an axial force on either bar leaves its transverse component zero.'},
       ],
       hint:'Imagine the neighbors held fixed. Give the suspect joint an infinitesimal displacement perpendicular to both bars.',
       solution:[

@@ -1,0 +1,337 @@
+import {discrete} from '../../discrete'
+import type {Assessment} from '../../types'
+
+export default {
+  id:'final-a', title:'Feedback control · Final A', minutes:160,
+  description:'Shape a loop and audit its state estimates, sampled behavior and disturbance paths. Evaluate physical travel and effort using independent acceptance data.',
+  questions:[
+    {week:'08',task:{
+      kind:'number',
+      prompt:'A normalized lead network must provide a maximum phase lead of 40° centered at 15 rad/s. The positive pole frequency p exceeds the positive zero frequency z. Find z using the supplied convention.',
+      math:String.raw`C(s)=\frac{1+s/z}{1+s/p},\qquad \sin\phi_{\max}=\frac{p-z}{p+z},\qquad\omega_m=\sqrt{zp}`,
+      label:'Zero frequency', unit:'rad/s', value:15*Math.sqrt((1-Math.sin(40*Math.PI/180))/(1+Math.sin(40*Math.PI/180))), abs:0.008,
+      slips:[
+        {value:15*Math.sqrt((1+Math.sin(40*Math.PI/180))/(1-Math.sin(40*Math.PI/180))),feedback:'That gives the larger pole frequency. The lead zero lies below the maximum-phase frequency.'},
+        {value:15*(1-Math.sin(40*Math.PI/180))/(1+Math.sin(40*Math.PI/180)),feedback:'The phase maximum uses a geometric mean. The ratio z/p enters with a square root.'},
+      ],
+      hint:'Solve for z/p first and combine it with the product zp.',
+      solution:[
+        {text:'The phase equation specifies the frequency ratio.',math:String.raw`z/p=(1-\sin40^\circ)/(1+\sin40^\circ)=0.21744`},
+        {text:'The center lies halfway between the break frequencies on a logarithmic scale. The same factor takes you from the zero at z to the center and from the center to the pole.',math:String.raw`\frac{15}{z}=\frac{p}{15}=\sqrt{p/z}`},
+        {text:'At the specified center frequency, z² = (zp)(z/p).',math:String.raw`z=15\sqrt{0.21744}=6.995\ \mathrm{rad/s}`},
+      ],
+      check:'The corresponding pole lies near 32.17 rad/s. Their product is 225 (rad/s)². Loop gain still needs checking at the selected frequency.',
+    }},
+    {week:'09',task:{
+      kind:'choice',
+      prompt:'A controller uses u = Kp(r − y) + I − Kd dy/dt. The integral state I is continuous and the sensed output and its derivative are continuous at an abrupt positive reference step. Kp and Kd are positive. What changes immediately in the unsaturated control command?',
+      correct:1,
+      options:[
+        {text:'An ideal derivative impulse appears from the new reference.',feedback:'The derivative operates on y alone. The reference derivative is absent.'},
+        {text:'A finite jump of Kp times the reference step occurs.',feedback:'The proportional term changes while the stated integral and measurement contributions remain continuous.'},
+        {text:'Continuity of plant state makes the command continuous.',feedback:'The direct proportional path sees the reference jump even before the plant moves.'},
+        {text:'The integral state jumps enough to cancel the proportional term.',feedback:'With the given continuous state, the integral contribution can change slope at the step but cannot jump.'},
+      ],
+      hint:'Examine the input to each of the three terms at the instant of the step.',
+      solution:[
+        {text:'The specified measurement conditions and continuous integral state make their jumps zero.',math:String.raw`\Delta y=\Delta\dot y=\Delta I=0`},
+        {text:'Subtract the pre-step law from the post-step law.',math:String.raw`\Delta u=K_p\Delta r`},
+      ],
+      check:'Derivative action on the full error would see a different signal. A real actuator might clip the finite proportional jump.',
+    }},
+    {week:'10',task:{
+      kind:'number',
+      prompt:'A state feedback law u = −k₁x₁ − k₂x₂ controls the linear system below. Desired closed-loop poles are −4 and −9. Find k₁. Use the state and input scales as written.',
+      math:String.raw`\dot x=\begin{bmatrix}0&1\\-6&-2\end{bmatrix}x+\begin{bmatrix}0\\3\end{bmatrix}u`,
+      label:'First feedback gain', unit:'', value:10, abs:0.001,
+      slips:[
+        {value:30,feedback:'The input enters through a factor of three. Divide the required change in the constant coefficient by that factor.'},
+        {value:12,feedback:'The open-loop constant term already contributes six. Use the required increment.'},
+      ],
+      hint:'Expand the characteristic polynomial of A − BK and match its constant coefficient.',
+      solution:[
+        {text:'The desired polynomial is (s + 4)(s + 9). Feedback shifts both entries of the second row.',math:String.raw`p_{\rm cl}=s^2+(2+3k_2)s+(6+3k_1)`},
+        {text:'The constant term fixes the first gain.',math:String.raw`6+3k_1=36\quad\Rightarrow\quad k_1=10`},
+      ],
+      check:'The second gain is 11/3. Substituting both gives s² + 13s + 36, with both specified poles.',
+    }},
+    {week:'11',task:{
+      kind:'number',
+      prompt:'A full-order observer uses the correction +L(y − Cx̂) and the same applied input as the physical plant. For the supplied A and C let L = (ℓ₁, ℓ₂)ᵀ. The desired estimation-error poles are −7 and −8. Find ℓ₂.',
+      math:String.raw`A=\begin{bmatrix}0&1\\-4&-3\end{bmatrix},\qquad C=\begin{bmatrix}1&0\end{bmatrix}`,
+      label:'Second observer gain', unit:'', value:16, abs:0.001,
+      slips:[
+        {value:52,feedback:'The determinant includes 3ℓ₁ as well as 4 + ℓ₂. Use the trace equation first.'},
+        {value:56,feedback:'The determinant contains both existing plant coefficients and the first observer gain.'},
+      ],
+      hint:'Write the error matrix A − LC and match its trace and determinant to the desired pair.',
+      solution:[
+        {text:'Subtract the observer equation from the plant equation. Equal applied inputs cancel. The correction sees the first state error and therefore changes only the first column.',math:String.raw`\dot e=(A-LC)e=\begin{bmatrix}-\ell_1&1\\-4-\ell_2&-3\end{bmatrix}e`},
+        {text:'For error x − x̂ the characteristic polynomial follows from the corrected first column.',math:String.raw`p_e=s^2+(3+\ell_1)s+3\ell_1+4+\ell_2`},
+        {text:'Match s² + 15s + 56 to get ℓ₁ = 12 first.',math:String.raw`\ell_2=56-3(12)-4=16`},
+      ],
+      check:'The resulting error matrix has trace −15 and determinant 56. The assigned poles govern the ideal error without measurement noise or input mismatch.',
+    }},
+    {week:'01',task:{
+      kind:'choice',
+      prompt:'A servo requirement says that a measured physical position must stay within ±0.20 mm of the command throughout the last 0.50 s of a move. A test log contains position samples every 0.10 s and each sampled error is within ±0.10 mm. No bound on intersample motion or measurement error is available. What has the log established?',
+      correct:3,
+      options:[
+        {text:'The continuous requirement is met with a 0.10 mm margin.',feedback:'The measured instants do not cover movement or measurement uncertainty between samples.'},
+        {text:'Sparse sampling establishes a failure between readings.',feedback:'A gap in evidence is not evidence that a violation occurred.'},
+        {text:'A straight line through the readings proves the physical position stayed in band.',feedback:'Linear interpolation would impose an extra assumption about actuator motion.'},
+        {text:'The samples pass without settling the continuous requirement.',feedback:'A validated intersample bound and a measurement error budget could support the stronger claim.'},
+      ],
+      hint:'Separate the quantifier over time in the requirement from the finite set of measured instants.',
+      solution:[
+        {text:'The sample record gives a finite collection of comparisons. A continuous trajectory can pass through these samples and still make an excursion in a gap.'},
+        {text:'A validated speed bound V and a measurement bound b could bridge the gap. With both interval endpoints available, the worst nearest-sample time is half the spacing.'},
+      ],
+      check:'For example, b + 0.05V at most 0.10 mm would protect the remaining margin throughout complete sample intervals when V is in mm/s.',
+    }},
+    {week:'12',task:{
+      kind:'number',
+      prompt:'A sampled plant with immediate state feedback has the exact held-input model x[k+1] = 0.80x[k] + 0.40u[k]. The controller is u[k] = −Kx[k]. Find the largest nonnegative K for which every initial condition decays monotonically in magnitude with no change of sign. Reaching zero in one step is allowed.',
+      label:'Largest no-reversal gain', unit:'', value:2, abs:0.001,
+      slips:[
+        {value:4.5,feedback:'That puts the discrete pole at −1, giving alternating sign and no magnitude decay.'},
+        {value:2.5,feedback:'A negative stable pole can reverse the sign every sample. Check the no-reversal condition.'},
+      ],
+      hint:'Find the scalar update multiplier. Restrict both its magnitude and its sign.',
+      solution:[
+        {text:'The feedback law makes the pole 0.80 − 0.40K. For a same-sign decay the pole lies in [0, 1).',math:String.raw`0\le0.80-0.40K<1`},
+        {text:'The upper gain endpoint gives zero next state for every initial state.',math:String.raw`0\le K\le0.80/0.40=2`},
+      ],
+      check:'At K = 3 the pole would be −0.40. The magnitude would decay but the direction condition would fail.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'A hanging mass of 2.0 kg reaches a steady downward speed of 3.0 m/s under a constant command and a quadratic drag law. Use the local model below with downward positive and v remaining positive. Find the time constant of the small velocity response to a command perturbation at that operating point.',
+      math:String.raw`2\dot v=F+2g-0.80v^2`,
+      label:'Local time constant', unit:'s', value:2/4.8, abs:0.0005,
+      slips:[
+        {value:2/2.4,feedback:'The drag derivative is twice the secant coefficient at this positive speed.'},
+        {value:2.4,feedback:'That is the decay rate in inverse seconds. The requested time constant is its reciprocal.'},
+      ],
+      hint:'Subtract the equilibrium equation and keep the term linear in the velocity perturbation.',
+      solution:[
+        {text:'At the specified speed the derivative of 0.80v² is 4.80 in force per speed units.',math:String.raw`2\delta\dot v+4.80\delta v=\delta F`},
+        {text:'Divide by the velocity coefficient to read the first-order time constant.',math:String.raw`\tau=2/4.80=0.4167\ \mathrm s`},
+      ],
+      check:'The constant gravity force affects the required bias F. It cancels from this derivative model.',
+    }},
+    {week:'13',task:{
+      kind:'choice',
+      prompt:'A nominally internally stable loop faces a stable multiplicative uncertainty bounded by a known weight W. The supplied sufficient robust-stability test is |W(iω)T(iω)| < 1 at all frequencies. A finite grid survey has maximum 0.77 at its sampled points, but there is no bound between the grid points or beyond the measured band. What follows?',
+      correct:2,
+      options:[
+        {text:'The entire uncertainty family is certified stable by the 0.23 margin.',feedback:'A narrow peak can exceed the sampled maximum between checked frequencies.'},
+        {text:'The finite grid establishes nominal instability.',feedback:'Nominal stability is given. The missing evidence concerns the complete uncertainty screen.'},
+        {text:'Sampled values pass without certifying the full frequency range.',feedback:'The criterion contains an all-frequency condition that the finite grid alone cannot establish.'},
+        {text:'The survey proves an exact worst-case tracking error of 0.77.',feedback:'The product is a robustness quantity and the reported maximum covers only sampled points.'},
+      ],
+      hint:'Read the frequency quantifier in the sufficient condition. Consider a narrowly peaked transfer.',
+      solution:[
+        {text:'A finite maximum is a lower bound on the supremum over the full continuum. It does not in general supply an upper bound.'},
+        {text:'Use an analytical bound, a verified frequency envelope or a global calculation covering the tails before invoking the sufficient test.'},
+      ],
+      check:'Even an actual violation of this sufficient screen would require careful interpretation for a restricted set of physical perturbations.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'A feedback loop has the scalar plant P(s) = 2/(s + 1), controller gain K = 3 and unit sensor. A constant reference r enters through two paths according to u = K(r − y) + Nr. Find feedforward coefficient N for zero steady tracking error to a nonzero step under this exact linear model. Assume no disturbances.',
+      label:'Feedforward coefficient', unit:'', value:0.5, abs:0.0002,
+      slips:[
+        {value:3.5,feedback:'That is the total reference coefficient K + N. The proportional path already contributes three.'},
+        {value:0,feedback:'Proportional feedback alone leaves finite error for this plant. A reference feedforward term must supply the equilibrium command.'},
+      ],
+      hint:'At exact steady tracking the feedback term is zero. What input does the plant need to maintain y = r?',
+      solution:[
+        {text:'The plant static gain is two, and the feedforward term acts directly at the input.',math:String.raw`y_\infty=2[3(r-y_\infty)+Nr]`},
+        {text:'Impose y∞ = r for every nonzero constant reference.',math:String.raw`r=2Nr\quad\Rightarrow\quad N=0.50`},
+      ],
+      check:'The closed pole remains at −7. Reference scaling adjusts the numerator without changing the feedback dynamics.',
+    }},
+    {week:'14',task:{
+      kind:'choice',
+      prompt:'A controller must satisfy separate peak position error, RMS current and terminal drift limits on a reserved move. Traces were used to select gains, and the same traces were then relabeled as acceptance runs. What is the best corrective review procedure?',
+      correct:0,
+      options:[
+        {text:'Freeze the controller and test each limit on new moves at the specified load.',feedback:'This reinstates separation of gain selection and acceptance and preserves each physical constraint.'},
+        {text:'Use the average of normalized error, current and drift as a single score on the existing traces.',feedback:'A favorable average can hide violation of an individual limit and still reuses the tuning data.'},
+        {text:'Remove the worst segment and recompute the result on the remainder of the move.',feedback:'The stated acceptance move includes the full prescribed interval. Removing a difficult segment changes the test.'},
+        {text:'Retest command tracking without measuring current or drift.',feedback:'Command signals alone cannot establish achieved position, current or drift under the required load.'},
+      ],
+      hint:'Identify which observations influenced the candidate and which physical boundaries each requirement addresses.',
+      solution:[
+        {text:'Separate selection records from the evidence used for acceptance. Record model, gains, input history, calibration, sample timing and initial conditions before evaluating a fresh move.'},
+        {text:'Check each limit on its own prescribed signal and interval. Treat redesign after a failed test as another selection step requiring new independent evidence.'},
+      ],
+      check:'Preserving failures and uncertainty estimates makes a later decision reproducible, including which constraint actually governed.',
+    }},
+    {week:'04',task:{
+      kind:'number',
+      prompt:'A stable closed-loop transfer from command to position is given below. For a unit step from rest, calculate the percentage overshoot relative to the final value. Use the standard underdamped second-order response without zeros.',
+      math:String.raw`G(s)=\frac{100}{s^2+12s+100}`,
+      label:'Overshoot', unit:'%', value:100*Math.exp(-.75*Math.PI), abs:0.01,
+      slips:[
+        {value:100*Math.exp(-.6*Math.PI),feedback:'The first peak occurs after a half damped period. Use the damped frequency in the exponential.'},
+        {value:100*(1+Math.exp(-.75*Math.PI)),feedback:'That is the peak as a percentage of final value. Subtract the final level to obtain overshoot.'},
+      ],
+      hint:'Read the real and imaginary parts of the poles and locate the first peak.',
+      solution:[
+        {text:'The poles are −6 ± 8i and the static gain is one. The first peak occurs at π/8 s.',math:String.raw`\omega_n=10,\qquad\zeta=0.60,\qquad\omega_d=8\ \mathrm{rad/s}`},
+        {text:'At the peak the excess above the final level is the exponential factor.',math:String.raw`100M_p=100e^{-6\pi/8}=9.478\%`},
+      ],
+      check:'The unit-step peak is about 1.0948. The stable final level is one.',
+    }},
+    {week:'08',task:{
+      kind:'choice',
+      prompt:'Consider the compensator shown in a loop with the intended gain crossover near 10 rad/s. The constant factor is included in C. Which description of this compensator alone is accurate?',
+      math:String.raw`C(s)=10\frac{1+s/0.50}{1+s/0.050}`,
+      correct:2,
+      options:[
+        {text:'It supplies a tenfold high-frequency magnitude boost and positive phase.',feedback:'At high frequency the normalized ratio contributes 0.1, canceling the factor of ten.'},
+        {text:'It leaves DC magnitude unchanged and adds a pole at the origin.',feedback:'The DC gain is ten and the pole is at −0.050, away from the origin.'},
+        {text:'DC gain is 10, high-frequency gain tends to 1 and phase lags for ω > 0.',feedback:'The lower pole produces more phase lag than the higher zero restores at finite positive frequency.'},
+        {text:'The unity gain limit gives zero phase at finite frequencies.',feedback:'The two arctangent terms are unequal at finite frequency. Unity limiting magnitude alone cannot fix phase.'},
+      ],
+      hint:'Evaluate the low- and high-frequency limits and compare the two corner frequencies.',
+      solution:[
+        {text:'At zero frequency the normalized factors equal one. Far above both corners they contribute 0.050/0.50.',math:String.raw`C(0)=10,\qquad |C(i\infty)|=1`},
+        {text:'At 10 rad/s the pole gives the more negative contribution.',math:String.raw`\arg C(i10)=\tan^{-1}(20)-\tan^{-1}(200)\approx-2.58^\circ`},
+      ],
+      check:'The altered gain crossover of the entire loop should be checked before using this phase change as a margin prediction.',
+    }},
+    {week:'05',task:discrete({
+      kind:'number',
+      prompt:'The complete characteristic polynomial of a continuous-time loop is shown. Use a Routh test to find the number of poles in the open right half-plane, including multiplicity. No cancellation or marginal mode is omitted.',
+      math:String.raw`p(s)=s^4+2s^3+3s^2+4s+5`,
+      label:'Unstable poles', unit:'', value:2, abs:0.01,
+      slips:[
+        {value:0,feedback:'Positive coefficients alone do not establish higher-order stability. Continue to the s¹ row.'},
+        {value:1,feedback:'There is one negative first-column entry between two positive entries. Count both sign changes.'},
+      ],
+      hint:'The first two Routh rows are (1, 3, 5) and (2, 4, 0). Build the remaining first column.',
+      solution:[
+        {text:'The s² row begins with (6 − 4)/2 = 1 and has second entry 5.',math:String.raw`\begin{array}{c|rrr}s^4&1&3&5\\s^3&2&4&0\\s^2&1&5&0\\s^1&-6&0&0\\s^0&5&0&0\end{array}`},
+        {text:'The first column changes sign twice. Each change contributes one pole in the open right half-plane.',math:String.raw`(+,+,+,-,+)\quad\Rightarrow\quad N_+=2`},
+      ],
+      check:'There are no positive real roots because all coefficients are positive. The two unstable poles form a complex conjugate pair.',
+    },{count:['pole','poles','root','roots']})},
+    {week:'09',task:{
+      kind:'number',
+      prompt:'A digital PI controller requests v = 3e + I and applies u clipped to [−5, 5]. Its integrator update is given below. At this sample e = 2, I = 1.5 and h = 0.10 s. Compute I at the next sample. Use the present integrator value to compute v and u before updating.',
+      math:String.raw`I^+=I+h[4e+6(u-v)]`,
+      label:'Next integral state', unit:'', value:0.8, abs:0.001,
+      slips:[
+        {value:2.3,feedback:'This would integrate the raw error with no saturation feedback. Include the difference between applied and requested input.'},
+        {value:3.8,feedback:'Reversing the tracking difference drives the integral farther into saturation. Use applied minus requested.'},
+      ],
+      hint:'Separate the unconstrained request, clipped actuator signal and state increment in time order.',
+      solution:[
+        {text:'The current proportional and integral contributions request 7.5. The actual actuator delivers 5.',math:String.raw`v=3(2)+1.5=7.5,\qquad u-v=5-7.5=-2.5`},
+        {text:'Separate the two changes. Positive error alone would add 0.8 to the stored state. The gap between applied and requested commands removes 1.5 during this sample.',math:String.raw`\Delta I_e=0.10(4)(2),\qquad\Delta I_{\rm track}=0.10(6)(-2.5)`},
+        {text:'The negative tracking term exceeds the positive integration term at this sample.',math:String.raw`I^+=1.5+0.10[8+6(-2.5)]=0.80`},
+      ],
+      check:'At unchanged error the next request would be 6.8, closer to the positive limit but still clipped.',
+    }},
+    {week:'06',task:{
+      kind:'choice',
+      prompt:'A negative unity feedback design uses L(s) = K/[s(s + 4)(s + 6)] with a real gain. A report places a closed-loop pair at −2 ± 3i using the magnitude of the denominator there. What does a separate pole check show?',
+      correct:1,
+      options:[
+        {text:'The pole pair is automatic because K can adjust both real and imaginary parts independently.',feedback:'A scalar real gain changes only the constant term in this characteristic.'},
+        {text:'No real K works since the denominator has a nonzero imaginary part.',feedback:'The magnitude test is necessary, and the angle test fails.'},
+        {text:'The pair is obtained at K = 0 because it is symmetric about the real axis.',feedback:'The zero-gain poles are 0, −4 and −6. Symmetry alone is insufficient.'},
+        {text:'The pair is placed whenever K gives a stable third pole.',feedback:'Feasibility of the chosen pair must be checked before any residual-pole test.'},
+      ],
+      hint:'Multiply the first two denominator factors at −2 + 3i, then include the remaining factor.',
+      solution:[
+        {text:'The first two factors multiply to −13. The last is 4 + 3i.',math:String.raw`s(s+4)(s+6)=-13(4+3i)=-52-39i`},
+        {text:'The characteristic would require a complex gain. The permitted gain is real.',math:String.raw`K=52+39i\notin\mathbb R`},
+      ],
+      check:'The same failure appears by coefficient matching. The pair would need a third pole at −6 by the trace, but then the linear coefficient would be 37 instead of 24.',
+    }},
+    {week:'10',task:{
+      kind:'number',
+      prompt:'A state feedback design yields the closed-loop model below. For constant reference r, find N that makes the equilibrium physical output y equal r. Use zero disturbance and the stated output scaling.',
+      math:String.raw`\dot x=\begin{bmatrix}0&1\\-12&-7\end{bmatrix}x+\begin{bmatrix}0\\2\end{bmatrix}Nr,\qquad y=3x_1`,
+      label:'Reference multiplier', unit:'', value:2, abs:0.001,
+      slips:[
+        {value:6,feedback:'The physical output is three times the first state. Include that sensor-to-output conversion.'},
+        {value:4,feedback:'The input contributes 2Nr to the second equation. Include the input factor when solving for N.'},
+      ],
+      hint:'Set both derivatives to zero before solving the reference condition in physical coordinates.',
+      solution:[
+        {text:'The first equation fixes the second equilibrium state at zero. The second gives the static position.',math:String.raw`x_2=0,\qquad x_1=2Nr/12`},
+        {text:'Apply the output scale and require y = r.',math:String.raw`y=3(2Nr/12)=Nr/2\quad\Rightarrow\quad N=2`},
+      ],
+      check:'The characteristic s² + 7s + 12 has poles at −3 and −4, so steady tracking is well defined in this nominal model.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'A nominal stable loop has a unique gain crossover at 18 rad/s with phase −126° before a sensor delay is added. The delay is 12 ms and multiplies the loop by exp(−sτ), with no magnitude change. Using the unwrapped phase convention, calculate the new phase margin.',
+      label:'Phase margin', unit:'°', value:54-18*.012*180/Math.PI, abs:0.02,
+      slips:[
+        {value:54,feedback:'A pure delay leaves crossover magnitude unchanged but adds negative phase.'},
+        {value:54-.216,feedback:'The delay phase ωτ is measured in radians. Convert to degrees before combining with the original margin.'},
+      ],
+      hint:'Subtract the delay phase at the actual angular crossover frequency.',
+      solution:[
+        {text:'The original margin is 54°. The new contribution is −0.216 rad.',math:String.raw`\Delta\phi=-18(0.012)=-0.216\ \mathrm{rad}`},
+        {text:'Convert the contribution into degrees at the unchanged crossover.',math:String.raw`PM=54^\circ-0.216(180/\pi)^\circ=41.624^\circ`},
+      ],
+      check:'Consuming the remaining 41.62° of this crossover margin would take about 40.36 ms of additional pure delay under the same assumptions.',
+    }},
+    {week:'11',task:{
+      kind:'choice',
+      prompt:'A continuous-time linear controller uses u = −Kx̂ and a full-order observer with matching plant model, applied input and noiseless outputs. The feedback poles are −2 and −6. The estimation error poles are −8 and −10. Which statement follows about the coupled plant and observer in the absence of saturation?',
+      correct:3,
+      options:[
+        {text:'Only −2 and −6 appear because the observer uses the same input.',feedback:'Estimation errors have their own initial conditions and dynamic modes.'},
+        {text:'Only −8 and −10 appear because the observer is faster.',feedback:'A faster observer does not eliminate the plant feedback dynamics.'},
+        {text:'Changing feedback gain shifts all four poles at fixed observer gain.',feedback:'The ideal error matrix A − LC is independent of K for a matched applied input.'},
+        {text:'The combined state matrix has the poles of both subsystems.',feedback:'In coordinates x and e = x − x̂, the error drives the plant block without a reverse error coupling.'},
+      ],
+      hint:'Use x and estimation error e as coordinates and inspect the lower-left block.',
+      solution:[
+        {text:'With a matched applied input, subtraction yields an independent error equation.',math:String.raw`\dot e=(A-LC)e,\qquad \dot x=(A-BK)x+BKe`},
+        {text:'The determinant of a block triangular characteristic matrix factors into those of the diagonal blocks.',math:String.raw`p(s)=(s+2)(s+6)(s+8)(s+10)`},
+      ],
+      check:'This ideal pole result does not bound noise amplification, nor does it automatically apply during actuator clipping or unreported input changes.',
+    }},
+    {week:'13',task:{
+      kind:'number',
+      prompt:'At one angular frequency a negative-feedback loop has P = 2 and C = −0.30 − 0.40i. Independent sinusoidal disturbances at this frequency enter as d added to the plant input and n added to measurement. Their peak magnitudes are bounded by 0.10 and 0.040 respectively. Phases can align adversarially. Assume a stable linear loop with zero reference. Find the largest possible output amplitude.',
+      math:String.raw`y=\frac{P}{1+PC}d-\frac{PC}{1+PC}n`,
+      label:'Worst output amplitude', unit:'', value:.24/Math.hypot(.40,.80), abs:0.0004,
+      slips:[
+        {value:.20/Math.hypot(.4,.8),feedback:'The sensor tone can contribute an additional peak through the complementary sensitivity path.'},
+        {value:Math.hypot(.20,.04)/Math.hypot(.40,.80),feedback:'Independent phase choices here allow alignment. A root-sum-square combination is not a worst-case bound.'},
+      ],
+      hint:'Compute both complex path magnitudes and choose the source phases that maximize the resulting phasor.',
+      solution:[
+        {text:'Here PC = −0.60 − 0.80i has magnitude one. The common denominator has magnitude √0.80.',math:String.raw`|P|d_{\max}=0.20,\qquad |PC|n_{\max}=0.040`},
+        {text:'Alignment means equal phase after transmission. Here the noise path includes a minus sign and a complex gain. Turn the noise phase so that its transmitted contribution points along the disturbance contribution.',math:String.raw`\arg(-PCn)=\arg(Pd)\pmod{2\pi}`},
+        {text:'The allowed phases can align the two output contributions. Add magnitudes before dividing by the common factor.',math:String.raw`|y|_{\max}=(0.20+0.040)/\sqrt{0.80}=0.26833`},
+      ],
+      check:'The attainable minimum with both inputs at their bounds and opposite output phases would be 0.16/√0.80. The maximum is a different phase choice.',
+    }},
+    {week:'14',task:{
+      kind:'number',
+      prompt:'A simulated actuator command is held between updates. Its current is +3.0 A for 0.20 s, −2.0 A for 0.30 s, then +1.0 A for the remainder of a 1.0 s trial. Ignore transition duration. Report the time-weighted RMS current for the complete trial.',
+      label:'RMS current', unit:'A', value:Math.sqrt(3.5), abs:0.002,
+      slips:[
+        {value:0.5,feedback:'That is the signed average. Resistive heating depends on current squared.'},
+        {value:Math.sqrt(14/3),feedback:'The three segments have different durations. A simple mean of their squared levels gives unequal time weighting.'},
+      ],
+      hint:'Integrate squared current over the held intervals before dividing by total time.',
+      solution:[
+        {text:'The final segment lasts 0.50 s. Sign reversal does not cancel the contribution of squared current.',math:String.raw`\int_0^1 i^2dt=9(0.20)+4(0.30)+1(0.50)=3.50\ \mathrm{A^2s}`},
+        {text:'Divide by one second and take the positive square root.',math:String.raw`I_{\rm rms}=\sqrt{3.50}=1.871\ \mathrm A`},
+      ],
+      check:'The RMS lies below the 3 A peak and above the magnitude of mean current. A peak-current requirement still needs its own check.',
+    }},
+  ],
+} satisfies Assessment

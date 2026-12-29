@@ -94,10 +94,10 @@ export default {
       math:String.raw`U(x)=U_0\left[(x/a)^4-2(x/a)^2\right]`,
       correct:1,
       options:[
-        {text:'Only the origin is an equilibrium. It is stable.',feedback:'A nonzero displacement can also make the slope vanish. Factor the derivative before dividing by x.'},
-        {text:'The origin is unstable. Both outer equilibria are stable.',feedback:'The central stationary point is a local maximum and both outer points are minima.'},
-        {text:'The origin is stable. Both outer stationary points are unstable.',feedback:'A restoring force points toward a local minimum. Check the minus sign relating force and slope.'},
-        {text:'All three are equilibria. Each is neutral.',feedback:'A vanishing force identifies equilibrium. Its variation after a small displacement determines stability.'},
+        {text:'Stable at x = 0, with no other equilibria.',feedback:'A nonzero displacement can also make the slope vanish. Factor the derivative before dividing by x.'},
+        {text:'Unstable at x = 0 and stable at x = ±a.',feedback:'The central stationary point is a local maximum and both outer points are minima.'},
+        {text:'Stable at x = 0 and unstable at x = ±a.',feedback:'A restoring force points toward a local minimum. Check the minus sign relating force and slope.'},
+        {text:'Neutral at x = 0 and neutral at x = ±a.',feedback:'A vanishing force identifies equilibrium. Its variation after a small displacement determines stability.'},
       ],
       hint:'Differentiate once to locate the stationary points and again to measure local curvature.',
       solution:[

@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -65,13 +66,13 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
         {text:'The current test exercises the strain calculation for known nodal inputs.'},
         {text:'Leave at least one interior node free, solve and compare its displacement and incident element stresses with the exact affine field.'},
       ],check:'An incorrect connectivity map could preserve one element’s derivative calculation while corrupting the assembled equilibrium.'},
-    {kind:'number',label:'Engineering shear',unit:'με',value:600,abs:0.2,slips:[
+    reported({kind:'number',label:'Engineering shear',unit:'με',value:600,abs:0.2,slips:[
         {value:300,feedback:'That result is the symmetric tensor shear, half the engineering shear.'},
       ],prompt:'For a right triangle with vertices (0,0), (30,0) and (0,20) mm, only two displacement components are nonzero. Node 2 moves vertically +0.006 mm and node 3 moves horizontally +0.008 mm. Find engineering shear.',hint:'The two nonzero gradients enter the same engineering shear component.',
       solution:[
         {text:'The vertical gradient of u is 0.008/20 = 0.0004. The horizontal gradient of v is 0.006/30 = 0.0002.'},
         {text:'Their sum is 0.0006, or 600 microstrain.'},
-      ],check:'Both normal strains vanish. A nonzero normal reading here suggests interchanged components or degrees of freedom.'},
+      ],check:'Both normal strains vanish. A nonzero normal reading here suggests interchanged components or degrees of freedom.'},'length ratio'),
   ],
   assignment:{title:'Create an irregular patch test',brief:'Use a 60 by 40 mm rectangle with corners (0,0), (60,0), (60,40) and (0,40) mm. Connect each edge to the interior point (24,15) mm to make four counterclockwise triangles. At the exterior prescribe u = 0.010 + 0.001x + 0.0002y and v = −0.020 − 0.0003x + 0.0005y, in mm. Use homogeneous plane stress, E = 100 GPa, ν = 0.25 and thickness 2 mm. No body loads act.',
     deliverables:['Calculate the expected interior displacement, common strain and stresses.','Assemble the two free equations or test their residual by summing the interior nodal forces from the four elements. Show how an edge pair cancels.','Recover the total stored energy and propose a second test with zero strain.'],

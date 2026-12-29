@@ -90,10 +90,10 @@ export default {
       prompt:'A steady adiabatic compressor and turbine each have isentropic efficiency 0.80 relative to their own inlet state and outlet pressure. Neglect changes in kinetic and gravitational energy. How do actual outlet enthalpies compare with their isentropic references?',
       correct:2,
       options:[
-        {text:'Lower for both devices',feedback:'A turbine with a smaller enthalpy drop leaves more enthalpy at its exhaust. A compressor needs a larger rise.'},
-        {text:'Higher for the turbine and lower for the compressor',feedback:'A lower compressor outlet would imply less input than the isentropic minimum.'},
-        {text:'Higher for both devices',feedback:'The turbine supplies less work and the compressor consumes more. Both effects raise the actual outlet enthalpy above its reference.'},
-        {text:'Lower for the turbine and higher for the compressor',feedback:'A lower turbine outlet implies a larger extracted enthalpy drop than the ideal reference permits.'},
+        {text:'Lower for the compressor and lower for the turbine.',feedback:'A turbine with a smaller enthalpy drop leaves more enthalpy at its exhaust. A compressor needs a larger rise.'},
+        {text:'Lower for the compressor and higher for the turbine.',feedback:'A lower compressor outlet would imply less input than the isentropic minimum.'},
+        {text:'Higher for the compressor and higher for the turbine.',feedback:'The turbine supplies less work and the compressor consumes more. Both effects raise the actual outlet enthalpy above its reference.'},
+        {text:'Higher for the compressor and lower for the turbine.',feedback:'A lower turbine outlet implies a larger extracted enthalpy drop than the ideal reference permits.'},
       ],
       hint:'Distinguish the work-producing and work-consuming efficiency ratios. Compare outlet levels after computing drops and rises.',
       solution:[
@@ -218,10 +218,10 @@ export default {
       prompt:'In a steady two-stream exchanger, measured hot-side enthalpy flow decreases by 85 kW and cold-side enthalpy flow increases by 78 kW. Neither stream mixes with the other. Assume exact measurements, no shaft work and negligible kinetic or gravitational changes. What does a boundary around the complete exchanger establish?',
       correct:1,
       options:[
-        {text:'Exactly 85 kW crosses the separating wall into the cold stream.',feedback:'The loss location is not specified. The complete boundary does not determine the internal wall duty.'},
-        {text:'A net heat rate of 7 kW leaves the complete exchanger.',feedback:'The incoming enthalpy rate exceeds the outgoing enthalpy rate by 7 kW. The boundary must reject the difference.'},
-        {text:'The shell is storing energy at 7 kW.',feedback:'Steady operation excludes a systematic change of shell energy.'},
-        {text:'The lack of mixing rules out external heat transfer.',feedback:'Physical separation prevents mass exchange between streams. The shell can still exchange heat with its surroundings.'},
+        {text:'The separating wall transfers 85 kW to the cold stream.',feedback:'The loss location is not specified. The complete boundary does not determine the internal wall duty.'},
+        {text:'The exchanger releases 7 kW of heat to its surroundings.',feedback:'The incoming enthalpy rate exceeds the outgoing enthalpy rate by 7 kW. The boundary must reject the difference.'},
+        {text:'The shell accumulates internal energy at a rate of 7 kW.',feedback:'Steady operation excludes a systematic change of shell energy.'},
+        {text:'Keeping the streams separate prevents heat loss to the room.',feedback:'Physical separation prevents mass exchange between streams. The shell can still exchange heat with its surroundings.'},
       ],
       hint:'Cancel internal transfers when summing the two stream balances. Retain only what crosses the complete boundary.',
       solution:[
@@ -251,10 +251,10 @@ export default {
       prompt:'An engine proposal specifies only two heat reservoirs, at 800 and 320 K. Each steady cycle absorbs 1000 kJ from the hot reservoir, rejects 440 kJ to the cold one and delivers 560 kJ of net work. No other transfers occur. Which assessment follows from the first and second laws alone?',
       correct:3,
       options:[
-        {text:'The cycle violates the first law because the work exceeds the rejected heat.',feedback:'Work need not be smaller than rejection. Check their sum against heat absorbed.'},
-        {text:'The cycle violates the second law because its efficiency exceeds 50%.',feedback:'The reversible limit depends on both absolute reservoir temperatures. It can exceed 50%.'},
-        {text:'A reversible implementation is established by the energy balance.',feedback:'A reversible heat ratio would equal the reservoir temperature ratio. Here the rejection fraction is larger.'},
-        {text:'The stated exchanges pass these consistency checks, with positive entropy generation.',feedback:'The energy balance closes and the total reservoir entropy rises. A working cycle with the stated performance would still need to be demonstrated.'},
+        {text:'The first law fails because work exceeds heat rejection.',feedback:'Work need not be smaller than rejection. Check their sum against heat absorbed.'},
+        {text:'The second law fails because the efficiency exceeds 50%.',feedback:'The reversible limit depends on both absolute reservoir temperatures. It can exceed 50%.'},
+        {text:'The energy balance establishes reversible operation.',feedback:'A reversible heat ratio would equal the reservoir temperature ratio. Here the rejection fraction is larger.'},
+        {text:'The energy balance closes with positive entropy generation.',feedback:'The energy balance closes and the total reservoir entropy rises. A working cycle with the stated performance would still need to be demonstrated.'},
       ],
       hint:'Check energy conservation and the signed entropy changes of both reservoirs separately.',
       solution:[
@@ -298,10 +298,10 @@ export default {
       prompt:'In a simple vapor-compression loop the condenser delivers subcooled liquid to a steady insulated expansion valve. Outlet pressure equals evaporator pressure. Velocity changes, height differences and shaft work are negligible. Which procedure identifies the state entering the evaporator?',
       correct:0,
       options:[
-        {text:'Use condenser-exit enthalpy together with evaporator pressure.',feedback:'The valve conserves specific enthalpy under the stated conditions. Comparing that value with low-side saturation data determines the phase.'},
-        {text:'Hold condenser exit temperature fixed when pressure falls.',feedback:'An isenthalpic real-fluid throttle can change temperature as the pressure changes.'},
-        {text:'Set entropy equal at the two ends of the expansion valve.',feedback:'An insulated valve can generate entropy. Insulation alone does not impose an isentropic path.'},
-        {text:'Treat the evaporator inlet as saturated liquid.',feedback:'A pressure decrease can flash some liquid into vapor. Quality must follow from the low-side property data.'},
+        {text:'Pair evaporator pressure with condenser-exit enthalpy.',feedback:'The valve conserves specific enthalpy under the stated conditions. Comparing that value with low-side saturation data determines the phase.'},
+        {text:'Pair evaporator pressure with condenser-exit temperature.',feedback:'An isenthalpic real-fluid throttle can change temperature as the pressure changes.'},
+        {text:'Pair evaporator pressure with condenser-exit entropy.',feedback:'An insulated valve can generate entropy. Insulation alone does not impose an isentropic path.'},
+        {text:'Pair evaporator pressure with its saturated-liquid enthalpy.',feedback:'A pressure decrease can flash some liquid into vapor. Quality must follow from the low-side property data.'},
       ],
       hint:'Close the valve energy balance first. Then identify which downstream table and column to use.',
       solution:[

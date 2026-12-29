@@ -223,10 +223,10 @@ export default {
       prompt:'A horizontal rotor has two identical small beads at opposite ends of a diameter. It spins steadily about a frictionless vertical shaft. Both clamps release simultaneously, giving the beads no impulse. What happens immediately after the beads leave the rotor? Take moments about the shaft axis.',
       correct:3,
       options:[
-        {text:'The remaining rotor speeds up because its moment of inertia has decreased.',feedback:'The escaping beads carry angular momentum. The rotor alone does not retain the original total.'},
-        {text:'The rotor slows as it gives the beads tangential speed at release.',feedback:'Both beads already have their tangential speed before release. The clamps deliver no impulse.'},
-        {text:'Total angular momentum drops because free beads no longer follow circles.',feedback:'A freely translating particle can carry angular momentum about a fixed axis even on a straight path.'},
-        {text:'The rotor maintains speed as the beads carry away their angular momentum.',feedback:'Without an impulsive torque the rotor’s speed stays continuous. Each bead retains the instantaneous tangential velocity.'},
+        {text:'The rotor speeds up. It retains the angular momentum of the assembly.',feedback:'The escaping beads carry angular momentum. The rotor alone does not retain the original total.'},
+        {text:'The rotor slows down. It gives the beads their tangential speed at release.',feedback:'Both beads already have their tangential speed before release. The clamps deliver no impulse.'},
+        {text:'Rotor speed holds. The departing beads lose their angular momentum about the shaft.',feedback:'A freely translating particle can carry angular momentum about a fixed axis even on a straight path.'},
+        {text:'Rotor speed holds. Each bead keeps its angular momentum about the shaft.',feedback:'Without an impulsive torque the rotor’s speed stays continuous. Each bead retains the instantaneous tangential velocity.'},
       ],
       hint:'Compare the rotor alone just before and just after release. Then compare the complete system, including both departing beads.',
       solution:[
@@ -309,10 +309,10 @@ export default {
       math:String.raw`m\ddot x+c\dot x+kx=F_0\cos(\omega t),\qquad\omega=\sqrt{k/m}`,
       correct:1,
       options:[
-        {text:'The amplitude is F₀/k because the spring alone balances the force.',feedback:'That is the static deflection. At this frequency the inertia term cancels the spring term for a sinusoidal response.'},
-        {text:'The amplitude is F₀/(cω) because damping balances the forcing at this frequency.',feedback:'The dynamic stiffness term k − mω² vanishes. The remaining force amplitude is cω times the displacement amplitude.'},
-        {text:'The amplitude grows without limit at this frequency even with positive c.',feedback:'Damping continuously removes energy and permits a finite steady response.'},
-        {text:'The amplitude is determined by the initial displacement at the start of the sweep.',feedback:'Positive damping removes the initial free response when the system is allowed to settle.'},
+        {text:'The spring carries the drive force, giving displacement amplitude F₀/k.',feedback:'That is the static deflection. At this frequency the inertia term cancels the spring term for a sinusoidal response.'},
+        {text:'The damper carries the drive force, giving displacement amplitude F₀/(cω).',feedback:'The dynamic stiffness term k − mω² vanishes. The remaining force amplitude is cω times the displacement amplitude.'},
+        {text:'Energy accumulates at resonance, so the displacement amplitude grows without bound.',feedback:'Damping continuously removes energy and permits a finite steady response.'},
+        {text:'The starting displacement sets the amplitude retained throughout the sweep.',feedback:'Positive damping removes the initial free response when the system is allowed to settle.'},
       ],
       hint:'For a steady sinusoid the acceleration is −ω² times displacement. Compare the combined spring and inertia terms at the specified frequency.',
       solution:[

@@ -3,8 +3,10 @@ import type { Review } from '../../../src/degree/review/schema'
 export default [
   {week: '01', rationale: 'An area sized by strength alone has extension SL/E. Substitute consistent stresses in MPa to find the crossover and verify proportionality with force.',
     quantities: [[132/110000*100,.12],[350*132/110000,.42],[(2*110000/132)/(110000/132),2]]},
-  {week: '02', rationale: 'The ratio of interplanar spacings is inverse to the Bragg sine ratio. Apply the allowed upper limit of one for any real sine.',
-    quantities: [[Math.sqrt(6)/Math.sqrt(2),Math.sqrt(3)],[.4*Math.sqrt(3),.693,.0005],[Number(.70*Math.sqrt(3)>1),1]]},
+  {
+    week: "02", rationale: "The ratio of interplanar spacings is inverse to the Bragg sine ratio. A value over one is impossible for a real sine.",
+    quantities: [[(1/Math.sqrt(1+1))/(1/Math.sqrt(4+1+1)),Math.sqrt(3)],[.4*Math.sqrt(3),.693,.0005],[Number(.7*Math.sqrt(3)>1),1]],
+  },
   {week: '03', rationale: 'One vacant and 49 occupied sites give 50 total. Check the relative and the absolute errors using their respective denominators.',
     quantities: [[1/(49+1),.02],[(50/49-1)*100,2.04,.005],[(1/49-1/50)*100,.041,.0005]]},
   {week: '04', rationale: 'Normalize the two equal projections after allocating the out-of-plane component. Their product is the maximum factor.',
@@ -13,8 +15,10 @@ export default [
     quantities: [[(3e-6-8e-6)/.00025,-.020],[(3e-6-3e-6)/.00025,0]]},
   {week: '06', rationale: 'Check both predicted fractions by recovering the assay endpoints via conservation of component mass.',
     quantities: [[16*.65+36*.35,23],[16*.55+36*.45,25],[(.45-.35)/(25-23),1/20]]},
-  {week: '07', rationale: 'Sum carbon grams separately, then compute the mass percentage relative to the original packet.',
-    quantities: [[11*.067+89*.0002,.7548],[.7548/(11+89)*100,.7548]]},
+  {
+    week: "07", rationale: "The initial austenite mass is an arbitrary normalization. Equating the final product masses and residual parent to the original mass recovers the balance.",
+    quantities: [[100*.35,35],[(100-35)*.80,52],[100-35-52,13],[.65*(1-.80),.13],[35+52+13,100],[35+80,115]],
+  },
   {week: '08', rationale: 'Apply the pulls successively in length units. Check the logarithmic result by adding the two increments.',
     quantities: [[100*1.08,108],[108*1.08,116.64],[(116.64-100)/100*100,16.64],[2*Math.log1p(.08),.154,.0005]]},
   {week: '09', rationale: 'Supply load times opening increment, subtract the triangular stored increment and divide by the projected increment expressed in square metres.',

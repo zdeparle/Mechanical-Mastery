@@ -128,10 +128,10 @@ export default {
       math:String.raw`u_t=\alpha u_{xx},\qquad u_x(0,t)=u_x(L,t)=g,\qquad\alpha>0`,
       correct:1,
       options:[
-        {text:'The mean temperature rises because both boundary derivatives are positive.',feedback:'One outward normal points toward decreasing x. The net change depends on the difference of the two signed derivatives.'},
-        {text:'The mean stays constant and a linear temperature profile with slope g can be steady.',feedback:'The boundary terms cancel in the integrated heat equation, and a linear profile has zero second derivative.'},
-        {text:'The mean stays constant and every solution approaches a spatially uniform temperature.',feedback:'A constant temperature would violate the prescribed nonzero gradients. A linear steady profile can sustain through-flow.'},
-        {text:'The mean decreases because heat leaves at both ends.',feedback:'The same sign in x does not imply the same sign of outward heat flow on opposite boundaries.'},
+        {text:'The mean rises as heat enters at both ends.',feedback:'One outward normal points toward decreasing x. The net change depends on the difference of the two signed derivatives.'},
+        {text:'The mean is fixed. A line of slope g is a steady profile.',feedback:'The boundary terms cancel in the integrated heat equation, and a linear profile has zero second derivative.'},
+        {text:'The mean is fixed. The profile tends to a constant in space.',feedback:'A constant temperature would violate the prescribed nonzero gradients. A linear steady profile can sustain through-flow.'},
+        {text:'The mean falls as heat leaves at both ends.',feedback:'The same sign in x does not imply the same sign of outward heat flow on opposite boundaries.'},
       ],
       hint:'Integrate the equation over the rod before applying the two derivative conditions. Then test a linear steady profile.',
       solution:[
@@ -296,10 +296,10 @@ export default {
       math:String.raw`-(pX')'+qX=\lambda wX,\qquad X(0)=X(1)=0`,
       correct:3,
       options:[
-        {text:'The integral of X + Y over the interval',feedback:'The equations do not force either eigenfunction to have zero mean.'},
-        {text:'The integral of XY without a weight, for every w',feedback:'Self-adjointness places the eigenvalue alongside w. An arbitrary nonconstant weight cannot be omitted in general.'},
-        {text:'The integral of pXY for every choice of p and w',feedback:'The coefficient p multiplies a derivative inside the operator. Orthogonality uses the coefficient paired with the eigenvalue.'},
-        {text:'The integral of wXY over the interval',feedback:'Multiplication by the other eigenfunction and subtraction leave the eigenvalue difference times the weighted inner product.'},
+        {text:'∫₀¹ (X + Y) dx',feedback:'The equations do not force either eigenfunction to have zero mean.'},
+        {text:'∫₀¹ XY dx',feedback:'Self-adjointness places the eigenvalue alongside w. An arbitrary nonconstant weight cannot be omitted in general.'},
+        {text:'∫₀¹ pXY dx',feedback:'The coefficient p multiplies a derivative inside the operator. Orthogonality uses the coefficient paired with the eigenvalue.'},
+        {text:'∫₀¹ wXY dx',feedback:'Multiplication by the other eigenfunction and subtraction leave the eigenvalue difference times the weighted inner product.'},
       ],
       hint:'Multiply the equation for X by Y and the equation for Y by X. The difference of the left sides integrates to a boundary term.',
       solution:[

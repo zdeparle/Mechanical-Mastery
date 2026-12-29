@@ -10,9 +10,9 @@ export default {
       prompt:'A lab checks 12 features with 12 prespecified two-sided hypothesis tests. It wants a familywise false-rejection probability no larger than 0.05 under arbitrary dependence among the valid individual tests. Which thresholding rule gives that guarantee by the union bound?',
       correct:3,
       options:[
-        {text:'Run the two-sided tests at 0.05 each.',feedback:'Sidedness determines how one test allocates its size. It does not control repeated testing across features.'},
-        {text:'Use the per-test threshold 1 − (0.95)^(1/12).',feedback:'This calibration comes from independent tests. Arbitrary dependence requires a bound that does not use the product rule.'},
-        {text:'Use 0.05 divided by the square root of 12.',feedback:'The sum of individual error probabilities could exceed 0.05 at that level.'},
+        {text:'Use 0.05 per two-sided test.',feedback:'Sidedness determines how one test allocates its size. It does not control repeated testing across features.'},
+        {text:'Use 1 − (0.95)^(1/12) per two-sided test.',feedback:'This calibration comes from independent tests. Arbitrary dependence requires a bound that does not use the product rule.'},
+        {text:'Use 0.05/√12 per two-sided test.',feedback:'The sum of individual error probabilities could exceed 0.05 at that level.'},
         {text:'Use 0.05/12 per two-sided test.',feedback:'Adding the size bounds for the true nulls gives at most 0.05, even with dependence.'},
       ],
       hint:'Bound the probability of at least one false rejection by the sum of the individual false-rejection probabilities.',
@@ -57,10 +57,10 @@ export default {
       prompt:'A plant receives returns from multiple service sites. A survey of lifetime uses only units sent for warranty replacement before 12 months. Investigators want the mean lifetime of every unit shipped. Which concern most directly threatens that claim?',
       correct:1,
       options:[
-        {text:'There is no concern once the number of warranty records becomes large.',feedback:'A large sample of early returns remains selected for early return. More similar cases cannot represent survivors.'},
-        {text:'The early returns fail to represent the full shipment cohort.',feedback:'The observation mechanism depends on the outcome. A shipment cohort with service follow-up would address the target more directly.'},
-        {text:'Replacing the mean by the median removes selection bias.',feedback:'Changing the summary does not bring the missing units back into the study.'},
-        {text:'Randomly reordering the return records would make the full population representative.',feedback:'Reordering observed cases does not change which cases are eligible to appear.'},
+        {text:'Enough warranty cases would make the early returns representative.',feedback:'A large sample of early returns remains selected for early return. More similar cases cannot represent survivors.'},
+        {text:'Early returns omit the cohort still in service after 12 months.',feedback:'The observation mechanism depends on the outcome. A shipment cohort with service follow-up would address the target more directly.'},
+        {text:'Using a median would remove the bias from early-return selection.',feedback:'Changing the summary does not bring the missing units back into the study.'},
+        {text:'Shuffling the returns would make them representative of shipments.',feedback:'Reordering observed cases does not change which cases are eligible to appear.'},
       ],
       hint:'Identify the population named in the claim. List the conditions a unit must satisfy to enter the data.',
       solution:[
@@ -151,10 +151,10 @@ export default {
       prompt:'A lab wants to compare two adhesives using six material batches. Each batch can supply two matched specimens, and tests on different batches are independent. Resin properties may drift between batches. Which plan most directly separates the adhesive contrast from the batch effect?',
       correct:0,
       options:[
-        {text:'Within each batch, randomly assign one specimen to each adhesive and analyze the six paired contrasts.',feedback:'Each treatment appears in every batch. A common batch shift cancels within its contrast.'},
-        {text:'Use adhesive A on the first three batches and B on the last three, then randomize order within each treatment.',feedback:'Treatment remains tied to chronological batch group. Within-group reordering cannot remove that confounding.'},
-        {text:'Apply both adhesives to one specimen after another without replacing it.',feedback:'The first treatment and destructive test can change the specimen. Matched independent pieces are available.'},
-        {text:'Randomize treatment labels only after all the responses are recorded.',feedback:'Labels must describe actual assignment. Post hoc relabeling does not randomize the treatment given to a specimen.'},
+        {text:'Randomize the matched pieces to A and B in each batch and analyze six differences.',feedback:'Each treatment appears in every batch. A common batch shift cancels within its contrast.'},
+        {text:'Use A on the first three batches and B on the last three, randomizing test order within treatment.',feedback:'Treatment remains tied to chronological batch group. Within-group reordering cannot remove that confounding.'},
+        {text:'Compare A and B successively on the same specimen from each batch.',feedback:'The first adhesive or its removal could change the specimen. Using the two matched pieces limits carryover and still allows a comparison within each batch.'},
+        {text:'Test the specimens first and then randomly assign treatment labels for the comparison.',feedback:'Labels must describe actual assignment. Post hoc relabeling does not randomize the treatment given to a specimen.'},
       ],
       hint:'Make both treatment levels observable in each nuisance condition. Decide when physical assignment must occur.',
       solution:[
@@ -201,10 +201,10 @@ export default {
       prompt:'Two digital indicators share the same additive zero offset B on each run. Write their readings as X = x + B + e₁ and Y = y + B + e₂. The independent zero-mean noise terms have standard deviations 3 and 4 μm, independent of B. The true x and y are fixed. What is the standard deviation of X − Y across runs?',
       correct:3,
       options:[
-        {text:'7 μm plus twice the standard deviation of B',feedback:'Adding magnitudes would describe a conservative envelope. The common term cancels exactly in a difference.'},
-        {text:'1 μm because the two noise standard deviations subtract',feedback:'Independent random noise variances add for a difference. The signed difference of spreads is not its spread.'},
-        {text:'Unknown until the distribution of B is specified',feedback:'The two B terms enter with identical coefficients before subtraction. Their values cancel run by run.'},
-        {text:'5 μm because only the two independent noise terms remain',feedback:'The common offset cancels and 3² + 4² = 25 μm².'},
+        {text:'Add 7 μm to twice the standard deviation of the offset.',feedback:'Adding magnitudes would describe a conservative envelope. The common term cancels exactly in a difference.'},
+        {text:'Subtract the noise spreads to obtain 1 μm.',feedback:'Independent random noise variances add for a difference. The signed difference of spreads is not its spread.'},
+        {text:'Obtain the distribution of B before the spread can be found.',feedback:'The two B terms enter with identical coefficients before subtraction. Their values cancel run by run.'},
+        {text:'Combine the two independent noises to obtain 5 μm.',feedback:'The common offset cancels and 3² + 4² = 25 μm².'},
       ],
       hint:'Subtract the two observation models symbolically before computing any variance.',
       solution:[
@@ -313,10 +313,10 @@ export default {
       math:String.raw`\begin{array}{c|cc}&B_-&B_+\\\hline A_-&13&8\\A_+&9&12\end{array}`,
       correct:2,
       options:[
-        {text:'Increasing A saves 4 s at either level of B.',feedback:'That reads only the low-B column. At high B the time increases from 8 to 12.'},
-        {text:'A has no role because its two marginal means equal 10.5 s.',feedback:'Equal marginal means can hide opposite effects in the two columns.'},
-        {text:'Raising A saves 4 s at low B and adds 4 s at high B.',feedback:'The direction reverses between columns. The lowest mean is 8 s at low A and high B. Confirm that combination in new trials.'},
-        {text:'Raise both factors because that setting has the highest combined factor level.',feedback:'The high-high mean is 12 s, above the best observed 8 s. Factor levels are not themselves performance measures.'},
+        {text:'Raising A saves 4 s at low B and 4 s at high B.',feedback:'That reads only the low-B column. At high B the time increases from 8 to 12.'},
+        {text:'The matching 10.5 s row means make A irrelevant.',feedback:'Equal marginal means can hide opposite effects in the two columns.'},
+        {text:'Raising A saves 4 s at low B and costs 4 s at high B.',feedback:'The direction reverses between columns. The lowest mean is 8 s at low A and high B. Confirm that combination in new trials.'},
+        {text:'Choose high A and high B for the largest combined setting.',feedback:'The high-high mean is 12 s, above the best observed 8 s. Factor levels are not themselves performance measures.'},
       ],
       hint:'Compute the high-minus-low A effect within each B setting before averaging across B.',
       solution:[

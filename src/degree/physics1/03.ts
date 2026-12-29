@@ -29,6 +29,12 @@ export default {
       {text:'For a taut massless cable and ideal pulleys of negligible inertia, one tension magnitude T runs throughout the cable. Both vertical spans pull on the moving pulley, for a total upward force 2T. The cart feels one T. Equal tension and unequal accelerations follow from different parts of the model.'},
       {text:'A massive pulley can need unequal tensions to change its spin. A slack cable supplies no tension until it draws taut. In either case revisit the assumptions before using these equations.'},
     ]},
+    {title:'How much tension passes through a heavy cable?',steps:[
+      {text:'A vertical cable lifts a mass M. The taut cable and load share an upward acceleration a. Each meter of cable has mass λ. Set the positive axis upward. Imagine cutting the cable a distance y above the load, and keep everything below the cut.'},
+      {text:'The missing part pulls up on this free body with tension T(y). The mass below the cut is M + λy. Gravity pulls down on the load and on the cable itself. Forces at their attachment are internal to this choice of body.',math:String.raw`\begin{aligned}T(y)-(M+\lambda y)g&=(M+\lambda y)a\\T(y)&=(M+\lambda y)(g+a)\end{aligned}`},
+      {text:'Let M = 2 kg, λ = 0.50 kg/m, a = 2.0 m/s² and g = 9.8 m/s². Just above the load the tension is 23.6 N. At a cut 1.2 m higher it is 30.68 N. The extra 7.08 N supports and accelerates 0.60 kg of cable.'},
+      {text:'Take λ toward zero. Every cut then gives the same tension, which recovers the light-cable approximation. The calculation assumes negligible stretch and a common acceleration. A negative predicted tension means the taut-cable model has failed.'},
+    ]},
   ],
   worked:[
     {title:'Read a scale during braking',prompt:'A 68 kg rider stands on a force scale in an upward-moving lift. Its velocity drops from +2.4 m/s to zero uniformly in 1.5 s. What force does the scale read while braking? Take upward as positive and g = 9.8 m/s².',steps:[

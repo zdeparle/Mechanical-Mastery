@@ -3,13 +3,13 @@ import type {Review} from '../../../src/degree/review/schema'
 export default [
   {
     week: '01',
-    rationale: 'Normalize to 100 starts on each route. Compare their total costs per accepted unit, then solve for the accepted count on A at equal average cost.',
-    quantities: [[1800/72,25],[2000/90,22.22,.005],[1800/(2000/90),81]],
+    rationale: 'The unscreened finishing bill is 200 times the finish cost. The screened bill includes only 170 finishes plus 200 screen fees. Both policies deliver the same number of accepted units in the comparison.',
+    quantities: [[200*(1-.85),30],[30*16,480],[480/200,2.40],[170*16+200*2.40,200*16]],
   },
   {
     week: '02',
-    rationale: 'The scale factor appears cubed in volume and squared in cooling area. Calculate the new modulus and compare squared moduli to recover the time ratio.',
-    quantities: [[60/120,.5],[60*2**3,480],[120*2**2,480],[(1/.5)**2,4],[.03*60,1.8],[.03*480,14.4]],
+    rationale: 'Compute each modulus independently using twice the plan area as the cooling area. Convert cubic millimeters to cubic centimeters before evaluating the deficit.',
+    quantities: [[5000*8/1000,40],[15000*8/1000,120],[40000/(2*5000),4],[120000/(2*15000),4],[.04*40,1.6],[.04*120,4.8]],
   },
   {
     week: '03',
@@ -33,18 +33,18 @@ export default [
   },
   {
     week: '07',
-    rationale: 'Raise the time ratio to the fitted exponent and multiply by the speed ratio to recover the constant wear relation.',
-    quantities: [[1/1.25**4,.4096],[1.25*.4096,.512],[1.25*.4096**.25,1],[1.25**(1-1),1]],
+    rationale: 'At fixed speed–life constant and exponent 1/3, cubing both sides makes life inversely proportional to speed cubed. Multiply by speed to obtain the distance and check the threshold condition.',
+    quantities: [[1.5**(-3),8/27],[1.5*(8/27),4/9],[1.5*Math.cbrt(8/27),1]],
   },
   {
     week: '08',
-    rationale: 'Reconstruct the finished volume by adding the measured floor volume and inferred wall volume. Their sum must equal 12000 mm³.',
-    quantities: [[6000*2,12000],[(12000-3000*1.6)/9000,.8],[12000/(3000+9000),1],[3000*1.6+9000*.8,12000]],
+    rationale: 'An area-weighted mean cannot be lower than every thickness contributing to it. Compare uniform walls with the same total volume redistributed between two equal-area patches.',
+    quantities: [[.20*1.8+.80*1.3,1.4],[(.9+1.7)/2,1.3],[.2*1.8+.4*.9+.4*1.7,1.4],[1-.9,.1]],
   },
   {
     week: '09',
-    rationale: 'Take initial dimensions 100 by 100 by 10. The final solid volume equals 0.9 times 96 times 95 times final thickness and must equal 72000.',
-    quantities: [[.72/.90,.8],[72000/(.90*96*95*10),.8772,.00005],[.72*100*100*10,72000]],
+    rationale: 'With constant solid density and composition, multiplying the relative density by bulk volume gives a fixed solid volume. Recover the third stretch and recombine the rounded values to check closure.',
+    quantities: [[.68/.85,.8],[.8/(.98*.94),.8684,.00005],[.98*.94*.8684,.80,.00005]],
   },
   {
     week: '10',
@@ -58,17 +58,17 @@ export default [
   },
   {
     week: '12',
-    rationale: 'Subtract the offset from half-width and divide by three standard deviations to obtain the same index as the penalty formula.',
-    quantities: [[18/(6*2),1.5],[9-4.2,4.8],[4.2/6,.7],[(9-4.2)/6,.8]],
+    rationale: 'Equal positive capability fixes the nearer tail under normality. At fixed total tolerance, off-centering while keeping the same standardized nearer limit requires a smaller spread, increasing the standardized far distance.',
+    quantities: [[12/4,3],[(12-3)/3,3],[(12+3)/3,5],[Math.min(3,5)/3,1]],
   },
   {
     week: '13',
-    rationale: 'For a typical accounting hour, sum the unit-minutes from each exit population and divide by the total exits. Divide by 60 instead for average inventory.',
-    quantities: [[30*12/60,6],[6*5/60,.5],[(30*12+6*5)/36,10.83,.005]],
+    rationale: 'Sum the residence times of units in both classes over a long observation horizon. Taking the ratio removes the common horizon and weights the departure fractions by class duration.',
+    quantities: [[10*27,270],[10*27+90*9,1080],[270/1080,.25]],
   },
   {
     week: '14',
-    rationale: 'Compute the clean-sample probability at the proposed count and the adjacent smaller count. Only the larger count should meet the selected tail threshold.',
-    quantities: [[Math.ceil(Math.log(.10)/Math.log(.98)),114],[.98**113,.10199,.000005],[.98**114,.09995,.000005]],
+    rationale: 'Condition repeated tests on the single part’s status. The excess probability of a clean result compared with independent parts is p(1−p)s², strictly positive for the stated range.',
+    quantities: [[(1-.10*.80)**2,.8464],[.90+.10*(1-.80)**2,.904],[.10*.90*.80**2,.904-.8464]],
   },
 ] satisfies Review[]

@@ -42,10 +42,10 @@ export default {
       prompt:'Each adjacent quadrature sample is guaranteed to differ by at most two valid transitions. Positive motion follows 00, 10, 11, 01, 00. A pair of samples jumps from 10 directly to 01. No direction bit or additional timestamps exist. How should that increment be handled?',
       correct:3,
       options:[
-        {text:'Record +2 because the transition ends at 01.',feedback:'The same end code is reached by the negative path through 00.'},
-        {text:'Record −2 because both input bits changed.',feedback:'The path through 11 is equally compatible with the two observations.'},
-        {text:'Record zero because the channels disagree.',feedback:'The start and end states differ. Zero would silently discard evidence of motion or input error.'},
-        {text:'Record the two counts as an unresolved increment.',feedback:'Two valid transitions in either direction give the observed pair.'},
+        {text:'Record two counts in the positive direction.',feedback:'The same end code is reached by the negative path through 00.'},
+        {text:'Record two counts in the negative direction.',feedback:'The path through 11 is equally compatible with the two observations.'},
+        {text:'Record zero net counts for the interval.',feedback:'The start and end states differ. Zero would silently discard evidence of motion or input error.'},
+        {text:'Record a two-count step with direction unresolved.',feedback:'Two valid transitions in either direction give the observed pair.'},
       ],
       hint:'List all paths allowed by the bound from the observed start to the observed finish.',
       solution:[

@@ -41,10 +41,10 @@ export default {
       prompt:'A machined cavity must be accessible to the proposed cutter. A drawing revision keeps the pocket opening unchanged but reduces an internal concave corner radius from 6 mm to 2 mm across the entire depth. The current route uses only an end mill of diameter 8 mm with its axis normal to the floor and simple planar contouring. What follows from geometry alone?',
       correct:2,
       options:[
-        {text:'The opening width provides enough room for the cutter.',feedback:'Access through the opening is only one condition. The offset contour must also fit the corner.'},
-        {text:'A slower feed makes the current radius attainable.',feedback:'Changing speed does not reduce the swept radius of the cutter.'},
-        {text:'The current cutter is too large for that corner.',feedback:'A cylindrical envelope of radius 4 mm cannot create the specified concave corner in the given orientation.'},
-        {text:'Increase cleanup stock to obtain the smaller corner with the same cutter.',feedback:'Stock adds material for machining. It leaves the tool envelope unchanged.'},
+        {text:'The unchanged opening lets the tool produce the revised corner.',feedback:'Access through the opening is only one condition. The offset contour must also fit the corner.'},
+        {text:'Slowing the feed lets the same tool finish the revised corner.',feedback:'Changing speed does not reduce the swept radius of the cutter.'},
+        {text:'The cutter radius exceeds the radius available in the corner.',feedback:'A cylindrical envelope of radius 4 mm cannot create the specified concave corner in the given orientation.'},
+        {text:'Increasing the cleanup stock lets the tool reach the smaller radius.',feedback:'Stock adds material for machining. It leaves the tool envelope unchanged.'},
       ],
       hint:'Compare the required concave corner with the swept cutter envelope in a plane normal to the tool.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'In a planar locating model a rigid plate has three free motions, two translations and rotation. Two maintained frictionless point contacts are separated along the lower straight edge and have parallel upward normals. A third point contacts a vertical edge with a horizontal normal. Assume small motion and an external clamp maintaining all contacts. Which statement describes the ideal locating constraints?',
       correct:0,
       options:[
-        {text:'Lower points fix height and rotation, leaving lateral motion for the side point.',feedback:'Separated normal contacts give independent conditions on a rotating body.'},
-        {text:'The lower points are redundant because their normals are parallel.',feedback:'A small rotation gives different normal motion at the two separated lower points.'},
-        {text:'Each frictionless contact also constrains tangential motion.',feedback:'The model prescribes one normal condition per maintained contact.'},
-        {text:'Horizontal translation remains free because the two lower points have vertical normals.',feedback:'The third point provides a separate horizontal constraint.'},
+        {text:'The lower pair fixes height and rotation. The side point blocks lateral travel.',feedback:'Separated normal contacts give independent conditions on a rotating body.'},
+        {text:'The lower normals are parallel. One lower point repeats the other’s constraint.',feedback:'A small rotation gives different normal motion at the two separated lower points.'},
+        {text:'Each maintained contact restrains normal motion and tangential motion.',feedback:'The model prescribes one normal condition per maintained contact.'},
+        {text:'The lower normals are vertical. Horizontal translation remains available.',feedback:'The third point provides a separate horizontal constraint.'},
       ],
       hint:'Write normal motion of a point on the lower edge as vertical translation plus rotation times horizontal distance.',
       solution:[
@@ -105,10 +105,10 @@ export default {
       prompt:'A production team calculates a large Cpk using the pooled within-group variation and the overall mean. A time plot of the group means shows a persistent shift after a fixture replacement, exceeding the established control rule. What should the team conclude about the pooled capability estimate?',
       correct:3,
       options:[
-        {text:'The small within-group spread establishes long-run performance.',feedback:'A location shift can change future conformance even when each subgroup is internally tight.'},
-        {text:'It proves the measurement system is stable.',feedback:'The part records alone do not isolate measurement variation from process changes.'},
-        {text:'Exclude post-change data and forecast future capability from the old index.',feedback:'Future production uses the new configuration. The old regime may no longer apply.'},
-        {text:'Investigate the shift before estimating capability for a verified stable regime.',feedback:'A single center and within-group spread can hide different process regimes.'},
+        {text:'Use the pooled spread within groups to predict performance after the change.',feedback:'A location shift can change future conformance even when each subgroup is internally tight.'},
+        {text:'Use the high capability index as evidence of a stable measurement system.',feedback:'The part records alone do not isolate measurement variation from process changes.'},
+        {text:'Exclude groups made on the new fixture and forecast with the old capability index.',feedback:'Future production uses the new configuration. The old regime may no longer apply.'},
+        {text:'Investigate the fixture change before using a stable period to estimate capability.',feedback:'A single center and within-group spread can hide different process regimes.'},
       ],
       hint:'Ask whether the center used by the index describes future production after the intervention.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A hollow fixture route passed a pilot using one lot of favorable raw blanks, one operator and a new tool. A proposed release covers multiple suppliers, a full tool-change interval and two fixtures. The acceptance rule requires evidence across the proposed range. Which follow-up most directly addresses that rule?',
       correct:1,
       options:[
-        {text:'Inspect more consecutive parts from the same pilot setup to reduce the standard error.',feedback:'More parts on that one setup do not sample the missing operating conditions.'},
-        {text:'Test a planned range of suppliers, fixtures and tool ages by condition.',feedback:'The trial population then covers the service range stated in the release claim.'},
-        {text:'Pool all measurements without supplier, fixture or tool-age identifiers.',feedback:'The test would lose the ability to find condition-specific failures.'},
-        {text:'Use nominal drawing dimensions in place of additional process observations.',feedback:'Drawing values are requirements against which the trial is checked. They are not trial outcomes.'},
+        {text:'Increase the consecutive pilot sample to reduce its standard error.',feedback:'More parts on that one setup do not sample the missing operating conditions.'},
+        {text:'Test combinations of supplier, fixture and tool age and retain their labels.',feedback:'The trial population then covers the service range stated in the release claim.'},
+        {text:'Pool measurements across suppliers, fixtures and tool ages without labels.',feedback:'The test would lose the ability to find condition-specific failures.'},
+        {text:'Replace further observations with the nominal drawing dimensions.',feedback:'Drawing values are requirements against which the trial is checked. They are not trial outcomes.'},
       ],
       hint:'Compare the pilot population with the population covered by the release.',
       solution:[
@@ -185,10 +185,10 @@ export default {
       prompt:'A process report gives shrinkage along the melt flow direction as 2.0% of cavity length and across it as 0.5%. A square cavity has sides aligned with those directions. The target after conditioning is a square. Which conclusion follows for the tooling if shrinkage fractions stay fixed, with no warpage or change of flow direction?',
       correct:3,
       options:[
-        {text:'A common tool preserves the square shape.',feedback:'The retained length fractions differ between the two orthogonal directions.'},
-        {text:'The finished side along flow is longer than the cross-flow side.',feedback:'The larger contraction shortens the along-flow dimension more.'},
-        {text:'One uniform scale factor on the cavity makes both finished dimensions equal to a common target.',feedback:'Uniform scaling preserves the unequal ratio of the two finished dimensions.'},
-        {text:'The greater shrinkage along flow calls for a larger cavity length along flow.',feedback:'The larger shrinkage requires the larger initial dimension at equal finished size.'},
+        {text:'A square cavity keeps the conditioned part square.',feedback:'The retained length fractions differ between the two orthogonal directions.'},
+        {text:'A square cavity leaves the longer side along the flow.',feedback:'The larger contraction shortens the along-flow dimension more.'},
+        {text:'One scale factor on both cavity sides gives the target square.',feedback:'Uniform scaling preserves the unequal ratio of the two finished dimensions.'},
+        {text:'The cavity needs more length along flow than across it.',feedback:'The larger shrinkage requires the larger initial dimension at equal finished size.'},
       ],
       hint:'Write one retained-length fraction in each direction.',
       solution:[
@@ -266,10 +266,10 @@ export default {
       prompt:'A team fits a Taylor wear life relation to trials all ending at a specified flank-wear threshold. During a new test a required surface finish fails earlier, while measured flank wear remains below the threshold. Which interpretation is warranted?',
       correct:0,
       options:[
-        {text:'Record the earlier finish failure as a separate limit on usable life.',feedback:'The wear law describes time to its fitted endpoint. The first quality failure may occur sooner.'},
-        {text:'Use the longer wear prediction on the strength of the unchanged exponent.',feedback:'Product acceptance still requires adequate finish on each part.'},
-        {text:'Enter the finish failure as an exact observation of time to the specified flank wear.',feedback:'The stated wear threshold had not been reached at that time.'},
-        {text:'Conclude that a fresh edge would bring the finish within specification.',feedback:'The observation does not isolate wear from vibration, runout or other contributors.'},
+        {text:'Record the earlier finish failure as a limit on usable life.',feedback:'The wear law describes time to its fitted endpoint. The first quality failure may occur sooner.'},
+        {text:'Use the longer wear prediction since the exponent is unchanged.',feedback:'Product acceptance still requires adequate finish on each part.'},
+        {text:'Record the finish failure time as the flank-wear endpoint.',feedback:'The stated wear threshold had not been reached at that time.'},
+        {text:'Conclude that a fresh edge will restore the specified finish.',feedback:'The observation does not isolate wear from vibration, runout or other contributors.'},
       ],
       hint:'Compare the event that ends a fitted wear trial with the event that ends usable production.',
       solution:[

@@ -73,10 +73,10 @@ export default {
       prompt:'A cycle counter was reset after a technician observed visible fretting. The only surviving direct count covers the 4200 verified loaded cycles since reset. A shift summary lists at most 8000 possible cycles before reset but supplies no engagement record. Which total is supported without assuming all possible cycles were loaded?',
       correct:0,
       options:[
-        {text:'From 4200 to 12 200 loaded cycles, with the pre-reset portion unresolved.',feedback:'The surviving count and the upper opportunity limit bound the exposure under that explicit convention.'},
-        {text:'Exactly 12 200 because all available cycles should be counted as applied.',feedback:'A possible pre-reset cycle need not have loaded the specimen.'},
-        {text:'Exactly 4200 because the counter reset removed prior exposure.',feedback:'Resetting a display does not reverse a physical history.'},
-        {text:'Exactly 8200 because an unobserved count should be replaced by half its upper bound.',feedback:'The midpoint would require an additional modeling assumption. It is not an observed total.'},
+        {text:'Earlier contribution 0–8000, total 4200–12 200 loaded cycles.',feedback:'The surviving count and the upper opportunity limit bound the exposure under that explicit convention.'},
+        {text:'Earlier contribution 8000, total 12 200 loaded cycles.',feedback:'A possible pre-reset cycle need not have loaded the specimen.'},
+        {text:'Earlier contribution zero, total 4200 loaded cycles.',feedback:'Resetting a display does not reverse a physical history.'},
+        {text:'Earlier contribution 4000, total 8200 loaded cycles.',feedback:'The midpoint would require an additional modeling assumption. It is not an observed total.'},
       ],
       hint:'Write a bound for the missing interval and state what the retained counter measures.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A proposed countermeasure narrows a stress concentration. In eight matched virtual specimens, seven show a lower local strain range than their original versions. An earlier pilot used a different endpoint, complete fracture within a fixed mission. Which statement best separates the available evidence?',
       correct:3,
       options:[
-        {text:'The countermeasure has demonstrated a one-in-eight mission failure probability.',feedback:'A comparison of matched strain outcomes is not a count of mission failures.'},
-        {text:'The countermeasure has no evidence because the eight results do not directly count fractures.',feedback:'The paired measurements can inform the proposed strain mechanism, even if they cannot establish mission reliability.'},
-        {text:'Drop the unfavorable pair as inconsistent with the intended mechanism.',feedback:'An unfavorable comparison is part of the observed evidence and should be retained and investigated.'},
-        {text:'The pairs test strain reduction, while mission fracture risk remains unknown.',feedback:'The outcome, exposure and sampling plan must match the reliability claim.'},
+        {text:'Count the unfavorable pair as a one-in-eight mission failure rate.',feedback:'A comparison of matched strain outcomes is not a count of mission failures.'},
+        {text:'Set the paired evidence aside since its endpoint differs from fracture.',feedback:'The paired measurements can inform the proposed strain mechanism, even if they cannot establish mission reliability.'},
+        {text:'Exclude the unfavorable pair when judging the stress concentration change.',feedback:'An unfavorable comparison is part of the observed evidence and should be retained and investigated.'},
+        {text:'Use the pairs to assess strain reduction and leave mission risk open.',feedback:'The outcome, exposure and sampling plan must match the reliability claim.'},
       ],
       hint:'Name the measured response in the pair comparison and the event in the mission definition.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A failed classroom flexure has a broad region consistent with progressive cracking and a small final ligament. A synchronized record captures a load transient during final separation but does not extend to the apparent origin. Which evidence statement should an independent reviewer retain?',
       correct:1,
       options:[
-        {text:'The transient proves the flexure was intact until that instant.',feedback:'A terminal record cannot exclude earlier progressive damage, especially given the mapped region.'},
-        {text:'The peak could explain the final tear while leaving initiation open.',feedback:'The surface and timing record can support different stages of the account without identifying one unique cause.'},
-        {text:'The progressive region proves the terminal transient had no effect.',feedback:'An earlier crack and a later triggering load are compatible. The terminal condition deserves its own check.'},
-        {text:'Use the final force on the original gross area as a complete explanation.',feedback:'Gross-area stress omits the mapped reduction in load-bearing section.'},
+        {text:'The load trace places first cracking at the terminal transient.',feedback:'A terminal record cannot exclude earlier progressive damage, especially given the mapped region.'},
+        {text:'The peak could trigger final tearing after earlier crack growth.',feedback:'The surface and timing record can support different stages of the account without identifying one unique cause.'},
+        {text:'The progressive region excludes a contribution from the final transient.',feedback:'An earlier crack and a later triggering load are compatible. The terminal condition deserves its own check.'},
+        {text:'Peak stress on the original area accounts for the failure history.',feedback:'Gross-area stress omits the mapped reduction in load-bearing section.'},
       ],
       hint:'Divide the chronology into initiation, stable extension and terminal separation.',
       solution:[
@@ -186,10 +186,10 @@ export default {
       prompt:'Two repeated inspections look for the same unchanging flaw. In this population 10% of flaw locations are inaccessible to both inspections. All remaining flaws are detected with certainty in either pass. Given that a flaw is present, what is the probability that both inspections miss it?',
       correct:2,
       options:[
-        {text:'1%, by multiplying the single-pass miss probabilities.',feedback:'The same inaccessible location affects both passes, so the misses are not conditionally independent under the stated population.'},
-        {text:'20%, by adding the two individual miss probabilities.',feedback:'The inaccessible group is the same group in each pass. Adding it twice overcounts.'},
-        {text:'10%, because both passes miss the same flaw locations.',feedback:'Repeating an identical coverage pattern adds no access to a previously hidden location.'},
-        {text:'0%, because the second pass completes the coverage.',feedback:'The explicitly inaccessible subset remains hidden in both passes.'},
+        {text:'1%',feedback:'The same inaccessible location affects both passes, so the misses are not conditionally independent under the stated population.'},
+        {text:'20%',feedback:'The inaccessible group is the same group in each pass. Adding it twice overcounts.'},
+        {text:'10%',feedback:'Repeating an identical coverage pattern adds no access to a previously hidden location.'},
+        {text:'0%',feedback:'The explicitly inaccessible subset remains hidden in both passes.'},
       ],
       hint:'Condition on whether the actual flaw location is accessible, then evaluate both passes.',
       solution:[
@@ -237,10 +237,10 @@ export default {
       math:String.raw`\varepsilon_a=(\sigma_f'/E)(2N_f)^b+\varepsilon_f'(2N_f)^c`,
       correct:0,
       options:[
-        {text:'The contributions are equal at this endpoint.',feedback:'Their ratio is 30 divided by the square root of 900, which equals one.'},
-        {text:'The plastic term is about 1.41 times larger.',feedback:'This uses N_f in place of the specified reversal count 2N_f.'},
-        {text:'The elastic term is 30 times larger.',feedback:'The coefficient ratio alone omits the different powers of reversal count.'},
-        {text:'The plastic term is 30 times larger.',feedback:'The plastic coefficient is larger but its more negative exponent makes the term decay faster.'},
+        {text:'The two contributions have equal amplitude.',feedback:'Their ratio is 30 divided by the square root of 900, which equals one.'},
+        {text:'Plastic amplitude is about 1.41 times elastic amplitude.',feedback:'This uses N_f in place of the specified reversal count 2N_f.'},
+        {text:'Elastic amplitude is 30 times plastic amplitude.',feedback:'The coefficient ratio alone omits the different powers of reversal count.'},
+        {text:'Plastic amplitude is 30 times elastic amplitude.',feedback:'The plastic coefficient is larger but its more negative exponent makes the term decay faster.'},
       ],
       hint:'Divide the plastic contribution by the elastic one. Combine powers of the same reversal count.',
       solution:[
@@ -287,10 +287,10 @@ export default {
       math:String.raw`h(t)=\frac{\beta}{\eta}(t/\eta)^{\beta-1}`,
       correct:3,
       options:[
-        {text:'Both have constant hazard because scale is the same.',feedback:'Constant hazard requires shape one, independent of the value of scale.'},
-        {text:'The shape 0.7 curve increases and the shape 2.0 curve decreases.',feedback:'The powers of time are −0.3 and +1 respectively, giving the opposite directions.'},
-        {text:'Both hazards are zero at the scale age because survival is exp(−1) there.',feedback:'At t = η, the hazard equals β/η and is positive for either shape.'},
-        {text:'The shape 0.7 hazard decreases and the shape 2.0 hazard increases.',feedback:'The sign of the time exponent β − 1 determines whether hazard rises or falls.'},
+        {text:'Both shape 0.7 and shape 2.0 give constant hazards.',feedback:'Constant hazard requires shape one, independent of the value of scale.'},
+        {text:'Hazard rises at shape 0.7 and falls at shape 2.0.',feedback:'The powers of time are −0.3 and +1 respectively, giving the opposite directions.'},
+        {text:'Both hazards vanish when age reaches the common scale.',feedback:'At t = η, the hazard equals β/η and is positive for either shape.'},
+        {text:'Hazard falls at shape 0.7 and rises at shape 2.0.',feedback:'The sign of the time exponent β − 1 determines whether hazard rises or falls.'},
       ],
       hint:'Focus on the exponent of t in the hazard and keep the scale positive.',
       solution:[
@@ -317,7 +317,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A simulated coupon record bounds initial edge depth between 0.8 and 1.0 mm and the final measured depth is 3.0 mm. The calibrated growth rate cannot exceed 0.10 μm per cycle up to 1.8 mm and 0.24 μm per cycle from 1.8 to 3.0 mm. Assume monotone continuous growth and unchanged duty. What lower bound on the number of cycles follows from the size and rate bounds alone?',
-      label:'Minimum compatible cycles', unit:'cycles', value:13000, abs:0,
+      label:'Minimum compatible cycles', unit:'load cycles', value:13000, abs:0,
       slips:[
         {value:15000,feedback:'This starts at 0.8 mm. The largest allowed initial depth permits less growth and a shorter interval.'},
         {value:8334,feedback:'Even rounding up, using 0.24 μm per cycle over the entire 2 mm would miss the lower rate limit before 1.8 mm.'},

@@ -75,10 +75,10 @@ export default {
       prompt:'A smooth force field is defined on the entire plane except for a closed circular obstacle. Engineers measure 7 J of work on a closed path that circles the obstacle once. A calculation shows zero scalar curl at every accessible point. Which conclusion follows if both results are exact?',
       correct:0,
       options:[
-        {text:'Local zero curl is compatible with the lack of a global potential.',feedback:'Any global potential gives zero work around every closed path. A path enclosing the obstacle cannot be filled by a disk in the field’s domain.'},
-        {text:'On a connected domain zero curl suffices to guarantee a potential.',feedback:'Connectedness permits paths between points. It does not guarantee that every loop contracts within the domain.'},
-        {text:'The circulation measurement must be wrong by Green’s theorem.',feedback:'Applying Green’s theorem to the entire enclosed disk would require the field inside the excluded obstacle.'},
-        {text:'The work must change sign if the loop is shifted slightly without reversing its direction.',feedback:'Nearby loops enclosing the same obstacle in the same orientation bound an accessible band. Zero curl on the band preserves circulation.'},
+        {text:'The 7 J circulation rules out a global potential.',feedback:'Any global potential gives zero work around every closed path. A path enclosing the obstacle cannot be filled by a disk in the field’s domain.'},
+        {text:'Connectedness and zero curl imply a global potential.',feedback:'Connectedness permits paths between points. It does not guarantee that every loop contracts within the domain.'},
+        {text:'Green’s theorem on the full disk rules out the measurement.',feedback:'Applying Green’s theorem to the entire enclosed disk would require the field inside the excluded obstacle.'},
+        {text:'A small shift of the loop reverses the sign of its circulation.',feedback:'The traversal direction stays fixed. A small continuous shift through accessible points preserves circulation when the curl vanishes.'},
       ],
       hint:'Compare the defining consequence of a global potential with the domain required by a curl-based test.',
       solution:[
@@ -160,10 +160,10 @@ export default {
       prompt:'A flat annular surface in the xy plane has upward normal. A smooth field is defined on a neighborhood of the annulus. Measured counterclockwise from above, its line integral is 18 around the outer circle and 5 around the inner circle. What is the upward flux of its curl through the annulus?',
       correct:2,
       options:[
-        {text:'23, because both measurements use the same orientation.',feedback:'The two positive boundary orientations of the annulus are opposite when seen from above.'},
-        {text:'−13, because the outer boundary is clockwise for an upward normal.',feedback:'With the thumb upward the outer boundary follows the counterclockwise curl of the fingers.'},
-        {text:'13, since the inner boundary must be traversed clockwise.',feedback:'The oriented boundary keeps the annulus to the left, reversing the given inner measurement.'},
-        {text:'It cannot be computed without knowing the field inside the hole.',feedback:'The specified surface excludes the hole. Stokes’ theorem needs the field on a neighborhood of the actual surface.'},
+        {text:'23, counting both circles counterclockwise.',feedback:'The two positive boundary orientations of the annulus are opposite when seen from above.'},
+        {text:'−13, taking the outer circle clockwise and the inner one counterclockwise.',feedback:'With the thumb upward the outer boundary follows the counterclockwise curl of the fingers.'},
+        {text:'13, taking the outer circle counterclockwise and the inner one clockwise.',feedback:'The oriented boundary keeps the annulus to the left, reversing the given inner measurement.'},
+        {text:'Undetermined, pending field data inside the central hole.',feedback:'The specified surface excludes the hole. Stokes’ theorem needs the field on a neighborhood of the actual surface.'},
       ],
       hint:'Walk each boundary so that the surface remains to your left when viewed along the upward normal from above.',
       solution:[
@@ -260,10 +260,10 @@ export default {
       math:String.raw`\mathbf v=(2x-5y,\ 3x-2y)`,
       correct:1,
       options:[
-        {text:'0 s⁻¹ and +8 rad/s',feedback:'Eight is the scalar curl. Local rigid rotation is one half the vorticity for this planar field.'},
-        {text:'0 s⁻¹ and +4 rad/s',feedback:'The trace of the velocity gradient vanishes and its antisymmetric part has angular rate four.'},
-        {text:'4 s⁻¹ and −1 rad/s',feedback:'Use signed diagonal derivatives for area. The average of the off-diagonal derivatives describes shear strain rate.'},
-        {text:'0 s⁻¹ and zero rotation',feedback:'A vanishing divergence controls area. Rotation depends on a separate combination of derivatives.'},
+        {text:'Area rate 0 s⁻¹, rotation +8 rad/s',feedback:'Eight is the scalar curl. Local rigid rotation is one half the vorticity for this planar field.'},
+        {text:'Area rate 0 s⁻¹, rotation +4 rad/s',feedback:'The trace of the velocity gradient vanishes and its antisymmetric part has angular rate four.'},
+        {text:'Area rate 4 s⁻¹, rotation −1 rad/s',feedback:'Use signed diagonal derivatives for area. The average of the off-diagonal derivatives describes shear strain rate.'},
+        {text:'Area rate 0 s⁻¹, rotation 0 rad/s',feedback:'A vanishing divergence controls area. Rotation depends on a separate combination of derivatives.'},
       ],
       hint:'Separate the trace and the skew-symmetric part of the velocity gradient. A rigid rotation at rate ω has scalar curl 2ω.',
       solution:[

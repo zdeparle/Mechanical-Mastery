@@ -103,5 +103,47 @@
         "label": "Reserved specimens left"
       }
     ]
+  },
+  {
+    "course": "calc3",
+    "index": 0,
+    "title": "Separate path slope from travel speed",
+    "edition": "7c79febd58d0",
+    "checks": [
+      {
+        "prompt": "A cutter follows x = t² + 1 and y = 12 − 3t in millimeters with t in seconds. Find the signed tangent slope dy/dx at t = 2 s.",
+        "unit": "",
+        "label": "Tangent slope"
+      },
+      {
+        "prompt": "A point follows x = u² and y = 2u as u increases through zero. What happens at u = 0?",
+        "options": [
+          "The tangent is vertical.",
+          "The tangent is horizontal.",
+          "Both coordinate rates vanish."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "fluids",
+    "index": 1,
+    "title": "Read a velocity gradient across a gap",
+    "edition": "23f1c695a46c",
+    "checks": [
+      {
+        "prompt": "A steady velocity component is u(x,y) = ax + by² for constants a and b. Which expression measures its local change per unit y at fixed x?",
+        "options": [
+          "a + 2by",
+          "b y",
+          "2b y"
+        ]
+      },
+      {
+        "prompt": "With y in meters, a velocity profile in m/s is u = 8 − 500y². Find the signed derivative du/dy at y = 40 mm.",
+        "unit": "s⁻¹",
+        "label": "Velocity gradient"
+      }
+    ]
   }
 ]

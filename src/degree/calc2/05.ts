@@ -67,6 +67,14 @@ export default {
           text: 'For a convex function the chord lies above the graph, so trapezoids overestimate. Midpoint underestimates. Both inequalities reverse for a concave function.',
         },
         {
+          text: 'Where does the weight of four come from? Center two panels of width h on zero. The straight part bt of a quadratic cancels between the left and right halves. Its constant part contributes 2ah and its curved part contributes 2ch³/3.',
+          math: String.raw`q(t)=a+bt+ct^2,\qquad \int_{-h}^{h}q(t)\,dt=2ah+\frac{2ch^3}{3}`,
+        },
+        {
+          text: 'Add the endpoint readings. Their sum is 2a + 2ch². Take four more copies of the middle reading a, then multiply by h/3. The result is exactly the integral above. A cubic term would cancel too, by the same left–right symmetry.',
+          math: String.raw`\int_{-h}^{h}q(t)\,dt=\frac h3\left[q(-h)+4q(0)+q(h)\right]`,
+        },
+        {
           text: 'Simpson’s rule fits a quadratic through each group of three consecutive nodes spanning two panels. Use an even number of panels. Interior nodes shared by two groups receive weight two.',
           math: String.raw`S_n=\frac h3(f_0+4f_1+2f_2+\cdots+4f_{n-1}+f_n)`,
         },

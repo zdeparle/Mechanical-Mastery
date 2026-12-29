@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -171,7 +172,7 @@ print(gain(-2+3j), gain(-1+3j))`,
       ],
       check: 'A valid finite candidate away from singularities must make −D/N real and positive.',
     },
-    {
+    reported({
       kind: 'number',
       label: 'Asymptote intercept',
       unit: 's⁻¹',
@@ -190,7 +191,7 @@ print(gain(-2+3j), gain(-1+3j))`,
       solution: [{ text: 'The numerator is −10 − (−2) = −8 s⁻¹ and n − m = 2. The intercept is −4 s⁻¹.' }],
       check:
         'Two asymptotes extend vertically from this intercept for positive gain and positive leading coefficients.',
-    },
+    },'nonperiodic rate'),
     {
       kind: 'choice',
       prompt:

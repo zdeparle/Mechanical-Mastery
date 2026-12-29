@@ -154,10 +154,10 @@ export default {
       prompt:'Two batches of the same alloy have measured mean grain sizes 20 and 10 μm. The smaller-grained batch yields at a higher tensile stress but was also cold worked more heavily. A report attributes the full difference to a grain-size strengthening law. Which assessment best follows?',
       correct:2,
       options:[
-        {text:'Two batches determine a unique causal grain-size law because two coefficients can be fitted.',feedback:'An exact two-point fit has no independent check and cannot isolate the change in deformation history.'},
-        {text:'Cold work eliminates boundary strengthening in this comparison.',feedback:'The two mechanisms can coexist. Additional dislocations can interact with each other and with grain boundaries.'},
-        {text:'The trend cannot isolate grain size because the deformation history changed too.',feedback:'Both the boundary spacing and dislocation population could affect yield. A matched history or independent variation is needed.'},
-        {text:'The yield increase determines the change in Young’s modulus by the same percentage.',feedback:'The onset of plasticity and the slope of elastic response describe different phenomena.'},
+        {text:'Fitting two coefficients identifies the grain-size law that caused the yield increase.',feedback:'An exact two-point fit has no independent check and cannot isolate the change in deformation history.'},
+        {text:'Heavier cold work removes the strengthening contribution of the grain boundaries.',feedback:'The two mechanisms can coexist. Additional dislocations can interact with each other and with grain boundaries.'},
+        {text:'Grain refinement and cold work remain confounded in the measured yield difference.',feedback:'Both the boundary spacing and dislocation population could affect yield. A matched history or independent variation is needed.'},
+        {text:'The yield increase implies the same percentage increase in Young’s modulus.',feedback:'The onset of plasticity and the slope of elastic response describe different phenomena.'},
       ],
       hint:'List the variables that changed between batches. Decide whether the comparison can separate their effects on the onset of slip.',
       solution:[

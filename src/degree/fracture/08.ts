@@ -38,7 +38,7 @@ export default {
       ],check:'Adding more identical passes cannot remove the 10% inaccessible branch. A second procedure with different access could change it.'},
   ],
   practice:[
-    {kind:'number',label:'Expected misses',unit:'count',value:12,abs:0.02,slips:[
+    {kind:'number',label:'Expected misses',unit:'misses',value:12,abs:0.02,slips:[
         {value:138,feedback:'This is the expected number of detections. The question asks for missed flaws.'},
       ],prompt:'A reference set contains 150 relevant flaws. Each has a 92% probability of detection in one examination. Find the expected number missed.',hint:'Take the complement of the detection probability for each flaw.',
       solution:[

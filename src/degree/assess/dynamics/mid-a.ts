@@ -26,10 +26,10 @@ export default {
       prompt:'A small cart travels over the outside of a smooth convex track with no hold-down wheels. At the horizontal crest an assumed path solution gives a required inward acceleration of 12 m/s². Gravity is 9.81 m/s². There are no other forces except a possible track normal force. Which interpretation is consistent?',
       correct:0,
       options:[
-        {text:'Contact is lost and acceleration is 9.81 m/s² downward.',feedback:'The one-sided support can only reduce the downward acceleration supplied by gravity at the crest.'},
-        {text:'A downward normal force adds the missing 2.19 m/s².',feedback:'A downward track force at the crest would require a hold-down mechanism or another constraint.'},
-        {text:'An upward normal corresponding to 2.19 m/s² maintains the prescribed curvature.',feedback:'An upward normal subtracts from downward gravity. It cannot increase the inward acceleration.'},
-        {text:'Both normal force and acceleration vanish at loss of contact.',feedback:'Losing the normal force leaves gravity acting. The velocity need not be constant.'},
+        {text:'The cart separates and accelerates downward at 9.81 m/s².',feedback:'The one-sided support can only reduce the downward acceleration supplied by gravity at the crest.'},
+        {text:'A downward push from the track adds the missing 2.19 m/s².',feedback:'A downward track force at the crest would require a hold-down mechanism or another constraint.'},
+        {text:'An upward push from the track supplies the missing 2.19 m/s².',feedback:'An upward normal subtracts from downward gravity. It cannot increase the inward acceleration.'},
+        {text:'The cart separates and its acceleration drops to zero.',feedback:'Losing the normal force leaves gravity acting. The velocity need not be constant.'},
       ],
       hint:'Draw the inward normal pointing downward. The track pushes in the opposite direction at the crest.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       prompt:'Two isolated smooth disks meet obliquely in the horizontal plane. Neglect spin and any impulse from the supporting surface in that plane. Normal restitution is zero and their incoming tangential velocities differ. What must be true immediately after impact?',
       correct:3,
       options:[
-        {text:'Both disks move together with identical velocity vectors.',feedback:'Only the normal relative velocity goes to zero. The smooth contact supplies no tangential impulse.'},
-        {text:'All kinetic energy in the laboratory frame is lost.',feedback:'Center-of-mass motion and tangential relative motion can retain kinetic energy.'},
-        {text:'The normal velocities reverse independently and tangential velocities become equal.',feedback:'That would require both a rebound and an impulse along the tangent. Neither follows from the data.'},
-        {text:'Normal velocities agree and tangential velocities still differ.',feedback:'Zero restitution sets relative normal speed to zero. Smooth contact preserves each particle’s tangential component.'},
+        {text:'The disks leave with equal velocity vectors.',feedback:'Only the normal relative velocity goes to zero. The smooth contact supplies no tangential impulse.'},
+        {text:'The disks both come to rest in the laboratory frame.',feedback:'Center-of-mass motion and tangential relative motion can retain kinetic energy.'},
+        {text:'Each normal velocity reverses and tangential velocities agree.',feedback:'That would require both a rebound and an impulse along the tangent. Neither follows from the data.'},
+        {text:'Normal velocities match and tangential velocities differ.',feedback:'Zero restitution sets relative normal speed to zero. Smooth contact preserves each particle’s tangential component.'},
       ],
       hint:'Resolve the impulse into the line of centers and the common tangent. Apply restitution to the former component only.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'Two sliders are connected by one flexible inextensible cable of available free length L. The required taut path length is x + 2y, with x and y measured away from fixed pulleys. At one instant x + 2y = L and both sliders are at rest. The proposed accelerations satisfy ẍ + 2ÿ < 0. No device takes up slack. What follows locally if both prescribed motions are enforced smoothly?',
       correct:1,
       options:[
-        {text:'The cable stretches because the commanded length grows.',feedback:'At zero initial rates a negative second derivative makes the required path shorter over a small positive time.'},
-        {text:'The cable slackens because the path shortens.',feedback:'The required path becomes shorter than the available length. A cable can bend and go slack.'},
-        {text:'A compressive cable reaction maintains the taut constraint.',feedback:'A flexible cable cannot provide a compressive reaction. The excess length is accommodated by slack.'},
-        {text:'Taut motion remains possible because the first derivative is zero initially.',feedback:'A single instant of velocity compatibility cannot override incompatible accelerations.'},
+        {text:'The cable stretches as the required path length increases.',feedback:'At zero initial rates a negative second derivative makes the required path shorter over a small positive time.'},
+        {text:'The cable goes slack as the required path length decreases.',feedback:'The required path becomes shorter than the available length. A cable can bend and go slack.'},
+        {text:'The cable stays taut by pushing the sliders apart.',feedback:'A flexible cable cannot provide a compressive reaction. The excess length is accommodated by slack.'},
+        {text:'The cable stays taut because the initial rates match the constraint.',feedback:'A single instant of velocity compatibility cannot override incompatible accelerations.'},
       ],
       hint:'Expand the required path length about the instant of rest through the first nonzero time-dependent term.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A particle coasts on a level line under a resistance of magnitude cv² opposite its velocity. Mass m and coefficient c are positive constants. It starts at speed v₀ > 0. Which statement describes speed as a function of distance traveled under this model alone?',
       correct:2,
       options:[
-        {text:'Speed falls linearly to zero at distance m/c.',feedback:'Linear decay with distance follows from a resistance proportional to speed. Quadratic resistance gives a different distance law.'},
-        {text:'The square of speed decreases linearly with distance until the particle stops.',feedback:'That energy change per meter would require a constant resisting force.'},
-        {text:'Speed falls exponentially with distance and stays positive at every finite distance.',feedback:'Writing acceleration as v dv/dx reduces the quadratic resistance equation to a first-order linear equation in speed.'},
-        {text:'Speed is inversely proportional to one plus a constant times distance.',feedback:'The reciprocal-linear decay occurs in time. The switch to distance adds a factor of v to the acceleration expression.'},
+        {text:'Speed falls linearly to zero over a distance m/c.',feedback:'Linear decay with distance follows from a resistance proportional to speed. Quadratic resistance gives a different distance law.'},
+        {text:'Speed squared falls linearly to zero with distance.',feedback:'That energy change per meter would require a constant resisting force.'},
+        {text:'Speed decays exponentially with distance traveled.',feedback:'Writing acceleration as v dv/dx reduces the quadratic resistance equation to a first-order linear equation in speed.'},
+        {text:'Reciprocal speed rises linearly with distance.',feedback:'The reciprocal-linear decay occurs in time. The switch to distance adds a factor of v to the acceleration expression.'},
       ],
       hint:'Express acceleration as speed times the spatial derivative of speed. Use the initial condition after separating variables.',
       solution:[

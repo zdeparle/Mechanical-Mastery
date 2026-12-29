@@ -25,10 +25,10 @@ export default {
       math:String.raw`\begin{array}{c|rrr}\text{cut}&A&B&C\\\hline M_y&90&70&0\\M_z&0&80&100\end{array}`,
       correct:2,
       options:[
-        {text:'Cut C controls at 100 N·m because it contains the largest single component.',feedback:'At B two perpendicular components act together. Their resultant exceeds either component alone.'},
-        {text:'Use √(90² + 100²) N·m because the component peaks occur somewhere on the shaft.',feedback:'Those values belong to different cuts and cannot be combined into one local moment.'},
-        {text:'Cut B controls at √(70² + 80²) N·m from the two components there.',feedback:'The local norm at B is about 106.3 N·m, above the two neighboring norms. Linear interpolation of the vector cannot exceed both endpoint norms.'},
-        {text:'Cut B controls at 150 N·m by adding its components.',feedback:'The two contributions are perpendicular. Their scalar magnitudes cannot be added as collinear moments.'},
+        {text:'Use the 100 N·m component at C as the shaft maximum.',feedback:'At B two perpendicular components act together. Their resultant exceeds either component alone.'},
+        {text:'Combine the peaks at A and C to get √(90² + 100²) N·m.',feedback:'Those values belong to different cuts and cannot be combined into one local moment.'},
+        {text:'Combine the components at B to get √(70² + 80²) N·m.',feedback:'The local norm at B is about 106.3 N·m, above the two neighboring norms. Linear interpolation of the vector cannot exceed both endpoint norms.'},
+        {text:'Add the magnitudes at B to get 150 N·m.',feedback:'The two contributions are perpendicular. Their scalar magnitudes cannot be added as collinear moments.'},
       ],
       hint:'Combine components at a common location. Test whether an intermediate vector on a straight segment can exceed both of its endpoints in magnitude.',
       solution:[
@@ -171,10 +171,10 @@ export default {
       prompt:'A cam imposes a follower displacement s(θ). At one instant ds/dθ is positive, d²s/dθ² is zero, angular speed is positive and angular acceleration is negative. Contact is maintained. What is the sign of the follower acceleration in the positive s direction?',
       correct:3,
       options:[
-        {text:'Positive because the cam still turns forward.',feedback:'A positive speed and positive profile slope imply positive follower velocity. Its time derivative can be negative.'},
-        {text:'Zero because the second angle derivative vanishes.',feedback:'The angular speed is changing. The first profile derivative multiplies angular acceleration in the time derivative.'},
-        {text:'Indeterminate without follower mass.',feedback:'A prescribed displacement and angular history determine the acceleration while contact holds. Mass enters the contact-force calculation.'},
-        {text:'Negative from cam deceleration at positive slope.',feedback:'At this point the profile-curvature term vanishes. The changing cam speed still changes follower velocity.'},
+        {text:'Positive because the cam still rotates in the forward direction.',feedback:'A positive speed and positive profile slope imply positive follower velocity. Its time derivative can be negative.'},
+        {text:'Zero because the second derivative with respect to angle vanishes.',feedback:'The angular speed is changing. The first profile derivative multiplies angular acceleration in the time derivative.'},
+        {text:'Undetermined because the follower mass has not been specified.',feedback:'A prescribed displacement and angular history determine the acceleration while contact holds. Mass enters the contact-force calculation.'},
+        {text:'Negative because the cam slows where the displacement slope is positive.',feedback:'At this point the profile-curvature term vanishes. The changing cam speed still changes follower velocity.'},
       ],
       hint:'Differentiate the product of profile slope and angular speed with respect to time. Keep both terms until applying the stated conditions.',
       solution:[
@@ -254,10 +254,10 @@ export default {
       prompt:'A round shaft rotates steadily under a stationary transverse force. Its bending moment direction is fixed in the housing. A constant torque is transmitted in one direction. In an ideal smooth-shaft model, what stress history does one material point on the outer surface experience at a fixed axial station with nonzero bending and torque?',
       correct:2,
       options:[
-        {text:'The bending normal stress and torsional shear both stay constant.',feedback:'The material point travels from one side of the neutral axis to the other each revolution.'},
-        {text:'Both stresses are fully reversed every revolution.',feedback:'The torsional traction direction rotates with the material basis. A constant transmitted torque produces steady torsional shear in that basis.'},
-        {text:'Bending normal stress is fully reversed and torsional shear in material coordinates is steady.',feedback:'A rotating point samples both sides of the stationary bending field, while its local torque-induced shear retains its sign and magnitude.'},
-        {text:'Bending stress repeats twice per revolution and torsional shear vanishes at the neutral axis.',feedback:'A signed bending cycle spans one full turn. The neutral axis refers to bending normal stress and does not remove torsional surface shear.'},
+        {text:'Bending stress and local torsional shear both stay constant.',feedback:'The material point travels from one side of the neutral axis to the other each revolution.'},
+        {text:'Bending stress and local torsional shear both reverse fully.',feedback:'The torsional traction direction rotates with the material basis. A constant transmitted torque produces steady torsional shear in that basis.'},
+        {text:'Bending stress reverses fully and local torsional shear stays steady.',feedback:'A rotating point samples both sides of the stationary bending field, while its local torque-induced shear retains its sign and magnitude.'},
+        {text:'Bending cycles twice per turn and shear vanishes on the neutral axis.',feedback:'A signed bending cycle spans one full turn. The neutral axis refers to bending normal stress and does not remove torsional surface shear.'},
       ],
       hint:'Follow a mark on the shaft through half a revolution. Distinguish its position in the housing from the local directions attached to the mark.',
       solution:[
@@ -288,10 +288,10 @@ export default {
       prompt:'A shaft is intended to expand axially relative to its housing as it warms. Bearing A locates the shaft axially in both directions. Bearing B supports radial load and is intended to float. A proposed shoulder stack traps B axially between fixed seats and the selected bearing has no internal axial sliding freedom. What is the main consequence?',
       correct:0,
       options:[
-        {text:'Restraining B can generate thermal reactions at both stations.',feedback:'With both stations locked, the free differential expansion is incompatible with the assembly. Stiffness and clearance determine the resulting load.'},
-        {text:'Reaction B stays radial under its original support designation.',feedback:'Axial behavior follows actual constraints. A name on a drawing cannot supply a missing degree of freedom.'},
-        {text:'Each bearing automatically carries half the axial reaction.',feedback:'Indeterminate support sharing depends on stiffness, preload, clearances and imposed movements. Equilibrium alone does not enforce equal loads.'},
-        {text:'The shaft avoids thermal stress by rotating freely about its axis.',feedback:'Rotation does not accommodate relative axial length change between the supports.'},
+        {text:'Trapping B can create axial reactions at both bearings during heating.',feedback:'With both stations locked, the free differential expansion is incompatible with the assembly. Stiffness and clearance determine the resulting load.'},
+        {text:'The floating designation keeps the reaction at B radial after assembly.',feedback:'Axial behavior follows actual constraints. A name on a drawing cannot supply a missing degree of freedom.'},
+        {text:'The bearings each carry half of a common axial thermal thrust.',feedback:'With no other axial load, the support reactions on the shaft are equal and opposite. The same internal thrust passes through both stations. Its magnitude depends on stiffness, clearance and restrained growth.'},
+        {text:'Free shaft rotation relieves the axial stress from thermal growth.',feedback:'Rotation does not accommodate relative axial length change between the supports.'},
       ],
       hint:'Identify a physical path for the required axial displacement. Ask where the difference in free thermal growth can be accommodated.',
       solution:[

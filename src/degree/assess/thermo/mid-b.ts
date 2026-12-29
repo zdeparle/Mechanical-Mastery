@@ -9,10 +9,10 @@ export default {
       prompt:'A piston cylinder admits gas through a port while its piston moves outward. Choose the region inside the cylinder up to the moving piston face and across the inlet port as the system for the filling process. What description applies?',
       correct:2,
       options:[
-        {text:'A closed system because the piston face blocks mass',feedback:'Mass crosses the inlet plane even though none passes through the piston.'},
-        {text:'A fixed-volume system because the cylinder wall stays still',feedback:'The piston face is part of the boundary. It changes the enclosed volume.'},
-        {text:'An open system with a moving boundary and an incoming mass stream',feedback:'The inlet transports mass and energy. The moving piston also allows displacement work.'},
-        {text:'An isolated system when the cylinder wall is insulated',feedback:'Insulation limits heat transfer. It leaves both inlet energy transport and piston work possible.'},
+        {text:'A closed system. The piston prevents mass transfer.',feedback:'Mass crosses the inlet plane even though none passes through the piston.'},
+        {text:'A fixed-volume system. The cylinder wall stays in place.',feedback:'The piston face is part of the boundary. It changes the enclosed volume.'},
+        {text:'An open system. Gas enters as the boundary moves.',feedback:'The inlet transports mass and energy. The moving piston also allows displacement work.'},
+        {text:'An isolated system. Wall insulation would suffice.',feedback:'Insulation limits heat transfer. It leaves both inlet energy transport and piston work possible.'},
       ],
       hint:'Follow a parcel through the port, then follow a small patch on the piston face.',
       solution:[
@@ -89,10 +89,10 @@ export default {
       prompt:'A rigid tank is weighed over a ten-minute interval with inlet and outlet valves open. Its mass remains constant within resolution, but well-mixed gas temperature rises steadily by 12 K. Assume a fixed-composition ideal gas with positive specific heat. Which conclusion is justified?',
       correct:0,
       options:[
-        {text:'Mass can be balanced while the tank stores energy.',feedback:'At fixed mass the rise in temperature raises internal energy. Equal flow rates do not imply equal energy flow rates.'},
-        {text:'Matching mass rates establish steady operation.',feedback:'A steady state also requires the properties inside the boundary to be time independent.'},
-        {text:'The inlet and outlet enthalpies per unit mass are equal.',feedback:'Equality of rates constrains mass. Enthalpy also depends on stream temperatures.'},
-        {text:'A rigid tank cannot change its internal energy.',feedback:'A fixed volume suppresses piston work, yet heat and energy carried by mass can cross.'},
+        {text:'The gas stores more energy at the same measured mass as it warms.',feedback:'At fixed mass the rise in temperature raises internal energy. Equal flow rates do not imply equal energy flow rates.'},
+        {text:'The steady mass reading establishes steady operation inside the tank.',feedback:'A steady state also requires the properties inside the boundary to be time independent.'},
+        {text:'The measured mass balance establishes matching inlet and outlet enthalpies.',feedback:'Equality of rates constrains mass. Enthalpy also depends on stream temperatures.'},
+        {text:'The fixed volume keeps the gas inventory at constant internal energy.',feedback:'A fixed volume suppresses piston work, yet heat and energy carried by mass can cross.'},
       ],
       hint:'List the separate storage terms in the mass and energy balances. Use the temperature trend as an independent observation.',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'At fixed absolute pressure and temperature, an independent density measurement gives a real-gas compressibility factor Z = 1.12. For the same gas constant and tank volume, how does the ideal-gas estimate of stored mass compare with the real value? Express the error relative to the real mass.',
       correct:1,
       options:[
-        {text:'It is about 10.7% too low.',feedback:'The reciprocal of Z gives real mass divided by ideal mass. The requested reference is the real mass.'},
-        {text:'It is 12% too high.',feedback:'At fixed p, V and T the ideal mass is Z times the actual mass.'},
-        {text:'It is 12% too low.',feedback:'A factor above one means a greater specific volume, hence a smaller real mass in a given tank.'},
-        {text:'It is about 10.7% too high.',feedback:'That uses the ideal mass in the denominator. Use the real mass as requested.'},
+        {text:'The estimate is 10.7% too low.',feedback:'The reciprocal of Z gives real mass divided by ideal mass. The requested reference is the real mass.'},
+        {text:'The estimate is 12.0% too high.',feedback:'At fixed p, V and T the ideal mass is Z times the actual mass.'},
+        {text:'The estimate is 12.0% too low.',feedback:'A factor above one means a greater specific volume, hence a smaller real mass in a given tank.'},
+        {text:'The estimate is 10.7% too high.',feedback:'That uses the ideal mass in the denominator. Use the real mass as requested.'},
       ],
       hint:'Write both mass estimates side by side. State which one serves as the denominator of the relative error.',
       solution:[

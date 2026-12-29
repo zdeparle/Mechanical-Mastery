@@ -9,10 +9,10 @@ export default {
       prompt:'A motor cover clears the coupling by 4 mm when installed. It must be removed for service without loosening the motor, unplugging a fixed cable or shifting the shaft. The cover hooks over two studs and the proposed removal path rotates it 40° before it can slide free. Which evidence directly tests the new requirement?',
       correct:3,
       options:[
-        {text:'A dimensioned section showing the closest installed surface 4 mm from the coupling.',feedback:'The installed gap describes only the initial configuration. Rotation can move another edge closer to the coupling or cable.'},
-        {text:'A stress analysis of the installed studs under the cover weight.',feedback:'That addresses load transfer in service. It cannot establish access along the removal path.'},
-        {text:'A rendering showing the cover in its installed and fully removed positions.',feedback:'Collision or loss of tool access can occur between two clear endpoints.'},
-        {text:'Check swept cover and tool clearances through removal with all obstacles fixed.',feedback:'This keeps the stated interfaces fixed while testing whether the complete service motion is possible.'},
+        {text:'A dimensioned section through the 4 mm installed clearance.',feedback:'The installed gap describes only the initial configuration. Rotation can move another edge closer to the coupling or cable.'},
+        {text:'A stress calculation for the studs under the installed cover weight.',feedback:'That addresses load transfer in service. It cannot establish access along the removal path.'},
+        {text:'Two views showing the cover before removal and after it clears the studs.',feedback:'Collision or loss of tool access can occur between two clear endpoints.'},
+        {text:'A clearance study of cover and tool motion past the fixed obstacles.',feedback:'This keeps the stated interfaces fixed while testing whether the complete service motion is possible.'},
       ],
       hint:'Identify every body that moves during service and every body that must remain fixed. Compare the specified motion with the positions shown in each proposed check.',
       solution:[
@@ -104,10 +104,10 @@ export default {
       prompt:'A design calls for flatness of a single machined face within 0.025 mm. The available report gives the maximum perpendicular residual range on 20 exact sample points for a candidate plane as 0.031 mm. The plane came from a least-squares calculation. What can you conclude from this report alone?',
       correct:2,
       options:[
-        {text:'The surface fails because the least-squares fit has the smallest possible residual range.',feedback:'Least squares minimizes a squared-error objective. A differently oriented zone can have a smaller maximum-to-minimum spread.'},
-        {text:'The surface passes because the average signed residual is zero.',feedback:'The residual mean is insensitive to positive and negative extremes that determine the enclosing zone.'},
-        {text:'The trial plane fails without ruling out a tighter enclosing pair.',feedback:'One failed enclosure does not exclude every orientation. Even a feasible sampled enclosure leaves unsampled material to check.'},
-        {text:'A flatness result requires a plane parallel to the opposite face.',feedback:'This single-surface flatness condition permits a freely oriented enclosure. A datum-relative requirement would add a different constraint.'},
+        {text:'Fail the surface. Least squares minimizes the width of the enclosing zone.',feedback:'Least squares minimizes a squared-error objective. A differently oriented zone can have a smaller maximum-to-minimum spread.'},
+        {text:'Pass the surface. The mean signed residual vanishes in the fitted plane.',feedback:'The residual mean is insensitive to positive and negative extremes that determine the enclosing zone.'},
+        {text:'Reject this orientation. A narrower enclosure may fit the same points.',feedback:'One failed enclosure does not exclude every orientation. Even a feasible sampled enclosure leaves unsampled material to check.'},
+        {text:'Defer the result. The zone must be parallel to the opposite face.',feedback:'This single-surface flatness condition permits a freely oriented enclosure. A datum-relative requirement would add a different constraint.'},
       ],
       hint:'Identify the objective minimized by the supplied fit. Compare it with the minimum separation of two enclosing planes.',
       solution:[
@@ -166,10 +166,10 @@ export default {
       prompt:'Two reference coordinates on one rigid layout are generated from a single shared physical offset d. Their locations are x₁ = d + a and x₂ = d + b, where d = 10.00 ± 0.15 mm, a = 15.00 ± 0.04 mm and b = 50.00 ± 0.06 mm. The a and b errors can vary independently. Which pitch limits follow from this model?',
       correct:1,
       options:[
-        {text:'34.60 to 35.40 mm because the full coordinate ranges can move independently.',feedback:'Both coordinates use the exact same realized d. Opposite extremes of that one physical offset cannot occur simultaneously.'},
-        {text:'34.90 to 35.10 mm because the shared offset cancels before taking limits.',feedback:'Subtracting x₁ from x₂ removes d. Independent extreme deviations of a and b contribute 0.10 mm in either direction.'},
-        {text:'34.98 to 35.02 mm because the two deviation magnitudes subtract.',feedback:'Errors in a and b may have opposite signs, making their effects reinforce in the pitch.'},
-        {text:'35.00 mm exactly because the same origin generated both coordinates.',feedback:'The common term cancels, but the two individual coordinate increments remain independently variable.'},
+        {text:'34.60 to 35.40 mm',feedback:'Both coordinates use the exact same realized d. Opposite extremes of that one physical offset cannot occur simultaneously.'},
+        {text:'34.90 to 35.10 mm',feedback:'Subtracting x₁ from x₂ removes d. Independent extreme deviations of a and b contribute 0.10 mm in either direction.'},
+        {text:'34.98 to 35.02 mm',feedback:'Errors in a and b may have opposite signs, making their effects reinforce in the pitch.'},
+        {text:'35.00 mm with no variation',feedback:'The common term cancels, but the two individual coordinate increments remain independently variable.'},
       ],
       hint:'Write one signed dimension loop for x₂ − x₁ using the actual d once in each expression. Simplify before taking extremes.',
       solution:[

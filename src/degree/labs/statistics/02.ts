@@ -75,7 +75,7 @@ export default {
     num(
       'For the new mix, how many more on-time completions does line 1 predict than line 2 per 1000 jobs?',
       'Expected advantage per 1000 jobs',
-      '',
+      'jobs',
       68,
       0.01,
       'Apply the same mix to line 2 before subtracting its expected count.',

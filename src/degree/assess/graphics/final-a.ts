@@ -27,10 +27,10 @@ export default {
       prompt:'A cover has width W between vertical edges. Hole centers on a common horizontal centerline must stay 12 mm from the left and right edges respectively. Pitch may vary with W. Which relation set preserves this behavior for W > 40 mm?',
       correct:0,
       options:[
-        {text:'Locate centers on the centerline from their respective edges, with pitch driven.',feedback:'The edges control both offsets. Pitch follows as W − 24 mm and changes with the parent width.'},
-        {text:'Fix the first center offset at 12 mm and drive the pitch by the value from the initial cover width.',feedback:'A fixed pitch would move the second center away from its promised edge offset when the cover width changes.'},
-        {text:'Fix the pair symmetrically at a constant pitch about the cover centerline in width.',feedback:'Symmetry alone gives equal offsets, but a constant pitch makes their common value change with width.'},
-        {text:'Set both edge offsets to 12 mm and also independently lock the original pitch.',feedback:'The extra pitch constraint prevents the requested width change without conflict or loss of a relation.'},
+        {text:'Constrain each center 12 mm from its own edge and let pitch follow.',feedback:'The edges control both offsets. Pitch follows as W − 24 mm and changes with the parent width.'},
+        {text:'Hold the first offset at 12 mm and keep the original pitch.',feedback:'A fixed pitch would move the second center away from its promised edge offset when the cover width changes.'},
+        {text:'Hold the pair symmetric about midwidth and keep the original pitch.',feedback:'Symmetry alone gives equal offsets, but a constant pitch makes their common value change with width.'},
+        {text:'Hold both offsets at 12 mm and independently fix the original pitch.',feedback:'The extra pitch constraint prevents the requested width change without conflict or loss of a relation.'},
       ],
       hint:'Write the left and right center coordinates as functions of W. Decide whether pitch is an input or a derived value.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'A tray slips sideways during a stop. Its drawing shows one vertical clamp pressing the tray onto a flat seat. For analysis the contact faces are frictionless. No key, side stop or other contact transmits horizontal force. Which change to the design brief addresses the missing load path?',
       correct:3,
       options:[
-        {text:'Increase the vertical clamp preload and keep frictionless faces in the calculation.',feedback:'A frictionless normal remains vertical regardless of its magnitude. This model would still supply no horizontal force.'},
-        {text:'Require a tighter flatness tolerance on the horizontal seat alone.',feedback:'Improved flatness cannot supply the absent in-plane reaction under the specified assumptions.'},
-        {text:'Set a vertical sag limit and verify it at maximum payload.',feedback:'That may verify a separate stiffness requirement. It cannot expose the missing lateral restraint.'},
-        {text:'Specify and test a lateral stop under the required load and shift limit.',feedback:'This identifies the missing force component and turns alignment during stopping into a checkable installed requirement.'},
+        {text:'Increase the vertical preload and verify clamp force on the frictionless faces.',feedback:'A frictionless normal remains vertical regardless of its magnitude. This model would still supply no horizontal force.'},
+        {text:'Tighten the seat flatness limit and inspect the horizontal seating surface.',feedback:'Improved flatness cannot supply the absent in-plane reaction under the specified assumptions.'},
+        {text:'Limit vertical sag and measure it under the maximum payload.',feedback:'That may verify a separate stiffness requirement. It cannot expose the missing lateral restraint.'},
+        {text:'Add a side stop and verify tray shift under the specified lateral load.',feedback:'This identifies the missing force component and turns alignment during stopping into a checkable installed requirement.'},
       ],
       hint:'Sketch the tray alone with every permitted contact normal. Ask which force could balance an applied horizontal load.',
       solution:[
@@ -136,7 +136,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'An axial section of a part shows two concentric blind cylindrical recesses cut from opposite faces. Each ends at a full-diameter flat floor and has no drill point. The part thickness is 24.0 ± 0.1 mm. The upper depth is 9.0 ± 0.2 mm. The lower recess has nominal depth d and independent ±0.15 mm variation. A solid web at least 2.50 mm thick must remain wherever the recesses overlap in plan. Find the largest possible d.',
-      label:'Maximum lower depth', unit:'mm', value:12.05, abs:0.015,
+      label:'Maximum lower depth', unit:'mm', value:12.05, abs:0, context:'length limit',
       slips:[
         {value:12.5,feedback:'That uses nominal dimensions. Check the thinnest stock and the two deepest permitted recesses.'},
         {value:12.2,feedback:'This is the permitted upper limit on the actual lower depth. Subtract its positive deviation before choosing nominal d.'},
@@ -153,10 +153,10 @@ export default {
       prompt:'A locator drawing and its inspection report both pass the specified hole-size and position checks. A pilot build also meets static alignment under load. The release brief requires replacement with the machine still mounted and a minimum tool clearance of 3 mm throughout removal. Only the installed tool position has been checked. What is the correct status of this evidence?',
       correct:1,
       options:[
-        {text:'Release because the installed alignment check establishes access throughout removal.',feedback:'Static alignment measures the assembled state. It gives no path through which a driver or wrench must move.'},
-        {text:'Keep the passing results and hold access open until the full removal path is checked.',feedback:'The existing tests cover real requirements, but no evidence yet establishes the swept clearance while mounted.'},
-        {text:'Discard the test record and repeat machining because access is unverified.',feedback:'The missing service test does not invalidate unrelated size and static results. Preserve evidence while resolving its scope.'},
-        {text:'Change the service clearance in the report to the observed installed value and mark the requirement complete.',feedback:'An installed observation cannot silently redefine the full-path requirement. Any requirement change needs its own review.'},
+        {text:'Approve removal access on the strength of the installed alignment test.',feedback:'Static alignment measures the assembled state. It gives no path through which a driver or wrench must move.'},
+        {text:'Retain the passing checks. Defer access approval pending a removal trial.',feedback:'The existing tests cover real requirements, but no evidence yet establishes the swept clearance while mounted.'},
+        {text:'Discard the existing checks and repeat machining before testing access.',feedback:'The missing service test does not invalidate unrelated size and static results. Preserve evidence while resolving its scope.'},
+        {text:'Replace the clearance requirement with the installed reading and approve access.',feedback:'An installed observation cannot silently redefine the full-path requirement. Any requirement change needs its own review.'},
       ],
       hint:'Match one piece of evidence to each stated requirement. Identify where the configuration or motion differs between test and use.',
       solution:[
@@ -187,10 +187,10 @@ export default {
       prompt:'A plate boresight must remain perpendicular to its seating plane A and its line must stay within a fixed circular neighborhood of the target coordinates measured from side datums B and C. The designer proposes only a cylindrical perpendicularity zone relative to A plus a hole diameter limit. What remains uncontrolled in this ideal model?',
       correct:2,
       options:[
-        {text:'The hole diameter because a cylindrical orientation zone automatically overrides size.',feedback:'The independent diameter limits still apply. The geometric zone and the size requirement address different quantities.'},
-        {text:'The angular direction because perpendicularity cannot constrain a bore axis.',feedback:'A cylindrical axis perpendicularity zone fixes its orientation normal to the seating datum.'},
-        {text:'The lateral position of the bore axis, since the orientation zone can translate.',feedback:'A parallel offset of the axis preserves perpendicularity but changes both functional coordinates.'},
-        {text:'The flatness of the opposite face is the only remaining issue.',feedback:'An additional surface shape check would leave the requested bore location unspecified.'},
+        {text:'Bore size, despite the stated diameter limits.',feedback:'The independent diameter limits still apply. The geometric zone and the size requirement address different quantities.'},
+        {text:'Bore axis tilt relative to the seating plane.',feedback:'A cylindrical axis perpendicularity zone fixes its orientation normal to the seating datum.'},
+        {text:'Bore axis position in the seating plane.',feedback:'A parallel offset of the axis preserves perpendicularity but changes both functional coordinates.'},
+        {text:'Opposite-face flatness, with the bore fully specified.',feedback:'An additional surface shape check would leave the requested bore location unspecified.'},
       ],
       hint:'Imagine translating a perfect perpendicular hole sideways without tilting it. Decide which of the proposed limits would notice.',
       solution:[
@@ -283,10 +283,10 @@ export default {
       prompt:'A drawing limits surface flatness to 15 μm. On five reliable points, an analyst proves that the minimum separation of parallel planes enclosing those exact three-dimensional points is 18 μm after optimizing orientation. A second scan will include all five points and many more. Under the exact-point assumption, what can that additional scan change?',
       correct:3,
       options:[
-        {text:'It can reduce the true minimum below 15 μm by finding a better average plane.',feedback:'The original value was already minimized over every plane orientation. An average fit is a different objective.'},
-        {text:'More sampled points force a strict increase beyond 18 μm.',feedback:'New points lying inside an existing minimum enclosure may leave the required width unchanged.'},
-        {text:'It can make the result pass by diluting the five readings with enough nearby values.',feedback:'An enclosing zone is constrained by its extremes. Additional points cannot outvote the retained extremes.'},
-        {text:'The failure stands because 18 μm is a lower bound for the larger set.',feedback:'Every feasible enclosure of the expanded set must also contain the original five points.'},
+        {text:'A new average plane can bring the enclosing width below 15 μm.',feedback:'The original value was already minimized over every plane orientation. An average fit is a different objective.'},
+        {text:'The extended point set must require a width greater than 18 μm.',feedback:'New points lying inside an existing minimum enclosure may leave the required width unchanged.'},
+        {text:'Many close readings can dilute the original deviations enough to pass.',feedback:'An enclosing zone is constrained by its extremes. Additional points cannot outvote the retained extremes.'},
+        {text:'The enlarged set still needs at least 18 μm, so the failure stands.',feedback:'Every feasible enclosure of the expanded set must also contain the original five points.'},
       ],
       hint:'Imagine a pair of planes containing the expanded sample. Ask whether it also contains the original subset.',
       solution:[

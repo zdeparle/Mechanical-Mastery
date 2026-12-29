@@ -10,10 +10,10 @@ export default {
       prompt:'Two synchronized records from a classroom fatigue tester place the first loss of measured stiffness in the interval [12.4,12.9] s and the drive current spike in [12.7,13.0] s. All timing uncertainty is included in those bounds. Which conclusion is supported?',
       correct:2,
       options:[
-        {text:'The stiffness loss occurred first because its midpoint is earlier.',feedback:'Interval midpoints are estimates. A spike at 12.7 s and loss at 12.9 s would reverse that order.'},
-        {text:'The current spike caused the loss because both events overlap.',feedback:'Timing overlap establishes neither event order nor a causal mechanism.'},
-        {text:'Either event could occur first within these timing bounds.',feedback:'Both orderings fit the overlap between 12.7 and 12.9 s.'},
-        {text:'The overlap establishes that the events were simultaneous.',feedback:'Intersecting bounds permit equal times and unequal times.'},
+        {text:'The earlier midpoint places the stiffness loss before the spike.',feedback:'Interval midpoints are estimates. A spike at 12.7 s and loss at 12.9 s would reverse that order.'},
+        {text:'The common interval identifies the current spike as the cause.',feedback:'Timing overlap establishes neither event order nor a causal mechanism.'},
+        {text:'The reported intervals allow either ordering of the two events.',feedback:'Both orderings fit the overlap between 12.7 and 12.9 s.'},
+        {text:'The overlap places both events at the same time.',feedback:'Intersecting bounds permit equal times and unequal times.'},
       ],
       hint:'Construct one admissible pair of event times for each possible order.',
       solution:[
@@ -76,10 +76,10 @@ export default {
       prompt:'A stress–life curve was measured using the same notched geometry and surface finish as a proposed teaching coupon. It reports nominal stress amplitude based on gross area. The test and comparison cycles have the same stress ratio. What amplitude should be used to read that curve?',
       correct:0,
       options:[
-        {text:'The matching nominal gross-area amplitude, within the curve’s stated range.',feedback:'The geometry and finish effects are already in the measured relationship at this stress definition.'},
-        {text:'The nominal amplitude multiplied again by a fatigue notch factor.',feedback:'That would apply an additional notch penalty to data already measured with this notch.'},
-        {text:'The elastic peak stress at the notch root from a different area reference.',feedback:'Switching stress definitions changes the horizontal comparison with the calibration.'},
-        {text:'The full nominal stress range from minimum to maximum.',feedback:'The reported curve uses half-range amplitude. Reversal count and stress range serve different roles.'},
+        {text:'Half the nominal stress range on the gross section',feedback:'The geometry and finish effects are already in the measured relationship at this stress definition.'},
+        {text:'The nominal stress amplitude times the fatigue notch factor',feedback:'That would apply an additional notch penalty to data already measured with this notch.'},
+        {text:'The peak elastic notch-root stress on a different area basis',feedback:'Switching stress definitions changes the horizontal comparison with the calibration.'},
+        {text:'The full nominal stress range on the gross section',feedback:'The reported curve uses half-range amplitude. Reversal count and stress range serve different roles.'},
       ],
       hint:'Match geometry, finish, load ratio, stress definition and endpoint to the calibration before applying any correction.',
       solution:[
@@ -91,7 +91,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A classroom variable-duty record contains 500 cycles at a high amplitude and 7500 cycles at a lower amplitude per block. Matched constant-amplitude tests gave 20 000 and 300 000 cycles respectively to the same endpoint. Use linear damage accumulation with reference sum 1. Find the model’s equivalent number of identical blocks from zero damage.',
-      label:'Equivalent blocks', unit:'', value:20, abs:0.01,
+      label:'Equivalent blocks', unit:'blocks', value:20, abs:0.01,
       slips:[
         {value:40,feedback:'Each stress level contributes equal damage here. Including just one contribution doubles the predicted block count.'},
         {value:0.05,feedback:'This is the damage fraction in one block. Invert it to find the number of equal blocks for the reference sum.'},
@@ -106,7 +106,7 @@ export default {
     {week:'07',task:{
       kind:'number',
       prompt:'A fitted teaching-coupon growth law reduces to da/dN = 6 × 10⁻⁵ a per cycle when a is in mm. The calibration covers 0.50 to 2.0 mm. Under unchanged duty, estimate cycles for growth from 0.50 to 2.0 mm. Treat N as continuous and report to the nearest cycle.',
-      label:'Growth cycles', unit:'cycles', value:Math.log(4)/.00006, abs:0.51,
+      label:'Growth cycles', unit:'load cycles', value:Math.log(4)/.00006, abs:0.51,
       slips:[
         {value:50000,feedback:'Using the starting rate throughout misses the acceleration as a increases.'},
         {value:12500,feedback:'Holding the final rate throughout understates the earlier slower portion.'},
@@ -139,10 +139,10 @@ export default {
       prompt:'An educational fracture record shows a smooth region with nested bands beginning near one machined corner and a rough torn region over the remaining cross section. No high-resolution cycle record or validated band-to-cycle calibration exists. Which report is defensible?',
       correct:3,
       options:[
-        {text:'Each visible band represents exactly one cycle, so the service life equals the band count.',feedback:'Bands may reflect changes in growth conditions across many cycles. A one-to-one timing relation is unverified.'},
-        {text:'The rough region proves that a single overload initiated all damage.',feedback:'Final tearing may occur after earlier growth has reduced the remaining ligament.'},
-        {text:'The smooth region proves the exact original defect size at installation.',feedback:'A fracture surface alone need not identify the size or date of the earliest defect.'},
-        {text:'The corner is a possible origin for growth before the final tear.',feedback:'This account distinguishes stages without assigning exact cycle timing or a unique initiating cause.'},
+        {text:'The band count gives the service cycle count from initiation.',feedback:'Bands may reflect changes in growth conditions across many cycles. A one-to-one timing relation is unverified.'},
+        {text:'The torn region identifies an overload as the initiating event.',feedback:'Final tearing may occur after earlier growth has reduced the remaining ligament.'},
+        {text:'The smooth region gives the defect size at installation.',feedback:'A fracture surface alone need not identify the size or date of the earliest defect.'},
+        {text:'The corner is a candidate origin for growth before final tearing.',feedback:'This account distinguishes stages without assigning exact cycle timing or a unique initiating cause.'},
       ],
       hint:'Separate observed surface features from proposed mechanisms and from a dated history.',
       solution:[
@@ -172,10 +172,10 @@ export default {
       prompt:'Two identical cracked, linearly elastic coupons start at the same positive tensile force and grip displacement. Compliance increases with crack length. One is kept at fixed force and the other at fixed grip displacement. What does a small increase in compliance do to the specimen held at fixed displacement?',
       correct:1,
       options:[
-        {text:'Its applied force increases because the grips must supply extra deformation.',feedback:'At fixed displacement a more compliant specimen requires a smaller applied force.'},
-        {text:'Its tensile force falls in inverse proportion to its compliance.',feedback:'Force is imposed displacement divided by compliance. The histories diverge as compliance changes.'},
-        {text:'Its applied force remains fixed because the initial states were equal.',feedback:'Equal starting states do not impose both force and displacement along the growth path.'},
-        {text:'Its energy release rate must be zero because no grip displacement occurs.',feedback:'Stored elastic energy can decrease and supply crack growth even without external motion.'},
+        {text:'The required tensile force rises with increasing compliance.',feedback:'At fixed displacement a more compliant specimen requires a smaller applied force.'},
+        {text:'The required tensile force varies inversely with compliance.',feedback:'Force is imposed displacement divided by compliance. The histories diverge as compliance changes.'},
+        {text:'The required tensile force stays at the initial value.',feedback:'Equal starting states do not impose both force and displacement along the growth path.'},
+        {text:'The energy release rate vanishes under fixed displacement.',feedback:'Stored elastic energy can decrease and supply crack growth even without external motion.'},
       ],
       hint:'Use the definition of compliance and hold only the assigned control variable fixed.',
       solution:[

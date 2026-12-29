@@ -279,10 +279,10 @@ export default {
       prompt:'A wheel moves right on a stationary horizontal surface and spins clockwise fast enough for its lowest point to slide left. The normal force and kinetic friction coefficient are positive. What does the friction force do to the wheel at that instant?',
       correct:1,
       options:[
-        {text:'It acts left and increases the clockwise spin.',feedback:'Kinetic friction opposes the contact point’s slip relative to the ground. That slip is leftward.'},
-        {text:'It acts right and gives a counterclockwise moment about the center.',feedback:'The bottom point slides left. Rightward friction there accelerates the center forward and opposes the excessive clockwise spin.'},
-        {text:'It acts right and supplies a clockwise moment about the center.',feedback:'The lever arm points down from the center. Its cross product with a rightward force is counterclockwise.'},
-        {text:'It vanishes at this combination of translation and spin.',feedback:'The given contact point has a nonzero slip speed. A kinetic friction law uses the relative contact velocity.'},
+        {text:'It acts left with a clockwise moment about the axle.',feedback:'Kinetic friction opposes the contact point’s slip relative to the ground. That slip is leftward.'},
+        {text:'It acts right with a counterclockwise moment about the axle.',feedback:'The bottom point slides left. Rightward friction there accelerates the center forward and opposes the excessive clockwise spin.'},
+        {text:'It acts right with a clockwise moment about the axle.',feedback:'The lever arm points down from the center. Its cross product with a rightward force is counterclockwise.'},
+        {text:'It exerts zero force and zero moment about the axle.',feedback:'The given contact point has a nonzero slip speed. A kinetic friction law uses the relative contact velocity.'},
       ],
       hint:'Sketch the velocity of the piece of tread touching the ground, then take the moment of the opposing force about the axle.',
       solution:[

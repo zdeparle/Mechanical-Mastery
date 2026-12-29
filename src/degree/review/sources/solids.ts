@@ -16,4 +16,4 @@ export default withReadings(notes,[
   {"lesson":"Combined loads and thin pressure vessels","title":"MIT 3.11, pressure vessels","url":"https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_pv/","lookFor":"Follow the two pressure cuts and find the axial force path assumed by each."},
   {"lesson":"Yielding, fracture and repeated loads","title":"MIT 3.11, yield and plastic flow","url":"https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_yield/","lookFor":"Compare the stress combinations used to predict the onset of plastic flow."},
   {"lesson":"Elastic buckling and column limits","title":"University of Illinois, elastic buckling","url":"https://mechref.engr.illinois.edu/sol/buckling.html","lookFor":"Compare effective length factors and the role of slenderness in elastic buckling."},
-])
+],{"06":["A symmetric sandwich beam has two identical skins of area A and modulus E. Each skin centroid lies a distance c from the midplane. What part of bending rigidity does the pair supply?"]})

@@ -7,6 +7,7 @@ import {Equation} from '../../ui/formula'
 import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
 import {evaluate,studyNumber,answerGuide} from '../mark'
+import {Conversion} from '../Conversion'
 import type {Exercise} from '../types'
 import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
@@ -144,6 +145,7 @@ function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:Attempt
         {result&&<div className="inkline stack-tight case-entry">
           <strong>{w.last[i]!==w.entries[i]?'Last check · ':''}{result.state==='correct'?'Correct':'Revisit '+item}</strong>
           {w.last[i]!==w.entries[i]&&<span>{answerText(q,w.last[i])}</span>}
+          <Conversion task={q} entry={w.last[i]}/>
           <p>{result.note}</p>
         </div>}
       </section>

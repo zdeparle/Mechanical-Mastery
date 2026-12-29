@@ -10,10 +10,10 @@ export default {
       prompt:'An existing pump could be sold immediately for 2600 USD. Either keep it for two years or buy a replacement now. A present-cost comparison is made from the current owner’s perspective. Which pair of time-zero entries uses the opportunity-cost convention without double counting?',
       correct:2,
       options:[
-        {text:'Charge 2600 USD to keeping and subtract 2600 USD from the replacement purchase.',feedback:'Both entries recognize the same difference, exaggerating the effect of today’s potential sale.'},
-        {text:'Charge original purchase price to keeping and the full replacement price to replacing.',feedback:'The original expenditure cannot be changed by this decision. Its historic amount is not the forgone alternative today.'},
-        {text:'Charge 2600 USD to keeping and the full new purchase price to replacing.',feedback:'The current market value is recognized once as a forgone sale under keeping.'},
-        {text:'Enter zero for keeping and the full purchase price for replacing.',feedback:'This omits the cash that could be obtained by selling the existing pump now.'},
+        {text:'Keeping costs 2600 USD. Replacing costs the purchase price less 2600 USD.',feedback:'Both entries recognize the same difference, exaggerating the effect of today’s potential sale.'},
+        {text:'Keeping costs the original price. Replacing costs the full purchase price.',feedback:'The original expenditure cannot be changed by this decision. Its historic amount is not the forgone alternative today.'},
+        {text:'Keeping costs 2600 USD. Replacing costs the full purchase price.',feedback:'The current market value is recognized once as a forgone sale under keeping.'},
+        {text:'Keeping costs zero. Replacing costs the full purchase price.',feedback:'This omits the cash that could be obtained by selling the existing pump now.'},
       ],
       hint:'Check the time-zero cost difference between keeping and buying against the net cash actually needed to replace today.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'Two acceptable classroom filtration options have measured inventory indicators per identical service unit. A requires 2 kg CO₂e and 70 L of water. B requires 3 kg CO₂e and 40 L. No weighting or priority rule is specified. What conclusion follows?',
       correct:0,
       options:[
-        {text:'No overall winner, since each leads on a different indicator.',feedback:'Ranking these opposing differences needs an explicit preference, limit or decision rule.'},
-        {text:'A is best overall because climate is stated first in the report.',feedback:'The order of indicators is not a weighting rule.'},
-        {text:'B is best overall because 3 + 40 is below 2 + 70.',feedback:'Adding liters and kilograms of CO₂e without a common scoring rule has no assigned meaning.'},
-        {text:'The alternatives are equivalent because each leads in one category.',feedback:'A one-category lead says nothing about the value placed on the other difference.'},
+        {text:'Leave the ranking open given the opposing indicator results.',feedback:'Ranking these opposing differences needs an explicit preference, limit or decision rule.'},
+        {text:'Prefer A by giving priority to the first reported indicator.',feedback:'The order of indicators is not a weighting rule.'},
+        {text:'Prefer B by adding the two reported numbers for each filter.',feedback:'Adding liters and kilograms of CO₂e without a common scoring rule has no assigned meaning.'},
+        {text:'Report a tie by counting which filter leads in each category.',feedback:'A one-category lead says nothing about the value placed on the other difference.'},
       ],
       hint:'Check each indicator independently with lower consumption preferred for that category.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A maintenance plan has six equal payments at the beginnings of operating years 3 through 8. Let time zero be the beginning of year 1. At which date is the ordinary end-payment annuity present-worth factor located for those six payments?',
       correct:3,
       options:[
-        {text:'Time 0, because the contract is negotiated today.',feedback:'The factor location is set by the actual payment dates. There are no payments at time 1.'},
-        {text:'Time 2, because the first payment is due at the beginning of year 3.',feedback:'That is the first payment date. The ordinary factor lies one period earlier.'},
-        {text:'Time 3, because service starts in year 3.',feedback:'The beginning of year 3 is two years after time zero. The ordinary series equivalent is earlier still.'},
-        {text:'Time 1, one period before the payment at time 2.',feedback:'The beginning-of-year dates correspond to times 2 through 7. The ordinary series factor is one period before them.'},
+        {text:'Time 0',feedback:'The factor location is set by the actual payment dates. There are no payments at time 1.'},
+        {text:'Time 2',feedback:'That is the first payment date. The ordinary factor lies one period earlier.'},
+        {text:'Time 3',feedback:'The beginning of year 3 is two years after time zero. The ordinary series equivalent is earlier still.'},
+        {text:'Time 1',feedback:'The beginning-of-year dates correspond to times 2 through 7. The ordinary series factor is one period before them.'},
       ],
       hint:'Write the actual time indices of the first and last payments.',
       solution:[
@@ -203,10 +203,10 @@ export default {
       prompt:'A fictional upgrade has signed incremental cash flows of −100, +230 and −132 thousand USD at years 0, 1 and 2. A reviewer reports a 20% return and proposes approval at a 15% required rate. What does the actual dated comparison show?',
       correct:0,
       options:[
-        {text:'Both 10% and 20% are roots, with positive present worth at 15%.',feedback:'The two sign changes permit two roots. The worth at the specified rate determines the monetary comparison.'},
-        {text:'The 20% root is unique and proves all smaller rates give positive worth.',feedback:'At a zero rate the three amounts sum to −2 thousand USD. A lower root also exists.'},
-        {text:'The 10% root is unique and proves a 15% hurdle fails.',feedback:'The quadratic has two admissible roots and worth can be positive between them.'},
-        {text:'A late negative flow prevents calculation of present worth.',feedback:'All three dated cash flows can be discounted normally at 15%.'},
+        {text:'Roots at 10% and 20%, with positive worth at 15%.',feedback:'The two sign changes permit two roots. The worth at the specified rate determines the monetary comparison.'},
+        {text:'One root at 20%, with positive worth below that rate.',feedback:'At a zero rate the three amounts sum to −2 thousand USD. A lower root also exists.'},
+        {text:'One root at 10%, with negative worth at 15%.',feedback:'The quadratic has two admissible roots and worth can be positive between them.'},
+        {text:'A final outflow that leaves present worth undefined at 15%.',feedback:'All three dated cash flows can be discounted normally at 15%.'},
       ],
       hint:'Clear denominators using x = 1 + i and factor the resulting quadratic. Then check the required rate itself.',
       solution:[
@@ -251,10 +251,10 @@ export default {
       prompt:'A final review waits for both a nine-day documentation branch and an eight-day validation branch. No shared resources or other predecessors exist. A contractor offers to shorten documentation by three days while leaving validation unchanged. What change should be entered for the earliest review date?',
       correct:3,
       options:[
-        {text:'Advance it by three days because documentation is the original critical path.',feedback:'The other branch can become controlling when the original branch is shortened.'},
-        {text:'Advance it by two days because documentation ends two days before validation after the change.',feedback:'That two-day difference is new slack on documentation. Compare the maximum finish before and after.'},
-        {text:'Leave it unchanged because the validation duration is fixed.',feedback:'Validation was initially one day earlier than the controlling documentation branch.'},
-        {text:'Advance it by one day, transferring control to validation.',feedback:'The maximum finish changes from nine days to eight after documentation is shortened to six.'},
+        {text:'Move the review three days earlier.',feedback:'The other branch can become controlling when the original branch is shortened.'},
+        {text:'Move the review two days earlier.',feedback:'That two-day difference is new slack on documentation. Compare the maximum finish before and after.'},
+        {text:'Keep the original review date.',feedback:'Validation was initially one day earlier than the controlling documentation branch.'},
+        {text:'Move the review one day earlier.',feedback:'The maximum finish changes from nine days to eight after documentation is shortened to six.'},
       ],
       hint:'Recompute the merge event with both revised branch durations.',
       solution:[
@@ -283,10 +283,10 @@ export default {
       prompt:'Before paying for a supplier study, a reviewer calculates a negative expected value of sample information under a payoff-maximizing model. The prior and signal probabilities are coherent, all original decisions remain available and the team can ignore the study. Which audit is most appropriate?',
       correct:2,
       options:[
-        {text:'Accept the negative number as the unavoidable cost of uncertain signals.',feedback:'A decision maker can ignore the signal and recover the original payoff before paying any study price.'},
-        {text:'Force each signal to trigger a different decision to justify observing it.',feedback:'Different signals can rationally lead to the same optimal action. Mandatory changes would alter the decision set.'},
-        {text:'Recalculate gross value from the best action after each signal.',feedback:'Holding the prior-optimal action under all signals supplies a feasible lower bound on the informed payoff.'},
-        {text:'Replace all imperfect conditional probabilities by perfect predictions.',feedback:'This changes the value being estimated and usually overstates what the study can supply.'},
+        {text:'Retain the negative gross value as the effect of signal uncertainty.',feedback:'A decision maker can ignore the signal and recover the original payoff before paying any study price.'},
+        {text:'Assign a different decision to each signal and recalculate gross value.',feedback:'Different signals can rationally lead to the same optimal action. Mandatory changes would alter the decision set.'},
+        {text:'Optimize the decision under each signal and recalculate gross value.',feedback:'Holding the prior-optimal action under all signals supplies a feasible lower bound on the informed payoff.'},
+        {text:'Substitute perfect signals for the study outcomes and recalculate gross value.',feedback:'This changes the value being estimated and usually overstates what the study can supply.'},
       ],
       hint:'Consider what happens if the decision maker observes the signal and still uses the original best decision.',
       solution:[

@@ -185,7 +185,7 @@ export default {
     {
       kind: 'number',
       prompt:
-        'The first 18 terms of an exact alternating series sum to 2.350 N. The next term is −0.024 N. Subsequent signs alternate and magnitudes decrease to zero. Give the lower endpoint of the standard two-partial-sum bracket in N.',
+        'The first 18 terms of an exact alternating series sum to 2.350 N. The next term is −0.024 N. Starting with that term, signs alternate and magnitudes decrease to zero. Give the lower endpoint of the standard two-partial-sum bracket in N.',
       label: 'Lower endpoint',
       unit: 'N',
       value: 2.326,

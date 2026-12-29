@@ -9,10 +9,10 @@ export default {
       prompt:'Neighboring linear triangles of the same material in a coarse bending mesh share an edge and both edge nodes. Recovered integration-point strains differ. Which statement follows for a standard displacement formulation without additional constraints?',
       correct:1,
       options:[
-        {text:'The two strains must coincide along the edge once the global residual is small.',feedback:'A small residual enforces the discrete equations. Element gradients need not match.'},
-        {text:'Displacement matches along the edge despite possible jumps in its normal derivative.',feedback:'Both elements interpolate the same edge values. Nodes off the edge contribute to the normal derivative.'},
-        {text:'The triangles can separate at the edge midpoint while matching both endpoints.',feedback:'Each displacement on the straight edge is fixed by its two endpoint values.'},
-        {text:'Constant element stresses enforce pointwise traction continuity.',feedback:'Weak nodal equilibrium includes contributions from all adjoining elements and applied loads.'},
+        {text:'Solving the assembled equations brings the two edge strains into agreement.',feedback:'A small residual enforces the discrete equations. Element gradients need not match.'},
+        {text:'Continuous edge displacement permits a jump in its normal derivative.',feedback:'Both elements interpolate the same edge values. Nodes off the edge contribute to the normal derivative.'},
+        {text:'The midpoint can open a gap while both edge endpoints remain tied.',feedback:'Each displacement on the straight edge is fixed by its two endpoint values.'},
+        {text:'Constant stress in each triangle makes traction continuous along the edge.',feedback:'Weak nodal equilibrium includes contributions from all adjoining elements and applied loads.'},
       ],
       hint:'Restrict each element’s affine field to the shared line.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A steady thermal model uses only prescribed heat fluxes on its outer boundary. Internal heaters supply 60 W and the specified net outward boundary flow is 55 W. Material conductivity is positive. What should a reviewer conclude?',
       correct:0,
       options:[
-        {text:'No steady solution can account for the 5 W imbalance.',feedback:'The net input is 5 W and adding a constant to any temperature field would leave its gradients unchanged.'},
-        {text:'Shifting the temperature origin removes the 5 W imbalance.',feedback:'A passive offset changes no heat rate. A prescribed-temperature node could supply an extra reaction and change the problem.'},
-        {text:'The finite element method can place the remaining 5 W in a steady internal energy term.',feedback:'A stored-energy rate requires a transient balance.'},
-        {text:'Refinement will lower total generation from 60 to 55 W.',feedback:'The prescribed integrated input and output are incompatible independently of the mesh.'},
+        {text:'The imposed heat rates leave 5 W incompatible with steady balance.',feedback:'The net input is 5 W and adding a constant to any temperature field would leave its gradients unchanged.'},
+        {text:'A different reference temperature absorbs the extra 5 W.',feedback:'A passive offset changes no heat rate. A prescribed-temperature node could supply an extra reaction and change the problem.'},
+        {text:'A steady internal storage term accounts for the extra 5 W.',feedback:'A stored-energy rate requires a transient balance.'},
+        {text:'A finer mesh reduces the integrated heater input by 5 W.',feedback:'The prescribed integrated input and output are incompatible independently of the mesh.'},
       ],
       hint:'Sum the equations of the full mesh before eliminating any temperature.',
       solution:[
@@ -205,10 +205,10 @@ export default {
       prompt:'A pin-jointed two-bar node connects to fixed anchors along two distinct unit directions. The model retains only axial material stiffness with positive stiffness in both members. Which statement about the free 2 × 2 stiffness is valid even if the two directions are opposite?',
       correct:3,
       options:[
-        {text:'Two positive axial stiffnesses ensure two positive eigenvalues.',feedback:'Both may act along the same line and supply no transverse stiffness.'},
-        {text:'The smaller member stiffness gives the smaller eigenvalue.',feedback:'A transverse mode can be much softer when directions almost coincide.'},
-        {text:'A negative direction cosine permits a negative strain energy mode.',feedback:'Each projected elongation enters the energy squared.'},
-        {text:'The matrix is positive semidefinite, singular for collinear bars.',feedback:'A displacement perpendicular to both directions is then in its null space.'},
+        {text:'Both eigenvalues are positive for opposite bars.',feedback:'Both may act along the same line and supply no transverse stiffness.'},
+        {text:'The lower eigenvalue equals the lower bar stiffness.',feedback:'A transverse mode can be much softer when directions almost coincide.'},
+        {text:'A negative direction cosine allows a negative eigenvalue.',feedback:'Each projected elongation enters the energy squared.'},
+        {text:'The eigenvalues are nonnegative, with one zero at collinearity.',feedback:'A displacement perpendicular to both directions is then in its null space.'},
       ],
       hint:'Express the joint energy as a sum of two squared projections.',
       solution:[
@@ -253,10 +253,10 @@ export default {
       prompt:'For an ideal straight column the lowest positive buckling multiplier is 2.4 on a 5 kN reference compression. The first mode has a maximum component printed as 1 mm. What does this establish?',
       correct:0,
       options:[
-        {text:'Ideal buckling at 12 kN with a normalized mode shape.',feedback:'The eigenvalue multiplies the reference load. Shape amplitude requires another analysis or normalization.'},
-        {text:'The column will deform exactly 1 mm under 12 kN compression.',feedback:'An eigenvector may be rescaled without changing its eigenvalue.'},
-        {text:'Buckling occurs at the reference load divided by 2.4.',feedback:'The stated multiplier scales the reference load upward to the ideal instability.'},
-        {text:'The installed part has a verified capacity of 12 kN with imperfections.',feedback:'The ideal calculation gives no bound on unmodeled imperfections or material nonlinearity.'},
+        {text:'A 12 kN ideal critical load and a scaled mode shape.',feedback:'The eigenvalue multiplies the reference load. Shape amplitude requires another analysis or normalization.'},
+        {text:'A 12 kN compressive load producing a 1 mm deflection.',feedback:'An eigenvector may be rescaled without changing its eigenvalue.'},
+        {text:'An ideal critical load of 5 kN divided by 2.4.',feedback:'The stated multiplier scales the reference load upward to the ideal instability.'},
+        {text:'An installed capacity of 12 kN including geometric imperfections.',feedback:'The ideal calculation gives no bound on unmodeled imperfections or material nonlinearity.'},
       ],
       hint:'Determine what can change when the same eigenvector is multiplied by ten.',
       solution:[
@@ -286,10 +286,10 @@ export default {
       prompt:'A bilinear quadrilateral is ordered around the boundary. The Jacobian determinant is positive at the four interior Gauss points but negative at one corner. What is the appropriate next step for a physical area calculation and stiffness analysis?',
       correct:1,
       options:[
-        {text:'Use the absolute determinant at all quadrature points and keep the element.',feedback:'Taking an absolute value can hide a folded mapping that represents a region more than once.'},
-        {text:'Reject the folded map and repair the geometry or connectivity before reintegrating.',feedback:'The sign change forces a zero determinant somewhere inside the element.'},
-        {text:'Use a single center point so the negative corner is not sampled.',feedback:'Reduced quadrature cannot restore one-to-one geometry.'},
-        {text:'Reverse the whole node order to guarantee a positive map.',feedback:'A uniform reversal flips the signs on both sides. A sign change would remain.'},
+        {text:'Retain the map and use the determinant magnitude for integration.',feedback:'Taking an absolute value can hide a folded mapping that represents a region more than once.'},
+        {text:'Repair the geometry or connectivity and check the new map before integration.',feedback:'The sign change forces a zero determinant somewhere inside the element.'},
+        {text:'Keep the geometry and integrate with a single central sample.',feedback:'Reduced quadrature cannot restore one-to-one geometry.'},
+        {text:'Reverse the complete node order and proceed with the same geometry.',feedback:'A uniform reversal flips the signs on both sides. A sign change would remain.'},
       ],
       hint:'Trace a continuous line between the offending corner and any positive sample.',
       solution:[

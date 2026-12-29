@@ -3,8 +3,8 @@ import type {Review} from '../../../src/degree/review/schema'
 export default [
   {
     week: '01',
-    rationale: 'Substitute the error into the force balance and multiply by the actual compliance. The resulting position confirms both magnitude and sign.',
-    quantities: [[6*(1-.6/.5)/(1+.6*5),-.3],[6/.5,12],[12+5*(-.3),10.5],[10.5*.6,6.3]],
+    rationale: 'The nominal command supplies 10 N. The actual compliance predicts 6 mm at 15 N, leaving a measured error of 1 mm. Reapplying the feedback law regenerates the 5 N correction.',
+    quantities: [[7/.7,10],[7*(1-.4/.7)/(1+.4*5),1],[5*1,5],[(10+5)*.4,6],[7-6,1]],
   },
   {
     week: '02',
@@ -18,18 +18,18 @@ export default [
   },
   {
     week: '04',
-    rationale: 'At the next positive overshoot the elapsed time is three half cycles. Its exponential amplitude must be the cube of the first.',
-    quantities: [[-Math.log(.25)/.4,3.466,.0005],[Math.PI/.4,7.854,.0005],[Math.exp(3*Math.log(.25)),.0156,.00005]],
+    rationale: 'A pure time shift preserves extrema. At the first peak the error magnitude is exp(−aπ/ωd), so a/ωd equals minus the logarithm of overshoot divided by π. Normalize by the natural frequency to recover ζ.',
+    quantities: [[(-Math.log(Math.exp(-Math.PI/2)))/Math.PI,.5],[.5/Math.hypot(1,.5),1/Math.sqrt(5)],[1/Math.sqrt(5),.447,.0005]],
   },
   {
     week: '05',
-    rationale: 'Substitute ±3i and −5 into the boundary polynomial. Its real and imaginary parts vanish. Evaluate the sign-changing Routh entry on the unstable side.',
-    quantities: [[5*9,45],[5*(-9)+45,0],[-27+9*3,0],[(-5)**3+5*25+9*(-5)+45,0],[(45-50)/5,-1]],
+    rationale: 'The sum of the two roots is −c/m and their product is k/m. With negative discriminant the roots are conjugates, so their common real part is half the sum. The nonzero product rules out any zero root.',
+    quantities: [[Math.sqrt(48/3),4],[-.6/(2*3),-.1],[.6/(2*3),.1],[48/3,16]],
   },
   {
     week: '06',
-    rationale: 'Expanding gives s² + 10s + 9 + K. Substitute the real branch point and the imaginary split to verify zero characteristic residuals.',
-    quantities: [[((9-1)/2)**2,16],[(-4.8+1)*(-4.8+9)+15.96,0],[25-.2**2-50+9+16.04,0],[2*(-5)*.2+10*.2,0]],
+    rationale: 'Subtract the two roots of the completed square. Their separation is twice the distance from their common center. Taking complex magnitudes removes the sign of gain error.',
+    quantities: [[2*Math.sqrt(4*.09),1.2],[2*Math.sqrt(4*.01),.4],[1.2**2/.4**2,9]],
   },
   {
     week: '07',
@@ -38,8 +38,8 @@ export default [
   },
   {
     week: '08',
-    rationale: 'At low frequency the dynamic factor tends to one and at high frequency it tends to four. Direct phasor division verifies crossover magnitude.',
-    quantities: [[Math.sqrt(5*20),10],[Math.hypot(1,10/5)/Math.hypot(1,10/20),2],[3*2,6],[3/6,.5],[3*4/6,2]],
+    rationale: 'Compute the center magnitude from the ratio of the two complex magnitudes. At high frequency the lead’s uncompensated magnitude is the frequency ratio. Multiplying by the reciprocal center magnitude gives the retuned factor.',
+    quantities: [[Math.sqrt(4*25),10],[Math.hypot(1,10/4)/Math.hypot(1,10/25),2.5],[20/2.5,8],[8*25/4,50],[50/20,2.5],[3**2,9]],
   },
   {
     week: '09',
@@ -48,8 +48,8 @@ export default [
   },
   {
     week: '10',
-    rationale: 'At zero initial state the velocity and position terms vanish. Comparing both desired quadratic constant coefficients recovers the two possible requests.',
-    quantities: [[2*(-3)*(-5)*.02,.6],[2*(-6)*(-10)*.02,2.4],[2.4/.6,4]],
+    rationale: 'At rest the force is the reference gain times the step. The gain equals mass times the product of the pole magnitudes for the two real stable poles here. Compare two step amplitudes to separate the two factors.',
+    quantities: [[1.5*2*7*.03,.63],[1.5*4*14*.03,2.52],[1.5*4*14*.015,1.26],[1.26/.63,2]],
   },
   {
     week: '11',
@@ -63,12 +63,12 @@ export default [
   },
   {
     week: '13',
-    rationale: 'Insert the physical output into the measurement equation first. The resulting zero error forces zero controller command and recovers the imposed physical disturbance.',
-    quantities: [[.3*2,.6],[-.7*(-2),1.4],[.3*2-.7*(-2)-2,0]],
+    rationale: 'With cancellation at the measurement the controller sees only the plant response to its own effort. At the specified frequency the return difference is nonzero. Only zero effort solves the resulting homogeneous equation.',
+    quantities: [[1+.4*5,3],[.4*0+3,3],[3-3,0]],
   },
   {
     week: '14',
-    rationale: 'Integrating the piecewise velocity over the whole interval gives zero change. The first segment alone exceeds the band, demonstrating why the constant-velocity premise matters.',
-    quantities: [[4*.05,.2],[4*.05-4*.05,0],[.2/.1,2]],
+    rationale: 'The signed error slope is the reference rate minus the plant rate. With both rates constant, affine interpolation is exact. A two-segment example over one second has error slopes +2.4 and −0.8 mm/s and violates this inference.',
+    quantities: [[.75*(-.30)+.25*.50,-.10],[-.30+2.4*.50,.90],[.90-.80*.5,.50]],
   },
 ] satisfies Review[]

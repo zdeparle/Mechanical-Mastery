@@ -10,10 +10,10 @@ export default {
       prompt:'A thin plate needs two close-tolerance dowel holes located from a finished lower face and an edge. A high-heat joining operation can distort that face relative to the holes. The drawing applies after joining. Which route most directly protects the specified datum relationship, given access to all features after joining?',
       correct:3,
       options:[
-        {text:'Finish both holes before joining and inspect only the hole diameters afterward.',feedback:'Diameter inspection cannot establish position relative to a distorted face.'},
-        {text:'Finish the holes before joining and use the unverified blank edge as the final datum.',feedback:'The drawing fixes the finished reference geometry. A blank edge may not coincide with it.'},
-        {text:'Accept the holes in their datum frame before joining outside the pattern.',feedback:'Joining can affect remote datums through distortion. The required state is after joining.'},
-        {text:'Leave stock, join, then finish datums and locate the holes from them.',feedback:'The final cuts and location check use the post-joining geometry named by the drawing.'},
+        {text:'Finish the holes before joining and inspect their diameters afterward.',feedback:'Diameter inspection cannot establish position relative to a distorted face.'},
+        {text:'Finish the holes before joining and use the blank edge as the final datum.',feedback:'The drawing fixes the finished reference geometry. A blank edge may not coincide with it.'},
+        {text:'Accept the hole positions before joining at a site outside their pattern.',feedback:'Joining can affect remote datums through distortion. The required state is after joining.'},
+        {text:'Join with stock remaining, then finish the datums and locate the holes.',feedback:'The final cuts and location check use the post-joining geometry named by the drawing.'},
       ],
       hint:'Follow which surfaces locate the pattern and which later operation can move them.',
       solution:[
@@ -106,10 +106,10 @@ export default {
       prompt:'A model predicts peak-to-valley feed scallop height h ≈ f²/(8r) for fixed nose radius r. An inspection report instead gives arithmetic mean roughness Ra with a specified filtering method. What claim is justified if feed per revolution is halved?',
       correct:2,
       options:[
-        {text:'Both h and the measured Ra fall by one half.',feedback:'The stated height relation is quadratic, and the measured parameter uses another definition.'},
-        {text:'The measured Ra equals the predicted peak-to-valley height at either feed.',feedback:'A mean absolute profile deviation differs from the height between peak and valley.'},
-        {text:'Predicted h falls to a quarter without fixing measured Ra.',feedback:'The simple geometric law governs scallop height only, while the measured profile can include vibration and other effects.'},
-        {text:'A fixed nose radius preserves geometric height.',feedback:'The feed enters the height equation even at fixed nose radius.'},
+        {text:'Both predicted h and measured Ra fall to half their initial values.',feedback:'The stated height relation is quadratic, and the measured parameter uses another definition.'},
+        {text:'Measured Ra equals the predicted height h at both feed settings.',feedback:'A mean absolute profile deviation differs from the height between peak and valley.'},
+        {text:'Predicted h falls to one quarter and measured Ra remains unknown.',feedback:'The simple geometric law governs scallop height only, while the measured profile can include vibration and other effects.'},
+        {text:'The unchanged nose radius keeps the predicted height h fixed.',feedback:'The feed enters the height equation even at fixed nose radius.'},
       ],
       hint:'Separate what the ideal equation predicts from what the instrument averages.',
       solution:[
@@ -121,7 +121,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'Two feasible process routes have equal service performance for a bracket. Pilot data give accepted fractions of 0.90 for route A and 0.80 for B. Costs per started part are 18 and 12 respectively. Fixed charges are 1000 and 2500. Assume constant yields, no repeat use of setups and no recovery credit. Under an expected-cost model with continuously divisible production, at how many accepted parts do the total costs coincide?',
-      label:'Accepted parts at crossover', unit:'', value:300, abs:0.01,
+      label:'Accepted parts at crossover', unit:'accepted parts', value:300, abs:0.01,
       slips:[
         {value:250,feedback:'Using costs per start undercounts the effect of rejected parts. Convert both to cost per accepted unit.'},
         {value:1500,feedback:'That is the difference in fixed cost. Divide by savings per accepted part.'},
@@ -153,10 +153,10 @@ export default {
       prompt:'Two geometrically similar cast coupons cool under the same specified mold constant. The larger coupon has twice every linear dimension. All corresponding faces participate in cooling and the time model is t = C(V/A)². Which prediction follows?',
       correct:1,
       options:[
-        {text:'Cooling time doubles because the volume-to-area ratio doubles.',feedback:'The model raises the ratio to the second power.'},
-        {text:'Cooling time quadruples because V/A doubles.',feedback:'The resulting modulus ratio is two and its square is four.'},
-        {text:'Cooling time increases eightfold with volume.',feedback:'Cooling area also changes. The modulus does not scale with volume alone.'},
-        {text:'Cooling time is constant because the shapes are similar.',feedback:'Similarity preserves dimensionless shape but the cooling modulus has length dimensions.'},
+        {text:'Cooling time doubles when V/A doubles.',feedback:'The model raises the ratio to the second power.'},
+        {text:'Cooling time quadruples when V/A doubles.',feedback:'The resulting modulus ratio is two and its square is four.'},
+        {text:'Cooling time rises eightfold with volume.',feedback:'Cooling area also changes. The modulus does not scale with volume alone.'},
+        {text:'Cooling time stays fixed for similar shapes.',feedback:'Similarity preserves dimensionless shape but the cooling modulus has length dimensions.'},
       ],
       hint:'Find how volume and area scale separately.',
       solution:[

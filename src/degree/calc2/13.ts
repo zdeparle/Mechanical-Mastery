@@ -67,6 +67,13 @@ export default {
           text: 'Work on a closed subinterval strictly inside the radius. A larger interior distance supplies a geometric bound on the entire smaller interval, which controls the integrated tail. The derivative introduces an extra n, still dominated by geometric decay there.',
         },
         {
+          text: 'Suppose a running sum weights the nth reading by its position n. Differentiating zⁿ brings n down but also lowers the power. Multiply by z to restore it. The constant term drops out.',
+          math: String.raw`z\frac{d}{dz}\left(\frac{1}{1-z}\right)=\sum_{n=1}^\infty n z^n=\frac{z}{(1-z)^2}`,
+        },
+        {
+          text: 'At z = 1/2 the weighted sum is 2. Compare its first four terms, 0.5 + 0.5 + 0.375 + 0.25 = 1.625. They fall short in the expected direction. Repeating the operation would attach another factor of n.',
+        },
+        {
           text: 'For two series about the same center, align equal powers to add them. In a product, all coefficient pairs whose indices add to n contribute to the coefficient of power n. Absolute convergence inside the common interval justifies the collection.',
           math: String.raw`c_n=\sum_{k=0}^n a_k b_{n-k}`,
         },

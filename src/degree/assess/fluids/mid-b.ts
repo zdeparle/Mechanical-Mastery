@@ -9,10 +9,10 @@ export default {
       prompt:'Two Newtonian oils have the same kinematic viscosity at the test temperature. Oil B is 20% denser than oil A. At identical nonzero shear rate in simple shear, what happens to shear stress magnitude when A is replaced with B?',
       correct:1,
       options:[
-        {text:'The magnitude stays unchanged.',feedback:'Equal kinematic viscosities do not imply equal dynamic viscosities when the densities differ.'},
-        {text:'The magnitude increases by 20%.',feedback:'Dynamic viscosity scales with density at the specified fixed kinematic viscosity.'},
-        {text:'The magnitude falls to 1/1.20 of the original.',feedback:'The density multiplies the kinematic viscosity when solving for the dynamic value.'},
-        {text:'The magnitude increases by 44%.',feedback:'Density enters the viscosity conversion once. Shear stress at given rate introduces no second density factor.'},
+        {text:'The stress magnitude is 1.00 times the original.',feedback:'Equal kinematic viscosities do not imply equal dynamic viscosities when the densities differ.'},
+        {text:'The stress magnitude is 1.20 times the original.',feedback:'Dynamic viscosity scales with density at the specified fixed kinematic viscosity.'},
+        {text:'The stress magnitude is 1/1.20 times the original.',feedback:'The density multiplies the kinematic viscosity when solving for the dynamic value.'},
+        {text:'The stress magnitude is 1.44 times the original.',feedback:'Density enters the viscosity conversion once. Shear stress at given rate introduces no second density factor.'},
       ],
       hint:'Write the constitutive law using dynamic viscosity first.',
       solution:[
@@ -58,10 +58,10 @@ export default {
       math:String.raw`u=2y,\qquad v=2x`,
       correct:3,
       options:[
-        {text:'Area rate +4 s⁻¹ and zero rotation',feedback:'The area rate uses the two direct derivatives. Cross derivatives enter shear and spin.'},
-        {text:'Zero area rate and rotation +2 rad/s',feedback:'The equal cross derivatives cancel in the antisymmetric part of the gradient.'},
-        {text:'Zero area rate and rotation +4 rad/s',feedback:'Four per second describes the engineering shear rate here.'},
-        {text:'Zero area rate and zero rotation',feedback:'The symmetric off-diagonal gradient stretches the diagonal directions.'},
+        {text:'Area rate +4 s⁻¹ and rotation 0 rad/s.',feedback:'The area rate uses the two direct derivatives. Cross derivatives enter shear and spin.'},
+        {text:'Area rate 0 s⁻¹ and rotation +2 rad/s.',feedback:'The equal cross derivatives cancel in the antisymmetric part of the gradient.'},
+        {text:'Area rate 0 s⁻¹ and rotation +4 rad/s.',feedback:'Four per second describes the engineering shear rate here.'},
+        {text:'Area rate 0 s⁻¹ and rotation 0 rad/s.',feedback:'The symmetric off-diagonal gradient stretches the diagonal directions.'},
       ],
       hint:'Split the velocity gradient into its symmetric and antisymmetric parts.',
       solution:[
@@ -106,10 +106,10 @@ export default {
       prompt:'Water rotates steadily at Ω > 0 as a rigid body in an open vessel about a vertical axis. Speed is Ωr and outward pressure gradient is ρΩ²r. Assume constant density and neglect interior viscosity. What follows for p/ρ + V²/2 + gz?',
       correct:0,
       options:[
-        {text:'It is constant on each circle and rises outward at fixed z.',feedback:'Both the pressure and kinetic terms grow outward.'},
-        {text:'It is constant everywhere because interior viscous dissipation vanishes.',feedback:'Different streamlines in rotational flow can carry different Bernoulli constants.'},
-        {text:'It falls outward because higher speed implies lower pressure.',feedback:'The radial pressure gradient supplied in the problem is positive.'},
-        {text:'It rises continuously around each circle because the fluid accelerates inward.',feedback:'The centripetal acceleration is perpendicular to the tangential velocity.'},
+        {text:'At fixed height it is constant on circles and rises outward.',feedback:'Both the pressure and kinetic terms grow outward.'},
+        {text:'It has one common value throughout the rotating liquid.',feedback:'Different streamlines in rotational flow can carry different Bernoulli constants.'},
+        {text:'It falls with radius as the speed increases at fixed height.',feedback:'The radial pressure gradient supplied in the problem is positive.'},
+        {text:'It rises as a fluid particle travels around a circle.',feedback:'The centripetal acceleration is perpendicular to the tangential velocity.'},
       ],
       hint:'Compare motion tangent to a streamline with motion normal to it.',
       solution:[
@@ -138,10 +138,10 @@ export default {
       prompt:'A sealed rectangular barge floats level with vertical sides. Cargo is shifted straight upward inside, leaving its horizontal position and total displacement unchanged. The waterplane shape is unchanged. Use initial transverse stability with no partially filled tanks. Which change follows?',
       correct:2,
       options:[
-        {text:'The metacentric radius grows with cargo height.',feedback:'The waterplane second moment and submerged volume set that radius. Neither changes.'},
-        {text:'The center of buoyancy rises by the same distance as the center of mass.',feedback:'The upright submerged geometry remains the same.'},
-        {text:'The initial metacentric height falls by the rise of the combined center of mass.',feedback:'Buoyancy geometry stays fixed as the center of mass moves up.'},
-        {text:'A stable barge becomes immediately unstable for any upward shift.',feedback:'Instability in the linear model requires crossing zero metacentric height.'},
+        {text:'Raising the cargo increases the metacentric radius.',feedback:'The waterplane second moment and submerged volume set that radius. Neither changes.'},
+        {text:'The center of buoyancy rises with the center of mass by the same amount.',feedback:'The upright submerged geometry remains the same.'},
+        {text:'Metacentric height falls by the rise of the combined mass center.',feedback:'Buoyancy geometry stays fixed as the center of mass moves up.'},
+        {text:'Lifting the cargo makes a stable barge immediately unstable.',feedback:'Instability in the linear model requires crossing zero metacentric height.'},
       ],
       hint:'List the terms in metacentric height that depend on the upright waterplane and the one that depends on mass placement.',
       solution:[

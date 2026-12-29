@@ -13,8 +13,8 @@ export default [
   },
   {
     week: '03',
-    rationale: 'Substitute V/m for specific volume and isolate mass. Evaluating the difference against each denominator distinguishes the fractional shortfall from its inverse correction.',
-    quantities: [[4.7/.94,5],[(5-4.7)/5,.06],[(5-4.7)/4.7,.06382979,1e-8]],
+    rationale: 'Equal pV divided by equal ZT fixes nRᵤ. For identical occupied volumes the inverse mass ratio is the ratio of specific volumes, which supplies a second check.',
+    quantities: [[.25*28,7],[.25*44,11],[7/11,28/44],[(1/7)/(1/11),44/28]],
   },
   {
     week: '04',
@@ -28,8 +28,8 @@ export default [
   },
   {
     week: '06',
-    rationale: 'The control-surface work is pressure times swept volume. Calculating on a tenth-kilogram basis tests the conversion between total and specific quantities.',
-    quantities: [[180*.36,64.8],[.1*.36,.036],[180*.036,6.48],[.1*64.8,6.48]],
+    rationale: 'A datum shift adds C through specific internal energy alone. The pressure work per mass is unaffected. Integrating the additional inlet energy rate C times mass rate gives the storage correction by mass conservation.',
+    quantities: [[35*2.4,84],[35*2,70],[35*(2.4-2),14],[84-70,14]],
   },
   {
     week: '07',
@@ -38,28 +38,28 @@ export default [
   },
   {
     week: '08',
-    rationale: 'Add the same offset to each inlet enthalpy before dividing by total flow. It survives once. Constant specific heat therefore permits a Celsius average as well as a Kelvin average.',
-    quantities: [[(5*7+1*7)/(5+1),7],[5/6+1/6,1]],
+    rationale: 'With the same fluid and a common constant specific heat, both the enthalpy datum and the Celsius temperature offset survive a mass-weighted mean exactly once. Balancing the two stream enthalpy changes gives an independent outlet check.',
+    quantities: [[(5*7+1*7)/(5+1),7],[5/6+1/6,1],[5*(30-35)+(60-35),0],[5*(37-42)+(67-42),0],[42-35,7]],
   },
   {
     week: '09',
-    rationale: 'From the reservoir entropy inequality, rejected heat divided by T_H cannot be less than absorbed heat divided by T_L. Equality gives the stated lower limit and the linear change with rejection temperature.',
+    rationale: 'At the reversible limit the rejected heat per unit cooling equals the ratio of absolute temperatures. Holding cooling fixed makes the increment of rejection equal to the extra work.',
     quantities: [[6*15/250,.36],[6*(310/250-1)-6*(295/250-1),.36]],
   },
   {
     week: '10',
-    rationale: 'Steady storage vanishes. With heat present, the entropy supplied exactly accounts for the stream increase. Suppressing the heat term changes the inferred generation, subject to a separate energy balance.',
-    quantities: [[63/350,.18],[.18-63/350,0],[.18-0/350,.18]],
+    rationale: 'Balance the wall alone as a closed steady region. Its outward entropy rate minus the entering rate must come from internal generation. This gives the same difference as subtracting nested balances.',
+    quantities: [[24/400,.06],[24/320,.075],[24*(1/320-1/400),.015]],
   },
   {
     week: '11',
-    rationale: 'Entropy generation raises outlet entropy in these adiabatic devices. At fixed pressure the positive slope dh/ds = T raises enthalpy, reducing work delivery and increasing work demand.',
-    quantities: [[.75*90,67.5],[90/.75,120],[67.5/90,.75],[90/120,.75]],
+    rationale: 'Apply the steady energy equation to the cooled case. At equal stream entropies, outgoing entropy transfer with rejected heat accounts for all generation inside the selected boundary.',
+    quantities: [[85+9,94],[9/300,.03],[94-9,85]],
   },
   {
     week: '12',
-    rationale: 'The only variable terms in net work per heat capacity are −T₃/a − T₁a. Their negative sum is greatest when both positive terms have equal magnitude by the arithmetic–geometric mean inequality.',
-    quantities: [[Math.sqrt(1120/280),2],[Math.sqrt(1120*280),560],[1120*(1-1/4)-280*(4-1),0]],
+    rationale: 'Differentiate the product and evaluate where specific work is stationary. A finite step also changes the specific work at higher order, so the sign guarantee is local.',
+    quantities: [[180*(-.30),-54],[-54*(-.01),.54]],
   },
   {
     week: '13',

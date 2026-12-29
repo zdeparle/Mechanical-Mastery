@@ -59,6 +59,49 @@ test('week notes and marked topics return privately without changing first attem
   await expect(first).toBeInViewport()
 })
 
+test('a former question returns with its own editable note and stays out of the current handout',async({page:p})=>{
+  await p.setViewportSize({width:360,height:820})
+  const past='Previously I used every third timestamp.'
+  const now='Inspect the sign of each omitted segment.'
+  const entries=[
+    {key:'coursework:computing:02:sheet-note',value:past,at:4231,rev:'older-note'},
+    {key:'coursework:computing:02:sheet-mark',value:true,at:4232,rev:'older-mark'}
+  ]
+  await p.goto('/settings')
+  await p.getByLabel('Progress export').setInputFiles({
+    name:'sheet.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({app:'mechanical-mastery',schema:2,entries}))
+  })
+  await button(p,'Merge work').click()
+  await expect(p.locator('#data')).toContainText('2 records updated.')
+  await p.goto('/courses/computing/review?set=marked')
+  const section=p.locator('#week-02')
+  const earlier=section.getByRole('textbox',{name:'Earlier notes for week 02',exact:true})
+  const current=section.getByRole('textbox',{name:'Notes for week 02',exact:true})
+  await expect(p.locator('.review-question')).toHaveCount(1)
+  await expect(section.locator('.review-lead')).toContainText('every other position')
+  await section.locator('summary').filter({hasText:'Write out your reasoning'}).press('Enter')
+  await expect(current).toHaveValue('')
+  await current.fill(now)
+  await section.locator('summary').filter({hasText:'Earlier question and notes'}).press('Enter')
+  await expect(section.getByText(/The Python slice/)).toBeVisible()
+  await expect(earlier).toHaveValue(past)
+  await earlier.fill(past+' Check both ends.')
+  await fit(p)
+  await p.reload()
+  await section.locator('summary').filter({hasText:'Earlier question and notes'}).click()
+  await expect(earlier).toHaveValue(past+' Check both ends.')
+  await section.locator('summary').filter({hasText:'Your notes for week 02'}).click()
+  await expect(current).toHaveValue(now)
+  await p.evaluate(()=>{window.print=()=>{}})
+  await button(p,'Print questions only').click()
+  await p.emulateMedia({media:'print'})
+  const paper=p.locator('.review-paper')
+  await expect(paper).toContainText('every other position')
+  for(const text of ['The Python slice',past,now])await expect(paper).not.toContainText(text)
+  await expect(paper.locator('textarea')).toHaveCount(0)
+})
+
 test('printing a selected range omits notes, optionally omits all solutions and restores the reader',async({page:p})=>{
   await p.goto(url+'?set=midterm')
   await p.evaluate(()=>{window.print=()=>{}})

@@ -227,7 +227,11 @@ export const values: Record<string, () => number[]> = {
     expect((0.1 + 0.15) / 0.05, 5, 8)
     const v = scale([1, -1], 1 / sqrt(2)),
       g = [dot([10, 6], v), dot([6, 10], v)]
-    return [sqrt(dot(v, g)), 0.012 * 50, sqrt(dot([12, 7, 4, 3], [12, 7, 4, 3]) - norm([12, 7]) ** 2)]
+    // Rotate both orthonormal input directions before measuring the reconstructed error.
+    const recovered = add(scale([0.6, 0.8], 0.12 / 0.40), scale([-0.8, 0.6], -0.030 / 0.075))
+    expect(dot(recovered, [0.6, 0.8]) * 0.40, 0.12, 9)
+    expect(dot(recovered, [-0.8, 0.6]) * 0.075, -0.03, 9)
+    return [sqrt(dot(v, g)), norm(recovered), sqrt(dot([12, 7, 4, 3], [12, 7, 4, 3]) - norm([12, 7]) ** 2)]
   },
   '14'() {
     const C = [
@@ -252,6 +256,9 @@ export const values: Record<string, () => number[]> = {
           scale([1, -1], 75 * dot([1, -1], z)),
         )
       expect(norm(add(kz, scale(z, -2 * [5, 10][i] ** 2))), 0, 9)
+    }
+    for (const q of [[-1, 1], [4, 6], [-12, -10]]) {
+      assert.deepEqual(scale([-1, 1], 6 * dot(q, [-1, 1])), [-12, 12])
     }
     const t = pi / 5
     assert.deepEqual(add(scale(shapes[0], 4 * cos(5 * t)), scale(shapes[1], 2 * cos(10 * t))), [-2, -6])

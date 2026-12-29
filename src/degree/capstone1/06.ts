@@ -35,14 +35,14 @@ export default {
       'A common additive shift of both service ratings would cancel on an unclipped scale.')
   ],
   practice:[
-    num('One feasible concept scores 85, 70 and 50 on three fixed scales with corresponding weights 0.50, 0.30 and 0.20. Find the additive score.','Weighted points','',73.5,.001,'Multiply each rating by its own weight.',[
+    num('One feasible concept scores 85, 70 and 50 on three fixed scales with corresponding weights 0.50, 0.30 and 0.20. Find the additive score.','Weighted points','score points',73.5,.001,'Multiply each rating by its own weight.',[
       t('42.5 + 21 + 10 = 73.5 points.')],'The total lies between the lowest and highest ratings.'),
     num('Option B leads by 30 service points and trails by 20 maintenance points. Find the service weight at the tie, with the remaining weight on maintenance. Give a fraction.','Tie weight','',.4,.0001,'Set the weighted gap to zero.',[
       t('30w − 20(1 − w) = 0 gives 50w = 20 and w = 0.40.')],'Beyond this weight service dominates.',[[.6,'Check which outcome receives w and which receives 1 − w.']]),
     decide('An option with the highest score demonstrably fails a mandatory identification check. What should the selection record say?',[
       ['Exclude it from the current feasible set.','Preference weights rank feasible options. Reconsider after redesign or a formally revised requirement.'],['Raise its weight for service performance.','That would hide a failed service condition.'],['Average the failed check into the maintenance score.','An identity error has no agreed trade against maintenance.']],0,'Separate what the client insists on from what they prefer.',[
       t('Document the failed row and what evidence could reopen the option.')],'Retain the option history for later review.'),
-    num('One service weight moves from 0.10 to 0.16 while the same amount is removed from maintenance. The option scores 100 on service and zero on maintenance. How many points does its total gain?','Score change','',6,.001,'Multiply the shifted weight by the difference between ratings.',[
+    num('One service weight moves from 0.10 to 0.16 while the same amount is removed from maintenance. The option scores 100 on service and zero on maintenance. How many points does its total gain?','Score change','score points',6,.001,'Multiply the shifted weight by the difference between ratings.',[
       t('The shift of 0.06 buys 100 points per unit weight, or 6 points.')],'The weights still sum to one.')
   ],
   assignment:assignment('Record a conditional selection','Bridge ratings for service and maintenance are 88 and 60. The revised area camera scores 68 and 80. Service weight lies between 0.55 and 0.75. Each service rating may move independently by ±3 points. Other ratings are fixed. Reader acceptance remains open on both.',

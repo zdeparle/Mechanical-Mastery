@@ -199,30 +199,28 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A free translation v satisfies Cv = 0. A proposed static load has vᵀf = 4 N·mm. Which claim follows for the model Cᵀt = f?',
-      hint: 'Multiply the proposed balance by vᵀ from the left.',
+        'Two sliders on a frictionless straight track are connected only to each other by an ideal linear spring of stiffness 6 N/mm. They can move along the track without end stops. With rightward positive, C = [−1, 1] and the applied forces are (−12, 12) N. Which static prediction does the linear model support?',
+      hint: 'First find the spring tension that balances each slider. Then ask what a common shift does to the extension.',
       options: [
         {
-          text: 'Choose a larger bar stiffness to force static balance.',
-          feedback: 'Changing positive axial stiffness does not alter this compatibility matrix.',
+          text: 'The extension is 2 mm and the slider midpoint must stay fixed.',
+          feedback: 'Static equilibrium supplies no equation for the midpoint. A specified initial state and a dynamical argument could supply extra information.',
         },
         {
-          text: 'No axial force vector satisfies this load balance.',
-          feedback: 'The left product must vanish for every t, contrary to the stated work.',
+          text: 'The extension is 2 mm and the midpoint can lie anywhere.',
+          feedback: 'The forces fix the displacement difference. Both sliders can translate together without changing the spring load.',
         },
         {
-          text: 'The stated load fixes a unique displacement.',
-          feedback: 'A zero mode already prevents unique displacement even under compatible loading.',
+          text: 'The extension is 4 mm and the midpoint can lie anywhere.',
+          feedback: 'Cut the spring and isolate one slider. Its end force is 12 N. Adding both magnitudes would double the tension.',
         },
       ],
       correct: 1,
       solution: [
-        {
-          text: 'The work vᵀCᵀt equals (Cv)ᵀt = 0, whereas the applied work is nonzero. A support, another load or an inertial term would have to account for the mismatch.',
-        },
+        { text: 'Balance gives Cᵀt = (−12, 12) N, so t = 12 N. The spring needs 12/6 = 2 mm of extension.' },
+        { text: 'Every displacement pair (s, s + 2) mm satisfies that requirement. The free mode (1, 1) does no work against the two applied forces.' },
       ],
-      check:
-        'Apply the same test to a free body under a net horizontal force and a rigid horizontal translation.',
+      check: 'Compare (−1, 1) mm and (4, 6) mm. They place the midpoint 5 mm apart while producing identical forces.'
     },
     {
       kind: 'number',

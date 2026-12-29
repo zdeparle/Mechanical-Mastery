@@ -168,10 +168,10 @@ export default {
       math:String.raw`\int_{-2}^{2}\left(x^2+\frac1x\right)\,dx`,
       correct:3,
       options:[
-        {text:'It converges to 16/3 because the reciprocal is odd.',feedback:'Odd cancellation requires either integrability or a prescribed symmetric limiting process.'},
-        {text:'It converges to zero because the bounds are symmetric.',feedback:'The polynomial term is even, and the reciprocal has a pole inside the interval.'},
-        {text:'It diverges to positive infinity on both sides.',feedback:'On the negative side the reciprocal is negative. Check the sign of its integral approaching zero.'},
-        {text:'It diverges despite the finite symmetric limit.',feedback:'The two one-sided logarithms have opposite unbounded limits when evaluated separately.'},
+        {text:'The odd term cancels, giving an ordinary integral of 16/3.',feedback:'Odd cancellation requires either integrability or a prescribed symmetric limiting process.'},
+        {text:'The two halves cancel, giving an ordinary integral of zero.',feedback:'The polynomial term is even, and the reciprocal has a pole inside the interval.'},
+        {text:'The integral diverges. The left and right sides both tend to +∞.',feedback:'On the negative side the reciprocal is negative. Check the sign of its integral approaching zero.'},
+        {text:'The integral diverges. The symmetric cutoff hides opposite infinities.',feedback:'The two one-sided logarithms have opposite unbounded limits when evaluated separately.'},
       ],
       hint:'Stop the left and right integrals at independent distances from zero. What happens to each logarithm?',
       solution:[
@@ -203,10 +203,10 @@ export default {
       math:String.raw`\lambda(x)=\lambda_0(1+2x/L),\qquad L=6\,\mathrm m`,
       correct:1,
       options:[
-        {text:'3.0 m from the left, at the geometric midpoint.',feedback:'The extra material on the right has a nonzero moment about the midpoint.'},
-        {text:'3.5 m from the left, at the mass-weighted centroid.',feedback:'The constant-density part and the triangular excess have equal mass and different centroid positions.'},
-        {text:'4.0 m from the left, two thirds along the bar.',feedback:'That centroid belongs to the added triangular density alone.'},
-        {text:'4.5 m from the left, using the densities as end masses.',feedback:'Most material lies between the ends. Replacing the distribution by two point masses shifts the moment.'},
+        {text:'3.0 m from the left end',feedback:'The extra material on the right has a nonzero moment about the midpoint.'},
+        {text:'3.5 m from the left end',feedback:'The constant-density part and the triangular excess have equal mass and different centroid positions.'},
+        {text:'4.0 m from the left end',feedback:'That centroid belongs to the added triangular density alone.'},
+        {text:'4.5 m from the left end',feedback:'Most material lies between the ends. Replacing the distribution by two point masses shifts the moment.'},
       ],
       hint:'Find total mass and the first moment about the left end. The line density is mass per unit length.',
       solution:[

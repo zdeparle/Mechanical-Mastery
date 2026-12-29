@@ -14,7 +14,7 @@ const questionsBefore:Record<string,{prompt:string,reason:string}>=JSON.parse(re
 const labEditions:Record<string,{content:string,edition:string,questions:string[]}>=JSON.parse(readFileSync('scripts/lab-editions.json','utf8'))
 for(const [s,old] of Object.entries(questionsBefore)){
   const fields=/^coursework:([a-z0-9]+):(\d\d):(?:q(\d+)-([a-f0-9]{12})|lab-([a-f0-9]{12})-q(\d+))$/.exec(s)
-  assert(fields&&old.prompt&&['unit','prompt','options','precision'].includes(old.reason),s)
+  assert(fields&&old.prompt&&['unit','prompt','options','precision','measurement'].includes(old.reason),s)
   const [,id,week,n,weekly,investigation,k]=fields
   const list=former[id+'/'+week+(n?'':'/lab')]??={}
   ;(list[Number(n||k)]??=[]).push(weekly||investigation)
@@ -53,6 +53,11 @@ function exercise(q:Exercise,archived=false){
   steps(q.solution)
   assert.equal(evaluate(q,'').state,'invalid')
   if(q.kind==='number'){
+    if(q.context){
+      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm']}
+      assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
+      if(q.context==='length limit')assert(q.abs===0&&!q.rel,q.label)
+    }
     assert(q.label&&Number.isFinite(q.value)&&q.abs>=0&&(q.rel??0)>=0)
     assert.equal(evaluate(q,String(q.value)).state,'correct',q.prompt)
     for(const slip of q.slips??[])assert.equal(evaluate(q,String(slip.value)).state,'miss',q.prompt)
@@ -66,7 +71,7 @@ function exercise(q:Exercise,archived=false){
   }
   exercises++
   // Retire a response when the givens, options or scoring contract change.
-  const key=q.kind==='choice'?[q.options.map(o=>o.text),q.correct]:[q.label,q.unit,q.value,q.abs,q.rel,...(q.discrete?[q.discrete]:[])]
+  const key=q.kind==='choice'?[q.options.map(o=>o.text),q.correct]:[q.label,q.unit,q.value,q.abs,q.rel,...(q.discrete?[q.discrete]:[]),...(q.context?[q.context]:[])]
   return createHash('sha256').update(text([q.prompt,q.math,key])).digest('hex').slice(0,12)
 }
 
@@ -451,6 +456,12 @@ console.log({guidedSubjects:guidedRows.length,guidedExamples,exampleDecisions:pr
 // Build one small subject bundle. Opening a study sheet must not fetch the
 // exercises and answer keys for fourteen entire weeks, or load a live exam.
 const sheets:string[]=[]
+// Once a question is issued it retains its own notes. Slot zero predates
+// version suffixes. Other slots use the question text, independent of order.
+const questionsPath='scripts/sheet-questions.json'
+const sheetHistory:Record<string,string[]>=JSON.parse(readFileSync(questionsPath,'utf8'))
+const changedSheets:Record<string,{active:string,past:string[]}>={}
+const seenSheets=new Set<string>()
 let promptsForReview=0,reviewEquations=0
 function refreshSheet(path:string,body:string){
   if(process.argv.includes('--write'))writeFileSync(path,body)
@@ -462,6 +473,20 @@ for(const {id:course} of courses){
   const notes:import('../src/degree/review/schema').Note[]=(await import('../'+path)).default
   assert.equal(notes.length,weeksInTerm)
   const titles=new Set<string>()
+  const earlier:Record<string,string[]>={}
+  for(const n of notes){
+    const place=course+'/'+n.week
+    const history=sheetHistory[place]??=[]
+    seenSheets.add(place)
+    if(!history.includes(n.question))history.push(n.question)
+    assert(new Set(history).size===history.length&&history.every(s=>typeof s==='string'&&s.trim()&&s.length<=200),place)
+    if(history.length===1)continue
+    const ids=history.map((q,i)=>i?createHash('sha256').update(q).digest('hex').slice(0,12):'')
+    const active=ids[history.indexOf(n.question)]
+    assert.equal(new Set(ids).size,ids.length,place)
+    changedSheets[place]={active,past:ids.filter(id=>id!==active)}
+    earlier[n.week]=history.filter(s=>s!==n.question)
+  }
   const refs=await Promise.all(notes.map(async(n,i)=>{
     const place=course+'/'+n.week
     assert.equal(n.week,weekId(i),place)
@@ -482,9 +507,12 @@ for(const {id:course} of courses){
     promptsForReview++
     return {lesson:week.title,title:source.title,url:source.url,lookFor:source.lookFor}
   }))
-  const body="// Generated reading pointers for this course’s review sheet.\nimport notes from '../"+course+"'\nimport {withReadings} from '../schema'\nexport default withReadings(notes,[\n"+refs.map(r=>'  '+text(r)+',').join('\n')+'\n])\n'
+  const body="// Generated reading pointers for this course’s review sheet.\nimport notes from '../"+course+"'\nimport {withReadings} from '../schema'\nexport default withReadings(notes,[\n"+refs.map(r=>'  '+text(r)+',').join('\n')+'\n]'+(Object.keys(earlier).length?','+text(earlier):'')+')\n'
   refreshSheet('src/degree/review/sources/'+course+'.ts',body)
   sheets.push('  {'+text({course,size:notes.length}).slice(1,-1)+",read:()=>import('./review/sources/"+course+"').then(m=>m.default)},")
 }
+assert.deepEqual(new Set(Object.keys(sheetHistory)),seenSheets,'A study question lost its week.')
+refreshSheet(questionsPath,JSON.stringify(sheetHistory,null,2)+'\n')
+refreshSheet('src/degree/review/versions.ts','// Generated by the course index. Only weeks with changed questions need a mapping.\nexport const versions:Record<string,{active:string,past:string[]}>=\n'+JSON.stringify(changedSheets,null,2)+'\n')
 refreshSheet('src/degree/reviews.ts',"// Generated from subject study sheets.\nimport type {ReviewSet} from './review/schema'\nexport const reviews:ReviewSet[]=[\n"+sheets.join('\n')+'\n]\n')
 console.log({studySheets:sheets.length,promptsForReview,reviewEquations})

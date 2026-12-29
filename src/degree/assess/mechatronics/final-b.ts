@@ -73,10 +73,10 @@ export default {
       prompt:'A trajectory table specifies position only at 10 ms intervals. Every sampled reference value respects the travel limits. The command generator uses a smooth cubic between successive points and no velocity bounds are supplied. What additional check directly tests travel between samples?',
       correct:1,
       options:[
-        {text:'Verify that consecutive sampled positions differ by less than the full travel range.',feedback:'The stated samples already lie inside the range. A cubic can overshoot between them.'},
-        {text:'Evaluate each cubic at its endpoints and every real stationary point inside its interval.',feedback:'These candidates contain all minima and maxima of a continuous differentiable polynomial on a closed interval.'},
-        {text:'Compute the mean sampled position and compare it with mid-travel.',feedback:'A mean cannot bound the maximum excursion.'},
-        {text:'Double the number of displayed samples and require each value to pass.',feedback:'Finite extra samples can still miss an interior extremum without a known bound on intervening change.'},
+        {text:'Compare each step between sampled positions with the full travel range.',feedback:'The stated samples already lie inside the range. A cubic can overshoot between them.'},
+        {text:'Test the endpoints and interior stationary points of each cubic.',feedback:'These candidates contain all minima and maxima of a continuous differentiable polynomial on a closed interval.'},
+        {text:'Compare the mean sampled position with the center of the travel range.',feedback:'A mean cannot bound the maximum excursion.'},
+        {text:'Check both ends and an extra midpoint sample in each interval.',feedback:'Finite extra samples can still miss an interior extremum without a known bound on intervening change.'},
       ],
       hint:'Locate every place where the position could reach an extremum on one interval.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A slow drive emits approximately one decoded edge per 300 ms. A 10 ms fixed-window count estimate is usually zero and occasionally very large. Which modification gives useful steady-speed estimates under smooth motion while avoiding a false continued reading at a stop?',
       correct:0,
       options:[
-        {text:'Use elapsed time between valid edges and flag stale readings at a set timeout.',feedback:'Event timing retains subwindow motion information, and explicit aging handles prolonged absence of an edge.'},
-        {text:'Use a still shorter count window and retain every zero as evidence of rest.',feedback:'Shortening the window makes empty intervals more frequent. A quiet window does not imply no motion.'},
-        {text:'Hold the last nonzero fixed-window value until a reversal arrives.',feedback:'That value can persist at rest indefinitely and retains the coarse window quantization.'},
-        {text:'Multiply the displayed edge count by four after decoding all edges.',feedback:'Scaling an existing count cannot recover new event timing or independent resolution.'},
+        {text:'Time adjacent edges and expire the estimate after a specified silence.',feedback:'Event timing retains subwindow motion information, and explicit aging handles prolonged absence of an edge.'},
+        {text:'Shorten the counting interval and report rest for empty windows.',feedback:'Shortening the window makes empty intervals more frequent. A quiet window does not imply no motion.'},
+        {text:'Retain the last nonzero window estimate until the next reversal.',feedback:'That value can persist at rest indefinitely and retains the coarse window quantization.'},
+        {text:'Scale each window count by four after decoding all edges.',feedback:'Scaling an existing count cannot recover new event timing or independent resolution.'},
       ],
       hint:'Compare the observation interval with the expected time between adjacent edges.',
       solution:[
@@ -152,10 +152,10 @@ export default {
       prompt:'An indexing test accepts a run only if the reference is valid throughout, update age never exceeds 6 ms, and absolute payload error stays at or below 0.12°. At ordered samples A through D, reference flags are valid, valid, invalid, valid. Ages are 4, 6, 7, 5 ms and errors are 0.07°, 0.13°, 0.09°, 0.05°. Which event is the first failure?',
       correct:2,
       options:[
-        {text:'A, because the age consumes most of the budget.',feedback:'The criterion permits ages up to and including 6 ms. A satisfies all three checks.'},
-        {text:'B, because the age equals its limit.',feedback:'At equality the age criterion is still satisfied. Inspect the error value at that same sample.'},
-        {text:'B, because the payload error exceeds its limit.',feedback:'The angle error of 0.13° is above the 0.12° limit despite valid reference and permissible age.'},
-        {text:'C, because the reference first becomes invalid there.',feedback:'That violation matters, but the preceding sample already breaches the payload requirement.'},
+        {text:'The 4 ms age at the 0.07° sample.',feedback:'The criterion permits ages up to and including 6 ms. A satisfies all three checks.'},
+        {text:'The 6 ms age at the 0.13° sample.',feedback:'At equality the age criterion is still satisfied. Inspect the error value at that same sample.'},
+        {text:'The 0.13° error at the 6 ms sample.',feedback:'The angle error of 0.13° is above the 0.12° limit despite valid reference and permissible age.'},
+        {text:'The invalid reference at the 7 ms sample.',feedback:'That violation matters, but the preceding sample already breaches the payload requirement.'},
       ],
       hint:'Apply every acceptance condition at each sample before advancing to the next sample.',
       solution:[
@@ -201,10 +201,10 @@ export default {
       prompt:'A consumer must use the freshest complete position frame available at each update. During an overload the source produces multiple independent absolute position records per update. Older positions have no value once a newer valid one exists. Which strategy best matches that requirement?',
       correct:2,
       options:[
-        {text:'Use the deepest first-in, first-out queue that memory permits.',feedback:'A deep queue can preserve history while increasing the age of the sample actually used.'},
-        {text:'Use the most recently started frame even if its final bytes are pending.',feedback:'An incomplete update can mix an old field with a new one.'},
-        {text:'Publish the freshest complete capture atomically with its timestamp.',feedback:'The latest complete record remains coherent and age is explicitly checked.'},
-        {text:'Time-stamp the oldest frame only when the consumer removes it.',feedback:'The dequeue time conceals prior waiting and cannot establish measurement freshness.'},
+        {text:'Buffer incoming frames in a deep queue and consume them in arrival order.',feedback:'A deep queue can preserve history while increasing the age of the sample actually used.'},
+        {text:'Read the latest frame in progress while the source fills its remaining fields.',feedback:'An incomplete update can mix an old field with a new one.'},
+        {text:'Swap in the complete valid frame with the latest capture time, timestamp included.',feedback:'The latest complete record remains coherent and age is explicitly checked.'},
+        {text:'Read the oldest queued frame and stamp its time on removal.',feedback:'The dequeue time conceals prior waiting and cannot establish measurement freshness.'},
       ],
       hint:'Decide whether the consumer needs the history, an increment, or just one coherent current state.',
       solution:[
@@ -280,10 +280,10 @@ export default {
       prompt:'At a reversal, an encoder upstream of a reducer reports movement while the output scale appears stationary. Both instruments have finite resolution. Which next experiment can distinguish geometric play from reversible elastic deflection more directly?',
       correct:0,
       options:[
-        {text:'Track torque and relative angle over several slow reversals.',feedback:'The slope under load and the reversal interval at low transmitted torque separate the candidate contributions.'},
-        {text:'Log only the maximum upstream motor angle on each repetition.',feedback:'A motor-only angle cannot separate deflection under load from motion across a gap.'},
-        {text:'Increase input resolution and retain the unsynchronized output record.',feedback:'Improved input resolution alone does not align the two records or measure torque.'},
-        {text:'Repeat at several speeds and assign all apparent delay to backlash.',feedback:'Elastic loading, measurement thresholds and timing can all contribute to an apparent delay.'},
+        {text:'Record torque and relative angle together over slow reversals.',feedback:'The slope under load and the reversal interval at low transmitted torque separate the candidate contributions.'},
+        {text:'Record the peak motor angle on successive slow reversals.',feedback:'A motor-only angle cannot separate deflection under load from motion across a gap.'},
+        {text:'Refine input resolution while keeping the unsynchronized output trace.',feedback:'Improved input resolution alone does not align the two records or measure torque.'},
+        {text:'Compare apparent reversal delays at several speeds as estimates of play.',feedback:'Elastic loading, measurement thresholds and timing can all contribute to an apparent delay.'},
       ],
       hint:'Identify a variable that changes the elastic part of relative displacement in a predictable way.',
       solution:[

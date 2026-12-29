@@ -24,10 +24,10 @@ export default {
       prompt:'A custom forming process costs 5500 USD per year plus 4 USD per accepted part and has a hard annual capacity of 600 parts. A purchased alternative costs 12 USD per accepted part with no fixed charge. The decision must select one route for the entire order. For which positive whole-part order sizes is forming strictly cheaper and feasible?',
       correct:1,
       options:[
-        {text:'All sizes up to 600 because the variable rate is lower.',feedback:'The fixed charge must be recovered through variable savings.'},
-        {text:'No size, since breakeven lies beyond capacity.',feedback:'The annual crossing is at 687.5 parts and the forming limit is 600.'},
-        {text:'Any size from 688 upward because the fixed charge is then covered.',feedback:'That inequality addresses cost but exceeds the forming capacity.'},
-        {text:'Exactly 600 because the fixed cost is then spread over the largest feasible volume.',feedback:'Even at 600 the total cost is 7900 USD against 7200 USD purchased.'},
+        {text:'Orders from 1 through 600 parts',feedback:'The fixed charge must be recovered through variable savings.'},
+        {text:'No positive whole-part orders',feedback:'The annual crossing is at 687.5 parts and the forming limit is 600.'},
+        {text:'Orders of 688 parts or more',feedback:'That inequality addresses cost but exceeds the forming capacity.'},
+        {text:'Orders of precisely 600 parts',feedback:'Even at 600 the total cost is 7900 USD against 7200 USD purchased.'},
       ],
       hint:'Solve the strict cost inequality, then intersect it with the capacity set.',
       solution:[
@@ -71,10 +71,10 @@ export default {
       prompt:'A teaching project compares two delivery proposals. A includes 500 inspected kits installed at the school. B quotes 500 untested kits at the warehouse. Additional inspection, losses and shipment would fall on the school. What should the decision analyst establish before comparing the two totals?',
       correct:3,
       options:[
-        {text:'The lower quoted price per dispatched kit.',feedback:'A dispatched kit may never become a usable installed kit.'},
-        {text:'Only the installation effort for A.',feedback:'B also needs a route to accepted installation, including any extra starts or replacements.'},
-        {text:'A ranking using identical numbers of warehouse shipments.',feedback:'Matching shipments still leaves quality and installation services unequal.'},
-        {text:'Cost and schedule for 500 accepted kits installed at school.',feedback:'A common delivered service captures inspection, losses, shipment and installation under the same boundary.'},
+        {text:'The quoted cost per kit dispatched by each supplier',feedback:'A dispatched kit may never become a usable installed kit.'},
+        {text:'The installation time and labor cost under proposal A',feedback:'B also needs a route to accepted installation, including any extra starts or replacements.'},
+        {text:'The cost of equal shipment counts at the warehouse',feedback:'Matching shipments still leaves quality and installation services unequal.'},
+        {text:'The cost and date for 500 accepted installations at school',feedback:'A common delivered service captures inspection, losses, shipment and installation under the same boundary.'},
       ],
       hint:'Define the quantity a recipient can actually use and the date it must be available.',
       solution:[
@@ -152,10 +152,10 @@ export default {
       prompt:'A proposed project must demonstrate a minimum of 300 accepted units per shift on the final process. Its financial model is favorable. A pilot achieved 330 starts, of which 290 were accepted, before a design change with no later trial. What recommendation is supported by the written rule?',
       correct:2,
       options:[
-        {text:'Approve because the pilot exceeded 300 starts.',feedback:'The service criterion counts accepted units after inspection.'},
-        {text:'Reject any future revision because the old process failed.',feedback:'A new configuration could perform differently. A failed earlier run does not establish permanent infeasibility.'},
-        {text:'Wait for a shift test of accepted output after the change.',feedback:'The existing trial fails on accepted output and does not exercise the revised design.'},
-        {text:'Average 330 starts and 290 accepted units to estimate 310 delivered.',feedback:'Starts and accepted outcomes are linked counts with different meanings. Their average is not a service quantity.'},
+        {text:'Approve using the 330 starts recorded during the pilot shift.',feedback:'The service criterion counts accepted units after inspection.'},
+        {text:'Reject the revision using the 290 accepted units in the pilot.',feedback:'A new configuration could perform differently. A failed earlier run does not establish permanent infeasibility.'},
+        {text:'Require a new shift record of accepted units on the revised process.',feedback:'The existing trial fails on accepted output and does not exercise the revised design.'},
+        {text:'Approve using 310 units, the mean of starts and acceptances.',feedback:'Starts and accepted outcomes are linked counts with different meanings. Their average is not a service quantity.'},
       ],
       hint:'Separate the mandatory evidence gate from the ranking of options that satisfy it.',
       solution:[
@@ -184,10 +184,10 @@ export default {
       prompt:'A director wants to choose an economic replacement age by stopping at the first increase in equivalent annual cost. Five feasible ages are listed and all estimates are on the same repeatable service basis. The annual costs in age order are 6100, 5600, 5800, 5200 and 5500 USD. What is the defensible choice?',
       correct:0,
       options:[
-        {text:'Age 4 because it has the lowest cost for equivalent service.',feedback:'The lowest annual cost is 5200 USD at age 4, below the earlier local minimum.'},
-        {text:'Age 2 because the first increase occurs after that age.',feedback:'The later annual cost at age 4 is lower. The sequence has no proven single minimum.'},
-        {text:'Age 5 because the longest life spreads the investment furthest.',feedback:'Rising operating costs and declining sale value can outweigh longer capital recovery.'},
-        {text:'Age 3 because it is the midpoint of the available lives.',feedback:'The age index itself does not measure equivalent service cost.'},
+        {text:'Age 4',feedback:'The lowest annual cost is 5200 USD at age 4, below the earlier local minimum.'},
+        {text:'Age 2',feedback:'The later annual cost at age 4 is lower. The sequence has no proven single minimum.'},
+        {text:'Age 5',feedback:'Rising operating costs and declining sale value can outweigh longer capital recovery.'},
+        {text:'Age 3',feedback:'The age index itself does not measure equivalent service cost.'},
       ],
       hint:'Check whether any assumption guarantees the costs can only increase after the first rise.',
       solution:[
@@ -279,10 +279,10 @@ export default {
       prompt:'Two water-filter designs provide different lifetimes. Design A has lower assigned manufacturing emissions per device. Design B treats twice as many liters at the same certified quality and requires more energy per liter. Which comparison is consistent with the stated service?',
       correct:1,
       options:[
-        {text:'Rank only factory emissions per device.',feedback:'The units provide different water volumes and require energy throughout operation.'},
-        {text:'Compare life-cycle impacts by category for equal volumes at the required quality.',feedback:'The functional unit matches the service while the inventory includes unequal lives and use-phase energy.'},
-        {text:'Rank by total liters treated per device over its service life.',feedback:'Use-phase energy can reverse the manufacturing advantage, depending on the supplied factors.'},
-        {text:'Combine kilograms of emissions and liters of water by directly adding their numbers.',feedback:'Those are different quantities. A joint score would require an explicit weighting rule.'},
+        {text:'Compare manufacturing emissions per filter produced at the factory.',feedback:'The units provide different water volumes and require energy throughout operation.'},
+        {text:'Compare life-cycle impacts by category for equal volumes at specified quality.',feedback:'The functional unit matches the service while the inventory includes unequal lives and use-phase energy.'},
+        {text:'Compare the volume each filter treats over its complete service life.',feedback:'Use-phase energy can reverse the manufacturing advantage, depending on the supplied factors.'},
+        {text:'Compare the sums of emission kilograms and liters of water on each record.',feedback:'Those are different quantities. A joint score would require an explicit weighting rule.'},
       ],
       hint:'Choose a functional unit that remains unchanged when the device lifetime changes.',
       solution:[

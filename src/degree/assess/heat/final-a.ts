@@ -9,10 +9,10 @@ export default {
       prompt:'A long circular tube contains hydrodynamically and thermally fully developed laminar flow with constant properties. Heat flux into the fluid is uniform along the wall and positive. Neglect axial conduction, viscous dissipation and heat loss. What happens to bulk temperature and the wall-to-bulk temperature difference downstream?',
       correct:3,
       options:[
-        {text:'Both remain constant because the flow is fully developed.',feedback:'Constant shape of a normalized temperature profile still allows a rising temperature level.'},
-        {text:'Bulk temperature rises while the wall remains at a fixed temperature.',feedback:'The prescribed boundary is uniform positive heat flux. A fixed wall temperature would generally produce a changing heat flux.'},
-        {text:'The wall-to-bulk difference grows without bound as the heated length increases.',feedback:'The fully developed coefficient and imposed heat flux are constant, fixing the difference.'},
-        {text:'Bulk temperature rises linearly at fixed wall excess.',feedback:'Constant heat addition per length gives a constant bulk slope, and constant h relates the fixed flux to the temperature difference.'},
+        {text:'Bulk temperature stays constant and wall excess stays constant.',feedback:'Constant shape of a normalized temperature profile still allows a rising temperature level.'},
+        {text:'Bulk temperature rises and wall excess falls at fixed wall temperature.',feedback:'The prescribed boundary is uniform positive heat flux. A fixed wall temperature would generally produce a changing heat flux.'},
+        {text:'Bulk temperature rises and wall excess grows with downstream distance.',feedback:'The fully developed coefficient and imposed heat flux are constant, fixing the difference.'},
+        {text:'Bulk temperature rises linearly and wall excess stays constant.',feedback:'Constant heat addition per length gives a constant bulk slope, and constant h relates the fixed flux to the temperature difference.'},
       ],
       hint:'Apply an energy balance to a slice and then use the local heat flux law separately.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       prompt:'An idealized boiling curve plots heat flux removed by liquid against wall superheat. A prescribed heat input intersects a segment where removal decreases as wall temperature increases. The wall has positive heat capacity, no other heat path and constant input power. How does the model respond to a small positive wall-temperature disturbance?',
       correct:1,
       options:[
-        {text:'A hotter wall rejects more heat, restoring equilibrium.',feedback:'The problem specifies a local decrease in removal at higher superheat.'},
-        {text:'The wall heats further because removal falls below input.',feedback:'The heat imbalance reinforces the disturbance on this negative-slope segment.'},
-        {text:'The temperature disturbance persists unchanged because the original powers matched.',feedback:'Power balance held at the original temperature. The perturbed removal has changed.'},
-        {text:'The input power automatically falls to maintain temperature.',feedback:'The heating condition is fixed input power, with no temperature regulator in the model.'},
+        {text:'Heat removal rises above the input and the wall cools back down.',feedback:'The problem specifies a local decrease in removal at higher superheat.'},
+        {text:'Heat removal falls below the input and the wall warms further.',feedback:'The heat imbalance reinforces the disturbance on this negative-slope segment.'},
+        {text:'The original power balance still holds at the higher wall temperature.',feedback:'Power balance held at the original temperature. The perturbed removal has changed.'},
+        {text:'The heat input falls to match removal at the higher temperature.',feedback:'The heating condition is fixed input power, with no temperature regulator in the model.'},
       ],
       hint:'Compare heat in and heat out immediately after the positive perturbation.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'A steady one-dimensional finite-volume model has no internal heat generation. Adjacent control volumes share a face between two solids of different conductivity. Their center-to-face distances are d₁ and d₂ and the common area is A. Assume perfect contact. Which face law conserves heat and represents the two half-cell resistances?',
       correct:2,
       options:[
-        {text:'Use the arithmetic mean of conductivity times A divided by d₁ + d₂ for every interface.',feedback:'That does not in general reproduce the temperature drops of dissimilar layers in series.'},
-        {text:'Let each cell conduct across the full distance using its own conductivity.',feedback:'Two different rates at one face violate local conservation without an interfacial source.'},
-        {text:'Use A divided by (d₁/k₁ + d₂/k₂) as the conductance and apply the rate with opposite signs.',feedback:'The same heat crosses both half cells in series.'},
-        {text:'Use the larger conductivity alone so that the finer cell controls the rate.',feedback:'A low-conductivity region can dominate the resistance even when its thickness is small.'},
+        {text:'Use (k₁ + k₂)A/[2(d₁ + d₂)] as the common face conductance.',feedback:'That does not in general reproduce the temperature drops of dissimilar layers in series.'},
+        {text:'Use k₁A/(d₁ + d₂) for the first cell and k₂A/(d₁ + d₂) for the second.',feedback:'Two different rates at one face violate local conservation without an interfacial source.'},
+        {text:'Use A/(d₁/k₁ + d₂/k₂) for both cells and enter opposite heat rates.',feedback:'The same heat crosses both half cells in series.'},
+        {text:'Use the greater of k₁ and k₂ times A/(d₁ + d₂) for both cells.',feedback:'A low-conductivity region can dominate the resistance even when its thickness is small.'},
       ],
       hint:'Introduce an unknown face temperature and demand one common rate through the two half cells.',
       solution:[
@@ -188,10 +188,10 @@ export default {
       prompt:'A tube traverse splits the area into equal halves. The hot core moves at twice the mean speed of the cooler outer half. Treat each half as uniform, with the same density and heat capacity. Which statement about bulk temperature is correct?',
       correct:1,
       options:[
-        {text:'It is the arithmetic average because the areas are equal.',feedback:'Energy transport also depends on the velocity through each area.'},
-        {text:'The hot core takes twice the weight of the outer half.',feedback:'For fixed specific heat the enthalpy rate weights each temperature by mass flow.'},
-        {text:'It gives four times the weight to the core because energy flux uses speed squared.',feedback:'The bulk temperature represents transported sensible enthalpy. Speed enters through mass flux once.'},
-        {text:'It is the outer temperature because heat crosses the wall there.',feedback:'The wall driving temperature and the mixed outlet temperature answer different questions.'},
+        {text:'Give the core and outer region equal weights in the average.',feedback:'Energy transport also depends on the velocity through each area.'},
+        {text:'Give the core twice the weight of the outer region.',feedback:'For fixed specific heat the enthalpy rate weights each temperature by mass flow.'},
+        {text:'Give the core four times the weight of the outer region.',feedback:'The bulk temperature represents transported sensible enthalpy. Speed enters through mass flux once.'},
+        {text:'Give the outer region full weight and the core zero weight.',feedback:'The wall driving temperature and the mixed outlet temperature answer different questions.'},
       ],
       hint:'Consider an insulated mixing chamber downstream that brings the two halves to one temperature.',
       solution:[
@@ -235,10 +235,10 @@ export default {
       prompt:'The same semi-infinite solid initially at a uniform temperature experiences the same sudden constant surface temperature in two trials. A specified temperature fraction occurs 3 mm below the face at 5 s in the first trial. At what time will the same fraction occur 9 mm below the face? Assume constant diffusivity and an effectively deep solid.',
       correct:2,
       options:[
-        {text:'15 s because the depth triples',feedback:'Diffusion length grows with the square root of time.'},
-        {text:'5/9 s because the deeper point has a larger temperature gradient',feedback:'The deeper point takes longer to reach the same nontrivial temperature fraction.'},
-        {text:'45 s because the depth ratio must equal the square root of the time ratio',feedback:'Matching the similarity coordinate requires nine times the original time.'},
-        {text:'The time cannot be determined without the numerical diffusivity.',feedback:'The common diffusivity cancels on comparing equal similarity coordinates.'},
+        {text:'15 s, using a time proportional to depth.',feedback:'Diffusion length grows with the square root of time.'},
+        {text:'5/9 s, using a time inversely proportional to depth squared.',feedback:'The deeper point takes longer to reach the same nontrivial temperature fraction.'},
+        {text:'45 s, using a time proportional to depth squared.',feedback:'Matching the similarity coordinate requires nine times the original time.'},
+        {text:'More data are needed to set the time scale from the diffusivity.',feedback:'The common diffusivity cancels on comparing equal similarity coordinates.'},
       ],
       hint:'Hold the similarity variable fixed when comparing the two depths.',
       solution:[
@@ -269,8 +269,8 @@ export default {
       options:[
         {text:'The upstream strip removes about 71% of the total.',feedback:'The integral from zero to half-length scales with the square root of half-length.'},
         {text:'The downstream strip removes about 71% of the total.',feedback:'The growing thermal boundary layer reduces the local coefficient downstream.'},
-        {text:'Each strip removes half because the areas match.',feedback:'The local coefficient differs throughout the two equal-area strips.'},
-        {text:'The upstream strip removes all heat because the correlation diverges at zero.',feedback:'The leading-edge divergence is integrable. The downstream region still has finite positive transfer.'},
+        {text:'The two strips each remove 50% of the total.',feedback:'The local coefficient differs throughout the two equal-area strips.'},
+        {text:'The upstream strip removes 100% of the total.',feedback:'The leading-edge divergence is integrable. The downstream region still has finite positive transfer.'},
       ],
       hint:'Use an integral for each strip rather than comparing h at a single endpoint.',
       solution:[

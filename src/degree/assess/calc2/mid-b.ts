@@ -162,10 +162,10 @@ export default {
       math:String.raw`\int_0^\infty\frac{dx}{\sqrt x(1+x)}`,
       correct:0,
       options:[
-        {text:'It converges by upper bounds of 1/√x below one and 1/(x√x) above one.',feedback:'Each bound is integrable at the endpoint where it is used.'},
-        {text:'It diverges because the integrand grows without bound near zero.',feedback:'An unbounded integrand can have a finite area near an endpoint. Check the order of the singularity.'},
-        {text:'It converges because the integrand tends to zero at infinity.',feedback:'The function 1/x also tends to zero and its area from one to infinity diverges. The origin still needs a separate check.'},
-        {text:'It diverges by an upper bound of 1/√x with infinite total area.',feedback:'An infinite upper bound gives no lower bound on the actual area. Retain the extra factor for large x.'},
+        {text:'Converges. Bound above by 1/√x for x ≤ 1, then by 1/(x√x) for x > 1.',feedback:'Each bound is integrable at the endpoint where it is used.'},
+        {text:'Diverges. The unbounded height as x approaches zero forces infinite area.',feedback:'An unbounded integrand can have a finite area near an endpoint. Check the order of the singularity.'},
+        {text:'Converges. Decay of the integrand to zero makes the tail area finite.',feedback:'The function 1/x also tends to zero and its area from one to infinity diverges. The origin still needs a separate check.'},
+        {text:'Diverges. The upper bound 1/√x has infinite area on the interval above one.',feedback:'An infinite upper bound gives no lower bound on the actual area. Retain the extra factor for large x.'},
       ],
       hint:'Split the domain at one. In each part, keep whichever term in 1 + x gives the useful lower bound on the denominator.',
       solution:[

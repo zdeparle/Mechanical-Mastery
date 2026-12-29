@@ -61,10 +61,10 @@ export default {
       math:String.raw`f(x,y)=\frac{x^2y}{x^2+y^2}\quad\text{for }(x,y)\ne(0,0)`,
       correct:0,
       options:[
-        {text:'It is continuous with both coordinate partials zero, but it has no total derivative there.',feedback:'Both axes give zero. A diagonal approach leaves a first-order residual that the zero linear map cannot reproduce.'},
-        {text:'It is discontinuous because the diagonal y = x gives x/2.',feedback:'The value x/2 tends to zero. A failure of first-order approximation is a different issue from a failure of continuity.'},
-        {text:'It is differentiable with zero derivative because both partials vanish.',feedback:'Check whether the residual divided by the distance to the origin tends to zero in every direction.'},
-        {text:'The partial derivative in y is one since y appears to the first power in the numerator.',feedback:'Along the y axis, x stays zero. The function is identically zero there.'},
+        {text:'The partials vanish. The function is continuous but lacks a total derivative.',feedback:'Both axes give zero. A diagonal approach leaves a first-order residual that the zero linear map cannot reproduce.'},
+        {text:'The diagonal gives x/2. The function is discontinuous.',feedback:'The value x/2 tends to zero. A failure of first-order approximation is a different issue from a failure of continuity.'},
+        {text:'The partials vanish. The function has a zero total derivative.',feedback:'Check whether the residual divided by the distance to the origin tends to zero in every direction.'},
+        {text:'The numerator is linear in y. The y partial is one.',feedback:'Along the y axis, x stays zero. The function is identically zero there.'},
       ],
       hint:'Bound the magnitude for continuity. Then test the only possible linear approximation along a diagonal.',
       solution:[
@@ -146,10 +146,10 @@ export default {
       math:String.raw`\mathbf p(t)=\mathbf r(t^2)`,
       correct:1,
       options:[
-        {text:'Acceleration vanishes with the initial velocity.',feedback:'The speed can vanish while its derivative or the acceleration vector is nonzero. Differentiate the factor 2t.'},
-        {text:'Velocity is zero and acceleration equals 2r′(0).',feedback:'The first derivative contains a factor of t. Its derivative leaves the finite vector 2r′(0).'},
-        {text:'The velocity equals the original tangent and the acceleration is unchanged.',feedback:'The time law has zero derivative at the origin, so it does not preserve the original velocity.'},
-        {text:'The geometric curvature is infinite at the start.',feedback:'The time-based curvature quotient is undefined at zero speed. The regular parameter u still describes the path geometry.'},
+        {text:'Velocity and acceleration are both zero.',feedback:'The factor 2t in the velocity vanishes at zero. Its derivative contributes 2r′(0) to the acceleration.'},
+        {text:'Velocity is zero. Acceleration is 2r′(0).',feedback:'The first derivative contains a factor of t. Its derivative leaves the finite vector 2r′(0).'},
+        {text:'Velocity is r′(0). Acceleration is r″(0).',feedback:'The time law has zero derivative at the origin, so it does not preserve the original velocity.'},
+        {text:'Velocity is zero. Infinite curvature makes acceleration undefined.',feedback:'Zero speed makes the time-based curvature quotient indeterminate. The original path is regular, and differentiating r(t²) twice still gives finite acceleration.'},
       ],
       hint:'Differentiate the composition twice before substituting t = 0. Keep the factor from the inner derivative.',
       solution:[
@@ -180,10 +180,10 @@ export default {
       math:String.raw`f(x,y)=x^2-y^2,\qquad x^2+y^2\le1`,
       correct:3,
       options:[
-        {text:'The origin is the maximum, with value zero.',feedback:'The objective increases along the x axis. A boundary point can improve the interior candidate.'},
-        {text:'The maximum is one and is attained everywhere on the unit circle.',feedback:'At the top of the circle x = 0 and y = 1 give −1. Check the sign of the y term.'},
-        {text:'The maximum is one only at (1, 0).',feedback:'Reflection across the y axis leaves both the constraint and objective unchanged.'},
-        {text:'The maximum is one at both (1, 0) and (−1, 0), with no further maximizers.',feedback:'Equality in the upper bound requires y zero and x² equal to one. Both signs are feasible.'},
+        {text:'Maximum 0, just at the origin.',feedback:'The objective increases along the x axis. A boundary point can improve the interior candidate.'},
+        {text:'Maximum 1, on the whole unit circle.',feedback:'At the top of the circle x = 0 and y = 1 give −1. Check the sign of the y term.'},
+        {text:'Maximum 1, just at (1, 0).',feedback:'Reflection across the y axis leaves both the constraint and objective unchanged.'},
+        {text:'Maximum 1, just at (±1, 0).',feedback:'Equality in the upper bound requires y zero and x² equal to one. Both signs are feasible.'},
       ],
       hint:'On the boundary replace x² by 1 − y². Compare the resulting values with those at interior stationary points.',
       solution:[

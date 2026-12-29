@@ -26,10 +26,10 @@ export default {
       prompt:'A thin coupon and a thick panel share an alloy and test temperature. A thin-coupon report lists a critical opening intensity under low constraint. A model of the thick panel predicts high constraint near a sharp flaw. Which use of the report is justified?',
       correct:0,
       options:[
-        {text:'Keep the thin result tied to its constraint and obtain compatible thick-section data.',feedback:'Constraint can alter the critical intensity. A transfer needs evidence for the target condition.'},
-        {text:'Use the thin value as a guaranteed lower bound on the thick result.',feedback:'Greater constraint can reduce the apparent toughness. No lower-bound guarantee was established.'},
-        {text:'Multiply the thin value by the ratio of the thicknesses.',feedback:'Intensity is defined by the local stress field. A thickness ratio does not convert apparent toughness.'},
-        {text:'Convert the thin value to energy and keep that energy fixed across both tests.',feedback:'The energy relation converts driving measures for one elastic state. It does not establish identical critical energies.'},
+        {text:'Use the coupon result for low constraint and seek data matching the panel.',feedback:'Constraint can alter the critical intensity. A transfer needs evidence for the target condition.'},
+        {text:'Use the coupon result as a lower bound on the panel’s critical intensity.',feedback:'Greater constraint can reduce the apparent toughness. No lower-bound guarantee was established.'},
+        {text:'Scale the coupon result by the ratio of panel to coupon thickness.',feedback:'Intensity is defined by the local stress field. A thickness ratio does not convert apparent toughness.'},
+        {text:'Convert the coupon result to energy and use that critical energy for the panel.',feedback:'The energy relation converts driving measures for one elastic state. It does not establish identical critical energies.'},
       ],
       hint:'Separate evaluation of the driving force from selection of the material resistance.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'Continuous aligned fibers and a matrix form a void-free coupon. Rigid end plates impose a common axial extension over the same initial gauge length, parallel to the fibers. Both phases remain linear elastic and bonded. Which statement about an increase in load follows?',
       correct:2,
       options:[
-        {text:'Both phases carry equal stress as well as equal strain.',feedback:'Equal strain gives different stresses when the moduli differ.'},
-        {text:'Force shares depend on the phase densities and volume fractions alone.',feedback:'Density can convert a mass ratio to volume. The phase stresses depend on stiffness.'},
-        {text:'Added force in each phase scales with its modulus times area.',feedback:'A common strain makes phase force proportional to axial rigidity.'},
-        {text:'Each phase takes extension in inverse proportion to its modulus.',feedback:'That rule is associated with equal stress in series. The common plate motion fixes both extensions.'},
+        {text:'Common extension imposes equal axial stress increments on the two phases.',feedback:'Equal strain gives different stresses when the moduli differ.'},
+        {text:'Each phase receives a share of the load increment proportional to its mass.',feedback:'Density can convert a mass ratio to volume. The phase stresses depend on stiffness.'},
+        {text:'Each phase receives a share of the load increment proportional to its axial rigidity EA.',feedback:'A common strain makes phase force proportional to axial rigidity.'},
+        {text:'The added extension of each phase varies inversely with its modulus.',feedback:'That rule is associated with equal stress in series. The common plate motion fixes both extensions.'},
       ],
       hint:'Write the constitutive relation inside each phase and convert the resulting stress to force.',
       solution:[
@@ -236,10 +236,10 @@ export default {
       prompt:'In a binary system a specimen contains equal equilibrium mass fractions of α and β. Their densities at the test state are 4 and 8 g/cm³ respectively. A report compares the observed area fraction of α from representative random sections with this equilibrium model. Neglect porosity and preparation bias. What area fraction does the model predict on average?',
       correct:3,
       options:[
-        {text:'One half, because the two phase masses match',feedback:'Sections sample space, so mass fractions need a density conversion.'},
-        {text:'One third, because α has the lower density',feedback:'At fixed mass the lower density occupies more volume. One third is the β fraction.'},
-        {text:'Three quarters, from adding the two specific volumes',feedback:'The sum sets the normalization. Divide the α contribution by that sum.'},
-        {text:'Two thirds, from normalizing the two phase volumes',feedback:'A representative area fraction estimates volume fraction. The same mass of α takes twice the space.'},
+        {text:'One half of the area',feedback:'Sections sample space, so mass fractions need a density conversion.'},
+        {text:'One third of the area',feedback:'At fixed mass the lower density occupies more volume. One third is the β fraction.'},
+        {text:'Three quarters of the area',feedback:'The sum sets the normalization. Divide the α contribution by that sum.'},
+        {text:'Two thirds of the area',feedback:'A representative area fraction estimates volume fraction. The same mass of α takes twice the space.'},
       ],
       hint:'Use equal masses to calculate relative occupied volumes before reasoning about the polished plane.',
       solution:[
@@ -284,10 +284,10 @@ export default {
       prompt:'A material follows an ideal spring and dashpot in series. A constant tensile stress is maintained for a finite hold and then removed instantaneously. Assume zero strain before loading. Which response follows after unloading?',
       correct:0,
       options:[
-        {text:'Spring strain recovers immediately with permanent dashpot strain.',feedback:'On unloading the common stress becomes zero. The dashpot then has zero strain rate.'},
-        {text:'All strain gradually recovers with the stress relaxation time.',feedback:'Exponential stress decay applies at imposed constant strain. This experiment prescribes stress.'},
-        {text:'Equal stress gives complete, immediate recovery.',feedback:'The dashpot accumulates extension over the hold and cannot undo it in an instantaneous stress step.'},
-        {text:'Strain keeps increasing at the hold rate after removal.',feedback:'The ideal dashpot rate is proportional to its current stress, which is now zero.'},
+        {text:'The spring recovers at once. The dashpot keeps its accumulated strain.',feedback:'On unloading the common stress becomes zero. The dashpot then has zero strain rate.'},
+        {text:'The entire strain decays gradually on the stress relaxation timescale.',feedback:'Exponential stress decay applies at imposed constant strain. This experiment prescribes stress.'},
+        {text:'Equal series stress makes both elements recover immediately.',feedback:'The dashpot accumulates extension over the hold and cannot undo it in an instantaneous stress step.'},
+        {text:'The strain continues to grow at the rate measured during the hold.',feedback:'The ideal dashpot rate is proportional to its current stress, which is now zero.'},
       ],
       hint:'Separate the algebraic spring strain from the time integral of the dashpot strain rate.',
       solution:[

@@ -4,6 +4,7 @@ import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {Conversion} from './Conversion'
 import {displayed} from './choices'
 import {Requirements} from './project/Requirements'
 import {isDesign,fromLesson} from './project/brief'
@@ -91,6 +92,7 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
     <div role="status">
       {result&&<div className="inkline stack-tight">
         <strong>{result.state==='correct'?'Correct':'Try again'}</strong>
+        <Conversion task={task} entry={work.submitted}/>
         <p>{result.note}</p>
         <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'Your first answer followed a hint, solution or supporting evidence.'}</small>
       </div>}
@@ -99,6 +101,7 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
       <div className="stack-tight original-comparison">
         <p className="past-answer">{task.kind==='choice'?task.options[Number(original.submitted)]?.text??'Choice unavailable':original.submitted}</p>
         <small>{original.first==='guided'?'You used help before checking this answer.':original.first==='miss'?'First try · Incorrect':'First try · Correct without help'}</small>
+        <Conversion task={task} entry={original.submitted}/>
         <p>{evaluate(task,original.submitted).note}</p>
       </div>
     </Fold>}

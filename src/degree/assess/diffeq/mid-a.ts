@@ -128,10 +128,10 @@ export default {
       math:String.raw`y'=1+y^2,\qquad y(0)=1`,
       correct:0,
       options:[
-        {text:'The unique solution through the data runs from −3π/4 to π/4, excluding both endpoints.',feedback:'The argument of the tangent stays between −π/2 and π/2 on that interval. Both endpoints are poles.'},
-        {text:'The trajectory extends to every real time because the rate is a polynomial in y.',feedback:'The polynomial gives local uniqueness but cannot exclude escape to infinity in finite time.'},
-        {text:'The interval is (−π/2, π/2) because these are the nearest tangent poles.',feedback:'Those are poles in the tangent argument. The time variable is shifted by π/4.'},
-        {text:'The solution extends for all negative times and up to π/4 in positive time.',feedback:'The finite backward pole occurs when t + π/4 reaches −π/2.'},
+        {text:'(−3π/4, π/4)',feedback:'The argument of the tangent stays between −π/2 and π/2 on that interval. Both endpoints are poles.'},
+        {text:'(−∞, ∞)',feedback:'The polynomial gives local uniqueness but cannot exclude escape to infinity in finite time.'},
+        {text:'(−π/2, π/2)',feedback:'Those are poles in the tangent argument. The time variable is shifted by π/4.'},
+        {text:'(−∞, π/4)',feedback:'The finite backward pole occurs when t + π/4 reaches −π/2.'},
       ],
       hint:'Check the derivative and initial value, then locate the two nearest poles in the shifted argument.',
       solution:[

@@ -105,10 +105,10 @@ export default {
       prompt:'At an unloaded, unsupported joint J in a planar truss the only bars are JA, JB and JC. JA and JB are collinear and extend in opposite directions. JC is at 40° to that line. With tension positive in each bar, what must follow for the member forces?',
       correct:0,
       options:[
-        {text:'JC has zero force. JA and JB have equal signed forces.',feedback:'Only JC can contribute transverse force. Equal signed forces in the opposite collinear bars balance along their common axis.'},
-        {text:'JA and JB both have zero force. JC may carry load.',feedback:'A nonzero JC force has a transverse component. The other members cannot balance it.'},
-        {text:'JC has zero force. JA and JB must have opposite signs unless both vanish.',feedback:'One tension and one compression in opposite collinear bars would act in the same direction on J.'},
-        {text:'The force in JC depends on the distant support reactions.',feedback:'The transverse balance at J sets the force in JC before any reaction calculation.'},
+        {text:'JC is unloaded. The signed forces in JA and JB are equal.',feedback:'Only JC can contribute transverse force. Equal signed forces in the opposite collinear bars balance along their common axis.'},
+        {text:'JA and JB are unloaded. JC can carry a nonzero force.',feedback:'A nonzero JC force has a transverse component. The other members cannot balance it.'},
+        {text:'JC is unloaded. Any nonzero forces in JA and JB have opposite signs.',feedback:'One tension and one compression in opposite collinear bars would act in the same direction on J.'},
+        {text:'JC may carry a force set by the reactions at the remote supports.',feedback:'The transverse balance at J sets the force in JC before any reaction calculation.'},
       ],
       hint:'Choose coordinates along the straight pair and normal to it. Write each member as pulling away from J.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'An ideal rigid mount has a ball joint at the origin and two additional short links with spherical ends. The links can carry independent axial forces of either sign. Their moment vectors about the origin per unit axial force are linearly independent. What can this mount resist in three dimensions?',
       correct:2,
       options:[
-        {text:'Every force and every couple since the ball joint fixes three translations.',feedback:'The three joint reactions have no moment arm. The links must account for all load moments.'},
-        {text:'An arbitrary pure couple, but only forces in the plane of the links.',feedback:'The ball joint can balance any force resultant. Two independent link moments cannot span three moment directions.'},
-        {text:'Forces through the origin and moments in the span of the link moment vectors.',feedback:'Choose the link forces to cancel a moment in their span. The joint then cancels the remaining resultant force.'},
-        {text:'Forces through the origin only, since links with spherical ends transmit no couples.',feedback:'An individual link transmits an axial force that can have a nonzero moment about a distant point.'},
+        {text:'An arbitrary resultant force and an arbitrary moment about the origin.',feedback:'The three joint reactions have no moment arm. The links must account for all load moments.'},
+        {text:'Forces in the span of the link directions and arbitrary pure couples.',feedback:'The ball joint can balance any force resultant. Two independent link moments cannot span three moment directions.'},
+        {text:'Arbitrary forces through the origin and moments in the span of the two link moments.',feedback:'Choose the link forces to cancel a moment in their span. The joint then cancels the remaining resultant force.'},
+        {text:'Arbitrary forces through the origin and no independent moment about it.',feedback:'An individual link transmits an axial force that can have a nonzero moment about a distant point.'},
       ],
       hint:'First balance moments about the ball joint. Ask what combinations of the two moment vectors can occur.',
       solution:[

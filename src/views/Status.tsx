@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Work from a physical model',
+    changes:[
+      ['/courses/calc2/14#idea-3','What cancels between two sensors?','Estimate a reading halfway between two sensors. Work out how much error can remain when the two readings agree.'],
+      ['/courses/physics1/07#idea-4','Resolve a glancing impact','A puck hits another off center. Find the impulse along the line of contact, then check where the energy went.'],
+      ['/courses/statics/04#problem-2','Can the stop hold the arm?','A set of reactions can balance the weight and still leave a turning moment. Decide what the hardware can do.'],
+      ['/courses/solids/02#problem-1','Read a strain gauge','Enter an answer in mm/m. After you check it, compare your reading with the equivalent value in microstrain.'],
+      ['/courses/linear/14#problem-4','Where will the sliders settle?','Two sliders share a spring and a track. Decide what a static model can tell you about their final positions.']
+    ]
+  },
+  {
     title:'Prepare for a midterm or final',
     changes:[
       ['/courses/calc2/review?set=midterm','Recover work from a stiffness curve','Try seven questions before the midterm. Write a note, mark what you want to revisit and print a clean set for later.'],

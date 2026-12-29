@@ -77,10 +77,10 @@ export default {
       prompt:'A servo requirement says that a measured physical position must stay within ±0.20 mm of the command throughout the last 0.50 s of a move. A test log contains position samples every 0.10 s and each sampled error is within ±0.10 mm. No bound on intersample motion or measurement error is available. What has the log established?',
       correct:3,
       options:[
-        {text:'The continuous requirement is met with a 0.10 mm margin.',feedback:'The measured instants do not cover movement or measurement uncertainty between samples.'},
-        {text:'Sparse sampling establishes a failure between readings.',feedback:'A gap in evidence is not evidence that a violation occurred.'},
-        {text:'A straight line through the readings proves the physical position stayed in band.',feedback:'Linear interpolation would impose an extra assumption about actuator motion.'},
-        {text:'The samples pass without settling the continuous requirement.',feedback:'A validated intersample bound and a measurement error budget could support the stronger claim.'},
+        {text:'The readings establish at least 0.10 mm of margin throughout the interval.',feedback:'The measured instants do not cover movement or measurement uncertainty between samples.'},
+        {text:'The sampling interval establishes a violation between successive readings.',feedback:'A gap in evidence is not evidence that a violation occurred.'},
+        {text:'The straight segments joining the readings certify the full interval.',feedback:'Linear interpolation would impose an extra assumption about actuator motion.'},
+        {text:'The readings meet the limit at sample times. Compliance between them remains open.',feedback:'A validated intersample bound and a measurement error budget could support the stronger claim.'},
       ],
       hint:'Separate the quantifier over time in the requirement from the finite set of measured instants.',
       solution:[
@@ -92,7 +92,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A sampled plant with immediate state feedback has the exact held-input model x[k+1] = 0.80x[k] + 0.40u[k]. The controller is u[k] = −Kx[k]. Find the largest nonnegative K for which every initial condition decays monotonically in magnitude with no change of sign. Reaching zero in one step is allowed.',
-      label:'Largest no-reversal gain', unit:'', value:2, abs:0.001,
+      label:'Largest no-reversal gain', unit:'', value:2, abs:0,
       slips:[
         {value:4.5,feedback:'That puts the discrete pole at −1, giving alternating sign and no magnitude decay.'},
         {value:2.5,feedback:'A negative stable pole can reverse the sign every sample. Check the no-reversal condition.'},
@@ -125,10 +125,10 @@ export default {
       prompt:'A nominally internally stable loop faces a stable multiplicative uncertainty bounded by a known weight W. The supplied sufficient robust-stability test is |W(iω)T(iω)| < 1 at all frequencies. A finite grid survey has maximum 0.77 at its sampled points, but there is no bound between the grid points or beyond the measured band. What follows?',
       correct:2,
       options:[
-        {text:'The entire uncertainty family is certified stable by the 0.23 margin.',feedback:'A narrow peak can exceed the sampled maximum between checked frequencies.'},
-        {text:'The finite grid establishes nominal instability.',feedback:'Nominal stability is given. The missing evidence concerns the complete uncertainty screen.'},
-        {text:'Sampled values pass without certifying the full frequency range.',feedback:'The criterion contains an all-frequency condition that the finite grid alone cannot establish.'},
-        {text:'The survey proves an exact worst-case tracking error of 0.77.',feedback:'The product is a robustness quantity and the reported maximum covers only sampled points.'},
+        {text:'The 0.23 margin at the sampled frequencies certifies the full test.',feedback:'A narrow peak can exceed the sampled maximum between checked frequencies.'},
+        {text:'The gaps in the grid establish a violation of the full test.',feedback:'Missing measurements allow a violation but do not show one. The true peak might still lie below the limit.'},
+        {text:'The sampled frequencies pass. The full test remains unresolved.',feedback:'The criterion contains an all-frequency condition that the finite grid alone cannot establish.'},
+        {text:'The largest sampled value equals the worst case across all frequencies.',feedback:'A higher peak can lie between sampled frequencies or beyond the band. The measured maximum gives a lower bound on the supremum.'},
       ],
       hint:'Read the frequency quantifier in the sufficient condition. Consider a narrowly peaked transfer.',
       solution:[
@@ -191,10 +191,10 @@ export default {
       math:String.raw`C(s)=10\frac{1+s/0.50}{1+s/0.050}`,
       correct:2,
       options:[
-        {text:'It supplies a tenfold high-frequency magnitude boost and positive phase.',feedback:'At high frequency the normalized ratio contributes 0.1, canceling the factor of ten.'},
-        {text:'It leaves DC magnitude unchanged and adds a pole at the origin.',feedback:'The DC gain is ten and the pole is at −0.050, away from the origin.'},
+        {text:'DC gain is 1, high-frequency gain tends to 10 and phase leads for ω > 0.',feedback:'At high frequency the normalized ratio contributes 0.1, canceling the factor of ten.'},
+        {text:'DC gain is 1, high-frequency gain tends to 10 and phase lags for ω > 0.',feedback:'The pole comes first, so the sign of the phase change fits. At s = 0 both normalized factors equal one. Include the gain outside the fraction.'},
         {text:'DC gain is 10, high-frequency gain tends to 1 and phase lags for ω > 0.',feedback:'The lower pole produces more phase lag than the higher zero restores at finite positive frequency.'},
-        {text:'The unity gain limit gives zero phase at finite frequencies.',feedback:'The two arctangent terms are unequal at finite frequency. Unity limiting magnitude alone cannot fix phase.'},
+        {text:'DC gain is 10, high-frequency gain tends to 1 and phase leads for ω > 0.',feedback:'At positive frequency the pole contributes a larger phase angle in magnitude than the zero. Check the sign of the difference.'},
       ],
       hint:'Evaluate the low- and high-frequency limits and compare the two corner frequencies.',
       solution:[
@@ -241,10 +241,10 @@ export default {
       prompt:'A negative unity feedback design uses L(s) = K/[s(s + 4)(s + 6)] with a real gain. A report places a closed-loop pair at −2 ± 3i using the magnitude of the denominator there. What does a separate pole check show?',
       correct:1,
       options:[
-        {text:'The pole pair is automatic because K can adjust both real and imaginary parts independently.',feedback:'A scalar real gain changes only the constant term in this characteristic.'},
-        {text:'No real K works since the denominator has a nonzero imaginary part.',feedback:'The magnitude test is necessary, and the angle test fails.'},
-        {text:'The pair is obtained at K = 0 because it is symmetric about the real axis.',feedback:'The zero-gain poles are 0, −4 and −6. Symmetry alone is insufficient.'},
-        {text:'The pair is placed whenever K gives a stable third pole.',feedback:'Feasibility of the chosen pair must be checked before any residual-pole test.'},
+        {text:'The pair occurs at K = 65 by matching the denominator magnitude.',feedback:'A gain of 65 matches the magnitude. The denominator still has a nonzero phase error.'},
+        {text:'No real K works because the denominator has a nonzero imaginary part.',feedback:'The magnitude test is necessary, and the angle test fails.'},
+        {text:'The pair occurs at K = 52 by canceling the real part of the denominator.',feedback:'The real part becomes zero, but the imaginary part remains −39 at the proposed upper pole.'},
+        {text:'The pair occurs at K = 78 by setting the third pole to −6.',feedback:'A third pole at −6 matches the sum of the roots. Multiply out (s + 6)(s² + 4s + 13) and check the coefficient of s.'},
       ],
       hint:'Multiply the first two denominator factors at −2 + 3i, then include the remaining factor.',
       solution:[
@@ -289,10 +289,10 @@ export default {
       prompt:'A continuous-time linear controller uses u = −Kx̂ and a full-order observer with matching plant model, applied input and noiseless outputs. The feedback poles are −2 and −6. The estimation error poles are −8 and −10. Which statement follows about the coupled plant and observer in the absence of saturation?',
       correct:3,
       options:[
-        {text:'Only −2 and −6 appear because the observer uses the same input.',feedback:'Estimation errors have their own initial conditions and dynamic modes.'},
-        {text:'Only −8 and −10 appear because the observer is faster.',feedback:'A faster observer does not eliminate the plant feedback dynamics.'},
-        {text:'Changing feedback gain shifts all four poles at fixed observer gain.',feedback:'The ideal error matrix A − LC is independent of K for a matched applied input.'},
-        {text:'The combined state matrix has the poles of both subsystems.',feedback:'In coordinates x and e = x − x̂, the error drives the plant block without a reverse error coupling.'},
+        {text:'The coupled system has the pole pair −2, −6 twice.',feedback:'The feedback dynamics occur once. The estimation error satisfies a different state equation with its own poles.'},
+        {text:'The coupled system has the pole pair −8, −10 twice.',feedback:'The error dynamics occur once. Making the observer faster leaves the original feedback poles in the plant block.'},
+        {text:'The coupled system has the poles −2, −6, −10 and −16.',feedback:'Adding corresponding feedback and estimation poles would require a different interconnection. Inspect the diagonal blocks in plant and error coordinates.'},
+        {text:'The coupled system has the poles −2, −6, −8 and −10.',feedback:'In coordinates x and e = x − x̂, the error drives the plant block without a reverse error coupling.'},
       ],
       hint:'Use x and estimation error e as coordinates and inspect the lower-left block.',
       solution:[

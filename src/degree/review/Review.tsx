@@ -8,8 +8,21 @@ import {href,type Course} from '../catalog'
 import {recordPath} from '../record/path'
 import {PrintReview} from './PrintReview'
 import type {ReviewSet,ReviewPage} from './schema'
-import {sheetKey,sheetPath,selectPages,selectRange,type Range} from './plan'
+import {earlierSheetKeys,sheetKey,sheetPath,selectPages,selectRange,type Range} from './plan'
 import './review.css'
+
+function FormerNote({slot,question,week}:{slot:string,question:string,week:string}){
+  const [note,save]=useSaved(slot,'')
+  return <div className="review-note">
+    <Fold title="Earlier question and notes">
+      <p>{question}</p>
+      <label className="field">Earlier notes for week {week}
+        <textarea rows={4} maxLength={2400} value={note} onChange={e=>save(e.target.value)}/>
+      </label>
+      <small>Your current answer has a separate space above.</small>
+    </Fold>
+  </div>
+}
 
 function Question({course,row,marked,remove}:{course:string,row:ReviewPage,marked:boolean,remove:boolean}){
   const {week,title,question,answer,math,conditions,check,reference}=row
@@ -42,6 +55,8 @@ function Question({course,row,marked,remove}:{course:string,row:ReviewPage,marke
         <small>Saved with your coursework. These notes stay off the printed sheet.</small>
       </Fold>
     </div>
+    {earlierSheetKeys(course,week).map((slot,i)=>db.entry(slot)&&row.earlier?.[i]?
+      <FormerNote key={slot} slot={slot} question={row.earlier[i]} week={week}/>:null)}
     <div>
       <button className="primary check-review" type="button" aria-controls={id+'-answer'} aria-expanded={open} onClick={()=>show(!open)}>
         {open?'Hide explanation':'Show explanation'} <ChevronDown size={17} aria-hidden/>

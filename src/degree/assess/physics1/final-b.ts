@@ -124,10 +124,10 @@ export default {
       prompt:'An isolated upward displacement pulse travels along a uniform taut string toward a rigidly clamped end. Assume small slopes and no losses. Which reflected pulse enforces the boundary condition?',
       correct:1,
       options:[
-        {text:'An upright pulse returning at the incident speed.',feedback:'An upright reflected pulse adds to the incident displacement at the end. The clamp requires zero displacement.'},
-        {text:'An inverted pulse returning at the incident speed.',feedback:'At the clamp the two instantaneous transverse displacements must cancel. String tension and density still determine speed.'},
-        {text:'An inverted pulse returning at twice the incident speed.',feedback:'Superposition can change the instantaneous slope at the end. It does not double the medium’s wave speed.'},
-        {text:'No reflected pulse returns from the clamp.',feedback:'An immovable ideal clamp can exert a force, but its point of application has zero velocity.'},
+        {text:'An upright pulse returns at the incident speed.',feedback:'An upright reflected pulse adds to the incident displacement at the end. The clamp requires zero displacement.'},
+        {text:'An inverted pulse returns at the incident speed.',feedback:'At the clamp the two instantaneous transverse displacements must cancel. String tension and density still determine speed.'},
+        {text:'An inverted pulse returns at twice the incident speed.',feedback:'Superposition can change the instantaneous slope at the end. It does not double the medium’s wave speed.'},
+        {text:'The pulse ends at the clamp without a returning wave.',feedback:'An immovable ideal clamp can exert a force, but its point of application has zero velocity.'},
       ],
       hint:'Write the displacement at the end as the sum of the two traveling contributions. What must that sum equal at every instant?',
       solution:[
@@ -219,10 +219,10 @@ export default {
       prompt:'A puck on a horizontal frictionless table is tied to a light string through a fixed hole. The string is pulled downward, reducing the puck’s radius while it moves. The tension is positive, and the puck has an inward radial velocity. Which statement holds for the puck alone about the vertical axis through the hole?',
       correct:1,
       options:[
-        {text:'Angular momentum and kinetic energy are both conserved.',feedback:'The inward force has a component along the instantaneous velocity while the radius decreases.'},
-        {text:'Angular momentum is conserved and kinetic energy increases.',feedback:'Tension has zero moment about the hole and positive power during inward motion.'},
-        {text:'Angular momentum increases because angular speed increases.',feedback:'The radius also decreases. A central force supplies no torque about the hole.'},
-        {text:'Kinetic energy decreases because tension opposes outward motion.',feedback:'The stated radial motion is inward. Tension and the radial component of velocity have the same direction.'},
+        {text:'Angular momentum stays constant. Kinetic energy stays constant.',feedback:'The inward force has a component along the instantaneous velocity while the radius decreases.'},
+        {text:'Angular momentum stays constant. Kinetic energy increases.',feedback:'Tension has zero moment about the hole and positive power during inward motion.'},
+        {text:'Angular momentum increases. Kinetic energy increases.',feedback:'The radius also decreases. A central force supplies no torque about the hole.'},
+        {text:'Angular momentum stays constant. Kinetic energy decreases.',feedback:'The stated radial motion is inward. Tension and the radial component of velocity have the same direction.'},
       ],
       hint:'Compare the cross product used for torque with the dot product used for power. The puck is changing radius.',
       solution:[

@@ -19,7 +19,7 @@ export default {
     ]},
     {title:'Turning requires an inward force',steps:[
       {text:'Parameterize a circle of radius R by the angle θ in radians. The outward unit vector points from center to particle. The tangential unit vector points along increasing θ.',math:String.raw`\hat{\mathbf e}_r=(\cos\theta,\sin\theta),\qquad \hat{\mathbf e}_t=(-\sin\theta,\cos\theta)`},
-      {text:'Differentiate the position R times the outward unit vector. The tangential unit vector itself rotates, so the second derivative contains an inward term even at constant speed.',math:String.raw`\begin{aligned}\mathbf v&=R\dot\theta\,\hat{\mathbf e}_t\\ \mathbf a&=R\ddot\theta\,\hat{\mathbf e}_t-R\dot\theta^2\,\hat{\mathbf e}_r\end{aligned}`},
+      {text:'Differentiate each pair of components. The rate of change of the outward unit vector is θ̇ times the tangent. The rate of change of the tangential unit vector is −θ̇ times the outward unit vector. Differentiate position twice. The second relation supplies an inward acceleration even at constant speed.',math:String.raw`\begin{aligned}\mathbf v&=R\dot\theta\,\hat{\mathbf e}_t\\ \mathbf a&=R\ddot\theta\,\hat{\mathbf e}_t-R\dot\theta^2\,\hat{\mathbf e}_r\end{aligned}`},
       {text:'With speed v, the inward acceleration is v²/R. The inward force comes from the actual contacts, gravity or other interactions. Calling their inward sum “centripetal” does not add a new arrow.'},
       {text:'If one friction force supplies both turning and a change of speed, its magnitude follows from the perpendicular components. Testing each against the full limit separately would spend the same friction capacity twice.',math:String.raw`|\mathbf f|=m\sqrt{a_t^2+(v^2/R)^2}`},
     ]},
@@ -29,6 +29,11 @@ export default {
       {text:'For a nonzero initial gap, separate variables. The logarithm acts on a dimensionless ratio. The solution retains the sign of its initial gap. If the sample starts at terminal speed, the gap stays zero.',math:String.raw`\int_{u_0}^{u(t)}\frac{du}{u}=\ln\left|\frac{u(t)}{u_0}\right|=-\frac bm t`},
       {text:'Exponentiate and restore the steady speed. The ratio m/b has units of time. After one such interval about 37% of the original gap remains.',math:String.raw`v(t)=v_\infty+(v_0-v_\infty)e^{-t/\tau},\quad \tau=\frac mb`},
       {text:'Differentiate this expression and substitute it back into the force balance. A drag law proportional to speed squared would require a different solution. Measuring just the final speed tests a single force balance, so also check the approach to it.'},
+    ]},
+    {title:'Share the turn between two contact forces',steps:[
+      {text:'A track rises outward at angle θ above horizontal. A small cart makes a level turn of radius R at constant speed v. Let f be the signed friction force down the bank toward the center. Its inward component is f cos θ and its vertical component is −f sin θ. The normal N tilts inward from vertical.'},
+      {text:'Use horizontal inward and vertical upward axes. The cart accelerates only along the first.',math:String.raw`\begin{aligned}N\sin\theta+f\cos\theta&=mv^2/R\\N\cos\theta-f\sin\theta&=mg\end{aligned}`},
+      {text:'At the speed that requires no friction, dividing the two equations gives v² = Rg tan θ. Slower travel needs friction up the bank. Faster travel needs it down the bank. Check that N is positive and the required magnitude of f is within the available static friction.'},
     ]},
   ],
   worked:[

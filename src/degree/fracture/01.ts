@@ -55,7 +55,7 @@ export default {
         {text:'First identify which surfaces may carry evidence of initiation, propagation or contamination.'},
         {text:'A documented examination plan can reserve material for later comparison before altering a surface.'},
       ],check:'A retained comparison sample from an unaffected region can help distinguish operating deposits from contamination.'},
-    {kind:'number',label:'Loaded cycles',unit:'count',value:28800,abs:0.2,slips:[
+    {kind:'number',label:'Loaded cycles',unit:'load cycles',value:28800,abs:0.2,slips:[
         {value:57600,feedback:'This counts the entire period as rotating duty despite a 50% active fraction.'},
       ],prompt:'A logger shows 8 h of operation. A 120 rpm indexing drum is active 50% of that time and one follower load cycle occurs per drum revolution. Estimate cycles during the logged period.',hint:'Convert active hours to minutes before multiplying by rpm.',
       solution:[

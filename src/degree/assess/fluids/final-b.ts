@@ -9,10 +9,10 @@ export default {
       prompt:'A constant-density Newtonian liquid flows steadily in a horizontal circular pipe. In a long laminar fully developed region the pressure decreases linearly with downstream distance x. Which description is consistent with momentum balance and no slip?',
       correct:0,
       options:[
-        {text:'The wall shear is nonzero and the material acceleration is zero.',feedback:'Pressure and viscous forces balance at each radius.'},
-        {text:'Every particle accelerates because the pressure falls.',feedback:'The velocity along each streamline is independent of x. Viscous stresses also enter the momentum balance.'},
-        {text:'The wall shear is zero because wall velocity is zero.',feedback:'The wall gradient sets wall shear, while no slip sets the velocity itself.'},
-        {text:'Every radius has the same shear stress because dp/dx is constant.',feedback:'Pressure force on a core scales with its area, while shear acts on its circumference.'},
+        {text:'The nonzero wall shear is consistent with zero particle acceleration.',feedback:'Pressure and viscous forces balance at each radius.'},
+        {text:'The pressure drop speeds up fluid particles as they travel downstream.',feedback:'The velocity along each streamline is independent of x. Viscous stresses also enter the momentum balance.'},
+        {text:'The fluid speed and shear stress both vanish at the stationary wall.',feedback:'The wall gradient sets wall shear, while no slip sets the velocity itself.'},
+        {text:'The fixed pressure gradient keeps shear stress uniform across the section.',feedback:'Pressure force on a core scales with its area, while shear acts on its circumference.'},
       ],
       hint:'Balance axial forces on a cylindrical fluid core of variable radius.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A rigid sealed sensor pod is fully submerged in a large static liquid of uniform density. It is lowered a further 4 m without changing its external volume or orientation. Ignore any support displacement and surface effects. What changes in the fluid resultant on the pod?',
       correct:3,
       options:[
-        {text:'The force increases by the pressure rise times the top area.',feedback:'The pressure on the bottom and sides rises too. Include the entire closed surface.'},
-        {text:'Raising pressure above the pod reduces the force.',feedback:'The same increment appears below the pod. The pressure gradient remains unchanged.'},
-        {text:'The force stays the same but its line moves toward the top of the pod.',feedback:'With fixed external geometry, the centroid of displaced fluid is unchanged relative to the pod.'},
-        {text:'The force and its line of action relative to the pod both stay unchanged.',feedback:'The displaced volume and its centroid are fixed in pod coordinates.'},
+        {text:'The force grows by the pressure increment times the top area.',feedback:'The pressure on the bottom and sides rises too. Include the entire closed surface.'},
+        {text:'The force falls under the extra pressure on the top surface.',feedback:'The same increment appears below the pod. The pressure gradient remains unchanged.'},
+        {text:'The force stays fixed and its line shifts toward the top surface.',feedback:'With fixed external geometry, the centroid of displaced fluid is unchanged relative to the pod.'},
+        {text:'The force stays fixed and its line stays in place on the pod.',feedback:'The displaced volume and its centroid are fixed in pod coordinates.'},
       ],
       hint:'Resolve the new pressure into the original distribution and a uniform increment over a closed surface.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A loop acceptance rule requires at least 0.65 L/s in a branch and a measured liquid temperature rise of at most 4.0 K, both under the same prescribed steady load. The reported flow is 0.68 L/s with a bounded error of ±0.04 L/s. The reported rise is 3.7 K with a bounded error of ±0.2 K. No tighter relation between errors is available. What follows if the whole uncertainty interval must meet each limit?',
       correct:1,
       options:[
-        {text:'The two central readings establish both limits.',feedback:'The rule is based on the least favorable values within the bounded intervals.'},
-        {text:'The rise passes while flow remains unresolved.',feedback:'The flow interval extends to 0.64 L/s, below the minimum. The rise stays within its limit.'},
-        {text:'Only the flow limit is established.',feedback:'The maximum rise is 3.9 K. Compare the minimum possible flow to its lower limit.'},
-        {text:'The true flow is definitely below its requirement.',feedback:'The interval includes both passing and failing true flows.'},
+        {text:'The central values establish a pass on both limits.',feedback:'The rule is based on the least favorable values within the bounded intervals.'},
+        {text:'The rise meets its limit and flow remains unresolved.',feedback:'The flow interval extends to 0.64 L/s, below the minimum. The rise stays within its limit.'},
+        {text:'Flow meets its limit and the rise remains unresolved.',feedback:'The maximum rise is 3.9 K. Compare the minimum possible flow to its lower limit.'},
+        {text:'The flow interval establishes a violation of the minimum.',feedback:'The interval includes both passing and failing true flows.'},
       ],
       hint:'For each requirement identify which end of the uncertainty interval is unfavorable.',
       solution:[
@@ -202,10 +202,10 @@ export default {
       prompt:'A constant-area duct has steady nonzero gas flow from section 1 to 2 without leakage. Density at section 2 is 80% of density at section 1. Velocities at both sections are uniform and normal to the cuts. What follows from mass conservation?',
       correct:2,
       options:[
-        {text:'Mass flow falls by 20% at unchanged speed.',feedback:'A steady closed-wall duct cannot accumulate the missing mass between cuts.'},
-        {text:'Volume flow stays fixed, so both speeds stay fixed.',feedback:'Gas volume flow can change along a steady duct when density changes.'},
-        {text:'Volume flow and speed both increase by 25%.',feedback:'Each unit mass occupies 1/0.80 times its original volume.'},
-        {text:'Volume flow and speed both increase by 20%.',feedback:'Use the reciprocal of 0.80 when the reduced density multiplies the unknown speed.'},
+        {text:'At fixed speed the density drop reduces mass flow by 20%.',feedback:'A steady closed-wall duct cannot accumulate the missing mass between cuts.'},
+        {text:'Steady flow preserves volume flow and therefore speed.',feedback:'Gas volume flow can change along a steady duct when density changes.'},
+        {text:'Volume flow and speed each rise by 25% as density falls.',feedback:'Each unit mass occupies 1/0.80 times its original volume.'},
+        {text:'Volume flow and speed each rise by 20% as density falls.',feedback:'Use the reciprocal of 0.80 when the reduced density multiplies the unknown speed.'},
       ],
       hint:'Write the mass rates on the two equal areas.',
       solution:[
@@ -249,10 +249,10 @@ export default {
       prompt:'A centrifugal pump in a single steady line operates at the unique intersection of a strictly falling head curve and a rising system curve. A delivery valve is partly closed, adding positive resistance proportional to flow squared. Assume the pump curve is unchanged and the new intersection has positive flow. What follows?',
       correct:1,
       options:[
-        {text:'Flow and pump head both fall.',feedback:'The new working point moves toward smaller flow on a falling pump curve.'},
-        {text:'Flow falls and pump head rises.',feedback:'At the old flow, the system would require more head than the pump supplies.'},
-        {text:'Flow stays fixed while pump head rises.',feedback:'At fixed flow the unchanged pump curve gives the same head.'},
-        {text:'Extra valve loss forces hydraulic power up.',feedback:'Flow decreases as head rises. Their product needs a quantitative comparison.'},
+        {text:'Flow falls and the pump delivers less head.',feedback:'The new working point moves toward smaller flow on a falling pump curve.'},
+        {text:'Flow falls and the pump delivers more head.',feedback:'At the old flow, the system would require more head than the pump supplies.'},
+        {text:'Flow stays fixed and the pump delivers more head.',feedback:'At fixed flow the unchanged pump curve gives the same head.'},
+        {text:'The added resistance raises hydraulic power.',feedback:'Flow decreases as head rises. Their product needs a quantitative comparison.'},
       ],
       hint:'At the former operating point compare available head and required head after throttling.',
       solution:[
@@ -281,10 +281,10 @@ export default {
       prompt:'For a steady incompressible pipe pressure-drop correlation, the only dimensional variables admitted are Δp, density ρ, dynamic viscosity μ, speed V, length L, diameter D and roughness height ε. These span mass, length and time. Which set contains the correct number of independent dimensionless groups?',
       correct:0,
       options:[
-        {text:'Δp/(ρV²), ρVD/μ, L/D, ε/D',feedback:'The four groups account for response, Reynolds number, aspect ratio and relative roughness.'},
-        {text:'Δp/(ρV²), ρVD/μ, ε/D',feedback:'Changing pipe length leaves these three inputs without an independent length ratio.'},
-        {text:'Δp/(ρV²), ρVD/μ, L/D, ε/D, ε/L',feedback:'The last ratio follows from two of the others, so the set is redundant.'},
-        {text:'Δp/(ρV), ρVD/μ, L/D, ε/D',feedback:'The first combination retains velocity dimensions.'},
+        {text:'Use all four groups Δp/(ρV²), ρVD/μ, L/D, ε/D.',feedback:'The four groups account for response, Reynolds number, aspect ratio and relative roughness.'},
+        {text:'Use all three groups Δp/(ρV²), ρVD/μ, ε/D.',feedback:'Changing pipe length leaves these three inputs without an independent length ratio.'},
+        {text:'Use all five groups Δp/(ρV²), ρVD/μ, L/D, ε/D, ε/L.',feedback:'The last ratio follows from two of the others, so the set is redundant.'},
+        {text:'Use all four groups Δp/(ρV), ρVD/μ, L/D, ε/D.',feedback:'The first combination retains velocity dimensions.'},
       ],
       hint:'Use dimensional rank and then test for an algebraic dependency among candidate ratios.',
       solution:[

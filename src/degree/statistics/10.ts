@@ -133,7 +133,7 @@ print(expected, sum(expected))`,
     {
       kind: 'number',
       label: 'Expected count',
-      unit: '',
+      unit: 'units',
       value: 15,
       abs: 0.005,
       slips: [

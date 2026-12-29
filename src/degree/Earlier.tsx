@@ -8,7 +8,8 @@ import {originalAnswer,type EarlierPrompt,type previous} from './previous'
 
 const why:Record<string,string>={
   precision:'This question now asks for an exact result. Check the unit and the number of whole increments.',
-  unit:'The original field did not interpret the unit in the question. Check your result in the revised field.',
+  unit:'This question now states its units more precisely. Check your result in the revised field.',
+  measurement:'The accepted ways to report this quantity have changed. Check the units in the current question.',
   prompt:'The conditions in the question have been clarified. Read them before trying the revised problem.',
   options:'The answer choices have been revised. Compare the wording before choosing again.'
 }

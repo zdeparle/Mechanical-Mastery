@@ -24,10 +24,10 @@ export default {
       prompt:'Two neutral model atoms have electron configurations [Ne]3s¹ and [Ar]4s¹. The core symbols represent filled shells. In the usual shielding model, which prediction best compares removal of the first electron?',
       correct:1,
       options:[
-        {text:'The 4s atom is harder to ionize because its nucleus contains more protons.',feedback:'The deeper filled core and larger valence shell also change the effective attraction felt by the outer electron.'},
-        {text:'The 4s electron is generally easier to remove because it occupies a more distant, shielded shell.',feedback:'The outer occupation is similar. Extra layers of core electrons and larger typical distance weaken binding down this group.'},
-        {text:'One valence electron each gives equal ionization energies.',feedback:'The number of valence electrons leaves their occupied shell and binding energy unspecified.'},
-        {text:'The 3s electron is easier to remove because a smaller atom has less core shielding.',feedback:'Weaker shielding at smaller distance generally strengthens attraction and increases removal energy.'},
+        {text:'Higher for 4s. Its nucleus contains more protons.',feedback:'The deeper filled core and larger valence shell also change the effective attraction felt by the outer electron.'},
+        {text:'Lower for 4s. The outer electron is farther out and more shielded.',feedback:'The outer occupation is similar. Extra layers of core electrons and larger typical distance weaken binding down this group.'},
+        {text:'Equal for 3s and 4s. Each atom has one valence electron.',feedback:'The number of valence electrons leaves their occupied shell and binding energy unspecified.'},
+        {text:'Lower for 3s. Its smaller core gives less shielding.',feedback:'Weaker shielding at smaller distance generally strengthens attraction and increases removal energy.'},
       ],
       hint:'Compare the principal shell of the outer electron and the intervening core before using the proton count.',
       solution:[
@@ -39,7 +39,7 @@ export default {
     {week:'03',task:{
       kind:'number',
       prompt:'A bent triatomic model has bond dipoles of unequal lengths 2.0 and 3.0 in the same arbitrary dipole unit. The arrows both point away from the central atom and are separated by 120°. Neglect all other contributions. What is the magnitude of the molecular dipole in those units?',
-      label:'Dipole magnitude in model units', unit:'', value:Math.sqrt(7), abs:0.004,
+      label:'Dipole magnitude in model units', unit:'dipole units', value:Math.sqrt(7), abs:0.004,
       slips:[
         {value:Math.sqrt(13),feedback:'The two directions are not perpendicular. Keep their dot product when squaring the sum.'},
         {value:Math.sqrt(19),feedback:'The cosine of 120° is negative. The cross term reduces the squared magnitude.'},

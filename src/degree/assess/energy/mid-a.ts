@@ -40,10 +40,10 @@ export default {
       prompt:'A hot liquid at constant heat capacity cools from 500 K to 350 K in an environment at 300 K. An analyst estimates recoverable work by multiplying all released heat by the Carnot factor evaluated at 500 K. Ignore pressure changes and kinetic and potential energy. How should that estimate be interpreted?',
       correct:3,
       options:[
-        {text:'Exact for any reversible cooling path because the inlet sets the available work.',feedback:'Even reversible recovery draws later heat from a colder source with smaller work fraction.'},
-        {text:'An underestimate because the temperature difference grows during cooling.',feedback:'The source approaches the environment, so its temperature difference decreases.'},
-        {text:'Exact if the liquid heat capacity is independent of temperature.',feedback:'Constant heat capacity fixes the heat per degree, while the work fraction still varies.'},
-        {text:'An overestimate because the work fraction falls through the cooling interval.',feedback:'Integrating the varying Carnot factor gives a smaller reversible work than using the inlet value everywhere.'},
+        {text:'Exact. The inlet state sets the work fraction throughout a reversible process.',feedback:'Even reversible recovery draws later heat from a colder source with smaller work fraction.'},
+        {text:'An underestimate. The temperature gap increases as the source cools.',feedback:'The source approaches the environment, so its temperature difference decreases.'},
+        {text:'Exact. Constant heat capacity keeps the recoverable work fraction fixed.',feedback:'Constant heat capacity fixes the heat per degree, while the work fraction still varies.'},
+        {text:'An overestimate. The recoverable work fraction falls as the source cools.',feedback:'Integrating the varying Carnot factor gives a smaller reversible work than using the inlet value everywhere.'},
       ],
       hint:'Compare the available work per joule at the hot and cold ends.',
       solution:[
@@ -169,10 +169,10 @@ export default {
       prompt:'For an ideal simple Brayton cycle with fixed minimum and maximum temperatures, equal pressure ratios and constant properties, a calculation finds an interior pressure ratio that maximizes net specific work. Which claim about this point is supported?',
       correct:2,
       options:[
-        {text:'Fixed temperature limits make it the efficiency optimum too.',feedback:'Efficiency divides work by heat input, which also changes with pressure ratio.'},
-        {text:'It occurs when the compressor outlet reaches turbine inlet temperature.',feedback:'That limiting condition removes heat addition and collapses net work.'},
-        {text:'Real performance and thermal efficiency can favor other ratios.',feedback:'The ideal work derivative says nothing about varying efficiency maps or the maximum of a different objective.'},
-        {text:'Real compressor and turbine efficiencies leave the optimum unchanged at every speed.',feedback:'Efficiency maps can alter both derivatives and feasible operating ranges.'},
+        {text:'The ideal efficiency maximum coincides with the work maximum.',feedback:'Efficiency divides work by heat input, which also changes with pressure ratio.'},
+        {text:'The compressor outlet reaches the turbine inlet temperature there.',feedback:'That limiting condition removes heat addition and collapses net work.'},
+        {text:'Other ratios can improve ideal efficiency or actual net work.',feedback:'The ideal work derivative says nothing about varying efficiency maps or the maximum of a different objective.'},
+        {text:'Including compressor and turbine efficiency maps preserves this optimum.',feedback:'Efficiency maps can alter both derivatives and feasible operating ranges.'},
       ],
       hint:'Write net work and efficiency as separate functions of the ideal compressor temperature ratio x.',
       solution:[

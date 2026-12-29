@@ -34,7 +34,10 @@ test('all live and former assessment papers are unique and can be marked only af
       assert.equal(syntax(read,''),'')
       assert(syntax(read,'not-a-unit'))
       assert(answerLabel(read,expected).length>0)
-      assert.equal(syntax(read,q.kind==='choice'?String((q.correct+1)%q.options.length):'999'),'')
+      const trial=q.kind==='choice'?String((q.correct+1)%q.options.length):
+        q.discrete==='ten-square-mm'?'990':'999'
+      assert.equal(syntax(read,trial),'')
+      if(q.kind==='number'&&q.discrete==='ten-square-mm')assert.match(syntax(read,'999'),/multiples of 10/)
       open.rows[i].entry=expected
     }
     assert(validPayload(paperKey(id),open))

@@ -26,10 +26,10 @@ export default {
       math:String.raw`\tau=b+c\,\operatorname{sgn}\omega+d\omega`,
       correct:2,
       options:[
-        {text:'Repeat the three positive runs with higher torque resolution.',feedback:'At each positive speed both constant terms still have the same coefficient.'},
-        {text:'Add more distinct positive steady speeds.',feedback:'Extra positive speeds can improve the slope estimate but leave the two constant terms inseparable.'},
-        {text:'Repeat the torque measurements at opposite speeds with unchanged bias.',feedback:'The direction-independent term stays fixed while the two odd terms change sign.'},
-        {text:'Take the highest positive speed as the zero-friction point.',feedback:'A high speed does not eliminate either the bias or the Coulomb contribution.'},
+        {text:'Repeat the positive-speed series with finer torque resolution.',feedback:'At each positive speed both constant terms still have the same coefficient.'},
+        {text:'Expand the series with additional positive steady speeds.',feedback:'Extra positive speeds can improve the slope estimate but leave the two constant terms inseparable.'},
+        {text:'Add matching negative speeds while retaining the load offset.',feedback:'The direction-independent term stays fixed while the two odd terms change sign.'},
+        {text:'Use the fastest positive run as a zero-friction reference.',feedback:'A high speed does not eliminate either the bias or the Coulomb contribution.'},
       ],
       hint:'Compare columns of the fitting equations for positive speeds alone.',
       solution:[
@@ -157,10 +157,10 @@ export default {
       prompt:'During a simulated qualification move the drive power log and motor encoder pass their limits. A separate camera records a 0.18 mm peak payload deviation, with hard uncertainty ±0.02 mm and a valid synchronized reference. The limit is 0.12 mm throughout the move. What conclusion follows?',
       correct:0,
       options:[
-        {text:'Fail the payload criterion pending diagnosis of the cause.',feedback:'Subtracting the uncertainty still leaves 0.16 mm, above the stated limit.'},
-        {text:'Approve the move because both internal channels agree with their targets.',feedback:'The physical payload has its own explicit acceptance criterion.'},
-        {text:'Attribute the failure specifically to a slipping coupling.',feedback:'A single mismatch is also consistent with flexibility or other unobserved motion.'},
-        {text:'Treat the payload result as inconclusive because the camera has nonzero uncertainty.',feedback:'The entire allowed interval lies above the permitted deviation.'},
+        {text:'Record a payload failure and investigate the source of the motion.',feedback:'Subtracting the uncertainty still leaves 0.16 mm, above the stated limit.'},
+        {text:'Accept the move on the strength of the two internal measurements.',feedback:'The physical payload has its own explicit acceptance criterion.'},
+        {text:'Reject the move and identify coupling slip as the cause.',feedback:'A single mismatch is also consistent with flexibility or other unobserved motion.'},
+        {text:'Leave payload compliance open on the basis of the camera uncertainty.',feedback:'The entire allowed interval lies above the permitted deviation.'},
       ],
       hint:'Compare the complete measurement interval with the requirement before interpreting internal channels.',
       solution:[
@@ -189,10 +189,10 @@ export default {
       prompt:'Two repeating drive cycles have the same period, winding resistance and RMS current but different current histories. One concentrates high current in a single burst and the other spreads it evenly in smaller bursts. Ambient conditions and linear thermal parameters are the same. Which claim is supported in periodic operation?',
       correct:1,
       options:[
-        {text:'The highest winding temperature must be identical.',feedback:'Thermal storage responds to when heat is deposited. Same cycle energy can produce different peaks.'},
-        {text:'Equal mean copper loss allows different peak temperatures.',feedback:'RMS determines cycle-average resistive heating. The heat-transfer dynamics govern the peaks.'},
-        {text:'The average current must be identical because the RMS values match.',feedback:'The mean and the mean square are different statistics, particularly under reversals.'},
-        {text:'The concentrated burst must give less total heat because it lasts less time.',feedback:'The matched RMS and period already fix the integral of squared current.'},
+        {text:'Equal RMS current gives equal peak winding temperatures.',feedback:'Thermal storage responds to when heat is deposited. Same cycle energy can produce different peaks.'},
+        {text:'Equal mean copper loss permits different peak winding temperatures.',feedback:'RMS determines cycle-average resistive heating. The heat-transfer dynamics govern the peaks.'},
+        {text:'Equal RMS current gives equal cycle-average currents.',feedback:'The mean and the mean square are different statistics, particularly under reversals.'},
+        {text:'A shorter concentrated burst releases less heat per cycle.',feedback:'The matched RMS and period already fix the integral of squared current.'},
       ],
       hint:'Separate an integral of loss over the cycle from the maximum state of a dynamic system.',
       solution:[
@@ -237,10 +237,10 @@ export default {
       prompt:'A DC motor starts at a steady forward speed with positive electromagnetic torque. A test stand holds speed fixed while the winding warms and its resistance rises. Supply voltage and magnetic constants stay fixed, with supply voltage greater than back emf. Without current regulation, how do the new steady readings compare with the initial ones?',
       correct:3,
       options:[
-        {text:'Current rises in proportion to resistance.',feedback:'At fixed voltage headroom current is inversely proportional to resistance.'},
-        {text:'A fixed back emf keeps current fixed.',feedback:'Resistance divides the available voltage into a current.'},
-        {text:'Torque reverses once resistance increases.',feedback:'Positive voltage headroom and positive resistance imply positive current under these assumptions.'},
-        {text:'Both current and electromagnetic torque fall.',feedback:'The resistive voltage headroom remains fixed, and the larger resistance carries less current.'},
+        {text:'Current and torque increase in proportion to resistance.',feedback:'At fixed voltage headroom current is inversely proportional to resistance.'},
+        {text:'Current and torque stay at their original values.',feedback:'Resistance divides the available voltage into a current.'},
+        {text:'Current and torque change sign as resistance rises.',feedback:'Positive voltage headroom and positive resistance imply positive current under these assumptions.'},
+        {text:'Current and torque decrease while remaining positive.',feedback:'The resistive voltage headroom remains fixed, and the larger resistance carries less current.'},
       ],
       hint:'Use the steady motor balance and keep the stated fixed quantities visible.',
       solution:[
@@ -285,10 +285,10 @@ export default {
       prompt:'A rest-to-rest reference uses piecewise constant acceleration with an instantaneous jump from zero to a finite positive value. Required motor current is proportional to acceleration. The winding has positive inductance, and terminal voltage is bounded. What issue arises for exact tracking?',
       correct:2,
       options:[
-        {text:'The motor exceeds the speed cap at the jump.',feedback:'The integral of a finite acceleration jump leaves velocity continuous.'},
-        {text:'The change is feasible whenever the final current lies below the current cap.',feedback:'The current cap limits magnitude. Inductance and voltage also limit the rate of change.'},
-        {text:'The current would have to jump under a finite voltage.',feedback:'Finite terminal voltage bounds the inductive rate during a current ramp.'},
-        {text:'The drive can remove the discontinuity by sampling the same reference faster.',feedback:'Shortening a command interval increases the rate required for the same current change.'},
+        {text:'The acceleration jump takes speed above the speed cap.',feedback:'The integral of a finite acceleration jump leaves velocity continuous.'},
+        {text:'A final current below the cap permits the jump.',feedback:'The current cap limits magnitude. Inductance and voltage also limit the rate of change.'},
+        {text:'The jump demands an instantaneous current change at bounded voltage.',feedback:'Finite terminal voltage bounds the inductive rate during a current ramp.'},
+        {text:'A higher command sampling rate removes the required current jump.',feedback:'Shortening a command interval increases the rate required for the same current change.'},
       ],
       hint:'Write the term in the voltage equation that changes when the requested torque jumps.',
       solution:[

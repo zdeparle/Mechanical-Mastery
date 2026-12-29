@@ -9,10 +9,10 @@ export default {
       prompt:'A stress–strain record has a smooth transition to plastic flow and no distinct yield plateau. A report specifies the 0.2% offset proof stress using the initial elastic modulus. Which construction implements that definition?',
       correct:2,
       options:[
-        {text:'Read the stress at a total engineering strain of 0.002.',feedback:'At that point part or all of the total strain can be elastic. The offset refers to the intercept of a reference line.'},
-        {text:'Multiply the largest recorded stress by 0.998.',feedback:'The specified offset is a strain increment, independent of the peak stress.'},
-        {text:'Intersect the curve with σ = E(ε − 0.002).',feedback:'The shifted line preserves the measured elastic slope and fixes the offset on the strain axis.'},
-        {text:'Take the first point where the tangent slope has fallen by 0.2%.',feedback:'A slope-change criterion depends on the derivatives of a noisy record and has a different definition.'},
+        {text:'Read the curve at total strain ε = 0.002.',feedback:'At that point part or all of the total strain can be elastic. The offset refers to the intercept of a reference line.'},
+        {text:'Take the stress σ = 0.998 times the recorded peak stress.',feedback:'The specified offset is a strain increment, independent of the peak stress.'},
+        {text:'Find where the curve intersects σ = E(ε − 0.002).',feedback:'The shifted line preserves the measured elastic slope and fixes the offset on the strain axis.'},
+        {text:'Use the first point where the tangent slope equals 0.998E.',feedback:'A slope-change criterion depends on the derivatives of a noisy record and has a different definition.'},
       ],
       hint:'Locate the offset on the strain axis and ask which measured slope the reference line retains.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A support member passes a nominal stress check. A prototype extension measured across the end fittings exceeds the allowable total extension. A strain gauge on the straight member agrees with the member-only model under the measured load. What measurement would most directly test for unmodeled motion at the joints?',
       correct:1,
       options:[
-        {text:'The yield stress of a separate tensile coupon',feedback:'It would refine a stress limit. It cannot locate the observed displacement.'},
-        {text:'Joint motion versus force on the same cycle',feedback:'Local displacement records permit a series-motion balance against the measured total.'},
-        {text:'The density of the unloaded straight member',feedback:'Density matters to mass but does not directly identify the location of the excess motion.'},
-        {text:'A second axial gauge beside the existing gauge on the straight section',feedback:'This checks repeatability at that location but leaves joint motion unobserved.'},
+        {text:'The yield stress measured on a separate tension coupon',feedback:'It would refine a stress limit. It cannot locate the observed displacement.'},
+        {text:'Relative displacement across each fitting at the same force levels in the cycle',feedback:'Local displacement records permit a series-motion balance against the measured total.'},
+        {text:'The straight member’s density measured before loading',feedback:'Density matters to mass but does not directly identify the location of the excess motion.'},
+        {text:'Axial strain from a second gauge beside the first on the straight section',feedback:'This checks repeatability at that location but leaves joint motion unobserved.'},
       ],
       hint:'Partition the measured displacement into contributions with clearly defined endpoints.',
       solution:[
@@ -217,7 +217,7 @@ export default {
     {week:'10',task:{
       kind:'number',
       prompt:'A fitted model gives crack growth da/dN = B a² with a in mm, B = 0.0020 mm⁻¹ per cycle, and N in cycles. It represents one intermediate growth regime under a fixed loading history. Estimate the number of cycles between a = 0.10 mm and 0.25 mm. Use the continuous model throughout that interval.',
-      label:'Cycles', unit:'cycles', value:3000, abs:2,
+      label:'Cycles', unit:'load cycles', value:3000, abs:2,
       slips:[
         {value:7500,feedback:'This holds the initial growth rate constant. The rate rises with depth.'},
         {value:1200,feedback:'This uses the final growth rate throughout. The early portion is slower.'},
@@ -249,10 +249,10 @@ export default {
       prompt:'A study compares matched pairs of uncoated glass strips with the same elastic modulus and dimensions. One strip per pair has a scratch on one face. Separate pairs are loaded to fracture in four-point bending with the scratched face in tension or compression. What finding would most directly support an opening-flaw explanation for a lower breaking load?',
       correct:1,
       options:[
-        {text:'The matched strips show equal elastic slopes at low load.',feedback:'A small flaw can have little effect on overall compliance. Equal slopes alone do not locate a fracture origin.'},
-        {text:'Failure starts at the scratch at lower loads when that face is in tension.',feedback:'The load reversal changes opening stress at the flaw. The observed fracture origins link the effect to those flaws.'},
-        {text:'The scratch density correlates with strip mass rather than loading direction.',feedback:'Mass does not identify whether the flaw opens at the fracture origin.'},
-        {text:'The bulk expansion coefficients agree before and after scratching.',feedback:'Bulk expansion can be unchanged even when a local crack changes breaking load.'},
+        {text:'The scratched and intact strips have equal elastic slopes at low load.',feedback:'A small flaw can have little effect on overall compliance. Equal slopes alone do not locate a fracture origin.'},
+        {text:'Lower-load fractures start at the scratch when it lies on the tensile face.',feedback:'The load reversal changes opening stress at the flaw. The observed fracture origins link the effect to those flaws.'},
+        {text:'Scratch density tracks strip mass more closely than loading direction.',feedback:'Mass does not identify whether the flaw opens at the fracture origin.'},
+        {text:'The scratched and intact strips have equal bulk thermal expansion coefficients.',feedback:'Bulk expansion can be unchanged even when a local crack changes breaking load.'},
       ],
       hint:'Which comparison changes the opening stress on the suspect surface while controlling the rest of the specimen?',
       solution:[
@@ -282,10 +282,10 @@ export default {
       math:String.raw`K_I(a)=Y(a)\sigma\sqrt{\pi a}`,
       correct:3,
       options:[
-        {text:'It falls as crack length and the factor increase.',feedback:'At any later size the frozen calculation gives the smaller driving intensity. It reaches the criterion later.'},
-        {text:'It is identical because the square root already accounts for geometry.',feedback:'The factor multiplies the square-root term and changes independently with geometry.'},
-        {text:'Its bias cannot be signed unless the numerical value of toughness is supplied.',feedback:'The common toughness level is enough. Compare both intensities at either later critical size.'},
-        {text:'It is larger because the frozen factor understates intensity.',feedback:'The full increasing-factor curve reaches the same threshold at a smaller size.'},
+        {text:'The frozen estimate is smaller. It reaches the toughness threshold first.',feedback:'At any later size the frozen calculation gives the smaller driving intensity. It reaches the criterion later.'},
+        {text:'The sizes match. The square-root term already includes the geometry change.',feedback:'The factor multiplies the square-root term and changes independently with geometry.'},
+        {text:'The sign of the difference requires a numerical value for toughness.',feedback:'The common toughness level is enough. Compare both intensities at either later critical size.'},
+        {text:'The frozen estimate is larger. It predicts too little intensity as the flaw grows.',feedback:'The full increasing-factor curve reaches the same threshold at a smaller size.'},
       ],
       hint:'Compare intensities at the same later size first. Then infer which increasing curve reaches the threshold earlier.',
       solution:[
@@ -312,7 +312,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A two-segment axial member in series has a fixed 200 mm segment with area 100 mm² and modulus 100 GPa. The second segment has length 400 mm, modulus 70 GPa and selectable area in multiples of 10 mm². At 8 kN, total segment extension may not exceed 0.60 mm and nominal stress in either segment may not exceed 100 MPa. Neglect joint motion. Find the smallest available area for the second segment.',
-      label:'Stock area', unit:'mm²', value:110, abs:0.001,
+      label:'Stock area', unit:'mm²', value:110, abs:0, discrete:'ten-square-mm',
       slips:[
         {value:80,feedback:'This clears the stress limit only. Both segments share the total extension budget.'},
         {value:100,feedback:'This rounds the continuous extension bound down. Check the total at this size.'},

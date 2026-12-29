@@ -40,10 +40,10 @@ export default {
       prompt:'Two powered tendons pull on the same small eye. The first exerts F = (180, −240, 0) N. The second pulls toward a point whose displacement from the eye is (−3, 4, 12) m. Its tension can be chosen freely but cannot be negative. Which setting minimizes the magnitude of the resultant on the eye?',
       correct:1,
       options:[
-        {text:'Zero tension, counting the second pull’s upward component.',feedback:'The horizontal projection opposes the first force. A small increase in tension initially reduces the total magnitude.'},
-        {text:'1500/13 N, leaving a resultant perpendicular to the second tendon.',feedback:'Cancel the component along the allowable direction. The perpendicular remainder is unaffected by tension.'},
-        {text:'300 N, equal to the magnitude of the first pull.',feedback:'Equal magnitudes cancel only if the directions are opposite. The tendons here are oblique.'},
-        {text:'780 N, eliminating both x and y components.',feedback:'Canceling horizontal force alone leaves a large vertical component. The objective is the full magnitude.'},
+        {text:'0 N',feedback:'The horizontal projection opposes the first force. A small increase in tension initially reduces the total magnitude.'},
+        {text:'1500/13 N',feedback:'Cancel the component along the allowable direction. The perpendicular remainder is unaffected by tension.'},
+        {text:'300 N',feedback:'Equal magnitudes cancel only if the directions are opposite. The tendons here are oblique.'},
+        {text:'780 N',feedback:'Canceling horizontal force alone leaves a large vertical component. The objective is the full magnitude.'},
       ],
       hint:'Split the first force into components parallel and perpendicular to the adjustable pull. Which component can the adjustment change?',
       solution:[
@@ -172,10 +172,10 @@ export default {
       prompt:'A straight beam has a pin at the left end and vertical reactions from rollers at midspan and the right end. All contacts stay active. A known vertical force acts at a known point between the pin and midspan. What further information permits a unique split of vertical reactions?',
       correct:2,
       options:[
-        {text:'A moment balance about each of the three supports.',feedback:'For parallel reactions, shifting the moment center adds only a multiple of vertical force balance.'},
-        {text:'Horizontal force balance written separately at both ends.',feedback:'The pin supplies the only horizontal reaction. Its value already follows from whole-body equilibrium.'},
-        {text:'Member flexibility and compatibility with support movements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
-        {text:'A replacement of the given vertical load by an equivalent force at midspan.',feedback:'An arbitrary move changes the applied moment. Matching the original moment would still leave the same redundancy.'},
+        {text:'Use three moment balances, one about each support.',feedback:'For parallel reactions, shifting the moment center adds only a multiple of vertical force balance.'},
+        {text:'Write separate horizontal force balances at the two ends.',feedback:'The pin supplies the only horizontal reaction. Its value already follows from whole-body equilibrium.'},
+        {text:'Relate beam flexure to the prescribed support displacements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
+        {text:'Move the given vertical force to midspan and solve the revised balance.',feedback:'An arbitrary move changes the applied moment. Matching the original moment would still leave the same redundancy.'},
       ],
       hint:'Count independent vertical force and moment equations. Then ask what prevents an arbitrary redistribution of reaction among the three points.',
       solution:[
@@ -284,10 +284,10 @@ export default {
       prompt:'A section through a pin-jointed planar truss crosses three loaded bars whose distinct axes all pass through the same point P. All other forces acting on the retained free body are known. Assume the truss itself is stable and the known forces are consistent. Can the three signed bar forces be found from this one free body alone?',
       correct:2,
       options:[
-        {text:'Yes. The moment equation about P determines one force immediately.',feedback:'Every cut force passes through P. Its moment there vanishes.'},
-        {text:'Yes. Moments about three different points necessarily give independent equations in the three bar forces.',feedback:'Concurrency makes one combination of all planar equilibrium equations independent of the unknowns. Changing centers cannot restore that lost information.'},
-        {text:'No. Only two balances independently involve the three forces.',feedback:'The moment about P checks the known loads. The remaining two component balances cannot determine three independent bar forces.'},
-        {text:'No. Concurrency proves that the complete truss is a mechanism.',feedback:'This finding concerns one free-body choice. The rest of the truss can supply additional equations.'},
+        {text:'Yes. Moments about P determine one of the cut forces.',feedback:'Every cut force passes through P. Its moment there vanishes.'},
+        {text:'Yes. Three distinct moment centers give three independent equations.',feedback:'Concurrency makes one combination of all planar equilibrium equations independent of the unknowns. Changing centers cannot restore that lost information.'},
+        {text:'No. The equations for these three cut forces have rank two.',feedback:'The moment about P checks the known loads. The remaining two component balances cannot determine three independent bar forces.'},
+        {text:'No. This concurrency makes the entire truss a mechanism.',feedback:'This finding concerns one free-body choice. The rest of the truss can supply additional equations.'},
       ],
       hint:'Draw extensions of all three cut lines. List the unknowns appearing in each planar equilibrium equation when P is the moment center.',
       solution:[

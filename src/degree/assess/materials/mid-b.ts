@@ -107,10 +107,10 @@ export default {
       prompt:'A transformation chart records 5% and 95% transformed at 2 and 18 s during an isothermal hold at 570 °C. A different trace passes through 570 °C six seconds after continuous cooling starts at the same initial austenite condition. Which conclusion follows from these data alone?',
       correct:0,
       options:[
-        {text:'The hold data leave the continuously cooled fraction undetermined.',feedback:'The fraction depends on the temperature history. A time measured at a fixed temperature does not describe that path.'},
-        {text:'The continuous trace is 50% transformed at that point.',feedback:'Six seconds is the log-time midpoint of this hold interval. That position does not determine the transformed fraction even during a hold.'},
-        {text:'The continuous trace lies between 5% and 95% there.',feedback:'Those limits describe a specimen held at 570 °C, whereas the other specimen reaches the temperature at six seconds.'},
-        {text:'Transformation begins two seconds after the trace crosses 570 °C.',feedback:'The specimen continues to cool after the crossing. The induction time recorded at constant temperature need not apply.'},
+        {text:'The hold timings leave the fraction at the crossing undetermined.',feedback:'The fraction depends on the temperature history. A time measured at a fixed temperature does not describe that path.'},
+        {text:'At six seconds the log-time midpoint gives 50% transformation during cooling.',feedback:'Six seconds is the log-time midpoint of this hold interval. That position does not determine the transformed fraction even during a hold.'},
+        {text:'At the crossing, the two hold readings bound the fraction between 5% and 95%.',feedback:'Those limits describe a specimen held at 570 °C, whereas the other specimen reaches the temperature at six seconds.'},
+        {text:'At the crossing, a two-second delay begins before transformation can start.',feedback:'The specimen continues to cool after the crossing. The induction time recorded at constant temperature need not apply.'},
       ],
       hint:'Identify what starts each clock and what happens to temperature after it starts.',
       solution:[
@@ -139,10 +139,10 @@ export default {
       prompt:'The same indexed diffraction peak from a cubic phase shifts from 2θ = 46.0° to 45.8° after a specimen is heated under load. Wavelength and instrument calibration stay fixed. The specimen can expand thermally. What does this measurement establish?',
       correct:2,
       options:[
-        {text:'The lattice spacing fell along the scattering direction.',feedback:'The decrease in angle reduces its sine. The spacing must increase at fixed order and wavelength.'},
-        {text:'The axial stress must have increased in tension.',feedback:'A thermal expansion could also increase the spacing. The measurement direction and reference state matter.'},
-        {text:'The sampled spacing increased for a still undetermined reason.',feedback:'Bragg’s relation fixes the direction of change. A stress-free spacing at the same temperature would help separate the contributions.'},
-        {text:'The cubic unit cell grew equally along all three axes.',feedback:'One spacing is a directional observation. Applied load can distort a previously cubic lattice.'},
+        {text:'The spacing sampled along the scattering direction decreased.',feedback:'The decrease in angle reduces its sine. The spacing must increase at fixed order and wavelength.'},
+        {text:'Axial tensile stress increased during the measurement.',feedback:'A thermal expansion could also increase the spacing. The measurement direction and reference state matter.'},
+        {text:'The spacing sampled along the scattering direction increased.',feedback:'Bragg’s relation fixes the direction of change. A stress-free spacing at the same temperature would help separate the contributions.'},
+        {text:'The cell expanded by the same fraction along all three axes.',feedback:'One spacing is a directional observation. Applied load can distort a previously cubic lattice.'},
       ],
       hint:'Compare the sines of the two Bragg angles. Then identify everything that might change the spacing.',
       solution:[

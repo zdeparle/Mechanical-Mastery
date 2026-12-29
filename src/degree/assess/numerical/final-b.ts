@@ -11,10 +11,10 @@ export default {
       math:String.raw`E(h)=Ah^2+B/h,\quad h>0`,
       correct:2,
       options:[
-        {text:'The smallest representable positive spacing',feedback:'The measurement term becomes unbounded as h approaches zero.'},
-        {text:'The spacing where truncation and measurement contributions are exactly equal',feedback:'Balancing the terms estimates the scale. Their slopes differ, so the minimizing spacing has unequal contributions.'},
-        {text:'The spacing where the measurement contribution is twice the truncation contribution',feedback:'Stationarity gives 2Ah = B/h². Multiplying by h gives this relation.'},
-        {text:'The largest spacing within the recorded time series',feedback:'The truncation term grows quadratically. Large spacing can erase the desired local behavior.'},
+        {text:'Take the smallest representable positive h.',feedback:'The measurement term becomes unbounded as h approaches zero.'},
+        {text:'Choose h so that B/h equals Ah².',feedback:'Balancing the terms estimates the scale. Their slopes differ, so the minimizing spacing has unequal contributions.'},
+        {text:'Choose h so that B/h equals 2Ah².',feedback:'Stationarity gives 2Ah = B/h². Multiplying by h gives this relation.'},
+        {text:'Take the largest h in the available record.',feedback:'The truncation term grows quadratically. Large spacing can erase the desired local behavior.'},
       ],
       hint:'Compare the derivatives of the two contributions with respect to h. Equal values need not imply equal and opposite slopes.',
       solution:[
@@ -93,10 +93,10 @@ export default {
       prompt:'A square matrix passed a partial-pivoting factorization yesterday. Today one physical constraint has changed a coefficient in a single row but the right-hand side is unchanged. Which procedure checks a proposed current solution against the current problem?',
       correct:1,
       options:[
-        {text:'Reuse the old triangular factors with no correction because the right-hand side is unchanged.',feedback:'Those factors represent the old operator. A changed row can alter the solution even when the load stays fixed.'},
-        {text:'Account for the changed coefficient in the solve and test the residual using the revised matrix.',feedback:'A fresh factorization or a valid update must represent the new row. The revised residual tests the requested equations.'},
-        {text:'Verify only the old factor residual because pivoting controls roundoff.',feedback:'Numerical stability of the old factorization does not establish agreement with a different mathematical system.'},
-        {text:'Permute the solution components until the old residual is smallest.',feedback:'Reordering variables cannot generally implement an arbitrary change to one coefficient.'},
+        {text:'Use the previous factors to solve for today’s unchanged load.',feedback:'Those factors represent the old operator. A changed row can alter the solution even when the load stays fixed.'},
+        {text:'Check the updated solution’s residual in today’s equations.',feedback:'A fresh factorization or a valid update must represent the new row. The revised residual tests the requested equations.'},
+        {text:'Check the residual in yesterday’s pivoted system for roundoff.',feedback:'Numerical stability of the old factorization does not establish agreement with a different mathematical system.'},
+        {text:'Permute today’s unknowns to minimize yesterday’s residual.',feedback:'Reordering variables cannot generally implement an arbitrary change to one coefficient.'},
       ],
       hint:'Identify which equations each factorization represents. A residual is meaningful only with its corresponding matrix and right-hand side.',
       solution:[
@@ -175,7 +175,7 @@ export default {
       kind:'number',
       prompt:'A design parameter z must lie in [0, 10]. Take one projected gradient step from z = 8 with step length 0.50 for the displayed objective. Projection means clipping only the proposed new point to the feasible interval. Return the new feasible z.',
       math:String.raw`J(z)=2(z-3)^2+1`,
-      label:'New feasible point', unit:'', value:0, abs:0.0001,
+      label:'New feasible point', unit:'', value:0, abs:0,
       slips:[
         {value:-2,feedback:'This is the unconstrained trial. Project it onto the allowed interval.'},
         {value:3,feedback:'This is the exact optimizer. A single specified gradient step need not land there.'},
@@ -209,10 +209,10 @@ export default {
       prompt:'A derivative study gives successive estimates 4.10, 3.90, 4.04 and 3.91 when the spacing is halved repeatedly. A proposed summary applies the usual second-order Richardson formula to the last two values and labels the result verified to six digits. What is the strongest response?',
       correct:1,
       options:[
-        {text:'The claim follows because the leading error of a centered rule scales with the square of spacing.',feedback:'Formal order is an asymptotic statement under regularity and resolution assumptions. It does not guarantee an error ratio at finite steps.'},
-        {text:'Test for noise because the changes alternate with little reduction.',feedback:'A single leading term proportional to positive h² would give successive changes of consistent sign and a factor near four.'},
-        {text:'The oscillation proves that the exact derivative is the mean of the last two estimates.',feedback:'Alternating errors need not have equal magnitudes or a common center. The mean has no such guarantee.'},
-        {text:'Halving the grid spacing again improves the estimate.',feedback:'Noise and roundoff can grow after division by a smaller step. The observed trend already warrants caution.'},
+        {text:'Certify the extrapolation using the formal order of the centered rule.',feedback:'Formal order is an asymptotic statement under regularity and resolution assumptions. It does not guarantee an error ratio at finite steps.'},
+        {text:'Test for noise given the alternating changes of similar magnitude.',feedback:'A single leading term proportional to positive h² would give successive changes of consistent sign and a factor near four.'},
+        {text:'Use the last pair’s mean as the exact derivative because the changes alternate.',feedback:'Alternating errors need not have equal magnitudes or a common center. The mean has no such guarantee.'},
+        {text:'Treat another halving as an improvement in derivative accuracy.',feedback:'Noise and roundoff can grow after division by a smaller step. The observed trend already warrants caution.'},
       ],
       hint:'Compute the three signed changes. Compare their pattern with what a single leading term proportional to h² would imply.',
       solution:[
@@ -325,10 +325,10 @@ export default {
       prompt:'A solver minimizes a smooth scalar cost on the closed interval [2, 6]. It reports an interior stationary point z = 4 with zero derivative. The cost is strictly concave throughout the interval. What verification is decisive for the global minimum?',
       correct:2,
       options:[
-        {text:'Accept on the zero-gradient test.',feedback:'For a strictly concave cost, an interior stationary point is a maximum.'},
-        {text:'Take one smaller Newton step from the stationary point and stop if it is unchanged.',feedback:'At zero gradient the unconstrained Newton step can be zero at a maximum. That stopping test cannot classify it.'},
-        {text:'Evaluate the two endpoints and choose the smaller cost, retaining both if tied.',feedback:'A strictly concave function lies above its endpoint chord at every interior point. An endpoint therefore minimizes it.'},
-        {text:'Choose the endpoint closest to the stationary point in parameter distance.',feedback:'Both endpoints here are equally distant and the cost need not be symmetric. Cost values establish the ranking.'},
+        {text:'Accept 4 because the cost derivative vanishes there.',feedback:'For a strictly concave cost, an interior stationary point is a maximum.'},
+        {text:'Try a damped Newton step at 4 and accept if it stays there.',feedback:'At zero gradient the unconstrained Newton step can be zero at a maximum. That stopping test cannot classify it.'},
+        {text:'Compare the two endpoint costs and retain both points if tied.',feedback:'A strictly concave function lies above its endpoint chord at every interior point. An endpoint therefore minimizes it.'},
+        {text:'Choose by distance to 4 and keep the two equally near endpoints.',feedback:'Both endpoints here are equally distant and the cost need not be symmetric. Cost values establish the ranking.'},
       ],
       hint:'Use the defining chord inequality of concavity. Compare every interior point with a weighted combination of the two boundary values.',
       solution:[

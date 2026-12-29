@@ -9,10 +9,10 @@ export default {
       prompt:'A generator supplies 240 kW net electricity and 360 kW of recoverable heat from 800 kW fuel input. During a test, 150 kW of the heat meets a water demand. The remaining stream is at 65 °C and cannot meet the only other demand at 95 °C without added equipment. No storage is present. What useful first-law efficiency may the report credit?',
       correct:1,
       options:[
-        {text:'75%, using all recoverable thermal energy.',feedback:'The unused heat is available at a temperature too low for the remaining demand.'},
-        {text:'48.75%, using net electricity and the 150 kW matched heat.',feedback:'The two useful products total 390 kW on the common 800 kW fuel basis.'},
-        {text:'30%, using net electricity only.',feedback:'The test identifies a real 150 kW thermal service that the combined plant also supplies.'},
-        {text:'56.25%, using electricity and the 210 kW unmatched heat.',feedback:'The unserved heat is a rejected portion rather than useful delivery.'},
+        {text:'75.00%',feedback:'The unused heat is available at a temperature too low for the remaining demand.'},
+        {text:'48.75%',feedback:'The two useful products total 390 kW on the common 800 kW fuel basis.'},
+        {text:'30.00%',feedback:'The test identifies a real 150 kW thermal service that the combined plant also supplies.'},
+        {text:'56.25%',feedback:'The unserved heat is a rejected portion rather than useful delivery.'},
       ],
       hint:'Mark each output with the service actually satisfied during the test.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'Two moist-air streams arrive with equal total moist-air mass flow but different humidity ratios w₁ and w₂, each in kg water per kg dry air. No condensation occurs. How should their humidity ratios be weighted to obtain the outlet value?',
       correct:3,
       options:[
-        {text:'Equally, using the total moist flow rates.',feedback:'The ratios refer to dry-air mass. Equal moist flow does not mean equal dry flow.'},
-        {text:'In proportion to the two water-vapor mass rates.',feedback:'This counts the water content twice in the numerator and uses the wrong basis.'},
-        {text:'Using the inlet relative humidities as weights.',feedback:'Relative humidity depends on saturation conditions and is not a mass flow.'},
-        {text:'In proportion to 1/(1 + w) for each stream.',feedback:'The dry-air portion of each total stream supplies the correct weight.'},
+        {text:'Use equal weights for both moist streams.',feedback:'The ratios refer to dry-air mass. Equal moist flow does not mean equal dry flow.'},
+        {text:'Use weights proportional to water vapor flow.',feedback:'This counts the water content twice in the numerator and uses the wrong basis.'},
+        {text:'Use weights proportional to inlet relative humidity.',feedback:'Relative humidity depends on saturation conditions and is not a mass flow.'},
+        {text:'Use weights proportional to 1/(1 + w).',feedback:'The dry-air portion of each total stream supplies the correct weight.'},
       ],
       hint:'Write each moist mass rate as dry air plus associated water vapor.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A steady insulated turbine is reversible. The working fluid loses physical exergy between inlet and outlet while the shaft delivers work. Ignore changes of kinetic and potential energy. What is the relation between fluid exergy decrease, work and internal destruction?',
       correct:0,
       options:[
-        {text:'The exergy decrease equals delivered shaft work and destruction is zero.',feedback:'The reversible insulated turbine generates no entropy. Work transports the exergy away.'},
-        {text:'The full exergy decrease is destroyed because fluid pressure falls.',feedback:'Useful work is an exergy transfer out of the control volume. A pressure decrease can occur in a reversible expansion.'},
-        {text:'Shaft work is zero because exergy is conserved in reversible operation.',feedback:'A reversible steady balance includes both the material streams and shaft work.'},
-        {text:'The decrease equals work plus an unavoidable positive destruction term for any turbine.',feedback:'Positive destruction requires entropy generation, which the idealized reversible case excludes.'},
+        {text:'The fluid decrease equals shaft work, with zero internal destruction.',feedback:'The reversible insulated turbine generates no entropy. Work transports the exergy away.'},
+        {text:'The fluid decrease counts as destruction despite the shaft output.',feedback:'Useful work is an exergy transfer out of the control volume. A pressure decrease can occur in a reversible expansion.'},
+        {text:'Reversibility makes the shaft transfer zero and conserves fluid exergy.',feedback:'A reversible steady balance includes both the material streams and shaft work.'},
+        {text:'The fluid decrease covers shaft work plus positive internal destruction.',feedback:'Positive destruction requires entropy generation, which the idealized reversible case excludes.'},
       ],
       hint:'Distinguish exergy leaving through a useful transfer from exergy removed by irreversibility.',
       solution:[
@@ -202,10 +202,10 @@ export default {
       prompt:'A steady adiabatic turbine has inlet h = 1280 kJ/kg and isentropic outlet h = 760 kJ/kg at the specified discharge pressure. Isentropic efficiency is 0.85 and changes in speed and height are negligible. Which actual outlet enthalpy and interpretation are consistent?',
       correct:1,
       options:[
-        {text:'668.2 kJ/kg, using the ideal drop divided by 0.85.',feedback:'For a turbine the actual drop is smaller than the ideal drop at the same outlet pressure.'},
-        {text:'838 kJ/kg, because 85% of the ideal drop becomes shaft work.',feedback:'The actual work is 0.85 × 520 = 442 kJ/kg, leaving 838 kJ/kg at discharge.'},
-        {text:'646 kJ/kg, because each outlet enthalpy scales with efficiency.',feedback:'Efficiency applies to differences of enthalpy and cannot depend on the chosen property datum.'},
-        {text:'760 kJ/kg, because matching the discharge pressure fixes the enthalpy.',feedback:'At a common pressure the actual and ideal entropies and enthalpies may differ.'},
+        {text:'668.2 kJ/kg, dividing the isentropic drop by 0.85.',feedback:'For a turbine the actual drop is smaller than the ideal drop at the same outlet pressure.'},
+        {text:'838.0 kJ/kg, multiplying the isentropic drop by 0.85.',feedback:'The actual work is 0.85 × 520 = 442 kJ/kg, leaving 838 kJ/kg at discharge.'},
+        {text:'646.0 kJ/kg, multiplying the isentropic outlet value by 0.85.',feedback:'Efficiency applies to differences of enthalpy and cannot depend on the chosen property datum.'},
+        {text:'760.0 kJ/kg, matching the isentropic outlet value at that pressure.',feedback:'At a common pressure the actual and ideal entropies and enthalpies may differ.'},
       ],
       hint:'Apply the efficiency definition to work output rather than to an isolated property value.',
       solution:[
@@ -250,10 +250,10 @@ export default {
       prompt:'A fully charged tank has 400 kW·h of usable stored heat, a delivery rate cap of 90 kW and lossless discharge. A process needs an extra 150 kW for 90 minutes. No other loads occur and no charging is allowed during the peak. What minimum constant backup capacity is required?',
       correct:0,
       options:[
-        {text:'60 kW, since the delivery limit binds during the peak.',feedback:'The tank can contribute 90 kW throughout this interval and still retain energy.'},
-        {text:'0 kW, because the requested energy is below 400 kW·h.',feedback:'The energy inventory is adequate but it cannot cross the output interface quickly enough.'},
-        {text:'90 kW, because that is the rated discharge.',feedback:'This is the tank contribution. The remaining requirement is the difference from 150 kW.'},
-        {text:'150 kW, because the tank cannot cover the peak by itself.',feedback:'Partial discharge still reduces the power demanded from backup.'},
+        {text:'60 kW',feedback:'The tank can contribute 90 kW throughout this interval and still retain energy.'},
+        {text:'0 kW',feedback:'The energy inventory is adequate but it cannot cross the output interface quickly enough.'},
+        {text:'90 kW',feedback:'This is the tank contribution. The remaining requirement is the difference from 150 kW.'},
+        {text:'150 kW',feedback:'Partial discharge still reduces the power demanded from backup.'},
       ],
       hint:'Test rate and energy feasibility separately for the 1.5-hour block.',
       solution:[
@@ -282,10 +282,10 @@ export default {
       prompt:'A cold-room evaporator discharges refrigerant at 390 kJ/kg. An uninsulated suction line outside the room raises it to 400 kJ/kg at the compressor. Liquid throttles isenthalpically into the evaporator at 240 kJ/kg. The refrigerant rate is 0.20 kg/s. Which quantity describes the useful room cooling?',
       correct:3,
       options:[
-        {text:'32 kW, using compressor inlet enthalpy.',feedback:'This includes 2 kW gained from the outside suction line.'},
-        {text:'2 kW, using the suction-line heat gain.',feedback:'The room load is the enthalpy gain across the evaporator itself.'},
-        {text:'78 kW, using the full evaporator exit enthalpy rate.',feedback:'Enthalpy has a reference datum. Thermal transfer uses an inlet-to-outlet difference.'},
-        {text:'30 kW, using only the enthalpy rise in the room.',feedback:'The evaporator gain is 150 kJ/kg at 0.20 kg/s. The subsequent warming occurs outside.'},
+        {text:'32 kW from the rise through the evaporator and suction line.',feedback:'This includes 2 kW gained from the outside suction line.'},
+        {text:'2 kW from the rise across the external suction line.',feedback:'The room load is the enthalpy gain across the evaporator itself.'},
+        {text:'78 kW from the enthalpy flow leaving the evaporator.',feedback:'Enthalpy has a reference datum. Thermal transfer uses an inlet-to-outlet difference.'},
+        {text:'30 kW from the inlet-to-outlet rise across the evaporator.',feedback:'The evaporator gain is 150 kJ/kg at 0.20 kg/s. The subsequent warming occurs outside.'},
       ],
       hint:'Place a boundary around only the space the machine is paid to cool.',
       solution:[

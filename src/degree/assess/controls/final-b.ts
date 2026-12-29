@@ -10,10 +10,10 @@ export default {
       math:String.raw`C(s)=\frac{1+s/2}{1+s/18}`,
       correct:1,
       options:[
-        {text:'Lag with DC gain nine and high-frequency magnitude one',feedback:'The pole has the higher corner frequency and the normalization gives C(0) = 1.'},
-        {text:'Lead with unity DC gain and high-frequency magnitude nine',feedback:'The zero comes first. Its phase contribution exceeds the pole lag at every finite positive frequency.'},
-        {text:'Lead with unity magnitude at every frequency',feedback:'A frequency-dependent magnitude increase accompanies the phase change in this network.'},
-        {text:'Lag with DC gain one and high-frequency magnitude one ninth',feedback:'The normalized zero frequency is smaller than the pole frequency. Their ratio enters inversely at high frequency.'},
+        {text:'Lag with DC gain 1 and high-frequency magnitude 9',feedback:'The upper corner belongs to the pole. Compare the two phase angles at a frequency between the corners.'},
+        {text:'Lead with DC gain 1 and high-frequency magnitude 9',feedback:'The zero comes first. Its phase contribution exceeds the pole lag at every finite positive frequency.'},
+        {text:'Lead with DC gain 1 and high-frequency magnitude 1/9',feedback:'The zero comes first, giving the correct phase sign. At high frequency divide the two leading terms, (s/2) and (s/18).'},
+        {text:'Lag with DC gain 1 and high-frequency magnitude 1/9',feedback:'The normalized zero frequency is smaller than the pole frequency. Their ratio enters inversely at high frequency.'},
       ],
       hint:'Take the two magnitude limits and compare the arctangent terms.',
       solution:[
@@ -59,10 +59,10 @@ export default {
       math:String.raw`A=\begin{bmatrix}-2&0\\0&-5\end{bmatrix},\qquad B=\begin{bmatrix}1\\0\end{bmatrix}`,
       correct:0,
       options:[
-        {text:'The unactuated second mode fixes a pole at −5.',feedback:'The second row of A − BK is unchanged. The first row can acquire a coupling, but the matrix remains upper triangular.'},
-        {text:'Both poles are assignable because both open-loop modes are stable.',feedback:'Stability does not imply reachability. The second component of B is zero and there is no state coupling into that equation.'},
-        {text:'Only the pole at −2 is fixed because it is the slow pole.',feedback:'The input acts directly on the first coordinate. Pole location alone does not determine reachability.'},
-        {text:'Any nonzero second feedback gain makes the system reachable.',feedback:'Measuring an unforced coordinate and feeding it into the first equation cannot create an input in the second equation.'},
+        {text:'The pole at −5 stays fixed and the pole at −2 can move.',feedback:'The second row of A − BK is unchanged. The first row can acquire a coupling, but the matrix remains upper triangular.'},
+        {text:'Both poles can move independently through the two feedback gains.',feedback:'There are two gains, but the second row of A − BK is independent of both. Check the diagonal of the triangular matrix.'},
+        {text:'The pole at −2 stays fixed and the pole at −5 can move.',feedback:'The input acts directly on the first coordinate. Pole location alone does not determine reachability.'},
+        {text:'The two poles must shift by the same amount under feedback.',feedback:'One gain changes a diagonal entry and the other changes a coupling term. Only the diagonal entries set the roots of this triangular matrix.'},
       ],
       hint:'Write A − BK with two symbolic gains and inspect its diagonal.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       math:String.raw`\begin{array}{c|ccc}& e_{\rm ext}\ (\mathrm{mm})&I_{\max}\ (\mathrm A)&\text{clipped}\\\hline A&-0.48&3.9&\text{yes}\\B&+0.50&4.0&\text{no}\end{array}`,
       correct:2,
       options:[
-        {text:'Only A because both numerical peaks are below their ceilings',feedback:'A fails the independently stated no-clipping condition.'},
-        {text:'Neither because a peak exactly at either ceiling is a violation',feedback:'The numerical limits use inclusive inequalities. Equality is permitted.'},
-        {text:'Only B because it meets both inclusive limits without clipping',feedback:'All three criteria are conjunctive. The absence of numerical reserve in B does not violate this particular rule.'},
-        {text:'Both because clipping is harmless below the current ceiling',feedback:'The protocol puts a separate restriction on command clipping.'},
+        {text:'Controller A alone',feedback:'A fails the independently stated no-clipping condition.'},
+        {text:'Neither controller',feedback:'The numerical limits use inclusive inequalities. Equality is permitted.'},
+        {text:'Controller B alone',feedback:'All three criteria are conjunctive. The absence of numerical reserve in B does not violate this particular rule.'},
+        {text:'Both controllers',feedback:'The protocol puts a separate restriction on command clipping.'},
       ],
       hint:'Evaluate each numerical inequality and the logical no-clipping condition independently.',
       solution:[
@@ -255,9 +255,9 @@ export default {
       prompt:'An ideal sampled integrator has update x[k+1] = x[k] + u[k]. At K = 1.2, compare immediate feedback u[k] = −Kx[k] with the same gain applied one sample late as u[k] = −Kx[k−1]. Which statement is correct?',
       correct:3,
       options:[
-        {text:'Both are stable because the same positive gain is used.',feedback:'The one-sample memory changes the order of the dynamics and the allowable gain range.'},
-        {text:'Both are unstable because K exceeds one.',feedback:'Immediate feedback gives −0.2, strictly inside the unit circle.'},
-        {text:'Immediate feedback is unstable while delayed feedback is stable.',feedback:'The product of the two delayed poles is 1.2, incompatible with both being strictly inside the unit circle.'},
+        {text:'Immediate feedback is stable and delayed feedback is stable.',feedback:'The one-sample memory changes the order of the dynamics and the allowable gain range.'},
+        {text:'Immediate feedback is unstable and delayed feedback is unstable.',feedback:'Immediate feedback gives −0.2, strictly inside the unit circle.'},
+        {text:'Immediate feedback is unstable and delayed feedback is stable.',feedback:'The product of the two delayed poles is 1.2, incompatible with both being strictly inside the unit circle.'},
         {text:'Immediate feedback is stable and delayed feedback is unstable.',feedback:'One update has pole −0.2. The delayed pair has magnitude √1.2 greater than one.'},
       ],
       hint:'Insert a trial sequence zᵏ into each recurrence and compare pole magnitudes.',
@@ -306,10 +306,10 @@ export default {
       math:String.raw`\dot x_1=x_2,\qquad\dot x_2=-3x_2+u,\qquad y=x_2`,
       correct:0,
       options:[
-        {text:'Initial position stays hidden unless the sensor changes to x₁.',feedback:'Adding a constant to x₁ leaves the current output unchanged. With position measured, its derivative gives x₂.'},
-        {text:'Both states are observable because integrating the measured speed gives position change.',feedback:'An integral of speed still needs the unknown initial position.'},
-        {text:'Neither state is observable because the sensor measures only one scalar.',feedback:'The second state is measured directly. A scalar record can also reveal multiple states if the dynamics couple them.'},
-        {text:'Increasing observer gain recovers the initial position without any new data.',feedback:'No gain can distinguish trajectories that produce exactly the same output for the same input.'},
+        {text:'The x₂ record gives initial speed alone. The x₁ record gives both states.',feedback:'Adding a constant to x₁ leaves the current output unchanged. With position measured, its derivative gives x₂.'},
+        {text:'The x₂ record gives both states. The x₁ record gives both states.',feedback:'An integral of speed still needs the unknown initial position.'},
+        {text:'The x₂ record gives initial speed alone. The x₁ record gives initial position alone.',feedback:'The position trace also gives its time derivative. In this model that derivative equals speed.'},
+        {text:'The x₂ record gives both states. The x₁ record gives initial position alone.',feedback:'The speed trace misses a constant of integration. A position trace carries the initial value and the initial slope.'},
       ],
       hint:'Consider trajectories differing only by a constant shift of the first state.',
       solution:[

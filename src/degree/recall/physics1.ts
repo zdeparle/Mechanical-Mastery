@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -165,7 +166,7 @@ export default [
   {
     week:"09", anchor:4, objective:"Conserve angular momentum about an axis while keeping a separate account of rotational energy.",
     checks:[
-      numerical("A freely turning fixture has fixed inertia 0.12 kg·m² plus two small 0.50 kg sliders at radius 0.40 m. It spins at +6 rad/s. A symmetric internal mechanism draws the sliders to 0.20 m. Neglect external axial torque and treat the sliders as points. What is the final angular velocity?",
+      numerical("A freely turning fixture has fixed inertia 0.12 kg·m² plus two small 0.50 kg sliders at radius 0.40 m. It spins at +6 rad/s. The sliders move in radial slots fixed to the fixture. An internal mechanism draws both to radius 0.20 m and locks them there. Neglect external axial torque and treat the sliders as points. What is the final angular velocity?",
         "Angular velocity", "rad/s", 10.5, .005,
         "Include the fixture inertia at both radii.", [
           text("Initial inertia is 0.12 + 2(0.50)(0.40)² = 0.28 kg·m². After the move it is 0.16 kg·m²."),
@@ -233,13 +234,13 @@ export default [
           text("A free linear oscillation has a decaying exponential envelope. Equal time intervals give a constant amplitude ratio."),
           text("From 8 to 6 and 6 to 4.5 that ratio is 3/4. The next peak is 4.5 × 3/4 = 3.375 mm."),
         ], "The absolute loss per cycle shrinks as the amplitude decreases."),
-      numerical("A linear underdamped stage rings freely with viscous damping. Two positive crests exactly 3.0 s apart have amplitudes of 18 mm and 4 mm above equilibrium. Find the positive exponential decay rate β in the amplitude factor exp(−βt).",
+      reported(numerical("A linear underdamped stage rings freely with viscous damping. Two positive crests exactly 3.0 s apart have amplitudes of 18 mm and 4 mm above equilibrium. Find the positive exponential decay rate β in the amplitude factor exp(−βt).",
         "Decay rate", "s⁻¹", Math.log(4.5)/3, .0005,
         "Taking the ratio cancels the unknown initial amplitude and phase factor.", [
           text("Positive crests recur at the same phase, so their ratio is 4/18 = exp(−3β)."),
           text("Taking the natural log gives β = ln(18/4)/3 ≈ 0.501 s⁻¹."),
         ], "A little over one and a half decay times pass. The later amplitude is about 22% of the earlier one.",
-        [[Math.log(4.5), "This is the dimensionless logarithm of the amplitude ratio over the entire interval. Divide by the elapsed time."]]),
+        [[Math.log(4.5), "This is the dimensionless logarithm of the amplitude ratio over the entire interval. Divide by the elapsed time."]]),'nonperiodic rate'),
     ]
   },
   {

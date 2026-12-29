@@ -76,10 +76,10 @@ export default {
       prompt:'A nonzero row vector a imposes the constraint ax = 1 on real input vectors. Assume one solution x₀ is known. What exactly describes the reachable set of all solutions?',
       correct:0,
       options:[
-        {text:'It is the translate x₀ + null(a).',feedback:'Adding any homogeneous solution preserves ax = 1. Subtracting x₀ from any solution produces a homogeneous solution.'},
-        {text:'It is the nullspace of a itself.',feedback:'Every null vector produces zero on the right. The specified right side is one.'},
-        {text:'A fixed offset plus a span defines a subspace.',feedback:'The set excludes the zero vector and is not closed under multiplication by zero.'},
-        {text:'It is the span of x₀ together with the nullspace of a.',feedback:'Arbitrary multiples of x₀ change the right-hand side. Its coefficient has to remain one.'},
+        {text:'The translate x₀ + null(a).',feedback:'Adding any homogeneous solution preserves ax = 1. Subtracting x₀ from any solution produces a homogeneous solution.'},
+        {text:'The homogeneous space null(a).',feedback:'Every null vector produces zero on the right. The specified right side is one.'},
+        {text:'A shifted linear subspace closed under sign reversal.',feedback:'A linear subspace must contain the negative of each member. Here −x₀ gives a right side of −1, while the problem requires 1.'},
+        {text:'The linear span of x₀ and null(a).',feedback:'Arbitrary multiples of x₀ change the right-hand side. Its coefficient has to remain one.'},
       ],
       hint:'Subtract a particular solution from another solution and inspect the right-hand side of the new equation.',
       solution:[
@@ -126,10 +126,10 @@ export default {
       math:String.raw`\left[\begin{array}{rrrr|r}1&0&2&0&0\\0&1&-1&0&0\\0&0&0&1&0\\0&0&0&0&1\end{array}\right]`,
       correct:1,
       options:[
-        {text:'The system has one free parameter since column three lacks a pivot.',feedback:'A parameter count describes the solution family only after consistency has been established.'},
-        {text:'There is no solution because the last row requires 0 = 1.',feedback:'The augmented column contains a pivot unsupported by the coefficient columns. No assignments can satisfy that row.'},
-        {text:'There is a unique solution because every row has a pivot.',feedback:'The last pivot belongs to the augmented column. Read the last equation before counting variables.'},
-        {text:'The zero vector satisfies every row because all leading coefficient rows have zero right-hand sides.',feedback:'The zero vector still produces zero in the last row, where the required value is one.'},
+        {text:'One free parameter. The third coefficient column lacks a pivot.',feedback:'A parameter count describes the solution family only after consistency has been established.'},
+        {text:'No solution. The last row requires 0 = 1.',feedback:'The augmented column contains a pivot unsupported by the coefficient columns. No assignments can satisfy that row.'},
+        {text:'One solution. The matrix contains four pivot rows.',feedback:'The last pivot belongs to the augmented column. Read the last equation before counting variables.'},
+        {text:'The zero vector solves the system. The coefficient pivots have zero right sides.',feedback:'The zero vector still produces zero in the last row, where the required value is one.'},
       ],
       hint:'Write one scalar equation for the bottom row. Check whether the augmented column adds a pivot.',
       solution:[
@@ -176,10 +176,10 @@ export default {
       prompt:'A real matrix A has five rows and three columns and has rank two. Two independent left-null vectors u and v both satisfy uᵀb = vᵀb = 0 for a measured b in five dimensions. Does this guarantee that Ax = b is consistent?',
       correct:2,
       options:[
-        {text:'Yes. Rank two calls for two checks.',feedback:'Rank counts attainable output directions. The number of independent forbidden output directions is the row count minus rank.'},
-        {text:'Yes. The left nullspace has dimension one, so either check would suffice.',feedback:'Three minus two gives the input nullity. The left nullspace belongs to the five-dimensional output space.'},
-        {text:'No. A third independent left-null test is missing.',feedback:'The left nullspace has dimension three. Orthogonality to just two of its independent directions can miss another incompatible output component.'},
-        {text:'No. A rank-two matrix cannot attain any nonzero five-component vector.',feedback:'The column space contains a plane of attainable outputs. Some nonzero measurements lie in it.'},
+        {text:'Yes. Rank two requires two independent tests.',feedback:'Rank counts attainable output directions. The number of independent forbidden output directions is the row count minus rank.'},
+        {text:'Yes. The left nullspace has one dimension, so one test suffices.',feedback:'Three minus two gives the input nullity. The left nullspace belongs to the five-dimensional output space.'},
+        {text:'No. A third independent left-null direction still needs testing.',feedback:'The left nullspace has dimension three. Orthogonality to just two of its independent directions can miss another incompatible output component.'},
+        {text:'No. A rank-two matrix cannot produce a nonzero output in five dimensions.',feedback:'The column space contains a plane of attainable outputs. Some nonzero measurements lie in it.'},
       ],
       hint:'Place b in output space. Compute the dimension of the orthogonal complement of the column space before counting consistency checks.',
       solution:[

@@ -142,30 +142,39 @@ export default {
     {
       kind: 'choice',
       prompt:
-        'A rigid closed loop translates at constant velocity entirely inside a spatially uniform, time-independent magnetic field. Its orientation and area remain fixed. What is the total motional emf around the loop?',
-      hint: 'Compare the vector u × B at every point and integrate it along a closed path.',
+        'A rigid rectangular loop of one turn slides right at speed v. Its vertical sides have height h. A sharp vertical boundary separates static fields of magnitude B, out of the page on the left and into it on the right. Half the loop area lies on each side. What emf does this field induce, counting counterclockwise as positive?',
+      hint:
+        'During a short move, which signed flux is lost and which is gained? Treat both strips of swept area separately.',
       options: [
         {
-          text: 'It increases with the distance traveled.',
-          feedback: 'The linked flux stays constant throughout this translation.',
+          text: 'Zero because the signed flux cancels.',
+          feedback:
+            'The two fluxes cancel at one instant. Their sum keeps changing as the loop crosses the boundary.',
         },
         {
-          text: 'It equals B times the full perimeter times speed.',
-          feedback: 'Opposing parts of the loop can produce contributions of opposite sign.',
+          text: '−2Bhv because inward flux grows.',
+          feedback:
+            'Counterclockwise makes outward flux positive. Its signed rate is negative, so Faraday’s minus sign gives positive emf.',
         },
         {
-          text: 'It is zero.',
-          feedback: 'The constant vector u × B dotted into the closed path integrates to zero.',
+          text: '+2Bhv because both edges contribute.',
+          feedback:
+            'The loop loses positive flux and gains negative flux. Both changes drive a counterclockwise emf.',
         },
       ],
       correct: 2,
       solution: [
         {
-          text: 'For this motion the flux is constant, so Faraday’s law also gives zero total emf. A segment may still experience charge separation.',
+          text: 'The positive normal points out of the page. In a short time Δt an area hv Δt leaves the outward field and an equal area enters the inward field.',
+          math: String.raw`\Delta\Phi=-Bhv\,\Delta t-Bhv\,\Delta t`,
+        },
+        {
+          text: 'The signed flux slopes downward even at the instant it crosses zero. The induced emf stays positive and constant while the two vertical sides occupy opposite fields.',
+          math: String.raw`\mathcal E=-\frac{\Delta\Phi}{\Delta t}=+2Bhv`,
         },
       ],
       check:
-        'Partly entering or leaving a field region changes the field overlap and can produce a nonzero emf.',
+        'The magnetic force per unit positive charge points up the right edge and down the left edge. Both directions follow the positive circuit.',
     },
     {
       kind: 'number',

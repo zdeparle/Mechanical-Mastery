@@ -50,12 +50,29 @@ test('all issued two-part exercises open in their own wording with the first che
         if(q.kind==='number'&&t.kind==='number'){
           const {discrete,abs,rel,unit,...liveTask}=t
           const {discrete:prior,abs:a,rel:r,unit:u,...oldTask}=q
-          assert.deepEqual(oldTask,liveTask)
+          const key=old.course+'/'+old.week+'/'+part+'/'+(i+1)
+          const gain=key==='circuits/14/transfer/1'
+          if(gain){
+            assert.equal(q.value,310/23)
+            assert.equal(t.value,q.value)
+            assert.equal(t.label,q.label)
+            assert.equal(t.math,q.math)
+            assert.deepEqual(t.slips,q.slips)
+            assert.equal(t.hint,q.hint)
+            assert.equal(t.abs,0.000005)
+            assert(t.abs<=q.abs)
+          }else assert.deepEqual(oldTask,liveTask)
           if(u!==unit){
-            assert.equal(u,'')
-            assert(['cost units','cost units/year'].includes(unit))
+            const revised:Record<string,string>={'circuits/14/transfer/1':'V/V','fracture/07/main/3':'load cycles','capstone2/14/transfer/2':'score points'}
+            if(revised[key])assert.equal(unit,revised[key])
+            else{
+              assert.equal(u,'')
+              assert(['cost units','cost units/year'].includes(unit))
+            }
           }
-          if(discrete&&!prior){
+          if(gain){
+            assert.deepEqual([prior,r],[discrete,rel])
+          }else if(discrete&&!prior){
             assert.equal(abs,0)
             assert.equal(rel??0,0)
             assert(a>=0&&(r??0)>=0)

@@ -61,7 +61,7 @@ export default {
         {text:'With fixed compression, force scales as d⁴.'},
         {text:'Nominal stress scales as F/d³, leaving a factor of 1.10.'},
       ],check:'A force-limited actuator could fail to reach the original stop with the thicker wire.'},
-    {kind:'number',label:'Active turns',unit:'count',value:6,abs:0.005,slips:[
+    {kind:'number',label:'Active turns',unit:'active turns',value:6,abs:0.005,slips:[
         {value:8,feedback:'Eight might represent a total turn count if two end turns are inactive.'},
       ],prompt:'Choose the ideal active turn count for 3 mm wire wound to a 30 mm mean diameter. Require 5 N/mm with G = 80 GPa.',hint:'Move the active count to the left side of the rate equation.',
       solution:[

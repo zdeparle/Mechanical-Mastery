@@ -74,10 +74,10 @@ export default {
       prompt:'A plane wave in vacuum strikes two equal-area targets normally under the same nonzero irradiance. One absorbs it completely and one reflects it specularly without loss. Ignore reradiation. How do time-averaged force and energy deposition compare?',
       correct:3,
       options:[
-        {text:'Both experience the same force because both intercept the same power.',feedback:'The outgoing wave from the mirror carries momentum in the reverse direction. Its reversal changes the target force.'},
-        {text:'The absorber experiences twice the force because it receives more energy.',feedback:'Net energy deposition and change in wave momentum need not be proportional when reflection reverses direction.'},
-        {text:'The reflector experiences no force because it absorbs no power.',feedback:'A stationary mirror can reverse light momentum without requiring mechanical work through a displacement.'},
-        {text:'The mirror feels twice the force while the absorber takes more energy.',feedback:'Absorption removes the incident momentum flux. Ideal reflection reverses it and deposits negligible energy in a stationary target.'},
+        {text:'The forces match. The absorber takes up more energy.',feedback:'The outgoing wave from the mirror carries momentum in the reverse direction. Its reversal changes the target force.'},
+        {text:'The absorber feels twice the force and takes up more energy.',feedback:'Net energy deposition and change in wave momentum need not be proportional when reflection reverses direction.'},
+        {text:'The mirror takes up no energy and feels no force.',feedback:'A stationary mirror can reverse light momentum without requiring mechanical work through a displacement.'},
+        {text:'The mirror feels twice the force. The absorber takes up more energy.',feedback:'Absorption removes the incident momentum flux. Ideal reflection reverses it and deposits negligible energy in a stationary target.'},
       ],
       hint:'Compare incoming and outgoing momentum per unit time. Consider the target energy balance separately.',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'A static planar field has Ex = 4y and Ey = x throughout 0 ≤ x ≤ 1 and 0 ≤ y ≤ 1, with positions in meters and fields in V/m. Is a single-valued electrostatic potential possible?',
       correct:0,
       options:[
-        {text:'No. Coordinate paths from (0, 0) to (1, 1) give different integrals.',feedback:'Moving along x and then y gives 1 V of field integral. Reversing the path order gives 4 V.'},
-        {text:'Yes. Each component is linear, so integrating separately must give a common potential.',feedback:'The mixed derivative test fails. The derivative of Ex with respect to y differs from that of Ey with respect to x.'},
-        {text:'Yes. Since the divergence vanishes, every closed circulation vanishes.',feedback:'Divergence addresses enclosed flux. Electrostatic path independence requires zero curl.'},
-        {text:'No. An electric field must have nonzero divergence everywhere.',feedback:'Charge-free regions can support electrostatic fields with zero divergence. The problem lies in the circulation of this particular fit.'},
+        {text:'No. The two paths along the edges from (0, 0) to (1, 1) give different integrals.',feedback:'Integrate from (0, 0) to (1, 1). Going along x first gives a field integral of 1 V. Going along y first gives 4 V.'},
+        {text:'Yes. The linear components integrate to a common potential.',feedback:'The mixed derivative test fails. The derivative of Ex with respect to y differs from that of Ey with respect to x.'},
+        {text:'Yes. The vanishing divergence implies zero circulation.',feedback:'Divergence addresses enclosed flux. Electrostatic path independence requires zero curl.'},
+        {text:'No. An electrostatic field requires nonzero divergence throughout.',feedback:'Charge-free regions can support electrostatic fields with zero divergence. The problem lies in the circulation of this particular fit.'},
       ],
       hint:'Take a unit step along each coordinate in turn. Then repeat the integral with the order of the two legs reversed.',
       solution:[
@@ -284,10 +284,10 @@ export default {
       prompt:'A rigid rectangular wire loop translates at constant velocity entirely inside a uniform static magnetic field. Area and orientation stay fixed. Which statement about motional emf holds for every translation direction and loop orientation?',
       correct:1,
       options:[
-        {text:'Motion of all four sides gives a nonzero loop emf.',feedback:'Each side can contribute, but the circulation of a constant vector around a closed path vanishes.'},
-        {text:'It is zero around the loop even if some sides contribute.',feedback:'The oriented flux is constant and opposite line elements cancel in the loop integral of v × B.'},
-        {text:'It equals twice the motional emf of the leading edge.',feedback:'The trailing edge has the opposite oriented line element. Its contribution cancels the leading-edge term for uniform translation.'},
-        {text:'It is zero only when velocity is parallel to the magnetic field.',feedback:'Parallel velocity is sufficient for every local contribution to vanish. Opposing contributions can also cancel for other orientations.'},
+        {text:'The moving sides combine to produce a nonzero total emf.',feedback:'Each side can contribute, but the circulation of a constant vector around a closed path vanishes.'},
+        {text:'The side contributions cancel around the closed loop.',feedback:'The oriented flux is constant and opposite line elements cancel in the loop integral of v × B.'},
+        {text:'Opposite sides add to twice the emf of the leading side.',feedback:'The trailing edge has the opposite oriented line element. Its contribution cancels the leading-edge term for uniform translation.'},
+        {text:'Cancellation requires motion parallel to the field.',feedback:'Parallel velocity is sufficient for every local contribution to vanish. Opposing contributions can also cancel for other orientations.'},
       ],
       hint:'The loop velocity and magnetic field have the same values everywhere along the contour. Factor their cross product out of the line integral.',
       solution:[

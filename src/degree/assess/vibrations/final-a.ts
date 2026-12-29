@@ -125,10 +125,10 @@ export default {
       math:String.raw`x_{j+1}=[2-(\omega h)^2]x_j-x_{j-1}`,
       correct:0,
       options:[
-        {text:'The discrete phase advance is π/3 radians, larger than the exact one radian.',feedback:'The root angle has cosine 1/2, giving a positive phase lead.'},
-        {text:'Both advances are one radian because the numerical amplitude remains bounded.',feedback:'Unit magnitude controls growth. It does not determine the phase of a root.'},
-        {text:'The numerical advance is smaller because the method dissipates energy at this step.',feedback:'Both roots have unit modulus. The initial phase error follows from their argument.'},
-        {text:'The method is unstable because the recurrence has a negative coefficient.',feedback:'Root magnitude, rather than a single coefficient sign, determines growth for this linear recurrence.'},
+        {text:'The advance is π/3 radians per step, so the numerical solution leads.',feedback:'The root angle has cosine 1/2, giving a positive phase lead.'},
+        {text:'The advance is 1 radian per step, so the two solutions stay in phase.',feedback:'Unit magnitude controls growth. It does not determine the phase of a root.'},
+        {text:'The advance is π/4 radians per step, so the numerical solution lags.',feedback:'At π/4 the cosine is √2/2. Substitution into the recurrence would require a coefficient of √2 on xⱼ.'},
+        {text:'The advance is 2π/3 radians per step, so the numerical solution leads.',feedback:'A phase of 2π/3 gives a negative cosine. Check the sign of the coefficient on xⱼ.'},
       ],
       hint:'Insert a trial sequence exp(ijψ) and add the forward and backward phase factors.',
       solution:[
@@ -157,10 +157,10 @@ export default {
       prompt:'A symmetric two-support drive has mode φ = (1, −1) at 72 Hz. The only applied force is order three with equal in-phase amplitudes on the two coordinates. The drive crosses 1440 rpm from zero initial motion. What follows for this mode with exact symmetry and classical damping?',
       correct:3,
       options:[
-        {text:'The third-order crossing at 72 Hz drives this mode into resonance.',feedback:'Frequency coincidence supplies only one condition. The generalized force also matters.'},
-        {text:'It resonates at 2160 rpm instead because there are two coordinates.',feedback:'Mode count does not multiply or divide the shaft-order relation.'},
-        {text:'It is excited only when the damping ratio is nonzero.',feedback:'Classical damping decouples the modal equations. A zero modal load cannot produce forced motion from rest.'},
-        {text:'The order crosses 72 Hz without exciting this mode.',feedback:'Equal in-phase coordinate forces have zero projection onto the difference mode.'},
+        {text:'The third order excites the mode because it crosses 72 Hz.',feedback:'Frequency coincidence supplies only one condition. The generalized force also matters.'},
+        {text:'The third order excites the mode because the two applied forces add.',feedback:'The physical forces add in translation. To find the modal force multiply them by the two signed components of the mode.'},
+        {text:'The third order excites the mode if its damping is positive.',feedback:'Classical damping decouples the modal equations. A zero modal load cannot produce forced motion from rest.'},
+        {text:'The third order passes 72 Hz with no excitation of the mode.',feedback:'Equal in-phase coordinate forces have zero projection onto the difference mode.'},
       ],
       hint:'Check the speed-to-frequency conversion and the signed modal force as two separate conditions.',
       solution:[
@@ -190,10 +190,10 @@ export default {
       prompt:'A shaft runs at 1800 rpm and produces a real fourth-order displacement component. A tachometer confirms constant speed. A sensor samples at exactly 200 Hz without anti-alias filtering and shows a spectral peak at 80 Hz. What can the measured record establish?',
       correct:1,
       options:[
-        {text:'A peak below 100 Hz rules out a fourth-order component.',feedback:'Frequencies above Nyquist can fold into the visible band.'},
-        {text:'The 80 Hz peak can contain both genuine 80 Hz motion and the fourth order.',feedback:'The two frequencies are conjugate aliases for a real sequence at 200 Hz.'},
-        {text:'The 80 Hz peak gives the true fourth-order amplitude even if another 80 Hz source is present.',feedback:'Aliased and physical components combine with phase at the same observed frequency.'},
-        {text:'Zero padding the same record separates true 80 Hz motion from the fourth order.',feedback:'Extra transform points cannot resolve signals that give the same samples.'},
+        {text:'The peak measures the 80 Hz source alone. The fourth order falls outside the sampled band.',feedback:'Frequencies above Nyquist can fold into the visible band.'},
+        {text:'The peak combines any 80 Hz motion with the contribution from the fourth order.',feedback:'The two frequencies are conjugate aliases for a real sequence at 200 Hz.'},
+        {text:'The peak measures the fourth order alone. A separate 80 Hz source would leave it unchanged.',feedback:'Aliased and physical components combine with phase at the same observed frequency.'},
+        {text:'The peak resolves into 80 Hz and the fourth order after zero padding the record.',feedback:'Extra transform points cannot resolve signals that give the same samples.'},
       ],
       hint:'Convert shaft speed to frequency and compare the forcing order with the nearest multiple of the sample clock.',
       solution:[
@@ -237,10 +237,10 @@ export default {
       prompt:'A linear synchronous balance trial records the same nonzero complex vibration vector before and after adding a known nonzero trial unbalance. Speed, phase origin and sensor location are held fixed. What does the standard single-plane influence calculation support at this sensor and speed?',
       correct:0,
       options:[
-        {text:'The measured influence is zero, so no finite correction is identified.',feedback:'The correction relation would require division by zero. Check the trial and seek a responsive measurement or plane.'},
-        {text:'The unchanged trial vector demonstrates perfect balance.',feedback:'A nonresponsive measurement can result from poor modal observability or a trial problem. The source remains unidentified.'},
-        {text:'The original complex vector is itself the required correction mass.',feedback:'The vibration vector has response units and needs a calibrated influence to map it to unbalance.'},
-        {text:'A correction equal to the negative trial will cancel the original vibration.',feedback:'The observed trial made no change. Reversing it predicts no change under the same linear relation.'},
+        {text:'The trial gives zero influence and leaves the required correction undetermined.',feedback:'The correction relation would require division by zero. Check the trial and seek a responsive measurement or plane.'},
+        {text:'The trial confirms perfect balance and sets the correction to zero.',feedback:'A nonresponsive measurement can result from poor modal observability or a trial problem. The source remains unidentified.'},
+        {text:'The trial sets the correction mass and angle equal to the original response vector.',feedback:'The vibration vector has response units and needs a calibrated influence to map it to unbalance.'},
+        {text:'The trial calls for the same unbalance rotated through 180°.',feedback:'The observed trial made no change. Reversing it predicts no change under the same linear relation.'},
       ],
       hint:'Compute the complex increment per unit trial before attempting to invert it.',
       solution:[
@@ -286,10 +286,10 @@ export default {
       math:String.raw`X/F=\frac{k-m\Omega^2+i c\Omega}{D(\Omega)}`,
       correct:2,
       options:[
-        {text:'The zero stays exactly at √(k/m).',feedback:'At that frequency only the real term cancels. The damping term remains.'},
-        {text:'The zero shifts to the damped natural frequency of the isolated absorber.',feedback:'A real-frequency zero requires both real and imaginary numerator components to vanish at the same frequency.'},
-        {text:'There is no exact zero at positive real frequency for c > 0 in this response.',feedback:'The numerator has a strictly positive imaginary component for positive c and Ω.'},
-        {text:'Positive damping makes X vanish throughout a finite interval around tuning.',feedback:'Damping changes the frequency response continuously and can limit split peaks. It does not create a band of zeros in this model.'},
+        {text:'The zero remains at the undamped tuning frequency √(k/m).',feedback:'At that frequency only the real term cancels. The damping term remains.'},
+        {text:'The zero moves to a frequency just below √(k/m).',feedback:'A real-frequency zero requires both real and imaginary numerator components to vanish at the same frequency.'},
+        {text:'The zero disappears from the positive real frequency axis.',feedback:'The numerator has a strictly positive imaginary component for positive c and Ω.'},
+        {text:'The zero broadens into a band of zeros around √(k/m).',feedback:'Damping changes the frequency response continuously and can limit split peaks. It does not create a band of zeros in this model.'},
       ],
       hint:'For a zero of a complex quantity, test the real and imaginary parts separately.',
       solution:[

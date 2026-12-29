@@ -26,10 +26,10 @@ export default {
       prompt:'An increasing-incidence sweep measures C_L = 0.91, 0.96 and 0.94 at 10°, 12° and 14°. Each has a hard error bound of ±0.02. No intermediate angles were sampled. A decreasing sweep has a different trace. What can be defended about the lift maximum?',
       correct:2,
       options:[
-        {text:'The exact peak occurs at 12° on both sweeps.',feedback:'The observed values do not resolve the neighboring 12° and 14° ordering, the gaps between samples or the different decreasing trace.'},
-        {text:'Lift definitely decreases from 12° to 14°.',feedback:'The two measurement intervals overlap, so the difference can change sign.'},
-        {text:'The 12° reading leads on the increasing sweep without fixing the peak.',feedback:'Both the finite angular grid and the error intervals limit the claim. Sweep direction adds a separate dependence.'},
-        {text:'The 10° point could be the largest of the three true increasing-sweep values.',feedback:'Its upper bound is 0.93, below the 12° lower bound of 0.94.'},
+        {text:'The peak lies at 12° in both sweep directions.',feedback:'The observed values do not resolve the neighboring 12° and 14° ordering, the gaps between samples or the different decreasing trace.'},
+        {text:'The increasing sweep resolves a lift drop from 12° to 14°.',feedback:'The two measurement intervals overlap, so the difference can change sign.'},
+        {text:'The increasing sweep’s highest recorded lift occurs at 12°.',feedback:'Both the finite angular grid and the error intervals limit the claim. Sweep direction adds a separate dependence.'},
+        {text:'The true lift at 10° could lead the three increasing-sweep values.',feedback:'Its upper bound is 0.93, below the 12° lower bound of 0.94.'},
       ],
       hint:'Construct the interval for each measurement and keep the sweep directions separate.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       prompt:'A two-axis balance measures a nearly horizontal chord. The normal load is +20 N and the axial load is +0.5 N. An incidence zero error of +0.5° is discovered, so the reduction used an angle too large by that amount. For D = A cos α + N sin α at true α = 0, which first-order effect on reported drag is expected?',
       correct:0,
       options:[
-        {text:'It is high by roughly 0.175 N because normal load enters the axial projection.',feedback:'The leading derivative of D at zero incidence equals the large normal load per radian.'},
-        {text:'It is low by roughly 0.175 N because the large normal reading is subtracted.',feedback:'The specified drag expression adds the normal projection at positive indicated incidence.'},
-        {text:'It is high by 10 N because the error is half a degree.',feedback:'The derivative of sine at zero is one when the angle increment is measured in radians.'},
-        {text:'It changes only in second order because the axial cosine is stationary.',feedback:'The sine projection has a nonzero first derivative, even though the cosine does not.'},
+        {text:'A first-order increase of about 0.175 N',feedback:'The leading derivative of D at zero incidence equals the large normal load per radian.'},
+        {text:'A first-order decrease of about 0.175 N',feedback:'The specified drag expression adds the normal projection at positive indicated incidence.'},
+        {text:'A first-order increase of about 10 N',feedback:'The derivative of sine at zero is one when the angle increment is measured in radians.'},
+        {text:'No first-order change in reported drag',feedback:'The sine projection has a nonzero first derivative, even though the cosine does not.'},
       ],
       hint:'Differentiate both projections with respect to angle in radians.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'At a measured zero-moment condition a small increase in incidence produces a positive nose-up moment and a small decrease produces a negative nose-down moment. Controls are fixed. Which conclusion follows from these local measurements?',
       correct:3,
       options:[
-        {text:'The model is statically restoring because the moment is zero at the starting angle.',feedback:'Zero moment establishes the trim point. The response to a disturbance determines the restoring tendency.'},
-        {text:'The model is neutrally stable because the two moment changes are opposite.',feedback:'Opposite changes occur for either nonzero slope. Here the signs give a positive slope.'},
-        {text:'The measurements establish a damped return to trim.',feedback:'Damping and dynamic response require additional time-dependent data. The initial moment acts away from trim.'},
-        {text:'The point has pitch trim with a destabilizing local slope.',feedback:'A positive incidence change produces a nose-up moment that initially increases the disturbance.'},
+        {text:'The trim point has a statically restoring pitch response.',feedback:'Zero moment establishes the trim point. The response to a disturbance determines the restoring tendency.'},
+        {text:'The trim point has neutral static pitch stability.',feedback:'Opposite changes occur for either nonzero slope. Here the signs give a positive slope.'},
+        {text:'The trim point has a damped dynamic return.',feedback:'Damping and dynamic response require additional time-dependent data. The initial moment acts away from trim.'},
+        {text:'The trim point has a statically destabilizing pitch response.',feedback:'A positive incidence change produces a nose-up moment that initially increases the disturbance.'},
       ],
       hint:'Use the sign of the local moment derivative under the given positive nose-up convention.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A simulated sweep reports drag below a specified ceiling at angles 0°, 4° and 8°. The uncertainty intervals at those three samples remain below the ceiling, but no interpolation-error bound or model for intermediate angles is supplied. Which claim can the report support?',
       correct:1,
       options:[
-        {text:'Every angle from 0° through 8° passes because the three intervals pass.',feedback:'A narrow feature between measurements can exceed the limit without affecting these points.'},
-        {text:'The three samples pass, with drag between them unverified.',feedback:'The observation intervals protect those measured points, without bounding a possible interior maximum.'},
-        {text:'No sampled condition can pass because intermediate angles are unknown.',feedback:'The pointwise bounds still support conclusions at those individual conditions.'},
-        {text:'Replacing the observations by their average certifies the entire range.',feedback:'An average cannot enforce a maximum criterion at every incidence.'},
+        {text:'The three bounded readings establish compliance across the full sweep.',feedback:'A narrow feature between measurements can exceed the limit without affecting these points.'},
+        {text:'Compliance is established at the three sampled angles.',feedback:'The observation intervals protect those measured points, without bounding a possible interior maximum.'},
+        {text:'The unsampled intervals prevent approval at the measured angles.',feedback:'The pointwise bounds still support conclusions at those individual conditions.'},
+        {text:'The mean of the samples establishes compliance across the sweep.',feedback:'An average cannot enforce a maximum criterion at every incidence.'},
       ],
       hint:'Identify whether the acceptance statement concerns discrete points or a continuous interval.',
       solution:[
@@ -235,10 +235,10 @@ export default {
       prompt:'An attached thin-airfoil fit agrees with a section’s lift slope and zero-lift angle from −3° to +6°. A second record at +11° shows a broad region of reversed surface flow. What is the most defensible use of the original fit?',
       correct:3,
       options:[
-        {text:'Use it unchanged at +11° because the chord and Reynolds number are fixed.',feedback:'Fixed geometry and Reynolds number do not preserve an attached flow assumption after separation.'},
-        {text:'Set lift at +11° to zero because reversal is visible.',feedback:'Local reversal does not imply cancellation of the complete pressure and shear loading.'},
-        {text:'Reject the earlier attached-range comparison because of the later observation.',feedback:'Evidence at a different flow state does not invalidate all measurements within the original range.'},
-        {text:'Retain the supported interval and obtain direct loading data for the separated condition.',feedback:'The fitted attached model was checked over the earlier interval and lacks validation in separated flow.'},
+        {text:'Extend the fitted curve to +11° at unchanged chord and Reynolds number.',feedback:'Fixed geometry and Reynolds number do not preserve an attached flow assumption after separation.'},
+        {text:'Use zero lift at +11° for the observed reversed region.',feedback:'Local reversal does not imply cancellation of the complete pressure and shear loading.'},
+        {text:'Discard the original comparison across the attached incidence interval.',feedback:'Evidence at a different flow state does not invalidate all measurements within the original range.'},
+        {text:'Keep the attached fit and obtain independent loading data at +11°.',feedback:'The fitted attached model was checked over the earlier interval and lacks validation in separated flow.'},
       ],
       hint:'Identify the physical condition needed for the fitted law and the measured range of that evidence.',
       solution:[
@@ -283,10 +283,10 @@ export default {
       prompt:'Two tunnel channels use q = ½ρU² and the probe pressure difference pₜ − p, respectively. At the same subsonic station the probe brings a calorically perfect gas to rest reversibly and adiabatically. The pressure difference is slightly larger than q. What follows?',
       correct:1,
       options:[
-        {text:'Both quantities must agree exactly at every subsonic speed.',feedback:'The incompressible approximation is approached as Mach number tends to zero. Finite-speed compression changes the probe pressure.'},
-        {text:'Compressibility predicts that sign of the difference.',feedback:'The first correction raises impact pressure relative to q, so its magnitude and uncertainty need checking.'},
-        {text:'The speed channel must be biased high.',feedback:'A high indicated speed would raise its computed q and does not follow from this observation.'},
-        {text:'A normal shock must be present ahead of the probe.',feedback:'A smooth isentropic subsonic stagnation process already permits a positive difference.'},
+        {text:'Subsonic operation predicts equality of the two pressure readings.',feedback:'The incompressible approximation is approached as Mach number tends to zero. Finite-speed compression changes the probe pressure.'},
+        {text:'Isentropic compression predicts a positive excess over dynamic pressure.',feedback:'The first correction raises impact pressure relative to q, so its magnitude and uncertainty need checking.'},
+        {text:'A high indicated speed explains the excess over dynamic pressure.',feedback:'A high indicated speed would raise its computed q and does not follow from this observation.'},
+        {text:'A normal shock ahead of the probe accounts for the excess.',feedback:'A smooth isentropic subsonic stagnation process already permits a positive difference.'},
       ],
       hint:'Use the leading compressibility correction at small but finite Mach number.',
       solution:[

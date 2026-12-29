@@ -6,7 +6,7 @@ export default {
   weeks: ['03', '04', '05', '07'],
   setup: 'A drafting pen must follow a constant-speed page. A higher position gain should reduce tracking lag. Sketch what could prevent the highest available gain from being the best choice.',
   main: {
-    brief: 'A horizontal pen carriage of mass 2.00 kg has linear drag 12.0 N·s/m. The actuator force F follows a force request u through a first-order lag with rate 18 s⁻¹. Use unity negative position feedback with accurate sensing. Let x and r be actual and requested positions in metres, and K be the positive gain in N/m. The reference advances at 25.0 mm/s. Ignore saturation, travel limits and other loads. Require asymptotic closed-loop stability, a steady ramp error magnitude no greater than 2.00 mm and phase margin at least 13.0°. Available gains are 140, 166 and 190 N/m. The open-loop magnitude decreases strictly with positive frequency.',
+    brief: 'A horizontal pen carriage of mass 2.00 kg has linear drag 12.0 N·s/m. The actuator force F follows a force request u through a first-order lag with rate 18 s⁻¹. Use unity negative position feedback with accurate sensing. Let x and r be actual and requested positions in metres, and K be the positive gain in N/m. The reference advances at 25.0 mm/s. Ignore saturation, travel limits and other loads. Require asymptotic closed-loop stability, a steady ramp error magnitude no greater than 2.00 mm and phase margin at least 13.0°. A bench controller allows continuous adjustment of K. The production controller offers 140, 160 and 190 N/m. The open-loop magnitude decreases strictly with positive frequency.',
     math: String.raw`2\ddot x+12\dot x=F,\qquad \dot F=18(u-F),\qquad u=K(r-x)`,
     tasks: [
       num('Find the positive gain at the boundary where a complex pair first reaches the imaginary axis.',
@@ -27,15 +27,15 @@ export default {
           [7.76574474, 'The crossing frequency locates the phase calculation. Its units are rad/s.'],
           [104.3537, 'Include the 90° lag from the mechanical position integrator.'],
         ]),
-      decide('Which available gain meets the complete nominal specification?',
+      decide('Which production gain meets the complete nominal specification?',
         [
           ['140 N/m', 'The phase margin is ample, but maintaining the required drag force takes more than 2.00 mm of lag.'],
-          ['166 N/m', 'The predicted steady lag is about 1.81 mm. Stability and the phase requirement also hold.'],
+          ['160 N/m', 'The steady lag is 1.875 mm and the phase margin is about 15.36°. Every closed-loop pole has negative real part.'],
           ['190 N/m', 'The smaller tracking error comes with a phase margin of only about 10.71°.'],
         ], 1,
         'At constant speed the actuator must supply the drag force. Use the steady force request to obtain lag at each stable gain.', [
           t('In stable constant-speed motion, proportional feedback must supply the mechanical drag.', String.raw`F=u=12(0.025)=0.300\ \mathrm N,\qquad e_\infty=0.300/K`),
-          t('All three candidates are stable. Their steady lags are 2.143, 1.807 and 1.579 mm. The corresponding phase margins are 19.05°, 14.35° and 10.71°.'),
+          t('All three candidates are stable. Their steady lags are 2.143, 1.875 and 1.579 mm. The corresponding phase margins are 19.05°, 15.36° and 10.71°.'),
         ], 'The stable gain interval includes settings that fail either tracking or phase margin.'),
     ],
     defend: 'Show why the actuator lag disappears from the steady force balance but remains in the stability and phase checks. Explain the penalty of approximating its gain as unity at every frequency.',

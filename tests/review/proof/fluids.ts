@@ -3,7 +3,7 @@ import type {Review} from '../../../src/degree/review/schema'
 export default [
   {
     week: '01',
-    rationale: 'For each wall multiply signed speed by the traction exerted on the fluid. The sum also equals the volume dissipation rate μ times shear rate squared times the gap.',
+    rationale: 'The nonzero velocity difference ensures nonzero traction on each wall. Multiplying each traction on the fluid by its signed wall speed and adding gives the same power per area as integrating viscous dissipation through the gap.',
     quantities: [[.06*(3-1)/.002,60],[-60*1,-60],[60*3,180],[.06*(2/.002)**2*.002,120],[60-(-60),120]],
   },
   {
@@ -13,13 +13,13 @@ export default [
   },
   {
     week: '03',
-    rationale: 'Integrate the pressure and its first moment separately. Equal rectangular and triangular forces give a simple average of the lever arms.',
-    quantities: [[(.5+2/3)/2,7/12],[(.5/2+1/3)/(.5+1/2)*2.4,1.4]],
+    rationale: 'The net pressure changes sign at midheight. Integrate pressure times signed depth to obtain the second moment of the rectangular area. Independently use the two triangular resultants and their separation.',
+    quantities: [[.5*10*1.2**2/8,.9],[1.2/3,.4],[.9*.80,.72],[10*.5*1.2**3/12,.72]],
   },
   {
     week: '04',
-    rationale: 'The squared speed equals Ω² times radius squared. Dividing it by radius independently recovers centripetal acceleration.',
-    quantities: [[(-3)*(-18)+6*(-9),0],[(3**2+6**2)/Math.hypot(2,1),9*Math.sqrt(5)],[Math.hypot(-18,-9),9*Math.sqrt(5)]],
+    rationale: 'In Cartesian form the velocity is C times (−y, x) divided by the squared radius. Taking the planar curl gives zero away from the origin. Dividing speed squared by the turn radius gives the nonzero normal acceleration.',
+    quantities: [[.60/.30,2],[2**2/.30,13.3,.05],[(.60/.60)**2/.60/(2**2/.30),1/8]],
   },
   {
     week: '05',
@@ -38,13 +38,13 @@ export default [
   },
   {
     week: '08',
-    rationale: 'The pressure-driven flow alone pulls both walls equally, each carrying half the pressure gradient times gap. Add the opposing Couette stress to determine net traction.',
-    quantities: [[2*.04*.5/.002**2,10000],[14000*.002/2,14],[-.04*.5/.002,-10],[.04*(14000*.002/(2*.04)-.5/.002),4]],
+    rationale: 'At the top wall, the pressure gradient supplies positive fluid traction Gh/2, while the wall-driven component opposes positive wall speed. Compare both contributions at the zero crossing and above it.',
+    quantities: [[.04*.5/.002,10],[2*.04*.5/.002**2/1000,10],[14e3*.002/2,14],[14e3*.002/2-.04*.5/.002,4]],
   },
   {
     week: '09',
-    rationale: 'Substitute the proposed ratios into U divided by the square root of gL and UL divided by ν. Both ratios of dimensionless groups return unity.',
-    quantities: [[Math.sqrt(.25),.5],[.25**1.5,.125],[.5*.25/.125,1],[.5*.25,1/8]],
+    rationale: 'At fixed U the product gL and the ratio L/ν must match separately. Verify the two dimensionless values with common speed 2 m/s and prototype kinematic viscosity 10⁻⁵ m²/s.',
+    quantities: [[1/.4,2.5],[5*10,50],[.4*5*2.5*10,50],[2*(.4*5)/(.4*1e-5),2*5/1e-5],[2/Math.sqrt(2*25),2/Math.sqrt(5*10)]],
   },
   {
     week: '10',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'A 1.5 diameter ratio gives a 2.25 area ratio and inverse velocity ratio. Compare kinetic energy lost per unit mass by either convention.',
-    quantities: [[.32*1.5**4,1.62],[.32*4.5**2,6.48],[1.62*2**2,6.48]],
+    rationale: 'Equal cross sections turn the volume ratio into a velocity ratio. Equating the head loss computed from either speed gives the converted coefficient independently of the value of gravity.',
+    quantities: [[2/5,.4],[1.5*(2/5)**2,.24],[1.5*2**2,6],[.24*5**2,6]],
   },
   {
     week: '12',
@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'A branch’s thermal load divided by its own capacity rate gives its temperature rise. Weighting the unequal rises by flow recovers the original mixed temperature.',
-    quantities: [[120/(4000*.02),1.5],[120/(4000*.01),3],[120/(4000*.03),1],[(.01*3+.03*1)/.04,1.5]],
+    rationale: 'Set the total sensible enthalpy rate into the junction equal to that out. Eliminate the total flow by introducing one mass fraction. Reproduce both return temperatures by weighted means.',
+    quantities: [[(26-24)/(32-24),.25],[.25*32+.75*24,26],[(26.4-24)/(32-24),.30],[.3*32+.7*24,26.4]],
   },
 ] satisfies Review[]

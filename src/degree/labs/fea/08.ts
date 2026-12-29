@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -24,7 +25,7 @@ export default {
     ]
   },
   tasks:[
-    num('Find engineering shear strain on the first triangle from the two required directional displacement differences.',
+    reported(num('Find engineering shear strain on the first triangle from the two required directional displacement differences.',
       'Engineering shear','με',2000,0.1,
       'Use the vertical edge for change of u with y and the horizontal edge for change of v with x.',[
       t('The vertical edge gives u increasing 30 μm over 10 mm, or +0.003. The horizontal edge gives v decreasing 20 μm over 20 mm, or −0.001.'),
@@ -32,7 +33,7 @@ export default {
     ],'The diagonal strain entries are 1,000 and −500 με. Neither translation affects any strain component.',[
       [1000,'This is the symmetric tensor component. The angular change uses the sum without halving.'],
       [4000,'The v gradient along x is negative. Keep its sign when adding the cross terms.']
-    ]),
+    ]),'length ratio'),
     num('Use the same first triangle to compute the local small rotation about z. Positive rotation is counterclockwise.',
       'Rigid rotation','mrad',-2,0.002,
       'The antisymmetric part uses a difference of cross derivatives.',[

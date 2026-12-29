@@ -74,10 +74,10 @@ export default {
       prompt:'A removable hub transmits steady torque through a straight parallel key. The key meets nominal shear and flank-bearing limits. The hub must also resist a reversing axial load. There is no specified interference fit, end restraint or friction guarantee. Which conclusion is defensible?',
       correct:3,
       options:[
-        {text:'Passing the key shear check proves the hub cannot move axially.',feedback:'The tangential force used in the key check is a torque path. It does not establish an axial restraint.'},
-        {text:'The axial capacity equals the torque capacity divided by shaft radius.',feedback:'That quotient is a tangential force. An axial force needs bearing faces or verified friction acting along the axis.'},
-        {text:'Doubling the key length guarantees axial retention even with zero friction.',feedback:'A longer straight sliding interface can reduce nominal shear and bearing stress but can still slide along its axis.'},
-        {text:'The design needs an explicit axial retention path for both load directions.',feedback:'A parallel key can carry torque while permitting axial slip. The reversing axial demand requires suitable verified restraint.'},
+        {text:'Use the passing shear check to establish axial retention.',feedback:'The tangential force used in the key check is a torque path. It does not establish an axial restraint.'},
+        {text:'Use torque capacity divided by shaft radius as axial capacity.',feedback:'That quotient is a tangential force. An axial force needs bearing faces or verified friction acting along the axis.'},
+        {text:'Use twice the key length for axial retention without friction.',feedback:'A longer straight sliding interface can reduce nominal shear and bearing stress but can still slide along its axis.'},
+        {text:'Provide an axial retention path for both directions of thrust.',feedback:'A parallel key can carry torque while permitting axial slip. The reversing axial demand requires suitable verified restraint.'},
       ],
       hint:'Imagine the hub translating a small distance along a perfectly lubricated straight key. Which modeled surface would develop an axial reaction?',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'At a certain slider-crank pose dx/dθ = −0.035 m/rad and the crank rotates at +20 rad/s. A massless rod applies a +200 N horizontal force to the slider. Joints are ideal. Crank and rod inertia changes are negligible. Which statement gives the signed drive power for the crank–rod transmission?',
       correct:0,
       options:[
-        {text:'−140 W, with power returning from the slider to the drive.',feedback:'The slider velocity is negative. The force exerted by the transmission on the slider therefore does negative work.'},
-        {text:'+140 W because crank speed is positive.',feedback:'The required drive torque is negative with this signed displacement derivative. Speed alone does not determine power direction.'},
-        {text:'−7 W because force times displacement derivative is −7.',feedback:'That product is torque in N·m. Multiply by angular speed to obtain power.'},
-        {text:'Zero because an ideal transmission has no dissipation.',feedback:'Zero loss equates signed input and output power. It does not require either to vanish.'},
+        {text:'−140 W because power returns from the slider to the drive.',feedback:'The slider velocity is negative. The force exerted by the transmission on the slider therefore does negative work.'},
+        {text:'+140 W because the crank rotates in the positive direction.',feedback:'The required drive torque is negative with this signed displacement derivative. Speed alone does not determine power direction.'},
+        {text:'−7 W because force times the displacement derivative is −7.',feedback:'That product is torque in N·m. Multiply by angular speed to obtain power.'},
+        {text:'0 W because the ideal transmission dissipates no energy.',feedback:'Zero loss equates signed input and output power. It does not require either to vanish.'},
       ],
       hint:'Use the stated force as the force applied to the slider. Form its power using the signed slider speed.',
       solution:[
@@ -154,10 +154,10 @@ export default {
       prompt:'Two reducer proposals meet the same ratio and nominal torque requirement. The calculated output deflections are 0.094 and 0.083 mm against a 0.100 mm limit. A separate analysis bounds a missing housing compliance contribution between 0.004 and 0.012 mm in the same direction for either proposal. All other terms are exact for this comparison. What does the corrected screen establish?',
       correct:2,
       options:[
-        {text:'Both clear the screen on their nominal values alone.',feedback:'The omitted contribution is positive. The first proposal can exceed the limit after including it.'},
-        {text:'The 0.094 mm design fails for every allowed housing value.',feedback:'The first could be as low as 0.098 mm. Its interval crosses the limit rather than lying wholly above it.'},
-        {text:'Only the 0.083 mm design is assured a pass.',feedback:'The first interval spans 0.098 to 0.106 mm. The second spans 0.087 to 0.095 mm.'},
-        {text:'Neither can be assessed until the exact housing value is measured.',feedback:'A hard upper bound can already establish a conditional pass when the entire interval remains below the limit.'},
+        {text:'The 0.094 mm and 0.083 mm designs pass on their nominal values.',feedback:'The omitted contribution is positive. The first proposal can exceed the limit after including it.'},
+        {text:'The 0.094 mm design fails even with the smallest housing contribution.',feedback:'The first could be as low as 0.098 mm. Its interval crosses the limit rather than lying wholly above it.'},
+        {text:'The 0.083 mm design passes and the 0.094 mm design remains unresolved.',feedback:'The first interval spans 0.098 to 0.106 mm. The second spans 0.087 to 0.095 mm.'},
+        {text:'The 0.094 mm and 0.083 mm designs both need exact housing data.',feedback:'A hard upper bound can already establish a conditional pass when the entire interval remains below the limit.'},
       ],
       hint:'Form complete displacement intervals before applying the limit. Distinguish a guaranteed pass from an unresolved case.',
       solution:[
@@ -218,10 +218,10 @@ export default {
       prompt:'A uniform solid round shaft is made 10% larger in diameter everywhere without changing material, span, support geometry or specified external bending and torsional loads. Under the same small-deflection elastic model, which scaling is correct for nominal bending stress and torsional twist?',
       correct:1,
       options:[
-        {text:'Both are divided by 1.10².',feedback:'Area scaling alone is insufficient. Bending stress and rotational stiffness depend on section moments.'},
-        {text:'Bending stress is divided by 1.10³ and twist by 1.10⁴.',feedback:'Nominal bending uses the section modulus. Twist per length uses the polar area moment.'},
-        {text:'Both are divided by 1.10⁴.',feedback:'The area moment scales with the fourth power, but the outer fiber moves outward with the diameter.'},
-        {text:'Bending stress is divided by 1.10⁴ and twist by 1.10³.',feedback:'This reverses the stiffness and stress exponents. The outer radius enters the extreme-fiber bending stress.'},
+        {text:'Divide bending stress by 1.10² and twist by 1.10².',feedback:'Area scaling alone is insufficient. Bending stress and rotational stiffness depend on section moments.'},
+        {text:'Divide bending stress by 1.10³ and twist by 1.10⁴.',feedback:'Nominal bending uses the section modulus. Twist per length uses the polar area moment.'},
+        {text:'Divide bending stress by 1.10⁴ and twist by 1.10⁴.',feedback:'The area moment scales with the fourth power, but the outer fiber moves outward with the diameter.'},
+        {text:'Divide bending stress by 1.10⁴ and twist by 1.10³.',feedback:'This reverses the stiffness and stress exponents. The outer radius enters the extreme-fiber bending stress.'},
       ],
       hint:'Start with bending stress Mc/I and twist TL/(GJ). Identify which numerator includes a distance that changes with diameter.',
       solution:[
@@ -236,10 +236,10 @@ export default {
       prompt:'A lossless simple planetary has 30 sun teeth and 70 ring teeth. A report gives simultaneous steady signed speeds of +900 rpm for the sun, +100 rpm for the internal ring and +300 rpm for the carrier. No slipping or compliant motion is included. Which conclusion follows?',
       correct:3,
       options:[
-        {text:'The intermediate carrier speed establishes agreement among the three values.',feedback:'The carrier must be the specific tooth-weighted average. Lying between the two speeds is insufficient.'},
-        {text:'The ring has to rotate in the opposite direction from the sun in the stationary frame.',feedback:'The relative speeds in the moving carrier frame have opposite signs. Absolute gear speeds can both be positive.'},
-        {text:'Changing input torque can reconcile the report at the stated speeds.',feedback:'The constraint arises from rolling geometry and tooth counts. Torque does not change it in this ideal rigid model.'},
-        {text:'The two gear speeds require +340 rpm, contradicting the report.',feedback:'The weighted sum is 30(900) + 70(100) = 34,000. Dividing by 100 gives 340 rpm.'},
+        {text:'The +300 rpm carrier fits because it lies between the gear speeds.',feedback:'The carrier must be the specific tooth-weighted average. Lying between the two speeds is insufficient.'},
+        {text:'The +100 rpm ring conflicts with the positive sun speed in the fixed frame.',feedback:'The relative speeds in the moving carrier frame have opposite signs. Absolute gear speeds can both be positive.'},
+        {text:'A change of input torque would allow the reported +300 rpm carrier speed.',feedback:'The constraint arises from rolling geometry and tooth counts. Torque does not change it in this ideal rigid model.'},
+        {text:'The carrier speed required by the two gear readings is +340 rpm.',feedback:'The weighted sum is 30(900) + 70(100) = 34,000. Dividing by 100 gives 340 rpm.'},
       ],
       hint:'Subtract the measured carrier speed from each gear speed. A tooth-weighted sum of the two relative speeds should vanish.',
       solution:[
@@ -270,10 +270,10 @@ export default {
       prompt:'A nominal tooth contact carries fixed normal force. Actual alignment leaves only one quarter of the original face length in effective contact. Assume the same reduced curvature and modulus, and approximate the active portion by a uniform elastic line contact away from the ends. How do its contact half-width and peak pressure change?',
       correct:0,
       options:[
-        {text:'Both double.',feedback:'Line load quadruples. Both half-width and central pressure scale with its square root.'},
+        {text:'Half-width doubles and peak pressure doubles.',feedback:'Line load quadruples. Both half-width and central pressure scale with its square root.'},
         {text:'Half-width stays fixed and peak pressure quadruples.',feedback:'The elastic footprint widens as line load rises. Its width is not fixed by the original profile alone.'},
-        {text:'Half-width halves and peak pressure doubles.',feedback:'The lost dimension is length along the tooth face. The transverse contact width grows under the higher line load.'},
-        {text:'Both quadruple.',feedback:'A linear change of each quantity would make their product rise sixteenfold. The supported line load rises only fourfold.'},
+        {text:'Half-width falls by half and peak pressure doubles.',feedback:'The lost dimension is length along the tooth face. The transverse contact width grows under the higher line load.'},
+        {text:'Half-width quadruples and peak pressure quadruples.',feedback:'A linear change of each quantity would make their product rise sixteenfold. The supported line load rises only fourfold.'},
       ],
       hint:'Distinguish loaded face length from contact width across the contact. Rewrite both Hertz line-contact expressions in terms of load per unit length.',
       solution:[
@@ -285,7 +285,7 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'A rectangular key on a 32 mm shaft carries 80 N·m through one loaded flank. Key width is 8 mm and usable bearing height is 3.0 mm. The two unloaded end regions total 6.0 mm. Use nominal limits of 35 MPa in shear and 70 MPa in bearing, with uniform load along the remaining effective length. What is the smallest total key length available in whole millimeters meeting both limits?',
-      label:'Total length', unit:'mm', value:30, abs:0.001,
+      label:'Total length', unit:'mm', value:30, abs:0, discrete:'millimeters',
       slips:[
         {value:24,feedback:'This rounds up the bearing-based effective length and omits the two inactive ends.'},
         {value:29,feedback:'Rounding the continuous total bound down removes needed effective area. Test the resulting bearing pressure.'},

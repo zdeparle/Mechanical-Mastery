@@ -1,11 +1,11 @@
-import {discrete} from '../../discrete'
+import {discrete,reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
   id:'final-a', title:'Measurements and experimentation · Final A', minutes:160,
   description:'Reduce strain, temperature, pressure and motion records. Separate uncontrolled variation from repeatability and test a hydraulic performance claim.',
   questions:[
-    {week:'08',task:{
+    {week:'08',task:reported({
       kind:'number',
       prompt:'A quarter bridge is excited at 5.000 V between its top rail and ground. The top left arm has resistance R(1 + 2ε) and the other three arms have resistance R. With no loading or offset, the right midpoint minus the left midpoint is +2.000 mV. Recover signed strain ε in microstrain using the exact divider equations. Give the result to 0.1 με.',
       label:'Gauge strain', unit:'με', value:1e6*.0008/(1-.0008), abs:0.07,
@@ -20,7 +20,7 @@ export default {
         {text:'Rearrange before rounding.',math:String.raw`\epsilon=\frac{2e}{1-2e}=0.0008006405=800.6\ \mathrm{\mu\varepsilon}`},
       ],
       check:'The exact strain is slightly larger than the linearized reading because the changed resistance also changes bridge current.',
-    }},
+    },'length ratio')},
     {week:'09',task:{
       kind:'choice',
       prompt:'A four-wire resistance thermometer uses separate current leads and high-impedance voltage leads attached at the sensing element. It has a stable positive temperature coefficient and runs in a well-stirred bath. What error can remain even with ideal voltage sensing and perfectly known excitation current?',
@@ -73,10 +73,10 @@ export default {
       prompt:'An acceptance report specifies horizontal radial vibration velocity RMS over 10–500 Hz at the outboard bearing. All candidate readings come from the same warmed-up machine at the same fixed speed. Which record can be compared directly?',
       correct:3,
       options:[
-        {text:'A peak velocity readout with unknown crest factor at the same location',feedback:'A conversion from peak to RMS requires waveform information.'},
-        {text:'A velocity RMS from the same band at the inboard housing',feedback:'Changing the measurement point can change the modal response.'},
-        {text:'An unfiltered horizontal acceleration RMS at the same point',feedback:'Velocity requires frequency-dependent integration and restriction to the specified band.'},
-        {text:'Horizontal radial velocity RMS in that band at the outboard bearing',feedback:'The point, direction, measured quantity and reduction all match.'},
+        {text:'Horizontal radial peak velocity at the outboard bearing over 10–500 Hz, crest factor unknown.',feedback:'A conversion from peak to RMS requires waveform information.'},
+        {text:'Horizontal radial velocity RMS at the inboard housing over 10–500 Hz.',feedback:'Changing the measurement point can change the modal response.'},
+        {text:'Horizontal radial acceleration RMS at the outboard bearing without filtering.',feedback:'Velocity requires frequency-dependent integration and restriction to the specified band.'},
+        {text:'Horizontal radial velocity RMS at the outboard bearing over 10–500 Hz.',feedback:'The point, direction, measured quantity and reduction all match.'},
       ],
       hint:'Check point, direction, operating condition and signal processing against the stated measurand.',
       solution:[
@@ -122,10 +122,10 @@ export default {
       prompt:'Four independently manufactured gearboxes are each tested with oils A and B. Oil order is randomized within each gearbox, temperature is restored between runs and carryover is negligible. Each run produces 6000 samples. The target is the mean change in stabilized loss across gearboxes. Which analysis respects the experimental design?',
       correct:0,
       options:[
-        {text:'Reduce each run to the prespecified loss measure, then analyze four paired differences.',feedback:'The independent hardware units support the between-gearbox inference.'},
-        {text:'Treat all 48,000 samples as independent hardware trials.',feedback:'Repeated observations from one gearbox do not create new independently manufactured units.'},
-        {text:'Use two independent groups of four and discard gearbox identities.',feedback:'Each gearbox received both oils. The shared unit supplies useful blocking information.'},
-        {text:'Average all A and B observations together and compare early samples to late samples.',feedback:'The randomization changes the oil order across gearboxes. Compare the two oils within each gearbox.'},
+        {text:'Analyze the four paired differences in stabilized loss, one per gearbox.',feedback:'The independent hardware units support the between-gearbox inference.'},
+        {text:'Estimate the oil contrast from 48,000 independent hardware observations.',feedback:'Repeated observations from one gearbox do not create new independently manufactured units.'},
+        {text:'Compare the oil means using two independent groups of four gearboxes.',feedback:'Each gearbox received both oils. The shared unit supplies useful blocking information.'},
+        {text:'Pool the oils and compare the samples taken early with those taken late.',feedback:'The randomization changes the oil order across gearboxes. Compare the two oils within each gearbox.'},
       ],
       hint:'Identify what was independently manufactured and what was repeatedly observed.',
       solution:[
@@ -189,10 +189,10 @@ export default {
       math:String.raw`\epsilon_{\pm}=e_c\pm\gamma/2`,
       correct:3,
       options:[
-        {text:'Use twice the sum of the two readings.',feedback:'The sum retains the common component and cancels the torsion signal.'},
-        {text:'Use the average of the two readings.',feedback:'The average estimates the common strain.'},
-        {text:'Use half the positive-angle reading minus half the negative-angle reading.',feedback:'That yields the tensor shear component, half the engineering shear strain.'},
-        {text:'Use the positive-angle reading minus the negative-angle reading.',feedback:'The common term cancels and the two half-shear terms add.'},
+        {text:'Compute 2 × (ε₊ + ε₋).',feedback:'The sum retains the common component and cancels the torsion signal.'},
+        {text:'Compute (ε₊ + ε₋)/2.',feedback:'The average estimates the common strain.'},
+        {text:'Compute (ε₊ − ε₋)/2.',feedback:'That yields the tensor shear component, half the engineering shear strain.'},
+        {text:'Compute ε₊ − ε₋.',feedback:'The common term cancels and the two half-shear terms add.'},
       ],
       hint:'Consider what would remain when the shaft carries only uniform axial strain.',
       solution:[
@@ -239,10 +239,10 @@ export default {
       prompt:'An ideal 16-bit digitizer samples a 1.0 kHz analog tone at exactly 1.0 kHz on a clock locked to the tone. No analog filter is present. What does the finite digital sequence establish about tone amplitude if start phase and any DC offset are unknown?',
       correct:1,
       options:[
-        {text:'A larger number of samples on the same clock will recover the peak.',feedback:'Every sample has the same phase. Waiting longer under this lock leaves the phase coverage unchanged.'},
-        {text:'Amplitude is unresolved because sampling repeats one phase.',feedback:'A constant sequence can arise from many tone amplitudes, phases and offsets.'},
-        {text:'The repeated reading equals the tone RMS.',feedback:'The value depends on phase and offset. RMS requires waveform information.'},
-        {text:'Extra converter bits alone allow reconstruction of the missing phase.',feedback:'Improved vertical resolution supplies no additional sample phases.'},
+        {text:'More samples on the same clock reveal the peak amplitude.',feedback:'Every sample has the same phase. Waiting longer under this lock leaves the phase coverage unchanged.'},
+        {text:'The constant readings are compatible with different amplitudes.',feedback:'A constant sequence can arise from many tone amplitudes, phases and offsets.'},
+        {text:'The constant reading gives the RMS of the alternating tone.',feedback:'The value depends on phase and offset. RMS requires waveform information.'},
+        {text:'A finer converter resolves the missing phase of the tone.',feedback:'Improved vertical resolution supplies no additional sample phases.'},
       ],
       hint:'Substitute t = n/f into a sinusoid of frequency f plus an unknown offset.',
       solution:[
@@ -287,10 +287,10 @@ export default {
       prompt:'A housing sensor measures displacement at the same point and along the same positive axis as an accelerometer. Both have calibrated flat responses at a dominant frequency f. After removing DC and synchronizing clocks, which relationship applies to this harmonic?',
       correct:0,
       options:[
-        {text:'Acceleration is (2πf)² times displacement in amplitude and opposite in phase.',feedback:'Two time derivatives introduce the negative square of angular frequency.'},
-        {text:'Acceleration amplitude is 2πf times displacement amplitude and the signals are in quadrature.',feedback:'That compares velocity to displacement.'},
-        {text:'The rigid patch gives equal acceleration and displacement amplitudes.',feedback:'The common point has related but dimensionally distinct displacement and acceleration.'},
-        {text:'The amplitudes scale with f² and are exactly in phase.',feedback:'The second derivative contributes a minus sign and angular frequency includes 2π.'},
+        {text:'Acceleration has (2πf)² times the displacement amplitude and opposite phase.',feedback:'Two time derivatives introduce the negative square of angular frequency.'},
+        {text:'Acceleration has 2πf times the displacement amplitude and a quarter-cycle shift.',feedback:'That compares velocity to displacement.'},
+        {text:'The shared rigid surface gives equal displacement and acceleration amplitudes.',feedback:'The common point has related but dimensionally distinct displacement and acceleration.'},
+        {text:'Acceleration has f² times the displacement amplitude and matching phase.',feedback:'The second derivative contributes a minus sign and angular frequency includes 2π.'},
       ],
       hint:'Differentiate a sinusoidal displacement twice using the same positive axis.',
       solution:[

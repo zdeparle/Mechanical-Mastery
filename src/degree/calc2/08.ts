@@ -44,6 +44,13 @@ export default {
           text: 'A zero vertical component with a nonzero horizontal one gives a horizontal tangent. Reversing those roles gives a vertical tangent. If both vanish, return to nearby secants or the curve equation.',
         },
         {
+          text: 'At a crossing, distinguish the angle of two tangent lines from the turn a moving tool makes. A line with slope m can be assigned the heading arctan m, with a vertical line assigned 90°. Reversing a line adds half a turn without changing the line.',
+        },
+        {
+          text: 'For slopes 1 and −√3 the headings are 45° and −60°. Their separation is 105°. The smaller angle between the lines is 75°. In general, take the absolute difference d of the assigned headings and compare it with 180° − d. Both axes must use the same length scale.',
+          math: String.raw`\theta_{\rm small}=\min\{d,180^\circ-d\}`,
+        },
+        {
           text: 'To differentiate slope with respect to position, apply the chain rule again. For example, if x = 2u and y = u² then the slope is u. Its rate of change per unit u is 1, but a unit increase in u advances x by 2, so the second derivative with respect to x is 1/2. Eliminating u gives y = x²/4 as a check.',
           math: String.raw`\frac{d^2y}{dx^2}=\frac{1}{x'}\frac{d}{du}\left(\frac{y'}{x'}\right)=\frac{x'y''-y'x''}{(x')^3}`,
         },

@@ -135,10 +135,10 @@ export default {
       prompt:'A resistor network with internal independent sources is electrically isolated from the laboratory ground. Its equations specify branch currents, and the branch solution is unique. The analyst writes one current balance for every node but chooses no voltage reference. What explains a singular node-voltage system?',
       correct:1,
       options:[
-        {text:'The resistors must all have identical values.',feedback:'The same missing-reference freedom exists even with completely different resistances.'},
-        {text:'A common shift of all node potentials leaves every branch voltage unchanged.',feedback:'One reference potential is needed to remove that degree of freedom. The branch solution can still be unique.'},
-        {text:'Every branch current must be zero in an isolated network.',feedback:'Internal sources can circulate current in a closed path without a connection to laboratory ground.'},
-        {text:'Adding one more copy of an existing current equation will fix the singularity.',feedback:'A repeated equation adds no independent constraint. A reference value is needed.'},
+        {text:'Equal resistance values make the current equations dependent.',feedback:'The same missing-reference freedom exists even with completely different resistances.'},
+        {text:'A common shift in node potentials leaves branch voltages unchanged.',feedback:'One reference potential is needed to remove that degree of freedom. The branch solution can still be unique.'},
+        {text:'Isolation from ground forces branch currents to vanish.',feedback:'Internal sources can circulate current in a closed path without a connection to laboratory ground.'},
+        {text:'Repeating a node balance supplies the missing equation.',feedback:'A repeated equation adds no independent constraint. A reference value is needed.'},
       ],
       hint:'Apply the same voltage offset to every node in the connected network and inspect an arbitrary branch difference.',
       solution:[
@@ -152,10 +152,10 @@ export default {
       prompt:'An ideal voltage source of 5 V is connected through a finite resistor to a capacitor initially at 2 V to ground. The capacitor’s second terminal remains at ground. Which statement about the instant immediately after connection is valid for all positive finite resistance and capacitance?',
       correct:2,
       options:[
-        {text:'The capacitor voltage jumps directly to 5 V.',feedback:'The series resistor limits current. An instantaneous finite voltage change would require an impulse of charge.'},
-        {text:'Existing charge makes the initial capacitor current zero.',feedback:'Its initial voltage differs from the source voltage, so the resistor has a nonzero initial drop.'},
-        {text:'Capacitor voltage starts rising because the resistor initially drops 3 V.',feedback:'The capacitor retains 2 V at the switching instant. The source therefore drives positive current through the resistor.'},
-        {text:'The capacitor acts as a short circuit for the first instant regardless of initial charge.',feedback:'A zero-voltage representation at the first instant applies only when the initial capacitor voltage is zero.'},
+        {text:'The source sets capacitor voltage to 5 V upon connection.',feedback:'The series resistor limits current. An instantaneous finite voltage change would require an impulse of charge.'},
+        {text:'The charge already on the capacitor makes the initial current zero.',feedback:'Its initial voltage differs from the source voltage, so the resistor has a nonzero initial drop.'},
+        {text:'A 3 V resistor drop starts the rise in capacitor voltage.',feedback:'The capacitor retains 2 V at the switching instant. The source therefore drives positive current through the resistor.'},
+        {text:'The capacitor initially acts as a short with zero terminal voltage.',feedback:'A zero-voltage representation at the first instant applies only when the initial capacitor voltage is zero.'},
       ],
       hint:'Use the initial voltage as a state constraint before calculating the new branch current.',
       solution:[

@@ -10,9 +10,9 @@ export default {
       math:String.raw`\mathbf z'=A\mathbf z`,
       correct:1,
       options:[
-        {text:'I cos(2h) + A sin(2h)',feedback:'The initial derivative of this proposed matrix is 2A. The required initial derivative equals A.'},
-        {text:'I cos(2h) + (A/2) sin(2h)',feedback:'Even matrix powers give the cosine and odd powers leave A times a sine scaled by one half.'},
-        {text:'I cosh(2h) + (A/2) sinh(2h)',feedback:'Hyperbolic functions would result from A² = +4I. The square here is negative.'},
+        {text:'cos(2h) I + sin(2h) A',feedback:'The initial derivative of this proposed matrix is 2A. The required initial derivative equals A.'},
+        {text:'cos(2h) I + ½ sin(2h) A',feedback:'Even matrix powers give the cosine and odd powers leave A times a sine scaled by one half.'},
+        {text:'cosh(2h) I + ½ sinh(2h) A',feedback:'Hyperbolic functions would result from A² = +4I. The square here is negative.'},
         {text:'I + hA',feedback:'That is the forward Euler step. It would be exact for A² = 0, which contradicts the given relation.'},
       ],
       hint:'Separate even and odd powers in the exponential series. Test the derivative at h = 0 as well as the value.',
@@ -77,10 +77,10 @@ export default {
       math:String.raw`-y''-4y=\sin(3x),\qquad 0<x<\pi,\qquad y(0)=y(\pi)=0`,
       correct:3,
       options:[
-        {text:'There is exactly one solution because there are two endpoint conditions.',feedback:'A free multiple of the homogeneous sine satisfies both endpoint conditions and can be added to any particular solution.'},
-        {text:'There is no solution because the homogeneous problem has a nonzero mode.',feedback:'A null mode prevents uniqueness but only obstructs forcing with a nonzero projection onto that mode.'},
-        {text:'Every multiple of sin(2x) is a solution.',feedback:'Such a multiple gives zero under the operator. It cannot supply a nonzero right-hand side.'},
-        {text:'Solutions are sin(3x)/5 plus any multiple of sin(2x).',feedback:'The forced mode has eigenvalue difference 9 − 4 = 5. Its particular solution already obeys both endpoints.'},
+        {text:'The two boundary conditions leave a unique solution.',feedback:'A free multiple of the homogeneous sine satisfies both endpoint conditions and can be added to any particular solution.'},
+        {text:'The homogeneous mode prevents a solution for this load.',feedback:'A null mode prevents uniqueness but only obstructs forcing with a nonzero projection onto that mode.'},
+        {text:'The solutions have the form C sin(2x), for arbitrary real C.',feedback:'Such a multiple gives zero under the operator. It cannot supply a nonzero right-hand side.'},
+        {text:'The solutions have the form sin(3x)/5 + C sin(2x), for arbitrary real C.',feedback:'The forced mode has eigenvalue difference 9 − 4 = 5. Its particular solution already obeys both endpoints.'},
       ],
       hint:'Apply the operator to the forcing shape itself. Then check whether adding the homogeneous sine changes either boundary value.',
       solution:[
@@ -211,10 +211,10 @@ export default {
       prompt:'A single force drives two independent linear modes with positive mass and stiffness. The undamped mode has natural frequency 5 rad/s, and the other has positive damping. A persistent sinusoidal force at 5 rad/s has nonzero projection onto each mode. What can be said about the long-time modal responses in the ideal model?',
       correct:3,
       options:[
-        {text:'Both responses stay bounded under bounded excitation.',feedback:'A bounded input at an undamped natural frequency can accumulate energy without limit in the ideal model.'},
-        {text:'Both responses grow without bound because the same force drives them.',feedback:'The damped mode can dissipate energy. Its transient decays if its stiffness and mass are positive.'},
-        {text:'The undamped response can be kept bounded indefinitely by a suitable initial phase.',feedback:'Bounded homogeneous sine and cosine terms cannot remove a term whose envelope grows linearly in time.'},
-        {text:'The undamped mode develops a growing envelope and the stable damped mode remains bounded.',feedback:'Resonance produces a time factor in the undamped particular solution. Positive damping leaves a finite harmonic response for the stable second mode.'},
+        {text:'The undamped and damped responses stay bounded under the sinusoidal input.',feedback:'A bounded input at an undamped natural frequency can accumulate energy without limit in the ideal model.'},
+        {text:'The common drive makes the envelopes of both modes grow without bound.',feedback:'The damped mode can dissipate energy. Its transient decays if its stiffness and mass are positive.'},
+        {text:'A suitable starting phase keeps the undamped response bounded indefinitely.',feedback:'Bounded homogeneous sine and cosine terms cannot remove a term whose envelope grows linearly in time.'},
+        {text:'The undamped envelope grows without bound. The damped response stays bounded.',feedback:'Resonance produces a time factor in the undamped particular solution. Positive damping leaves a finite harmonic response for the stable second mode.'},
       ],
       hint:'Consider the forced equations in separate modal coordinates. Ask whether the driving frequency coincides with a purely imaginary characteristic root.',
       solution:[
@@ -260,10 +260,10 @@ export default {
       prompt:'An odd periodic extension is formed from a bounded smooth profile on 0 < x < L whose right limit at x = 0 is +5. The sine-series partial sums are used directly at the origin. Which description is correct?',
       correct:0,
       options:[
-        {text:'Each partial sum equals zero there, matching the midpoint of the extension’s jump.',feedback:'Every sine basis function vanishes at zero. Odd symmetry supplies a left limit of −5 and hence a zero midpoint.'},
-        {text:'The partial sums eventually equal +5 there because the original right limit is +5.',feedback:'At x = 0 each sine factor is exactly zero for every finite truncation.'},
-        {text:'The limit at the origin equals −5 because the extension is odd.',feedback:'Odd reflection assigns −5 as the left limit. The Fourier value at the jump averages the two sides.'},
-        {text:'The finite partial sums diverge at the origin because nearby oscillations persist.',feedback:'Gibbs oscillations near a jump do not alter the exact sine-node value at the jump itself.'},
+        {text:'The sums equal zero at the jump for each truncation.',feedback:'Every sine basis function vanishes at zero. Odd symmetry supplies a left limit of −5 and hence a zero midpoint.'},
+        {text:'The sums settle at the right-hand value +5 after enough terms.',feedback:'At x = 0 each sine factor is exactly zero for every finite truncation.'},
+        {text:'The sums tend to the reflected value −5 at the endpoint.',feedback:'Odd reflection assigns −5 as the left limit. The Fourier value at the jump averages the two sides.'},
+        {text:'The sums fail to converge at the jump owing to persistent oscillations.',feedback:'Gibbs oscillations near a jump do not alter the exact sine-node value at the jump itself.'},
       ],
       hint:'Evaluate a single sine mode at the origin. Then identify the left and right limits of the periodic extension.',
       solution:[
@@ -295,10 +295,10 @@ export default {
       math:String.raw`\text{I:}\ x'=-x^3,\qquad \text{II:}\ x'=+x^3`,
       correct:2,
       options:[
-        {text:'Both are asymptotically stable because the nonzero eigenvalue is negative.',feedback:'The zero eigenvalue requires a nonlinear check along the x direction.'},
-        {text:'Both are unstable because the linearization has a zero eigenvalue.',feedback:'A zero eigenvalue makes this linear test inconclusive. Higher-order terms can restore motion toward equilibrium.'},
-        {text:'System I is asymptotically stable and II is unstable.',feedback:'The first law moves x toward zero from either side. The second pushes any nonzero x away and leaves the y = 0 line invariant.'},
-        {text:'System I is stable without attraction and II is a center.',feedback:'Cubic restoring drift can converge even with zero linear stiffness. The repelling cubic flow does not produce closed orbits.'},
+        {text:'I and II are asymptotically stable.',feedback:'The zero eigenvalue requires a nonlinear check along the x direction.'},
+        {text:'I and II are unstable.',feedback:'A zero eigenvalue makes this linear test inconclusive. Higher-order terms can restore motion toward equilibrium.'},
+        {text:'I is asymptotically stable. II is unstable.',feedback:'The first law moves x toward zero from either side. The second pushes any nonzero x away and leaves the y = 0 line invariant.'},
+        {text:'I is stable without attraction. II is a center.',feedback:'Cubic restoring drift can converge even with zero linear stiffness. The repelling cubic flow does not produce closed orbits.'},
       ],
       hint:'Inspect the invariant x axis. The sign of the first nonzero term distinguishes the two systems there.',
       solution:[

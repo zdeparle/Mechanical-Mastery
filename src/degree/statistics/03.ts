@@ -182,7 +182,7 @@ print(round(covered, 6), round(1-covered, 6))`,
     {
       kind: 'number',
       label: 'Mean number of trials',
-      unit: '',
+      unit: 'attempts',
       value: 8,
       abs: 0.005,
       slips: [

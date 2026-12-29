@@ -25,10 +25,10 @@ export default {
       prompt:'Two additive build orientations satisfy the same envelope and layer-count limit. A tensile coupon tested parallel to the layers shows acceptable strength. In the first orientation the critical bracket load acts mainly across the layers, while in the second it acts mainly in the layer plane. Which next check best addresses the outstanding strength evidence?',
       correct:2,
       options:[
-        {text:'Approve the faster build on matching nominal grade.',feedback:'A shared grade alone cannot establish directional strength after processing.'},
-        {text:'Scale the in-plane coupon strength by the ratio of build heights.',feedback:'No supplied material model relates strength to that ratio.'},
-        {text:'Test the critical load directions under representative processing.',feedback:'This follows the orientation that matters at the load path and preserves the process conditions.'},
-        {text:'Count supports as a substitute for cross-layer tests.',feedback:'Support area informs access and build costs. It does not measure interlayer strength.'},
+        {text:'Use the matching nominal grade to approve the faster build.',feedback:'A shared grade alone cannot establish directional strength after processing.'},
+        {text:'Scale the measured coupon strength by the ratio of build heights.',feedback:'No supplied material model relates strength to that ratio.'},
+        {text:'Test the critical load directions with representative processing.',feedback:'This follows the orientation that matters at the load path and preserves the process conditions.'},
+        {text:'Use support counts to infer strength across the layers.',feedback:'Support area informs access and build costs. It does not measure interlayer strength.'},
       ],
       hint:'Identify which material direction the existing coupon actually loaded.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A cast boss must be machined to an outside diameter about a bore axis established later. The drawing controls the outside diameter relative to that axis. A supplier reports only a distribution of raw boss diameters. Which additional observation is most directly needed to establish guaranteed cleanup on the limiting side?',
       correct:1,
       options:[
-        {text:'The average mass of the complete casting',feedback:'Overall mass need not locate material about the future bore axis.'},
-        {text:'Minimum raw radius measured from the finished bore axis',feedback:'This bounds the actual material available at the limiting location.'},
-        {text:'The mean tool life for a concentric test bar',feedback:'Tool life can affect scheduling and drift, but it cannot establish where raw material exists.'},
-        {text:'A narrower confidence interval for the mean raw diameter only',feedback:'A mean diameter still cannot bound the side with least stock after datum transfer.'},
+        {text:'The average mass of the complete casting with its boss.',feedback:'Overall mass need not locate material about the future bore axis.'},
+        {text:'The smallest raw radius about the finished bore axis.',feedback:'This bounds the actual material available at the limiting location.'},
+        {text:'The average tool life on a concentric test bar.',feedback:'Tool life can affect scheduling and drift, but it cannot establish where raw material exists.'},
+        {text:'A tighter interval for the mean raw boss diameter.',feedback:'A mean diameter still cannot bound the side with least stock after datum transfer.'},
       ],
       hint:'Consider two parts with equal boss diameters but different offsets from the future bore axis.',
       solution:[
@@ -187,10 +187,10 @@ export default {
       prompt:'A molded part has a thin skin of 1.8 mm and a boss with an effective cooling thickness of 3.6 mm. The process model makes local cooling time proportional to thickness squared at unchanged material and temperatures. A proposal reduces only the skin thickness by 10%. The slowest region controls ejection. What does this model predict?',
       correct:2,
       options:[
-        {text:'Cooling time falls by 19% everywhere.',feedback:'Only the skin thickness changes. Its local cooling ratio is 0.9².'},
-        {text:'The boss cools twice as slowly as the original skin.',feedback:'The thickness ratio enters squared. The original boss cooling time is four times the skin time.'},
-        {text:'The boss still controls because its required time is unchanged.',feedback:'Reducing a noncontrolling local time leaves the maximum unchanged.'},
-        {text:'The skin becomes the bottleneck because the surface cools first.',feedback:'The stated model assigns control to the largest cooling time. A thinner skin reduces that time further.'},
+        {text:'The skin and boss each need 19% less cooling time.',feedback:'Only the skin thickness changes. Its local cooling ratio is 0.9².'},
+        {text:'The boss needs twice the original skin cooling time.',feedback:'The thickness ratio enters squared. The original boss cooling time is four times the skin time.'},
+        {text:'The unchanged boss time still sets the ejection time.',feedback:'Reducing a noncontrolling local time leaves the maximum unchanged.'},
+        {text:'The thinner skin now controls ejection as its surface cools first.',feedback:'The stated model assigns control to the largest cooling time. A thinner skin reduces that time further.'},
       ],
       hint:'Compare the maximum of the two local times before and after the change.',
       solution:[
@@ -235,10 +235,10 @@ export default {
       prompt:'A milling program keeps commanded feed per tooth, tooth count, width and depth unchanged while doubling spindle speed. Spindle speed reaches its command but actual table speed stops at 1.5 times the original rate. What happens to actual feed per tooth and engaged removal rate?',
       correct:3,
       options:[
-        {text:'Both double.',feedback:'Removal follows the clamped table speed and feed per tooth involves the actual spindle speed.'},
-        {text:'Feed per tooth stays fixed and removal doubles.',feedback:'That requires the table to double its speed. It reaches the ceiling first.'},
-        {text:'Feed per tooth halves and removal stays fixed.',feedback:'The table still advances 50% faster than before.'},
-        {text:'Feed per tooth falls to 75% and removal rises to 150%.',feedback:'The new feed ratio is 1.5/2. The removed cross section is unchanged.'},
+        {text:'Feed per tooth reaches 200% and removal rate reaches 200%.',feedback:'Removal follows the clamped table speed and feed per tooth involves the actual spindle speed.'},
+        {text:'Feed per tooth stays at 100% and removal rate reaches 200%.',feedback:'That requires the table to double its speed. It reaches the ceiling first.'},
+        {text:'Feed per tooth falls to 50% and removal rate stays at 100%.',feedback:'The table still advances 50% faster than before.'},
+        {text:'Feed per tooth falls to 75% and removal rate reaches 150%.',feedback:'The new feed ratio is 1.5/2. The removed cross section is unchanged.'},
       ],
       hint:'Express both outputs using actual table and spindle speeds after limiting.',
       solution:[
@@ -283,10 +283,10 @@ export default {
       prompt:'A bore specification is 30.000 to 30.030 mm inclusive. A corrected result is 30.028 mm with a bounded error of ±0.004 mm. The agreed rule accepts only when the entire possible interval lies in specification and rejects only when it is disjoint. What follows for this part?',
       correct:1,
       options:[
-        {text:'Accept because the central result is within limits.',feedback:'Acceptance requires the upper endpoint to stay inside as well.'},
-        {text:'Neither verdict follows because the interval crosses a limit.',feedback:'The interval contains both permissible and oversize values.'},
-        {text:'Reject because the upper endpoint is beyond the specification.',feedback:'A possible nonconforming value is insufficient for rejection under the specified disjointness rule.'},
-        {text:'Reject because the error exceeds the distance from nominal.',feedback:'The decision compares the interval to both specification limits. Its distance from a nominal target is not the stated test.'},
+        {text:'Accept on the corrected reading inside the limits.',feedback:'Acceptance requires the upper endpoint to stay inside as well.'},
+        {text:'Withhold judgment on an interval crossing the upper limit.',feedback:'The interval contains both permissible and oversize values.'},
+        {text:'Reject on the possible oversize at the upper endpoint.',feedback:'A possible nonconforming value is insufficient for rejection under the specified disjointness rule.'},
+        {text:'Reject by comparing the error bound with the deviation from nominal.',feedback:'The decision compares the interval to both specification limits. Its distance from a nominal target is not the stated test.'},
       ],
       hint:'Write the lower and upper possible dimensions before applying either condition.',
       solution:[

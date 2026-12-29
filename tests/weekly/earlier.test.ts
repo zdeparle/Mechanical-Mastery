@@ -74,7 +74,11 @@ test('issued papers retain their length, givens for evaluation and original choi
           assert.equal(t.rel??0,0)
           assert(q.abs>=t.abs&&(q.rel??0)>=(t.rel??0))
         }else{
-          assert.equal(q.abs,t.abs)
+          const exact=['graphics/final-a#9','graphics/final-b#16','controls/final-a#6','numerical/final-b#11']
+          if(exact.includes(pub.course+'/'+pub.id+'#'+(i+1))){
+            assert.equal(t.abs,0)
+            assert(q.abs>=0)
+          }else assert.equal(q.abs,t.abs)
           assert.equal(q.rel,t.rel)
         }
       }else if(q.kind==='choice'&&t.kind==='choice'){

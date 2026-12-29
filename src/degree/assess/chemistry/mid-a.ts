@@ -121,10 +121,10 @@ export default {
       prompt:'Model atoms X, Y and Z have atomic numbers 9, 11 and 12 respectively. Compare X⁻, Y⁺ and Z²⁺ in a simple isoelectronic radius model. Which ordering from smallest radius to largest has the right physical basis?',
       correct:3,
       options:[
-        {text:'X⁻, Y⁺, Z²⁺ because higher atomic number adds occupied shells',feedback:'The ions each have ten electrons. No new shell appears in this comparison.'},
-        {text:'Y⁺, Z²⁺, X⁻ because a singly charged ion binds electrons most closely',feedback:'The magnitude of the net ionic charge alone does not determine the attraction on an electron. Compare nuclear charges at equal electron count.'},
-        {text:'All three are equal because they have the same electron configuration',feedback:'Equal electron counts allow a useful comparison of nuclear attraction. Different proton counts still matter.'},
-        {text:'Z²⁺, Y⁺, X⁻ because more protons attract the same ten electrons',feedback:'Each ion contains ten electrons. The higher nuclear charge draws the comparable electron cloud inward.'},
+        {text:'X⁻ < Y⁺ < Z²⁺. Higher nuclear charge adds occupied shells.',feedback:'The ions each have ten electrons. No new shell appears in this comparison.'},
+        {text:'Y⁺ < Z²⁺ < X⁻. A singly positive ion binds its electrons most closely.',feedback:'The magnitude of the net ionic charge alone does not determine the attraction on an electron. Compare nuclear charges at equal electron count.'},
+        {text:'X⁻ = Y⁺ = Z²⁺. Equal configurations give equal radii.',feedback:'Equal electron counts allow a useful comparison of nuclear attraction. Different proton counts still matter.'},
+        {text:'Z²⁺ < Y⁺ < X⁻. More protons attract the same ten electrons.',feedback:'Each ion contains ten electrons. The higher nuclear charge draws the comparable electron cloud inward.'},
       ],
       hint:'Count electrons after ionization. Check whether shell occupation or nuclear charge changes across the set.',
       solution:[
@@ -154,10 +154,10 @@ export default {
       prompt:'For A + 2B → C, start with 0.50 mol A, 0.80 mol B and no C. Only this reaction occurs. Recovery gives 0.28 mol C, with an unknown collection fraction of at most one. What is the full feasible range of reaction extent?',
       correct:1,
       options:[
-        {text:'It is exactly 0.28 mol because product and extent have the same coefficient.',feedback:'That equality also requires complete collection of everything produced.'},
-        {text:'It lies between 0.28 and 0.40 mol, including both endpoints.',feedback:'Recovery gives a lower bound. Initial B gives an upper bound on reaction extent.'},
-        {text:'It is exactly 0.40 mol because the limiting reactant is known.',feedback:'The limiting inventory caps possible progress. It need not have been completely consumed.'},
-        {text:'It lies between 0.28 and 0.50 mol inclusive, with both endpoints feasible.',feedback:'An extent of 0.50 mol would require a full mole of B, more than the initial supply.'},
+        {text:'A single extent of 0.28 mol.',feedback:'That equality also requires complete collection of everything produced.'},
+        {text:'Any extent from 0.28 to 0.40 mol inclusive.',feedback:'Recovery gives a lower bound. Initial B gives an upper bound on reaction extent.'},
+        {text:'A single extent of 0.40 mol.',feedback:'The limiting inventory caps possible progress. It need not have been completely consumed.'},
+        {text:'Any extent from 0.28 to 0.50 mol inclusive.',feedback:'An extent of 0.50 mol would require a full mole of B, more than the initial supply.'},
       ],
       hint:'Distinguish how much product had to exist for collection from how much could ever have been made.',
       solution:[

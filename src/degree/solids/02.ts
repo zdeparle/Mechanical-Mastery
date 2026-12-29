@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -42,14 +43,14 @@ export default {
     ],check:'Changing the second coefficient to −0.002 would give zero first-order shear despite nonzero displacement at many points.'},
   ],
   practice:[
-    {kind:'number',label:'Axial strain',unit:'με',value:600,abs:0.1,
+    reported({kind:'number',label:'Axial strain',unit:'με',value:600,abs:0.1,
       prompt:'Two gauge marks initially 75.0 mm apart separate by another 0.0450 mm. Find the engineering strain in microstrain.',
       hint:'First form the dimensionless ratio using the same length unit. Convert to millionths.',
       slips:[{value:60,feedback:'Check the conversion to millionths. One percent is 10000 microstrain.'}],
       solution:[
         {text:'Divide 0.0450 by 75.0 to obtain 0.000600.'},
         {text:'Multiplying by one million gives +600 microstrain.'},
-      ],check:'The same change is 0.0600%. The two units count the same strain on different scales.'},
+      ],check:'The same change is 0.0600%. The two units count the same strain on different scales.'},'length ratio'),
     {kind:'number',label:'Poisson’s ratio',unit:'',value:.28,abs:.001,
       prompt:'A uniaxial tensile test with free sides gives +750 microstrain along the load and −210 microstrain transversely, both elastic. Estimate Poisson’s ratio.',
       hint:'Use lateral strain over longitudinal strain and include the conventional minus sign.',

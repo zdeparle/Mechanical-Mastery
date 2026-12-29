@@ -10,10 +10,10 @@ export default {
       prompt:'A museum carousel reads angle at its central shaft. A lightweight mask is fitted at the rim. The stiffness calculation predicts negligible shaft rotation but leaves mask flexure and pocket clearance unmodeled. The acceptance coordinate is the tangential position of a star opening at the rim. Which check most directly addresses the missing terms?',
       correct:3,
       options:[
-        {text:'Increase the number of encoder counts reported per shaft revolution.',feedback:'Finer shaft readout cannot measure relative motion within the mask holder.'},
-        {text:'Compare the controller target with the motor encoder during an unloaded rotation.',feedback:'An unloaded motor test excludes the mask and its attachment.'},
-        {text:'Use the shaft radius for every angular displacement conversion.',feedback:'An angular error produces different arc displacements at the shaft and the star opening.'},
-        {text:'Check the rim opening against the display datum under load after reseating.',feedback:'The paired observations can reveal relative mask motion hidden from a central encoder.'},
+        {text:'Increase the shaft count resolution and compare angular readings over repeated revolutions.',feedback:'Finer shaft readout cannot measure relative motion within the mask holder.'},
+        {text:'Compare motor rotation with the commanded position during an unloaded movement.',feedback:'An unloaded motor test excludes the mask and its attachment.'},
+        {text:'Convert shaft angles into predicted opening travel using the shaft radius.',feedback:'An angular error produces different arc displacements at the shaft and the star opening.'},
+        {text:'Measure opening position against the display datum under load after reseating.',feedback:'The paired observations can reveal relative mask motion hidden from a central encoder.'},
       ],
       hint:'Follow the actual position loop from the fixed viewing window to the star opening.',
       solution:[
@@ -72,10 +72,10 @@ export default {
       prompt:'A simulated exhibit supervisor accepts a mask index only after seeing a fresh position edge for the active request. The controller resets with a stale completion flag still stored. The preliminary review requires a test of this single fault. Which observation would most directly demonstrate that a stale completion is contained?',
       correct:0,
       options:[
-        {text:'Present the stale flag without a new edge and verify no acceptance.',feedback:'The adverse test isolates the stated stale state and observes the required invariant.'},
-        {text:'Command a nominal move and check that the motor reaches its final angle.',feedback:'A correct nominal move does not challenge acceptance without fresh evidence.'},
-        {text:'Check that two displays show the stored completion flag identically.',feedback:'Identical displays can share the same stale source. Agreement does not establish freshness.'},
-        {text:'Use the first accepted event after reset to define which request was valid.',feedback:'This infers the intended identity from the output under test and could conceal an erroneous acceptance.'},
+        {text:'Check for withheld acceptance with a stale flag and no edge.',feedback:'The adverse test isolates the stated stale state and observes the required invariant.'},
+        {text:'Request a normal move and check the resulting motor position against target.',feedback:'A correct nominal move does not challenge acceptance without fresh evidence.'},
+        {text:'Compare the stored completion flag on the two displays after reset.',feedback:'Identical displays can share the same stale source. Agreement does not establish freshness.'},
+        {text:'Infer request identity from the first acceptance observed after reset.',feedback:'This infers the intended identity from the output under test and could conceal an erroneous acceptance.'},
       ],
       hint:'Distinguish the triggering fault, the information that must be fresh and the outward consequence.',
       solution:[
@@ -119,10 +119,10 @@ export default {
       prompt:'An engineer times the automatic display from button press to confirmation. Both timestamps use a single clock known to run at the correct rate, though its absolute time is 6 s ahead. Confirmation is logged by a separate task whose delay varies from 0 to 40 ms. Button timestamps are immediate. Which interpretation is valid?',
       correct:1,
       options:[
-        {text:'Subtract 6 s from the elapsed duration and ignore the delayed confirmation.',feedback:'Both timestamps include the same fixed offset. Their difference removes it.'},
-        {text:'The clock offset cancels and the delay adds 0 to 40 ms.',feedback:'Only the confirmation endpoint carries the stated variable positive logging delay.'},
-        {text:'The confirmation delay cancels since both events use the same clock.',feedback:'The endpoints are time-stamped at different stages of their respective processes.'},
-        {text:'The duration may be 40 ms too short because the logging task is delayed.',feedback:'A positive delay on the ending event increases the recorded difference.'},
+        {text:'The recorded duration is 6 s shorter than the actual duration.',feedback:'Both timestamps include the same fixed offset. Their difference removes it.'},
+        {text:'The recorded duration equals actual duration plus 0 to 40 ms.',feedback:'Only the confirmation endpoint carries the stated variable positive logging delay.'},
+        {text:'The recorded duration matches the actual duration despite logging delay.',feedback:'The endpoints are time-stamped at different stages of their respective processes.'},
+        {text:'The recorded duration equals actual duration minus 0 to 40 ms.',feedback:'A positive delay on the ending event increases the recorded difference.'},
       ],
       hint:'Write each displayed timestamp as physical event time plus offset and any endpoint-specific delay.',
       solution:[
@@ -151,10 +151,10 @@ export default {
       prompt:'A carousel review package gives passing lamp-temperature results for revision C. Revision D substitutes a lamp of equal input power but different optical distribution and changes the mask coating. The approved review rule requires a valid worst-case absorbed-energy bound for the installed configuration. Which disposition is justified?',
       correct:2,
       options:[
-        {text:'Use the matching nameplate input power to approve the change.',feedback:'Spatial optical intensity and absorptance can alter local heating at the same input power.'},
-        {text:'Discard the earlier mechanical analysis and scheduling work.',feedback:'Unchanged evidence may still apply if its assumptions are traced to the new configuration.'},
-        {text:'Recalculate heating for the new light pattern, coating and duty.',feedback:'The changed inputs directly affect absorbed power, so applicability of the heat result needs a new demonstration.'},
-        {text:'Reuse the earlier bound if the temperatures round to the same degree.',feedback:'Changing displayed precision cannot establish the missing physical bound.'},
+        {text:'Transfer the heating approval using the common lamp input rating.',feedback:'Spatial optical intensity and absorptance can alter local heating at the same input power.'},
+        {text:'Retire the earlier mechanics and schedule analyses with the old lamp.',feedback:'Unchanged evidence may still apply if its assumptions are traced to the new configuration.'},
+        {text:'Update the heating bound for the changed distribution, coating and duty.',feedback:'The changed inputs directly affect absorbed power, so applicability of the heat result needs a new demonstration.'},
+        {text:'Transfer the heating bound if spot readings match to the nearest degree.',feedback:'Changing displayed precision cannot establish the missing physical bound.'},
       ],
       hint:'Trace the path from electrical power through the local illuminated area to absorption and heat loss.',
       solution:[
@@ -199,10 +199,10 @@ export default {
       prompt:'One carousel concept provides the requested viewing angle only at an electrical load above the stated continuous limit. Another fits the power budget but has no measured viewing angle. A larger power supply is outside the approved envelope. What preliminary classification is defensible?',
       correct:3,
       options:[
-        {text:'Both concepts are acceptable because each satisfies one of the requirements.',feedback:'The design has to satisfy both requirements at the same operating condition.'},
-        {text:'The second concept is proved infeasible because it lacks viewing data.',feedback:'Absent evidence leaves the angle unresolved. A representative optical test can close that question.'},
-        {text:'The first concept is feasible if its two best separate operating points are reported side by side.',feedback:'A power comparison and viewing comparison at incompatible settings do not establish simultaneous compliance.'},
-        {text:'The first fails, leaving the second open for an angle test at permitted power.',feedback:'This separates an incompatible pair of constraints from a missing observation.'},
+        {text:'Accept both concepts on the requirement each has demonstrated.',feedback:'The design has to satisfy both requirements at the same operating condition.'},
+        {text:'Fail the high-load concept and fail the unmeasured angle as well.',feedback:'Absent evidence leaves the angle unresolved. A representative optical test can close that question.'},
+        {text:'Credit the high-load concept using separate power and angle settings.',feedback:'A power comparison and viewing comparison at incompatible settings do not establish simultaneous compliance.'},
+        {text:'Fail the high-load concept and retain the other for an angle check.',feedback:'This separates an incompatible pair of constraints from a missing observation.'},
       ],
       hint:'Ask whether one operating condition can provide both outcomes and what evidence exists at that condition.',
       solution:[
@@ -229,7 +229,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'A museum values short resets and stable display. The approved reset score is linear from 100 points at 4 s to zero at 14 s, clipped outside. A concept resets in 7 s and scores 88 points for stability. Weight stability at 65% and reset at 35%. Find the aggregate preference score on the 100-point scale, after all hard requirements pass.',
-      label:'Weighted points', unit:'', value:81.7, abs:0.01,
+      label:'Weighted points', unit:'score points', value:81.7, abs:0.01,
       slips:[
         {value:76.3,feedback:'This reverses the criterion weights. Stability carries 65%.'},
         {value:67.7,feedback:'The reset score is larger for shorter times. Seven seconds is three tenths of the way down from the best anchor.'},
@@ -246,10 +246,10 @@ export default {
       prompt:'A fabricator proposes inspecting the star opening from the outer cosmetic edge of a removable cassette. In service the cassette locates against a registered pin and a flat stop. The edge-to-pin dimension varies within a separate tolerance. Which inspection plan most directly tests functional alignment?',
       correct:1,
       options:[
-        {text:'Accept every cassette with the right outer contour and inspect no opening location.',feedback:'A correct outer contour need not establish the opening’s position relative to the installed locating features.'},
-        {text:'Gauge the opening from the pin and stop with a stated error bound.',feedback:'The measurement loop reproduces the constraints that place the opening in the installed exhibit.'},
-        {text:'Inspect from the cosmetic edge alone and assume the nominal pin location.',feedback:'Unmeasured variation between the edge and pin can enter the installed coordinate.'},
-        {text:'Check one successful assembly and declare the entire fabrication process capable.',feedback:'A successful pairing tests that pair. Process capability needs a representative distribution and stable measurement process.'},
+        {text:'Gauge the outer contour and use its tolerance to judge the opening.',feedback:'A correct outer contour need not establish the opening’s position relative to the installed locating features.'},
+        {text:'Gauge the opening from the pin and stop with bounded error.',feedback:'The measurement loop reproduces the constraints that place the opening in the installed exhibit.'},
+        {text:'Gauge the opening from the cosmetic edge using nominal pin placement.',feedback:'Unmeasured variation between the edge and pin can enter the installed coordinate.'},
+        {text:'Gauge one installed pair and infer fabrication capability from its fit.',feedback:'A successful pairing tests that pair. Process capability needs a representative distribution and stable measurement process.'},
       ],
       hint:'Identify which surfaces establish the cassette’s in-service position and orientation.',
       solution:[
@@ -278,10 +278,10 @@ export default {
       prompt:'A carousel drive holds a constant test speed accurately but misses a deadline on short indexes. Each index must start and end at rest under speed and acceleration limits. Which preliminary analysis can distinguish a motion limit from a control delay?',
       correct:0,
       options:[
-        {text:'Compare command and motion times with the fastest allowed profile.',feedback:'The profile bound and the event timeline distinguish unavoidable motion time from delay outside motion.'},
-        {text:'Use distance divided by maximum speed as the exact time for every index.',feedback:'A finite ramp from rest reduces the average speed, especially for a move too short to reach the cap.'},
-        {text:'Double the number of reported encoder digits and retain the original timing estimate.',feedback:'Display precision does not allocate time to acceleration or communication.'},
-        {text:'Use the steady-speed result to attribute the delay to the host.',feedback:'A steady-speed test omits transient motion and cannot isolate a host delay.'},
+        {text:'Compare command and motion times with the fastest permitted profile.',feedback:'The profile bound and the event timeline distinguish unavoidable motion time from delay outside motion.'},
+        {text:'Compare elapsed time with travel divided by the speed limit as the motion time.',feedback:'A finite ramp from rest reduces the average speed, especially for a move too short to reach the cap.'},
+        {text:'Refine the displayed angle precision while retaining the steady-speed timing estimate.',feedback:'Display precision does not allocate time to acceleration or communication.'},
+        {text:'Assign the timing gap to host delay using the steady-speed calibration.',feedback:'A steady-speed test omits transient motion and cannot isolate a host delay.'},
       ],
       hint:'Check whether reaching and leaving the speed cap fits inside the commanded travel.',
       solution:[

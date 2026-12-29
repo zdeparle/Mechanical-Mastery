@@ -3,8 +3,8 @@ import type {Review} from '../../../src/degree/review/schema'
 export default [
   {
     week: '01',
-    rationale: 'Compute the signed flux difference across a control volume. Right flux minus left flux is 150 minus negative 240 W/m².',
-    quantities: [[6*40,240],[-6*(-25),150],[(150-(-240))*.02,7.8]],
+    rationale: 'Apply Fourier’s law separately at the two outward faces. The areas cancel in the ratio, and normalizing by the combined heat rate yields the fraction through either face.',
+    quantities: [[9*30,270],[3*30,90],[270/(270+90),.75]],
   },
   {
     week: '02',
@@ -13,18 +13,18 @@ export default [
   },
   {
     week: '03',
-    rationale: 'Set the hotter boundary to zero flux and integrate toward the colder face. The total heat per unit area times half the conduction resistance equals the critical difference.',
-    quantities: [[200e3*.02,4000],[4000*.02/(2*4),10],[10/.02-200e3*.02/(2*4),0]],
+    rationale: 'The derivative decreases monotonically with depth. At the boundary case the temperature curve is a parabola with its vertex on the hotter face. Its height above the cooler face gives the critical difference.',
+    quantities: [[500000*.012**2/(2*6),6],[500000*.012,6000],[6*(6/.012-500000*.012/(2*6)),0]],
   },
   {
     week: '04',
-    rationale: 'Evaluate the two insulated-tip rates after dividing out the common factor m times conductivity, area and base excess. The two lengths have the same total perimeter area.',
-    quantities: [[2*Math.tanh(1)/Math.tanh(2),1.58,.005],[2*Math.tanh(1)/Math.tanh(2),1+Math.tanh(1)**2]],
+    rationale: 'Compare a base of three footprint areas with either one or two covered areas. Add fin and exposed-base heat separately and subtract. The same difference holds for larger bases.',
+    quantities: [[40*30*100e-6,.12],[2*1.45-2.8,.1],[(2*1.45+.12)-(2.8+2*.12),-.02]],
   },
   {
     week: '05',
-    rationale: 'The ratio of the measured final rise to the initial slope supplies a second estimate of the time constant without using the input power.',
-    quantities: [[9/.15,60],[9/12,.75],[60/.75,80],[12/.15,80]],
+    rationale: 'Write separate storage equations at the same state. The common loss cancels. Reconstruct both rates from the inferred loss and capacity without assuming that the loss is linear in temperature.',
+    quantities: [[21/(.15-(-.10)),84],[-84*(-.10),8.4],[21-8.4,12.6],[(21-8.4)/84,.15],[-8.4/84,-.10]],
   },
   {
     week: '06',
@@ -38,23 +38,23 @@ export default [
   },
   {
     week: '08',
-    rationale: 'The first half reduces the 40 K gap to 20 K. Repeating the same gap ratio gives 10 K at the exit. Divide the first temperature gain by the total gain.',
-    quantities: [[70-.25*(70-30),60],[70-Math.sqrt(40*10),50],[(50-30)/(60-30),2/3]],
+    rationale: 'Integrate dΔ/Δ = −d(UA)/C over each half. At a common capacity rate C, the larger logarithmic gap reduction gives the larger conductance. The rises are 15 and 12 K, respectively.',
+    quantities: [[30/45,2/3],[18/30,3/5],[45-30,15],[30-18,12],[Math.log(30/18)-Math.log(45/30),Math.log(10/9)]],
   },
   {
     week: '09',
-    rationale: 'Compute the same acceleration scale from buoyancy and compare with the square of either signed velocity divided by length.',
-    quantities: [[9.8*15/300,.49],[.49/(.5**2/.5),.98],[.49/((-.5)**2/.5),.98]],
+    rationale: 'Equate the two expressions for Ri to obtain equal L/U². Compute each Reynolds number from its own velocity and height. The equality of one group leaves the other free to vary.',
+    quantities: [[.15/.8**2,.60/1.6**2],[.8*.15/1.5e-5,8000],[1.6*.60/1.5e-5,64000],[64000/8000,8]],
   },
   {
     week: '10',
-    rationale: 'For two equal gray plates the net difference in radiosity equals ε times the blackbody difference minus the reflected fraction times that net difference. Solve this scalar relation directly.',
-    quantities: [[.6*700/(1+.4),300],[.6*700,420]],
+    rationale: 'The heat flux on either side has the same coefficient multiplying a difference of fourth powers. Equate the two, solve for the screen temperature and independently compare the unequal flux factors at the arithmetic mean.',
+    quantities: [[((600**4+400**4)/2)**.25,528,.5],[(600**4-500**4)/1e9,67.1],[(500**4-400**4)/1e9,36.9]],
   },
   {
     week: '11',
-    rationale: 'Substitute the perturbation into the removal tangent. Subtract the resulting change from the unchanged input and divide by thermal capacity.',
-    quantities: [[-4*.5,-2],[2/80,.025],[-4*.5/80,-.025]],
+    rationale: 'Write the incremental energy balance C times the temperature rate equals minus the sum of removal slopes times the temperature departure. Positive total slope gives an exponentially decaying perturbation.',
+    quantities: [[.5*(9-6),1.5],[90/(9-6),30],[-1.5/90,-.5/30]],
   },
   {
     week: '12',
@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'The two paths take extra powers hA times the rise and the local radiative slope times area times the rise. Their sum must recover the power change.',
-    quantities: [[.12*(9+6),1.8],[2.7/1.8,1.5],[9*.12*1.5+6*.12*1.5,2.7]],
+    rationale: 'The loss slope is the area times the sum of the convective coefficient and the local radiation derivative. With positive emissivity and temperature the second derivative is positive, so the linear tangent underestimates additional loss.',
+    quantities: [[.16*(7+5),1.92],[2.88/1.92,1.5]],
   },
 ] satisfies Review[]

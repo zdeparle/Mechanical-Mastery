@@ -58,10 +58,10 @@ export default {
       prompt:'A sampled channel appears to contain a 170 Hz sinusoid at a 1 kHz sample rate. With the source unchanged, a synchronized repeat at 1.2 kHz shows 370 Hz. Assume a single stable input tone below 1 kHz and no effective antialias filter. What diagnosis is consistent with both observations?',
       correct:0,
       options:[
-        {text:'An 830 Hz input folding differently at the two sample rates.',feedback:'The distances to 1000 and 1200 Hz are 170 and 370 Hz.'},
-        {text:'A 170 Hz input whose period in seconds changes with sample rate.',feedback:'A stable input below both Nyquist limits would appear at the same physical frequency.'},
-        {text:'A 370 Hz input that aliases only at 1 kHz.',feedback:'A 370 Hz tone is below 500 Hz and would be resolved at either sample rate.'},
-        {text:'A 630 Hz input producing both displayed peaks.',feedback:'The first record of 630 Hz would fold to 370 Hz and the second to 570 Hz.'},
+        {text:'An input tone at 830 Hz',feedback:'The distances to 1000 and 1200 Hz are 170 and 370 Hz.'},
+        {text:'An input tone at 170 Hz',feedback:'At 170 Hz the tone lies below both Nyquist limits. Both runs would report 170 Hz.'},
+        {text:'An input tone at 370 Hz',feedback:'A 370 Hz tone is below 500 Hz and would be resolved at either sample rate.'},
+        {text:'An input tone at 630 Hz',feedback:'The first record of 630 Hz would fold to 370 Hz and the second to 570 Hz.'},
       ],
       hint:'For each record list the possible original tones below 1 kHz.',
       solution:[

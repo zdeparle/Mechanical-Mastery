@@ -1,10 +1,11 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
   id:'final-a', title:'Finite element analysis · Final A', minutes:160,
   description:'Check an element mapping, a thermal model and a contact active set. Use convergence and energy evidence to evaluate a structural result.',
   questions:[
-    {week:'08',task:{
+    {week:'08',task:reported({
       kind:'number',
       prompt:'One linear triangle has nodes (0,0), (40,10) and (10,30) in mm. The x displacements at these nodes are 0, 0.075 and 0.005 mm. Find the constant normal strain along x in microstrain. Use small strains.',
       label:'Normal strain', unit:'με', value:2000, abs:1,
@@ -19,16 +20,16 @@ export default {
         {text:'The coefficient a is the x derivative at fixed y. It is a length ratio in mm/mm. Express it in microstrain by multiplying by one million.',math:String.raw`\varepsilon_x=0.002\ \mathrm{mm/mm}=2000\ \mu\varepsilon`},
       ],
       check:'The recovered y gradient is −0.0005. Substituting both gradients reproduces the displacement at each corner.',
-    }},
+    },'length ratio')},
     {week:'09',task:{
       kind:'choice',
       prompt:'A bilinear square element uses one point at its center for stiffness integration. Its corner order runs around the perimeter. Alternating horizontal displacements +d, −d, +d, −d are imposed with all vertical displacements zero. What explains a computed zero energy for d ≠ 0?',
       correct:3,
       options:[
-        {text:'The field represents a rigid rotation.',feedback:'Opposite corner motions in a rigid rotation would be opposite, and a rotation also needs vertical motion.'},
-        {text:'The prescribed pattern is a constant shear strain.',feedback:'There is no single affine function with these four alternating values.'},
-        {text:'The Jacobian vanishes at the center of every square.',feedback:'A regular square has a finite constant determinant. The issue here is the sampled strain.'},
-        {text:'A nonrigid mode has zero strain at the one sampling point.',feedback:'The product of the two parent coordinates has both derivatives zero at the center.'},
+        {text:'The nodal pattern gives rigid rotation throughout the square.',feedback:'Opposite corner motions in a rigid rotation would be opposite, and a rotation also needs vertical motion.'},
+        {text:'The nodal pattern gives uniform shear throughout the square.',feedback:'There is no single affine function with these four alternating values.'},
+        {text:'The mapping has a zero Jacobian determinant at the center.',feedback:'A regular square has a finite constant determinant. The issue here is the sampled strain.'},
+        {text:'The deformation has zero strain at the integration point.',feedback:'The product of the two parent coordinates has both derivatives zero at the center.'},
       ],
       hint:'Reconstruct the bilinear displacement in parent coordinates.',
       solution:[
@@ -73,10 +74,10 @@ export default {
       prompt:'A thin cantilever strip has a short patch of load adjacent to a free edge. A beam model already predicts total tip motion well. The new output is the transverse variation of surface strain beneath and beside the patch. Which next model can directly test this variation?',
       correct:0,
       options:[
-        {text:'A plate or shell resolving the loaded patch',feedback:'The requested quantity can vary across the width as well as along the span.'},
-        {text:'A single beam line refined only in the axial direction.',feedback:'Additional axial nodes do not create an independent transverse coordinate.'},
-        {text:'A beam with a point load at the patch centroid.',feedback:'That reduction conserves a resultant while discarding the footprint.'},
-        {text:'An axial spring sized to the measured tip compliance.',feedback:'Matching one global displacement does not identify a local strain field.'},
+        {text:'A plate or shell with elements spanning the load footprint.',feedback:'The requested quantity can vary across the width as well as along the span.'},
+        {text:'A beam line with shorter elements along its axis.',feedback:'Additional axial nodes do not create an independent transverse coordinate.'},
+        {text:'A beam with the patch resultant applied at its centroid.',feedback:'That reduction conserves a resultant while discarding the footprint.'},
+        {text:'An axial spring matched to the measured tip compliance.',feedback:'Matching one global displacement does not identify a local strain field.'},
       ],
       hint:'List the spatial coordinates needed to report the requested result.',
       solution:[
@@ -154,10 +155,10 @@ export default {
       prompt:'A bolted base simulation predicts 0.83 mm deflection under a service load. Two finer meshes give 0.84 and 0.845 mm. The 0.90 mm limit applies to the installed assembly. Bolt support stiffness has not been measured and was treated as infinite. Which conclusion is supported?',
       correct:1,
       options:[
-        {text:'The 0.90 mm requirement is established by three passing meshes.',feedback:'All three share a support assumption that could bias total compliance.'},
-        {text:'The mesh trend alone leaves installed support motion unresolved.',feedback:'The numerical trend and the support-model uncertainty answer different questions.'},
-        {text:'An unmeasured support makes the mesh trend unusable for the fixed-base model.',feedback:'Refinement can still inform the numerical error under the specified restraint.'},
-        {text:'The last mesh difference is the upper bound on added bolt motion.',feedback:'Numerical changes under a fixed constraint do not measure real support compliance.'},
+        {text:'The three passing meshes establish compliance for the installed assembly.',feedback:'All three share a support assumption that could bias total compliance.'},
+        {text:'The mesh trend describes the fixed base and leaves bolt motion unknown.',feedback:'The numerical trend and the support-model uncertainty answer different questions.'},
+        {text:'The unknown bolt stiffness invalidates the fixed-base mesh comparison.',feedback:'Refinement can still inform the numerical error under the specified restraint.'},
+        {text:'The final mesh increment bounds the added displacement from bolt motion.',feedback:'Numerical changes under a fixed constraint do not measure real support compliance.'},
       ],
       hint:'Identify which physical parameter was held fixed across all three solves.',
       solution:[
@@ -186,10 +187,10 @@ export default {
       prompt:'A developer wants to test whether an irregular mesh of linear triangles reproduces a constant-strain state in a homogeneous solid. Which experiment exercises both interpolation and assembled equilibrium?',
       correct:3,
       options:[
-        {text:'Prescribe the same displacement at every node and report the total energy.',feedback:'A rigid translation has zero strain and does not exercise a nonzero stress state.'},
-        {text:'Prescribe an affine field at every node and print its strains.',feedback:'This tests interpolation but leaves no free interior equation for the solver.'},
-        {text:'Apply a point load and require every triangle to have equal stress.',feedback:'A concentrated load generally produces a nonuniform field.'},
-        {text:'Solve interior nodes from affine boundary data and check stresses.',feedback:'Constant stress should balance along internal edges, leaving an affine interior solution.'},
+        {text:'Prescribe a rigid translation throughout and check total energy.',feedback:'A rigid translation has zero strain and does not exercise a nonzero stress state.'},
+        {text:'Prescribe affine motion throughout and check element strains.',feedback:'This tests interpolation but leaves no free interior equation for the solver.'},
+        {text:'Apply a point load and check for uniform element stresses.',feedback:'A concentrated load generally produces a nonuniform field.'},
+        {text:'Apply affine boundary motion and check stresses after solving the interior.',feedback:'Constant stress should balance along internal edges, leaving an affine interior solution.'},
       ],
       hint:'Decide which coordinates the algorithm must predict rather than receive as data.',
       solution:[
@@ -236,10 +237,10 @@ export default {
       prompt:'One end of each of two planar frame members meets at an ideal pin with no applied couple. The ends can rotate independently but cannot slip relative to each other. How should this joint be modeled?',
       correct:2,
       options:[
-        {text:'Tie translations and prescribe both rotations to zero.',feedback:'Zero rotations make restraints that can supply reaction moments.'},
-        {text:'Tie both translations and both rotations together.',feedback:'A shared rotation enforces a rigid connection and permits moment transfer.'},
-        {text:'Tie both translations and keep separate end rotations.',feedback:'The common point transmits forces while permitting independent slopes.'},
-        {text:'Separate both translations while tying only the rotations.',feedback:'This would permit the two endpoints to separate and would remove the required force transfer.'},
+        {text:'Tie the translations and fix both rotations at zero.',feedback:'Zero rotations make restraints that can supply reaction moments.'},
+        {text:'Tie the translations and tie the two rotations together.',feedback:'A shared rotation enforces a rigid connection and permits moment transfer.'},
+        {text:'Tie the translations and leave the two rotations independent.',feedback:'The common point transmits forces while permitting independent slopes.'},
+        {text:'Separate the translations and tie the two rotations together.',feedback:'This would permit the two endpoints to separate and would remove the required force transfer.'},
       ],
       hint:'List which virtual relative motions the physical pin permits.',
       solution:[
@@ -283,10 +284,10 @@ export default {
       prompt:'A steady uniform slab generates heat at a positive constant volumetric rate. Both thickness faces are held at 20 °C and the sides are insulated. One linear element spans the thickness with exact consistent heat loads. What can the model show?',
       correct:0,
       options:[
-        {text:'The end reactions can balance heat while missing the interior peak.',feedback:'The sum of the two consistent loads equals the generated heat, yet both nodal temperatures are fixed.'},
-        {text:'Correct end heat reactions force the exact peak temperature.',feedback:'The interior depends on curvature, which a single linear temperature field cannot represent.'},
-        {text:'Since the nodal temperatures agree, both recovered end heat reactions must vanish.',feedback:'Include the imposed heat-generation vector in each reaction. A flux from the element gradient alone misses it.'},
-        {text:'One linear element must recover the exact parabolic field when quadrature is exact.',feedback:'Exact integration computes the equations for the selected field. It cannot add missing curvature.'},
+        {text:'The reactions balance generation. The interpolated field stays at 20 °C.',feedback:'The sum of the two consistent loads equals the generated heat, yet both nodal temperatures are fixed.'},
+        {text:'The reactions balance generation. The interpolated peak reaches the exact value.',feedback:'The interior depends on curvature, which a single linear temperature field cannot represent.'},
+        {text:'The interpolation stays at 20 °C. The recovered end reactions vanish.',feedback:'Include the imposed heat-generation vector in each reaction. A flux from the element gradient alone misses it.'},
+        {text:'The exact heat loads give a parabolic interpolation through the thickness.',feedback:'Exact integration computes the equations for the selected field. It cannot add missing curvature.'},
       ],
       hint:'Separate the prescribed temperature interpolation from the residual at each constrained row.',
       solution:[

@@ -26,14 +26,14 @@ export default [
   {
     week:"02", anchor:4, objective:"Separate steady and oscillating contributions to the cycle average of a product.",
     checks:[
-      decide("A sensor multiplies two signals sampled continuously at uniform phase over a whole turn. Which pair leaves a nonzero mean at the output?", [
-          ["cos θ and sin θ","The product is half a sine wave at twice the frequency."],
-          ["cos θ and cos 2θ","Both the sum and difference frequencies complete whole cycles."],
-          ["cos θ and cos(θ + π/3)","The constant term is half the cosine of their phase difference."],
+      decide("A multiplier records a mean output of −1/4 over a full turn. Its first input is cos θ and the shaft speed is constant. Which second input fits the reading?", [
+          ["cos(θ + π/3)","The constant part has the right magnitude. Check its sign at a phase difference of 60°."],
+          ["cos(2θ + 2π/3)","The sum and difference frequencies both complete whole cycles, so this product averages to zero."],
+          ["cos(θ + 2π/3)","The mean is half the cosine of 120°, which is negative."],
         ], 2, "Look for a difference frequency of zero and check its phase.", [
           text("For two cosines the product contains a sum and a difference.", String.raw`2\cos a\cos b=\cos(a-b)+\cos(a+b)`),
-          text("The equal-frequency cosines leave cos(π/3)/2 = 1/4. A quarter-turn phase shift would instead cancel the mean."),
-        ], "Averaging at phases 0, π/2, π and 3π/2 also gives 1/4 for this pair."),
+          text("With matching frequencies, the difference term is constant. To obtain −1/4 its cosine must be −1/2. A phase offset of 2π/3 works. With unequal frequencies both terms average to zero here."),
+        ], "At phases 0, π/2, π and 3π/2 the four products are −1/2, 0, −1/2 and 0. Their average is −1/4."),
       numerical("A 2 Ω heater carries current 2 + 3 sin θ amperes. Phase θ advances uniformly. What is the mean power over a turn if instantaneous power is resistance times current squared?",
         "Mean power", "W", 17, .01,
         "Expand the square before averaging.", [
@@ -233,7 +233,7 @@ export default [
           text("Require N + 1 ≥ 9. Keeping 8 terms is enough because equality at 1 µm is allowed."),
         ], "Keeping 7 terms gives a bound of 81/64 µm. That cannot certify the requested precision by this test.",
         [[9, "Term 9 is the first term small enough to omit. It need not be retained."]]),{count:['term','terms']}),
-      decide("A computed force after adding a positive term is 17.2 N. The next correction is −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?", [
+      decide("The exact partial sum for a force is 17.2 N after a positive term. The next correction is exactly −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?", [
           ["16.6 to 17.2 N","Consecutive partial sums bracket the limit. The next sum is lower."],
           ["17.2 to 17.8 N","That would require a positive next correction."],
           ["16.9 to 17.5 N","Halving the next term gives no symmetric bound centered on the current sum."],
@@ -246,14 +246,14 @@ export default [
   {
     week:"13", anchor:2, objective:"Find a power series boundary in the physical coordinate, then test endpoints separately.",
     checks:[
-      decide("A response fit has the following series for a dimensionless setting u. At which boundary settings does the series converge?", [
-          ["Only u = 7","At 7 all terms are positive and the harmonic sum diverges."],
-          ["Only u = 3","At 3 the harmonic terms alternate. At 7 their signs agree."],
-          ["Both u = 3 and u = 7","The term size approaches zero at both ends, which alone cannot certify convergence."],
-        ], 1, "Set the quantity inside the parentheses to −1 and +1 in turn.", [
-          text("Both settings are two units from the center. The usual radius check gives no verdict at equality."),
-          text("At 3 the decreasing alternating terms give convergence. At 7 the harmonic series diverges."),
-        ], "At the center u = 5 every term vanishes. This interior behavior does not settle either endpoint.", String.raw`\sum_{n=1}^{\infty}\frac1n\left(\frac{u-5}{2}\right)^n`),
+      decide("A readout uses a dimensionless setting u. The fitted series below converges for 3.5 < u < 6.5. Which endpoint readings can the model also return as finite sums?", [
+          ["Only u = 3.5","At 3.5 the base of the power is positive one. The odd harmonic terms have the same sign."],
+          ["Only u = 6.5","The higher setting gives a base of negative one. The decreasing terms alternate there and have zero limit."],
+          ["Both u = 3.5 and u = 6.5","Each term tends to zero at both ends. A sum of positive terms can still grow without bound."],
+        ], 1, "As the setting increases, does the base of the power rise or fall?", [
+          text("The base (10 − 2u)/3 falls from +1 to −1 across the interval. At the left end, 1/(2n + 1) is at least 1/(3n) for n ≥ 1. Comparison with the harmonic series proves divergence."),
+          text("At the right end, (−1)ⁿ changes sign at every step and the magnitudes decrease to zero. The alternating series test gives convergence."),
+        ], "At the center u = 5 the base is zero. The endpoints are equally far from the center but the signs of their terms differ.", String.raw`\sum_{n=1}^{\infty}\frac{1}{2n+1}\left(\frac{10-2u}{3}\right)^n`),
       numerical("A sensor model uses the series below with x the numerical position in millimeters. Starting at x = 8 and increasing x, what is the largest position at which the series converges?",
         "Position", "mm", 11, .001,
         "Collect everything raised to the nth power into one ratio.", [

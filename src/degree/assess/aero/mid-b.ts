@@ -11,7 +11,7 @@ export default {
       options:[
         {text:'N cos α + A sin α',feedback:'Positive axial force along the descending chord contributes downward, so it reduces lift.'},
         {text:'N sin α + A cos α',feedback:'These are the downstream projections under the supplied convention.'},
-        {text:'N cos α alone',feedback:'The tilted chord has a vertical projection. Axial force contributes unless it or the incidence vanishes.'},
+        {text:'N cos α',feedback:'The tilted chord has a vertical projection. Axial force contributes unless it or the incidence vanishes.'},
         {text:'N cos α − A sin α',feedback:'The upper normal contributes upward and the axial force contributes downward.'},
       ],
       hint:'Form vertical components from the signed unit vectors of the two balance axes.',
@@ -92,10 +92,10 @@ export default {
       prompt:'A thin cambered section has constant nonzero quarter-chord pitching moment over a small linear lift range. At an incidence near zero lift, a spreadsheet reports a center of pressure many chords away. Which interpretation is justified under the thin-section force model?',
       correct:0,
       options:[
-        {text:'The force arm becomes very sensitive near zero normal force.',feedback:'A finite couple cannot be represented by moving a vanishing single force to a finite point.'},
-        {text:'The aerodynamic center must physically leave the section as lift falls.',feedback:'The aerodynamic center concerns moment sensitivity, different from the line of action of the net force.'},
-        {text:'The reported value proves that the wing has stalled.',feedback:'An attached linear model with nonzero reference moment already produces this behavior near zero normal force.'},
-        {text:'The quarter-chord moment must be reset to zero before calculating the force arm.',feedback:'Zeroing the actual couple changes the physical wrench.'},
+        {text:'A small normal force makes the inferred force arm sensitive.',feedback:'A finite couple cannot be represented by moving a vanishing single force to a finite point.'},
+        {text:'Falling lift shifts the aerodynamic center beyond the section.',feedback:'The aerodynamic center concerns moment sensitivity, different from the line of action of the net force.'},
+        {text:'The distant pressure center identifies the onset of stall.',feedback:'An attached linear model with nonzero reference moment already produces this behavior near zero normal force.'},
+        {text:'The moment reference needs a zero quarter-chord moment before transfer.',feedback:'Zeroing the actual couple changes the physical wrench.'},
       ],
       hint:'Use the moment transfer equation to solve for a zero-moment location and inspect its denominator.',
       solution:[

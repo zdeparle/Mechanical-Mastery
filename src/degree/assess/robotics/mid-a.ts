@@ -124,10 +124,10 @@ export default {
       prompt:'A tabletop pen must follow a planar point and independently prescribed heading. A circular brush variant has no heading requirement. Model the end tool as a planar rigid body with no other constraints. How do the required task coordinates change?',
       correct:0,
       options:[
-        {text:'Three for the pen and two for the circular brush.',feedback:'Planar position uses x and y. Only the pen’s specification constrains orientation.'},
-        {text:'Three for each, since each tool has an orientation.',feedback:'A physical orientation can exist without being part of the specified task.'},
-        {text:'Both require two coordinates because the surface is planar.',feedback:'Planar orientation is independent of planar position. The pen fixes it explicitly.'},
-        {text:'The pen requires four coordinates because heading is represented by sine and cosine.',feedback:'The sine and cosine of a single heading are constrained to the unit circle.'},
+        {text:'Pen 3, brush 2',feedback:'Planar position uses x and y. Only the pen’s specification constrains orientation.'},
+        {text:'Pen 3, brush 3',feedback:'A physical orientation can exist without being part of the specified task.'},
+        {text:'Pen 2, brush 2',feedback:'Planar orientation is independent of planar position. The pen fixes it explicitly.'},
+        {text:'Pen 4, brush 2',feedback:'The sine and cosine of a single heading are constrained to the unit circle.'},
       ],
       hint:'Separate a description of the actual body from the independent coordinates prescribed by the task.',
       solution:[
@@ -172,10 +172,10 @@ export default {
       prompt:'A planar two-link arm is exactly straight along +x. Both joints are revolute about +z. The task is horizontal and vertical velocity of the point tip. What command can the linearized kinematics generate at this instant with finite rates?',
       correct:2,
       options:[
-        {text:'Any planar velocity if the joint rate limits are high enough.',feedback:'Larger rates scale the available column directions. They cannot create a missing direction.'},
-        {text:'Only horizontal velocity parallel to the links.',feedback:'Each revolute contribution is perpendicular to the corresponding joint-to-tip radius.'},
-        {text:'Vertical velocity, with no first-order horizontal component.',feedback:'Both Jacobian columns point along the y direction at straight extension.'},
-        {text:'Zero velocity in both directions.',feedback:'Rank one still allows motion along one task direction.'},
+        {text:'The full planar velocity space',feedback:'Larger rates scale the available column directions. They cannot create a missing direction.'},
+        {text:'Just the horizontal velocity axis',feedback:'Each revolute contribution is perpendicular to the corresponding joint-to-tip radius.'},
+        {text:'Just the vertical velocity axis',feedback:'Both Jacobian columns point along the y direction at straight extension.'},
+        {text:'Just the zero velocity vector',feedback:'Rank one still allows motion along one task direction.'},
       ],
       hint:'Form each Jacobian column from the rotation axis crossed with its radius to the point tip.',
       solution:[

@@ -63,10 +63,10 @@ export default {
       math:String.raw`\sum_{n=1}^{\infty}\frac{3n^2+1}{n^3+n}`,
       correct:0,
       options:[
-        {text:'Limit comparison with 1/n gives a ratio of 3, so the series diverges.',feedback:'The ratio approaches a positive finite constant. The two positive series have the same convergence behavior.'},
-        {text:'The cubic denominator gives an upper bound of order 1/n³, so the series converges.',feedback:'The numerator grows quadratically. Its contribution to the order cannot be discarded.'},
-        {text:'The ratio of consecutive terms tends to one, so the series diverges.',feedback:'At one the ratio test leaves the result undecided. A convergent p-series can have this same ratio limit.'},
-        {text:'Each term tends to zero, so the corrections sum to a finite value.',feedback:'The harmonic series also has terms tending to zero. Their sum still grows without bound.'},
+        {text:'Divergent. Dividing each term by 1/n gives a limit of 3.',feedback:'The ratio approaches a positive finite constant. The two positive series have the same convergence behavior.'},
+        {text:'Convergent. The cubic denominator bounds the terms by a constant times 1/n³.',feedback:'The numerator grows quadratically. Its contribution to the order cannot be discarded.'},
+        {text:'Divergent. The ratio of successive terms approaches one.',feedback:'At one the ratio test leaves the result undecided. A convergent p-series can have this same ratio limit.'},
+        {text:'Convergent. The correction terms approach zero.',feedback:'The harmonic series also has terms tending to zero. Their sum still grows without bound.'},
       ],
       hint:'Identify the dominant power in both numerator and denominator before choosing a comparison series.',
       solution:[
@@ -198,10 +198,10 @@ export default {
       math:String.raw`x=t^2,\qquad y=t^3,\qquad -1\le t\le1`,
       correct:1,
       options:[
-        {text:'The point stops with a vertical tangent.',feedback:'The vertical velocity vanishes too. The ratio needs a limit.'},
-        {text:'The point stops with a horizontal tangent.',feedback:'Both velocity components vanish, but tangent slopes approach zero from both sides.'},
-        {text:'The point stops without a unique tangent line.',feedback:'An indeterminate derivative ratio does not decide the limiting slope. Look at neighboring points.'},
-        {text:'The point crosses with nonzero horizontal velocity.',feedback:'A limiting tangent direction can exist even when instantaneous speed is zero.'},
+        {text:'At rest, with a vertical tangent',feedback:'The vertical velocity vanishes too. The ratio needs a limit.'},
+        {text:'At rest, with a horizontal tangent',feedback:'Both velocity components vanish, but tangent slopes approach zero from both sides.'},
+        {text:'At rest, with no unique tangent line',feedback:'An indeterminate derivative ratio does not decide the limiting slope. Look at neighboring points.'},
+        {text:'Moving horizontally at nonzero speed',feedback:'A limiting tangent direction can exist even when instantaneous speed is zero.'},
       ],
       hint:'Inspect the velocity components on either side of zero. Then compare the limiting slopes of lines through the origin and nearby points.',
       solution:[

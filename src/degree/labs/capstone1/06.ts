@@ -41,7 +41,7 @@ export default {
     num(
       'Under state 1, what is the signed score advantage of path 1 over path 2 in points?',
       'Quiet score gap',
-      '',
+      'score points',
       12.5,
       0.01,
       'Convert the batch time to seconds per accepted job. A saved second contributes 1.5 weighted points.',
@@ -75,7 +75,7 @@ export default {
     num(
       'Across the first two states, how many points of maximum regret does path 1 incur after screening?',
       'Worst regret of path 1',
-      '',
+      'score points',
       16,
       0.01,
       'A concept that misses a mandatory check in either state cannot set the benchmark in either one.',

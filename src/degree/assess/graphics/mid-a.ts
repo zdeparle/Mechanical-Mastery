@@ -73,10 +73,10 @@ export default {
       prompt:'A rigid plate stays seated against six frictionless contacts. Three bottom pads with z normals are noncollinear. Two side contacts have y normals, identical x coordinates and different heights. An end stop has an x normal at y = 0. What does this arrangement allow to first order?',
       correct:2,
       options:[
-        {text:'The height separation gives the side points independent yaw constraints.',feedback:'Height separation affects a tilt already restrained by the base. Yaw needs separation in x for y-normal contacts.'},
-        {text:'The base leaves vertical translation free until the end stop engages.',feedback:'The seated bottom pads already constrain vertical translation and both horizontal-axis rotations.'},
-        {text:'In-plane yaw with any necessary compensating translation.',feedback:'The two side constraints coincide for planar motion. The end stop supplies one additional scalar condition, leaving one freedom.'},
-        {text:'The plate is overconstrained in every in-plane direction.',feedback:'Count independent equations after enforcing the base constraints. The nominal third planar condition duplicates one already present.'},
+        {text:'The two side contacts block yaw by acting at different heights.',feedback:'Height separation affects a tilt already restrained by the base. Yaw needs separation in x for y-normal contacts.'},
+        {text:'The plate can translate vertically until it contacts the end stop.',feedback:'The seated bottom pads already constrain vertical translation and both horizontal-axis rotations.'},
+        {text:'The plate can yaw in its plane and translate as needed to retain contact.',feedback:'The two side constraints coincide for planar motion. The end stop supplies one additional scalar condition, leaving one freedom.'},
+        {text:'The side contacts and end stop overconstrain in-plane motion.',feedback:'Count independent equations after enforcing the base constraints. The nominal third planar condition duplicates one already present.'},
       ],
       hint:'After seating, describe the remaining small motion by translations u and v and yaw θ. Write the y displacement at each side contact.',
       solution:[
@@ -138,10 +138,10 @@ export default {
       prompt:'The front view of a rectangular block shows two parallel hidden vertical lines ending at a common horizontal hidden line above its base, equally spaced about a vertical centerline. The top view shows a visible circle centered at the same x position. The feature opens only at the top. Which interpretation best matches both views, assuming one plain machined feature and no omitted hidden edges?',
       correct:0,
       options:[
-        {text:'A blind cylindrical bore with a flat bottom inside the block.',feedback:'Its top opening is visible as a circle. The front view places the cylindrical walls behind material and shows them ending before the lower face.'},
-        {text:'A cylindrical boss added above the top face.',feedback:'A raised boss would have a visible exterior profile above the top surface in the front view.'},
-        {text:'A cylindrical through bore opening at the base as well.',feedback:'A through bore’s projected walls would continue to the lower face. The stated lower termination is internal.'},
-        {text:'A transverse hole with axis parallel to the front viewing direction.',feedback:'That axis would present its circular opening in the front projection. The top view shows the true circle here.'},
+        {text:'A vertical blind bore ending on a flat internal floor.',feedback:'Its top opening is visible as a circle. The front view places the cylindrical walls behind material and shows them ending before the lower face.'},
+        {text:'A vertical cylindrical boss rising from the top face.',feedback:'A raised boss would have a visible exterior profile above the top surface in the front view.'},
+        {text:'A vertical through bore extending to the bottom face.',feedback:'A through bore’s projected walls would continue to the lower face. The stated lower termination is internal.'},
+        {text:'A transverse bore running along the front viewing direction.',feedback:'That axis would present its circular opening in the front projection. The top view shows the true circle here.'},
       ],
       hint:'Identify which view looks along the cylinder axis. In the other view decide where the feature begins and ends relative to the exterior faces.',
       solution:[

@@ -36,10 +36,10 @@ print(updates, x, load - k*x)`,'4 3.75 5.0','The residual halves through 80, 40,
       t('A tiny α makes every move look small even when the load is far from balanced. Test the residual with a tolerance tied to the decision. Stop at a fixed maximum count, recompute the residual from the returned state and report whether the tolerance was met.'))
   ],
   worked:[
-    ex('Count checks and moves','An initial 96 N error shrinks by a factor of two each update. How many updates reduce the error to 3 N or less?',[
-      t('List the residuals after successive changes. Starting at 96, they are 48, 24, 12, 6 and 3 N.'),
-      t('The last equality is permitted. Five moves suffice, with six residual evaluations if the initial state is tested.')],
-      'Four changes still leave 6 N. A routine returning four may have tested a counter before applying the move.'),
+    ex('Count checks and moves','A spring solver starts 128 N short of balance. Each update applies 125% of the correction that would balance the linear spring. Test the initial state and stop when the force imbalance is at most 0.50 N in magnitude. How many updates and how many checks does the solver need?',[
+      t('Set α = 1.25. The first correction goes 32 N too far. The residual changes sign, but its magnitude drops to a quarter of the previous value.',String.raw`R_{j+1}=-0.25R_j`),
+      t('Write down the signed values, including the starting one. They are 128, −32, 8, −2 and 0.50 N. The fourth update gives equality, so it passes. The initial check brings the total to five checks.')],
+      'A test of R ≤ 0.50 would stop at −32 N, even though the spring force is far too high. Test the absolute value and keep the sign in the log.'),
     ex('The tiny-step trap','A 100 N/mm spring is 25 N short of balance. The update uses α = 0.001. Would a last-step limit of 0.001 mm certify a 1 N balance?',[
       t('The proposed step is 0.001 × 25/100 = 0.00025 mm. It passes the step-size test.'),
       t('The residual falls only to 24.975 N. The returned state fails the force requirement by nearly a factor of 25.')],

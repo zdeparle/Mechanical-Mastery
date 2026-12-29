@@ -16,7 +16,7 @@ export default {
         t('On A, integrate from 0.00120 to 0.00180 m. This gives C ≈ 1.5932566 × 10⁻¹¹ in the stated units.',String.raw`C=\frac{2(a_0^{-1/2}-a_1^{-1/2})}{85000(Y\Delta\sigma_A\sqrt\pi)^3}`),
         t('On B the initial range is 1.12(80)√(π × 0.00180) = 6.73782 MPa·√m. Its cube times C gives about 4.87353 nm/cycle.')],
         'At the same depth the B rate is 0.8³ of the A rate.',[[600000/85000,'An average over cycle A neither gives its endpoint rate nor accounts for the changed range.']]),
-      num('Starting at 1.80 mm, how many additional B cycles does the continuous model assign before reaching the cutoff depth? Give the nearest whole cycle.','Modeled count','cycles',54330.40868,.51,'Reuse the integrated law with the B range and new endpoints. Retain precision in the cutoff depth.',[
+      num('Starting at 1.80 mm, how many additional B cycles does the continuous model assign before reaching the cutoff depth? Give the nearest whole cycle.','Modeled count','load cycles',54330.40868,.51,'Reuse the integrated law with the B range and new endpoints. Retain precision in the cutoff depth.',[
         t('Divide the drop in inverse square root of depth by half of C times (1.12 × 80 × √π)³. This yields about 54,330.41 cycles.')],
         'The endpoint ΔK is (80/220) × 20 = 7.273 MPa·√m, still inside the assigned interval.',[[27817.16924,'This uses the larger A range to reach the B cutoff depth.'],[2612.43137,'The peak stress sets the cutoff, while the intensity range governs the rate.']]),
       decide('Which statement explains the effect of switching to B at 1.80 mm?',[

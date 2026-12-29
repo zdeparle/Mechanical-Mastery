@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -24,30 +25,30 @@ export default {
     ]
   },
   tasks:[
-    num('Use the two diagonal readings at 4 kN to estimate signed engineering shear and verify closure against the axial grids.',
+    reported(num('Use the two diagonal readings at 4 kN to estimate signed engineering shear and verify closure against the axial grids.',
       'Engineering shear at 4 kN','με',240,0.1,
       'Subtract the 135 degree result from the 45 degree result, keeping the negative sign on a contraction.',[
       t('The two diagonal readings sum to 120 με, equal to the sum of the 0 and 90 degree readings.'),
       t('Their difference is 180 minus negative 60, giving +240 με.'),
     ],'The alternative expression twice the 45 degree reading minus the two axial readings also gives 240 με.',[
       [120,'Half the diagonal difference is the tensor shear component. The exercise asks for engineering shear.']
-    ]),
-    num('Calculate the larger in-plane principal strain at 4 kN.',
+    ]),'length ratio'),
+    reported(num('Calculate the larger in-plane principal strain at 4 kN.',
       'Maximum principal strain','με',216.205,0.02,
       'Use half of the engineering shear as the shear coordinate of the strain circle.',[
       t('The normal-strain average is 60 με. The half difference is 100 με and the tensor shear is 120 με.'),
       t('The radius is about 156.205 με. Adding the center gives 216.205 με.'),
     ],'The smaller principal strain is about −96.205 με. The two sum to the invariant 120 με.',[
       [156.205,'This is the strain-circle radius before adding the average normal strain.']
-    ]),
-    num('For both withheld rows compute the diagonal sum minus the axial sum. What is the larger signed result?',
+    ]),'length ratio'),
+    reported(num('For both withheld rows compute the diagonal sum minus the axial sum. What is the larger signed result?',
       'Largest diagonal excess','με',24,0.1,
       'Evaluate both sums without a prior correction to any grid.',[
       t('The 5 kN row gives 245 minus 75 minus 200 plus 50, or 20 με.'),
       t('At 6 kN the diagonal sum is 204 με and the axial sum is 180 με. The larger excess is 24 με.'),
     ],'For the five calibration rows the same residual is exactly zero at displayed precision.',[
       [20,'That is the discrepancy at 5 kN. Include the last row.']
-    ]),
+    ]),'length ratio'),
     decide('Do the two high-load records admit a common strain tensor at each load under the stated per-grid error limits?',[
       ['No, both loads exceed the closure allowance.','The complete 8 με allowance cannot explain either 20 or 24 με.'],
       ['Yes, four readings suffice for three unknowns.','A redundant equation adds an independent check and can be inconsistent with the other three.'],

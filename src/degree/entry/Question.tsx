@@ -5,6 +5,7 @@ import {Fold} from '../../ui/base'
 import {Equation} from '../../ui/formula'
 import {Steps} from '../WeekReader'
 import {evaluate,answerGuide} from '../mark'
+import {Conversion} from '../Conversion'
 import {displayed} from '../choices'
 import type {Exercise} from '../types'
 import {blank,descriptions,entryKey,formatAnswer,outcome,recordResponse,
@@ -19,6 +20,7 @@ function Result({task,reply}:{task:Exercise,reply:Response}){
     <div className="inkline stack-tight" tabIndex={-1} id="response">
       <h3>{descriptions[state]}</h3>
       {!reply.skipped&&<p className="entry-answer">Your answer · {formatAnswer(task,reply)}</p>}
+      {!reply.skipped&&<Conversion task={task} entry={reply.entry}/>}
       {(reply.helped||reply.confidence)&&<small>{[reply.helped?'Hint opened':'',reply.confidence==='sure'?'Felt sure':reply.confidence==='unsure'?'Felt unsure':''].filter(Boolean).join(' · ')}</small>}
       {state==='skip'?<p>Start with the example below. This skip stays in your study record.</p>:
         <p>{generic?task.hint:result.note}</p>}

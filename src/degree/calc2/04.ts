@@ -79,7 +79,7 @@ export default {
       prompt: 'Find the accumulated value of (x³ + 3x² + x + 7)/(x² + 1) between zero and one.',
       steps: [
         {
-          text: 'The denominator is positive throughout. Subtract x times the denominator, then three more copies. A constant remainder of four is left.',
+          text: 'The denominator is positive throughout. Divide the leading powers x³ and x² to find the first quotient term x. Subtract x(x² + 1) from the numerator. That leaves 3x² + 7. Subtract 3(x² + 1) and only 4 remains. Its degree is now smaller than two.',
           math: String.raw`\frac{x^3+3x^2+x+7}{x^2+1}=x+3+\frac4{x^2+1}`,
         },
         {

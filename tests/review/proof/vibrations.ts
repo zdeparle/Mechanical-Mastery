@@ -8,23 +8,23 @@ export default [
   },
   {
     week: '02',
-    rationale: 'Differentiate the exponential solution at zero to reconstruct −72 mm/s. The only finite zero comes from the linear factor.',
-    quantities: [[-8*6,-48],[-72+8*6,-24],[6/24,.25],[-24-8*6,-72]],
+    rationale: 'At equilibrium only damping enters the force balance. Critical damping requires the discriminant of the characteristic quadratic to vanish, giving c/m = 2ωₙ. Reconstruct the force using SI velocity.',
+    quantities: [[-2*12*(-35),840],[2*2.5*12,60],[-60*(-.035),2.1],[2.1/2.5*1000,840]],
   },
   {
     week: '03',
-    rationale: 'Cross-multiplication compares bA₂ with bA₁. The offset decreases the peak ratio from 3 to 2.5, while division by the same elapsed time leaves the inequality intact.',
-    quantities: [[Math.log(9/3)/2,.549,.0005],[Math.log(10/4)/2,.458,.0005],[18/6,3]],
+    rationale: 'Consecutive extrema of this mode are offset plus A, offset minus rA and offset plus r²A. Their adjacent differences have ratio −r independent of the baseline. Reconstruct the three observations at the inferred ratio.',
+    quantities: [[(-4-14),-18],[5-(-4),9],[-Math.log(9/18)/.2,3.47,.005],[2+12,14],[2-.5*12,-4],[2+.25*12,5]],
   },
   {
     week: '04',
-    rationale: 'Convert velocity amplitude to displacement by dividing by drive frequency. Equal impedance magnitudes lead to the stated inverse frequency ratio.',
-    quantities: [[Math.sqrt(800/2),20],[800/10-2*10,60],[800/40-2*40,-60],[40/10,4]],
+    rationale: 'Equating squared mechanical impedance magnitudes at unequal positive frequencies requires opposite reactive terms, since k/Ω − mΩ decreases strictly. The velocity-to-displacement ratio then gives the amplitude ratio.',
+    quantities: [[Math.sqrt(1728/3),24],[1728/16-3*16,60],[1728/36-3*36,-60],[36/16,2.25],[16*36,1728/3]],
   },
   {
     week: '05',
-    rationale: 'At the threshold the absolute transfer is (1 + ib)/(−1 + ib), where b = 2ζ√2. Its real part gives the cosine of the phase difference. Apply the law of cosines to the equal amplitudes.',
-    quantities: [[Math.hypot(1,.5*Math.sqrt(2))/Math.hypot(-1,.5*Math.sqrt(2)),1],[.9*Math.sqrt(2-2*(.5-1)/(.5+1)),1.47,.005],[2*.9,1.8]],
+    rationale: 'Form the difference of equal-length phasors separated by 120°. Compute its magnitude independently from Cartesian components and verify the corresponding peak-to-peak travel.',
+    quantities: [[Math.hypot(1.2*(Math.cos(2*Math.PI/3)-1),1.2*Math.sin(2*Math.PI/3)),2.08,.005],[2*1.2*Math.sin(Math.PI/3),1.2*Math.sqrt(3)],[2*1.2*Math.sqrt(3),4.16,.005]],
   },
   {
     week: '06',
@@ -33,28 +33,28 @@ export default [
   },
   {
     week: '07',
-    rationale: 'The momentum changes from +J to −J across the free half-cycle. Its difference accounts for the complete applied impulse. A quarter-period energy balance gives the maximum travel.',
-    quantities: [[.12/2,.06],[1000*Math.sqrt(2*.06**2/(2*30**2)),2],[2*(-.06-.06),-.24]],
+    rationale: 'The free displacement between impulses is a decaying sine with initial derivative J/m. At π divided by damped frequency the sine vanishes and the cosine is −1. Add the second velocity jump.',
+    quantities: [[.18/3*1000,60],[-.7*60,-42],[-42+60,18],[.18/3*(1-.7)*1000,18]],
   },
   {
     week: '08',
-    rationale: 'Evaluate the shifted waveform at a nontrivial phase. Eight equally spaced phases exactly integrate this trigonometric square because no squared term reaches harmonic eight.',
-    quantities: [[[0,1,2,3,4,5,6,7].reduce((s,k)=>s+(3*Math.cos(k*Math.PI/4)-4*Math.sin(3*k*Math.PI/4))**2,0)/8,12.5],[Math.cos(.7+2*Math.PI)-Math.cos(.7),0]],
+    rationale: 'Split one shaft revolution into thirds. A geometric sum of three roots of unity is zero unless the common ratio is one. The latter occurs for every third integer, including zero.',
+    quantities: [[720/60,12],[12*2,24],[12*3,36],...[1,2,3].map(n=>[Math.hypot(1+Math.cos(2*Math.PI*n/3)+Math.cos(4*Math.PI*n/3),Math.sin(2*Math.PI*n/3)+Math.sin(4*Math.PI*n/3)),n===3?3:0] as [number,number])],
   },
   {
     week: '09',
-    rationale: 'The shape multiplied by its coordinate reconstructs the projected displacement. Check both dot products with the given diagonal mass matrix.',
-    quantities: [[2+2,4],[(2*3+2*1)/4,2],[2*4+2*4,16],[(-4*3-4)/16,-1],[(-2)*(-1),2]],
+    rationale: 'Positive definiteness ensures a real nonzero denominator. Reevaluate the diagonal mass product on the normalized vector explicitly to check normalization.',
+    quantities: [[1*2**2+3*0+5,9],[Math.sqrt(9),3],[(2/3)**2+5*(-1/3)**2,1],[0/3,0]],
   },
   {
     week: '10',
-    rationale: 'The two anchor values constrain the coefficients. Evaluate the curve at the two stated ends and its unique minimum where the proportional terms are equal.',
-    quantities: [[.5*(1.6/20+.001*20),.05],[.5*(1.6/80+.001*80),.05],[Math.sqrt(1.6/.001),40],[.5*(1.6/40+.001*40),.04]],
+    rationale: 'The two anchor values agree when a/b equals their product. The minimum occurs where inverse and linear terms match, giving the square root of ab. Check the two anchors and the curvature minimum independently.',
+    quantities: [[.5*(1.8/12+.002*12),.087],[.5*(1.8/75+.002*75),.087],[Math.sqrt(12*75),30],[Math.sqrt(1.8*.002),.060]],
   },
   {
     week: '11',
-    rationale: 'At the tuning frequency inertia and spring cancel in the second row. The remaining force is the product of viscous coefficient and absorber speed when the primary stands still.',
-    quantities: [[Math.sqrt(200/.5),20],[200-.5*20**2,0],[3*20,60],[3*20*.001,.06]],
+    rationale: 'Ground-damper dissipation is proportional to mean squared primary velocity. Convert the residual amplitude to RMS speed and multiply its square by the damping coefficient. Zero primary velocity gives zero damper power.',
+    quantities: [[25*(40*.0005/Math.SQRT2)**2,.005],[25*(40*.00025/Math.SQRT2)**2,.00125],[25*0**2,0]],
   },
   {
     week: '12',
@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'For equal common and opposite modal velocities of 1 m/s, physical velocities are 2 and 0 m/s. In the unequal case both the physical and transformed damping forms give 28 W.',
-    quantities: [[7+3,10],[7-3,4],[5-5,0],[5+5,10],[7*2**2,10+10+2*4]],
+    rationale: 'Check mass orthogonality first. Next form the cross component and common-mode diagonal directly by projecting each physical damper onto the two modes.',
+    quantities: [[1*3*1+1*1*(-3),0],[6-3*6,-12],[9-3*3,0],[9+3,12]],
   },
 ] satisfies Review[]

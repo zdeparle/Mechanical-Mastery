@@ -1,11 +1,12 @@
 import type {Proof} from './common'
 import {integral} from './common'
 
+const means=[[1,1],[2,2],[1,2]].map(([n,r])=>integral(t=>Math.cos(t)*Math.cos(n*t+r*Math.PI/3),0,2*Math.PI)/(2*Math.PI))
 export default [
   {answer:integral(t=>4*t*Math.cos(t),0,Math.PI/2), slip:4*Math.PI/2, pick:Math.abs(3*Math.log(3)-integral(Math.log,1,3)-2)<1e-9?1:-1,
     reason:"Set P and L to unity. The excess from quadrature is +2, excluding zero and a deficit."},
-  {answer:integral(t=>2*(2+3*Math.sin(t))**2,0,2*Math.PI)/(2*Math.PI), slip:2*(integral(t=>2+3*Math.sin(t),0,2*Math.PI)/(2*Math.PI))**2, pick:2,
-    reason:"The three zero-frequency Fourier coefficients are 0, 0, and 1/4 respectively. Only the third survives."},
+  {answer:integral(t=>2*(2+3*Math.sin(t))**2,0,2*Math.PI)/(2*Math.PI), slip:2*(integral(t=>2+3*Math.sin(t),0,2*Math.PI)/(2*Math.PI))**2, pick:means.findIndex(v=>Math.abs(v+.25)<1e-9),
+    reason:"Integrating the three products independently over a turn gives 1/4, 0 and −1/4 respectively."},
   {answer:8*Math.asin(.5), slip:2-(-2), pick:0,
     reason:"At the first endpoint the candidates are 2.5, −2.5 and 5√3/2. The true root is 2.5 and the sign of cosine stays negative."},
   {answer:integral(x=>1/(x*(x+2)),1,3), slip:integral(x=>1/(x*(x+2)),3,1), pick:1,
@@ -27,7 +28,7 @@ export default [
   {answer:Array.from({length:12},(_,n)=>n).find(n=>81/(n+1)**2<=1)!, slip:Math.sqrt(81), pick:0,
     reason:"With subsequent terms shrinking by 1/10 the limit is 17.2−0.6/1.1 ≈ 16.655 N, excluding both alternatives. Alternating bounds prove the stated interval generally."},
   {answer:[8,9,10,11,12,13].filter(x=>(x-8)**2/9<=1).at(-1)!, slip:9**(.5), pick:1,
-    reason:"At the left edge, pairing negative and positive terms gives an absolutely summable pair sequence of order n^−2. At the right edge each doubling block adds at least 1/2."},
+    reason:"At 3.5 the base is 1 and each block from m through 2m−1 contributes more than 1/4. At 6.5 it is −1. Adjacent pairs have summable differences of order n^−2 and any unpaired last term vanishes."},
   {answer:integral(t=>75*(.4-t)**2/2,0,.4), slip:75*.4**3, pick:2,
     reason:"A law with constant curvature 2×0.12/16 kPa/K² attains both bounds. Direct integration from 0 to 2 gives 0.03 kPa and excludes the other scalings."},
 ] satisfies Proof[]

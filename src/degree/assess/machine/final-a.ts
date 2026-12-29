@@ -119,10 +119,10 @@ export default {
       prompt:'Two qualification plans both contain 100 duty cycles. Plan A runs all cycles on a single assembly. Plan B runs one cycle on each of 100 independently assembled units from a representative population. The target is the probability that a randomly assembled unit completes its first duty cycle. What evidence most directly supports this target?',
       correct:0,
       options:[
-        {text:'Plan B, because each observation corresponds to the first cycle of an independently assembled unit.',feedback:'The experimental unit matches the reliability claim.'},
-        {text:'Plan A, because more cycles on one assembly eliminate between-unit variation.',feedback:'The target includes variation across newly assembled units. Eliminating it from the trial misses part of the population.'},
-        {text:'The plans are equivalent because the total cycle counts are identical.',feedback:'Repeated cycles on one assembly can be correlated and differ in accumulated wear.'},
-        {text:'Neither plan can inform reliability because a finite sample cannot prove perfect success.',feedback:'Statistical evidence can bound a probability without proving it is exactly one.'},
+        {text:'Plan B samples assembly variation at the same age in service.',feedback:'The experimental unit matches the reliability claim.'},
+        {text:'Plan A controls assembly variation by keeping one unit in service.',feedback:'The target includes variation across newly assembled units. Eliminating it from the trial misses part of the population.'},
+        {text:'Both plans provide the same evidence from 100 recorded cycles.',feedback:'Repeated cycles on one assembly can be correlated and differ in accumulated wear.'},
+        {text:'Neither plan can support a probability estimate from a finite set of cycles.',feedback:'Statistical evidence can bound a probability without proving it is exactly one.'},
       ],
       hint:'Identify the unit named in the reliability statement and count how many independent first missions each plan supplies.',
       solution:[
@@ -151,10 +151,10 @@ export default {
       prompt:'A carriage redesign decreases the motor pulley radius while holding target belt speed, acceleration and required tangential belt force fixed. Assume no slip, unchanged ratio and negligible pulley inertia. Only steady motor speed and load torque are being compared. What must be checked after the change?',
       correct:3,
       options:[
-        {text:'Both motor speed and load torque decrease in the same proportion.',feedback:'At fixed belt speed a smaller radius requires more turns per second.'},
-        {text:'Torque stays fixed at constant belt force.',feedback:'Torque includes the pulley radius along with belt force.'},
-        {text:'Load torque increases while the speed limit relaxes.',feedback:'The radius reduces the moment arm and raises angular speed for the same linear motion.'},
-        {text:'Speed rises and load torque falls.',feedback:'The same transmitted power can occur at lower torque and higher speed.'},
+        {text:'Speed decreases and load torque decreases.',feedback:'At fixed belt speed a smaller radius requires more turns per second.'},
+        {text:'Speed increases and load torque stays fixed.',feedback:'Torque includes the pulley radius along with belt force.'},
+        {text:'Speed decreases and load torque increases.',feedback:'The radius reduces the moment arm and raises angular speed for the same linear motion.'},
+        {text:'Speed increases and load torque decreases.',feedback:'The same transmitted power can occur at lower torque and higher speed.'},
       ],
       hint:'Write the kinematics and torque equation at the belt line.',
       solution:[
@@ -184,10 +184,10 @@ export default {
       prompt:'A precision plate uses a flat seating plane and two round locating pins in two close-fitting circular holes. The plane controls motion normal to it and both tilts. Hole spacing varies slightly along the line joining the pins. Which change allows that spacing variation while retaining ideal in-plane position and yaw location?',
       correct:0,
       options:[
-        {text:'Keep one round pin and relieve the other along the pin line.',feedback:'The first locates two in-plane translations and the second retains the transverse constraint needed for yaw.'},
-        {text:'Relieve the second pin only in the direction perpendicular to the line joining the pins.',feedback:'This releases its yaw constraint while retaining the spacing conflict.'},
-        {text:'Replace both pins with long slots parallel to their joining line.',feedback:'The two transverse constraints do not establish translation along those slots.'},
-        {text:'Remove the second pin without adding another locator.',feedback:'The first round pin alone admits rigid rotation about its center in the seating plane.'},
+        {text:'Retain one round pin and relieve the other along the pin line.',feedback:'The first locates two in-plane translations and the second retains the transverse constraint needed for yaw.'},
+        {text:'Retain one round pin and relieve the other across the pin line.',feedback:'This releases its yaw constraint while retaining the spacing conflict.'},
+        {text:'Relieve both pins along the pin line and retain transverse contact at each.',feedback:'The two transverse constraints do not establish translation along those slots.'},
+        {text:'Retain one round pin and clear the other in both in-plane directions.',feedback:'The first round pin alone admits rigid rotation about its center in the seating plane.'},
       ],
       hint:'Place the first pin at the origin with the second on the x axis. Which coordinate of the second hole changes under a small yaw?',
       solution:[
@@ -231,10 +231,10 @@ export default {
       prompt:'A set of identical preloaded friction joints is assembled with a range of initial preloads. All remain closed under the same external tensile and transverse loads. The stiffening fraction C is fixed and friction coefficient is known. Which initial preload extreme usually controls the simple slip check and which controls maximum bolt tension under these assumptions?',
       correct:2,
       options:[
-        {text:'The largest preload governs both because it raises every joint force.',feedback:'A larger compressive clamp raises the available friction capacity. It is favorable for slip at fixed demand.'},
-        {text:'The smallest preload governs both because initial bolt tension is lower.',feedback:'At a fixed separating load maximum bolt tension grows with initial preload.'},
-        {text:'The smallest preload governs slip and the largest governs maximum tension.',feedback:'Clamp reserve increases with preload, and so does peak bolt tension.'},
-        {text:'Neither extreme matters because the added bolt load only depends on C.',feedback:'The increment is independent of preload, while the resulting total forces still include it.'},
+        {text:'High preload governs slip and high preload governs bolt tension.',feedback:'A larger compressive clamp raises the available friction capacity. It is favorable for slip at fixed demand.'},
+        {text:'Low preload governs slip and low preload governs bolt tension.',feedback:'At a fixed separating load maximum bolt tension grows with initial preload.'},
+        {text:'Low preload governs slip and high preload governs bolt tension.',feedback:'Clamp reserve increases with preload, and so does peak bolt tension.'},
+        {text:'High preload governs slip and low preload governs bolt tension.',feedback:'High preload raises the clamp reserve and the initial bolt tension. The same load increment then acts on different starting forces.'},
       ],
       hint:'Differentiate residual clamp and total bolt force with respect to retained preload.',
       solution:[
@@ -279,10 +279,10 @@ export default {
       prompt:'Two annular clutch models have the same normal force and friction coefficient, both positive, and common radii with 0 < rᵢ < rₒ. One assumes uniform pressure and one assumes uniform wear with p(r)r constant. Which predicts the larger torque capacity per face?',
       correct:1,
       options:[
-        {text:'Uniform wear because it gives more pressure near the center.',feedback:'Additional weight near the center puts more normal force at shorter moment arms.'},
-        {text:'Uniform pressure gives more weight to larger radii.',feedback:'Under uniform pressure dN is proportional to r dr, while uniform wear gives dN proportional to dr.'},
-        {text:'Both give identical torque because the normal force is fixed.',feedback:'Torque also depends on the normal-force-weighted radius.'},
-        {text:'Specify the angular speed before comparing the two designs.',feedback:'For these two stated Coulomb friction distributions the capacity integral needs no speed.'},
+        {text:'The uniform-wear model predicts more torque.',feedback:'Additional weight near the center puts more normal force at shorter moment arms.'},
+        {text:'The uniform-pressure model predicts more torque.',feedback:'Under uniform pressure dN is proportional to r dr, while uniform wear gives dN proportional to dr.'},
+        {text:'Both models predict the same torque.',feedback:'Torque also depends on the normal-force-weighted radius.'},
+        {text:'The higher torque depends on the shaft speed.',feedback:'For these two stated Coulomb friction distributions the capacity integral needs no speed.'},
       ],
       hint:'Compare the radial weight of normal force before integrating friction moment.',
       solution:[

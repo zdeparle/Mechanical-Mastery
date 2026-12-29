@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -15,12 +16,12 @@ export default [
       ]
     },
     checks: [
-      numerical('A cutter follows x = t² + 1 and y = 12 − 3t in millimeters with t in seconds. Find the signed tangent slope dy/dx at t = 2 s.',
-        'Tangent slope', '', -0.75, 0.001, 'Find both coordinate rates with respect to the same parameter.',
+      reported(numerical('A cutter follows x = t² + 1 and y = 12 − 3t in millimeters with t in seconds. Find the signed tangent slope dy/dx at t = 2 s.',
+        'Tangent slope', 'mm/mm', -0.75, 0.001, 'Find both coordinate rates with respect to the same parameter.',
         [text('At 2 s the coordinate rates are dx/dt = 2t = 4 mm/s and dy/dt = −3 mm/s.'),
          text('The horizontal rate is nonzero. Dividing gives dy/dx = −3/4 = −0.75.')],
         'Moving a short distance to the right lowers y. The ratio has no units because both coordinates are lengths.',
-        [[-3, '−3 is the vertical rate in mm/s. A slope compares that rate with the horizontal one.'], [-4/3, 'Reversing the order of the rates gives dx/dy.']]),
+        [[-3, '−3 is the vertical rate in mm/s. A slope compares that rate with the horizontal one.'], [-4/3, 'Reversing the order of the rates gives dx/dy.']]),'length ratio'),
       decide('A point follows x = u² and y = 2u as u increases through zero. What happens at u = 0?',
         [['The tangent is vertical.', 'Only the vertical derivative is nonzero.'],
          ['The tangent is horizontal.', 'A horizontal tangent here would require the vertical derivative to vanish.'],

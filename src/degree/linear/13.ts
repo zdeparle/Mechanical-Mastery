@@ -167,23 +167,23 @@ export default {
     },
     {
       kind: 'number',
-      label: 'Absolute input error',
+      label: 'Input error norm',
       unit: '',
-      value: 0.6,
+      value: 0.5,
       abs: 0.0005,
       slips: [
-        {
-          value: 0.00024,
-          feedback: 'Multiplication is the forward operation. Reconstruction divides by the gain.',
-        },
+        { value: 0.7, feedback: 'The two errors lie along perpendicular axes. Add their squares before taking the square root.' },
+        { value: 0.4, feedback: 'The weaker channel contributes more, but the stronger channel also carries an error.' },
+        { value: 0.25, feedback: 'That is the squared error. Report a length in the input space.' },
       ],
       prompt:
-        'A normalized sensor channel has positive singular value 0.02. An output error of magnitude 0.012 points exactly along its left singular vector. Find the magnitude of the resulting input error under untruncated pseudoinversion.',
-      hint: 'Resolve the error along its single output direction before undoing the gain.',
+        'A calibrated two-channel sensor has singular values 0.40 and 0.075. In the corresponding orthonormal basis of left singular vectors, its output error has coordinates (0.12, −0.030). Both channels are retained in the pseudoinverse. What is the Euclidean norm of the resulting input error? All readings are normalized.',
+      hint: 'Undo each gain separately. In which basis do those two corrected coordinates live?',
       solution: [
-        { text: 'The inverse gain is 50, so the corresponding input error has magnitude 50·0.012 = 0.6.' },
+        { text: 'The right singular vectors give perpendicular input directions. Their coefficients are 0.12/0.40 = 0.30 and −0.030/0.075 = −0.40.' },
+        { text: 'The error length is √(0.30² + (−0.40)²) = 0.50. The smaller output error creates the larger input component.' },
       ],
-      check: 'Passing 0.6 back through the forward gain yields the original disturbance magnitude 0.012.',
+      check: 'Pass the signed components back through the sensor. The two gains reproduce +0.12 and −0.030.'
     },
     {
       kind: 'number',

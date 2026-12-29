@@ -25,10 +25,10 @@ export default {
       prompt:'A one-third-scale model is tested in the same gas at the same kinematic viscosity and sound speed as a full-size article. The tunnel speed is the only adjustable parameter. Can both Reynolds and Mach numbers match the full-size values at nonzero speed?',
       correct:2,
       options:[
-        {text:'Yes. Set the model speed equal to the full-size speed.',feedback:'Mach then matches, but the smaller length reduces the Reynolds number to one third.'},
-        {text:'Yes. Triple the speed to match the Reynolds number.',feedback:'The Reynolds numbers would agree and the Mach number would triple.'},
-        {text:'No. The two required speed ratios are 3 and 1.',feedback:'The fixed fluid properties leave conflicting nonzero speed requirements.'},
-        {text:'No. Scaling the length alone necessarily changes sound speed.',feedback:'Sound speed is fixed by the stated test conditions. The conflict comes from the two similarity groups.'},
+        {text:'Yes. Equal tunnel and full-scale speeds match both groups.',feedback:'Mach then matches, but the smaller length reduces the Reynolds number to one third.'},
+        {text:'Yes. Tripling the full-scale speed matches both groups.',feedback:'The Reynolds numbers would agree and the Mach number would triple.'},
+        {text:'No. Reynolds matching needs triple speed and Mach matching needs equal speed.',feedback:'The fixed fluid properties leave conflicting nonzero speed requirements.'},
+        {text:'No. The reduced model length changes the local sound speed.',feedback:'Sound speed is fixed by the stated test conditions. The conflict comes from the two similarity groups.'},
       ],
       hint:'Write each similarity group as a ratio of model to full scale.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       prompt:'An inviscid incompressible airfoil model satisfies no penetration and the same uniform far flow for a family of different circulations. What additional condition selects the usual attached-flow circulation for a sharp trailing edge?',
       correct:0,
       options:[
-        {text:'Require both surface streams to leave smoothly at finite speed.',feedback:'The trailing-edge regularity condition selects the circulation in the attached sharp-edge model.'},
-        {text:'Require zero tangential speed at every surface point.',feedback:'No slip is not a condition of an inviscid potential-flow outer solution.'},
-        {text:'Set circulation to zero whenever the exterior vorticity vanishes.',feedback:'A loop surrounding the excluded body need not bound a fluid-only region. Local irrotationality permits circulation.'},
-        {text:'Set pressure equal at all upper and lower taps.',feedback:'That removes the pressure loading itself and generally fails to represent lifting flow.'},
+        {text:'Require smooth departure of both streams at the sharp edge.',feedback:'The trailing-edge regularity condition selects the circulation in the attached sharp-edge model.'},
+        {text:'Require zero tangential velocity along the airfoil surface.',feedback:'No slip is not a condition of an inviscid potential-flow outer solution.'},
+        {text:'Require zero circulation for an irrotational exterior flow.',feedback:'A loop surrounding the excluded body need not bound a fluid-only region. Local irrotationality permits circulation.'},
+        {text:'Require equal upper and lower pressures at matching chord stations.',feedback:'That removes the pressure loading itself and generally fails to represent lifting flow.'},
       ],
       hint:'Separate a condition on a sharp edge from a condition along a smooth impermeable surface.',
       solution:[
@@ -125,10 +125,10 @@ export default {
       prompt:'A tunnel report lists a nonzero measured force component and a nonzero pitching moment. A new comparison doubles reference area and halves reference chord without changing dynamic pressure or the moment reference point. How do the force and moment coefficients change?',
       correct:3,
       options:[
-        {text:'Both halve.',feedback:'The moment denominator contains the reference chord as well as area.'},
-        {text:'Both stay the same.',feedback:'The force denominator increases even though the physical load is unchanged.'},
-        {text:'The force coefficient is unchanged and the moment coefficient doubles.',feedback:'The change in area affects the force scale and cancels the chord change in the moment scale.'},
-        {text:'The force coefficient halves and the moment coefficient stays the same.',feedback:'The force denominator doubles. The product of reference area and chord remains fixed.'},
+        {text:'The force coefficient halves and the moment coefficient halves.',feedback:'The moment denominator contains the reference chord as well as area.'},
+        {text:'The force coefficient stays fixed and the moment coefficient stays fixed.',feedback:'The force denominator increases even though the physical load is unchanged.'},
+        {text:'The force coefficient stays fixed and the moment coefficient doubles.',feedback:'The change in area affects the force scale and cancels the chord change in the moment scale.'},
+        {text:'The force coefficient halves and the moment coefficient stays fixed.',feedback:'The force denominator doubles. The product of reference area and chord remains fixed.'},
       ],
       hint:'Track the dimensional reference products associated with each reported coefficient.',
       solution:[
@@ -174,10 +174,10 @@ export default {
       math:String.raw`C_p=1-4\sin^2\theta`,
       correct:1,
       options:[
-        {text:'Integrate only the upstream half because no pressure acts on the downstream half.',feedback:'The model specifies a pressure field all around the cylinder, including the rear stagnation point.'},
-        {text:'Integrate around the cylinder because opposing projections cancel.',feedback:'Reflection across the transverse diameter preserves pressure while reversing the streamwise normal.'},
-        {text:'Set every surface pressure to the freestream value because the fluid is inviscid.',feedback:'An inviscid fluid still supports pressure gradients and normal forces.'},
-        {text:'Read the most negative pressure coefficient as a direct measure of drag.',feedback:'The local minimum contributes according to its area and normal direction. It is not a net force.'},
+        {text:'Integrate the projected pressure over the upstream half of the cylinder.',feedback:'The model specifies a pressure field all around the cylinder, including the rear stagnation point.'},
+        {text:'Integrate the projected pressure around the complete cylinder.',feedback:'Reflection across the transverse diameter preserves pressure while reversing the streamwise normal.'},
+        {text:'Replace the surface pressures with the freestream value before integration.',feedback:'An inviscid fluid still supports pressure gradients and normal forces.'},
+        {text:'Use the most negative pressure coefficient to calculate drag directly.',feedback:'The local minimum contributes according to its area and normal direction. It is not a net force.'},
       ],
       hint:'Pair each surface location with its fore-aft mirror and track both pressure and normal direction.',
       solution:[

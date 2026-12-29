@@ -27,10 +27,10 @@ export default {
       prompt:'A geometrically similar spillway model uses 1/16 of every prototype length. Use the same gravity and kinematic viscosity, neglect surface tension and scale speed for gravity-wave similarity. How does Reynolds number change?',
       correct:2,
       options:[
-        {text:'It stays equal.',feedback:'Matching both Reynolds and Froude numbers in the same fluid would require opposing speed changes.'},
-        {text:'It falls to 1/4.',feedback:'That is the velocity ratio. The length also changes.'},
-        {text:'It falls to 1/64.',feedback:'Both speed and length decrease under this gravity scaling.'},
-        {text:'It increases by a factor of 16.',feedback:'That speed factor would be needed to match Reynolds number instead of Froude number.'},
+        {text:'Model Reynolds number equals the prototype value.',feedback:'Matching both Reynolds and Froude numbers in the same fluid would require opposing speed changes.'},
+        {text:'Model Reynolds number is 1/4 of the prototype value.',feedback:'That is the velocity ratio. The length also changes.'},
+        {text:'Model Reynolds number is 1/64 of the prototype value.',feedback:'Both speed and length decrease under this gravity scaling.'},
+        {text:'Model Reynolds number is 16 times the prototype value.',feedback:'That speed factor would be needed to match Reynolds number instead of Froude number.'},
       ],
       hint:'Form the speed ratio using the gravity-wave speed scale, then evaluate the ratio of inertia to viscosity.',
       solution:[
@@ -157,10 +157,10 @@ export default {
       prompt:'A coolant review requires both parallel branches to exceed their own minimum steady flow. One calibrated meter on the common header shows 0.91 L/s. Required minima are 0.40 and 0.45 L/s. Branch resistances have changed by unknown amounts and no balance condition is guaranteed. Neglect meter error. Which conclusion is supported?',
       correct:0,
       options:[
-        {text:'The total is sufficient for a feasible split without proving that split.',feedback:'Continuity gives the other branch once either branch is known.'},
-        {text:'Both branches pass because total flow exceeds the sum of the two minima.',feedback:'A split of 0.30 and 0.61 L/s would have exactly that total.'},
-        {text:'Both branches carry 0.455 L/s because they share head.',feedback:'Different resistances can give unequal flows across identical head differences.'},
-        {text:'One branch fails because its required minimum is higher.',feedback:'A split of 0.43 and 0.48 L/s would satisfy both.'},
+        {text:'A passing split is possible at 0.91 L/s, but the split is unknown.',feedback:'Continuity gives the other branch once either branch is known.'},
+        {text:'The excess over 0.85 L/s establishes a pass in each branch.',feedback:'A split of 0.30 and 0.61 L/s would have exactly that total.'},
+        {text:'Equal head establishes a flow of 0.455 L/s in each branch.',feedback:'Different resistances can give unequal flows across identical head differences.'},
+        {text:'The branch requiring 0.45 L/s falls short of its larger minimum.',feedback:'A split of 0.43 and 0.48 L/s would satisfy both.'},
       ],
       hint:'List the unknown branch flows and count independent equations with known coefficients.',
       solution:[
@@ -190,10 +190,10 @@ export default {
       prompt:'A vertical circular pipe carries steady fully developed laminar flow of a constant-density Newtonian liquid. The z direction is upward. There is no slip and the wall is stationary. When dp/dz = −ρg throughout, what velocity profile is compatible with those conditions?',
       correct:2,
       options:[
-        {text:'An upward parabola driven by the pressure drop alone.',feedback:'Gravity still acts in this vertical line. Include its axial contribution.'},
-        {text:'A downward parabola driven by weight alone.',feedback:'The upward pressure force balances gravity under the stated gradient.'},
-        {text:'Zero velocity throughout the pipe.',feedback:'The axial driving terms cancel and the homogeneous radial equation has only the regular no-slip solution.'},
-        {text:'Uniform nonzero plug flow at a speed set by the inlet.',feedback:'A translating plug would violate no slip at a stationary wall.'},
+        {text:'The axial profile is parabolic with upward flow.',feedback:'Gravity still acts in this vertical line. Include its axial contribution.'},
+        {text:'The axial profile is parabolic with downward flow.',feedback:'The upward pressure force balances gravity under the stated gradient.'},
+        {text:'The axial velocity vanishes across the pipe section.',feedback:'The axial driving terms cancel and the homogeneous radial equation has only the regular no-slip solution.'},
+        {text:'The axial velocity is uniform at the nonzero inlet speed.',feedback:'A translating plug would violate no slip at a stationary wall.'},
       ],
       hint:'Combine gravity and the pressure gradient before applying the radial boundary conditions.',
       solution:[
@@ -238,10 +238,10 @@ export default {
       prompt:'A steady water jet impinges on a fixed vane in air. At the inlet and outlet cuts the static pressure equals the same uniform atmospheric pressure acting on all free surfaces. The control volume encloses the jet between cuts and touches the wetted vane. Which convention yields the net force on the vane relative to the ambient loading?',
       correct:1,
       options:[
-        {text:'Use absolute pressure on the inlet cut alone.',feedback:'Ambient pressure also acts at the outlet and over the other exposed boundaries.'},
-        {text:'Use gauge pressure with ambient as zero on all exposed surfaces and cuts.',feedback:'The constant ambient pressure contribution cancels over a closed boundary when forces are measured relative to ambient.'},
-        {text:'Set all forces to zero because the exposed jet pressure is atmospheric.',feedback:'The vane still exerts a wall force to redirect the momentum flux.'},
-        {text:'Neglect all forces on a jet discharging to atmosphere.',feedback:'The same ambient reference must apply across the full closed boundary. Partial subtraction introduces a spurious force.'},
+        {text:'Use absolute pressure on the inlet cut and drop the other pressure loads.',feedback:'Ambient pressure also acts at the outlet and over the other exposed boundaries.'},
+        {text:'Use ambient pressure as the gauge zero on the exposed surfaces and cuts.',feedback:'The constant ambient pressure contribution cancels over a closed boundary when forces are measured relative to ambient.'},
+        {text:'Set the wall force and the exposed pressure forces to zero together.',feedback:'The vane still exerts a wall force to redirect the momentum flux.'},
+        {text:'Subtract ambient pressure at the outlet and keep absolute pressure elsewhere.',feedback:'The same ambient reference must apply across the full closed boundary. Partial subtraction introduces a spurious force.'},
       ],
       hint:'Consider the surface integral of a constant pressure acting everywhere on a closed boundary.',
       solution:[
@@ -287,10 +287,10 @@ export default {
       math:String.raw`f_D=64/Re`,
       correct:3,
       options:[
-        {text:'Pressure drop and power both double.',feedback:'Power also contains the volume flow, which is changing.'},
-        {text:'Pressure drop quadruples and power rises eightfold.',feedback:'That would assume constant friction factor, contrary to the supplied laminar relation.'},
-        {text:'Pressure drop stays fixed and power doubles.',feedback:'The friction factor halves, but the dynamic pressure quadruples.'},
-        {text:'Pressure drop doubles and power quadruples.',feedback:'The laminar pressure drop is proportional to speed, and hydraulic power multiplies it by flow.'},
+        {text:'Pressure drop doubles and hydraulic power doubles.',feedback:'Power also contains the volume flow, which is changing.'},
+        {text:'Pressure drop quadruples and hydraulic power rises eightfold.',feedback:'That would assume constant friction factor, contrary to the supplied laminar relation.'},
+        {text:'Pressure drop stays fixed and hydraulic power doubles.',feedback:'The friction factor halves, but the dynamic pressure quadruples.'},
+        {text:'Pressure drop doubles and hydraulic power quadruples.',feedback:'The laminar pressure drop is proportional to speed, and hydraulic power multiplies it by flow.'},
       ],
       hint:'Scale the friction factor and dynamic pressure separately before computing power.',
       solution:[

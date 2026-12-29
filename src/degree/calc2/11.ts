@@ -62,7 +62,7 @@ export default {
       title: 'Factorials, powers and a geometric ceiling',
       steps: [
         {
-          text: 'For eventually positive terms, simplify the ratio of neighbors when factorials or fixed powers occur. For an entire expression raised to n, try the nth root. Use a limit only when it exists.',
+          text: 'For a positive integer n, the factorial n! multiplies the integers from 1 through n. Define 0! = 1. Since (n + 1)! = (n + 1)n!, a ratio of neighboring terms can remove a long product. Try this with eventually positive terms containing factorials or fixed powers. For an entire expression raised to n, try the nth root. Use a limit only when it exists.',
           math: String.raw`L_{\rm ratio}=\lim_{n\to\infty}\frac{a_{n+1}}{a_n},\qquad L_{\rm root}=\lim_{n\to\infty}\sqrt[n]{a_n}`,
         },
         {
@@ -264,7 +264,7 @@ export default {
       hint: 'Write the nth root of n³ as exp(3 ln n / n).',
       solution: [
         {
-          text: 'The exponent 3 ln n / n tends to zero. The factor from the exponential part is independent of n.',
+          text: 'For t ≥ 1 we have 1/t ≤ 1/√t. Integrate from 1 to n to obtain 0 ≤ ln n ≤ 2(√n − 1). Divide by n. The upper bound tends to zero, so the exponent 3 ln n / n does too. The factor from the exponential part is independent of n.',
           math: String.raw`\sqrt[n]{a_n}=\frac45\exp\left(\frac{3\ln n}n\right)\to\frac45`,
         },
         { text: 'A root-test limit of 0.8 is strictly below one, so the series converges.' },

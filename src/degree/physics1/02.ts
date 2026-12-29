@@ -28,6 +28,11 @@ export default {
       {text:'Differentiation gives the same subtraction for velocity and acceleration. A tray with constant velocity assigns the same acceleration to the part as the floor does. If the tray accelerates, subtract that acceleration too. An observer moving with it can measure a horizontal acceleration even when the part has no horizontal force.',math:String.raw`\mathbf v_{P/T}=\mathbf v_{P/F}-\mathbf v_{T/F}`},
       {text:'An interception means the relative position vanishes, or lies within an allowed opening, at one common time. A horizontal overlap at one instant and a vertical crossing at another cannot make a catch.'},
     ]},
+    {title:'When the paths miss',steps:[
+      {text:'If a catch is impossible, find the smallest separation during the actual flight. Let X and Y be the two components of the position of the part relative to the tray. Squaring the distance keeps the same minimum and removes a square root.',math:String.raw`D^2=X^2+Y^2,\qquad\frac{d(D^2)}{dt}=2(X\dot X+Y\dot Y)`},
+      {text:'Test the times when this derivative vanishes and both ends of the interval. For piecewise motion, include the times the rule changes. At a smooth interior minimum with nonzero separation and nonzero relative speed, the relative velocity points across the line of sight.'},
+      {text:'For two markers, suppose X = 3 − 2t and Y = 1 + t in meters for 0 ≤ t ≤ 1.5 s, with t in seconds. The squared distance is 10 − 10t + 5t². It reaches 5 m² at 1 s. The endpoints give 10 and 6.25 m², so the closest spacing is √5 m.'},
+    ]},
   ],
   worked:[
     {title:'Set the tray lead',prompt:'A part leaves a belt horizontally at 1.80 m/s, 1.25 m above a tray moving the same way at 0.60 m/s. Where must the tray center be at release to catch the part centrally? Model the part as a point and use g = 9.81 m/s² with negligible air drag.',steps:[

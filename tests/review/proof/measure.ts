@@ -13,13 +13,13 @@ export default [
   },
   {
     week: '03',
-    rationale: 'With perfect correlation, adding two weighted variances and subtracting twice the weighted covariance gives a squared uncertainty of 4 mV².',
-    quantities: [[1.2*5,6],[.8*5,4],[Math.sqrt(6**2+4**2-2*6*4),2]],
+    rationale: 'Set the derivative of the corrected linear combination with respect to the shared drift to zero. Check cancellation on a nonzero drift and multiply the monitor noise by its signed coefficient in magnitude.',
+    quantities: [[1.2/.8,1.5],[1.2*5,6],[.8*5,4],[6-1.5*4,0],[1.5*.20,.30]],
   },
   {
     week: '04',
-    rationale: 'A tangent of magnitude 1/√3 implies a squared gain of 3/4. An added time shift multiplies the complex response by a unit-magnitude phasor.',
-    quantities: [[1/Math.sqrt(1+1/3),.866,.0005],[Math.cos(Math.PI/6)**2,.75]],
+    rationale: 'Eliminate ωτ to get M² = cos² φ. The admissible phase range fixes the positive square root. Independently use a 3–4–5 right triangle to recover the phase magnitude.',
+    quantities: [[Math.acos(.6)*180/Math.PI,53.1,.05],[Math.atan(4/3)*180/Math.PI,53.1,.05],[1/Math.hypot(1,4/3),.6]],
   },
   {
     week: '05',
@@ -38,13 +38,13 @@ export default [
   },
   {
     week: '08',
-    rationale: 'Form the two indicated strains independently and compare the difference to the predicted contribution from the common term.',
-    quantities: [[310*1.02,316.2],[190*.98,186.2],[316.2-186.2,130],[2*.02*250,10]],
+    rationale: 'Within-channel subtraction removes the common baseline and constant instrumental zero separately. The negative quotient cancels the equal and opposite physical strain increments and leaves relative gain.',
+    quantities: [[150-(-60),210],[-60-140,-200],[-210/(-200),1.05],[-((150-20)-(-60-20))/((-60-20)-(140-20)),1.05]],
   },
   {
     week: '09',
-    rationale: 'Solve the two equations by differencing. Evaluate the higher current independently using the recovered intercept and the square-law scaling.',
-    quantities: [[(41.78-41.24)/3,.18],[(4*41.24-41.78)/3,41.06],[41.06+4*.18,41.78]],
+    rationale: 'The fitted rise is 0.40 K over 8 mA². The implied intercept is 32.00 °C. Evaluate at each new current directly and compare with the arithmetic mean at the squared-current midpoint.',
+    quantities: [[(32.45-32.05)/(3**2-1),.05],[(1+3**2)/2,5],[32+.05*5,32.25],[(32.05+32.45)/2,32.25],[32+.05*2**2,32.20]],
   },
   {
     week: '10',
@@ -53,8 +53,8 @@ export default [
   },
   {
     week: '11',
-    rationale: 'Evaluate each sinusoid’s acceleration separately with lengths in metres. The ratio compares spectral lines, independent of phase.',
-    quantities: [[100**2*30e-6,.30],[300**2*5e-6,.45],[.45/.30,1.5]],
+    rationale: 'Write each indicated amplitude as the product of the channel gain, squared angular frequency and displacement amplitude. Equal measured peaks determine the gain ratio even when the absolute gains are unknown.',
+    quantities: [[9/5,1.8],[50/90,5/9],[.5*90,45],[.9*50,45],[.9*90,81]],
   },
   {
     week: '12',
@@ -68,7 +68,7 @@ export default [
   },
   {
     week: '14',
-    rationale: 'Insert the optimistic combined uncertainty directly into the acceptance expression. The resulting value remains below the limit.',
-    quantities: [[(.834-.82)/2,.007],[Math.hypot(.005,.006),.00781,.000005],[.834-2*Math.hypot(.005,.006),.81838,.000005]],
+    rationale: 'Combine the contributions directly after each upgrade. Their variances saved are also the differences of the squared totals before and after, which checks the ranking.',
+    quantities: [[Math.hypot(.012*.75,.006),.0108,.00005],[Math.hypot(.012,.006*.5),.0124,.00005],[.012**2-.009**2,.000063],[.006**2-.003**2,.000027]],
   },
 ] satisfies Review[]

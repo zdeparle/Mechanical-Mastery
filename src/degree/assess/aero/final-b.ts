@@ -10,10 +10,10 @@ export default {
       math:String.raw`c_f(x)=Kx^{-1/2},\qquad K>0`,
       correct:3,
       options:[
-        {text:'One quarter, because the area fraction is one quarter.',feedback:'Local wall shear is larger near the leading edge, so an area fraction alone cannot give force.'},
-        {text:'Three quarters, using the fraction of length remaining.',feedback:'The stated inverse-square-root dependence integrates to a square-root growth of cumulative force.'},
-        {text:'All of it, because the leading-edge value is infinite.',feedback:'The singularity is integrable. The remainder of the plate still carries positive friction.'},
-        {text:'One half, because cumulative drag up to x is proportional to √x.',feedback:'The ratio of the cumulative forces is √(L/4)/√L = 0.5.'},
+        {text:'25%',feedback:'Local wall shear is larger near the leading edge, so an area fraction alone cannot give force.'},
+        {text:'75%',feedback:'The stated inverse-square-root dependence integrates to a square-root growth of cumulative force.'},
+        {text:'100%',feedback:'The singularity is integrable. The remainder of the plate still carries positive friction.'},
+        {text:'50%',feedback:'The ratio of the cumulative forces is √(L/4)/√L = 0.5.'},
       ],
       hint:'Integrate from a small positive lower endpoint, then let that endpoint tend to zero.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'Flush pressure taps cover a thin section at zero incidence. The report integrates the lower-minus-upper pressure jump along the chord and calls the result total drag. What quantity is actually represented by that integral after the usual pressure and chord normalization?',
       correct:0,
       options:[
-        {text:'The pressure contribution to the chord-normal coefficient.',feedback:'The pressure jump over chordwise projected width gives force normal to the chord.'},
-        {text:'The total drag coefficient because zero incidence removes every pressure contribution to lift.',feedback:'A cambered or asymmetrically loaded section can carry normal force at zero incidence.'},
-        {text:'The wall shear coefficient because the taps are flush.',feedback:'Static pressure and tangential stress are different traction components. Flush pressure taps alone do not measure shear.'},
-        {text:'The complete pitching moment coefficient because the chord is the reference length.',feedback:'A moment needs a signed lever arm for each panel relative to a declared reference.'},
+        {text:'The pressure part of the normal force coefficient',feedback:'The pressure jump over chordwise projected width gives force normal to the chord.'},
+        {text:'The total section drag coefficient',feedback:'A cambered or asymmetrically loaded section can carry normal force at zero incidence.'},
+        {text:'The surface skin friction coefficient',feedback:'Static pressure and tangential stress are different traction components. Flush pressure taps alone do not measure shear.'},
+        {text:'The section pitching moment coefficient',feedback:'A moment needs a signed lever arm for each panel relative to a declared reference.'},
       ],
       hint:'Determine the direction associated with a pressure difference multiplied by projected chordwise width.',
       solution:[
@@ -154,10 +154,10 @@ export default {
       prompt:'A tunnel team changes model surface roughness halfway through a sweep. A drag difference is larger than the instrument repeatability and the lower readings occur after the change. What can isolate a roughness effect most directly?',
       correct:3,
       options:[
-        {text:'Attribute the full difference to roughness because it exceeds repeatability.',feedback:'A repeatability estimate does not exclude time drift or a simultaneous change of operating condition.'},
-        {text:'Pool all readings and fit the smallest residual curve.',feedback:'Pooling hides the change in configuration and cannot distinguish roughness from chronology.'},
-        {text:'Remove the earlier results because the later setup is preferred.',feedback:'Discarding the comparison condition destroys evidence needed to attribute a difference.'},
-        {text:'Alternate the two surfaces at matched flow and track balance zero.',feedback:'Controlled repetition can separate a surface effect from drift and condition changes.'},
+        {text:'Use the difference above repeatability as the estimated roughness effect.',feedback:'A repeatability estimate does not exclude time drift or a simultaneous change of operating condition.'},
+        {text:'Fit a single drag relation to the pooled measurements.',feedback:'Pooling hides the change in configuration and cannot distinguish roughness from chronology.'},
+        {text:'Base the comparison on the later surface records in isolation.',feedback:'Discarding the comparison condition destroys evidence needed to attribute a difference.'},
+        {text:'Alternate surfaces at matched flow conditions and monitor balance zero.',feedback:'Controlled repetition can separate a surface effect from drift and condition changes.'},
       ],
       hint:'List what else could vary in the same order as the changed surface.',
       solution:[
@@ -202,10 +202,10 @@ export default {
       prompt:'In a fluid annulus around an excluded circular body, velocity is tangential with uθ = K/r for nonzero constant K. A loop in the fluid winds once around the body in the positive θ direction. How are its circulation and the local vorticity related?',
       correct:1,
       options:[
-        {text:'Nonzero circulation requires the same nonzero vorticity at every exterior point.',feedback:'The loop encloses an excluded region, so a disk spanning it is not entirely inside the specified fluid domain.'},
-        {text:'Local vorticity vanishes throughout the annulus even though the loop circulation is 2πK.',feedback:'The radial derivative of r times tangential speed vanishes while the line integral around the excluded body is finite.'},
-        {text:'Circulation scales with loop radius at zero local vorticity.',feedback:'The local speed falls inversely with radius, canceling the growing circumference.'},
-        {text:'Closed streamlines imply zero circulation and zero vorticity.',feedback:'A nonzero tangential velocity contributes to the integral along each circle.'},
+        {text:'Circulation is nonzero and local vorticity is uniformly nonzero.',feedback:'The loop encloses an excluded region, so a disk spanning it is not entirely inside the specified fluid domain.'},
+        {text:'Circulation is 2πK and local vorticity is zero.',feedback:'The radial derivative of r times tangential speed vanishes while the line integral around the excluded body is finite.'},
+        {text:'Circulation scales with circular loop radius and local vorticity is zero.',feedback:'The local speed falls inversely with radius, canceling the growing circumference.'},
+        {text:'Circulation is zero and local vorticity is zero.',feedback:'A nonzero tangential velocity contributes to the integral along each circle.'},
       ],
       hint:'Calculate the line integral and the local curl as distinct operations in the available domain.',
       solution:[
@@ -250,10 +250,10 @@ export default {
       prompt:'Within one validated positive-speed interval, drag is D(V) = AV² + B/V² with positive A and B. Both unconstrained optima lie inside the interval. Which relation holds between the minimum mechanical power speed and the minimum drag speed?',
       correct:2,
       options:[
-        {text:'The common drag law gives equal minimizing speeds.',feedback:'Power multiplies drag by speed, so the stationarity conditions differ.'},
-        {text:'Minimum power speed equals minimum drag speed times the fourth root of 3.',feedback:'The derivative of AV³ increases the weight of the high-speed term. The power minimum moves to a lower speed.'},
-        {text:'Minimum power speed equals minimum drag speed divided by the fourth root of 3.',feedback:'The minima satisfy V_D⁴ = B/A and V_P⁴ = B/(3A).'},
-        {text:'The minimum power speed is one third of the minimum drag speed.',feedback:'The factor of three relates fourth powers rather than speeds directly.'},
+        {text:'Minimum power speed divided by minimum drag speed is 1.',feedback:'Power multiplies drag by speed, so the stationarity conditions differ.'},
+        {text:'Minimum power speed divided by minimum drag speed is the fourth root of 3.',feedback:'The derivative of AV³ increases the weight of the high-speed term. The power minimum moves to a lower speed.'},
+        {text:'Minimum power speed divided by minimum drag speed is the fourth root of 1/3.',feedback:'The minima satisfy V_D⁴ = B/A and V_P⁴ = B/(3A).'},
+        {text:'Minimum power speed divided by minimum drag speed is 1/3.',feedback:'The factor of three relates fourth powers rather than speeds directly.'},
       ],
       hint:'Differentiate drag and drag times speed separately over positive speed.',
       solution:[
@@ -282,10 +282,10 @@ export default {
       prompt:'An upper-surface record shows rising outer pressure in the downstream direction over several taps. The local wall shear stays positive within the reported uncertainty at all measured points. What does this establish?',
       correct:0,
       options:[
-        {text:'The gradient is adverse with no measured wall reversal.',feedback:'A pressure rise decelerates the outer flow, while the wall measurements still show forward near-wall gradients.'},
-        {text:'Separation begins at the first pressure rise.',feedback:'An attached layer can withstand some adverse pressure gradient before wall shear approaches zero.'},
-        {text:'The positive wall shear proves there is no possible separation anywhere downstream.',feedback:'The finite station record does not bound unsampled regions or later flow development.'},
-        {text:'Forward wall shear indicates a favorable pressure gradient.',feedback:'The sign of the streamwise pressure derivative sets the adverse or favorable classification for forward flow.'},
+        {text:'An adverse gradient accompanies forward shear at measured points.',feedback:'A pressure rise decelerates the outer flow, while the wall measurements still show forward near-wall gradients.'},
+        {text:'The start of pressure recovery marks the onset of separation.',feedback:'An attached layer can withstand some adverse pressure gradient before wall shear approaches zero.'},
+        {text:'The measured shear excludes separation farther downstream.',feedback:'The finite station record does not bound unsampled regions or later flow development.'},
+        {text:'Forward wall shear identifies a favorable outer pressure gradient.',feedback:'The sign of the streamwise pressure derivative sets the adverse or favorable classification for forward flow.'},
       ],
       hint:'Separate the pressure-gradient forcing from the observed response close to the wall.',
       solution:[

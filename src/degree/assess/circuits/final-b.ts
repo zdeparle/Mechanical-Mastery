@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -102,7 +103,7 @@ export default {
       ],
       check:'The equivalent resistance looking back from the tap doubles. A finite input or cable capacitance could therefore change the loaded response.',
     }},
-    {week:'12',task:{
+    {week:'12',task:reported({
       kind:'number',
       prompt:'A quarter bridge has three equal arms R and an upper-left arm R(1 + x). Excitation is +4.00 V from top to bottom. A high-impedance reader measures right midpoint minus left midpoint as +8.00 mV. With gauge factor 2.00 and x = 2ε, determine strain in microstrain using the exact relation supplied.',
       math:String.raw`\frac{v_d}{E}=\frac{x}{2(2+x)}`,
@@ -117,7 +118,7 @@ export default {
         {text:'Convert resistance ratio to strain and then to microstrain.',math:String.raw`10^6\varepsilon=10^6 x/2=4016.06`},
       ],
       check:'The exact result exceeds the linear estimate by about 16 microstrain. A positive upper-left change lowers the left midpoint, consistent with a positive right-minus-left signal.',
-    }},
+    },'length ratio')},
     {week:'03',task:{
       kind:'number',
       prompt:'Two clockwise mesh currents I₁ and I₂ traverse a shared 3 Ω resistor in opposite directions. Mesh 1 also has 5 Ω and a signed +14 V source rise. Mesh 2 also has 9 Ω and an adjustable signed rise V₂. At what V₂ is the shared-resistor current exactly zero? Use a positive sign for a clockwise source rise.',
@@ -155,10 +156,10 @@ export default {
       prompt:'A linear active one-port contains independent sources and a voltage-controlled current source driven by the port voltage. A zero-input resistance measurement is proposed to identify its Thévenin resistance. Which procedure keeps the one-port’s linear response intact?',
       correct:2,
       options:[
-        {text:'Open every current source and short every voltage source, including controlled sources.',feedback:'Suppressing the dependent source changes the network response to an external test signal.'},
-        {text:'Measure open-circuit voltage alone and divide it by an assumed load current.',feedback:'One operating point alone generally cannot fix both the source intercept and the output slope.'},
-        {text:'Suppress independent sources only, retain the controlled relation and apply a known port test signal.',feedback:'The test signal excites the dependent source. The voltage-to-inward-current ratio gives the equivalent resistance when finite.'},
-        {text:'Remove the voltage-controlled source whenever its control voltage was originally zero.',feedback:'Its control voltage can change when the test source is applied. A zero original value does not make the relation irrelevant.'},
+        {text:'Short the voltage sources and open the current sources, including controlled ones.',feedback:'Suppressing the dependent source changes the network response to an external test signal.'},
+        {text:'Measure the open-circuit voltage and divide by an assumed load current.',feedback:'One operating point alone generally cannot fix both the source intercept and the output slope.'},
+        {text:'Suppress independent sources and test the port with the controlled source active.',feedback:'The test signal excites the dependent source. The voltage-to-inward-current ratio gives the equivalent resistance when finite.'},
+        {text:'Disconnect the controlled source for the test if its initial control voltage was zero.',feedback:'Its control voltage can change when the test source is applied. A zero original value does not make the relation irrelevant.'},
       ],
       hint:'Distinguish a source set by an external independent value from a source determined by the very port being perturbed.',
       solution:[
@@ -299,10 +300,10 @@ export default {
       prompt:'A channel samples a real voltage uniformly at 2.00 kHz. A wanted 300 Hz tone and an unwanted 1.70 kHz tone of unknown phases reach the sampler together. The team wants to estimate the original 300 Hz amplitude from this one record, with no other prior information. Which statement is correct?',
       correct:1,
       options:[
-        {text:'A longer record at the same rate will separate the two frequencies.',feedback:'Their sampled sinusoids occupy the same frequency subspace at this rate. More samples on the same grid preserve that overlap.'},
-        {text:'The amplitudes cannot be separated from this one record.',feedback:'The unwanted tone folds to 300 Hz. Suppress it before sampling or change the acquisition so the two sampled frequencies differ.'},
-        {text:'An ideal digital low-pass at 500 Hz after sampling will preserve only the original 300 Hz tone.',feedback:'The folded interference is also at 300 Hz after sampling, so both terms remain.'},
-        {text:'The 1.70 kHz tone folds to 700 Hz about the 1.00 kHz limit.',feedback:'Folding reflects across the Nyquist frequency. The alias is 2.00 − 1.70 = 0.30 kHz.'},
+        {text:'Extending the record at 2.00 kHz resolves the two amplitudes.',feedback:'Their sampled sinusoids occupy the same frequency subspace at this rate. More samples on the same grid preserve that overlap.'},
+        {text:'The sampled tones overlap, hiding their separate amplitudes.',feedback:'The unwanted tone folds to 300 Hz. Suppress it before sampling or change the acquisition so the two sampled frequencies differ.'},
+        {text:'A digital 500 Hz low-pass recovers the original 300 Hz amplitude.',feedback:'The folded interference is also at 300 Hz after sampling, so both terms remain.'},
+        {text:'The interference appears at 700 Hz after folding at 1.00 kHz.',feedback:'Folding reflects across the Nyquist frequency. The alias is 2.00 − 1.70 = 0.30 kHz.'},
       ],
       hint:'Write the two sampled phase sequences at integer n. Subtract an integer number of cycles from the high-frequency sequence.',
       solution:[

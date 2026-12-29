@@ -26,10 +26,10 @@ export default {
       prompt:'A critically damped oscillator has natural angular frequency 10 rad/s. Initial displacement is +4 mm and initial velocity is −60 mm/s. The coordinate is measured from equilibrium. What can be said about a zero crossing in free response?',
       correct:2,
       options:[
-        {text:'There can be no crossing because the roots are real.',feedback:'Real roots preclude a sustained oscillation. Initial velocity can still carry the mass through zero once.'},
-        {text:'It crosses repeatedly at a period of 0.628 s.',feedback:'The repeated negative real root produces an exponential times a linear term. There is no sinusoidal factor.'},
-        {text:'It crosses once at 0.20 s and approaches zero from below.',feedback:'The coefficient of time in the linear factor is −20 mm/s.'},
-        {text:'It crosses at 0.0667 s because the initial velocity persists.',feedback:'The spring and damping forces immediately change the velocity.'},
+        {text:'It approaches zero from above without crossing.',feedback:'Real roots preclude a sustained oscillation. Initial velocity can still carry the mass through zero once.'},
+        {text:'It crosses repeatedly with a period of 0.628 s.',feedback:'The repeated negative real root produces an exponential times a linear term. There is no sinusoidal factor.'},
+        {text:'It crosses at 0.20 s and approaches zero from below.',feedback:'The coefficient of time in the linear factor is −20 mm/s.'},
+        {text:'It crosses at 0.0667 s and approaches zero from below.',feedback:'The spring and damping forces immediately change the velocity.'},
       ],
       hint:'Solve for both coefficients of the critically damped response before looking for its sign change.',
       solution:[
@@ -75,10 +75,10 @@ export default {
       math:String.raw`T^2=\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}`,
       correct:0,
       options:[
-        {text:'T increases with damping but remains below one for finite damping.',feedback:'The common positive term moves the ratio toward one from below.'},
-        {text:'T falls with the increased isolation of a stronger damper.',feedback:'The damper itself transmits base velocity. The high-frequency and resonance trends differ.'},
-        {text:'T is exactly one at every damping ratio.',feedback:'That equality at nonzero frequency requires (1 − r²)² = 1.'},
-        {text:'T crosses above one once damping exceeds critical.',feedback:'At r = 3 the denominator always exceeds the numerator by 63.'},
+        {text:'T rises toward one from below as damping increases.',feedback:'The common positive term moves the ratio toward one from below.'},
+        {text:'T falls toward zero as damping increases.',feedback:'The damper itself transmits base velocity. The high-frequency and resonance trends differ.'},
+        {text:'T stays at one as the damping ratio changes.',feedback:'That equality at nonzero frequency requires (1 − r²)² = 1.'},
+        {text:'T rises through one as the damping ratio passes one.',feedback:'At r = 3 the denominator always exceeds the numerator by 63.'},
       ],
       hint:'Compare the two constant terms before adding the same damping contribution to each.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       prompt:'A mass m translates by x while a second mass 3m translates oppositely by x/2 through an ideal massless constraint. Neglect all other inertia. What effective mass multiplies the acceleration of the coordinate x?',
       correct:1,
       options:[
-        {text:'−0.50m because the two displacements have opposite signs',feedback:'Generalized inertia follows the quadratic kinetic energy. Opposite directions do not imply negative mass.'},
-        {text:'1.75m from the squared speed ratio',feedback:'The second mass contributes three quarters of m when referred to this coordinate.'},
-        {text:'2.50m because the second mass moves half as far',feedback:'A linear displacement ratio alone misses a second factor from the velocity dependence.'},
-        {text:'4m because both masses move',feedback:'Adding physical masses directly assumes they both move at the reference speed.'},
+        {text:'−0.50m',feedback:'Generalized inertia follows the quadratic kinetic energy. Opposite directions do not imply negative mass.'},
+        {text:'1.75m',feedback:'The second mass contributes three quarters of m when referred to this coordinate.'},
+        {text:'2.50m',feedback:'A linear displacement ratio alone misses a second factor from the velocity dependence.'},
+        {text:'4.00m',feedback:'Adding physical masses directly assumes they both move at the reference speed.'},
       ],
       hint:'Express total kinetic energy in terms of a single generalized velocity.',
       solution:[
@@ -155,10 +155,10 @@ export default {
       prompt:'A free-decay record gives exact displacement against time for a single linear oscillator. Initial position and velocity are known, but there is no calibrated force or independent mass information. What parameter information can the record identify for an observed underdamped oscillation?',
       correct:3,
       options:[
-        {text:'The mass uniquely from the initial velocity',feedback:'Velocity alone contains no independent momentum or impulse scale.'},
-        {text:'Mass, damping and stiffness uniquely from three samples',feedback:'Multiplying the complete free equation by any common positive constant leaves every sample unchanged.'},
-        {text:'Stiffness alone from the oscillation period',feedback:'A period depends on inertia and damping as well as stiffness.'},
-        {text:'The ratios c/m and k/m, with an undetermined common scale',feedback:'The two characteristic roots determine the normalized coefficients.'},
+        {text:'The mass m and the ratio k/m',feedback:'Velocity alone contains no independent momentum or impulse scale.'},
+        {text:'The three coefficients m, c and k',feedback:'Multiplying the complete free equation by any common positive constant leaves every sample unchanged.'},
+        {text:'The stiffness k and the ratio c/m',feedback:'A period depends on inertia and damping as well as stiffness.'},
+        {text:'The two ratios c/m and k/m',feedback:'The two characteristic roots determine the normalized coefficients.'},
       ],
       hint:'Divide the homogeneous motion equation by mass and examine what remains.',
       solution:[

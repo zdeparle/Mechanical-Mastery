@@ -11,9 +11,9 @@ export default {
       correct:3,
       options:[
         {text:'Average the two sweep means to cancel the direction effect.',feedback:'Opposing signed errors at individual angles also cancel in that average.'},
-        {text:'Deduct each sweep mean from the measurements and compare the remaining scatter.',feedback:'An unapplied numerical correction cannot change the delivered display.'},
-        {text:'Use the 0.02° difference between means as the acceptance test.',feedback:'The mean difference is a directional contrast, not an individual error bound.'},
-        {text:'Bound the absolute error of each angle in both directions, including reading error.',feedback:'The requirement applies to local delivered positions in both sweeps.'},
+        {text:'Remove each sweep mean and compare the residual scatter.',feedback:'An unapplied numerical correction cannot change the delivered display.'},
+        {text:'Use the 0.02° difference between the two sweep means.',feedback:'The mean difference is a directional contrast, not an individual error bound.'},
+        {text:'Bound each absolute angle error both ways including reading uncertainty.',feedback:'The requirement applies to local delivered positions in both sweeps.'},
       ],
       hint:'Imagine one large positive error and an equally large negative one in the same sweep.',
       solution:[
@@ -72,10 +72,10 @@ export default {
       prompt:'Three marks on a vertical line on a projector head shift sideways. The proposed cause is a small rigid rotation in the vertical plane of the marks and shifts, plus a common translation. Which observation contradicts that model after allowing for measurement uncertainty at all three heights?',
       correct:0,
       options:[
-        {text:'No straight shift profile fits the three measured intervals.',feedback:'Rotation plus translation predicts a straight displacement profile with height.'},
-        {text:'All shifts have the same sign.',feedback:'A translated or rotated array can move to the same side at all three heights.'},
-        {text:'The highest mark moves twice as far as the lowest.',feedback:'A line can have that ratio for suitable slope and intercept.'},
-        {text:'A repeat run after reseating gives a different constant offset.',feedback:'A changed offset can coexist with a straight profile within each run.'},
+        {text:'The three intervals admit no common straight line.',feedback:'Rotation plus translation predicts a straight displacement profile with height.'},
+        {text:'The three shifts point to the same side.',feedback:'A translated or rotated array can move to the same side at all three heights.'},
+        {text:'The top shift is twice the bottom shift.',feedback:'A line can have that ratio for suitable slope and intercept.'},
+        {text:'Reseating changes the constant offset of the profile.',feedback:'A changed offset can coexist with a straight profile within each run.'},
       ],
       hint:'Write the profile using one intercept and one slope. Determine how many observations can fix those two parameters.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A projector reports a correct pattern identity for each step, but an observer sometimes sees a flash of the preceding mask. What interface measurement most directly tests whether illumination overlaps motion?',
       correct:1,
       options:[
-        {text:'Compare the commanded mask names against the final display sequence.',feedback:'Correct final names do not resolve the transition interval.'},
-        {text:'Record actual transmitted light and actual mask motion on one sufficiently fast time base.',feedback:'Overlapping measured intervals directly challenge the required isolation.'},
-        {text:'Read the lamp current once after each mask settles.',feedback:'An after-settling sample can miss a brief light pulse.'},
-        {text:'Measure motor command duration and infer illumination from the program order.',feedback:'A programmed delay cannot reveal actual mechanical or optical lag.'},
+        {text:'Compare requested mask names with the sequence of final displayed patterns.',feedback:'Correct final names do not resolve the transition interval.'},
+        {text:'Capture transmitted light and mask motion together fast enough to resolve a flash.',feedback:'Overlapping measured intervals directly challenge the required isolation.'},
+        {text:'Sample the lamp current once after each mask has reached its final position.',feedback:'An after-settling sample can miss a brief light pulse.'},
+        {text:'Time the motor command and infer light timing from the program sequence.',feedback:'A programmed delay cannot reveal actual mechanical or optical lag.'},
       ],
       hint:'The disputed event is shorter than the complete transition. Identify both physical boundaries in time.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A projection model meets every frozen requirement in a dry indoor exhibit. Its proposed catalog claim also covers outdoor displays, where condensation tests have never been run. The original indoor scope remains an acceptable release option. Which decision is supported?',
       correct:2,
       options:[
-        {text:'Approve both uses because indoor success establishes optical performance.',feedback:'Outdoor condensation introduces an untested environment.'},
-        {text:'Declare the outdoor model a confirmed technical failure.',feedback:'Missing observations leave the comparison open.'},
-        {text:'Limit release to indoor use pending evidence for outdoor displays.',feedback:'The original scope is supported and the proposed extension lacks evidence.'},
-        {text:'Withdraw the indoor evidence because outdoor qualification remains incomplete.',feedback:'The untested extension does not erase valid tests in the original environment.'},
+        {text:'Approve indoor and outdoor use under the indoor test results.',feedback:'Outdoor condensation introduces an untested environment.'},
+        {text:'Approve indoor use and record a failure for outdoor use.',feedback:'Missing observations leave the comparison open.'},
+        {text:'Approve indoor use and leave qualification for outdoor displays open.',feedback:'The original scope is supported and the proposed extension lacks evidence.'},
+        {text:'Suspend indoor approval until the outdoor qualification is complete.',feedback:'The untested extension does not erase valid tests in the original environment.'},
       ],
       hint:'Separate the frozen use case from the newly proposed use case.',
       solution:[
@@ -201,10 +201,10 @@ export default {
       prompt:'Two projector decay runs give the same initial amplitude and first interval between positive peaks. One run has a slower subsequent decay and a low-amplitude beat. The lamp may turn on only after all later excursions stay below a specified envelope. What measurement best challenges the proposed delay?',
       correct:3,
       options:[
-        {text:'Take the first zero crossing in the faster run as the allowable delay.',feedback:'A zero crossing precedes subsequent excursions in oscillatory motion.'},
-        {text:'Use the first peak interval to infer equal damping in both runs.',feedback:'Period and amplitude decay encode different information.'},
-        {text:'Average the early peak magnitudes and ignore the beat as a small perturbation.',feedback:'Late growth can violate a maximum even when early means fit.'},
-        {text:'Check late peaks against the limit over representative starts.',feedback:'The requirement concerns every later excursion, including beating.'},
+        {text:'Set the delay at the faster run’s first zero crossing.',feedback:'A zero crossing precedes subsequent excursions in oscillatory motion.'},
+        {text:'Infer equal damping from the first interval in each run.',feedback:'Period and amplitude decay encode different information.'},
+        {text:'Average early peak heights and discount the small late beat.',feedback:'Late growth can violate a maximum even when early means fit.'},
+        {text:'Test peaks after the proposed delay against the limit across representative starts.',feedback:'The requirement concerns every later excursion, including beating.'},
       ],
       hint:'Ask which part of a time history can invalidate a claim that motion has settled.',
       solution:[
@@ -249,10 +249,10 @@ export default {
       prompt:'Students report that the new projector instructions make it easier to identify a shadow. A proposed validation compares experienced assistants using the old instructions with first-time visitors using the new ones. Which replacement most directly estimates the effect of instructions for first-time visitors without practice carryover?',
       correct:1,
       options:[
-        {text:'Have each visitor repeat the same pattern twice with the revised text.',feedback:'Repeated exposure mixes instruction effects with familiarity and omits the original text.'},
-        {text:'Randomize new visitors between texts on equally difficult tasks.',feedback:'Independent groups avoid practice carryover and comparable tasks isolate the wording change.'},
-        {text:'Compare assistants under both instruction versions after a common training session.',feedback:'The population differs from the intended first-time users.'},
-        {text:'Show both instruction sheets together and ask visitors which they prefer.',feedback:'Preference is a different outcome from identifying the shadow successfully.'},
+        {text:'Have each visitor repeat the same pattern twice with the revised wording.',feedback:'Repeated exposure mixes instruction effects with familiarity and omits the original text.'},
+        {text:'Randomize first-time visitors between the two texts on equally difficult tasks.',feedback:'Independent groups avoid practice carryover and comparable tasks isolate the wording change.'},
+        {text:'Test assistants with both texts following a common training session.',feedback:'The population differs from the intended first-time users.'},
+        {text:'Ask visitors to compare the two texts and state their preference.',feedback:'Preference is a different outcome from identifying the shadow successfully.'},
       ],
       hint:'Preserve the intended population, outcome and absence of prior exposure.',
       solution:[
@@ -281,10 +281,10 @@ export default {
       prompt:'A projector indexes six patterns during each lesson. The measured cycle from starting motion to final light-on is 9 s. The service requirement concerns completed lessons per staffed hour, including resets and retries. Which additional evidence is needed to test that requirement?',
       correct:0,
       options:[
-        {text:'Accepted lessons and total staffed time including resets.',feedback:'These give the numerator and denominator of the service claim.'},
-        {text:'A finer sample rate for the fastest 9 s cycle.',feedback:'Improving one interval leaves the rest of the staffed hour unmeasured.'},
-        {text:'The angular speed profile during the sixth index only.',feedback:'A component trace cannot identify how many lessons were completed.'},
-        {text:'The total number of light-on commands divided by six.',feedback:'Retries and incomplete lessons can generate extra commands.'},
+        {text:'Distinct lessons completed and staffed hours spent on all attempts.',feedback:'These give the numerator and denominator of the service claim.'},
+        {text:'Finer timing samples of the fastest observed nine-second indexing cycle.',feedback:'Improving one interval leaves the rest of the staffed hour unmeasured.'},
+        {text:'Angular speed measurements throughout the final index of each lesson.',feedback:'A component trace cannot identify how many lessons were completed.'},
+        {text:'Light-on commands per staffed hour divided by six patterns per lesson.',feedback:'Retries and incomplete lessons can generate extra commands.'},
       ],
       hint:'Define the completed unit and the occupied resource separately.',
       solution:[

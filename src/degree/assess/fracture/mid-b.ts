@@ -1,3 +1,4 @@
+import {reported} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -25,10 +26,10 @@ export default {
       prompt:'A teaching specimen has gross area 80 mm². Immediately before final separation, an independently mapped earlier crack left 30 mm² intact. The recorded final force was 12 kN and a matched uniaxial reference strength is 350 MPa. In a uniform average-stress comparison only, which inference is warranted?',
       correct:1,
       options:[
-        {text:'The gross section exceeded the reference strength during the final reading.',feedback:'The gross stress is 12 000/80 = 150 MPa, below 350 MPa.'},
-        {text:'The average stress on the remaining ligament exceeds 350 MPa.',feedback:'The intact ligament average is 400 MPa while the original gross average is 150 MPa.'},
-        {text:'The final load proves the precise mechanism that first created the crack.',feedback:'Final ligament loading does not reconstruct the earlier initiation conditions.'},
-        {text:'The nominal stress is below strength, so final overload of the ligament is excluded.',feedback:'A reduced load-bearing area changes the average stress on the material that remains.'},
+        {text:'Average stress on the gross section exceeds 350 MPa.',feedback:'The gross stress is 12 000/80 = 150 MPa, below 350 MPa.'},
+        {text:'Average stress on the remaining section exceeds 350 MPa.',feedback:'The intact ligament average is 400 MPa while the original gross average is 150 MPa.'},
+        {text:'The final load identifies the mechanism that initiated the crack.',feedback:'Final ligament loading does not reconstruct the earlier initiation conditions.'},
+        {text:'Gross stress below 350 MPa excludes overload on the ligament.',feedback:'A reduced load-bearing area changes the average stress on the material that remains.'},
       ],
       hint:'Compare the same load using both section areas and separate terminal overload from earlier damage.',
       solution:[
@@ -73,10 +74,10 @@ export default {
       prompt:'Two signed stress records at the same material point have extrema (−80,+160) MPa and (+20,+260) MPa. Use the fatigue convention that cycle mean is the midpoint of the extrema. Which statement follows before applying any material-specific fatigue relation?',
       correct:0,
       options:[
-        {text:'The mean rises from 40 to 140 MPa at a constant 120 MPa amplitude.',feedback:'Each range is 240 MPa and the second cycle is shifted upward by 100 MPa.'},
-        {text:'Both means are 120 MPa because the ranges match.',feedback:'Half the range defines amplitude. The mean uses the sum of signed extrema.'},
-        {text:'The second amplitude is 100 MPa larger because both extrema rise by 100 MPa.',feedback:'A translation of both extrema leaves the range unchanged.'},
-        {text:'Equal stress ranges guarantee equal endpoint lives.',feedback:'A fatigue relation can also depend on the mean stress, load ratio and other matched conditions.'},
+        {text:'The mean increases by 100 MPa and the amplitude stays at 120 MPa.',feedback:'Each range is 240 MPa and the second cycle is shifted upward by 100 MPa.'},
+        {text:'The mean and amplitude are both 120 MPa in both records.',feedback:'Half the range defines amplitude. The mean uses the sum of signed extrema.'},
+        {text:'The second record adds 100 MPa to the first record’s amplitude.',feedback:'A translation of both extrema leaves the range unchanged.'},
+        {text:'The two 240 MPa ranges imply equal lives to the fatigue endpoint.',feedback:'A fatigue relation can also depend on the mean stress, load ratio and other matched conditions.'},
       ],
       hint:'Compute the signed midpoint and half-range for each record independently.',
       solution:[
@@ -86,7 +87,7 @@ export default {
       ],
       check:'The stress ratios are −0.50 and about +0.077, another indication that the conditions differ.',
     }},
-    {week:'06',task:{
+    {week:'06',task:reported({
       kind:'number',
       prompt:'A stabilized uniaxial coupon loop has total strain range 0.012 and stress range 720 MPa. The elastic unloading modulus is 180 GPa. Find the plastic strain amplitude in microstrain, using total strain amplitude equal to elastic plus plastic amplitude.',
       label:'Plastic strain amplitude', unit:'με', value:4000, abs:1,
@@ -100,12 +101,12 @@ export default {
         {text:'Subtract from total amplitude.',math:String.raw`\varepsilon_{a,p}=0.012/2-0.002=0.004=4000\ \mu\varepsilon`},
       ],
       check:'The 4000 microstrain plastic and 2000 microstrain elastic contributions recover the 6000 microstrain total amplitude.',
-    }},
+    },'length ratio')},
     {week:'07',task:{
       kind:'number',
       prompt:'A synthetic coupon follows the supplied growth model throughout 1 to 4 mm of edge depth. Use meters for a, ΔK in MPa·√m and the fitted coefficient in matching units for da/dN in m per cycle. Stress range is 120 MPa and the assigned geometry factor is one. Estimate cycles to grow across the full interval. Give at least four significant figures.',
       math:String.raw`\frac{da}{dN}=10^{-10}(\Delta K)^3,\qquad\Delta K=120\sqrt{\pi a}`,
-      label:'Propagation cycles', unit:'cycles', value:2*(.001**-.5-.004**-.5)/(1e-10*(120*Math.sqrt(Math.PI))**3), abs:5,
+      label:'Propagation cycles', unit:'load cycles', value:2*(.001**-.5-.004**-.5)/(1e-10*(120*Math.sqrt(Math.PI))**3), abs:5,
       slips:[
         {value:.003/(1e-10*(120*Math.sqrt(Math.PI*.001))**3),feedback:'The rate changes as the crack grows. Holding the initial rate constant overstates the propagation interval.'},
         {value:(.001**-.5-.004**-.5)/(1e-10*(120*Math.sqrt(Math.PI))**3),feedback:'Integrating a to the power −3/2 produces a factor of two as well as a sign change.'},
@@ -170,10 +171,10 @@ export default {
       prompt:'Two classroom block sequences contain exactly the same counts at each stress amplitude and use the same matched constant-amplitude endpoint lives. One applies the high-amplitude portion first, the other last. Which conclusion follows from Palmgren–Miner linear summation alone?',
       correct:2,
       options:[
-        {text:'The high-first sequence must produce the larger calculated sum.',feedback:'The rule adds counts divided by matched lives without order-dependent weights.'},
-        {text:'The low-first sequence must produce the larger calculated sum.',feedback:'Permuting the terms leaves the prescribed linear sum unchanged.'},
-        {text:'Equal sums leave physical sequence effects unresolved.',feedback:'The summation discards order, while a physical process can retain load-history effects.'},
-        {text:'Equal sums establish identical crack lengths at all points in the block.',feedback:'The index is not a crack-length state and does not predict a complete progression record.'},
+        {text:'The high-first block gives the larger calculated damage sum.',feedback:'The rule adds counts divided by matched lives without order-dependent weights.'},
+        {text:'The low-first block gives the larger calculated damage sum.',feedback:'Permuting the terms leaves the prescribed linear sum unchanged.'},
+        {text:'The sums agree and leave physical order effects open.',feedback:'The summation discards order, while a physical process can retain load-history effects.'},
+        {text:'The sums agree and imply matching crack histories throughout.',feedback:'The index is not a crack-length state and does not predict a complete progression record.'},
       ],
       hint:'Inspect whether the model contains a variable that remembers which amplitude occurred first.',
       solution:[

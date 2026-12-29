@@ -25,10 +25,10 @@ export default {
       prompt:'An instrumented bracket sees two mutually exclusive states. At state A the orthogonal force components are (900, 200) N. At state B they are (400, 800) N. Both measurements are exact and no other states occur. Which scalar resultant should govern a maximum-force check of the actual duty?',
       correct:3,
       options:[
-        {text:'1204 N from combining the two component maxima',feedback:'The two maximum components occur in different states. Their combination would be an added hypothetical load case.'},
-        {text:'894 N because the sum of components is higher in B',feedback:'Use the vector norm at each state. The sum of magnitudes is not a resultant.'},
-        {text:'900 N because the largest measured component is horizontal',feedback:'The vertical component in state A also contributes.'},
-        {text:'About 922 N from the two simultaneous readings in A',feedback:'The vector norm for A is slightly larger than the norm for B.'},
+        {text:'Approximately 1204 N',feedback:'The two maximum components occur in different states. Their combination would be an added hypothetical load case.'},
+        {text:'Approximately 894 N',feedback:'Use the vector norm at each state. The sum of magnitudes is not a resultant.'},
+        {text:'Approximately 900 N',feedback:'The vertical component in state A also contributes.'},
+        {text:'Approximately 922 N',feedback:'The vector norm for A is slightly larger than the norm for B.'},
       ],
       hint:'Keep each pair of simultaneous measurements together until the force magnitude has been calculated.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'A clamped joint is represented by a tensile bolt spring of stiffness kb and a compressive member spring of stiffness km. A fixed nut advance after snug creates preload without any external force. Which equivalent stiffness relates advance to preload in the elastic model?',
       correct:0,
       options:[
-        {text:'kbkm/(kb + km) from the common preload',feedback:'The displacement budget is the sum of the two positive spring deformations.'},
-        {text:'kb + km from a common tightening displacement',feedback:'Their loaded ends move differently during tightening. The prescribed advance includes both deformations.'},
-        {text:'kb²/(kb + km) from applying the load fraction to kb',feedback:'The external load fraction controls an added separating force after assembly. The nut advance instead accommodates both bolt extension and member shortening.'},
-        {text:'The larger stiffness since it controls advance',feedback:'The more compliant spring accommodates more of the advance under a common force.'},
+        {text:'kbkm/(kb + km)',feedback:'The displacement budget is the sum of the two positive spring deformations.'},
+        {text:'kb + km',feedback:'Their loaded ends move differently during tightening. The prescribed advance includes both deformations.'},
+        {text:'kb²/(kb + km)',feedback:'The external load fraction controls an added separating force after assembly. The nut advance instead accommodates both bolt extension and member shortening.'},
+        {text:'max(kb, km)',feedback:'The more compliant spring accommodates more of the advance under a common force.'},
       ],
       hint:'Write the advance as the sum of extension and shortening magnitudes at the same preload.',
       solution:[
@@ -124,10 +124,10 @@ export default {
       prompt:'Two concepts both satisfy all mandatory requirements. On normalized benefit scores from zero to ten, A scores 9 for service access and 5 for low mass. B scores 6 for service access and 8 for low mass. Choose by weighted sum with service-access weight w and remaining weight 1 − w. Stakeholders consider w from 0.40 through 0.70 plausible. What does sensitivity analysis show?',
       correct:2,
       options:[
-        {text:'A wins for every plausible weighting.',feedback:'At w = 0.40, B has higher total benefit.'},
-        {text:'B wins for every plausible weighting.',feedback:'At w = 0.70, A has higher total benefit.'},
-        {text:'The ranking reverses at w = 0.50.',feedback:'A leads for higher service-access weights and B leads for lower weights.'},
-        {text:'The mass criterion precludes using a combined score.',feedback:'The specified scores already share a normalized higher-is-better direction.'},
+        {text:'A wins at w = 0.40 and A wins at w = 0.70.',feedback:'At w = 0.40, B has higher total benefit.'},
+        {text:'B wins at w = 0.40 and B wins at w = 0.70.',feedback:'At w = 0.70, A has higher total benefit.'},
+        {text:'B wins at w = 0.40 and A wins at w = 0.70.',feedback:'A leads for higher service-access weights and B leads for lower weights.'},
+        {text:'A wins at w = 0.40 and B wins at w = 0.70.',feedback:'Increasing the service weight favors A because it has better service access. Check which score receives w at each endpoint.'},
       ],
       hint:'Subtract the two weighted scores before evaluating individual scenarios.',
       solution:[
@@ -156,10 +156,10 @@ export default {
       prompt:'A linear spring cycles through a fixed positive deflection range from a preloaded position. Additional installation compression raises both endpoint forces by the same amount. Corrected shear is proportional to force. Which change follows under a straight positive-intercept mean–alternating stress screen?',
       correct:1,
       options:[
-        {text:'The alternating stress rises and mean stress stays fixed.',feedback:'Both endpoints move together. Their difference stays fixed.'},
-        {text:'Mean stress rises at fixed alternating stress, leaving less margin.',feedback:'Equal shifts of both endpoints move the midpoint without changing the half-range.'},
-        {text:'Alternating stress falls because the spring operates at a higher positive preload.',feedback:'The unchanged deflection range and linear rate keep the force range fixed.'},
-        {text:'The unchanged force range preserves the original stress margin.',feedback:'The stated screen includes a term for mean stress as well as amplitude.'},
+        {text:'Alternating stress rises at fixed mean stress, reducing the margin.',feedback:'Both endpoints move together. Their difference stays fixed.'},
+        {text:'Mean stress rises at fixed alternating stress, reducing the margin.',feedback:'Equal shifts of both endpoints move the midpoint without changing the half-range.'},
+        {text:'Alternating stress falls at fixed mean stress, increasing the margin.',feedback:'The unchanged deflection range and linear rate keep the force range fixed.'},
+        {text:'Both stresses stay fixed, preserving the margin.',feedback:'The stated screen includes a term for mean stress as well as amplitude.'},
       ],
       hint:'Track the two endpoints and form their sum and difference separately.',
       solution:[

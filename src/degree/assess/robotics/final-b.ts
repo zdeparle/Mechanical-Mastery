@@ -9,10 +9,10 @@ export default {
       prompt:'An analyst shifts a planar wrench from the tip of a tool to its wrist. The desired force is along the straight line passing through both points. The wrench also includes a nonzero free couple. What must happen to the moment about the wrist?',
       correct:1,
       options:[
-        {text:'The wrist moment vanishes with the moment of the force.',feedback:'The force has no moment arm here, but the free couple persists.'},
-        {text:'It equals the original free couple because the added force moment is zero.',feedback:'The displacement vector is parallel to the force, so its cross product with that force vanishes.'},
-        {text:'It increases by the force magnitude times the wrist-to-tip distance.',feedback:'That expression assumes perpendicular directions. The stated force has zero perpendicular arm.'},
-        {text:'Its sign changes because the reference point moved from distal to proximal.',feedback:'Shifting a free couple does not change its sign. A reversal would require a change in convention or in the acting body.'},
+        {text:'The wrist moment vanishes along with the force moment.',feedback:'The force has no moment arm here, but the free couple persists.'},
+        {text:'The wrist moment equals the original free couple.',feedback:'The displacement vector is parallel to the force, so its cross product with that force vanishes.'},
+        {text:'The wrist moment gains force magnitude times the wrist-to-tip distance.',feedback:'That expression assumes perpendicular directions. The stated force has zero perpendicular arm.'},
+        {text:'The wrist moment reverses the sign of the original couple.',feedback:'Shifting a free couple does not change its sign. A reversal would require a change in convention or in the acting body.'},
       ],
       hint:'Write the moment transformation and identify which term depends on the reference point.',
       solution:[
@@ -74,10 +74,10 @@ export default {
       prompt:'An exhaustive search finds no route in a sampled configuration graph between two valid poses. Edges were checked continuously, but the graph includes a finite subset of the allowed configurations. What can be concluded without a completeness argument for the sampling method?',
       correct:2,
       options:[
-        {text:'The endpoint is unreachable in continuous configuration space.',feedback:'Graph connectivity may miss a narrow passage or a continuous path between unsampled configurations.'},
-        {text:'Relaxing the clearance requirement is necessary for a path to exist.',feedback:'The failure may come from sparse sampling or missing connections. The current evidence cannot establish necessity.'},
-        {text:'The graph is disconnected between the poses, leaving other paths open to study.',feedback:'Feasible edges in the graph certify returned paths, while sparse coverage limits what an unsuccessful search proves.'},
-        {text:'A route would exist if the arm followed the same graph slowly enough.',feedback:'Retiming changes speed and acceleration. It does not create a missing geometric edge.'},
+        {text:'The search excludes a path between the poses in continuous space.',feedback:'Graph connectivity may miss a narrow passage or a continuous path between unsampled configurations.'},
+        {text:'The failed search establishes a need to reduce the clearance limit.',feedback:'The failure may come from sparse sampling or missing connections. The current evidence cannot establish necessity.'},
+        {text:'The search excludes paths on this graph, leaving unsampled connections unresolved.',feedback:'Feasible edges in the graph certify returned paths, while sparse coverage limits what an unsuccessful search proves.'},
+        {text:'The same graph would connect the poses at a slower execution speed.',feedback:'Retiming changes speed and acceleration. It does not create a missing geometric edge.'},
       ],
       hint:'Identify the domain searched by the algorithm and compare it with the set in the claim.',
       solution:[
@@ -123,10 +123,10 @@ export default {
       math:String.raw`S=(s,\,-s\times q+h s)`,
       correct:0,
       options:[
-        {text:'It is unchanged, since the substitution moves only along the same axis.',feedback:'The additional term is a scalar multiple of the cross product of s with itself.'},
-        {text:'The linear part gains 0.4s of additional pitch.',feedback:'The point locating the axis and the pitch are independent quantities in the formula.'},
-        {text:'The angular part changes to −s because the axis point has moved.',feedback:'A translation along the axis preserves its chosen unit direction.'},
-        {text:'The linear term vanishes because shifting q removes its offset.',feedback:'Adding an axial component leaves q’s perpendicular offset unchanged.'},
+        {text:'Both the angular and linear parts remain unchanged.',feedback:'The additional term is a scalar multiple of the cross product of s with itself.'},
+        {text:'The angular part stays fixed and the linear part gains 0.4s.',feedback:'The point locating the axis and the pitch are independent quantities in the formula.'},
+        {text:'The angular part changes from s to −s.',feedback:'A translation along the axis preserves its chosen unit direction.'},
+        {text:'The angular part stays fixed and the linear part vanishes.',feedback:'Adding an axial component leaves q’s perpendicular offset unchanged.'},
       ],
       hint:'Expand the cross product linearly and simplify the extra term.',
       solution:[
@@ -249,10 +249,10 @@ export default {
       prompt:'A simulated brush must glide along an ideal flat surface while holding a prescribed normal force. The surface height is uncertain and contact is maintained. Which task allocation avoids directly commanding two incompatible quantities along the same normal direction?',
       correct:0,
       options:[
-        {text:'Track tangential position and regulate normal force while allowing normal position to adjust.',feedback:'The motion and contact objectives act in complementary directions.'},
-        {text:'Impose a fixed absolute normal position and an independent fixed normal force simultaneously.',feedback:'Unknown surface height and compliance can make that position incompatible with the desired force.'},
-        {text:'Command normal and tangential positions rigidly and infer exact force from path geometry.',feedback:'Without the actual surface and contact law, position alone cannot determine the transmitted force.'},
-        {text:'Remove the normal feedback channel and use tangential speed error to estimate force directly.',feedback:'Tangential speed error alone does not determine normal force.'},
+        {text:'Track the sweep and adjust normal position to regulate contact force.',feedback:'The motion and contact objectives act in complementary directions.'},
+        {text:'Track the sweep and impose both normal position and normal force.',feedback:'Unknown surface height and compliance can make that position incompatible with the desired force.'},
+        {text:'Track both position components and infer normal force from path geometry.',feedback:'Without the actual surface and contact law, position alone cannot determine the transmitted force.'},
+        {text:'Track the sweep and infer normal force from tangential speed error.',feedback:'Tangential speed error alone does not determine normal force.'},
       ],
       hint:'Resolve the task into its surface tangent and normal components.',
       solution:[

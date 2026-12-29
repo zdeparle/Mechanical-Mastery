@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -38,13 +39,13 @@ export default {
       ],check:'Mirroring across the horizontal midplane restores a 4800 N force on the entire right edge. Dividing the original right-end force by four would underload this edge.'},
   ],
   practice:[
-    {kind:'number',label:'Engineering shear',unit:'με',value:300,abs:0.2,slips:[
+    reported({kind:'number',label:'Engineering shear',unit:'με',value:300,abs:0.2,slips:[
         {value:150,feedback:'This is the tensor shear component. The work vector here uses engineering shear.'},
       ],prompt:'For small deformation u = 0.0008y and v = −0.0005x in consistent length units, find engineering shear strain in microstrain.',hint:'Combine both cross derivatives before converting to microstrain.',
       solution:[
         {text:'The two cross derivatives are +0.0008 and −0.0005.'},
         {text:'Their sum is +0.0003, or +300 microstrain.'},
-      ],check:'If the cross derivatives had equal magnitude and opposite sign they would describe a pure infinitesimal rotation.'},
+      ],check:'If the cross derivatives had equal magnitude and opposite sign they would describe a pure infinitesimal rotation.'},'length ratio'),
     {kind:'number',label:'Out-of-plane stress',unit:'MPa',value:30,abs:0.05,slips:[
         {value:0,feedback:'Zero out-of-plane normal stress defines the other common planar assumption.'},
       ],prompt:'An isotropic plane strain analysis without thermal strain reports σₓ = 140 MPa and σᵧ = −40 MPa. Use ν = 0.30. Find the missing normal stress.',hint:'Impose zero normal strain in the third direction using three-dimensional isotropic compliance.',

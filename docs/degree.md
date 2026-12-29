@@ -117,13 +117,21 @@ Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` 
 
 A bare number takes the unit next to the field. Include a unit to work in a different scale. For example, a cooling rate of −90 K/min is −1.5 K/s. A temperature on its own cannot specify a cooling rate. Percentage points denote a difference between rates expressed in percent. A rise from 60% to 63% is three percentage points, or a five percent increase relative to the original rate.
 
+For a [strain measurement](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/solids/02#problem-1), try millimeters per meter. After checking your work, look for the scale factor and the converted value. Editing a checked answer hides the conversion until you check again. The first checked value keeps its own feedback. During an exam, conversions appear only after submission.
+
+A frequency and a decay rate both have dimensions of inverse time. The [feedback exercise](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/03#problem-3) asks for the real pole of a first-order response. A rate per minute converts to a rate per second by division by 60. Writing Hz asserts a count of cycles, which the pole does not describe.
+
 Engineering economics uses US dollars. A field marked USD accepts `18.50`, `$18.50`, `USD 18.50` or `1850 cents`. A cost per year takes `USD/yr` or `cents/yr`. A cost per project day takes `USD/day` or `cents/day`. A bare number always inherits the field unit. Leave out thousands separators. The rate of return is a separate quantity.
 
 Storage exercises follow the [NIST table of decimal and binary prefixes](https://physics.nist.gov/cuu/Units/binary.html). A megabyte contains a million bytes. A mebibyte contains 1,048,576. A link rated in bits per second requires eight bits for each unencoded byte, plus any overhead stated in the question.
 
 Some results must land on a specific increment. A beam deflection can use a tolerance. The minimum number of test specimens must be a whole count, and a buffer cannot lose even one byte. [The reader](../src/degree/discrete.ts) converts the signed decimal exactly before checking counts, whole seconds, byte totals and integer gear ratios. Use a bare number or a unit that fits the quantity. For example, 7 s and 7000 ms represent the same event. Simulated cost units and pH are separate from ratios and US currency.
 
+Drawing limits have a separate exact check. Convert the given length and the exact key to nanometers as fractions. Compare without rounding if the requested unit can express the answer as a terminating decimal. If the conversion repeats, such as 12.05 mm in inches, allow a relative difference of at most 5 × 10⁻¹². Retaining 12 significant digits is sufficient. Whole setting and stock increments have their own exact checks.
+
 ## Preserving earlier work
+
+Each [study-sheet prompt](../scripts/sheet-questions.json) retains its original note. The first version uses the existing course and week key. Later versions also include a fingerprint of the prompt. Run `npm run courses:index` when editing a sheet. The generated reader offers earlier notes only for a student who has them. A change to the worked explanation alone leaves the note in place.
 
 When changing a weekly or investigation prompt, option or numerical contract, retain the previous prompt and its original option labels under its existing record key in [the wording archive](../src/degree/earlier.json). The reader looks up this description only when a user has earlier work. Do not include a solution, grading key or learner response. Rebuild the index and run [the migration tests](../tests/weekly/earlier.test.ts). A spelling correction in an explanation or worked step keeps the same question identity.
 

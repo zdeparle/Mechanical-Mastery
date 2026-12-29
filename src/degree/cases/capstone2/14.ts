@@ -39,7 +39,7 @@ export default {
       discrete(num('What is the first integer setting on L3 that supports the charcoal minimum?','Revised lower setting','',12,.001,'Apply the loss before comparing the lower contrast endpoint to 27.',[
         t('The revised requirement is 18 + 1.8x − 2.7 − 1.2 ≥ 27. This requires x ≥ 7.1667, giving k = 12.')],
         'At k = 11 the new lower score is 26.7.'),{count:['setting']}),
-      num('At k = 12, what is the signed guarded charcoal margin in score points?','Score points','',1.5,.0005,'Subtract the loss, then the bound, then the required minimum.',[
+      num('At k = 12, what is the signed guarded charcoal margin in score points?','Score points','score points',1.5,.0005,'Subtract the loss, then the bound, then the required minimum.',[
         t('The lower score is 18 + 14.4 − 2.7 − 1.2 = 28.5. Subtracting 27 leaves 1.5 points.')],
         'The cover consumes 2.7 points of the original 4.2-point margin.'),
       decide('What should the reviewer do about the proposed pairing?',[

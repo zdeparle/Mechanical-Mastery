@@ -1,3 +1,4 @@
+import {reported} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -50,11 +51,11 @@ export default [
         2, 'Compare the profile at y and y + h while preserving x.',
         [text('The velocity difference is b(2yh + h²). The term ax cancels.'),text('Divide by h and let h tend to zero to obtain 2by.')],
         'The profile is symmetric about y = 0 and its transverse slope there must vanish.'),
-      numerical('With y in meters, a velocity profile in m/s is u = 8 − 500y². Find the signed derivative du/dy at y = 40 mm.',
+      reported(numerical('With y in meters, a velocity profile in m/s is u = 8 − 500y². Find the signed derivative du/dy at y = 40 mm.',
         'Velocity gradient', 's⁻¹', -40, 0.01, 'Express the coordinate in meters before evaluating the derivative.',
         [text('The derivative in reciprocal seconds is −1000y with y in meters.'),text('At 0.040 m it is −40 s⁻¹.')],
         'At 39 and 41 mm the speeds are 7.2395 and 7.1595 m/s. Their difference over 0.002 m gives −40 s⁻¹.',
-        [[-40000, 'Using a numerical coordinate of 40 in this formula treats the distance as meters.'], [7.2, '7.2 m/s is the local velocity itself.']])
+        [[-40000, 'Using a numerical coordinate of 40 in this formula treats the distance as meters.'], [7.2, '7.2 m/s is the local velocity itself.']]),'nonperiodic rate')
     ]
   },
   {

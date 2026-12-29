@@ -25,10 +25,10 @@ export default {
       prompt:'A bid calls for identical payments every six months. The comparison rate is 10% effective per year with compound accumulation. Which periodic rate makes two successive half-year factors reproduce the annual factor?',
       correct:2,
       options:[
-        {text:'5.000%, found by halving the stated annual percentage.',feedback:'Two periods at 5% compound to 10.25% effective annually.'},
-        {text:'10.000%, since the comparison rate already includes compounding.',feedback:'That rate covers a full year. Applying it twice would yield 21% annually.'},
-        {text:'About 4.881%, found from the square root of 1.10.',feedback:'Two half-year growth factors must multiply to 1.10.'},
-        {text:'About 4.766%, found by taking half the natural log of 1.10.',feedback:'That quantity is a continuous rate over a half year. Exponentiate it before treating it as an effective rate.'},
+        {text:'5.000%',feedback:'Two periods at 5% compound to 10.25% effective annually.'},
+        {text:'10.000%',feedback:'That rate covers a full year. Applying it twice would yield 21% annually.'},
+        {text:'4.881%',feedback:'Two half-year growth factors must multiply to 1.10.'},
+        {text:'4.766%',feedback:'That quantity is a continuous rate over a half year. Exponentiate it before treating it as an effective rate.'},
       ],
       hint:'Match the product of period factors, keeping the length of each payment interval visible.',
       solution:[
@@ -73,10 +73,10 @@ export default {
       prompt:'A laboratory must choose one of two mutually exclusive instruments for a one-year assignment. A costs 5000 USD now and returns 6500 USD at year-end. B costs 12 000 USD now and returns 15 000 USD at year-end. Both meet the same service specification, funds are available and the required effective return is 10%. Which recommendation maximizes present worth?',
       correct:1,
       options:[
-        {text:'Choose A because 30% exceeds B’s 25%.',feedback:'Standalone percentage return ignores the benefit available from investing the additional 7000 USD.'},
-        {text:'Choose B because 8500 USD exceeds 7000 USD grown by 10%.',feedback:'The extra outlay earns more than the required rate and increases present worth.'},
-        {text:'Choose A because its initial outlay is smaller.',feedback:'Funds are available and the stated objective includes the end receipt as well as the outlay.'},
-        {text:'Treat the projects as equivalent because both exceed 10%.',feedback:'Exceeding the hurdle means positive worth compared with doing nothing. Their worths differ.'},
+        {text:'Choose A for its higher standalone percentage return.',feedback:'Standalone percentage return ignores the benefit available from investing the additional 7000 USD.'},
+        {text:'Choose B for the positive worth of the additional investment.',feedback:'The extra outlay earns more than the required rate and increases present worth.'},
+        {text:'Choose A for its lower initial investment.',feedback:'Funds are available and the stated objective includes the end receipt as well as the outlay.'},
+        {text:'Report a tie since both meet the required return.',feedback:'Exceeding the hurdle means positive worth compared with doing nothing. Their worths differ.'},
       ],
       hint:'Subtract A’s dated cash flows from B’s before applying the comparison rate.',
       solution:[
@@ -121,10 +121,10 @@ export default {
       prompt:'A prototype team can machine a part internally or buy it. A shop allocation charges 400 USD per job for building rent that remains unchanged under either choice. The internal job also needs an otherwise idle cutter and an additional 40 USD of consumables. What belongs in the internal incremental ledger from these facts?',
       correct:0,
       options:[
-        {text:'The 40 USD of extra consumables alone.',feedback:'Consumables vary with the choice. Rent is common and the cutter has no stated alternative use.'},
-        {text:'The full 440 USD because the allocation appears on the internal invoice.',feedback:'An internal allocation can assign fixed expenses without changing the organization’s cash outflow.'},
-        {text:'Only the 400 USD rent because the cutter is idle.',feedback:'Idle machine capacity does not supply the extra consumables at zero cost.'},
-        {text:'The consumables plus the replacement price of the cutter.',feedback:'The available cutter is already held. No purchase or alternative use is specified.'},
+        {text:'Consumables at 40 USD',feedback:'Consumables vary with the choice. Rent is common and the cutter has no stated alternative use.'},
+        {text:'Rent and consumables at 440 USD',feedback:'An internal allocation can assign fixed expenses without changing the organization’s cash outflow.'},
+        {text:'Allocated rent at 400 USD',feedback:'Idle machine capacity does not supply the extra consumables at zero cost.'},
+        {text:'Consumables plus cutter replacement cost',feedback:'The available cutter is already held. No purchase or alternative use is specified.'},
       ],
       hint:'Ask which organization-level resources actually change if the job is bought instead.',
       solution:[
@@ -169,10 +169,10 @@ export default {
       prompt:'Two devices have physical lives of three and five years. The service contract ends in exactly four years with no further use of either device. Replacement prices and market values at every age are given. Which comparison preserves that requirement?',
       correct:3,
       options:[
-        {text:'Annualize one complete life of each device and assume perpetual repetition.',feedback:'A finite contract ends partway through both relevant final ownership cycles.'},
-        {text:'Compare initial purchases alone on the assumption of later resale.',feedback:'The three-year device needs replacement before the contract ends. Sale amounts also differ.'},
-        {text:'Buy each once and include a full-life sale at the end of year 4.',feedback:'One device cannot serve the last year on its first purchase and the other has remaining life.'},
-        {text:'Replace as needed and credit resale at actual age in year 4.',feedback:'This ledger delivers equal service and respects the explicit end date.'},
+        {text:'Annualize a complete life of each device under repeated replacement.',feedback:'A finite contract ends partway through both relevant final ownership cycles.'},
+        {text:'Compare the two purchase prices on the assumption of future resale.',feedback:'The three-year device needs replacement before the contract ends. Sale amounts also differ.'},
+        {text:'Buy each once and credit its full-life resale value in year 4.',feedback:'One device cannot serve the last year on its first purchase and the other has remaining life.'},
+        {text:'Replace as needed and credit each device’s actual resale value in year 4.',feedback:'This ledger delivers equal service and respects the explicit end date.'},
       ],
       hint:'Draw the ownership intervals on the same four-year line.',
       solution:[

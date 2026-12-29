@@ -80,6 +80,17 @@ export default {
           math: String.raw`S=\int 2\pi\rho\,ds`,
         },
         {
+          text: 'For a curved example, turn a parabolic profile about the x-axis to form a shallow reflector. The radius r runs from zero at the vertex to a at the rim, with a positive. Writing the axial position in terms of r avoids a vertical tangent at the vertex.',
+          math: String.raw`x=\frac{r^2}{2a},\qquad ds=\sqrt{1+(r/a)^2}\,dr`,
+        },
+        {
+          text: 'Coat the curved face once. Each band has circumference 2πr. Put u = 1 + (r/a)², so r dr = a² du/2. The limits become 1 and 2. There is no cover across the opening.',
+          math: String.raw`\begin{aligned}S&=2\pi\int_0^a r\sqrt{1+(r/a)^2}\,dr\\&=\pi a^2\int_1^2\sqrt u\,du\\&=\frac{2\pi a^2}{3}(2\sqrt2-1)\end{aligned}`,
+        },
+        {
+          text: 'The coated face needs about 22% more material than its flat circular projection at equal film thickness. A result smaller than πa² would contradict the longer sloping paths along the surface.',
+        },
+        {
           text: 'An end face, a bore and an outside taper are different surfaces. Include each one only when the requested finish covers it. Length scales once, area twice and volume three times with a uniform change of scale.',
         },
       ],

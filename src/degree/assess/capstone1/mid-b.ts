@@ -87,10 +87,10 @@ export default {
       prompt:'Two carousel concepts satisfy the technical screening rules. The museum fixed linear smaller-is-better scoring anchors of 20 s for 100 points and 60 s for zero points on reset time, with clipping outside the interval. A third, slower concept is later added for comparison. How should the original two reset scores change if measured times and approved preferences stay fixed?',
       correct:3,
       options:[
-        {text:'Rescale both using the new minimum and maximum candidate times.',feedback:'That changes the outcome scale and can change rankings without new evidence about the original concepts.'},
-        {text:'Reduce both by one third to account for the extra candidate.',feedback:'These scores are anchored in measured performance rather than a share of a fixed pool of candidate points.'},
-        {text:'Give both their maximum score because each is faster than the added option.',feedback:'Being faster than one alternative is different from meeting the 20 s best-reference time.'},
-        {text:'Leave both scores unchanged because the scoring anchors remain fixed.',feedback:'The fixed value function maps each time independently of which other concepts are present.'},
+        {text:'Rescale both scores using the expanded range of candidate times.',feedback:'That changes the outcome scale and can change rankings without new evidence about the original concepts.'},
+        {text:'Reduce both existing scores by one third.',feedback:'These scores are anchored in measured performance rather than a share of a fixed pool of candidate points.'},
+        {text:'Raise both existing scores to 100 points.',feedback:'Being faster than one alternative is different from meeting the 20 s best-reference time.'},
+        {text:'Keep both existing scores at their current values.',feedback:'The fixed value function maps each time independently of which other concepts are present.'},
       ],
       hint:'Check which quantities appear in the stated scoring function.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A curator asks for a carousel that “keeps the queue moving.” A volunteer reports that most delay occurs while identifying and resetting the next mask, and visitors need uninterrupted viewing time. Which definition of service could expose both requirements?',
       correct:2,
       options:[
-        {text:'Mean angular speed during unloaded indexing between neighboring masks.',feedback:'An unloaded motor speed omits mask identification, visitor use and reset activity.'},
-        {text:'Button presses per visitor session from the first request until reset.',feedback:'Repeated button presses need not correspond to completed group presentations.'},
-        {text:'Correct masks viewed for the full interval per session, including reset.',feedback:'This separates throughput from the visitor’s actual viewing service and includes reset within the process boundary.'},
-        {text:'Mean mask illuminance immediately after each advance during a session.',feedback:'Illuminance can be a technical requirement, but one light measurement cannot establish queue throughput.'},
+        {text:'Mean drive speed during unloaded advances between successive mask positions',feedback:'An unloaded motor speed omits mask identification, visitor use and reset activity.'},
+        {text:'Button presses per session from the initial request through reset',feedback:'Repeated button presses need not correspond to completed group presentations.'},
+        {text:'Full-duration views of the requested mask per session including reset',feedback:'This separates throughput from the visitor’s actual viewing service and includes reset within the process boundary.'},
+        {text:'Mean mask illuminance recorded after each advance during a session',feedback:'Illuminance can be a technical requirement, but one light measurement cannot establish queue throughput.'},
       ],
       hint:'Follow a group from the previous reset to the point where the next group can start.',
       solution:[
@@ -153,10 +153,10 @@ export default {
       prompt:'A concept list combines either manual or motor drive with two indexing mechanisms and three signal-processing methods. One signal method requires a powered encoder that the manual architecture explicitly excludes. All other pairings are compatible. What should the feasibility inventory contain?',
       correct:1,
       options:[
-        {text:'Twelve valid concepts because every option adds a distinct feature.',feedback:'Two manual combinations contain the excluded encoder-based signal method.'},
-        {text:'Ten valid combinations, with the two incompatible manual combinations documented separately.',feedback:'The manual path supports two indexing by two signal methods and the motor path supports two by three.'},
-        {text:'Six valid combinations because the manual family must be removed entirely.',feedback:'The manual architecture still permits the other two signal methods.'},
-        {text:'Eight valid combinations because the encoder-based method must be removed from both families.',feedback:'The exclusion applies to manual drive alone. Motor combinations can retain this method.'},
+        {text:'Twelve feasible, six manual and six motor-driven.',feedback:'Two manual combinations contain the excluded encoder-based signal method.'},
+        {text:'Ten feasible, four manual and six motor-driven.',feedback:'The manual path supports two indexing by two signal methods and the motor path supports two by three.'},
+        {text:'Six feasible, zero manual and six motor-driven.',feedback:'The manual architecture still permits the other two signal methods.'},
+        {text:'Eight feasible, four manual and four motor-driven.',feedback:'The exclusion applies to manual drive alone. Motor combinations can retain this method.'},
       ],
       hint:'Condition the option count on drive type instead of multiplying a single unrestricted set.',
       solution:[
@@ -168,7 +168,7 @@ export default {
     {week:'06',task:{
       kind:'number',
       prompt:'Two technically eligible museum carousel concepts have agreed higher-is-better scores. The belt drive scores 76 for viewing stability and 85 for setup. The direct drive scores 92 for stability and 55 for setup. Stability weight w may range from 0.55 to 0.80, with setup weight 1 − w. Find the smallest signed direct-minus-belt score over this interval.',
-      label:'Minimum score gap', unit:'', value:-4.7, abs:0.01,
+      label:'Minimum score gap', unit:'score points', value:-4.7, abs:0.01,
       slips:[
         {value:6.8,feedback:'This is the largest gap at the high stability weight. The question asks for the minimum over the allowed interval.'},
         {value:4.7,feedback:'At the lowest stability weight the direct concept trails the belt design. Retain the specified difference sign.'},

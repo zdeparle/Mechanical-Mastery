@@ -9,10 +9,10 @@ export default {
       prompt:'A two-revolute planar arm has unrestricted joints and link lengths 0.60 and 0.20 m. The point-tip path is a complete circle of radius 0.15 m whose center is 0.55 m from the shoulder. Ignore obstacles, heading and rate limits. Which statement follows from the reach geometry alone?',
       correct:2,
       options:[
-        {text:'Part of the path lies in the inner hole.',feedback:'The smallest shoulder radius is 0.40 m, equal to the folded boundary. It does not fall below that boundary.'},
-        {text:'Every point is strictly inside both reach limits.',feedback:'The nearest point is exactly at folded reach. A strict margin would require a larger minimum radius.'},
-        {text:'The circle fits with tangency at the inner reach limit.',feedback:'The radial interval is 0.40 to 0.70 m, inside the closed interval from 0.40 to 0.80 m.'},
-        {text:'The farthest point lies outside fully extended reach.',feedback:'The greatest radius is 0.70 m, which is smaller than the 0.80 m link sum.'},
+        {text:'The path crosses the inner boundary into the central hole.',feedback:'The smallest shoulder radius is 0.40 m, equal to the folded boundary. It does not fall below that boundary.'},
+        {text:'The path leaves a positive gap to both reach boundaries.',feedback:'The nearest point is exactly at folded reach. A strict margin would require a larger minimum radius.'},
+        {text:'The path touches the inner boundary and stays within reach.',feedback:'The radial interval is 0.40 to 0.70 m, inside the closed interval from 0.40 to 0.80 m.'},
+        {text:'The path crosses the outer boundary beyond straight reach.',feedback:'The greatest radius is 0.70 m, which is smaller than the 0.80 m link sum.'},
       ],
       hint:'Compare the two extreme radii of the offset circle with the sum and absolute difference of link lengths.',
       solution:[
@@ -56,10 +56,10 @@ export default {
       prompt:'A planar link rotates at joint angle q about the base origin. A slider on the rotating link advances d along its local +x axis after a fixed initial length a. A pen offset b is fixed along local +y. What forward map gives the pen point in the base?',
       correct:0,
       options:[
-        {text:'R(q) applied to (a + d, b).',feedback:'The extension and transverse offset both belong to the rotating frame.'},
-        {text:'R(q) applied to (a, b), then add (d,0) in the base.',feedback:'This would place the slider on a rail fixed to the base x direction.'},
-        {text:'R(q) applied to (a + d,0), then add (0,b) in the base.',feedback:'The transverse pen offset rotates with the link.'},
-        {text:'R(q) applied to (a,b + d).',feedback:'That expression extends the slider transverse to the local link direction.'},
+        {text:'R(q)(a + d, b)ᵀ',feedback:'The extension and transverse offset both belong to the rotating frame.'},
+        {text:'R(q)(a, b)ᵀ + (d, 0)ᵀ',feedback:'This would place the slider on a rail fixed to the base x direction.'},
+        {text:'R(q)(a + d, 0)ᵀ + (0, b)ᵀ',feedback:'The transverse pen offset rotates with the link.'},
+        {text:'R(q)(a, b + d)ᵀ',feedback:'That expression extends the slider transverse to the local link direction.'},
       ],
       hint:'Test the mechanism at a quarter turn and note the direction in which changing d moves the point.',
       solution:[
@@ -106,10 +106,10 @@ export default {
       prompt:'A numerical inverse solver stops after its joint update falls below 10⁻⁸ rad. Its verified tip error remains 4 mm against a 0.10 mm tolerance. No global reachability analysis has been performed. What can be concluded?',
       correct:3,
       options:[
-        {text:'The small update establishes convergence within the requested tip tolerance.',feedback:'The stopping measure has different units and does not certify the task error.'},
-        {text:'The target is proved globally unreachable.',feedback:'A local method can stall from a singular starting pose, damping, or a binding limit.'},
-        {text:'Higher damping will remove the remaining error.',feedback:'Stronger motion penalties often further reduce steps along weak directions.'},
-        {text:'Local failure to meet tolerance leaves global reach unresolved.',feedback:'The residual is too large and a local stop supplies no global infeasibility proof.'},
+        {text:'The final joint step establishes tip accuracy within tolerance.',feedback:'The stopping measure has different units and does not certify the task error.'},
+        {text:'The solver result places the requested point outside global reach.',feedback:'A local method can stall from a singular starting pose, damping, or a binding limit.'},
+        {text:'A larger damping penalty would eliminate the remaining tip error.',feedback:'Stronger motion penalties often further reduce steps along weak directions.'},
+        {text:'This solution misses tolerance and leaves global reach unresolved.',feedback:'The residual is too large and a local stop supplies no global infeasibility proof.'},
       ],
       hint:'Separate what is measured by the update size from what is demanded at the tip.',
       solution:[
@@ -138,10 +138,10 @@ export default {
       prompt:'A rigid tool is in pure rotation about the base z axis through the base origin. Its own marked origin is 0.35 m off the axis. With nonzero angular rate, what is true of the spatial twist vₛ and of the tool-origin velocity? Use v(p) = ω × p + vₛ.',
       correct:1,
       options:[
-        {text:'Rotation about the base origin makes both velocities zero.',feedback:'Only points on the axis have zero velocity for this pure rotation.'},
-        {text:'The tool origin moves tangentially despite a zero spatial linear term.',feedback:'Evaluating the field at the space origin gives zero. The marked off-axis origin has a nonzero cross product.'},
-        {text:'The spatial linear term equals the tangential velocity of every point.',feedback:'The tangential contribution varies with position and is represented by the angular cross product.'},
-        {text:'Both vectors are parallel to the rotation axis.',feedback:'An axial velocity would imply screw translation. The specified motion is pure rotation.'},
+        {text:'The spatial linear term is zero and the tool origin is stationary.',feedback:'Only points on the axis have zero velocity for this pure rotation.'},
+        {text:'The spatial linear term is zero and the tool origin moves tangentially.',feedback:'Evaluating the field at the space origin gives zero. The marked off-axis origin has a nonzero cross product.'},
+        {text:'The spatial linear term equals the tool origin’s nonzero tangential velocity.',feedback:'The tangential contribution varies with position and is represented by the angular cross product.'},
+        {text:'The spatial linear term and tool-origin velocity both point along the axis.',feedback:'An axial velocity would imply screw translation. The specified motion is pure rotation.'},
       ],
       hint:'Evaluate the same rigid velocity field at the base origin and then at the displaced tool origin.',
       solution:[

@@ -8,8 +8,8 @@ export default [
   },
   {
     week: '02',
-    rationale: 'Interchange the rows to solve the second component from the new bottom equation. Back substitution then gives the first component.',
-    quantities: [[10-2*4,2],[7-1-4,2],[2*5,10],[2+5,7]],
+    rationale: 'Reconstruct both residuals with an explicit load and force pair. Subtracting the independently updated prediction gives the same signed components as subtracting the force increment.',
+    quantities: [[8-5,3],[4-5,-1],[8-(5+2.8),.2],[4-(5-1.1),.1],[Math.max(3,1)/Math.max(.2,.1),15]],
   },
   {
     week: '03',
@@ -18,8 +18,8 @@ export default [
   },
   {
     week: '04',
-    rationale: 'Use a straight line with slope 5 through either extreme force reading. Its root lies on a different side at each extreme and reaches the bound on the larger side.',
-    quantities: [[.08-.12,-.04],[.08+.12,.20],[.20/5,.04],[-(-.04)/5,.008]],
+    rationale: 'The increasing residual is positive to the right of its root and negative to the left. Inclusive bounds permit equality. A line of unit positive slope realizes each limit with a corresponding root shift.',
+    quantities: [[.12-.12,0],[.12+.12,.24],[.11-.12,-.01],[.11+.12,.23]],
   },
   {
     week: '05',
@@ -38,8 +38,8 @@ export default [
   },
   {
     week: '08',
-    rationale: 'Apply the two stencils to stationary positions perturbed at the signed limits. Their sums on a constant both vanish.',
-    quantities: [[(-3*(-.02)+4*.02+.02)/.2,.8],[(.02+.02)/.2,.2],[(-3+4-1)/.2,0]],
+    rationale: 'Exactness on constants follows from differencing. Both secants recover the linear coefficient. The weights remove the quadratic coefficient because the longer span contributes three times as much.',
+    quantities: [[(1.24-1)/.1,2.4],[(1.96-1)/.3,3.2],[(3*2.4-3.2)/2,2],[1+2*.1+4*.1**2,1.24],[1+2*.3+4*.3**2,1.96]],
   },
   {
     week: '09',
@@ -48,23 +48,23 @@ export default [
   },
   {
     week: '10',
-    rationale: 'An exact fifth-power defect model leaves one sixteenth after refinement. Applying the proposed ratio reduces the estimated local defect to the stated allowance.',
-    quantities: [[2*.5**5,1/16],[(8.45-8.48)/15,-.002],[.002/.0000625,32],[Math.pow(32,-.2),.5],[.002*.5**5,.0000625,1e-12]],
+    rationale: 'Insert the exact propagation of the current numerical state between the next exact and computed states. The triangle inequality leaves at most the previous error plus the local defect. Sum and use the exact initial condition.',
+    quantities: [[.24*.5/6,.02],[.24*.2/6,.008],[.24*.3/6,.012],[.008+.012,.02]],
   },
   {
     week: '11',
-    rationale: 'Insert each pair of successive states into the average-rate balance. Compare with the analytical value at the final physical time.',
-    quantities: [[9-.5*8*(9-3)/2,-3],[-3-.5*8*(-3+1)/2,1],[9*Math.exp(-8),.00302,.000005]],
+    rationale: 'The constant fixed point satisfies e = ge + d. For the alternating particular solution, ±a follows ∓a under the corresponding disturbance, so a = −ga + d. All initial-condition differences decay as powers of g.',
+    quantities: [[.09/(1-.8),.45],[.09/(1+.8),.05],[.8*(-.05)+.09,.05],[.8*.05-.09,-.05],[.8*.45+.09,.45]],
   },
   {
     week: '12',
-    rationale: 'Twice integrating the constant forcing gives endpoint 7 + 2s. The estimated slope cancels the discrepancy to the target.',
-    quantities: [[1+1.5*4-11,-4],[1+3*2+1.5*4-11,2],[0-(-4)*3/6,2],[1+2*2+1.5*4,11]],
+    rationale: 'Subtract the two solutions and divide by their initial slope difference. The result is the unit-slope homogeneous solution, which vanishes at the endpoint. Adding any multiple cannot alter the terminal value.',
+    quantities: [[3*Math.sin(Math.PI),0],[-5*Math.sin(Math.PI),0],[3*Math.sin(Math.PI/2),3]],
   },
   {
     week: '13',
-    rationale: 'A loss of 30 K times 1.2 removes a 36 K equivalent change. An interior row has only two full-spacing neighbors.',
-    quantities: [[50-3*.4*(50-20),14],[1-2*.4,.2]],
+    rationale: 'The old center temperature has coefficient one minus the step times the sum of conductances divided by storage. A linear, storage-free coating places two resistances in series on the same path.',
+    quantities: [[15/(2+1/.25),2.5],[15/(2+1/(.25+.25)),3.75],[15/2,7.5]],
   },
   {
     week: '14',

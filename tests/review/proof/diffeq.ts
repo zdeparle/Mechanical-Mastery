@@ -7,10 +7,14 @@ export default [
     quantities: [[Math.sqrt(9)/(.5*6),1]]},
   {week: '03', rationale: 'Subtracting identical forced equations gives one homogeneous equation. A constant coefficient yields a direct decay ratio.',
     quantities: [[Math.exp(-.6*5)*100,4.98,.005]]},
-  {week: '04', rationale: 'Two adjacent simple crossings are half a period apart. Same-direction crossings have twice the separation.',
-    quantities: [[1/(2*.125),4],[Math.PI/.125,8*Math.PI]]},
-  {week: '05', rationale: 'Applying the linear operator to the corrected sum leaves both drives unchanged. Evaluation of the value and derivative at the initial time counts each datum once.',
-    quantities: [[1+1-1,1]]},
+  {
+    week: "04", rationale: "Compute the damping force and its power for each sign of velocity. The product is nonpositive even though the force reverses.",
+    quantities: [[(-14*(-.30))*(-.30),-1.26],[(-14*.30)*.30,-1.26],[-14*0**2,0]],
+  },
+  {
+    week: "05", rationale: "Check that the spring and inertia contributions to force per unit velocity match at the proposed peak, then recover the complete applied force from the damper.",
+    quantities: [[Math.sqrt(243/3),9],[243/9-3*9,0],[4/16,.25],[.25*16,4]],
+  },
   {week: '06', rationale: 'After time a the two slopes cancel. The shift theorem transforms only the delayed ramp with its local clock.',
     quantities: [[7*.8,5.6],[7*(.8-.3),3.5],[7*.8-7*(.8-.3),2.1]]},
   {week: '07', rationale: 'Subtract the delayed exponential step at any later time. Factoring the remainder leaves the switch value times a free decay factor.',
@@ -27,6 +31,8 @@ export default [
     quantities: [[1-(-1)**4,0],[1-(-1)**5,2],[Math.cos(Math.PI/2),0]]},
   {week: '13', rationale: 'The modal decay rate is proportional to the square of the harmonic number. Comparing the two half-lives cancels the common logarithm.',
     quantities: [[(Math.log(2)/(2*Math.PI)**2)/(Math.log(2)/Math.PI**2),.25]]},
-  {week: '14', rationale: 'Integrating the prescribed initial velocity from x minus ct to x plus ct subtracts half the endpoint difference. It doubles the rightward half and cancels the leftward half.',
-    quantities: [[-12*.015,-.18]]},
+  {
+    week: "14", rationale: "Differentiate a sine shape with one interior zero. At the midpoint the shape vanishes and the spatial cosine factor is minus one. Evaluate the strain energy term separately.",
+    quantities: [[Math.sin(Math.PI),0],[Math.cos(Math.PI),-1],[.5*125*.008**2,.004],[.5*125*.016**2/.004,4]],
+  },
 ] satisfies Review[]

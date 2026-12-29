@@ -28,10 +28,10 @@ export default {
       math:String.raw`a_1=(1,1,0)^T,\quad a_2=(0,1,1)^T,\quad r=(2,-2,2)^T`,
       correct:0,
       options:[
-        {text:'The fit is optimal because the residual is orthogonal to independent columns.',feedback:'Both column dot products vanish. Every nonzero coefficient change adds a nonzero vector perpendicular to this residual.'},
-        {text:'The fit cannot be optimal because the residual components do not sum to zero.',feedback:'A zero sum is required when the all-ones vector lies in the column space. The stated columns do not span it.'},
-        {text:'A smaller residual follows by subtracting the same positive constant from both coefficients.',feedback:'Any nonzero change of the independent coefficients moves the prediction within the column space and increases squared error here.'},
-        {text:'More rows than columns imply several optimal coefficient vectors.',feedback:'More observations than parameters permits a nonzero fit residual. Coefficient uniqueness follows from column independence.'},
+        {text:'The residual is optimal. Its projections onto the columns vanish.',feedback:'Both column dot products vanish. Every nonzero coefficient change adds a nonzero vector perpendicular to this residual.'},
+        {text:'The residual is too large. Its components should sum to zero.',feedback:'A zero sum is required when the all-ones vector lies in the column space. The stated columns do not span it.'},
+        {text:'The residual norm would fall if the same positive amount were subtracted from each coefficient.',feedback:'Any nonzero change of the independent coefficients moves the prediction within the column space and increases squared error here.'},
+        {text:'The extra observation implies several minimizing coefficient pairs.',feedback:'More observations than parameters permits a nonzero fit residual. Coefficient uniqueness follows from column independence.'},
       ],
       hint:'Check the dot product of the residual with each actual model column. Then ask whether a nonzero coefficient change can leave the model prediction fixed.',
       solution:[
@@ -94,7 +94,7 @@ export default {
       kind:'number',
       prompt:'A two-spring reduction has the symmetric stiffness matrix K shown, with entries in N/mm. A rigid linkage imposes x + y = 6 mm. Find the least possible stored elastic energy under that displacement constraint. Both coordinates can be adjusted while preserving the sum.',
       math:String.raw`K=\begin{bmatrix}5&1\\1&3\end{bmatrix},\qquad U=\tfrac12(x,y)K(x,y)^T`,
-      label:'Minimum stored energy', unit:'N·mm', value:42, abs:0.05,
+      label:'Minimum stored energy', unit:'mJ', value:42, abs:0.05,
       slips:[
         {value:84,feedback:'The quadratic form qᵀKq is twice the elastic energy. Apply the factor of one half after minimizing.'},
         {value:45,feedback:'The equal split x = y = 3 is feasible. Unequal stiffness permits a lower-energy displacement split.'},
@@ -128,10 +128,10 @@ export default {
       prompt:'A normalized response matrix has singular values 8, 3 and 1. The model will retain just the leading singular term from its singular value decomposition. What is the Frobenius norm of the discarded part?',
       correct:3,
       options:[
-        {text:'4, the sum of the two discarded gains.',feedback:'The singular terms are orthogonal in the Frobenius inner product, so their squared norms add.'},
-        {text:'3, the largest omitted gain.',feedback:'This is the spectral norm of the omitted part, corresponding to its largest action on a single unit input.'},
-        {text:'10, the sum of the discarded squared gains.',feedback:'This is the squared Frobenius norm. The requested norm needs a square root.'},
-        {text:'√10, from the two omitted singular terms.',feedback:'Orthogonality of the left and right singular vectors removes the cross terms in the squared Frobenius norm.'},
+        {text:'4',feedback:'The singular terms are orthogonal in the Frobenius inner product, so their squared norms add.'},
+        {text:'3',feedback:'This is the spectral norm of the omitted part, corresponding to its largest action on a single unit input.'},
+        {text:'10',feedback:'This is the squared Frobenius norm. The requested norm needs a square root.'},
+        {text:'√10',feedback:'Orthogonality of the left and right singular vectors removes the cross terms in the squared Frobenius norm.'},
       ],
       hint:'The leading term retains one squared singular value. Subtract it from the sum of all squared singular values.',
       solution:[
@@ -162,10 +162,10 @@ export default {
       math:String.raw`M=\begin{bmatrix}2&0\\0&1\end{bmatrix},\qquad v=(1,1)^T,\qquad w=(1,-2)^T`,
       correct:1,
       options:[
-        {text:'Reject them since vᵀw = −1 and every symmetric stiffness requires Euclidean orthogonality in physical coordinates.',feedback:'The equation is a generalized eigenproblem. The natural inner product here includes M.'},
-        {text:'The pair passes the mass-weighted test since vᵀMw = 0.',feedback:'The mass-weighted product is 2 − 2 = 0. Orthogonality is necessary here, but the supplied information does not specify the actual stiffness.'},
-        {text:'They fail the test because vᵀMv and wᵀMw are different.',feedback:'Mode shapes can be rescaled independently. Their individual mass norms need not match before normalization.'},
-        {text:'They are proven modes for every symmetric stiffness because the two vectors form a basis.',feedback:'A basis need not diagonalize any particular stiffness. Test each vector in the actual eigenproblem.'},
+        {text:'Reject the pair on the ordinary dot product vᵀw = −1.',feedback:'The equation is a generalized eigenproblem. The natural inner product here includes M.'},
+        {text:'Accept the orthogonality check on the product vᵀMw = 0.',feedback:'The mass-weighted product is 2 − 2 = 0. Orthogonality is necessary here, but the supplied information does not specify the actual stiffness.'},
+        {text:'Reject the pair on the unequal values of vᵀMv and wᵀMw.',feedback:'Mode shapes can be rescaled independently. Their individual mass norms need not match before normalization.'},
+        {text:'Confirm the modes for any symmetric stiffness from the basis property.',feedback:'A basis need not diagonalize any particular stiffness. Test each vector in the actual eigenproblem.'},
       ],
       hint:'Multiply the two mode equations by the other vector and subtract. Use symmetry to see which inner product is forced to vanish.',
       solution:[

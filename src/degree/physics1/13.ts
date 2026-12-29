@@ -30,12 +30,13 @@ export default {
       {text:'At a cut, the string to the left pulls the right-hand portion with transverse component approximately −S times the slope. Multiply by the vertical velocity to obtain power delivered toward increasing x. A left-going wave therefore carries negative signed power.',math:String.raw`P_{+x}=-S\,y_x y_t`},
       {text:'For one right-going wave substitute yₜ = −cyₓ. Define the characteristic impedance Z as tension divided by propagation speed. It has units of kg/s.',math:String.raw`P_{+x}=Z y_t^2,\qquad Z=\frac{S}{c}=\mu c`},
       {text:'The transverse velocity of a sinusoid has amplitude Aω. Its square averages to half its peak value. For a finite pulse, integrate the actual squared particle velocity over the entire passage instead.',math:String.raw`\bar P=\tfrac12 Z A^2\omega^2,\qquad E_{\rm pulse}=Z\int y_t^2\,dt`},
-      {text:'These last two expressions describe a single traveling component. For overlapping incident and reflected waves return to the signed force–velocity product or subtract the separate directional powers.'},
+      {text:'In one period a single rightward sinusoidal wave advances one wavelength. Its energy pattern travels at the same speed on this ideal string. The energy carried past a fixed mark in that period equals the energy occupying one wavelength.',math:String.raw`E_{\lambda}=\bar P T=\frac{\bar P}{f}`},
+      {text:'These power and energy relations describe a single traveling component. For overlapping incident and reflected waves return to the signed force–velocity product or subtract the separate directional powers.'},
     ]},
     {title:'What happens at a splice?',steps:[
       {text:'Join two strings with the same tension at a massless flexible knot. For a wave arriving from the left, let r and q be reflected and transmitted displacement amplitudes divided by incident amplitude. Include a negative sign for inversion.'},
       {text:'The displacement must agree at the knot. A massless knot also requires zero net transverse force. Because the returning slope has the opposite sign for a given time history, the second equation uses a difference.',math:String.raw`1+r=q,\qquad Z_1(1-r)=Z_2q`},
-      {text:'Eliminating q gives the reflection ratio. A higher second impedance gives an inverted reflection. Identical impedances produce no return even though the line has a visible joint.',math:String.raw`r=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad q=\frac{2Z_1}{Z_1+Z_2}`},
+      {text:'Eliminating q gives the reflection ratio. A higher second impedance gives an inverted reflection. Identical impedances produce no return even though the line has a visible joint. At a rigid clamp the total displacement must vanish at every instant. The reflected displacement there must cancel the incident one.',math:String.raw`r=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad q=\frac{2Z_1}{Z_1+Z_2}`},
       {text:'For the same pulse shape in time, the reflected energy fraction is r². Transmitted energy also depends on the new impedance. The two fractions add to one at this lossless knot.',math:String.raw`r^2+\frac{Z_2}{Z_1}q^2=1`},
     ]},
   ],
@@ -92,7 +93,7 @@ export default {
       solution:[
         {text:'Wave speed is 80.0 m/s, giving Z = 1.00 kg/s. The velocity amplitude is 0.00400 × 50π = 0.200π m/s.'},
         {text:'Half the impedance times the squared velocity amplitude is 0.1974 W.'},
-      ],check:'Mean energy transported in one cycle is about 0.00790 J.'},
+      ],check:'Halve the amplitude at the same frequency. The mean power falls to one quarter. Doubling the frequency at that smaller amplitude restores the original power.'},
     {kind:'choice',prompt:'A small transverse pulse travels from a heavy string into a lighter one. Tension is the same and the junction is massless and lossless. Which prediction follows for every such pair of strings?',
       options:[
         {text:'The reflected displacement reverses sign at the junction.',feedback:'The propagation direction reverses for any reflection. The displacement sign depends on the impedance ratio.'},

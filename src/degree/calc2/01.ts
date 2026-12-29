@@ -77,6 +77,25 @@ export default {
         },
       ],
     },
+    {
+      title: 'Read the horizontal axis before integrating',
+      steps: [
+        {
+          text: 'A force sensor reads 6 N to the right for half a second. Integrate the signed force over time to get its impulse J. Each second contributes six newton seconds, so this pulse delivers +3 N·s. A pulse to the left contributes negative impulse.',
+          math: String.raw`J=\int_{t_1}^{t_2} F_x(t)\,dt`,
+        },
+        {
+          text: 'Now plot that force against the position of its point of application. The signed area gives the work W done by the force. A motion of 20 mm to the right gives 0.12 J. Hold the point fixed throughout the same pulse and the work drops to zero, even though the impulse is unchanged.',
+          math: String.raw`W=\int_{x_1}^{x_2} F_x(x)\,dx=6\,\mathrm{N}\,(0.020\,\mathrm m)`,
+        },
+        {
+          text: 'A third graph can describe a load spread along an arm. Its vertical axis is force per length q, in N/m. A short strip of length dx carries force q(x) dx. Multiply by the perpendicular distance from a pivot to find the magnitude of that strip’s turning effect.',
+        },
+        {
+          text: 'Imagine cutting a loaded arm at an interior point and holding only the piece to the right. Your hand has to supply the force and turning effect that the missing piece used to exert there. Which part of the load graph still acts on the piece you kept?',
+        },
+      ],
+    },
   ],
   worked: [
     {

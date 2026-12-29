@@ -43,10 +43,10 @@ export default {
       prompt:'A stationary iteration has a diagonal error propagation matrix with entries 0.40 and −1.02. Assume exact arithmetic and an initial error with nonzero components in both directions. What will happen after enough sweeps?',
       correct:1,
       options:[
-        {text:'Both components decay because their arithmetic mean has magnitude below one.',feedback:'Each eigencomponent evolves separately. An average cannot control a growing component.'},
-        {text:'The second component alternates sign and grows in magnitude, eventually dominating.',feedback:'Its multiplier is negative and has magnitude above one. The first multiplier shrinks its component.'},
-        {text:'The second component alternates sign while shrinking because its multiplier is negative.',feedback:'Sign alternation and magnitude decay are separate properties. The magnitude exceeds one here.'},
-        {text:'The two components cancel, giving convergence.',feedback:'The components point along independent axes. Opposite signs on distinct axes cannot give the zero vector.'},
+        {text:'The mean multiplier has magnitude below one, so both errors decay.',feedback:'Each eigencomponent evolves separately. An average cannot control a growing component.'},
+        {text:'The second error changes sign and grows to dominate the first.',feedback:'Its multiplier is negative and has magnitude above one. The first multiplier shrinks its component.'},
+        {text:'The second error changes sign and shrinks toward zero.',feedback:'Sign alternation and magnitude decay are separate properties. The magnitude exceeds one here.'},
+        {text:'The opposing signs cancel the two errors as the sweeps continue.',feedback:'The components point along independent axes. Opposite signs on distinct axes cannot give the zero vector.'},
       ],
       hint:'Write each component after n sweeps and inspect the magnitude of each power.',
       solution:[
@@ -94,9 +94,9 @@ export default {
       prompt:'A nonlinear least-squares fit uses residuals defined as prediction minus observation. At current parameters β, the residual is r and its Jacobian is J. A Gauss–Newton update adds a correction d to β. Which problem gives the ordinary unweighted correction before any line search?',
       correct:3,
       options:[
-        {text:'Minimize the norm of r − Jd.',feedback:'With the given residual convention and an additive update, the linearized prediction is r + Jd. This sign reverses the step.'},
-        {text:'Minimize the norm of Jd alone.',feedback:'That would accept a zero correction without measuring whether it reduces the existing mismatch.'},
-        {text:'Set the norm of each residual derivative to zero.',feedback:'A residual can have nonzero derivative at a least-squares optimum. The aggregate objective is what must be stationary.'},
+        {text:'Minimize the squared Euclidean norm of r − Jd.',feedback:'With the given residual convention and an additive update, the linearized prediction is r + Jd. This sign reverses the step.'},
+        {text:'Minimize the squared Euclidean norm of Jd.',feedback:'That would accept a zero correction without measuring whether it reduces the existing mismatch.'},
+        {text:'Set the norm of each residual gradient to zero.',feedback:'A residual can have nonzero derivative at a least-squares optimum. The aggregate objective is what must be stationary.'},
         {text:'Minimize the squared Euclidean norm of r + Jd.',feedback:'The first-order residual approximation is fitted to zero over all observations.'},
       ],
       hint:'Write the first-order Taylor approximation to the residual at β + d before forming the sum of squares.',
@@ -161,10 +161,10 @@ export default {
       prompt:'An overdetermined design matrix has full column rank but nearly dependent columns. Its 2-norm condition number is approximately 10⁷. A fit using the normal equations is sensitive to rounding. What is a sound first change while keeping exactly the same unweighted linear least-squares objective?',
       correct:2,
       options:[
-        {text:'Replace the least-squares fit with exact interpolation of the first few observations.',feedback:'That discards data and changes the objective. It may also leave a poorly conditioned square system.'},
-        {text:'Scale every observation residual by a different arbitrary number.',feedback:'This changes the relative weights and thus the fitted quantity.'},
-        {text:'Use a QR factorization of the design matrix and solve its triangular problem.',feedback:'Orthogonal reduction preserves the residual norm and avoids explicitly squaring the condition number.'},
-        {text:'Use the explicit inverse of the normal matrix before multiplying the right-hand side.',feedback:'Forming the Gram matrix already amplifies sensitivity. Explicit inversion does not recover information lost in that step.'},
+        {text:'Fit the first few observations exactly by interpolation.',feedback:'That discards data and changes the objective. It may also leave a poorly conditioned square system.'},
+        {text:'Rescale each row and its observation by a different factor.',feedback:'This changes the relative weights and thus the fitted quantity.'},
+        {text:'Use QR on the design matrix and solve for the coefficients.',feedback:'Orthogonal reduction preserves the residual norm and avoids explicitly squaring the condition number.'},
+        {text:'Invert the normal matrix and apply it to the transformed data.',feedback:'Forming the Gram matrix already amplifies sensitivity. Explicit inversion does not recover information lost in that step.'},
       ],
       hint:'Compare the singular values of the design matrix with those of its Gram matrix.',
       solution:[

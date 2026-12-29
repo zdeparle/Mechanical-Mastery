@@ -30,7 +30,7 @@ for(const r of readiness)(await r.read()).forEach(({checks},i)=>checks.forEach((
 for(const r of recallSets)(await r.read()).forEach(({checks,week})=>checks.forEach((q,j)=>inspect('recall/'+r.course+'#'+week+(j?'b':'a'),q)))
 
 test('every exact answer agrees with a separate calculation at the native scale',()=>{
-  assert.equal(counts.size,160)
+  assert.equal(counts.size,164)
   assert.deepEqual([...fields.keys()].sort(),[...counts.keys()].sort())
   for(const [key,q] of fields){
     const n=counts.get(key)!
@@ -39,7 +39,10 @@ test('every exact answer agrees with a separate calculation at the native scale'
     assert.equal(q.abs,0)
     assert.equal(q.rel??0,0)
     const valid=[String(q.value),q.value+' '+q.unit]
-    const invalid=[n+' strain',n+' bolts',n+' mm']
+    const invalid=[n+' strain',n+' bolts',n+(rule==='millimeters'?' mm²':' mm')]
+    if(rule==='milliseconds')valid.push(n*1e3+' μs',n/1e3+' s')
+    if(rule==='millimeters')valid.push(n*1e3+' μm',n/1e3+' m')
+    if(rule==='ten-square-mm')valid.push(n/10+' cm²',n*1e7+' μm²')
     const wrong=[String(q.value+1),String(q.value-1)]
     if(typeof rule==='object'){
       valid.push(n+'.000',n+'e0',...rule.count.map(word=>n+' '+word))

@@ -155,10 +155,10 @@ export default {
       prompt:'A conducting track with positive temperature coefficient is tested with fixed current and then with fixed voltage. Both tests start at the same nonzero Joule heating power. External warming raises the resistance slightly. How does electrical heating change?',
       correct:2,
       options:[
-        {text:'It rises under both sources because resistance rises.',feedback:'At fixed voltage the same resistance increase reduces current, and the output follows V²/R.'},
-        {text:'It falls under fixed current and rises under fixed voltage.',feedback:'The power law at fixed current is proportional to resistance. At fixed voltage the dependence is inverse.'},
-        {text:'It rises under fixed current and falls under fixed voltage.',feedback:'At constant I the power is I²R. At constant V it is V²/R, giving opposite temperature feedback.'},
-        {text:'It stays fixed under both sources because temperature is externally imposed.',feedback:'The electrical input can change even if an external system controls temperature.'},
+        {text:'Heating rises at fixed current and rises at fixed voltage.',feedback:'At fixed voltage the same resistance increase reduces current, and the output follows V²/R.'},
+        {text:'Heating falls at fixed current and rises at fixed voltage.',feedback:'The power law at fixed current is proportional to resistance. At fixed voltage the dependence is inverse.'},
+        {text:'Heating rises at fixed current and falls at fixed voltage.',feedback:'At constant I the power is I²R. At constant V it is V²/R, giving opposite temperature feedback.'},
+        {text:'Heating is unchanged at fixed current and at fixed voltage.',feedback:'The electrical input can change even if an external system controls temperature.'},
       ],
       hint:'Choose the power formula that uses the quantity held constant in each case. Compare before and after at the same resistance ratio.',
       solution:[

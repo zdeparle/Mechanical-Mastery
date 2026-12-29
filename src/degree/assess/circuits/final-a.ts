@@ -25,10 +25,10 @@ export default {
       prompt:'An ideal capacitor is in periodic steady state. Its signed current averages to zero across a cycle. A colleague argues that zero average current implies zero average power for any two-terminal load. Which explanation is sound?',
       correct:2,
       options:[
-        {text:'Periodicity alone forces zero mean power in any two-terminal load.',feedback:'A resistor with sinusoidal voltage has positive mean square voltage and dissipates energy every cycle.'},
-        {text:'Mean power in a load equals mean voltage times mean current.',feedback:'Instantaneous voltage and current can be correlated. Their product must be averaged over time.'},
-        {text:'The capacitor gives back its stored energy each cycle, unlike a resistor.',feedback:'The capacitor conclusion comes from energy storage. A resistor dissipates according to the mean squared current.'},
-        {text:'A capacitor can absorb positive net energy indefinitely at a periodic terminal voltage.',feedback:'With fixed capacitance its stored energy is determined by voltage squared and repeats with voltage.'},
+        {text:'Periodic operation makes mean power vanish in a two-terminal load.',feedback:'A resistor with sinusoidal voltage has positive mean square voltage and dissipates energy every cycle.'},
+        {text:'Mean load power equals the product of mean voltage and mean current.',feedback:'Instantaneous voltage and current can be correlated. Their product must be averaged over time.'},
+        {text:'Capacitor energy repeats each cycle and a resistor can dissipate energy.',feedback:'The capacitor conclusion comes from energy storage. A resistor dissipates according to the mean squared current.'},
+        {text:'Capacitor energy grows from cycle to cycle at periodic terminal voltage.',feedback:'With fixed capacitance its stored energy is determined by voltage squared and repeats with voltage.'},
       ],
       hint:'Compare the integral of instantaneous power in an ideal storage element with that of a positive resistor under a zero-mean sinusoidal current.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A bridge consists of two series resistor pairs in parallel between fixed excitation and ground. Both midpoints are read by an ideal differential input. All four arms change by the same nonzero fractional amount due to uniform temperature. Lead resistances are negligible. What happens to the bridge midpoint voltages?',
       correct:1,
       options:[
-        {text:'Both voltages change in proportion to the arm resistances.',feedback:'The applied voltage is fixed. The current through each pair changes as their resistances change.'},
-        {text:'Both remain unchanged because each divider ratio is unchanged.',feedback:'The shared multiplicative factor cancels from numerator and denominator in each divider.'},
-        {text:'Both become half the excitation even if the original ratios differed.',feedback:'Common scaling preserves the old ratios. It cannot balance unequal arms.'},
-        {text:'Only the midpoint of the higher-resistance pair changes.',feedback:'The same multiplicative cancellation applies to each series pair, independent of its absolute resistance.'},
+        {text:'Both midpoint voltages scale with the arm resistances.',feedback:'The applied voltage is fixed. The current through each pair changes as their resistances change.'},
+        {text:'Each midpoint voltage keeps its original value.',feedback:'The shared multiplicative factor cancels from numerator and denominator in each divider.'},
+        {text:'Even unequal dividers settle at half the excitation.',feedback:'Common scaling preserves the old ratios. It cannot balance unequal arms.'},
+        {text:'The higher-resistance pair shows a shift and the other does not.',feedback:'The same multiplicative cancellation applies to each series pair, independent of its absolute resistance.'},
       ],
       hint:'Replace each arm by a positive common scale factor times its original value. Write each midpoint as a divider from the fixed excitation.',
       solution:[
@@ -167,10 +167,10 @@ export default {
       prompt:'A bridge transducer gives a differential signal within ±4 mV. At one operating condition its leads both sit near 4.5 V above instrument ground. A candidate amplifier has adequate differential gain and a predicted output in range, but its guaranteed input common-mode interval at the chosen supply is 0.40 to 3.60 V. What conclusion is warranted?',
       correct:3,
       options:[
-        {text:'A small differential signal establishes compliance.',feedback:'Small differential voltage does not put either input within the allowed common-mode interval.'},
-        {text:'Reducing differential gain alone guarantees linear operation.',feedback:'The common-mode level is set by the source and references. Lowering output gain does not establish a valid input operating point.'},
-        {text:'Subtract the average digitally after conversion to meet the amplifier input requirement.',feedback:'Processing after the amplifier cannot repair loss of operation at its input.'},
-        {text:'The operating point is outside the guaranteed input range.',feedback:'The mean input exceeds 3.60 V. Shift the input levels or choose a compatible front end before relying on the linear gain prediction.'},
+        {text:'The small differential input keeps the amplifier within specification.',feedback:'Small differential voltage does not put either input within the allowed common-mode interval.'},
+        {text:'Lower differential gain brings the input within specification.',feedback:'The common-mode level is set by the source and references. Lowering output gain does not establish a valid input operating point.'},
+        {text:'Digital subtraction of the mean brings the input within specification.',feedback:'Processing after the amplifier cannot repair loss of operation at its input.'},
+        {text:'The mean lead voltage lies outside the specified input interval.',feedback:'The mean input exceeds 3.60 V. Shift the input levels or choose a compatible front end before relying on the linear gain prediction.'},
       ],
       hint:'Check the average lead voltage at the amplifier pins separately from the small difference that carries the signal.',
       solution:[
@@ -199,10 +199,10 @@ export default {
       prompt:'A sinusoidal source drives parallel branches in steady state. Under passive RMS phasor conventions, one branch absorbs 40 + j30 VA and another absorbs 10 − j30 VA. There are no other loads. What does the source deliver in total?',
       correct:1,
       options:[
-        {text:'50 W at lagging power factor 0.80',feedback:'The first branch alone has that power factor. The second cancels its reactive demand.'},
-        {text:'50 W and zero net reactive power at unity power factor',feedback:'Complex powers add. The opposite reactive components cancel while the real components remain.'},
-        {text:'80 W because reactive magnitudes add to the first real power',feedback:'Reactive power represents energy exchange. It does not add to the period-average real power.'},
-        {text:'Zero real power because the reactive components cancel',feedback:'Both real components are positive and sum independently of the reactive contributions.'},
+        {text:'50 W at a lagging power factor of 0.80.',feedback:'The first branch alone has that power factor. The second cancels its reactive demand.'},
+        {text:'50 W at unity power factor (0 var net).',feedback:'Complex powers add. The opposite reactive components cancel while the real components remain.'},
+        {text:'80 W by adding one 30 var magnitude to the real total.',feedback:'Reactive power represents energy exchange. It does not add to the period-average real power.'},
+        {text:'0 W after the two reactive components cancel.',feedback:'Both real components are positive and sum independently of the reactive contributions.'},
       ],
       hint:'Use the common branch voltage and the sum of branch currents. Conjugation distributes over this current sum.',
       solution:[
@@ -231,10 +231,10 @@ export default {
       prompt:'Two identical RC low-pass stages are connected in series. Each consists of a series resistor R followed by a shunt capacitor C to ground. An ideal unity-gain buffer separates the stages, the source has zero resistance and the output is unloaded. At the single-stage corner ω = 1/(RC), what are the overall voltage magnitude ratio and principal phase?',
       correct:3,
       options:[
-        {text:'Magnitude about 0.707 and phase −45°',feedback:'This describes one stage. The output of the first drives the second through the buffer.'},
-        {text:'Magnitude 0.25 and phase −90°',feedback:'The voltage ratio is the product of two stage voltage magnitudes. Squaring the resulting voltage ratio again would describe a power ratio for equal real impedances.'},
-        {text:'Magnitude 0.50 and phase 0°',feedback:'The buffer preserves the signal phase. Both low-pass stages contribute lag in the same direction.'},
-        {text:'Magnitude 0.50 and phase −90°',feedback:'The buffer prevents interaction between stage impedances. The complex gains multiply, so magnitudes multiply and phases add.'},
+        {text:'Magnitude 0.707 and phase −45°.',feedback:'This describes one stage. The output of the first drives the second through the buffer.'},
+        {text:'Magnitude 0.250 and phase −90°.',feedback:'The voltage ratio is the product of two stage voltage magnitudes. Squaring the resulting voltage ratio again would describe a power ratio for equal real impedances.'},
+        {text:'Magnitude 0.500 and phase 0°.',feedback:'The buffer preserves the signal phase. Both low-pass stages contribute lag in the same direction.'},
+        {text:'Magnitude 0.500 and phase −90°.',feedback:'The buffer prevents interaction between stage impedances. The complex gains multiply, so magnitudes multiply and phases add.'},
       ],
       hint:'Find the complex transfer through one stage at its corner, then account for the buffer between the two identical stages.',
       solution:[
@@ -279,10 +279,10 @@ export default {
       prompt:'An amplifier must produce a sinusoid of peak amplitude 2.0 V centered at 2.5 V at 4.0 kHz. Its allowed output range is 0.2 to 4.8 V and its slew limit is 0.040 V/μs. Input range and small-signal bandwidth are adequate. Which limitation follows?',
       correct:0,
       options:[
-        {text:'The design fails on required slope despite adequate voltage swing.',feedback:'The waveform spans 0.5 to 4.5 V. Its peak slope is about 0.0503 V/μs.'},
-        {text:'The required slope of 0.008 V/μs meets the limit.',feedback:'Multiplying frequency in cycles per second by peak amplitude omits the 2π conversion to angular frequency.'},
-        {text:'The requested waveform clips at both supply rails.',feedback:'The lowest and highest requested voltages fit within the specified linear swing.'},
-        {text:'Both checks pass once the 2.5 V bias is included in peak slope.',feedback:'A constant bias has zero derivative. It affects headroom but leaves the sinusoidal slope unchanged.'},
+        {text:'The peaks fit the range and the slope exceeds the slew limit.',feedback:'The waveform spans 0.5 to 4.5 V. Its peak slope is about 0.0503 V/μs.'},
+        {text:'The voltage peaks fit and a slope of 0.008 V/μs meets the limit.',feedback:'Multiplying frequency in cycles per second by peak amplitude omits the 2π conversion to angular frequency.'},
+        {text:'Both voltage peaks extend beyond the available output range.',feedback:'The lowest and highest requested voltages fit within the specified linear swing.'},
+        {text:'Including the 2.5 V bias in the slope calculation clears both limits.',feedback:'A constant bias has zero derivative. It affects headroom but leaves the sinusoidal slope unchanged.'},
       ],
       hint:'Evaluate the two extrema for headroom. Separately differentiate the sinusoid and compare its maximum slope in volts per microsecond.',
       solution:[

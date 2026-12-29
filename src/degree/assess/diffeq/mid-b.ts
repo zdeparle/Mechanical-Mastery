@@ -10,10 +10,10 @@ export default {
       math:String.raw`\dot x=-5(x-2),\qquad x(0)=6`,
       correct:2,
       options:[
-        {text:'Both decrease monotonically toward 2.',feedback:'The deviation after a numerical step has multiplier 1 − 5h. This is negative at the given step.'},
-        {text:'Euler diverges while the exact response converges.',feedback:'The Euler multiplier has magnitude below one. Sign alternation alone does not imply divergence.'},
-        {text:'Euler alternates toward 2 while the exact state stays above 2.',feedback:'Euler multiplies the deviation by −0.5. The exact deviation has a strictly positive exponential multiplier.'},
-        {text:'Euler reaches 2 in a finite number of steps and then remains there.',feedback:'The nonzero multiplier can leave a nonzero deviation arbitrarily small but cannot send it exactly to zero in finite exact arithmetic.'},
+        {text:'Euler and the exact response both approach 2 from above.',feedback:'The deviation after a numerical step has multiplier 1 − 5h. This is negative at the given step.'},
+        {text:'Euler moves away from 2 while the exact response approaches it.',feedback:'The Euler multiplier has magnitude below one. Sign alternation alone does not imply divergence.'},
+        {text:'Euler alternates about 2 and converges. The exact response stays above 2.',feedback:'Euler multiplies the deviation by −0.5. The exact deviation has a strictly positive exponential multiplier.'},
+        {text:'Euler reaches 2 in finite time. The exact response approaches it gradually.',feedback:'The nonzero multiplier can leave a nonzero deviation arbitrarily small but cannot send it exactly to zero in finite exact arithmetic.'},
       ],
       hint:'Subtract the equilibrium from both the equation and the time-step rule. Compare the two amplification factors.',
       solution:[
@@ -60,10 +60,10 @@ export default {
       prompt:'A linear homogeneous second-order servo has constant coefficients and roots −2 and −7. A report claims that every solution starting at positive displacement returns to zero without crossing it. Which assessment is correct?',
       correct:0,
       options:[
-        {text:'The claim fails for sufficiently negative initial velocity.',feedback:'A negative slow coefficient with larger positive fast coefficient starts above zero and eventually approaches zero from below.'},
-        {text:'The claim holds because both roots are real and negative.',feedback:'Real negative roots prevent repeated oscillation. A sum of exponentials with opposite coefficients can still change sign once.'},
-        {text:'The claim fails because the response oscillates indefinitely.',feedback:'These real exponential basis functions have no periodic factor. At most one sign change can occur for a nonzero combination.'},
-        {text:'The claim holds whenever the slow decay rate is smaller than the fast decay rate.',feedback:'The rates alone cannot set the signs of the modal coefficients. The velocity initial condition controls the combination.'},
+        {text:'A sufficiently negative starting velocity can produce a crossing.',feedback:'A negative slow coefficient with larger positive fast coefficient starts above zero and eventually approaches zero from below.'},
+        {text:'Two negative real roots keep the displacement positive.',feedback:'Real negative roots prevent repeated oscillation. A sum of exponentials with opposite coefficients can still change sign once.'},
+        {text:'The two decay rates produce repeated crossings for arbitrarily large times.',feedback:'These real exponential basis functions have no periodic factor. At most one sign change can occur for a nonzero combination.'},
+        {text:'Dominance of the slower decay preserves the initial sign.',feedback:'The rates alone cannot set the signs of the modal coefficients. The velocity initial condition controls the combination.'},
       ],
       hint:'Try a solution with a negative coefficient on the slowly decaying mode and a larger positive coefficient on the fast mode.',
       solution:[

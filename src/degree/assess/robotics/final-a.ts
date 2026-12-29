@@ -25,10 +25,10 @@ export default {
       prompt:'A translating point mass m is attached to a planar two-joint mechanism. Its velocity Jacobian has two nonzero columns that are orthogonal in Cartesian space at the current pose. What follows about that mass’s contribution to the joint-space inertia at this pose?',
       correct:0,
       options:[
-        {text:'Both diagonal terms are positive with zero coupling.',feedback:'Each diagonal is mass times the squared norm of a column. The coupling term is their dot product times mass.'},
-        {text:'The off-diagonal term is negative because the velocities are perpendicular.',feedback:'Perpendicular columns have zero dot product. Negative coupling needs an obtuse angle between columns.'},
-        {text:'Both diagonal terms equal m even if the column lengths differ.',feedback:'The column magnitudes determine speed per unit joint rate and enter the kinetic energy squared.'},
-        {text:'A zero coupling term implies a singular mechanism.',feedback:'Two nonzero orthogonal velocity columns are linearly independent.'},
+        {text:'Both diagonal terms are positive and the coupling vanishes.',feedback:'Each diagonal is mass times the squared norm of a column. The coupling term is their dot product times mass.'},
+        {text:'Both diagonal terms are positive and the coupling is negative.',feedback:'Perpendicular columns have zero dot product. Negative coupling needs an obtuse angle between columns.'},
+        {text:'The diagonal terms both equal m despite different column lengths.',feedback:'The column magnitudes determine speed per unit joint rate and enter the kinetic energy squared.'},
+        {text:'The coupling vanishes and the mechanism loses rank.',feedback:'Two nonzero orthogonal velocity columns are linearly independent.'},
       ],
       hint:'Express the kinetic energy as the square of a weighted sum of the two columns.',
       solution:[
@@ -72,10 +72,10 @@ export default {
       prompt:'A two-joint drawing arm is asked to hold both planar coordinates fixed while following an independent heading command. Its 2 × 2 position Jacobian at this pose is invertible and there is no wrist joint. What instantaneous freedom remains for changing heading without moving the tip?',
       correct:3,
       options:[
-        {text:'One rate, because the tip has no translational speed.',feedback:'Zero task speed imposes two homogeneous equations. Their null space can be trivial.'},
-        {text:'Two rates, because the arm has two revolute joints.',feedback:'Both joint rates are needed to satisfy the two independent position constraints.'},
-        {text:'Any heading rate if both joint rates are equal and opposite.',feedback:'That pattern holds the sum of joint angles fixed, and in this full-rank pose it generally moves the tip.'},
-        {text:'None, because fixed tip position forces zero joint rates.',feedback:'An invertible position map has no nonzero null direction.'},
+        {text:'One free rate remains under the zero tip speed command.',feedback:'Zero task speed imposes two homogeneous equations. Their null space can be trivial.'},
+        {text:'Two free rates remain, one for each revolute joint.',feedback:'Both joint rates are needed to satisfy the two independent position constraints.'},
+        {text:'Equal and opposite rates permit arbitrary changes of heading.',feedback:'That pattern holds the sum of joint angles fixed, and in this full-rank pose it generally moves the tip.'},
+        {text:'No free rate remains under the fixed tip constraint.',feedback:'An invertible position map has no nonzero null direction.'},
       ],
       hint:'Find the null space of the two-coordinate position map before considering the heading.',
       solution:[
@@ -120,10 +120,10 @@ export default {
       prompt:'A differential-drive teaching base has two independently driven wheels on one axle. Assume ideal rolling and no lateral slip. An unconstrained planner requests a nonzero sideways velocity at the axle midpoint while keeping heading fixed. Which response is physically supported?',
       correct:2,
       options:[
-        {text:'Set the wheel velocities equal and opposite to translate sideways.',feedback:'Opposite equal velocities turn the base about its midpoint.'},
-        {text:'Set both wheels forward and interpret the path in the room frame.',feedback:'Forward motion still lies along the body heading. A coordinate change cannot produce sideways body motion.'},
-        {text:'Reject the sideways rate and consider a maneuver with turns.',feedback:'No lateral slip imposes zero body-frame side velocity, though integrated trajectories can change lateral position.'},
-        {text:'Declare every endpoint with a lateral offset unreachable.',feedback:'Changing heading can produce a net lateral displacement over several intervals.'},
+        {text:'Use opposite wheel speeds to generate the lateral translation.',feedback:'Opposite equal velocities turn the base about its midpoint.'},
+        {text:'Drive forward and transform the motion to the room frame.',feedback:'Forward motion still lies along the body heading. A coordinate change cannot produce sideways body motion.'},
+        {text:'Reject this rate and consider a sequence of turns and translations.',feedback:'No lateral slip imposes zero body-frame side velocity, though integrated trajectories can change lateral position.'},
+        {text:'Reject the laterally displaced endpoint as geometrically unreachable.',feedback:'Changing heading can produce a net lateral displacement over several intervals.'},
       ],
       hint:'Express wheel kinematics in body axes and distinguish instantaneous velocity from a change in final position.',
       solution:[
@@ -184,10 +184,10 @@ export default {
       prompt:'Two pads must support a vertical 30 N teaching block. Each horizontal normal force is limited to 40 N. Both contacts have a friction coefficient of 0.30. Contact heights match, gravity acts centrally and there is no other support. What follows for quasistatic vertical equilibrium?',
       correct:3,
       options:[
-        {text:'A 15 N normal force per pad supplies enough friction.',feedback:'Each 15 N normal would permit only 4.5 N of vertical friction.'},
-        {text:'The combined 80 N normal capacity can support 30 N.',feedback:'The normals act horizontally and cancel each other. Their friction limits set the vertical support.'},
-        {text:'One contact can supply the entire vertical force.',feedback:'One contact can supply at most 12 N upward and asymmetric support would also affect moment balance.'},
-        {text:'At most 24 N is available vertically, short of 30 N.',feedback:'Even both contacts at their normal limits fall 6 N short of the weight.'},
+        {text:'A normal force of 15 N per pad provides vertical balance.',feedback:'Each 15 N normal would permit only 4.5 N of vertical friction.'},
+        {text:'The combined 80 N normal capacity can support the 30 N vertically.',feedback:'The normals act horizontally and cancel each other. Their friction limits set the vertical support.'},
+        {text:'One pad can carry the 30 N weight through its tangential force.',feedback:'One contact can supply at most 12 N upward and asymmetric support would also affect moment balance.'},
+        {text:'The two pads can carry at most 24 N vertically.',feedback:'Even both contacts at their normal limits fall 6 N short of the weight.'},
       ],
       hint:'Bound the sum of upward tangential forces before attempting a detailed moment balance.',
       solution:[
@@ -232,10 +232,10 @@ export default {
       prompt:'A two-link position Jacobian has determinant 0.03 m²/rad² at the requested configuration. Solving for the desired task velocity requires rates (0.4,2.8) rad/s, and each actuator is limited to 2.0 rad/s in magnitude. Which interpretation follows?',
       correct:1,
       options:[
-        {text:'An excessive actuator rate implies a singular Jacobian.',feedback:'Mathematical rank is determined by the mapping, while actuator limits restrict which rates can be used.'},
-        {text:'Reducing the task velocity to 70% resolves the rate violation.',feedback:'The scaled rates are 0.28 and 1.96 rad/s and preserve the requested direction.'},
-        {text:'A null-space adjustment can reduce the second rate.',feedback:'The square invertible Jacobian has a trivial null space.'},
-        {text:'Clipping the second command at 2.0 preserves the entire desired task velocity.',feedback:'With an invertible Jacobian a different rate vector maps to a different task velocity.'},
+        {text:'The second rate exceeds its cap, indicating a singular Jacobian.',feedback:'Mathematical rank is determined by the mapping, while actuator limits restrict which rates can be used.'},
+        {text:'Scaling task velocity to 70% brings both rates within limits.',feedback:'The scaled rates are 0.28 and 1.96 rad/s and preserve the requested direction.'},
+        {text:'A null-space rate can lower the second rate without changing tip velocity.',feedback:'The square invertible Jacobian has a trivial null space.'},
+        {text:'Clipping the second rate at 2.0 rad/s preserves the requested tip velocity.',feedback:'With an invertible Jacobian a different rate vector maps to a different task velocity.'},
       ],
       hint:'First test rank. Then check the actual inverse against every individual bound.',
       solution:[
@@ -282,10 +282,10 @@ export default {
       prompt:'An arm planner finds a low-cost graph route. Each vertex is collision free, but the graph was built without checking the straight joint-space interpolation between vertices. Which step directly addresses the remaining geometric risk?',
       correct:0,
       options:[
-        {text:'Check all links and the payload throughout each connecting motion.',feedback:'An intermediate configuration can intersect an obstacle even when both endpoint postures are clear.'},
-        {text:'Choose the route with the fewest vertices, since fewer postures reduce collision opportunities.',feedback:'A longer connecting edge can cross an obstacle that shorter edges avoid.'},
-        {text:'Slow all segments until their average joint rates are low.',feedback:'Retiming does not move a static obstacle out of the geometric path.'},
-        {text:'Check the tip at every vertex a second time and accept if both tests agree.',feedback:'A repeated vertex check still misses connecting geometry, including intermediate link and payload positions.'},
+        {text:'Check the swept geometry of links and payload along each connecting motion.',feedback:'An intermediate configuration can intersect an obstacle even when both endpoint postures are clear.'},
+        {text:'Reduce the number of vertices by selecting the route with fewest waypoints.',feedback:'A longer connecting edge can cross an obstacle that shorter edges avoid.'},
+        {text:'Stretch segment times to keep average joint speeds below their limits.',feedback:'Retiming does not move a static obstacle out of the geometric path.'},
+        {text:'Repeat endpoint tip checks and compare each result with the original record.',feedback:'A repeated vertex check still misses connecting geometry, including intermediate link and payload positions.'},
       ],
       hint:'Identify what the route represents between the available sampled configurations.',
       solution:[

@@ -9,10 +9,10 @@ export default {
       prompt:'A specification limits the highest shaft torque sustained over any continuous 0.50 s interval of a 10 s run. The agreed definition of sustained torque is the arithmetic time average over that interval. Which quantity should a high-bandwidth acquisition system report?',
       correct:2,
       options:[
-        {text:'The largest single sample after subtracting the zero offset',feedback:'An isolated peak can be much shorter than half a second.'},
-        {text:'The average of all samples during the full run',feedback:'That includes time outside the most demanding half-second interval.'},
-        {text:'The maximum of the sliding 0.50 s time averages over all complete windows',feedback:'Every admissible start time is tested using the specified averaging interval.'},
-        {text:'The maximum of twenty consecutive nonoverlapping half-second averages',feedback:'A high-load interval crossing a fixed boundary can be split between adjacent windows.'},
+        {text:'The peak of the individual offset-corrected torque samples.',feedback:'An isolated peak can be much shorter than half a second.'},
+        {text:'The mean torque over the complete 10 s recording.',feedback:'That includes time outside the most demanding half-second interval.'},
+        {text:'The largest mean over the complete sliding 0.50 s windows.',feedback:'Every admissible start time is tested using the specified averaging interval.'},
+        {text:'The largest of twenty means over successive fixed 0.50 s blocks.',feedback:'A high-load interval crossing a fixed boundary can be split between adjacent windows.'},
       ],
       hint:'Imagine a half-second plateau beginning 0.25 s after recording starts.',
       solution:[
@@ -57,10 +57,10 @@ export default {
       prompt:'Two unity-static-gain first-order sensors with time constants 20 and 80 ms track a steady sine displacement of positive amplitude and frequency. Only timing is adjusted to align peaks. What follows?',
       correct:1,
       options:[
-        {text:'Matching peak times restores both physical displacement amplitudes.',feedback:'A time shift at a single frequency changes phase only.'},
-        {text:'The 80 ms sensor retains the smaller amplitude.',feedback:'The larger time constant gives the lower steady harmonic gain.'},
-        {text:'The equal static gains give matching amplitudes.',feedback:'Static gain is evaluated at zero frequency. The applied signal has nonzero frequency.'},
-        {text:'The 20 ms sensor reports the smaller amplitude because it responds faster.',feedback:'A faster first-order response has less attenuation at a fixed nonzero frequency.'},
+        {text:'Aligning the peaks restores the input amplitude on both channels.',feedback:'A time shift at a single frequency changes phase only.'},
+        {text:'The 80 ms channel retains less amplitude than the 20 ms channel.',feedback:'The larger time constant gives the lower steady harmonic gain.'},
+        {text:'The matching static gains give equal measured amplitudes.',feedback:'Static gain is evaluated at zero frequency. The applied signal has nonzero frequency.'},
+        {text:'The 20 ms channel retains less amplitude than the 80 ms channel.',feedback:'A faster first-order response has less attenuation at a fixed nonzero frequency.'},
       ],
       hint:'Separate the modulus and argument of the sensor transfer function.',
       solution:[
@@ -105,10 +105,10 @@ export default {
       prompt:'A record contains two closely spaced steady tones. The analyst appends zeros so the displayed frequency grid is ten times finer, leaving the original data and window unchanged. What does this operation establish?',
       correct:3,
       options:[
-        {text:'The effective observation time for distinguishing the tones increases tenfold.',feedback:'The appended values contain no additional observations of vibration.'},
-        {text:'The two tones become separable whenever their frequencies fall on different new grid points.',feedback:'A tone spreads according to the original window response, even on a dense grid.'},
-        {text:'The main lobe in hertz narrows by a factor of ten.',feedback:'The duration of nonzero windowed observations still controls main-lobe width.'},
-        {text:'The original windowed transform is evaluated on a denser grid with the same physical main-lobe width.',feedback:'Padding can aid peak interpolation without changing the data that determine separation.'},
+        {text:'The effective observation interval grows by a factor of ten.',feedback:'The appended values contain no additional observations of vibration.'},
+        {text:'The tones separate when they occupy distinct new grid points.',feedback:'A tone spreads according to the original window response, even on a dense grid.'},
+        {text:'The main lobe shrinks to a tenth of its former width in hertz.',feedback:'The duration of nonzero windowed observations still controls main-lobe width.'},
+        {text:'The finer grid samples the same main lobe at more frequencies.',feedback:'Padding can aid peak interpolation without changing the data that determine separation.'},
       ],
       hint:'Ask which terms change in the Fourier sum and which values are set to zero.',
       solution:[
@@ -138,10 +138,10 @@ export default {
       prompt:'At a fixed known force, repeated loading and unloading sweeps give tightly grouped indications but two distinct mean readings. Independent reference checks are stable and each sweep approaches the force monotonically. Which use of these observations is best supported?',
       correct:0,
       options:[
-        {text:'Record a directional effect and use a matching branch or include the unresolved direction in the error budget.',feedback:'A repeatable separation at identical input is evidence of path dependence under this protocol.'},
-        {text:'Fit a single correction to the pooled mean and divide the branch separation by the number of repeats.',feedback:'More repeats estimate branch means more precisely without removing their separation.'},
-        {text:'Attribute the entire separation to reduced digital resolution.',feedback:'A stable directional separation needs a direction-dependent explanation or investigation.'},
-        {text:'Conclude the calibration slope is wrong across the complete range.',feedback:'One comparison level cannot identify a span error over the full range.'},
+        {text:'Use the matching branch or account for direction in uncertainty.',feedback:'A repeatable separation at identical input is evidence of path dependence under this protocol.'},
+        {text:'Pool the branches and divide their separation by the repeat count.',feedback:'More repeats estimate branch means more precisely without removing their separation.'},
+        {text:'Assign the separation to the digital readout’s limited resolution.',feedback:'A stable directional separation needs a direction-dependent explanation or investigation.'},
+        {text:'Use the separation to diagnose a slope error across the full range.',feedback:'One comparison level cannot identify a span error over the full range.'},
       ],
       hint:'Separate within-sweep scatter from the difference between approach directions.',
       solution:[
