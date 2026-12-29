@@ -1,7 +1,9 @@
+import figures from '../figures/materials/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Diffusion and case depth',
   question:'A drawing now calls for a hardened layer twice as deep. Does the original time at temperature need to double?',
   goals:['Give diffusion flux its correct sign and dimensions.','Use conservation to obtain a transient diffusion model.','Estimate time to reach a specified concentration at depth and test the half-space assumption.'],

@@ -1,8 +1,10 @@
+import figures from '../figures/computing/03'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Decisions at a tolerance limit',
   question:'A diameter reads exactly 12.02 mm. Should the program record a pass, a failure or a request for another measurement?',
   goals:['Translate written acceptance conditions into explicit inequalities.','Reject missing or nonfinite data before using a comparison.','Separate a nominal acceptance band from a decision that includes measurement uncertainty.'],

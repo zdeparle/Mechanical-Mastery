@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Linear first-order balances and exact equations',
 

@@ -1,7 +1,9 @@
+import figures from '../figures/heat/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Emission, irradiation and radiation exchange',
   question:'A polished cover and a matte cover run at the same temperature. Why might a thermal camera report very different readings?',
   goals:['Separate thermal emission, reflection and net radiation.','Use view-factor reciprocity and enclosure summation correctly.','Estimate exchange between diffuse gray surfaces and identify when a simpler model applies.'],

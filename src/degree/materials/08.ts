@@ -1,7 +1,9 @@
+import figures from '../figures/materials/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Tensile tests and permanent strain',
   question:'Near the end of a tensile test the force falls. Does the material in the neck have to be getting weaker?',
   goals:['Separate machine displacement from specimen extension.','Compare engineering and true stress and strain before necking.','Estimate offset yield and residual strain under elastic unloading.'],

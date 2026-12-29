@@ -1,7 +1,9 @@
+import figures from '../figures/heat/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Boiling and condensation',
   question:'A heater’s surface temperature rises sharply even though the applied power changes only a little. How can a change in the liquid at the surface explain it?',
   goals:['Calculate a phase-change duty with sensible and latent contributions.','Interpret boiling regimes and distinguish controlling heat flux from controlling wall temperature.','Relate a growing condensate film to the local heat-transfer coefficient.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/computing/06'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Tables and interpolation',
   question:'A pump map gives pressure at six settings. What can you defend about the pressure halfway between recorded points?',
   goals:['Select adjacent rows that bracket an input in a strictly increasing table.','Interpolate a physical quantity as a weighted average and distinguish interpolation from extrapolation.','Challenge a line segment with an independent check and separate model error from sensor error.'],

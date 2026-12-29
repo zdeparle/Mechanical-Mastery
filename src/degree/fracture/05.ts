@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Fatigue initiation and stress–life data',
   question:'How should a fatigue coupon curve be used when a component sees a tensile mean stress and an actual notch?',
   goals:['Recover mean, amplitude and stress ratio from a signed load cycle.','Interpolate finite-life data on logarithmic axes and respect the endpoint definition.','Use an explicit notch and mean-stress convention while avoiding duplicate corrections.'],

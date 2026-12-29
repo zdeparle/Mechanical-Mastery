@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Mass, centroids and inertia',
 

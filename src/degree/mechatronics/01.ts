@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Interfaces and budgets for a positioning stage',
   question:'The controller reports that a carriage reached its target. What must be true for the load to be there?',
   goals:['Specify the measured and controlled coordinates of a positioning stage.','Convert a motor-side count into carriage motion with a declared sign and reference.','Allocate static and time-dependent errors against a testable requirement.'],

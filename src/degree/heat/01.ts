@@ -1,7 +1,9 @@
+import figures from '../figures/heat/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Heat rates, fluxes and boundary conditions',
   question:'An electronics box dissipates 18 W. Does that number determine its case temperature?',
   goals:['Distinguish a rate, a flux and a volumetric heat source.','Translate a physical interface into a thermal boundary condition.','Balance conduction, convection and radiation at a surface.'],

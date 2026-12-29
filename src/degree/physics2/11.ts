@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Maxwell’s equations and electromagnetic waves',
 

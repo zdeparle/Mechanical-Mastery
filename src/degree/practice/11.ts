@@ -1,7 +1,9 @@
+import figures from '../figures/practice/11'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Life-cycle boundaries and environmental tradeoffs',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Polymer molding and thermoforming',
   question:'A molded lid fits at the center but lifts at the corners. Which observation would distinguish shrinkage from warpage?',
   goals:['Recover cavity dimensions from direction-dependent molding shrinkage.','Estimate the cycle impact of a thick region under diffusion-limited cooling.','Apply a sheet-volume balance and identify where a local thickness test is still needed.'],

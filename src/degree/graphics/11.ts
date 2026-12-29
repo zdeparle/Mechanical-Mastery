@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/11'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Assemblies and motion',
   question:'The hinge swings freely in a model but cannot be assembled on the bench. Which checks did the model leave out?',
   goals:['Separate functional motion from a poorly constrained model.','Count the freedoms retained by ideal sliding and revolute joints.','Predict a swept clearance and test an assembly path at an intermediate configuration.'],

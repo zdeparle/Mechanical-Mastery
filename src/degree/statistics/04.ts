@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Continuous densities and lifetime models',
 

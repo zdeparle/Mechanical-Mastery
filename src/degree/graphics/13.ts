@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/13'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Planning an inspection',
   question:'A gauge reads 24.997 mm against an upper limit of 25.000 mm. Is that enough evidence to accept this part?',
   goals:['Define the measured quantity, setup and sampling locations before choosing an instrument.','Distinguish resolution, observed variation, a hard bound and expanded uncertainty.','Use an explicit interval decision rule and explain the limits of the decision.'],

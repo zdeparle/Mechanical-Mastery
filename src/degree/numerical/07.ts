@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Polynomial interpolation and cubic splines',
 

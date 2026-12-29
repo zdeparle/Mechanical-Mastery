@@ -1,8 +1,10 @@
+import figures from '../figures/chemistry/14'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'From bonding to a material choice',
   question:'Two candidate cooling plates pass a mass limit. Which measurements would justify choosing one for the actual fluid circuit?',
   goals:['Relate bonding and structure to testable property predictions.','Compute the density of a cubic crystal from its unit cell.','Use measured thermal and corrosion data to defend a conditional material choice.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Environment, wear and time-dependent failure',
   question:'A seized bushing shows scoring, deposits and a cracked flange. Which observations can distinguish wear, environmental damage and time under load?',
   goals:['Estimate sliding wear from a calibrated coefficient and separate it from localized damage.','Use condition changes to test environmental cracking and section loss.','Evaluate creep exposure with an explicit temperature scale and model range.'],

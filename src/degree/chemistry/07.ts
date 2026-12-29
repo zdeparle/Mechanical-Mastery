@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Intermolecular forces and phase changes',
   question:'A temperature trace stays flat while a heater delivers power. Where is the energy going?',
   goals:['Relate molecular attractions to vapor pressure and boiling.','Read a pressure–temperature path across phase boundaries.','Balance sensible and latent energy on a heating curve.'],

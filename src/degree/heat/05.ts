@@ -1,7 +1,9 @@
+import figures from '../figures/heat/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Lumped capacitance and transient response',
   question:'A temperature probe reaches the new reading slowly. Is it following a gradual change in the fluid or measuring its own warmup?',
   goals:['Compare internal conduction and external convection with the Biot number.','Derive an exponential response from a stored-energy balance.','Include a constant heat source and solve for a time limit.'],

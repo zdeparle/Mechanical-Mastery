@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Four-bar synthesis and transmission angles',
   question:'A four-bar linkage can assemble at the desired output positions. Can the crank travel between them while transmitting the required moment?',
   goals:['Solve position closure on a specified four-bar branch.','Use geometric synthesis to find a fixed pivot from three precision positions.','Screen a full crank revolution for closure and force transmission.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Energy release, toughness and validity',
   question:'Two fracture tests return different critical loads on specimens of the same alloy. When can they be compared through a material resistance?',
   goals:['Relate energy release to a measured compliance change.','Translate between energy release and opening intensity under a stated constraint.','Screen a proposed toughness interpretation against crack size, ligament and plasticity.'],

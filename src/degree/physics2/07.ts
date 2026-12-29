@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Magnetic force, torque and Hall sensing',
 

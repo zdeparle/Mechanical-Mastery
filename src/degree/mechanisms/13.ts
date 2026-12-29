@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Bearing life under changing duty',
   question:'A bearing spends most of the shift under a heavy load at low speed. Which part of the duty cycle consumes its rolling fatigue life?',
   goals:['Interpret a basic dynamic rating and the population meaning of L₁₀.','Convert a variable speed and load history into revolution-weighted damage.','Size a bearing against an explicit operating-hour target and test the effect of load uncertainty.'],

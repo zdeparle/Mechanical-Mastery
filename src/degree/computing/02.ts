@@ -1,7 +1,9 @@
+import figures from '../figures/computing/02'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Samples, indices and intervals',
   question:'A displacement log has 101 rows at 50 Hz. Did the test run for 2.00 seconds or 2.02 seconds?',
   goals:['Locate a sample by index and a physical event by time.','Pair adjacent readings without losing an interval or shifting a time stamp.','Separate net motion from sampled travel and identify what the log cannot tell you.'],

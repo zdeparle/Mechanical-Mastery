@@ -1,7 +1,9 @@
+import figures from '../figures/materials/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Steel transformations and hardenability',
   question:'Two steel samples reach the same hardness at the cooled end of a test bar. Which one is more likely to retain hardness at the center of a thick shaft?',
   goals:['Distinguish a phase from a microstructural constituent in a steel record.','Read an isothermal transformation map and a continuous cooling record on their own terms.','Interpolate a supplied hardenability curve and identify what it cannot certify.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Newton, secant and nonlinear systems',
 

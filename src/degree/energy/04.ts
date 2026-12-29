@@ -1,7 +1,9 @@
+import figures from '../figures/energy/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Turbomachinery, performance maps and operating points',
   question:'A replacement pump has more head at every listed flow. Will it deliver twice the flow if its motor is twice as powerful?',
   goals:['Relate a rotor’s torque to its change in fluid angular momentum.','Read a performance map with the correct efficiency and speed conventions.','Locate the operating point and test whether a proposed change stays inside the data.'],

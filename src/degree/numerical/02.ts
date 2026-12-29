@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Pivoting, linear solves and residuals',
 

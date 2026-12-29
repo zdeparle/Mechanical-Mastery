@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Refraction, lenses and imaging',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Series solutions and singular points',
 

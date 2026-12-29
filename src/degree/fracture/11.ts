@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Weibull models and uncertainty',
   question:'A supplier reports a characteristic life of 2000 h. How soon could 5% of a population fail under the stated model?',
   goals:['Relate Weibull shape and scale to hazard and survival.','Obtain a low failure quantile and conditional survival over a later duty interval.','Use transformed data and sensitivity cases to expose uncertain extrapolations.'],

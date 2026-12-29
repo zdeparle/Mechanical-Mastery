@@ -4,6 +4,7 @@ import {courses,href,weeksInTerm} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {readingId} from '../src/degree/reading-id'
 import {bookPlan} from '../src/degree/books/library'
+import {volumeFor} from '../src/degree/books/volumes'
 import {bookTotals} from '../src/degree/books/totals'
 import {books,pages} from '../src/degree/books/editions'
 
@@ -12,11 +13,26 @@ function text(html:string){
   return html.replaceAll(/<[^>]*>/g,'').replaceAll('&#x27;',"'").replaceAll('&quot;','"')
     .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
 }
+/** Catch malformed numeric output even in a path like MNaN,19.
+ * Text alternatives may legitimately refer to nanocoulombs or infinity. */
+export function checkDiagram(markup:string,label:string){
+  assert(!/<(?:image|script|foreignObject)\b/i.test(markup),label)
+  for(const tag of markup.match(/<[^>]+>/g)??[]){
+    const attributes=tag.replace(/\s(?:aria-label|title)="[^"]*"/g,'')
+    assert(!/(?:NaN|Infinity|undefined)/.test(attributes),label+' · '+attributes.slice(0,78))
+  }
+}
 export async function checkStaticBooks(){
   let diagrams=0,illustratedWeeks=0,checked=0
   for(const {id} of courses){
     const plan=await bookPlan(id)
     const index=page(href(id))
+    const volume=volumeFor(id)
+    assert(volume&&plan.some(r=>r.book===volume),id+' · companion text must be assigned')
+    assert(index.includes('data-volume="'+volume+'"')&&index.includes('class="volume-cover"'),id)
+    const plate=index.split('class="volume-plate">')[1]?.split('</div>')[0]
+    assert(plate?.includes('aria-hidden="true"')&&plate.includes('<svg'),id)
+    checkDiagram(plate,id)
     assert.equal(plan.length,weeksInTerm,id)
     assert.equal(index.match(/class="book-entry"/g)?.length,weeksInTerm,id)
     for(const r of plan){
@@ -25,6 +41,9 @@ export async function checkStaticBooks(){
       assert(index.includes('href="'+link+'#'+anchor+'"'),link)
       const html=page(link)
       const week=await weeks.find(w=>w.course===id&&w.id===r.week)!.read()
+      assert(html.includes('data-volume="'+volume+'"'),link)
+      const heading=html.split('class="chapter-running"')[1]?.split('</div>')[0]
+      assert(heading?.includes('href="#'+anchor+'"')&&text(heading).includes(books[r.book][0])&&text(heading).includes(pages(r)),link)
       assert.equal(html.split('id="'+anchor+'"').length,2,link)
       assert.equal(html.split('class="book-locator stack-tight"').length,2,link)
       assert(!/(?:file:\/\/|\/Users\/|class="own-copy"|type="file")/.test(html),link)
@@ -50,7 +69,7 @@ export async function checkStaticBooks(){
         const item=plates.find(plate=>text(plate).includes(f.description))
         assert(item&&text(item).includes(f.name),link+' · '+f.name)
         assert(item.includes('role="img"')&&item.includes('Enlarge diagram')&&item.includes('tabindex="0"'),link)
-        assert(!/(?:<image\b|<script\b|<foreignObject|NaN|Infinity|undefined)/i.test(item),link)
+        checkDiagram(item,link+' · '+f.name)
         diagrams++
       }
       checked++

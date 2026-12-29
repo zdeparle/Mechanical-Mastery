@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Strain life and variable amplitude duty',
   question:'A startup yields a notch locally while thousands of smaller cycles follow. Which strain ranges should be counted and how much exposure does each consume?',
   goals:['Partition stabilized strain amplitude into elastic and plastic contributions.','Extract a nested cycle from a closed repeating history.','Accumulate a damage estimate from matched constant-amplitude data and identify sequence effects it misses.'],

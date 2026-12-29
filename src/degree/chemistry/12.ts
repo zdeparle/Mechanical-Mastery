@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Entropy and free energy',
   question:'A reaction releases heat. Could the unreacted mixture still be the favored state at high temperature?',
   goals:['Distinguish system entropy change from total entropy production.','Evaluate Gibbs energy with consistent units.','Relate the standard reaction value to equilibrium and the current value to direction.'],

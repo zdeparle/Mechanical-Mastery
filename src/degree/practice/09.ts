@@ -1,6 +1,8 @@
+import figures from '../figures/practice/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Break-even decisions and the value of information',
 

@@ -36,6 +36,14 @@ Open a week with a specific engineering question. Put assumptions and units next
 
 The investigation starts with a prediction and opens into a ruled observation table. Keep quantities aligned, carry units in the headings and identify synthetic data in words. Label each fitted, withheld and extrapolated value in text. At narrow widths the table owns horizontal scrolling. Printing must keep data and instructions legible while leaving all saved answers and reviews off the blank worksheet.
 
+### Course typography and illustration
+
+A student moving from a book to a problem should recognize the chapter they have open. Match the assigned edition’s rhythm of title, section number, example and solution. Use the [editable textbook studies](https://www.figma.com/design/UHF8Kv3Lne1ALIPBCYFm5P?node-id=5-2) alongside the [companion list](docs/degree.md#a-companion-text-for-each-subject). Keep the workshop navigation, control labels, feedback and engineering color conventions consistent.
+
+The [course opening](src/degree/books/Opening.tsx) carries one original [subject drawing](src/degree/books/draw), an engineering question and the companion credit. Give the drawing a particular purpose. Use the location of a section cut in solids, a temperature gradient in heat transfer or the arrangement of a scanner drive in senior design. Leave sufficient room around the title for its longest word at 320 px. Keep publisher covers, page images and private file paths out of the site.
+
+The [companion](src/degree/books/volumes.ts) stays with the course through the syllabus, reading, practice, investigations, exams and record. Open a week with its actual reference even if a second text supplies that lesson. Use the order on the page for section numbers. Preserve existing fragment addresses when the order changes. In [binding](src/degree/books/binding.css), [chapter openings](src/degree/books/chapter.css) and [examples](src/degree/books/examples.css), keep readable contrast on paper and in dark mode. Check enlarged text, grayscale print, keyboard focus on a repeated link and the first page before scripts run.
+
 ### Problem drawings
 
 Put the figure next to the words it clarifies. Show the actual applied loads, kinematic pairs and dimensions. Preserve an unknown when drawing it would solve the task. A pin and a roller need to look and act differently. Keep a plotted interval faithful to the scale. Use separate views when a single projection would misstate the mechanism.

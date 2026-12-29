@@ -1,0 +1,191 @@
+/* A chapter heading has three parts in reading order: the folio,
+   the actual assigned reading with a jump link, and the central question. */
+.chapter-leaf{
+  --folio-size:clamp(3.8rem,6.6vw,7rem);
+  --inner:clamp(1.1rem,2.2vw,2.35rem);
+  --rule-color:var(--print);
+  display:grid;min-width:0;grid-template-columns:min-content minmax(0,1fr);
+  grid-template-areas:'folio name' 'question question';
+  align-items:stretch;column-gap:var(--inner);
+  border-top:2px solid var(--rule-color);padding-top:var(--inner)
+}
+.chapter-name{grid-area:name;display:flex;flex-direction:column;justify-content:center;gap:.66rem;min-width:0}
+main[data-volume] .chapter-name h1{font-size:clamp(2.1rem,4.14vw,4.14rem);max-width:32ch;line-height:1.075}
+.chapter-mark{
+  grid-area:folio;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  font:635 .83rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--print)
+}
+.chapter-mark b{
+  font:560 var(--folio-size)/.98 var(--heading);font-variant-numeric:lining-nums proportional-nums;
+  letter-spacing:-.05em;white-space:nowrap
+}
+.chapter-running{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem;overflow-wrap:anywhere;
+  font:545 max(.86rem,14px)/1.47 var(--sans);color:var(--print)
+}
+.chapter-running a{min-width:0;color:inherit;text-decoration-thickness:.065em}
+.chapter-running a::before{content:"";display:inline-block;width:.88rem;height:.39em;border-top:1px solid currentColor;margin-inline-end:.8rem}
+.chapter-running a:hover{text-decoration-thickness:.12em}
+.chapter-running cite{font:605 italic 1.01rem/1.4 var(--serif)}
+main[data-volume] .chapter-leaf .lead{
+  grid-area:question;min-width:0;max-width:none;text-wrap:pretty;overflow-wrap:anywhere;
+  font:450 clamp(1.22rem,1.9vw,1.74rem)/1.32 var(--serif);
+  padding:.92em 0 0;letter-spacing:-.013em
+}
+main[data-volume] :is(.reader,.static-course) h2[data-section]{
+  padding-block:.46rem;font-size:clamp(1.52rem,2.38vw,2.29rem);
+  border-block-end:1px solid var(--print);color:var(--ink);text-wrap:pretty
+}
+main[data-volume] h2[data-section]::before{
+  content:attr(data-section);content:attr(data-section) / "";
+  margin-inline-end:.62em;color:var(--print);font-variant-numeric:lining-nums;letter-spacing:-.026em
+}
+main[data-volume=shigley] .chapter-leaf{padding:0;border:none;column-gap:0;--charcoal:#252223}
+[data-volume=shigley] :is(.chapter-mark,.chapter-name){background:var(--charcoal);color:white;padding:var(--inner)}
+[data-volume=shigley] .chapter-mark{padding-inline-end:0}
+[data-volume=shigley] .chapter-mark b{font-weight:595}
+[data-volume=shigley] .chapter-running{color:#abe5ff}
+main[data-volume=shigley] .chapter-leaf .lead{background:var(--band);padding:.82em var(--inner);border-block-end:2px solid var(--print)}
+main[data-volume=shigley] :is(.reader,.static-course) h2[data-section]{color:var(--print);border-color:var(--ink)}
+main[data-volume=shigley] h2[data-section]::before{color:var(--ink);font-size:.82em}
+[data-volume=stewart] .chapter-leaf{
+  border-top:.62rem solid var(--print);
+  background:linear-gradient(var(--vivid) 0 1px, transparent 1px 4px,var(--vivid) 4px 5px,transparent 5px 8px,var(--vivid) 8px 9px,transparent 9px)
+}
+[data-volume=stewart] .chapter-mark{border-right:1px solid;padding-right:var(--inner)}
+[data-volume=stewart] .chapter-mark b{font-weight:695}
+main[data-volume=stewart] .reader h2[data-section]{border-block-end:0}
+main[data-volume=stewart] h2[data-section]::before{
+  display:inline-block;font:690 .62em/1.3 var(--sans);border-inline-start:.55em solid var(--vivid);padding-inline-start:.5em;vertical-align:.15em
+}
+:is([data-volume=giancoli],[data-volume=hibbeler],[data-volume=nise],[data-volume=moran],[data-volume=bergman]) .chapter-leaf{
+  grid-template-areas:'name folio' 'question question';grid-template-columns:minmax(0,1fr) min-content
+}
+[data-volume=giancoli] .chapter-leaf{border-top:0;padding:0}
+[data-volume=giancoli] .chapter-mark{--folio-size:clamp(4.8rem,8.55vw,8rem)}
+[data-volume=giancoli] .chapter-mark span{letter-spacing:.32em;transform:translateX(.12em);font-family:var(--serif);color:var(--ink)}
+[data-volume=giancoli] .chapter-mark b{font-weight:430}
+main[data-volume=giancoli] .chapter-leaf .lead{border-block-start:2px solid var(--vivid);margin-top:.9rem;padding-top:.6em}
+[data-volume=colley] .chapter-leaf{border:0;padding:0}
+[data-volume=colley] .chapter-mark{padding-inline-end:var(--inner);border-right:1px solid var(--rule)}
+[data-volume=colley] .chapter-mark b{font:270 var(--folio-size)/1 var(--sans);color:var(--print)}
+main[data-volume=colley] h2[data-section]::before{font:450 1.07em/1 var(--sans)}
+main[data-volume=colley] .chapter-name h1{font-weight:510}
+[data-volume=strang] .chapter-leaf{border-top:1px solid;display:block}
+[data-volume=strang] .chapter-mark{
+  flex-direction:row;justify-content:start;gap:.36em;text-transform:none;letter-spacing:-.02em;
+  font:695 clamp(1.57rem,2.7vw,2.86rem)/1.15 var(--serif);color:var(--ink);padding-bottom:.6em
+}
+[data-volume=strang] .chapter-mark b{font:inherit;letter-spacing:inherit}
+[data-volume=strang] .chapter-running{order:2}
+main[data-volume=strang] .reader h2[data-section]{border:0}
+main[data-volume=strang] :is(.reader,.static-course) h2[data-section]::before{padding-inline-end:.45em;border-right:2px solid currentColor}
+[data-volume=kreyszig] .chapter-leaf{
+  padding-top:0;column-gap:0;border-top:0;
+}
+[data-volume=kreyszig] :is(.chapter-name,.chapter-mark){
+  padding:var(--inner);background:repeating-linear-gradient(transparent 0 4px,var(--band) 4px 5px);
+  border-block:1px solid var(--print)
+}
+[data-volume=kreyszig] .chapter-mark{padding-inline-end:0;letter-spacing:.25em}
+[data-volume=kreyszig] .chapter-mark b{font-weight:390;color:var(--ink)}
+main[data-volume=kreyszig] :is(.reader,.static-course) h2[data-section]{border-bottom:none}
+main[data-volume=kreyszig] h2[data-section]::before{
+  font-weight:410;
+  padding-inline-start:1.72em;background:linear-gradient(currentColor 0 1px,transparent 1px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 9px) no-repeat left 60% / 1.4em 9px
+}
+[data-volume=hibbeler] .chapter-leaf{border-top:.74rem solid var(--vivid);padding-top:1.1rem}
+[data-volume=hibbeler] .chapter-mark{flex-direction:row;gap:.36em;letter-spacing:-.03em;text-transform:none;font:400 1.5rem/1.1 var(--sans);color:var(--ink)}
+[data-volume=hibbeler] .chapter-mark b{color:var(--note-ink);font-size:1.86em}
+main[data-volume=hibbeler] .chapter-leaf .lead{margin-top:.84em;padding:.72em .97em;background:#fff1b4;color:#171c20;border-left:.32rem solid #e39428}
+main[data-volume=hibbeler] :is(.reader,.static-course) h2[data-section]{color:var(--print);border-top:1px solid var(--ink);border-bottom:0}
+main[data-volume=hibbeler] h2[data-section]::before{font-weight:680;font-size:.81em;color:var(--ink)}
+[data-volume=callister] .chapter-leaf{
+  border-top:0;column-gap:0;padding-top:0
+}
+[data-volume=callister] :is(.chapter-mark,.chapter-name){padding:var(--inner);background:#c7132c;color:white;border-block-end:.6rem solid #14151a}
+[data-volume=callister] .chapter-mark{padding-inline-end:0}
+[data-volume=callister] .chapter-running{color:white}
+main[data-volume=callister] :is(.reader,.static-course) h2[data-section]{border-bottom-color:var(--rule)}
+main[data-volume=callister] h2[data-section]::before{color:var(--note-ink)}
+[data-volume=nise] .chapter-leaf{
+  padding-top:0;border-top:0;column-gap:0;
+  background:linear-gradient(var(--band),var(--band)) top / 100% 1px no-repeat
+}
+[data-volume=nise] .chapter-mark,[data-volume=nise] .chapter-name{background:var(--band);padding:var(--inner)}
+[data-volume=nise] .chapter-mark{padding-inline-start:0}
+[data-volume=nise] .chapter-mark span{color:var(--ink);margin-bottom:.4em}
+[data-volume=nise] .chapter-mark b{
+  display:grid;place-items:center;border-radius:50%;background:var(--print);color:var(--paper);width:1.58em;height:1.58em;
+  font-weight:715;font-size:calc(var(--folio-size)*.66)
+}
+main[data-volume=nise] :is(.reader,.static-course) h2[data-section]{color:var(--print);border-bottom-color:var(--ink)}
+[data-volume=white] .chapter-leaf{
+  display:block;border:0;padding:0 var(--inner) 0 0;
+  border-inline-end:.8rem solid var(--band);margin-top:.68rem
+}
+[data-volume=white] .chapter-mark{
+  width:fit-content;margin:auto;position:relative;background:var(--paper);padding-inline:.65em;z-index:1;line-height:1;
+  font:670 clamp(1.45rem,2.4vw,2.27rem)/1 var(--serif);text-transform:none;letter-spacing:0;flex-direction:row;gap:.21em
+}
+[data-volume=white] .chapter-mark b{font:inherit;letter-spacing:0}
+[data-volume=white] .chapter-name{margin-top:clamp(-1.13rem,-1.2vw,-.72rem);padding:1.84rem 1.1rem 1.17rem;align-items:center;border:1.5px solid;text-align:center}
+[data-volume=white] .chapter-running{order:2;justify-content:center}
+main[data-volume=white] :is(.reader,.static-course) h2[data-section]{color:var(--print);border-bottom:none}
+main[data-volume=anderson] .chapter-leaf{display:block;border-top:.8rem solid;padding:.7rem 0 0}
+[data-volume=anderson] .chapter-mark{
+  flex-direction:row;align-items:baseline;justify-content:end;border-bottom:1px solid;
+  margin-bottom:1.33rem;gap:1.36rem;letter-spacing:.32em;font:680 1.05rem/1 var(--serif)
+}
+[data-volume=anderson] .chapter-mark b{font-weight:600;line-height:.79}
+[data-volume=anderson] .chapter-running{order:2}
+main[data-volume=anderson] .chapter-leaf .lead{font-style:italic}
+main:is([data-volume=anderson],[data-volume=dowling]) :is(.reader,.static-course) h2[data-section]{font:700 clamp(1.21rem,1.85vw,1.68rem)/1.22 var(--sans);text-transform:uppercase;letter-spacing:.014em;border:none}
+[data-volume=moran] .chapter-leaf{padding-top:0;border:0}
+[data-volume=moran] .chapter-mark{align-self:start;flex-flow:row;letter-spacing:.02em;font:335 clamp(1.3rem,3.2vw,3.1rem)/1 var(--sans);gap:.18em}
+[data-volume=moran] .chapter-mark b{color:var(--ink);font:750 1.25em/1 var(--sans)}
+main[data-volume=moran] .chapter-leaf .lead{font:425 clamp(1.25rem,2.1vw,2.12rem)/1.23 var(--sans);color:var(--print)}
+main[data-volume=moran] :is(.reader,.static-course) h2[data-section]{border-bottom:1px solid var(--ink);letter-spacing:-.02em}
+main[data-volume=moran] h2[data-section]::before{border:1px solid;padding:.05em .32em;color:var(--note-ink);font:680 .59em/1.25 var(--sans);vertical-align:.22em}
+[data-volume=bergman] .chapter-leaf{padding:0;border-top:0;column-gap:0}
+[data-volume=bergman] .chapter-name{background:#d4d1ce;color:#161716;padding:var(--inner)}
+[data-volume=bergman] .chapter-running{color:#761d10;border-bottom:1px solid #fff;padding-bottom:.65rem}
+[data-volume=bergman] .chapter-mark{
+  padding:var(--inner) var(--inner) var(--inner) 0;
+  background:linear-gradient(to right,#d4d1ce 0 41%,#d72814 41%);color:#3e3734
+}
+[data-volume=bergman] .chapter-mark b{
+  display:grid;place-items:center;background:white;border-radius:50%;font-size:calc(var(--folio-size)*.74);
+  width:1.65em;height:1.65em;color:#605c58;letter-spacing:-.04em
+}
+[data-volume=bergman] .chapter-mark span{background:white;padding:.25rem .62rem .17rem;margin-bottom:.25rem}
+main[data-volume=bergman] h2[data-section]::before{border-left:.53em solid var(--vivid);padding-left:.5em;font:665 .68em/1 var(--sans)}
+[data-volume=dowling] .chapter-leaf{border-top:1.5px solid}
+[data-volume=dowling] .chapter-mark{border-inline-end:1px solid;padding-inline-end:var(--inner)}
+main[data-volume=dowling] .chapter-name h1{font-size:clamp(1.9rem,3.4vw,3.62rem);font-weight:700;letter-spacing:-.033em}
+
+@media(max-width:720px){
+  .chapter-leaf{--inner:1rem;--folio-size:2.4rem}
+  main[data-volume] .chapter-name h1{font-size:clamp(1.68rem,7.2vw,2.75rem);line-height:1.12;hyphens:manual}
+  main[data-volume] .chapter-leaf .lead{font-size:1.19rem}
+  main[data-volume] .chapter-running{font-size:.83rem;gap:.25em .55em;line-height:1.37}
+  .chapter-running cite{font-size:.94rem}
+  .chapter-running a::before{display:none}
+  main[data-volume]:not([data-volume=white],[data-volume=anderson],[data-volume=strang]) .chapter-leaf{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:'folio' 'name' 'question'
+  }
+  main[data-volume]:not([data-volume=white],[data-volume=anderson]) .chapter-mark{
+    flex-direction:row;justify-content:start;align-items:center;gap:.63em;padding:.5rem 0;
+    font:670 .86rem/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;border:0
+  }
+  main[data-volume] .chapter-mark b{font-size:1.55rem;line-height:1.1}
+  main[data-volume]:is([data-volume=shigley],[data-volume=callister],[data-volume=kreyszig],[data-volume=nise],[data-volume=bergman]) .chapter-leaf .chapter-mark{padding:.87rem var(--inner) 0}
+  main:is([data-volume=shigley],[data-volume=callister],[data-volume=nise],[data-volume=bergman]) .chapter-name{padding-top:.64rem}
+  main[data-volume=kreyszig] .chapter-name{border-top:0}
+  main[data-volume=nise] .chapter-mark span,main[data-volume=bergman] .chapter-mark span{margin:0;padding:0;background:none}
+  main[data-volume=bergman] .chapter-mark{background:#d4d1ce;border-top:.55rem solid #d72814!important}
+  main[data-volume=giancoli] .chapter-mark span{letter-spacing:.1em}
+  main[data-volume=anderson] .chapter-mark b{font-size:3rem;line-height:.83}
+  [data-volume=white] .chapter-name{padding-inline:.6rem}
+}

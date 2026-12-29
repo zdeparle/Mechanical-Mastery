@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Powder processing and additive manufacture',
   question:'Two build orientations use the same solid geometry. Why can their time estimates and qualification evidence disagree?',
   goals:['Connect pore volume and density to shrinkage in sintering.','Separate repeated layer overhead from scan or deposition time.','Choose orientation-specific evidence for a dimension and a loading direction.'],

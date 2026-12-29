@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Coupled coordinates and normal modes',
   question:'Two masses start from rest with only one displaced. Why can the second mass move through a larger distance than its starting offset?',
   goals:['Build mass and stiffness matrices from individual energy terms.','Solve a generalized eigenvalue problem and check mass orthogonality.','Project a physical release onto modes and reconstruct each measured coordinate.'],

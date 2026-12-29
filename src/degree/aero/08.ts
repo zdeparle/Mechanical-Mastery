@@ -1,7 +1,9 @@
+import figures from '../figures/aero/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Skin friction and transition',
   question:'A short rough strip changes the boundary layer on one face of a plate. How much of the total drag could that small strip influence?',
   goals:['Relate the wall velocity gradient to local skin friction.','Integrate a local correlation over the correct wetted area.','Estimate the effect of an uncertain transition location and identify what the estimate omits.'],

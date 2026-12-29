@@ -1,7 +1,9 @@
+import figures from '../figures/heat/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Transient conduction with spatial gradients',
   question:'A hot plate comes out of a quench with a cold surface. How long can its center remain hot?',
   goals:['Compare transient depth and time scales with thermal diffusivity and Fourier number.','Choose between a half-space approximation and a finite-wall solution.','Check stability and boundary treatment in a transient grid calculation.'],

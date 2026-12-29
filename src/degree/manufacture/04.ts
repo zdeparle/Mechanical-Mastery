@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Sheet cutting, bending and springback',
   question:'A bracket’s legs are right, but the bend misses its angle. Should you change the blank?',
   goals:['Estimate the load for simultaneous cuts in sheet.','Develop a flat pattern from tangent lengths and a calibrated neutral axis.','Use released angles to estimate springback and distinguish it from length error.'],

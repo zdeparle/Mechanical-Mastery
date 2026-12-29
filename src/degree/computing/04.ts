@@ -1,7 +1,9 @@
+import figures from '../figures/computing/04'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Iteration and residuals',
   question:'A force-balance program stops changing its answer. Does that mean the load has been balanced?',
   goals:['Trace an accumulator and identify the information it retains.','Turn an equation into a repeatable update with a stopping rule and an iteration limit.','Check the remaining physical imbalance independently of the size of the last update.'],

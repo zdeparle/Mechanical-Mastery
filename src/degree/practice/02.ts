@@ -1,6 +1,8 @@
+import figures from '../figures/practice/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Cash-flow timing and equivalent interest rates',
 

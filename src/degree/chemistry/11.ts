@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Acids, bases and solubility',
   question:'A deposit appears after two clear streams mix. Can the final pH alone explain what formed?',
   goals:['Convert between pH and hydronium activity.','Use a mass balance and equilibrium constant for a weak acid or buffer.','Compare an ion product with a solubility product after mixing.'],

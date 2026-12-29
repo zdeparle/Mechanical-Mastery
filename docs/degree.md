@@ -75,7 +75,34 @@ The 448 applications outside senior design draw on fourteen titles. The choice d
 
 **Read alongside my PDF** lets a student select a local copy and change the page number sent to a new browser tab. A viewer may ignore the page hint. **Forget this PDF** removes the link from the course. Close any separate viewer tab on a shared machine. Section references and application questions remain available with scripting disabled.
 
+### A companion text for each subject
+
+Open [Calculus II](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2), [Linear algebra](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/linear) and [Senior design I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/capstone1) side by side. The chapter number, title, worked examples and rules echo the assigned editions. Each subject has its own drawing. Both senior design terms follow Shigley’s, first through the arrangement of the drive, then through its verification.
+
+The syllabus names the companion book. The link over each weekly heading names the book and pages for that lesson. In [Statics 1](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/01), for example, that link goes to Giancoli in a course styled after Hibbeler. The number before a section title belongs to the course. Use the citation to find the section in the book.
+
+| Companion edition | Subjects |
+| --- | --- |
+| Stewart, Clegg and Watson, *Calculus* (9th) | Calculus II, engineering economics and professional practice |
+| Giancoli, *Physics* (7th) | Physics I and II, dynamics, circuits, measurements |
+| Kreyszig, *Advanced Engineering Mathematics* (10th) | Computing, differential equations, numerical methods, statistics, vibrations |
+| Budynas and Nisbett, *Shigley’s Mechanical Engineering Design* (11th) | Graphics, mechanisms, mechanical design, finite element analysis, senior design I and II |
+| Colley, *Vector Calculus* (4th) | Multivariable calculus |
+| Strang, *Introduction to Linear Algebra* (5th) | Linear algebra, robotics |
+| Callister and Rethwisch, *Fundamentals of Materials Science and Engineering* (5th) | Chemistry, materials science, manufacturing |
+| Hibbeler, *Mechanics of Materials* (9th) | Statics, mechanics of materials |
+| Moran and colleagues, *Fundamentals of Engineering Thermodynamics* (9th) | Thermodynamics, energy conversion |
+| White, *Fluid Mechanics* (7th) | Fluid mechanics |
+| Bergman and colleagues, *Fundamentals of Heat and Mass Transfer* (7th) | Heat and mass transfer |
+| Nise, *Control Systems Engineering* (7th) | Feedback control, mechatronics |
+| Anderson, *Modern Compressible Flow* (3rd) | Applied aerodynamics |
+| Dowling, *Mechanical Behavior of Materials* (4th) | Failure analysis and reliability |
+
+The [course list](../src/degree/books/volumes.ts) generally uses the most frequently assigned book. Measurements has three tied choices and takes its typography from Giancoli. Aerodynamics uses Anderson for its treatment of compressible flow. Twelve weeks of that course point to White. In engineering economics, Stewart supports the mathematics of changing cash flows. The individual references show which parts of each book the course actually uses.
+
 ### Drawings beside problems
+
+Every subject has diagrams in all fourteen weeks. The [illustration index](../src/degree/books/totals.ts) counts 1,109 drawings. They show the quantities a reader needs to connect a calculation to the physical arrangement. Labels in the drawing agree with the question. The description gives the same information in words.
 
 In [the reversing truss](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/07#example-3), trace the force from joint D across the top bar to the cable before revealing the solution. In [the hatch calculation](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/07#assignment), read both water depths from the same surface and draw the outside pressure separately.
 

@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Harmonic force and frequency response',
   question:'The largest displacement, a quarter-cycle phase lag and the fastest energy input are reported at different frequencies. Which observation should identify the natural frequency?',
   goals:['Solve a harmonically forced oscillator using complex dynamic stiffness.','Distinguish natural frequency, damped free frequency and the displacement peak under constant force amplitude.','Use average power to check amplitude and phase measurements.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Select and defend a reducer assembly',
   question:'A reducer meets its speed target. Which change in tooth width, shaft diameter and bearing rating keeps it within its limits when torque rises?',
   goals:['Carry one duty history through mesh, shaft and bearing calculations without double-counting loads.','Compare local tooth stress, deflection, rotating fatigue and accumulated bearing exposure.','Make a conditional selection and identify the measurements most likely to change it.'],

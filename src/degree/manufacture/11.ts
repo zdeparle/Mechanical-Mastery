@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Datums, fixtures and measurement error',
   question:'A bore moves by 12 micrometers when a part is reseated. Which measurement could identify the cause?',
   goals:['Count independent constraints in a locating fixture.','Separate shared calibration bias from independent repeatability.','Apply an explicit bounded-error decision rule and defend an inconclusive result.'],

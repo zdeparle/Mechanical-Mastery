@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Traveling waves, standing waves and initial velocity',
 

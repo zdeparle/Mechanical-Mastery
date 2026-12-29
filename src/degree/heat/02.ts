@@ -1,7 +1,9 @@
+import figures from '../figures/heat/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Conduction through layers, cylinders and contacts',
   question:'A pipe gains insulation, but the outer area also grows. Can the change increase heat loss?',
   goals:['Derive plane and cylindrical conduction resistances.','Build a series and parallel resistance model with a contact jump.','Identify the assumptions behind a critical insulation radius.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/heat/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Heat generation and finite differences',
   question:'The two faces of an electrical heater are held at acceptable temperatures. How hot can the material become between them?',
   goals:['Derive the conduction equation from energy conservation.','Locate an interior maximum when energy is generated throughout a slab.','Build and test an energy-conserving finite-difference equation for a steady node.'],

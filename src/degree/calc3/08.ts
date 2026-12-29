@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/08'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Triple integrals and coordinate choices',
 

@@ -1,7 +1,9 @@
+import figures from '../figures/heat/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Natural and mixed convection',
   question:'A cabinet fan stops. Which surfaces will still cool effectively when the only motion comes from buoyancy?',
   goals:['Form the Grashof and Rayleigh numbers using an appropriate length.','Use a vertical-plate correlation within its stated assumptions.','Screen forced and buoyant motion with a Richardson number.'],

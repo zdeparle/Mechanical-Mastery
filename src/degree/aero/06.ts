@@ -1,7 +1,9 @@
+import figures from '../figures/aero/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Thin airfoil theory and pitching moment',
   question:'How can a cambered airfoil produce lift at zero geometric angle and still have a nose-down pitching moment?',
   goals:['Use a vortex sheet to represent the effect of a thin camber line.','Calculate the zero-lift angle and quarter-chord moment from a prescribed shape.','Test the range over which a theoretical lift slope describes a section.'],

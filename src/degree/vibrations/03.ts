@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Identify inertia, stiffness and damping',
   question:'An excellent exponential fit describes the measured decay. Which mechanical properties have actually been identified?',
   goals:['Recover damped frequency and decay rate from a measured high point and a later matching high point.','Determine which parameter combinations remain indistinguishable without a calibrated input.','Use a static test and an independent impulse measurement to challenge the inferred model.'],

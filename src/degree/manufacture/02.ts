@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Casting, feeding and solidification',
   question:'Which region in a casting loses its supply of liquid metal first?',
   goals:['Use the volume-to-cooling-area ratio to compare freezing times.','Trace a feeding path through a thick junction and its neck.','Distinguish shape compensation from mass yield and feeding reserve.'],

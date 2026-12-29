@@ -1,7 +1,9 @@
+import figures from '../figures/energy/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Steam plants, reheat and regeneration',
   question:'Why would a designer deliberately take steam out of a turbine before it can finish producing work?',
   goals:['Close a Rankine cycle using state enthalpies and pump inputs.','Track mass fractions through an open feedwater heater.','Compare reheat, heat recovery and moisture limits on the same basis.'],

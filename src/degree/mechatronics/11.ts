@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Motion commands and tracking budgets',
   question:'A reference reaches its final position on time. Can the actuator follow the path between updates?',
   goals:['Choose a triangular or trapezoidal rest-to-rest motion profile.','Convert a sampled reference into worst-case hold and delay errors.','Check the current and current-rate demands of a smooth trajectory.'],

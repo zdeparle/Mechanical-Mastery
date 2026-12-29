@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/08'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Orientation and position',
   question:'A hole is inside its size limits and centered at the top face. Why might a straight pin still strike the far wall?',
   goals:['Distinguish a parallelism or perpendicularity requirement from a location requirement.','Check a straight hole axis against a cylindrical position zone with fixed datums.','Account for the extra position tolerance available on an ideal internal feature at maximum material condition.'],

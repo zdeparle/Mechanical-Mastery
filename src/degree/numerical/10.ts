@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Runge–Kutta integration and local error',
 

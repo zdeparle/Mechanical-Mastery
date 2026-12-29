@@ -1,7 +1,9 @@
+import figures from '../figures/aero/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Potential flow and superposition',
   question:'Can a model satisfy the wall condition on a cylinder exactly and still predict the wrong drag?',
   goals:['Recover the velocity field from a potential or a streamfunction.','Build a cylinder solution by superposition and check the boundary conditions.','Identify the physical assumptions responsible for zero pressure drag.'],

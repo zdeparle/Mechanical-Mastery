@@ -1,7 +1,9 @@
+import figures from '../figures/materials/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Binary phase diagrams and solidification',
   question:'One alloy contains 40% of a striped eutectic region. Does that mean 40% of the alloy is the second solid phase?',
   goals:['Read phase compositions from a horizontal tie line.','Derive phase fractions from a conserved component inventory.','Separate the amount of eutectic material from the amounts of the phases inside it.'],

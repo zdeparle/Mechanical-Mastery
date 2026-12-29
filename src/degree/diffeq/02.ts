@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Separation, equilibria and phase lines',
 

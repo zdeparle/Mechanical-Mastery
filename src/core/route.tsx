@@ -1,4 +1,5 @@
 import {useSyncExternalStore} from 'react'
+import {focusFragment} from './fragment'
 import type {AnchorHTMLAttributes} from 'react'
 const watch=(f:()=>void)=>{
   window.addEventListener('popstate',f)
@@ -26,8 +27,15 @@ export function useRoute(){
 export function Link({href,onClick,children,...rest}:AnchorHTMLAttributes<HTMLAnchorElement>&{href:string}){
   return <a {...rest} href={href} onClick={e=>{
     onClick?.(e)
-    if(!e.defaultPrevented&&e.button===0&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.shiftKey&&safeRoute(href)&&!rest.target){
-      e.preventDefault();go(href)
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||rest.target||rest.download!=null)return
+    // A repeated jump emits no hashchange. Restore keyboard focus as well as
+    // scroll position when the reader uses the same link a second time.
+    if(location.hash&&(href===location.hash||href===current())){
+      e.preventDefault()
+      focusFragment(location.hash)
+    }else if(safeRoute(href)){
+      e.preventDefault()
+      go(href)
     }
   }}>{children}</a>
 }

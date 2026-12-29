@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/05'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Choosing functional datums',
   question:'The inspector gets two different hole locations on the same bracket. Could both readings be correct in their own coordinate systems?',
   goals:['Distinguish a physical datum feature from an ideal datum and its simulator.','Track the six rigid-body motions removed by an ideal three-plane setup.','Predict how an angular error at the locating edge propagates to a distant feature.'],

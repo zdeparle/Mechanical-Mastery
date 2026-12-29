@@ -1,6 +1,8 @@
+import figures from '../figures/measure/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Sampling, filtering and digitization',
 

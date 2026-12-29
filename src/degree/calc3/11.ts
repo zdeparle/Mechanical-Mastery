@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Vector fields, line integrals and potentials',
 

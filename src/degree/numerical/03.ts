@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Iterative solves and eigenvalue estimates',
 

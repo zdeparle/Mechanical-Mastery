@@ -1,6 +1,8 @@
+import figures from '../figures/linear/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Least squares and QR',
 

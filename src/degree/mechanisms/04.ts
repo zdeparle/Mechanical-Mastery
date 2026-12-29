@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Cam motion, pressure angle and contact',
   question:'A cam gives the specified lift and timing. Will its follower stay in contact, and where is the largest sideways force ratio?',
   goals:['Generate displacement, velocity, acceleration and jerk from a normalized rise law.','Compute pressure angle for a centered translating roller follower.','Use an axial force balance to detect a loss of contact that increasing the base radius cannot fix.'],

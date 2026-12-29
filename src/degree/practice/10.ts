@@ -1,6 +1,8 @@
+import figures from '../figures/practice/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Public benefits, costs and who bears them',
 

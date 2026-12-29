@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/10'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Categorical data and goodness of fit',
 

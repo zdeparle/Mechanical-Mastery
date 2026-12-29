@@ -1,6 +1,8 @@
+import figures from '../figures/measure/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Displacement, speed and acceleration',
 

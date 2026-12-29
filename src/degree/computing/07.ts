@@ -1,8 +1,10 @@
+import figures from '../figures/computing/07'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Missing sensor readings',
   question:'A logger lost one sample during a braking test. Can you still report the impulse?',
   goals:['Parse a small delimited file while preserving row order, units and missing values.','Join samples by acquisition time and detect an interval that the data cannot resolve.','Report a bounded quantity when a unique reconstruction is unavailable.'],

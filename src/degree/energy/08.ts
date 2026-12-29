@@ -1,7 +1,9 @@
+import figures from '../figures/energy/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Cogeneration and useful heat demand',
   question:'The plant supplies enough heat over the year. Why does the site still buy fuel for a separate boiler?',
   goals:['Credit heat only when it meets a contemporaneous demand at a useful temperature.','Compare combined production with a reference delivering the same services.','Evaluate the penalty of diverting steam from a power turbine.'],

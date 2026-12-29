@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Initial data, slope fields and Euler steps',
 

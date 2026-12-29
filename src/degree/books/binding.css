@@ -1,0 +1,265 @@
+/* The accents and printing plates belong to the book. Diagram arrows and
+   answer states retain the meanings they have in the engineering handbook. */
+:is([data-volume],[data-binding],body:has(main[data-volume])>.study-print){
+  --sans:Inter,system-ui,sans-serif;
+  --heading:var(--serif);--strong:690;--heading-gap:-.032em;
+  --jacket:#fdfcf8;--title:#1a1c20;--binding:#17181c;
+  --plate:var(--jacket);--line:var(--title);
+  --spot:var(--binding);--glint:var(--line);
+  --mark:var(--print);--secondary:var(--print);--body:var(--serif);
+  --panel:color-mix(in srgb,var(--print) 8%,var(--paper));
+  --band:color-mix(in srgb,var(--print) 16%,var(--paper))
+}
+:is([data-volume=shigley],[data-binding=shigley],body:has(main[data-volume=shigley])>.study-print){
+  --jacket:#f6a92e;--title:#272b32;--binding:#565558;
+  --plate:#38383b;--line:#fffcf1;--spot:#ffb639;--glint:#98dbf7;
+  --heading:var(--sans);--strong:740;--heading-gap:-.041em;
+  --print:#00658d;--light:#8ddaf7;--vivid:#069fd2;--note:#11475f
+}
+:is([data-volume=stewart],[data-binding=stewart],body:has(main[data-volume=stewart])>.study-print){
+  --jacket:#09295a;--title:#fff;--binding:#0ba8df;
+  --plate:#071e43;--line:#fff;--spot:#ffcd83;--glint:#60d7ff;
+  --heading:var(--sans);--strong:760;--heading-gap:-.044em;
+  --print:#075e9d;--light:#98d6ff;--vivid:#087ec2;--note:#a32a28
+}
+:is([data-volume=giancoli],[data-binding=giancoli],body:has(main[data-volume=giancoli])>.study-print){
+  --jacket:#fffefa;--title:#a52733;--binding:#c92340;
+  --plate:#102c45;--line:#f8f5e7;--spot:#ffb597;--glint:#98d7df;
+  --print:#ad1545;--light:#ff9aad;--vivid:#d52455;--note:#006365;--strong:650
+}
+:is([data-volume=colley],[data-binding=colley],body:has(main[data-volume=colley])>.study-print){
+  --jacket:#264c58;--title:#fffef8;--binding:#ecbd84;
+  --plate:#19414e;--line:#f6f5ed;--spot:#ffdc98;--glint:#76ceec;
+  --print:#006b89;--light:#8adaf3;--vivid:#009cca;--note:#006282;--strong:515
+}
+:is([data-volume=strang],[data-binding=strang],body:has(main[data-volume=strang])>.study-print){
+  --jacket:#fff;--title:#292927;--binding:#145a9b;
+  --plate:#e3f1fa;--spot:#07549a;
+  --print:#085497;--light:#a7d6ff;--vivid:#1e6aaa;--note:#174e7e;--heading-gap:-.022em
+}
+:is([data-volume=kreyszig],[data-binding=kreyszig],body:has(main[data-volume=kreyszig])>.study-print){
+  --jacket:#faf8f4;--title:#513367;--binding:#f6bd1d;
+  --plate:#442956;--line:#fff;--spot:#ffce53;--glint:#bbe1fb;
+  --heading:var(--sans);--strong:545;
+  --print:#006886;--light:#9ed7f4;--vivid:#0996b9;--note:#493061
+}
+:is([data-volume=hibbeler],[data-binding=hibbeler],body:has(main[data-volume=hibbeler])>.study-print){
+  --jacket:#fff;--title:#133c61;--binding:#c53a31;--plate:#edf4f6;
+  --line:#174b70;--glint:#357ca5;--spot:#b32d22;
+  --heading:var(--sans);--strong:500;
+  --print:#005c96;--light:#98d4ff;--vivid:#087bbe;--note:#a52d20
+}
+:is([data-volume=callister],[data-binding=callister],body:has(main[data-volume=callister])>.study-print){
+  --jacket:#312d66;--title:#fff;--binding:#f23c53;
+  --plate:#e2e1f0;--line:#242053;--spot:#c21830;--glint:#866ab2;
+  --heading:var(--sans);--strong:725;
+  --print:#5b377b;--light:#d9beff;--vivid:#e0273b;--note:#ac1b31
+}
+:is([data-volume=nise],[data-binding=nise],body:has(main[data-volume=nise])>.study-print){
+  --jacket:#111215;--title:#eef3f3;--binding:#c3d849;
+  --plate:#151b22;--line:#f2fcff;--spot:#c7e44b;--glint:#80c5f1;
+  --heading:var(--sans);--strong:710;
+  --print:#006694;--light:#9bdcff;--vivid:#1585b9;--note:#075586
+}
+:is([data-volume=white],[data-binding=white],body:has(main[data-volume=white])>.study-print){
+  --jacket:#133c6e;--title:#ffdb90;--binding:#f0c46a;
+  --plate:#092c50;--line:#f9fcff;--spot:#ffce72;--glint:#70c8f9;
+  --print:#a90759;--light:#ffa2ca;--vivid:#cf1976;--note:#a90759;--heading-gap:-.022em
+}
+:is([data-volume=anderson],[data-binding=anderson],body:has(main[data-volume=anderson])>.study-print){
+  --jacket:#fffefb;--title:#121416;--binding:#131517;--glint:#393a39;
+  --print:#282b2b;--light:#ebeae6;--vivid:#36373a;--note:#161819;--heading-gap:-.026em
+}
+:is([data-volume=moran],[data-binding=moran],body:has(main[data-volume=moran])>.study-print){
+  --jacket:#080f13;--title:#fff;--binding:#ffc228;
+  --line:#a4edec;--spot:#ffc228;--glint:#27a8ba;
+  --heading:var(--sans);--strong:405;
+  --print:#006a72;--light:#8ae2e1;--vivid:#00848b;--note:#921e2c
+}
+:is([data-volume=bergman],[data-binding=bergman],body:has(main[data-volume=bergman])>.study-print){
+  --jacket:#32211f;--title:#fff8e9;--binding:#ff6431;
+  --plate:#482923;--spot:#ffb345;--glint:#ff7855;
+  --print:#a7301b;--light:#ffaf94;--vivid:#e04121;--note:#96210c
+}
+:is([data-volume=dowling],[data-binding=dowling],body:has(main[data-volume=dowling])>.study-print){
+  --jacket:#fefeff;--title:#151519;--binding:#1588a7;
+  --plate:#131419;--line:#f1f9fc;--spot:#48cee8;--glint:#62a1cd;
+  --heading:var(--sans);--strong:625;
+  --print:#164962;--light:#a2ddf7;--vivid:#177892;--note:#202429
+}
+
+/* Catalogue edge, with the two inks of the chosen edition. */
+.volume-spine{
+  display:inline-block;width:.51rem;height:1.18em;vertical-align:-.2em;margin-right:.75rem;
+  background:var(--plate);border-block:3px solid var(--binding);box-shadow:inset -2px 0 var(--spot)
+}
+.degree .subject-line{position:relative;padding-inline-start:1.45rem}
+.subject-line .volume-spine{position:absolute;inset:1.23em auto 1.21em 0;margin:0;height:auto}
+.degree .opening-pair>.head-rule{border:0;padding-top:0;gap:.75rem}
+.opening-pair .volume-spine{display:block;width:100%;height:.55rem;border:none;border-inline-start:4.3rem solid var(--binding);box-shadow:none}
+
+main[data-volume]{
+  --oxide:var(--print);--accent:var(--vivid);
+  --wash:color-mix(in srgb,var(--print) 5%,var(--paper));
+  --rule:color-mix(in srgb,var(--ink) 34%,var(--paper));
+  --note-ink:var(--note)
+}
+main[data-volume]>.page{padding-top:clamp(1.5rem,2.5vw,3.25rem)}
+:root[data-theme=dark] main[data-volume]{
+  --print:var(--light);--note-ink:var(--light);--accent:var(--light);
+  --panel:color-mix(in srgb,var(--light) 7%,var(--paper));
+  --band:color-mix(in srgb,var(--light) 14%,var(--paper))
+}
+:root:not([data-theme=dark]):has(main[data-volume]){--paper:#fffefa;--ink:#161919;--gray:#525857}
+main[data-volume] :is(h1,h2,h3,h4){
+  font-family:var(--heading);font-weight:var(--strong);letter-spacing:var(--heading-gap);
+  overflow-wrap:anywhere;hyphens:manual;line-height:1.13
+}
+main[data-volume] h1{font-size:clamp(2.1rem,5vw,4.8rem);max-width:25ch}
+main[data-volume] h2{font-size:clamp(1.65rem,2.5vw,2.45rem)}
+main[data-volume] h3{font-size:clamp(1.35rem,2.14vw,2rem)}
+main[data-volume] :is(.term-line,.ruled-row) strong{font-family:var(--heading);font-size:1.28em;font-weight:max(590,var(--strong));line-height:1.25}
+main[data-volume] .term-list .mono{color:var(--print)}
+main[data-volume] :is(.head-rule,.ruled-row){border-top-color:var(--rule)}
+main[data-volume] .degree-spread>aside.head-rule{border-top:3px solid var(--print)}
+main[data-volume] :is(.degree-spread>.head-rule,.degree-spread>.flow>.head-rule:first-child){border-top-color:var(--print)}
+main[data-volume] .actions{row-gap:.34rem}
+main[data-volume] .eyebrow{color:var(--print);font:650 .83rem/1.4 var(--sans);letter-spacing:.075em}
+main[data-volume] .primary{background:var(--print);border-color:var(--print);color:var(--paper)}
+main[data-volume] .primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+main[data-volume] .reader .week-contents a[aria-current],
+main[data-volume] .degree-spread>aside .mini{color:var(--print)}
+/* A red applied load and an open teal reaction always mean the same thing. */
+main[data-volume] .engineering-plate{--oxide:#ac3019}
+:root[data-theme=dark] main[data-volume] .engineering-plate{--oxide:#ff9a81}
+main[data-volume] .engineering-plate figcaption .mini{color:var(--print);font:700 .85rem/1.45 var(--sans)}
+main[data-volume] .engineering-plate figcaption strong{font-family:var(--heading);font-weight:max(620,var(--strong))}
+main[data-volume] .volume-cover{
+  display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);
+  grid-template-areas:'name plate' 'credit credit';color:var(--title);background:var(--jacket);
+  isolation:isolate;container:cover / inline-size;
+  border-block-start:.42rem solid var(--binding);
+  --inset:clamp(1.2rem,3.2vw,3.45rem)
+}
+.volume-cover>*{min-width:0}
+.volume-name{
+  grid-area:name;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:1.24rem;padding:var(--inset)
+}
+.volume-line{
+  display:flex;flex-wrap:wrap;gap:.38rem 1rem;align-items:center;
+  text-transform:uppercase;font:680 .78rem/1.4 var(--sans);letter-spacing:.12em
+}
+.volume-line span{font-weight:520;letter-spacing:.075em}
+.volume-line span::before{content:"";display:inline-block;width:1.8rem;border-top:1px solid;vertical-align:.32em;margin-right:1rem}
+main[data-volume] .volume-cover h1{
+  font-family:var(--cover-type,var(--heading));
+  font-size:clamp(2.15rem,5.14cqi,5rem);letter-spacing:-.042em;line-height:1.03;
+  font-weight:var(--cover-weight,660);text-wrap:balance;max-width:none;hyphens:manual
+}
+main[data-volume] .volume-cover .volume-question{
+  max-width:46ch;font:440 clamp(1.04rem,1.75cqi,1.38rem)/1.36 var(--serif);text-wrap:pretty;
+  letter-spacing:-.007em;overflow-wrap:anywhere
+}
+.volume-plate{
+  display:grid;place-items:center;grid-area:plate;
+  color:var(--line);background:var(--plate);padding:clamp(.55rem,2.15cqi,2rem)
+}
+.volume-plate svg{width:100%;height:auto;max-width:34rem;overflow:visible}
+.volume-credit{
+  grid-area:credit;display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;
+  color:var(--ink);background:var(--paper);padding:1rem 0;border-bottom:1px solid var(--rule)
+}
+.volume-credit cite{font:590 italic 1.16rem/1.3 var(--serif)}
+.volume-credit>span:first-child{font:685 .77rem/1.4 var(--sans);letter-spacing:.095em;color:var(--print);text-transform:uppercase}
+.volume-credit>span:last-child{font:465 max(.85rem,14px)/1.4 var(--sans);color:var(--gray)}
+main[data-volume=shigley] .volume-cover{--cover-weight:635;border-block-start:0}
+[data-volume=shigley] .volume-name{border-bottom:.62rem solid #2b2d32}
+main[data-volume=shigley] .volume-name h1{font-variant-caps:all-small-caps;letter-spacing:.003em;line-height:.91}
+main[data-volume] .volume-name h1 .volume-part{display:block;font-weight:480;font-size:.59em;line-height:1.19;letter-spacing:-.013em;margin-top:.42em}
+main[data-volume=shigley] .volume-name h1 .volume-part{font-variant-caps:normal;font-weight:485;font-size:.48em;letter-spacing:-.02em}
+main[data-volume=shigley] .volume-name h1>span:first-child{font-variant-caps:normal}
+main[data-volume=shigley] .volume-line{color:#26262a}
+[data-volume=shigley] .volume-plate{border-bottom:.62rem solid #ffad2b}
+main[data-volume=stewart] .volume-cover{border-inline:.46rem solid var(--binding);border-top-width:.82rem}
+[data-volume=stewart] .volume-name{border-block:.72rem solid #10151c}
+[data-volume=stewart] .volume-line{color:#c5ecff}
+main[data-volume=stewart] .volume-name h1{border-bottom:1px solid #00a6db;padding-bottom:.3em;letter-spacing:-.045em}
+[data-volume=stewart] .volume-credit{padding-inline:1rem;border-top:.4rem solid var(--binding)}
+main[data-volume=stewart] [data-subject=calc2] .volume-name h1{text-transform:uppercase;font-weight:570;letter-spacing:.092em;font-size:clamp(1.55rem,4.42cqi,4.42rem)}
+main[data-volume=giancoli] .volume-cover{border-top:1px solid #ac3040}
+main[data-volume=giancoli] .volume-name h1{font-weight:520;letter-spacing:.005em}
+[data-volume=giancoli] .volume-question{color:#192732}
+[data-volume=giancoli] .volume-plate{margin:1rem 1rem 1rem 0}
+main[data-volume=colley] .volume-cover{--cover-weight:520;border-top-width:.19rem}
+[data-volume=colley] .volume-line{color:#ffdda2}
+[data-volume=colley] .volume-plate{border:1px solid #cbe0e2;margin:1.2rem 1.2rem 1.2rem 0}
+main[data-volume=strang] .volume-cover{--cover-weight:725;border-top:2px solid #272929}
+[data-volume=strang] .volume-plate{margin:2rem;padding:.5rem;border-block:1px solid #2562a2}
+[data-volume=strang] .volume-line{color:#145491}
+main[data-volume=kreyszig] .volume-cover{--cover-weight:770;border-block-start:.91rem solid var(--binding)}
+[data-volume=kreyszig] .volume-name{border-bottom:.43rem solid var(--binding)}
+[data-volume=kreyszig] .volume-question{color:#231d27}
+[data-volume=kreyszig] .volume-plate{border-bottom:.43rem solid var(--binding)}
+main[data-volume=hibbeler] .volume-cover{--cover-weight:480;border-block-start:.66rem solid #006dae}
+[data-volume=hibbeler] .volume-line{color:#b12122}
+[data-volume=hibbeler] .volume-plate{border-inline-end:.7rem solid #f5d46d}
+main[data-volume=callister] .volume-cover{--cover-weight:480;border-top:1px solid #292749}
+[data-volume=callister] .volume-name{border-block-end:.63rem solid #ec1b39}
+[data-volume=callister] .volume-line{border-block:1px solid #b5b6da;padding-block:.5rem}
+main[data-volume=nise] .volume-cover{--cover-weight:550;border-block-start:0}
+[data-volume=nise] .volume-line{color:#94d9ef}
+main[data-volume=nise] .volume-name h1{color:var(--binding);border-bottom:1px solid white;padding-bottom:.29em}
+main[data-volume=white] .volume-cover{border:0;--cover-type:var(--sans);--cover-weight:340}
+[data-volume=white] .volume-name{border-block-start:.32rem solid var(--binding)}
+[data-volume=white] :is(.volume-line,.volume-question){color:white}
+main[data-volume=anderson] .volume-cover{border-top:.67rem solid #1b1c1d;--cover-weight:710}
+[data-volume=anderson] .volume-line{letter-spacing:.24em}
+main[data-volume=anderson] .volume-name .volume-question{font-style:italic}
+main[data-volume=moran] .volume-cover{--cover-weight:370;border-top:0}
+[data-volume=moran] .volume-name{border-bottom:.7rem solid #008490}
+[data-volume=moran] .volume-line{color:#ffcf43}
+[data-volume=moran] .volume-plate{border-bottom:.7rem solid #008490}
+main[data-volume=bergman] .volume-cover{--cover-type:var(--sans);--cover-weight:630}
+[data-volume=bergman] .volume-line{color:#ffc993}
+[data-volume=bergman] .volume-plate{margin:1rem 1rem 1rem 0;border-block:1px solid #eb6f41}
+main[data-volume=dowling] .volume-cover{border-top:.61rem solid #141519;--cover-weight:610}
+[data-volume=dowling] .volume-name{border-bottom:.51rem solid #117590}
+main[data-volume=dowling] .volume-name .volume-question{font-style:italic}
+
+@media(max-width:750px){
+  main[data-volume] .volume-cover{grid-template-columns:minmax(0,1fr);grid-template-areas:'name' 'plate' 'credit'}
+  main[data-volume] .volume-cover h1{font-size:clamp(1.78rem,8.7cqi,3rem);hyphens:manual;overflow-wrap:anywhere}
+  .volume-name{gap:.86rem;padding:1.24rem}
+  main[data-volume=stewart] [data-subject=calc2] .volume-name h1{font-size:clamp(1.48rem,7.9cqi,2.85rem)}
+  main[data-volume=shigley] .volume-name h1 .volume-part{font-size:.66em}
+  main[data-volume] .volume-name h1 .volume-part{font-size:.72em}
+  .volume-line{font-size:.72rem;gap:.4rem .68rem}
+  .volume-line span::before{width:1rem;margin-right:.64rem}
+  .volume-credit{gap:.31rem;flex-direction:column;padding-block:.95rem}
+  .volume-credit cite{font-size:1.06rem}
+  main[data-volume] .volume-plate{margin:0;padding:.63rem}
+  .volume-plate svg{width:min(95%,20rem);max-width:100%;max-height:12rem}
+  .volume-name{border-bottom:0}
+  main[data-volume] h1{font-size:clamp(1.95rem,7.65vw,3.2rem)}
+}
+@media(forced-colors:active){
+  main[data-volume] .volume-plate svg *{stroke:CanvasText;fill:none}
+  main[data-volume] .volume-cover{border:1px solid CanvasText}
+}
+@media print{
+  main[data-volume] .volume-cover{background:none;border:0;color:black;break-inside:avoid}
+  .volume-cover .volume-plate{display:none}
+  main[data-volume] .volume-cover{grid-template-columns:auto;grid-template-areas:'name' 'credit'}
+  main[data-volume] .volume-name{padding:.5rem 0;border:0}
+  main[data-volume] .volume-name *{color:black!important}
+}
+
+/* The print portal is a sibling of the app. Keep its measurements, source
+   labels and blank workspace intact. Use ink that also reads in grayscale. */
+@media print{
+  body:has(main[data-volume])>.study-print .study-print-line{border-bottom-color:var(--print)}
+  body:has(main[data-volume])>.study-print :is(.study-print-course,.study-print-line span){color:var(--print)}
+  body:has(main[data-volume])>.study-print .engineering-plate figcaption .mini{color:var(--print)}
+  body:has(main[data-volume])>.study-print h1{color:var(--print)}
+}

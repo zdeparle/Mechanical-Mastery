@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'From a drawing to a process route',
   question:'A near-net blank saves metal. Will it leave enough stock to finish the bearing seat?',
   goals:['Read manufacturing constraints from a functional drawing.','Bound cleanup stock on the least favorable side of a displaced feature.','Price two feasible routes over the required quantity.'],

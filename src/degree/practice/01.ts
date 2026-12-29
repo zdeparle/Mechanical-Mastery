@@ -1,7 +1,9 @@
+import figures from '../figures/practice/01'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Service requirements and incremental costs',
 

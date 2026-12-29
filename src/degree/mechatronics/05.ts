@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Data links, sample age and synchronization',
   question:'A controller receives one complete position packet every millisecond. How fresh is the position it acts on?',
   goals:['Calculate a serial packet’s duration and throughput under explicit framing.','Use synchronized clocks and offset bounds to estimate measurement age.','Compare queue policies when a producer briefly outruns a consumer.'],

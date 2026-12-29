@@ -1,6 +1,8 @@
+import figures from '../figures/practice/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Critical paths, resources and change control',
 

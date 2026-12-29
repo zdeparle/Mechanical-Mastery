@@ -1,7 +1,9 @@
+import figures from '../figures/heat/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Internal flow and thermal development',
   question:'A coolant tube has a constant wall temperature. Why does each additional metre remove less heat than the previous one?',
   goals:['Identify bulk mean temperature from the energy carried by a stream.','Select a convection coefficient that matches regime and wall condition.','Solve the stream balance for prescribed wall temperature or heat flux.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/computing/09'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Vectors, matrices and reactions',
   question:'The solver returns two reaction forces down to six decimals. What would make both numbers meaningless?',
   goals:['Place coefficients and unknowns in a declared order and keep each equation dimensionally consistent.','Solve two coupled equilibrium equations by elimination and check the original balances.','Identify redundant constraints, inconsistent equations and a reaction that an ideal support cannot provide.'],

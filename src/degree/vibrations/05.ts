@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Base motion and isolation',
   question:'A soft mount reduces instrument motion at running speed. Why can the same mount run out of stroke during startup?',
   goals:['Derive the relative and absolute responses to a moving base.','Relate transmitted force to input force for a separate fixed-base problem.','Choose a damping interval that satisfies both resonance and high-frequency isolation requirements.'],

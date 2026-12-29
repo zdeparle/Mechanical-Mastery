@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Statistical control and process capability',
   question:'The latest four bores are all inside tolerance. Why might the process still need investigation?',
   goals:['Build a control check from rational subgroups and a separate baseline.','Distinguish process stability from short-term potential and actual centering.','Decide when a capability number would overstate the evidence.'],

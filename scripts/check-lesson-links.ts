@@ -8,6 +8,9 @@ import {readFileSync} from 'node:fs'
 import {topics} from '../src/degree/topics'
 import {readingId} from '../src/degree/reading-id'
 import {href} from '../src/degree/catalog'
+import {bookPlan} from '../src/degree/books/library'
+import {volumeFor} from '../src/degree/books/volumes'
+import {books,pages} from '../src/degree/books/editions'
 
 const port=Number(process.argv[2]??5275)
 assert(Number.isInteger(port)&&port>0&&port<65536)
@@ -23,10 +26,10 @@ try{
     baseURL:'http://127.0.0.1:'+port,viewport:{width:320,height:740},serviceWorkers:'block',
     reducedMotion:'reduce',javaScriptEnabled
   })
-  // Keep the browser history and math layout cache bounded on long runs.
+  // Give each subject its own desk and bound the math layout cache.
   let interactive:Page|undefined,staticPage:Page|undefined
   for(const [course,week,,,titles,worked,,onPaper] of wanted){
-    if(!interactive||!staticPage||count%42===0){
+    if(!interactive||!staticPage||week==='01'){
       await interactive?.close()
       await staticPage?.close()
       interactive=await open(true)
@@ -38,6 +41,9 @@ try{
       }
     }
     const base=href(course,week)
+    const reading=(await bookPlan(course))[Number(week)-1]
+    assert.equal(reading.week,week,base)
+    const locator=['#'+('ask' in reading?'textbook':readingId(course,week,0)),books[reading.book][0]+' · '+pages(reading)]
     const key=course+'/'+week
     const positions=titles.map((t,i)=>[readingId(course,week,i),t] as const)
     const moved=positions.findIndex(([id],i)=>id!=='idea-'+(i+1))
@@ -98,9 +104,22 @@ try{
               findings.push(s.id+' inaccessible equation')
           }
         }
-        return {readings,menu,findings}
+        const running=document.querySelector('.chapter-running a')
+        const source=[running?.getAttribute('href'),running?.textContent]
+        const volume=document.querySelector('main[data-volume]')?.getAttribute('data-volume')
+        const sections=entries.map(s=>s.querySelector('h2')?.getAttribute('data-section'))
+        const labels=samples.map(s=>s.querySelector('.worked-label')?.textContent)
+        for(const f of document.querySelectorAll('.engineering-plate')){
+          if(!f.querySelector('[role="img"][aria-label]')||!f.querySelector('.plate-paper[tabindex="0"]')||!f.querySelector('summary'))
+            findings.push('diagram '+f.querySelector('strong')?.textContent)
+        }
+        return {readings,menu,findings,volume,sections,source,labels}
       })
       await exampleDetails.evaluateAll(nodes=>nodes.forEach(n=>{(n as HTMLDetailsElement).open=false}))
+      assert.equal(data.volume,volumeFor(course),url+' companion text')
+      assert.deepEqual(data.source,locator,url+' assigned pages')
+      assert.deepEqual(data.sections,titles.map((_,i)=>Number(week)+'.'+(i+1)),url+' section order')
+      assert.deepEqual(data.labels,worked.map((_,i)=>'Example '+(i+1)),url+' example order')
       if(!data.readings.length)console.log(url,'page stopped',issues.slice(-3),(await p.locator('body').innerText()).slice(0,120))
       assert.deepEqual(data.readings,positions,url+' '+(live?'interactive':'static'))
       if(live){
@@ -116,7 +135,11 @@ try{
     try{
       await check(interactive)
       await check(staticPage)
-    }catch(cause){throw new Error('Reader check failed for '+url,{cause})}
+    }catch(cause){
+      const content=await interactive.locator('body').innerText({timeout:2000}).catch(()=>'')
+      console.log('Reader stopped at',interactive.url(),content.slice(0,240),issues.slice(-3))
+      throw new Error('Reader check failed for '+url,{cause})
+    }
     for(const [id,title] of positions)assert.equal(addresses[key][Number(id.slice(5))-1],title,key)
     if(moved>=0){
       const original='idea-'+(moved+1)

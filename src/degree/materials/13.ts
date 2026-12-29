@@ -1,7 +1,9 @@
+import figures from '../figures/materials/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Directional stiffness of composites',
   question:'Two strips cut at right angles from the same panel have identical mass. Why can their extension under the same pull differ by a factor of ten?',
   goals:['Translate mass fractions into the volume fractions needed for stiffness.','Derive parallel and series estimates from force balance and compatibility.','Identify when a unidirectional coupon is a poor model for an assembled part.'],

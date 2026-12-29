@@ -1,7 +1,9 @@
+import figures from '../figures/energy/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Select a district energy system',
   question:'A campus has a long heating season and a short steam peak. What evidence would justify taking the old boiler out of service?',
   goals:['Compare alternatives against a common set of thermal services and load bins.','Identify a capacity or temperature constraint that annual totals conceal.','Find the operating threshold at which a recommendation changes and propose a field test.'],

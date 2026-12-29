@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Changes of variables and Jacobians',
 

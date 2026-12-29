@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Joint distributions and propagation of uncertainty',
 

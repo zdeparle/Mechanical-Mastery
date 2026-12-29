@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Forced response, resonance and superposition',
 

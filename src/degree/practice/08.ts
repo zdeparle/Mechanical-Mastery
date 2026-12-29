@@ -1,6 +1,8 @@
+import figures from '../figures/practice/08'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Replacement timing and economic service life',
 

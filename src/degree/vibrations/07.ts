@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Impulse, step and shock response',
   question:'Two force pulses deliver the same impulse. Why can one leave almost no residual vibration while the other excites a large response?',
   goals:['Construct an impulse response from an initial velocity jump.','Use superposition and convolution for a step or finite force record.','Compare the peak travel during a pulse with the free amplitude after it ends.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Moles, formulas and dimensional reasoning',
   question:'A filter catches 5.00 g of scale. How much calcium left the water, and which part of that answer depends on identifying the scale?',
   goals:['Distinguish mass, amount and number of entities.','Use a formula to convert between compound and element inventories.','Carry composition and purity through a mass balance.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/materials/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Crystal directions, planes and diffraction',
   question:'An X-ray peak moves to a smaller angle after processing. Did the spacing between planes increase, and is that enough to establish a tensile stress?',
   goals:['Distinguish a lattice direction from a family of parallel planes.','Compute cubic interplanar spacings and interpret a diffraction angle.','Separate a change in measured spacing from a conclusion about its cause.'],

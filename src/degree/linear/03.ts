@@ -1,6 +1,8 @@
+import figures from '../figures/linear/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Linear maps and matrix products',
 

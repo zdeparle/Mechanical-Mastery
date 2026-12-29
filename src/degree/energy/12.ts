@@ -1,7 +1,9 @@
+import figures from '../figures/energy/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Thermal storage and dispatch',
   question:'Can a tank with enough stored energy for a full afternoon still leave the cooling plant short at noon?',
   goals:['Estimate usable energy for sensible and latent heat stores.','Apply charge, hold and discharge losses exactly once.','Construct a feasible dispatch that respects capacity and rate limits.'],

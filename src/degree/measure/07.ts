@@ -1,6 +1,8 @@
+import figures from '../figures/measure/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Spectral measurements and window corrections',
 

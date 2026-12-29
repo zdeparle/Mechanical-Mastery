@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Dimensions, limits and tolerance chains',
   question:'Every part is inside its drawing limits. Why can the camera still bind when the cover is tightened?',
   goals:['Write a size as upper and lower limits and distinguish tolerance width from a plus-or-minus allowance.','Construct a signed dimension loop and evaluate the worst combinations.','Choose a baseline or chain that protects a functional distance and avoid redundant control.'],

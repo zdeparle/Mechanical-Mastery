@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Optimization and independent verification',
 

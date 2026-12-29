@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Quadrature and adaptive error estimates',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Impulse response and convolution',
 

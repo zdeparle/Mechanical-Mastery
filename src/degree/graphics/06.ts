@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Shaft and hole fits',
   question:'The pin enters the fixture at the start of a shift and jams after warm-up. How far can the diameter limits explain what happened?',
   goals:['Classify a fit using extreme hole and shaft sizes.','Distinguish diametral clearance from radial gap and allowable center displacement.','Estimate the influence of unequal temperatures and identify effects a size-only calculation leaves open.'],

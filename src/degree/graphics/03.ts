@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Section views and internal features',
   question:'A screw sits 0.4 mm proud of a counterbore. Which dimensions can a section reveal that the plan view hides?',
   goals:['Select a cutting plane and track the direction of sight.','Distinguish material in the cut plane from cavities and edges behind the plane.','Recover a recess depth, shoulder thickness and remaining wall from a section.'],

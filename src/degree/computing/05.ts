@@ -1,7 +1,9 @@
+import figures from '../figures/computing/05'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Functions with a contract',
   question:'A motor sizing function gives a plausible torque in two reports. Why does only one agree with the test stand?',
   goals:['Specify input units, admissible domains and an output before writing a function.','Use a return value in a second calculation and detect accidental dependence on outside state.','Build tests at a known point, a boundary and a forbidden input.'],

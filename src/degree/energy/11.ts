@@ -1,7 +1,9 @@
+import figures from '../figures/energy/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Moist air, coils and ventilation loads',
   question:'Why can two streams of air at the same temperature place very different loads on a cooling coil?',
   goals:['Convert partial pressure to humidity ratio at a specified total pressure.','Mix two streams on a dry-air basis and check saturation.','Account for the mass and enthalpy that leave through a drain.'],

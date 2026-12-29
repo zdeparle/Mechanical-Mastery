@@ -1,7 +1,9 @@
+import figures from '../figures/heat/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Extended surfaces and heat sinks',
   question:'A long aluminum fin looks like extra cooling area. How much of that area operates near the base temperature?',
   goals:['Derive the one-dimensional fin equation from a slice balance.','Compute the heat rate and efficiency of a straight fin with an insulated tip.','Account for displaced base area and compare two fin designs.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/aero/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Defend a low-speed test envelope',
   question:'Two tunnels give the same lift coefficient at cruise. Which other points can a designer safely read from the plot?',
   goals:['Reduce balance records with a drifting zero.','Bound the effect of incidence and scale errors on a coefficient.','State which test conditions support a design claim and which need another run.'],

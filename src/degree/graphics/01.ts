@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/01'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'The design brief and the load path',
   question:'The camera is sharp on a bench and blurry on the rail. What would you put on a drawing before asking a machinist to make a stiffer mount?',
   goals:['Translate a request into a quantity, a limit, a load case and a verification method.','Sketch the contacts and distinguish forces, lever arms and available space.','Separate a component requirement from a claim about the assembled system.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Transient integration and experimental checks',
   question:'A simulation runs without blowing up, but its predicted peaks drift away from the measurement. Is that damping, a time-step error or an instrument delay?',
   goals:['Derive a central-difference recurrence and initialize it from a physical state.','Distinguish numerical stability from phase accuracy in a free-motion benchmark.','Design an independent measurement check with known units, sensor loading and timing uncertainty.'],

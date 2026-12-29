@@ -1,8 +1,10 @@
+import figures from '../figures/computing/08'
 import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Floating-point arithmetic and tests',
   question:'Two ways of calculating a thin ring’s area agree on paper. Why might the code return zero for only one of them?',
   goals:['Explain how finite precision changes addition, equality and subtraction.','Choose a comparison tolerance with the correct units and test it near zero.','Use algebra and independent checks to avoid cancellation.'],

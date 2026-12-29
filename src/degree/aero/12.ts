@@ -1,7 +1,9 @@
+import figures from '../figures/aero/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Drag polars, power and glide',
   question:'Why does the speed for the longest glide differ from the speed for the longest time aloft?',
   goals:['Fit a parabolic drag model from measurements on a restricted range.','Derive separate minimum-drag and minimum-power conditions.','Check whether a mathematical optimum lies inside the observed lift range.'],

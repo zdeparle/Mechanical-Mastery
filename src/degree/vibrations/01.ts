@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Build a model about equilibrium',
   question:'A suspended carriage carries a heavy cable drum. Which mass and stiffness actually enter its vibration frequency?',
   goals:['Linearize a restoring force around the loaded equilibrium.','Refer distributed inertia and multiple springs to a single chosen coordinate.','Identify when a one-coordinate vibration model will miss a measurable response.'],

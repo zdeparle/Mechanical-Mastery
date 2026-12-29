@@ -1,7 +1,9 @@
+import figures from '../figures/aero/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Wake surveys and drag estimates',
   question:'Can a row of velocity probes downstream of a model tell whether its drag balance has a zero offset?',
   goals:['Derive the two-dimensional wake momentum deficit using a matching mass flow.','Include a measured residual static pressure difference where required.','Select a traverse width and quadrature rule and compare with a separate balance.'],

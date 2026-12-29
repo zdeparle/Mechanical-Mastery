@@ -1,7 +1,9 @@
+import figures from '../figures/materials/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Property data and a load-bearing tie',
   question:'A steel tie is too heavy. Would an aluminum tie of the same length be lighter if it had to stretch by exactly as little?',
   goals:['Read a property table with its specimen condition and loading direction.','Convert strength and stiffness requirements to minimum areas.','Derive a material ranking for one active constraint and test where it breaks down.'],

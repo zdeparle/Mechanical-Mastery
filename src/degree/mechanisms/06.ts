@@ -1,7 +1,9 @@
+import figures from '../figures/mechanisms/06'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Compound and planetary trains',
   question:'A planetary carrier turns slowly even while the sun runs fast. Which shaft supplies power and which shaft absorbs it?',
   goals:['Combine signed stage ratios and distinguish a compound shaft from a simple idler.','Use carrier-relative velocities to solve a planetary train with one or two prescribed inputs.','Reconcile steady external torques with signed power at every port.'],

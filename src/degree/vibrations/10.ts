@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Modal forcing and sensor placement',
   question:'An accelerometer shows no peak at a predicted mode. Did the force miss the mode, did the sensor miss it, or is the model wrong?',
   goals:['Project a physical forcing pattern into modal coordinates.','Reconstruct a specified sensor output from complex modal responses.','Test whether a classical damping approximation permits independent single-mode calculations.'],

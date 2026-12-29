@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Slider-crank motion and force transmission',
   question:'A longer connecting rod reduces side thrust in a pump. Which other changes follow even when the stroke stays fixed?',
   goals:['Compute exact slider motion for an in-line or offset guide.','Use the input derivative to translate an axial load into crank torque.','Estimate guide thrust and inertial force without interpreting a dead center as unlimited useful force.'],

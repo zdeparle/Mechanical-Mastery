@@ -1,6 +1,8 @@
+import figures from '../figures/linear/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Matrix inverses and pivoted LU',
 

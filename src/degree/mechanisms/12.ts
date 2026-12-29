@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Bearing arrangements and equivalent loads',
   question:'A shaft must carry radial load, locate a gear axially and grow as it warms. Where can the thermal movement go?',
   goals:['Select a locating and floating arrangement with a complete axial load path.','Calculate radial and axial loads on each bearing from shaft equilibrium.','Use supplied catalog-style factors to distinguish dynamic and static equivalent loads.'],

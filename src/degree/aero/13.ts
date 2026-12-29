@@ -1,7 +1,9 @@
+import figures from '../figures/aero/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Longitudinal trim and static stability',
   question:'A glider on a balance shows zero pitching moment. If its nose is raised slightly, which way will the aerodynamic moment act?',
   goals:['Distinguish a zero moment from a restoring slope.','Transfer a moment curve between two chordwise reference points.','Estimate a stick-fixed neutral point and the effect of a change in loading.'],

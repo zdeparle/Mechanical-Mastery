@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'System reliability and shared causes',
   question:'A second actuator greatly improves the component calculation. Why might it barely change the probability of completing the mission?',
   goals:['Translate a mission definition into series, parallel and voting conditions.','Condition on a shared failure event without counting it twice.','Distinguish competing causes of first failure from availability after repair.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Surfaces, limits and partial derivatives',
 

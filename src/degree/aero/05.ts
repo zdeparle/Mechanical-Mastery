@@ -1,7 +1,9 @@
+import figures from '../figures/aero/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Circulation and the trailing edge condition',
   question:'If many velocity fields satisfy the same impermeable boundary, what selects the lift on a sharp-edged airfoil?',
   goals:['Distinguish circulation around an excluded body from local fluid rotation.','Integrate the cylinder pressure field to obtain lift per unit span.','Explain the added condition that selects circulation for attached flow from a sharp trailing edge.'],

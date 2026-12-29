@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Flow, yield and production cost',
   question:'A costly machine sits idle while orders ship late. Where does one extra production hour help?',
   goals:['Convert station capacities to a common good-output basis.','Apply Little’s law with a consistent population and boundary.','Charge scrap, rework and fixed costs to accepted output.'],

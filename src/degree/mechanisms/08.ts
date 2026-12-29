@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Belts, friction drives and screws',
   question:'A belt-driven screw moves a carriage. How much shaft load comes from transmitting power, and how much comes from maintaining traction?',
   goals:['Calculate a belt tension range from torque, wrap and friction.','Compare traction limits with bearing load in belt and friction drives.','Derive raising and lowering torque for a square thread and test sensitivity to friction.'],

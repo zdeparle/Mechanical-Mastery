@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Second-order systems and free vibration',
 

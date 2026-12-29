@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Electric flux, Gauss’s law and shielding',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Fourier coefficients and half-range expansions',
 

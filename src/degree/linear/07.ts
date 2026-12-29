@@ -1,6 +1,8 @@
+import figures from '../figures/linear/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Determinants and oriented volume',
 

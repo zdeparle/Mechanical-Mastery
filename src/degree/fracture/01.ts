@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/01'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Evidence, timelines and competing hypotheses',
   question:'A drive trips and a broken link is found afterward. Did an overload break the link, or did the broken link cause the trip?',
   goals:['Write a failure statement tied to an observed loss of function.','Align logs with uncertain timing and bound the true exposure.','Choose a discriminating test without destroying the evidence needed for another hypothesis.'],

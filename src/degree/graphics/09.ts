@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/09'
 import {discrete,reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Parametric sketch constraints',
   question:'A hole looks centered today. When the plate grows by 20 mm, which constraint keeps it centered tomorrow?',
   goals:['Count independent scalar freedoms in a planar sketch.','Distinguish a driving dimension, a geometric relation and a measured reference.','Test whether changing a parameter preserves the functional intent and the desired solution branch.'],

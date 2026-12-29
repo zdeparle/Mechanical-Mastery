@@ -4,6 +4,7 @@ import {Back,Tag,Action,Fold} from '../ui/base'
 import {Link} from '../core/route'
 import {useSaved,useVault,useMedia} from '../core/vault'
 import {Equation} from '../ui/formula'
+import {WeekHeading} from './books/Opening'
 import {Seminar} from './books/Seminar'
 import type {ReadingCheck} from './books/editions'
 import {readingId} from './reading-id'
@@ -256,9 +257,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
   return <article className="page flow degree reader">
     <div className="stack">
       <Back href={href(row.course)}>{course.title}</Back>
-      <Tag>Term {course.term} / Week {row.id}</Tag>
-      <h1>{u.title}</h1>
-      <p className="lead">{u.question}</p>
+      <WeekHeading course={course} unit={u} check={check}/>
       <div className="actions"><Link href="#problems">Go to problems</Link>{formula&&<Link href="#derive">Derive a formula</Link>}{row.id==='01'&&<Link href={entryPath(course.id)}>Check prerequisites</Link>}{study&&<Link href={labUrl(study)}>Data investigation</Link>}{extended&&<Link href={caseUrl(extended)}>Extended problem</Link>}{isDesign(row.course)&&<Link href={fromLesson(row.course,row.id)}>Senior design notebook</Link>}<Worksheet course={course} week={u}/><Link href={termUrl(course.term,Number(row.id))}>Week {row.id} timetable</Link><Link href={recordPath(course.id)}>Course record</Link></div>
     </div>
     <div className="degree-spread">
@@ -273,7 +272,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
         </section>
         {u.sections.map(({title,steps},i)=><section key={title} id={readingId(row.course,row.id,i)} className="stack">
           {i===0&&u.drive&&<Tag>Machine design · Shigley’s</Tag>}
-          <h2>{title}</h2>
+          <h2 data-section={Number(row.id)+'.'+(i+1)}>{title}</h2>
           {i===0&&<DesignReading unit={u} live/>}
           <Diagram item={u.figures?.[`section-${i+1}`]} folio={'Fig. '+row.id+'.'+(i+1)}/>
           <Steps rows={steps}/>
@@ -284,7 +283,7 @@ export function WeekReader({row,unit:u,formula,check}:{row:WeekEntry,unit:Week,f
           <h2>Worked examples</h2>
           {u.worked.map((ex,i)=><section key={ex.title} id={'example-'+(i+1)} className="head-rule stack">
             <div className="stack" id={guided?.example===i+1?exampleId(guided.example):undefined}>
-              <Tag>Example {i+1}</Tag>
+              <span className="worked-label">Example {i+1}</span>
               <h3>{ex.title}</h3><p>{ex.prompt}</p>
               <Diagram item={u.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
               {guided?.example===i+1&&<Guide item={guided} example={ex}/>}

@@ -1,7 +1,9 @@
+import figures from '../figures/energy/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Network losses, pumping and plant optimization',
   question:'If the plant supplies the same heat with half the water flow, when will electrical pumping demand fall to one eighth?',
   goals:['Relate the required circulation rate to the useful supply and return temperatures.','Find pump power at an operating point and examine the cubic scaling assumption.','Select an operating condition after counting pipe losses and heat-source performance.'],

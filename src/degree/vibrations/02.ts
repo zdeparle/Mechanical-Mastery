@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Free motion and damping regimes',
   question:'Two dampers both prevent repeated oscillation. Which one limits the first excursion, and which leaves the smaller displacement later?',
   goals:['Classify the free response from the characteristic roots.','Use initial displacement and velocity to reconstruct the motion in all three damping regimes.','Distinguish an envelope bound from a sampled displacement or a true peak.'],

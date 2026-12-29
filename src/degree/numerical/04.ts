@@ -1,7 +1,9 @@
+import figures from '../figures/numerical/04'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Bracketing roots and fixed-point convergence',
 

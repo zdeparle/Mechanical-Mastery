@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Floating-point error and conditioning',
 

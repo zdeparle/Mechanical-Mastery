@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Paired trials, independent groups and proportions',
 

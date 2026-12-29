@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Loop balances, meter loading and RC transients',
 

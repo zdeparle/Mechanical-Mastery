@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Linear regression and prediction',
 

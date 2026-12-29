@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/14'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Randomized experiments, blocking and interactions',
 

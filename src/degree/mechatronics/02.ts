@@ -1,7 +1,9 @@
+import figures from '../figures/mechatronics/02'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Timers, interrupts and digital inputs',
   question:'An input changes before the control deadline. Why does the firmware sometimes respond one cycle late?',
   goals:['Map a peripheral clock through a prescaler and inclusive timer limit.','Compute a worst-case completion time including blocking and preemption.','Replay a debounced input and bound the delay to recognition.'],

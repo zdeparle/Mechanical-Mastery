@@ -1,6 +1,8 @@
+import figures from '../figures/linear/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Span and linear independence',
 

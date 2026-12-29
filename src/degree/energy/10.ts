@@ -1,7 +1,9 @@
+import figures from '../figures/energy/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Heat pump capacity and seasonal performance',
   question:'Two houses use the same heat pump. Why might one draw twice as much electricity for each unit of heat delivered?',
   goals:['Find the crossing of a building load line and a capacity map.','Calculate supplemental heat and seasonal electricity from temperature bins.','Separate a standardized equipment rating from a site prediction.'],

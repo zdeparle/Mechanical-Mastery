@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/14'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Release a camera fixture',
   question:'Could a second team make this fixture, mount the camera and explain exactly which requirements it has verified?',
   goals:['Connect a design requirement to its controlling features, evidence and remaining uncertainty.','Check size, location, service access and motion together at limiting configurations.','Prepare an auditable release recommendation with a specific disposition for each unresolved requirement.'],

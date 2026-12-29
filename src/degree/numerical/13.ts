@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/13'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Diffusion and conservation on a grid',
 

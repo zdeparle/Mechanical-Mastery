@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Motor current, speed and mechanical power',
   question:'Why can a drive produce the requested force near rest but miss it at speed?',
   goals:['Couple the electrical and mechanical balances of a permanent-magnet DC motor.','Intersect voltage and current limits to find a feasible torque bound.','Audit the direction of power flow including magnetic and mechanical storage.'],

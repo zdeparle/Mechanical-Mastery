@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Quadrature encoders and position references',
   question:'The encoder channels jump from 00 to 11. Can software still know how far the stage moved?',
   goals:['Decode a signed quadrature record and distinguish cycles from edges.','Recover signed increments across a wrapping hardware register under a speed bound.','Select an estimator for sparse motion and flag ambiguous records.'],

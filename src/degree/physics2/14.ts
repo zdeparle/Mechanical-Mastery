@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Diffraction and optical encoder resolution',
 

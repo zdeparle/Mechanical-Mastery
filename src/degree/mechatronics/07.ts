@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'PWM drives, current ripple and braking',
   question:'Two drives report fifty percent duty. Why does one motor turn while the other holds nearly zero average voltage?',
   goals:['Distinguish two switched terminal-voltage conventions at equal duty.','Predict mean current and peak ripple from a periodic electrical model.','Track braking energy to the DC link and identify missing sink information.'],

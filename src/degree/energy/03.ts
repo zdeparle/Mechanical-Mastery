@@ -1,8 +1,10 @@
+import figures from '../figures/energy/03'
 import {withWords} from '../unitWords'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Exergy and the cost of irreversibility',
   question:'A plant discards equal rates of heat through a warm water pipe and a hot exhaust stack. Which stream offers more opportunity to recover work?',
   goals:['Define a reference environment and calculate physical flow exergy.','Locate destroyed work potential from entropy generation.','Distinguish heat from a reservoir from heat recovered as a stream cools.'],

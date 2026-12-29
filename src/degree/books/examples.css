@@ -1,0 +1,163 @@
+/* Generous book type for derivations and problem statements. Keep controls,
+   input labels, code, numerical results and index entries in their UI faces. */
+main[data-volume] :is(.reader,.static-course) :is(
+  .steps-reading>div>p,[id^=example-]>.stack>p,[id^=problem-]>p,
+  .book-exercise>.stack-tight>p,.book-answer>p,#assignment>p,
+  [id^=example-]>details>p
+):not(.mini,.caption,.past-answer){
+  font:425 clamp(1.16rem,1.31vw,1.31rem)/1.53 var(--body);
+  letter-spacing:-.004em;max-width:69ch;text-wrap:pretty
+}
+main[data-volume] .reader .degree-spread>.flow{gap:clamp(1.9rem,3vw,3.8rem)}
+main[data-volume] :is(.reader,.static-course) [id^=example-]>.stack{gap:.72rem}
+main[data-volume] :is(.reader,.static-course) .steps-reading{gap:.98rem}
+main[data-volume] .steps-reading .equation{
+  max-width:100%;min-width:0;overflow-x:auto;padding:.43em .85em;
+  min-height:3.25rem;align-content:center
+}
+main[data-volume] .steps-reading .equation .katex-display{margin:.33em auto}
+main[data-volume] .steps-reading .equation math[display=block]{margin:.7em auto;font-size:1.15em}
+main[data-volume] .book-locator{border-inline-start:3px solid var(--print)}
+main[data-volume] .book-locator .mini{color:var(--print)}
+main[data-volume] .worked-label{
+  display:inline-block;align-self:flex-start;color:var(--print);
+  font:715 .95rem/1.25 var(--sans);letter-spacing:.045em;text-transform:uppercase
+}
+main[data-volume] #examples>section{
+  --edge:clamp(.85rem,2.02vw,1.65rem);
+  min-width:0;overflow-wrap:anywhere;border-color:var(--print);
+  break-inside:auto
+}
+main[data-volume] #examples>section>details{
+  min-width:0;border-top:1px solid var(--rule)
+}
+main[data-volume] #examples>section>details>summary{
+  font:645 1rem/1.36 var(--sans);padding-block:.83rem;color:var(--print)
+}
+main[data-volume] #examples>section>details>summary:hover{text-decoration:underline;text-underline-offset:.19em}
+main[data-volume] #examples>section>details[open]{padding-block-end:1rem}
+main[data-volume] #problems>section[id^=problem-]>h3{font:700 1.2rem/1.27 var(--heading);letter-spacing:.001em;color:var(--print)}
+main[data-volume] #problems>section[id^=problem-]>.sheet{background:var(--panel)}
+main[data-volume] .static-course .equation,
+main[data-volume] :is(.reader,.static-course) :is(section,details,.stack-tight){min-width:0;overflow-wrap:anywhere}
+main[data-volume] [role=alert]{color:#a12719}
+:root[data-theme=dark] main[data-volume] [role=alert]{color:#ff9b87}
+main[data-volume=shigley] #examples>section{
+  border:0;background:var(--panel);padding:0 var(--edge);border-inline-start:1px solid var(--print);
+  border-block-end:1px solid var(--print)
+}
+main[data-volume=shigley] .worked-label{
+  margin-inline:calc(-1 * var(--edge));padding:.6em var(--edge);
+  align-self:stretch;background:var(--band);color:var(--ink);
+  border-block:1.5px solid var(--print);font-weight:750
+}
+main[data-volume=shigley] #examples>section>.stack>h3{font-size:clamp(1.36rem,1.8vw,1.8rem);letter-spacing:-.02em}
+main[data-volume=shigley] #examples .inkline{border-left-color:var(--print)}
+main[data-volume=shigley] .book-locator{background:var(--panel);padding:1.26rem;border-top:1px solid var(--print)}
+main[data-volume=stewart] #examples>section{border:0;padding-top:.13rem}
+main[data-volume=stewart] #examples>section>details>summary{letter-spacing:.04em;font-size:.88rem;text-transform:uppercase}
+main[data-volume=stewart] [id^=idea-]>.steps-reading>div:last-child>.equation,
+main[data-volume=stewart] #examples>section>details>.inkline{border:1px solid var(--note-ink);padding:.85rem 1rem}
+main[data-volume=stewart] .engineering-plate figcaption :is(strong,.mini){color:var(--ink);font-family:var(--sans)}
+main[data-volume=stewart] .engineering-plate figcaption .mini{text-transform:uppercase}
+main[data-volume=giancoli] #examples>section{
+  border:0;border-inline-start:2px solid var(--note-ink);
+  padding:0 0 0 var(--edge)
+}
+main[data-volume=giancoli] .worked-label{
+  border:1px solid var(--note-ink);background:color-mix(in srgb,var(--note-ink) 10%,var(--paper));color:var(--ink);
+  margin-left:calc(-1 * var(--edge));padding:.26em .82em
+}
+main[data-volume=giancoli] #examples>section>details>summary,
+main[data-volume=giancoli] #examples>section .inkline{color:var(--note-ink)}
+main[data-volume=giancoli] #textbook h3{color:var(--print)}
+main[data-volume=colley] :is(.steps-reading .equation,#examples>section){
+  background:var(--panel);border-block-start:2px solid var(--print);border-block-end:1px solid var(--print)
+}
+main[data-volume=colley] #examples>section{padding:var(--edge) var(--edge) 0}
+main[data-volume=colley] .worked-label{font-weight:635;letter-spacing:.1em}
+main[data-volume=colley] #examples>section .equation{border:0}
+main[data-volume=strang] .steps-reading .equation{border-block:.5rem solid var(--band);border-inline:clamp(.5rem,2vw,2.22rem) solid var(--band);background:var(--paper)}
+main[data-volume=strang] #examples>section{border:0;padding-top:0}
+main[data-volume=strang] .worked-label{font:730 1.07rem/1.3 var(--sans);text-transform:none;letter-spacing:0}
+main[data-volume=strang] #examples>section>.stack h3{font:590 italic clamp(1.34rem,2.1vw,1.94rem)/1.22 var(--serif);letter-spacing:-.022em}
+main[data-volume=kreyszig] #examples>section{border-top:none;padding-top:0}
+main[data-volume=kreyszig] .worked-label{
+  letter-spacing:.19em;display:flex;align-items:center;gap:.7em;font-weight:690;font-size:.89rem
+}
+main[data-volume=kreyszig] .worked-label::before{
+  content:"";width:3em;height:9px;
+  background:repeating-linear-gradient(currentColor 0 1px,transparent 1px 4px)
+}
+main:is([data-volume=kreyszig],[data-volume=hibbeler]) .steps-reading .equation{background:var(--panel)}
+main[data-volume=hibbeler] .steps-reading .equation{border:1px solid var(--print)}
+main[data-volume=hibbeler] #examples>section{border-top:2px solid var(--print)}
+main[data-volume=hibbeler] .worked-label{color:var(--note-ink);letter-spacing:.12em}
+main[data-volume=hibbeler] #examples>section>details>summary{font-family:var(--serif);font-size:1.12rem}
+main[data-volume=callister] .steps-reading .equation{background:color-mix(in srgb,#c6a34d 14%,var(--paper))}
+main[data-volume=callister] #examples>section{border-top:0;padding-top:.38rem}
+main[data-volume=callister] .worked-label{
+  align-self:stretch;border-bottom:1.5px solid #2196b6;padding-block-end:.4em;
+  color:#02558e;letter-spacing:.01em
+}
+:root[data-theme=dark] main[data-volume=callister] .worked-label{color:#96d2fa}
+main[data-volume=callister] #examples>section>.stack h3{color:var(--note-ink);font-size:clamp(1.28rem,2vw,1.7rem)}
+main[data-volume=callister] #examples>section>details>summary{color:var(--note-ink);font-style:italic}
+main[data-volume=nise] #examples>section{
+  padding:0 var(--edge);border:1px solid var(--print);border-block-start:0
+}
+main[data-volume=nise] .worked-label{
+  margin-inline-start:calc(-1 * var(--edge));color:var(--paper);background:var(--print);
+  font-size:.96rem;text-transform:none;letter-spacing:.01em;padding:.4rem var(--edge)
+}
+main[data-volume=nise] #examples>section>.stack h3{color:var(--print)}
+main[data-volume=white] #examples>section{
+  background:var(--panel);border-block:2px solid var(--print);
+  padding:0 var(--edge)
+}
+main[data-volume=white] .worked-label{
+  align-self:stretch;border-block-end:1px solid currentColor;margin-inline:calc(-1 * var(--edge));
+  font:680 1.05rem/1.25 var(--serif);letter-spacing:.035em;padding:.47em var(--edge)
+}
+main[data-volume=white] .steps-reading .equation{background:var(--panel);border-block:1px solid var(--print)}
+main[data-volume=white] #examples .steps-reading .equation{background:var(--paper)}
+main[data-volume=anderson] #examples>section{border-top:2px solid}
+main[data-volume=anderson] .worked-label{font:700 .95rem/1.45 var(--serif);letter-spacing:.19em}
+main[data-volume=anderson] #examples>section>.stack h3{font-style:italic}
+main[data-volume=moran] #examples>section{
+  padding:0 0 0 var(--edge);border:0;border-left:1.5px solid;border-bottom:1px solid
+}
+main[data-volume=moran] .worked-label{color:var(--note-ink);font-weight:735;letter-spacing:.09em}
+main[data-volume=moran] #examples>section>.stack h3{
+  border-bottom:1px solid;border-color:var(--ink);font-size:clamp(1.28rem,1.9vw,1.76rem);
+  color:var(--note-ink);padding-bottom:.5rem;font-weight:520
+}
+main[data-volume=moran] .engineering-plate figcaption .mini{color:var(--paper);background:var(--print);padding:.19em .45em}
+main[data-volume=bergman] .steps-reading .equation{background:color-mix(in srgb,#ef7745 16%,var(--paper))}
+main[data-volume=bergman] #examples>section{border:0;padding-top:0}
+main[data-volume=bergman] .worked-label{
+  padding:.13em .65em .26em .36em;border-left:.28rem solid var(--vivid);border-bottom:2px solid var(--ink);
+  font:695 1.05rem/1.24 var(--serif);letter-spacing:.085em;color:var(--ink)
+}
+main[data-volume=dowling] #examples>section{border-block:1px solid;padding-block:1rem}
+main[data-volume=dowling] .worked-label{font-size:.87rem;color:var(--ink)}
+main[data-volume=dowling] #examples>section>.stack h3{font:630 1.65rem/1.2 var(--serif)}
+:root[data-read=true] main[data-volume] :is(.reader,.static-course) :is(.steps-reading>div>p,[id^=problem-]>p,[id^=example-]>.stack>p,.book-exercise p,#assignment>p){
+  max-width:52ch;font-size:1.32rem;line-height:1.65
+}
+@media(max-width:540px){
+  main[data-volume] #examples>section{--edge:.82rem}
+  main[data-volume] .steps-reading .equation{padding-inline:.44em}
+  main[data-volume] #examples>section>details>summary{font-size:.96rem}
+}
+@media(forced-colors:active){
+  main[data-volume] :is(.chapter-mark,.chapter-name,.worked-label){border:1px solid CanvasText}
+}
+@media print{
+  main[data-volume] :is(.chapter-leaf,.chapter-mark,.chapter-name,.chapter-running,.worked-label,.lead),
+  main[data-volume] :is(.chapter-leaf,.chapter-mark,.chapter-name,.chapter-running,.worked-label,.lead) *{
+    color:black!important;background:none!important;border-color:#333!important
+  }
+  main[data-volume] .chapter-leaf{break-inside:avoid}
+  main[data-volume] .worked-label{break-after:avoid}
+}

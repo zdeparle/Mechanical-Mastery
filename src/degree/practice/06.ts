@@ -1,6 +1,8 @@
+import figures from '../figures/practice/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Inflation, escalation and constant purchasing power',
 

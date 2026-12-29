@@ -1,8 +1,10 @@
+import figures from '../figures/chemistry/03'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Bonding, geometry and polarity',
   question:'Two molecules both contain strongly polar bonds. Why might just one of them turn to align with an electric field?',
   goals:['Count valence electrons and test a Lewis structure by formal charge.','Infer molecular shape from electron domains.','Sum bond dipoles as vectors and distinguish a molecular dipole from an induced one.'],

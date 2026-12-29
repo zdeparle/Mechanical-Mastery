@@ -1,7 +1,9 @@
+import figures from '../figures/aero/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Pressure taps and airfoil loads',
   question:'A pressure survey and a balance agree on lift. How much confidence should that give you in the pitching moment?',
   goals:['Convert surface pressures to a signed pressure coefficient.','Integrate a nonuniform pressure survey for force and moment.','Explain which contributions to drag an array of pressure taps misses.'],

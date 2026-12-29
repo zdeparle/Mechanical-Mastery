@@ -1,7 +1,9 @@
+import figures from '../figures/manufacture/07'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Tool life, finish and dimensional drift',
   question:'Which limit ends an insert’s useful life, edge wear, surface finish or a drifting diameter?',
   goals:['Fit a Taylor exponent from two matched wear tests.','Distinguish profile geometry from a measured texture parameter.','Compare continuous cutting life with whole parts that remain within tolerance.'],

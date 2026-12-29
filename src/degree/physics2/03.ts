@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Electric potential, work and field gradients',
 

@@ -1,8 +1,10 @@
+import figures from '../figures/chemistry/04'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Reaction balances and limiting reactants',
   question:'An aluminum coupon gains mass as it oxidizes. How can a heavier coupon contain less metallic aluminum?',
   goals:['Balance atoms and net charge without changing species.','Find the feasible extent of a reaction and the limiting reactant.','Distinguish conversion, product recovery and mass gain.'],

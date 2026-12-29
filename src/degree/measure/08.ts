@@ -1,7 +1,9 @@
+import figures from '../figures/measure/08'
 import {reported} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Strain, force and torque transducers',
 

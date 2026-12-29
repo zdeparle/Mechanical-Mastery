@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Atomic structure and periodic trends',
   question:'A spectrometer sees two sharp lines from a trace metal. What does the spacing say about the atoms, and can either line tell us how much metal is present?',
   goals:['Count protons, neutrons and electrons in atoms and ions.','Connect photon wavelength to an energy difference.','Explain recurring chemical behavior with electron configurations and shielding.'],

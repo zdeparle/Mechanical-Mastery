@@ -1,7 +1,9 @@
+import figures from '../figures/aero/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Wind tunnel similarity and uncertainty',
   question:'A one-third-scale model fits the tunnel. Will the tunnel reproduce the flow around the full-size wing?',
   goals:['Nondimensionalize a momentum balance to identify the role of Reynolds number.','Test whether a model can match multiple similarity conditions at once.','Estimate how an error in speed affects a measured coefficient.'],

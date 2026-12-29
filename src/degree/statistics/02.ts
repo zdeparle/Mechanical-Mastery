@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/02'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Events, counting and conditional probability',
 

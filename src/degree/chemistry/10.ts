@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Chemical equilibrium',
   question:'A closed mixture looks unchanged for hours. Could both the forward and reverse reactions still be running?',
   goals:['Write a dimensionless reaction quotient.','Predict the net direction by comparing Q and K.','Solve an equilibrium material balance and reject impossible roots.'],

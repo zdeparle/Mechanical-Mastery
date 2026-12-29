@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Failure review of a cracked drive link',
   question:'A drive link fractures near its bore after a recent inspection. How should the team reconcile fracture markings, duty history and a negative inspection?',
   goals:['Build competing accounts of initiation, progressive damage and final separation.','Check the terminal state and a supported propagation interval using independent evidence.','Separate a defensible failure review from a claim of certainty about one cause.'],

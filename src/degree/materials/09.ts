@@ -1,7 +1,9 @@
+import figures from '../figures/materials/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Fracture, flaws and toughness',
   question:'A plate carries a nominal stress well below yield. Why does a report of a sharp crack change the engineering question?',
   goals:['Use a stated crack convention and geometry factor in an opening-mode calculation.','Relate a stress-intensity measure to energy release.','Identify limits of a linear-elastic screening result.'],

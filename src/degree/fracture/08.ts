@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Inspection evidence and detectable cracks',
   question:'An inspection reports no indication. How much has the evidence changed, and how many chances remain to find a growing crack?',
   goals:['Distinguish detection probability, sizing accuracy and false calls.','Update a simple defect probability after a positive or negative result.','Combine growth exposure with inspection timing and test sensitivity to shared misses.'],

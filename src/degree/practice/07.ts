@@ -1,6 +1,8 @@
+import figures from '../figures/practice/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Depreciation, taxes and disposal proceeds',
 

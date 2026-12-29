@@ -1,6 +1,8 @@
+import figures from '../figures/measure/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Signal loading, interference and timing',
 

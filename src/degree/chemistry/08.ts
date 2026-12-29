@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/08'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'08', title:'Solutions and concentration',
   question:'A cooling loop loses water but keeps its dissolved salt. How does the reported concentration change, and what would you need to estimate the freezing point?',
   goals:['Distinguish solution volume, solution mass and solvent mass as denominators.','Close a dissolved-species balance across dilution or withdrawal.','Estimate ideal freezing-point depression and identify its limits.'],

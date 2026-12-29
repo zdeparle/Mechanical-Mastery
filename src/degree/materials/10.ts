@@ -1,7 +1,9 @@
+import figures from '../figures/materials/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Fatigue and the growth of a crack',
   question:'A component sees the same peak stress in every test. Why could changing the minimum stress substantially change the result?',
   goals:['Separate range, amplitude, mean and stress ratio.','Calculate cumulative usage from a stated coupon model.','Integrate a crack-growth law and identify where it should stop.'],

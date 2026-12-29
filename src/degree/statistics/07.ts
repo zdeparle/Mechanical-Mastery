@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Estimation and confidence intervals',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/07'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '07',
   title: 'Double integrals and polar regions',
 

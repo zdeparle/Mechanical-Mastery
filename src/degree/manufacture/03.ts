@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Bulk forming, strain and press demand',
   question:'How can a press have enough energy for an upset and still run out of force near the end?',
   goals:['Recover the evolving contact area from volume conservation.','Distinguish instantaneous flow stress from a mean stress over the stroke.','Check force, work and deformation limits independently.'],

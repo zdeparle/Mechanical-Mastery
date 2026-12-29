@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Optimization and Lagrange multipliers',
 

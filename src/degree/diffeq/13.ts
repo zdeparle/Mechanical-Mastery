@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/13'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Diffusion and heat balance',
 

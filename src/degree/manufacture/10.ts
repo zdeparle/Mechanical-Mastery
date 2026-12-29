@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Joining, distortion and assembly design',
   question:'A joined frame holds its dimensions in a fixture. What will it do when released?',
   goals:['Compare mechanical fastening, bonding and fusion through the service load path.','Convert an energy record into net heat per unit length.','Estimate the angular effect of differential shortening and test it against a released measurement.'],

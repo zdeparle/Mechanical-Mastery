@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Least squares and data fitting',
 

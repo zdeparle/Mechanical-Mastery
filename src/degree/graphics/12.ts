@@ -1,8 +1,10 @@
+import figures from '../figures/graphics/12'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Drawing review and revision control',
   question:'The model says 32 mm and the shop print says 30 mm. Which number should a machinist use?',
   goals:['Identify the governing product definition and the revisions that belong together.','Trace a design change through a mating part, a bill of materials and an inspection plan.','Write an unambiguous review finding and quantify a change in fit or stock requirements.'],

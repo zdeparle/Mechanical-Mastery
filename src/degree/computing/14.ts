@@ -1,7 +1,9 @@
+import figures from '../figures/computing/14'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'A reproducible drive study',
   question:'An analyst reports 78% efficiency for a winding drive. Could another engineer reproduce the result and explain where the rest of the energy went?',
   goals:['Define a system boundary, input record and sign convention before processing a drive cycle.','Integrate power over time and distinguish a ratio of energies from a mean of ratios.','Deliver a defensible result with repeatable tests, a sensitivity calculation and explicit limits.'],

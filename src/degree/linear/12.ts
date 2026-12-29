@@ -1,6 +1,8 @@
+import figures from '../figures/linear/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Symmetric matrices and quadratic forms',
 

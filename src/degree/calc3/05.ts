@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Tangent planes, gradients and the chain rule',
 

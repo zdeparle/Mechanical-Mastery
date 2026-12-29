@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Stokes’ and divergence theorems',
 

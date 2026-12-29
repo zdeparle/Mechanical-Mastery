@@ -1,7 +1,9 @@
+import figures from '../figures/materials/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Select and verify a lightweight support',
   question:'Two engineers propose lighter ties for an instrument frame. One chooses the strongest material and the other chooses the least dense. How do you decide?',
   goals:['Translate stiffness and stress requirements into competing section sizes.','Derive a material index under explicit geometric assumptions.','Recheck a preferred design at stock sizes and with a revised load.'],

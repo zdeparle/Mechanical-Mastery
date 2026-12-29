@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Boundary problems and mesh convergence',
 

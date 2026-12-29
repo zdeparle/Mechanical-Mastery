@@ -1,7 +1,9 @@
+import figures from '../figures/heat/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Diffusion and convective mass transfer',
   question:'A wet instrument window dries faster in a draft. When would doubling the fan speed barely change the drying rate?',
   goals:['Distinguish diffusive flux from transport by the mixture velocity.','Relate a concentration gradient to a molar rate and a latent heat load.','Separate external film resistance from diffusion through a coating.'],

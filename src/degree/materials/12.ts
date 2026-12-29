@@ -1,7 +1,9 @@
+import figures from '../figures/materials/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Polymers, glass transition and ceramics',
   question:'A plastic spacer loses its clamping force when warm. Would replacing it with a ceramic washer solve the joint problem?',
   goals:['Distinguish segmental mobility from crystal melting.','Use temperature and observation time to interpret a stiffness test.','Calculate thermal mismatch and identify a brittle fracture risk.'],

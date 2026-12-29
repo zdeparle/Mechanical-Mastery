@@ -41,6 +41,7 @@ import {displayed} from '../src/degree/choices'
 import {weeks} from '../src/degree/editions'
 import type {Step,Week} from '../src/degree/types'
 import {OnPaper} from '../src/degree/OnPaper'
+import {Opening,WeekHeading,Spine} from '../src/degree/books/Opening'
 import type {WeekEntry} from '../src/degree/mark'
 import {studyNumber,answerGuide} from '../src/degree/mark'
 
@@ -59,7 +60,7 @@ export function CatalogReading(){
       {courses.filter(c=>c.term===i+1).map(c=>{
         const count=weeks.filter(w=>w.course===c.id).length
         return <div key={c.id} className="stack-tight">
-          {count?<a href={href(c.id)}>{c.title} · {count} {count===1?'week':'weeks'}</a>:<strong>{c.title} · Planned</strong>}
+          {count?<a href={href(c.id)}><Spine id={c.id}/>{c.title} · {count} {count===1?'week':'weeks'}</a>:<strong>{c.title} · Planned</strong>}
           <p>{c.question}</p>
         </div>
       })}
@@ -115,7 +116,7 @@ function CaseLink({course,week}:{course:string,week:string}){
 export function CourseReading({course:c,rows,items}:{course:Course,rows:WeekEntry[],items:Companion[]}){
   return <>
     <a href="/courses">All courses</a>
-    <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
+    <Opening course={c} weeks={rows.length+(rows.length===1?' week':' weeks')}/>
     <a href={entryPath(c.id)}>Check prerequisites</a>
     <a href="#books">Reading list</a>
     {reviews.some(r=>r.course===c.id)&&<a href={sheetPath(c.id)}>Study sheet</a>}
@@ -225,8 +226,8 @@ function GuidedReading({tutorial:t,example:e}:{tutorial:Tutorial,example:Week['w
 export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide,tutorial?:Tutorial,problem?:Application,check?:ReadingCheck}){
   return <article className="flow degree static-course">
     <header className="stack">
-      <a href={href(course.id)}>{course.title}</a><p className="mini">Term {course.term} / Week {w.id}</p>
-      <h1>{w.title}</h1><p className="lead">{w.question}</p>
+      <a href={href(course.id)}>{course.title}</a>
+      <WeekHeading course={course} unit={w} check={check}/>
     </header>
     <nav className="actions" aria-label="In this week">
       {w.onPaper&&<a href="#on-paper">Try it on paper</a>}
@@ -245,7 +246,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
     </section>
     {w.sections.map((s,i)=><section className="stack" id={readingId(course.id,w.id,i)} key={s.title}>
       {i===0&&w.drive&&<p className="mini">Machine design · Shigley’s</p>}
-      <h2>{s.title}</h2>{i===0&&<DriveReading unit={w}/>}
+      <h2 data-section={Number(w.id)+'.'+(i+1)}>{s.title}</h2>{i===0&&<DriveReading unit={w}/>}
       <Diagram item={w.figures?.[`section-${i+1}`]} folio={'Fig. '+w.id+'.'+(i+1)}/>
       <Steps rows={s.steps}/>
       {w.onPaper?.after===s.title&&<OnPaper item={w.onPaper}><Steps rows={w.onPaper.steps}/></OnPaper>}
@@ -255,7 +256,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial,problem,check}:{c
       <h2>Worked examples</h2>
       {w.worked.map((e,i)=><section key={e.title} id={'example-'+(i+1)} className="head-rule stack">
         <div className="stack" id={tutorial?.example===i+1?'guide-'+tutorial.example:undefined}>
-          <p className="mini">Example {i+1}</p><h3>{e.title}</h3><p>{e.prompt}</p>
+          <span className="worked-label">Example {i+1}</span><h3>{e.title}</h3><p>{e.prompt}</p>
           <Diagram item={w.figures?.[`example-${i+1}`]} folio={'Fig. E'+(i+1)}/>
           {tutorial?.example===i+1&&<GuidedReading tutorial={tutorial} example={e}/>}
         </div>

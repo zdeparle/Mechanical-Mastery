@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/08'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Numerical differentiation and extrapolation',
 

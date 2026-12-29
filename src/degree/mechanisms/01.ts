@@ -1,7 +1,9 @@
+import figures from '../figures/mechanisms/01'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'01', title:'Joints, mobility and assembly modes',
   question:'A linkage drawing shows one motor. Does that mean the mechanism has exactly one controllable motion?',
   goals:['Reduce a physical assembly to rigid links and joints with explicit allowed motions.','Count generic planar mobility and identify when the count overstates the number of independent constraints.','Distinguish a continuous degree of freedom from multiple isolated assembly configurations.'],

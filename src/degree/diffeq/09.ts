@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Nonlinear systems and local stability',
 

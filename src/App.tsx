@@ -9,6 +9,7 @@ import {Header,Footer,IndexList} from './ui/nav'
 import {Loader,Tag,Action} from './ui/base'
 import {Home} from './views/Home'
 import {useAccount} from './account/client'
+import {volumeFor} from './degree/books/volumes'
 const Courses=lazy(()=>import('./degree/Courses').then(m=>({default:m.Courses})))
 const Daily=lazy(()=>import('./views/Daily').then(m=>({default:m.Daily})))
 const Rail=lazy(()=>import('./views/Rail').then(m=>({default:m.Rail})))
@@ -125,7 +126,7 @@ export function App(){
       {db.setAside===1?'One saved entry needs attention.':db.setAside+' saved entries need attention.'} Your other work is available. <Link href="/settings#data">Review saved data</Link>
     </p>}
     {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}
-    <main id="content" ref={main} tabIndex={-1}>
+    <main id="content" data-volume={section==='courses'?volumeFor(id):undefined} ref={main} tabIndex={-1}>
       <PageBoundary key={db.scope+url.split('#')[0]}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>
     </main><Footer/>
   </>

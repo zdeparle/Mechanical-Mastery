@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Form tolerances',
   question:'A plate is the right thickness at every measured point. Could it still rock on a flat table?',
   goals:['Describe a surface flatness zone without referencing another face.','Compute the narrowest line or plane enclosure for symmetric samples.','Explain what sparse inspection can prove and which effects require more evidence.'],

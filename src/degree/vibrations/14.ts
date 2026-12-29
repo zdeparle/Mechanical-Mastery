@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Diagnose a drive across its speed range',
   question:'A drive has two vibration complaints at different shaft speeds. Can a damper between two supports resolve both?',
   goals:['Map shaft orders into modal frequencies and test whether each forcing pattern actually excites that mode.','Project candidate damper locations into modal coordinates.','Verify continuous steady-speed limits and propose a separate test for a speed ramp.'],

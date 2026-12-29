@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Discrete counts, waiting and reliability',
 

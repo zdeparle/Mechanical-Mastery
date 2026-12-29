@@ -1,7 +1,9 @@
+import figures from '../figures/energy/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Fuel accounting and combustion balances',
   question:'A supplier quotes 90% efficiency and an auditor finds 81% for the same boiler. Can both figures follow from one set of meter readings?',
   goals:['Close an elemental balance for a simple hydrocarbon with excess air.','Recover air supply from an idealized dry exhaust analysis.','Report fuel input on a consistent heating-value basis.'],

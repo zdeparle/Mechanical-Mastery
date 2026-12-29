@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/02'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '02',
   title: 'Cross products, lines and planes',
 

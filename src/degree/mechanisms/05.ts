@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Involute gears and tooth forces',
   question:'A gear pair still gives the correct speed ratio after the shafts move apart. What has changed at the teeth?',
   goals:['Relate module, pitch and base circles to an involute mesh.','Resolve an applied torque into tangential and separating tooth forces.','Compute working pressure angle and transverse contact ratio after a center-distance change.'],

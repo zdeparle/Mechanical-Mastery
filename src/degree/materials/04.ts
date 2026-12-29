@@ -1,7 +1,9 @@
+import figures from '../figures/materials/04'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'04', title:'Slip, dislocations and strengthening',
   question:'Two grains carry the same axial stress. Why does one start to slip while its neighbor still responds elastically?',
   goals:['Resolve a uniaxial stress onto a candidate slip system.','Explain how obstacles affect the motion of dislocations.','Fit and test a grain-size strengthening law in consistent units.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/statistics/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Variation, sampling and measurement error',
 

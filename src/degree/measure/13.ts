@@ -1,7 +1,9 @@
+import figures from '../figures/measure/13'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Experimental design and reproducible reduction',
 

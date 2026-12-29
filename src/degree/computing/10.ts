@@ -1,7 +1,9 @@
+import figures from '../figures/computing/10'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Bracketing a root',
   question:'A motor can deliver less torque as it speeds up. At what speed will it stop accelerating against a fan?',
   goals:['Translate a balance into a signed residual with a physical unit.','Retain a sign-changing interval and calculate a bound on the error in speed.','Recognize an endpoint solution, a discontinuity and a root that touches zero without crossing.'],

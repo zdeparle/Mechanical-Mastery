@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/04'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'04', title:'Analog interfaces and converter settling',
   question:'A current reading changes when the previous ADC channel changes. Could the stage current be unchanged?',
   goals:['Budget amplifier gain, offset and converter headroom for a signed current sensor.','Estimate a sample capacitor’s settling error after a multiplexer change.','Distinguish analog memory, clipping, aliasing and code quantization in supplied records.'],

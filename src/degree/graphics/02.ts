@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/02'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'02', title:'Orthographic views and projection',
   question:'Two brackets have the same front view. Which other view tells the shop whether the mounting hole is drilled from above or from the side?',
   goals:['Project the same point into three aligned views and recover its coordinates.','Use visible, hidden and center lines to explain a hole or recess.','Choose views that remove ambiguity and recognize when an inclined face needs an auxiliary view.'],

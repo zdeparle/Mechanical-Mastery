@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/09'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '09',
   title: 'Flux change, moving coils and back emf',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Homing, modes and supervised transitions',
   question:'A stage sees a home switch and an index pulse on the same update. Which event establishes position?',
   goals:['Separate a reference event, a coordinate assignment and the final park position.','Specify transitions and fault priority for a simulated homing state machine.','Bound travel after detection and test ambiguous input records.'],

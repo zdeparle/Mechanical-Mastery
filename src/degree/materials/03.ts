@@ -1,7 +1,9 @@
+import figures from '../figures/materials/03'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'03', title:'Vacancies, solutes and interfaces',
   question:'A metal gets stronger after its grain size is reduced. What changed inside it if its composition stayed the same?',
   goals:['Identify point, line and interface defects and their dimensions.','Estimate an equilibrium vacancy population with a specified formation model.','Use geometry to relate grain size to interface area and explain a sampling limit.'],

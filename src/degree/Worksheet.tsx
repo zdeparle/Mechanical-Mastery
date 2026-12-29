@@ -28,7 +28,11 @@ export function PaperProblems({tasks,prefix,figures}:{figures?:Figures,tasks:(Ex
 function BlankSheet({course,week}:Props){
   const a=week.assignment
   // Keep long briefs, their figures and the return address together.
-  const space=week.figures?.assignment&&[a.title,a.brief,...a.deliverables].join(' ').length>1350?4:9
+  const plate=week.figures?.assignment
+  const length=[a.title,a.brief,...a.deliverables].join(' ').length
+  // A portrait drawing can fill more than three inches at print width.
+  const tall=plate&&plate.height>.9*(plate.width??420)
+  const space=plate&&length>1350?4:tall&&length>950?6:9
   return <article className="study-print" data-long={week.practice.length>=5||undefined}>
     <div className="study-print-line"><strong>Mechanical Mastery</strong><span>Term {course.term} / Week {week.id}</span></div>
     <p className="study-print-course">{course.title}</p>

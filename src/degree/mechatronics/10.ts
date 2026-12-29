@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Implement a sampled servo with limits',
   question:'A position loop passes a continuous simulation. Which difference in the firmware can still create a current step?',
   goals:['Translate a PI law into an explicit read, compute, limit and update sequence.','Keep actuator limits, rate limits and anti-windup logic on the same applied command.','Initialize controller state at mode transfer and test quantization effects with a trace.'],

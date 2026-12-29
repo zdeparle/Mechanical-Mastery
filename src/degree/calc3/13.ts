@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/13'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Surface integrals and flux',
 

@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/12'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'12', title:'Distributed systems and Rayleigh estimates',
   question:'A motion sensor changes the frequency it was meant to measure. Can its influence be estimated before installing it?',
   goals:['Derive the string and beam frequency scalings from distributed inertia and stiffness.','Use the boundary conditions to choose an admissible trial shape.','Apply the Rayleigh quotient to a beam carrying a point mass and interpret the bound correctly.'],

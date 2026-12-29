@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Gases and partial pressures',
   question:'A damp gas sample has the expected total pressure. Is there enough dry gas in the chamber to meet the inventory target?',
   goals:['Use absolute temperature and absolute pressure in the gas law.','Compute partial pressures and dry composition.','Recognize when condensation or a real-gas correction matters.'],

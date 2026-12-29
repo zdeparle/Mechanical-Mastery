@@ -1,6 +1,8 @@
+import figures from '../figures/numerical/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Stability, stiffness and implicit time steps',
 

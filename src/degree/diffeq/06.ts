@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/06'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Laplace transforms and switched inputs',
 

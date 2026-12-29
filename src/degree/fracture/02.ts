@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/02'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'02', title:'Fracture surfaces and overload reconstruction',
   question:'A broken section contains both progressive markings and a dimpled region. Which part of its history can each observation explain?',
   goals:['Relate fracture surface observations to candidate initiation, growth and final separation stages.','Reconstruct a load range on the remaining ligament.','Use area and stress bounds to test an overload hypothesis without inferring a unique history.'],

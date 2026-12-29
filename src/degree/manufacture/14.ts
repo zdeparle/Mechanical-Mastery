@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Process qualification for a bearing carrier',
   question:'Should the first production lot of bearing carriers ship, or does a passing sample conceal a process change?',
   goals:['Translate drawing, stock and inspection requirements into independent release checks.','Separate evidence for a measured part from evidence for a stable production process.','Bound the information provided by a zero-defect trial and defend a conditional release decision.'],

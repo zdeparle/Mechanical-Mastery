@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Rotating fatigue and shoulder effects',
   question:'A gear load is steady in the housing. Why can every rotation still count as a complete fatigue cycle at a shaft shoulder?',
   goals:['Recover the stress history of a material point on a rotating shaft.','Apply separate elastic and fatigue concentration factors to a stated screening model.','Compare first-yield and target-life load multipliers and test a design change.'],

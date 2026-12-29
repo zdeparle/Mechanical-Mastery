@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/08'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Magnetic fields from currents',
 

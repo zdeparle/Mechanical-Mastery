@@ -1,7 +1,9 @@
+import figures from '../figures/graphics/10'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'10', title:'Solid features and design intent',
   question:'The mounting plate becomes thicker. Why did a hole that once went all the way through suddenly turn into a pocket?',
   goals:['Choose between extruding a profile, revolving a section and cutting an existing solid.','Predict which dimensions should change after an edit to the parent feature.','Check a solid with an independent volume and mass calculation, including overlap.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/06'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Sampling distributions and the central limit theorem',
 

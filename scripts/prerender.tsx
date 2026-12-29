@@ -1,4 +1,5 @@
 import {buildOffline} from './offline'
+import {volumeFor} from '../src/degree/books/volumes'
 import {readiness} from '../src/degree/readiness'
 import {entryPath} from '../src/degree/entry/record'
 import {extended} from '../src/degree/extended'
@@ -60,7 +61,7 @@ async function page(path:string,title:string,description:string,children:ReactNo
   ].join('\n  ')
   const content=html(<div className="page narrow flow">
     <a className="brand" href="/">Mechanical Mastery</a>
-    <main className="stack">{children}</main>
+    <main className="stack" data-volume={path.startsWith('/courses/')?volumeFor(path.split('/')[2]):undefined}>{children}</main>
     <nav className="head-rule actions"><a href="/courses">Courses</a><a href="/learn">Lessons</a><a href="/lab">Workshop</a><a href="/reference">Handbook</a></nav>
     <noscript>To adjust a machine or save your work, enable JavaScript. The written lessons stay available here.</noscript>
   </div>)

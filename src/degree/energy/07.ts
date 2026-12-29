@@ -1,7 +1,9 @@
+import figures from '../figures/energy/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Combined cycles and heat recovery',
   question:'A stack carries enough energy to raise the requested steam flow. Why can the recovery boiler still fall short?',
   goals:['Count external fuel once in a combined-cycle balance.','Trace the gas temperature through the superheater, evaporator and economizer.','Apply local temperature constraints before accepting a recovery duty.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/computing/11'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Derivatives and integrals from data',
   question:'Why does a position record look smooth until you use it to estimate speed?',
   goals:['Locate a difference estimate at the time it represents.','Compare truncation error with the effect of measurement noise.','Integrate irregular samples with their own interval widths and check the resulting units.'],

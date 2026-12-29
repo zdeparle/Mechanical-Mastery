@@ -1,7 +1,9 @@
+import figures from '../figures/linear/06'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '06',
   title: 'Coordinates and the four subspaces',
 

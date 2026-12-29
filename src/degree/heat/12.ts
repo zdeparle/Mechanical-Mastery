@@ -1,7 +1,9 @@
+import figures from '../figures/heat/12'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Heat exchangers and thermal effectiveness',
   question:'Cold water can leave a heat exchanger hotter than the outgoing oil. Has the instrument failed, or could the flow arrangement explain both readings?',
   goals:['Match temperature differences at the same physical end.','Size an exchanger from four temperatures or rate an installed unit from its inlets.','Check conservation and physical limits before fitting a conductance.'],

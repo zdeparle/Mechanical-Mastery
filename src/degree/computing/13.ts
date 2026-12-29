@@ -1,7 +1,9 @@
+import figures from '../figures/computing/13'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Fitting a model and reading its residuals',
   question:'Can a force sensor pass through its calibration points and still produce biased readings in service?',
   goals:['Compute a straight-line fit with a free intercept and interpret the units of both coefficients.','Use signed residuals and a held-out reading to test the model.','Distinguish curvature, hysteresis and unequal scatter before revising a calibration.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Periodic forcing and measured spectra',
   question:'The largest line in an acceleration spectrum is at three times shaft speed. Is the third harmonic necessarily the largest force?',
   goals:['Represent a periodic load by harmonic coefficients with a stated amplitude convention.','Predict individual displacement and acceleration components through a frequency response.','Recognize aliasing, leakage and limited spectral resolution in a measured record.'],

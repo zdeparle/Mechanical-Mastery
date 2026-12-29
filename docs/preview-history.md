@@ -222,3 +222,9 @@ The [complete GitHub Actions run](https://github.com/zdeparle/Mechanical-Mastery
 The working tree and the clean archive passed 2,131 tests. The publication check verified 219 current and 264 earlier Python results. The local compiled checks passed 117 cases with 12 platform skips. A separate rapid navigation test timed out on three Chromium visits. The [complete GitHub Actions run](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52616657410) passed 722 browser checks with 58 skips.
 
 The hosted sweep checked 1,074 addresses. The signed-in test used two browsers and deleted the disposable account. A separate guest check passed. The production alias stayed on the rollback version.
+
+### Assigned reading and the scanner drive · 22:17 UTC
+
+[Commit 55b63ce9](https://github.com/zdeparle/Mechanical-Mastery/commit/55b63ce907672ff770ce074777cd5a0341d7e06a) reached the [protected branch preview](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses). The 476 weekly readings link to 14 books. A new series of 28 senior design cases follows the scanner drive through sizing, component selection and verification. The first 460 problem drawings appeared in 196 weeks.
+
+The working tree passed 2,482 tests. [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52625630874) passed 731 browser tests with 58 platform skips. The hosted sweep checked 1,074 addresses. Two signed-in browsers exchanged a corrected response. The offline and guest checks passed and the disposable account was deleted. The public address stayed on the rollback version.

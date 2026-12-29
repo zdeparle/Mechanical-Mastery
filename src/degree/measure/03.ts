@@ -1,6 +1,8 @@
+import figures from '../figures/measure/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Uncertainty budgets and decision rules',
 

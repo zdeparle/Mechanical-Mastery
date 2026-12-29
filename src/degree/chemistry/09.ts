@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Rate laws and temperature',
   question:'A coolant additive has lost a quarter of its concentration. Can you use the initial rate to predict when the next quarter will disappear?',
   goals:['Extract empirical orders and units from initial-rate data.','Integrate a first-order decay and test an alternative model.','Use temperature dependence with explicit assumptions about the mechanism.'],

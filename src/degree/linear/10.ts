@@ -1,6 +1,8 @@
+import figures from '../figures/linear/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Eigenvalues and eigenvectors',
 

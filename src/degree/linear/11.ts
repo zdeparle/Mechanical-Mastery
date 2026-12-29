@@ -1,6 +1,8 @@
+import figures from '../figures/linear/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Diagonalization, powers and stability',
 

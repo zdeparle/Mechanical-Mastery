@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Dynamic vibration absorbers',
   question:'An added mass cancels motion at the operating speed. What new resonances and travel demands has it introduced?',
   goals:['Derive the two-coordinate frequency response of a dynamic absorber.','Locate an undamped antiresonance and distinguish it from the coupled natural frequencies.','Compare nominal cancellation with off-design primary motion and absorber stroke.'],

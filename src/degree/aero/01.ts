@@ -1,7 +1,9 @@
+import figures from '../figures/aero/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Forces, moments and reference quantities',
   question:'How can two groups measure the same wing, agree on the lift and disagree by a factor of two on the lift coefficient?',
   goals:['Resolve a balance reading into wind-axis lift and drag.','Nondimensionalize forces and pitching moment using stated references.','Move a pitching moment to a new point without changing the physical loading.'],

@@ -1,7 +1,9 @@
+import figures from '../figures/aero/11'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Compressibility and pressure measurements',
   question:'A probe reads exactly the intended pressure difference. Could a tunnel still run below the intended airspeed?',
   goals:['Distinguish dynamic pressure from the difference between total and static pressure.','Derive an isentropic subsonic speed estimate for a perfect gas.','Check whether the simpler incompressible reduction is accurate enough for a stated purpose.'],

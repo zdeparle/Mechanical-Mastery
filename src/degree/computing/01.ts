@@ -1,8 +1,10 @@
+import figures from '../figures/computing/01'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Quantities, units and expressions',
   question:'A drum turns at 960 rpm. The program predicts a cable speed faster than a commuter train. Which line would you check first?',
   goals:['Translate a physical relationship into named quantities and one consistent set of units.','Trace Python arithmetic through a calculation, including powers and division.','Predict an order of magnitude and test a program with a change that has a known effect.'],

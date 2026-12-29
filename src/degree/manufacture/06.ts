@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Turning, milling and hole production',
   question:'Why does a faster spindle sometimes leave the production schedule unchanged?',
   goals:['Convert surface speed to spindle revolutions and feed to table speed.','Compute cutting time with full approach, breakthrough and return distances.','Compare an ideal removal rate with a timed machine cycle.'],

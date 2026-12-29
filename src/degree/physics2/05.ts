@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/05'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '05',
   title: 'Current, resistance and Joule heating',
 

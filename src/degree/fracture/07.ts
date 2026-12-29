@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Crack growth and remaining cycles',
   question:'A crack has already been measured. How many cycles does a calibrated growth model predict before a specified size is reached?',
   goals:['Separate maximum intensity from its cyclic range.','Integrate a Paris-type law over a specified crack interval with matched units.','Test growth predictions against calibration bounds and uncertainty in starting size.'],

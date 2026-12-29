@@ -1,7 +1,9 @@
+import figures from '../figures/energy/01'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'01', title:'Duty cycles, load duration and system boundaries',
   question:'Two machines each deliver 100 kW at full output. Why might the one with lower rated efficiency use less fuel over a year?',
   goals:['Specify a plant boundary and reconcile delivered, gross and net rates.','Build a load-duration curve from unequal intervals.','Compare machines at a common service level using energy totals.'],

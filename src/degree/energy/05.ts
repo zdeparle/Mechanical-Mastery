@@ -1,7 +1,9 @@
+import figures from '../figures/energy/05'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'05', title:'Gas turbines away from the design point',
   question:'A generator loses output on a hot afternoon although its turbine inlet temperature stays the same. Which part of the cycle absorbs the missing power?',
   goals:['Recover compressor and turbine states with separate isentropic efficiencies.','Distinguish the pressure ratio for maximum net work from a thermal efficiency objective.','Test how ambient temperature, flow and internal losses change plant delivery.'],

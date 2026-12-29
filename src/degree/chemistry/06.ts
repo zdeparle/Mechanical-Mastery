@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/06'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'06', title:'Heat, enthalpy and calorimetry',
   question:'Two temperature records show the same rise. How could one reaction have released twice the heat of the other?',
   goals:['Apply a consistent sign convention to heat and work.','Recover a molar enthalpy from a calorimeter record.','Combine reaction data using the state-function property of enthalpy.'],

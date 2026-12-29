@@ -1,7 +1,9 @@
+import figures from '../figures/energy/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Vapor compression and refrigerant states',
   question:'If the expansion valve makes a liquid colder without removing heat, where does the cooling capacity of a refrigerator come from?',
   goals:['Reconstruct a vapor-compression cycle from four property states.','Distinguish a pressure drop through a valve from an expansion that produces work.','Test whether a change in subcooling reduces compressor input for the same refrigeration duty.'],

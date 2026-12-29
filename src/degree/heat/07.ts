@@ -1,7 +1,9 @@
+import figures from '../figures/heat/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Boundary layers and external forced convection',
   question:'Why does a cool stream remove more heat per square centimetre near the leading edge of a warm plate than farther downstream?',
   goals:['Relate wall conduction in a fluid to its convective heat-transfer coefficient.','Choose a length, temperature and correlation for a flat plate in a moving stream.','Distinguish a local coefficient from a surface average.'],

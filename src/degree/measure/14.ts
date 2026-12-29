@@ -1,6 +1,8 @@
+import figures from '../figures/measure/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Independent verification of a pump test',
 

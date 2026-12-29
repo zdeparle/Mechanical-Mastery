@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/08'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'08', title:'Transmission choice and thermal duty',
   question:'A deeper reduction brings current below the drive limit. What happens to voltage, rotor acceleration and temperature?',
   goals:['Map rotary speed and torque to translation through a reduction.','Reflect a moving mass to the motor without counting its acceleration twice.','Use a complete current cycle to distinguish mean heating and peak temperature.'],

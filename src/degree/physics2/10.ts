@@ -1,6 +1,8 @@
+import figures from '../figures/physics2/10'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '10',
   title: 'Inductance, oscillation and AC response',
 

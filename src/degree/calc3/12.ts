@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/12'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '12',
   title: 'Green’s theorem, divergence and curl',
 

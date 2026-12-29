@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/03'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'03', title:'Stress concentrations and crack intensity',
   question:'Why does a finite stress concentration factor stop being a useful measure as an ideal notch becomes a sharp crack?',
   goals:['Distinguish a finite notch amplification from crack-tip stress intensity.','Use the correct crack dimension, reference stress and geometry factor.','Invert a mode I screen for critical flaw size and test its sensitivity.'],

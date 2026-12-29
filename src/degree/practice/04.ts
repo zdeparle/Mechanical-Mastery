@@ -1,6 +1,8 @@
+import figures from '../figures/practice/04'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '04',
   title: 'Annual worth and unequal service lives',
 

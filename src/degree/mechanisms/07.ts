@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/07'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'07', title:'Gear tooth bending and contact screens',
   question:'A wider gear passes a tooth-root calculation. Does the same increase in width protect the flanks by the same factor?',
   goals:['Derive the scaling in a Lewis-type tooth bending calculation.','Use a local elastic line-contact model to estimate peak pressure.','Screen both members and test the consequence of nonuniform face loading.'],

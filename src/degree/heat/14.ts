@@ -1,7 +1,9 @@
+import figures from '../figures/heat/14'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'14', title:'Qualify a sealed electronics enclosure',
   question:'A camera controller passes a bench test but overheats inside a cabinet. How much power can you defend when the air around the case slows down?',
   goals:['Connect a component hot spot to a case that loses heat by two paths.','Bracket a nonlinear equilibrium and check a transient limit.','Use an independent temperature record to qualify a recommendation.'],

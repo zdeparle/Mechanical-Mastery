@@ -1,7 +1,9 @@
+import figures from '../figures/aero/07'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'07', title:'Finite wings and induced drag',
   question:'How does a wing acquire drag from producing lift even if each two-dimensional section is modeled without drag?',
   goals:['Relate spanwise variation of circulation to a trailing wake.','Estimate lift-curve slope and induced drag with a declared loading model.','Compare changes in span, area and loading on a fixed-lift basis.'],

@@ -1,8 +1,10 @@
+import figures from '../figures/materials/11'
 import {reported} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'11', title:'Creep and stress relaxation',
   question:'A clamp holds its original gap while its force slowly falls. Would a constant-load creep test give the same time record?',
   goals:['Distinguish prescribed load from prescribed displacement.','Infer a stress exponent from steady creep rates at fixed temperature.','Derive creep and relaxation responses for a spring and viscous element in series.'],

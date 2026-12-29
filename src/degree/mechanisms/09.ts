@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Shaft reactions, deflection and twist',
   question:'The shaft has ample nominal strength but a gear pair runs out of alignment. Which deformation should govern the next diameter choice?',
   goals:['Resolve bearing reactions and combine bending moments from perpendicular planes.','Track a separate torque diagram between power stations.','Check gear-center displacement, local slope and torsional lag using their own load paths.'],

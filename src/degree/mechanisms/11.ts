@@ -1,6 +1,8 @@
+import figures from '../figures/mechanisms/11'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'11', title:'Keys, couplings and interference fits',
   question:'A hub transmits torque and must stay at one axial station. Which feature carries each load?',
   goals:['Check a parallel key for nominal shear and flank bearing stress.','Compute a friction-fit torque bound from pressure, usable contact length and friction.','Distinguish axial retention, concentric location and angular compliance in a shaft connection.'],

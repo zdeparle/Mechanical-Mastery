@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/08'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '08',
   title: 'Hypothesis tests, power and sample size',
 

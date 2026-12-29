@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/13'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Fault diagnosis from synchronized records',
   question:'Two position channels disagree. Which failures can the diagnostic actually isolate?',
   goals:['Construct a comparison residual in a shared coordinate and time frame.','Set an explicit threshold and persistence rule with a missing-data branch.','Distinguish a detected inconsistency from an identified failed component.'],

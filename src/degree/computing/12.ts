@@ -1,7 +1,9 @@
+import figures from '../figures/computing/12'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
 export default {
+  figures,
   id:'12', title:'Time steps and threshold events',
   question:'A simulation reports a trip at 0.6 seconds. How much of that delay belongs to the machine and how much belongs to the simulation?',
   goals:['Advance a state with forward Euler while evaluating the rate at the old state.','Bracket a threshold crossing and estimate the time inside a step.','Check stability and compare a step refinement against an independent solution.'],

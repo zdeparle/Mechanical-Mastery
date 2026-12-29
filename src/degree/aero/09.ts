@@ -1,7 +1,9 @@
+import figures from '../figures/aero/09'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'09', title:'Pressure gradients, separation and stall',
   question:'At the same incidence, can an airfoil show a pocket of reversed flow and still produce more lift as incidence increases?',
   goals:['Read the sign of an outer pressure gradient from pressure taps.','Distinguish boundary-layer growth, local flow reversal and a maximum in lift.','Use uncertainty and sweep direction to bound a stall observation.'],

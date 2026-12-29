@@ -1,6 +1,8 @@
+import figures from '../figures/vibrations/06'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'06', title:'Rotating unbalance and balancing',
   question:'A rotor’s vibration grows as it speeds up. How can a trial mass separate the unbalance vector from the response of the support?',
   goals:['Derive the force proportional to speed squared from a rotating mass offset.','Predict vibration amplitude under rotating unbalance and distinguish it from direct constant-force excitation.','Use complex trial-response data to estimate a correction in one balancing plane.'],

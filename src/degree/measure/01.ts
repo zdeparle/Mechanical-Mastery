@@ -1,6 +1,8 @@
+import figures from '../figures/measure/01'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '01',
   title: 'Measurands, references and traceability',
 

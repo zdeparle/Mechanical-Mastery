@@ -1,7 +1,9 @@
+import figures from '../figures/statistics/13'
 import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '13',
   title: 'Analysis of variance and variance components',
 

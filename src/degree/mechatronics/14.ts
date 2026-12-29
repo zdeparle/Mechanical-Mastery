@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/14'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'14', title:'Integration review for a positioning stage',
   question:'A stage reaches its encoder target on every trial. Is the complete positioning system ready for a new payload?',
   goals:['Build an end-to-end test that retains reference validity, actual actuation and independent payload evidence.','Find the first failed condition in a synchronized acceptance record.','Defend a design decision under simultaneous force, voltage, timing and measurement constraints.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/fracture/10'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'10', title:'Life data, censoring and survival',
   question:'When half the specimens are still running as the test ends, how much life information is available?',
   goals:['Write survival, failure probability and conditional hazard for a specified population.','Build a Kaplan–Meier estimate from failures and right-censored observations.','Fit a constant hazard model from total exposure and state its assumptions.'],

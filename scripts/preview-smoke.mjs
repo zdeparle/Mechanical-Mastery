@@ -37,7 +37,18 @@ const btn=(p,n)=>p.getByRole('button',{name:n,exact:true}).first()
 async function page(){
   const ctx=await browser.newContext({baseURL:allowed,viewport:{width:1440,height:960},reducedMotion:'reduce',serviceWorkers:'allow'})
   const p=await ctx.newPage()
-  p.setDefaultTimeout(16000)
+  // A full cross-device check performs over 100 navigations. Record pauses
+  // separately from the presence and correctness checks on each page.
+  p.setDefaultTimeout(45000)
+  p.setDefaultNavigationTimeout(60000)
+  let openedAt
+  p.on('request',r=>{
+    if(r.isNavigationRequest())openedAt=Date.now()
+  })
+  p.on('load',()=>{
+    if(openedAt&&Date.now()-openedAt>3000)console.log('Slow navigation during',stage,Date.now()-openedAt,'ms')
+    openedAt=undefined
+  })
   p.on('pageerror',()=>events.push('page error'))
   p.on('response',r=>{
     if(new URL(r.url()).pathname==='/api/workspace')events.push(r.request().method()+' '+r.status())
@@ -80,7 +91,8 @@ async function checkArticle(){
     const gate=await context.request.get(link,{failOnStatusCode:false})
     if(!gate.ok()||new URL(gate.url()).origin!==allowed)throw Error('access')
     const p=await context.newPage()
-    p.setDefaultTimeout(13000)
+    p.setDefaultTimeout(45000)
+    p.setDefaultNavigationTimeout(60000)
     const r=await p.goto('/lesson/07-01/text')
     const article=p.locator('main article.reading')
     if(r?.status()!==200||await article.locator('math').count()!==1)throw Error('article')
@@ -176,7 +188,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={assignedBooks:14,passages:476,readingChecks:448,designWeeks:28,diagrams:460,illustratedWeeks:196,fieldNotes:34,fieldRows:128,observedNotes:7,paperNotes:16,simulationNotes:11,paperChecks:136,termReviews:8,termDesignQuestions:59,workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:476,courseExamples:1484,courseProblems:2107,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={assignedBooks:14,passages:476,readingChecks:448,designWeeks:28,diagrams:1109,illustratedWeeks:476,fieldNotes:34,fieldRows:128,observedNotes:7,paperNotes:16,simulationNotes:11,paperChecks:136,termReviews:8,termDesignQuestions:59,workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,formulaSubjects:34,formulaProblems:476,courseExamples:1484,courseProblems:2107,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -200,7 +212,12 @@ try{
   await btn(a,'Print four problems').waitFor()
   console.log('Opened a chosen week, checked a cable under load reversal and prepared the separate paper sets')
   stage='textbooks and senior design'
-  await a.goto('/courses/calc2#books')
+  await a.goto('/courses/calc2')
+  const calculusCover=a.locator('main#content[data-volume="stewart"] .volume-cover')
+  await calculusCover.locator('.volume-plate svg').waitFor()
+  await calculusCover.locator('cite').filter({hasText:'Early Transcendentals'}).waitFor()
+  await capture(a,'stewart-cover')
+  await a.getByRole('link',{name:'Reading list',exact:true}).first().press('Enter')
   const readingList=a.locator('article.degree .book-plan')
   await readingList.getByRole('link').first().waitFor()
   if(await readingList.locator('li').count()!==14)throw Error('Incomplete reading list')
@@ -210,10 +227,21 @@ try{
   await reading.locator('.book-answer p').waitFor()
   await reading.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
   await capture(a,'textbook')
-  await a.goto('/courses/capstone1#books')
+  await a.goto('/courses/capstone1')
+  const scannerCover=a.locator('main#content[data-volume="shigley"] .volume-cover')
+  await scannerCover.locator('.volume-plate svg').waitFor()
+  await scannerCover.locator('cite').filter({hasText:'Shigley'}).waitFor()
+  await capture(a,'shigley-cover')
+  await a.getByRole('link',{name:'Reading list',exact:true}).first().press('Enter')
   await readingList.getByRole('link').nth(5).press('Enter')
   const design=a.locator('article.reader .design-case')
   await design.locator('cite').filter({hasText:'Shigley'}).waitFor()
+  const assigned=a.locator('article.reader .chapter-running a')
+  await assigned.filter({hasText:'710–712'}).waitFor()
+  await a.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
+  await capture(a,'design-leaf')
+  await assigned.press('Enter')
+  await a.locator('main#content #idea-5:focus').waitFor()
   await design.evaluate(n=>n.closest('section').scrollIntoView({block:'start',behavior:'instant'}))
   await capture(a,'shigley')
   await design.getByRole('link',{name:'Solve the drive problem'}).press('Enter')
@@ -227,7 +255,13 @@ try{
   await pinion.getByText('Correct',{exact:true}).waitFor()
   await pinion.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
   await capture(a,'senior-drive')
-  console.log('Checked reading links, opened the pinion drawing and corrected a force component')
+  await a.goto('/courses/fluids/01#example-1')
+  const fluidExample=a.locator('main#content[data-volume="white"] #example-1')
+  await fluidExample.locator(':scope>details>summary').press('Enter')
+  await fluidExample.locator('details .steps-reading').waitFor()
+  await fluidExample.evaluate(n=>n.scrollIntoView({block:'start',behavior:'instant'}))
+  await capture(a,'fluid-example')
+  console.log('Checked course covers, repeated chapter links, a pinion correction and the fluid mechanics solution')
   stage='public routes'
   await a.goto('/#/tools')
   await a.waitForURL('**/tools')

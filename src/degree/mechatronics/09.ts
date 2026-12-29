@@ -1,6 +1,8 @@
+import figures from '../figures/mechatronics/09'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'09', title:'Identify friction, inertia and lost motion',
   question:'A forward test suggests high friction. Could the same torque record come from a constant load?',
   goals:['Separate a direction-independent torque offset from symmetric friction using paired steady tests.','Estimate effective inertia at matched speeds and different accelerations.','Distinguish lost motion from elastic deflection with an independent load coordinate.'],

@@ -1,6 +1,8 @@
+import figures from '../figures/calc3/03'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '03',
   title: 'Space curves, velocity and curvature',
 

@@ -1,7 +1,9 @@
+import figures from '../figures/chemistry/13'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
 export default {
+  figures,
   id:'13', title:'Electrochemistry and corrosion',
   question:'A meter records a small steady corrosion current. Can it tell you how deep the worst pit is?',
   goals:['Balance electrons between oxidation and reduction.','Calculate reversible cell voltage from reduction potentials and activities.','Convert a current history to a conditional metal loss and explain its spatial limits.'],

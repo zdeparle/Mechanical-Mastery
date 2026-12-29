@@ -1,6 +1,8 @@
+import figures from '../figures/diffeq/11'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '11',
   title: 'Boundary conditions and Sturm–Liouville modes',
 

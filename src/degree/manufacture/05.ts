@@ -1,6 +1,8 @@
+import figures from '../figures/manufacture/05'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'05', title:'Chip formation, forces and cutting power',
   question:'A thicker chip appears at the same commanded feed. What can the force record tell us?',
   goals:['Infer chip velocity and shear angle in orthogonal cutting.','Resolve measured tool forces onto the shear plane and rake face.','Separate net cutting power, drive input and energy per removed volume.'],

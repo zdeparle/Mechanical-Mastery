@@ -4,6 +4,7 @@ import {Back,Tag,Action,Loader} from '../ui/base'
 import {useVault} from '../core/vault'
 import {Link,useRoute} from '../core/route'
 import {bookPlan,checkAt} from './books/library'
+import {Opening,Spine} from './books/Opening'
 import {BookPlan} from './books/Seminar'
 import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
@@ -38,6 +39,7 @@ import {TermPlan} from './TermPlan'
 import {derivations,deriveAt} from './derivations'
 import {formulaPath} from './algebra/record'
 import './course.css'
+import './books/volumes.css'
 
 import {recallPath} from './recall/record'
 const FieldNotes=lazy(()=>import('./field/FieldNotes'))
@@ -96,7 +98,7 @@ function CoursePapers({course}:{course?:string}){
 
 const listed=(id:string)=>weeks.filter(row=>row.course===id)
 const available=(id:string)=>listed(id).length
-const label=(n:number)=>n===0?'Planned':n===weeksInTerm?'14 weeks open':n===1?'Week 1 open':'Weeks 1–'+n+' open'
+const label=(n:number)=>n===0?'Planned':n===weeksInTerm?n+' weeks':n===1?'Week 1 open':'Weeks 1–'+n+' open'
 
 function Revision({row}:{row:WeekEntry}){
   const db=useVault()
@@ -163,9 +165,7 @@ function Outline({course:c}:{course:Course}){
   return <article className="page degree flow">
     <Back href="/courses">All courses</Back>
     <div className="stack">
-      <Tag>Term {c.term} / {label(rows.length)}</Tag>
-      <h1>{c.title}</h1>
-      <p className="lead">{c.question}</p>
+      <Opening course={c} weeks={label(rows.length)}/>
       <div className="actions">
         <Link href={entryPath(c.id)}>Check prerequisites</Link>
         <Link href={href(c.id,'01')}>Start week 1</Link>
@@ -249,6 +249,7 @@ function Sequence(){
     <section aria-label="Start here" className="opening-pair">{[a,b].map(c=>{
       const row=listed(c.id)[0]
       return <div key={c.id} className="head-rule stack">
+        <Spine id={c.id}/>
         <div className="between"><span className="mini">Term 1</span><small>{label(available(c.id))}</small></div>
         <h2>{c.title}</h2>
         {row&&<><p>{row.question}</p><div className="actions"><Action href={href(c.id,row.id)}>{row.title}</Action>
@@ -284,7 +285,7 @@ function Sequence(){
             <div className="between"><Tag>Term {i+1}</Tag><Link href={termUrl(i+1,1)}>Term {i+1} timetable</Link></div><h2>{title}</h2>
             <ul className="term-list">{rows.map(c=>{
               const n=available(c.id)
-              const contents=<><span className="stack-tight"><strong>{c.title}</strong><small>{c.question}</small></span><small className="mono">{label(n)}</small>{!!n&&<ArrowUpRight size={18}/>}</>
+              const contents=<><Spine id={c.id}/><span className="stack-tight"><strong>{c.title}</strong><small>{c.question}</small></span><small className="mono">{label(n)}</small>{!!n&&<ArrowUpRight size={18}/>}</>
               return <li key={c.id}>{n?<Link className="term-line subject-line" href={href(c.id)}>{contents}</Link>:<div className="term-line subject-line">{contents}</div>}</li>
             })}</ul>
             {!q&&<TermLaunch term={i+1} compact/>}

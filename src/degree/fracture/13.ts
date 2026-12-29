@@ -1,7 +1,9 @@
+import figures from '../figures/fracture/13'
 import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
+  figures,
   id:'13', title:'Failure modes, test design and corrective action',
   question:'A redesigned part performs better in a small trial. What evidence connects that result to the original failure and to the fleet requirement?',
   goals:['Trace a failure mode through local, assembly and mission effects.','Distinguish prevention, detection and mitigation in an action plan.','Use matched comparisons to test a mechanism and a separate trial to check reliability.'],

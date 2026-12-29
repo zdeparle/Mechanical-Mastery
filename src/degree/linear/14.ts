@@ -1,6 +1,8 @@
+import figures from '../figures/linear/14'
 import type { Week } from '../types'
 
 export default {
+  figures,
   id: '14',
   title: 'Coupled modes and mechanism constraints',
 
