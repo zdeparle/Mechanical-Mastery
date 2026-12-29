@@ -6,7 +6,43 @@ import {Link} from '../core/route'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
 import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
 import {weeks} from './editions'
+import {papers} from './papers'
+import {examLink,resume} from './paper'
+import {history} from './desk'
+import {shortDate} from '../core/route'
+import {StudyRecord} from './StudyRecord'
 import './course.css'
+
+const Exam=lazy(()=>import('./Exam'))
+function CoursePapers({course}:{course?:string}){
+  useVault()
+  const order=['mid-a','mid-b','final-a','final-b']
+  const tests=courses.filter(c=>!course||c.id===course).flatMap(c=>
+    papers.filter(r=>r.current&&r.course===c.id).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)))
+  const records=history(course)
+  if(!tests.length)return null
+  return <section id="exams" className="stack head-rule">
+    <h2>{course?'Assessments':'Course exams'}</h2>
+    <p>Use a midterm after week 7 and a cumulative final after week 14. A and B have different questions. Either form can be taken without a timer.</p>
+    {records.active.length>0&&<div className="inkline stack-tight">
+      <h3>Open papers</h3>
+      {records.active.map(p=><Link href={resume(p)} key={p.id}>
+        Resume {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {p.rows.filter(r=>r.entry.trim()).length} answered
+      </Link>)}
+    </div>}
+    <div>{tests.map(pub=><Link key={pub.course+pub.id} className="ruled-row" href={examLink(pub.course,pub.id)}>
+      <span>{pub.title}<small>{pub.length} questions · {pub.minutes} minutes suggested</small></span>
+      <ArrowRight size={18}/>
+    </Link>)}</div>
+    {records.finished.length>0&&<div className="stack-tight">
+      <h3>Submitted papers</h3>
+      {records.finished.map(p=><Link href={resume(p)} key={p.id}>
+        {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {shortDate(p.finished)} · {p.deadline?'Timed':'Untimed'}
+      </Link>)}
+    </div>}
+    <p className="caption">Use your results to plan a review. Course papers and workshop quizzes have separate records.</p>
+  </section>
+}
 
 const listed=(id:string)=>weeks.filter(row=>row.course===id)
 const available=(id:string)=>listed(id).length
@@ -28,11 +64,13 @@ function Outline({course:c}:{course:Course}){
       <p className="lead">{c.question}</p>
       {c.prerequisites.length>0&&<p className="actions">Before this course {c.prerequisites.map(id=><Link key={id} href={href(id)}>{findCourse(id)?.title}</Link>)}</p>}
     </div>
+    <StudyRecord course={c.id}/>
     <div className="degree-spread">
       <aside className="head-rule stack">
         <h2>How to study</h2>
         <p>Read the question, sketch a model on paper and try the first example before opening the steps. Save your reasoning with the assignment.</p>
         <p className="caption">A week groups several study sessions. Each open week includes readings, examples, practice and an application.</p>
+        {papers.some(p=>p.current&&p.course===c.id)&&<Link href="#exams">Course exams</Link>}
         <Link href="/math">Review the math</Link>
         {c.id==='calc2'&&<Link href="/courses/physics1">Study Physics I alongside</Link>}
         {c.id==='physics1'&&<Link href="/courses/calc2">Study Calculus II alongside</Link>}
@@ -49,6 +87,7 @@ function Outline({course:c}:{course:Course}){
         })}</ol>:<p>This course is in preparation. You can study the open weeks from the course index.</p>}
       </section>
     </div>
+    <CoursePapers course={c.id}/>
   </article>
 }
 
@@ -64,6 +103,7 @@ function Sequence(){
       <h1>From calculus to <em>capstone</em></h1>
       <p className="lead">Study Calculus II and Physics I side by side. Start with motion on a straight track, then build toward the design and testing of a complete machine.</p>
     </header>
+    <StudyRecord/>
     <section aria-label="Start here" className="opening-pair">{[a,b].map(c=>{
       const row=listed(c.id)[0]
       return <div key={c.id} className="head-rule stack">
@@ -73,8 +113,9 @@ function Sequence(){
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
+    <div className="actions"><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
-    <div className="degree-spread">
+    <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
         <Tag>Eight terms</Tag><h2>Course index</h2>
         <p>{weeks.length} weekly {weeks.length===1?'unit is':'units are'} open across {courses.filter(c=>available(c.id)).length} courses. The full plan includes {courses.length} subjects. Planned subjects show where the sequence leads.</p>
@@ -97,6 +138,7 @@ function Sequence(){
         {!found.length&&<div className="head-rule stack"><p>No subject matches that search. Try a broader term such as “energy”.</p><button className="link" onClick={()=>search('')}>Show the full index</button></div>}
       </div>
     </div>
+    <CoursePapers/>
   </div>
 }
 function Reader({row}:{row:WeekEntry}){
@@ -112,6 +154,7 @@ export function Courses({id,mode}:{id:string,mode:string}){
   useEffect(()=>{document.title=[row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[row,c])
   if(!id&&!mode)return <Sequence/>
   if(c&&!mode)return <Outline course={c}/>
+  if(c&&papers.some(p=>p.course===id&&p.id===mode))return <Suspense fallback={<Loader label="Opening assessment…"/>}><Exam course={id} form={mode}/></Suspense>
   if(row)return <Reader row={row}/>
   return <section className="page narrow stack"><h1>This week isn’t available</h1><p>Only open weeks can be studied in this edition.</p><Action href="/courses">See open courses</Action></section>
 }

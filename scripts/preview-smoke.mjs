@@ -155,7 +155,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:11,courseExamples:33,courseProblems:48,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:70,courseExamples:196,courseProblems:315,fullSequences:5,courseMidterms:10,courseFinals:10,courseExamQuestions:320,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -231,6 +231,25 @@ try{
   await capture(a,'calculus')
   await a.locator('#idea-1').evaluate(h=>h.scrollIntoView({block:'start'}))
   await capture(a,'derivation')
+  stage='course programming'
+  await a.goto('/courses/computing/01')
+  const program=a.locator('.program').first()
+  await program.getByRole('textbox',{name:'What line does this print?'}).fill('3.519')
+  await btn(program,'Check output').click()
+  await program.getByText('Exact match',{exact:true}).waitFor()
+  await program.evaluate(el=>el.closest('section')?.scrollIntoView({block:'start'}))
+  await capture(a,'computing')
+  stage='course final'
+  await a.goto('/courses/physics1/final-a')
+  await btn(a,'Start Final A').click()
+  await a.getByRole('textbox',{name:/Angular acceleration/}).fill('4 rad/s²')
+  await capture(a,'final')
+  await btn(a,'Review paper').click()
+  await btn(a,'Submit paper').click()
+  await btn(a,'Submit now').click()
+  await a.getByText(/1 of 20 correct · 19 unanswered/).waitFor()
+  await capture(a,'grade')
+  stage='weekly practice'
   await a.goto('/courses/physics1/01')
   await a.locator('#idea-1').waitFor()
   await capture(a,'physics')
@@ -485,6 +504,13 @@ try{
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
     await btn(a,'Review the assignment').click()
+    stage='private course paper'
+    await a.goto('/courses/calc2/mid-a')
+    await btn(a,'Start Midterm A').click()
+    await a.getByRole('textbox',{name:'Impulse (N·s)',exact:true}).fill('2776 mN·s')
+    await btn(a,'Flag for review').click()
+    const coursePaper=new URL(a.url())
+    const coursePath=coursePaper.pathname+coursePaper.search
     stage='private design pair'
     const designPath=await valve(a)
     stage='private comparison'
@@ -527,6 +553,15 @@ try{
     await btn(b,'Hide review').waitFor()
     if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!=='Check both limits of the integral.')throw Error('assignment transfer')
     console.log('Verified the assignment and review on a second device')
+    stage='resumed midterm'
+    await b.goto('/courses/calc2#exams')
+    await b.getByRole('link',{name:/Resume Calculus II/}).click()
+    if(await b.getByRole('textbox',{name:'Impulse (N·s)',exact:true}).inputValue()!=='2776 mN·s')throw Error('midterm entry')
+    await btn(b,'Question 1, answered, flagged').waitFor()
+    await btn(b,'Review paper').click()
+    await btn(b,'Submit paper').click()
+    await btn(b,'Submit now').click()
+    await b.getByText(/1 of 12 correct · 11 unanswered/).waitFor()
     stage='resumed short session'
     await b.goto(plan)
     await b.getByText('A stopping point.').waitFor()
@@ -570,6 +605,11 @@ try{
     await b.getByText('Up to date',{exact:true}).waitFor()
     await btn(a,'Sync now').click()
     await a.getByText('Up to date',{exact:true}).waitFor()
+    stage='received course grade'
+    await a.goto(coursePath)
+    await a.getByText(/1 of 12 correct · 11 unanswered/).waitFor()
+    console.log('Verified course exam, flag, unit conversion, submission and synchronized grade in two browsers')
+    stage='workshop report'
     await a.goto(path)
     await a.getByText('Your answers',{exact:true}).waitFor()
     await a.goto('/progress')

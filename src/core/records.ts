@@ -22,13 +22,14 @@ export function validEntry(e:unknown):e is Entry{
 export function transferable(e:unknown):e is Entry{
   return validEntry(e)&&validPayload(e.key,e.value)
 }
+export const handInRecord=(key:string)=>key.startsWith('submit:')||key.startsWith('coursegrade:')
 export function newer(next:Entry,old?:Entry){
   if(!old)return true
   if(next.rev===old.rev)return false
   // One signed, immutable hand-in per exam. A server-acknowledged result
   // supersedes any speculative draft at synchronization time.
   const order=next.at-old.at || (next.rev>old.rev?1:-1)
-  return next.key.startsWith('submit:')?order<0:order>0
+  return handInRecord(next.key)?order<0:order>0
 }
 export function parseArchive(text:string):Entry[]{
   if(text.length>32e6)throw Error('This file is larger than 32 MB. Select one workshop export at a time.')

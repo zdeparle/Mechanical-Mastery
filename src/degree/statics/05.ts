@@ -1,0 +1,98 @@
+import type {Week} from '../types'
+
+export default {
+  id:'05', title:'Spatial supports and three-dimensional equilibrium',
+  question:'A cable holds a hatch open. How can moving a tool leave the cable tension unchanged but overload a hinge?',
+  goals:[
+    'Translate ideal spatial joints and bearings into a defensible set of reaction components.',
+    'Use a moment projection to isolate one unknown without solving all six equations together.',
+    'Test an entire set of vector balances, including the moment that a free shaft cannot resist.',
+  ],
+  needs:['Cross products and moments about an oriented line','Planar support models','Unit vectors and vector magnitudes'],
+  workshop:'01-02',
+  sections:[
+    {title:'Model the freedoms of an actual connection',steps:[
+      {text:'A rigid body in space can translate in three directions and rotate about three independent axes. A ball-and-socket joint fixes one point while permitting rotation. Its ideal reaction has three force components and no couple. A clamp can also transmit three moment components.'},
+      {text:'Consider two short, self-aligning bearings on a common x axis. An ideal smooth journal supplies transverse forces in y and z. A locator can additionally react axial force in x. Unless explicitly restrained, both allow spin about x. Real bearings may have thrust or moment capacities that require a different model.'},
+      {text:'Using one axial locator and one axially floating bearing leaves five reaction components. Those five can constrain five freedoms. To hold a nonzero applied torque about x, a separate connection must prevent spin. If both bearings locate axially, the sharing of thrust usually needs deformation or installation information.'},
+    ]},
+    {title:'Use geometry to eliminate reactions',steps:[
+      {text:'Choose a point A on a support axis. Form six scalar equations from two vector balances. Include true applied couples directly in the moment sum.',math:String.raw`\sum\mathbf F=\mathbf0,\qquad\sum(\mathbf r_{Ai}\times\mathbf F_i)+\sum\mathbf M_i=\mathbf0`},
+      {text:'A force applied at another point B on the same axis has no moment projected along that axis. Neither support force enters that one projected equation. A cable with an off-axis line often becomes the only unknown left.'},
+      {text:'For an x axis through both supports, a force applied at (x, y, z) supplies the moment below. Its x coordinate disappears. A hanging load can therefore move parallel to the hinge without changing its opening moment.',math:String.raw`M_x=yF_z-zF_y`},
+      {text:'The remaining moments about y and z still depend on x. Use them to split transverse reactions. Then solve the three force balances. Check any moment equation you did not use, even if it contains no unknown.'},
+    ]},
+    {title:'Count a direction only once',steps:[
+      {text:'A cable at an arbitrary angle can have three nonzero force components, but the geometry supplies their ratios. Use one tension unknown. A bearing with two transverse components instead has an unknown direction within its reaction plane.'},
+      {text:'A rating on total transverse force applies to the magnitude of the combined components. Two components each below the rating can produce an excessive resultant. Distinguish a radial criterion from a criterion on the full force.',math:String.raw`R_{\rm radial}=\sqrt{R_y^2+R_z^2},\quad R_{\rm total}=\sqrt{R_x^2+R_y^2+R_z^2}`},
+      {text:'Use three-dimensional point coordinates when reactions act on different lines. Solving two plane views independently works only if the shared quantities and any moments from out-of-plane offsets remain consistent.'},
+    ]},
+  ],
+  worked:[
+    {title:'Split forces between two bearings',prompt:'A massless horizontal shaft lies along x. A locator A at x = 0 can react all three force components. A floating bearing B at x = 1.00 m reacts only in y and z. Two loads act on the centerline, (−100, −240, −320) N at x = 0.200 m and (0, 150, −100) N at x = 0.800 m. Neither bearing supplies a couple. Find both reactions.',steps:[
+      {text:'Every force intersects the shaft axis. The x moment equation is already satisfied. Moments about y use −xFz and those about z use xFy.',math:String.raw`\begin{aligned}0&=0.2(320)+0.8(100)-B_z\\0&=0.2(-240)+0.8(150)+B_y\end{aligned}`},
+      {text:'With lengths in meters and forces in newtons, B supplies (0, −72, 144) N. The opposite signs reflect the two load directions at the outer station.'},
+      {text:'Force balance gives A = (100, 162, 276) N. Only A can react the axial load.'},
+    ],check:'The total support force is (100, 90, 420) N. A separate 5 N·m drive torque about x would remain unbalanced with these supports alone.'},
+    {title:'Choose the useful cable component',prompt:'A light horizontal platform is hinged along x by a locator at A = (0, 0, 0) and a floating bearing at B = (1.2, 0, 0) m. A 600 N downward load acts at (0.6, 0.4, 0) m. A cable joins (1.2, 0.8, 0) to (1.2, 0, 0.6) m. Take z upward. Find tension and reactions.',steps:[
+      {text:'The cable unit direction is (0, −0.8, 0.6). About the hinge only its upward component contributes. The bearing forces disappear.',math:String.raw`0.8(0.6T)-0.4(600)=0\quad\Rightarrow\quad T=500\,\mathrm N`},
+      {text:'The cable pulls 400 N toward negative y and 300 N upward. About y, the cable and applied load already balance. Thus Bz = 0. About z, B needs 400 N toward positive y.'},
+      {text:'The locator carries the remaining 300 N upward. The floating bearing carries a nonzero transverse force even though its vertical reaction vanishes.'},
+    ],check:'The 300 N cable lift acts at twice the load’s y offset. Equal hinge moments are obtained from unequal vertical forces.'},
+  ],
+  practice:[
+    {kind:'number',label:'Signed x moment',unit:'N·m',value:-86,abs:0.05,
+      prompt:'A handle at (0.400, 0.300, 0.200) m receives (120, 100, −220) N. Find the signed moment about the positive x axis through the origin.',
+      hint:'Use yFz − zFy. A force parallel to the selected axis makes no contribution about that axis.',
+      slips:[{value:-66,feedback:'The downward component gives that contribution. Include the horizontal force along y at a height of 0.200 m.'}],
+      solution:[
+        {text:'The vertical force contributes −66 N·m. The y force contributes −20 N·m.'},
+        {text:'Their sum is −86 N·m. Sliding the application point parallel to the x axis would preserve this one component.'},
+      ],check:'Recomputing from a different origin on the same x axis leaves y and z unchanged.'},
+    {kind:'choice',prompt:'A shaft is held by two ideal ball-and-socket joints at distinct points A and B. What can be determined about the response to a pure applied couple around line AB?',
+      options:[
+        {text:'The six force components always solve the six balances.',feedback:'Project moments onto AB. Both force application points lie on that axis.'},
+        {text:'Opposite thrust forces along AB can cancel the couple.',feedback:'Collinear forces have zero couple arm. Axial thrust cannot supply a twisting moment.'},
+        {text:'The supports cannot prevent rotation about AB under this couple.',feedback:'Neither support transmits a couple, and each support force has zero projected moment about AB.'},
+      ],correct:2,hint:'Imagine rotating the body around AB while keeping the two joint centers fixed.',
+      solution:[
+        {text:'The two ideal joints leave rotation about their connecting line free. Every support reaction has zero moment component along that line.'},
+        {text:'The applied axial couple remains, so static equilibrium is impossible. An additional moment restraint or an off-axis force is needed.'},
+      ],check:'Six listed unknowns can hide a free rotation and a redundant axial restraint at the same time.'},
+    {kind:'number',label:'Transverse reaction magnitude at B',unit:'N',value:125,abs:0.2,
+      prompt:'Two short bearings at x = 0 and x = 0.800 m support a light shaft. Bearing B is at the larger x. A centerline force (0, −120, −160) N acts at x = 0.500 m. Find the radial reaction magnitude at B. Both bearings supply only transverse forces.',
+      hint:'The y and z loads have the same x coordinate. Each component produces the same fraction of its balancing reaction at B.',
+      slips:[{value:200,feedback:'This is the applied load magnitude. Moment balance sets how much of it reaches B.'},{value:100,feedback:'This is the vertical component at B. Combine both transverse components.'}],
+      solution:[
+        {text:'Moments about the left bearing give Bᵧ = 120(0.500/0.800) = 75 N and Bz = 160(0.500/0.800) = 100 N.'},
+        {text:'Their resultant is √(75² + 100²) = 125 N.'},
+      ],check:'The other bearing carries 75 N in the same transverse direction. The two resultants add to 200 N.'},
+    {kind:'number',label:'Required tension',unit:'N',value:750,abs:0.1,
+      prompt:'A hinge permits rotation about x. A 600 N vertical downward load acts at y = 0.600 m. A cable at y = 0.800 m and z = 0 has positive vertical direction cosine 0.600. No other interaction has a moment about x. Find the tension needed for the axial moment balance.',
+      hint:'The cable’s full tension does not act vertically. Compute its x moment per newton first.',
+      slips:[{value:450,feedback:'This is the upward force needed at the cable attachment. Divide by the vertical direction cosine.'}],
+      solution:[
+        {text:'The applied hinge moment is −360 N·m. The cable contributes 0.800 × 0.600 = 0.480 N·m per newton of tension.'},
+        {text:'Balancing the moments requires 360/0.480 = 750 N.'},
+      ],check:'The cable lifts with 450 N at a larger arm than the original 600 N load.'},
+  ],
+  assignment:{
+    title:'Mark the usable strip on a hinged hatch',
+    brief:'A horizontal hatch is held by ideal supports at A = (0, 0, 0) and B = (1.50, 0, 0) m. A supplies three forces and B only y and z forces. A cable runs from (1.50, 1.00, 0) to (0.75, 0, 1.50) m. The hatch weighs 480 N at (0.75, 0.50, 0) m. A 240 N tool sits at (x, 0.75, 0) with 0 ≤ x ≤ 1.50 m. Take z upward. Limit the cable tension to 560 N, the full reaction magnitude at A to 450 N and the radial magnitude at B to 210 N.',
+    deliverables:[
+      'Find the cable force vector from moment balance about the hinge axis. Explain why moving the tool along its strip leaves this vector unchanged.',
+      'Derive both bearing vectors as functions of x. Determine the whole allowable interval and identify the governing limit.',
+      'Recommend the smallest admissible x in whole centimeters. Verify both reaction magnitudes there and explain what would change if A could float along x too.',
+    ],
+    review:[
+      {text:'The cable direction is (−3, −4, 6)/√61. Its upward force must supply the moment 480(0.50) + 240(0.75) = 420 N·m at a 1 m arm. The cable force is (−210, −280, 420) N with magnitude 546.72 N. Moving the tool in x leaves its y arm unchanged.'},
+      {text:'Moments about z and y through A determine B. Force equilibrium gives A. Use x in meters and components in newtons.',math:String.raw`\begin{aligned}\mathbf B&=(0,140,160x-180)\\\mathbf A&=(210,140,480-160x)\end{aligned}`},
+      {text:'The B criterion requires |160x − 180| ≤ √(210² − 140²), giving x ≥ 0.14672 m on this strip. At A, impose (480 − 160x)² ≤ 450² − 210² − 140². This stricter condition gives x ≥ 0.671508 m approximately. The upper endpoint of 1.50 m passes both checks.'},
+      {text:'Choose x = 0.68 m. A carries about 448.88 N and B about 157.07 N. Releasing the axial restraint at A as well would leave the −210 N axial cable component unbalanced.'},
+    ],
+  },
+  readings:[
+    {title:'Engineering Statics, 5.5, 3D Rigid Body Equilibrium',url:'https://engineeringstatics.org/Chapter_05-3d-rigid-body-equilibrium.html',lookFor:'Identify which support conditions in a spatial problem can transmit force along the shaft.'},
+    {title:'Engineering Statics, 4.4, 3D Moments',url:'https://engineeringstatics.org/Chapter_04-moments-in-three-dimensions.html',lookFor:'Choose a convenient point on the selected axis before forming a point moment.'},
+  ],
+} satisfies Week

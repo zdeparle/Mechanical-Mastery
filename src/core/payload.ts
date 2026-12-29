@@ -85,6 +85,19 @@ function validValue(key:string,value:unknown):boolean{
   const [type,id]=key.split(':')
   const v=value
   if(type==='project'||type==='portfolio')return validProjectRecord(key,v)
+  if(type==='coursepaper'||type==='coursegrade'){
+    if(!id||key!==type+':'+id||!/^[a-zA-Z0-9_-]{8,90}$/.test(id))return false
+    if(v===null)return type==='coursepaper'
+    if(!object(v)||v.id!==id||!text(v.course,29)||!/^[a-z][a-z0-9-]+$/.test(v.course)
+      ||!text(v.edition,16)||!/^[a-f0-9]{16}$/.test(v.edition)
+      ||!one(v.form,'mid-a','mid-b','final-a','final-b')||!int(v.minutes,1,480))return false
+    const n=String(v.form).startsWith('mid')?12:20
+    return int(v.started,1,8e15)&&times(v.observed)&&v.observed>=v.started&&times(v.deadline)
+      &&(!v.deadline||v.deadline===v.started+v.minutes*60000&&v.observed<=v.deadline)
+      &&times(v.finished)&&(type==='coursegrade'?v.finished===v.observed&&!v.review:!v.finished)
+      &&int(v.index,0,n-1)&&bool(v.review)&&list(v.rows,r=>object(r)&&text(r.entry,100)&&text(r.notes,2600)
+        &&bool(r.flag)&&confidence(r.confidence),n,n)
+  }
   if(v===null)return !['submit','answer','seen'].includes(type)
   switch(type){
     case 'coursework':{

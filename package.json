@@ -19,6 +19,7 @@
     "audit:source": "node --import tsx scripts/source.ts",
     "profile:mobile": "node scripts/mobile-lab.mjs",
     "check:media": "tsc -p media/tsconfig.json --noEmit && node --import tsx media/manuscripts.ts --check --all",
+    "check:programs": "node --import tsx scripts/check-programs.ts",
     "courses:index": "node --import tsx scripts/course-index.ts --write",
     "audit:content": "node --import tsx scripts/audit.ts && node --import tsx scripts/course-index.ts",
     "e2e": "playwright test",

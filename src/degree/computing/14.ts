@@ -1,0 +1,68 @@
+import type {Week} from '../types'
+import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
+
+export default {
+  id:'14', title:'A reproducible drive study',
+  question:'An analyst reports 78% efficiency for a winding drive. Could another engineer reproduce the result and explain where the rest of the energy went?',
+  goals:['Define a system boundary, input record and sign convention before processing a drive cycle.','Integrate power over time and distinguish a ratio of energies from a mean of ratios.','Deliver a defensible result with repeatable tests, a sensitivity calculation and explicit limits.'],
+  needs:['Angular speed and mechanical power','Paired samples, functions and trapezoid integration'],workshop:'03-03',
+  sections:[
+    s('Make the boundary part of the calculation',
+      t('A bench supply delivers electrical power at the drive terminals. A transducer measures torque at the output shaft, and an encoder supplies shaft speed. Treat positive shaft torque in the positive direction of rotation as power delivered to the load. Exclude cable losses upstream of the terminals.'),
+      t('For synchronized instantaneous readings, multiply shaft torque by angular speed. If power comes from sampled current and voltage, multiply each synchronized pair first. The product of separate means can miss correlations within a switching cycle.',String.raw`P_{\rm shaft}=T\omega,\qquad \omega=\frac{2\pi n_{\rm rpm}}{60}`),
+      py('The speed column is already in rad/s. The first and last rows describe rest. Predict the synchronized shaft powers in W.',
+`speed = [0, 40, 60, 0]
+torque = [1.5, 2.0, 2.0, 1.0]
+power = [t*w for t, w in zip(torque, speed)]
+print(power)`,'[0.0, 80.0, 120.0, 0.0]','Holding torque at rest transmits no mechanical power. The electronics and windings can still draw power.')),
+    s('Integrate before dividing',
+      t('Use elapsed seconds and power in W. Assume piecewise linear power between readings. This differs from assuming torque and speed each vary linearly and integrating their product. Record which approximation you used and check it with a finer sample if possible.'),
+      py('Check the area of each strip between adjacent samples. The middle strip lasts twice as long as each outside strip.',
+`def energy(time, power):
+    return sum((time[k+1]-time[k])*(power[k]+power[k+1])/2
+               for k in range(len(time)-1))
+
+time = [0, 1, 3, 4]
+shaft = [0, 80, 120, 0]
+supply = [20, 100, 160, 20]
+out_j = energy(time, shaft)
+in_j = energy(time, supply)
+print(out_j, in_j, round(100*out_j/in_j, 2))`,'300.0 410.0 73.17','Output areas are 40, 200 and 60 J. Input areas are 60, 260 and 90 J. The 73.17% ratio includes the time spent drawing power at little or no shaft output.'),
+      t('Use the ratio of delivered energy to supplied energy for this motoring record with positive input. A simple average of instantaneous efficiencies gives every sample equal weight regardless of duration or input energy. A zero input row can make an instantaneous ratio undefined.')),
+    s('Leave an audit trail',
+      t('Preserve the original rows, channel names, units, polarity and sampling conditions. Keep the conversion step separate from the physical model. Validate equal lengths, finite values and strictly increasing time before pairing records. Reject unexplained resets. Store the processing code version, test results and output precision with the report.'),
+      t('The 110 J difference is the net energy left inside the chosen boundary or transferred elsewhere. Equal endpoint speeds remove the change in rotor kinetic energy. Thermal storage, heat flow, elastic energy and other ports may remain. A partial cycle can even produce a ratio above one by releasing stored energy.'),
+      t('If the drive regenerates, mark motoring and return intervals and declare the sign of both channels. Split at any zero crossing before separately integrating import and export. Keep both totals visible when net energy is small.'))
+  ],
+  worked:[
+    ex('Two equally long intervals','Over two 1 s intervals a drive takes in 50 then 200 W and delivers 20 then 180 W. All powers are constant within each interval. Compare the two efficiency summaries.',[
+      t('The interval efficiencies are 40% and 90%. Their arithmetic mean is 65%.'),
+      t('The totals are 200 J delivered and 250 J supplied. The cycle ratio is 80%. Input-energy weighting gives 0.2 × 40% + 0.8 × 90% = 80%.')],
+      'The higher-power interval has four times the input energy, even though the clock times match.'),
+    ex('A common clock error','Suppose all time differences used in both integrations are 2% too large. Power readings are unaffected. Which reported quantities change?',[
+      t('Both integrated energies and their difference are 1.02 times the correct values because every strip width gained the same factor.'),
+      t('The ratio cancels the common factor exactly. A time shift on only the torque channel is a different error and may distort each product.')],
+      'An efficiency comparison cannot independently validate the time scale.'),
+    ex('Account for a run-down','A rotor of inertia 0.04 kg·m² slows from 100 to 50 rad/s over a test. The electrical port supplies 500 J and the load receives 600 J. Assume no other mechanical storage or port.',[
+      t('The rotor energy change is 0.5 × 0.04 × (50² − 100²) = −150 J. The rotor releases energy while slowing.'),
+      t('The energy available for heating or transfer to the surroundings is 500 − 600 − (−150) = 50 J.')],
+      'The raw output-to-input ratio is 120%. The endpoints do not represent a complete repeated cycle.')
+  ],
+  practice:[
+    num('A shaft delivers 2.5 N·m at 720 rpm. Assume constant torque aligned with rotation. What mechanical power crosses the shaft section?','Shaft power','W',60*Math.PI,.01,'Convert revolutions per minute to radians per second.',[t('The speed is 24π rad/s. The product 2.5 × 24π gives 60π ≈ 188.50 W.')],'A torque in N·m times revolutions per second needs the 2π factor.'),
+    num('A drive draws [30, 120, 60] W at [0, 1, 4] s. Assume piecewise linear power. Find the supplied energy.','Input energy','J',345,.01,'Keep the 3 s width of the second strip.',[t('The two areas are 75 × 1 and 90 × 3 J. Their sum is 345 J.')],'The average draw is 86.25 W.'),
+    num('A repeated cycle supplies 880 J at the terminals and delivers 660 J at the shaft. Both amounts are positive. Express the cycle efficiency as a percent.','Efficiency','%',75,.001,'Divide delivered energy by supplied energy.',[t('The fraction is 660/880 = 0.75. Multiplying by 100 gives 75%.')],'The 220 J difference is one quarter of the input.'),
+    decide('A repeated drive cycle imports 1000 J and returns 980 J through the electrical port. A small measurement offset could change either total by 15 J. Which reporting choice is defensible?',[
+      ['Round the net 20 J down to zero.','The data do not establish exactly zero energy.'],['Report both totals and show the uncertainty of the difference.','The difference can change sign under the stated bounds.'],['Use the net energy as a precise denominator.','An uncertain quantity near zero makes the ratio unstable.']],1,'Take the lowest allowed import and the largest allowed return.',[t('Without correlation information a conservative difference spans −10 to +50 J. Report any assumption of a shared error separately.')],'A positive nominal net value gives no guarantee on its sign here.')
+  ],
+  assignment:assignment('Hand off the winding-drive analysis','For a motoring run, the synchronized rows are time [0, 1, 2, 4, 5] s, speed [0, 300, 600, 300, 0] rpm, torque [0, 2, 2, 2, 0] N·m and terminal power [20, 90, 160, 90, 20] W. Treat power as linear between rows. Torque readings may share an unknown constant offset bounded by 0.05 N·m. Take speed, power and time as exact for this exercise. The target is at least 70% over the whole run.',[
+    'Submit a reproducible script with source data, declared units, boundary and signs. Demonstrate a constant-power check and deliberate failures for duplicate times, a missing torque and mismatched channel lengths.',
+    'Report shaft power at every row, energies at both ports, the nominal ratio and the difference. Verify one interval by hand.',
+    'Find the range of ratios consistent with the torque offset. Decide whether the target is established. Write one sentence explaining what the energy difference can establish about heat.'
+  ],[
+    t('The shaft power series is [0, 20π, 40π, 20π, 0] W. The interval from 2 to 4 s contributes 60π J. The four output strips sum to 110π ≈ 345.575 J. Input strips sum to 55 + 125 + 250 + 55 = 485 J.'),
+    t('The nominal ratio is about 71.25% and the difference is about 139.43 J. The integrated speed is 55π rad, so the largest energy shift is 0.05 × 55π ≈ 8.64 J.'),
+    t('The ratio ranges from about 69.47% to 73.03%. The lower bound misses the target. The data alone cannot separate heat released during the run from thermal energy retained at the end or other transfers.')
+  ]),
+  readings:[pythonDoc('Reading and writing files','inputoutput','Plan a machine-readable record with units, inputs and outputs.'),library('Unit testing','unittest','Identify a suitable equality check and an exception check for the handoff script.')]
+} satisfies Week

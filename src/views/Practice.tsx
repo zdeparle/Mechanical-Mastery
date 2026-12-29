@@ -119,6 +119,7 @@ function Hub(){
   return <div className="page flow practice">
     <Tag>Practice</Tag>
     <h1>What can you do from memory?</h1>
+    <Link href="/courses#exams" className="link">Undergraduate midterms and finals</Link>
     <div className="split">
       <div className="flow">
         <InProgress/>

@@ -36,3 +36,22 @@ Use physical equipment with appropriate supervision. A simulated trial only test
 Use [the authored record](../src/degree/types.ts) and [the first calculus week](../src/degree/calc2/01.ts) as a template. Store two-digit files in subject order. Give each section a mathematical reason and an engineering use. Supply at least two distinct worked examples, three practice problems, a take-home brief and a specific reading with a purpose. Keep display equations in `math`. Use `String.raw` for TeX and plain prose elsewhere. State all assumptions before asking for a numerical answer. Use the shared unit engine and an explicit tolerance. Challenge at least one attractive wrong approach.
 
 Run `npm run courses:index` to rebuild the reader manifest. Run `npm run check` for the curriculum audit and tests. The audit checks prerequisites, titles, week order, coverage, answer parsing, distractors and strict KaTeX rendering. Review arithmetic independently as well. The index uses a separate key for each problem's givens, choices and answer contract. A changed problem cannot inherit the first attempt from an earlier version. Private assignments are separate by subject and week. Practice outcomes stay separate from the workshop evidence model.
+
+## Taking a course paper
+
+After week seven, try a 12-question midterm. After week fourteen, try a 20-question cumulative final. A second form changes the problems. Use an untimed attempt for a break between sittings. On a timed paper the deadline runs while the tab is closed, and an expired attempt submits on the next check. Timing supports self-study. This is a local-first application whose course packages include solutions for offline review, so it cannot provide proctoring.
+
+A student can type equivalent units, leave working notes, mark confidence and flag a question. The review page identifies unparseable entries and missing responses before submission. It withholds scores and solutions until hand-in. Reopen a submitted form to review missed and low-confidence work by week. A new attempt creates its own report. Use the course record to return to a specific practice problem or saved assignment. Only answered problems count toward the practice total.
+
+## Publishing a pair of exams
+
+1. Start with [the exam schema](../src/degree/types.ts). Save both forms in `src/degree/assess/{subject}`. Keep the seven-week and cumulative coverage separate. Give each question a specific week for review, a reasoned solution and an independent check.
+2. Verify the answer from the givens, including assumptions, limits, sign convention and response units. Try the most plausible wrong responses and an alternate unit system. Review both forms together and compare them with weekly practice.
+3. Run `npm run courses:index`. The index validates the coverage and records the form edition. Keep `issued.json` and both generated manifests in the commit.
+4. For a previously issued form, retain the old file under its exact entry from `issued.json` followed by `.ts` before replacing the live file. The index fails if the old content changes or disappears. A saved attempt refers to one edition. This prevents later edits from changing the questions in a submitted report.
+
+## Teaching a calculation in Python
+
+The [computing course](../src/degree/computing/01.ts) starts with ordinary arithmetic. Students predict the output of a short, self-contained Python 3 example, compare the exact printed line and read the explanation. The prediction carries no credit. They can copy the code for a local experiment. The website treats typed predictions as text. It never passes them to an interpreter.
+
+Use the Python standard library only. Include all input data in the snippet. Do not read local files, access the network or use a learner’s answer in the snippet. Run `npm run check:programs` with Python 3 installed. The developer check executes only the fixed examples in isolated Python processes, compares their output against the lesson and requires at least two per computing week. [Numerical regression tests](../tests/core/computing.test.ts) separately compute each numerical practice answer and the bounds in the drive project.

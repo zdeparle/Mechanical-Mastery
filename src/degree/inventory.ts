@@ -1,0 +1,18 @@
+import {weeks} from './editions'
+import {papers} from './papers'
+import {courses,weeksInTerm} from './catalog'
+
+/** Count only published weekly lessons and current forms. Archived papers
+ * remain readable by owners of past submissions without inflating coverage. */
+export function courseInventory(){
+  const current=papers.filter(r=>r.current)
+  const open=courses.map(c=>weeks.filter(w=>w.course===c.id).length)
+  return {
+    plannedSubjects:courses.length,openSubjects:open.filter(Boolean).length,fullSequences:open.filter(n=>n===weeksInTerm).length,
+    weeklyUnits:weeks.length,courseProblems:weeks.reduce((n,row)=>n+row.problems.length,0),
+    courseExamples:weeks.reduce((n,row)=>n+row.examples,0),
+    courseMidterms:current.filter(r=>r.id.startsWith('mid-')).length,
+    courseFinals:current.filter(r=>r.id.startsWith('final-')).length,
+    courseExamQuestions:current.reduce((n,r)=>n+r.length,0)
+  }
+}

@@ -1,0 +1,72 @@
+import type {Week} from '../types'
+import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
+
+export default {
+  id:'07', title:'Missing sensor readings',
+  question:'A logger lost one sample during a braking test. Can you still report the impulse?',
+  goals:['Parse a small delimited file while preserving row order, units and missing values.','Join samples by acquisition time and detect an interval that the data cannot resolve.','Report a bounded quantity when a unique reconstruction is unavailable.'],
+  needs:['Lists, loops and functions','Linear interpolation between samples'],workshop:'03-04',
+  sections:[
+    s('A file contains text first',
+      t('A comma-separated record comes from an instrument with its own conventions. Read the file header and the operating notes together. In this exercise the first field is elapsed time in milliseconds. The second is force in newtons. A blank force means missing data. Negative force is allowed.'),
+      py('The standard csv reader respects field boundaries and quoted text. A dictionary reader uses the column names in the first row. This short example uses an in-memory file so it also runs without a separate download.',
+`from csv import DictReader
+from io import StringIO
+
+data = """ms,force_N
+0,0
+20,42
+40,
+60,-4"""
+forces = []
+for row in DictReader(StringIO(data)):
+    field = row["force_N"].strip()
+    forces.append(float(field) if field else None)
+print(forces)`,'[0.0, 42.0, None, -4.0]','The string containing the digit zero is present, so it converts to zero. The empty field retains a separate marker.'),
+      t('Validate the header before starting a study. Keep the raw file and the reason for rejecting each faulty row. A conversion failure should point back to its original line. Record when an instrument uses a special numeric code for a missing reading.')),
+    s('Find the interval that changed',
+      t('Two channels at the same nominal sampling rate can miss different events. Pairing them by row number can match a force to a position measured well after the load changed. Use time stamps on a shared clock or a measured clock offset.'),
+      py('A recorder should produce a sample every 10 ms. Find the indices at which a gap exceeds one normal interval. A real clock with jitter also needs a tolerance.',
+`t_ms = [0, 10, 20, 40, 50]
+gaps = [(i, b-a) for i, (a, b) in
+        enumerate(zip(t_ms, t_ms[1:])) if b-a > 10]
+print(gaps)`,'[(2, 20)]','The pair starting at index 2 runs from 20 to 40 ms. A reading at 30 ms would complete the nominal schedule.'),
+      t('A repeated or decreasing time stamp calls for a different check. Sorting can conceal a clock reset. Investigate the acquisition record and split runs at verified resets before using differences as durations.')),
+    s('Report what the data support',
+      t('The area under a force history gives impulse. You can integrate the measured portions under a declared reconstruction rule. A missing interval requires a separate assumption about the force within it. Endpoint values alone cannot rule out a short pulse.'),
+      t('If an independently justified bound holds throughout a gap, multiply the two force limits by the gap duration to bound the missing contribution. Use seconds for an impulse in N·s.',String.raw`F_{\min}\Delta t\le J_{\rm gap}\le F_{\max}\Delta t`),
+      t('A straight segment across a gap is a candidate reconstruction. Keep a separate flag that lets another analyst repeat the calculation without that choice.'))
+  ],
+  worked:[
+    ex('An intact first half','A force rises linearly from 0 to 80 N over 20 ms. The following 15 ms are unrecorded, with force known only to lie in [0, 100] N. Bound total impulse.',[
+      t('The recorded triangle has area 0.5 × 80 × 0.020 = 0.80 N·s.'),
+      t('The missing interval contributes between zero and 100 × 0.015 = 1.50 N·s. Total impulse lies from 0.80 to 2.30 N·s.')],
+      'The uncertainty from the short gap is larger than the measured contribution. A single reported value would need additional evidence.'),
+    ex('Two channels, one event','The force channel samples at 0, 10 and 20 ms. At 10 ms you need interface speed. The motion channel records 1.2 m/s at 6 ms and 1.8 m/s at 18 ms. Assume a shared time origin and linear speed.',[
+      t('The sample sits four milliseconds into a twelve-millisecond gap. Interpolation gives 1.2 + (1.8 − 1.2)/3 = 1.4 m/s.'),
+      t('A 50 N force along the motion then delivers 70 W at that instant. This is instantaneous power, so no time interval multiplies the result.')],
+      'Pairing the second row from each file gives 90 W. That uses a velocity measured eight milliseconds later.'),
+    ex('One missing component','A raw force entry is blank in a file whose remaining two values are 12 and −12 N. Is the average of all three records zero?',[
+      t('The mean of the two observed values is zero. It says nothing unique about the average over all three scheduled observations.'),
+      t('With an independent bound of ±30 N on the missing value, the three-sample arithmetic mean is in [−10, 10] N.')],
+      'For an average over time, you would also need the interval weights and a model between observations.')
+  ],
+  practice:[
+    num('A sensor should record every 4 ms. Consecutive available time stamps are 12 and 32 ms on the original regular grid. How many scheduled readings are missing?', 'Missing readings','',4,0,'Count the interior time stamps.',[t('The scheduled records at 16, 20, 24 and 28 ms are missing. The endpoints are present.')],'Five intervals contain four missing interior records.'),
+    num('The verified part of an impulse is +1.3 N·s. A missing 8 ms interval has a force between −60 and +25 N. Find the smallest possible total impulse.','Lower bound','N·s',.82,.0001,'Use the most negative force for the whole gap.',[t('The lower contribution is −60 × 0.008 = −0.48 N·s. Add 1.3 N·s.')],'The upper extreme is 1.50 N·s.'),
+    decide('Two files have 400 rows each, but one instrument reset halfway through. What is the best next step before combining them?',[
+      ['Pair equal row numbers','Equal lengths do not establish simultaneous samples.'],['Identify the reset and reconstruct a common time basis using a shared event','A known synchronization marker can establish which records coincide.'],['Sort the two columns independently','Sorting destroys the correspondence between a value and its time.']],1,'Which information establishes simultaneity?',[t('Match a shared physical event or a verified clock record. Treat uncertain intervals separately.')],'A second marker can reveal a relative clock-rate error.'),
+    num('A position channel reads 6 mm at 10 ms and 14 mm at 30 ms. It shares its clock with the force channel. Estimate the position at a force trigger at 15 ms using a linear reconstruction.','Position','mm',8,.0001,'Locate the trigger within the observed interval.',[t('The trigger is one quarter of the way from 10 to 30 ms. Add 2 mm to 6 mm.')],'An arithmetic midpoint would correspond to 20 ms.')
+  ],
+  assignment:assignment('Write a gap report','A brake test has force readings 0, 20, 30, missing, 10 and 0 N at 0, 10, 20, 30, 40 and 50 ms. Model the complete adjacent intervals as linear. Throughout the 20 to 40 ms gap the force lies in [0, 50] N. A second analyst proposes one straight segment across the gap.',[
+    'Keep all six rows in the parsed record and identify which intervals touch a missing value.',
+    'Calculate the impulse from complete adjacent intervals and bounds for the full test.',
+    'Compute the analyst’s estimate and decide whether the data alone show that impulse exceeded 0.70 N·s.',
+    'Add a test for a reversed time stamp and another for a blank that a spreadsheet converted to zero.'
+  ],[
+    t('The intact intervals contribute 0.10, 0.25 and 0.05 N·s, for a total of 0.40 N·s. The missing sample affects both neighboring intervals.'),
+    t('The 20 ms gap can add up to 1.00 N·s. Total impulse lies between 0.40 and 1.40 N·s. A linear bridge adds 0.40 N·s, giving 0.80 N·s.'),
+    t('The claimed threshold is crossed in the proposed model. The bounds admit lower results. A lost missing-value marker can require a return to the raw acquisition file.')
+  ]),
+  readings:[library('CSV readers','csv','Look at how DictReader handles the header and fields that have no value.'),pythonDoc('File objects','inputoutput','Compare reading lines one at a time with loading an entire file.')]
+} satisfies Week

@@ -82,3 +82,7 @@ Use `shortSession` in the instructor file to review the exact settings, two row 
 ## Editing a design comparison
 
 For a chapter closer, check `design.briefs` in the instructor edition. It includes the proposal edition, both input sets, required settings, the ranking values, quantity check and the test that distinguishes the explanations. The `adjustment` entry supplies a separate failing setup and identifies all passing marks for the named control. Recompute these from the same brief after changing a limit. A scan establishes the marked set only. Any assertion that a continuous solution is impossible needs an independent argument, as in the triangular braking pulse. Run `node --import tsx --test tests/design/*.test.ts` before publishing the change.
+
+## Semester courses
+
+Use the [course publishing guide](degree.md) for weekly lessons, pairs of assessment forms and checked Python examples. Publish a week only when its assumptions, questions, example calculations, assignment review and reading targets have all been checked. Keep a separate calculation for numerical keys. Run `npm run courses:index` after an edit and include the generated manifests. Previously issued exam versions remain available so that a test in progress still has its original questions.

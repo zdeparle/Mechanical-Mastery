@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Check as CheckIcon } from 'lucide-react'
 import { Link, digits } from '../core/route'
 import { savedRunPath } from '../core/surfaces'
@@ -200,23 +200,27 @@ export function ShortSession({ plan, lesson, set, complete, last }: Steps) {
   const saved = savedReading(plan, db, r.id, selected)
   const runRef = useRef<HTMLHeadingElement>(null)
   const answerRef = useRef<HTMLHeadingElement>(null)
-  const reveal = (el: React.RefObject<HTMLHeadingElement | null>) => {
-    requestAnimationFrame(() => {
-      el.current?.focus({ preventScroll: true })
-      el.current?.scrollIntoView({ block: 'nearest' })
-    })
-  }
+  // Move focus during the initiating render. Waiting a frame can steal the
+  // cursor from a learner who has already moved to the newly revealed note.
+  // Only the initiating tab requests focus, never a restored or synced view.
+  const requested = useRef<'run' | 'answer' | null>(null)
+  useLayoutEffect(() => {
+    const el = requested.current === 'answer' ? answerRef.current : requested.current === 'run' ? runRef.current : null
+    requested.current = null
+    el?.focus({ preventScroll: true })
+    el?.scrollIntoView({ block: 'nearest' })
+  }, [opened, interpret])
   function observe(i: number) {
     see(lesson.id, 'investigated')
+    if (!opened) requested.current = 'run'
     set({ opened: true, selected: i, seen: [...new Set([...seen, i])] })
     announce('')
-    if (!opened) reveal(runRef)
   }
   function compare() {
     if (!seen.includes(0) || !seen.includes(1)) return
+    requested.current = 'answer'
     set({ interpret: true })
     see(lesson.id, 'explained')
-    reveal(answerRef)
   }
   function keep() {
     const id = saveRun(r.id, r.title + ' · ' + row.label, row.inputs, {

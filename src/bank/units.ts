@@ -66,7 +66,7 @@ add('quadratic head loss coefficient',[1,'m/(m³/s)²|s²/m⁵'],[1e6,'m/(L/s)²
 add('force', [1,'N|newton|newtons|kg·m/s²'],[1e3,'kN|kilonewtons'],[1e6,'MN'],[1e-3,'mN'])
 add('moment', [1,'N·m|N-m|m·N|newton·meters|newton·meter|kN·mm|kg·m²/s²'],[1e3,'kN·m|kN-m'],[1e-3,'N·mm|mm·N|N-mm'],[.01,'N·cm|cm·N'])
 add('energy', [1,'J|joule|joules|W·s|Pa·m³|kPa·L'],[1e3,'kJ|kW·s|kPa·m³|MPa·L'],[1e-3,'mJ'],[1e6,'MJ'],[3600,'W·h'],[3.6e6,'kW·h'])
-add('impulse', [1,'N·s|kg·m/s'],[1e3,'kN·s'],[1e-3,'N·ms'])
+add('impulse', [1,'N·s|kg·m/s'],[1e3,'kN·s'],[1e-3,'N·ms|mN·s'])
 add('power', [1,'W|watt|watts|J/s|N·m/s'],[1e-3,'mW'],[1e3,'kW|kJ/s'],[1e6,'MW'])
 add('force per length', [1,'N/m'],[1e3,'N/mm|kN/m'],[1e6,'kN/mm|MN/m'])
 add('pressure or stress', [1,'Pa|N/m²'],[1e3,'kPa|kN/m²'],[1e6,'MPa|N/mm²|MN/m²'],[1e9,'GPa|kN/mm²'],[1e5,'bar'])

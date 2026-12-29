@@ -30,6 +30,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run check
       - run: npm run check:media
+      - run: npm run check:programs
       - name: Verify complete publication on main
         if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
         run: npm run audit:release

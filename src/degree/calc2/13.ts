@@ -1,0 +1,324 @@
+import type { Week } from '../types'
+
+export default {
+  id: '13',
+  title: 'Power series and endpoints',
+  question:
+    'A fast controller uses a polynomial in place of a calibration curve. How far from its center can that expansion be trusted?',
+  goals: [
+    'Find the center, radius and full real interval of convergence, including zero or infinite radius.',
+    'Test each endpoint independently and recheck it after differentiation or integration.',
+    'Build a power series from a geometric identity and bound a finite approximation over a whole operating interval.',
+  ],
+  needs: [
+    'Use the ratio and root tests on absolute values.',
+    'Recognize geometric, harmonic and alternating series.',
+    'Differentiate and integrate integer powers.',
+  ],
+  workshop: '02-04',
+  sections: [
+    {
+      title: 'The variable determines a family of series',
+      steps: [
+        {
+          text: 'A power series centered at c assigns a new numerical series to each input x. Treat its constant term separately at x = c. Every other term then vanishes.',
+          math: String.raw`f(x)=a_0+\sum_{n=1}^{\infty}a_n(x-c)^n`,
+        },
+        {
+          text: 'Suppose the series converges at a point a distance d from its center. Its individual terms there must be bounded. At any smaller distance, multiply this bound by a decaying geometric factor.',
+          math: String.raw`|a_n(x-c)^n|\le M\left(\frac{|x-c|}{d}\right)^n,\quad |x-c|<d`,
+        },
+        {
+          text: 'That comparison explains why the interior is symmetric about the center and absolutely convergent. There is a radius R. Outside it, the series diverges. At exactly R the geometric argument loses its strict inequality.',
+        },
+        {
+          text: 'For R = 0 only the center works. For R infinite every real input works. With a positive finite radius, substitute both c − R and c + R into the original series and classify the two outcomes separately.',
+        },
+      ],
+    },
+    {
+      title: 'Extract the radius without losing missing powers',
+      steps: [
+        {
+          text: 'For eventually nonzero coefficients, use a ratio of neighboring term magnitudes at x different from c. Factor out the common distance to the center.',
+          math: String.raw`\left|\frac{a_{n+1}(x-c)^{n+1}}{a_n(x-c)^n}\right|=\left|\frac{a_{n+1}}{a_n}\right||x-c|`,
+        },
+        {
+          text: 'If the coefficient ratio tends to a finite positive L, the interior satisfies L times |x − c| below one. The radius is 1/L. A zero limit gives infinite radius and a ratio tending to infinity gives zero radius.',
+        },
+        {
+          text: 'When intervening coefficients vanish, dividing consecutive coefficients can be meaningless. Apply the test to successive displayed nonzero terms instead, or use a new variable for repeated powers. Convert its convergence condition back into an inequality for x.',
+        },
+      ],
+    },
+    {
+      title: 'Build new functions on the interior',
+      steps: [
+        {
+          text: 'Start with the geometric identity for |z| less than one. Scaling and shifting z changes the interval in the original variable.',
+          math: String.raw`\frac1{1-z}=\sum_{n=0}^\infty z^n`,
+        },
+        {
+          text: 'Inside the radius, a power series can be differentiated or integrated term by term. For integration, anchor the constant by starting at the center. Both new series retain the original radius, though their endpoint behavior can change.',
+          math: String.raw`\begin{aligned} f'(x)&=\sum_{n=1}^\infty n a_n(x-c)^{n-1}\\ \int_c^x f(t)\,dt&=\sum_{n=0}^\infty\frac{a_n}{n+1}(x-c)^{n+1}\end{aligned}`,
+        },
+        {
+          text: 'Work on a closed subinterval strictly inside the radius. A larger interior distance supplies a geometric bound on the entire smaller interval, which controls the integrated tail. The derivative introduces an extra n, still dominated by geometric decay there.',
+        },
+        {
+          text: 'For two series about the same center, align equal powers to add them. In a product, all coefficient pairs whose indices add to n contribute to the coefficient of power n. Absolute convergence inside the common interval justifies the collection.',
+          math: String.raw`c_n=\sum_{k=0}^n a_k b_{n-k}`,
+        },
+      ],
+    },
+  ],
+  worked: [
+    {
+      title: 'Two different outcomes at the boundary',
+      prompt:
+        'Find the full real interval of convergence for the series with terms (x − 5)ⁿ/(n 4ⁿ), starting at n = 1.',
+      steps: [
+        {
+          text: 'At x = 5 the series is zero. Otherwise simplify the absolute ratio. Its limit depends only on distance from five.',
+          math: String.raw`\lim_{n\to\infty}\frac n{n+1}\frac{|x-5|}4=\frac{|x-5|}4`,
+        },
+        {
+          text: 'This gives radius four and the open interval (1, 9). At x = 1 the series is alternating harmonic and converges conditionally. At x = 9 every term equals 1/n, so it diverges.',
+        },
+        {
+          text: 'Include the left endpoint only. The real interval is [1, 9). The ratio limit at both boundary values was one and gave no decision.',
+        },
+      ],
+      check:
+        'The distances to both endpoints are equal. Their signs inside the original powers differ, which is enough to change convergence.',
+    },
+    {
+      title: 'The same factorial on opposite sides',
+      prompt:
+        'Compare the radii of the series with terms (x − 2)ⁿ/n! and n!(x − 2)ⁿ, each starting at n = 0.',
+      steps: [
+        {
+          text: 'At the center both series reduce to one. Away from the center, their absolute ratios have opposite dependence on n.',
+          math: String.raw`\frac{|x-2|}{n+1}\quad\text{and}\quad(n+1)|x-2|`,
+        },
+        {
+          text: 'The first ratio approaches zero for each fixed input, giving infinite radius. The second grows without bound for every nonzero displacement. Its series converges only at two, with radius zero.',
+        },
+      ],
+      check:
+        'A very small nonzero displacement can make the second sequence of terms decrease initially. Eventually the factorial wins. A short numerical trace could conceal divergence.',
+    },
+    {
+      title: 'Obtain inverse tangent by integration',
+      prompt:
+        'Build a power series for arctan x from a geometric series. Determine what happens at both endpoints and justify the value at x = 1.',
+      steps: [
+        {
+          text: 'Set z = −t² in the geometric formula. For |x| below one, integrate from zero to x. The denominator 1 + t² produces inverse tangent.',
+          math: String.raw`\arctan x=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+1}}{2n+1}`,
+        },
+        {
+          text: 'At x = 1 the series is alternating with decreasing magnitudes. At −1 the entire series changes sign. Absolute convergence fails at both ends by comparison with the harmonic series.',
+        },
+        {
+          text: 'To identify the endpoint value directly, stop the geometric identity after n = N. Its exact remainder is (−t²)^(N+1)/(1 + t²). Integrating this remainder up to one gives a bound tending to zero.',
+          math: String.raw`|E_N|\le\int_0^1 t^{2N+2}\,dt=\frac1{2N+3}`,
+        },
+        {
+          text: 'Thus at x = 1 the integrated series really does sum to arctan 1 = π/4. The explicit finite remainder supplied the endpoint justification.',
+        },
+      ],
+      check:
+        'The original geometric series at t = 1 has terms alternating between 1 and −1, so it diverges. Integration preserved radius one while gaining both endpoints.',
+    },
+  ],
+  practice: [
+    {
+      kind: 'number',
+      prompt: 'Find the radius of convergence in x. The exponent advances by two.',
+      math: String.raw`\sum_{n=0}^\infty\frac{(x+2)^{2n}}{9^n}`,
+      label: 'Radius',
+      unit: '',
+      value: 3,
+      abs: 0.0001,
+      slips: [
+        { value: 9, feedback: 'The bound of nine applies to the squared distance. Recover distance itself.' },
+        {
+          value: 1,
+          feedback:
+            'One is the allowed magnitude of the geometric ratio at the boundary. Translate the ratio back to x.',
+        },
+      ],
+      hint: 'Write the entire nth term as one quantity raised to n.',
+      solution: [
+        {
+          text: 'The geometric ratio is the squared distance from −2 divided by nine. Require its magnitude to be below one.',
+          math: String.raw`\frac{(x+2)^2}9<1\quad\Longleftrightarrow\quad |x+2|<3`,
+        },
+      ],
+      check: 'The endpoints are −5 and 1. At either endpoint every term equals one, so neither is included.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'A power series centered at zero converges at x = −4 and diverges at x = 6. Which conclusion must hold?',
+      options: [
+        {
+          text: 'It converges absolutely at x = 3.',
+          feedback: 'Distance three is strictly inside a known convergence distance of four.',
+        },
+        {
+          text: 'It converges at x = 4.',
+          feedback:
+            'Four might be an endpoint. Convergence at the opposite endpoint alone cannot settle this one.',
+        },
+        {
+          text: 'Its radius is exactly 5.',
+          feedback:
+            'These observations bound the radius between four and six. They do not locate it exactly.',
+        },
+      ],
+      correct: 0,
+      hint: 'Use the strict interior comparison and distinguish the two sides of a possible boundary.',
+      solution: [
+        {
+          text: 'The terms at −4 are bounded because their series converges. At x = 3 the magnitudes are bounded by a constant times (3/4)ⁿ.',
+          math: String.raw`|a_n3^n|\le M(3/4)^n`,
+        },
+      ],
+      check:
+        'Both a radius of four with a convergent left endpoint and an open interval of radius six can match the observations.',
+    },
+    {
+      kind: 'number',
+      prompt: 'Differentiate a geometric series to evaluate this sum exactly. Give four decimal places.',
+      math: String.raw`\sum_{n=1}^\infty n\left(\frac15\right)^{n-1}`,
+      label: 'Weighted sum',
+      unit: '',
+      value: 25 / 16,
+      abs: 0.000055,
+      slips: [
+        {
+          value: 5 / 16,
+          feedback: 'The extra factor of 1/5 would suit exponent n. The exponent here is n − 1.',
+        },
+        {
+          value: 5 / 4,
+          feedback:
+            'That sums the unweighted geometric series. Differentiating produces n as well as reducing the power.',
+        },
+      ],
+      hint: 'The derivative of zⁿ is n z^(n−1). Substitute the numerical value only after differentiating.',
+      solution: [
+        {
+          text: 'The derivative of the geometric sum is the reciprocal square. The evaluation point is strictly inside the radius.',
+          math: String.raw`\left.\frac1{(1-z)^2}\right|_{z=1/5}=\frac{25}{16}=1.5625`,
+        },
+      ],
+      check: 'The first three terms already sum to 1.52. The remaining terms are positive.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'A series is formed by integrating the geometric series for 1/(1 − t) from 0 to x. What is the full interval of convergence of the resulting real power series?',
+      options: [
+        {
+          text: 'Only −1 < x < 1.',
+          feedback:
+            'The radius stays one, but integration introduces a denominator that can change the endpoints.',
+        },
+        { text: '−1 ≤ x ≤ 1.', feedback: 'Substituting one yields the positive harmonic series.' },
+        {
+          text: '−1 ≤ x < 1.',
+          feedback:
+            'The negative endpoint alternates with decreasing magnitudes. The positive endpoint diverges.',
+        },
+      ],
+      correct: 2,
+      hint: 'Write the integrated terms before you substitute −1 and 1.',
+      solution: [
+        {
+          text: 'Inside the original radius the primitive equals −ln(1 − x). Analyze the two endpoints of its new series independently.',
+          math: String.raw`\sum_{n=1}^\infty\frac{x^n}{n}`,
+        },
+        { text: 'At −1 the alternating test applies. At 1 the positive harmonic series diverges.' },
+      ],
+      check:
+        'Differentiating again removes the denominators and restores divergence of the derivative series at both endpoints.',
+    },
+    {
+      kind: 'number',
+      prompt: 'For |x| below one, expand the product shown. What is the coefficient of x⁴?',
+      math: String.raw`\left(\sum_{n=0}^\infty x^n\right)\left(\sum_{n=0}^\infty\frac{x^n}{2^n}\right)`,
+      label: 'Fourth-power coefficient',
+      unit: '',
+      value: 31 / 16,
+      abs: 0.0001,
+      slips: [
+        {
+          value: 1 / 16,
+          feedback:
+            'That includes only the constant from the first factor and x⁴ from the second. Check all index pairs adding to four.',
+        },
+        {
+          value: 2,
+          feedback:
+            'That is the entire infinite geometric sum. Exactly five pairs contribute to this coefficient.',
+        },
+      ],
+      hint: 'List the index pairs (0, 4), (1, 3) and continue until the second index is zero.',
+      solution: [
+        {
+          text: 'All coefficients from the first factor are one. Choose each of the five possible powers from the second factor.',
+          math: String.raw`c_4=1+\frac12+\frac14+\frac18+\frac1{16}=\frac{31}{16}`,
+        },
+      ],
+      check:
+        'The coefficient grows toward two as the power increases but stays below two at every finite index.',
+    },
+  ],
+  assignment: {
+    title: 'Certify a gain approximation over an interval',
+    brief:
+      'A calibration law has dimensionless gain G(z) = 1/(1 − z)², where z is a signed fractional offset. A controller will use consecutive powers through degree N about zero. Require absolute gain error at most 0.001 throughout −0.20 ≤ z ≤ 0.20. Assume exact arithmetic.',
+    deliverables: [
+      'Derive the coefficients by differentiating a geometric series. Give the radius and test both endpoints of that series for the gain.',
+      'Derive the remainder after degree N from the finite geometric remainder. Justify where the largest absolute error occurs over the operating interval.',
+      'Find the least acceptable degree and give the actual polynomial. Evaluate the error at the unfavorable endpoint for the preceding degree.',
+      'If the controller doubles its operating range, identify which parts of the argument still apply and whether the original polynomial remains adequate.',
+    ],
+    review: [
+      {
+        text: 'Differentiate the geometric formula. Reindex so the coefficient of zⁿ is n + 1. Radius is one. At either endpoint the term magnitude grows without bound.',
+      },
+      {
+        text: 'The geometric tail starting at power N + 2 is z^(N+2)/(1 − z). Its derivative is the gain remainder starting at power N + 1.',
+        math: String.raw`R_N(z)=\frac{z^{N+1}[(N+2)-(N+1)z]}{(1-z)^2}`,
+      },
+      {
+        text: 'All gain coefficients are positive. The triangle inequality bounds the whole error by the positive tail at 0.20. Equality occurs there. The degree-four error is 0.0025 and degree-five error is 0.00058. Smaller degrees have larger positive tails.',
+      },
+      {
+        text: 'The least acceptable polynomial has six terms.',
+        math: String.raw`P_5(z)=1+2z+3z^2+4z^3+5z^4+6z^5`,
+      },
+      {
+        text: 'At 0.40 the same series and remainder formula remain valid, but the positive degree-five tail exceeds 0.05. The original polynomial no longer meets the tolerance.',
+      },
+    ],
+  },
+  readings: [
+    {
+      title: 'OpenStax Calculus Volume 2, `6.1 · Power Series and Functions',
+      url: 'https://openstax.org/books/calculus-volume-2/pages/6-1-power-series-and-functions',
+      lookFor:
+        'Find the center, establish the open interval first, then evaluate each candidate endpoint in the original sum.',
+    },
+    {
+      title: 'OpenStax Calculus Volume 2, `6.2 · Properties of Power Series',
+      url: 'https://openstax.org/books/calculus-volume-2/pages/6-2-properties-of-power-series',
+      lookFor:
+        'Trace the index shift when differentiating. Compare the radius with the full convergence interval after integration.',
+    },
+  ],
+} satisfies Week

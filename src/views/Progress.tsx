@@ -104,7 +104,8 @@ export function Progress({id}:{id:string}){
   const m=summary(book),due=reviewList(book,48),rechecks=recoverySummary(book,notes)
   const touched=Object.values(book).filter(e=>e.last)
   return <div className="page flow">
-    <Tag>Progress / Your evidence</Tag>
+    <Tag>Progress / Your workshop evidence</Tag>
+    <Link href="/courses#exams" className="link">Course papers and results</Link>
     <h1>{!touched.length?'Your first check awaits':m.independent?m.independent+' independent '+(m.independent===1?'skill':'skills'):'In progress'}</h1>
     <div className="split">
       <div className="flow">

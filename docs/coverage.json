@@ -5,6 +5,9 @@
   "targets": {
     "plannedUndergraduateSubjects": 34,
     "weeksPerSubject": 14,
+    "courseFormsPerSubject": 4,
+    "midtermQuestionsPerForm": 12,
+    "finalQuestionsPerForm": 20,
     "chapters": 12,
     "lessons": 48,
     "films": 48,
@@ -72,6 +75,7 @@
     "accounts": "local recovery and isolation verified, hosted private account passed offline handoff, second browser submission and deletion",
     "accessibility": "keyboard and motion paths, automated accessibility checks on 44 routes in light and dark themes, manual review in progress",
     "devices": "three browser engines on Mac and a throttled phone profile, physical devices unverified",
+    "undergraduateStudy": "See the generated inventory for current weekly lessons, worked examples, practice, assignments and available forms. Incomplete subjects do not count as full sequences.",
     "production": "preserved original, pending release checks"
   }
 }

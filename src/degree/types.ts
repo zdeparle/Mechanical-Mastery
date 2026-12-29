@@ -1,6 +1,7 @@
 /** Course content is versioned separately from workshop skill IDs.
  * Prose is plain text. Display equations contain trusted, authored TeX. */
-export type Step={text:string,math?:string}
+export type Program={source:string,output:string,explain:string}
+export type Step={text:string,math?:string,program?:Program}
 export type Exercise={
   prompt:string
   math?:string

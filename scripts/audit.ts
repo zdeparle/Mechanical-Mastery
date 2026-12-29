@@ -1,5 +1,4 @@
-import {weeks as degreeWeeks} from '../src/degree/editions'
-import {courses as subjectsInPlan} from '../src/degree/catalog'
+import {courseInventory} from '../src/degree/inventory'
 import {article,parseHandbook,type Index} from '../src/course/handbook'
 import {textEdition} from './text-edition'
 import {checkRailCases} from './rail-cases'
@@ -43,9 +42,7 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={
-  plannedSubjects:subjectsInPlan.length,openSubjects:new Set(degreeWeeks.map(row=>row.course)).size,
-  weeklyUnits:degreeWeeks.length,courseProblems:degreeWeeks.reduce((n,row)=>n+row.problems.length,0),
-  courseExamples:degreeWeeks.reduce((n,row)=>n+row.examples,0),
+  ...courseInventory(),
   ...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,scenarios:0,
   workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,adjustments:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
   terms:0,shortStudies:0,shortPrompts:0,channelChecks:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}

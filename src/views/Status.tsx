@@ -19,6 +19,18 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'From a first integral to the final exam',
+    changes:[
+      ['/courses/calc2','Work through Calculus II','Fourteen weeks take you from integration by parts to a bound on the error in a sensor approximation.'],
+      ['/courses/physics1','Study mechanics alongside calculus','Follow a cart, a rolling wheel and a vibrating string. Each week includes an assignment with a worked review.'],
+      ['/courses#exams','Take a midterm or a cumulative final','Save your reasoning as you work. After submission, use the score for each week to choose where to return. Try the second form with fresh problems.'],
+      ['/courses/computing/01','Predict the first line of output','Convert drum speed to cable speed in Python. Trace the operations, predict the printed line, then open the explanation.'],
+      ['/courses/computing/14','Audit an efficiency claim','Carry a torque offset through an entire drive cycle. Decide whether the data establish the promised efficiency.'],
+      ['/courses/statics/04','Draw the support reactions','Decide what each support can supply before you count the equations. Check whether the geometry makes those equations independent.'],
+      ['/courses/calc3/05','Follow a changing field','Use the gradient, a tangent plane and the chain rule to distinguish a change at one point from a change along a path.']
+    ]
+  },
+  {
     title:'Start with Calculus II and Physics I',
     changes:[
       ['/courses','See the eight terms','Find the open coursework and see how each subject fits into the mechanical engineering sequence.'],
@@ -157,9 +169,10 @@ async function inventory():Promise<Inventory>{
     const [{allTools},{quantities}]=await Promise.all([import('../tools/catalog'),import('../tools/conversion/catalog')])
     const {studies}=await import('../design/adjustment/cases')
     const {studies:short}=await import('../course/shortSession')
+    const {courseInventory}=await import('../degree/inventory')
     const calculators=await allTools()
     const setups=calculators.flatMap(t=>t.cases)
-    return {version:'local',built:'',counts:{tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
+    return {version:'local',built:'',counts:{...courseInventory(),tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
       shortStudies:Object.keys(short).length,shortPrompts:Object.values(short).reduce((n,s)=>n+1+Number(!!s.follow),0),
       channelChecks:Object.keys(cases).length*3*2,
       workedCases:lessons.filter(l=>l.comparison).length,refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
@@ -228,6 +241,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.courseMidterms&&<p>{v.counts.fullSequences} subjects have all 14 weeks open. <Link href="/courses#exams">Course assessments</Link> include {v.counts.courseMidterms} midterm forms and {v.counts.courseFinals} final forms with {v.counts.courseExamQuestions} questions in total.</p>}
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
       {!!v.counts.railCases&&<p>Night shoot has {v.counts.railCases} optional experiments. These all belong to lesson 06.03. The shop check covers {v.counts.railCutChecks} combinations of cut size and shot conditions.</p>}
       {!!v.counts.examples&&<p>Choose from {v.counts.examples} worked setups in the general calculators. Each lets you replace the inputs and keep a result for comparison.</p>}

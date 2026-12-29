@@ -1,0 +1,289 @@
+import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {ArrowRight,Flag,Check} from 'lucide-react'
+import {Link,go,readable,shortDate,useRoute} from '../core/route'
+import {useVault} from '../core/vault'
+import {testClock} from '../core/testTime'
+import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
+import {ConfidenceSelect} from '../ui/controls'
+import {Equation} from '../ui/formula'
+import {Steps} from './WeekReader'
+import {weeks} from './editions'
+import {findCourse,href} from './catalog'
+import {papers} from './papers'
+import type {Exercise,Assessment} from './types'
+import {type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
+import {startPaper,handIn,revise,history} from './desk'
+import '../ui/problem.css'
+
+const nameOf=(form:string)=>(form.startsWith('mid')?'Midterm ':'Final ')+form.slice(-1).toUpperCase()
+const answered=(r:ScriptRow)=>!!r.entry.trim()
+const savedLabel=(p:Script)=>nameOf(p.form)+' · '+shortDate(p.started)+' · '+(p.deadline?'Timed':'Untimed')
+const weekTitle=(course:string,week:string)=>weeks.find(r=>r.course===course&&r.id===week)?.title??'Week '+week
+
+function MissingPaper({course}:{course:string}){
+  return <div className="page narrow stack">
+    <h1>Paper unavailable</h1>
+    <p>Check that you’re using the profile where you started this paper. If it came from a newer course edition, reconnect and refresh the build log.</p>
+    <Action href={href(course)}>Return to the course</Action>
+    <Link href="/status">Check for updates</Link>
+  </div>
+}
+
+function Start({pub,exam}:{pub:Publication,exam:Assessment}){
+  const [timed,time]=useState(false)
+  const [error,warn]=useState(false)
+  const starting=useRef(false)
+  const {active,finished}=history(pub.course)
+  const earlier=finished.filter(p=>p.form===pub.id)
+  const pending=active.find(p=>p.form===pub.id)
+  const alternative=papers.find(p=>p.course===pub.course&&p.current&&p.id===pub.id.slice(0,-1)+(pub.id.endsWith('a')?'b':'a'))
+  function begin(){
+    if(starting.current)return
+    starting.current=true
+    const p=startPaper(pub,timed)
+    if(p)go(resume(p))
+    else {warn(true);starting.current=false}
+  }
+  return <article className="page narrow flow degree">
+    <Back href={href(pub.course)}>{findCourse(pub.course)?.title}</Back>
+    <Tag>Course assessment / {pub.id.startsWith('mid')?'Weeks 1–7':'Weeks 1–14'}</Tag>
+    <h1>{pub.title}</h1>
+    <p className="lead">{pub.length} questions · {pub.minutes} minutes suggested</p>
+    <p>{exam.description}</p>
+    <section className="stack head-rule">
+      <h2>Test conditions</h2>
+      <p>Use scratch paper and a scientific calculator. Close your notes, the course and any formula sheet. Equations supplied with the question are available throughout.</p>
+      <p>Each answer is worth one point. Flag a question to come back to it. You’ll see the solutions, a breakdown by week and a suggested review after you submit.</p>
+      {pending?<div className="inkline stack">
+        <p>{pending.rows.filter(answered).length} answered · Started {shortDate(pending.started)}</p>
+        <div><Action href={resume(pending)}>Resume {nameOf(pub.id)}</Action></div>
+      </div>:<>
+        <fieldset className="choices">
+          <legend>Choose a pace</legend>
+          <label><input type="radio" name="pace" checked={!timed} onChange={()=>time(false)}/>Untimed · Save and return</label>
+          <label><input type="radio" name="pace" checked={timed} onChange={()=>time(true)}/>Timed · {pub.minutes} minutes</label>
+        </fieldset>
+        {timed&&<p className="inkline">The clock continues if you leave. The paper closes at the deadline, including while this browser is closed.</p>}
+        {earlier.length>0&&<p>This form repeats the same questions. Choose the other form for a different set.</p>}
+        <div className="actions"><button className="primary" onClick={begin}>Start {nameOf(pub.id)} <ArrowRight size={18}/></button></div>
+      </>}
+      {error&&<p role="alert">The paper could not be saved. Check local storage before starting.</p>}
+      {alternative&&<Link href={examLink(pub.course,alternative.id)}>Use {nameOf(alternative.id)}</Link>}
+    </section>
+    {earlier.length>0&&<section className="stack"><h2>Submitted papers</h2>{earlier.map(p=><Link className="ruled-row" key={p.id} href={resume(p)}>{savedLabel(p)} <ArrowRight size={18}/></Link>)}</section>}
+  </article>
+}
+
+function Timer({p}:{p:Script}){
+  const [now,set]=useState(()=>testClock(p))
+  useEffect(()=>{
+    if(!p.deadline)return
+    const tick=()=>{
+      const at=testClock(p)
+      if(due(p,at))handIn(p.id,at)
+      else set(at)
+    }
+    tick()
+    const t=window.setInterval(tick,450)
+    document.addEventListener('visibilitychange',tick)
+    return ()=>{clearInterval(t);document.removeEventListener('visibilitychange',tick)}
+  },[p.id,p.deadline,p.observed])
+  const seconds=Math.max(0,Math.ceil((p.deadline-now)/1000))
+  return p.deadline?<span role="timer" className="mono">{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')} left</span>:<span>Untimed</span>
+}
+function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:Partial<ScriptRow>)=>void,warning:string}){
+  const name=useId()
+  if(task.kind==='choice')return <fieldset className="choices"><legend>Choose one answer.</legend>
+    {task.options.map((o,i)=><label key={i}>
+      <input type="radio" name={name} value={i} checked={row.entry===String(i)} onChange={()=>update({entry:String(i)})}/>
+      <span>{o.text}</span>
+    </label>)}
+  </fieldset>
+  return <div className="field">
+    <label htmlFor={name}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
+    <input id={name} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={row.entry} onChange={e=>update({entry:e.target.value})}
+      aria-invalid={warning?true:undefined} aria-describedby={name+'-guide'+(warning?' '+name+'-issue':'')}/>
+    <small id={name+'-guide'}>Tolerance ±{readable(task.abs,6)} {task.unit}{task.rel?' or '+readable(task.rel*100,5)+'%, whichever is larger':''}</small>
+    {warning&&<small id={name+'-issue'} className="oxide">{warning}</small>}
+  </div>
+}
+
+function Sitting({p,exam}:{p:Script,exam:Assessment}){
+  const [ask,confirm]=useState(false)
+  const [returnTo,focusRow]=useState<number>()
+  const heading=useRef<HTMLHeadingElement>(null)
+  const [error,warn]=useState('')
+  const i=p.index,n=p.rows.length,here=p.rows[i],task=exam.questions[i].task
+  const issues=useMemo(()=>p.review?p.rows.map((r,j)=>syntax(exam.questions[j].task,r.entry)):[],[p.rows,p.review,exam])
+  const check=issues.findIndex(Boolean)
+  const warning=i===returnTo?syntax(task,here.entry):''
+  useLayoutEffect(()=>{
+    const target=heading.current
+    if(!target)return
+    const field=target.closest('.answer-body')?.querySelector<HTMLElement>('[aria-invalid=true]')
+    if(!p.review&&returnTo===i&&field){
+      field.focus({preventScroll:true});field.scrollIntoView({block:'center'})
+    }else{
+      target.focus({preventScroll:true});window.scrollTo(0,0)
+    }
+  },[i,p.review])
+  const change=(delta:Parameters<typeof revise>[1])=>{
+    if(!revise(p.id,delta))warn('This answer could not be saved. Check your storage and the current paper.')
+    else warn('')
+  }
+  const edit=(patch:Partial<ScriptRow>)=>change({atRow:i,patch})
+  const jump=(j:number)=>{
+    confirm(false);focusRow(issues[j]?j:undefined);change({index:j,review:false})
+  }
+  const submitted=p.rows.filter(answered).length,flags=p.rows.filter(r=>r.flag).length
+  const overview=<p>{submitted} of {n} answered · {flags} flagged</p>
+  const correction=check>=0&&<div className="stack-tight inkline">
+    <p>Check the format of question {check+1}. You can still submit with an incomplete entry.</p>
+    <button type="button" className="link" onClick={()=>jump(check)}>Check question {check+1} <ArrowRight size={16}/></button>
+  </div>
+  return <div className="page degree problem stack">
+    <div className="between">
+      <Back href={href(p.course)}>Save and return to course</Back>
+      <Timer p={p}/>
+    </div>
+    {error&&<p role="alert">{error}</p>}
+    {p.review?<div className="stack">
+      <Tag>{exam.title}</Tag><h1 ref={heading} tabIndex={-1}>Review your paper</h1>
+      {overview}{correction}
+      {p.rows.map((r,j)=><button type="button" key={j} className="ruled-row" onClick={()=>jump(j)}>
+        <span className="stack-tight"><b>{j+1}. {exam.questions[j].task.prompt}</b>
+          <span>{answerLabel(exam.questions[j].task,r.entry)}{r.flag?' · Flagged':''}</span>
+          {issues[j]&&<small className="oxide">Check format · {issues[j]}</small>}
+        </span><ArrowRight size={18}/>
+      </button>)}
+      <div className="actions"><button className="primary" onClick={()=>confirm(true)}>Submit paper</button>
+        <button className="link" onClick={()=>jump(i)}>Keep working</button></div>
+    </div>:<div className="spread" key={i}>
+      <section className="flow answer-body">
+        <Tag>{exam.title} / Question {i+1} of {n}</Tag>
+        <h1 className="prompt-title" tabIndex={-1} ref={heading}>{task.prompt}</h1>
+        {task.math&&<Equation value={task.math}/>}
+        <Entry task={task} row={here} update={edit} warning={warning}/>
+        <ConfidenceSelect value={here.confidence} set={confidence=>edit({confidence})}/>
+        <Fold title={here.notes?'Working notes · Saved':'Working notes'}>
+          <label htmlFor="exam-notes" className="field">Working notes</label>
+          <textarea id="exam-notes" rows={5} maxLength={2600} value={here.notes} onChange={e=>edit({notes:e.target.value})}/>
+        </Fold>
+        <div className="actions">
+          {i>0&&<button className="link" onClick={()=>jump(i-1)}>Previous</button>}
+          <button className="primary" onClick={()=>i<n-1?jump(i+1):change({review:true})}>{i<n-1?'Next question':'Review paper'} <ArrowRight size={16}/></button>
+          <button className="subtle" aria-pressed={here.flag} onClick={()=>edit({flag:!here.flag})}><Flag size={16}/> Flag for review</button>
+        </div>
+      </section>
+      <aside className="stack">
+        {overview}
+        <nav className="marker-grid" aria-label="Paper questions">{p.rows.map((r,j)=><button key={j} className="marker"
+          aria-label={'Question '+(j+1)+(answered(r)?', answered':', unanswered')+(r.flag?', flagged':'')}
+          aria-current={j===i?'step':undefined} onClick={()=>jump(j)}>
+          {j+1}{r.flag?<Flag size={13} className="flag"/>:answered(r)&&<Check size={13}/>}
+        </button>)}</nav>
+        {i!==n-1&&<button className="secondary" onClick={()=>change({review:true})}>Review paper</button>}
+        <p className="caption">Your answers are saved as you work. Changes in another tab can replace an earlier draft.</p>
+        <Fold title="Test conditions"><p>{exam.description}</p><p>Scratch paper and calculator only. Use the equations printed on the paper.</p></Fold>
+      </aside>
+    </div>}
+    {ask&&<Modal title="Hand in this paper?" close={()=>confirm(false)}>
+      <div className="stack">{overview}
+        <p>{n-submitted} unanswered. You can review the solutions after you submit. This copy will be closed to changes.</p>
+        {correction}
+        <div className="actions">
+          <button className="primary" onClick={()=>{confirm(false);if(!handIn(p.id))warn('The submission could not be saved. Your paper is still available.')}}>Submit now</button>
+          <button className="link" onClick={()=>confirm(false)}>Keep reviewing</button>
+        </div>
+      </div>
+    </Modal>}
+  </div>
+}
+
+function Review({p,exam}:{p:Script,exam:Assessment}){
+  const {marks,weeks:breakdown,right,empty,targets,mistakes,guesses}=resultFor(p,exam)
+  const other=papers.find(r=>r.course===p.course&&r.current&&r.id===p.form.slice(0,-1)+(p.form.endsWith('a')?'b':'a'))
+  const previous=other&&history(p.course).finished.some(row=>row.form===other.id)
+  const [filter,choose]=useState<'all'|'miss'|'flag'|'calibration'>('all')
+  const rowWord=(n:number)=>n===1?'question':'questions'
+  return <article className="page degree reader flow">
+    <Back href={href(p.course)}>Back to the course</Back>
+    <header className="stack">
+      <Tag>{p.deadline&&p.finished>=p.deadline?'Time expired':'Submitted'} / {shortDate(p.finished)}</Tag>
+      <h1>{exam.title}</h1>
+      <p className="lead">{right} of {marks.length} correct · {empty} unanswered</p>
+      <p>{p.deadline?'Timed':'Untimed'} · {Math.ceil((p.finished-p.started)/60000)} minutes elapsed. Each correct answer earns one point. Use the breakdown to choose a problem to revisit.</p>
+    </header>
+    <div className="degree-spread">
+      <aside className="stack head-rule">
+        <h2>By week</h2>
+        <p className="caption">This paper samples each topic. A single answer gives limited evidence.</p>
+        <div>{breakdown.map(({week,right,total})=><Link className="ruled-row" key={week} href={href(p.course,week)}>
+          <span>{weekTitle(p.course,week)}</span><b className="mono">{right}/{total}</b>
+        </Link>)}</div>
+      </aside>
+      <div className="flow">
+        <section className="head-rule stack">
+          <h2>What to revisit</h2>
+          <p>{mistakes} {rowWord(mistakes)} missed with high confidence · {guesses} correct by guessing.</p>
+          {targets.length?<>
+            <p>Start with answers you felt certain about. Identify the assumption that failed, then try a problem without looking at its solution.</p>
+            {targets.slice(0,3).map(week=><Link className="link" key={week} href={href(p.course,week)+'#problems'}>
+              {weekTitle(p.course,week)} <ArrowRight size={16}/>
+            </Link>)}
+          </>:<p>Explain the result you found hardest. Change a boundary condition and predict whether your reasoning would still hold.</p>}
+          {other&&<Link href={examLink(p.course,other.id)}>{previous?'Return to':'Try'} {nameOf(other.id)}{previous?' · taken before':' · different problems'}</Link>}
+        </section>
+        <section className="head-rule flow" id="answers">
+          <h2>Your answers</h2>
+          <label className="field">Show answers
+            <select value={filter} onChange={e=>choose(e.target.value as typeof filter)}>
+              <option value="all">All questions</option>
+              <option value="miss">Missed or unanswered</option>
+              <option value="flag">Flagged for review</option>
+              <option value="calibration">Surprises and correct guesses</option>
+            </select>
+          </label>
+          {marks.every(m=>filter==='miss'?m.correct:filter==='flag'?!m.row.flag:filter==='calibration'?!m.surprise&&!m.uncertain:false)&&<p>No questions match this selection.</p>}
+          {marks.map(({task,week,row,mark,correct,uncertain,surprise},i)=>{
+            if(filter==='flag'&&!row.flag||filter==='miss'&&correct||filter==='calibration'&&!uncertain&&!surprise)return null
+            return <section className="head-rule stack" key={i}>
+              <Tag>Question {i+1} / {correct?'1 of 1':'0 of 1'}{row.flag?' / Flagged':''}</Tag>
+              <h3>{correct?uncertain?'Correct guess':'Correct':mark.state==='empty'?'Unanswered':mark.state==='invalid'?'Entry problem':surprise?'Missed with high confidence':'Incorrect'}</h3>
+              <p>{task.prompt}</p>{task.math&&<Equation value={task.math}/>}
+              <p><b>Your answer</b> · {answerLabel(task,row.entry)}{task.kind==='number'&&task.unit&&row.entry.trim()?' (field in '+task.unit+')':''}</p>
+              {!correct&&<p className="inkline">{mark.note}</p>}
+              {row.notes&&<Fold title="Working notes"><p style={{whiteSpace:'pre-wrap'}}>{row.notes}</p></Fold>}
+              <Fold title="Worked solution">
+                <div className="stack">
+                  <p><strong>{task.kind==='number'?readable(task.value,8)+' '+task.unit:task.options[task.correct].text}</strong></p>
+                  <Steps rows={task.solution}/><p className="inkline">{task.check}</p>
+                </div>
+              </Fold>
+              <Link href={href(p.course,week)}>Review week {week} · {weekTitle(p.course,week)}</Link>
+            </section>
+          })}
+        </section>
+      </div>
+    </div>
+  </article>
+}
+
+function Open({pub,paper}:{pub:Publication,paper?:Script}){
+  const Screen=useMemo(()=>lazy(async()=>{
+    const exam=await pub.read()
+    return {default:({attempt}:{attempt?:Script})=>!attempt?<Start pub={pub} exam={exam}/>:
+      attempt.finished?<Review p={attempt} exam={exam}/>:<Sitting p={attempt} exam={exam}/>}
+  }),[pub])
+  return <Suspense fallback={<Loader label="Opening paper…"/>}><Screen attempt={paper} key={paper?.id}/></Suspense>
+}
+export default function Exam({course,form}:{course:string,form:string}){
+  const {query}=useRoute(),id=query.get('paper')
+  const db=useVault()
+  const p=id?db.get<Script>(handInKey(id))??db.get<Script>(paperKey(id)):undefined
+  const pub=papers.find(r=>r.course===course&&r.id===form&&(id?r.edition===p?.edition:r.current))
+  useEffect(()=>{document.title=[pub?.title??'Course paper','Mechanical Mastery'].join(' · ')},[pub,id])
+  if(!pub||id!==null&&(!p||p.form!==form||p.course!==course||p.rows.length!==pub.length||p.minutes!==pub.minutes))
+    return <MissingPaper course={course}/>
+  return <Open pub={pub} paper={p}/>
+}

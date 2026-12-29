@@ -1,0 +1,314 @@
+import type { Week } from '../types'
+
+export default {
+  id: '12',
+  title: 'Alternating series and absolute convergence',
+  question:
+    'A load estimate alternates above and below its target. How do you tell which side the next correction lands on, and whether rounding could erase that guarantee?',
+  goals: [
+    'Classify a signed series as absolutely convergent, conditionally convergent or divergent.',
+    'Justify a first-omitted-term bound and use its sign to bracket a limit.',
+    'Distinguish a change in summation order from grouping consecutive terms, and budget finite-precision errors separately.',
+  ],
+  needs: [
+    'Recognize a p-series and use comparison on positive terms.',
+    'Work with even and odd partial sums.',
+    'Check whether a positive sequence eventually decreases to zero.',
+  ],
+  workshop: '12-02',
+  sections: [
+    {
+      title: 'Start by asking what survives without cancellation',
+      steps: [
+        {
+          text: 'A series is absolutely convergent if the sum of its term magnitudes is finite. The triangle inequality bounds every finite signed tail by the corresponding magnitude tail.',
+          math: String.raw`\left|\sum_{n=N+1}^M a_n\right|\le\sum_{n=N+1}^M|a_n|`,
+        },
+        {
+          text: 'When the magnitude series converges, all sufficiently late blocks have arbitrarily small total magnitude. The signed partial sums must then converge. This route works even when the signs follow no repeating pattern.',
+        },
+        {
+          text: 'If the magnitude series diverges, continue working with the original signs. A convergent signed series whose magnitude sum diverges is conditionally convergent. A divergent signed series belongs to neither convergence class.',
+        },
+      ],
+    },
+    {
+      title: 'How alternating terms build a bracket',
+      steps: [
+        {
+          text: 'Start with a positive term. Suppose the magnitudes decrease or stay level and tend to zero. Group adjacent positive and negative terms. Each pair adds a nonnegative amount, so the even partial sums increase or stay level.',
+          math: String.raw`S_{2k+2}-S_{2k}=b_{2k+1}-b_{2k+2}\ge0`,
+        },
+        {
+          text: 'The odd partial sums decrease or stay level. Every neighboring odd and even sum differs by just one magnitude tending to zero. The bounds close on one common limit.',
+          math: String.raw`S_{2k}\le S\le S_{2k+1},\qquad S_{2k+1}-S_{2k}=b_{2k+1}`,
+        },
+        {
+          text: 'If monotonicity begins late, peel off the earlier finite terms. For the remaining alternating tail, place the exact sum between the current partial sum and the next one. This works with either initial sign.',
+          math: String.raw`|S-S_N|\le b_{N+1}`,
+        },
+        {
+          text: 'When the first omitted term is negative, the current partial sum is an upper bound. When it is positive, the current sum is a lower bound. A zero remainder can satisfy either weak inequality.',
+        },
+      ],
+    },
+    {
+      title: 'Keep the original order visible',
+      steps: [
+        {
+          text: 'Absolute convergence allows any rearrangement of the same terms without changing their sum. Given a tolerance, isolate enough early terms that all remaining magnitudes sum to less than that tolerance.',
+        },
+        {
+          text: 'For conditional convergence, an unrestricted reordering can change the total or destroy convergence. In the alternating harmonic series, collecting enough positive terms before each negative term can force the reordered sums upward.',
+        },
+        {
+          text: 'Grouping adjacent terms without changing order preserves an already convergent sum. The converse requires care. Even-index partial sums alone can settle while odd ones do something different. Check the omitted gaps as well.',
+        },
+        {
+          text: 'Computing a finite partial sum also introduces possible measurement or arithmetic error. The alternating-series bound concerns the exact terms. A separate allowance is needed for any perturbation of those terms.',
+        },
+      ],
+    },
+  ],
+  worked: [
+    {
+      title: 'A magnitude that rises at first',
+      prompt:
+        'Classify the series with nth term (−1)^(n+1) n/(n² + 4), starting at n = 1. Is an alternating remainder estimate available after n = 20?',
+      steps: [
+        {
+          text: 'The first two magnitudes are 1/5 and 1/4. The increase means that a decreasing argument from the first term would be false. Inspect the continuous extension.',
+          math: String.raw`\frac{d}{dx}\frac{x}{x^2+4}=\frac{4-x^2}{(x^2+4)^2}`,
+        },
+        {
+          text: 'From x = 2 onward the derivative is nonpositive. Magnitudes tend to zero, so the alternating tail converges. Compare the magnitudes with 1/n by taking their ratio.',
+          math: String.raw`\frac{n/(n^2+4)}{1/n}=\frac{n^2}{n^2+4}\to1`,
+        },
+        {
+          text: 'The magnitude series diverges with the harmonic series. The original series converges conditionally. The first omitted term after 20 is positive.',
+          math: String.raw`S_{20}\le S\le S_{20}+\frac{21}{445}`,
+        },
+      ],
+      check:
+        'The upper correction is about 0.0472. The derivative test was needed only on the tail to which the bound applies.',
+    },
+    {
+      title: 'Convergence without a fixed sign pattern',
+      prompt:
+        'For n ≥ 1 consider sin(n²)/n², with angles in radians. Decide whether summing its values in a different order changes the infinite sum and bound the error after 100 terms in their original order.',
+      steps: [
+        {
+          text: 'Each sine has magnitude at most one. Comparison with a convergent p-series establishes absolute convergence.',
+          math: String.raw`\frac{|\sin(n^2)|}{n^2}\le\frac1{n^2}`,
+        },
+        {
+          text: 'Any reordering keeps the infinite sum. In the original order the positive comparison gives an explicit bound.',
+          math: String.raw`|S-S_{100}|\le\int_{100}^\infty x^{-2}\,dx=0.01`,
+        },
+      ],
+      check:
+        'An arbitrary reordered list of 100 terms might omit early large terms. Invariance of the infinite sum does not make every finite list equally accurate.',
+    },
+    {
+      title: 'Alternating signs that drift',
+      prompt:
+        'In pair k, add 1/k and then subtract 1/(2k). Repeat in that order forever for k = 1, 2, … . Does this alternating sum converge?',
+      steps: [
+        {
+          text: 'Both sequences of term magnitudes shrink to zero. But after a negative term of magnitude 1/(2k) the next positive one has magnitude 1/(k + 1). For k greater than one the magnitude increases at this step.',
+        },
+        {
+          text: 'Inspect the partial sums after complete pairs. Each pair leaves 1/(2k), so these sums grow without bound.',
+          math: String.raw`S_{2m}=\frac12\sum_{k=1}^m\frac1k\longrightarrow\infty`,
+        },
+      ],
+      check:
+        'A convergent sequence cannot have a divergent subsequence. The sign pattern and zero term limit alone were insufficient.',
+    },
+  ],
+  practice: [
+    {
+      kind: 'choice',
+      prompt: 'Classify the following series.',
+      math: String.raw`\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt{n+3}}`,
+      options: [
+        {
+          text: 'Absolutely convergent.',
+          feedback: 'Removing signs gives a shifted p-series with exponent one half. Its total is unbounded.',
+        },
+        {
+          text: 'Conditionally convergent.',
+          feedback:
+            'Magnitudes decrease to zero, so the alternating sum converges. Their positive sum diverges.',
+        },
+        {
+          text: 'Divergent because the magnitude sum diverges.',
+          feedback: 'The magnitude series alone leaves the signed case undecided. Use the sign pattern next.',
+        },
+      ],
+      correct: 1,
+      hint: 'Remove the signs temporarily, then restore them for a second convergence test.',
+      solution: [
+        {
+          text: 'The index shift removes finitely many initial terms from the reciprocal-square-root series. Its divergence remains. The original series satisfies both alternating-test conditions on the full range.',
+        },
+      ],
+      check:
+        'A tail after N has magnitude at most 1/√(N + 4), even though adding its term magnitudes would diverge.',
+    },
+    {
+      kind: 'number',
+      prompt:
+        'The first 18 terms of an exact alternating series sum to 2.350 N. The next term is −0.024 N. Subsequent signs alternate and magnitudes decrease to zero. Give the lower endpoint of the standard two-partial-sum bracket in N.',
+      label: 'Lower endpoint',
+      unit: 'N',
+      value: 2.326,
+      abs: 0.0001,
+      slips: [
+        {
+          value: 2.374,
+          feedback:
+            'The first omitted contribution is negative. The next partial sum lies below the current one.',
+        },
+        { value: 2.35, feedback: 'That is the upper endpoint because the next term is negative.' },
+      ],
+      hint: 'Compute the nineteenth partial sum, then identify the smaller of the two neighbors.',
+      solution: [
+        {
+          text: 'The next partial sum adds a signed negative correction.',
+          math: String.raw`2.350-0.024=2.326,\qquad 2.326\le S\le2.350\quad\text{in newtons}`,
+        },
+      ],
+      check: 'Using 2.338 N as the midpoint estimate halves the worst-case bracket error to 0.012 N.',
+    },
+    {
+      kind: 'number',
+      prompt:
+        'Starting at n = 0, sum the alternating terms shown. What is the fewest terms you must retain so the first omitted magnitude guarantees absolute error at most 0.0001?',
+      math: String.raw`a_n=\frac{(-1)^n}{(n+1)!}`,
+      label: 'Terms retained',
+      unit: 'count',
+      value: 7,
+      abs: 0.001,
+      slips: [
+        {
+          value: 6,
+          feedback: 'Six terms end at n = 5. The next magnitude is 1/7!, which still exceeds 0.0001.',
+        },
+        {
+          value: 8,
+          feedback:
+            'Eight is the factorial argument of the first acceptable omitted term. Which term index does it belong to?',
+        },
+      ],
+      hint: 'Retaining m terms from index zero leaves index m as the first omission. Compare 7! and 8! with 10000.',
+      solution: [
+        {
+          text: 'Magnitudes decrease to zero. The first omitted magnitude after m terms is 1/(m + 1)!. Seven factorial is 5040 and eight factorial is 40320.',
+        },
+        {
+          text: 'The first acceptable omitted index is 7, with denominator 8!. The retained indices are zero through six, seven terms in all.',
+        },
+      ],
+      check:
+        'The stated bound is about 0.0000248. This count follows the specified bound and does not rely on any extra cancellation.',
+    },
+    {
+      kind: 'choice',
+      prompt:
+        'The exact series 1 − 1/2 + 1/3 − 1/4 + … converges. Which operation is guaranteed to preserve its sum?',
+      options: [
+        {
+          text: 'Combine each consecutive pair in the original order.',
+          feedback:
+            'Partial sums of these pairs are a subsequence of an already convergent sequence of partial sums.',
+        },
+        {
+          text: 'Reorder all terms so each positive term appears before all negative terms.',
+          feedback:
+            'There are infinitely many positives. This instruction never reaches a negative term and fails to list the original terms.',
+        },
+        {
+          text: 'Choose any permutation using every term once.',
+          feedback: 'The series is conditional, so its sum need not survive an arbitrary rearrangement.',
+        },
+      ],
+      correct: 0,
+      hint: 'Identify the operation whose partial sums already appear in the original sequence of partial sums.',
+      solution: [
+        {
+          text: 'Consecutive pairing selects the original even partial sums. They converge to the full limit. The absolute series is harmonic, so the general rearrangement guarantee is unavailable.',
+        },
+      ],
+      check:
+        'For an absolutely convergent series, every actual permutation that uses all terms once would preserve the infinite sum.',
+    },
+    {
+      kind: 'number',
+      prompt:
+        'An exact alternating sum is bracketed between 11.40 and 11.46 mm using exact partial sums. A computation reports their midpoint with an additional independent absolute calculation error of at most 0.005 mm. What worst-case absolute error can you guarantee without assuming cancellation?',
+      label: 'Combined error ceiling',
+      unit: 'mm',
+      value: 0.035,
+      abs: 0.0001,
+      slips: [
+        {
+          value: 0.03,
+          feedback:
+            'Half the interval width covers truncation only. Include the additional computation allowance.',
+        },
+        { value: 0.065, feedback: 'The midpoint is half a bracket width from either endpoint.' },
+      ],
+      hint: 'First bound the distance to the exact midpoint. Add the possible displacement of the reported midpoint.',
+      solution: [
+        {
+          text: 'The exact midpoint is 11.43 mm. Half the bracket width is 0.030 mm. The two possible errors can act in the same direction.',
+          math: String.raw`E\le0.030+0.005=0.035\ \mathrm{mm}`,
+        },
+      ],
+      check:
+        'A true value at the lower endpoint and a reported midpoint 0.005 mm too high would attain that bound.',
+    },
+  ],
+  assignment: {
+    title: 'How many signed load terms should be evaluated?',
+    brief:
+      'A model predicts a force in newtons by adding aₙ = 40(−1)^(n+1)/[n(n + 1)] from n = 1 onward. An implementation evaluates each term with absolute error at most 0.0001 N. Treat the addition of those computed terms as exact. Use the uncorrected computed partial sum as the estimate. Require a guaranteed total absolute error of at most 0.025 N.',
+    deliverables: [
+      'Classify convergence and derive a bound containing both the exact alternating remainder and the accumulated evaluation error.',
+      'Find the first term count satisfying this combined bound. Demonstrate why smaller counts fail the bound.',
+      'The computed sum at that count is 15.4620 N. Use the omitted sign and accumulated evaluation error to give an interval for the exact infinite sum.',
+      'Explain whether retaining many more terms is guaranteed to improve this particular worst-case bound.',
+    ],
+    review: [
+      {
+        text: 'The magnitude sum telescopes to 40 N. The series is absolutely convergent. Its exact alternating tail after N terms has magnitude at most 40/[(N + 1)(N + 2)] N. Evaluation errors can reinforce one another.',
+        math: String.raw`B_N=\frac{40}{(N+1)(N+2)}+0.0001N\quad\text{in newtons}`,
+      },
+      {
+        text: 'At 42 the bound is about 0.025342 N. At 43 it is about 0.0245021 N. Through the step from 42 to 43 the drop in the first term of this bound exceeds the added 0.0001 each time.',
+        math: String.raw`B_N-B_{N+1}=\frac{80}{(N+1)(N+2)(N+3)}-0.0001`,
+      },
+      {
+        text: 'The first qualifying count is 43. The 44th exact term is negative. The exact partial sum lies within 0.0043 N of the computed value. Subtract at most 40/(44 × 45) N from the lower endpoint. Rounding outward gives 15.43749 to 15.46630 N.',
+      },
+      {
+        text: 'The linear error allowance eventually outgrows the decrease in the remainder bound. Additional terms can weaken this guarantee. A tighter arithmetic model could change the recommendation.',
+      },
+    ],
+  },
+  readings: [
+    {
+      title: 'OpenStax Calculus Volume 2, `5.5 · Alternating Series',
+      url: 'https://openstax.org/books/calculus-volume-2/pages/5-5-alternating-series',
+      lookFor:
+        'Identify the two converging subsequences in the alternating test. Compare consecutive grouping with a genuine rearrangement.',
+    },
+    {
+      title: 'OpenStax Calculus Volume 2, `5.6 · Ratio and Root Tests',
+      url: 'https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests',
+      lookFor:
+        'Check when applying a test to term magnitudes settles the signed series and when it leaves a conditional case open.',
+    },
+  ],
+} satisfies Week

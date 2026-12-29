@@ -2,14 +2,18 @@ import {readdirSync,readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import katex from 'katex'
-import {courses,weeksInTerm,weekId,terms} from '../src/degree/catalog'
-import type {Step,Exercise,Week} from '../src/degree/types'
+import {courses,weeksInTerm,weekId,terms,openingWeeks} from '../src/degree/catalog'
+import type {Step,Exercise,Week,Assessment} from '../src/degree/types'
 import {evaluate} from '../src/degree/mark'
 
 const target='src/degree/editions.ts'
 const text=JSON.stringify
-let exercises=0,equations=0,examples=0,readings=0
+let exercises=0,equations=0,examples=0,readings=0,programs=0
 const records:string[]=[]
+const publications:string[]=[]
+const issued=new Set<string>()
+const live=new Set<string>()
+const weeksCount=new Map<string,number>()
 const seen=new Set<string>(),prompts=new Set<string>()
 function math(tex?:string){
   if(tex===undefined)return
@@ -19,11 +23,18 @@ function math(tex?:string){
 }
 function steps(rows:Step[]){
   assert(rows.length>0)
-  for(const step of rows){assert(step.text.trim());math(step.math)}
+  for(const step of rows){
+    assert(step.text.trim());math(step.math)
+    if(step.program){
+      const {source,output,explain}=step.program
+      assert(source.trim()&&source.length<3000&&output.trim()&&output.length<170&&!output.includes('\n')&&explain.trim())
+      programs++
+    }
+  }
 }
-function exercise(q:Exercise){
-  assert(q.prompt&&q.hint&&q.check&&!prompts.has(q.prompt),q.prompt)
-  prompts.add(q.prompt)
+function exercise(q:Exercise,archived=false){
+  assert(q.prompt&&q.hint&&q.check,q.prompt)
+  if(!archived){assert(!prompts.has(q.prompt),q.prompt);prompts.add(q.prompt)}
   math(q.math)
   steps(q.solution)
   assert.equal(evaluate(q,'').state,'invalid')
@@ -54,10 +65,16 @@ for(const course of courses){
   if(!existsSync(dir))continue
   const files=readdirSync(dir).filter(f=>f.endsWith('.ts')).sort()
   assert(files.length<=weeksInTerm)
+  if(files.length){
+    assert.equal(openingWeeks[id]?.length,weeksInTerm,'Incomplete syllabus for '+id)
+    assert.equal(new Set(openingWeeks[id]).size,weeksInTerm,'Duplicate week titles in '+id)
+  }
+  weeksCount.set(id,files.length)
   for(const [index,file] of files.entries()){
     assert.equal(file,weekId(index)+'.ts',dir+'/'+file)
     const row:Week=(await import('../'+dir+'/'+file)).default
     assert.equal(row.id,weekId(index))
+    assert.equal(row.title,openingWeeks[id][index],id+' syllabus differs from week '+row.id)
     assert(row.title&&row.question&&row.goals.length>=2&&row.needs.length&&row.sections.length>=2&&row.worked.length>=2&&row.practice.length>=3&&row.readings.length,dir+'/'+file)
     for(const part of row.sections){assert(part.title&&part.steps.length>=2);steps(part.steps)}
     for(const ex of row.worked){assert(ex.title&&ex.prompt&&ex.check);steps(ex.steps);examples++}
@@ -65,7 +82,7 @@ for(const course of courses){
     assert(a.title&&a.brief&&a.deliverables.length>=2)
     steps(a.review)
     for(const r of row.readings){assert(r.title&&r.lookFor&&new URL(r.url).protocol==='https:');readings++}
-    const problems=row.practice.map(exercise)
+    const problems=row.practice.map(q=>exercise(q))
     const fields={course:id,id:row.id,title:row.title,question:row.question,examples:row.worked.length,problems}
     records.push('  {'+text(fields).slice(1,-1)+',read:()=>import(\'./'+id+'/'+row.id+'\').then(m=>m.default)},')
   }
@@ -73,4 +90,52 @@ for(const course of courses){
 const code="// Built by scripts/course-index.ts from validated weekly lessons.\nimport type {WeekEntry} from './mark'\nexport const weeks:WeekEntry[]=[\n"+records.join('\n')+'\n]\n'
 if(process.argv.includes('--write'))writeFileSync(target,code)
 else assert(readFileSync(target,'utf8')===code,'Course index is stale. Run npm run courses:index.')
-console.log({courses:courses.length,weeks:records.length,examples,exercises,readings,equations})
+console.log({courses:courses.length,weeks:records.length,examples,exercises,readings,equations,programs})
+
+const studyTasks=exercises,studyMath=equations
+const ledger='src/degree/assess/issued.json'
+const earlier:string[]=existsSync(ledger)?JSON.parse(readFileSync(ledger,'utf8')):[]
+for(const {id:course} of courses){
+  const path='src/degree/assess/'+course
+  if(!existsSync(path))continue
+  for(const file of readdirSync(path).sort()){
+    if(!file.endsWith('.ts'))continue
+    const pattern=/^(mid-[ab]|final-[ab])(?:-([a-f0-9]{16}))?\.ts$/.exec(file)
+    assert(pattern,file)
+    const [,id,archive]=pattern
+    const current=!archive
+    const options:Assessment=(await import('../'+path+'/'+file)).default
+    assert.equal(options.id,id)
+    const {title,description,minutes,questions}=options
+    const length=questions.length
+    const mid=id.startsWith('mid')
+    assert(title&&description&&Number.isInteger(minutes)&&minutes>=1&&minutes<=480)
+    assert.equal(length,mid?12:20,title)
+    const limit=mid?7:14
+    assert((weeksCount.get(course)??0)>=limit,'Study weeks missing before '+title)
+    const sampled=new Set<string>()
+    for(const {week,task} of questions){
+      assert(week===weekId(Number(week)-1)&&Number(week)>0&&Number(week)<=limit,title)
+      sampled.add(week)
+      exercise(task,!current)
+    }
+    assert.equal(sampled.size,limit,title)
+    assert(questions.some(r=>r.task.kind==='choice')&&questions.some(r=>r.task.kind==='number'))
+    const edition=createHash('sha256').update(text(options)).digest('hex').slice(0,16)
+    if(!current)assert.equal(edition,archive,'Historical assessment edited in place')
+    const key=course+'/'+id+'-'+edition
+    assert(!issued.has(key));issued.add(key)
+    if(current)live.add(course+'/'+id)
+    const fields={course,id,edition,title,minutes,length,current}
+    publications.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./assess/"+course+'/'+file.slice(0,-3)+"').then(m=>m.default)},")
+  }
+}
+for(const paper of live)assert(live.has(paper.slice(0,-1)+(paper.endsWith('a')?'b':'a')),'Missing alternate form for '+paper)
+for(const key of earlier)assert(issued.has(key),'Keep the previously issued paper under src/degree/assess/'+key+'.ts')
+const pages="// Generated with the weekly catalog.\nimport type {Publication} from './paper'\nexport const papers:Publication[]=[\n"+publications.join('\n')+'\n]\n'
+const registry=JSON.stringify([...issued].sort(),null,2)+'\n'
+for(const [path,body] of [['src/degree/papers.ts',pages],[ledger,registry]]){
+  if(process.argv.includes('--write'))writeFileSync(path,body)
+  else assert(readFileSync(path,'utf8')===body,'Assessment manifest needs npm run courses:index.')
+}
+console.log({openPapers:live.size,archivedPapers:issued.size-live.size,examQuestions:exercises-studyTasks,examEquations:equations-studyMath})

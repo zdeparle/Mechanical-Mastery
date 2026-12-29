@@ -1,6 +1,6 @@
 import {useCallback,useSyncExternalStore} from 'react'
 import type {Dispatch,SetStateAction} from 'react'
-import {newer,transferable,validKey} from './records'
+import {handInRecord,newer,transferable,validKey} from './records'
 import {decodeJournal,hold,incoming,isHeld,rescueCopy,storedRow,type Held} from './localRecords'
 import type {Entry,Archive} from './records'
 
@@ -178,12 +178,12 @@ export class Vault{
   private accept(e:Entry,pending:boolean,authoritative=false,local=false){
     const old=this.records.get(e.key)
     const ack=old?.rev===e.rev&&!pending&&this.pending.has(e.key)
-    if(!ack&&!newer(e,old)&&!(authoritative&&e.key.startsWith('submit:')&&e.rev!==old?.rev))return false
+    if(!ack&&!newer(e,old)&&!(authoritative&&handInRecord(e.key)&&e.rev!==old?.rev))return false
     this.records.set(e.key,e)
     if(e.rev!==old?.rev){
       if(!local)this.localEdits.delete(e.key)
       if(/^(answer|submit|seen):/.test(e.key))this.evidenceVersion++
-      if(/^(sheet|submit):/.test(e.key))this.sheetVersion++
+      if(/^(sheet|submit|coursegrade|coursepaper):/.test(e.key))this.sheetVersion++
     }
     if(pending)this.pending.add(e.key);else this.pending.delete(e.key)
     return true
@@ -223,7 +223,7 @@ export class Vault{
           kept=hold(scope,uid(),'database',row.path,existing)
           st.add(kept)
           st.put(row)
-        }else if(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&e.key.startsWith('submit:')))st.put(row)
+        }else if(newer(e,existing.record)||(existing.record.rev===e.rev&&!pending)||(authoritative&&handInRecord(e.key)))st.put(row)
         else if(scope===this.scope&&this.accept(existing.record,existing.pending))this.notify()
       }
       tx.oncomplete=()=>{
@@ -245,7 +245,7 @@ export class Vault{
   put<T>(key:string,value:T){
     if(!validKey(key))throw Error('Invalid workshop record.')
     const prev=this.records.get(key)
-    if(key.startsWith('submit:')&&prev)return false
+    if(handInRecord(key)&&prev)return false
     const e={key,rev:uid(),at:Math.max(clock(),(prev?.at??0)+1),value}
     const pending=this.scope!=='guest'
     if(!transferable(e)){

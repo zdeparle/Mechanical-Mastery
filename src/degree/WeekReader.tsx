@@ -9,11 +9,13 @@ import {href,findCourse} from './catalog'
 import {weeks} from './editions'
 import {evaluate,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
+import {Predict} from './Predict'
 
 export function Steps({rows}:{rows:Step[]}){
-  return <div className="steps-reading">{rows.map(({text,math},i)=><div key={i}>
+  return <div className="steps-reading">{rows.map(({text,math,program},i)=><div key={i}>
     <p>{text}</p>
     {math&&<Equation value={math}/>}
+    {program&&<Predict example={program}/>}
   </div>)}</div>
 }
 function Checkpoint({task,slot,index}:{task:Exercise,slot:string,index:number}){

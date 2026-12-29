@@ -1,0 +1,120 @@
+import type {Week} from '../types'
+
+export default {
+  id:'12', title:'Oscillations and resonance',
+  question:'Does the frequency measured after a tap predict the largest displacement under a steady periodic force?',
+  goals:[
+    'Derive the linear oscillator from a restoring force or moment and determine its initial phase.',
+    'Distinguish natural frequency, damped free frequency and the frequency of maximum forced displacement.',
+    'Estimate stiffness and damping from a decay record and test those estimates against an independent trial.',
+  ],
+  needs:['The curvature of potential energy near equilibrium','Differentiating exponentials and trigonometric functions','Energy in a linear spring and torque about a pivot'],
+  workshop:'07-03',
+  sections:[
+    {title:'Start at the equilibrium position',steps:[
+      {text:'A vertical spring carrying a mass is already stretched at rest. Measure x from that static balance point. Gravity cancels the constant part of the spring force, leaving a restoring force −kx for small motion. In a smooth potential well, the corresponding local stiffness is the positive curvature at the minimum.'},
+      {text:'For one mass with no losses, the second derivative of displacement is a negative constant times displacement. A sine or cosine supplies exactly this derivative. Substitute a trial cosine into the equation to find its angular frequency.',math:String.raw`m\ddot x+kx=0,\qquad \omega_n=\sqrt{k/m},\qquad T_n=\frac{2\pi}{\omega_n}`},
+      {text:'One cycle takes time Tₙ. Use fₙ = 1/Tₙ in hertz and ωₙ in radians per second. The initial displacement sets the cosine coefficient, and initial velocity sets the sine coefficient.',math:String.raw`x(t)=x_0\cos(\omega_n t)+\frac{v_0}{\omega_n}\sin(\omega_n t)`},
+      {text:'Writing the same motion as A cos(ωₙt + φ) gives x₀ = A cos φ and v₀ = −Aωₙ sin φ. Both signs determine the phase quadrant. At a turning point the energy is entirely elastic relative to the equilibrium minimum.',math:String.raw`\tfrac12 mv^2+\tfrac12 kx^2=\tfrac12 kA^2`},
+    ]},
+    {title:'A pendulum becomes a linear oscillator',steps:[
+      {text:'A point bob of mass m hangs a distance L from a frictionless pivot. Measure θ from the downward vertical. Gravity supplies a moment with the opposite sign to a small displacement. The tension passes through the pivot.',math:String.raw`mL^2\ddot\theta=-mgL\sin\theta`},
+      {text:'For small angles in radians, sin θ is close to θ. The linearized equation gives a period independent of bob mass. For larger amplitudes the actual restoring moment is smaller in magnitude than the linear estimate and the period increases.',math:String.raw`\ddot\theta+\frac{g}{L}\theta\approx0,\qquad T\approx2\pi\sqrt{L/g}`},
+      {text:'For a rigid swinging body use its inertia about the pivot and the distance d from pivot to center of mass. The same torque argument gives the physical pendulum period.',math:String.raw`T\approx2\pi\sqrt{\frac{I_{\rm pivot}}{mgd}}`},
+    ]},
+    {title:'Infer damping from several peaks',steps:[
+      {text:'A viscous damper exerts −c times velocity. A free oscillator then loses energy at the rate c times speed squared. Multiplying the equation of motion by velocity reveals the sign.',math:String.raw`m\ddot x+c\dot x+kx=0,\qquad \frac{dE}{dt}=-c\dot x^2`},
+      {text:'Try an exponential displacement. Its characteristic equation is ms² + cs + k = 0. Define the envelope decay rate σ and damping ratio ζ. Below critical damping the two roots combine a real decay rate with an oscillation.',math:String.raw`\sigma=\frac{c}{2m},\quad \zeta=\frac{\sigma}{\omega_n},\quad \omega_d=\sqrt{\omega_n^2-\sigma^2}`},
+      {text:'For 0 ≤ ζ < 1, the free response is a sinusoid times a decaying envelope. At critical damping the repeated root yields an exponential times a linear function of time. Above critical damping there are two real decays. Neither of those last two cases gives a repeating train of crests.',math:String.raw`x(t)=e^{-\sigma t}[C\cos(\omega_d t)+D\sin(\omega_d t)]`},
+      {text:'Use successive positive peaks measured from equilibrium. The phase at a peak repeats after a full damped period. The unknown initial phase cancels from their ratio. Over several cycles divide the logarithm of the amplitude ratio by the full elapsed time.',math:String.raw`\sigma=\frac{\ln(x_i/x_j)}{t_j-t_i},\qquad \omega_d=\frac{2\pi(j-i)}{t_j-t_i}`},
+    ]},
+    {title:'Drive the mass with a known force',steps:[
+      {text:'Apply F₀ cos Ωt to the mass with a fixed support and positive damping. A transient depends on the initial conditions. After it decays, try a response X cos(Ωt − φ). The spring and inertia act along the displacement component, and viscous resistance enters in quadrature.'},
+      {text:'Match the sine and cosine components and add their squares. The displacement amplitude for this direct force input is',math:String.raw`X=\frac{F_0}{\sqrt{(k-m\Omega^2)^2+(c\Omega)^2}}`},
+      {text:'For low frequency, X approaches the static deflection F₀/k. At ωₙ the spring and inertia terms cancel and displacement lags the force by a quarter cycle. At large Ω the mass term dominates.'},
+      {text:'For fixed force amplitude minimize the squared denominator with respect to Ω. The nonzero displacement peak exists only for sufficiently light damping. Its frequency differs from the one measured during free decay.',math:String.raw`\Omega_{\rm peak}=\omega_n\sqrt{1-2\zeta^2},\quad 0<\zeta<1/\sqrt2`},
+      {text:'At higher damping the greatest displacement response occurs at zero frequency. If damping vanishes altogether, forcing at the natural frequency causes growth in the ideal model. Changing the support motion instead of applying a force changes the response formula.'},
+    ]},
+  ],
+  worked:[
+    {title:'Start away from a turning point',prompt:'A 0.500 kg carriage on a 200 N/m spring begins 12.0 mm to the right of equilibrium and moves right at 0.320 m/s. Ignore losses. Find the amplitude and the first time it reaches maximum positive displacement.',steps:[
+      {text:'The natural angular frequency is 20.0 rad/s. The velocity term contributes 16.0 mm to the sine coefficient. Combine the coefficients as perpendicular components.',math:String.raw`x=(12\cos20t+16\sin20t)\,\mathrm{mm},\qquad A=20\,\mathrm{mm}`},
+      {text:'With a cosine convention, the phase satisfies cos φ = 0.6 and sin φ = −0.8. The initial phase is −0.9273 rad. The first positive peak occurs when the phase reaches zero.',math:String.raw`t_{\max}=\frac{0.9273}{20}\,\mathrm s\approx0.04636\,\mathrm s`},
+    ],check:'Initial kinetic and elastic energies sum to 0.040 J. At 20 mm extension the spring stores this entire amount.'},
+    {title:'Select the right pendulum length',prompt:'A uniform slender 0.900 m bar swings in a vertical plane from a pivot at one end. Predict its small-angle period and compare with a point bob at the far end for g = 9.80 m/s².',steps:[
+      {text:'For the bar, the mass center lies L/2 from the pivot and its inertia about the pivot is mL²/3. The equivalent simple pendulum length follows from their ratio.',math:String.raw`L_{\rm eq}=\frac{I_{\rm pivot}}{md}=\frac{2L}{3}=0.600\,\mathrm m`},
+      {text:'The bar takes about 1.555 s per cycle. The point bob on a light 0.900 m arm would take about 1.904 s. Concentrating mass farther from the pivot changes inertia and restoring moment differently.'},
+    ],check:'The ratio of the periods is √(2/3). It has no dependence on mass or the local value of gravity.'},
+    {title:'Compare the static and dynamic readings',prompt:'A fixed-base oscillator has m = 1.00 kg, k = 100 N/m and c = 4.00 N·s/m. Drive it with a sinusoidal 2.00 N peak force. Compare its static deflection under 2.00 N with its steady displacement amplitude at 10 rad/s. Where is the actual peak?',steps:[
+      {text:'Static deflection is 0.0200 m. At 10 rad/s the stiffness and inertia contributions cancel. The denominator is then cΩ = 40 N/m, giving amplitude 0.0500 m.'},
+      {text:'The damping ratio is 0.200. The maximum displacement occurs at about 9.592 rad/s, just below the natural angular frequency.',math:String.raw`\Omega_{\rm peak}=\sqrt{100-2(2)^2}\,\mathrm{rad/s}`},
+      {text:'The free damped angular frequency is √96 ≈ 9.798 rad/s. It lies between the driven peak and the undamped natural value.'},
+    ],check:'The three frequencies approach one another as damping becomes small. The resonant amplitude remains sensitive to the damping.'},
+  ],
+  practice:[
+    {kind:'number',label:'Period',unit:'s',value:2*Math.PI/15,abs:0.001,
+      prompt:'A 0.800 kg mass oscillates on a 180 N/m horizontal spring. Assume linear motion and negligible damping. Find its period.',
+      hint:'The square root of k/m gives angular frequency. How many radians make one cycle?',
+      slips:[{value:1/15,feedback:'That is the time to advance one radian of phase. A complete cycle needs 2π radians.'},{value:15,feedback:'This number describes angular frequency in rad/s. Convert it to seconds per cycle.'}],
+      solution:[
+        {text:'The stiffness-to-mass ratio is 225 s⁻². Its positive square root is 15 rad/s.'},
+        {text:'The period is 2π divided by 15, about 0.4189 s.'},
+      ],check:'The frequency is roughly 2.39 Hz, the reciprocal of the period.'},
+    {kind:'number',label:'Speed magnitude',unit:'m/s',value:0.4,abs:0.002,
+      prompt:'An undamped oscillator has amplitude 50.0 mm and natural angular frequency 10.0 rad/s. Find its speed magnitude when its displacement is −30.0 mm.',
+      hint:'At the turning point all energy is stored in the spring. Subtract the remaining elastic part at the specified displacement.',
+      slips:[{value:0.5,feedback:'That is the maximum speed at equilibrium. At the specified position some energy remains elastic.'}],
+      solution:[
+        {text:'Equate kinetic plus elastic energy to the turning-point energy and divide through by mass.',math:String.raw`|v|=\omega_n\sqrt{A^2-x^2}`},
+        {text:'With distances in meters the square root is 0.0400 m. The speed is therefore 0.400 m/s.'},
+      ],check:'The given position can occur on the inward or outward leg. Its sign alone cannot determine the sign of velocity.'},
+    {kind:'number',label:'Viscous coefficient',unit:'N·s/m',value:1.5*Math.log(4)/1.2,abs:0.005,
+      prompt:'A 0.750 kg underdamped stage has positive crests of 8.00 and 2.00 mm above equilibrium, separated by 1.20 s and three complete cycles. Estimate the viscous coefficient assuming a single linear mode.',
+      hint:'Use the natural logarithm of the full crest ratio over the full recorded interval. Then convert decay rate to viscous coefficient.',
+      slips:[{value:Math.log(4)/1.2,feedback:'That is the envelope decay rate in inverse seconds. Recover c from σ = c/(2m).'}],
+      solution:[
+        {text:'The full measured span gives a decay rate of ln(4)/1.20 = 1.1552 s⁻¹. The same rate follows from using a per-cycle ratio with the single-cycle time.'},
+        {text:'Multiply by twice the mass to obtain approximately 1.733 N·s/m.',math:String.raw`c=\frac{2m}{\Delta t}\ln\frac{x_i}{x_j}`},
+      ],check:'After 1.20 s the exponential factor is one quarter. Counting a half-cycle as a full cycle would corrupt a frequency estimate.'},
+    {kind:'choice',prompt:'A directly force-driven linear oscillator has damping ratio 0.80. At a fixed force amplitude, where is its largest steady displacement amplitude over nonnegative drive frequencies?',
+      options:[
+        {text:'At the damped free frequency',feedback:'That frequency governs decay after release. The driven displacement peak has a different condition.'},
+        {text:'At the undamped natural frequency',feedback:'The stiffness and inertia terms cancel there, but the damping term is already large.'},
+        {text:'At the highest drive frequency',feedback:'At high frequency inertia makes displacement decrease approximately as the inverse square of drive frequency.'},
+        {text:'At zero frequency, the static limit',feedback:'The damping ratio exceeds the threshold for a nonzero displacement peak under constant force amplitude.'},
+      ],correct:3,hint:'Inspect the coefficient of the frequency-squared term after expanding the squared response denominator.',
+      solution:[
+        {text:'Let r = Ω/ωₙ. The squared denominator normalized by k² contains a nonnegative quadratic coefficient for ζ = 0.80.',math:String.raw`(1-r^2)^2+(2\zeta r)^2=1+(4\zeta^2-2)r^2+r^4`},
+        {text:'It increases for r > 0. A minimum denominator and hence a maximum displacement occur at r = 0, even though a free oscillation is still possible.'},
+      ],check:'Under the same assumptions a damping ratio below about 0.707 would restore a nonzero peak.'},
+    {kind:'number',label:'Steady amplitude',unit:'mm',value:1000*3/Math.hypot(500-2*15**2,8*15),abs:0.05,
+      prompt:'A 2.00 kg carriage has k = 500 N/m and c = 8.00 N·s/m. A direct harmonic force of peak amplitude 3.00 N acts at 15.0 rad/s. Find the displacement amplitude after transients decay.',
+      hint:'Combine the elastic-minus-inertial term and the damping term as perpendicular components. Convert meters to millimeters at the end.',
+      slips:[{value:6,feedback:'This is the displacement under a constant 3 N load. Include the specified forcing rate.'},{value:25,feedback:'That keeps only the damping contribution. Check whether k and mΩ² cancel exactly at this frequency.'}],
+      solution:[
+        {text:'The two response terms are 500 − 2(15²) = 50 N/m and 8(15) = 120 N/m. Their combined magnitude is 130 N/m.'},
+        {text:'Divide force by that magnitude. The amplitude is 3/130 m, or 23.08 mm.'},
+      ],check:'The peak-to-peak travel would be twice this value. The question asks for amplitude from equilibrium.'},
+  ],
+  assignment:{
+    title:'Challenge a fitted vibration model',
+    brief:'A stage of known moving mass 2.00 kg rings freely after a tap. Three successive positive crest heights measured from equilibrium are 12.0, 6.00 and 3.00 mm at times 0.10, 0.50 and 0.90 s. Fit a single linear spring and viscous damper. In a separate fixed-base trial a sinusoidal 1.00 N peak force at 2.50 Hz produces a measured steady amplitude of 10.0 ± 0.3 mm. Treat the mass, decay record, drive force and frequency as exact in this model check. Treat the amplitude uncertainty as a hard bound.',
+    deliverables:[
+      'Infer decay rate, damped and undamped angular frequencies, stiffness, damping coefficient and damping ratio. Show which data would still be insufficient without a known mass.',
+      'Calculate the direct-force displacement peak frequency, the predicted amplitude there and the amplitude at the measured drive frequency.',
+      'Decide whether the second trial fits the first model. Give two candidate explanations and a further measurement that could help distinguish them.',
+    ],
+    review:[
+      {text:'Each 0.400 s period halves the crest. Thus σ = ln 2/0.400 = 1.73287 s⁻¹ and ωd = 2π/0.400 = 15.70796 rad/s. Adding the squared decay rate to the squared damped frequency gives ωₙ ≈ 15.80326 rad/s.'},
+      {text:'The model gives k ≈ 499.486 N/m, c ≈ 6.93147 N·s/m and ζ ≈ 0.10965. Free motion alone determines ratios k/m and c/m. Scaling all three parameters together would preserve it.'},
+      {text:'The direct-force displacement peak is at about 2.48474 Hz with amplitude 9.1845 mm. At 2.50 Hz the predicted amplitude is 9.1705 mm. Round after evaluating the difference k − mΩ².'},
+      {text:'The measurement interval is 9.7 to 10.3 mm. Even the fitted model’s maximum at this force lies below the interval, so a slight frequency mismatch alone cannot explain it. This conclusion depends on the stipulated exact inputs.'},
+      {text:'An amplitude-dependent stiffness or a moving support could change the result. Measure support motion while repeating the test at several force amplitudes. A fixed linear model predicts proportional stage amplitude at a fixed frequency. Record phase as an additional independent check.'},
+    ],
+  },
+  readings:[
+    {title:'OpenStax University Physics I, 15.4 Pendulums',url:'https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums',lookFor:'Compare the torque equations for a point bob and a rigid body.'},
+    {title:'OpenStax University Physics I, 15.5 Damped Oscillations',url:'https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations',lookFor:'Identify how the decay rate enters the oscillation envelope and the damped frequency.'},
+    {title:'OpenStax University Physics I, 15.6 Forced Oscillations',url:'https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations',lookFor:'Look for the distinction between the drive frequency and the frequency of maximum displacement.'},
+  ],
+} satisfies Week

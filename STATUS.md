@@ -10,6 +10,8 @@ On 28 December 2026 the original main branch was fast-forwarded from `91f7fecc` 
 
 The [undergraduate sequence](docs/degree.md) starts with Calculus II and calculus-based Physics I. The plan covers 34 subjects across eight terms. The [weekly index](src/degree/editions.ts) lists the units that can actually be studied. Use `/courses` to review them alongside the existing workshop.
 
+Calculus II, Physics I, Computing for engineers, Multivariable calculus and Statics have all 14 weekly units. The five sequences include 196 worked cases and 315 practice problems, with a take-home assignment every week. See [course exams](src/degree/papers.ts) for published midterms and cumulative finals. Past forms stay available for existing attempts. The course record links back to the last assignment or problem with saved work in each subject. The computing weeks include 29 tested Python examples and the exam reviews include another 36. Each of these first five courses has two midterms and two cumulative finals.
+
 [Hosted workshop](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/status) · [Earlier checks and deploys](docs/preview-history.md) · [Coverage](docs/coverage.json)
 
 Keep publishing tested changes to the protected workshop branch each hour during development. Use the existing free Hobby allowance for private account sync. No paid service is authorized. New illustration, film and audio production is paused. Preserve the local camera proof, the 16 existing drawings and the 32 experiments with numerical readouts. The separate production check still requires 48 published films. None has been published.

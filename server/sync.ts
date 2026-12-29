@@ -1,5 +1,5 @@
 import type {Entry} from '../src/core/records.js'
-import {newer,transferable} from '../src/core/records.js'
+import {handInRecord,newer,transferable} from '../src/core/records.js'
 import type {SyncResult} from '../src/account/protocol.js'
 import {batchLimit} from '../src/account/protocol.js'
 
@@ -32,7 +32,7 @@ export function synchronize(db:Journal,request:SyncRequest):{changed:boolean,res
       acknowledged.push({key:entry.key,rev:entry.rev})
       continue
     }
-    if(old&&(old.key.startsWith('submit:')||!newer(entry,old))){
+    if(old&&(handInRecord(old.key)||!newer(entry,old))){
       conflicts.set(old.key,old)
       continue
     }

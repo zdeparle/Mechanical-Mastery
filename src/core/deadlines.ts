@@ -1,4 +1,5 @@
 import {testClock} from './testTime'
+import type {Script} from '../degree/paper'
 import type {Sheet} from './sheets'
 import {vault} from './vault'
 import {accounts} from '../account/client'
@@ -18,9 +19,12 @@ export function observeDeadlines(){
     scope=nextScope
     revision=vault.sheetSnapshot()
     if(!scope)return
-    const remaining=vault.list<Sheet>('sheet:').reduce((due,{value:s})=>
+    const workshop=vault.list<Sheet>('sheet:').reduce((due,{value:s})=>
       !s||s.finished||!s.deadline||!['chapter','cumulative'].includes(s.kind)||vault.entry('submit:'+s.id)?
         due:Math.min(due,s.deadline-testClock(s)),Infinity)
+    const coursework=vault.list<Script>('coursepaper:').reduce((due,{value:s})=>
+      !s||s.finished||!s.deadline||vault.entry('coursegrade:'+s.id)?due:Math.min(due,s.deadline-testClock(s)),Infinity)
+    const remaining=Math.min(workshop,coursework)
     if(!Number.isFinite(remaining))return
     if(remaining>0){
       alarm=window.setTimeout(refresh,Math.min(remaining,2_147_483_647))
@@ -29,8 +33,14 @@ export function observeDeadlines(){
     busy=true
     let failed=false
     try{
-      const {expireAll}=await import('./cards')
-      if(valid()&&vault.scope===scope)expireAll()
+      if(workshop<=0){
+        const {expireAll}=await import('./cards')
+        if(valid()&&vault.scope===scope)expireAll()
+      }
+      if(coursework<=0){
+        const {expirePapers}=await import('../degree/desk')
+        if(valid()&&vault.scope===scope)expirePapers()
+      }
     }catch{failed=true}
     finally{
       busy=false

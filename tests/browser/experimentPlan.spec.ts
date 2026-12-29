@@ -104,3 +104,32 @@ test('an optional independent sheet returns to the same notes and reopens the sa
   await expect(p.locator('main')).toContainText('Check the units before comparing')
   await expect(p.getByRole('link',{name:'See evidence'})).toHaveAttribute('href','/progress/01-01')
 })
+
+test('a quick move to a new note keeps the cursor there through the next paint',async({page:p})=>{
+  await p.goto('/today#plan')
+  await press(p,'5 minutes')
+  await press(p,'Start this session')
+  await p.getByRole('radio',{name:studies['06-03'].right,exact:true}).press('Space')
+  await press(p,'Run the first case')
+  await p.getByRole('group',{name:'Choose a case'}).getByRole('button').last().press('Enter')
+  const note=p.getByPlaceholder('Optional field note')
+  await p.getByRole('button',{name:'Compare with my prediction'}).evaluate(button=>new Promise<void>(resolve=>{
+    // Simulate moving directly to the text field as soon as it becomes available.
+    const observer=new MutationObserver(()=>{
+      const field=document.querySelector<HTMLTextAreaElement>('textarea[placeholder="Optional field note"]')
+      if(!field)return
+      observer.disconnect()
+      field.focus()
+      requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))
+    })
+    observer.observe(document.body,{childList:true,subtree:true})
+    if(!(button instanceof HTMLButtonElement))throw Error('Comparison button unavailable')
+    button.click()
+  }))
+  await expect(note).toBeFocused({timeout:1000})
+  await p.keyboard.type('Inspect the camera at midspan.')
+  await press(p,'Finish session')
+  await expect(p.locator('main')).toContainText('Inspect the camera at midspan.')
+  await p.reload()
+  await expect(p.locator('main')).toContainText('Inspect the camera at midspan.')
+})

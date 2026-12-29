@@ -1,14 +1,14 @@
 # Delivery, performance and capacity
 
-## Phone lab · 29 December 2026
+## Phone lab · 29 December 2026 · 2a8b0b7b
 
 Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from one local run.
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 1,220 ms | 1,206 ms | 0.001 | 40 ms | 479,557 |
-| Night shoot | 628 ms | 1,722 ms | 0.001 | 72 ms | 515,265 |
-| Motion lesson | 612 ms | 1,924 ms | 0.001 | 32 ms | 420,067 |
+| Public home | 1,284 ms | 1,270 ms | 0.001 | 40 ms | 489,114 |
+| Night shoot | 628 ms | 1,804 ms | 0.001 | 80 ms | 524,842 |
+| Motion lesson | 640 ms | 2,012 ms | 0.001 | 32 ms | 430,184 |
 
 The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
 
