@@ -1,4 +1,5 @@
 import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } from './types'
+import { examProfile, isPracticeSlot, practiceProfile } from './blueprint'
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
@@ -14,24 +15,6 @@ export type Context = {
 type Family = (context: Context) => Draft
 export type Book = { source: string; assumptions: string; families: Record<Slot, Family> }
 export type Chapter = Record<string, Book>
-
-// Choose a practice task with an extra reasoning step for each skill. In
-// particular, debugging incompatible assumptions or reconciling a trace and
-// a calculation can ask more of the learner than the final lesson check.
-const stretch: Record<string,Slot> = {
-  '01-01':'exit',  '01-02':'exit',  '01-03':'debug', '01-04':'exit',
-  '02-01':'exit',  '02-02':'debug', '02-03':'mixed', '02-04':'exit',
-  '03-01':'exit',  '03-02':'exit',  '03-03':'exit',  '03-04':'exit',
-  '04-01':'debug', '04-02':'exit',  '04-03':'exit',  '04-04':'exit',
-  '05-01':'apply', '05-02':'debug', '05-03':'debug', '05-04':'exit',
-  '06-01':'exit',  '06-02':'debug', '06-03':'exit',  '06-04':'mixed',
-  '07-01':'exit',  '07-02':'exit',  '07-03':'exit',  '07-04':'mixed',
-  '08-01':'apply', '08-02':'debug', '08-03':'mixed', '08-04':'exit',
-  '09-01':'mixed', '09-02':'debug', '09-03':'exit',  '09-04':'mixed',
-  '10-01':'exit',  '10-02':'exit',  '10-03':'apply', '10-04':'apply',
-  '11-01':'apply', '11-02':'debug', '11-03':'exit',  '11-04':'debug',
-  '12-01':'exit',  '12-02':'debug', '12-03':'debug', '12-04':'exit',
-}
 
 export function book(source: string, assumptions: string, families: Book['families']): Book {
   return { source, assumptions, families }
@@ -180,9 +163,10 @@ export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, f
     pick: <T>(...entries:T[])=> entries[seed%entries.length],
   })
   arrange(draft,seed,id,form)
-  const difficulty = slot==='diagnostic' || slot==='concept' ? 1 : slot===stretch[skill] || slot==='transfer' || slot==='exam' || slot==='test2' ? 3 : 2
+  const profile = slot==='exam' ? examProfile(skill) : isPracticeSlot(slot) ? practiceProfile(skill,slot) : undefined
+  const difficulty = profile?.difficulty ?? (slot==='diagnostic' ? 1 : slot==='transfer' || slot==='test2' ? 3 : 2)
   const application = !['concept','diagnostic'].includes(slot)
-  const seconds = draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45
+  const seconds = profile?.seconds ?? (draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45)
   return {
     id,skill,slot,version:1,seed,form,source:book.source,assumptions:book.assumptions,tools:['Scratch paper','Scientific calculator'],
     setup:chapterTest?(draft.figure?'data':'prose'):'primary',

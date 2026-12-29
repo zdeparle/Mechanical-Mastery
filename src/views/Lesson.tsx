@@ -10,7 +10,7 @@ import {see,useBook,useJourney} from '../core/shelf'
 import {chapterFor,nextSkill} from '../course/catalog'
 import type {Decision,Guide} from '../course/teaching'
 import type {LessonRecord} from '../course/book'
-import {parseQuantity} from '../bank/units'
+import {checkStep} from '../course/stepFeedback'
 import {Action,Back,Fold,Journal,Mark,Tag} from '../ui/base'
 import {WithLesson} from '../ui/load'
 import {ConfidenceSelect} from '../ui/controls'
@@ -74,26 +74,27 @@ function Finish({g,s,patch}:{g:Guide,s:StudyPage,patch:(d:Partial<StudyPage>)=>v
   const f=g.finish
   const [error,warn]=useState('')
   const grade=()=>{
-    const val=parseQuantity(s.finish,f.unit)
-    if('error' in val){warn(val.error);return}
+    const result=checkStep(g,s.finish)
+    if(result.status==='invalid'){warn(result.message);return}
     warn('')
-    const correct=Math.abs(val.value-f.answer)<=f.tolerance+Number.EPSILON*8*Math.max(1,Math.abs(f.answer))
-    patch({correct,tries:s.tries+1,solution:true})
+    patch({correct:result.status==='correct',tries:s.tries+1,solution:true})
     see(g.id,'setup')
   }
   return <div className="stack">
     <h3>Finish the calculation</h3>
-    <p>{f.prompt}</p>
+    <p id="calculation-givens">{f.prompt}</p>
     <form className="stack" onSubmit={e=>{e.preventDefault();grade()}}>
-      <label className="field">Answer {f.unit?'in '+f.unit:''}<input type="text" maxLength={100} value={s.finish} onChange={e=>{warn('');patch({finish:e.target.value,solution:false,correct:false})}}/></label>
+      <label className="field">Answer {f.unit?'in '+f.unit:''}<input type="text" maxLength={100} autoComplete="off" aria-invalid={!!error} aria-describedby="calculation-givens calculation-format calculation-result" value={s.finish} onChange={e=>{warn('');patch({finish:e.target.value,solution:false,correct:false})}}/></label>
       <div className="actions">
-        <button className="secondary" disabled={!s.finish.trim()||s.solution}>Check step</button>
+        <button type="submit" className="secondary" disabled={!s.finish.trim()||s.solution}>Check step</button>
         {!s.finishHint&&<button type="button" className="link" onClick={()=>patch({finishHint:true})}>Hint</button>}
         {!s.revealed&&<button type="button" className="link" onClick={()=>{patch({revealed:true});see(g.id,'worked')}}>Show solution</button>}
       </div>
+      <small id="calculation-format">{f.unit?'A number alone uses '+f.unit+'. You can also include an equivalent unit.':'Use a decimal ratio or include a percent sign.'} Tolerance ±{f.tolerance}{f.unit?' '+f.unit:''}.</small>
     </form>
-    {error&&<p role="alert">{error}</p>}
-    {s.solution&&<p role="status">{s.correct?'That result is within tolerance.':'Take another look at the units and the order of the operations.'}</p>}
+    <div id="calculation-result" aria-live="polite" aria-atomic="true">
+      {error?<p role="alert">{error}</p>:s.solution&&<p role="status" className="inkline">{s.correct?'That result is within tolerance.':checkStep(g,s.finish).message}</p>}
+    </div>
     {s.finishHint&&<p className="inkline">{f.hint}</p>}
     {(s.revealed||s.correct)&&<p className="sheet">{f.solution}</p>}
     <hr/><h3>Choose the setup</h3>
@@ -234,6 +235,7 @@ function LessonPage({lesson:l,read}:{lesson:LessonRecord,read:boolean}){
         <Fold title="Review the example" whenOpened={()=>{patch({finishHint:true});see(id,'worked')}}><Example guide={g}/></Fold></div>
       <div className="stack"><Finish g={g} s={s} patch={patch}/>{next('quiz','Close notes & start quiz')}</div>
     </div>:step==='quiz'?<Action href={'/quiz/'+id}>Start the quiz</Action>:<Reflection g={g} s={s} patch={patch}/>}
+    {surface.source==='calculator'&&<p className="inkline">These settings are shared with your calculator. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
     <div className="between head-rule"><div className="actions"><Link href={'/lab/'+id}>Free play</Link><Link href={'/watch/'+id}>Scene by scene</Link><Link href={'/reference/'+id}>Equation & calculator</Link></div>
     {!read&&<button className="link" onClick={()=>toggle(!showOpen)}>{showOpen?'Hide terms':'Terms in this lesson'}</button>}</div>
     {g&&!read&&showOpen&&<Terms guide={g}/>}

@@ -29,6 +29,7 @@ test('guest fixes the rail, tests an explanation, reopens a saved take',async({p
   await p.getByLabel('Rotate the rail',{exact:true}).check()
   await button(p,'Run the shot').click()
   await button(p,'Read the section').click()
+  await expect(p.getByRole('region',{name:'Section readings'})).toBeFocused()
   await p.getByLabel('The supports now split the weight more evenly.').check()
   await expect(p.getByText(/Each support still carries 50 N/)).toBeVisible()
   await p.getByLabel('The material extends farther from the neutral axis.').check()

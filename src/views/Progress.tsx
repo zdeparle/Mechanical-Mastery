@@ -1,4 +1,6 @@
 import {useState} from 'react'
+import {TransferOption} from './Transfer'
+import {reviewLabel} from '../core/transfer'
 import {taskName,todayRoute,type Today} from '../core/daily'
 import {ArrowRight,Check} from 'lucide-react'
 import {Link,go,shortDate,safeRoute} from '../core/route'
@@ -29,6 +31,8 @@ function SkillEvidence({e}:{e:Evidence}){
     <Back href="/progress">Progress</Back>
     <Tag>{id.replace('-','.')} / {e.state}</Tag><h1>{titleFor(id)}</h1>
     <p className="lead">{e.independent!==undefined?'You solved at least two different kinds of problem independently, including an application.':!e.families.length?'There’s no independent success recorded yet.':!e.application?'Next, try an application without help.':'Try a different type of problem without help.'}</p>
+    <TransferOption skill={e}/>
+    {e.future.length>0&&<p className="inkline">Some saved responses are dated later than this device’s clock. We’ve kept them and left them out of today’s skill evidence. Check your date and time settings.</p>}
     <div className="stack-tight">
       {e.independent!==undefined&&<p>Independent since {shortDate(e.independent)}.</p>}
       {e.retained!==undefined?<p>Retained on {shortDate(e.retained)} after an unfamiliar application in a later session.{confirmed?.item.slot==='transfer'?' You solved “'+setupLabel(confirmed.item)+'” without help.':''}</p>:e.independent!==undefined&&<p>To confirm retention, solve a problem in an unfamiliar setup without help, in a new session at least seven days after reaching independence.</p>}
@@ -70,10 +74,18 @@ export function Shelf(){
         <Link className="link" href={v.route+'&compare=first#project-comparison'}>Compare with the first design</Link>
       </div>
     </div>)}
-    {designs.map(({value:d,key})=>d&&<Fold key={key} title={d.title+' / '+(d.passed?'Meets brief':'Needs revision')}>
+    {designs.map(({value:d,key,at})=>d&&<Fold key={key} title={d.title+' / '+(d.passed?'Meets brief':'Needs revision')}>
+      <p className="fine">{shortDate(at)} · {d.twist?'Changed requirement':'Original brief'}</p>
+      {d.assessment&&<p>{[d.assessment.comparison,d.assessment.calculation,d.assessment.tested].filter(Boolean).length} of 3 decisions supported by the evidence{d.assessment.supported?' · Used guidance':''}.</p>}
       {d.decision&&<p>{d.decision}</p>}{d.evidence&&<p>{d.evidence}</p>}
       {d.assumption&&<p>{d.assumption}</p>}{d.test&&<p>{d.test}</p>}
-      <div className="actions"><Link href={'/lab/'+d.skill+'?run='+d.run}>Replay design</Link><Link href={'/challenge/'+d.skill}>Review the brief</Link></div>
+      <div className="actions">
+        <Link href={'/challenge/'+d.skill+'?design='+d.id+'#design-replay'}>Replay design</Link>
+        {designs.some(other=>other.value?.skill===d.skill&&other.value.id!==d.id&&other.at<=at)&&
+          <Link href={'/challenge/'+d.skill+'?design='+d.id+'&compare=first#design-comparison'}>Compare with the first design</Link>}
+        <Link href={'/lab/'+d.skill+'?run='+d.run}>Open in the lab</Link>
+        <Link href={'/challenge/'+d.skill}>Review the brief</Link>
+      </div>
     </Fold>)}
     <Link href="/projects">See design projects</Link>
   </section>
@@ -107,7 +119,7 @@ export function Progress({id}:{id:string}){
         </section>
         <section className="head-rule stack">
           <h2>What needs another look?</h2>
-          {due.length?<div>{due.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}><span>{titleFor(r.skill)}<small>{r.repair?'Recent miss':r.needsApplication?'Fresh application':'Due review'} · {calendarLabel(r.dueDay!)}</small></span><ArrowRight size={16}/></Link>)}</div>:<p>Nothing due today.</p>}
+          {due.length?<div>{due.map(r=><Link key={r.skill} className="ruled-row" href={'/review/'+r.skill}><span>{titleFor(r.skill)}<small>{reviewLabel(r)} · {calendarLabel(r.dueDay!)}</small></span><ArrowRight size={16}/></Link>)}</div>:<p>Nothing due today.</p>}
           <p>{m.missed?m.recovered+' of '+m.missed+' skills with a miss later had a fresh, independent success.':'There are no missed first attempts to revisit yet.'}</p>
           {m.patterns>0&&<p>Responses on {m.patterns} skills fit repeated error patterns. A short prerequisite check can help narrow down what happened.</p>}
           <Link href="/mistakes">Mistake notebook</Link>

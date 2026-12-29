@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Check,Maximize2,Pause,Play,RotateCcw} from 'lucide-react'
 import {Link,digits,readable,useRoute} from '../core/route'
 import {useReduced,useSaved,vault} from '../core/vault'
@@ -43,10 +43,25 @@ export function Rail(){
   const savePlace=useRef({id:'06-03',route:'/lesson/06-03',name:'Night shoot'})
   useJourney({...savePlace.current,minutes:Math.max(3,13-s.stage*2),detail:success?'You held the shot. Explain why the rail moved less.':details[s.stage]})
   useEffect(()=>{see('06-03','entered');return()=>cancelAnimationFrame(frame.current)},[])
-  const scrollTop=()=>requestAnimationFrame(()=>{window.scrollTo(0,0);top.current?.focus({preventScroll:true})})
-  function transition(next:Partial<Setup>){
+  const destination=useRef<'section'|'start'|null>(null)
+  useLayoutEffect(()=>{
+    // Move once, after the requested view exists. A queued scroll can
+    // otherwise pull a control out from under the learner’s next click.
+    if(!destination.current)return
+    const section=destination.current==='section'&&top.current?.querySelector<HTMLElement>('#analysis > section')
+    destination.current=null
+    if(section){
+      section.focus({preventScroll:true})
+      section.scrollIntoView({block:'start',behavior:'instant'})
+    }else{
+      window.scrollTo(0,0)
+      top.current?.focus({preventScroll:true})
+    }
+  })
+  function transition(next:Partial<Setup>,target:'section'|'start'='start'){
+    destination.current=target
     tr.pause()
-    patch({position:x,...next});scrollTop();report('')
+    patch({position:x,...next});report('')
   }
   const view=(value:Setup['view'])=>{
     if(value===s.view)return
@@ -87,13 +102,14 @@ export function Rail(){
       {time:1,success:pass,failed:pass?'':diagnosis(t),route:'/lesson/06-03'})
   }
   function restart(){
-    tr.pause();set(original);confirm(false);report('');scrollTop()
+    destination.current='start'
+    tr.pause();set(original);confirm(false);report('')
   }
   const caption=s.stage===2?'First take':s.stage===3?'Adjust the rail':success?'Second take':'Check the shot'
   const leftTitle=initial?<>Where will the camera dip <em>the most?</em></>:change?<>How would you <em>steady it?</em></>:after?(success?<>The roof holds <em>its mark.</em></>:<>What else could <em>you change?</em></>):<>The biggest dip is <em>at the center.</em></>
   const resultText=after&&s.last?diagnosis(s.last):'The rail bends '+digits(lens(false,.5).sag)+' mm at the center. The shot allows just 0.50 mm.'
   const action=change?<button className="primary" disabled={!!motion} onClick={test}>Run the shot <ArrowRight/></button>:success?
-    <button className="primary" onClick={()=>{transition({section:true,view:'drawing'});setTimeout(()=>document.getElementById('analysis')?.scrollIntoView(),50)}}>Read the section <ArrowRight/></button>:
+    <button className="primary" onClick={()=>transition({section:true,view:'drawing',exploded:0},'section')}>Read the section <ArrowRight/></button>:
     <button className="primary" onClick={adjust}>{after?'Try another fix':'Adjust the rail'} <ArrowRight/></button>
   const handleHint=()=>{
     if(!hint&&(!initial||s.prediction))patch({hint:Math.min(3,s.hint+1)})

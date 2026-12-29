@@ -1,7 +1,6 @@
-import {useEffect} from 'react'
+import {useEffect,useState} from 'react'
 import {ArrowUpRight} from 'lucide-react'
 import {Link} from '../core/route'
-import {useAsync} from '../ui/controls'
 import {Action,Tag} from '../ui/base'
 import {chapters,skills} from '../course/catalog'
 import {slots} from '../bank/types'
@@ -9,11 +8,25 @@ import {getLesson} from '../course/book'
 type Inventory={version:string,built:string,counts:Record<string,number>}
 const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
+  ['briefs','Design briefs',24],['targets','Inverse calculations',48],
   ['families','Question families',480],['chapterForms','Chapter test forms',24],['examForms','Cumulative exam forms',2],
   ['faults','Mystery faults',48],['coached','Skills with follow-up questions',48],
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'Work backward from a measurement',
+    changes:[
+      ['/reference/06-03#find-setting','Locate the camera','Find two positions that give the same sag. Try a position in the calculator, then take those settings into the lab.'],
+      ['/reference/11-01#calculator','Check a temperature rise','Switch the source reading to degrees Fahrenheit. Compare it with the temperature change across the joint.'],
+      ['/lesson/02-03?step=practice','Finish a camera move','The final step now carries all its own measurements. Enter 85 cm and check which part of the motion that describes.'],
+      ['/challenge/08-04#working-design','Defend a bolted joint','Check the weakest clamp and the highest stress. Test your recommendation under a changed load and compare both submissions.'],
+      ['/learn','Continue after placement','Choose Refresh and take the starting check. Today can now build a session around the same recommendation.'],
+      ['/practice','Choose a short set','Set a time budget and difficulty. See which questions belong together and how much time a first attempt should take.'],
+      ['/test/06','Compare two attempts','On a retake, see which decisions changed on fresh questions under the same conditions.'],
+      ['/exam','Try a cumulative exam','Both halves now cover all twelve chapters with an even mix of calculation, interpretation, concepts and model selection.'],
+    ]
+  },
   {
     title:'What changed on the machine?',
     changes:[
@@ -53,24 +66,48 @@ async function inventory():Promise<Inventory>{
     const coaches=await Promise.all(skills.map(s=>guideFor(s.id)))
     const manifest=await fetch('/films/manifest.json').then(r=>r.json())
     const readers=import.meta.glob('/public/films/*.read.json')
+    const [{targets},{stepChecks},{contrastFor}]=await Promise.all([import('../course/targets'),import('../course/stepFeedback'),import('../bank/blueprint')])
     return {version:'local',built:'',counts:{chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
+      targets:Object.keys(targets).length,briefs:lessons.filter(l=>l.rig.challenge).length*2,
+      stepChecks:skills.reduce((n,s)=>n+stepChecks(s.id).length,0),comparisons:skills.reduce((n,s)=>n+contrastFor(s.id).length,0)/2,
       faults:Object.keys(cases).length,coached:coaches.filter(Boolean).length,probes:coaches.reduce((sum,c)=>sum+(c?.probes.length??0),0),
       illustrated:lessons.filter(l=>l.rig.presentation!=='readings').length,challenges:lessons.filter(l=>l.rig.challenge).length,
       families:slots.length*lessons.length,readings:Object.keys(readers).length,chapterForms:chapters.length*2,examForms:2,
       projects:Object.keys(import.meta.glob('../projects/index.tsx')).length?3:0,films:manifest.films.length}}
   }
-  const res=await fetch('/inventory.json',{cache:'no-store'})
+  const res=await fetch('/inventory.json',{cache:'no-store',signal:AbortSignal.timeout(15000)})
   if(!res.ok)throw Error()
-  return res.json()
+  const result:Inventory=await res.json()
+  if(!result?.version||!Number.isFinite(Date.parse(result.built))||!result.counts||
+    labels.some(([k])=>!Number.isInteger(result.counts[k])||result.counts[k]<0))throw Error()
+  return result
 }
 export function Status(){
-  const {value:v,error,retry}=useAsync('edition',inventory)
+  const [v,show]=useState<Inventory>()
+  const [error,report]=useState(false)
+  const [token,refresh]=useState(0)
+  const retry=()=>refresh(n=>n+1)
   const fresh=Boolean(v&&v.version!==__BUILD__)
   useEffect(()=>{
+    let active=true
+    inventory().then(result=>{
+      if(active){show(result);report(false)}
+    }).catch(()=>{if(active)report(true)})
+    return ()=>{active=false}
+  },[token])
+  useEffect(()=>{
     if(import.meta.env.DEV||fresh)return
+    // Only this public log checks for a new release. Never reload an open
+    // lesson, a review, or a timed assessment on someone’s behalf.
     const check=()=>{if(!document.hidden)retry()}
+    const timer=window.setInterval(check,5*60*1000)
     document.addEventListener('visibilitychange',check)
-    return ()=>document.removeEventListener('visibilitychange',check)
+    window.addEventListener('online',check)
+    return ()=>{
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange',check)
+      window.removeEventListener('online',check)
+    }
   },[fresh])
   return <div className="page narrow flow">
     <Tag>Working edition / {__BUILD__}</Tag><h1>Build log</h1>
@@ -79,6 +116,9 @@ export function Status(){
       <p className="caption" role="status">{v?.built?(fresh?'New build available':'Built')+' · '+new Date(v.built).toLocaleString()+' local time · '+v.version:!v&&!error?'Checking the latest edition…':''}</p>
       {fresh?<button className="primary" onClick={()=>location.reload()}>Open newer edition</button>:<button className="link" onClick={retry}>Check for updates</button>}
     </div>
+    {error?<p role="status">Couldn’t reach the build log. {v?'The figures below are from the last successful check.':'Check your connection and try again.'}</p>:
+      fresh?<p>The counts below are for the new build. Open it to read the latest changes.</p>:
+      !import.meta.env.DEV&&<small>Keep this page open to see new builds. It checks every five minutes while visible.</small>}
     <div className="actions"><Action href="/lesson/06-03">Try Night shoot</Action><Link href="/today">See my desk</Link><Link href="#inventory">Course inventory</Link></div>
     {checkpoints.map(({title,changes},i)=><section key={title} className="stack head-rule">
       <Tag>{i?'Earlier':'Latest changes'}</Tag>
@@ -90,8 +130,10 @@ export function Status(){
     </section>)}
     <section className="stack head-rule" id="inventory">
       <h2>Course inventory</h2>
-      {error?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
+      {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       <div>{labels.map(([k,text,n])=><div key={k} className="ruled-row"><span>{text}</span><b className="mono">{v.counts[k]} / {n}</b></div>)}</div>
+      {!!v.counts.matches&&<p>The calculator examples have {v.counts.matches} verified settings across {v.counts.targets} machines. {v.counts.multiple} examples admit more than one setting.</p>}
+      {!!v.counts.comparisons&&<p>Practice can pair related decisions in {v.counts.comparisons} ways. The last steps in the lessons recognize {v.counts.stepChecks} intermediate results or common errors.</p>}
       {!!v.counts.probes&&<p>After an error, the coach can choose from {v.counts.probes} short follow-up questions. Each includes a result from the relevant simulation.</p>}
       {!!v.counts.setups&&<p>The question bank covers {v.counts.setups} distinct setups. Changing a number alone still counts as the same setup.</p>}
       {!!v.counts.ambiguous&&<p>In {v.counts.ambiguous} fault investigations, two different changes can produce the same first pair of readings. Choose another measurement to separate them.</p>}

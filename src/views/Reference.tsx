@@ -5,36 +5,39 @@ import {chapterFor,titleFor} from '../course/catalog'
 import {hits,subjects} from '../course/handbook'
 import {useHandbook} from '../course/useHandbook'
 import type {LessonRecord} from '../course/book'
-import {useBench,Inputs,ModelNote,MetricList} from '../ui/rig'
+import {useBench,ModelNote} from '../ui/rig'
+import {surfaceFor} from '../core/surfaces'
+import {Measure} from './Measure'
+import {GoalSeek} from './GoalSeek'
 import {Action,Back,Fold,Mark,Journal,Tag} from '../ui/base'
 import {Issue,WithLesson} from '../ui/load'
 import {Equation} from '../ui/math'
 import './learn.css'
 function Calculator({l}:{l:LessonRecord}){
-  const r=l.rig,b=useBench(r,'calculator:'+r.id)
-  const result=r.solve(b.values,1)
+  const r=l.rig
+  const surface=surfaceFor(r.id,new URLSearchParams('from=calculator'),'lab')
+  const b=useBench(r,surface.key)
   return <div className="page flow">
     <div className="between"><Back href="/reference">Equations & calculators</Back>
       <div className="row"><Mark id={'formula-'+l.id} title={l.title}/><Journal id={l.id} title={l.title}/></div></div>
     <Tag>{l.id.replace('-','.')} / {chapterFor(l.id).machine}</Tag>
     <h1>{l.title}</h1>
+    <div className="actions"><Link href={'/reference/'+r.id+'#calculator'}>Change the inputs</Link>
+      <Link href={'/reference/'+r.id+'#find-setting'}>Find a setting</Link>
+      <Link href={surface.workshop}>Open this setup in the lab</Link></div>
     <div className="split">
       <article className="stack"><ModelNote r={r} links={false}/>
         <div className="actions">
-          <Action href={'/lesson/'+l.id+'?step=explain'}>Follow the explanation</Action><Link href={'/lesson/'+l.id+'/text'}>Read the example</Link>
+          <Action href={surface.guided('explain')}>Follow the explanation</Action><Link href={'/lesson/'+l.id+'/text'}>Read the example</Link>
         </div>
         {l.guide&&<Fold title="Terminology">{l.guide.glossary.map(([term,d])=><p key={term}><b>{term}</b> · {d}</p>)}</Fold>}
+        <GoalSeek b={b}/>
       </article>
-      <aside className="stack head-rule">
-        <h2>Calculator</h2>
-        <p className="caption">Simulated values at the end of the run. Change an input to recalculate.</p>
-        <MetricList result={result} baseline={b.state.baseline?r.solve(b.state.baseline,1):null}/>
-        {result.warning&&<p className="inkline">{result.warning}</p>}
-        <Inputs b={b}/>
-        <p>{result.description}</p>
-        <p>{result.feedback}</p>
-        <div className="actions"><button className="secondary" onClick={()=>b.patch({baseline:b.state.baseline?null:b.values})}>{b.state.baseline?'Clear baseline':'Compare with these values'}</button><Link href={'/lab/'+l.id}>Explore in the lab</Link></div>
-      </aside>
+      <div className="flow">
+        <Measure b={b}/>
+        <div className="actions"><Link href={surface.workshop}>Explore in the lab</Link>
+          <Link href={surface.guided('explain')}>Explain this reading</Link></div>
+      </div>
     </div>
   </div>
 }
@@ -62,5 +65,5 @@ function ReferenceIndex({glossary}:{glossary:boolean}){
   </div>
 }
 export function Reference({id}:{id:string}){
-  return !id||id==='glossary'?<ReferenceIndex glossary={!!id}/>:<WithLesson id={id}>{l=><Calculator l={l}/>}</WithLesson>
+  return !id||id==='glossary'?<ReferenceIndex glossary={!!id}/>:<WithLesson id={id}>{l=><Calculator key={l.id} l={l}/>}</WithLesson>
 }

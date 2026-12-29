@@ -107,7 +107,10 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  if(!d.ok()||!v.counts||v.counts.lessons!==48||v.counts.families!==480||v.counts.faults!==48||v.counts.coached!==48||v.counts.probes<240||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
+  const required={lessons:48,families:480,faults:48,coached:48,targets:48,briefs:24,chapterForms:24,examForms:2}
+  const minimum={probes:258,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
+    Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
   stage='public routes'
@@ -174,6 +177,46 @@ try{
   await learner.getByText('Check a simulated reading',{exact:true}).click()
   await learner.getByText('Check one step',{exact:true}).evaluate(h=>h.scrollIntoView({block:'center'}))
   await capture(learner,'coach')
+  stage='inverse calculation'
+  await learner.goto('/reference/06-03#find-setting')
+  await btn(learner,'Search the range').click()
+  await learner.getByRole('heading',{name:'2 settings found'}).waitFor()
+  await learner.locator('#find-setting').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(learner,'inverse')
+  await btn(learner,'Use 0.1 m in the calculator').click()
+  await learner.getByRole('link',{name:'Explore in the lab',exact:true}).click()
+  const position=learner.getByLabel('Final camera position value',{exact:true})
+  await position.waitFor()
+  if(Math.abs(Number(await position.inputValue())-.1)>1e-10)throw Error('unexpected camera position')
+  stage='calculation feedback'
+  await learner.goto('/lesson/02-03?step=practice')
+  await learner.getByLabel('Answer in m',{exact:true}).fill('85 cm')
+  await btn(learner,'Check step').click()
+  await learner.locator('#calculation-result').getByText(/That is the displacement/).waitFor()
+  stage='chapter decision'
+  await learner.goto('/challenge/08-04#working-design')
+  const torque=learner.getByLabel('Tightening torque value',{exact:true})
+  await torque.fill('24')
+  await torque.press('Enter')
+  await learner.locator('select[name="design-choice"]').selectOption('b')
+  await learner.locator('input[name="design-number"]').fill('291.67 N')
+  await learner.locator('select[name="design-probe"]').selectOption('c')
+  await learner.locator('#working-design').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await capture(learner,'design')
+  await btn(learner,'Test & save design').click()
+  await learner.getByText('Evidence checks · 3/3',{exact:true}).waitFor()
+  await learner.getByRole('link',{name:'Replay this submission'}).click()
+  await learner.locator('#design-replay').waitFor()
+  await learner.reload()
+  await learner.getByRole('slider',{name:'Saved run position'}).waitFor()
+  stage='practice selection'
+  await learner.goto('/practice')
+  await learner.getByRole('combobox',{name:'Topic',exact:true}).selectOption('06-03')
+  await btn(learner,'Stretch').click()
+  await learner.getByText('1 problem · about 2 min',{exact:true}).waitFor()
+  await btn(learner,'Start a set').click()
+  await learner.getByText('Question 1 / 1',{exact:true}).waitFor()
+  console.log('Verified two inverse settings, calculator handoff, a short practice set, targeted feedback and the saved gearbox review')
   await learner.context().close()
   accounts.splice(accounts.indexOf(learner),1)
   console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')

@@ -1,3 +1,5 @@
+import {validAssessment,validDecision} from '../design/schema.js'
+
 /** The import and sync boundaries share a positive list of record types.
  * Validate untrusted values before they can become application state. */
 type Dict=Record<string,unknown>
@@ -29,6 +31,7 @@ function shape(f:unknown){
 function item(v:unknown):boolean{
   if(!object(v)||!skill(v.skill)||!text(v.slot)||v.id!==v.skill+'-'+v.slot||!int(v.version,1)||!int(v.seed)||
     !one(v.slot,'concept','apply','debug','exit','mixed','transfer','test1','test2','exam','diagnostic')||
+    !optional(v.difficulty,x=>int(x,1,3))||!optional(v.purpose,x=>one(x,'concept','calculation','model','interpretation'))||
     !optional(v.setup,x=>one(x,'primary','alternate','data','prose'))||!one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
     !list(v.prerequisites,skill)||!bool(v.application)||!num(v.seconds,0)||!text(v.solution)||!answer(v.key)||
     !optional(v.figure,shape)||!list(v.errors,o=>object(o)&&answer(o.answer)&&text(o.clue)&&optional(o.pattern,text)))return false
@@ -48,7 +51,7 @@ const confidence=(v:unknown)=>one(v,'','guess','maybe','sure')
 const activity=(v:unknown)=>one(v,'lesson','review','mix','placement','chapter','cumulative','repair','transfer')
 function attempt(v:unknown):boolean{
   if(!object(v)||!named(v.id)||!named(v.question)||!named(v.session)||!times(v.at)||!int(v.day,-1e8,1e8)||!activity(v.activity)||
-    !item(v.item)||!answer(v.answer)||!optional(v.unsure,bool)||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
+    !item(v.item)||!answer(v.answer)||!optional(v.unsure,bool)||!optional(v.prior,x=>one(x,'setup','question'))||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
   const g=v.grade
   return object(g)&&one(g.status,'unanswered','invalid','incorrect','partial','correct')&&bool(g.correct)&&num(g.score,0,1)&&text(g.feedback)&&optional(g.pattern,text)
 }
@@ -76,7 +79,7 @@ function validValue(key:string,value:unknown):boolean{
     case 'bracket-proof':case 'mistake-note':case 'reflection':return text(v,6500)
     case 'bracket-decision':return one(v,'','none','build')
     case 'bracket-limit':return v===.5||v===.55||v===.75
-    case 'resolved':case 'projectHelp':case 'twist':return bool(v)
+    case 'practice-fill':case 'resolved':case 'projectHelp':case 'twist':return bool(v)
     case 'minutes':case 'practice-minutes':return v===5||v===15||v===30
     case 'practice-level':return int(v,0,3)
     case 'practice-topic':return v===''||skill(v)||text(v,2)&&/^(0[1-9]|1[0-2])$/.test(v)
@@ -97,6 +100,7 @@ function validValue(key:string,value:unknown):boolean{
       &&one(v.goal,'foundations','refresh','build')&&object(v.trial)&&one(v.trial.prediction,'','a','b','?')
       &&bool(v.trial.opened)&&int(v.trial.selected,0,20)&&list(v.trial.seen,x=>int(x,0,20),0,20)&&bool(v.trial.interpret)&&text(v.trial.note,2000)
       &&list(v.tasks,t=>object(t)&&one(t.kind,'recall','trial','quiz','mix')&&list(t.skills,skill,1,2)
+        &&optional(t.slots,slots=>t.kind==='mix'&&Array.isArray(t.skills)&&list(slots,x=>one(x,'concept','apply','exit','debug','mixed'),t.skills.length,t.skills.length))
         &&int(t.minutes,1,30)&&text(t.why,1600)&&one(t.status,'','done','skipped')&&(t.sheet===''||named(t.sheet)),1,6)
       &&v.tasks.filter(t=>object(t)&&t.kind==='trial').length===1
     case 'journey':return skill(v.id)&&route(v.route)&&text(v.name)&&text(v.detail)&&num(v.minutes,0,3600)
@@ -104,10 +108,13 @@ function validValue(key:string,value:unknown):boolean{
     case 'note':return text(v.title)&&text(v.text,6000)&&named(v.id)&&v.id===id&&route(v.route)
     case 'bookmark':return text(v.title)&&route(v.route)
     case 'seen':return skill(v.skill)&&v.skill===id&&one(v.kind,'entered','worked','film','investigated','setup','explained')&&times(v.at)
-    case 'sheet':return v.id===id&&v.version===2&&named(id)&&text(v.title)&&activity(v.kind)&&one(v.form,'A','B')&&times(v.started)&&times(v.deadline)&&times(v.finished)&&
+    case 'sheet':return v.id===id&&v.version===2&&named(id)&&text(v.title)&&activity(v.kind)&&one(v.form,'A','B')&&times(v.started)&&times(v.deadline)&&(v.deadline===0||Number(v.deadline)>=Number(v.started))&&optional(v.observed,x=>int(x,Number(v.started),Number(v.deadline)))&&times(v.finished)&&
+      optional(v.brief,b=>v.kind==='mix'&&object(b)&&int(b.budget,1,30)&&int(b.level,0,3)&&text(b.reason,1600)&&optional(b.question,x=>text(x,1600)))&&
       (v.origin===''||route(v.origin))&&(v.returnTo===''||route(v.returnTo))&&bool(v.review)&&list(v.questions,response,1,24)&&int(v.index,0,v.questions.length-1)
-    case 'submit':return v.id===id&&times(v.at)&&list(v.rows,attempt,1,24)&&text(v.title)&&one(v.kind,'placement','chapter','cumulative')&&one(v.form,'A','B')&&bool(v.timed)&&one(v.reason,'submitted','expired')&&num(v.seconds,0)
+    case 'submit':return v.id===id&&times(v.at)&&list(v.rows,attempt,1,24)&&text(v.title)&&one(v.kind,'placement','chapter','cumulative')&&one(v.form,'A','B')&&bool(v.timed)&&optional(v.limitSeconds,x=>v.timed===true&&int(x,1,86400))&&one(v.reason,'submitted','expired')&&num(v.seconds,0)
     case 'answer':return v.id===id&&attempt(v)
+    case 'units':return skill(id)&&Object.keys(v).length<=64&&Object.entries(v).every(([k,x])=>/^[io][.][a-z0-9_-]{1,40}$/i.test(k)&&text(x,60))
+    case 'target':return skill(id)&&int(v.version,1,1)&&bool(v.custom)&&text(v.control,50)&&text(v.metric,50)&&text(v.target,100)&&text(v.trial,100)&&text(v.estimate,100)
     case 'run':return v.id===id&&skill(v.skill)&&text(v.title)&&settings(v.values)&&optional(v.note,text)&&optional(v.route,route)&&optional(v.failed,text)&&optional(v.time,x=>num(x,0,1))
     case 'film':return skill(id)&&int(v.chapter,0,400)&&num(v.time,0,86400)
     case 'film-sound':return bool(v.muted)&&num(v.volume,0,1)
@@ -117,7 +124,9 @@ function validValue(key:string,value:unknown):boolean{
     case 'study':return skill(id)&&one(v.step,'predict','try','explain','worked','practice','quiz','reflect')&&confidence(v.confidence)&&fields(v,['prediction','reason','setup'],pick)&&
       fields(v,['finish','reflect','reading'],text)&&fields(v,['expanded','finishHint','revealed','correct','solution'],bool)&&int(v.tries)
     case 'design':return v.id===id&&skill(v.skill)&&named(v.run)&&bool(v.twist)&&bool(v.passed)&&text(v.title)&&fields(v,['decision','evidence','assumption','test'],text)
+      &&optional(v.checked,bool)&&optional(v.assessment,x=>validAssessment(x)&&x.feasible===v.passed)
     case 'draft-review':return skill(id)&&fields(v,['decision','evidence','assumption','test'],text)&&bool(v.checked)
+      &&optional(v.answer,validDecision)&&optional(v.supported,bool)&&optional(v.basis,settings)
     case 'project':return one(id,'rover','ghost','cooling')&&text(v.edition)&&settings(v.values)&&bool(v.revised)&&num(v.t,0,1)&&text(v.defense)&&text(v.numeric)
     case 'portfolio':return v.id===id&&one(v.project,'rover','ghost','cooling')&&route(v.route)&&text(v.title)&&text(v.summary)&&object(v.draft)&&object(v.score)&&bool(v.pass)
     case 'rail-v2':return take(v)&&int(v.stage,1,4)&&confidence(v.confidence)&&one(v.view,'drawing','film')&&one(v.prediction,'','support','middle','unsure')&&

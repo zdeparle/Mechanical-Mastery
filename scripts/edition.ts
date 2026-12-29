@@ -2,11 +2,38 @@ import {strict as assert} from 'node:assert'
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import {getLesson} from '../src/course/book'
+import {targets} from '../src/course/targets'
+import {evaluate,goal} from '../src/design/evaluate'
+import {conditions,margins} from '../src/design/conditions'
+import type {Rig} from '../src/rigs/types'
+import {contrastFor,practiceOptions} from '../src/bank/blueprint'
+import {stepChecks} from '../src/course/stepFeedback'
 import {readingFor} from '../src/course/reading'
 import {guideFor as coachFor} from '../src/course/coach'
 import {investigation} from '../src/core/fault'
 import {getItem,slots} from '../src/bank'
 import type {Manuscript} from '../media/types'
+
+function reviewFor(r:Rig){
+  const task=r.challenge
+  if(!task)return
+  return {
+    title:task.title,review:task.review,tradeoff:task.tradeoff,
+    briefs:[false,true].map(revised=>{
+      const example=evaluate(r,revised?task.alternate:task.answer,revised)
+      const {criterion,other}=example.priority
+      const trial=(t:typeof example.a)=>({
+        values:t.values,feasible:t.feasible,reason:t.reason,margins:margins(r.id,t,revised),
+        readings:[criterion,other].map(row=>({name:row.label,unit:row.unit,digits:row.places,value:row.at(t)}))
+      })
+      return {
+        revised,requirement:revised?task.twist:task.brief,fixed:conditions(r,revised),
+        example:trial(example.a),proposal:trial(example.b),instruction:goal(example),choice:example.preferred,
+        calculation:example.quantity,test:example.probe,inspection:example.moment
+      }
+    })
+  }
+}
 
 /** Local, reviewable snapshot. Includes worked keys. Never emit this author
  * view to dist or return it through the account API. */
@@ -38,7 +65,8 @@ export async function edition(id:string){
   const data={
     schema:1,id,course:lesson.version,title:lesson.title,
     objective:lesson.objective,prerequisites:lesson.prerequisites,
-    instruction:lesson.instructions,decision:lesson.decision,guide,
+    instruction:lesson.instructions,decision:lesson.decision,guide,stepChecks:stepChecks(id),
+    calculator:targets[id],practice:practiceOptions(id),comparisons:contrastFor(id),design:reviewFor(rig),
     model:{assumptions:rig.assumptions,sign:rig.sign,formula:rig.formula,symbols:rig.symbols,
       derivation:rig.derive,limits:rig.limit,counterexample:rig.counterexample,controls:rig.controls,
       states:[{label:'Initial',values:rig.defaults},...rig.presets.map(p=>({label:p.name,values:rig.normalize(p.values)}))]
@@ -49,8 +77,9 @@ export async function edition(id:string){
       rights:'Original lesson text and exercises. External references retain their own terms.',
       model:rig.sources,scenes:scenes.sources,guideSource:'src/course/guides/'+chapter+'.ts',
       questionSource:'src/bank/ch'+chapter+'.ts',scriptSource:'media/episodes/'+id+'.ts',
-      coachSource:'src/course/coach/chapters/'+chapter+'.ts',faultSource:'src/course/faults.ts',
-      numericalTests:[evidence,'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts']},
+      calculatorSource:'src/course/targets.ts',practiceSource:'src/bank/blueprint.ts',stepSource:'src/course/stepFeedback.ts',coachSource:'src/course/coach/chapters/'+chapter+'.ts',faultSource:'src/course/faults.ts',
+      designSources:rig.challenge?['src/design/conditions.ts','src/design/priorities.ts','src/design/calculations.ts','src/design/probes.ts','src/design/moment.ts']:[],
+      numericalTests:[evidence,...(rig.challenge?['tests/design/engineering.test.ts','tests/design/limits.test.ts']:[]),'tests/reading/trials.test.ts','tests/coach/guides.test.ts','tests/core/fault.test.ts','tests/core/stepFeedback.test.ts','tests/guides/targets.test.ts','tests/core/calculator.test.ts','tests/core/practice.test.ts']},
     approval:{status:lesson.approval,humanReviewer:null,externalEngineeringApproval:false}
   }
   return {...data,revision:createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16)}

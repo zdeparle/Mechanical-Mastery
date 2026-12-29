@@ -1,0 +1,14 @@
+.measurements{display:grid;gap:0;margin:0}
+.measurement{border-bottom:1px solid var(--rule);padding:.65rem 0;min-width:0;overflow-wrap:anywhere}
+.measurement>dt,.measurement>label{font-size:.95rem;font-weight:530}
+.measurement>dd{margin:0}
+.measurement-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:1rem;align-items:center}
+.measurement-fields .reading-value{font-variant-numeric:tabular-nums;font-size:1.42rem;letter-spacing:-.02em}
+.measurement-fields :is(input,select){font-variant-numeric:tabular-nums;min-height:44px;font-size:1rem;min-width:0;max-width:100%;padding:.38rem .58rem;color:var(--ink);border:1px solid var(--rule);border-radius:0;background:transparent}
+.measurement-fields select{max-width:min(47vw,14rem);width:auto}
+.measurement-fields input{width:100%}
+.measurement-fields [aria-invalid=true]{border:2px solid var(--oxide)}
+.measurement input[type=range]{width:100%;min-height:34px}
+.measurement [role=alert]{color:var(--oxide)}
+.calculation-note{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:460px){.measurement-fields{column-gap:.55rem}.measurement-fields .reading-value{font-size:1.14rem}.measurement-fields select{max-width:39vw}}

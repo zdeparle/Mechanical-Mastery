@@ -1,10 +1,15 @@
+import {familiarOnly} from './transfer'
+import {dayComparison} from './practice'
+import type {PracticeSlot} from '../bank/blueprint'
 import {skills,skillFor,titleFor,chapterFor} from '../course/catalog'
 import {gaps,ready,reviewList} from './study'
-import type {Book,Journey,Mode} from './study'
+import type {Book,Journey,Mode,Submission} from './study'
+import {reportGuide} from './report'
 
 export type DailyTask={
   kind:'recall'|'trial'|'quiz'|'mix'
   skills:string[]
+  slots?:PracticeSlot[]
   why:string
   minutes:number
   status:''|'done'|'skipped'
@@ -31,7 +36,7 @@ export function taskName(step:DailyTask){
     case 'mix':return step.skills.length>1?'Mix two ideas':'Apply the idea'
   }
 }
-function focus(book:Book,goal:Mode,last?:Journey){
+function focus(book:Book,goal:Mode,last?:Journey,placement?:Submission){
   // A saved exam has its own timer and rules. Never open an active test
   // automatically or expose its next item in an untimed session.
   const prior=last&&skillFor(last.id)
@@ -40,6 +45,10 @@ function focus(book:Book,goal:Mode,last?:Journey){
     const prereq=gaps(book,prior.id).find(p=>book[p].repair)
     if(prereq&&goal!=='build')return {id:prereq,reason:'A recent miss here may explain where '+prior.title.toLowerCase()+' got difficult.'}
     return {id:prior.id,reason:'Test one change on the machine you left open. Your original setup stays in place.'}
+  }
+  if(goal==='refresh'&&placement?.kind==='placement'&&last?.route==='/session/'+placement.id){
+    const guide=reportGuide(placement.rows,book)
+    if(guide.tried.length>guide.excluded.length)return {id:guide.step.id,reason:guide.why}
   }
   const misses=Object.values(book).filter(e=>e.repair).sort((a,b)=>b.repair!.at-a.repair!.at)
   if(goal==='refresh'&&misses.length)return {id:misses[0].skill,reason:'Try the idea behind a recent miss on a machine before checking it again.'}
@@ -51,25 +60,25 @@ function focus(book:Book,goal:Mode,last?:Journey){
   const least=Object.values(book).toSorted((a,b)=>(a.last??0)-(b.last??0))[0]
   return {id:least.skill,reason:'Revisit the least recent experiment and check what you remember.'}
 }
-export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,reminders=true){
+export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,reminders=true,placement?:Submission){
   const minutes=duration===5?5:duration===30?30:15
-  const main=focus(book,goal,last)
+  const main=focus(book,goal,last,placement)
   const due=reminders?reviewList(book,minutes===5?1:minutes===15?2:3):[]
   const entries:DailyTask[]=[]
   const add=(kind:DailyTask['kind'],skills:string[],minutes:number,why:string)=>{
     entries.push({kind,skills,minutes,why,sheet:'',status:''})
   }
   for(const e of due){
-    add('recall',[e.skill],2,e.repair?'Check a recent miss without reopening the solution.':e.needsApplication?
+    add('recall',[e.skill],2,e.repair?'Check a recent miss without reopening the solution.':familiarOnly(e)?'Practice recall on a familiar setup. See Progress for further ways to test transfer.':e.needsApplication?
       'Try a different application of an idea you used at least a week ago.':'Choose the model from memory before seeing any hints.')
   }
   const older=Object.values(book).filter(e=>e.skill!==main.id&&e.last&&!due.includes(e))
     .sort((a,b)=>Number(!!b.repair)-Number(!!a.repair)||Number(b.skill.slice(0,2)===main.id.slice(0,2))-Number(a.skill.slice(0,2)===main.id.slice(0,2))||(a.last??0)-(b.last??0))
-  const mix=minutes===5?[]:older.length?[older[0].skill,main.id]:[main.id]
-  const left=minutes-due.length*2-(minutes===30?8:0)-mix.length*2
+  const mix=minutes===5?undefined:dayComparison(main.id,older.map(e=>e.skill),minutes===30)
+  const left=minutes-due.length*2-(minutes===30?8:0)-(mix?.minutes??0)
   add('trial',[main.id],left,main.reason)
   if(minutes===30)add('quiz',[main.id],8,'Try three short checks and a separate exit task. Answers save after each question.')
-  if(mix.length)add('mix',mix,2*mix.length,mix.length>1?'Compare '+titleFor(mix[0]).toLowerCase()+' with today’s idea. Choose the method yourself.':'Use today’s idea in a different problem, without a worked example.')
+  if(mix)entries.push({kind:'mix',skills:mix.items.map(v=>v.skill),slots:mix.items.map(v=>v.slot),minutes:mix.minutes,why:mix.why,sheet:'',status:''})
   return entries
 }
 export function makeDay(id:string,tasks:DailyTask[],goal:Mode,created=Date.now()):Today{

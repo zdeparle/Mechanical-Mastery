@@ -4,7 +4,9 @@ import {Link,useRoute,go,shortDate,safeRoute} from '../core/route'
 import {chapters,skills,titleFor,skillFor} from '../course/catalog'
 import {useBook} from '../core/shelf'
 import {vault,useVault,useSaved} from '../core/vault'
+import {reviewLabel} from '../core/transfer'
 import {reviewList} from '../core/study'
+import {timeEstimate,levelName} from '../core/practice'
 import type {Submission} from '../core/study'
 import {startSheet,unfinished,expireAll} from '../core/cards'
 import {mixPlan,recallPlan,quizPlan,placementPlan,examPlan,chapterPlan,testMode,score} from '../core/sheets'
@@ -42,7 +44,7 @@ function launch(plan:Plan,previous=true){
   const active=previous&&unfinished().find(s=>s.origin===origin&&s.kind===plan.kind&&s.title===plan.title&&s.form===plan.form)
   return active?Promise.resolve(active):startSheet(plan)
 }
-function Start({plan,label,auto=false}:{plan:Plan,label:string,auto?:boolean}){
+function Start({plan,label,auto=false,fresh=false}:{plan:Plan,label:string,auto?:boolean,fresh?:boolean}){
   const [busy,wait]=useState(false),[problem,warn]=useState('')
   const lock=useRef(false)
   const {url}=useRoute()
@@ -50,7 +52,7 @@ function Start({plan,label,auto=false}:{plan:Plan,label:string,auto?:boolean}){
     if(lock.current)return
     lock.current=true;wait(true);warn('')
     try{
-      const sheet=await launch({...plan,origin:plan.origin??url},!testMode(plan.kind))
+      const sheet=await launch({...plan,origin:plan.origin??url},!fresh&&!testMode(plan.kind))
       if(location.pathname+location.search+location.hash===url)go(routeOf(sheet),auto)
     }catch{warn('The problem sheet couldn’t open. Check your connection and try again.')}
     finally{lock.current=false;wait(false)}
@@ -73,12 +75,17 @@ function TestStart({chapter,placement=false}:{chapter?:string,placement?:boolean
     {open&&<div className="sheet stack"><h2 className="subhead">You have a sheet open.</h2>
       <p>Continue at question {open.index+1}. {open.deadline?'The timer continues while you’re away.':'You can stop and return any time.'}</p>
       <Action href={routeOf(open)}>Resume</Action></div>}
-    {placement?<><p className="lead">We’ll begin with motion. Your answers guide which problems come next. A short check can miss things you know, so you can start any lesson.</p>
-      <p>Expect 6–12 questions. Pick “unsure” or skip whenever you like. The report separates the skills you tried from those you didn’t see.</p>
+    {placement?<><p className="lead">Your answers guide which problems come next. A miss can lead to a prerequisite. On a return visit, expect other machines. A short check can miss things you know, so you can start any lesson.</p>
+      <p>Expect 6–12 questions across the course. Pick “unsure” or skip whenever you like. The report separates the skills you tried from those you didn’t see.</p>
       <p>Bring paper and a calculator. For a useful starting point, try without hints or a formula sheet.</p>
       {!open&&<Start plan={plan} label="Try the first question"/>}
       <Link href="/learn">Skip the check and choose a lesson</Link></>:<>
       <p className="lead">{chapter?'Two problems for each skill in the chapter.':'Two problems from each of the twelve chapters. Forms A and B sample different skills.'}</p>
+      {!chapter&&<Fold title="What each form covers">
+        <p>Each half visits every chapter once. You’ll get three questions on each kind of reasoning per half. Interpret a record, choose a model, explain a concept and carry out a calculation.</p>
+        <p>Both forms include four quick checks, thirteen standard problems and seven stretch problems. The first pass through the questions takes an estimated 38 minutes. The timed option leaves 22 more minutes for review at that pace.</p>
+        <p>The forms cover different skills. Use your results to plan what to practice. The scores have no formal equivalence.</p>
+      </Fold>}
       <div className="split">
         <div className="stack"><h2 className="subhead">Conditions</h2>
           <Select label="Test form" value={form} set={select} options={[[ 'A','Form A'],['B','Form B']]}/>
@@ -101,7 +108,12 @@ function Hub(){
   const [minutes,duration]=useSaved('practice-minutes',5)
   const [level,choose]=useSaved('practice-level',0)
   const pool=topic.length===2?chapters.find(c=>c.id===topic)?.lessons.map(s=>s.id):topic?[topic]:[]
-  const plan=mixPlan(book,minutes,pool,level)
+  const [fill,include]=useSaved('practice-fill',false)
+  const plan=mixPlan(book,minutes,pool,level,false,Date.now(),!fill)
+  const origin='/practice?set='+topic+'-'+minutes+'-'+level+(level&&!fill?'-only':'')
+  const existing=unfinished().find(s=>s.kind==='mix'&&s.origin===origin)
+  const count=plan.items.length
+  const extra=count-plan.matched
   const eligible=Object.values(book).some(e=>e.independent!==undefined)
   return <div className="page flow practice">
     <Tag>Practice</Tag>
@@ -118,14 +130,23 @@ function Hub(){
             </optgroup>)}
           </select></label>
           <div className="stack-tight"><span>Time budget</span><Select label="Time budget" value={minutes} set={duration} options={[[5,'5 min'],[15,'15 min'],[30,'30 min']]}/></div>
-          <div className="stack-tight"><span>Difficulty</span><Select label="Difficulty" value={level} set={choose} options={[[0,'Mixed'],[1,'Concepts'],[2,'Standard'],[3,'Stretch']]}/></div>
-          <p>{!topic&&!Object.values(book).some(e=>e.last)?'Begin with a parcel on a conveyor. As you work, the mix will draw on skills you’ve tried.':'The set favors your chosen level and uses each task family at most once.'} {plan.items.length} problems, no timer.</p>
-          <Start plan={{...plan,origin:'/practice?set='+topic+'-'+minutes+'-'+level}} label="Start a set"/>
+          <div className="stack-tight"><span>Difficulty</span><Select label="Difficulty" value={level} set={choose} options={[[0,'Mixed'],[1,'Quick'],[2,'Standard'],[3,'Stretch']]}/></div>
+          {level>0&&<label className="row"><input type="checkbox" checked={fill} onChange={e=>include(e.target.checked)}/>Fill spare time with other levels</label>}
+          <div className="stack-tight" role="status" aria-atomic="true" aria-label="Planned practice">
+            <p><strong>{count} {count===1?'problem':'problems'} · about {timeEstimate(plan.seconds)}</strong></p>
+            <p>{plan.brief.reason}</p>
+            {plan.brief.question&&<p className="inkline">{plan.brief.question}</p>}
+            {extra>0?<small>{plan.matched} at {levelName(level).toLowerCase()} level, then {extra} at other levels.</small>:
+              plan.seconds<=minutes*60-90&&<small>That’s the full set that fits without repeating a task. {level>0&&!fill?'Include other levels or widen the topic to get more questions.':'Choose a broader topic to include more questions.'}</small>}
+          </div>
+          <small>No timer. The estimate covers your first answers. Take as long as you need for corrections and worked solutions.</small>
+          {existing&&<Link className="link" href={routeOf(existing)}>Resume the saved set · question {existing.index+1} of {existing.questions.length}</Link>}
+          <Start plan={{...plan,origin}} fresh label={existing?'Start a new set':'Start a set'}/>
           {topic.length===5&&<Link href={'/quiz/'+topic}>Take the lesson quiz instead</Link>}
         </section>
         <section className="head-rule stack"><h2>Recall</h2>
           {due.length?<><p>{due.length} due. Start with up to three.</p><div>
-            {due.slice(0,3).map(e=><Link key={e.skill} className="ruled-row" href={'/review/'+e.skill}><span>{titleFor(e.skill)}<small>{e.repair?'Recheck a recent miss':e.needsApplication?'Try a less familiar application':'Return to a previous idea'}</small></span><ArrowRight size={18}/></Link>)}
+            {due.slice(0,3).map(e=><Link key={e.skill} className="ruled-row" href={'/review/'+e.skill}><span>{titleFor(e.skill)}<small>{reviewLabel(e)}</small></span><ArrowRight size={18}/></Link>)}
           </div></>:<p>Nothing due today. Reviews begin after you solve two kinds of problem independently, including an application.</p>}
           <Link href="/mistakes">Open your mistake notebook</Link>
           <Fold title="This week’s mystery fault">

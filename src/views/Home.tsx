@@ -4,7 +4,7 @@ import {Link,useRoute,go} from '../core/route'
 import {uid,useSaved,useVault,usePrefs} from '../core/vault'
 import {lastVisit,useBook,remember} from '../core/shelf'
 import {dayLink,dayPlan,makeDay,ongoing,taskName,todayKey,todayRoute,type Today} from '../core/daily'
-import {reviewList,schedule,dayAt,attempted,type Mode} from '../core/study'
+import {reviewList,schedule,dayAt,attempted,type Mode,type Submission} from '../core/study'
 import {chapterFor,titleFor} from '../course/catalog'
 import {drawCamera} from '../rigs/camera'
 import {Action,Canvas,Slider,Tag} from '../ui/base'
@@ -26,7 +26,8 @@ export function Home(){
   const plan=schedule(book,minutes,goal,last)
   const {start}=plan,reviews=prefs.reminders?plan.reviews:[]
   const active=db.list<Today>('agenda:').map(r=>r.value!).find(a=>!a.finished)
-  const proposal=dayPlan(book,minutes,goal,last,prefs.reminders)
+  const latest=last?.route.startsWith('/session/')?db.get<Submission>('submit:'+last.route.slice(9)):undefined
+  const proposal=dayPlan(book,minutes,goal,last,prefs.reminders,latest)
   const begin=()=>{
     const a=makeDay(uid(),proposal,goal)
     db.put(todayKey(a.id),a)
@@ -46,12 +47,12 @@ export function Home(){
   const desc=visit?start.detail:returning?'Start with a short challenge on a camera rail, or choose a path through the lessons.':'Take a machine apart. Predict what happens when you change one thing. Then put it to the test.'
   const target=visit?start.route:returning?'/learn':'/lesson/06-03'
   const sheet=target.startsWith('/session/')?db.get<Sheet>('sheet:'+target.slice(9)):undefined
-  const submitted=sheet&&!!db.entry('submit:'+sheet.id)
-  const checked=sheet&&(submitted||!!sheet.finished)
+  const submitted=!!latest
+  const checked=submitted||!!sheet?.finished
   const activePlan=target.startsWith('/today/session?')?db.get<Today>(todayKey(new URL(target,location.origin).searchParams.get('plan')??'')):undefined
   const action=!visit?returning?'Choose a path':'Try a lesson':
     activePlan?activePlan.finished?'Read session notes':'Resume session':
-    submitted?sheet.kind==='placement'?'View placement report':'View test report':
+    submitted?latest.kind==='placement'?'View placement report':'View test report':
     checked?'Review my answers':
     target.startsWith('/practice/fault?')?start.minutes===1?'Review the diagnosis':'Resume investigation':
     target.startsWith('/lab/')?'Resume experiment':

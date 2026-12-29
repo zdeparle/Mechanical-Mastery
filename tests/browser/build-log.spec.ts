@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test'
+test.use({serviceWorkers:'block'})
+
+test('a visible log keeps its counts through an outage and offers a new build without forcing a reload',async({page:p})=>{
+  const res=await p.request.get('/inventory.json')
+  test.skip(!res.headers()['content-type']?.includes('json'),'This check uses the built inventory.')
+  const edition=await res.json()
+  let hits=0
+  await p.clock.install()
+  await p.route('**/inventory.json',route=>{
+    hits++
+    if(hits===2)return route.fulfill({status:503,body:'Unavailable'})
+    if(hits===3)return route.fulfill({json:{version:'broken',built:edition.built,counts:{}}})
+    return route.fulfill({json:hits>3?{...edition,version:'next-test'}:edition})
+  })
+  await p.goto('/status')
+  await expect(p.getByText('480 / 480')).toBeVisible()
+  await expect(p.getByText(/every five minutes while visible/)).toBeVisible()
+  await p.clock.fastForward(300100)
+  await expect(p.getByText(/last successful check/)).toBeVisible()
+  await expect(p.getByText('480 / 480')).toBeVisible()
+  await p.getByRole('button',{name:'Check for updates'}).click()
+  await expect.poll(()=>hits).toBe(3)
+  await expect(p.getByText('480 / 480')).toBeVisible()
+  await p.clock.fastForward(300100)
+  await expect(p.getByRole('button',{name:'Open newer edition'})).toBeVisible()
+  await expect(p.getByText(/New build available.+next-test/)).toBeVisible()
+  await expect(p.getByText(/last successful check/)).toHaveCount(0)
+  await p.clock.fastForward(600000)
+  expect(hits).toBe(4)
+  await p.getByRole('link',{name:'Try Night shoot'}).first().click()
+  await expect(p).toHaveURL(/lesson\/06-03/)
+  await p.clock.fastForward(300100)
+  expect(hits).toBe(4)
+})

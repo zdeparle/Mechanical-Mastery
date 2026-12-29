@@ -1,11 +1,11 @@
 // Each free experiment, guided trial and design brief has its own saved
 // settings. Moving between an explanation and a lab keeps that context.
-export type Surface='lab'|'lesson'|'challenge'|'rail'|'replay'
+export type Surface='lab'|'lesson'|'challenge'|'rail'|'replay'|'calculator'
 export function surfaceFor(id:string,query:URLSearchParams,entry:'lesson'|'lab'|'challenge'){
   const from=query.get('from')
   const run=query.get('run')
   const replay=run&&/^[a-zA-Z0-9_-]{8,82}$/.test(run)?run:''
-  const source:Surface=entry==='challenge'?'challenge':replay?'replay':from==='lesson'?'lesson':
+  const source:Surface=entry==='challenge'?'challenge':replay?'replay':from==='calculator'?'calculator':from==='lesson'?'lesson':
     from==='rail'&&id==='06-03'?'rail':from==='challenge'&&id.endsWith('-04')?'challenge':from==='lab'?'lab':entry
   const key=source==='replay'?'replay:'+id+':'+replay:(source==='lesson'?'experiment':source==='rail'?'take':source)+':'+id
   const tail=source==='replay'?'run='+replay+(query.get('at')==='reading'?'&at=reading':''):'from='+source

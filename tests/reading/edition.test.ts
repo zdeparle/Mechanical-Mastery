@@ -21,8 +21,19 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert(e.coach.probes.every(p=>p.trial.expected!==undefined))
     assert.equal(e.faults.length,3)
     assert(e.faults.every(f=>f.matches.includes(f.issue)&&(f.matches.length===1||f.independentChecks.length>0)))
+    assert(e.calculator.prompt&&e.calculator.interpret)
+    assert(e.practice.length&&e.comparisons.length&&e.stepChecks.length)
+    assert.equal(e.design?.briefs.length??0,id.endsWith('-04')?2:0)
+    for(const brief of e.design?.briefs??[]){
+      assert(brief.example.feasible)
+      assert(brief.example.margins.every(m=>m.remaining>=0))
+      assert(brief.proposal.readings.every(r=>Number.isFinite(r.value)))
+      assert(brief.test.options[brief.test.correct][1])
+      assert(brief.calculation.tolerance>0&&Number.isFinite(brief.calculation.target))
+      assert(brief.inspection.label&&brief.inspection.detail)
+    }
     const p=e.provenance
-    for(const f of [p.guideSource,p.questionSource,p.scriptSource,p.coachSource,p.faultSource,...p.numericalTests])await access(f)
+    for(const f of [p.guideSource,p.questionSource,p.scriptSource,p.coachSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
     assert(!versions.has(e.revision))
     versions.add(e.revision)
   }

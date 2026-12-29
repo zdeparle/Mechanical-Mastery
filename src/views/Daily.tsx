@@ -94,7 +94,8 @@ function Task({plan,step}:{plan:Today,step:DailyTask}){
     const to=todayRoute(plan.id)
     const topic:Plan=step.kind==='quiz'?quizPlan(id):step.kind==='recall'?recallPlan(id,book):{
       kind:'mix',title:'Choose the method',minutes:step.minutes,form:'A',timed:false,
-      items:step.skills.map(skill=>({skill,slot:'mixed'}))}
+      brief:{budget:step.minutes,level:0,reason:step.why},
+      items:step.skills.map((skill,i)=>({skill,slot:step.slots?.[i]??'mixed'}))}
     try{
       const sheet=await startSheet({...topic,origin:to+'&step='+i,returnTo:to})
       amend(plan,updateTask(plan,i,{sheet:sheet.id}))

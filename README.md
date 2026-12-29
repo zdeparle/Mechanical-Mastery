@@ -36,6 +36,8 @@ npm audit
 | --- | --- |
 | `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md), [coach comparisons](docs/coach.md) and [mystery faults](docs/faults.md) |
 | `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
+| `src/design` | [Design decisions, numerical margins and saved comparisons](docs/design.md) |
+| `src/core/inverse.ts` and `src/course/targets.ts` | [Calculator questions and the bounded search](docs/calculators.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
 | `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |
 | `api`, `server` and `src/account` | [Account storage and recovery](docs/continuity.md), local SQLite, private sync and deletion |

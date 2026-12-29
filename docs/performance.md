@@ -6,13 +6,15 @@ Run `npm run build` followed by `npm run profile:mobile`. The command starts a l
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 452 ms | 1,716 ms | 0.052 | 40 ms | 451,980 |
-| Night shoot | 596 ms | 2,317 ms | 0.009 | 72 ms | 485,090 |
-| Motion lesson | 648 ms | 2,371 ms | 0.010 | 32 ms | 373,986 |
+| Public home | 440 ms | 1,786 ms | 0.052 | 48 ms | 462,583 |
+| Night shoot | 584 ms | 2,371 ms | 0.009 | 72 ms | 497,195 |
+| Motion lesson | 612 ms | 2,533 ms | 0.006 | 32 ms | 390,476 |
 
 The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
 
-With the same first-frame method, moving the entry script and base stylesheet ahead of chapter preloads and raising script fetch priority changed the camera median from 2,550 to 2,317 ms and the motion median from 2,878 to 2,371 ms. The home median was effectively unchanged. One of the three pre-change motion runs had an 8.96 s main-thread stall. It is retained in the three-run sample. Short local tests cannot establish typical field behavior.
+The table was measured on the calculator and design-review candidate. Against the preceding build, the time to a visible control increased by 70 ms on the homepage, 54 ms on the camera and 162 ms on the motion lesson. The motion lesson is the next page to profile.
+
+In an earlier comparison using the same first-frame method, moving the entry script and base stylesheet ahead of chapter preloads and raising script fetch priority changed the camera median from 2,550 to 2,317 ms and the motion median from 2,878 to 2,371 ms. The home median was effectively unchanged. One of the three pre-change motion runs had an 8.96 s main-thread stall. It is retained in the three-run sample. Short local tests cannot establish typical field behavior.
 
 ## Monthly scenarios
 

@@ -2,11 +2,12 @@ import {useEffect,useMemo,useState,useSyncExternalStore} from 'react'
 import {vault,sessionId,uid} from './vault'
 import type {Attempt,Exposure,Journey,Submission,Confidence,Activity,Clock} from './study'
 import {clock,uniqueAttempts,evidenceFor,dayAt} from './study'
+import type {Assessment} from '../design/schema'
 import type {Item,Answer,Grade} from '../bank/types'
 import {safeRoute} from './route'
 import {skillFor} from '../course/catalog'
 export type SavedRun={id:string,skill:string,title:string,values:Record<string,number>,note?:string,time?:number,route?:string,success?:boolean,failed?:string}
-export type BuildReview={id:string,title:string,skill:string,run:string,decision:string,evidence:string,assumption:string,test:string,passed:boolean,twist:boolean}
+export type BuildReview={id:string,title:string,skill:string,run:string,decision:string,evidence:string,assumption:string,test:string,passed:boolean,twist:boolean,checked?:boolean,assessment?:Assessment}
 let rowCache:{revision:number,rows:Attempt[]}|undefined
 export function historyRows(){
   const revision=vault.evidenceSnapshot()

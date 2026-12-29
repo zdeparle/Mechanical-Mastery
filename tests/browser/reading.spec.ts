@@ -40,7 +40,7 @@ test('Trial settings, prediction, confidence and reflection survive the switch t
   await page.setViewportSize({width:355,height:765})
   await page.goto('/lesson/07-02/text')
   const text=article(page)
-  await text.getByRole('radio',{name:/head can become harder/}).check()
+  await text.getByRole('radio',{name:'Yes. A bigger radius can slow the shaft’s response.',exact:true}).check()
   await text.getByRole('button',{name:'Fairly sure'}).click()
   await text.getByRole('button',{name:'Keep first prediction'}).click()
   await expand(page,'Try these settings')

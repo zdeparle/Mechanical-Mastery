@@ -22,7 +22,7 @@ a,.link{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;
 a:hover,.link:hover,summary:hover,.icon:hover,.back-link:hover,.subtle:hover{color:var(--oxide)}
 a,button{transition:color .15s,background-color .15s}
 :focus-visible{outline:3px solid var(--oxide);outline-offset:4px}
-:target{scroll-margin-block:1.5rem}
+:target, :where(h1,h2,h3,h4,section)[tabindex="-1"]{scroll-margin-block:1.5rem}
 ::selection{background:#ffbaa2;color:#191a18}
 svg{flex-shrink:0;vertical-align:middle}
 img,canvas,video{max-width:100%;display:block}

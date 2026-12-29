@@ -5,6 +5,11 @@ import {chapters,skills,courseVersion} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
 import {guideFor as coachFor,trialReading} from '../src/course/coach'
 import {investigation} from '../src/core/fault'
+import {checkStep,stepChecks} from '../src/course/stepFeedback'
+import {targets} from '../src/course/targets'
+import {probeFor,seek} from '../src/core/inverse'
+import {evaluate,assess,justified} from '../src/design/evaluate'
+import {contrastFor,blueprint} from '../src/bank/blueprint'
 import {getItem,grade,slots,parseQuantity,setupId,setupIds} from '../src/bank'
 import {chapterPlan,examPlan,assemble} from '../src/core/sheets'
 import type {Manuscript,FilmManifest} from '../media/types'
@@ -23,7 +28,7 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
-  faults:0,ambiguous:0,probes:0,coached:0,setups:0,
+  faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,comparisons:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
@@ -31,7 +36,7 @@ assert.equal(skills.length,48)
 skills.forEach(s=>visit(s.id))
 const ids=new Set<string>(),settings=new Set<string>(),probes=new Set<string>()
 const stems=new Map<string,string>()
-const similar=new Set<string>()
+const similar=new Set<string>(),pairs=new Set<string>()
 const inventory=await read<FilmManifest>('public/films/manifest.json')
 const forms=['A','B'] as const
 for(const s of skills){
@@ -39,6 +44,27 @@ for(const s of skills){
   const {rig:r,guide:g}=l
   assert(g,'No guide for '+s.id)
   assert.equal(g.id,s.id)
+  assert(stepChecks(s.id).length,s.id+' needs calculation feedback')
+  for(const [candidate,question] of stepChecks(s.id)){
+    const check=checkStep(g,candidate.toString())
+    assert(check.status==='check'&&check.message===question,s.id+' ambiguous calculation feedback')
+    counts.stepChecks++
+  }
+  const target=targets[s.id]
+  assert(target?.prompt&&target.interpret,s.id+' needs an inverse problem')
+  const {control,point}=probeFor(r,r.defaults,1,target.input,target.metric)
+  const solutions=await seek(control,point,target.target)
+  assert(solutions.matches.length&&!solutions.limited,s.id+' target not reached')
+  counts.targets++
+  counts.matches+=solutions.matches.length
+  if(solutions.matches.length>1)counts.multiple++
+  const contrasts=contrastFor(s.id)
+  assert(contrasts.length,s.id+' needs a comparison')
+  for(const comparison of contrasts){
+    const reverse=contrastFor(comparison.skill)
+    assert(reverse.some(other=>other.skill===s.id&&other.slot===comparison.otherSlot&&other.otherSlot===comparison.slot&&other.reason===comparison.reason))
+    pairs.add([s.id+'-'+comparison.slot,comparison.skill+'-'+comparison.otherSlot].sort().join('/'))
+  }
   assert(g.objective&&g.explain.length&&g.encounter&&g.example.steps.length&&g.setup.why&&g.takeaway&&g.glossary.length)
   assert(r.sources.length&&r.sources.every(c=>/^https:\/\//.test(c.url)),s.id+' needs a source URL')
   assert(r.controls.length&&r.symbols&&r.limit&&r.derive&&r.counterexample&&r.assumptions)
@@ -80,6 +106,12 @@ for(const s of skills){
   if(r.presentation!=='readings')counts.illustrated++
   if(r.challenge){
     assert(r.challenge.check(r.challenge.answer).pass&&r.challenge.check(r.challenge.alternate,true).pass,s.id+' unsolved brief')
+    for(const twist of [false,true]){
+      const ev=evaluate(r,twist?r.challenge.alternate:r.challenge.answer,twist)
+      const response={choice:ev.preferred,probe:ev.probe.correct,numeric:String(ev.quantity.target)}
+      assert(justified(assess(ev,response)),s.id+' infeasible design decision')
+      counts.briefs++
+    }
     counts.challenges++
   }
   const script=await read<Manuscript>('public'+l.media.companion)
@@ -115,6 +147,9 @@ for(const s of skills){
     }
   }
 }
+counts.comparisons=pairs.size
+assert.equal(counts.targets,48)
+assert.equal(counts.briefs,24)
 counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size
@@ -136,6 +171,11 @@ for(const form of forms){
   assert(q.length===24&&new Set(q.map(i=>i.skill)).size===24)
   assert(q.every(a=>a.slot==='exam'))
   assert(chapters.every(c=>q.filter(i=>i.skill.startsWith(c.id+'-')).length===2))
+  for(const half of [q.slice(0,12),q.slice(12)]){
+    const profile=blueprint(half)
+    assert(Object.keys(profile.chapters).length===12)
+    assert(Object.values(profile.purpose).every(n=>n===3),'Uneven half-paper reasoning mix')
+  }
   counts.examForms++
 }
 for(const f of inventory.films){
@@ -149,7 +189,7 @@ for(const project of ['rover','ghost','cooling']){
   try{await access('src/projects/'+project+'.ts');await access('src/projects/index.tsx');counts.projects++}
   catch{if(strict)throw Error('Missing project '+project)}
 }
-const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, experiment outputs, diagnostic comparisons and sample answer keys. Human review is recorded separately.'}
+const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, inverse calculations, design checks, assessment coverage and sampled answer keys. Human review is recorded separately.'}
 await mkdir('.cache',{recursive:true});await writeFile('.cache/inventory.json',JSON.stringify(report,null,2))
 console.log(JSON.stringify(report,null,2))
 if(strict)assert.equal(counts.films,48,'A release needs 48 verified film editions. Continue using the preview branch.')

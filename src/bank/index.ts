@@ -6,7 +6,7 @@ import type { Form, Item, Slot } from './types'
 export * from './types'
 export { grade, simulate, answerText } from './grade'
 export { buildItem } from './author'
-export { parseQuantity } from './units'
+export { convertQuantity, parseQuantity, unitChoices } from './units'
 
 const books: Record<string,()=>Promise<{ default: Chapter }>> = {
   '01': ()=>import('./ch01'),
@@ -30,3 +30,5 @@ export async function getItem(skill: string, slot: Slot, seed=0, form: Form='A')
   return buildItem(chapter,skill,slot,seed,form,prerequisites(skill))
 }
 export { scenarioId, setupId, setupIds, setupLabel } from './scenario'
+export { blueprint, comparable, contrastFor, examProfile, isPracticeSlot, practiceOptions, purposeLabel } from './blueprint'
+export type { Blueprint, Contrast, ExamProfile, PracticeOption, PracticeSlot } from './blueprint'

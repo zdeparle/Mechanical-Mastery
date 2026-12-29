@@ -16,12 +16,13 @@ export type Attempt={
   answer:Answer
   confidence:Confidence
   unsure?:boolean
+  prior?:'setup'|'question'
   grade:Grade
   hints:number
   reveal:boolean
   try:number
 }
-export type Submission={id:string,at:number,rows:Attempt[],title:string,kind:Activity,form:'A'|'B',timed:boolean,reason:'submitted'|'expired',seconds:number}
+export type Submission={id:string,at:number,rows:Attempt[],title:string,kind:Activity,form:'A'|'B',timed:boolean,limitSeconds?:number,reason:'submitted'|'expired',seconds:number}
 export type Bookmark={title:string,route:string}
 export type Journey={id:string,route:string,name:string,detail:string,minutes:number}
 export type Exposure={skill:string,kind:'entered'|'worked'|'film'|'investigated'|'setup'|'explained',at:number}
@@ -36,21 +37,36 @@ export const calendarLabel=(day:number)=>new Date((day+.5)*DAY).toLocaleDateStri
 export const identity=(item:Item)=>item.id+'/'+item.form+'/'+item.version+'/'+item.seed
 export const attempted=(r:Attempt)=>['correct','partial','incorrect'].includes(r.grade.status)
 export const exposed=(r:Attempt)=>attempted(r)||r.reveal||r.hints>0
-export const first=(r:Attempt)=>attempted(r)&&!r.hints&&!r.reveal&&r.try===1
+/** Record what was already on this desk when the answer was made.
+ * A later clock correction must not bury a solution behind its recipient.
+ * A genuinely later reveal leaves the earlier result intact. */
+export function withPrior(a:Attempt,history:Attempt[]):Attempt{
+  const rows=history.filter(r=>r.id!==a.id&&r.item.id===a.item.id&&exposed(r))
+  if(!rows.length)return a
+  const setting=setupId(a.item),key=scenarioId(a.item)
+  if(rows.some(r=>scenarioId(r.item)===key))return {...a,prior:'question'}
+  return rows.some(r=>setupId(r.item)===setting)?{...a,prior:'setup'}:a
+}
+export const first=(r:Attempt)=>attempted(r)&&r.prior!=='question'&&!r.hints&&!r.reveal&&r.try===1
 export const unaided=(r:Attempt)=>first(r)&&r.grade.correct&&r.confidence!=='guess'
 export const sortAttempts=(a:Attempt,b:Attempt)=>a.at-b.at||a.id.localeCompare(b.id)
 export function uniqueAttempts(rows:Attempt[]){
   return [...new Map(rows.map(r=>[r.id,r])).values()].sort(sortAttempts)
 }
 export type Evidence={
-  skill:string,state:SkillState,rows:Attempt[],firsts:Attempt[],eligible:Attempt[],exposures:Exposure[],
+  skill:string,state:SkillState,rows:Attempt[],future:Attempt[],firsts:Attempt[],eligible:Attempt[],exposures:Exposure[],
   setups:string[],newApplications:Attempt[],delayed:Attempt[],
   families:string[],application:boolean,independent?:number,retained?:number,transfer?:number,
   due:boolean,dueDay?:number,last?:number,repair?:Attempt,checkAgain?:Attempt,reviewIndex:number,patterns:string[],needsApplication:boolean
 }
 export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=clock):Evidence{
-  const rows=uniqueAttempts(attempts.filter(a=>a.item.skill===id))
-  const exposures=seen.filter(e=>e.skill===id)
+  const now=timer.now()
+  // Keep a copy of later responses for clock recovery. A laptop set to the
+  // wrong date cannot grant tomorrow’s credit or move today’s review.
+  const timeline=uniqueAttempts(attempts.filter(a=>a.item.skill===id))
+  const future=timeline.filter(a=>a.at>now)
+  const rows=timeline.filter(a=>a.at<=now)
+  const exposures=seen.filter(e=>e.skill===id&&e.at<=now)
   const used=new Set<string>(),families=new Set<string>(),history=new Map<string,Set<string>>()
   const eligible:Attempt[]=[],firsts:Attempt[]=[],newApplications:Attempt[]=[],delayed:Attempt[]=[]
   // The same fixture with new numbers is a new question, but not a new
@@ -67,7 +83,7 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
   for(const a of rows){
     if(!exposed(a))continue
     const key=scenarioId(a.item),setup=setupId(a.item)
-    const fresh=!used.has(key),unfamiliar=!setups.has(setup)&&(supportAt.get(setup)??Infinity)>a.at
+    const fresh=!used.has(key),unfamiliar=!a.prior&&!setups.has(setup)&&(supportAt.get(setup)??Infinity)>a.at
     used.add(key)
     setups.add(setup)
     // Help on a due recall postpones that one check. It is practice, so
@@ -133,14 +149,14 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
       dueDay=Math.max(base+reviewDays[index],a.day+step)
     }
   }
-  const today=timer.day(timer.now())
-  return {skill:id,rows,firsts,eligible,exposures,application,independent,retained,transfer,
+  const today=timer.day(now)
+  return {skill:id,rows,future,firsts,eligible,exposures,application,independent,retained,transfer,
     setups:[...setups],newApplications,delayed,
     state:retained!==undefined?'Retained':independent!==undefined?'Independent':rows.some(a=>attempted(a)||a.hints||a.reveal)||exposures.length?'In progress':'New',
     families:Array.from(families),due:dueDay!==undefined&&dueDay<=today,dueDay,repair,checkAgain,
     last:Math.max(0,...exposures.map(e=>e.at),...rows.filter(r=>attempted(r)||r.hints||r.reveal).map(r=>r.at))||undefined,
     reviewIndex:index,patterns:Array.from(history).filter(([,set])=>set.size>1).map(([p])=>p),
-    needsApplication:independent!==undefined&&retained===undefined&&today-day>=7&&timer.now()-independent>=7*DAY}
+    needsApplication:independent!==undefined&&retained===undefined&&today-day>=7&&now-independent>=7*DAY}
 }
 export type Book=Record<string,Evidence>
 export function evidenceFor(attempts:Attempt[],seen:Exposure[]=[],timer=clock):Book{

@@ -6,7 +6,7 @@ export default [
     objective:'Predict the direction, speed and available torque of an external gear train with and without an idler.',
     encounter:'The drive fits under the bench, but its output turns the feed roller backward. There is room for one more gear. The roller also needs enough torque to pull a loaded strip.',
     prediction:d(
-      'Insert a single gear on its own free shaft between the driver and output. At the same input speed, how does the output rotation change?',
+      'Insert one external gear on its own free shaft between the driver and output. At the same input speed, how does the output rotation change?',
       'Direction changes while the speed magnitude stays the same.',
       'Both direction and speed magnitude depend on the extra gear’s tooth count.',
       'The extra mesh adds one reversal. The intermediate gear receives and passes on the same number of teeth per second, so its tooth count cancels out of the speed ratio.',
@@ -16,7 +16,7 @@ export default [
     explain:[
       'At an external mesh the teeth meet on opposite sides of two centers. Both pitch circles have the same local tangential speed, so the shafts rotate in opposite directions. A wheel with more teeth needs fewer turns to pass the same number of teeth.',
       'Call the intermediate tooth count I. With driver D and output O, the two speed ratios multiply to (−D/I)(−I/O) = D/O. The free wheel is an idler. Replacing it with two different gears locked to one shaft changes that calculation.',
-      'Follow the power separately. A shaft carrying torque T at angular speed ω delivers power of magnitude T|ω|. Each mesh passes on a fraction of what reaches it. Two meshes at 90% pass on 0.90 × 0.90 = 81%.',
+      'Follow the power separately. At a shaft with torque magnitude T and signed angular velocity ω, the power magnitude is T|ω|. Each mesh passes on a fraction of what reaches it. Two meshes at 90% pass on 0.90 × 0.90 = 81%.',
       'A slower output can carry greater torque because the available power is divided by a smaller speed. The bearings and housing still have to react the forces at the teeth.'
     ],
     reason:d(
@@ -31,7 +31,7 @@ export default [
       estimate:'The reduction is three to one. An ideal train would deliver 9 N·m. Two losses near ten percent each put the torque close to the required minimum.',
       model:'Use rigid external gears, one free idler and fixed input torque and speed. Assume steady motion without skipping. Count the output torque as a delivered magnitude.',
       steps:[
-        'Direct drive gives −1200 × 20/60 = −400 rpm. With the idler the second reversal gives +400 rpm.',
+        'A direct mesh gives −1200 × 20/60 = −400 rpm. With the idler the second reversal gives +400 rpm.',
         'Convert 1200 rpm to 40π rad/s. Input power is 3 × 40π ≈ 377.0 W.',
         'One mesh delivers about 339.3 W. A second leaves 0.90 × 339.3 ≈ 305.4 W.',
         'The output speed magnitude is 400 × 2π/60 ≈ 41.89 rad/s. Divide the two output powers by this rate to get 8.10 N·m direct and 7.29 N·m with the idler.'
@@ -40,13 +40,13 @@ export default [
       check:'The ideal 9 N·m times 0.81 gives 7.29 N·m directly. At unit efficiency both trains would deliver the same torque magnitude.'
     },
     finish:{
-      prompt:'A different drive has an ideal torque multiplication of 2.5 and a 4 N·m input. Two meshes each pass 95% of the arriving power. Give the delivered output torque magnitude.',
+      prompt:'A steady gear train has an ideal torque multiplication of 2.5 and a 4 N·m input. Two meshes each pass 95% of the arriving power. Give the delivered output torque magnitude.',
       unit:'N·m',answer:9.025,tolerance:.006,
       hint:'Apply each efficiency to the power left after the preceding mesh.',
       solution:'Ideal output is 2.5 × 4 = 10 N·m. Multiplying by 0.95 twice gives 9.025 N·m.'
     },
     setup:d(
-      'The intermediate shaft now carries a 45-tooth wheel rigidly joined to a 24-tooth pinion. How should you update the ratio?',
+      'A driver meshes with a 45-tooth wheel. A 24-tooth pinion on that same intermediate shaft drives the final gear. Both meshes are external. How do you find the output-to-input speed ratio?',
       'Use the tooth ratio at each mesh and multiply the two signed ratios.',
       'Cancel both middle tooth counts because they share one shaft.',
       'The two middle gears share angular speed, but their pitch circles pass different numbers of teeth per turn. Their unequal counts remain in the product.',
@@ -65,7 +65,7 @@ export default [
     objective:'Estimate the preload and elastic stretch range associated with one torque setting and uncertain friction.',
     encounter:'Two fasteners reach the same wrench setting. An extensometer across one active length shows considerably more stretch. The washers came from different surface-finishing runs.',
     prediction:d(
-      'At a fixed torque and nominal diameter, which bolt takes more tension in the nut-factor model?',
+      'The nut factor K measures the torque needed per unit of tension and bolt diameter. With torque and diameter fixed, which bolt takes more tension?',
       'The bolt with the smaller nut factor',
       'The bolt with the larger nut factor',
       'The nut factor relates required tightening torque to tension and diameter. A lower factor means less torque is needed for each unit of tension.',
@@ -80,9 +80,9 @@ export default [
     ],
     reason:d(
       'Why can a newly calibrated wrench still give a broad preload range?',
-      'Calibration checks applied torque. The thread and bearing conditions still affect its conversion into tension.',
-      'Calibration changes the bolt stiffness each time the wrench clicks.',
-      'A wrench can deliver the selected torque very repeatably while friction varies from one assembly to another. Check tension or stretch on representative hardware.',
+      'The torque can repeat while friction varies at the threads and bearing face.',
+      'Different active lengths change the force even when the nut factor and torque repeat.',
+      'In T = KdFᵢ, friction changes K. Active length affects stretch but never enters this preload estimate. Check tension or stretch on representative hardware.',
       'Compare what the wrench measures with what the joint needs to hold the faces together.'
     ),
     example:{
@@ -96,18 +96,18 @@ export default [
         'Divide the force bounds by 232 kN/mm. The two extensions are 0.0500 mm and about 0.08333 mm.'
       ],
       result:'The wrench setting corresponds to an estimated stretch from 50.0 to 83.3 μm. Nominal stretch is 62.5 μm.',
-      check:'The upper stretch is one third above nominal. The lower stretch is one fifth below it. This asymmetry follows from the reciprocal of the nut factor. These exercise numbers cannot set an installation torque for a real joint.'
+      check:'The upper stretch is one third above nominal, the lower one fifth below. With zero scatter both become 62.5 μm. The exercise bounds cannot set an installation torque for real hardware.'
     },
     finish:{
-      prompt:'A calibrated elastic section has stiffness 232 kN/mm and carries 10.0 kN of tension. What stretch should the gauge resolve, in micrometers?',
+      prompt:'A calibrated elastic section has stiffness 232 kN/mm and carries 10.0 kN of tension. Find the resulting extension in micrometers.',
       unit:'μm',answer:10000/232,tolerance:.05,
       hint:'Divide kilonewtons by kilonewtons per millimeter. Convert the resulting length to micrometers.',
-      solution:'10/232 ≈ 0.04310 mm. The gauge should resolve about 43.1 μm of stretch.'
+      solution:'10/232 ≈ 0.04310 mm. That is an extension of about 43.1 μm.'
     },
     setup:d(
       'A longer spacer doubles the active length with area, material, nut factor and torque held fixed. Which relationship changes the stretch prediction?',
       'Stiffness EA/L halves, so the extension at the same tension doubles.',
-      'The nominal diameter doubles, so the torque estimate halves the tension.',
+      'The preload stays fixed, so the bolt extension must stay fixed too.',
       'A spacer changes the active length. The thread diameter is unchanged. In this idealization length enters the stiffness relation alone.',
       'Separate the dimensions used to estimate tension from the dimensions used to estimate extension.'
     ),
@@ -131,7 +131,7 @@ export default [
       'The bolt head pushes down on the upper plate. Both the external pull and the contact reaction push up. Bolt tension balances their sum.',
       'Isolate just the upper plate and draw the force from the lower plate on its underside.'
     ),
-    investigate:'Set Initial preload to 10 kN and Bolt load fraction C to 0.20. Move External pull through 5, 11.5, 12.5, 13.5 and 15 kN. At each setting record Bolt tension and Remaining clamp. Compare how much tension a further 1 kN of pull adds just before and just after the clamp reaches zero.',
+    investigate:'Set Initial preload to 12 kN and Bolt load fraction C to 0.25. At 100% of each run, record Bolt tension and Remaining clamp for pulls of 15, 16 and 17 kN. Compare the increase in tension for each 1 kN step.',
     explain:[
       'At installation the bolt is stretched and the joint members are squeezed together. With no outside pull, tension and compression have equal magnitudes. Call that shared magnitude Fᵢ.',
       'While the mating faces stay together, the distance from the bolt head to the nut can still grow slightly. The bolt stretches and the compressed members recover by the same distance. Each force change is a stiffness times that distance.',
@@ -139,10 +139,10 @@ export default [
       'Compression reaches zero at Fᵢ/(1 − C). An ordinary contact cannot pull the plates back together. From that point the bolt carries the entire outside pull, so its force curve becomes steeper.'
     ],
     reason:d(
-      'With the preload fixed, why can a more compliant bolt make the faces open at a lower outside pull?',
+      'Keep the preload and member stiffness fixed. Why can a more compliant bolt make the faces open at a lower outside pull?',
       'A smaller bolt fraction leaves a larger share of each increment to release compression.',
-      'A more compliant bolt automatically increases the initial clamp force.',
-      'At fixed preload the initial compression is unchanged. Lower bolt stiffness reduces C, so 1 − C grows and the clamp is used up sooner.',
+      'A softer bolt needs less extension to reach the selected preload.',
+      'A softer bolt needs more extension for the same preload. Its smaller C leaves more of each added pull to unload the faces. The initial clamp is unchanged.',
       'Read the slope of remaining clamp against the applied pull for two different C settings.'
     ),
     example:{
@@ -156,16 +156,16 @@ export default [
         'The pull then rises another 2.5 kN. With no contact reaction, that entire increment goes to the bolt.'
       ],
       result:'At 15 kN of pull the bolt carries 15 kN and the faces carry zero compression.',
-      check:'At 5 kN the two springs change length by matching amounts, 1/100 = 4/400 = 0.010 mm. Force balance also gives 11 − 6 = 5 kN. Both checks hold before contact opens.'
+      check:'At 5 kN both springs change length by 1/100 = 4/400 = 0.010 mm. Force balance gives 11 − 6 = 5 kN. At first opening the bolt force meets the outside pull exactly, without a jump.'
     },
     finish:{
-      prompt:'A second mount starts at 16 kN preload with C = 0.30. The applied pull reaches 10 kN. Find the compressive force still carried by the faces.',
+      prompt:'A concentric joint starts with 16 kN preload. While closed, the bolt takes fraction C = 0.30 of added pull. At 10 kN of external pull, how much compression remains across the faces?',
       unit:'kN',answer:9,tolerance:.005,
       hint:'Use the share of pull that relieves member compression. The bolt takes the other share.',
       solution:'The faces lose (1 − 0.30) × 10 = 7 kN of compression. This leaves 16 − 7 = 9 kN, so the closed-joint model is still valid.'
     },
     setup:d(
-      'The bolt load cell and clamp sensor both have readings, but the external actuator lost its force channel. Which check can recover the outside pull?',
+      'Two sensors report bolt tension and remaining compression as positive magnitudes. The actuator lost its force channel. In static equilibrium, which check recovers the separating pull?',
       'Subtract the remaining compression from bolt tension.',
       'Add the bolt tension and remaining compression.',
       'The upper plate stays in force balance. The bolt holds down both the outside pull and the upward contact reaction. Subtraction isolates the pull.',
@@ -187,28 +187,28 @@ export default [
     prediction:d(
       'Can the loosest assembly have the larger alternating stress even though its peak stress is lower?',
       'Yes. Opening can increase its force excursion over the cycle.',
-      'No. A lower peak always means a smaller stress swing.',
+      'No. The tighter bolt carries more load even at the top of the cycle.',
       'The swing depends on the difference between the peak and the trough. The loose assembly starts lower, and its bolt takes every additional newton once the faces open.',
       'Compare the minimum and maximum bolt forces in each assembly before ranking their stress ranges.'
     ),
     investigate:'Set 21 N·m, ±20% spread, C = 0.25 and a 2 to 14 kN pull. Record Low-end stress now and High-end stress now at 0% and 50% of the replay. Compare the stress swings. Lower Maximum pull in 0.5 kN steps until Minimum clamp becomes positive.',
     explain:[
-      'Divide bolt tension by tensile area to get nominal axial stress. The middle of the stress range is the mean stress σₘ. The distance from that middle to either extreme is the alternating amplitude σₐ.',
+      'Divide bolt tension by tensile area to get nominal axial stress. For this fatigue check, mean stress σₘ is halfway between the two extremes, even when opening changes the waveform. The alternating amplitude σₐ is half the difference between the extremes.',
       'While a joint stays closed, the alternating force depends on C and the outside pull range. Increasing preload shifts both extremes upward together. Once a joint opens partway through a cycle, the top of the force trace follows the steeper open-joint line.',
       'The classroom Goodman check sums two fractions, σₐ/Sₑ and σₘ/Sᵤ. The first compares amplitude with a fatigue strength and the second compares tensile mean with ultimate strength. Increasing the mean can worsen the check even at constant amplitude.',
       'Across a range of preloads, check both endpoints and the preload values where contact first changes at either extreme of the pull. Between those changes each bolt force is linear in preload, so the sum cannot have a larger isolated maximum inside a segment.'
     ],
     reason:d(
-      'Why does passing this stress comparison leave the number of cycles to failure uncertain?',
-      'The comparison lacks a life curve, local thread stresses and a service load history.',
-      'A single index already specifies a unique number of cycles.',
+      'A bolt has a Goodman index of 0.66. What can you infer about service life from that value alone?',
+      'The nominal stress pair is below the exercise limit. Life still needs separate evidence.',
+      'The bolt has used 66% of its fatigue life and has 34% left.',
       'The index compares a nominal stress pair with an assumed boundary. A life estimate requires material evidence at relevant load levels and a description of the actual service cycles.',
       'Inspect the terms in the index. None supplies a relation between stress and cycles to failure.'
     ),
     example:{
       brief:'Use the rig’s 58 mm² bolt with Sₑ = 100 MPa and Sᵤ = 800 MPa. At 21 N·m, the 10 mm bolt has K from 0.16 to 0.24. For C = 0.25 and a 2 to 14 kN pull, find the largest Goodman index in this installation range.',
       estimate:'A closed joint would add just 3 kN across the cycle. The low end may open and exceed that swing. Compare it with the larger mean stress at the high end.',
-      model:'Use T/(Kd) for preload and the elastic contact model at each extreme of the cycle. Use the given exercise strengths and nominal axial stress. Ignore local bending and plasticity.',
+      model:'Use T/(Kd) for preload. Treat the cycle as a succession of static loads and check contact at both extremes. Use the given exercise strengths and nominal axial stress. Ignore local bending and plasticity.',
       steps:[
         'The preload bounds are 21/(0.24 × 0.010) = 8,750 N and 21/(0.16 × 0.010) = 13,125 N. Divide by 1,000 to get 8.75 and 13.125 kN. At peak pull, contact changes at a preload of 0.75 × 14 = 10.50 kN.',
         'At 8.75 kN preload the bolt runs from 9.25 to 14.00 kN. At the upper pull the faces have opened. The stress amplitude is 2375/58 ≈ 40.95 MPa and the mean is 11625/58 ≈ 200.43 MPa.',
@@ -219,7 +219,7 @@ export default [
       check:'At the lowest pull the contact threshold in preload is only 0.75 × 2 = 1.50 kN, outside the installed range. The three checked preloads cover every endpoint and change of slope in the range.'
     },
     finish:{
-      prompt:'A closed assembly has 24 MPa alternating stress and 208 MPa tensile mean stress. Use the same exercise strengths of 100 and 800 MPa. Find the dimensionless Goodman sum.',
+      prompt:'A closed assembly has 24 MPa alternating stress and 208 MPa tensile mean stress. With fatigue strength Sₑ = 100 MPa and ultimate strength Sᵤ = 800 MPa, find the dimensionless Goodman sum.',
       unit:'',answer:.50,tolerance:.001,
       hint:'Pair the alternating stress with the fatigue strength and the tensile mean with the ultimate strength.',
       solution:'The amplitude contributes 24/100 = 0.24 and the mean contributes 208/800 = 0.26. Their sum is 0.50.'

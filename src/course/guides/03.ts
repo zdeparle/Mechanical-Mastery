@@ -12,12 +12,12 @@ export default [
       'The mount has to slow the instrument. Its force on the instrument points left, so the instrument pushes back on the sled to the right.',
       'Pick one receiver for the arrow. The instrument and the sled feel opposite sides of the same interaction.'
     ),
-    investigate:'Choose Coasting with drag. Under Isolate, switch from Instrument only to Sled without instrument. Find Mount in the first force list and Instrument in the second. Compare the horizontal components. Select Loaded sled and check which external force still slows it.',
+    investigate:'Load Coasting with drag. Read the first number beside Mount below playback. Switch from Instrument only to Sled without instrument. Find the first number beside Instrument in that list. Which sign changed? Select Loaded sled. What force still slows it?',
     explain:[
       'A free-body diagram shows the forces exerted on one chosen body by everything outside it. Name the receiver before drawing the first arrow. A cable force belongs on the body with the hook.',
       'Draw the instrument alone. Earth pulls down and the mount supports it. The horizontal component of the mount force is the only thing changing the instrument’s velocity along the track.',
       'Draw the bare sled. The instrument pushes down on it and returns the opposite horizontal force. On a diagram around both parts, these two contact forces cancel inside the boundary.',
-      'That cancellation makes the combined body useful for finding acceleration. The rigid attachment then gives the instrument the same acceleration, so its own diagram tells you what the mount carries.'
+      'On Coasting with drag, divide −8 N by 12 kg to get −0.667 m/s². To slow the 2 kg instrument at that rate, the mount pushes left with 1.33 N. The instrument pushes the sled right with 1.33 N. The Mount on instrument channel always reports the force on the instrument.'
     ],
     reason:d(
       'On paper, draw the floor reaction as a slanted arrow. Replace it with a vertical support and a horizontal resistance. Should the slanted arrow stay in the force sum?',
@@ -37,18 +37,18 @@ export default [
         'On the instrument alone, the mount must supply 2 × 0.50 = +1.00 N horizontally. It also supports the 19.62 N instrument weight.'
       ],
       result:'The floor supplies about 109.63 N vertically. The mount pushes the instrument right with 1.00 N.',
-      check:'The bare sled weighs less and receives a 1 N push back to the left. Its horizontal force is 16 − 9 − 1 = 6 N on 12 kg, giving the same +0.50 m/s².'
+      check:'The bare sled has 16 − 9 − 1 = 6 N on 12 kg, again giving +0.50 m/s². Increase the floor resistance to 16 N and the acceleration vanishes. The bracket then carries only the instrument’s weight.'
     },
     finish:{
-      prompt:'A loaded sled now accelerates at −0.75 m/s² while moving right. The rigidly attached instrument is still 2 kg. Give the signed horizontal force of the mount on the instrument.',
+      prompt:'Take right as positive. A sled moving right accelerates at −0.75 m/s². Only the rigid mount acts horizontally on a 2 kg instrument fixed to the sled. Give that signed horizontal force on the instrument.',
       unit:'N',answer:-1.5,tolerance:.005,
       hint:'The instrument alone has one horizontal force. Use the acceleration sign even though the instrument is still moving right.',
       solution:'The mount supplies 2 × (−0.75) = −1.50 N. That leftward force slows the instrument.'
     },
     setup:d(
-      'The bracket is replaced by a soft pad and the instrument starts to slip. Which part of the solution needs revision?',
+      'A sliding sled carries an instrument on a soft pad. The instrument begins slipping relative to the sled. How should you model their motion?',
       'Assign separate accelerations and include a contact law for the pad.',
-      'Continue using the loaded sled acceleration for the instrument at every instant.',
+      'Use the center-of-mass acceleration for both bodies while they remain in contact.',
       'The pad can now deform or slide. The two parts can exchange force while moving differently. The combined diagram still describes their center of mass.',
       'The earlier shortcut depended on a fixed distance between the instrument and the sled.'
     ),
@@ -67,21 +67,21 @@ export default [
     prediction:d(
       'If you extend only the recording time, what happens to the physical stopping mark?',
       'It stays at the same place.',
-      'It moves farther down the track because braking lasts longer.',
+      'It moves farther down the track.',
       'The recording window limits what the observer sees. The controller releases at zero velocity independently of that window.',
       'Separate the timer on the recorder from the signal that switches off the brake.'
     ),
-    investigate:'Select Record ends early. Increase Observation time past the reported Time to rest. Follow the velocity to zero, then check Acceleration after release. Try Double mass with the same brake setting.',
+    investigate:'Select Record ends early. Increase Observation time past the reported Time to rest. Follow the velocity to zero, then check Acceleration after release. Reset the experiment. Compare Time to rest and Stopping stroke with Double mass at the same brake force and entry speed.',
     explain:[
       'Newton’s second law relates net external force to the rate of change of momentum. With fixed mass on a straight track this gives ΣFₓ = maₓ. Count every horizontal interaction before dividing by the loaded mass.',
       'The brake control gives a positive magnitude. While the cart moves right, the brake applies that magnitude to the left. A constant negative force gives a straight descending velocity line.',
-      'The time to rest is the incoming speed divided by the magnitude of the slope. The area under the declining line gives the stopping stroke. A heavier sled needs more time and track at the same force and speed.',
+      'The time to rest is the incoming speed divided by the magnitude of the slope. The area under the declining line gives the stopping stroke. At fixed force and entry speed, doubling the mass doubles both stopping time and stroke.',
       'At zero speed the controller releases. Both velocity and acceleration stay zero afterward. Continuing the old slope would describe a different controller driving the sled backward.'
     ],
     reason:d(
       'Halfway to the stop in time, has the sled covered half of the stopping distance?',
       'It has covered more than half.',
-      'It has covered exactly half because acceleration is constant.',
+      'It has covered exactly half.',
       'The first half of the velocity triangle contains three quarters of its area. The sled spends that half moving faster than it does near the end.',
       'Split the area under the sloping velocity line with a vertical line at half the stop time.'
     ),
@@ -99,13 +99,13 @@ export default [
       check:'The full triangle has area ½ × 1.20 × 3.00 = 1.80 m. Extending Observation time to 1.6 s should show that same position and zero velocity.'
     },
     finish:{
-      prompt:'A 20 kg cart at 2.40 m/s is braked by 40 N until rest. It is still sitting where it stopped when the recorder ends at 1.50 s. How far did it travel?',
+      prompt:'A 20 kg cart enters at 2.40 m/s. A constant 40 N brake supplies the only horizontal force until rest, then releases. How far has the cart traveled when the recorder stops at 1.50 s?',
       unit:'m',answer:1.44,tolerance:.002,
       hint:'Find the duration of the sloping part of the velocity trace. Only that part contributes area.',
-      solution:'The deceleration magnitude is 2.00 m/s² and the stop takes 1.20 s. The triangle gives ½ × 1.20 × 2.40 = 1.44 m.'
+      solution:'The deceleration magnitude is 2.00 m/s² and the stop takes 1.20 s. The velocity triangle gives ½ × 1.20 × 2.40 = 1.44 m. The final 0.30 s adds no distance.'
     },
     setup:d(
-      'A friction pad now adds 5 N of resistance throughout the rightward braking stroke. How should the acceleration calculation start?',
+      'A cart slides to the right. Alongside its brake, a pad adds 5 N of resistance. Take right as positive. How should the acceleration calculation start?',
       'Add the two leftward force magnitudes and apply a negative sign.',
       'Subtract the pad resistance from the brake magnitude because it opposes motion.',
       'Both forces oppose the same rightward motion. They act in the same direction and remove speed together.',
@@ -125,12 +125,12 @@ export default [
     encounter:'Two brakes can each absorb the energy of a full stop. A new enclosure leaves one of them only half as much travel. The drive technician wants to keep the same power rating.',
     prediction:d(
       'Keep the sled and incoming speed fixed. If you double the allowed stroke and resize the constant brake to use all of it, what happens to peak absorption power?',
-      'It falls by half.',
+      'Peak power falls to half its old value.',
       'It stays fixed because the energy to remove is unchanged.',
       'Twice the stopping distance allows half the opposing force. Peak power occurs at the original entry speed, so the peak falls with the force.',
       'For a constant opposing force, compare force times stopping distance in the two stops.'
     ),
-    investigate:'At the end of the move, compare Energy absorbed and Peak absorption for 0.80 m and 1.60 m strokes. Replay the shorter stop and find the instant when Power on sled has its greatest magnitude.',
+    investigate:'Set the loaded mass to 12 kg and entry speed to 2 m/s. At the end of each stop, compare Energy absorbed and Peak absorption for strokes of 0.80 and 1.60 m. Replay the shorter stop and find the instant when Power on sled has its greatest magnitude.',
     explain:[
       'Work adds up the component of force along the displacement. For a constant brake opposing travel through distance d, the work on the sled is −Fd. The wheel supports do no work in the ideal horizontal model.',
       'Net work equals the change in kinetic energy. Stopping removes ½mv₀² joules, so the required brake force is that energy divided by available distance.',
@@ -155,10 +155,10 @@ export default [
         'For 2.00 m the force falls to 50/2.00 = 25 N. Peak absorption falls to 25 × 2.50 = 62.5 W.'
       ],
       result:'The 1.25 m stop exceeds the peak criterion by 10 W. The 2.00 m stop stays 27.5 W below it. Both brakes must absorb 50 J.',
-      check:'Power falls linearly to zero. The area of the short power triangle is ½ × 100 W × 1.00 s = 50 J. The longer triangle gives ½ × 62.5 W × 1.60 s = 50 J as well.'
+      check:'Power falls linearly to zero. Each power triangle has area 50 J. At the 90 W limit, 90/2.50 = 36 N is the largest constant force allowed. The shortest acceptable stroke is 50/36 ≈ 1.39 m.'
     },
     finish:{
-      prompt:'Another sled brings 54 J into a 1.20 m stop at 3.00 m/s. The brake force stays constant. Give its peak absorption power as a positive magnitude.',
+      prompt:'A sled enters at 3.00 m/s. Its constant brake absorbs all 54 J of kinetic energy over a 1.20 m stroke. Give peak absorption power as a positive magnitude.',
       unit:'W',answer:135,tolerance:.1,
       hint:'Divide the entering energy by the stopping distance to find force. The brake first engages at the highest speed.',
       solution:'The brake needs 54/1.20 = 45 N. It initially takes 45 × 3.00 = 135 W.'
@@ -166,8 +166,8 @@ export default [
     setup:d(
       'A generator returns part of the braking energy to a battery. Which balance still gives the total opposing work required on the sled?',
       'Net mechanical work equals the change in sled kinetic energy.',
-      'Heat stored in the brake equals all of the starting kinetic energy.',
-      'The sled still loses the same kinetic energy. The generator changes where that energy goes. Track battery energy and dissipated heat separately.',
+      'The rise in brake thermal energy equals the full loss of sled kinetic energy.',
+      'The sled still loses the same kinetic energy. Some now reaches the battery. The remaining energy can warm the brake and surroundings.',
       'Draw the sled boundary first, then a larger boundary around the energy recovery hardware.'
     ),
     reflect:'What else would you measure to decide whether the longer brake can repeat the stop once every ten seconds?',
@@ -211,19 +211,20 @@ export default [
         'Both stops need −16 × 1.80 = −28.8 N·s. Their mean magnitude is 28.8/0.40 = 72 N. Each triangle must peak at 144 N.',
         'For the symmetric pulse, the speeds at equal times on either side of halfway add to 1.80 m/s. Mean speed is 0.90 m/s and the stroke is 0.36 m.',
         'For the falling pulse, let u be the fraction of the stop time elapsed. The remaining force triangle has both height and base scaled by 1 − u. The remaining momentum fraction is therefore (1 − u)².',
-        'The velocity is 1.80(1 − u)² m/s. Its mean over u from 0 to 1 is 1.80 × (1 − 1 + ⅓) = 0.60 m/s. The stroke is 0.60 × 0.40 = 0.24 m.'
+        'Velocity is 1.80(1 − u)² m/s. Expand the square to 1 − 2u + u². Its integral from 0 to 1 is [u − u² + u³/3]₀¹ = ⅓.',
+        'The mean speed is 1.80/3 = 0.60 m/s. The stroke is 0.60 × 0.40 = 0.24 m.'
       ],
       result:'Only the falling pulse fits the 0.30 m buffer. It starts at 144 N, so a requirement for zero initial force would rule it out.',
-      check:'At halfway the symmetric pulse has removed half the momentum and the cart still travels at 0.90 m/s. The falling pulse has removed three quarters and leaves just 0.45 m/s.'
+      check:'At halfway the falling pulse leaves 0.45 m/s against 0.90 m/s for the symmetric pulse. Shorten either stop toward zero time at fixed impulse. The stroke shrinks, but the required peak 2|impulse|/duration grows without bound.'
     },
     finish:{
-      prompt:'A 10 kg cart enters at +2.20 m/s. By a marked instant the brake has delivered −15 N·s. Give the velocity at that instant.',
+      prompt:'A 10 kg cart enters at +2.20 m/s. Its net horizontal impulse up to a marked instant is −15 N·s. Give the signed velocity at that instant.',
       unit:'m/s',answer:.7,tolerance:.002,
       hint:'Add the signed impulse so far to the original momentum. The brake has yet to complete the stop.',
       solution:'Initial momentum is +22 kg·m/s. The remaining +7 kg·m/s divided by 10 kg gives +0.70 m/s.'
     },
     setup:d(
-      'The instrument now requires zero force at engagement and at release. Which profiles should you keep for the next peak and stroke check?',
+      'To avoid a jump in load, the braking force must start and finish continuously at zero. Which profiles should you check next for peak force and required stroke?',
       'The symmetric triangle and the half sine',
       'The constant brake and the falling ramp',
       'The triangle and half sine both begin and end on the zero line. The other two commands apply a finite force immediately on engagement.',

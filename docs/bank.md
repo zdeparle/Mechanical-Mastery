@@ -4,6 +4,56 @@ The public API lives in `src/bank/index.ts`. Call `await getItem('04-01','apply'
 
 Practice uses `concept`, `apply`, `debug` and a separate `exit`. The adaptive probe is `diagnostic`. Reserve `transfer` for a later unfamiliar application. `mixed` draws a different task. Each eight-item chapter test uses `test1` and `test2` across all four chapter skills with form A or B. Each cumulative test uses `exam`, skills 01 and 03 on form A and 02 and 04 on form B. Never count a changed seed or form as a new family.
 
+## Planning a practice set
+
+`src/bank/blueprint.ts` lets the planner inspect the available work without opening the chapters. For each skill, `practiceOptions` returns the five ordinary families, their purposes, their difficulty levels and the estimated seconds needed for a first response. The index has no answer keys. `practiceProfile` rejects placement, transfer and test slots.
+
+Purpose describes what the learner has to do. A calculation may ask for a numerical entry or a choice between competing numerical predictions. Level describes the decisions involved.
+
+| Level | Judgment behind the estimate | Example |
+| --- | --- | --- |
+| Quick | Recognize a relationship or apply a single direct balance. | A smooth floor roller and a pin hold a bar. Find the signed horizontal reaction at the pin. |
+| Standard | Choose the relevant measurement, direction or reference and use it. | Use a wrench drawing to find a signed moment. |
+| Stretch | Connect two decisions, compare limiting cases or identify a missing condition. | Decide whether three spring reactions can be recovered from a centered load. The answer depends on the stated stiffness and rigidity assumptions. |
+
+Reviewing the actual reasoning changed three practice assignments. Resolving a signed vector in an arbitrary quadrant receives more weight than subtracting two coordinate pairs. In the supports lesson the three-spring question is the stretch task, even though it appears in the conceptual slot. In vibration the learner must connect compliance, the forcing condition and the response amplitude. That calculation takes the stretch slot.
+
+Each skill has one quick, three standard and one stretch task. The estimates allow for reading, calculation and entry. A sketch that passes through joint separation has a larger allowance than reading the preload at one instant. A family with two ways to ask the question uses a single planning estimate that allows for the more involved setup. Revision, coaching and solution reading take additional time. These estimates reflect an editorial review of the steps in each item. We have no measured learner times or success rates.
+
+On each of the 48 topics, the three standard tasks together take an estimated 195–270 seconds. A quick task, the shortest standard task and a stretch task also total 195–270 seconds. All five families together span 330–465 seconds. A long single-topic session can therefore run out of distinct families before it runs out of time.
+
+### Why pair these questions?
+
+In one problem a cord pulls a cart along a track. In another a hand pulls on a wrench. An angle and a force appear in both. Choosing a projection requires deciding whether the load moves along the track or turns about a pivot. The opening question asks which direction matters. After submission, the two worked solutions let the learner check why the work and the moment use different projections. An incorrect projection gets its own explanation on both tasks when the two projections differ.
+
+`contrastFor` indexes 122 pairs of tasks linking 85 pairs of skills. A pair can run in either direction. The returned `slot` belongs to the current skill, and `otherSlot` belongs to the partner named by `skill`. The question in `reason` refers to those particular tasks. Two skills can support several comparisons. Counting peaks on a time record and identifying a free or forced vibration test ask different questions about the same pair of skills.
+
+Of the 122 pairs, 54 cross chapters and 92 use the same level on both sides. Every skill has at least two possible partners. Each of the 47 skills with prerequisites has a comparison between its mixed task and a direct prerequisite. This gives the planner an unused family after the four-question lesson quiz. The opening skill can pair with a later one once that material is available. Each pair fits the five-minute setting, with 90–270 seconds of estimated work. A requested topic, level or earlier exposure can restrict the available pairs.
+
+## Cumulative blueprint
+
+The forms cover complementary skills. Both ask for the same mix of decisions within each purpose. The table applies to each 24-question form.
+
+| Purpose | Quick | Standard | Stretch | Estimated minutes |
+| --- | ---: | ---: | ---: | ---: |
+| Concept | 2 | 3 | 1 | 7.5 |
+| Model selection | 1 | 3 | 2 | 9 |
+| Interpretation | 1 | 3 | 2 | 9.5 |
+| Calculation | 0 | 4 | 2 | 12 |
+| **Total** | **4** | **13** | **7** | **38** |
+
+For instance, form A asks the learner to reconcile a change in rail geometry with a simultaneous load change, then select a pair of stress and deflection predictions. On B, a tipping calculation requires a moment balance and a check that friction permits the assumed state. Each receives 150 seconds. Reading a stationary interval on a trace and identifying the residual length from a load cycle each receive 60 seconds.
+
+The earlier chapter-by-chapter order put all seven stretch problems in the second half of A. The current order visits every chapter once in each half and gives each purpose three places in that half. Each form begins with two quick, seven standard and three stretch problems, then finishes with two quick, six standard and four stretch problems. First-response estimates come to 18 minutes 45 seconds and 19 minutes 15 seconds. The default timed test allows 60 minutes, including review.
+
+The ways of answering still vary. A includes five typed numbers and a choice between paired numerical results. B asks for six typed numbers. A includes three plots and three or four tables, depending on the axial-stiffness setup. B has one plot and four tables. The tables on A include three interpretation tasks and, in one setup, a record of link counts and applied loads. The report counts the records actually shown. The two forms sample different skills, so a difference between their total scores cannot isolate a change in the learner’s ability.
+
+### What counts as a comparable task?
+
+`comparable(a,b)` requires the same family, skill, purpose, level and response format, including the number of visible choices, fields, curve stations or controls. A design also needs the same simulator. A paired chapter task may move from prose to a data table while retaining the same decisions. Among the first alternate deliveries, 17 practice families and four transfer families change their response format or size. For example, a debugging task can replace an explanation choice with a typed correction. Those encounters still support review. They are excluded from a matched comparison.
+
+The caller checks exposure, timing, hints, reveals and first attempts separately. Repeating an identical question meets the structural comparison rule while providing no new independent evidence. A new setup in the same family can support a fresh application without supplying another family. The levels express expected reasoning demands. Establishing statistical equivalence would require learner data.
+
 ## Exposure and setup identity
 
 The scheduler can ask three different questions about an encounter.
@@ -53,13 +103,15 @@ The retakes also change the physical decision. One sled now has a cable running 
 
 All 192 cumulative scenarios are reachable on the assigned forms. Each 24-item form covers two skills in each chapter and includes six tasks for each purpose. The first review found 29 cumulative families in which the answer stayed the same despite a changed prompt. Twenty-eight now present a different decision or application. The damping check varies the ratio of the two decay constants. Four additional calculations previously produced equal numbers in consecutive cases. These now change too, including a second sump measurement in which the water level falls. Tests compare the first retake in every skill against a separate reference and check every adjacent delivery in the 20-seed cycle. The cumulative retake keeps the initial response format, purpose, difficulty level and family.
 
+The reference worksheet in `tests/bank/cumulative.test.ts` covers all 192 distinct prompts on the assigned forms. Its inputs are the printed problem, skill, assumptions and plotted or tabulated data. It computes 37 typed numerical answers and identifies 155 physical decisions or numerical comparisons. For each selected response it checks every alternative against that reading. The worksheet integrates the scanner command by Simpson’s rule, balances the moving beam load at every recorded station, reconstructs both rectangular sections at a common area and checks engine readings with both the heat balance and reservoir entropy. The model-selection checks use authored decision criteria. This is a second calculation and editorial review within the project.
+
 Three model decisions illustrate how the retakes were checked. A shaft with a shoulder requires a local treatment, as described in the [University of Maryland torsion notes, section 9.3](https://huginn.eng.umd.edu/ebooks/ENES220_2018/resources/_pdfs_/Chapter_9_rev_6_5th_ed_11_6_2017-RJB_and_JWD_6.pdf). An internal printed passage with open ports uses a compatible [water-soluble support material](https://help.prusa3d.com/article/water-soluble-materials-pva-bvoh_162860). In the housing problem, unequal loads on mirrored pads invalidate the proposed [symmetry condition](https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_solid.07.066.html). All three questions state the assumptions needed for their decisions.
 
 The six design tasks have 30 distinct parameter sets and 728 allowed settings in total. The reference suite checks each meter and feasible region independently. For instance, it solves the solid-shaft limits for diameter directly, then compares that result with a simulated torque test at each integer diameter. On the revised rail drawing, deeper sections bend less but give the carriage less seating width. At seed zero, form A accepts 25–30 mm and form B accepts 20–24 mm. The revision also preserves the original two-condition scoring for saved drawings issued before the width requirement.
 
 On the first retake, the joint designs permit 11–12 kN on form A and 20–21 kN on B after accounting for preload scatter. The pump speed ranges become 64–69% and 92–97%. Each test checks the valid endpoints, all settings between them and every inadmissible setting on the same control.
 
-Each skill offers five regular practice families. The conceptual check has level 1, three have level 2 and one has level 3. The harder task may be a debugging exercise, a calculation, an integrated review or an exit task. In the wrench lesson, for example, a learner must account for two possible directions that give the same signed moment. The regression test requires all three levels for every skill.
+`tests/bank/blueprint.test.ts` checks 9,600 practice deliveries against the public planning index and 960 cumulative deliveries against the two purpose and demand tables. It compares 1,920 chapter pairs across the full seed cycle. For the comparison prompts it verifies both directions, both possible application branches on either side, eligible slots, time estimates and the absence of numerical answer cues. The angled-pull example also checks each projection independently.
 
 The unit parser uses a closed vocabulary of quantities and preserves product signs. An SI prefix stays attached to its symbol. A user entering a joule for a moment receives a unit correction. A work calculation can accept newton meters. This follows [NIST SP 330, section 2.3.4](https://www.nist.gov/pml/special-publication-330/sp-330-section-2). Other checks distinguish Fahrenheit readings from increments, reject malformed products and underflow, and accept equivalent compact and spaced unit products.
 
@@ -68,6 +120,16 @@ The checks cover inverse powers in products such as kg m s⁻² and W m⁻² K�
 The unit checks also compare mechanical horsepower, customary force, pressure and torque with [NIST SP 811, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8). The mass symbol `lb` uses the [avoirdupois pound](https://www.nist.gov/system/files/documents/calibrations/sp250-31.pdf#page=74). Use `lbf` for force. Specify `US gal` or `US gal/min` for a [231 cubic inch gallon](https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-fuel-gas-pump). An ambiguous product such as `ft-lb` prompts a unit repair. The wrench case accepts 11.0634 ft·lbf.
 
 The language check spans the stem, assumptions, hints, feedback, solution, choice labels and figure description for each generated instance. It covers articles before variable quantities. The revised pocket problem gives the area after the noun so a change from 60 to 80 mm² reads naturally. In statics, a downward pull at the free end can produce either sign when the hinge moves. Its correction now describes the nonzero arm. In heat transfer, the interface question asks about steady energy transfer without presupposing a discontinuity in heat rate.
+
+## Calculator unit checks
+
+`unitChoices` puts the rig’s original unit first. A shorter menu of compatible units follows. A ratio with no printed unit uses the display name “Ratio”. A percentage of rated speed and a percentage of the move keep their own named fractions. Gear teeth, printed paths and magnification each retain their original label. An unqualified gallon has no default volume. The menu specifies US gallons.
+
+`convertQuantity` requires a finite value and a compatible source and destination. It rejects a nonfinite result or the loss of a nonzero quantity to underflow. It keeps thermometer readings separate from temperature increments. For example, the conduction rig reports a source temperature and two temperature drops. Changing the absolute source reading from Celsius to Fahrenheit involves an offset. An 18 °F drop represents 10 K. A coefficient of 18 μm/(m·K) becomes 10 μin/(in·°F) because the interval is in the denominator.
+
+The text parser can use the context of a question. An answer of “18 °F” for a temperature drop means a Fahrenheit interval. A calculator menu instead requires explicit interval labels for both sides of a conversion. A similar distinction keeps joules off the moment menu while still allowing a work answer in newton meters.
+
+`tests/bank/units.test.ts` checks 202 scalar controls and 294 model readings by key. It exercises the bounds, defaults, preset configurations, selector branches, design settings and plot units. The numerical checks include 60 rpm/s = 2π rad/s² and the squared flow-rate factor in a pump curve. The parser and selector round trips are software checks. They do not certify a physical instrument.
 
 ## Free-body construction
 

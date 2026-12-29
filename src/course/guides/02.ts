@@ -14,15 +14,15 @@ export default [
     ),
     investigate:'Reset the four-second move. Compare Average speed over Whole move and Middle half. With Middle half selected, write down First mark and Last mark. Set Starting mark to 3 m. Compare the new pair and the average velocity.',
     explain:[
-      'Each dot on the position trace locates the lens at a particular time. Join two dots. The slope of that straight line gives the constant velocity that would connect the same marks in the same time. The line is called a secant.',
+      'Open Position of the lens. Each row pairs a time with a location. Put two such points on a position–time graph and join them. This line, called a secant, has the slope of a constant-velocity trip between those frames.',
       'Subtract the earlier position from the later one, keeping both signs. Divide that change by elapsed time. A negative slope means the lens finished farther left than it started.',
-      'A secant can cross a reversal without showing it. To quote average speed, count the entire distance rolled, including the trip back. To quote average velocity, keep the signed change in position.',
+      'Compare the Back to the start preset with a stationary lens. The two endpoint marks alone cannot distinguish them. To quote average speed, count the entire distance rolled, including the trip back. To quote average velocity, keep the signed change in position.',
     ],
     reason:d(
       'Both tape readings rise by 3 m. Why does the slope stay put?',
       'Subtracting the two readings cancels the shared shift.',
       'The motor must make a matching change to the elapsed time.',
-      'Only the labels on the track moved. The lens passes the same two physical marks at the same times.',
+      'In the middle half, 0.40 and 1.80 m become 3.40 and 4.80 m. Both pairs give a change of +1.40 m in 2 s. The relabeled track gives the same +0.70 m/s.',
       'Write the new readings as x₁ + 3 and x₂ + 3 before subtracting.'
     ),
     example:{
@@ -35,22 +35,22 @@ export default [
         'The wheels roll 0.85 m in the cut. Dividing by the same 2 s gives 0.425 m/s.'
       ],
       result:'Average velocity is +0.225 m/s. Average speed is 0.425 m/s.',
-      check:'The two totals differ by 0.40 m. That is twice the 0.20 m return, which enters one total positively and the other negatively. In the rig use −1.2 m as the start and 0.90, 0.30 and −0.60 m/s at the three markers.'
+      check:'The totals differ by twice the 0.20 m return. Without a return the two averages coincide. To check the edited take, choose Middle half of 4 s, start at −1.2 m and use 0.90, 0.30 and −0.60 m/s at the three markers.'
     },
     finish:{
-      prompt:'A different edit runs from 1.25 to 3.75 s. The camera moves from the 1.40 m mark to the 0.65 m mark. Give its signed average velocity.',
+      prompt:'On a tape increasing to the right, the camera passes 1.40 m at 1.25 s and 0.65 m at 3.75 s. Give the signed average velocity over that edit.',
       unit:'m/s',answer:-.30,tolerance:.001,
       hint:'The later mark is farther left. Divide the signed change by the duration of the edit.',
       solution:'The position change is −0.75 m in 2.50 s, giving −0.30 m/s.'
     },
     setup:d(
-      'A second camera records at twice the frame rate. Which comparison checks whether the two cameras agree on the dolly velocity?',
+      'Two synchronized cameras share a ruler but record at different frame rates. Which comparison checks their average velocity readings for the moving dolly?',
       'Use positions at the same two instants on both recordings.',
       'Count the same number of frames in both recordings.',
       'Equal frame counts at different rates cover different time windows. A changing velocity can give different averages over those windows.',
       'A frame count becomes a time interval only after you use the recording rate.'
     ),
-    reflect:'Which two frames would you keep if the operator needed evidence that the carriage actually reversed?',
+    reflect:'You can keep three position frames. What would the middle mark have to show, relative to the other two, to prove a reversal?',
     takeaway:'Give the time window with the rate. An average velocity can hide a trip past the final mark.',
     glossary:[
       ['Secant','Straight line through two points of a curve. Its slope on the position plot is an average velocity.'],
@@ -74,17 +74,17 @@ export default [
       'For the incoming velocity, compare the lens position just before the click with its position at the click. For the outgoing velocity, use the click and a later frame. Each estimate still covers an interval.',
       'Move the frames closer. When both position slopes approach one value, that value is the instantaneous velocity, written dx/dt. It is the slope of the tangent to the position curve.',
       'Read the velocity samples in time order. The slope of velocity against time is acceleration, dv/dt. A corner there can have two distinct slopes even while the position curve has one smooth tangent.',
-      'Inside a smooth ramp you can calculate the limit directly. For x = ct², expanding x(t + h) − x(t) gives 2cth + ch². Divide by h. As h shrinks to zero, the remaining velocity is 2ct.'
+      'Try the first ramp of the worked case. With the origin at the start, x = ct² and c = 0.30 m/s². The position change over time h is c[(t + h)² − t²] = 2cth + ch². Its slope is 2ct + ch. As h shrinks to zero, velocity approaches 2ct.'
     ],
     reason:d(
       'After a velocity peak the slope turns negative. When does the lens begin moving left?',
       'When the velocity itself drops below zero.',
       'As soon as the slope of velocity turns negative.',
       'A negative acceleration first removes rightward velocity. The lens can keep moving right for a substantial distance while its speed falls.',
-      'Find the horizontal zero line on the velocity plot. The sign of the height sets the direction.'
+      'Compare the sign of Local velocity with the sign of Acceleration after. Which one tells you the direction of travel?'
     ),
     example:{
-      brief:'Program a 4 s move with marker velocities +0.60, −0.20 and +0.10 m/s. At the 1 s shutter, position is 0.300 m. The frames at 0.9 and 1.1 s read 0.243 and 0.356 m. Estimate both position slopes and compare the acceleration on each side.',
+      brief:'Start a 4 s move from rest. At 1, 2 and 3 s set velocities to +0.60, −0.20 and +0.10 m/s respectively. At the 1 s shutter, position is 0.300 m. The frames at 0.9 and 1.1 s read 0.243 and 0.356 m. Estimate both position slopes and compare the acceleration on each side.',
       estimate:'The command peaks at +0.60 m/s. The two short-interval averages should lie just below that peak, even on the braking side.',
       model:'Use the continuous command with straight velocity ramps. The two frame intervals each last 0.100 s. Treat the positions as exact command values.',
       steps:[
@@ -96,7 +96,7 @@ export default [
       check:'At 10 ms the slopes become 0.597 and 0.596 m/s. The gap between them shrinks tenfold while the two acceleration limits stay 1.40 m/s² apart.'
     },
     finish:{
-      prompt:'A different shutter opens at 2.00 s. The next frame, 40 ms later, shows a rightward change of 18 mm. Find the outgoing slope in m/s.',
+      prompt:'Take rightward as positive. A shutter opens at 2.00 s. The next frame, 40 ms later, shows a rightward change of 18 mm. Estimate the outgoing position slope in m/s.',
       unit:'m/s',answer:.45,tolerance:.001,
       hint:'Convert the displacement to meters and the frame interval to seconds.',
       solution:'0.018 m divided by 0.040 s gives +0.45 m/s. This is still an interval estimate.'
@@ -104,8 +104,8 @@ export default [
     setup:d(
       'An encoder resolves only 0.1 mm. A very short frame interval leaves adjacent positions just one count apart. Which check should precede a claim about the tangent?',
       'Compare estimates over several frame intervals against the encoder resolution.',
-      'Use the shortest possible interval because every shorter interval is more accurate.',
-      'A one-count shift becomes a large rate when divided by a tiny time. Look for a range of intervals that resolves the motion while staying local.',
+      'Choose the shortest interval to keep the estimate closest to the shutter time.',
+      'One count over 1 ms represents 0.10 m/s. Over 10 ms it represents 0.01 m/s. A short interval reduces the effect of changing speed but makes a count of uncertainty more costly.',
       'Calculate the velocity represented by one count over each interval.'
     ),
     reflect:'What would a physical motor have to do differently from this command at the acceleration switch?',
@@ -119,18 +119,18 @@ export default [
   {
     id:'02-03',
     objective:'Recover both final position and total wheel travel from a velocity plot that crosses zero between samples.',
-    encounter:'The camera is back above its first tape mark. The wheel encoder says it rolled a meter and a half. Before resetting the encoder, look at the portion of the drive command below zero.',
+    encounter:'The camera is back above its first tape mark. The wheel encoder says it rolled 1.60 m. The operator wants to reset it before the next take.',
     prediction:d(
-      'Can a single uninterrupted take produce both readings?',
+      'Can a single take produce both readings if the wheel encoder accumulates total distance?',
       'Yes, if the return covers the full outward distance.',
-      'No, a final position of zero means the wheels stayed still.',
-      'Position records where the lens ended. A wheel counter that accumulates distance counts each pass across the track.',
+      'No, returning to the start should unwind the wheel count.',
+      'A distance counter adds the 0.80 m outward and the 0.80 m back. A signed encoder would subtract the return and finish at the original coordinate.',
       'Count the motion out to the farthest point and back as two trips.'
     ),
     investigate:'Load Equal lobes. Pause at 50% and compare Displacement with Distance. Move to the end and check which reading has fallen. Now load Two reversals. Track Leftward travel as you move slowly from 25% to 75%. Record when that counter starts and stops.',
     explain:[
       'Over a short interval the lens moves by roughly velocity times time. Add those signed changes over the take. The limiting sum as the intervals shrink is the integral of velocity.',
-      'The graph gives each product an area. Horizontal width is seconds and vertical height is meters per second, so an area has units of meters. A straight ramp gives an exact trapezoid using the average of its endpoint velocities.',
+      'Imagine a velocity–time graph. Each second of width times each m/s of height contributes a meter of area. On a straight ramp, signed area equals the interval times the average of its two endpoint velocities.',
       'A ramp through zero contains two triangles with opposite signs. They can cancel in displacement. Split the ramp at zero before counting both triangles positively for wheel travel.',
       'For an algebraic curve, find a function whose derivative gives the velocity. Evaluate that function at the two endpoints and subtract. For example, v = kt gives a change of kt²/2 from rest at time zero, the same as the triangle on the plot.'
     ],
@@ -143,7 +143,7 @@ export default [
     ),
     example:{
       brief:'For a 6 s take set the three equally spaced velocity markers to +0.60, −0.30 and −0.30 m/s. Start and finish at rest. Find the farthest right mark and the total wheel travel from a zero start.',
-      estimate:'The positive ramp is taller than the negative plateau but lasts less time. The reversal falls between the first two markers.',
+      estimate:'The lens peaks at twice the return speed but spends longer traveling left. It reverses between 1.50 and 3.00 s. Compare both areas before guessing the final mark.',
       model:'Each segment lasts 1.50 s. Velocity varies linearly between the commands. Count each direction separately before combining them.',
       steps:[
         'The first triangle adds ½ × 1.50 × 0.60 = 0.45 m.',
@@ -152,7 +152,7 @@ export default [
         'Leftward travel is 0.075 + 0.45 + 0.225 = 0.75 m. The two directions cancel in position and add in distance.'
       ],
       result:'The lens turns at +0.75 m and stops at the zero mark after rolling 1.50 m.',
-      check:'The four signed trapezoids give 0.45 + 0.225 − 0.45 − 0.225 = 0 m. They recover the endpoint without locating the reversal.'
+      check:'The four signed trapezoids give 0.45 + 0.225 − 0.45 − 0.225 = 0 m. The sum recovers the endpoint without locating the reversal. Remove both negative commands and distance equals displacement.'
     },
     finish:{
       prompt:'A different command accumulates 1.28 m to the right and 0.43 m to the left. The lens began at −0.60 m. Give its final coordinate.',
@@ -161,11 +161,11 @@ export default [
       solution:'The displacement is 1.28 − 0.43 = +0.85 m. The stop is at −0.60 + 0.85 = +0.25 m.'
     },
     setup:d(
-      'A wheel log jumps from +0.4 to −0.4 m/s between samples separated by 0.5 s. What must you state before reporting an exact distance from those samples?',
+      'Two wheel samples spaced 0.5 s apart read +0.4 and −0.4 m/s. What must you state before reporting an exact distance from those samples?',
       'How the velocity varied between the samples',
-      'Only the position of the tape zero',
-      'The marker values do not locate the reversal or determine the enclosed area unless the path between them is specified. A linear command would cross zero halfway.',
-      'Compare a straight ramp with a motion that waits at +0.4 m/s before braking sharply.'
+      'Only the instant the velocity crossed zero',
+      'A straight ramp crosses zero halfway and covers 0.10 m. Hold each endpoint speed for 0.125 s and use the middle 0.25 s for the ramp. The zero crossing stays put, but the distance rises to 0.15 m.',
+      'Compare a steady slope with a steeper central ramp between two short constant-speed intervals.'
     ),
     reflect:'Where would you put an extra encoder sample if the wheel travel mattered more than the endpoint?',
     takeaway:'An integral of velocity recovers signed travel. An integral of speed counts every turn of the wheels.',
@@ -180,10 +180,10 @@ export default [
     objective:'Find the least peak speed that reaches a specified mark under a limit on acceleration.',
     encounter:'The camera needs to stop at a door just as it opens. The take is locked at four seconds. A gentler first ramp keeps the rig quiet but leaves the lens short of the mark.',
     prediction:d(
-      'Can a higher speed setting make up the shortfall if the drive is already at its acceleration limit for the entire first half?',
-      'No, the drive has no time to reach the higher setting and still brake under the same limit.',
-      'Yes, every increase in the speed setting increases the available travel.',
-      'For a fixed symmetric acceleration bound, a drive that accelerates as hard as possible to halfway and brakes as hard as possible afterward already has the greatest attainable velocity at every instant.',
+      'The camera starts and ends at rest. It accelerates at the limit until halfway, then brakes equally hard. Can a higher speed limit alone extend its reach in four seconds?',
+      'No, the drive needs the whole second half to stop.',
+      'Yes, the drive can run faster near the midpoint.',
+      'Up to halfway the acceleration limit caps the speed from the start. After halfway the same bound works backward from the stop. Raising a speed limit above their meeting point leaves both ramps unchanged.',
       'Trace the fastest permitted start forward and the fastest permitted stop backward. Look at where they meet.'
     ),
     investigate:'Load At the speed ceiling. Keep the three markers fixed. Reduce the acceleration limit from 0.70 to 0.55 m/s² and compare Final position with Farthest stop. Now raise only the speed limit to 0.90 m/s. Check which reading follows the limits.',
@@ -191,13 +191,13 @@ export default [
       'The objective says what to improve. Here it is the peak speed. The stop mark, time and maximum acceleration are constraints. A command is feasible only if it satisfies all of them.',
       'With four equal intervals, each interior marker belongs to two trapezoids. Its two half contributions add to one interval width times its velocity. The end velocities are zero.',
       'Acceleration limits how far the first marker can rise from rest. The last marker must leave enough time to brake. Even a large speed allowance cannot raise either marker beyond that one-step change.',
-      'At a smooth interior optimum the derivative of an objective can vanish. A constrained optimum can also sit on a boundary. Here the first and last ramps run up against their limits before the center reaches the speed required for the shot.'
+      'In an unconstrained smooth problem, look for an interior minimum where the derivative vanishes. The camera command also has boundaries. Check how much distance the two outer markers can cover at their limits. The middle marker has to supply the rest.'
     ],
     reason:d(
       'At an acceleration limit of 0.55 m/s² the proposed command reaches 2.10 m while Farthest stop is smaller. How can those readings coexist?',
       'The proposed trace violates a drive limit.',
       'The integral must have omitted a full interval.',
-      'Final position is the area of the proposed command. Farthest stop uses only commands the stated drive can execute. An infeasible proposal can reach beyond that bound on paper.',
+      'The 0.70 m/s markers still command 2.10 m. With acceleration capped at 0.55 m/s², the first and last markers may reach only 0.55 m/s. Farthest stop falls to 1.80 m at a 0.70 m/s speed limit and reaches 2.00 m at 0.90 m/s.',
       'Compare the proposed peak speed and peak acceleration with their respective limits.'
     ),
     example:{
@@ -214,16 +214,16 @@ export default [
       check:'The trapezoids add to 0.275 + 0.725 + 0.725 + 0.275 = 2.000 m. If a 10 mm undershoot is acceptable, a middle marker of 0.89 m/s reaches that edge of the band.'
     },
     finish:{
-      prompt:'A 4 s move starts and ends at rest. It must cover 1.80 m using four equal linear ramps. The outer markers are each fixed at 0.50 m/s. Take limits of 0.50 m/s² and 0.90 m/s. Find the required middle velocity.',
+      prompt:'A 4 s move starts and ends at rest. It must advance exactly 1.80 m using four equal-duration linear velocity ramps. The outer markers are each fixed at 0.50 m/s. Take limits of 0.50 m/s² and 0.90 m/s. Find the required middle velocity.',
       unit:'m/s',answer:.8,tolerance:.001,
       hint:'Each marker contributes one second times its velocity. Subtract the two fixed contributions.',
       solution:'The outer pair contributes 1.00 m. The center supplies 0.80 m in its one-second share, so set 0.80 m/s. Both inner ramps need just 0.30 m/s².'
     },
     setup:d(
-      'The take loses half a second. Which calculation can rule out the whole family of four-interval commands before retuning individual markers?',
+      'A camera must still cover 1.80 m from rest to rest. The take shrinks from 4.0 to 3.5 s, with limits of 0.50 m/s² and 0.90 m/s. Which calculation can rule out every four-interval command?',
       'Recompute the greatest feasible area with the shorter interval width.',
       'Scale the old marker velocities until their sum gives the requested area.',
-      'Shorter intervals reduce the allowable velocity changes as well as the width under each marker. The greatest feasible area accounts for both effects.',
+      'Each interval lasts 0.875 s. The greatest allowed marker speeds are 0.4375, 0.875 and 0.4375 m/s. Multiplying their sum by 0.875 s gives only 1.53 m, even before rounding the command settings.',
       'Write the first marker’s ceiling as the smaller of the speed limit and the acceleration limit times one interval.'
     ),
     reflect:'Which requirement would you ask to change if even the maximum feasible area misses the camera mark?',

@@ -155,7 +155,7 @@ const fatigueRig=measurementRig({
   },
   challenge:{
     title:'Keep the gearbox clamped',
-    brief:'For a 2–12 kN pull and ±20% nut factor spread, keep at least 0.50 kN of clamp. Across the full spread, peak tensile stress must stay at or below 360 MPa and fatigue index U at or below 0.70. Choose torque and C.',
+    brief:'A gearbox mount sees a pull that cycles from 2 to 12 kN. The nut factor varies by ±20%. Choose a tightening torque and bolt load fraction C that keep at least 0.50 kN of clamping force at every preload. Limit peak tensile stress to 360 MPa and fatigue index U to 0.70.',
     twist:'The pull now cycles from 2 to 16 kN. The process can hold a spread from ±10% to ±20%. Choose a spread in that range and retune the mount. Keep all three limits.',
     answer:{torque:24,fraction:.25},
     alternate:{maximum:16,torque:28,scatter:10,fraction:.25},

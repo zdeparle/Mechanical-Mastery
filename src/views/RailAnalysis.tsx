@@ -15,7 +15,7 @@ export function CrossSection({s,patch}:{s:Setup,patch:(v:Partial<Setup>)=>void})
   const edge=s.edge,model=lens(edge,x),b=edge?10:40,h=edge?40:10
   const y=s.probe*h/2
   const stress=bendingAt(model,x,x,y)
-  return <section className="stack head-rule" aria-label="Section readings">
+  return <section className="stack head-rule" tabIndex={-1} aria-label="Section readings">
     <Tag>Section under the carriage</Tag>
     <div className="split">
       <div className="stack">

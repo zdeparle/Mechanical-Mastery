@@ -2,16 +2,15 @@ import {useEffect,useState} from 'react'
 import {ArrowRight,Copy,Play,Save} from 'lucide-react'
 import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
 import {surfaceFor} from '../core/surfaces'
-import {useSaved,uid,useVault,vault} from '../core/vault'
+import {useSaved,uid,useVault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
-import type {SavedRun,BuildReview} from '../core/shelf'
+import {DesignReview} from '../design'
+import type {SavedRun} from '../core/shelf'
 import {chapters,chapterFor,titleFor} from '../course/catalog'
 import type {Rig} from '../rigs'
 import {Action,Back,Fold,Mark,Journal,Tag,saveRun} from '../ui/base'
 import {Inputs,Instrument,ModelNote,TableReadout,useBench} from '../ui/rig'
-import type {Bench} from '../ui/rig'
 import {WithLesson} from '../ui/load'
-import {Select} from '../ui/controls'
 
 export function Lab({id,challenge=false}:{id:string,challenge?:boolean}){
   return id?<WithLesson id={id}>{s=><Station rig={s.rig} challenge={challenge}/>}</WithLesson>:<Workshops/>
@@ -67,16 +66,17 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
       const x=db.get<{edge:boolean,flip:boolean,position:number,mag:number}>('rail-v2')
       if(x)b.apply({edge:+x.edge,flip:+x.flip,position:x.position,magnification:x.mag})
     }
-  },[id])
+  },[id,surface.key])
   useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:surface.workshop})
   function save(){
     const label=name.trim()||title+' · '+(runs.length+1)
-    saveRun(id,label,v,{time:b.playback.t})
+    if(!saveRun(id,label,v,{time:b.playback.t})){say('This run could not be saved. Your controls are unchanged.');return}
     setName('');say('Saved '+label)
   }
   return <div className="page flow">
     <div className="between"><Back href="/lab">Workshop</Back><div className="row tools"><Mark id={'lab-'+id} title={title}/><Journal id={id} title={title}/></div></div>
     <header className="rig-head stack-tight"><Tag>{c.machine} / {id.replace('-','.')} {challenge?' / Design review':''}</Tag><h1>{challenge?r.challenge?.title:title}</h1><p className="lead">{challenge?changed?r.challenge?.twist:r.challenge?.brief:r.question}</p></header>
+    {surface.source==='calculator'&&<p className="inkline">This run shares your calculator settings. Free play keeps its own values. <Link href={'/reference/'+id+'#calculator'} onClick={()=>b.playback.pause()}>Return to the calculator</Link></p>}
     {surface.source==='lesson'&&<p className="inkline">You’re editing the lesson experiment. Your free-play setup stays separate.</p>}
     {surface.source==='rail'&&<p className="inkline">This is a copy of the shot. The camera lesson keeps the original take.</p>}
     {reading&&<div className="inkline stack-tight">
@@ -138,47 +138,4 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
 }
 function settings(r:Rig,values:Record<string,number>){
   return r.controls.filter(c=>c.key in values).map(c=>c.label+' '+(c.options?.[values[c.key]]??readable(values[c.key],6)+' '+c.unit)).join(' · ')
-}
-const questions=[
-  ['decision','What did you change, and what did you give up?'],
-  ['evidence','Which reading supports your choice? Include its units.'],
-  ['assumption','Which assumption is most likely to fail?'],
-  ['test','What would you measure before building this?']
-] as const
-const blank={decision:'',evidence:'',assumption:'',test:'',checked:false}
-function DesignReview({b}:{b:Bench}){
-  const {rig:r,values:v}=b,task=r.challenge!
-  const [twist,choose]=useSaved('twist:'+r.id,false)
-  const [notes,set]=useSaved('draft-review:'+r.id+':'+Number(twist),blank)
-  const [message,say]=useState('')
-  const checks=useVault().list<BuildReview>('design:').map(s=>s.value!).filter(s=>s.skill===r.id)
-  const met=checks.some(k=>k.passed&&!k.twist),extra=checks.some(k=>k.passed&&k.twist)
-  const ready=questions.every(([k])=>notes[k].trim())
-  const save=()=>{
-    const verdict=task.check(v,twist)
-    const name=task.title+(twist?' · revised':' · initial')
-    const run=saveRun(r.id,name,v,{time:1,success:verdict.pass,...(verdict.pass?{}:{failed:verdict.reason})})
-    const id=uid()
-    vault.put('design:'+id,{id,title:name,skill:r.id,run,...notes,passed:verdict.pass,twist})
-    say((verdict.pass?'Meets the constraints. ':'Revise the design. ')+verdict.reason+' The run and your notes are on the shelf.')
-  }
-  return <section className="head-rule flow">
-    <div className="between"><h2>Design review</h2>
-      <Select label="Requirement" value={Number(twist)} options={[[0,'Brief'],[1,'Changed requirement']]} set={v=>{choose(!!v);say('')}}/>
-    </div>
-    <p className="lead">{twist?task.twist:task.brief}</p>
-    <p>Scored on the complete run. One point for each brief your design meets. Give yourself a third point after checking your tradeoff against the review notes. Written reasoning stays available for a human review.</p>
-    <div className="review-questions">{questions.map(([k,p])=><label key={k} className="field">{p}<textarea rows={3} maxLength={1500} value={notes[k]} onChange={e=>set({...notes,[k]:e.target.value,checked:false})}/></label>)}</div>
-    <div className="actions"><button className="primary" onClick={save}>Test & save design</button>
-      <Link href="/progress">View project shelf</Link></div>
-    {message&&<p role="status" className="inkline">{message}</p>}
-    <p>Best designs meet {Number(met)+Number(extra)}/2 briefs. Tradeoff {notes.checked?'reviewed by you':'awaiting your review'}.</p>
-    <Fold title="Review criteria and example designs">
-      <p>{task.review}</p>
-      <p><b>Initial</b> · {settings(r,task.answer)}</p><p><b>Revised</b> · {settings(r,task.alternate)}</p>
-      {task.tradeoff&&<p>{task.tradeoff}</p>}
-      <label className="row"><input type="checkbox" disabled={!ready} checked={notes.checked} onChange={e=>set({...notes,checked:e.target.checked})}/>My explanation compares at least two designs, cites evidence and identifies a test that could overturn my decision.</label>
-      {!ready&&<small>Fill in each part of the review before checking your reasoning.</small>}
-    </Fold>
-  </section>
 }

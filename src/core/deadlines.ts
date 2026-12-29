@@ -1,3 +1,4 @@
+import {testClock} from './testTime'
 import type {Sheet} from './sheets'
 import {vault} from './vault'
 import {accounts} from '../account/client'
@@ -17,11 +18,10 @@ export function observeDeadlines(){
     scope=nextScope
     revision=vault.sheetSnapshot()
     if(!scope)return
-    const next=vault.list<Sheet>('sheet:').reduce((due,{value:s})=>
+    const remaining=vault.list<Sheet>('sheet:').reduce((due,{value:s})=>
       !s||s.finished||!s.deadline||!['chapter','cumulative'].includes(s.kind)||vault.entry('submit:'+s.id)?
-        due:Math.min(due,s.deadline),Infinity)
-    if(!Number.isFinite(next))return
-    const remaining=next-Date.now()
+        due:Math.min(due,s.deadline-testClock(s)),Infinity)
+    if(!Number.isFinite(remaining))return
     if(remaining>0){
       alarm=window.setTimeout(refresh,Math.min(remaining,2_147_483_647))
       return

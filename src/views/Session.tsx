@@ -7,6 +7,8 @@ import {duplicates,expired,hasResponse,initialAnswer,score,sealed,secondsLeft,te
 import type {Sheet,Response} from '../core/sheets'
 import {useBook,useJourney,historyRows} from '../core/shelf'
 import {attempted,calendarLabel} from '../core/study'
+import {testClock} from '../core/testTime'
+import {timeEstimate,levelName} from '../core/practice'
 import {mismatch,missed,reportGuide} from '../core/report'
 import type {Attempt,Submission} from '../core/study'
 import {answerText} from '../bank'
@@ -15,6 +17,9 @@ import {Action,Back,Fold,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect,stamp} from '../ui/controls'
 import {EvidenceFigure,Fields,ReviewItem,Solution,statusText} from '../ui/problem'
 import {RepairProbe} from './Coach'
+import {TransferOption} from './Transfer'
+import {PaperAnalysis,purposes} from './PaperAnalysis'
+import {purposeLabel} from '../bank/blueprint'
 
 const address=(s:Sheet)=>'/session/'+s.id
 const backToLab=(path:string)=>safeRoute(path)&&/^\/(lab|challenge)\//.test(path)
@@ -23,7 +28,7 @@ export function Session({id}:{id:string}){
   useVault()
   const s=openSheet(id)
   const report=getReport(id)
-  if(report)return <Report report={report} sheet={s}/>
+  if(report)return <Report key={report.id} report={report} sheet={s}/>
   if(!s)return <div className="page narrow stack"><Tag>Personal work</Tag><h1>This sheet isn’t on this device.</h1>
     <p>Check the profile that opened it. A sheet link only works with the matching saved progress.</p>
     <Action href="/practice">Open practice</Action><Link href="/settings">Check account & data</Link></div>
@@ -33,7 +38,7 @@ export function Session({id}:{id:string}){
 function Desk({s}:{s:Sheet}){
   const i=s.index,q=s.questions[i],it=q.item,n=s.questions.length
   const quiet=sealed(s.kind),placement=s.kind==='placement'
-  const [time,now]=useState(Date.now),[confirm,ask]=useState(false),[error,warn]=useState(''),[busy,wait]=useState(false)
+  const [time,now]=useState(()=>testClock(s)),[confirm,ask]=useState(false),[error,warn]=useState(''),[busy,wait]=useState(false)
   const heading=useRef<HTMLHeadingElement>(null)
   const initial=useRef(true)
   const remaining=secondsLeft(s,time)
@@ -46,18 +51,18 @@ function Desk({s}:{s:Sheet}){
   },[i,s.review])
   useEffect(()=>{
     if(!s.deadline)return
-    const tick=()=>{const at=Date.now();if(expired(s,at))submit(s.id,at);else now(at)}
+    const tick=()=>{const at=testClock(s);if(expired(s,at))submit(s.id,at);else now(at)}
     tick()
     const t=setInterval(tick,400)
     document.addEventListener('visibilitychange',tick)
     return ()=>{clearInterval(t);document.removeEventListener('visibilitychange',tick)}
-  },[s.id,s.deadline])
+  },[s.id,s.deadline,s.observed])
   const patch=(d:Partial<Response>)=>{warn('');edit(s,d)}
   const jump=(index:number)=>amend(s.id,{index,review:false})
   const next=async()=>{
     if(placement&&i===n-1){
       wait(true)
-      try{await probe(s)}catch{warn('The next question didn’t load. Try again or finish here.')}
+      try{if(!await probe(s))warn('Your work changed while the next question loaded. Check your answer and continue when ready.')}catch{warn('The next question didn’t load. Try again or finish here.')}
       finally{wait(false)}
     }else if(i<n-1)jump(i+1)
     else if(quiet)amend(s.id,{review:true})
@@ -117,11 +122,18 @@ function Desk({s}:{s:Sheet}){
             {j+1}{k.flag?<Flag size={14} className="flag" fill="currentColor"/>:hasResponse(k)&&<Check size={14}/>}
           </button>)}</div>
           <p className="caption">{placement?'The next problem depends on earlier responses. You can end the check now.':'Your work saves automatically. '+(s.deadline?'The clock keeps running if you leave.':'Return any time.')}</p>
+          {s.deadline>0&&time-Date.now()>60000&&<p className="inkline">This device’s clock moved back. The timer continues from the last recorded point. Check your device time.</p>}
           <p>Use scratch paper and a scientific calculator. Keep the formula sheet closed.</p>
           <button className="secondary" onClick={()=>amend(s.id,{review:true})}>{placement?'Finish here':'Review answers'}</button>
         </>:<>
           <p>{s.kind==='lesson'?'Three checks, then an exit problem.':'Try the problem from memory first.'} Using a hint marks this attempt as supported.</p>
-          <small>{it.tools.join(' · ')} · About {Math.ceil(it.seconds/60)} min</small>
+          <small>{it.tools.join(' · ')} · About {timeEstimate(it.seconds)}</small>
+          {s.brief&&<Fold title="Why these problems?">
+            <p>{s.brief.reason}</p>
+            {s.brief.question&&<p>{s.brief.question}</p>}
+            <p>About {timeEstimate(s.questions.reduce((n,q)=>n+q.item.seconds,0))} for a first pass. No timer.</p>
+            <p>This problem · {levelName(it.difficulty)}</p>
+          </Fold>}
           <Link href={'/lesson/'+it.skill+'?step=explain'} onClick={()=>{if(!graded)assist(s,false)}}>Review the lesson with help</Link>
         </>}
         {!quiet&&backToLab(s.returnTo)&&<Link href={s.returnTo}>Return to my setup</Link>}
@@ -186,6 +198,10 @@ function PracticeSummary({s}:{s:Sheet}){
     <Tag>{s.title}</Tag><h1>What changed?</h1>
     <p className="lead">{clean.length} of {s.questions.length} correct on a fresh, unaided first attempt. {result.partial?result.partial+' with partial credit. ':''}{s.questions.some(q=>q.hints||q.reveal)?'You also used the coach. Keep those cases for another try.':''}</p>
     {s.questions.some((_,i)=>book[id].checkAgain?.question===questionId(s,i))&&<p className="inkline">Your review stays at the same interval. We’ll use a different problem on {calendarLabel(book[id].dueDay!)} so you can try it from memory.</p>}
+    {['review','repair','transfer'].includes(s.kind)&&<TransferOption skill={book[id]}/>}
+    {s.brief?.question&&<section className="head-rule stack-tight"><h2 className="subhead">Compare the first two decisions</h2>
+      <p>{s.brief.question}</p>
+      <p>Read the two solutions below. What would you look for first if you met either machine again?</p></section>}
     <div>{s.questions.map((q,i)=><Fold key={i} title={(i+1)+' · '+titleFor(q.item.skill)+' / '+(q.first?statusText(q.first):'Solution shown')}>
       {q.first?<ReviewItem a={q.first}/>:<><p>{q.item.stem}</p><Solution item={q.item}/></>}
       {q.graded&&q.tries>1&&<p>Last try · {answerText(q.item,q.graded.answer)} · {statusText(q.graded)}</p>}
@@ -218,11 +234,12 @@ function SubmittedAnswer({a,index,note,flag}:{a:Attempt,index:number,note?:strin
 export function Report({report:t,sheet}:{report:Submission,sheet?:Sheet}){
   const book=useBook(),placement=t.kind==='placement'
   const [filter,choose]=useState('all')
+  const answerHeading=useRef<HTMLHeadingElement>(null)
   // Older reports can recover the difference between skipped and unsure
   // from the matching local question. Never infer it from the grade alone.
   const rows=t.rows.map((a,i)=>a.unsure===undefined&&sheet?.questions[i]?.unsure?{...a,unsure:true}:a)
   const r=score(rows)
-  const {tried,showed,guessed,certain,repairs,unsampled,step,why,skipped,unsure,invalid}=reportGuide(rows,book)
+  const {tried,showed,guessed,certain,repairs,unsampled,step,why,skipped,unsure,invalid,excluded}=reportGuide(rows,book)
   const chapter=t.kind==='chapter'?chapterFor(rows[0].item.skill).id:''
   const again=chapter?'/test/'+chapter:'/exam'
   const withQuestion=rows.map((a,i)=>({a,i,q:sheet?.questions[i]}))
@@ -232,20 +249,24 @@ export function Report({report:t,sheet}:{report:Submission,sheet?:Sheet}){
   if(certain.length+guessed.length)choices.push(['confidence','Confidence mismatches'])
   if(r.empty)choices.push(['empty','Blank or incomplete'])
   if(flagged.length)choices.push(['flagged','Flagged'])
+  if(!placement)for(const purpose of purposes){
+    if(rows.some(r=>r.item.purpose===purpose))choices.push(['type-'+purpose,purposeLabel(purpose)])
+  }
   const active=choices.some(([value])=>value===filter)?filter:'all'
-  const show=withQuestion.filter(({a,q})=>active==='all'||(active==='errors'?missed(a):active==='confidence'?mismatch(a):active==='empty'?!attempted(a):q?.flag))
+  const show=withQuestion.filter(({a,q})=>active==='all'||active==='type-'+a.item.purpose||(active==='errors'?missed(a):active==='confidence'?mismatch(a):active==='empty'?!attempted(a):q?.flag))
   const summary=(items:Attempt[])=>items.map(a=>titleFor(a.item.skill)).join(' · ')
   return <div className="page narrow flow problem">
     <Back href="/practice">Practice</Back><Tag>{placement?'Placement report':'Test report / Form '+t.form}</Tag>
     <h1>{placement?'Where to begin':t.title}</h1>
     {t.reason==='expired'&&<p className="inkline">Time ran out. We scored the last answers saved before the deadline.</p>}
     {placement?<section className="stack">
-      <p className="lead">{tried.length?'You answered '+tried.length+' of '+rows.length+' questions. '+showed.length+' correct without guessing.':'There’s no placement evidence from this check yet.'}</p>
+      <p className="lead">{tried.length?'You answered '+tried.length+' of '+rows.length+' questions. '+showed.length+' correct on fresh questions without guessing.':'There’s no placement evidence from this check yet.'}</p>
       <p>{why}</p>
       <Action href={'/lesson/'+step.id}>{step.title}</Action>
       <p className="caption">This is a suggested starting point. One diagnostic problem alone cannot establish independence.</p>
       <div className="stack-tight">
         {!!showed.length&&<p><strong>Answered correctly without guessing</strong> · {showed.map(titleFor).join(' · ')}</p>}
+        {!!excluded.length&&<p><strong>Already seen or ineligible for new evidence</strong> · {summary(excluded)}. You can review your answers below.</p>}
         {!!skipped.length&&<p><strong>Skipped</strong> · {summary(skipped)}</p>}
         {!!unsure.length&&<p><strong>Marked unsure</strong> · {summary(unsure)}</p>}
         {!!invalid.length&&<p><strong>Incomplete entries</strong> · {summary(invalid)}</p>}
@@ -255,9 +276,13 @@ export function Report({report:t,sheet}:{report:Submission,sheet?:Sheet}){
         </Fold>
       </div>
     </section>:<><div className="between"><span className="score">{readable(r.points)} / {r.total}</span><small>{t.timed?'Timed':'Untimed'} · {stamp(t.seconds)}</small></div>
-      <p>{r.correct} correct · {r.partial} partial · {r.missed} incorrect · {r.empty} blank or incomplete. Each problem is worth one point.</p></>}
+      <p>{r.correct} correct · {r.partial} partial · {r.missed} incorrect · {r.empty} blank or incomplete. Each problem is worth one point.</p>
+      <PaperAnalysis report={t} book={book} select={purpose=>{
+        choose('type-'+purpose)
+        requestAnimationFrame(()=>answerHeading.current?.focus())
+      }}/></>}
     <section className="stack head-rule">
-      <h2>{placement?'Skills sampled':'Your answers'}</h2>
+      <h2 tabIndex={-1} ref={answerHeading}>{placement?'Skills sampled':'Your answers'}</h2>
       {!!certain.length&&<p><strong>{certain.length} missed despite high confidence.</strong> Check which assumption or calculation led to that choice.</p>}
       {!!guessed.length&&<p><strong>{guessed.length} correct while guessing.</strong> These answers count toward the score. They don’t establish independence.</p>}
       <p>Open a problem to compare your response with a worked solution.</p>
