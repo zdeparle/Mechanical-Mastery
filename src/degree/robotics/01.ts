@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -62,13 +63,13 @@ export default {
         {text:'Add 360° to −170° to express the target as +190°.'},
         {text:'The change from +170° to +190° is +20°.'},
       ],check:'A hard stop at +180° could prohibit this path even though the final orientation has an equivalent negative representation.'},
-    {kind:'number',label:'Remaining independent coordinates',unit:'count',value:3,abs:0.001,slips:[
+    discrete({kind:'number',label:'Remaining independent coordinates',unit:'count',value:3,abs:0.001,slips:[
         {value:2,feedback:'Subtracting all three equations would count a dependent condition twice.'},
       ],prompt:'A local mechanism model has five scalar coordinates and three smooth position equations. Their derivative has constant rank two near the configuration. How many independent coordinates remain locally?',hint:'Count independent constraints at a regular configuration.',
       solution:[
         {text:'The constraint rank removes two local directions from the original five.'},
         {text:'There are 5 − 2 = 3 independent local coordinates.'},
-      ],check:'Another copy of an existing constraint would leave its rank and the local count unchanged.'},
+      ],check:'Another copy of an existing constraint would leave its rank and the local count unchanged.'},{count:['coordinate','coordinates','degree of freedom','degrees of freedom','DOF']}),
   ],
   assignment:{title:'Choose a base location for a line scan',brief:'A two-link planar scanner has lengths 0.45 and 0.25 m with full joint travel. Its tip must trace every point of a horizontal line from (−0.40,0) to (0.40,0) m. Candidate bases are at (0,−0.15), (0,−0.30) and (0,−0.60) m. Initially ignore obstacles, rate limits and scanner heading. Require at least 0.04 m radial clearance from each boundary of reach.',
     deliverables:['Derive the minimum and maximum radius along the line for each candidate. Screen the full path.','Calculate the range of positive relative elbow angles required at the feasible base.','A revised scanner must also remain at a fixed heading. Explain how to test that requirement and propose a mechanism change if needed.'],

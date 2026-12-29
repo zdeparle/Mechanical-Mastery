@@ -59,7 +59,7 @@ print(round(v, 5), round(a, 4))`,output:'1.40625 2.7063',explain:'Speed scales i
     {kind:'choice',correct:2,options:[
         {text:'Double the travel duration and keep the hold pose.',feedback:'This lowers motion-related demand but leaves the stationary moment unchanged.'},
         {text:'Use a smoother endpoint polynomial only.',feedback:'Smoothness cannot supply static support torque.'},
-        {text:'Reduce the required holding torque by counterbalancing.',feedback:'Either changes the torque needed at the required hold, subject to reviewing the rest of the motion.'},
+        {text:'Reduce the required holding torque by counterbalancing.',feedback:'A counterbalance can reduce the required holding torque. Check its effect throughout the motion.'},
       ],prompt:'At a mandatory stationary hold, gravity torque alone is 14 N·m while the sustained joint rating is 10 N·m. Which proposed change addresses the deficit in this model?',hint:'At a stationary hold both velocity and acceleration vanish.',
       solution:[
         {text:'The stationary demand is the gravity and any other sustained load contribution.'},

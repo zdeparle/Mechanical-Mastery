@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -36,7 +37,7 @@ export default {
       ],
       check:'The velocity area is the full-speed rectangle minus two ramp triangles. It must return the requested 60° before adding any separate dwell.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A museum school session has 24 minutes available for complete presentations after entry and exit. Each presentation occupies 65 s of explanation and viewing, 12 s for group change and 3 s for the automatic index. The educator reserves one extra complete presentation interval for a repeat. Each regular group holds four different visitors. What maximum number of distinct visitors can be scheduled under this rule?',
       label:'Scheduled visitors', unit:'', value:68, abs:0,
@@ -50,7 +51,7 @@ export default {
         {text:'Reserve one for a repeat and assign four visitors to each other slot.',math:String.raw`n_v=4(18-1)=68`},
       ],
       check:'The regular group time is 1360 s. Adding the 80 s repeat allowance uses all 1440 available seconds.',
-    }},
+    },{count:['visitor','visitors','person','people']})},
     {week:'10',task:{
       kind:'number',
       prompt:'A point on a reusable carousel mask experiences a 0.35 K temperature jump at each presentation. Between presentations its temperature excess over ambient falls to 75% of its previous post-pulse value. With fixed ambient, the mask starts at ambient and repeats this cycle indefinitely. Find the limiting post-pulse temperature rise.',
@@ -130,7 +131,7 @@ export default {
       ],
       check:'A shared clock rate error would be different because it scales the elapsed time rather than adding an equal constant.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'A carousel verification plan needs observations at six mask positions, three ambient settings and both approach directions. The full factorial plan requires four independent reseatings per combination. A separate 12 runs are reserved for fitting the calibration and cannot count as independent verification. What total number of runs must be scheduled, including calibration?',
       label:'Total runs', unit:'', value:156, abs:0,
@@ -144,7 +145,7 @@ export default {
         {text:'The 12 calibration runs occur outside the acceptance matrix.',math:String.raw`n_{\rm total}=144+12=156`},
       ],
       check:'The final acceptance group contains 144 runs. Keeping the calibration records out of that group preserves their intended independence.',
-    }},
+    },{count:['run','runs']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'A carousel review package gives passing lamp-temperature results for revision C. Revision D substitutes a lamp of equal input power but different optical distribution and changes the mask coating. The approved review rule requires a valid worst-case absorbed-energy bound for the installed configuration. Which disposition is justified?',
@@ -162,7 +163,7 @@ export default {
       ],
       check:'A previous pass remains a useful comparison point. It cannot supply an unknown spatial distribution or absorptance for new parts.',
     }},
-    {week:'04',task:{
+    {week:'04',task:discrete({
       kind:'number',
       prompt:'Each museum presentation records 180 light samples per second for 45 s. Each sample occupies 12 bytes. A separate frame header of 48 bytes is added once per complete second and a 240-byte record closes the presentation. Ignore compression and storage overhead. What is the minimum buffer size for one complete presentation in decimal kB, with 1 kB = 1000 bytes?',
       label:'Required buffer', unit:'kB', value:99.6, abs:0.005,
@@ -176,7 +177,7 @@ export default {
         {text:'At 1000 bytes per kB the minimum payload buffer is 99.60 kB.'},
       ],
       check:'This calculation budgets a complete logical record. An implementation with alignment, metadata or concurrent acquisition needs additional evidence.',
-    }},
+    },'bytes')},
     {week:'08',task:{
       kind:'number',
       prompt:'A mask support turns elastically by +0.50 mrad under a specified load. The point of interest is 180 mm from the pivot axis. Measure along the tangent to its motion at the unloaded position. A rigid-body shift of −0.040 mm occurs in the same measured coordinate. Positive rotation moves the point toward positive displacement. Assuming small rotations, find the signed net displacement.',
@@ -305,7 +306,7 @@ export default {
       ],
       check:'Even perfect local performance in the healthy-reference branch would leave the 4% shared term in this illustrative model.',
     }},
-    {week:'14',task:{
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'One carousel revision must achieve a mean window illuminance of at least 420 lux and stay within an average lamp electrical budget of 9.0 W. During the approved pulse sequence, the assigned linear model has illuminance 1200D lux and power 1 + 20D W for duty fraction D. The control allows 0.01 duty increments. How many distinct duty settings satisfy both constraints, including equality?',
       label:'Feasible settings', unit:'', value:6, abs:0,
@@ -319,6 +320,6 @@ export default {
         {text:'At increments of 0.01 the indices 35 through 40 give 40 − 35 + 1 = 6 admissible settings.'},
       ],
       check:'At D = 0.37 this model predicts 444 lux and 8.4 W simultaneously. The calculation establishes a feasible nominal point under the assigned relations.',
-    }},
+    },{count:['setting','settings']})},
   ],
 } satisfies Assessment

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,7 +36,7 @@ export default {
       'The 0.14 mm difference in the new reading arose entirely from the change in width.')
   ],
   practice:[
-    num('A rectangular plate rests on three noncollinear base points. It stays seated. No side or end contacts and no friction are present. How many independent rigid-body motions remain?','Motions','',3,0,'Count two in-plane translations and the available rotation.',[t('The base removes one translation and two rotations. The three remaining motions are x, y and rotation about z.')],'A downward preload alone does not center a plate.'),
+    discrete(num('A rectangular plate rests on three noncollinear base points. It stays seated. No side or end contacts and no friction are present. How many independent rigid-body motions remain?','Motions','',3,0,'Count two in-plane translations and the available rotation.',[t('The base removes one translation and two rotations. The three remaining motions are x, y and rotation about z.')],'A downward preload alone does not center a plate.'),{count:['motion','motions','degree of freedom','degrees of freedom','DOF']}),
     decide('A machined bracket bolts down on a broad face, slides against a side rail and then seats at an end. Which choice best reproduces its location during inspection?',[
       ['Seat the cover and center the edge on a flat plate.','The cover has no locating role in this assembly.'],['Seat the base, rail face and end in sequence.','This follows the stated sequence of locating contacts.'],['Find the width and align on its center plane.','A centered frame may shift with width even when the rail face stays fixed.']],1,'Identify the interface that fixes the plane in service.',[t('The functional support takes precedence, followed by the side and end that remove the remaining allowed motions.')],'Verify the actual drawing references before accepting a part.'),
     num('A fence offset of 0.02 mm occurs across a 100 mm pad spacing. With one pad fixed, estimate the transverse shift at 250 mm along the fence using the small-angle model.','Shift magnitude','mm',.05,.00001,'Scale the offset by the distance ratio.',[t('The shift is 0.02 × 250/100 = 0.05 mm.')],'A longer baseline would reduce this error if the same offset were present.'),

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -13,13 +14,13 @@ export default [
           text("A new computation can document its own input, map, software and residual checks. It cannot establish which map the device used previously."),
           text("Preserve the original run and record the new result under its actual conditions. Review any acquisition effects that reprocessing cannot recover."),
         ], "If the missing map changed acquisition itself, a new controlled run could be necessary even when the old file survives."),
-      numerical("An archive build has 48 verification cases. A firmware revision affects 19 and a camera change affects 14. Eight cases appear on both lists. If the lists are complete, how many cases fall outside this combined change scope?",
+      discrete(numerical("An archive build has 48 verification cases. A firmware revision affects 19 and a camera change affects 14. Eight cases appear on both lists. If the lists are complete, how many cases fall outside this combined change scope?",
         "Unaffected cases", "", 23, .01,
         "Count the union of the two lists before taking its complement.", [
           text("Adding list sizes gives 33 entries but counts the eight shared cases twice. The union contains 25 distinct cases."),
           text("Subtracting from the 48 total leaves 23 outside the two lists."),
         ], "The partition contains 11 firmware-only, 6 camera-only, 8 shared and 23 outside. Their sum is 48.",
-        [[15, "This subtracts both list totals from 48 without restoring the cases counted twice."]]),
+        [[15, "This subtracts both list totals from 48 without restoring the cases counted twice."]]),{count:['case','cases','test','tests']}),
     ]
   },
   {
@@ -53,13 +54,13 @@ export default [
           text("At every position j, the required identity is j. The file has the right length, so a check at all positions tests all expected identities."),
           text("A sum can conceal permutations as well as certain paired losses and repeats. A partial sample leaves gaps in coverage."),
         ], "This test validates the identity sequence. Independent content checks are still needed for correct image data."),
-      numerical("A test file contains 2400 rows, each labeled with a valid identity from a required set of 2400. Exactly four distinct identities occur twice and one other occurs three times. All other observed identities occur once. How many required identities are missing?",
+      discrete(numerical("A test file contains 2400 rows, each labeled with a valid identity from a required set of 2400. Exactly four distinct identities occur twice and one other occurs three times. All other observed identities occur once. How many required identities are missing?",
         "Missing identities", "", 6, .01,
         "A repeated identity occupies one valid slot and some extra slots.", [
           text("Each of the four double occurrences takes one extra slot. The triple occurrence takes two extra slots."),
           text("The six extra slots leave room for only 2394 distinct identities, so six required ones are absent."),
         ], "Replacing just one excess copy from the triple group would still leave a duplicate behind.",
-        [[5, "Five different identities repeat, but the triple occurrence contributes two extra copies."]]),
+        [[5, "Five different identities repeat, but the triple occurrence contributes two extra copies."]]),{count:['identity','identities','identifier','identifiers']}),
     ]
   },
   {
@@ -125,13 +126,13 @@ export default [
   {
     week:"07", anchor:3, objective:"Bracket a block of qualification data with reference checks and identify which observations lose traceability.",
     checks:[
-      numerical("A rehearsal completes 48 runs. The reference passes before run 1 and immediately after runs 12 and 24. It fails immediately after run 36. A documented restoration and passing check precede run 37, and the final reference passes after run 48. The rule quarantines every run between the last good check and the failed check. How many runs remain outside quarantine?",
+      discrete(numerical("A rehearsal completes 48 runs. The reference passes before run 1 and immediately after runs 12 and 24. It fails immediately after run 36. A documented restoration and passing check precede run 37, and the final reference passes after run 48. The rule quarantines every run between the last good check and the failed check. How many runs remain outside quarantine?",
         "Runs outside quarantine", "", 36, .01,
         "Identify the exact sequence numbers inside the suspect interval.", [
           text("The check after run 24 was good. Runs 25 through 36 lie in the failed bracket. The restored reference begins a new bracket before run 37."),
           text("Twelve runs are quarantined, leaving 48 − 12 = 36 outside that interval."),
         ], "The 24 earlier runs and 12 later runs add to 36. They still need their ordinary test criteria checked.",
-        [[12, "This counts the suspect runs. The requested number is the complement in the 48-run record."]]),
+        [[12, "This counts the suspect runs. The requested number is the complement in the 48-run record."]]),{count:['run','runs']}),
       decide("A calibration check after a qualification block fails. No evidence locates the onset of drift inside the block. Recalibration restores agreement before the next block. Which treatment preserves the integrity of the earlier evidence?", [
           ["Apply the final observed error uniformly to the whole earlier block.","The end error does not establish when drift began or how it varied."],
           ["Accept the earlier block because the next calibration passes.","The repaired condition applies to the later measurements. It cannot reconstruct earlier instrument behavior."],

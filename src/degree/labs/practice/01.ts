@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -35,7 +36,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'How many shifts must be booked for releases 1 through 6?',
       'Required shifts',
       '',
@@ -50,7 +51,7 @@ export default {
       ],
       'Combining all 179 scans into one window would incorrectly indicate only eight shifts.',
       [[8, 'The unused time in one booked window cannot serve a different release.']],
-    ),
+    ),{count:['shift','shifts']}),
     num(
       'For the six releases calculate external cost minus full incremental rental cost, including displaced contribution.',
       'Rental advantage',

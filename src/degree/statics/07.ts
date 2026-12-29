@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -68,13 +69,13 @@ export default {
         {text:'The upward support produces +36 kN·m. The assumed tensile upper chord force T produces +2T kN·m with T in kN.'},
         {text:'The other cut forces have zero moment about P. Solve 36 + 2T = 0 to obtain −18.0 kN.'},
       ],check:'The upper chord pushes right. Its 2 m lever supplies 36 kN·m clockwise.'},
-    {kind:'number',label:'Member count for a determinate candidate',unit:'count',value:13,abs:0.001,
+    discrete({kind:'number',label:'Member count for a determinate candidate',unit:'count',value:13,abs:0.001,
       prompt:'A plane truss has eight joints, one ideal pin and one vertical roller. How many axial members would make the simple count of unknowns match the joint equations? This count is only a screening test.',
       hint:'Each joint offers two component balances. Include the support unknowns in the total.',
       solution:[
         {text:'Eight joints give sixteen scalar balances. The pin contributes two reaction components and the roller one.'},
         {text:'Subtract those three from sixteen, leaving thirteen axial member forces.'},
-      ],check:'The member layout must still be checked for mechanisms or dependent equations.'},
+      ],check:'The member layout must still be checked for mechanisms or dependent equations.'},{count:['member','members','bar','bars']}),
   ],
   assignment:{
     title:'Find a reversible diagonal’s load range',

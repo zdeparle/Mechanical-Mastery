@@ -193,13 +193,13 @@ export default [
           text("The contact velocity in the floor frame is +2 − 3 = −1 m/s, so the tire surface slides left."),
           text("Kinetic friction on the wheel acts right. Its direction can match the center velocity while opposing local slip."),
         ], "The wheel exerts an equal leftward friction force on the floor."),
-      numerical("A circular roller of radius 0.15 m has center velocity +0.60 m/s and angular velocity −8 rad/s, counterclockwise positive. The belt beneath it moves at −0.20 m/s. Find the signed velocity of the bottom roller surface relative to the belt. Right is positive.",
-        "Slip velocity", "m/s", -.4, .001,
-        "Find the ground-frame velocity of the bottom point before subtracting belt velocity.", [
-          text("The clockwise spin contributes −8 × 0.15 = −1.20 m/s at the bottom. Adding translation gives −0.60 m/s relative to ground."),
-          text("Subtract the belt’s −0.20 m/s. The roller slips at −0.40 m/s relative to the belt."),
-        ], "The roller surface runs left faster than the belt. A rightward friction force on the roller would oppose this slip.",
-        [[-.6, "The bottom surface has this ground velocity. The belt itself also moves left."]]),
+      numerical("A belt contacts the top of a roller of radius 0.12 m. The center moves to the right at 0.35 m/s and the belt moves to the right at 0.95 m/s. What signed roller angular velocity makes slip zero at that instant? Counterclockwise is positive and both motions are horizontal.",
+        "Angular velocity", "rad/s", -5, .002,
+        "At the top, positive angular velocity contributes a leftward surface speed.", [
+          text("The top surface has signed horizontal velocity 0.35 − 0.12ω in m/s. For zero slip match this to the belt speed."),
+          text("Solving 0.35 − 0.12ω = 0.95 gives ω = −5 rad/s. The needed rotation is clockwise."),
+        ], "Clockwise rotation adds a rightward 0.60 m/s at the top. The belt then sees no relative motion at contact.",
+        [[5, "A counterclockwise spin would move the top left relative to the center. The sign would be appropriate for contact at the bottom instead."]]),
     ]
   },
   {

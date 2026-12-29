@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,8 +36,8 @@ export default {
       'Neither percentage overrules a pointwise requirement.')
   ],
   practice:[
-    num('A rehearsal covers 36 passes with nine independent reference locations recorded per pass. How many coordinate comparisons should the export contain?','Expected comparisons','',324,0,'Count each location within each pass.',[
-      t('36 × 9 = 324 comparisons.')],'A count alone cannot confirm that the right positions were included.'),
+    discrete(num('A rehearsal covers 36 passes with nine independent reference locations recorded per pass. How many coordinate comparisons should the export contain?','Expected comparisons','',324,0,'Count each location within each pass.',[
+      t('36 × 9 = 324 comparisons.')],'A count alone cannot confirm that the right positions were included.'),{count:['comparison','comparisons','record','records']}),
     num('A duration measurement has a total error bound of 0.04 s. What is the largest measured time that demonstrates conformity to an 18 s upper limit?','Guarded threshold','s',17.96,.0001,'Reserve the comparison bound inside the limit.',[
       t('18 − 0.04 = 17.96 s.')],'The total bound already includes both endpoint errors.'),
     decide('A reference check fails after a block of evaluations. The failure time within the block is unknown. Which response preserves the strongest defensible record?',[

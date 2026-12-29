@@ -252,14 +252,14 @@ export default [
           text("A further 0.018/0.012 = 1.5° removes that positive moment. Starting at 1° gives a root at 2.5°."),
         ], "The slope is restoring in this convention. Separate force balance would still be needed for complete steady trim.",
         [[1.5, "This is the change from the first observation. The first observation itself was at 1° incidence."]]),
-      decide("An ideal model is trimmed with controls fixed. A small increase in incidence produces a positive nose-up pitching moment about its center of gravity. What does this establish locally?", [
-          ["The motion must be dynamically damped.","A static slope alone cannot specify rate damping or the full dynamic response."],
-          ["The static pitching tendency is destabilizing.","The positive response increases the nose-up tendency after a positive incidence perturbation."],
-          ["The original point was never trimmed.","Zero moment at one point can coexist with a destabilizing slope around it."],
-        ], 1, "Compare the perturbation direction with the direction of the resulting moment.", [
-          text("At trim the moment is zero. The specified positive increment produces a moment in the direction that tends to increase the departure."),
-          text("This local slope has the destabilizing sign under a nose-up-positive convention. It says nothing definite about all dynamic modes."),
-        ], "A negative moment following the same positive incidence perturbation would have the restoring sign."),
+      decide("A classroom balance gives a negative linear slope of nose-up moment coefficient versus incidence with controls fixed. An adjustment adds a constant positive moment coefficient across the tested interval and leaves that slope unchanged. Assuming both moment zeros remain inside the interval, how does the zero move?", [
+          ["To lower incidence with a stronger restoring slope","A constant moment shift cannot alter the slope. At lower incidence the original moment would be even more positive."],
+          ["To higher incidence with the same restoring slope","At the old zero the added moment is positive. Increasing incidence supplies the negative correction on this branch."],
+          ["It remains at the original incidence because the slope is unchanged","The slope determines response to a perturbation. The intercept still sets where the moment vanishes."],
+        ], 1, "Evaluate the revised moment at the old zero before moving along the line.", [
+          text("The original zero now has a positive moment. The negative slope means a positive incidence change is needed to bring it back to zero."),
+          text("The slope remains negative and unchanged. The shift changes the zero-moment incidence while preserving this local static tendency."),
+        ], "This compares pitching moments only. Complete trim would also require a force balance."),
     ]
   },
   {

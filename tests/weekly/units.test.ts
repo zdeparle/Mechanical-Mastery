@@ -15,7 +15,10 @@ function inspect(name:string,q:Exercise){
   assert.equal(evaluate(q,String(q.value)).state,'correct',name)
   for(const input of ['1e999','2??','0 '+(unitChoices(q.unit).includes('mm')?'kJ':'mm')])
     assert.equal(evaluate(q,input).state,'invalid',name+' '+input)
-  for(const u of unitChoices(q.unit)){
+  // An integer field accepts only exact equivalents, and repeating minute
+  // values cannot be rounded back to a whole tick. Exercise these separately.
+  const units=q.discrete?(q.discrete==='seconds'?['s','ms','μs','ns']:q.discrete==='ratio'?['','%']:[q.unit]):unitChoices(q.unit)
+  for(const u of units){
     const symbol=u==='coulomb'?'C':u==='farad'?'F':u.replace('μ','µ')
     const render=(x:number):string=>convertQuantity(x,q.unit,u).toExponential(13).replaceAll('-','−')+' '+symbol
     const input:string=render(q.value)

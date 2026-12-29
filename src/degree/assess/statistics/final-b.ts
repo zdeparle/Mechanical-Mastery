@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -130,7 +131,7 @@ export default {
       ],
       check:'The total sum of squares is 256 K² on 14 degrees of freedom. The F statistic summarizes evidence for any group difference without identifying a particular pair.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'Independent repeated dimension checks detect an out-of-control condition with probability 0.20 on each check while the condition persists. Find the fewest checks needed for at least 95% probability of detecting it at least once.',
       label:'Minimum checks', unit:'count', value:14, abs:0.001,
@@ -144,7 +145,7 @@ export default {
         {text:'Take logarithms and reverse the inequality when dividing by a negative number.',math:String.raw`n\ge\ln(0.05)/\ln(0.80)=13.425\quad\Rightarrow\quad n=14`},
       ],
       check:'Thirteen checks miss with probability 0.05498. Fourteen miss with probability 0.04398. A shared cause of missed detections would invalidate the independence calculation.',
-    }},
+    },{count:['check','checks','trial','trials']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'A lab wants to compare two adhesives using six material batches. Each batch can supply two matched specimens, and tests on different batches are independent. Resin properties may drift between batches. Which plan most directly separates the adhesive contrast from the batch effect?',
@@ -178,7 +179,7 @@ export default {
       ],
       check:'The upper tail contributes more because its limit is closer to the mean. For a continuous model including or excluding the exact limit has no effect.',
     }},
-    {week:'08',task:{
+    {week:'08',task:discrete({
       kind:'number',
       prompt:'A one-sided upper-tail z test is planned for independent normal cycle durations with known standard deviation 2.40 s. Target a 1.00 s mean increase, a 5% false-alarm probability at the null and power at least 90% at that increase. With the supplied quantiles find the smallest integer sample size.',
       math:String.raw`z_{0.95}=1.645,\qquad z_{0.90}=1.282`,
@@ -194,7 +195,7 @@ export default {
         {text:'Square the positive inequality and round the resulting minimum upward.',math:String.raw`n\ge(2.927\cdot2.40)^2=49.348\quad\Rightarrow\quad n=50`},
       ],
       check:'At n = 49 the standardized shift is about 2.917, below the target. At n = 50 it is about 2.946.',
-    }},
+    },{count:['sample','samples','observation','observations']})},
     {week:'05',task:{
       kind:'choice',
       prompt:'Two digital indicators share the same additive zero offset B on each run. Write their readings as X = x + B + e₁ and Y = y + B + e₂. The independent zero-mean noise terms have standard deviations 3 and 4 μm, independent of B. The true x and y are fixed. What is the standard deviation of X − Y across runs?',
@@ -260,7 +261,7 @@ export default {
       ],
       check:'One observed event provides little precision about either process. A nonsignificant test with such counts does not establish equivalence.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'A random sample from a normal process is used to estimate the mean output. The population standard deviation is known to be 3.0 N. A two-sided 95% confidence interval must have total width no greater than 1.40 N. Use z = 1.96 and independent sampling. What is the smallest integer sample size?',
       label:'Sample size', unit:'count', value:71, abs:0.001,
@@ -274,7 +275,7 @@ export default {
         {text:'Isolate n and round upward.',math:String.raw`n\ge(1.96\cdot3.0/0.70)^2=70.56\quad\Rightarrow\quad n=71`},
       ],
       check:'At 71 observations the width is about 1.396 N. A known population spread is what allows this deterministic width calculation.',
-    }},
+    },{count:['sample','samples','observation','observations']})},
     {week:'12',task:{
       kind:'number',
       prompt:'Two nested ordinary least-squares regressions are fit to the same 30 independent observations. The reduced model has 3 coefficients and residual sum of squares 86. The full model has 5 coefficients and residual sum of squares 50. Both counts include the intercept. Assume full rank and independent normal errors of common variance. Find the partial F statistic for adding the two terms.',

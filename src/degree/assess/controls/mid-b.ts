@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -104,7 +105,7 @@ export default {
       ],
       check:'The full return ratio at this gain is −1. Both magnitude and phase conditions must hold.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'An open loop has one simple pole in the open right half-plane and none on the imaginary axis. A full Nyquist contour mapped through L has one clockwise encirclement of −1 and never passes through −1. Let clockwise encirclements count positively and use N = Z − P. Assume no hidden pole cancellations. How many unstable closed-loop poles are present, counting multiplicity?',
       label:'Unstable pole count', unit:'', value:2, abs:0.01,
@@ -118,7 +119,7 @@ export default {
         {text:'Recover the number of zeros of the return difference in the open right half-plane.',math:String.raw`Z=N+P=1+1=2`},
       ],
       check:'For Z = 0 with P = 1 the required signed count would have been −1. Direction matters.',
-    }},
+    },{count:['pole','poles','root','roots']})},
     {week:'01',task:{
       kind:'number',
       prompt:'A controlled translation must deliver a constant 18 mm/s against a load requiring 14 N at that speed. A motor driver gives 4.0 N/V up to a hard +5.0 V limit in the positive direction. An acceptance rule reserves at least 20% of the driver’s full positive force capability for disturbance rejection. What additional opposing force can be tolerated at that speed while retaining the full required reserve? Treat the force calibration as exact.',

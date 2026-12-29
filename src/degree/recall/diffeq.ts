@@ -133,13 +133,13 @@ export default [
           text("The kernel is evaluated at 5 − τ. It can contribute for 0 ≤ 5 − τ ≤ 3, giving 2 ≤ τ ≤ 5."),
           text("Intersect this with the input support [2, 4] to get [2, 4]."),
         ], "At observation times later than 7 even the last input is too old to contribute."),
-      numerical("A normalized system starts at rest. Its impulse response is h(t) = exp(−t) for t ≥ 0 and zero earlier. The input equals 2 on [0, 1] and zero elsewhere. Find the output at t = 3.",
-        "Output", "", 2*(Math.exp(-2)-Math.exp(-3)), .0005,
-        "The drive has stopped, but its earlier values still have a response.", [
-          text("Each input slice at τ contributes with age 3 − τ. Integrate only over the active input interval.", String.raw`y(3)=\int_0^1 2e^{-(3-\tau)}d\tau`),
-          text("The result is 2(exp(−2) − exp(−3)) ≈ 0.171."),
-        ], "The value at switch-off is 2(1 − exp(−1)). Two more units of free decay give the same result.",
-        [[0, "The input is zero at t = 3. The decaying response to the preceding pulse is still present."]]),
+      numerical("A dimensionless causal system at rest has impulse response h(a) = 2 − a for ages 0 ≤ a ≤ 2 and zero elsewhere. The input rises as u(t) = t for 0 ≤ t ≤ 3 and is zero outside that interval. What is the output at time 4?",
+        "Output", "", 4/3, .0005,
+        "Only inputs still inside the response’s two-unit memory can contribute.", [
+          text("At time 4 the age of input at τ is 4 − τ. The response admits τ from 2 to 4, while the input ends at 3. Their common interval is [2, 3]."),
+          text("On this interval the response is τ − 2. Integrate its product with the input.", String.raw`y(4)=\int_2^3 \tau(\tau-2)\,d\tau=\frac43`),
+        ], "Throughout the interval the input lies between 2 and 3. Multiplying those limits by the triangular response area 1/2 brackets the result between 1 and 1.5.",
+        [[2/3, "Using age a itself as the input during the overlap gives the wrong weighting. At age a the input was applied at time 4 − a."]]),
     ]
   },
   {

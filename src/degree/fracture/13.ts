@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -61,13 +62,13 @@ export default {
         {text:'Each independent favorable sign has probability 0.5 under the null.'},
         {text:'The product is 0.5⁵ = 0.03125.'},
       ],check:'A sixth independent success would halve the one-sided probability for the all-success pattern.'},
-    {kind:'number',label:'Minimum independent missions',unit:'count',value:59,abs:0.001,slips:[
+    discrete({kind:'number',label:'Minimum independent missions',unit:'count',value:59,abs:0.001,slips:[
         {value:58,feedback:'Rounding down gives a tail probability slightly above 0.05.'},
       ],prompt:'A separate all-success demonstration targets reliability 0.95 at one-sided 95% confidence. Under independent representative mission trials and the exact binomial rule, find the minimum number of complete successes with no failures.',hint:'The probability of all successes under the target reliability must be no greater than 0.05.',
       solution:[
         {text:'Solve 0.95ⁿ ≤ 0.05. Both logarithms are negative and dividing by ln(0.95) reverses the inequality.'},
         {text:'The bound is about 58.40 and the minimum integer is 59.'},
-      ],check:'A paired strain study and a reliability demonstration measure different outcomes. A favorable pair cannot be counted as a completed service mission.'},
+      ],check:'A paired strain study and a reliability demonstration measure different outcomes. A favorable pair cannot be counted as a completed service mission.'},{count:['mission','missions','trial','trials','success','successes']}),
   ],
   assignment:{title:'Challenge a corrective-action claim',brief:'A clamped sensor mount shifts under reversal. A team increases clamp retention. Eight independently matched lots each supply an old and revised mount, randomly assigned within each pair. Revised minus old endpoint error magnitudes in μm are −12, −8, −5, −7, −9, −4, −6 and +2. Revised absolute errors are 48, 52, 49, 55, 45, 47, 51 and 46 μm. The exercise limit is 50 μm and measurement error is negligible here. Reduced error was prespecified as favorable.',
     deliverables:['Calculate the one-sided sign probability and the mean paired change. Count revised parts exceeding the requirement.','Build a mode and effects record covering reversal, mount motion, the measurement consequence and at least one alternative cause.','Write a decision separating evidence of improvement, compliance and fleet performance. Specify a test that checks the proposed mechanism more directly.'],

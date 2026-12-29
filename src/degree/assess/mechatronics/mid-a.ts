@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -20,7 +21,7 @@ export default {
       ],
       check:'The shift is 27°, less than one twelfth of an output revolution.',
     }},
-    {week:'02',task:{
+    {week:'02',task:discrete({
       kind:'number',
       prompt:'A simulated timer increments once per 12 peripheral cycles at a 48 MHz peripheral clock. It visits 0 through TOP inclusively and then restarts. What integer TOP gives exactly 2.5 kHz restart events?',
       label:'TOP value', unit:'', value:1599, abs:0,
@@ -35,7 +36,7 @@ export default {
         {text:'Allow one interval per displayed state.',math:String.raw`\mathrm{TOP}+1=4\,000\,000/2500=1600`},
       ],
       check:'The divided tick lasts 0.25 microseconds and 1600 intervals last 400 microseconds.',
-    }},
+    },{count:['code','register value','TOP']})},
     {week:'03',task:{
       kind:'choice',
       prompt:'Each adjacent quadrature sample is guaranteed to differ by at most two valid transitions. Positive motion follows 00, 10, 11, 01, 00. A pair of samples jumps from 10 directly to 01. No direction bit or additional timestamps exist. How should that increment be handled?',

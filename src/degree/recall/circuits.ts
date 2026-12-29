@@ -85,14 +85,14 @@ export default [
   {
     week:"05", anchor:3, objective:"Preserve stored electrical state through an ordinary switching event with no impulsive excitation.",
     checks:[
-      decide("An ideal capacitor and an ideal inductor are in a switched network. Both values are positive and constant. Capacitor current and inductor voltage stay bounded at switching. Which pair must be continuous?", [
-          ["Capacitor current and inductor voltage","Being bounded still allows a finite jump in either of these quantities."],
-          ["Capacitor voltage and inductor current","Each change is the integral of a bounded drive over a vanishing interval."],
-          ["The two element powers","Either power may jump if the other port variable changes abruptly."],
-        ], 1, "Integrate the differential laws over a short interval around the switch.", [
-          text("Capacitor voltage change is the current integral divided by capacitance. Inductor current change is the voltage integral divided by inductance."),
-          text("The two integrals tend to zero as the switching interval shrinks. Their state variables cannot jump under the given conditions."),
-        ], "An ideal impulse would violate the bounded-input premise and require a different analysis."),
+      decide("A relay transfers a 40 mH ideal coil carrying +0.30 A into a closed loop containing only the coil and a 20 Ω resistor. With no impulse and passive voltage polarity on the coil, which pair describes its current and voltage immediately after transfer?", [
+          ["+0.30 A and −6 V","Current carries through the switch. The coil voltage opposes the resistor voltage as stored energy falls."],
+          ["0 A and 0 V","The resistance cannot remove magnetic energy in zero time with finite voltage."],
+          ["+0.30 A and +6 V","This would make the coil absorb power while the resistor also absorbs power in a source-free loop."],
+        ], 0, "Keep the previous positive coil-current direction and follow the new closed path.", [
+          text("The integral of bounded inductor voltage over the switching instant vanishes. Current therefore starts at +0.30 A in the same direction."),
+          text("The resistor drops 6 V in that direction. The source-free loop requires an initial coil voltage of −6 V, so its current begins decreasing."),
+        ], "The initial rate is −6/0.040 = −150 A/s. Initial resistor power of 1.8 W equals the rate of release of magnetic energy."),
       numerical("Immediately before a switch moves, an ideal 2 µF capacitor has its upper plate at 7 V relative to the grounded lower plate. The upper plate is then connected only through 3 kΩ to an ideal 1 V source referenced to ground. What is the initial current, positive from the source toward the capacitor?",
         "Initial current", "mA", -2, .005,
         "The resistor keeps the current finite. Which voltage survives the switch unchanged?", [

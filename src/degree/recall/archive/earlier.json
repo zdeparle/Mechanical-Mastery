@@ -20,5 +20,555 @@
         ]
       }
     ]
+  },
+  {
+    "course": "calc2",
+    "week": "12",
+    "anchor": 3,
+    "edition": "a12f966bf787",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "An ideal deflection correction starts at n = 1 with +81 µm. Subsequent terms alternate signs, with magnitudes 81/n² µm. What is the fewest terms the first-omitted-term bound requires for an absolute error of at most 1 µm?",
+        "unit": "",
+        "label": "Retained terms"
+      },
+      {
+        "prompt": "A computed force after adding a positive term is 17.2 N. The next correction is −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?",
+        "options": [
+          "16.6 to 17.2 N",
+          "17.2 to 17.8 N",
+          "16.9 to 17.5 N"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "computing",
+    "week": "04",
+    "anchor": 3,
+    "edition": "ab31ac625ea8",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A solver updates a force-balance displacement. It reaches its allowed 40 updates with a final force residual of −0.8 N and a displacement change of only 1 nm. Success requires a residual magnitude no larger than 0.2 N. What should it return?",
+        "options": [
+          "Converged, because the updates are small.",
+          "Iteration limit reached, with the final residual.",
+          "Converged, because −0.8 is below 0.2."
+        ]
+      },
+      {
+        "prompt": "A correction loop starts with a residual of +48 N. Every completed update multiplies that signed residual by −0.5 exactly. How many updates are needed before its magnitude first reaches 1.5 N or less?",
+        "unit": "",
+        "label": "Updates"
+      }
+    ]
+  },
+  {
+    "course": "computing",
+    "week": "10",
+    "anchor": 2,
+    "edition": "91cb8dfe9436",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A continuous position residual is negative at 0 mm and positive at 8 mm. Its midpoint value is also positive. Which conclusion is justified after this one check?",
+        "options": [
+          "The interval 0 to 4 mm contains a zero.",
+          "The interval 4 to 8 mm contains no zero.",
+          "Exactly one zero lies between 0 and 8 mm."
+        ]
+      },
+      {
+        "prompt": "A calibration routine starts with a 12 mm wide sign-changing interval for a continuous residual. Each update halves the width and keeps a bracket. No midpoint is an exact root. How many completed updates guarantee that the midpoint of the remaining bracket is within 0.05 mm of some root?",
+        "unit": "",
+        "label": "Updates"
+      }
+    ]
+  },
+  {
+    "course": "linear",
+    "week": "05",
+    "anchor": 2,
+    "edition": "f33efc8d47cd",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A linear instrument maps six adjustable inputs to five readings. Its matrix has rank four. How many independent input directions can be varied without changing any reading?",
+        "options": [
+          "One",
+          "Four",
+          "Two"
+        ]
+      },
+      {
+        "prompt": "A homogeneous calibration has ten unknown coefficients. Six independent linear constraints are already enforced. Two more rows are added, one a sum of existing rows and the other independent of the original six. How many free coefficients remain?",
+        "unit": "",
+        "label": "Free coefficients"
+      }
+    ]
+  },
+  {
+    "course": "linear",
+    "week": "08",
+    "anchor": 3,
+    "edition": "8b7644bf9526",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A measured point (5, 4, 2) mm should lie on the plane x + 2y + 2z = 8 with coordinates in millimeters. What is the smallest Euclidean distance to the plane?",
+        "unit": "mm",
+        "label": "Distance"
+      },
+      {
+        "prompt": "An engineer orthogonally projects a point outside a plane onto it. A colleague writes the identical plane equation multiplied throughout by −7 and projects the same point. What changes?",
+        "options": [
+          "Both the projected point and the distance.",
+          "The distance becomes seven times as large.",
+          "The normal reverses, but the point and distance stay fixed."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "linear",
+    "week": "12",
+    "anchor": 1,
+    "edition": "1ca4ae5cfecf",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A test rig has normalized energy E = 6x² − 8xy + 5y². Write it as qᵀSq with q = (x, y) and S symmetric. What is the entry in row 1, column 2?",
+        "unit": "",
+        "label": "Off-diagonal entry"
+      },
+      {
+        "prompt": "A normalized elastic energy is E = 4x² + 4xy + y². What does the model predict away from the origin?",
+        "options": [
+          "Positive energy for every nonzero displacement.",
+          "A negative-energy direction exists.",
+          "Zero energy on one nonzero direction, positive off that line."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "statics",
+    "week": "04",
+    "anchor": 4,
+    "edition": "2ada00f029c6",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A light horizontal rail has a bolted pin at x = 0 and a roller beneath it at x = 0.75 m. A downward 300 N load acts at x = 1.00 m. In static equilibrium what vertical force does the pin exert on the rail? Take upward positive.",
+        "unit": "N",
+        "label": "Pin reaction"
+      },
+      {
+        "prompt": "A rigid plank rests freely on two narrow pads beneath it. After including its own weight, the combined downward load acts strictly to the left of both pads. No other support or couple acts. Can both contacts sustain a static rest?",
+        "options": [
+          "Yes, with greater compression at the right pad.",
+          "No, the right pad would have to pull down.",
+          "Yes, if the right reaction is exactly zero."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "diffeq",
+    "week": "07",
+    "anchor": 4,
+    "edition": "b084e61a9601",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A normalized causal system is initially at rest and has an impulse response supported on ages from 0 to 3. Its input is supported on times from 2 to 4. At observation time 5, which input times can contribute to the output integral?",
+        "options": [
+          "0 to 3",
+          "2 to 4",
+          "3 to 5"
+        ]
+      },
+      {
+        "prompt": "A normalized system starts at rest. Its impulse response is h(t) = exp(−t) for t ≥ 0 and zero earlier. The input equals 2 on [0, 1] and zero elsewhere. Find the output at t = 3.",
+        "unit": "",
+        "label": "Output"
+      }
+    ]
+  },
+  {
+    "course": "dynamics",
+    "week": "10",
+    "anchor": 4,
+    "edition": "4b57e99b1c4b",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A wheel center moves right at 2 m/s above a stationary level floor. Clockwise spin makes the lowest point move left at 3 m/s relative to the center. Contact is sliding. Which way does kinetic friction act on the wheel?",
+        "options": [
+          "Right",
+          "Left",
+          "Neither direction because the wheel is rotating"
+        ]
+      },
+      {
+        "prompt": "A circular roller of radius 0.15 m has center velocity +0.60 m/s and angular velocity −8 rad/s, counterclockwise positive. The belt beneath it moves at −0.20 m/s. Find the signed velocity of the bottom roller surface relative to the belt. Right is positive.",
+        "unit": "m/s",
+        "label": "Slip velocity"
+      }
+    ]
+  },
+  {
+    "course": "thermo",
+    "week": "03",
+    "anchor": 4,
+    "edition": "5bda530f7f68",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "Two equal masses of the same ideal gas go from 300 to 500 K along different paths. One expands against a piston and the other remains at fixed volume. Heat capacities vary with temperature. Which change is necessarily the same?",
+        "options": [
+          "Heat transfer",
+          "Boundary work",
+          "Internal energy"
+        ]
+      },
+      {
+        "prompt": "A fixed-composition ideal gas cools from 600 to 400 K. Its specific heat at constant volume in kJ/(kg·K) is 0.60 + 0.0004T with T in kelvin. Find final minus initial specific internal energy.",
+        "unit": "kJ/kg",
+        "label": "Specific energy change"
+      }
+    ]
+  },
+  {
+    "course": "circuits",
+    "week": "05",
+    "anchor": 3,
+    "edition": "632ed390a337",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "An ideal capacitor and an ideal inductor are in a switched network. Both values are positive and constant. Capacitor current and inductor voltage stay bounded at switching. Which pair must be continuous?",
+        "options": [
+          "Capacitor current and inductor voltage",
+          "Capacitor voltage and inductor current",
+          "The two element powers"
+        ]
+      },
+      {
+        "prompt": "Immediately before a switch moves, an ideal 2 µF capacitor has its upper plate at 7 V relative to the grounded lower plate. The upper plate is then connected only through 3 kΩ to an ideal 1 V source referenced to ground. What is the initial current, positive from the source toward the capacitor?",
+        "unit": "mA",
+        "label": "Initial current"
+      }
+    ]
+  },
+  {
+    "course": "statistics",
+    "week": "05",
+    "anchor": 3,
+    "edition": "bd8fb6dab6e9",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "Two simultaneous sensor readings include the same unknown random zero drift plus independent zero-mean noise. Drift has positive variance and is independent of both noises. What happens when the second reading is subtracted from the first?",
+        "options": [
+          "The common drift cancels, leaving the two noise contributions.",
+          "The common drift variance doubles.",
+          "Both independent noises cancel with the drift."
+        ]
+      },
+      {
+        "prompt": "Two length readings X and Y have standard deviations 5 and 3 µm, with correlation 0.60. Find the standard deviation of the clearance X − Y.",
+        "unit": "µm",
+        "label": "Clearance standard deviation"
+      }
+    ]
+  },
+  {
+    "course": "statistics",
+    "week": "07",
+    "anchor": 3,
+    "edition": "2fae8ad2a4c3",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "For an unbiased normal measurement process with known variance, a team repeatedly collects independent samples of a fixed size and constructs ordinary two-sided 95% confidence intervals for the mean. What receives 95% coverage under that model?",
+        "options": [
+          "Individual readings from the next sample",
+          "The observed interval’s fixed endpoints after data collection",
+          "The fixed population mean across repetitions of the procedure"
+        ]
+      },
+      {
+        "prompt": "A gauge’s independent readings are normal with known standard deviation 12 µm. For a two-sided 95% confidence interval for the mean, use the specified multiplier 1.96. What smallest integer sample size gives a half-width no greater than 3 µm?",
+        "unit": "",
+        "label": "Sample size"
+      }
+    ]
+  },
+  {
+    "course": "manufacture",
+    "week": "14",
+    "anchor": 3,
+    "edition": "7c18e2428248",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A trial claims a defect-rate bound for all carriers from two cavities. Every tested part came from the first cavity, and none failed. The second cavity uses different tooling. What is the strongest supported interpretation?",
+        "options": [
+          "The result concerns the sampled cavity under its tested conditions.",
+          "Zero observed defects establishes zero defect probability in both cavities.",
+          "The second cavity inherits the same bound because the drawing is shared."
+        ]
+      },
+      {
+        "prompt": "A qualification plan checks independent representative carriers with perfect inspection and constant defect probability p. It accepts a trial only with zero defects. If p were 0.03, what is the smallest sample count making the probability of zero defects no more than 0.05?",
+        "unit": "",
+        "label": "Sample count"
+      }
+    ]
+  },
+  {
+    "course": "mechatronics",
+    "week": "12",
+    "anchor": 1,
+    "edition": "d337c04c8ded",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A homing simulation latches the encoder count at an index. The carriage travels another 0.40 mm before stopping. Which record should establish the count associated with the nominal index position?",
+        "options": [
+          "The count latched at the index edge",
+          "The first count after the carriage stops",
+          "The average of captured and stopped counts"
+        ]
+      },
+      {
+        "prompt": "An ideal index is located at x = −1.20 mm. An unwrapped encoder increases by one count for each +4 μm of travel. The stage stops at count 8260 with calibrated x = −0.52 mm. What count must have been captured at the index?",
+        "unit": "",
+        "label": "Captured count"
+      }
+    ]
+  },
+  {
+    "course": "practice",
+    "week": "14",
+    "anchor": 4,
+    "edition": "4f6af8d700cf",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A qualified upgrade costs USD 7700 now. For exactly two years it saves USD 5 per accepted part but adds USD 170 of maintenance at each year-end. Annual accepted output is the same in both years, with savings credited at year-end. At 10% effective annual discounting, what smallest whole annual output gives nonnegative net present worth?",
+        "unit": "",
+        "label": "Accepted parts per year"
+      },
+      {
+        "prompt": "Two analysts reproduce the same positive present worth for a fixture. Both use the same contested estimate of accepted output. Which next test addresses the remaining decision uncertainty most directly?",
+        "options": [
+          "Find the output that makes net worth zero and compare with independent demand evidence.",
+          "Repeat the arithmetic with more decimal places using the same output forecast.",
+          "Average the two matching present-worth estimates and retain the existing forecast."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "capstone1",
+    "week": "02",
+    "anchor": 1,
+    "edition": "e029252242c0",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A requirement specifies one sample at each equal-width cell center, with the complete 80 mm strip covered by 800 cells. Which pair gives the first and last sample positions measured from the left edge?",
+        "options": [
+          "0.05 and 79.95 mm",
+          "0 and 80 mm",
+          "0.10 and 80 mm"
+        ]
+      },
+      {
+        "prompt": "Across a 286 mm inspection strip, the specification now places one sample at each boundary and equally spaced samples between. The largest permitted center-to-center gap is 0.12 mm. What minimum total number of samples covers both endpoints?",
+        "unit": "",
+        "label": "Total samples"
+      }
+    ]
+  },
+  {
+    "course": "capstone1",
+    "week": "13",
+    "anchor": 1,
+    "edition": "ac190496f5d5",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A verification matrix crosses four chart positions, three ambient conditions and two scan directions. Each combination needs three new complete runs after the design is frozen. One earlier exploratory run per combination was used to select a correction and is already logged. How many additional complete runs does the plan require?",
+        "unit": "",
+        "label": "New runs"
+      },
+      {
+        "prompt": "A team leaves an entire chart out of coefficient fitting, then compares eight correction formulas on that chart and publishes the lowest error as independent confirmation. What did the chart actually supply?",
+        "options": [
+          "Independent confirmation because coefficients used other charts",
+          "Selection evidence for the chosen formula",
+          "No usable evidence because it was viewed more than once"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "robotics",
+    "week": "10",
+    "anchor": 2,
+    "edition": "78ca4999d4dc",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A joint follows q(s) = 3s² − s radians with dimensionless path progress s. At s = 0.50, progress rate is 0.80 s⁻¹ and progress acceleration is −1.0 s⁻². Find the signed joint acceleration.",
+        "unit": "rad/s²",
+        "label": "Joint acceleration"
+      },
+      {
+        "prompt": "A joint path has positive second derivative with respect to progress at a point where its first derivative is zero. Progress speed there is nonzero and progress acceleration is finite. What is the joint acceleration at this point?",
+        "options": [
+          "Positive, even though joint velocity is zero",
+          "Zero because joint velocity is zero",
+          "Its sign must equal the sign of progress acceleration"
+        ]
+      }
+    ]
+  },
+  {
+    "course": "aero",
+    "week": "13",
+    "anchor": 3,
+    "edition": "25a13ba6cad0",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A fixed-control classroom model has nose-up moment coefficient +0.018 at 1° incidence and −0.030 at 5°. Assume a linear relation across this interval. Find the incidence at zero pitching moment.",
+        "unit": "°",
+        "label": "Zero-moment incidence"
+      },
+      {
+        "prompt": "An ideal model is trimmed with controls fixed. A small increase in incidence produces a positive nose-up pitching moment about its center of gravity. What does this establish locally?",
+        "options": [
+          "The motion must be dynamically damped.",
+          "The static pitching tendency is destabilizing.",
+          "The original point was never trimmed."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "fracture",
+    "week": "06",
+    "anchor": 4,
+    "edition": "140d8010cee7",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "An illustrative Miner model uses fixed lives for two load levels. A test repeats exactly the same cycle counts but moves every high cycle to the beginning. What does agreement in the calculated damage sum demonstrate?",
+        "options": [
+          "Only that this calculation ignores the order.",
+          "Actual initiation life is unchanged.",
+          "The highest load must dominate the damage."
+        ]
+      },
+      {
+        "prompt": "A laboratory damage index is already 0.31. Each repeated block contains 80 cycles with reference life 4000 cycles and 450 cycles with reference life 15000 cycles. Using a fixed linear sum, how many further whole blocks can finish with calculated index at most 1.00?",
+        "unit": "",
+        "label": "Whole blocks"
+      }
+    ]
+  },
+  {
+    "course": "fracture",
+    "week": "09",
+    "anchor": 1,
+    "edition": "b1a0afb8528e",
+    "reason": "The revised practice pair uses a different application to distinguish recall of a method from recognition of an earlier problem.",
+    "checks": [
+      {
+        "prompt": "A classroom sliding-wear model uses V = kWs/H with dimensionless k = 2 × 10⁻⁵, normal force 150 N, sliding distance 800 m and hardness 1.2 GPa. Assume uniform removal over a fixed 250 mm² footprint. Find the predicted mean depth.",
+        "unit": "μm",
+        "label": "Mean depth"
+      },
+      {
+        "prompt": "A track study reports a fixed total loss volume and a clearly identified affected area. Depths are measured along a common normal. One groove appears deeper than the rest. What follows from dividing volume by that area?",
+        "options": [
+          "The maximum groove depth is determined.",
+          "The mean depth over that area is determined.",
+          "The minimum local depth is determined."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "capstone2",
+    "week": "01",
+    "anchor": 4,
+    "edition": "5f5b4ab53241",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A scan run names the software and mount but omits which of two incompatible distortion maps was active. The raw image survives. Which action can support a registration claim for a known map without rewriting the history of that run?",
+        "options": [
+          "Label the run with the newer map because it is preferred now.",
+          "Use the map that gives the smaller error and call it the original.",
+          "Retain the unknown setting and issue a separate traceable reduction."
+        ]
+      },
+      {
+        "prompt": "An archive build has 48 verification cases. A firmware revision affects 19 and a camera change affects 14. Eight cases appear on both lists. If the lists are complete, how many cases fall outside this combined change scope?",
+        "unit": "",
+        "label": "Unaffected cases"
+      }
+    ]
+  },
+  {
+    "course": "capstone2",
+    "week": "03",
+    "anchor": 1,
+    "edition": "21036b103910",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A receiver must store exactly the integer row identities 0 through 999 once each, in ascending order. The file length and first and last identities match. Which test is sufficient for that identity and order requirement?",
+        "options": [
+          "Verify the sum of all stored row identities.",
+          "Compare each row’s decoded identity to its zero-based position.",
+          "Sample ten central rows and verify their identities."
+        ]
+      },
+      {
+        "prompt": "A test file contains 2400 rows, each labeled with a valid identity from a required set of 2400. Exactly four distinct identities occur twice and one other occurs three times. All other observed identities occur once. How many required identities are missing?",
+        "unit": "",
+        "label": "Missing identities"
+      }
+    ]
+  },
+  {
+    "course": "capstone2",
+    "week": "07",
+    "anchor": 3,
+    "edition": "a9de0527aada",
+    "reason": "The revised exercise requires an exact count and checks the unit of the item being counted.",
+    "checks": [
+      {
+        "prompt": "A rehearsal completes 48 runs. The reference passes before run 1 and immediately after runs 12 and 24. It fails immediately after run 36. A documented restoration and passing check precede run 37, and the final reference passes after run 48. The rule quarantines every run between the last good check and the failed check. How many runs remain outside quarantine?",
+        "unit": "",
+        "label": "Runs outside quarantine"
+      },
+      {
+        "prompt": "A calibration check after a qualification block fails. No evidence locates the onset of drift inside the block. Recalibration restores agreement before the next block. Which treatment preserves the integrity of the earlier evidence?",
+        "options": [
+          "Apply the final observed error uniformly to the whole earlier block.",
+          "Accept the earlier block because the next calibration passes.",
+          "Flag the affected block and plan independent resolution."
+        ]
+      }
+    ]
   }
 ]

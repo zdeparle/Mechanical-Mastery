@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -73,13 +74,13 @@ export default [
           text("Take the absolute value of the residual. The remaining imbalance is 0.8 N, four times the allowed magnitude."),
           text("Return the estimate with an explicit failure status. A small step alone does not certify the load balance."),
         ], "A sign reversal of the same residual would leave the verdict unchanged."),
-      numerical("A correction loop starts with a residual of +48 N. Every completed update multiplies that signed residual by −0.5 exactly. How many updates are needed before its magnitude first reaches 1.5 N or less?",
+      discrete(numerical("A correction loop starts with a residual of +48 N. Every completed update multiplies that signed residual by −0.5 exactly. How many updates are needed before its magnitude first reaches 1.5 N or less?",
         "Updates", "", 5, .001,
         "Count the initial residual as update zero.", [
           text("The magnitude after n updates is 48 divided by 2ⁿ. Alternating signs do not alter the stopping condition."),
           text("The ratio 48/1.5 is 32 = 2⁵. Five updates reach −1.5 N, which qualifies."),
         ], "At four updates the residual is still +3 N.",
-        [[1, "After one update −24 N is numerically below +1.5 N but its magnitude is far too large."]]),
+        [[1, "After one update −24 N is numerically below +1.5 N but its magnitude is far too large."]]),{count:['update','updates','iteration','iterations']}),
     ]
   },
   {
@@ -193,13 +194,13 @@ export default [
           text("Retain the negative left endpoint and the positive midpoint. Continuity gives at least one zero between them."),
           text("This update reduces the bracket while leaving the number of other roots unresolved."),
         ], "A residual proportional to (x − 2)(x − 5)(x − 7) has these signs and three roots."),
-      numerical("A calibration routine starts with a 12 mm wide sign-changing interval for a continuous residual. Each update halves the width and keeps a bracket. No midpoint is an exact root. How many completed updates guarantee that the midpoint of the remaining bracket is within 0.05 mm of some root?",
+      discrete(numerical("A calibration routine starts with a 12 mm wide sign-changing interval for a continuous residual. Each update halves the width and keeps a bracket. No midpoint is an exact root. How many completed updates guarantee that the midpoint of the remaining bracket is within 0.05 mm of some root?",
         "Updates", "", 7, .001,
         "Midpoint error is bounded by half the retained width.", [
           text("After n updates the largest distance from midpoint to either end is 6/2ⁿ mm."),
           text("After six updates that bound is 0.09375 mm. After seven it is 0.046875 mm, meeting the request."),
         ], "The final full width is 0.09375 mm. A root anywhere in that interval lies close enough to its midpoint.",
-        [[8, "Requiring the full bracket width to fall below 0.05 mm takes one extra update."]]),
+        [[8, "Requiring the full bracket width to fall below 0.05 mm takes one extra update."]]),{count:['update','updates','bisection','bisections','halving','halvings']}),
     ]
   },
   {

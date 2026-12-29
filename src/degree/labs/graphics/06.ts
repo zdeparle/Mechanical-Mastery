@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -39,14 +40,14 @@ export default {
     ],'An indicated difference of 16 μm leaves one micrometer of reserve at both tolerance boundaries.',[
       [8,'This is the drawing width before reserving any uncertainty margin.']
     ]),
-    num('How many complete kits can be guaranteed if you can reassign pins without duplication?',
+    discrete(num('How many complete kits can be guaranteed if you can reassign pins without duplication?',
       'Maximum guaranteed pair count','',6,0.01,
       'Sort pins by diameter independently of their intake rows, then test the resulting differences.',[
       t('The ascending pin deviations are 4, 10, 15, 20, 27 and 33 μm. Match them to ascending bores.'),
       t('All six resulting differences equal 16 μm. Their full error intervals are 13 to 19 μm, within the specified range.'),
     ],'A seventh pair would require another bore and pin. A feasible assignment using all six proves the maximum.',[
       [0,'None of the intake pairings clears the guarded band. The supplier can reorder the pins.']
-    ]),
+    ]),{count:['kit','kits','pair','pairs']}),
     decide('The six kits pass after selection. What can be claimed about service replacement?',[
       ['Match each replacement to its recorded mate.','Only a restricted subset of combinations has been shown to meet the clearance requirement.'],
       ['Approve any of the six pins for any of the bores.','The smallest bore paired with the largest pin can interfere.'],

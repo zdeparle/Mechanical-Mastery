@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -208,7 +209,7 @@ export default {
       ],
       check:'The orthogonal projection onto the same axis would send (x, y) to (x, 0) and keep the x coordinate unchanged.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'Consider all real polynomials of degree at most six that satisfy p(1) = p(0) = p(−1) and p′(0) = 0. Find the dimension of this polynomial subspace. Count independent scalar restrictions, allowing the common value to vary.',
       label:'Subspace dimension', unit:'', value:4, abs:0,
@@ -223,7 +224,7 @@ export default {
         {text:'The three equations are independent, leaving four free coefficients.',math:String.raw`\dim=7-3=4`},
       ],
       check:'One possible basis is 1, t² − t⁴, t⁴ − t⁶ and t³ − t⁵. Each satisfies the constraints and no nontrivial combination vanishes.',
-    }},
+    },{count:['dimension','dimensions']})},
     {week:'09',task:{
       kind:'number',
       prompt:'A least-squares model has the reduced factorization A = QR below with orthonormal columns in Q. For b = (4, −2, 5)ᵀ, find the first fitted coefficient. Use both entries of Qᵀb and solve the triangular system.',

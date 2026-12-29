@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
@@ -41,7 +42,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'What is the smallest code that justifies switching on for every allowed analog error?',
       'First on code',
       '',
@@ -61,8 +62,8 @@ export default {
           'This uses the bin edge directly. A positive input error can push a lower true signal into code 130.',
         ],
       ],
-    ),
-    num(
+    ),{count:['code','codes']}),
+    discrete(num(
       'What is the largest code that justifies switching off?',
       'Last off code',
       '',
@@ -82,8 +83,8 @@ export default {
           'The full bin width matters at the upper endpoint. A bounded error can place a signal above 1260 mV in code 125.',
         ],
       ],
-    ),
-    num(
+    ),{count:['code','codes']}),
+    discrete(num(
       'Replay all samples from the off state. How many changes of indicator state occur?',
       'State changes',
       '',
@@ -100,7 +101,7 @@ export default {
       ],
       'Each on transition is followed by an off transition, so the final state matches the start.',
       [[7, 'An off command at sample 1 leaves an already off indicator unchanged.']],
-    ),
+    ),{count:['change','changes','state changes','transition','transitions']}),
     decide(
       'What decision follows after comparing the codes with the reserved reference voltages?',
       [

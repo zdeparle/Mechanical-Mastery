@@ -65,7 +65,9 @@ verify('Physics II',c,[
 verify('Physics II',d,[
  C(1,'On the positive half axis near zero the first term grows while the term subtracted decreases. The derivative has two positive contributions.'),
  N(-ddt(t=>200*.002*(.30+.50*t)*cos(PI/3+4*t))),
- N(R(n=>6.4e-9-1.6e-19*n-(-1.6e-9+1.6e-19*n),0,1e11)),
+ // In units of 10⁻²⁰ C, each transferred electron reduces the
+ // charge difference by twice 16. Solve the integer balance directly.
+ N((640_000_000_000+160_000_000_000)/(2*16)),
  N(R(C=>hypot(30,40-1e6/(500*C))-50,10,40)),
  C(3,'For equal incident power, absorbed momentum per unit time is P/c. The reflected momentum changes direction and transfers twice that amount.'),
  N(I(r=>6e-6*r/.040*2*PI*r,0,.020)/(eps*2*PI*.020)),

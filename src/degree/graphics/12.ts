@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,7 +36,7 @@ export default {
       'The corrected definition should let the maker and inspector identify the same boundaries.')
   ],
   practice:[
-    num('A bracket uses four identical bushings. A lot has 26 brackets, six extra bushings are required and 17 usable bushings of the correct revision are in stock. Assume no scrap. How many more must be obtained?','Additional bushings','',93,0,'Multiply the per-assembly count before adding spares.',[t('Demand is 4 × 26 + 6 = 110 bushings. Subtract 17 to get 93.')],'The final available count after procurement should be 110.'),
+    discrete(num('A bracket uses four identical bushings. A lot has 26 brackets, six extra bushings are required and 17 usable bushings of the correct revision are in stock. Assume no scrap. How many more must be obtained?','Additional bushings','',93,0,'Multiply the per-assembly count before adding spares.',[t('Demand is 4 × 26 + 6 = 110 bushings. Subtract 17 to get 93.')],'The final available count after procurement should be 110.'),{count:['bushing','bushings']}),
     decide('A shared model saved yesterday disagrees with a signed drawing released last week. Neither record states which governs and the release package is unavailable. What is the defensible next action?',[
       ['Select the dimension with the latest save date.','A recent save may be an unfinished edit.'],['Use the midpoint of the conflicting dimensions.','That invents a third definition.'],['Request a decision from the release authority.','This preserves the evidence and prevents an unsupported production choice.']],2,'Look for authority and applicability.',[t('Log both identifiers, revisions, conflicting values and the affected work. Resume from the approved definition.')],'A timestamp can help locate a change without proving its authority.'),
     num('A mounting slot is revised to 22.15 ± 0.03 mm. The largest permitted tab is 22.08 mm. Find the new worst width gap.','Minimum gap','mm',.04,.00001,'Use the smallest slot at the new revision.',[t('The lower slot limit is 22.12 mm. Subtract 22.08 mm to obtain 0.04 mm.')],'If centered, a tab at these limits has 0.02 mm on each side.'),

@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
@@ -73,7 +74,7 @@ export default {
       'Adding 5% twice counts a pair of simultaneous alarms twice.',
       [[10, 'Remove the overlap of two independent 5% events.']],
     ),
-    num(
+    discrete(num(
       'How many independent parts are needed in one future screen to meet the 80% detection goal? Give the smallest whole number.',
       'Parts',
       '',
@@ -86,7 +87,7 @@ export default {
       ],
       'For 13 parts the standardized separation is only 2.404, below 2.487.',
       [[13, 'Rounding down leaves detection probability below the design requirement.']],
-    ),
+    ),{count:['part','parts','specimen','specimens']}),
     decide(
       'What conclusion is supported after examining sample B?',
       [

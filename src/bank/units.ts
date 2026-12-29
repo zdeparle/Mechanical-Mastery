@@ -37,6 +37,12 @@ function add(dimension: string, ...groups: [number, string, number?][]) {
     }
   }
 }
+// Logarithmic acidity and the fictional currency of teaching problems.
+add('acidity',[1,'pH'])
+add('teaching cost',[1,'cost units|cost unit'])
+add('teaching cost per part',[1,'cost units/part|cost units per part|cost unit/part'])
+add('teaching cost per year',[1,'cost units/year|cost units per year|cost units/yr'])
+add('credits per part',[1,'credits/part|credits per part|credit/part|credits|credit'])
 // Course cash flows use a fixed currency. No exchange rates are implied.
 add('US currency',[1,'USD|US dollar|US dollars|dollar|dollars|$|US$'],[.01,'cent|cents|¢'])
 add('annual cash flow',[1,'USD/yr|USD/year|USD per year|$/yr|$/year|$ per year|dollars per year'],[.01,'cents/yr|cents/year|cents per year|¢/yr'])
@@ -478,6 +484,7 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   if (!target) throw new RangeError('Unknown requested unit ' + unit)
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
+  if((target.dimension==='teaching cost per year'||target.dimension==='teaching cost per part')&&from?.dimension==='teaching cost')from=target
   if(target.dimension==='length slope'&&from?.dimension==='ratio'&&['m/m','mm/mm','ratio','%','percent'].includes(normalize(suffix)))
     from={...from,dimension:target.dimension}
   if(target.dimension==='voltage gain'&&from?.dimension==='ratio'&&['ratio','%','percent'].includes(suffix))

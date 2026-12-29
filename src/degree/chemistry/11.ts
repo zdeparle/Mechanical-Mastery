@@ -35,10 +35,10 @@ export default {
       'The positive and negative charge amounts balance.')
   ],
   practice:[
-    num('A dilute aqueous solution has hydronium activity 2.50 × 10⁻⁴. Find pH.','pH','',-Math.log10(2.5e-4),.003,'Use a base-ten logarithm.',[
+    num('A dilute aqueous solution has hydronium activity 2.50 × 10⁻⁴. Find pH.','pH','pH',-Math.log10(2.5e-4),.003,'Use a base-ten logarithm.',[
       t('The negative logarithm gives 4 − log₁₀(2.5) = 3.602.')],
       'An activity between 10⁻⁴ and 10⁻³ corresponds to pH between 3 and 4.'),
-    num('A buffer has pKa = 5.00 and equilibrium conjugate-base to acid activity ratio 4.00. Find pH.','pH','',5+Math.log10(4),.003,'Add the log of the ratio to pKa.',[
+    num('A buffer has pKa = 5.00 and equilibrium conjugate-base to acid activity ratio 4.00. Find pH.','pH','pH',5+Math.log10(4),.003,'Add the log of the ratio to pKa.',[
       t('The ratio contributes log₁₀4 = 0.602, giving pH 5.602.')],
       'A base-rich buffer has pH above pKa in this model.'),
     decide('Immediately after mixing, a salt has Qsp greater than Ksp. Use a closed ideal solution at fixed temperature and volume, with no competing reactions. Which conclusion is warranted?',[

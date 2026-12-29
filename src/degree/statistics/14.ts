@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -223,7 +224,7 @@ print(effect(a), effect(b), effect(ab))`,
       check:
         'Adding a constant to one coefficient and subtracting it from the other leaves every fitted value unchanged on this fraction.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Residual degrees of freedom',
       unit: '',
@@ -245,7 +246,7 @@ print(effect(a), effect(b), effect(ab))`,
         },
       ],
       check: 'The formula (4 − 1)(4 − 1) gives the same result.',
-    },
+    },{count:['degree of freedom','degrees of freedom','DOF','df']}),
   ],
   assignment: {
     title: 'Recommend a surface finish trial for confirmation',

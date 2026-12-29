@@ -1,0 +1,19 @@
+// Generated reading pointers for this course’s review sheet.
+import notes from '../solids'
+import {withReadings} from '../schema'
+export default withReadings(notes,[
+  {"lesson":"Section loads and stress","title":"University of Illinois, stress and inclined planes","url":"https://mechref.engr.illinois.edu/sol/stress.html","lookFor":"Relate a traction on an inclined plane to force equilibrium and the area of that plane."},
+  {"lesson":"Strain and elastic response","title":"University of Illinois, strain measurement","url":"https://mechref.engr.illinois.edu/sol/strain.html","lookFor":"Compare strains measured over a finite gauge with local displacement gradients."},
+  {"lesson":"Axial deformation and thermal strain","title":"University of Illinois, axial loading and thermal effects","url":"https://mechref.engr.illinois.edu/sol/axial.html","lookFor":"Look for the compatibility step that connects expansion, restraint and force."},
+  {"lesson":"Compatibility and indeterminate bars","title":"MIT 2.001, force, deformation and indeterminacy","url":"https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec7/","lookFor":"Identify the missing displacement relation in a statically redundant structure."},
+  {"lesson":"Circular shafts in torsion","title":"University of Illinois, shear stress and strain in torsion","url":"https://mechref.engr.illinois.edu/sol/torsion.html","lookFor":"Compare a torque diagram with the accumulated angle from the same loads."},
+  {"lesson":"Flexure and composite sections","title":"University of Illinois, beams in bending","url":"https://mechref.engr.illinois.edu/sol/bending.html","lookFor":"Work through the neutral axis and transformed properties of a composite in bending."},
+  {"lesson":"Transverse shear and shear flow","title":"University of Illinois, transverse shear and built-up members","url":"https://mechref.engr.illinois.edu/sol/transverse.html","lookFor":"Locate the area used in Q and distinguish separate seams from rows sharing one seam."},
+  {"lesson":"Beam curvature, slope and deflection","title":"MIT 2.001, moment and curvature","url":"https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec19/","lookFor":"Identify the curvature sign produced by a positive sagging moment."},
+  {"lesson":"Energy methods and redundant supports","title":"MIT 2.001, energy methods","url":"https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec24/","lookFor":"Watch how a trial force selects a displacement through a partial derivative."},
+  {"lesson":"Stress transformation and principal planes","title":"MIT 3.11, tensor transformations","url":"https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_trans/","lookFor":"Recover the angle factors by multiplying a stress matrix by rotated basis vectors."},
+  {"lesson":"Strain transformation and rosettes","title":"MIT 2.001, stress and strain transformations","url":"https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec16/","lookFor":"Compare rotation of a strain tensor with the stress transformation."},
+  {"lesson":"Combined loads and thin pressure vessels","title":"MIT 3.11, pressure vessels","url":"https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_pv/","lookFor":"Follow the two pressure cuts and find the axial force path assumed by each."},
+  {"lesson":"Yielding, fracture and repeated loads","title":"MIT 3.11, yield and plastic flow","url":"https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/resources/mit3_11f99_yield/","lookFor":"Compare the stress combinations used to predict the onset of plastic flow."},
+  {"lesson":"Elastic buckling and column limits","title":"University of Illinois, elastic buckling","url":"https://mechref.engr.illinois.edu/sol/buckling.html","lookFor":"Compare effective length factors and the role of slenderness in elastic buckling."},
+])

@@ -2,6 +2,9 @@ import katex from 'katex'
 import type {Entry} from '../src/degree/entry/types'
 import type {Tutorial,Fork} from '../src/degree/tutorial/schema'
 import type {Guide} from '../src/degree/writing/record'
+import {reviews} from '../src/degree/reviews'
+import type {ReviewPage} from '../src/degree/review/schema'
+import {sheetPath} from '../src/degree/review/plan'
 import {recallSets} from '../src/degree/returns'
 import {entryPath} from '../src/degree/entry/record'
 import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
@@ -18,7 +21,7 @@ import {displayed} from '../src/degree/choices'
 import {weeks} from '../src/degree/editions'
 import type {Step,Week} from '../src/degree/types'
 import type {WeekEntry} from '../src/degree/mark'
-import {studyNumber} from '../src/degree/mark'
+import {studyNumber,answerGuide} from '../src/degree/mark'
 
 /** No application state, account data, exam prompts or assessment keys are
  * read while generating public study pages. Practice reviews open on demand. */
@@ -53,6 +56,7 @@ export function CourseReading({course:c,rows}:{course:Course,rows:WeekEntry[]}){
     <a href="/courses">All courses</a>
     <p className="mini">Term {c.term}</p><h1>{c.title}</h1><p className="lead">{c.question}</p>
     <a href={entryPath(c.id)}>Check prerequisites</a>
+    {reviews.some(r=>r.course===c.id)&&<a href={sheetPath(c.id)}>Study sheet</a>}
     {isDesign(c.id)&&<a href={scanner}>Senior design notebook</a>}
     {!!c.prerequisites.length&&<p>Earlier study · {c.prerequisites.map(k=>findCourse(k)!.title).join(' · ')}</p>}
     {rows.map(r=><div key={r.id} className="stack-tight head-rule">
@@ -121,6 +125,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,u
       {tutorial&&<a href={'#guide-'+tutorial.example}>Try example {tutorial.example} step by step</a>}
       <a href="#problems">Problem set</a>
       <CaseLink course={course.id} week={w.id}/>
+      {reviews.some(r=>r.course===course.id)&&<a href={sheetPath(course.id,w.id)}>Study sheet · Week {w.id}</a>}
       <a href="#assignment">Take-home assignment</a><a href="#readings">Further reading</a>
     </nav>
     <section className="stack head-rule">
@@ -145,7 +150,7 @@ export function WeekReading({course,unit:w,next,guide,tutorial}:{course:Course,u
       {w.practice.map((q,i)=><section className="head-rule stack" key={i} id={'problem-'+(i+1)}>
         <h3>Problem {i+1}</h3><p>{q.prompt}</p>
         {q.math&&<Formula value={q.math}/>}
-        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
         <details><summary>Hint</summary><p>{q.hint}</p></details>
         <details><summary>Show solution</summary>
           <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
@@ -206,7 +211,7 @@ function ReadingTrial({row,lab,n}:{row:InvestigationEntry,lab:Investigation,n:nu
       {released.map(({task:q,n:i})=>q&&<section className="head-rule stack" key={i} id={initial?'problem-'+i:undefined}>
         <h3>Problem {i}</h3><p>{q.prompt}</p>
         {q.math&&<Formula value={q.math}/>}
-        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
+        {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:<ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
         <details><summary>Hint</summary><p>{q.hint}</p></details>
         <details><summary>Show solution</summary>
           <p><b>{q.kind==='number'?studyNumber(q.value)+' '+q.unit:q.options[q.correct].text}</b></p>
@@ -277,7 +282,7 @@ export function ExtendedReading({course,row,problem:p}:{course:Course,row:CaseEn
           <h3>{code}{i+1} · {q.kind==='number'?q.label:'Decision'}</h3>
           <p>{q.prompt}</p>
           {q.math&&<Formula value={q.math}/>}
-          {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''}</p>:
+          {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:
             <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
           <details><summary>Hint</summary><p>{q.hint}</p></details>
         </section>)}
@@ -334,7 +339,7 @@ function EntryProblem({q}:{q:Entry['checks'][number]}){
   return <div className="stack">
     <p>{q.prompt}</p>
     {q.math&&<Formula value={q.math}/>}
-    {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · Tolerance ±{studyNumber(q.abs,6)}{q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''}</p>:
+    {q.kind==='number'?<p>{q.label}{q.unit?' ('+q.unit+')':''} · {answerGuide(q)}</p>:
       <ol type="A">{displayed(q).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>}
     <details><summary>Get a hint</summary><p>{q.hint}</p></details>
     <details><summary>Show solution</summary>
@@ -394,4 +399,34 @@ export function RecallReading(){
       </details>)}
     </section>
   </>
+}
+
+export function SheetReading({course,pages}:{course:Course,pages:ReviewPage[]}){
+  return <article className="flow degree static-course">
+    <header className="stack">
+      <a href={href(course.id)}>Course syllabus</a>
+      <p className="mini">Study sheet / Term {course.term}</p>
+      <h1>{course.title}</h1>
+      <p>Work from memory, then check the reasoning and its assumptions. Use weeks 01–07 for the midterm. Close the sheet before taking an exam.</p>
+    </header>
+    <nav className="actions" aria-label="Jump to a week">
+      {pages.map(({week})=><a key={week} href={'#week-'+week}>Week {week}</a>)}
+    </nav>
+    {pages.map(n=><section className="stack head-rule" id={'week-'+n.week} key={n.week}>
+      <h2>{n.week} · {n.title}</h2>
+      <p>{n.question}</p>
+      <details className="fold">
+        <summary>Show explanation</summary>
+        <div className="stack">
+          <p>{n.answer}</p>
+          {n.math&&<Formula value={n.math}/>}
+          <h3>When it applies</h3><p>{n.conditions}</p>
+          <h3>A check</h3><p>{n.check}</p>
+          <a href={n.reference.url}>{n.reference.title}</a>
+          <p>{n.reference.lookFor}</p>
+        </div>
+      </details>
+      <a href={href(course.id,n.week)}>Week {n.week} · {n.reference.lesson}</a>
+    </section>)}
+  </article>
 }

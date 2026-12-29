@@ -189,7 +189,7 @@ export default [
         "System heat-to-electricity ratio", "", 5/3, .002,
         "Divide total useful heat by total electrical input at the same boundary.", [
           text("The compressor uses 9/3 = 3 kW and the resistance heater uses 6 kW. Together they consume 1800 kW·h."),
-          text("The building receives 3000 kW·h. Its period ratio is 3000/1800 ≈ 1.67."),
+          text("The building receives 3000 kW·h. Its period ratio is 3000/1800 = 5/3 ≈ 1.667."),
         ], "The result lies between unity and three. Backing up six kilowatts of heat takes twice the electricity of running the pump in this case.",
         [[2.2, "This weights the equipment COPs by heat delivered. To combine them, sum the electricity each source actually consumed."]]),
       decide("A site receives equal amounts of heat in two seasons. The heat pump operates at COP 2 in the first and COP 6 in the second. No auxiliary power or other equipment is included. Which single COP gives the same total electricity over both seasons?", [

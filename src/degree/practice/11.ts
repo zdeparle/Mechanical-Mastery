@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -218,7 +219,7 @@ print(assigned)`,
       ],
       check: 'A lower return distance or changed cleaning process could alter v and shift the comparison.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'First qualifying use count',
       unit: '',
@@ -236,7 +237,7 @@ print(assigned)`,
         },
       ],
       check: 'At 11 uses the returnable totals 11.3 and the disposable totals 12.1 kg CO₂-equivalent.',
-    },
+    },{count:['use','uses']}),
   ],
   assignment: {
     title: 'Audit the claimed advantage of a returnable crate',

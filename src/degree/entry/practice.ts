@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -23,11 +24,11 @@ export default [
         [text('Line A accepts 120 × 0.80 = 96 per hour. Line B accepts 108 × 0.90 = 97.2 per hour.'),
          text('The difference favors B by 1.2 parts per hour.')],
         'Over 10 h the expected outputs are 960 and 972 pieces.'),
-      numerical('A first operation accepts 90% of starts. The next accepts 80% of the pieces it receives. Rejected pieces are discarded. How many starts give an expected 540 accepted finished pieces?',
+      discrete(numerical('A first operation accepts 90% of starts. The next accepts 80% of the pieces it receives. Rejected pieces are discarded. How many starts give an expected 540 accepted finished pieces?',
         'Starts', 'count', 750, 0, 'The second yield applies only to pieces that reach it.',
         [text('The expected accepted fraction is 0.90 × 0.80 = 0.72.'),text('Divide 540 by 0.72 to get 750 starts.')],
         'On average 675 reach the second operation and 540 pass it. The realized count can differ.',
-        [[600, '600 starts compensate for the first loss only.'], [675, '675 is the expected count entering the second operation.']])
+        [[600, '600 starts compensate for the first loss only.'], [675, '675 is the expected count entering the second operation.']]),{count:['start','starts','part','parts']})
     ]
   },
   {
@@ -43,11 +44,11 @@ export default [
       ]
     },
     checks: [
-      numerical('One batch can use a setup costing 240 cost units plus 9 per piece, or a setup costing 840 plus 5 per piece. Each setup occurs once and all pieces pass. At what quantity are the two total costs equal?',
+      discrete(numerical('One batch can use a setup costing 240 cost units plus 9 per piece, or a setup costing 840 plus 5 per piece. Each setup occurs once and all pieces pass. At what quantity are the two total costs equal?',
         'Batch quantity', 'count', 150, 0, 'Set the two total cost lines equal. The setup difference must be recovered through the per-piece saving.',
         [text('The larger setup costs 840 − 240 = 600 more.'),text('The saving is 9 − 5 = 4 per piece, so equality occurs at 600/4 = 150 pieces.')],
         'Both routes cost 1590 units at equality. One additional piece would favor the larger setup.',
-        [[210, '840/4 charges the full second setup against a zero first setup.'], [60, '240/4 uses the smaller setup alone instead of the difference in setups.']]),
+        [[210, '840/4 charges the full second setup against a zero first setup.'], [60, '240/4 uses the smaller setup alone instead of the difference in setups.']]),{count:['part','parts','piece','pieces','unit','units']}),
       decide('The same 360-unit setup cost is incurred once for either batch size. Direct cost is 6 units per accepted part. What happens to average cost per part as the batch grows from 60 to 120 accepted parts?',
         [['It falls from 12 to 6.', 'The setup still contributes a positive amount per part at 120 pieces.'],
          ['It stays at 12.', 'The per-part setup allocation falls as quantity rises.'],

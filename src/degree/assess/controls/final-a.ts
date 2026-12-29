@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -202,7 +203,7 @@ export default {
       ],
       check:'The altered gain crossover of the entire loop should be checked before using this phase change as a margin prediction.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'The complete characteristic polynomial of a continuous-time loop is shown. Use a Routh test to find the number of poles in the open right half-plane, including multiplicity. No cancellation or marginal mode is omitted.',
       math:String.raw`p(s)=s^4+2s^3+3s^2+4s+5`,
@@ -217,7 +218,7 @@ export default {
         {text:'The first column changes sign twice. Each change contributes one pole in the open right half-plane.',math:String.raw`(+,+,+,-,+)\quad\Rightarrow\quad N_+=2`},
       ],
       check:'There are no positive real roots because all coefficients are positive. The two unstable poles form a complex conjugate pair.',
-    }},
+    },{count:['pole','poles','root','roots']})},
     {week:'09',task:{
       kind:'number',
       prompt:'A digital PI controller requests v = 3e + I and applies u clipped to [−5, 5]. Its integrator update is given below. At this sample e = 2, I = 1.5 and h = 0.10 s. Compute I at the next sample. Use the present integrator value to compute v and u before updating.',

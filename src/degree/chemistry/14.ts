@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -34,9 +35,9 @@ export default {
       t('Void fraction is 1 − 0.950 = 0.050 or 5.0%.')],'A different composition or a fluid filling the pores would change the inference.')
   ],
   practice:[
-    num('A monatomic cubic cell has eight corner sites and an atom at the center of each face, all fully occupied. Find effective atoms per conventional cell.','Atoms per cell','count',4,0,'Assign the appropriate shared fraction to each site.',[
+    discrete(num('A monatomic cubic cell has eight corner sites and an atom at the center of each face, all fully occupied. Find effective atoms per conventional cell.','Atoms per cell','count',4,0,'Assign the appropriate shared fraction to each site.',[
       t('The eight corners supply one and the six faces supply three, giving four atoms per cell.')],
-      'Counting all 14 sites as whole atoms overcounts the neighbors.'),
+      'Counting all 14 sites as whole atoms overcounts the neighbors.'),{count:['atom','atoms','atom/cell','atoms/cell']}),
     num('A BCC monatomic solid has M = 55.85 g/mol and a = 0.2866 nm. Use Nₐ = 6.022 × 10²³ per mole. Estimate density.','Density','g/cm³',2*55.85/(6.022e23*(2.866e-8)**3),.01,'Use two atoms per cell and convert the edge to cm.',[
       t('The edge is 2.866 × 10⁻⁸ cm. Divide 2 × 55.85 g/mol by the product of Avogadro’s constant and the cubed edge. The result is 7.88 g/cm³.')],
       'This is about 7880 kg/m³.'),

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -134,7 +135,7 @@ print(between, within, between+within)`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Within-group degrees of freedom',
       unit: '',
@@ -152,7 +153,7 @@ print(between, within, between+within)`,
       hint: 'Count the free residuals separately within each group.',
       solution: [{ text: 'Each group contributes 5 − 1 = 4 degrees of freedom. Four groups contribute 16.' }],
       check: 'Adding the three between-group degrees of freedom gives the total of nineteen.',
-    },
+    },{count:['degree of freedom','degrees of freedom','DOF','df']}),
     {
       kind: 'choice',
       prompt:

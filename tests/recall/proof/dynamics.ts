@@ -19,7 +19,7 @@ export default [
     reason:"For radii r₂>r₁, the removed-inertia difference is m(r₂²−r₁²)>0. The comparison concerns a fixed axis in both configurations."},
   {answer:(.6-4*.25**2)*(-2)+.25*4*(3-2*.25), slip:-.6*2, pick:2,
     reason:"A plate that translates vertically from rest with G horizontally offset from A has zero angular speed and zero initial point velocity but nonzero r cross ma. Only the acceleration condition removes it."},
-  {answer:(.6-(-.2))-.15*8, slip:.6-.15*8, pick:0,
+  {answer:-(.95-.35)/.12, slip:(.95-.35)/.12, pick:0,
     reason:"The ground-frame slip is −1 m/s. Friction acting right gives negative friction power at the point, while a leftward force would add energy to slip."},
   {answer:4-8*.2/.25, slip:-8*.2/.25, pick:1,
     reason:"An off-axis sticking impact can dissipate energy and transmit pin impulse, while the angular impulse of the external reaction about its application point is exactly zero."},

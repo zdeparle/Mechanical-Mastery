@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -124,7 +125,7 @@ print(column, changes)`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Number of right-half-plane roots',
       unit: '',
@@ -146,7 +147,7 @@ print(column, changes)`,
         },
       ],
       check: 'No zero row or zero first entry occurs in this array.',
-    },
+    },{count:['root','roots','pole','poles']}),
     {
       kind: 'choice',
       prompt:

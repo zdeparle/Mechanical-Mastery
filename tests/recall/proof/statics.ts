@@ -8,7 +8,7 @@ export default [
     reason:"For T₁,T₂≥0 with at least one positive and both direction cosines positive, their horizontal sum is strictly positive. Neither proposed tension split is feasible."},
   {answer:-(60-(-20))*420/1000, slip:80*420/1000, pick:0,
     reason:"With bolt at zero the original moment is −xF. The moved force has zero moment. An equivalent couple must therefore be negative."},
-  {answer:-300*(1-.75)/.75, slip:300*(1-.75)/.75, pick:1,
+  {answer:(240-.50*240/1.2)/(1.5/1.2-1), slip:240*.50/(1.5-1.2), pick:1,
     reason:"Any nonnegative pair of reactions puts its resultant in their convex span. The specified load lies outside and requires a negative force on the right."},
   {answer:50*.2+30*.1, slip:-.2*50-.1*30, pick:2,
     reason:"The three additions supply axial moments 0, 0 and −8. Only the third cancels the prescribed +8."},

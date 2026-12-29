@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -134,7 +135,7 @@ export default {
       ],
       check:'Doubling the written cell reaction doubles the electron count and the free-energy change but leaves the reversible voltage the same.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'A model ion has formula XO₃⁻. In a proposed Lewis drawing the central X contributes seven valence electrons as a neutral atom and has one lone pair, one X–O single bond and two X=O double bonds. Each outer oxygen has an octet. What is the formal charge of X in units of positive elementary charge?',
       label:'Formal charge in elementary units', unit:'count', value:0, abs:0.001,
@@ -148,7 +149,7 @@ export default {
         {text:'Subtract the assigned count from the neutral atom valence count.',math:String.raw`\mathrm{FC}(X)=7-7=0`},
       ],
       check:'Each doubly bonded oxygen is formally neutral and the singly bonded oxygen is −1. Their sum with X reproduces the ion charge.',
-    }},
+    },{count:['e','elementary charge','elementary charges']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'A report attributes a large increase in the total thermal resistance of a laminated heat spreader to poorer bulk conduction after aging. Independent measurements show that the thickness, area and bulk conductivity of every layer are unchanged. Use a steady one-dimensional series model with identical external boundary conditions. What further evidence most directly tests the report?',

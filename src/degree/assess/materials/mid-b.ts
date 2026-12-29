@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -21,7 +22,7 @@ export default {
       ],
       check:'If the section were selected from discrete stock sizes, a real part could miss this continuous optimum. Each available size would need its own constraint check.',
     }},
-    {week:'02',task:{
+    {week:'02',task:discrete({
       kind:'number',
       prompt:'A cubic crystal has lattice edge 0.420 nm. A measured plane spacing is 0.140 nm. Assume the plane indices obey the ordinary cubic spacing relation. If h = 2 and k = 2, find the nonnegative third index ℓ.',
       label:'Third index ℓ', unit:'count', value:1, abs:0.001,
@@ -35,7 +36,7 @@ export default {
         {text:'Only one squared unit remains after removing both contributions of 2².',math:String.raw`\ell=\sqrt{9-4-4}=1`},
       ],
       check:'The plane (221) has the stated spacing. Spacing alone would not uniquely select this plane without the supplied first two indices.',
-    }},
+    },{count:['index','Miller index']})},
     {week:'03',task:{
       kind:'number',
       prompt:'Elongated grains fill a region of volume 2.00 cm³ as identical rectangular boxes, 8.00 μm by 12.0 μm by 24.0 μm. Use the boundary area per unit volume of a periodic array and neglect edge effects. Find the total internal boundary area in the region, counting each shared face once.',

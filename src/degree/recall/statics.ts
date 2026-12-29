@@ -65,13 +65,13 @@ export default [
   {
     week:"04", anchor:4, objective:"Test one-sided support reactions against equilibrium when a load acts outside the span.",
     checks:[
-      numerical("A light horizontal rail has a bolted pin at x = 0 and a roller beneath it at x = 0.75 m. A downward 300 N load acts at x = 1.00 m. In static equilibrium what vertical force does the pin exert on the rail? Take upward positive.",
-        "Pin reaction", "N", -100, .05,
-        "A bolted pin can hold the rail down. Find the roller force first.", [
-          text("Moments about the pin require the roller to provide 300 × 1.00/0.75 = 400 N upward."),
-          text("Vertical balance requires 300 − 400 = −100 N at the pin."),
-        ], "The pin pulls downward, keeping the left end from lifting. The roller still pushes up.",
-        [[100, "The tie-down magnitude is 100 N. The question asks for the signed force exerted on the rail."]]),
+      numerical("A horizontal bench rests freely on pads at x = 0 and x = 1.2 m. The bench weighs 240 N acting at x = 0.50 m. A downward point load P is added at x = 1.50 m. The pads can push upward only. Find the largest P admitting static equilibrium, including a just-unloaded pad.",
+        "Limiting load", "N", 560, .05,
+        "About the right pad the bench weight and the added load create opposite moments.", [
+          text("At the limit the left reaction reaches zero. The bench weight acts 0.70 m to the left of the right pad, while P acts 0.30 m to its right."),
+          text("Moment balance gives P = 240 × 0.70/0.30 = 560 N. The right pad alone then carries 800 N."),
+        ], "The combined load acts at x = 1.2 m. A larger P would move it beyond the right pad and demand a downward force at the left.",
+        [[400, "This uses the weight’s distance from the left pad while taking moments about the right. Both lever arms must refer to the same point."]]),
       decide("A rigid plank rests freely on two narrow pads beneath it. After including its own weight, the combined downward load acts strictly to the left of both pads. No other support or couple acts. Can both contacts sustain a static rest?", [
           ["Yes, with greater compression at the right pad.","That shifts the upward resultant farther to the right."],
           ["No, the right pad would have to pull down.","About the left pad both the load and any upward force on the right give the same turning sense."],

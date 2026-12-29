@@ -1,0 +1,19 @@
+// Generated reading pointers for this course’s review sheet.
+import notes from '../chemistry'
+import {withReadings} from '../schema'
+export default withReadings(notes,[
+  {"lesson":"Moles, formulas and dimensional reasoning","title":"OpenStax Chemistry 2e · Formula mass and the mole concept","url":"https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept","lookFor":"Write the entity beside each conversion in a mass-to-count example."},
+  {"lesson":"Atomic structure and periodic trends","title":"OpenStax Chemistry 2e · Development of quantum theory","url":"https://openstax.org/books/chemistry-2e/pages/6-3-development-of-quantum-theory","lookFor":"Connect permitted states to the origin of discrete spectra."},
+  {"lesson":"Bonding, geometry and polarity","title":"OpenStax Chemistry 2e · Molecular structure and polarity","url":"https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity","lookFor":"Compare the domain geometry and atom positions for water and carbon dioxide."},
+  {"lesson":"Reaction balances and limiting reactants","title":"OpenStax Chemistry 2e · Balancing chemical equations","url":"https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations","lookFor":"Check atom and charge balances in an ionic equation."},
+  {"lesson":"Gases and partial pressures","title":"OpenStax Chemistry 2e · Mixtures and reactions","url":"https://openstax.org/books/chemistry-2e/pages/9-3-stoichiometry-of-gaseous-substances-mixtures-and-reactions","lookFor":"Follow the water correction in a gas collected over liquid."},
+  {"lesson":"Heat, enthalpy and calorimetry","title":"OpenStax Chemistry 2e · Enthalpy","url":"https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy","lookFor":"Check how changing the direction and scale of a reaction affects its enthalpy."},
+  {"lesson":"Intermolecular forces and phase changes","title":"OpenStax Chemistry 2e · Phase diagrams","url":"https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams","lookFor":"Trace a constant-pressure heating path and a path below the triple-point pressure."},
+  {"lesson":"Solutions and concentration","title":"OpenStax Chemistry 2e · Molarity","url":"https://openstax.org/books/chemistry-2e/pages/3-3-molarity","lookFor":"Track the conserved amount through a dilution calculation."},
+  {"lesson":"Rate laws and temperature","title":"OpenStax Chemistry 2e · Integrated rate laws","url":"https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws","lookFor":"Derive the reciprocal concentration relation."},
+  {"lesson":"Chemical equilibrium","title":"OpenStax Chemistry 2e · Equilibrium constants","url":"https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants","lookFor":"Check how reversing or scaling a reaction transforms K."},
+  {"lesson":"Acids, bases and solubility","title":"OpenStax Chemistry 2e · Precipitation and dissolution","url":"https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution","lookFor":"Identify where stoichiometric powers appear in the solubility product."},
+  {"lesson":"Entropy and free energy","title":"OpenStax Chemistry 2e · Free energy","url":"https://openstax.org/books/chemistry-2e/pages/16-4-free-energy","lookFor":"Distinguish the standard free energy from the value at a specified quotient."},
+  {"lesson":"Electrochemistry and corrosion","title":"OpenStax Chemistry 2e · Electrode and cell potentials","url":"https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials","lookFor":"Check why multiplying a half-reaction leaves its potential unchanged."},
+  {"lesson":"From bonding to a material choice","title":"OpenStax Chemistry 2e · Lattice structures","url":"https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids","lookFor":"Rebuild the FCC and BCC counts and the two diagonal relations."},
+])

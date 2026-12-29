@@ -4,7 +4,7 @@ import {useSaved,useVault} from '../../core/vault'
 import {Fold} from '../../ui/base'
 import {Equation} from '../../ui/formula'
 import {Steps} from '../WeekReader'
-import {evaluate,studyNumber} from '../mark'
+import {evaluate,answerGuide} from '../mark'
 import {displayed} from '../choices'
 import type {Exercise} from '../types'
 import {blank,descriptions,entryKey,formatAnswer,outcome,recordResponse,
@@ -71,7 +71,7 @@ export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply
         <input id={id+'-value'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
           value={draft.entry} onChange={e=>change({entry:e.target.value})} autoComplete="off"
           aria-invalid={warning?true:undefined} aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
-        <small id={id+'-range'}>Tolerance ±{studyNumber(task.abs,6)}{task.unit?' '+task.unit:''}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}.{task.unit?' A bare value uses '+task.unit+'.':''}</small>
+        <small id={id+'-range'}>{answerGuide(task)}</small>
       </div>:<fieldset className="choices" aria-labelledby={id}>
         {displayed(task).map(({option,index})=><label key={index}><input type="radio" name={id} value={String(index)}
           checked={draft.entry===String(index)} onChange={()=>change({entry:String(index)})}/><span>{option.text}</span></label>)}

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -229,7 +230,7 @@ print(a, b)`,
       check:
         'An error can shrink by a factor as close to 0.6 as the bound permits. Successive iterates need not be monotone.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Minimum completed halvings',
       unit: '',
@@ -249,7 +250,7 @@ print(a, b)`,
         { text: 'Require 5/2ⁿ ≤ 0.04, equivalently 2ⁿ ≥ 125. The first sufficient power is 128, so n = 7.' },
       ],
       check: 'Six halvings give an error bound of 0.078125. Seven give about 0.03906.',
-    },
+    },{count:['halving','halvings','bisection','bisections','update','updates']}),
   ],
   assignment: {
     title: 'Bracket a pump operating point',

@@ -44,7 +44,7 @@ for(const {course:id,read,items} of recallSets){
       for(const s of [q,...q.solution])if(s.math)katex.renderToString(s.math,{throwOnError:true,strict:'error',displayMode:true,trust:false})
       assert.equal(evaluate(q,'').state,'invalid',tag)
       if(q.kind==='number'){
-        assert.ok(q.abs>0&&Number.isFinite(q.value)&&q.label,tag)
+        assert.ok((q.discrete?q.abs===0:q.abs>0)&&Number.isFinite(q.value)&&q.label,tag)
         assert.equal(q.slips?.length,1,tag)
         const slip=q.slips![0]
         for(const [a,b,expected] of [[saved.answer,q.value,'correct'],[saved.slip,slip.value,'miss']] as const){

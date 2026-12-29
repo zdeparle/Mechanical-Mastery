@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -37,9 +38,9 @@ export default {
       ],
       check:'At the instant of the reading the flux is positive but decreasing. The emf would drive current that opposes the decrease.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
-      prompt:'Two identical conducting spheres are widely separated and initially carry +6.4 nC and −1.6 nC. A temporary conducting connection allows charge redistribution without loss. Assume equal final charge by symmetry before disconnection. With elementary charge magnitude 1.60 × 10⁻¹⁹ C, how many electrons pass into the initially positive sphere?',
+      prompt:'Two identical conducting spheres are widely separated and initially carry +6.4 nC and −1.6 nC. A temporary conducting connection allows charge redistribution without loss. Assume equal final charge by symmetry before disconnection. Treat these charges as exact within this model. With elementary charge magnitude 1.60 × 10⁻¹⁹ C, how many electrons pass into the initially positive sphere?',
       label:'Electrons transferred', unit:'count', value:25000000000, abs:10000000,
       slips:[
         {value:15000000000,feedback:'This counts the final charge magnitude on one sphere in elementary units. Transfer is determined by its change of charge.'},
@@ -51,7 +52,7 @@ export default {
         {text:'Each transferred electron brings negative elementary charge.',math:String.raw`N=\Delta Q_1/(-e)=\frac{4.0\times10^{-9}}{1.60\times10^{-19}}=2.50\times10^{10}`},
       ],
       check:'The second sphere loses the same number of electrons and gains 4.0 nC of net charge. Total charge remains +4.8 nC.',
-    }},
+    },{count:['electron','electrons']})},
     {week:'10',task:{
       kind:'number',
       prompt:'A series RLC circuit in steady sinusoidal operation has R = 30 Ω, L = 0.080 H and drive angular frequency 500 rad/s. The RMS source voltage is 50 V and RMS current is 1.0 A. The current leads the voltage. Determine the capacitance.',

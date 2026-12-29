@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -146,7 +147,7 @@ export default {
       ],
       check:'The source sends 2 mA through the parallel source resistance and 1 mA into the load. Eight volts times 1 mA confirms the power.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'An ideal 12-bit unipolar converter divides 0 to 4.096 V into 4096 equal intervals. The returned code is the zero-based index of the interval containing the input, with intervals closed on the lower side. A sample at 2.7316 V lies within range. Give the decimal output code.',
       label:'Output code', unit:'count', value:2731, abs:0.001,
@@ -160,7 +161,7 @@ export default {
         {text:'Take the integer floor for a sample below the upper limit.',math:String.raw`k=\left\lfloor2.7316/0.001\right\rfloor=2731`},
       ],
       check:'Code 2731 spans 2.731 V up to but excluding 2.732 V. The reading is inside this interval and away from the converter limits.',
-    }},
+    },{count:['code','ADC code']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'A bridge transducer gives a differential signal within ±4 mV. At one operating condition its leads both sit near 4.5 V above instrument ground. A candidate amplifier has adequate differential gain and a predicted output in range, but its guaranteed input common-mode interval at the chosen supply is 0.40 to 3.60 V. What conclusion is warranted?',

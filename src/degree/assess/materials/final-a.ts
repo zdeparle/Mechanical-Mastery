@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -37,7 +38,7 @@ export default {
       ],
       check:'A valid high-constraint toughness result would address this gap. Thickness alone cannot establish its validity.',
     }},
-    {week:'10',task:{
+    {week:'10',task:discrete({
       kind:'number',
       prompt:'A repeated loading record has two segments. Segment 1 has 6000 cycles at a level with life 150,000 cycles. Segment 2 has 9000 cycles at a level with life 450,000 cycles. Under linear damage addition, a specimen has already accumulated 0.23 damage. How many complete additional records can be counted without exceeding a model budget of 0.80? Return an integer.',
       label:'Complete records', unit:'count', value:9, abs:0.001,
@@ -51,7 +52,7 @@ export default {
         {text:'The remaining 0.57 permits only the integer part of the continuous quotient.',math:String.raw`n=\left\lfloor(0.80-0.23)/0.060\right\rfloor=\lfloor9.5\rfloor=9`},
       ],
       check:'Nine complete records reach 0.77 and ten reach 0.83. The budget is a model marker and gives no probability of failure.',
-    }},
+    },{count:['record','records','block','blocks']})},
     {week:'11',task:{
       kind:'number',
       prompt:'Two short constant-load records at the same temperature give steady creep rates of 1.6 × 10⁻⁷ s⁻¹ at 50 MPa and 1.28 × 10⁻⁶ s⁻¹ at 100 MPa. Assume constant stress and a single power law across that interval. At 75 MPa how long would it take to accumulate 0.27% additional steady creep strain? Ignore primary and tertiary stages.',

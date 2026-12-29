@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -262,7 +263,7 @@ export default {
       check:
         'The final negative readings reduce the displacement. Distance traveled would require handling the reversal and the magnitude of velocity.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'Use the composite Simpson error bound for x⁴ on [0, 1] with the exact fourth derivative. Count each equal subinterval between adjacent grid points as one panel. What is the smallest admissible panel count that guarantees error at most 0.0001?',
@@ -288,7 +289,7 @@ export default {
       ],
       check:
         'At eight panels the bound is about 0.0000326. Doubling to sixteen would reduce it by a factor of sixteen.',
-    },
+    },{count:['panel','panels','subinterval','subintervals']}),
     {
       kind: 'choice',
       prompt:

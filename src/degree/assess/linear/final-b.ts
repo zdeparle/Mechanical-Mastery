@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -206,7 +207,7 @@ export default {
       ],
       check:'The two resulting unit vectors have zero dot product and span all three original vectors. No third direction is required.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'A displacement map D takes seven scalar readings around a closed chain to the seven successive differences shown. The chain is connected. What is the rank of D? Use x₈ = x₁ to close the chain.',
       math:String.raw`(Dx)_i=x_{i+1}-x_i,\qquad i=1,\ldots,7`,
@@ -221,7 +222,7 @@ export default {
         {text:'The input dimension is seven. Subtract the one-dimensional nullspace.',math:String.raw`\operatorname{rank}D=7-1=6`},
       ],
       check:'Any six consecutive differences and one starting value reconstruct the chain. The seventh difference is then fixed by closure.',
-    }},
+    },{count:['rank']})},
     {week:'09',task:{
       kind:'number',
       prompt:'Three noisy sensors report the signed differences x − y, y − z and z − x in that order. Their readings are 5, −2 and 0 mm. Use equal weights and ordinary least squares to fit a consistent set of differences. Find the fitted value for y − z. Absolute position can remain arbitrary.',

@@ -15,7 +15,7 @@ export default {
       num('If the pump sends a constant rate to the store for all five mild hours, what input rate is required before charging loss?','Charge input','kW',55.55555556,.001,'Only 90% of incoming heat raises stored energy.',[
         t('The required input is 250/(0.90 × 5) ≈ 55.556 kW.')],
         'Direct load plus charging is about 115.556 kW, below the mild capacity.',[[50,'This is the rate of increase inside the store.']]),
-      num('What is the total electricity cost over the stated nine hours? Give a number of cost units.','Cost units','',42.44444444,.001,'Account for mild direct heat, charging heat and cold direct heat at their respective COPs and prices.',[
+      num('What is the total electricity cost over the stated nine hours? Give a number of cost units.','Cost units','cost units',42.44444444,.001,'Account for mild direct heat, charging heat and cold direct heat at their respective COPs and prices.',[
         t('Mild electricity is (300 + 250/0.90)/4 ≈ 144.444 kW·h. Cold electricity is 70 × 4/2.5 = 112 kW·h.'),
         t('Total cost is 0.10 × 144.444 + 0.25 × 112 ≈ 42.444 cost units.')],
         'The store uses heat produced at the mild COP.'),

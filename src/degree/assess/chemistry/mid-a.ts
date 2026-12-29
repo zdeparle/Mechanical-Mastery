@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -132,7 +133,7 @@ export default {
       ],
       check:'An ordering for neutral atoms would need to account for the different occupied shells. The ionic comparison holds that factor fixed.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'A model tetrahedral anion has a central X atom with 5 valence electrons and four identical O atoms with 6 each. The net charge is −3. A proposed drawing has four X–O single bonds, no X lone pairs and complete octets. How many lone pairs are present in the full drawing?',
       label:'Total lone pairs', unit:'count', value:12, abs:0.005,
@@ -147,7 +148,7 @@ export default {
         {text:'The remaining electrons form twelve pairs, with three on each outer atom.',math:String.raw`N_{\rm lone}=24/2=12`},
       ],
       check:'Formal charges are +1 on the central atom and −1 on each oxygen. Their sum is the required −3.',
-    }},
+    },{count:['pair','pairs','lone pair','lone pairs']})},
     {week:'04',task:{
       kind:'choice',
       prompt:'For A + 2B → C, start with 0.50 mol A, 0.80 mol B and no C. Only this reaction occurs. Recovery gives 0.28 mol C, with an unknown collection fraction of at most one. What is the full feasible range of reaction extent?',

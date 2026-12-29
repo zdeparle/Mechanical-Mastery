@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -70,7 +71,7 @@ export default {
       ],
       check:'At x = −1 the logarithm has zero derivative. The added term supplies 1/4 there and 1/8 at x = 1, matching the reciprocal of Q at both points.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'A test plan uses composite Simpson quadrature on a uniform grid. Apply its fourth-derivative error bound with the exact maximum on this interval. What is the smallest allowed number of equal subintervals guaranteeing an absolute error no greater than 0.000005?',
       math:String.raw`I=\int_0^2 e^{x/2}\,dx`,
@@ -86,7 +87,7 @@ export default {
         {text:'Use ten subintervals and eleven samples including the endpoints.'},
       ],
       check:'The bound at n = 10 is about 0.00000302. At n = 8 it is about 0.00000737.',
-    }},
+    },{count:['subinterval','subintervals','interval','intervals']})},
     {week:'06',task:{
       kind:'number',
       prompt:'A fabrication model revolves the region under y = 2x − x² and above y = 0, between x = 0 and x = 2, around the vertical line x = −1. All coordinates are numerical values in centimeters. What volume does it enclose?',

@@ -23,7 +23,8 @@ const grainCount=2e12/(8*12*24)
 const [base,gradient]=solve([1,1/6,230],[1,1/3,290])
 verify('Materials',b,[
  C(3,'At fixed load, length and displacement the active area is proportional to 1/E, giving cost proportional to price times density divided by E.'),
- N(R(l=>norm([2,2,l])-.420/.140,0,5)),
+ // Use picometers so the two reported decimal readings remain exact.
+ N(sqrt((420/140)**2-2**2-2**2)),
  N(grainCount*(8*12+8*24+12*24)*1e-12),
  C(1,'The tensile axis is perpendicular to the proposed slip direction. There is no tangential component on that normal plane.'),
  N(5e-10*second(x=>12+400*x-3e6*x*x,0,.00001)),

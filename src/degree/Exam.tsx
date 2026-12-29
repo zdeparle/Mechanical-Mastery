@@ -2,7 +2,7 @@ import {lazy,Suspense,useEffect,useId,useLayoutEffect,useMemo,useRef,useState} f
 import {ArrowRight,Flag,Check} from 'lucide-react'
 import {Link,go,shortDate,useRoute} from '../core/route'
 import {displayed} from './choices'
-import {studyNumber} from './mark'
+import {studyNumber,answerGuide} from './mark'
 import {useVault} from '../core/vault'
 import {testClock} from '../core/testTime'
 import {Action,Back,Fold,Loader,Modal,Tag} from '../ui/base'
@@ -11,6 +11,8 @@ import {Equation} from '../ui/formula'
 import {Steps} from './WeekReader'
 import {weeks} from './editions'
 import {findCourse,href} from './catalog'
+import {reviews} from './reviews'
+import {sheetPath} from './review/plan'
 import {papers} from './papers'
 import type {Exercise,Assessment} from './types'
 import {solutionFor,type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
@@ -105,7 +107,7 @@ function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:
     <label htmlFor={name}>{task.label}{task.unit?' ('+task.unit+')':''}</label>
     <input id={name} maxLength={100} type="text" autoCapitalize="off" spellCheck={false} value={row.entry} onChange={e=>update({entry:e.target.value})}
       aria-invalid={warning?true:undefined} aria-describedby={name+'-guide'+(warning?' '+name+'-issue':'')}/>
-    <small id={name+'-guide'}>Tolerance ±{studyNumber(task.abs,6)} {task.unit}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}</small>
+    <small id={name+'-guide'}>{answerGuide(task)}</small>
     {warning&&<small id={name+'-issue'} className="oxide">{warning}</small>}
   </div>
 }
@@ -234,6 +236,7 @@ function Review({p,exam}:{p:Script,exam:Assessment}){
               {weekTitle(p.course,week)} <ArrowRight size={16}/>
             </Link>)}
           </>:<p>Explain the result you found hardest. Change a boundary condition and predict whether your reasoning would still hold.</p>}
+          {reviews.some(r=>r.course===p.course)&&<Link href={sheetPath(p.course,targets[0]??'',p.form.startsWith('mid-')?'midterm':'all')}>Review with the study sheet</Link>}
           {other&&<Link href={examLink(p.course,other.id)}>{previous?'Return to':'Try'} {nameOf(other.id)}{previous?' · taken before':' · different problems'}</Link>}
         </section>
         <section className="head-rule flow" id="answers">

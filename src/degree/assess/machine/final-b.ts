@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -215,7 +216,7 @@ export default {
       ],
       check:'This can reduce bolt stress amplitude but leave less residual clamp at high separating load. Both functions need a check.',
     }},
-    {week:'10',task:{
+    {week:'10',task:discrete({
       kind:'number',
       prompt:'A simulated drive uses fixed reduction i = ωmotor/ωload. On the required duty the maximum load speed is 160 rpm and the motor may reach 1800 rpm. At steady resisting load torque 36 N·m, transmission efficiency from motor to load is 0.90 and the motor continuous torque limit is 4.5 N·m. With ideal rigid kinematics and negligible acceleration torque in this screen, find the smallest positive integer ratio satisfying both constraints.',
       label:'Minimum integer ratio', unit:'', value:9, abs:0.01,
@@ -230,7 +231,7 @@ export default {
         {text:'The speed constraint gives i ≤ 1800/160 = 11.25. The feasible integers are 9, 10 and 11.',math:String.raw`i_{\min}=9`},
       ],
       check:'At i = 9 the peak speed is 1440 rpm and steady motor torque is 4.444 N·m. Dynamic peaks and repeated heating would require the full duty record.',
-    }},
+    },'ratio')},
     {week:'06',task:{
       kind:'choice',
       prompt:'A centered joint with preload Fi and closed-joint load fraction C cycles from zero external separating force P to a peak above opening. Bolt and members stay elastic. Contact carries compression only and no alternate load path exists. How should peak bolt force be found?',

@@ -8,7 +8,7 @@ import {outcome,type Response} from '../entry/record'
 import type {Exercise} from '../types'
 import type {RecallPair} from './types'
 
-export type SetInfo={course:string,items:{week:string,anchor:number,edition:string}[],read:()=>Promise<RecallPair[]>}
+export type SetInfo={course:string,items:{week:string,anchor:number,edition:string,prior?:string[]}[],read:()=>Promise<RecallPair[]>}
 export type Variant='a'|'b'
 export type Topic=SetInfo['items'][number]&{set:SetInfo,row:WeekEntry}
 type Book=Pick<Vault,'entry'>
@@ -59,6 +59,25 @@ function saved<T>(db:Book,key:string){
   const item=db.entry<T>(key)
   if(item?.value)return {...item,value:item.value}
 }
+/** Keep the learner's last agreed return date after an editorial change.
+ * A new pair starts at A. An old grade can never open B of the revision. */
+function previousDate(db:Book,topic:Topic){
+  const dates=topic.prior?.flatMap(edition=>{
+    if(edition===topic.edition)return []
+    const old={...topic,edition,prior:undefined}
+    const stamp=saved<Start>(db,startKey(old))?.value
+    const rounds=trail(db,old)
+    const last=rounds.findLast(r=>r.opened)
+    if(last?.answer){
+      const {at,value}=last.answer
+      return [{from:at,due:dayAt(at,value.offset)+value.wait}]
+    }
+    if(last)return [{from:last.from,due:last.due}]
+    return stamp?[{from:stamp.from,due:dayAt(stamp.from,stamp.offset)+stamp.wait}]:[]
+  })
+  return dates?.sort((a,b)=>b.from-a.from)[0]
+}
+
 export function trail(db:Book,topic:Topic):Round[]{
   const key=anchorKey(topic)
   const row=practiceEntry(db,key)
@@ -68,6 +87,7 @@ export function trail(db:Book,topic:Topic):Round[]{
   const prior=previous(db,key,topic.row.former?.[topic.anchor]).find(r=>r.value.tries||r.value.reveal)
   const source=active&&(active.value.tries||active.value.reveal)?active:prior
   const start=saved<Start>(db,startKey(topic))?.value
+  const held=source&&!start?previousDate(db,topic):undefined
   const result:Round[]=[]
   for(const variant of ['a','b'] as const){
     const id={topic,variant}
@@ -75,9 +95,9 @@ export function trail(db:Book,topic:Topic):Round[]{
     if(variant==='b'&&!after)break
     const opened=saved<Opening>(db,slot(id,'opened'))
     if(!opened&&!source&&!after)break
-    const from=opened?.value.from??after?.at??start?.from??source!.at
+    const from=opened?.value.from??after?.at??start?.from??held?.from??source!.at
     const wait=after?.value.wait??start?.wait??(source?.value.first==='met'?1:0)
-    const due=opened?.value.due??(dayAt(from,after?.value.offset??start?.offset)+wait)
+    const due=opened?.value.due??(!after?held?.due:undefined)??(dayAt(from,after?.value.offset??start?.offset)+wait)
     // Separate immutable records can arrive in either order. Never expose
     // the next question on receipt of an orphan answer.
     const original=opened?saved<Answer>(db,slot(id,'answer')):undefined

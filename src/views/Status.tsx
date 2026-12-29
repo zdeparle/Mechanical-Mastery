@@ -19,6 +19,15 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Prepare for a midterm or final',
+    changes:[
+      ['/courses/calc2/review?set=midterm','Recover work from a stiffness curve','Try seven questions before the midterm. Write a note, mark what you want to revisit and print a clean set for later.'],
+      ['/courses/physics1/review','Find acceleration from three positions','Compare average velocities. Decide whether a carriage can accelerate forward while moving backward.'],
+      ['/courses/calc2/05#problem-4','Choose a whole number of panels','A quadrature rule has both an error limit and a condition on the mesh. Check your proposed count against both.'],
+      ['/courses/fracture/05','Read a fatigue curve','Interpolate the stress and life data on logarithmic axes and check the effect of a stress concentration.']
+    ]
+  },
+  {
     title:'Make the next decision in a worked example',
     changes:[
       ['/courses/calc2/01#guide-4','When does the heat arrive?','The heater records total energy. Choose what should carry the weight in a time average, then see what happens when the meter has a fixed offset.'],
@@ -354,6 +363,7 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.studySheets&&<p><Link href="/courses/calc2/review">Study sheets</Link> offer {v.counts.studyPrompts} questions across {v.counts.studySheets} courses. Print the questions and worked notes separately.</p>}
       {!!v.counts.guidedExamples&&<p><Link href="/courses/calc2/01#guide-4">Guided examples</Link> give you {v.counts.exampleDecisions} places to try a step before reading its solution. There are {v.counts.guidedExamples} examples in {v.counts.guidedSubjects} subjects.</p>}
       {!!v.counts.assignmentGuides&&<p>There are {v.counts.assignmentGuides} take-home assignments with a sample argument to critique. The review notes cover {v.counts.evidencePoints} specific checks across {v.counts.subjectsWithGuides} subjects.</p>}
       {!!v.counts.reviewQuestions&&<p><Link href="/courses/recall">Practice from memory</Link> has {v.counts.reviewQuestions} fresh questions for {v.counts.reviewWeeks} weeks in {v.counts.reviewSubjects} subjects. Your schedule uses the date of your own work.</p>}

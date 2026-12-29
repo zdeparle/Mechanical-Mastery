@@ -2,6 +2,8 @@
  * Prose is plain text. Display equations contain trusted, authored TeX. */
 export type Program={source:string,output:string,explain:string}
 export type Step={text:string,math?:string,program?:Program}
+/** Exact reporting in the named count or the problem’s native increments. */
+export type DiscreteRule={count:string[]}|'ratio'|'bytes'|'seconds'|'millions'
 export type Exercise={
   prompt:string
   math?:string
@@ -9,7 +11,7 @@ export type Exercise={
   solution:Step[]
   check:string
 } & (
-  | {kind:'number',label:string,unit:string,value:number,abs:number,rel?:number,
+  | {kind:'number',label:string,unit:string,value:number,abs:number,rel?:number,discrete?:DiscreteRule,
       slips?:{value:number,feedback:string}[]}
   | {kind:'choice',options:{text:string,feedback:string}[],correct:number}
 )

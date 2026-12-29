@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -125,7 +126,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Independent paired contrasts',
       unit: '',
@@ -142,7 +143,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
       ],
       check:
         'A missingness mechanism related to the treatment outcome could bias an otherwise correct count.',
-    },
+    },{count:['contrast','contrasts','pair','pairs']}),
     {
       kind: 'choice',
       prompt:

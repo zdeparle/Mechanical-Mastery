@@ -14,11 +14,13 @@ import {Worksheet} from './Worksheet'
 import {titleFor} from '../course/catalog'
 import {href,findCourse} from './catalog'
 import {termUrl} from './term'
+import {reviews} from './reviews'
+import {sheetPath} from './review/plan'
 import {recordPath} from './record/path'
 import {caseFor,caseUrl} from './cases/record'
 import {investigationFor,labUrl} from './labs/record'
 import {weeks} from './editions'
-import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
+import {evaluate,answerGuide,record,fresh,problemKey,workbookKey,type Work,type WeekEntry} from './mark'
 import type {Week,Step,Exercise} from './types'
 import {Predict} from './Predict'
 import {previous} from './previous'
@@ -73,7 +75,7 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
         <input id={id+'-entry'} type="text" maxLength={100} spellCheck={false} autoCapitalize="off"
           value={work.entry} onChange={e=>edit(e.target.value)} aria-invalid={warning?true:undefined}
           aria-describedby={id+'-range'+(warning?' '+id+'-error':'')}/>
-        <small id={id+'-range'}>Tolerance ±{studyNumber(task.abs,6)} {task.unit}{task.rel?' or '+studyNumber(task.rel*100,5)+'%, whichever is larger':''}.{task.unit?' A bare value uses '+task.unit+'.':''}</small>
+        <small id={id+'-range'}>{answerGuide(task)}</small>
       </div>:<fieldset className="choices" aria-labelledby={id}>
         {displayed(task).map(({option:o,index:j})=><label key={j}><input type="radio" name={id} value={String(j)}
           checked={work.entry===String(j)} onChange={()=>edit(String(j))}/><span>{o.text}</span></label>)}
@@ -167,6 +169,7 @@ function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
     </div>
     {unit.workshop&&<div className="head-rule stack-tight"><span className="mini">In the workshop</span>
       <Link href={'/lesson/'+unit.workshop}>{titleFor(unit.workshop)}</Link></div>}
+    {reviews.some(r=>r.course===row.course)&&<Link href={sheetPath(row.course,row.id)}>Study sheet · Week {row.id}</Link>}
     <Link href="/math">Math refreshers</Link>
   </>
   return <aside className="head-rule stack">{compact?<Fold title={'Contents · '+attempts+' of '+answers.length+' problems tried'}>{contents}</Fold>:contents}</aside>

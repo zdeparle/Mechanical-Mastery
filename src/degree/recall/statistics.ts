@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -93,13 +94,13 @@ export default [
           text("If the measurements are a + d + e₁ and b + d + e₂, their difference is a − b + e₁ − e₂."),
           text("The drift has vanished. The independent noises contribute the sum of their variances to the difference."),
         ], "If the readings were made at different times, equal drift would need separate justification."),
-      numerical("Two length readings X and Y have standard deviations 5 and 3 µm, with correlation 0.60. Find the standard deviation of the clearance X − Y.",
-        "Clearance standard deviation", "µm", 4, .005,
-        "The covariance term enters with a minus sign for a difference.", [
-          text("Covariance is 0.60 × 5 × 3 = 9 µm². The variance of the difference is 25 + 9 − 2 × 9 = 16 µm²."),
-          text("Take the square root to obtain 4.00 µm."),
-        ], "Positive correlation reduces variation of this difference below the independent value of √34 µm.",
-        [[Math.sqrt(34), "This adds variances as if the readings were independent. Their positive covariance reduces clearance scatter."]]),
+      numerical("Two synchronous probe readings each have standard deviation 6 μm. Their arithmetic mean has standard deviation 5 μm. Treat those values as population moments and assume finite variances. What correlation between the two readings is implied?",
+        "Correlation", "", 7/18, .0005,
+        "The variance of the sum is four times the variance of its mean.", [
+          text("The sum variance is 4 × 25 = 100 μm². The two individual variances contribute 72 μm², leaving 28 μm² for twice the covariance."),
+          text("The covariance is 14 μm². Divide by 6 × 6 μm² to get a correlation of 14/36 ≈ 0.389."),
+        ], "Independent readings would give a mean standard deviation of 6/√2 ≈ 4.24 μm. The larger observed value is consistent with positive correlation.",
+        [[7/9, "The 28 μm² remainder represents two covariance terms. Dividing the full remainder by the product of standard deviations doubles the correlation."]]),
     ]
   },
   {
@@ -133,13 +134,13 @@ export default [
           text("A fresh sample changes the sample mean and therefore the interval endpoints. The population mean stays fixed."),
           text("The coverage probability refers to that random interval containing the fixed mean over repeated sampling."),
         ], "A prediction interval for a new reading would also include its individual measurement noise."),
-      numerical("A gauge’s independent readings are normal with known standard deviation 12 µm. For a two-sided 95% confidence interval for the mean, use the specified multiplier 1.96. What smallest integer sample size gives a half-width no greater than 3 µm?",
+      discrete(numerical("A gauge’s independent readings are normal with known standard deviation 12 µm. For a two-sided 95% confidence interval for the mean, use the specified multiplier 1.96. What smallest integer sample size gives a half-width no greater than 3 µm?",
         "Sample size", "", 62, .001,
         "The requested width is the distance from the midpoint to one end.", [
           text("The half-width condition is 1.96 × 12/√n ≤ 3. Rearranging gives n ≥ 61.4656."),
           text("The smallest sufficient integer is 62. Rounding down would miss the precision target."),
         ], "With 61 readings the half-width is about 3.011 µm. With 62 it is about 2.987 µm.",
-        [[61, "Nearest-integer rounding can violate a width requirement. Check the half-width at this count."]]),
+        [[61, "Nearest-integer rounding can violate a width requirement. Check the half-width at this count."]]),{count:['sample','samples','reading','readings']}),
     ]
   },
   {

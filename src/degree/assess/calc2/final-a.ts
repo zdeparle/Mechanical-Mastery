@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -92,7 +93,7 @@ export default {
       ],
       check:'The shifted disk has radius 2 m and area 4π m². The unmasked region occupies about 61% of it, consistent with the disk centers being one radius apart.',
     }},
-    {week:'12',task:{
+    {week:'12',task:discrete({
       kind:'number',
       prompt:'A computation keeps the first N terms of an alternating correction. Use the first omitted term bound to guarantee an absolute error no greater than 0.00001. Find the smallest permitted N.',
       math:String.raw`S=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{(2n-1)^3}`,
@@ -108,7 +109,7 @@ export default {
         {text:'The cube root lies between 46 and 47. The first allowed odd denominator is 47.',math:String.raw`2N+1\ge\sqrt[3]{10^5}\quad\Longrightarrow\quad N\ge23\ \text{for integer }N`},
       ],
       check:'At N = 22 the bound is 1/45³, about 0.00001097. At N = 23 it is 1/47³, about 0.00000963.',
-    }},
+    },{count:['term','terms']})},
     {week:'02',task:{
       kind:'number',
       prompt:'A transducer has a cubic response to a sinusoidal input. Find the signed projection coefficient of its third harmonic using the normalization shown.',
@@ -159,7 +160,7 @@ export default {
       ],
       check:'The original integrand increases from zero to √3/2 over a width of two. The computed area is positive and below √3.',
     }},
-    {week:'14',task:{
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'An embedded controller evaluates cos x for |x| ≤ 0.4 rad using its Maclaurin polynomial. Apply the alternating first omitted term estimate at the worst input. Find the smallest even polynomial degree that certifies an absolute error at most 0.000001.',
       label:'Polynomial degree', unit:'', value:6, abs:0,
@@ -174,7 +175,7 @@ export default {
         {text:'The smallest certifiable even degree is six.'},
       ],
       check:'Four nonzero terms have degrees zero, two, four and six. Retaining four terms and using a fourth-degree polynomial are different decisions.',
-    }},
+    },{count:['polynomial degree']})},
     {week:'04',task:{
       kind:'number',
       prompt:'A normalized carriage moves from x = 1 to x = 3 with the speed prescribed below. The position coordinate is dimensionless and time is measured in seconds. How long does the traverse take?',
@@ -243,7 +244,7 @@ export default {
       ],
       check:'In polar form the first circle passes through the origin at π/2 and the second at zero. Both reach (1, 1) at π/4.',
     }},
-    {week:'11',task:{
+    {week:'11',task:discrete({
       kind:'number',
       prompt:'A vibration correction starts at mode n = 2. After retaining the term indexed N, use the standard integral-test upper bound on the neglected tail. Find the smallest integer N guaranteeing a tail at most 0.000080.',
       math:String.raw`\sum_{n=2}^{\infty}\frac{3}{(n+4)^4}`,
@@ -258,7 +259,7 @@ export default {
         {text:'The shifted index must exceed 23.2. The smallest allowed integer value of N + 4 is 24.',math:String.raw`N+4\ge\sqrt[3]{12500}\approx23.208\quad\Rightarrow\quad N_{\min}=20`},
       ],
       check:'The bounds 1/23³ and 1/24³ are about 0.0000822 and 0.0000723. The guarantee applies to the final index. Starting at n = 2 makes the term count one smaller.',
-    }},
+    },{count:['index','mode index']})},
     {week:'06',task:{
       kind:'choice',
       prompt:'A spherical vessel has radius 3 m. Its profile, given with coordinates in meters, rotates once about the x-axis from x = 0 to x = 2. Which area needs coating on the curved exterior alone?',

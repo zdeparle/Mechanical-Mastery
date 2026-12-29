@@ -1,0 +1,28 @@
+import type { Review } from '../../../src/degree/review/schema'
+
+export default [
+  {week: '01', rationale: 'The additional lever and force are collinear in the first shift. A perpendicular displacement gives a moment change equal to force times perpendicular offset.',
+    quantities: [[60*.040,2.4]]},
+  {week: '02', rationale: 'Taking the horizontal balance first eliminates the weight. The steeper side’s cosine is smaller and its tension is correspondingly larger.',
+    quantities: [[Math.cos(Math.PI/6)/Math.cos(Math.PI/3),Math.sqrt(3)]]},
+  {week: '03', rationale: 'The vector triple product gives the full moment minus its projection along R. For R along z the axial component is identically zero.'},
+  {week: '04', rationale: 'The scalar moment equation has no feasible solution for nonzero C at d = 0. Compare two nonzero arms at equal applied couple.',
+    quantities: [[(15/.25)/(15/.5),2]]},
+  {week: '05', rationale: 'Bearing stations have no transverse offsets. Cross products of their station vectors with radial forces have no x component.'},
+  {week: '06', rationale: 'About the left end subtract the downward load’s quarter-span moment from the upward load’s three-quarter-span moment.',
+    quantities: [[8*3/2,12],[3*.5,1.5],[12*(2.25-.75),18]]},
+  {week: '07', rationale: 'A horizontal member has no vertical component. Changing the assumed diagonal direction flips the recovered tension sign.',
+    quantities: [[9/.6,15],[9/(-.6),-15]]},
+  {week: '08', rationale: 'Choose the origin halfway between contacts and sum the signed moments. Taking moments at the lower contact gives the same clockwise result.',
+    quantities: [[-2*240*.0035,-1.68],[-240*.007,-1.68],[240-240,0]]},
+  {week: '09', rationale: 'The one-sided balances differ only by the concentrated actions. Integrating a bounded intensity over a vanishing interval cannot contribute a jump.'},
+  {week: '10', rationale: 'Equal end moments require symmetric shear ordinates of opposite signs. Integrating the positive triangular half gives the midspan rise.',
+    quantities: [[7*4/2,14],[.5*2*14,14],[7*4**2/8,14]]},
+  {week: '11', rationale: 'The maximizing direction is proportional to (1, μ). For μ = 3/4 the direction is (4/5,3/5). The friction limit equals the horizontal pull.',
+    quantities: [[Math.hypot(1,.75),1.25],[.75/1.25,.6],[.6*.6,.36],[1-.36,.64],[.75*.64,.6*.8]]},
+  {week: '12', rationale: 'Solving the sum and ratio equations gives the tension difference fraction. Taking μ to zero makes the ratio one.',
+    quantities: [[3/(1+3),.75],[1/4,.25],[.75-.25,.5],[(Math.exp(0)-1)/(Math.exp(0)+1),0]]},
+  {week: '13', rationale: 'Orthogonal coordinates preserve squared radius for each point separately. Interchanging axes or taking the eigenvalue sum preserves the same integral.',
+    quantities: [[(4**2+7**2)-((-7)**2+4**2),0]]},
+  {week: '14', rationale: 'For all permitted dq the total signed work coefficient must vanish. A nonzero weight gradient then cannot be offset by any force acting at zero first-order travel.'},
+] satisfies Review[]

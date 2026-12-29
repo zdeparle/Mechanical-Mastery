@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -113,13 +114,13 @@ export default [
           text("The two counts and the two life values are unchanged. Reordering cannot change their sum."),
           text("This invariance follows from the calculation. Compare matched sequence trials to investigate whether the material exhibits the same invariance."),
         ], "Equal damage under the model is compatible with different measured outcomes after overload or residual-stress changes."),
-      numerical("A laboratory damage index is already 0.31. Each repeated block contains 80 cycles with reference life 4000 cycles and 450 cycles with reference life 15000 cycles. Using a fixed linear sum, how many further whole blocks can finish with calculated index at most 1.00?",
+      discrete(numerical("A laboratory damage index is already 0.31. Each repeated block contains 80 cycles with reference life 4000 cycles and 450 cycles with reference life 15000 cycles. Using a fixed linear sum, how many further whole blocks can finish with calculated index at most 1.00?",
         "Whole blocks", "", 13, .01,
         "Find the unused damage budget before dividing by the block contribution.", [
           text("Each block adds 80/4000 + 450/15000 = 0.050. The model has 1.00 − 0.31 = 0.69 remaining."),
           text("The ratio is 13.8 blocks. Only 13 complete blocks fit the stated arithmetic screen."),
         ], "The indices after 13 and 14 blocks are 0.96 and 1.01. This calculation alone cannot qualify an operating interval.",
-        [[14, "Rounding to the nearest block gives 14, which takes the index past the specified limit."]]),
+        [[14, "Rounding to the nearest block gives 14, which takes the index past the specified limit."]]),{count:['block','blocks']}),
     ]
   },
   {
@@ -165,13 +166,13 @@ export default [
   {
     week:"09", anchor:1, objective:"Separate predicted wear volume from actual depth and account for where the loss is distributed.",
     checks:[
-      numerical("A classroom sliding-wear model uses V = kWs/H with dimensionless k = 2 × 10⁻⁵, normal force 150 N, sliding distance 800 m and hardness 1.2 GPa. Assume uniform removal over a fixed 250 mm² footprint. Find the predicted mean depth.",
-        "Mean depth", "μm", 8, .005,
-        "First compute volume in units consistent with hardness, then divide by the worn area.", [
-          text("With hardness 1200 N/mm² and distance 800000 mm the model gives 2.0 mm³ of material loss."),
-          text("Spread over 250 mm², the mean depth is 0.008 mm or 8 μm."),
-        ], "If the same volume were concentrated over half this area, its mean depth there would double. The formula alone cannot locate the deepest point.",
-        [[.008, "This is the depth in millimeters. The response field asks for micrometers."]]),
+      numerical("A classroom wear model distributes all removed volume uniformly over the active track, with volume proportional to normal load times sliding distance divided by hardness. Trial B uses the same calibrated coefficient and distance as A. It doubles the normal load, raises hardness by 25% and doubles the worn area. If A loses a mean depth of 15 μm, find B’s predicted mean depth.",
+        "Mean depth for B", "μm", 12, .005,
+        "Separate the change in volume from the change in area receiving that loss.", [
+          text("The predicted volume ratio is 2/1.25 = 1.6. Trial B removes more volume but spreads it across twice the area."),
+          text("The depth ratio is 1.6/2 = 0.8. Multiplying the original 15 μm by 0.8 gives 12 μm."),
+        ], "The load per unit track area stays unchanged. Greater hardness alone then reduces mean depth in this simplified comparison.",
+        [[24, "This applies the volume ratio directly to depth, overlooking the doubled footprint."]]),
       decide("A track study reports a fixed total loss volume and a clearly identified affected area. Depths are measured along a common normal. One groove appears deeper than the rest. What follows from dividing volume by that area?", [
           ["The maximum groove depth is determined.","Many depth fields can have the same integral. Their peaks may differ."],
           ["The mean depth over that area is determined.","Integrating local depth over the footprint gives the total volume. Dividing by area supplies the spatial mean."],

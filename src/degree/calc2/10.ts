@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -173,7 +174,7 @@ export default {
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       prompt:
         'Starting at n = 1, what is the smallest index N such that every reading from N onward is strictly within 0.005 of 2?',
@@ -195,7 +196,7 @@ export default {
       ],
       check:
         'The sign alternates, but the envelope decreases every step. A single interior sample alone would be weaker evidence.',
-    },
+    },{count:['index']}),
     {
       kind: 'choice',
       prompt:

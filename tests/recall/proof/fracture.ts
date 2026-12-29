@@ -18,7 +18,7 @@ export default [
     reason:"Rate laws with different high-intensity extensions can agree on every fitted measurement. Neither arrest nor continuation at the same exponent is identified by the calibration."},
   {answer:100/(1+(.90*.95)/(.10*.10)), slip:100*(1-.90), pick:2,
     reason:"For prior p the posterior is 0.05p/(0.98−0.93p), strictly increasing with derivative 0.049/(0.98−0.93p)². Both a reverse ordering and a constant value are excluded."},
-  {answer:1e6*2e-5*150*800/(1.2e9*250e-6), slip:2/250, pick:1,
+  {answer:15/(1+.25), slip:15*2/1.25, pick:1,
     reason:"Changing a uniform depth d into equal halves at d/2 and 3d/2 preserves volume and area but alters both extrema. Only the mean survives."},
   {answer:(1-3/12)*(1-2/(12-3-3)), slip:1-(3+2)/12, pick:0,
     reason:"A censoring time with d=0 has product factor 1−d/n=1 and changes later n by one. Neither a failure at censoring nor indefinite continued exposure is consistent."},

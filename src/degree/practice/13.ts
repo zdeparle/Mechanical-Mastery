@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -128,7 +129,7 @@ print([round(p, 4) for p in lower])`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Unresolved units',
       unit: '',
@@ -148,7 +149,7 @@ print([round(p, 4) for p in lower])`,
         { text: 'Subtract 33 successes and 3 failures from 40 starts. Four outcomes remain unresolved.' },
       ],
       check: 'The three groups sum to the original 40 units.',
-    },
+    },{count:['unit','units','specimen','specimens']}),
     {
       kind: 'choice',
       prompt:
@@ -221,7 +222,7 @@ print([round(p, 4) for p in lower])`,
       ],
       check: 'Disclosure alone cannot repair a false technical claim.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Minimum fixed sample size',
       unit: '',
@@ -235,7 +236,7 @@ print([round(p, 4) for p in lower])`,
         { text: 'The requirement is n ≥ ln(0.05)/ln(0.90) ≈ 28.43. Choose 29 units before starting.' },
       ],
       check: 'Twenty-eight successes give about 0.8985. Twenty-nine give about 0.9019.',
-    },
+    },{count:['trial','trials','specimen','specimens']}),
   ],
   assignment: {
     title: 'Correct a fatigue summary before a procurement decision',

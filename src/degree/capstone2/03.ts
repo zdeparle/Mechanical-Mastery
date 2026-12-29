@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,8 +36,8 @@ export default {
       'At 50 mm/s that discrepancy corresponds to 60 µm of travel.')
   ],
   practice:[
-    num('A stored file has 6,000 rows, each with one valid index from a required set of 6,000. There are 5,996 distinct indices. How many required indices are absent?','Missing indices','',4,0,'Compare the expected set and observed distinct count.',[
-      t('6,000 − 5,996 = 4 required indices absent.')],'There are also four extra copies beyond the first occurrences.'),
+    discrete(num('A stored file has 6,000 rows, each with one valid index from a required set of 6,000. There are 5,996 distinct indices. How many required indices are absent?','Missing indices','',4,0,'Compare the expected set and observed distinct count.',[
+      t('6,000 − 5,996 = 4 required indices absent.')],'There are also four extra copies beyond the first occurrences.'),{count:['index','indices','missing indices']}),
     num('A receiver accumulates data at a net 2 MB/s between t = 0.20 and 0.80 s. Find the increase in decimal MB over that interval.','Backlog growth','MB',1.2,.0001,'Integrate the net rate over the interval.',[
       t('The interval lasts 0.60 s, giving 1.2 MB of growth.')],'The initial backlog must be added for total occupancy.'),
     decide('The sensor log contains every accepted identity once. The file repeats index 20 and omits 21. Which follow-up best localizes the discrepancy?',[

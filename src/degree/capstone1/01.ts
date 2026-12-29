@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -37,8 +38,8 @@ export default {
   practice:[
     num('The archive gives one station 54 min of usable time and requires 36 accepted sheets. Find the largest allowable average time per accepted sheet.','Time budget','s',90,.01,'Convert the window to seconds first.',[
       t('54 × 60/36 = 90 s per accepted sheet.')],'At this mean the whole window is occupied.',[[1.5,'That is the time in minutes.']]),
-    num('A log has 45 attempts on 45 different sheets. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
-      t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),
+    discrete(num('A log has 45 attempts on 45 different sheets. Exactly 80% yield a correctly linked image meeting every check. How many distinct accepted sheets enter the productivity calculation?','Accepted sheets','',36,0,'Use only the attempts meeting all checks.',[
+      t('Multiply 45 by 0.80 to get 36.')],'Nine attempts consumed time without producing an accepted result.'),{count:['sheet','sheets','accepted sheets']}),
     decide('An operator suggests buying a faster motor because a job feels slow. Which record most directly tests the proposed explanation?',[
       ['The highest motor speed available for this carriage.','A catalog misses other parts of the job.'],['Per-job times from carriage travel through file review.','Matched events show how much of the occupied interval the motor could change.'],['A daily count of jobs still waiting at noon.','A queue alone cannot identify its cause.']],1,'Find the fraction of time exposed to the proposed change.',[
       t('Observe the handoffs before attributing the delay to a component.')],'Keep unusually slow jobs in the record.'),

@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -180,7 +181,7 @@ export default {
       ],
       check:'The sum F² + N² should equal 600² + 200² because the projection rotates the force vector.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'A trial run shows the diameter of part j after each fresh edge follows Dⱼ = 24.970 + 0.0025(j − 1) mm, beginning with j = 1. Allowed diameter is the inclusive interval [24.960, 25.020] mm. A separate wear model permits 28 complete parts per edge. Assume deterministic drift and no adjustment. How many consecutive parts per edge satisfy both limits?',
       label:'Complete compliant parts', unit:'', value:21, abs:0.01,
@@ -195,6 +196,6 @@ export default {
         {text:'The dimensional condition admits j up to 21. The wear condition admits 28.',math:String.raw`N_{\max}=\min(21,28)=21`},
       ],
       check:'Part 21 has diameter 25.020 mm. Part 22 would be 25.0225 mm and exceed the limit.',
-    }},
+    },{count:['part','parts','parts/edge']})},
   ],
 } satisfies Assessment

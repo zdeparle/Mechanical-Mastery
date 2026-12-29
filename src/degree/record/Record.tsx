@@ -7,6 +7,8 @@ import {courses,href,terms,type Course} from '../catalog'
 import {entryPath} from '../entry/record'
 import {history} from '../desk'
 import {resume} from '../paper'
+import {reviews} from '../reviews'
+import {sheetPath} from '../review/plan'
 import {recallPath} from '../recall/record'
 import {useToday} from '../recall/Reminder'
 import {termUrl} from '../term'
@@ -214,6 +216,7 @@ export default function Record({course:c}:{course:Course}){
       <Link href="/courses">All courses</Link>
       <Link href={termUrl(c.term,1)}>Term {c.term} timetable</Link>
       <Link href={recallPath}>Practice from memory</Link>
+      {reviews.some(sheet=>sheet.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
     </nav>
   </article>
 }

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -37,8 +38,8 @@ export default {
   practice:[
     num('An automatic pass has 600 mm at 50 mm/s, two ramps totaling 0.4 s and a final 4 s serial file check. Find the signed margin below 18 s.','Time margin','s',1.6,.001,'Subtract demand from the limit.',[
       t('18 − 12 − 0.4 − 4 = 1.6 s.')],'Positive margin is favorable for an upper limit.'),
-    num('The design stores 6,000 rows of 4,000 samples each with two bytes per sample. How many decimal megabytes does one raw image occupy?','Storage','MB',48,.001,'Use one million bytes per MB.',[
-      t('The image holds 24 million two-byte samples, or 48 MB.')],'Allow space for metadata and temporary copies separately.'),
+    discrete(num('The design stores 6,000 rows of 4,000 samples each with two bytes per sample. How many decimal megabytes does one raw image occupy?','Storage','MB',48,.001,'Use one million bytes per MB.',[
+      t('The image holds 24 million two-byte samples, or 48 MB.')],'Allow space for metadata and temporary copies separately.'),'bytes'),
     decide('A simulation meets all timing bounds. The reader has yet to inspect a chart. What can the preliminary review support?',[
       ['Final acceptance of the facsimile workflow.','The user outcome remains untested.'],['Conditional detailed design with a named legibility test.','The timing analysis can justify further work while the reader question stays open.'],['Set the timing result aside until readers are tested.','Different evidence supports different decisions.']],1,'Identify the scope of this review.',[
       t('The reader result could reopen concept selection. Place it before a commitment that depends on the camera.')],'An open item needs a decision consequence.'),

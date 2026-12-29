@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {StudyCase} from '../types'
 import {text as t,numerical as num,decide} from '../../instruction'
 
@@ -15,10 +16,10 @@ export default {
         t('A total of 32 attempts is needed. The full line releases another output every 16 s once filled.'),
         t('The final output occurs at 33 + 31 × 16 = 529 s. Both repeat requests are known well before they are needed.')],
         'The last check takes 8 s after the last image.',[[512,'This omits initial loading and the last check.'],[497,'This finishes 30 attempts. The two repeated attempts still need time.']]),
-      num('If any repeats are known early enough to avoid starving the scanner, what is the greatest number of failed attempts the batch can absorb within 540 s and still deliver 30 acceptances?','Failures allowed','',2,0,'Convert the deadline into an integer number of full attempts, including startup and final check.',[
+      discrete(num('If any repeats are known early enough to avoid starving the scanner, what is the greatest number of failed attempts the batch can absorb within 540 s and still deliver 30 acceptances?','Failures allowed','',2,0,'Convert the deadline into an integer number of full attempts, including startup and final check.',[
         t('The station has at most 540 − 9 − 8 = 523 s of available imaging. It can finish 32 complete 16 s cycles.'),
         t('After reserving 30 successful outcomes, that leaves two failed attempts.')],
-        'A thirty-third attempt would finish at 545 s.'),
+        'A thirty-third attempt would finish at 545 s.'),{count:['failure','failures','attempt','attempts']}),
       decide('Which operating evidence would most directly challenge the promised 529 s schedule under realistic conditions?',[
         ['The old tray model weighs slightly more.','Weight matters only through its effect on time or validity in this service model.'],['Rejections arrive only after the batch ends.','The original model relies on repeat requests arriving while the queue still has work.'],['The customer requests a copy of the timing diagram.','That changes no stated operating condition.']],1,'Ask which event makes replacement work available.',[
           t('If the repeat list does not appear until the initial line is empty, a second fill and drain delay can enter the service clock.')],

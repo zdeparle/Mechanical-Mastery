@@ -185,13 +185,13 @@ export default [
   {
     week:"10", anchor:2, objective:"Keep both the path curvature and timing contributions when differentiating joint motion twice.",
     checks:[
-      numerical("A joint follows q(s) = 3s² − s radians with dimensionless path progress s. At s = 0.50, progress rate is 0.80 s⁻¹ and progress acceleration is −1.0 s⁻². Find the signed joint acceleration.",
-        "Joint acceleration", "rad/s²", 1.84, .002,
-        "Differentiate the path derivative as well as the progress rate.", [
-          text("The path slope is 6s − 1 = 2 and curvature is 6 at this point."),
-          text("The acceleration terms have opposite signs.", String.raw`\ddot q=q''(s)\dot s^2+q'(s)\ddot s=6(0.8)^2+2(-1)=1.84\ \mathrm{rad/s^2}`),
-        ], "Although progress is slowing, the path slope rises quickly enough that joint speed is still increasing.",
-        [[-2, "This uses only slope times progress acceleration. Curvature contributes an additional positive term."]]),
+      numerical("A joint follows q(s) = 2s − s² radians for dimensionless path progress s. At s = 0.25 the progress rate is 0.60 s⁻¹. What signed progress acceleration makes the joint acceleration zero at this instant?",
+        "Progress acceleration", "s⁻²", .48, .0005,
+        "The progress acceleration must cancel the path-curvature term in the joint acceleration.", [
+          text("The local slope is 2 − 2s = 1.5 rad and the second derivative is −2 rad. Traversing this path at the given progress rate contributes −2(0.60)² = −0.72 rad/s²."),
+          text("The remaining contribution is slope times progress acceleration. Solving 1.5s̈ − 0.72 = 0 gives +0.48 s⁻²."),
+        ], "Positive progress acceleration compensates a decreasing path slope. Joint velocity remains positive at this instant.",
+        [[-.48, "A negative progress acceleration would reinforce the negative curvature term. The two contributions need opposite signs."]]),
       decide("A joint path has positive second derivative with respect to progress at a point where its first derivative is zero. Progress speed there is nonzero and progress acceleration is finite. What is the joint acceleration at this point?", [
           ["Positive, even though joint velocity is zero","The curvature term multiplies squared progress speed. The timing-acceleration term vanishes at zero slope."],
           ["Zero because joint velocity is zero","An instant of zero velocity can be a turning point with finite acceleration."],

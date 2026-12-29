@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,10 +36,10 @@ export default {
       'If the 18 s allocation is unhelpful, negotiate a documented change before retesting.')
   ],
   practice:[
-    num('Across 400 mm use equal cells, one center sample each, at most 0.100 mm wide. Find the minimum number of samples.','Transverse count','',4000,0,'Cover the complete width with cells.',[
-      t('400/0.100 = 4,000 equal cells.')],'The two boundary edges are not extra samples.',[[4001,'That count fits a convention with samples at both endpoints.']]),
-    num('A 600 × 400 mm scan uses 0.10 mm square cells. How many million samples are in the image? Use decimal millions.','Millions of samples','',24,.0001,'Multiply counts in the two directions, then scale.',[
-      t('6,000 × 4,000 = 24,000,000 samples.')],'Color channels can change file size without changing the spatial count.'),
+    discrete(num('Across 400 mm use equal cells, one center sample each, at most 0.100 mm wide. Find the minimum number of samples.','Transverse count','',4000,0,'Cover the complete width with cells.',[
+      t('400/0.100 = 4,000 equal cells.')],'The two boundary edges are not extra samples.',[[4001,'That count fits a convention with samples at both endpoints.']]),{count:['sample','samples','cell','cells']}),
+    discrete(num('A 600 × 400 mm scan uses 0.10 mm square cells. How many million samples are in the image? Use decimal millions.','Millions of samples','',24,.0001,'Multiply counts in the two directions, then scale.',[
+      t('6,000 × 4,000 = 24,000,000 samples.')],'Color channels can change file size without changing the spatial count.'),'millions'),
     num('R2 allows 80 µm absolute error. A known measurement bound is 9 µm. What is the largest measured error magnitude that establishes a pass?','Guarded threshold','μm',71,.01,'Reserve the measurement bound inside the tolerance.',[
       t('The central magnitude must be no greater than 80 − 9 = 71 µm.')],'Equality is allowed by the project rule.'),
     decide('The full 600 × 400 mm field meets both nominal pitch limits in R1. The designated reader identifies 11 of the 12 revision labels unaided under the agreed procedure. R6 requires all twelve. What should the team record for this trial?',[

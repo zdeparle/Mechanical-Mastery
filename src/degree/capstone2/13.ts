@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,8 +36,8 @@ export default {
       'The matching resolution specification alone cannot establish interchangeability.')
   ],
   practice:[
-    num('Store two full copies of 36 images at 48 MB each, without additional overhead. How many decimal GB are required?','Storage','GB',3.456,.0001,'Use 1,000 MB per decimal GB.',[
-      t('36 × 48 × 2 = 3,456 MB = 3.456 GB.')],'Add rejected attempts if the retention policy requires them.'),
+    discrete(num('Store two full copies of 36 images at 48 MB each, without additional overhead. How many decimal GB are required?','Storage','GB',3.456,.0001,'Use 1,000 MB per decimal GB.',[
+      t('36 × 48 × 2 = 3,456 MB = 3.456 GB.')],'Add rejected attempts if the retention policy requires them.'),'bytes'),
     num('One observed 480 min window includes two nonoverlapping periods of unavailability lasting 18 and 12 min. Find observed availability as a percent.','Availability','%',93.75,.001,'Subtract the unavailable minutes before dividing.',[
       t('450/480 = 0.9375, or 93.75%.')],'This describes that observation window.'),
     decide('A replacement has the same connector and pixel count but a new exposure timing mode. What should the service record require?',[

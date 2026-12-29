@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -37,7 +38,7 @@ export default {
       ],
       check:'The estimate is a ratio of steady rates inside an assigned fit. It does not by itself give a rupture-life ratio.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A simulated test runs for 900 s at 12 complete cycles per second, with the following fault in the exposure record. During one 150 s interval the apparatus continuously cycles but the specimen may have been unloaded for between 35 and 65 s. All remaining cycles were loaded. Take the timing bounds as exact whole-second values. Find the maximum possible number of loaded cycles.',
       label:'Maximum exposure', unit:'cycles', value:10380, abs:0,
@@ -51,7 +52,7 @@ export default {
         {text:'Apply the measured cycle rate.',math:String.raw`n_{\max}=12(865)=10380\ \mathrm{cycles}`},
       ],
       check:'The smallest compatible count is 10 020 cycles. Total rig motion of 10 800 cycles exceeds both loaded counts.',
-    }},
+    },{count:['cycle','cycles','loaded cycles']})},
     {week:'10',task:{
       kind:'number',
       prompt:'A synthetic deployment model gives survival S(300 h) = 0.90 and S(500 h) = 0.72 for the same failure endpoint. A device has already survived 300 h. What is the conditional probability of its first failure by 500 h, as a percentage? No repairs or resets occur.',

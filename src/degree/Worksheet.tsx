@@ -18,7 +18,7 @@ export function PaperProblems({tasks}:{tasks:(Exercise|undefined)[]}){
     <p>{task.prompt}</p>
     {task.math&&<Equation value={task.math}/>}
     {task.kind==='choice'?<ol type="A">{displayed(task).map(({option:o})=><li key={o.text}>{o.text}</li>)}</ol>:
-      <div className="study-print-entry">{task.label}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
+      <div className="study-print-entry">{task.label}{task.discrete?' · exact':''}<span/>{task.unit==='count'?'':task.unit==='coulomb'?'C':task.unit}</div>}
     <div className="study-print-lines" aria-hidden="true"><i/><i/>{task.math&&<i/>}</div>
   </section>)}</>
 }
@@ -46,7 +46,7 @@ export function Worksheet(props:Props){
   return <PrintBlank><BlankSheet {...props}/></PrintBlank>
 }
 
-export function PrintBlank({children}:{children:ReactNode}){
+export function PrintBlank({children,label='Print blank worksheet'}:{children:ReactNode,label?:string}){
   const [printing,setPrinting]=useState(false)
   useEffect(()=>{
     const done=()=>setPrinting(false)
@@ -58,7 +58,7 @@ export function PrintBlank({children}:{children:ReactNode}){
     window.print()
   }
   return <>
-    <button type="button" className="link worksheet-button" onClick={print}><Printer size={17} aria-hidden/> Print blank worksheet</button>
+    <button type="button" className="link worksheet-button" onClick={print}><Printer size={17} aria-hidden/> {label}</button>
     {printing&&createPortal(children,document.body)}
   </>
 }

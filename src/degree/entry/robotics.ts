@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -77,11 +78,11 @@ export default [
         0, 'Add or subtract a full cycle from the raw difference and check the bound at equality.',
         [text('The direct difference is 128 and the wrapped alternative is 128 − 256 = −128.'),text('Both lead to the same displayed count. More information is needed to determine the direction.')],
         'The next alternatives ±384 violate the motion bound. Exactly two increments remain.'),
-      numerical('An encoder repeats from 0 through 1023 and then returns to 0. Two readings are 9 and 1017. Increasing count is positive. If the motion magnitude is below 40 counts between samples, find the signed count increment.',
+      discrete(numerical('An encoder repeats from 0 through 1023 and then returns to 0. Two readings are 9 and 1017. Increasing count is positive. If the motion magnitude is below 40 counts between samples, find the signed count increment.',
         'Increment', 'counts', -16, 0, 'Test the direct difference and the difference after subtracting one full counter period.',
         [text('The direct difference is 1008 counts. The counter period is 1024 counts.'),text('Subtracting a period gives −16 counts, the only allowed increment.')],
         'Moving 9 counts backward reaches zero. Seven more backward counts reach 1017.',
-        [[1008, 'The displayed difference exceeds the permitted motion.'], [16, 'The shortest path decreases through zero. A positive 16 would end at 25.']])
+        [[1008, 'The displayed difference exceeds the permitted motion.'], [16, 'The shortest path decreases through zero. A positive 16 would end at 25.']]),{count:['count','counts','tick','ticks','encoder count','encoder counts']})
     ]
   }
 ] satisfies Entry[]

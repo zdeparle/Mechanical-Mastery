@@ -13,7 +13,7 @@ import {handInRecord,newer,parseArchive,transferable,type Entry} from '../../src
 import {synchronize,validateBatch,type Journal} from '../../server/sync'
 
 test('guide keys point to actual worked steps in the corresponding lesson',()=>{
-  for(const c of courses.filter(c=>c.term<=5))assert(tutorials.some(pub=>pub.course===c.id),c.id)
+  for(const c of courses)assert(tutorials.some(pub=>pub.course===c.id),c.id)
   assert.equal(byLesson.size,14*tutorials.length)
   assert(tutorials.every(pub=>courses.some(c=>pub.course===c.id)))
   const slots=new Set<string>()

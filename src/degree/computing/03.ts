@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
@@ -55,7 +56,7 @@ print(result)`,'inspect','If the first branch were removed, NaN would fall throu
       ['Certainly outside','A possible value at the upper endpoint is allowed.'],['Unresolved','One endpoint lies on the allowed boundary. Larger values fail.'],['Certainly inside','The possible maximum is 5.05 mm.']],1,'Check whether a single shared endpoint counts as overlap.',[t('The possible interval starts at 5.01 mm. Its intersection with the allowed band contains exactly that point.')],'The stated policy includes both limits.'),
     decide('A velocity column contains a numeric zero when the motor stops and None when communication fails. Which test detects only the absent reading?',[
       ['v is None','This directly tests the missing-value marker.'],['not v','Zero also makes this condition true.'],['v == 0','This identifies the valid stop.']],0,'Treat a physical zero as data.',[t('In this representation None is the sole marker for communication loss. Test it explicitly before arithmetic.')],'Try the condition once with 0.0 and once with None.'),
-    num('A process accepts true diameters from 998 to 1002 μm inclusive. The instrument reports whole micrometers with a hard error bound of 1 μm including rounding. How many distinct integer readings guarantee compliance?','Reading count','',3,0,'Move the permitted endpoints inward by the uncertainty bound.',[t('The central readings 999, 1000 and 1001 μm each retain their whole possible interval inside the band.')],'The endpoints 998 and 1002 allow a value beyond a limit.')
+    discrete(num('A process accepts true diameters from 998 to 1002 μm inclusive. The instrument reports whole micrometers with a hard error bound of 1 μm including rounding. How many distinct integer readings guarantee compliance?','Reading count','',3,0,'Move the permitted endpoints inward by the uncertainty bound.',[t('The central readings 999, 1000 and 1001 μm each retain their whole possible interval inside the band.')],'The endpoints 998 and 1002 allow a value beyond a limit.'),{count:['reading','readings']})
   ],
   assignment:assignment('Audit an inspection branch','A simulated gauge returns integer readings in μm or the missing marker None. The drawing allows 990 through 1010 μm inclusive. The hard error bound is 3 μm. Use the whole-interval rule.',[
     'Write branches that distinguish an invalid reading, a certain pass, a certain failure and an unresolved reading.',

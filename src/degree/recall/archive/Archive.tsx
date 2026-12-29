@@ -33,6 +33,8 @@ export function EarlierResponse({row}:{row:EarlierRound}){
       {task.options?<ul>{task.options.map(o=><li key={o}>{o}</li>)}</ul>:<p>{task.label}{task.unit?' ('+task.unit+')':''}</p>}
       <h2>{label}</h2>
       {reply&&<p className="original-reply">{reply}</p>}
+      {row.confidence&&<small>{row.confidence==='sure'?'Felt sure':'Felt unsure'}</small>}
+      {row.helped&&<small>Hint opened</small>}
       <p>This entry stays on file without a new mark. Use the current question for practice.</p>
       <Link href={href(topic.set.course,topic.week)+'#problem-'+topic.anchor}>Return to the lesson problem</Link>
       <Link href={recallPath}>View the current schedule</Link>

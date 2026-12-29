@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -36,7 +37,7 @@ export default {
       ],
       check:'The interval overlaps the limit. Improved measurement could resolve the disposition.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'In a block sorter, a queue holds three classification records at the start of a trace. During the trace the classifier creates 84 records, the gate acknowledges 73 unique records, five are explicitly rejected and six remain queued. These three logged groups are disjoint. Every record should appear once, and none are in transit. How many records lack a logged disposition?',
       label:'Missing records', unit:'', value:3, abs:0,
@@ -51,7 +52,7 @@ export default {
         {text:'Separate acknowledged, rejected and waiting records.',math:String.raw`87-(73+5+6)=3`},
       ],
       check:'A balance deficit identifies a trace discrepancy. It does not locate the failed interface.',
-    }},
+    },{count:['record','records']})},
     {week:'03',task:{
       kind:'choice',
       prompt:'A central sorter log occasionally lacks a gate acknowledgement for a yellow block. Which test could distinguish a missing electrical pulse from a lost log entry the next time this happens?',
@@ -165,7 +166,7 @@ export default {
       ],
       check:'The recovered run needs a link to the record it replaces.',
     }},
-    {week:'02',task:{
+    {week:'02',task:discrete({
       kind:'number',
       prompt:'A sorter carriage requires total side play of at least 0.45 mm. A fixed guide reads 41.20 mm inside and a cartridge reads 40.88 mm outside, each with a bounded error of ±0.025 mm. A new spacer increases the inside width by an exact multiple of 0.04 mm. Find the fewest increments to guarantee the requirement.',
       label:'Spacer increments', unit:'', value:5, abs:0,
@@ -179,8 +180,8 @@ export default {
         {text:'Require enough whole increments to cover the shortfall.',math:String.raw`n\ge(0.45-0.27)/0.04=4.5\quad\Longrightarrow\quad n=5`},
       ],
       check:'Four increments give 0.43 mm in the limiting stack. Five give 0.47 mm.',
-    }},
-    {week:'07',task:{
+    },{count:['increment','increments','step','steps']})},
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'An entry rule requires the expanded positional uncertainty to be at most 0.060 mm. Use coverage factor 2. A reference contributes a standard uncertainty of 0.018 mm common to all trials. Seating contributes a standard uncertainty of 0.060 mm per trial, independent between trials and independent of the reference. For a mean position, find the minimum trial count.',
       label:'Trials', unit:'', value:7, abs:0,
@@ -195,6 +196,6 @@ export default {
         {text:'Solve before rounding to an attainable count.',math:String.raw`n\ge\frac{0.0036}{0.0009-0.000324}=6.25,\qquad n_{\min}=7`},
       ],
       check:'Six trials give about 0.0608 mm expanded uncertainty. Seven give about 0.0579 mm.',
-    }},
+    },{count:['trial','trials']})},
   ],
 } satisfies Assessment

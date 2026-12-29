@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -218,7 +219,7 @@ print(expected, sum(expected))`,
       ],
       check: 'A fully specified two-category case would have only one free count.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Degrees of freedom',
       unit: '',
@@ -237,7 +238,7 @@ print(expected, sum(expected))`,
       solution: [{ text: 'The degrees of freedom equal (3 − 1)(4 − 1) = 6.' }],
       check:
         'The full distribution has eleven free probabilities and the two margins need two plus three, leaving six.',
-    },
+    },{count:['degree of freedom','degrees of freedom','DOF','df']}),
   ],
   assignment: {
     title: 'Compare weld reject rates across stations',

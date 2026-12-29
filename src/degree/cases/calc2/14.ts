@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
@@ -36,7 +37,7 @@ export default {
           ],
         ],
       ),
-      num(
+      discrete(num(
         'Find the minimum positive integer N meeting the force tolerance over the entire interval.',
         'Terms retained',
         '',
@@ -60,7 +61,7 @@ export default {
             'A polynomial degree and a count of nonzero terms differ when the expansion skips every other power.',
           ],
         ],
-      ),
+      ),{count:['term','terms']}),
       decide(
         'Could a fixed finite polynomial cover every length up to L?',
         [
@@ -107,7 +108,7 @@ export default {
     brief:
       'Extend the range to 0 ≤ a ≤ 0.60 with the same 0.005 N tolerance. First assume exact input. Then suppose a display reading of 0.5999 represents any true a in [0.5998, 0.6000]. The controller must issue one force for that reading.',
     tasks: [
-      num(
+      discrete(num(
         'With an exact input over the extended range, how many nonzero density terms are now necessary and sufficient?',
         'New term count',
         '',
@@ -121,7 +122,7 @@ export default {
           ),
         ],
         'The maximum actual shortfall for seven terms is about 0.00276411 N.',
-      ),
+      ),{count:['term','terms']}),
       num(
         'Even with exact integration, what is the smallest worst absolute error for this one display reading?',
         'Irreducible error',

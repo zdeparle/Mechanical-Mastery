@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -132,7 +133,7 @@ export default {
       ],
       check:'A later reviewer should be able to tell which gate was present in any particular run.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'A sorter inspection camera generates one record every 20 ms starting at t = 0. The independent classifier removes its first record at 55 ms and one every 25 ms thereafter. The queue starts empty and holds all records until removal. At a simultaneous event, enqueue first. Find the least capacity avoiding overflow through and including t = 200 ms.',
       label:'Queue capacity in records', unit:'', value:5, abs:0,
@@ -146,7 +147,7 @@ export default {
         {text:'Inspect occupancy immediately after each enqueue, counting any simultaneous removal second.',math:String.raw`1,2,3,3,4,4,4,4,4,5,5`},
       ],
       check:'The short observation window does not prove indefinite operation. This source produces records faster than they leave.',
-    }},
+    },{count:['record','records']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'Three mandatory sorter checks are frozen. Routing and recovery pass on the target build. The guarded clearance interval straddles its minimum, and no concession is allowed. Which release conclusion follows?',
@@ -260,7 +261,7 @@ export default {
       ],
       check:'The standardized contrast alone cannot identify the mechanism behind the observed change.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'A sorter qualification plan allows a reference drift rate bounded by 0.004 mm/min in either direction. Each check establishes an initial deviation no larger than 0.012 mm in magnitude. The absolute deviation must stay at or below 0.050 mm. Each whole trial occupies 90 s with no gaps. Find the maximum trials before a fresh check.',
       label:'Trials per interval', unit:'', value:6, abs:0,
@@ -274,7 +275,7 @@ export default {
         {text:'Count complete trials.',math:String.raw`n=\lfloor9.5/1.5\rfloor=6`},
       ],
       check:'The sixth trial ends at 0.048 mm worst case. A seventh could end at 0.054 mm.',
-    }},
+    },{count:['trial','trials','trials/interval']})},
     {week:'11',task:{
       kind:'choice',
       prompt:'A sorter gate missed a bin. During repair the team both stiffened its mounting plate and reduced gate speed. The next six runs passed. Which follow-up would best discriminate the plate explanation from the speed explanation?',
@@ -292,7 +293,7 @@ export default {
       ],
       check:'An improved combined design can pass a requirement before the root cause is fully isolated.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'A sorter retains raw records for 30 operating days. Each day has 720 jobs. All keep 12 kB of summary data. Exactly 5% also keep a 1.8 MB trace. There are two complete copies including the original. Find the steady storage load in decimal GB, excluding indexes and compression.',
       label:'Storage', unit:'GB', value:4.4064, abs:0.0001,
@@ -306,8 +307,8 @@ export default {
         {text:'Apply the retention window and copy count.',math:String.raw`S=73.44(30)(2)/1000=4.4064\ \mathrm{GB}`},
       ],
       check:'The trace fraction dominates this estimate. A change in the capture policy changes the required storage.',
-    }},
-    {week:'14',task:{
+    },'bytes')},
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'A sorter may be released at a fixed integer feed speed between 20 and 50 mm/s only when two validated conservative bounds hold. With speed v in mm/s, the worst error in mm is 0.04 + 0.005v and the longest service time in seconds is 120/v + 0.8. Limits are 0.24 mm and 4.2 s inclusive. How many integer settings satisfy both?',
       label:'Qualified settings', unit:'', value:5, abs:0,
@@ -322,6 +323,6 @@ export default {
         {text:'Test the adjacent excluded settings. At 35 mm/s the time is about 4.23 s, just over its limit. At 41 mm/s the error reaches 0.245 mm. The integer endpoints 36 and 40 both count, including equality at the error limit.'},
       ],
       check:'The evidence covers speeds 36 through 40 mm/s only within the stated model and operating domain.',
-    }},
+    },{count:['setting','settings']})},
   ],
 } satisfies Assessment

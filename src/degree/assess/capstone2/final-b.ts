@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -36,7 +37,7 @@ export default {
       ],
       check:'The average speed is 24°/s, between the measured minimum and maximum.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A projector release matrix links requirements to test records. Six claims depend on record P, four on Q, and three on R. Exactly two claims use P and Q, exactly one uses Q and R, and no claim uses both P and R. All three records become inapplicable after a lens change. How many distinct claims need a new disposition?',
       label:'Affected claims', unit:'', value:10, abs:0,
@@ -50,7 +51,7 @@ export default {
         {text:'Subtract the two duplicate contributions.',math:String.raw`|P\cup Q\cup R|=6+4+3-2-1=10`},
       ],
       check:'Four P-only, one Q-only, two R-only and three shared claims require review.',
-    }},
+    },{count:['claim','claims']})},
     {week:'10',task:{
       kind:'number',
       prompt:'During a projector challenge, the cold and warm angle errors under low lamp power are 0.03° and 0.11°. At high power they are 0.05° and 0.20°. Each mean has an independent bounded error of ±0.012°. Find the lowest possible high-minus-low change in the warm-minus-cold effect.',
@@ -308,7 +309,7 @@ export default {
       ],
       check:'Compare this residual to the combined model and measurement uncertainty before accepting or rejecting the explanation.',
     }},
-    {week:'14',task:{
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'A projector can run indoors at any of five candidate speeds. Mandatory guarded upper limits are 4.5 s for latency and 0.25° for angular error. The listed pairs already include the effect of measurement uncertainty. Testing on the final firmware is also mandatory. Only candidates 1, 2, 4 and 5 used that firmware. How many settings are supported for release?',
       math:String.raw`(t,e)_1=(4.6,0.15),\quad (t,e)_2=(4.5,0.21),\quad (t,e)_3=(4.2,0.22),\quad (t,e)_4=(4.0,0.25),\quad (t,e)_5=(3.8,0.29)`,
@@ -323,6 +324,6 @@ export default {
         {text:'Intersect with the set carrying the release firmware.',math:String.raw`\{2,3,4\}\cap\{1,2,4,5\}=\{2,4\}`},
       ],
       check:'Candidate three remains open until tested on the required firmware. The two outer candidates violate different performance bounds.',
-    }},
+    },{count:['setting','settings']})},
   ],
 } satisfies Assessment

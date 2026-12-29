@@ -65,7 +65,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
         {text:'A rate per running hour can be converted to a scheduled-hour rate using the fraction of time running.'},
         {text:'Applying that conversion again would count the same stopped minutes twice. Check whether yield is also included in the logged count.'},
       ],check:'With availability of one both treatments coincide. A discrepancy emerges as soon as stops consume time.'},
-    {kind:'number',label:'Variable cost per accepted unit in credits',unit:'',value:8,abs:0.005,slips:[
+    {kind:'number',label:'Variable cost per accepted unit in credits',unit:'credits/part',value:8,abs:0.005,slips:[
         {value:7,feedback:'This covers only a successful route and leaves the cost of upstream scrap unpaid.'},
       ],prompt:'Stage one costs 3 credits per start and passes 75 percent. Stage two costs 4 per arrival and accepts every arrival. Rejects leave after stage one. Find the long-run variable cost per accepted unit.',hint:'Choose four input units to make the first yield exact on average.',
       solution:[

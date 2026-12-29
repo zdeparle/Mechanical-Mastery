@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -40,20 +41,20 @@ export default {
       ],check:'A redundant rigid guide can leave the intended motion unchanged while making reaction sharing indeterminate.'},
   ],
   practice:[
-    {kind:'number',label:'Planar mobility',unit:'count',value:1,abs:0.001,slips:[
+    discrete({kind:'number',label:'Planar mobility',unit:'count',value:1,abs:0.001,slips:[
         {value:3,feedback:'Counting only the pins leaves out both restrictions of the prismatic guide.'},
       ],prompt:'A generic planar slider-crank consists of a grounded frame, a crank, a connecting rod and a slider. It has three revolute joints and one prismatic joint. Find its mobility away from singular positions.',hint:'Include the slider as a link and the slide as a one-motion joint.',
       solution:[
         {text:'The three moving links supply nine planar coordinates.'},
         {text:'The four joints remove eight independent scalar motions. One degree of freedom remains.'},
-      ],check:'Prescribing the crank angle locally fixes the remaining positions on a selected nonsingular branch.'},
-    {kind:'number',label:'Binary joint count',unit:'count',value:3,abs:0.001,slips:[
+      ],check:'Prescribing the crank angle locally fixes the remaining positions on a selected nonsingular branch.'},{count:['motion','motions','degree of freedom','degrees of freedom','DOF']}),
+    discrete({kind:'number',label:'Binary joint count',unit:'count',value:3,abs:0.001,slips:[
         {value:6,feedback:'Counting every pair separately repeats constraints already enforced through the reference link.'},
       ],prompt:'Four independent links share one ideal planar pin at a common center. How many binary revolute joints represent their independent coincidences?',hint:'Choose one link as the reference for the other three at that pin.',
       solution:[
         {text:'The second link must meet the first at the pin. The third and fourth must meet it there as well.'},
         {text:'This gives three binary joints and six scalar position restrictions.'},
-      ],check:'Relative rotations remain free unless another connection restrains them.'},
+      ],check:'Relative rotations remain free unless another connection restrains them.'},{count:['joint','joints','binary joint','binary joints']}),
     {kind:'choice',correct:1,options:[
         {text:'Two. Each gear can rotate independently.',feedback:'That would ignore the engaged contact relating their pitch motions.'},
         {text:'One. Either gear sets the other angle.',feedback:'The gear relation removes one independent rotation from the two supported bodies.'},

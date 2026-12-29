@@ -176,7 +176,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:21,guidedExamples:294,exampleDecisions:588,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,guidedSubjects:34,guidedExamples:476,exampleDecisions:952,studySheets:34,studyPrompts:476,reviewSubjects:34,reviewWeeks:476,reviewQuestions:952,subjectsWithGuides:34,assignmentGuides:476,evidencePoints:1449,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -723,7 +723,32 @@ try{
     await a.getByRole('link',{name:'Course record',exact:true}).click()
     await a.locator('#record-detail').filter({hasText:'1 decision tried · 0 skipped'}).waitFor()
     await a.locator('.record-next').filter({hasText:'Revise week 01'}).waitFor()
+    const totalStarted=a.locator('dt').filter({hasText:'Assignments started'}).locator('..').locator('dd')
+    if(!/^1\s+of 14$/.test(await totalStarted.textContent()))throw Error('written totals')
     await capture(a,'course-record')
+    stage='study sheet and exact units'
+    const scratch='The endpoint work has units of N m.'
+    await a.goto('/courses/calc2/review')
+    const studyQuestion=a.locator('#week-01')
+    await studyQuestion.getByRole('button',{name:'Show explanation'}).click()
+    await studyQuestion.locator('.review-answer .katex').waitFor()
+    await capture(a,'study-sheet')
+    await studyQuestion.locator('summary').press('Enter')
+    await studyQuestion.getByRole('textbox').fill(scratch)
+    await studyQuestion.locator('.mark-again').press('Enter')
+    await studyQuestion.locator('.mark-again[aria-pressed=true]').waitFor()
+    await a.goto('/courses/calc2/05#problem-4')
+    const panels=a.locator('#problem-4')
+    const answerPanels=panels.getByRole('textbox')
+    await answerPanels.fill('8 teeth')
+    await answerPanels.press('Enter')
+    await panels.getByRole('alert').filter({hasText:'Check the unit'}).waitFor()
+    await answerPanels.fill('7.999 panels')
+    await answerPanels.press('Enter')
+    await panels.locator('[role=status]').filter({hasText:'Try again'}).waitFor()
+    await answerPanels.fill('8 panels')
+    await answerPanels.press('Enter')
+    await panels.locator('[role=status]').filter({hasText:'Correct'}).waitFor()
     stage='return to a physics question'
     await a.goto('/courses/physics1/01#problem-2')
     const distanceEntry=a.locator('#problem-2').getByRole('textbox')
@@ -861,6 +886,17 @@ try{
     await guided.locator('.example-response').nth(1).filter({hasText:'That works.'}).waitFor()
     await guided.locator('.steps-reading').nth(1).filter({hasText:'The mean arrival is 2.00 s'}).waitFor()
     console.log('Verified the guided response and a separate unchecked choice across browsers')
+    stage='recovered exact units and study notes'
+    await b.goto('/courses/calc2/05#problem-4')
+    await b.locator('#problem-4 [role=status]').filter({hasText:'Correct'}).waitFor()
+    if(await b.locator('#problem-4').getByRole('textbox').inputValue()!=='8 panels')throw Error('exact count transfer')
+    await b.goto('/courses/calc2/review?set=marked')
+    const savedQuestion=b.locator('#week-01')
+    await savedQuestion.locator('.mark-again[aria-pressed=true]').waitFor()
+    if(await b.locator('.review-question').count()!==1||await savedQuestion.locator('.review-answer').count())throw Error('private review selection')
+    await savedQuestion.locator('summary').press('Enter')
+    if(await savedQuestion.getByRole('textbox').inputValue()!==scratch)throw Error('study notes transfer')
+    console.log('Recovered the exact panel count, study notes and marked question with the answer hidden')
     stage='resumed coursework'
     await b.goto('/courses/calc2/01#assignment')
     await btn(b,'Hide review').waitFor()

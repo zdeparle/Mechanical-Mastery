@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -154,7 +155,7 @@ export default {
       ],
       check:'The full change vector (−3, 6, −2)/7 produces exactly (0, 1, 0) when multiplied by A.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'A network model stores a real symmetric 5 by 5 matrix. Each row sum must be zero. Off-diagonal entries may have either sign. Find the dimension of this vector space of admissible matrices.',
       label:'Dimension', unit:'', value:10, abs:0,
@@ -169,7 +170,7 @@ export default {
         {text:'Every choice of the ten off-diagonal entries generates one admissible matrix, and the construction is linear and unique.'},
       ],
       check:'A basis matrix for one pair places ones in the two symmetric off-diagonal positions and minus ones on the two corresponding diagonal positions.',
-    }},
+    },{count:['dimension','dimensions']})},
     {week:'06',task:{
       kind:'choice',
       prompt:'A real matrix A has five rows and three columns and has rank two. Two independent left-null vectors u and v both satisfy uᵀb = vᵀb = 0 for a measured b in five dimensions. Does this guarantee that Ax = b is consistent?',

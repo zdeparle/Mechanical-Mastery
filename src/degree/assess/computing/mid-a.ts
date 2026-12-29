@@ -1,10 +1,11 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
   id:'mid-a', title:'Computing for engineers · Midterm A', minutes:100,
   description:'Trace Python 3 expressions on paper. List indices start at zero and a slice excludes its stop. Keep full precision through physical calculations. The problems state how missing data, hard bounds and equality at a limit affect each decision.',
   questions:[
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A parts script starts from a 0.500 kg stock allowance. Each finished shim is a solid 40 mm by 30 mm rectangle, 1.50 mm thick. Its material density is 7800 kg/m³. One part is reserved for inspection and is included in the stock allowance. Ignoring scrap and cut width, how many other complete shims can ship?',
       label:'Shims available to ship', unit:'', value:34, abs:0,
@@ -20,7 +21,7 @@ export default {
         {text:'Use integer milligrams for the final stock count.',program:{source:'stock_mg = 500000\npart_mg = 14040\nprint(stock_mg // part_mg - 1)',output:'34',explain:'The whole-number quotient counts complete parts. Integer units also avoid rounding at a stock boundary.'}},
       ],
       check:'The 35 pieces together need 491.4 g. A thirty-sixth would raise demand to 505.44 g, beyond the allowance.',
-    }},
+    },{count:['shim','shims','part','parts']})},
     {week:'02',task:{
       kind:'number',
       prompt:'A position log in millimeters is x = [12, 7, 3, 9, 5, 2, 8]. The corresponding times in milliseconds are t = [0, 10, 25, 40, 60, 90, 100]. A Python report uses x[1:6] and t[1:6]. What signed mean velocity does that window imply? Use only the first and last retained observations.',
@@ -56,7 +57,7 @@ export default {
       ],
       check:'Testing a valid zero alongside a missing reading catches the common error of relying on truthiness for instrument status.',
     }},
-    {week:'04',task:{
+    {week:'04',task:discrete({
       kind:'number',
       prompt:'A balance loop begins with x = 0 mm and residual r = 96 − 8x in newtons. Each update adds r/16 millimeters to x, using the numerical value of the current residual in newtons. Check before each update and stop as soon as |r| ≤ 3 N. How many updates are executed? Assume a cap of 20 updates.',
       label:'Completed updates', unit:'', value:5, abs:0,
@@ -71,7 +72,7 @@ export default {
         {text:'Keep the cap and the physical test separate in the loop.',program:{source:'x = 0.0\nupdates = 0\nwhile abs(96 - 8*x) > 3 and updates < 20:\n    x += (96 - 8*x) / 16\n    updates += 1\nprint(updates, x, 96 - 8*x)',output:'5 11.625 3.0',explain:'The final residual confirms the reason for exit. Reaching the cap alone would not establish balance.'}},
       ],
       check:'At exit the computed displacement is 11.625 mm. Substitution into the original equation gives exactly 3 N.',
-    }},
+    },{count:['update','updates','iteration','iterations']})},
     {week:'05',task:{
       kind:'choice',
       prompt:'A helper called rate(volume_l, time_s) must return mean flow in L/min using only its two arguments. Both arguments are finite numbers. Volume must be nonnegative and elapsed time must be positive. Invalid inputs must raise ValueError. Which suite of tests best distinguishes the intended behavior from a missing time conversion, an accidental ban on zero volume and acceptance of an invalid time?',
@@ -140,7 +141,7 @@ export default {
       ],
       check:'For a nonreturning trajectory the faulty list sums to zero. The correct list sums to the nonzero net displacement.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'A simulated interlock grants motion exactly when the true difference A − B between two position readings lies strictly above 10 μm and at or below 30 μm. The readings are integers in micrometers. Unknown errors in A and B are bounded in magnitude by 3 μm and 2 μm and can have opposite signs. How many distinct integer readings of the difference guarantee permission under the stated rule?',
       label:'Accepted integer differences', unit:'', value:10, abs:0,
@@ -155,7 +156,7 @@ export default {
         {text:'Thus d must be one of the integers from 16 through 25 inclusive.',math:String.raw`25-16+1=10`},
       ],
       check:'At d = 25 μm the upper endpoint equals the permitted 30 μm. At d = 15 μm the lower endpoint merely touches the forbidden lower limit.',
-    }},
+    },{count:['reading','readings','difference','differences']})},
     {week:'04',task:{
       kind:'choice',
       prompt:'An iteration seeks a force balance within 0.10 N. The update formula is x_new = x + α r(x), where r is the force residual. A tiny positive α yields a displacement change below 0.001 mm on the first update, but the new force residual is 28 N. How should the program classify this state?',

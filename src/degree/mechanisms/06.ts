@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -46,13 +47,13 @@ export default {
         {text:'The speed ratio is (−24/37)(−37/60) = +24/60.'},
         {text:'The output turns at +600 rpm.'},
       ],check:'Changing the idler tooth count would affect the center layout even though it cancels from this ratio.'},
-    {kind:'number',label:'Planet tooth count',unit:'teeth',value:24,abs:0.001,slips:[
+    discrete({kind:'number',label:'Planet tooth count',unit:'teeth',value:24,abs:0.001,slips:[
         {value:48,feedback:'The ring-to-sun tooth difference spans two planet pitch radii on each side of the common center.'},
       ],prompt:'A simple standard planetary set uses an 18-tooth sun and a 66-tooth ring with one common module. Find the tooth count of each identical planet from radial geometry alone.',hint:'Match the distance from the sun center to the planet center using both pitch meshes.',
       solution:[
         {text:'The sun and planet pitch radii add to the difference of the ring and planet radii.'},
         {text:'Consequently 2zₚ = 66 − 18 = 48, giving zₚ = 24.'},
-      ],check:'This calculation establishes a radial fit. It leaves clearance and multiple-planet spacing to be checked.'},
+      ],check:'This calculation establishes a radial fit. It leaves clearance and multiple-planet spacing to be checked.'},{count:['tooth','teeth']}),
     {kind:'choice',correct:2,options:[
         {text:'The ring absorbs all the power lost by the sun.',feedback:'Ring speed is zero, so its mechanical power is zero regardless of its torque.'},
         {text:'The mounting requires no strength check.',feedback:'A zero-speed mount can still transmit a substantial reaction torque.'},

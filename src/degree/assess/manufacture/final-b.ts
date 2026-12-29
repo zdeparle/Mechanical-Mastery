@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -292,7 +293,7 @@ export default {
       ],
       check:'Layer overhead alone consumes more time than deposition. A volume-only comparison would miss that sensitivity.',
     }},
-    {week:'11',task:{
+    {week:'11',task:discrete({
       kind:'number',
       prompt:'A fixture error study uses repeated independent seatings. Each reading has independent random error with standard deviation 12 μm and a calibration offset common to the full run with standard uncertainty 3 μm. Assume the two components are independent. What minimum whole number of seatings makes standard uncertainty of the mean at most 5 μm?',
       label:'Minimum seatings', unit:'', value:9, abs:0.01,
@@ -306,7 +307,7 @@ export default {
         {text:'The remaining repeat variance budget is 16 μm².',math:String.raw`n\ge144/(25-9)=9`},
       ],
       check:'Eight seats give a standard uncertainty of √27 μm, just over the limit. Nine attain exactly 5 μm.',
-    }},
+    },{count:['seating','seatings','reading','readings']})},
     {week:'14',task:{
       kind:'number',
       prompt:'A qualification lot uses a cast internal passage as a pilot for boring to a finished diameter between 42.00 and 42.04 mm. At least 0.50 mm radial stock must remain everywhere before boring. The raw hole can be as large as 40.70 mm. Model both circular axes as parallel with offset e. What is the largest allowable axis offset that guarantees cleanup for every permitted diameter combination?',

@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -118,7 +119,7 @@ export default {
       ],
       check:'The modeled interval lies between estimates obtained by holding the initial or final rate constant. It does not cover earlier initiation.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A drive logger records 960 shaft revolutions per minute for a 12-minute test. During 90 seconds within that interval the shaft continues to turn with the specimen disengaged. Each engaged shaft revolution produces two complete stress cycles at the observed point. Assume instantaneous engagement and no other exposure. How many complete loaded cycles occur?',
       label:'Loaded cycles', unit:'cycles', value:20160, abs:0,
@@ -132,7 +133,7 @@ export default {
         {text:'Convert engaged shaft motion to complete stress cycles.',math:String.raw`n_{\rm cyc}=2(10080)=20160`},
       ],
       check:'The same count follows from 32 cycles per second for 630 engaged seconds.',
-    }},
+    },{count:['cycle','cycles','loaded cycles']})},
     {week:'02',task:{
       kind:'choice',
       prompt:'An educational fracture record shows a smooth region with nested bands beginning near one machined corner and a rough torn region over the remaining cross section. No high-resolution cycle record or validated band-to-cycle calibration exists. Which report is defensible?',

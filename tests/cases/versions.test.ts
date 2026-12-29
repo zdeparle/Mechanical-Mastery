@@ -47,7 +47,20 @@ test('all issued two-part exercises open in their own wording with the first che
         const t=now.tasks[i]
         assert.equal(q.kind,t.kind)
         if(q.kind==='choice'&&t.kind==='choice')assert.equal(q.correct,t.correct)
-        if(q.kind==='number'&&t.kind==='number')assert.deepEqual(q,t)
+        if(q.kind==='number'&&t.kind==='number'){
+          const {discrete,abs,rel,unit,...liveTask}=t
+          const {discrete:prior,abs:a,rel:r,unit:u,...oldTask}=q
+          assert.deepEqual(oldTask,liveTask)
+          if(u!==unit){
+            assert.equal(u,'')
+            assert(['cost units','cost units/year'].includes(unit))
+          }
+          if(discrete&&!prior){
+            assert.equal(abs,0)
+            assert.equal(rel??0,0)
+            assert(a>=0&&(r??0)>=0)
+          }else assert.deepEqual([prior,a,r],[discrete,abs,rel])
+        }
       }
       const first=checkStage(before,solution(before))
       assert.equal(first.first?.correct,old[part])

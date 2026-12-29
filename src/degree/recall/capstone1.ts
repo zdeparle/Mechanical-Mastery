@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -33,13 +34,13 @@ export default [
           text("The cell width is 80/800 = 0.10 mm. The first center is half this distance from the left edge."),
           text("The last center is half a cell inside the right edge, so its coordinate is 80 − 0.05 = 79.95 mm."),
         ], "The distance between centers spans 799 pitches, even though the cell boundaries span 800."),
-      numerical("Across a 286 mm inspection strip, the specification now places one sample at each boundary and equally spaced samples between. The largest permitted center-to-center gap is 0.12 mm. What minimum total number of samples covers both endpoints?",
+      discrete(numerical("Across a 286 mm inspection strip, the specification now places one sample at each boundary and equally spaced samples between. The largest permitted center-to-center gap is 0.12 mm. What minimum total number of samples covers both endpoints?",
         "Total samples", "", 2385, .01,
         "Count intervals first and then recover the number of endpoints.", [
           text("The required interval count is at least 286/0.12 ≈ 2383.33. Round up to 2384 equal intervals."),
           text("With a sample at each endpoint, add one. A total of 2385 samples is required."),
         ], "With only 2384 samples, 2383 gaps at the maximum pitch would cover at most 285.96 mm.",
-        [[2384, "This is the interval count. Sampling both boundaries requires one more point than the number of intervals."]]),
+        [[2384, "This is the interval count. Sampling both boundaries requires one more point than the number of intervals."]]),{count:['sample','samples']}),
     ]
   },
   {
@@ -245,13 +246,13 @@ export default [
   {
     week:"13", anchor:1, objective:"Count complete independent verification runs and preserve a separate set after model selection.",
     checks:[
-      numerical("A verification matrix crosses four chart positions, three ambient conditions and two scan directions. Each combination needs three new complete runs after the design is frozen. One earlier exploratory run per combination was used to select a correction and is already logged. How many additional complete runs does the plan require?",
+      discrete(numerical("A verification matrix crosses four chart positions, three ambient conditions and two scan directions. Each combination needs three new complete runs after the design is frozen. One earlier exploratory run per combination was used to select a correction and is already logged. How many additional complete runs does the plan require?",
         "New runs", "", 72, .01,
         "Separate the number of combinations from the number of eligible repetitions.", [
           text("There are 4 × 3 × 2 = 24 combinations. The exploratory pass at each one helped select the correction."),
           text("The plan asks for three new runs per combination. That requires 72 additional runs after freezing the design."),
         ], "The final archive contains 96 runs if all 24 exploratory records are retained with their development label.",
-        [[48, "This counts each exploratory pass toward a post-freeze requirement. Its evidence already influenced the correction."]]),
+        [[48, "This counts each exploratory pass toward a post-freeze requirement. Its evidence already influenced the correction."]]),{count:['run','runs']}),
       decide("A team leaves an entire chart out of coefficient fitting, then compares eight correction formulas on that chart and publishes the lowest error as independent confirmation. What did the chart actually supply?", [
           ["Independent confirmation because coefficients used other charts","The formula itself was chosen using the chart. Selection can favor a low error on this particular chart."],
           ["Selection evidence for the chosen formula","The chart influenced which formula survived. Reserve untouched representative evidence for the final check."],

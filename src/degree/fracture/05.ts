@@ -30,7 +30,7 @@ export default {
         {text:'The first equivalent amplitude is 160 MPa. For the second it is 160/(1 − 120/600) = 200 MPa.'},
         {text:'A decreasing fully reversed S–N curve therefore predicts a shorter life for the second cycle under this model.'},
       ],check:'The second ratio is −40/280 ≈ −0.143. Its peak stress is larger even though the ranges match.'},
-    {title:'Interpolate a finite-life curve',prompt:'Two fully reversed data points give 400 MPa at 10000 cycles and 200 MPa at one million cycles to the same endpoint. Estimate cycles at 250 MPa on a log-linear segment.',
+    {title:'Interpolate a finite-life curve',prompt:'Two fully reversed data points give 400 MPa at 10000 cycles and 200 MPa at one million cycles to the same endpoint. Estimate the life at 250 MPa. Assume log stress varies linearly with log life between the two points.',
       steps:[
         {text:'The exponent is ln(200/400)/ln(1000000/10000) ≈ −0.150515.'},
         {text:'Inverting gives 10000(250/400)^(1/b) ≈ 227062 cycles.'},
@@ -72,7 +72,7 @@ print(round(ratio, 3))`,output:'0.531',explain:'A 10% amplitude increase reduces
         {text:'Divide by 1 − 120/600 = 0.80 to obtain 225 MPa.'},
       ],check:'A zero effective mean would return 180 MPa.'},
   ],
-  assignment:{title:'Compare two surface treatments without counting an effect twice',brief:'An unnotched fully reversed reference gives 400 MPa at 10000 cycles and 200 MPa at one million cycles to a specified crack-initiation criterion. For an actual part, nominal stress amplitude is 120 MPa, Sᵤ = 600 MPa and measured effective tensile mean is 120 MPa. An untreated notch uses Kf = 1.6. A revised detail uses Kf = 1.5 at the same effective mean. Apply the stated correction and log-linear interpolation. Assume local elastic behavior and matching material data.',
+  assignment:{title:'Compare two surface treatments without counting an effect twice',brief:'An unnotched fully reversed reference gives 400 MPa at 10000 cycles and 200 MPa at one million cycles to a specified crack-initiation criterion. For an actual part, nominal stress amplitude is 120 MPa, Sᵤ = 600 MPa and measured effective tensile mean is 120 MPa. An untreated notch uses Kf = 1.6. A revised detail uses Kf = 1.5 at the same effective mean. Apply the stated correction and interpolate on log–log axes. Assume local elastic behavior and matching material data.',
     deliverables:['Estimate equivalent amplitudes and lives for both designs. Compare them with 350000 required cycles.','A supplier instead offers a curve for the revised geometry under the exact nominal loading ratio. State which factors need rechecking before using it.','Explain what additional evidence is needed to make a reliability statement or infer remaining cycles on a part with an existing crack.'],
     review:[
         {text:'The equivalent amplitudes are 192/0.80 = 240 MPa and 180/0.80 = 225 MPa. The fitted exponent is about −0.150515.'},

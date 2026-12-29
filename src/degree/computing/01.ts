@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
@@ -54,7 +55,7 @@ print(round(stress_mpa, 2))`,'23.87','Squaring the radius gives 36 mm² before m
       ['force / area_mm2','This reports a value in N/mm².'],['force / (area_mm2 * 1e-6)','Each of the two length factors converts by 0.001.'],['force / (area_mm2 * 1e-3)','One length conversion leaves a mixed area unit.']],1,
       'Convert the whole denominator into square meters.',[t('One square millimeter is one millionth of a square meter. Divide the force by that converted area.')],'A 1 N force on 1 mm² produces one million Pa.'),
     num('A one-hour process uses a steady 175 W for the first 12 minutes. How much energy is used during those 12 minutes?','Energy','kJ',126,.01,'A watt is a joule each second.',[t('The interval is 720 s. Multiply 175 by 720 and divide by 1000 to express 126,000 J in kJ.')],'A 1 kW input for two minutes delivers 120 kJ, close to this result.'),
-    num('The starting packet holds 103 washers. Each complete joint uses 6. With no partial joints allowed, how many washers remain after making as many joints as possible?','Spare washers','',1,0,'Find the integer quotient before subtracting the washers used.',[t('Seventeen complete joints consume 102 washers. Python returns 1 for 103 % 6.')],'A quantity of six or more washers would permit another joint.')
+    discrete(num('The starting packet holds 103 washers. Each complete joint uses 6. With no partial joints allowed, how many washers remain after making as many joints as possible?','Spare washers','',1,0,'Find the integer quotient before subtracting the washers used.',[t('Seventeen complete joints consume 102 washers. Python returns 1 for 103 % 6.')],'A quantity of six or more washers would permit another joint.'),{count:['washer','washers']})
   ],
   assignment:assignment('Check the cable take-up calculation','A cable drive needs 2.50 to 2.90 m/s at a fixed 600 rpm. Its effective winding radius grows from 40 to 47 mm. Assume perfect tracking and no slip.',[
     'Write a Python script that prints both endpoint speeds with units. Keep the input dimensions in millimeters.',

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -130,7 +131,7 @@ print(round(p, 3), round(v, 3))`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Observability rank',
       unit: '',
@@ -152,7 +153,7 @@ print(round(p, 3), round(v, 3))`,
       ],
       check:
         'The first state directly measures position in a mechanical realization and its derivative reveals velocity.',
-    },
+    },{count:['rank']}),
     {
       kind: 'choice',
       prompt:

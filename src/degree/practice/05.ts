@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -220,7 +221,7 @@ print(round(100*(lo+hi)/2, 3))`,
       ],
       check: 'If the baseline later fails a required function, redefine the feasible set before comparing.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'First nonnegative year',
       unit: '',
@@ -242,7 +243,7 @@ print(round(100*(lo+hi)/2, 3))`,
         },
       ],
       check: 'There is no payment at midyear to bring the year-two shortfall to zero.',
-    },
+    },{count:['year','years','year-end']}),
   ],
   assignment: {
     title: 'Defend the larger drive investment',

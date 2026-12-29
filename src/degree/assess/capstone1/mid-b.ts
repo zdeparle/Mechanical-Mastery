@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -66,7 +67,7 @@ export default {
       ],
       check:'This average corresponds to 208.3 μs per edge for uniform spacing. Timing jitter would require a separate minimum-interval check.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'Each independent stencil cassette covers a 46° continuous arc of a 270° exhibit panel. Adjacent views must overlap by 6° for alignment, so each additional cassette extends coverage by at most 40°. Overrun past either end is allowed. What is the least whole number of cassettes that can cover the panel?',
       label:'Cassette count', unit:'', value:7, abs:0,
@@ -80,7 +81,7 @@ export default {
         {text:'The inequality gives n ≥ 6.6. The minimum integer is seven.'},
       ],
       check:'Six provide 246°. Seven provide 286°, and the allowed end overrun absorbs excess coverage.',
-    }},
+    },{count:['cassette','cassettes']})},
     {week:'06',task:{
       kind:'choice',
       prompt:'Two carousel concepts satisfy the technical screening rules. The museum fixed linear smaller-is-better scoring anchors of 20 s for 100 points and 60 s for zero points on reset time, with clipping outside the interval. A third, slower concept is later added for comparison. How should the original two reset scores change if measured times and approved preferences stay fixed?',

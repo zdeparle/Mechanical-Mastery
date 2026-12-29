@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -225,13 +226,13 @@ export default [
   {
     week:"12", anchor:3, objective:"Use the size and sign of the next term to assess an alternating approximation.",
     checks:[
-      numerical("An ideal deflection correction starts at n = 1 with +81 µm. Subsequent terms alternate signs, with magnitudes 81/n² µm. What is the fewest terms the first-omitted-term bound requires for an absolute error of at most 1 µm?",
+      discrete(numerical("An ideal deflection correction starts at n = 1 with +81 µm. Subsequent terms alternate signs, with magnitudes 81/n² µm. What is the fewest terms the first-omitted-term bound requires for an absolute error of at most 1 µm?",
         "Retained terms", "", 8, .001,
         "After N terms, which index determines the bound?", [
           text("The magnitudes decrease to zero, so the error cannot exceed 81/(N + 1)² µm."),
           text("Require N + 1 ≥ 9. Keeping 8 terms is enough because equality at 1 µm is allowed."),
         ], "Keeping 7 terms gives a bound of 81/64 µm. That cannot certify the requested precision by this test.",
-        [[9, "Term 9 is the first term small enough to omit. It need not be retained."]]),
+        [[9, "Term 9 is the first term small enough to omit. It need not be retained."]]),{count:['term','terms']}),
       decide("A computed force after adding a positive term is 17.2 N. The next correction is −0.6 N. All corrections alternate strictly in sign and decrease in magnitude toward zero. Which interval is guaranteed to contain the exact sum?", [
           ["16.6 to 17.2 N","Consecutive partial sums bracket the limit. The next sum is lower."],
           ["17.2 to 17.8 N","That would require a positive next correction."],

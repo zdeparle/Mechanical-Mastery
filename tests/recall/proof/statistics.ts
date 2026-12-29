@@ -10,7 +10,7 @@ export default [
     reason:"At p=.8 and q=.5 the choices give .64, .60 and .20. Enumerating the three successful conditional paths gives .8×.75=.60."},
   {answer:100*Math.exp(-1)/Math.exp(-.36), slip:100*Math.exp(-(.4**2)), pick:2,
     reason:"A constant hazard integrates to .2 over every 100 h interval. The conditional survival is exp(−.2) at every starting age."},
-  {answer:Math.hypot(5-.6*3,3*Math.sqrt(1-.6**2)), slip:Math.hypot(5,3), pick:0,
+  {answer:2*(5/6)**2-1, slip:(4*5**2-2*6**2)/36, pick:0,
     reason:"In variance notation Var(X−Y)=Var(e₁)+Var(e₂)+Var(d)+Var(d)−2Var(d). Only the shared drift disappears."},
   {answer:Math.hypot(6/Math.sqrt(9),4/Math.sqrt(36)), slip:Math.sqrt((36+16)/36), pick:1,
     reason:"In the zero-measurement-error limit each cluster has six exact copies of one value. Only adding distinct independent clusters changes the between-unit variance contribution."},

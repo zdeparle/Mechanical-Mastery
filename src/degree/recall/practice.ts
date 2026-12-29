@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -265,13 +266,13 @@ export default [
   {
     week:"14", anchor:4, objective:"Expose the uncertain input that would reverse a present-worth decision, separately from arithmetic and mandatory evidence.",
     checks:[
-      numerical("A qualified upgrade costs USD 7700 now. For exactly two years it saves USD 5 per accepted part but adds USD 170 of maintenance at each year-end. Annual accepted output is the same in both years, with savings credited at year-end. At 10% effective annual discounting, what smallest whole annual output gives nonnegative net present worth?",
+      discrete(numerical("A qualified upgrade costs USD 7700 now. For exactly two years it saves USD 5 per accepted part but adds USD 170 of maintenance at each year-end. Annual accepted output is the same in both years, with savings credited at year-end. At 10% effective annual discounting, what smallest whole annual output gives nonnegative net present worth?",
         "Accepted parts per year", "", 922, .01,
         "Find the annual net cash requirement first, and round only the final part count upward.", [
           text("The annual net saving must reach 7700/(1/1.10 + 1/1.10²) ≈ USD 4436.67. Each year supplies 5n − 170 in USD."),
           text("Solving gives n ≥ 921.333… . The first feasible whole annual count is 922."),
         ], "At 921 parts the annual net is USD 4435. At 922 it is USD 4440. Those values straddle the requirement.",
-        [[804, "This spreads the initial cost evenly over two years without discounting. Positive interest raises the required annual saving."]]),
+        [[804, "This spreads the initial cost evenly over two years without discounting. Positive interest raises the required annual saving."]]),{count:['part','parts','parts/year','parts/yr','parts per year']}),
       decide("Two analysts reproduce the same positive present worth for a fixture. Both use the same contested estimate of accepted output. Which next test addresses the remaining decision uncertainty most directly?", [
           ["Find the output that makes net worth zero and compare with independent demand evidence.","The threshold identifies when the decision reverses. Independent evidence tests the common input."],
           ["Repeat the arithmetic with more decimal places using the same output forecast.","Extra precision can check rounding. It leaves the disputed sales assumption unchanged."],

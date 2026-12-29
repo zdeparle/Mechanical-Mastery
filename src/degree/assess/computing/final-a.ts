@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -106,7 +107,7 @@ export default {
       ],
       check:'The reported time lies strictly between 1 and 2 s. It is an event estimate on the computed path, and a step refinement can move it.',
     }},
-    {week:'02',task:{
+    {week:'02',task:discrete({
       kind:'number',
       prompt:'A binary input log is [1, 1, 0, 1, 0, 0, 1, 1, 0, 1]. Count rising edges using only recorded pairs. A high first sample carries no information about the pre-record state. A high level lasting several rows counts only once when entered.',
       label:'Observed rising edges', unit:'', value:3, abs:0,
@@ -121,7 +122,7 @@ export default {
         {text:'Print the event indices as well as the count.',program:{source:'state = [1, 1, 0, 1, 0, 0, 1, 1, 0, 1]\nhits = []\nfor i in range(1, len(state)):\n    if state[i-1] == 0 and state[i] == 1:\n        hits.append(i)\nprint(hits, len(hits))',output:'[3, 6, 9] 3',explain:'The recorded pairs alone establish these events. A transition before the file began is unobserved.'}},
       ],
       check:'The signal begins and ends high. The three rising edges match the three observed falling edges.',
-    }},
+    },{count:['edge','edges','rising edges']})},
     {week:'13',task:{
       kind:'choice',
       prompt:'A load-cell calibration was fitted to twelve reference levels. A separate complete sweep was held back. After inspecting the held-back residuals the analyst used those values to choose one of five polynomial orders. What is the most defensible next step before quoting an independent error estimate for the chosen model?',

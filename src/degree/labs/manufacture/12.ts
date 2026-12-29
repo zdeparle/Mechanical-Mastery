@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Investigation} from '../types'
 import {text as t,numerical as num,decide,assignment,reading} from '../../instruction'
 
@@ -35,14 +36,14 @@ export default {
       [3,'That is the one-cavity limit. Both means fluctuate in the difference.'],
       [6,'This adds three-standard-error magnitudes directly, instead of adding the variances of independent groups.']
     ]),
-    num('At which run does the absolute difference first exceed its control limit?',
+    discrete(num('At which run does the absolute difference first exceed its control limit?',
       'First difference signal by run ID','',5,0.01,
       'Replay each pair in order without adjusting the frozen baseline.',[
       t('The first four differences are −1.5, 0, 0.5 and 2 μm. All stay within the difference band.'),
       t('Run five has difference 2.5 minus negative 2.5, or 5 μm. This exceeds 4.243 μm.'),
     ],'Both cavity means at run five remain individually inside their ±3 μm bands.',[
       [7,'This is the first run where an individual cavity mean signals under its own rule.']
-    ]),
+    ]),{count:['run','run ID','index']}),
     num('Across all eight runs, how large is the greatest absolute pooled mean deviation?',
       'Largest pooled magnitude','μm',0.5,0.001,
       'Compute the equal-size average for each pair before taking absolute values.',[

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -127,7 +128,7 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
     },
   ],
   practice: [
-    {
+    discrete({
       kind: 'number',
       label: 'Residual degrees of freedom',
       unit: '',
@@ -143,7 +144,7 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
         { text: 'There are 6·3 = 18 cells and two residual degrees of freedom apiece. The total is 36.' },
       ],
       check: 'The 54 observations minus 18 fitted cell means give the same count.',
-    },
+    },{count:['degree of freedom','degrees of freedom','DOF','df']}),
     {
       kind: 'choice',
       prompt:

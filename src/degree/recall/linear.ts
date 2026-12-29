@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -93,13 +94,13 @@ export default [
           text("The six-dimensional domain contains the input null space. Rank plus dimension of that null space equals six."),
           text("The nullity is 6 − 4 = 2. Either null direction can be added to any command while preserving the readings."),
         ], "Adding another copy of an existing reading leaves the rank and input nullity unchanged."),
-      numerical("A homogeneous calibration has ten unknown coefficients. Six independent linear constraints are already enforced. Two more rows are added, one a sum of existing rows and the other independent of the original six. How many free coefficients remain?",
+      discrete(numerical("A homogeneous calibration has ten unknown coefficients. Six independent linear constraints are already enforced. Two more rows are added, one a sum of existing rows and the other independent of the original six. How many free coefficients remain?",
         "Free coefficients", "", 3, .001,
         "Count only new pivot directions.", [
           text("The sum row adds no rank. The independent row increases rank from six to seven."),
           text("Each of the seven pivots fixes one coefficient in terms of the others, leaving 10 − 7 = 3 free."),
         ], "The homogeneous system remains consistent because zero is still a solution.",
-        [[2, "Counting all eight rows as independent gives one extra pivot. A row formed as a sum is redundant."]]),
+        [[2, "Counting all eight rows as independent gives one extra pivot. A row formed as a sum is redundant."]]),{count:['coefficient','coefficients','free coefficients']}),
     ]
   },
   {
@@ -145,13 +146,13 @@ export default [
   {
     week:"08", anchor:3, objective:"Recover the closest point on a plane by correcting only the normal component.",
     checks:[
-      numerical("A measured point (5, 4, 2) mm should lie on the plane x + 2y + 2z = 8 with coordinates in millimeters. What is the smallest Euclidean distance to the plane?",
-        "Distance", "mm", 3, .001,
-        "Divide the plane residual by the length of its normal.", [
-          text("The measured left side is 17 mm, giving a residual of 9 mm. The normal (1, 2, 2) has length 3."),
-          text("The distance is 9/3 = 3 mm. Subtracting (1, 2, 2) mm takes the point directly to the plane."),
-        ], "The corrected point (4, 2, 0) satisfies the plane and its displacement is perpendicular to every in-plane direction.",
-        [[9, "The equation residual still contains the scale of the normal. The residual itself gives distance only for a unit normal."]]),
+      numerical("A fixture reads a tip at (4, −2, 8) mm. The reference plane obeys 2x − y + 2z = 8 with coordinates in millimeters. Of all points on this plane, take the one closest to the reading in Euclidean distance. What is its signed y coordinate?",
+        "Projected y", "mm", 0, .002,
+        "Keep the two tangential components fixed by moving along the plane normal.", [
+          text("The normal is (2, −1, 2). At the measured point the equation’s left side exceeds 8 by 18. A displacement −λ times the normal reduces this excess by 9λ."),
+          text("Set λ = 2. The corrected point is (0, 0, 4) mm, so the projected y coordinate is 0 mm."),
+        ], "The new point satisfies the plane equation and its difference from the reading is parallel to the normal. No tangential adjustment could shorten that correction.",
+        [[-4, "This decreases y by 2 mm. The normal’s y entry is negative, so subtracting twice that vector increases y instead."]]),
       decide("An engineer orthogonally projects a point outside a plane onto it. A colleague writes the identical plane equation multiplied throughout by −7 and projects the same point. What changes?", [
           ["Both the projected point and the distance.","The geometric plane and its perpendicular line through the point are unchanged."],
           ["The distance becomes seven times as large.","The normal length scales by the same factor as the absolute residual."],
@@ -225,13 +226,13 @@ export default [
   {
     week:"12", anchor:1, objective:"Recover a symmetric quadratic form and decide whether it has a free or unstable direction.",
     checks:[
-      numerical("A test rig has normalized energy E = 6x² − 8xy + 5y². Write it as qᵀSq with q = (x, y) and S symmetric. What is the entry in row 1, column 2?",
-        "Off-diagonal entry", "", -4, .001,
-        "Which matrix entries contribute to the mixed term?", [
-          text("The two off-diagonal entries contribute S₁₂xy and S₂₁yx. Symmetry makes them equal."),
-          text("Together they must give −8xy, so S₁₂ = −4."),
-        ], "At x = y = 1 the matrix entries sum to 6 − 4 − 4 + 5 = 3, the stated energy.",
-        [[-8, "Putting −8 in both symmetric positions doubles the mixed term."]]),
+      numerical("A scaled quadratic calibration law is E = x² + 2bxy + 5y². For the trial (x, y) = (2, −1) its value is 13. In the symmetric matrix representation on (x, y), what is the signed off-diagonal entry b?",
+        "Off-diagonal entry", "", -1, .0002,
+        "Find the part of the measured response left after the diagonal terms.", [
+          text("The known terms contribute 4 + 5 = 9. The cross term must supply 13 − 9 = 4."),
+          text("Both off-diagonal entries contribute, so 2b(2)(−1) = 4 gives b = −1."),
+        ], "Using the matrix with rows (1, −1) and (−1, 5) gives a product vector of (3, −7). Its dot product with the trial is 13.",
+        [[-2, "This would assign the entire cross term to one matrix entry. A symmetric pair contributes twice bxy."]]),
       decide("A normalized elastic energy is E = 4x² + 4xy + y². What does the model predict away from the origin?", [
           ["Positive energy for every nonzero displacement.","The two square terms can be exactly canceled by the mixed term."],
           ["A negative-energy direction exists.","The full expression is a perfect square."],

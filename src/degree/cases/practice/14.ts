@@ -15,7 +15,7 @@ export default {
       num('With ordinary durations and C scheduled before B, find the earliest completion time.','Elapsed time','day',14,.001,'The three-day inspection cannot begin until the second specialist operation ends.',[
         t('C ends at 5, E at 6, B at 9 and D at 12. Acceptance runs from 12 to 14.')],
         'Both orders consume the same specialist time but impose different waits.'),
-      num('Allow the stated one-day reductions and either specialist order. Find the lowest extra cost that meets day 11.','Extra cost units','',250,0,'Check each reduction on the best ordinary order, then rule out cheaper alternatives.',[
+      num('Allow the stated one-day reductions and either specialist order. Find the lowest extra cost that meets day 11.','Extra cost units','cost units',250,0,'Check each reduction on the best ordinary order, then rule out cheaper alternatives.',[
         t('With B first and C shortened to two days, B ends at 6, C at 8, D and E at 9 and F at 11.'),
         t('No ordinary order meets the deadline. This is the cheapest positive option, so it is globally minimal among the choices.')],
         'At the chosen schedule both incoming branches to F finish together.',[[700,'Shortening B can work but a less expensive adjustment also works.']]),

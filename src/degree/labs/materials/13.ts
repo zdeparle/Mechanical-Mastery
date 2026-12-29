@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -59,7 +60,7 @@ export default {
       'Using the stress divided by strain at any single reference point gives the same two moduli.',
       [[0.125, 'The numerator is the along-ply modulus. Both slopes are positive.']],
     ),
-    num(
+    discrete(num(
       'Using only the reference slopes and the two stiffness requirements, find the allowed number of 0° plies.',
       '0° plies',
       '',
@@ -76,7 +77,7 @@ export default {
       ],
       'The modulus sum remains 90 GPa in this model. A very high x stiffness necessarily consumes the y allowance.',
       [[8, 'Eight 0° plies give only 24 GPa in y. Check both inequalities before rounding.']],
-    ),
+    ),{count:['ply','plies','layer','layers']}),
     num(
       'For the selected count, what is the larger absolute relative discrepancy between observed and predicted directional slopes? Express it as a percentage of the corresponding prediction.',
       'Largest discrepancy',

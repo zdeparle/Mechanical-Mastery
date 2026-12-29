@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -174,7 +175,7 @@ print(total)`,
       check:
         'Once service is comparable, price the extra starts, screening and expedite work each route requires.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Required starts',
       unit: '',
@@ -192,7 +193,7 @@ print(total)`,
       hint: 'First count the groups of nine accepted pieces.',
       solution: [{ text: 'There are 720/9 = 80 complete groups. Ten starts per group require 800 starts.' }],
       check: 'Eighty pieces are rejected, leaving the required 720.',
-    },
+    },{count:['start','starts','part','parts']}),
     {
       kind: 'choice',
       prompt:

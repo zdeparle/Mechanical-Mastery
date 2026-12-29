@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,python as py,section as s,example as ex,numerical as num,decide,assignment,reading,pythonDoc,library,fnc} from '../instruction'
 
@@ -52,7 +53,7 @@ print(gaps)`,'[(2, 20)]','The pair starting at index 2 runs from 20 to 40 ms. A 
       'For an average over time, you would also need the interval weights and a model between observations.')
   ],
   practice:[
-    num('A sensor should record every 4 ms. Consecutive available time stamps are 12 and 32 ms on the original regular grid. How many scheduled readings are missing?', 'Missing readings','',4,0,'Count the interior time stamps.',[t('The scheduled records at 16, 20, 24 and 28 ms are missing. The endpoints are present.')],'Five intervals contain four missing interior records.'),
+    discrete(num('A sensor should record every 4 ms. Consecutive available time stamps are 12 and 32 ms on the original regular grid. How many scheduled readings are missing?', 'Missing readings','',4,0,'Count the interior time stamps.',[t('The scheduled records at 16, 20, 24 and 28 ms are missing. The endpoints are present.')],'Five intervals contain four missing interior records.'),{count:['reading','readings','sample','samples']}),
     num('The verified part of an impulse is +1.3 N·s. A missing 8 ms interval has a force between −60 and +25 N. Find the smallest possible total impulse.','Lower bound','N·s',.82,.0001,'Use the most negative force for the whole gap.',[t('The lower contribution is −60 × 0.008 = −0.48 N·s. Add 1.3 N·s.')],'The upper extreme is 1.50 N·s.'),
     decide('Two instruments each export 400 timestamped rows. One clock resets halfway through. They run at the same known rate and record a common marker before and after the reset. How should readings be paired?',[
       ['Pair rows with the same file index.','Equal lengths do not establish simultaneous samples.'],['Align each segment on its shared marker.','A known synchronization marker can establish which records coincide.'],['Sort each data column and pair by rank.','Sorting destroys the correspondence between a value and its time.']],1,'Which information establishes simultaneity?',[t('Match a shared physical event or a verified clock record. Treat uncertain intervals separately.')],'A second marker can reveal a relative clock-rate error.'),

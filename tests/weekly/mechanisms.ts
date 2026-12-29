@@ -51,7 +51,9 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '06':()=>{
     const c=root(w=>24*(1800-w)+72*(-200-w),0,1800)
     near(c,300);near(8*1800+24*(-200)-32*c,0)
-    return {1:(1500*(-24)/37)*(-37/60),2:root(p=>18+p-(66-p),0,40),4:root(s=>30*s+90*300,-1500,0)}
+    const fits=Array.from({length:65},(_,i)=>i+1).filter(p=>18+p===66-p)
+    assert.equal(fits.length,1)
+    return {1:(1500*(-24)/37)*(-37/60),2:fits[0],4:root(s=>30*s+90*300,-1500,0)}
  },
  '07':()=>{
     const width=1800/cos(20*deg)*115000/(PI*8*650**2)

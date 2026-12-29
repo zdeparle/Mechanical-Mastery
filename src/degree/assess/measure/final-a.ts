@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -266,7 +267,7 @@ export default {
       ],
       check:'The corrected rate is 96% of the ideal prediction at this pressure difference.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'A steady vibration spectrum is computed from an acceleration signal sampled at 2500 Hz. A particular window has a supplied first-null to first-null main-lobe width of 4fs/N. A prespecified requirement calls for this width to be no more than 2.5 Hz. Find the minimum number of original acquired samples. Appended zeros do not count.',
       label:'Samples', unit:'', value:4000, abs:0.01,
@@ -280,7 +281,7 @@ export default {
         {text:'The lower limit is already an integer.',math:String.raw`N_{\min}=\left\lceil4(2500)/2.5\right\rceil=4000`},
       ],
       check:'The effective record duration is 1.6 s and the grid spacing is 0.625 Hz. Four bins span exactly 2.5 Hz.',
-    }},
+    },{count:['sample','samples']})},
     {week:'11',task:{
       kind:'choice',
       prompt:'A housing sensor measures displacement at the same point and along the same positive axis as an accelerometer. Both have calibrated flat responses at a dominant frequency f. After removing DC and synchronizing clocks, which relationship applies to this harmonic?',

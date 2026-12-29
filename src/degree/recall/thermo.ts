@@ -53,13 +53,13 @@ export default [
           text("The ideal gas internal energy per unit mass depends on temperature alone. Its change is the integral of cᵥ(T) between the endpoints."),
           text("The paths can involve different work and heat transfers even though this state change matches."),
         ], "A cooling path back to 300 K restores the original internal energy regardless of the final volume."),
-      numerical("A fixed-composition ideal gas cools from 600 to 400 K. Its specific heat at constant volume in kJ/(kg·K) is 0.60 + 0.0004T with T in kelvin. Find final minus initial specific internal energy.",
-        "Specific energy change", "kJ/kg", -160, .05,
-        "Use the signed temperature interval and average the linear heat capacity over it.", [
-          text("The endpoint heat capacities are 0.84 and 0.76 kJ/(kg·K). Their average 0.80 is exact for this linear law."),
-          text("The signed interval is −200 K. The specific internal energy change is 0.80 × (−200) = −160 kJ/kg."),
-        ], "The magnitude lies between 152 and 168 kJ/kg, the bounds from the two endpoint capacities.",
-        [[-168, "Holding the initial capacity fixed overstates the energy decrease as the gas cools."]]),
+      numerical("One kilogram of fixed-composition ideal gas starts at 300 K in a rigid vessel. Its specific heat at constant volume is 0.50 + 0.001T in kJ/(kg·K) for 300–500 K, with T in kelvin. It gains 85 kJ of internal energy. Find the final temperature within this interval.",
+        "Final temperature", "K", 400, .02,
+        "Integrate the rising heat capacity and choose the temperature root inside the given interval.", [
+          text("With θ the numerical rise in kelvins, the heat capacity starts at 0.80 and rises by 0.001 per kelvin. The energy change requires 0.80θ + 0.0005θ² = 85."),
+          text("The positive root is θ = 100 K. Adding the initial temperature gives 400 K."),
+        ], "The mean heat capacity between the endpoints is 0.85 kJ/(kg·K). Over 100 K for one kilogram it gives the required 85 kJ.",
+        [[406.25, "This freezes the heat capacity at its initial value. A rising heat capacity requires a smaller temperature change for the same energy increase."]]),
     ]
   },
   {

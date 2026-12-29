@@ -5,6 +5,7 @@ import {Action,Back,Fold,Loader,Tag} from '../../ui/base'
 import {go,Link,useRoute} from '../../core/route'
 import {findCourse,href,type Course} from '../catalog'
 import {PaperProblems,PrintBlank} from '../Worksheet'
+import {EarlierCheck} from './archive/Archive'
 import {Question,Refresher} from './Question'
 import {descriptions,entryLink,entryKey,entryPath,report,studyPlan,
   type Response,type SubjectCheck,type Report,type Stage} from './record'
@@ -103,6 +104,7 @@ function Reader({row,entries}:{row:SubjectCheck,entries:Entry[]}){
         <section key={row.skills[i].edition+stage} id="check" className="stack head-rule">
           <Tag>Skill {i+1} of 3 / {stage==='initial'?'First question':'Follow-up'}</Tag>
           <h2>{entry.skill}</h2>
+          <EarlierCheck row={row} index={i}/>
           <Question row={row} i={i} stage={stage} entry={entry} reply={reply}/>
           {reply&&<>
             <p>{advice}</p>

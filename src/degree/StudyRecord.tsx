@@ -12,6 +12,7 @@ import {readiness} from './readiness'
 import {entryKey,entryLink,type Draft,type Response} from './entry/record'
 import {Reminder} from './recall/Reminder'
 import {weeks} from './editions'
+import {sheetPath,sheetKey} from './review/plan'
 import {recordPath} from './record/path'
 import {problemKey,workbookKey} from './mark'
 import {guidedAt,exampleProgress,exampleId} from './tutorial/record'
@@ -55,6 +56,14 @@ export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
     for(const w of weeks){
       if(w.course!==c.id)continue
       const path=href(c.id,w.id)
+      const note=db.entry<string>(sheetKey(c.id,w.id,'note'))
+      const saved=db.entry<boolean>(sheetKey(c.id,w.id,'mark'))
+      const reviewedAt=Math.max(note?.value?.trim()?note.at:-1,saved?.value?saved.at:-1)
+      if(reviewedAt>at){
+        at=reviewedAt
+        back=sheetPath(c.id,w.id)
+        label='Week '+w.id+' · Study sheet'
+      }
       const tutorial=guidedAt(c.id,w.id)
       if(tutorial){
         const result=exampleProgress(db,tutorial)

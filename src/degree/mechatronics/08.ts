@@ -30,7 +30,7 @@ export default {
         {text:'Motor acceleration is 3 divided by 0.010, or 300 rad/s². Multiplying gives 0.18 N·m.'},
         {text:'Using forces instead gives 12 N times 0.010 m, or 0.12 N·m for the carriage. Rotor acceleration adds 0.06 N·m. The two methods agree.'},
       ],check:'A result of 0.30 N·m would charge the carriage acceleration twice.'},
-    {title:'Check the repeated temperature crest',prompt:'A thermal node has time constant 10 s. Under power its equilibrium rise would be 48 K. It is powered for 2 s and idle with zero loss for 3 s each cycle. Estimate the repeated peak and minimum.',
+    {title:'Check the repeated temperature crest',prompt:'A thermal node has time constant 10 s. Under power its equilibrium rise would be 48 K. It runs for 2 s, then generates no internal heat for 3 s. Heat exchange with the surroundings continues throughout each cycle. Estimate the repeated peak and minimum.',
       steps:[
         {text:'Average heating gives a mean rise of 48 times two fifths, or 19.2 K. The actual temperature swings around that mean.'},
         {text:'Predict the limiting hot and cool endpoints by repeating the two exact thermal transitions.',program:{source:String.raw`from math import exp

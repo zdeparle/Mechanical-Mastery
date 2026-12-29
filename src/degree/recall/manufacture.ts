@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -273,13 +274,13 @@ export default [
           text("A defect-rate calculation assumes the observations represent the population named in the claim."),
           text("A different cavity can have a different defect mechanism. Include that cavity in a prospective plan or limit the claim to the validated stream."),
         ], "An extreme case illustrates the gap. The second cavity could be out of position and never appear in the test."),
-      numerical("A qualification plan checks independent representative carriers with perfect inspection and constant defect probability p. It accepts a trial only with zero defects. If p were 0.03, what is the smallest sample count making the probability of zero defects no more than 0.05?",
+      discrete(numerical("A qualification plan checks independent representative carriers with perfect inspection and constant defect probability p. It accepts a trial only with zero defects. If p were 0.03, what is the smallest sample count making the probability of zero defects no more than 0.05?",
         "Sample count", "", 99, .001,
         "Write the probability that all n parts are free of defects.", [
           text("Under p = 0.03 the chance of observing no defects is 0.97ⁿ. Require 0.97ⁿ ≤ 0.05."),
           text("Taking logs and dividing by the negative log of 0.97 gives n ≥ 98.35. The smallest sufficient count is 99."),
         ], "At 98 parts the probability is about 0.05054. At 99 it falls to about 0.04902. This bound relies on the stated sampling and inspection model.",
-        [[98, "Rounding down still gives a no-defect probability above 0.05. Test the integer against the inequality."]]),
+        [[98, "Rounding down still gives a no-defect probability above 0.05. Test the integer against the inequality."]]),{count:['sample','samples','carrier','carriers']}),
     ]
   },
 ] satisfies RecallPair[]

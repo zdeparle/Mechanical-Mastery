@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { StudyCase } from '../types'
 import { text as t, numerical as num, decide } from '../../instruction'
 
@@ -34,7 +35,7 @@ export default {
           [3.9312, 'The common shift applies once.'],
         ],
       ),
-      num(
+      discrete(num(
         'Find the smallest integer command meeting both limits for every permitted offset.',
         'First acceptable count',
         '',
@@ -57,7 +58,7 @@ export default {
           ],
           [1232, 'Truncating the lower root includes a count that can fall short.'],
         ],
-      ),
+      ),{count:['count','counts','encoder count','encoder counts','tick','ticks']}),
       decide(
         'A search finds the first strictly larger knot. What happens for a request at the final knot?',
         [

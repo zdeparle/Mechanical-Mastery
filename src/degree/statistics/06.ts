@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -213,7 +214,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
       check:
         'A selected valve can appear multiple times in a bootstrap sample while each copy retains its full record.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Independent sample count',
       unit: '',
@@ -231,7 +232,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
       hint: 'Write the ratio of the two standard errors and set it equal to 1/3.',
       solution: [{ text: 'Solve √(16/n) = 1/3. Squaring gives 16/n = 1/9, so n = 144.' }],
       check: 'The square roots of the two sample sizes are 4 and 12.',
-    },
+    },{count:['part','parts','observation','observations']}),
   ],
   assignment: {
     title: 'Spend one hundred readings',

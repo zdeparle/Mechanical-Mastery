@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {numerical,decide,text} from '../instruction'
 import type {RecallPair} from './types'
 
@@ -233,13 +234,13 @@ export default [
           text("The index defines a known coordinate at the instant of capture. The encoder continues to record movement after it."),
           text("Use the captured count to set the coordinate offset and evaluate the stopped position with the later count."),
         ], "Changing stopping distance should alter the final coordinate while leaving the index coordinate unchanged."),
-      numerical("An ideal index is located at x = −1.20 mm. An unwrapped encoder increases by one count for each +4 μm of travel. The stage stops at count 8260 with calibrated x = −0.52 mm. What count must have been captured at the index?",
+      discrete(numerical("An ideal index is located at x = −1.20 mm. An unwrapped encoder increases by one count for each +4 μm of travel. The stage stops at count 8260 with calibrated x = −0.52 mm. What count must have been captured at the index?",
         "Captured count", "", 8090, .01,
         "Work backward from the signed difference between the two positions.", [
           text("The stopped position is +0.68 mm beyond the index. At +0.004 mm per count this corresponds to +170 counts."),
           text("Subtract 170 from the stopped count to recover the earlier capture of 8090."),
         ], "Starting at count 8090 and adding 170 advances from −1.20 to −0.52 mm as required.",
-        [[8430, "This adds the stopping increment to the later count. The known increment must be removed to find the capture."]]),
+        [[8430, "This adds the stopping increment to the later count. The known increment must be removed to find the capture."]]),{count:['count','counts','tick','ticks','encoder count','encoder counts']}),
     ]
   },
   {

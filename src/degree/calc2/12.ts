@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -206,7 +207,7 @@ export default {
       ],
       check: 'Using 2.338 N as the midpoint estimate halves the worst-case bracket error to 0.012 N.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'Starting at n = 0, sum the alternating terms shown. What is the fewest terms you must retain so the first omitted magnitude guarantees absolute error at most 0.0001?',
@@ -237,7 +238,7 @@ export default {
       ],
       check:
         'The stated bound is about 0.0000248. This count follows the specified bound and does not rely on any extra cancellation.',
-    },
+    },{count:['term','terms']}),
     {
       kind: 'choice',
       prompt:

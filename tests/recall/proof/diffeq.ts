@@ -14,7 +14,7 @@ export default [
     reason:"Substitution in order gives 3 sin(2t), zero, and 3 cos(2t). The first satisfies the equation at every time."},
   {answer:(2*5+1)-2*(5-3), slip:2*0+1, pick:2,
     reason:"At s=2 direct integration of (t−2)e^(−2t) gives e^−4/4. Alternatives evaluate to e^−4/2 and 1/4."},
-  {answer:integral(t=>2*Math.exp(-(3-t)),0,1), slip:0*Math.exp(-3), pick:1,
+  {answer:integral(a=>(2-a)*(4-a),1,2), slip:integral(a=>a*(2-a),1,2), pick:1,
     reason:"At τ=2,3,4 the input is present and kernel ages are 3,2,1. Outside this interval the input itself is zero. Only the middle interval includes the full overlap."},
   {answer:7*Math.exp(-1)+integral(t=>6*Math.exp(-2*(.5-t)),0,.5), slip:4*Math.exp(-1), pick:0,
     reason:"The difference of the two variation-of-constants formulas retains only exp(At)(z₁(0)−z₂(0)). Both alternative equations introduce a spurious input."},

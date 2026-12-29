@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -104,7 +105,7 @@ export default {
       ],
       check:'The 18 mm material thickness alone takes 7.5 s. The extra travel accounts for about 2.45 s.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'Virtual wear trials on one insert and stock combination follow VTⁿ = C with n = 0.25. At 180 m/min, life to the specified wear criterion is 48 cutting minutes. A second process uses 216 m/min, with 2.20 cutting minutes per part. The tool must remain in service for each entire part and no part may cross the wear criterion. Ignore interruptions and other limits. How many complete parts can one edge finish?',
       label:'Whole parts', unit:'', value:10, abs:0.01,
@@ -118,7 +119,7 @@ export default {
         {text:'Only complete parts are permitted.',math:String.raw`N=\lfloor23.148/2.20\rfloor=10`},
       ],
       check:'Ten parts consume 22.0 minutes. Eleven require 24.2 minutes and cross the estimated limit.',
-    }},
+    },{count:['part','parts']})},
     {week:'01',task:{
       kind:'choice',
       prompt:'A purchasing comparison uses fixed setup charges plus constant variable cost per accepted unit. Both routes satisfy the drawing. Route A has fixed cost 1800 and variable cost 18 per unit. Route B has fixed cost 6000 and variable cost 11 per unit. A firm order is for 520 units. A possible future order of 200 units could reuse the same setup at no extra charge. No probability or cancellation penalty is provided. Which conclusion follows?',

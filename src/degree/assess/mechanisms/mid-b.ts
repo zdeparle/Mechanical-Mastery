@@ -1,10 +1,11 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
   id:'mid-b', title:'Mechanisms and machine elements · Midterm B', minutes:100,
   description:'Check admissible motion before converting it into force or acceleration. Use radians in derivatives. Supplied material limits and tooth factors are illustrative values for these exercises.',
   questions:[
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A planar machine model contains seven links including ground, seven binary pin joints, one binary prismatic joint and one maintained frictionless cam contact with sliding allowed. All constraints are independent at this regular pose. How many independent instantaneous motions does the model permit?',
       label:'Mobility', unit:'count', value:1, abs:0.001,
@@ -18,7 +19,7 @@ export default {
         {text:'Include the single normal constraint at the cam.',math:String.raw`M=3(7-1)-2(8)-1=1`},
       ],
       check:'Loss of contact would change the constraint set. This count applies only to the stated maintained-contact topology.',
-    }},
+    },{count:['motion','motions','degree of freedom','degrees of freedom','DOF']})},
     {week:'02',task:{
       kind:'choice',
       prompt:'A four-bar has fixed ground pivots 100 mm apart, a 35 mm input link, a 70 mm coupler and a 60 mm output rocker. All joints are ideal and links have negligible thickness. Can the input complete a full turn while maintaining position closure?',

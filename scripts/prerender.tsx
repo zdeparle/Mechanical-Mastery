@@ -7,7 +7,9 @@ import {investigations} from '../src/degree/investigations'
 import {labUrl} from '../src/degree/labs/record'
 import {writing} from '../src/degree/assignments'
 import {tutorials} from '../src/degree/tutorials'
-import {CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
+import {reviews} from '../src/degree/reviews'
+import {sheetPath} from '../src/degree/review/plan'
+import {SheetReading,CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -128,6 +130,10 @@ for(const course of courses){
   if(!rows.length)continue
   const walkthroughs=await tutorials.find(r=>r.course===course.id)?.read()
   const guidance=await writing.find(r=>r.course===course.id)?.read()
+  const sheet=reviews.find(r=>r.course===course.id)
+  if(sheet)await page(sheetPath(course.id),'Study sheet · '+course.title,
+    'Review '+course.title+' with a weekly question, explanation, assumptions and an independent check.',
+    <SheetReading course={course} pages={await sheet.read()}/>)
   const check=readiness.find(r=>r.course===course.id)
   if(check)await page(entryPath(course.id),'Prerequisite check · '+course.title,
     'Sample three starting skills for '+course.title+' with worked examples and follow-up questions.',

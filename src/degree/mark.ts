@@ -1,4 +1,4 @@
-import {parseQuantity} from '../bank/units'
+import {exactKey,instruction,readQuantity} from './discrete'
 import type {Exercise} from './types'
 
 export type Work={
@@ -21,17 +21,25 @@ export function studyNumber(value:number,significant=10){
   return Number(value.toPrecision(significant)).toString().replace(/^-/, '−')
 }
 
+export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
+  if(q.discrete)return instruction(q)
+  const unit=q.unit?' '+q.unit:''
+  const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
+  return 'Tolerance ±'+studyNumber(q.abs,6)+unit+rel+'.'+(q.unit?' A bare value uses '+q.unit+'.':'')
+}
+
 export function evaluate(task:Exercise,answer:string):Check{
   if(!answer.trim())return {state:'invalid',note:task.kind==='number'?'Enter a value.':'Choose an answer.'}
   if(task.kind==='choice'){
     if(!task.options[Number(answer)]||!/^\d+$/.test(answer))return {state:'invalid',note:'Choose one of the available answers.'}
     return {state:Number(answer)===task.correct?'correct':'miss',note:task.options[Number(answer)].feedback}
   }
-  const parsed=parseQuantity(answer,task.unit)
+  const parsed=readQuantity(task,answer)
   if('error' in parsed)return {state:'invalid',note:parsed.error}
   const tolerance={abs:task.abs,rel:task.rel??0}
-  if(close(parsed.value,task.value,tolerance))return {state:'correct',note:task.check}
+  if(task.discrete?parsed.whole===exactKey(task):close(parsed.value,task.value,tolerance))return {state:'correct',note:task.check}
   const slip=task.slips?.find(s=>close(parsed.value,s.value,tolerance))
+  if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
 }
 

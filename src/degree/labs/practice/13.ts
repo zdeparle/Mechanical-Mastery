@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 export default {
@@ -35,7 +36,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'How many independent complete sequences meet the dimensional rule in this record?',
       'Qualifying latches',
       '',
@@ -52,7 +53,7 @@ export default {
       ],
       'Only one pass or fail outcome is assigned to each latch.',
       [[64, 'The total closure count includes repeated observations on the same eight units.']],
-    ),
+    ),{count:['latch','latches','sequence','sequences']}),
     num(
       'Calculate the specified one-sided upper bound on the unit failure probability, as a percentage.',
       'Unit upper bound',

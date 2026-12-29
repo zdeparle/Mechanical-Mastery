@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading, python } from '../../instruction'
 export default {
@@ -35,7 +36,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'Through 600 ms, how many intervals require adding or subtracting a counter span from the raw difference?',
       'Wrap corrections',
       '',
@@ -55,7 +56,7 @@ export default {
           'A negative raw difference need not indicate a wrap. The −23 and −20 moves are admissible reversals.',
         ],
       ],
-    ),
+    ),{count:['interval','intervals','correction','corrections','wrap','wraps']}),
     num(
       'Calculate the signed displacement from the first reading to 600 ms using the corrected increments.',
       'Net motion',

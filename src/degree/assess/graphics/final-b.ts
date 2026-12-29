@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -215,7 +216,7 @@ export default {
       ],
       check:'The error reported in the two nests differs by exactly the offset between their origins. Verify which setup reproduces the functional contact.',
     }},
-    {week:'09',task:{
+    {week:'09',task:discrete({
       kind:'number',
       prompt:'A sketch begins with two independent planar line segments, each represented by two free endpoints. The second endpoint of the first segment is made coincident with the first endpoint of the second. Both lengths are specified as positive values, and the two segments are constrained perpendicular to each other. No point or direction is attached to the sketch axes. How many continuous scalar freedoms remain away from any degenerate configuration?',
       label:'Continuous freedoms', unit:'', value:3, abs:0,
@@ -230,7 +231,7 @@ export default {
         {text:'The resulting rigid elbow has two free translations and a common rotation. Its possible mirror branches are discrete choices.'},
       ],
       check:'Fixing the shared point at the origin would remove two motions. One line direction would then locate the elbow up to the permitted discrete branch.',
-    }},
+    },{count:['freedom','freedoms','degree of freedom','degrees of freedom','DOF']})},
     {week:'10',task:{
       kind:'choice',
       prompt:'A design family contains a rectangular sliding key and two holes. A customer parameter changes only the key’s length. The first hole stays 8 mm from the left end. The second must stay 18 mm from the right end. Both lie on the midwidth line, and the corner rounds change independently. Which feature plan best preserves this behavior?',
@@ -296,7 +297,7 @@ export default {
       ],
       check:'A nonzero twist does not by itself settle compliance with a finite tolerance. The acceptable width and extent of the surface matter.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'An inspection study models independent repeat readings with standard deviation 12 μm. A shared reference contributes a standard uncertainty of 3 μm to the reported mean, independent of repeatability and unaffected by repeat count. Use unit sensitivities, combine standard terms in quadrature, and take coverage factor k = 2. Find the least whole number of readings that brings the expanded uncertainty of the mean to at most 8 μm.',
       label:'Required readings', unit:'', value:21, abs:0,
@@ -311,7 +312,7 @@ export default {
         {text:'The minimum count is the least integer meeting the derived lower bound.',math:String.raw`n\ge144/7\approx20.57\quad\Rightarrow\quad n_{\min}=21`},
       ],
       check:'Using 20 readings gives about 8.05 μm expanded uncertainty. With 21 the result drops to about 7.96 μm. The interpretation relies on the stated uncertainty model.',
-    }},
+    },{count:['reading','readings','repeat','repeats']})},
     {week:'14',task:{
       kind:'number',
       prompt:'A fixture uses a single replacement key for all base variants. At reference temperature the narrowest slot is 18.060 mm and the widest is 18.120 mm. The key will be specified at nominal width W with a symmetric ±0.010 mm manufacturing tolerance. During use each slot remains at its reference width and the key may grow by any amount from 0 to 0.020 mm. Total transverse clearance must always be at least 0.030 mm and at most 0.140 mm. Find the largest feasible nominal W. Ignore angular and form errors.',

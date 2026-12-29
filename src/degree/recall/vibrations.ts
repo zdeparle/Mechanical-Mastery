@@ -49,7 +49,7 @@ export default [
         "Original moving mass", "kg", 8/3, .003,
         "The stiffness recovered from each mass and undamped rate must agree.", [
           text("Write the same stiffness for the original and loaded carriage.", String.raw`900m=576(m+1.50)`),
-          text("An added 864 N/m on the right balances 324 times the original mass. The original mass is 2.67 kg."),
+          text("The payload adds 864 N/m on the right. Divide by the difference of the squared rates, 324 s⁻², to recover 8/3 kg, about 2.667 kg."),
         ], "Both trials give 2400 N/m. The heavier run has the lower natural rate.",
         [[6, "Using a linear frequency ratio gives 6 kg. For a fixed stiffness it is the squared frequency that varies inversely with mass."]]),
       decide("An unforced decay from known displacement and zero velocity fits a linear viscous oscillator. Two candidate models share k/m and c/m. Which additional ideal test distinguishes different absolute stiffness values?", [

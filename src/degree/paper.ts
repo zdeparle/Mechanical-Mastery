@@ -1,6 +1,6 @@
 import type {Confidence} from '../core/study'
 import type {Assessment,Exercise} from './types'
-import {parseQuantity} from '../bank/units'
+import {instruction,readQuantity} from './discrete'
 import {evaluate,type Check} from './mark'
 
 export type Publication={
@@ -33,8 +33,8 @@ export const sealedAt=(script:Script,now:number)=>{
 export function syntax(task:Exercise,entry:string):string{
   if(!entry.trim())return ''
   if(task.kind==='choice')return task.options.some((_,i)=>entry===String(i))?'':'Choose an available option.'
-  const parsed=parseQuantity(entry,task.unit)
-  return 'error' in parsed?parsed.error:''
+  const parsed=readQuantity(task,entry)
+  return 'error' in parsed?parsed.error:parsed.whole===null?instruction(task):''
 }
 export const answerLabel=(task:Exercise,value:string)=>
   !value.trim()?'Unanswered':task.kind==='choice'?task.options[Number(value)]?.text??'Invalid selection':value

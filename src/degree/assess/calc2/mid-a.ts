@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -75,7 +76,7 @@ export default {
       ],
       check:'The proper remainder has five polynomial coefficients. The template gives exactly five adjustable constants.',
     }},
-    {week:'05',task:{
+    {week:'05',task:discrete({
       kind:'number',
       prompt:'A sensor log will be integrated on a uniform grid. Using the composite trapezoidal error bound and the exact maximum of the required derivative, find the fewest equal subintervals that guarantee absolute error at most 0.001. Enter a whole number.',
       math:String.raw`I=\int_0^2 e^{-x}\,dx`,
@@ -91,7 +92,7 @@ export default {
         {text:'Use 26 subintervals, requiring 27 samples.'},
       ],
       check:'The bounds for 25 and 26 intervals are approximately 0.001067 and 0.000986. The first misses the requested guarantee.',
-    }},
+    },{count:['subinterval','subintervals','interval','intervals']})},
     {week:'06',task:{
       kind:'number',
       prompt:'A thin template fills the region between the two curves for 0 ≤ x ≤ 1. Coordinates are in meters. Rotate the filled region once about the horizontal line y = 3. Find the volume swept out.',

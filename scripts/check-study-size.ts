@@ -57,6 +57,8 @@ for(const row of weeks){
   add(copyKey(row),{text:first,reviewed:false})
   add(workbookKey(row.course,row.id,'notes'),first.slice(0,700)+prose(500))
   add(workbookKey(row.course,row.id,'review'),true)
+  add(workbookKey(row.course,row.id,'sheet-note'),prose(540))
+  add(workbookKey(row.course,row.id,'sheet-mark'),true)
 }
 for(const item of byLesson.values())for(const phase of ['start','pause'] as const){
   add(stopKey(item,phase,'draft'),2)

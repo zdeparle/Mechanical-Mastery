@@ -11,14 +11,14 @@ export default {
       num('Find the effective annual rate consistent with cash flows stated in the money of their payment year.','Nominal rate','%',9.2,.0001,'Compound the price-level factor with the real accumulation factor.',[
         t('One unit of real value grows to 1.05 real units. The corresponding nominal amount is 1.05 × 1.04 = 1.092.')],
         'The product includes the interaction of the two rates.',[[9,'Adding the rates omits the product term.']]),
-      num('What saving appears on the year 2 payment record in that year’s money?','Year 2 saving','',3028.48,.001,'Apply two price-level changes to the real saving.',[
+      num('What saving appears on the year 2 payment record in that year’s money?','Year 2 saving','cost units',3028.48,.001,'Apply two price-level changes to the real saving.',[
         t('The year 2 saving is 2,800 × 1.04² = 3,028.48.')],
         'Discounting would move this payment to a different date.'),
-      num('Find the incremental present worth of B relative to A, including the resale difference.','Incremental worth','',180.00215959,.01,'Discount real amounts at the real rate or future payment amounts at their matching nominal rate.',[
+      num('Find the incremental present worth of B relative to A, including the resale difference.','Incremental worth','cost units',180.00215959,.01,'Discount real amounts at the real rate or future payment amounts at their matching nominal rate.',[
         t('Present worth is −9,000 + 2,800(1/1.05 + 1/1.05² + 1/1.05³) + 1,800/1.05³.'),
         t('This is approximately +180.00 cost units.')],
         'The already paid study cancels in the comparison.',[[-1374.90552,'Recover the incremental resale amount at year 3.'],[-519.99784,'The past study cannot be avoided by choosing the other fixture.']]),
-      num('Find the constant annual saving in today’s purchasing power that would just tie the fixtures. Keep resale unchanged.','Break-even saving','',2733.901665,.01,'Isolate the three-payment factor after discounting the resale difference.',[
+      num('Find the constant annual saving in today’s purchasing power that would just tie the fixtures. Keep resale unchanged.','Break-even saving','cost units/year',2733.901665,.01,'Isolate the three-payment factor after discounting the resale difference.',[
         t('Present factor for one annual unit is 2.723248. Divide (9,000 − 1,800/1.05³) by this factor.')],
         'The quoted saving exceeds the break-even level by about 66.10 per year.'),
       decide('A report prefers A because a ratio of total gains to initial cost is higher for A. The two service outcomes and all relevant incremental flows are as stated. Which argument should govern?',[
@@ -35,10 +35,10 @@ export default {
   transfer:{
     brief:'An omitted mandatory inspection for B alone is discovered before selection. It consumes 600 cost units in today’s purchasing power at the end of year 1. All other figures and service requirements are unchanged. Both alternatives remain feasible with their proper inspections.',
     tasks:[
-      num('Find B’s revised incremental present worth relative to A.','Revised worth','',-391.4264118,.01,'Apply the new outflow once at its own date.',[
+      num('Find B’s revised incremental present worth relative to A.','Revised worth','cost units',-391.4264118,.01,'Apply the new outflow once at its own date.',[
         t('Deduct 600/1.05 from the earlier +180.0022, leaving −391.4264.')],
         'A negative difference favors A on this complete ledger.',[[-419.99784,'The inspection occurs after a year rather than immediately.']]),
-      num('What total additional resale value for B over A, in today’s purchasing power at the end of year 3, would restore a tie including the inspection?','Required resale difference','',2253.125,.01,'Convert the present shortfall to year 3 using the real accumulation rate and add it to the original resale difference.',[
+      num('What total additional resale value for B over A, in today’s purchasing power at the end of year 3, would restore a tie including the inspection?','Required resale difference','cost units',2253.125,.01,'Convert the present shortfall to year 3 using the real accumulation rate and add it to the original resale difference.',[
         t('Required resale increment over the prior estimate is 391.4264 × 1.05³ ≈ 453.125. Add 1,800 to obtain 2,253.125.')],
         'The full revised difference is larger than the amount of its change.',[[453.125,'This is only the increase above the former resale estimate.']]),
       decide('The proponent suggests moving the inspection cost into the earlier paid study. What record is defensible?',[

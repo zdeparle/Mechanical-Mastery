@@ -19,7 +19,7 @@ export default [
     reason:"A couple represented by F at a and −F at b has moment (a−b)×F. Translating both position vectors alike preserves their difference, excluding scaling and reversal."},
   {answer:6*(3.6/6-.0015*6*20), slip:3.6-.0015*6*20, pick:2,
     reason:"Writing rotor kinetic energy as Jᵣ(nq̇)²/2 produces reflected inertia n²Jᵣ. The motor effort already includes Jᵣnq̈, a real effort in the same units that cannot be added again."},
-  {answer:2*(3*(.8**2-.5)+.5), slip:(6*.5-1)*(-1), pick:0,
+  {answer:.60**2/(1-.25), slip:-2*.6**2/1.5, pick:0,
     reason:"A second-order expansion in time has coefficient ½q″v² at a zero path slope. Positive curvature and nonzero speed force positive acceleration independently of the timing acceleration."},
   {answer:Math.abs(60*52-80*14)/100-5-7, slip:Math.hypot(16,12), pick:1,
     reason:"Distance squared along a straight segment is convex with its minimum at the clamped projection. A center at parameter 0.2 on the path with a small radius defeats endpoint-only and midpoint checks."},

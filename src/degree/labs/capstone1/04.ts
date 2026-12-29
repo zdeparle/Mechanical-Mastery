@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
@@ -40,7 +41,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'How many more line slots are offered than requested in intervals 1 through 8? Count all offers, even those that expire.',
       'Excess offered slots',
       '',
@@ -54,8 +55,8 @@ export default {
         t('The eight grants sum to 183 slots. The surplus is 23.'),
       ],
       'This total discards the sequence of events.',
-    ),
-    num(
+    ),{count:['slot','slots','line slots']}),
+    discrete(num(
       'Replay intervals 1 through 8. What peak number of complete lines must the buffer hold?',
       'Peak fill in lines',
       '',
@@ -77,8 +78,8 @@ export default {
           'That peak comes from the queue after service. New lines need space before the writer can take them.',
         ],
       ],
-    ),
-    num(
+    ),{count:['line','lines','record','records']}),
+    discrete(num(
       'How many bytes must be available for that first replay, including each line record?',
       'Required storage',
       'bytes',
@@ -93,7 +94,7 @@ export default {
       ],
       'The installed size fits 63 full lines with 3,968 bytes left.',
       [[488000, 'That count strips the tracking fields from every line.']],
-    ),
+    ),'bytes'),
     decide(
       'Which interface claim can the first eight grants support?',
       [

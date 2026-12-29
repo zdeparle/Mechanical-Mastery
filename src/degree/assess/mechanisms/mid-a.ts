@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -116,7 +117,7 @@ export default {
       ],
       check:'The corresponding half-width from line-load equilibrium is about 0.081 mm, small relative to both curvature radii. Material elasticity and alignment still need verification.',
     }},
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A planar positioning model has five moving rigid links plus the frame. Seven ordinary one-degree-of-freedom binary joints contribute fourteen scalar constraints. A rank calculation at a regular pose finds exactly one redundant scalar equation among these fourteen. There are no other constraints. How many independent instantaneous motions remain?',
       label:'Independent motions', unit:'count', value:2, abs:0.001,
@@ -131,7 +132,7 @@ export default {
         {text:'The null space of the velocity constraints contains the admissible instantaneous motions.',math:String.raw`M_{\rm inst}=n_q-r=2`},
       ],
       check:'If all fourteen equations became independent at another regular design, the generic count would be one. A single pose does not determine the available travel range.',
-    }},
+    },{count:['motion','motions','degree of freedom','degrees of freedom','DOF']})},
     {week:'03',task:{
       kind:'choice',
       prompt:'An in-line slider-crank has a connecting rod longer than the crank radius. At outer dead center the links are collinear and a finite nonzero axial force acts on the slider. Under ideal frictionless quasistatic conditions, what torque is associated with that force?',

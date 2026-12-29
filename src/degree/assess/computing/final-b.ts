@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -55,7 +56,7 @@ export default {
       ],
       check:'Subtract friction and multiply by 0.750 s. The resulting angular impulse equals the change in angular momentum, 3.6π N·m·s.',
     }},
-    {week:'10',task:{
+    {week:'10',task:discrete({
       kind:'number',
       prompt:'A continuous torque residual has a unique zero in the initial bracket [24, 120] rad/s with opposite endpoint signs. Each successful bisection update halves the bracket. No exact root is sampled. The code returns the final midpoint, then multiplies this speed by a known radius of 0.250 m. What minimum number of updates guarantees a rim-speed error at most 0.050 m/s for any root in the final bracket? Ignore roundoff.',
       label:'Required bracket updates', unit:'', value:8, abs:0,
@@ -71,7 +72,7 @@ export default {
         {text:'Count only completed halvings.',program:{source:'error_bound = 0.25 * (120 - 24) / 2\nsteps = 0\nwhile error_bound > 0.050:\n    error_bound /= 2\n    steps += 1\nprint(steps, error_bound)',output:'8 0.046875',explain:'This loop budgets the required number of updates. It does not assume an observed small residual implies speed accuracy.'}},
       ],
       check:'The final angular bracket is 0.375 rad/s wide. Half of that width times 0.250 m gives the required bound.',
-    }},
+    },{count:['update','updates','halving','halvings','bisection','bisections']})},
     {week:'11',task:{
       kind:'choice',
       prompt:'A smooth benchmark is integrated over a fixed interval with 40, 80 and 160 equal subintervals. Absolute errors are 0.032, 0.008 and 0.002 J respectively. Which inference is supported?',
@@ -140,7 +141,7 @@ export default {
       ],
       check:'The given pattern alone cannot prove a specific nonlinear law. A successful revision should reduce the systematic pattern on observations excluded from fitting.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'A controller has a three-sample persistence rule. At each integer second it receives either a finite force reading in newtons or None. The counter increases by one for a valid force strictly above 50 N and resets to zero otherwise, including on None. Starting at zero, at what time does the counter first reach three? The first list entry is at t = 0 s.',
       math:String.raw`[52,\ 51,\ 50,\ 55,\ \mathrm{None},\ 54,\ 52,\ 53,\ 47]`,
@@ -156,7 +157,7 @@ export default {
         {text:'Stop at the first qualifying sample.',program:{source:'values = [52, 51, 50, 55, None, 54, 52, 53, 47]\ncount = 0\nfor t, value in enumerate(values):\n    if value is not None and value > 50:\n        count += 1\n    else:\n        count = 0\n    if count == 3:\n        print(t)\n        break',output:'7',explain:'The order of the conditions keeps the missing marker out of the numeric comparison.'}},
       ],
       check:'The third sample of a qualifying run is two sampling intervals after the first. The trace beginning at 5 s therefore triggers at 7 s.',
-    }},
+    },'seconds')},
     {week:'14',task:{
       kind:'number',
       prompt:'A motor test covers a startup transient. Electrical input is sampled as 100, 180 and 140 W at times 0, 2 and 5 s and varies linearly between samples. A separate synchronized instrument measures 500 J of mechanical energy delivered to the load. Stored energy inside the motor increases by 120 J. Assume the only other transfer is heat leaving the motor. Find the heat released over these five seconds.',

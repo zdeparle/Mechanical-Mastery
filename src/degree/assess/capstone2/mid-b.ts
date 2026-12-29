@@ -1,10 +1,11 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
   id:'mid-b', title:'Senior design II · Integration and verification · Midterm B', minutes:100,
   description:'Bring a rotary shadow projector into a science classroom. Resolve discrepancies between the declared assembly, its event log and independent measurements. All observations are fictional.',
   questions:[
-    {week:'01',task:{
+    {week:'01',task:discrete({
       kind:'number',
       prompt:'A projector build log contains 42 synthetic qualification runs. An impact review marks 15 for a changed bearing, 13 for revised shutter firmware and 6 for both. Only traceable runs unaffected by either change may carry forward unchanged. All unmarked runs meet those conditions. How many may be carried forward unchanged under the review rule?',
       label:'Carried runs', unit:'', value:20, abs:0,
@@ -19,7 +20,7 @@ export default {
         {text:'Take the complement within the logged runs.',math:String.raw`n_{\rm retained}=42-22=20`},
       ],
       check:'Nine bearing-only, seven firmware-only and six joint records account for all 22 affected runs.',
-    }},
+    },{count:['run','runs']})},
     {week:'02',task:{
       kind:'choice',
       prompt:'A projector hub bore reads 18.016 mm with a ±0.004 mm error bound. Its part limit is 18.000 to 18.015 mm inclusive. The assembled clearance is demonstrably in range. Contract rules require both the part and assembly limits and permit no automatic concession. How should the assembly be recorded?',
@@ -147,7 +148,7 @@ export default {
       ],
       check:'At 14 ms the worst-case response lasts 47 ms. At 13 ms it lasts 45 ms.',
     }},
-    {week:'07',task:{
+    {week:'07',task:discrete({
       kind:'number',
       prompt:'A projector test requires a reference pulse at the start and end of each block of at most eight trials. Each pulse check takes 18 s and cannot serve two blocks. Each trial takes 23 s. There are 540 s available including all checks. Find the maximum number of fully bracketed trials.',
       label:'Completed trials', unit:'', value:18, abs:0,
@@ -161,7 +162,7 @@ export default {
         {text:'Reserve another pair of checks in the last 100 s.',math:String.raw`\left\lfloor\frac{100-36}{23}\right\rfloor=2,\qquad n=18`},
       ],
       check:'Nineteen trials need at least three blocks and 545 s.',
-    }},
+    },{count:['trial','trials']})},
     {week:'07',task:{
       kind:'choice',
       prompt:'During projector qualification the alignment reference moves between the pretest and post-test checks. The shift exceeds the allowed check drift and its time of occurrence is unknown. Which decision preserves an interpretable record?',

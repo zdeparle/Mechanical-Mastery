@@ -1,0 +1,107 @@
+[
+  {
+    "course": "practice",
+    "index": 0,
+    "title": "Compare capacity on a good-output basis",
+    "edition": "ff6dadeaa539",
+    "checks": [
+      {
+        "prompt": "Line A starts 120 parts per hour with 80% yield. Line B starts 108 per hour with 90% yield. Assume steady long-run yields, no rework and ample supply. Which line has the higher expected good-output rate?",
+        "options": [
+          "A by 12 parts per hour",
+          "B by 1.2 parts per hour",
+          "The two lines tie."
+        ]
+      },
+      {
+        "prompt": "A first operation accepts 90% of starts. The next accepts 80% of the pieces it receives. Rejected pieces are discarded. How many starts give an expected 540 accepted finished pieces?",
+        "unit": "count",
+        "label": "Starts"
+      }
+    ]
+  },
+  {
+    "course": "practice",
+    "index": 1,
+    "title": "Separate setup cost from cost per unit",
+    "edition": "763770d93ede",
+    "checks": [
+      {
+        "prompt": "One batch can use a setup costing 240 cost units plus 9 per piece, or a setup costing 840 plus 5 per piece. Each setup occurs once and all pieces pass. At what quantity are the two total costs equal?",
+        "unit": "count",
+        "label": "Batch quantity"
+      },
+      {
+        "prompt": "The same 360-unit setup cost is incurred once for either batch size. Direct cost is 6 units per accepted part. What happens to average cost per part as the batch grows from 60 to 120 accepted parts?",
+        "options": [
+          "It falls from 12 to 6.",
+          "It stays at 12.",
+          "It falls from 12 to 9."
+        ]
+      }
+    ]
+  },
+  {
+    "course": "robotics",
+    "index": 2,
+    "title": "Resolve a wrapped encoder increment",
+    "edition": "b318aa14bafb",
+    "checks": [
+      {
+        "prompt": "A position counter repeats every 256 counts. Two readings are 30 and 158. The joint may move up to 128 counts in either direction between them, inclusive. What signed increment is justified?",
+        "options": [
+          "Either +128 or −128",
+          "Only +128",
+          "Only −128"
+        ]
+      },
+      {
+        "prompt": "An encoder repeats from 0 through 1023 and then returns to 0. Two readings are 9 and 1017. Increasing count is positive. If the motion magnitude is below 40 counts between samples, find the signed count increment.",
+        "unit": "counts",
+        "label": "Increment"
+      }
+    ]
+  },
+  {
+    "course": "capstone2",
+    "index": 0,
+    "title": "Relate field coverage to sample locations",
+    "edition": "6a8b47445894",
+    "checks": [
+      {
+        "prompt": "A 40 mm field is divided into 100 equal cells. The first boundary is at x = 0. A sensor reports one reading at the center of every cell. What are the first and last sample coordinates?",
+        "options": [
+          "0.20 and 39.80 mm",
+          "0 and 39.60 mm",
+          "0 and 40.00 mm"
+        ]
+      },
+      {
+        "prompt": "A reference strip has equally spaced marks from x = 0 to 75 mm inclusive, with a mark at each endpoint. The pitch is 0.25 mm. How many distinct marks must a complete verification log contain?",
+        "unit": "count",
+        "label": "Marks"
+      }
+    ]
+  },
+  {
+    "course": "capstone2",
+    "index": 2,
+    "title": "Separate development evidence from a verification result",
+    "edition": "8b656d94549a",
+    "checks": [
+      {
+        "prompt": "A team chooses a correction using runs A and B. Run C reveals an error, so the team adjusts the correction using C and then freezes it. Run D uses an independent specimen and is evaluated once against a predeclared limit. Which run is independent evidence for the frozen correction?",
+        "options": [
+          "Run C, since it first exposed the error",
+          "Run D, performed after the final adjustment",
+          "Run B, since it predates the adjustment"
+        ]
+      },
+      {
+        "prompt": "A plan reserves 36 distinct specimens for a final check. Eight of them are later used to tune the hardware and seven to tune the software. Exactly three are used for both. How many remain unused by either tuning step?",
+        "unit": "count",
+        "label": "Reserved specimens left"
+      }
+    ]
+  }
+]

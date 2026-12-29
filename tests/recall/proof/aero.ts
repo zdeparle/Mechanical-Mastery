@@ -27,7 +27,7 @@ export default [
   {answer:Math.sqrt(Math.sqrt(12**4/3)), slip:Math.sqrt(144/3), pick:0,
     reason:"At Vd, d(VD)/dV=D>0. The unique positive minimum of AV³+B/V occurs earlier because its second derivative is positive for all positive speeds."},
   {answer:(1*.030+5*.018)/(.018+.030), slip:4*.018/.048, pick:1,
-    reason:"A positive local difference quotient of nose-up moment about the CG gives an anti-restoring static response. The moment at the reference point remains zero and no rate derivative was observed."},
+    reason:"Writing C = a−bα with b>0, adding k>0 shifts the root by k/b and leaves the derivative −b unchanged. Both a decrease and no movement are impossible."},
   {answer:5.7-(5*.1+3*.5)/8-.4, slip:5.7-(.1+.5)/2-.4, pick:0,
     reason:"The run is M+S+z(t) and a separate support reading is S+zₛ. Only removing z(t) and the corrected S yields M regardless of both offsets."},
 ] satisfies Proof[]

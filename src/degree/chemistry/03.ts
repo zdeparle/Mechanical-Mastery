@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,16 +36,16 @@ export default {
       'Adding the magnitudes alone gives an upper bound of two.')
   ],
   practice:[
-    num('Count all valence electrons in CO₃²⁻. Neutral C supplies 4 and each O supplies 6. Enter the whole number.','Valence electron count','count',24,0,'The negative charge means additional electrons.',[
+    discrete(num('Count all valence electrons in CO₃²⁻. Neutral C supplies 4 and each O supplies 6. Enter the whole number.','Valence electron count','count',24,0,'The negative charge means additional electrons.',[
       t('One C and three O atoms supply 22 electrons. Add two to obtain 24.')],
-      'One resonance drawing has two single bonds and one double bond. These use four shared pairs. With eight lone pairs the total is 12 pairs, or 24 electrons.',[[22,'Include the two electrons associated with the ion charge.']]),
+      'One resonance drawing has two single bonds and one double bond. These use four shared pairs. With eight lone pairs the total is 12 pairs, or 24 electrons.',[[22,'Include the two electrons associated with the ion charge.']]),{count:['electron','electrons','valence electron','valence electrons']}),
     decide('A center has three single bonds to identical atoms and one lone pair. What shape does the domain model predict?',[
       ['Trigonal planar','This would leave out the lone pair.'],['Tetrahedral molecular shape','Four domains surround the center but one position has no atom.'],['Trigonal pyramidal','The lone pair occupies the fourth domain.']],2,'Draw four domains, then mark just the atom positions.',[
       t('Three bonded atoms take three corners of the approximate tetrahedron. The central atom sits out of their plane.')],
       'Ammonia is a familiar example.'),
-    num('An oxygen in one carbonate drawing has three lone pairs and one single bond. Neutral O has V = 6. Give its signed formal charge in elementary-charge units as a number.','Formal charge number','',-1,0,'Assign one electron from the bond and six from the lone pairs.',[
+    discrete(num('An oxygen in one carbonate drawing has three lone pairs and one single bond. Neutral O has V = 6. Give its signed formal charge in elementary-charge units as a number.','Formal charge number','',-1,0,'Assign one electron from the bond and six from the lone pairs.',[
       t('The oxygen is assigned seven electrons. Its formal charge is 6 − 7 = −1.')],
-      'Two singly bonded oxygens can carry the total −2 in this drawing.'),
+      'Two singly bonded oxygens can carry the total −2 in this drawing.'),{count:['e','elementary charge','elementary charges']}),
     num('Two equal bond dipoles enclose 90°. Report the magnitude of their resultant divided by the magnitude of one.','Magnitude ratio','',Math.SQRT2,.002,'A right triangle also gives the answer.',[
       t('The two perpendicular components each have magnitude μ. The resultant is √2 μ, so the ratio is 1.414.')],
       'The result falls between one and two.',[[2,'The arrows would have to be parallel for their full magnitudes to add.']])

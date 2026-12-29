@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -198,7 +199,7 @@ export default {
       check:
         'Multiplying the checking vector by a nonzero scalar changes the numerical residual but preserves whether it vanishes.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'A matrix with eight rows and five columns has a two-dimensional right nullspace. What is its left nullity?',
@@ -221,7 +222,7 @@ export default {
       ],
       check:
         'The input dimensions sum to five and the output dimensions sum to eight. The common rank is three.',
-    },
+    },{count:['nullity','dimension','dimensions']}),
     {
       kind: 'choice',
       prompt: 'After reducing A to row echelon form, which procedure gives a basis of its row space for any starting matrix?',

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -151,7 +152,7 @@ export default {
       ],
       check: 'A line in the plane is a vector subspace exactly when it passes through the origin.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'A matrix maps nine real inputs to six outputs and has rank four. What is the dimension of its nullspace?',
@@ -180,7 +181,7 @@ export default {
       ],
       check:
         'Four independent output directions plus five lost input directions account for all nine inputs.',
-    },
+    },{count:['nullity','dimension','dimensions']}),
     {
       kind: 'number',
       prompt:
@@ -231,7 +232,7 @@ export default {
       ],
       check: 'Reducing the single column (1, 2) to (1, 0) preserves its rank but changes the line it spans.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'Real polynomials of degree at most three satisfy p(0) = 0 and p′(0) = 0. What is the dimension of this polynomial subspace?',
@@ -258,7 +259,7 @@ export default {
         },
       ],
       check: 'The polynomials t² and t³ are independent and both meet the conditions.',
-    },
+    },{count:['dimension','dimensions']}),
   ],
   assignment: {
     title: 'Map invisible changes in a four-input fixture',

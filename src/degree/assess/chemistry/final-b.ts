@@ -295,7 +295,7 @@ export default {
     {week:'11',task:{
       kind:'number',
       prompt:'An ideal buffer record starts with 24 mmol of conjugate base A⁻ and 12 mmol of weak acid HA with pKa = 5.20. In the written material balance 8 mmol of strong-acid equivalents convert A⁻ to HA. Ignore volume change and use the buffer-ratio approximation. Find the new pH.',
-      label:'Final pH', unit:'', value:5.2+Math.log10(.8), abs:0.003,
+      label:'Final pH', unit:'pH', value:5.2+Math.log10(.8), abs:0.003,
       slips:[
         {value:5.2+Math.log10(2),feedback:'This uses the ratio before the acid equivalents changed the two inventories.'},
         {value:5.2+Math.log10(16/12),feedback:'Consuming 8 mmol of conjugate base also creates 8 mmol of HA.'},

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import {decide, numerical, text} from '../instruction'
 import type {Entry} from './types'
 
@@ -23,11 +24,11 @@ export default [
         [text('The pitch is 40/100 = 0.40 mm. Half a pitch is 0.20 mm.'),
          text('The first center is at 0.20 mm and the last is at 40 − 0.20 = 39.80 mm.')],
         'Between those centers are 99 intervals of 0.40 mm, covering 39.60 mm.'),
-      numerical('A reference strip has equally spaced marks from x = 0 to 75 mm inclusive, with a mark at each endpoint. The pitch is 0.25 mm. How many distinct marks must a complete verification log contain?',
+      discrete(numerical('A reference strip has equally spaced marks from x = 0 to 75 mm inclusive, with a mark at each endpoint. The pitch is 0.25 mm. How many distinct marks must a complete verification log contain?',
         'Marks', 'count', 301, 0, 'Count the gaps, then include the starting endpoint.',
         [text('The span contains 75/0.25 = 300 equal intervals.'),text('Each interval adds one new mark after the starting mark, for 301 marks.')],
         'Numbering from zero puts the last mark at index 300. Its coordinate is 300 × 0.25 = 75 mm.',
-        [[300, '300 is the number of intervals. The first mark belongs in the record.'], [299, '299 would count only the interior marks.']])
+        [[300, '300 is the number of intervals. The first mark belongs in the record.'], [299, '299 would count only the interior marks.']]),{count:['mark','marks']})
     ]
   },
   {
@@ -78,11 +79,11 @@ export default [
         [text('The final correction depends on A, B and C. None of those runs was reserved from the full selection process.'),
          text('D alone supplies a fresh check of the frozen setting under the stated conditions.')],
         'One independent run supports a statement about that run. It does not by itself establish performance across every future job.'),
-      numerical('A plan reserves 36 distinct specimens for a final check. Eight of them are later used to tune the hardware and seven to tune the software. Exactly three are used for both. How many remain unused by either tuning step?',
+      discrete(numerical('A plan reserves 36 distinct specimens for a final check. Eight of them are later used to tune the hardware and seven to tune the software. Exactly three are used for both. How many remain unused by either tuning step?',
         'Reserved specimens left', 'count', 24, 0, 'Subtract the number of distinct specimens used for tuning, counting shared specimens once.',
         [text('The tuning sets contain 8 + 7 − 3 = 12 distinct specimens.'),text('The remaining untouched set contains 36 − 12 = 24 specimens.')],
         'The groups contain five hardware-only, four software-only, three shared and 24 untouched specimens. Together they total 36.',
-        [[21, 'Subtracting the two set sizes independently removes each shared specimen twice.'], [12, '12 specimens entered tuning. The question asks for the rest.']])
+        [[21, 'Subtracting the two set sizes independently removes each shared specimen twice.'], [12, '12 specimens entered tuning. The question asks for the rest.']]),{count:['specimen','specimens']})
     ]
   }
 ] satisfies Entry[]

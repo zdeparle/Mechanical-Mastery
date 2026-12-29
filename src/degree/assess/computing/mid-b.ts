@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -38,7 +39,7 @@ export default {
       ],
       check:'The retained sample interval is 15 ms. Nine such intervals give the same 135 ms span.',
     }},
-    {week:'03',task:{
+    {week:'03',task:discrete({
       kind:'number',
       prompt:'An inspection routine classifies a feature as confirmed outside the inclusive specification [50, 70] μm only if every possible true value is outside it. Otherwise it reports either confirmed within or unresolved. The gauge error bound is ±2 μm. A missing value None gets its own category. How many entries in this list must be classified as confirmed outside?',
       math:String.raw`[47,\ 48,\ 49,\ 52,\ 68,\ 70,\ 71,\ 72,\ 74,\ \mathrm{None}]`,
@@ -54,7 +55,7 @@ export default {
         {text:'Test strict exclusion, preserving the missing marker.',program:{source:'readings = [47, 48, 49, 52, 68, 70, 71, 72, 74, None]\noutside = []\nfor x in readings:\n    if x is None:\n        continue\n    if x + 2 < 50 or x - 2 > 70:\n        outside.append(x)\nprint(outside)',output:'[47, 74]',explain:'The two boundary-touch cases are intentionally absent from the outside list.'}},
       ],
       check:'The list contains two confirmed passes, two confirmed failures, five unresolved readings and one missing reading. These counts account for all ten entries.',
-    }},
+    },{count:['entry','entries','reading','readings']})},
     {week:'04',task:{
       kind:'number',
       prompt:'A pressure controller starts at 50 kPa. At each update, a command would remove half of the remaining gap to the 92 kPa target, but one update may add no more than 12 kPa. Before each update the controller stops if the gap is at most 3 kPa. What pressure is held when the controller first stops? Assume exact arithmetic and a cap of 20 updates.',

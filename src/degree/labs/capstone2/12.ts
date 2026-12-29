@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type { Investigation } from '../types'
 import { text as t, numerical as num, decide, assignment, reading } from '../../instruction'
 
@@ -40,7 +41,7 @@ export default {
     ],
   },
   tasks: [
-    num(
+    discrete(num(
       'How many usable files does method 1 supply over routine blocks 1 through 4?',
       'Usable files',
       '',
@@ -66,7 +67,7 @@ export default {
           'That accounts for only one type of exception. Check the overlap between the two lists.',
         ],
       ],
-    ),
+    ),{count:['file','files']}),
     num(
       'For routine blocks, calculate the pooled seconds per usable file saved by confirmation. Subtract method 2 from method 1.',
       'Pooled saving',

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -175,7 +176,7 @@ export default {
       ],
       check: 'The first relation reads 3 + 10 = 13 and the second reads 9 − 5 = 4.',
     },
-    {
+    discrete({
       kind: 'number',
       prompt:
         'A consistent echelon system has seven unknowns and pivots in variable columns 1, 2, 4 and 7. How many independent real parameters describe its solutions?',
@@ -196,7 +197,7 @@ export default {
         },
       ],
       check: 'The four leading and three free variables account for all seven unknowns.',
-    },
+    },{count:['parameter','parameters','free parameter','free parameters']}),
     {
       kind: 'choice',
       prompt:

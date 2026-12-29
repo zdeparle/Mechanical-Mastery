@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -237,7 +238,7 @@ export default {
       ],
       check:'The corresponding square is 5.5225, slightly above the best constant coefficient 5.4. The difference is the quadratic term d² omitted during linearization.',
     }},
-    {week:'09',task:{
+    {week:'09',task:discrete({
       kind:'number',
       prompt:'An encoder torque function is to be integrated over an angular interval of length 2 rad. A validated bound on the magnitude of the fourth derivative is 90 N·m per radian to the fourth power. With the composite Simpson bound shown, find the smallest positive even number n of equal subintervals certifying absolute work error no greater than 0.005 J.',
       math:String.raw`|E_S|\le\frac{b-a}{180}\left(\frac{b-a}{n}\right)^4 M_4`,
@@ -252,7 +253,7 @@ export default {
         {text:'The smallest allowed even integer is eight. The corresponding bound clears the tolerance.',math:String.raw`16/8^4=0.00390625\ \mathrm J`},
       ],
       check:'At n = 6 the bound is about 0.01235 J, so the previous allowed count cannot certify this tolerance. The actual error might be smaller than either bound.',
-    }},
+    },{count:['subinterval','subintervals','interval','intervals']})},
     {week:'07',task:{
       kind:'choice',
       prompt:'A smooth calibration table is interpolated locally by straight lines and separately by a natural cubic spline. Every sample is matched exactly by both functions. A simulation also requires a continuous derivative at the interior knots. What follows?',

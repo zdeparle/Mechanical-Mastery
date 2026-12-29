@@ -69,8 +69,14 @@ test('issued papers retain their length, givens for evaluation and original choi
       assert.equal(q.kind,t.kind)
       if(q.kind==='number'&&t.kind==='number'){
         assert.equal(q.value,t.value)
-        assert.equal(q.abs,t.abs)
-        assert.equal(q.rel,t.rel)
+        if(t.discrete){
+          assert.equal(t.abs,0)
+          assert.equal(t.rel??0,0)
+          assert(q.abs>=t.abs&&(q.rel??0)>=(t.rel??0))
+        }else{
+          assert.equal(q.abs,t.abs)
+          assert.equal(q.rel,t.rel)
+        }
       }else if(q.kind==='choice'&&t.kind==='choice'){
         assert.equal(q.correct,t.correct)
         assert.equal(q.options.length,t.options.length)

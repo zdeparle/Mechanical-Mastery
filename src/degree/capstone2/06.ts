@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -42,8 +43,8 @@ export default {
     decide('A timed-out write may already have saved the image. The simulated service remembers completed operations by job and attempt ID. Which recovery can confirm one accepted copy without creating a duplicate?',[
       ['Resend under a fresh ID and wait for confirmation.','This can create a second record for one sheet.'],['Treat the original write as successful on timeout.','The file might never have arrived.'],['Query the original ID and retry under it if needed.','The receiver can recognize an already completed operation.']],2,'Consider both possible outcomes of the first request.',[
       t('Persist the requested identity and require a matching completion record before acceptance.')],'Exercise both delivery histories in the replay.'),
-    num('A line stream at 500 Hz must retain 40 ms of pre-event history and 20 ms from the event onward. Use consecutive half-open intervals aligned with line times. How many samples are required?','Samples','',30,0,'Combine the intervals and count the event time once.',[
-      t('At 2 ms spacing, the pre-event interval contains 20 samples from −40 to −2 ms. The next interval includes the event and runs from 0 to 18 ms for 10 more. Together they give 30.')],'A closed interval at both outer ends would change the count.')
+    discrete(num('A line stream at 500 Hz must retain 40 ms of pre-event history and 20 ms from the event onward. Use consecutive half-open intervals aligned with line times. How many samples are required?','Samples','',30,0,'Combine the intervals and count the event time once.',[
+      t('At 2 ms spacing, the pre-event interval contains 20 samples from −40 to −2 ms. The next interval includes the event and runs from 0 to 18 ms for 10 more. Together they give 30.')],'A closed interval at both outer ends would change the count.'),{count:['sample','samples','record','records','line','lines']})
   ],
   assignment:assignment('Replay the last-line race','A simulated trace contains start A, completion of all requested rows A, stale-position fault A, file completion A, recovery to idle, start B, duplicate completion A, and only then the first row B. Both attempts refer to the same facsimile identifier. The monitor has a 5 ms poll, two stale observations and 6 ms additional response. No age threshold applies.',
     ['Draw the state and file-validity record after every event.','Find the worst monitoring delay and travel at 52 mm/s before response.','Add an adversarial ordering and an assertion that would expose incorrect acceptance.'],[

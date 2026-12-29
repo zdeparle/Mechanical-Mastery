@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -296,8 +297,8 @@ export default {
     }},
     {week:'13',task:{
       kind:'number',
-      prompt:'An order starts exactly 1000 parts. Initial processing costs 6 per start and setup costs 1200 for the run. Of the starts, 880 are accepted immediately, 90 are reworked at 4 each and 30 are scrapped immediately. Rework recovers 72 parts and the rest are scrapped. There is no salvage credit. What is cost per accepted part in the same currency?',
-      label:'Cost per accepted part', unit:'', value:7560/952, abs:0.005,
+      prompt:'A shop quotes all charges in cost units. An order starts exactly 1000 parts. Initial processing costs 6 per start and setup costs 1200 for the run. Of the starts, 880 are accepted immediately, 90 are reworked at 4 each and 30 are scrapped immediately. Rework recovers 72 parts and the rest are scrapped. There is no salvage credit. What is cost per accepted part in the same currency?',
+      label:'Cost per accepted part', unit:'cost units/part', value:7560/952, abs:0.005,
       slips:[
         {value:7.56,feedback:'That divides by all starts, including the pieces lost to scrap.'},
         {value:7560/880,feedback:'The 72 recovered parts count toward good output as well as the initial 880.'},
@@ -309,7 +310,7 @@ export default {
       ],
       check:'The 952 accepted pieces plus 30 immediate and 18 rework scrap pieces reconcile to 1000 starts.',
     }},
-    {week:'14',task:{
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'A pilot for a machined guide has independent binary inspection outcomes at a constant unknown defect fraction. The release screen requires the one-sided upper bound after zero defects to be no more than 2.0%. Using the supplied formula, find the smallest whole number of inspected units that can meet this screen with zero defects.',
       math:String.raw`p_{\rm upper}=1-0.05^{1/n}`,
@@ -324,6 +325,6 @@ export default {
         {text:'Both logarithms are negative. Round the lower bound upward.',math:String.raw`n_{\min}=\lceil148.284\rceil=149`},
       ],
       check:'At 148 units the clean-run probability at 2% defects remains above 0.05. This calculation assumes independence and a common defect fraction.',
-    }},
+    },{count:['unit','units','part','parts','sample','samples']})},
   ],
 } satisfies Assessment

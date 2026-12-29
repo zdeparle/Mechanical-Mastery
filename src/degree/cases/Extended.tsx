@@ -6,7 +6,7 @@ import {Link,useRoute} from '../../core/route'
 import {Equation} from '../../ui/formula'
 import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
-import {evaluate,studyNumber} from '../mark'
+import {evaluate,studyNumber,answerGuide} from '../mark'
 import type {Exercise} from '../types'
 import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
@@ -54,7 +54,7 @@ function Answer({task:q,entry,edit,warning,id}:{task:Exercise,entry:string,edit:
       <input id={id+'-entry'} type="text" value={entry} spellCheck={false} autoCapitalize="off" maxLength={100}
         aria-describedby={[id+'-prompt',id+'-range',error].filter(Boolean).join(' ')}
         aria-invalid={!!warning||undefined} onChange={e=>edit(e.target.value)}/>
-      <small id={id+'-range'}>Tolerance ±{studyNumber(q.abs,6)} {q.unit}{q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''}.{q.unit?' A bare value uses '+q.unit+'.':''}</small>
+      <small id={id+'-range'}>{answerGuide(q)}</small>
     </div>:<fieldset className="choices" aria-labelledby={id+'-prompt'} aria-describedby={error}>
       {displayed(q).map(({option:o,index:j})=><label key={j}>
         <input type="radio" name={id} value={j} checked={entry===String(j)} onChange={()=>edit(String(j))}

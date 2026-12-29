@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 
 export default {
@@ -48,13 +49,13 @@ export default {
         {text:'Record one specimen, the full 500-cycle exposure and the defined failure threshold.'},
         {text:'To infer a fleet mission probability, plan representative independent unit trials or justify a model linking repeated exposures to population variability.'},
       ],check:'A new payload or different thermal environment changes the mission to which the observation applies.'},
-    {kind:'number',label:'Minimum count',unit:'count',value:29,abs:0.001,slips:[
+    discrete({kind:'number',label:'Minimum count',unit:'count',value:29,abs:0.001,slips:[
         {value:28,feedback:'At the target reliability, the chance of 28 successes is still above the stated tail probability.'},
       ],prompt:'Plan an all-success demonstration for a one-sided 95% lower confidence bound of at least 0.90. How many independent complete unit missions are needed under the binomial model?',hint:'Use a tail probability of 0.05. Check the two integers adjacent to the logarithmic result.',
       solution:[
         {text:'Solve 0.90ⁿ ≤ 0.05. The logarithmic ratio is about 28.43.'},
         {text:'Round upward to 29 independent missions with zero failures.'},
-      ],check:'The probabilities at 28 and 29 are about 0.0523 and 0.0471, respectively.'},
+      ],check:'The probabilities at 28 and 29 are about 0.0523 and 0.0471, respectively.'},{count:['mission','missions','trial','trials','success','successes']}),
     {kind:'number',label:'Largest acceptable reading magnitude',unit:'μm',value:72,abs:0.02,slips:[
         {value:88,feedback:'That outer reading can include an actual magnitude of 96 μm.'},
       ],prompt:'A design requires actual endpoint error within ±80 μm. A measurement has bounded error ±8 μm. Find the largest displayed error magnitude that guarantees compliance under the bound.',hint:'Place the entire measurement interval within the acceptance limits.',

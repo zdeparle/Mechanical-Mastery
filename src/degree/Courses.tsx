@@ -20,6 +20,8 @@ import {examLink,resume} from './paper'
 import {history} from './desk'
 import {shortDate} from '../core/route'
 import {StudyRecord} from './StudyRecord'
+import {reviews} from './reviews'
+import {sheetPath} from './review/plan'
 import {recordPath} from './record/path'
 import {readTerm,termUrl} from './term'
 import {TermPlan} from './TermPlan'
@@ -27,6 +29,7 @@ import './course.css'
 
 import {recallPath} from './recall/record'
 const Recall=lazy(()=>import('./recall/Recall'))
+const StudySheet=lazy(()=>import('./review/Review'))
 const RecordPage=lazy(()=>import('./record/Record'))
 const Notebook=lazy(()=>import('./project/Notebook'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
@@ -145,6 +148,7 @@ function Outline({course:c}:{course:Course}){
         <Link href={entryPath(c.id)}>Check prerequisites</Link>
         <Link href={href(c.id,'01')}>Start week 1</Link>
         <Link href={recordPath(c.id)}>Course record</Link>
+        {reviews.some(r=>r.course===c.id)&&<Link href={sheetPath(c.id)}>Study sheet</Link>}
       </div>
       {c.prerequisites.length>0&&<p className="actions">Before this course {c.prerequisites.map(id=><Link key={id} href={href(id)}>{findCourse(id)?.title}</Link>)}</p>}
     </div>
@@ -259,6 +263,7 @@ function Reader({row}:{row:WeekEntry}){
 }
 export function Courses({id,mode}:{id:string,mode:string}){
   const {query}=useRoute()
+  const sheet=mode==='review'?reviews.find(r=>r.course===id):undefined
   const record=!!id&&!mode&&query.get('view')==='record'
   const recall=id==='recall'&&!mode
   const notebook=id==='senior-design'&&!mode
@@ -269,7 +274,8 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const row=weeks.find(w=>w.course===id&&w.id===mode)
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook,recall,record])
+  useEffect(()=>{document.title=[sheet?'Study sheet':record&&c?'Course record':recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook,recall,record,sheet])
+  if(sheet&&c)return <Suspense fallback={<Loader label="Opening the study sheet…"/>}><StudySheet key={c.id} course={c} library={sheet}/></Suspense>
   if(record&&c)return <Suspense fallback={<Loader label="Opening your course record…"/>}><RecordPage key={c.id} course={c}/></Suspense>
   if(recall)return <Suspense fallback={<Loader label="Opening your review schedule…"/>}><Recall/></Suspense>
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>

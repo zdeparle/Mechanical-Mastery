@@ -6,7 +6,7 @@ export default [
     reason:"With internal absolute pressure 120 and ambient changing from 100 to 94, the indicated difference goes from 20 to 26 kPa. Its change is independent of the initial values."},
   {answer:100*.002/(.002+.198), slip:100*.5, pick:1,
     reason:"Using one unit of liquid specific volume, phase volumes for unit mixture mass are 20 and 0.8. Their ratio is 25."},
-  {answer:integral(t=>.6+.0004*t,600,400), slip:(.6+.0004*600)*(400-600), pick:2,
+  {answer:(()=>{let a=300,b=500;for(let i=0;i<60;i++){const m=(a+b)/2;if(integral(t=>.5+.001*t,300,m,24)<85)a=m;else b=m}return (a+b)/2})(), slip:300+85/.8, pick:2,
     reason:"The rigid path has W=0. A positive pressure expansion can have W>0 and compensating extra heat. State dependence of u(T) makes only ΔU invariant."},
   {answer:-5-(-12-4), slip:12-5-4, pick:0,
     reason:"The boundary has Q=0 and Wout=−18. Therefore ΔU=18, excluding both double counting and the closed-isolated confusion."},

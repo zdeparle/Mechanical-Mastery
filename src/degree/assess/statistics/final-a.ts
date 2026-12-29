@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -309,7 +310,7 @@ export default {
       ],
       check:'Repeatedly revising the model after inspecting the new evaluation would turn that set into another selection set. A nested resampling design can separate the two stages.',
     }},
-    {week:'14',task:{
+    {week:'14',task:discrete({
       kind:'number',
       prompt:'A balanced 2 × 2 factorial study will use a common response variance of 9 mm² for planning. All runs are independent. Define the main effect of A as mean at A high minus mean at A low, averaging B levels equally. What is the minimum integer number of runs in each of the four cells giving standard error at most 0.80 mm for that effect?',
       label:'Runs per cell', unit:'count', value:15, abs:0.001,
@@ -324,6 +325,6 @@ export default {
         {text:'Round upward to the smallest integer meeting the requirement.',math:String.raw`r\ge(3/0.80)^2=14.0625\quad\Rightarrow\quad r=15`},
       ],
       check:'With 60 total runs the planned standard error is about 0.775 mm. This precision calculation uses the stipulated variance and does not guarantee a particular power.',
-    }},
+    },{count:['run','runs','runs/cell','runs per cell']})},
   ],
 } satisfies Assessment

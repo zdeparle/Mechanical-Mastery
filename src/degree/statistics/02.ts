@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type { Week } from '../types'
 
 export default {
@@ -172,7 +173,7 @@ print(hits, total)`,
       ],
       check: 'Grades on two independently drawn items form a different experiment.',
     },
-    {
+    discrete({
       kind: 'number',
       label: 'Distinct samples',
       unit: '',
@@ -186,7 +187,7 @@ print(hits, total)`,
       hint: 'Count ordered selections first, then remove the number of orderings within each set.',
       solution: [{ text: 'There are 6·5·4 = 120 ordered triples. Divide by 3! = 6 to obtain 20 samples.' }],
       check: 'Choosing the complementary three housings gives the same count.',
-    },
+    },{count:['sample','samples','combination','combinations']}),
     {
       kind: 'choice',
       prompt:

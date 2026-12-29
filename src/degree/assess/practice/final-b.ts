@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -132,7 +133,7 @@ export default {
       ],
       check:'The expanded time-zero expression starts with the power −2 and ends with −7.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'A fictional qualification study will observe independent specimens under a fixed protocol. Under a common failure probability of 2%, the review requires that the probability of zero observed failures be at most 5%. Find the smallest whole number of fully observed specimens meeting that planning criterion.',
       math:String.raw`P(0\ \text{failures}\mid p=0.02)=(1-0.02)^n`,
@@ -148,7 +149,7 @@ export default {
         {text:'Select the smallest qualifying integer.',math:String.raw`0.98^{148}\approx0.0503,\qquad0.98^{149}\approx0.0493`},
       ],
       check:'An incomplete test is not an observed success under this model. Changes in sampling or test conditions would affect the interpretation.',
-    }},
+    },{count:['specimen','specimens','trial','trials']})},
     {week:'14',task:{
       kind:'choice',
       prompt:'A municipal workshop must file a recommendation on a new noise enclosure. The best modeled annual cost belongs to a version whose acoustic result is based on a different fan configuration. The charter requires a witnessed final-configuration noise check and names an independent facilities panel as decision authority. What should the report recommend?',
@@ -294,7 +295,7 @@ export default {
       ],
       check:'If decisions were forced to change or actions disappeared after the signal, the feasible-set assumption would need revision.',
     }},
-    {week:'11',task:{
+    {week:'11',task:discrete({
       kind:'number',
       prompt:'A reusable teaching stencil has an assigned production impact of 36 kg CO₂e and incurs 0.70 kg CO₂e of cleaning and handling for each delivered pattern, including the first. Disposable stencils incur 2.50 kg CO₂e per pattern. Under an equal quality, no-loss model, after how many whole patterns does reuse first have strictly lower cumulative impact?',
       label:'Minimum patterns', unit:'', value:21, abs:0,
@@ -309,7 +310,7 @@ export default {
         {text:'The first qualifying whole count is 21. At this count the reusable total is 50.7 kg CO₂e and the disposable total is 52.5 kg CO₂e.'},
       ],
       check:'At exactly 20 patterns both totals are 50 kg CO₂e. Loss, replacement or a different cleaning demand would move the threshold.',
-    }},
+    },{count:['pattern','patterns','use','uses']})},
     {week:'14',task:{
       kind:'number',
       prompt:'A tested ventilation retrofit saves 3.2 kW during verified active hours. Purchased energy is valued at an assigned 0.15 USD per kW·h and added annual service costs 480 USD. The approved annual equivalent capital cost is 1200 USD. Assume constant prices, no other changes and technically eligible performance. Find the annual active hours at which annual savings just cover all added costs.',

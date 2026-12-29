@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -294,7 +295,7 @@ export default {
       ],
       check:'Diverse algorithms may address some processing errors while leaving physical dependencies unchanged.',
     }},
-    {week:'13',task:{
+    {week:'13',task:discrete({
       kind:'number',
       prompt:'For a classroom demonstration plan, each completed map job is modeled as an independent trial with a common unknown rejection probability p. With zero observed rejections, the one-sided 95% upper limit is supplied below. How many complete jobs are needed at minimum for this limit to be at most 2.5%?',
       math:String.raw`p_U=1-0.05^{1/n}`,
@@ -310,7 +311,7 @@ export default {
         {text:'Round up to 119 independently completed jobs with no rejections under this plan.'},
       ],
       check:'A sequence of 119 position samples in one job does not meet the independent job definition. The final bound depends on representative, complete observations.',
-    }},
+    },{count:['job','jobs','trial','trials']})},
     {week:'14',task:{
       kind:'number',
       prompt:'At the plotter’s design review a 480 mm stroke must fit within 7.2 s including fixed serial overhead of 1.2 s. Physical pen-onset uncertainty after calibration is at most 2.5 ms. Its allowed spatial contribution is 0.21 mm. A separate motion controller permits speeds up to 90 mm/s. With constant drawing speed, find the highest feasible common speed in mm/s.',

@@ -1,3 +1,4 @@
+import {discrete} from '../discrete'
 import type {Week} from '../types'
 import {text as t,section as s,example as ex,numerical as num,decide,assignment,reading} from '../instruction'
 
@@ -35,9 +36,9 @@ export default {
       'The feed shortfall and collection shortfall act on different bases.')
   ],
   practice:[
-    num('Balance Fe + O₂ → Fe₂O₃ with the smallest positive whole numbers. Give the coefficient on O₂.','Oxygen coefficient','',3,0,'Use a multiple of both two and three oxygen atoms.',[
+    discrete(num('Balance Fe + O₂ → Fe₂O₃ with the smallest positive whole numbers. Give the coefficient on O₂.','Oxygen coefficient','',3,0,'Use a multiple of both two and three oxygen atoms.',[
       t('Six oxygen atoms give 3O₂ and 2Fe₂O₃. Balance iron with 4Fe.')],
-      'All coefficients share no factor greater than one.'),
+      'All coefficients share no factor greater than one.'),{count:['coefficient']}),
     num('In 2A + 3B → C, a closed batch starts with 0.80 mol A and 0.90 mol B and no C. Find the theoretical maximum C.','Product','mol',.30,.0005,'Compare amount per stoichiometric coefficient.',[
       t('The bounds are 0.40 mol and 0.30 mol. The smaller bound gives 0.30 mol extent and the same amount of C.')],
       'At that extent 0.20 mol A remains.',[[.4,'That extent would require 1.20 mol B.']]),

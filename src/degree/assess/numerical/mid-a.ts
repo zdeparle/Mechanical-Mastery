@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -56,7 +57,7 @@ export default {
       ],
       check:'The second row is satisfied after the sweep. The first row has left side 8.1 because y has changed since x was updated.',
     }},
-    {week:'04',task:{
+    {week:'04',task:discrete({
       kind:'number',
       prompt:'A continuous monotone residual changes sign between 12 and 28 mm. Assume bisection always keeps a half interval containing the root and never lands exactly on it. The midpoint of the remaining interval is reported after n completed halvings. What is the smallest n guaranteeing location error no more than 0.015 mm based on interval width alone?',
       label:'Halvings', unit:'count', value:10, abs:0.001,
@@ -70,7 +71,7 @@ export default {
         {text:'Round the logarithmic count upward.',math:String.raw`n=\left\lceil\log_2(8/0.015)\right\rceil=10`},
       ],
       check:'After ten halvings the radius is 0.0078125 mm. One fewer gives 0.015625 mm, so the count is minimal for this certificate.',
-    }},
+    },{count:['halving','halvings','bisection','bisections','update','updates']})},
     {week:'05',task:{
       kind:'choice',
       prompt:'A root is bracketed on [0.2, 0.8] for a continuous residual. The physical model is valid only on this interval. At the current point a Newton proposal gives −0.1. Which step preserves both the physical domain and a sign-changing bracket? Assume one simple root and an available midpoint evaluation.',

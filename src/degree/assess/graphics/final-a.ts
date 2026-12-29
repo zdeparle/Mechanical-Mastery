@@ -1,3 +1,4 @@
+import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -213,7 +214,7 @@ export default {
       ],
       check:'The width change is −0.14 mm and the right-based distance change is −0.06 mm. Their difference is −0.08 mm.',
     }},
-    {week:'09',task:{
+    {week:'09',task:discrete({
       kind:'number',
       prompt:'A planar parametric sketch starts with two free circles. Each has a center and a radius. The radii are made equal and one radius is then fixed at 5 mm. Both centers are constrained to the fixed horizontal line y = 12 mm. Their center-to-center distance is fixed at 40 mm. Work on the branch where the second center lies to the right of the first. How many continuous scalar degrees of freedom remain?',
       label:'Continuous freedoms', unit:'', value:1, abs:0,
@@ -228,7 +229,7 @@ export default {
         {text:'One translation parameter x₁ remains. Fixing the pattern midpoint or one center would remove it.'},
       ],
       check:'Increasing both x coordinates by 10 mm preserves all five independent constraints. Changing just one violates the pitch.',
-    }},
+    },{count:['freedom','freedoms','degree of freedom','degrees of freedom','DOF']})},
     {week:'10',task:{
       kind:'choice',
       prompt:'A family of flanged bushings changes in overall length and flange thickness. The central bore must always remain open through every axial step. The flange-to-body blend must stay 1.5 mm and must not locate the bore. Which feature strategy best preserves these requirements?',
