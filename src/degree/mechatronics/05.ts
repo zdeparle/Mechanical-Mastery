@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Start the age clock at acquisition',steps:[
         {text:'Mark the time of the physical sample, then the start and end of transmission, the consumer read and the command update. Latency is an elapsed interval between defined events. The age at use includes every interval since the sample was acquired.'},
-        {text:'Two clocks may use different origins. Suppose the receiver clock reads δ later than the source at the same instant. Translate the sample time to the receiver’s clock before subtracting it from the use time.',math:String.raw`a=t_{\rm use,R}-(t_{\rm sample,S}+\delta)`},
+        {text:'Two clocks may use different origins. Define δ as receiver time minus source time at the same instant. A positive δ means the receiver clock is ahead. Translate the sample time to the receiver’s clock before subtracting it from the use time.',math:String.raw`a=t_{\rm use,R}-(t_{\rm sample,S}+\delta)`},
         {text:'An offset estimate with a bounded residual adds uncertainty to the computed age. A relative rate error ρ can add at most ρ times the time since synchronization under a constant rate bound. Bound the relative drift of both clocks together.'},
       ]},
     {title:'Decide what to do with old messages',steps:[
@@ -36,7 +36,7 @@ export default {
         {text:'Predict the two decisions in packet order using integer microseconds.',program:{source:String.raw`samples = [6100, 7100, 8100]
 valid = [0 <= 10000-t <= 2000 for t in samples]
 print(valid[0], valid[-1])`,output:'False True',explain:'The comparison uses acquisition time. The oldest packet has already expired despite being readable now.'}},
-        {text:'The oldest packet is 3.9 ms old and fails. The latest is 1.9 ms old and clears the age rule at this instant.'},
+        {text:'The three ages are 3.9, 2.9 and 1.9 ms. Only the most recent packet meets the 2.0 ms rule at this instant. Its remaining allowance to actual use is 0.1 ms.'},
       ],check:'If 0.2 ms elapses before the actual command takes effect, even the newest sample is 2.1 ms old at that later decision point.'},
   ],
   practice:[
@@ -77,7 +77,7 @@ print(valid[0], valid[-1])`,output:'False True',explain:'The comparison uses acq
     review:[
         {text:'The packet uses 100 line bits and 400 μs on the wire. One every 2 ms consumes 20 percent of the raw line time.'},
         {text:'The four nominal intervals are 130, 400, 270 and 250 μs. Age is 1,050 μs, bounded above by 1,090 μs. At the stated speed that permits 0.1308 mm of travel.'},
-        {text:'The allocation allows at most 1,000 μs of age. Recover at least 90 μs of worst-case nominal delay if the 40 μs clock uncertainty persists.'},
+        {text:'The allocation permits 0.12/120 = 0.001 s, or 1,000 μs, from acquisition to use. With 40 μs reserved for clock error, the observed nominal intervals must total at most 960 μs. Recover at least 90 μs of worst-case nominal delay if the 40 μs clock uncertainty persists.'},
         {text:'Reducing the receive-to-task wait from 270 to at most 150 μs gives a revised bound of 970 μs and 0.1164 mm if other terms stay fixed. Check worst-case arrivals before treating one trace as a schedule guarantee.'},
       ]},
   readings:[

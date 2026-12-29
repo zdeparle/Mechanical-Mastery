@@ -19,7 +19,7 @@ export default {
         'Multiplying force by positive velocity gives negative mechanical power, consistent with a drive supplying energy.'),
       decide('At this instant, how does the mechanical power supplied against this magnetic force compare with the resistor heating rate?',[
         ['It is greater because the inductor is still gaining energy.','The current magnitude continues to grow, so the derivative of stored magnetic energy is positive.'],
-        ['They must be equal because the imposed speed is constant.','Constant speed removes kinetic energy storage in the bar. The loop has another place to store energy.'],
+        ['They are equal because the imposed speed is constant.','Constant speed removes kinetic energy storage in the bar. The loop has another place to store energy.'],
         ['It is smaller because the current has a negative sign.','Negative current and negative emf give a positive electrical input. The sign of current alone cannot establish power.']
       ],0,'Multiply the loop equation by current and identify a time derivative of stored energy.',
         [t('The magnetic reaction requires approximately 2.823 mW of mechanical input. Resistance absorbs about 2.091 mW. The difference increases field energy.',String.raw`-F_xv=Ri^2+\frac{d}{dt}\left(\tfrac12 Li^2\right)`)],

@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Tabulate t, the current numerical state and the slope before each step. Evaluate the exact trajectory only at the final time.',
       solution:[
+        {text:'In forward Euler each slope is sampled at the start of a step. The second evaluation must use the first computed state, even when the exact value at that time is known.',math:String.raw`y_{j+1}=y_j+h f(t_j,y_j),\qquad t_j=jh`},
         {text:'The initial derivative vanishes, leaving the first Euler value unchanged.',math:String.raw`y_1=1+0.25(0)=1,\qquad f(0.25,y_1)=0.50+1-1+0.25^2=0.5625`},
         {text:'Advance from that numerical state and compare with the supplied solution.',math:String.raw`y_2=1.140625,\qquad y_2-y_{\rm exact}(0.50)=1.140625-1.25=-0.109375`},
       ],
@@ -48,6 +49,7 @@ export default {
       ],
       hint:'Track the amount A rather than concentration. Every minute the outgoing tracer equals the current concentration times the outflow rate.',
       solution:[
+        {text:'Let A be grams of tracer. The liquid volume falls by one liter per minute. The inlet brings no tracer, while each liter leaving carries the current tank concentration.',math:String.raw`\dot V=2-3=-1\ \mathrm{L/min},\qquad\dot A=0-(3\ \mathrm{L/min})\,A/V`},
         {text:'While the tank contains liquid, V = 18 − t liters. The amount equation is linear and separable.',math:String.raw`\frac{dA}{dt}=-\frac{3A}{18-t},\qquad \ln\frac{A(t)}{54}=3\ln\frac{18-t}{18}`},
         {text:'At six minutes 12 L remain. Raise the volume ratio to the third power.',math:String.raw`A(6)=54(12/18)^3=16.0\ \mathrm g`},
       ],
@@ -99,6 +101,7 @@ export default {
       hint:'Split the freely decaying initial value from the ramp response starting at t = 1. Use time since activation for the latter.',
       solution:[
         {text:'After transforming, the initial value is unshifted. The delayed ramp contributes an exponential shift factor.',math:String.raw`Y(s)=\frac{2}{s+2}+e^{-s}\frac{4}{s^2(s+2)}`},
+        {text:'Invert the delayed factor using elapsed time since turn-on. Partial fractions separate its linear ramp, constant and decaying terms. Only this contribution starts at t = 1.',math:String.raw`\frac4{s^2(s+2)}=\frac2{s^2}-\frac1s+\frac1{s+2}`},
         {text:'The zero-state ramp response at elapsed time u is 2u − 1 + exp(−2u). Here u = 2.',math:String.raw`y(3)=2e^{-6}+3+e^{-4}=3.02327`},
       ],
       check:'At the switch the ramp-response term and its first derivative are both zero. The original decay continues smoothly through t = 1.',
@@ -182,6 +185,7 @@ export default {
       ],
       hint:'Write the steady complex displacement amplitude using the dynamic stiffness. Convert to velocity using the forcing frequency.',
       solution:[
+        {text:'Use the real part of a complex exponential for the steady response. Differentiating once multiplies by 3i and differentiating twice multiplies by −9. This puts damping in quadrature with stiffness.',math:String.raw`x_{\rm ss}=\Re(Xe^{3it}),\qquad [2(3i)^2+4(3i)+26]X=12`},
         {text:'The real stiffness imbalance is 26 − 2(3²) = 8 N/m. The damping term contributes 12 N/m in quadrature.',math:String.raw`|X|=\frac{12}{\sqrt{(26-18)^2+(4\cdot3)^2}}=\frac{12}{\sqrt{208}}\ \mathrm m`},
         {text:'Velocity is the time derivative of the steady sinusoid.',math:String.raw`|V|=3|X|=36/\sqrt{208}=2.496\ \mathrm{m/s}`},
       ],

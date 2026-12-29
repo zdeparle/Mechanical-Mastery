@@ -8,13 +8,13 @@ export default {
   workshop:'04-04',
   sections:[
     {title:'Write a signed contact velocity',steps:[
-        {text:'Take a circular wheel of radius R on a flat horizontal surface. Use rightward center motion as positive and counterclockwise rotation as positive. The material point currently at the bottom has horizontal velocity v + Rω. On stationary ground rolling without slip requires zero horizontal velocity there.',math:String.raw`v+R\omega=0,\qquad a+R\alpha=0`},
+        {text:'Take a circular wheel of radius R on a flat horizontal surface. Its mass center lies at the geometric center and contact is maintained. Use rightward center motion as positive and counterclockwise rotation as positive. The material point currently at the bottom has horizontal velocity v + Rω. On stationary ground rolling without slip requires zero horizontal velocity there.',math:String.raw`v+R\omega=0,\qquad a+R\alpha=0`},
         {text:'The differentiated relation applies while rolling persists along the straight surface. It is the tangential acceleration condition. The material point at the bottom can still have an upward normal acceleration of Rω². At the next instant a different point is at the bottom.'},
         {text:'For a moving belt with speed u, replace the first zero by u and the second by its time derivative. Rolling on a moving belt can involve power transfer through static friction because the surface contact point moves in the laboratory frame.'},
       ]},
     {title:'Let equilibrium of motion decide friction direction',steps:[
         {text:'A horizontal force F pulls right at a signed height h above the wheel center. Let f be the signed friction force on the wheel, positive rightward. With no other horizontal forces or applied couples and I about the center, the equations are',math:String.raw`ma=F+f,\qquad I\alpha=Rf-hF`},
-        {text:'Set β = I/(mR²) and impose rolling. Solving for acceleration and the required friction gives the following relations.',math:String.raw`a=\frac{F(1+h/R)}{m(1+\beta)},\qquad f=\frac{F(h/R-\beta)}{1+\beta}`},
+        {text:'Set β = I/(mR²) and impose α = −a/R. The moment equation then gives f = hF/R − βma. Substitute this into the horizontal force balance. Solving for acceleration and the required friction gives the following relations.',math:String.raw`a=\frac{F(1+h/R)}{m(1+\beta)},\qquad f=\frac{F(h/R-\beta)}{1+\beta}`},
         {text:'A center pull requires backward friction to start clockwise rotation. A sufficiently high pull supplies so much clockwise torque that forward friction is needed. A pull at h = βR requires no friction under this ideal model.'},
       ]},
     {title:'Test the assumed contact state',steps:[
@@ -73,9 +73,9 @@ export default {
     deliverables:['For a 30 N pull compute acceleration and friction for each routing and verify rolling feasibility.','Increase the pull to 40 N and determine which routing first loses rolling. Calculate its threshold pull.','For any slipping case at 40 N, find separate translational and angular accelerations from rest. Check the assumed friction direction against the resulting contact acceleration.'],
     review:[
         {text:'The inertia ratio is 0.40. At h = +0.080 m the required friction is zero and a = 3.0 m/s². At h = −0.080 m the rolling solution is a = 1.286 m/s² and f = −17.14 N. Both satisfy the 19.62 N static bound.'},
-        {text:'The lower routing needs |f| = 4F/7. It reaches the static bound at 34.335 N. At 40 N its rolling demand of 22.86 N exceeds the bound. The upper routing can still roll without friction in this model.'},
+        {text:'The lower routing needs |f| = 4F/7. It reaches the static bound at 34.335 N. At 40 N its rolling demand of 22.86 N exceeds the bound. The upper routing has h/R = β. At 40 N it can roll with a = 4.0 m/s² and f = 0 because the applied torque alone supplies the required clockwise acceleration.'},
         {text:'With lower routing and backward kinetic friction f = −14.715 N, the center acceleration is +2.5285 m/s². Net torque is −2.943 + 3.200 = +0.257 N·m. Angular acceleration is +1.606 rad/s², counterclockwise.'},
-        {text:'The initial contact acceleration relative to the floor is 2.5285 + 0.20(1.606) = +2.850 m/s². That positive slip tendency is consistent with the backward kinetic force.'},
+        {text:'At the start, the horizontal contact acceleration relative to the floor is a + Rα = 2.5285 + 0.20(1.60625) = 2.84975 m/s², about +2.850 m/s². That positive slip tendency is consistent with the backward kinetic force.'},
       ]},
   readings:[
     {title:'MIT 2.003SC, angular momentum and motion of rotating rigid bodies',url:'https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-motion-of-rotating-rigid-bodies/',lookFor:'Compare rotation and translation at the material point in contact.'},

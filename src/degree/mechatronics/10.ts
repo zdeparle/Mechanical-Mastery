@@ -29,7 +29,7 @@ export default {
         {text:'Feedback contributes 0.60 A and feedforward contributes 0.10 A.'},
         {text:'Set the stored contribution to 1.20 minus 0.70, or 0.50 A. With the stated update order the first request is exactly 1.20 A.'},
         {text:'The next controller update may change the command because the error is nonzero. Matching at transfer only controls the initial discontinuity.'},
-      ],check:'Clearing the state to zero before transfer would command 0.70 A, a downward step of 0.50 A.'},
+      ],check:'Clearing the state would request 0.70 A, a 0.50 A downward step. A separate slew limit could hide part of this discontinuity in the applied command.'},
     {title:'Watch a clamp across a reversal',prompt:'Use Kₚ of 1 A per millimeter and an integral gain times period of 0.5 A per millimeter. Start z at 0 A with no feedforward. Current is clipped to ±2 A and has no slew limit. Errors are 3, 1 and −1 mm. Apply the stated clamping rule.',
       steps:[
         {text:'The first request exceeds the positive ceiling. The positive increment would worsen the excess and is discarded.'},
@@ -82,9 +82,9 @@ print(trace)`,output:'[(2, 0), (1, 0.5), (-0.5, 0.0)]',explain:'Each pair holds 
     deliverables:['Tabulate requests, applied currents and state after each sample in the original implementation.','Find the first applied-command mismatch and final state under the rounded-increment implementation.','Propose a numerical regression test that separates a timing bug, quantization and downstream limiting.'],
     review:[
         {text:'The first two requests are 2.8 A. Both apply 2 A and hold z at 0.4 A. The unrounded applied sequence then continues 1.6, 1.4, 1.0, 0.4, 0.2 and 0.6 A.'},
-        {text:'Unrounded post-update states are 0.4, 0.4, 0.8, 1.0, 1.0, 0.8, 0.6 and 0.6 A. Rounding increments changes the third increment to 0.5 A and the later 0.2 A magnitudes to zero.'},
+        {text:'Unrounded post-update states are 0.4, 0.4, 0.8, 1.0, 1.0, 0.8, 0.6 and 0.6 A. After the two clipped commands, every later unrounded request equals its applied value. Rounding the third increment changes it from 0.4 to 0.5 A. The third command still uses the old state of 0.4 A. Later increments of ±0.2 A round to zero.'},
         {text:'The fourth applied command differs first, at 1.5 A instead of 1.4 A. The rounded implementation ends at 0.9 A. The rounded increments do not imply that the supplied initial state was rounded.'},
-        {text:'Log pre-update state, request, limited command, post-update state and measured current separately. Include a small constant error and a reversal in the test so each numerical choice leaves a distinct signature.'},
+        {text:'Log pre-update state, request, limited command, post-update state and measured current separately. For a separate replay start with zero state and hold +0.5 mm for three updates. The prescribed implementation requests 0.6, 0.8 and 1.0 A. Integrating first gives 0.8, 1.0 and 1.2 A. Rounding each increment gives 0.6 A throughout. Then reverse the error and compare measured current against commands to identify any downstream discrepancy.'},
       ]},
   readings:[
     {title:'MathWorks, anti-windup by clamping and tracking',url:'https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html',lookFor:'Compare conditional integration and tracking of a saturated actuator.'},

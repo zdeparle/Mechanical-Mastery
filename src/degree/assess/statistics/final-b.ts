@@ -189,6 +189,7 @@ export default {
       ],
       hint:'Express the same rejection threshold relative to both the null mean and the raised mean. Their separation in standard errors must contain both quantiles.',
       solution:[
+        {text:'For a 5% false alarm the threshold sits 1.645 standard errors above the null mean. For 90% power that same threshold must sit at least 1.282 standard errors below the shifted mean.',math:String.raw`\mu_0+1.645\frac{\sigma}{\sqrt n}\le\mu_0+1.00-1.282\frac{\sigma}{\sqrt n}`},
         {text:'The required shift in standard errors is the sum of the two supplied positive quantiles.',math:String.raw`\frac{1.00\sqrt n}{2.40}\ge1.645+1.282=2.927`},
         {text:'Square the positive inequality and round the resulting minimum upward.',math:String.raw`n\ge(2.927\cdot2.40)^2=49.348\quad\Rightarrow\quad n=50`},
       ],
@@ -213,7 +214,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'Two independent lines are checked for missed labels. Line A has 18 misses in 150 units and B has 10 in 250. For the large-sample test of equal proportions, use a pooled null proportion and no continuity correction. Find the signed z statistic for A minus B.',
+      prompt:'Two independent lines are checked for missed labels. Treat units within each line as independent Bernoulli trials with a common rate for that line. Line A has 18 misses in 150 units and B has 10 in 250. For the large-sample test of equal proportions, use a pooled null proportion and no continuity correction. Find the signed z statistic for A minus B.',
       label:'Pooled z statistic', unit:'', value:.08/Math.sqrt(.07*.93*(1/150+1/250)), abs:0.004,
       slips:[
         {value:-.08/Math.sqrt(.07*.93*(1/150+1/250)),feedback:'The requested difference is A minus B. The first observed proportion is higher.'},
@@ -222,6 +223,7 @@ export default {
       hint:'Pool the counts and denominators under the equality hypothesis. The numerator remains the observed difference in line proportions.',
       solution:[
         {text:'The sample proportions are 0.12 and 0.04. The pooled null estimate is 28/400 = 0.07.',math:String.raw`\mathrm{SE}_0=\sqrt{0.07(0.93)(1/150+1/250)}`},
+        {text:'Under equality both sample proportions estimate one common rate. Their difference has two independent sources of sampling variation. Add the variances even though the point estimates are subtracted.',math:String.raw`\operatorname{Var}_0(\hat p_A-\hat p_B)=\frac{p(1-p)}{n_A}+\frac{p(1-p)}{n_B}`},
         {text:'Divide the signed difference by this standard error.',math:String.raw`z=(0.12-0.04)/\mathrm{SE}_0=3.0359`},
       ],
       check:'The two null expected miss counts are 10.5 and 17.5. Squaring this statistic gives the uncorrected two-by-two Pearson statistic.',
@@ -298,6 +300,7 @@ export default {
       ],
       hint:'The between-lot mean square contains both within-lot variation and the multiplied lot component. The multiplier is the number of specimens per lot.',
       solution:[
+        {text:'The mean of four specimens retains the whole shared lot effect. Independent specimen scatter contributes only one quarter of its variance. The between-lot mean square rescales the variance of those means by four.',math:String.raw`E[MS_B]=4(\sigma_{\rm lot}^2+\sigma_w^2/4),\quad E[MS_W]=\sigma_w^2`},
         {text:'Subtract the within-lot estimate and divide by the replication count.',math:String.raw`\hat\sigma^2_{\rm lot}=(0.82-0.10)/4=0.18\ \mathrm{mm^2}`},
         {text:'Return to the original length scale.',math:String.raw`\hat\sigma_{\rm lot}=\sqrt{0.18}=0.42426\ \mathrm{mm}`},
       ],

@@ -91,7 +91,7 @@ print([round(v, 4) for v in x])`,
     {
       title: 'Score a short recorded move',
       prompt:
-        'For a command of 1 mm, model positions at samples 0 through 5 are 0, 0.7, 1.09, 1.03, 0.98 and 1.01 mm. Delivered commands over the five intervals are 8, 6, −2, −1 and 0.6 mm/s. Find overshoot, late position error and late peak absolute command from index three.',
+        'Use a separate synthetic record to practice scoring, without assuming the constant-velocity model above. For a command of 1 mm, positions at samples 0 through 5 are 0, 0.7, 1.09, 1.03, 0.98 and 1.01 mm. Delivered commands over the five intervals are 8, 6, −2, −1 and 0.6 mm/s. Find overshoot, late position error and late peak absolute command from index three.',
       steps: [
         {
           text: 'The maximum position is 1.09 mm, giving 0.09 mm overshoot. From sample three the absolute errors are 0.03, 0.02 and 0.01 mm, whose maximum is 0.03 mm.',
@@ -202,7 +202,7 @@ print([round(v, 4) for v in x])`,
       hint: 'Form the absolute departure from 2 mm for every sample.',
       solution: [{ text: 'The magnitudes are 0.02, 0.03, 0 and 0.01 mm. Their maximum is 0.03 mm.' }],
       check:
-        'The largest violation is a shortfall below the target, even though the first reading is above it.',
+        'The largest deviation is a shortfall below the target, even though the first reading is above it. No acceptance limit is given in this example.',
     },
     {
       kind: 'choice',
@@ -262,7 +262,7 @@ print([round(v, 4) for v in x])`,
     ],
     review: [
       {
-        text: 'Across the design cases hbK ranges from 0.24 to 0.48, within both local stability limits. In the slow case all three initial requests clip at +10 mm/s, giving x₁ = 0.158 mm. In the delayed case x₁ = 0 because the previous command is zero.',
+        text: 'For immediate control |1 − hbK| < 1 requires 0 < hbK < 2. With one delayed sample the quadratic test reduces the upper bound to 1. Across the design cases hbK ranges from 0.24 to 0.48, within both limits. In the slow case all three initial requests clip at +10 mm/s, giving x₁ = 0.158 mm. In the delayed case x₁ = 0 because the previous command is zero.',
       },
       {
         text: 'Each row below gives (peak x in mm, late error in mm, late command magnitude in mm/s). Within each gain group the cases follow the order nominal, slower drive, delayed drive. Compare unrounded scores with the limits.',
@@ -272,7 +272,7 @@ print([round(v, 4) for v in x])`,
         text: 'Gain 15 fails the slow case with late error about 0.02808 mm and command 0.48122 mm/s. Gain 20 reaches 1.11360 mm in the delayed case. Gain 18 passes all three. Its worst design-case peak is 1.09050 mm, late error 0.01642 mm and late command 0.36749 mm/s.',
       },
       {
-        text: 'For the frozen gain 18 the reserved case gives peak 1.07393 mm, late error 0.00344 mm and late command 0.15905 mm/s. The three model checks pass. Additional drive dynamics or a different noise spectrum could change this conclusion.',
+        text: 'For the frozen gain 18 the reserved case gives peak 1.07393 mm, late error 0.00344 mm and late command 0.15905 mm/s. The three model checks pass. The tightest design-case margins for the selected gain are about 0.00950 mm on peak position, 0.00358 mm on late error and 0.03251 mm/s on late effort. Additional drive dynamics or a different noise spectrum could consume these margins.',
         program: {
           source: `x, u, last = [0.0], [], 0.0
 for k in range(25):

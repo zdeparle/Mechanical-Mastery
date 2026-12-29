@@ -72,14 +72,14 @@ print(round(p, 3), round(v, 3))`,
           math: String.raw`\begin{bmatrix}\dot x\\\dot{\tilde x}\end{bmatrix}=\begin{bmatrix}A-BK&BK\\0&A-HC\end{bmatrix}\begin{bmatrix}x\\\tilde x\end{bmatrix}+\begin{bmatrix}BN\\0\end{bmatrix}r`,
         },
         {
-          text: 'The nominal poles are the union of the state-feedback poles and observer error poles. This separation principle permits separate designs under the assumed linear model. It does not say estimation errors are absent from the physical transient.',
+          text: 'Because the lower-left block is zero, the characteristic determinant factors into the determinants for A − BK and A − HC. The nominal poles are therefore the state-feedback and observer error poles together, including repeated roots. This separation principle permits separate designs under the assumed linear model. It does not say estimation errors are absent from the physical transient.',
         },
         {
           text: 'Suppose the observer receives an input uₘ while the plant receives u, and the sensor contains additive error n. Repeating the subtraction exposes both error paths.',
           math: String.raw`\dot{\tilde x}=(A-HC)\tilde x+B(u-u_m)-Hn`,
         },
         {
-          text: 'Feed the observer the delivered actuator effort when available or include an appropriate actuator model. A constant unknown load or sensor offset can maintain a nonzero estimation error even with fast stable nominal poles. Check residuals during saturation, startup and changes in load.',
+          text: 'Feed the observer the delivered actuator effort when available or include an appropriate actuator model. For a constant input mismatch and constant sensor offset, set the error derivative to zero. The equilibrium error then solves (A − HC)x̃ = Hn − B(u − uₘ). Stable error poles remove a transient, while these persistent inputs can leave a nonzero bias. Check residuals during saturation, startup and changes in load.',
         },
       ],
     },
@@ -260,7 +260,7 @@ print(round(p, 3), round(v, 3))`,
     ],
     review: [
       {
-        text: 'The rows C and CA form the identity. The error polynomial is s² + (3 + h₁)s + 3h₁ + 2 + h₂. Match s² + 14s + 48 to obtain h₁ = 11 s⁻¹ and h₂ = 13 s⁻².',
+        text: 'The rows C and CA form the identity. The rows of A − HC are (−h₁, 1) and (−2 − h₂, −3). Its characteristic determinant is (s + h₁)(s + 3) + 2 + h₂, giving s² + (3 + h₁)s + 3h₁ + 2 + h₂. Match s² + 14s + 48 to obtain h₁ = 11 s⁻¹ and h₂ = 13 s⁻².',
       },
       {
         text: 'The state-feedback matrix has lower row (−12,−7), giving −3 and −4. The observer adds −6 and −8. Sensor offset contributes −H·0.001 to the error rate, or −0.011 m/s in the position-error derivative and −0.013 m/s² in the velocity-error derivative.',

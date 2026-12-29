@@ -65,11 +65,11 @@ print(mean(means), pvariance(means)/pvariance(x))`,
       title: 'Match the uncertainty model to the actual sample',
       steps: [
         {
-          text: 'A simple random sample of n units without replacement from a fixed population of N > 1 has negatively associated draws. When the population variance uses denominator N, the standard error of the mean includes this finite-population correction.',
+          text: 'A simple random sample of n units without replacement from a fixed population of N > 1 has negatively associated draws. With population variance σ² computed using denominator N, two distinct draws have covariance −σ²/(N − 1). Given a first deviation d from the lot mean, the remaining deviations sum to −d and their average is −d/(N − 1). Averaging d times that conditional mean gives the covariance. Combining n variance terms and n(n − 1) covariance terms gives the correction below.',
           math: String.raw`\operatorname{SE}(\bar X)=\frac{\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}}`,
         },
         {
-          text: 'Conversely, measurements sharing a part, fixture or batch may be positively correlated. For n observations with equal variance and a common pairwise correlation ρ, add their covariance terms to obtain',
+          text: 'Conversely, measurements sharing a part, fixture or batch may be positively correlated. For n observations with equal positive variance and the same correlation ρ for every distinct pair, add their covariance terms to obtain',
           math: String.raw`\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}[1+(n-1)\rho]`,
         },
         {
@@ -250,7 +250,7 @@ print(mean(means), pvariance(means)/pvariance(x))`,
         text: 'Plan A gives √0.52 ≈ 0.7211 N. Plan B gives √1.60 ≈ 1.2649 N. Choose A for the stated mean-precision goal. Repeats in B would also support a repeatability study.',
       },
       {
-        text: 'The run offset contributes its full 0.25 N² to each estimator variance. The revised standard errors are √0.77 ≈ 0.8775 N and √1.85 ≈ 1.3601 N. More independent runs would help assess and reduce this component.',
+        text: 'The run offset contributes its full 0.25 N² to each estimator variance. The revised standard errors are √0.77 ≈ 0.8775 N and √1.85 ≈ 1.3601 N. Splitting a fixed-count plan evenly over r independent runs replaces 0.25 by 0.25/r in N² if the different runs also use independent parts. Averaging additional readings within a single run cannot reveal its shared offset.',
       },
     ],
   },

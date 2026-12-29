@@ -53,7 +53,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'An overhung pulley sits 80 mm to the right of bearing B. Bearings A and B are 320 mm apart. Two belt spans both pull the pulley downward in parallel, with tensions 650 and 250 N. Ideal radial bearings carry all transverse reaction, and a torque-only coupling balances shaft torque. Ignore weight. Find the signed vertical force of bearing A on the shaft, positive upward.',
+      prompt:'An overhung pulley sits 80 mm to the right of bearing B. Bearing A lies 320 mm to the left of B. Two belt spans both pull the pulley downward in parallel, with tensions 650 and 250 N. Ideal radial bearings carry all transverse reaction, and a torque-only coupling balances shaft torque. Ignore weight. Find the signed vertical force of bearing A on the shaft, positive upward.',
       label:'Reaction at A', unit:'N', value:-225, abs:0.05,
       slips:[
         {value:225,feedback:'An overhung load can pull the far support reaction downward. Balance moments about B with signs.'},
@@ -62,6 +62,7 @@ export default {
       hint:'Take moments about bearing B to isolate the far support. Combine the actual belt force vectors.',
       solution:[
         {text:'Both belt forces point downward. Their net 900 N acts beyond B, producing a clockwise moment about B.',math:String.raw`-(320)R_A-80(650+250)=0`},
+        {text:'An upward trial force at A acts left of B and therefore gives a clockwise moment. Choosing counterclockwise as positive makes both trial terms negative. The solution must reverse that trial force.',math:String.raw`M_B=x_A R_A+x_{\rm pulley}(-900)`},
         {text:'The reaction at A must act downward to create the balancing counterclockwise moment.',math:String.raw`R_A=-225\ \mathrm N`},
       ],
       check:'The upward reaction at B must then be 1125 N. The net support force remains 900 N upward.',

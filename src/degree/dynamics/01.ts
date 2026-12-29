@@ -15,7 +15,7 @@ export default {
     {title:'Differentiate the actual constraint',steps:[
         {text:'Differentiate at constant L, divide by two, then differentiate the products once more. A dot means a time derivative in the stationary frame.',math:String.raw`x\dot x+y\dot y=0,\qquad x\ddot x+y\ddot y=-(\dot x^2+\dot y^2)`},
         {text:'The squared speeds on the right describe the changing direction of the constraint. A link can maintain constant length even though its endpoints have relative acceleration along the link. In vector form r points between the two points and the dots refer to their relative motion.',math:String.raw`\mathbf r\cdot\dot{\mathbf r}=0,\qquad\mathbf r\cdot\ddot{\mathbf r}=-|\dot{\mathbf r}|^2`},
-        {text:'At y = 0 and x = L, the velocity equation demands zero horizontal speed. Dividing by y there discards this information. Use the original equation to test a given command. A finite vertical speed at that instant requires a horizontal acceleration directed back toward the guide crossing.'},
+        {text:'At y = 0 and x = L, the velocity equation demands zero horizontal speed. Dividing by y there discards this information. Use the original equation to test a given command. At x = L and y = 0 the acceleration equation becomes Lẍ = −ẏ². Any nonzero finite vertical speed requires horizontal acceleration back toward the crossing. If both speeds vanish then ẍ also vanishes at that instant.'},
       ]},
     {title:'Translate a cable drawing into a length sum',steps:[
         {text:'Give each moving body a signed coordinate. Add all variable spans of one continuous cable. Fixed arcs and fixed lengths can be grouped into a constant if the wrap geometry stays unchanged. A moving pulley can change two or more spans simultaneously.'},
@@ -30,7 +30,7 @@ export default {
         {text:'The two speed squares add to 0.0625 m²/s². The acceleration equation gives 0.40ÿ = −0.0625, or ÿ = −0.15625 m/s².'},
         {text:'Both y and its time derivative decrease at this instant. The magnitude of the vertical speed rises even though the horizontal slider speed stays fixed.'},
       ],check:'The relative speed is 0.25 m/s. Its square divided by the link length gives 0.125 m/s² of inward relative acceleration, matching the link projection.'},
-    {title:'Check a split cable command',prompt:'A carriage moves vertically downward with coordinate y. Three parallel spans of one taut cable grow with y. An independent horizontal end moves away from its fixed guide with coordinate x, adding one span. The end has speed +0.90 m/s and acceleration −0.60 m/s². Find carriage motion.',
+    {title:'Check a split cable command',prompt:'A carriage moves on a vertical guide. Take y positive downward. Three parallel spans of one taut cable grow with y. An independent horizontal end moves away from its fixed guide with coordinate x, adding one span. The horizontal end has velocity +0.90 m/s and acceleration −0.60 m/s². Assume fixed wrap lengths and a taut inextensible cable. Find carriage motion.',
       steps:[
         {text:'The fixed material length gives 3y + x = constant. Differentiate once to find carriage velocity −0.30 m/s.'},
         {text:'A second derivative gives 3ÿ − 0.60 = 0. The acceleration is +0.20 m/s², downward.'},
@@ -39,7 +39,7 @@ export default {
   practice:[
     {kind:'number',label:'Downward velocity',unit:'m/s',value:-0.4,abs:0.001,slips:[
         {value:0.4,feedback:'The magnitude matches half the cable speed. The pulley rises on a downward-positive axis.'},
-      ],prompt:'A moving pulley has two vertical spans that lengthen with downward coordinate y. A drum reels in 0.80 m/s, positive. Find signed pulley velocity.',hint:'A positive amount wound onto the drum reduces the sum of free spans.',
+      ],prompt:'A moving pulley has two vertical spans of the same taut inextensible cable. Both lengthen with downward coordinate y. The drum reels in cable at 0.80 m/s, positive, and no other span or wrap changes length. Find the signed pulley velocity.',hint:'A positive amount wound onto the drum reduces the sum of free spans.',
       solution:[
         {text:'The cable length condition is 2y + s = constant.'},
         {text:'The time derivative gives ẏ = −0.80/2 = −0.40 m/s.'},
@@ -62,19 +62,19 @@ export default {
       ],check:'A vertical speed can be nonzero there if the horizontal velocity vanishes and the acceleration constraint is satisfied.'},
     {kind:'number',label:'Horizontal acceleration',unit:'m/s²',value:-1.8,abs:0.002,slips:[
         {value:0,feedback:'Constant length eliminates the rate of extension. It still allows an inward relative acceleration.'},
-      ],prompt:'At the same horizontal alignment x = 0.80 m, y = 0, the horizontal speed is zero. The vertical slider speed is +1.20 m/s. Find the required horizontal acceleration.',hint:'Differentiate the length constraint twice. Retain the squared speed terms at alignment.',
+      ],prompt:'Two sliders on perpendicular axes through one origin are joined by a rigid link. At x = 0.80 m and y = 0, the horizontal velocity is zero and the vertical velocity is +1.20 m/s. Find the required horizontal acceleration.',hint:'Differentiate the length constraint twice. Retain the squared speed terms at alignment.',
       solution:[
         {text:'The acceleration condition becomes 0.80ẍ = −1.20², with y = 0 eliminating the vertical acceleration term.'},
         {text:'The result is −1.80 m/s².'},
       ],check:'Reversing vertical velocity would leave this instantaneous acceleration unchanged.'},
   ],
-  assignment:{title:'Program a diagonal cable retractor',brief:'A point carriage on a level guide is x meters to the right of a point directly beneath a fixed eye 0.60 m above the guide. The only changing straight span has length ℓ from the eye to the carriage. Assume an ideal eye and a taut inextensible cable. Initially x = 0.80 m. The motor then shortens the span at a steady 0.20 m/s.',
+  assignment:{title:'Program a diagonal cable retractor',brief:'A point carriage on a level guide is x meters to the right of a point directly beneath a fixed eye 0.60 m above the guide. The only changing straight span has length ℓ from the eye to the carriage. Assume an ideal eye and a taut inextensible cable. Initially x = 0.80 m. Take t = 0 during steady retraction at 0.20 m/s, after startup. Continue at that rate while the geometry permits it.',
     deliverables:['Derive velocity and acceleration in terms of x, ℓ and the commanded span derivatives.','Compute carriage motion initially and when x = 0.45 m. Find the elapsed time and the earliest time the command becomes geometrically impossible to continue.','Replace the command with a constant leftward carriage speed of 0.25 m/s. Specify the required cable speed at x = 0.45 m and as x tends to zero.'],
     review:[
         {text:'The geometry gives x² + 0.60² = ℓ². Differentiate twice to obtain the signed relations.',math:String.raw`x\dot x=\ell\dot\ell,\qquad x\ddot x=\dot\ell^2+\ell\ddot\ell-\dot x^2`},
         {text:'Initially ℓ = 1 m, ẋ = −0.25 m/s and ẍ = −0.028125 m/s². At x = 0.45 m the span is 0.75 m, ẋ = −0.3333 m/s and ẍ = −0.1580 m/s². This takes 1.25 s.'},
         {text:'The eye-to-guide height is the minimum span. At 2.00 s the prescribed length reaches 0.60 m. The predicted carriage speed grows without bound on approach. A finite-speed system must change the command sooner.'},
-        {text:'At constant ẋ = −0.25 m/s, the span must shorten at 0.15 m/s when x = 0.45 m. The required shortening rate approaches zero at the closest point. A force balance would still be needed to verify tension.'},
+        {text:'At constant ẋ = −0.25 m/s, the span must shorten at 0.15 m/s when x = 0.45 m. Since ℓ̇ = (x/ℓ)ẋ, the required shortening rate tends to zero at the closest point. Passing that point at the same carriage velocity would require paying cable out. A force balance would still be needed to verify tension.'},
       ]},
   readings:[
     {title:'MIT 16.07, degrees of freedom and constraints',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec02/',lookFor:'Identify a configuration constraint and the local number of independently selectable inputs.'},

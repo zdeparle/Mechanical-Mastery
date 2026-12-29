@@ -16,7 +16,7 @@ export default {
       t('A heating COP of four means three units of heat moved from the source join one unit of supplied work. The identity between the two COPs assumes the same device boundary with just these three interactions. Include pumps, defrost and backup heating if the claim concerns a complete installation.'),
       t('The second law rules out a cycle whose sole effect is heat transfer from a colder reservoir to a hotter one. A refrigerator can do this with a work input or another compensating interaction.')),
     s('Use the reversible case as a ceiling',
-      t('In a reversible cycle exchanging heat with two reservoirs, the magnitudes satisfy QH/TH = QL/TL. The hot and cold isothermal steps of a Carnot cycle exchange equal entropy magnitudes. The two reversible adiabatic steps connect their temperatures.'),
+      t('In a reversible cycle exchanging heat with two reservoirs, the magnitudes satisfy QH/TH = QL/TL. On a reversible isothermal leg the entropy change of the working fluid is the signed heat divided by reservoir temperature. Neither reversible adiabatic leg changes entropy. Since the fluid returns to its initial state, the two isothermal changes must sum to zero. The two reversible adiabatic steps connect their temperatures.'),
       t('Substitute the ratio into the three performance definitions. Use absolute temperatures and TH greater than TL.',String.raw`\eta_{\rm rev}=1-\frac{T_L}{T_H},\quad {\rm COP}_{R,\rm rev}=\frac{T_L}{T_H-T_L},\quad {\rm COP}_{HP,\rm rev}=\frac{T_H}{T_H-T_L}`),
       t('A smaller temperature lift raises the ideal heat pump COP. Infinite COP as the lift approaches zero is a limiting ratio. Real equipment still needs finite temperature differences, heat exchanger area and power for auxiliaries at useful throughput.'))
   ],
@@ -30,7 +30,7 @@ export default {
       t('Heating COP is 6.0/1.5 = 4. Cooling COP is 4.5/1.5 = 3.')],
       'The two ratios differ by exactly one for this shared boundary.'),
     ex('Find the smallest possible input','A refrigerator must remove 8 kW at 260 K and reject heat at 300 K. Find the reversible work input.',[
-      t('The ideal COP is 260/(300 − 260) = 6.50.'),
+      t('For each unit of cooling the reversible refrigerator rejects 300/260 units of heat. The difference must enter as work. Thus the ideal COP is 1/(300/260 − 1) = 260/(300 − 260) = 6.50.'),
       t('The minimum input is 8/6.50 = 1.231 kW. The hot reservoir receives 9.231 kW.')],
       'Raising the rejection temperature increases the ideal input for the same duty.')
   ],
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Read the small print on a heat pump','A heat pump supplies 9.0 kW to a 300 K reservoir while extracting heat from a 270 K reservoir. Its compressor consumes 2.0 kW. A separate external fan consumes 0.40 kW and dissipates its energy outside the useful heated space. Ignore other interactions. Compare the machine and installation boundaries.',
     ['Find the machine heating COP and evaporator heat input.','Calculate delivered heating per total electrical input and the reversible bound between the reservoirs.','Repeat the reversible comparison for a 250 K source. Can the measured compressor input be asserted to stay fixed?'],
-    [t('The machine COP is 9/2 = 4.5 and the source contributes 7.0 kW. The external fan adds no useful heat by assumption.'),
+    [t('The machine COP is 9/2 = 4.5 and the source contributes 7.0 kW. The fan rejects 0.40 kW outside the heated space. For the whole installation the incoming 7.0 kW from the source plus 2.40 kW of electricity balances 9.0 kW of delivered heat and 0.40 kW of rejected fan heat.'),
      t('The installation delivers 9/2.4 = 3.75 units of useful heat per unit of electricity. The reversible two-reservoir heating COP is 300/(300 − 270) = 10. At least 0.90 kW would be required for 9 kW of heat in the ideal cycle.'),
-     t('At 250 K the ceiling drops to 300/50 = 6. The corresponding ideal minimum work rises to 1.5 kW. A 2.0 kW compressor input remains thermodynamically possible, but the bound cannot predict actual capacity or power. Obtain the operating map at the new conditions.')]),
+     t('At 250 K the ceiling drops to 300/50 = 6. The corresponding ideal minimum work rises to 1.5 kW. For the 250 K source a 2.0 kW input with 9.0 kW delivered would give COP 4.5, below the reversible bound of 6. This passes the two-reservoir consistency check. It cannot establish that this particular machine can deliver the same output at that input. Obtain the operating map at the new conditions.')]),
   readings:[reading("Engineering thermodynamics · 6.1 Heat engine","https://pressbooks.bccampus.ca/thermo1/chapter/6-1-heat-engine/",'Write a cycle balance using heat magnitudes and arrow directions.'),reading("Engineering thermodynamics · 6.2 Refrigerator and heat pump","https://pressbooks.bccampus.ca/thermo1/chapter/6-2-refrigerator-and-heat-pump/",'Decide which side supplies the service in each COP definition.'),reading("Engineering thermodynamics · 6.4 Carnot cycles","https://pressbooks.bccampus.ca/thermo1/chapter/6-4-carnot-cycles/",'Identify the four legs of a reversible Carnot cycle.')]
 } satisfies Week

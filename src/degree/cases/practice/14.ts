@@ -20,7 +20,7 @@ export default {
         t('No ordinary order meets the deadline. This is the cheapest positive option, so it is globally minimal among the choices.')],
         'At the chosen schedule both incoming branches to F finish together.',[[700,'Shortening B can work but a less expensive adjustment also works.']]),
       decide('The director proposes an opening on day 9 by omitting acceptance from the public schedule while keeping the opening described as fully checked. How should the engineering record treat this?',[
-        ['Describe day 9 as the finish of preparatory work and keep the acceptance date and status explicit.','The stated outcome requires the completed acceptance activity.'],['Report day 9 as full readiness because no change to the device is planned during F.','Inspection evidence is part of the promised service.'],['Use the midpoint of the two dates.','An average of incompatible milestones is meaningless.']],0,'Identify the event promised to the gallery.',[
+        ['Separate day 9 preparation from the later acceptance milestone.','The stated outcome requires the completed acceptance activity.'],['Claim day 9 readiness since F leaves the device unchanged.','Inspection evidence is part of the promised service.'],['Use the midpoint of the two dates.','An average of incompatible milestones is meaningless.']],0,'Identify the event promised to the gallery.',[
           t('Distinguish work ready for acceptance from acceptance actually recorded. A forecast also differs from an observed completion.')],
         'Preserve the exact scope and the unresolved checks.')
     ],
@@ -40,7 +40,7 @@ export default {
         t('Public readiness occurs one day after acceptance, at time 12.')],
         'The 180-unit option misses the stated opening requirement.',[[11,'This is the internal acceptance time, before handover.']]),
       decide('Under the unchanged public deadline, which recommendation is supported?',[
-        ['Recommend the second specialist solely on the quoted cost.','The lower-cost plan misses the public milestone.'],['Retain the single specialist with the shorter C and disclose why the second offer was excluded.','The selected plan can deliver the same promised service within the deadline.'],['Exclude the handover because it occurs outside engineering.','The gallery explicitly requires it before use.']],1,'Rank costs only within the options meeting the same required service.',[
+        ['Recommend the second specialist solely on the quoted cost.','The lower-cost plan misses the public milestone.'],['Retain one specialist by using the shorter C schedule.','One specialist with the shorter C can meet the deadline. Record why the other offer fails the required handover date.'],['Omit the handover from engineering time.','The gallery explicitly requires it before use.']],1,'Rank costs only within the options meeting the same required service.',[
           t('The original 250-unit plan remains feasible. The 180-unit offer would need a changed deadline or different handover arrangement.')],
         'A cheaper internal milestone can produce a later public opening.')
     ],

@@ -10,7 +10,7 @@ export default {
     {title:'Model one slice of the cut',steps:[
         {text:'Idealize a straight cutting edge perpendicular to the motion. In a steady two-dimensional cut the width b and density remain constant as a layer of thickness t becomes a chip of thickness h. Material passes through a narrow shear zone and slides up the tool face.'},
         {text:'Conservation of volume fixes the chip speed relative to the tool. A thick chip leaves more slowly than the uncut material arrives. The ratio r uses the uncut thickness in the numerator.',math:String.raw`r=t/h,\qquad btv=bhv_c,\qquad v_c=rv`},
-        {text:'In the single shear-plane model the uncut thickness projects to a shear length of t divided by sin φ. The chip thickness is that length times cos of φ minus rake angle α. Eliminate the length to recover the shear angle measured from the cutting direction.',math:String.raw`r=\frac{\sin\phi}{\cos(\phi-\alpha)},\qquad \tan\phi=\frac{r\cos\alpha}{1-r\sin\alpha}`},
+        {text:'In the single shear-plane model the uncut thickness projects to a shear length of t divided by sin φ. Projecting that length normal to the chip gives the chip thickness. Multiply the length by cos(φ − α), where α is the rake angle. Eliminate the length, expand cos(φ − α) and collect like terms. This gives (1 − r sin α) sin φ = r cos α cos φ, where φ is measured from the cutting direction.',math:String.raw`r=\frac{\sin\phi}{\cos(\phi-\alpha)},\qquad \tan\phi=\frac{r\cos\alpha}{1-r\sin\alpha}`},
       ]},
     {title:'Rotate a measured resultant',steps:[
         {text:'Let C be the positive resisting force along the cutting direction and T the conventional positive thrust reading perpendicular to it. Define positive rake so a positive C adds to rake-face friction as α increases. The following projections fix the sign convention for the exercises.'},
@@ -44,7 +44,7 @@ export default {
       solution:[
         {text:'The uncut-to-chip thickness ratio is 0.375.'},
         {text:'The chip moves at 0.375 times 2.4 m/s, or 0.90 m/s.'},
-      ],check:'The two thickness-speed products both give 0.288 in the same mixed units.'},
+      ],check:'On a millimeter basis both thickness-speed products are 288 mm²/s per unit width.'},
     {kind:'number',label:'Shear angle',unit:'°',value:26.565051,abs:0.03,slips:[
         {value:63.43495,feedback:'That angle uses the reciprocal of the uncut-to-chip ratio.'},
       ],prompt:'With zero rake and chip thickness twice the uncut thickness, what shear angle follows from the single-plane model?',hint:'At zero rake the denominator of the tangent relation simplifies to one.',
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'The ratios are 0.50 and 0.40. Chip speeds fall from 1.00 to 0.80 m/s. Angles fall from 26.57 to 21.80 degrees and face friction ratios rise from 0.40 to 0.50.'},
         {text:'Removal stays at 800 mm³ per second. Mechanical power rises from 1.20 to 1.44 kW. Predicted meter readings are 2.00 and 2.30 kW.'},
-        {text:'The second residual is positive 0.15 kW. An unrecorded auxiliary draw or a lower incremental efficiency could produce it.'},
+        {text:'The second residual is positive 0.15 kW. If the idle draw remained 0.5 kW, the second trial would imply an incremental efficiency of 1.44/(2.45 − 0.5) ≈ 0.738. An unrecorded 0.15 kW auxiliary draw at unchanged efficiency could explain the same reading.'},
         {text:'Synchronize the force and meter records and repeat an idle measurement at matched settings. A rising thrust alone cannot supply the missing power term in this model.'},
       ]},
   readings:[

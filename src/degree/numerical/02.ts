@@ -75,7 +75,7 @@ print(j, row)`,
           math: String.raw`d=\min_i\left(|a_{ii}|-\sum_{j\ne i}|a_{ij}|\right)>0`,
         },
         {
-          text: 'Choose an index i at which the error e = x − x̂ has largest magnitude. The reverse triangle inequality gives |(Ae)ᵢ| ≥ d‖e‖∞. As Ae = r, this establishes a direct check.',
+          text: 'Choose an index i at which the error e = x − x̂ has largest magnitude. In row i the diagonal term has magnitude |aᵢᵢ| ‖e‖∞. The other terms together can cancel at most the sum of their coefficient magnitudes times ‖e‖∞. The remaining magnitude is at least the row margin times ‖e‖∞, so |(Ae)ᵢ| ≥ d‖e‖∞. As Ae = r, this establishes a direct check.',
           math: String.raw`\|e\|_\infty\le\frac{\|r\|_\infty}{d}`,
         },
         {
@@ -125,7 +125,7 @@ print(j, row)`,
           text: 'Multiplication gives (5.01, 4.97). With r = b − Ax̂, the correction right side is (−0.01, 0.03).',
         },
         {
-          text: 'Solve Aδ = r to obtain δ = (−0.01, 0.02). Add this correction to the estimate, giving (1, 2).',
+          text: 'Solve Aδ = r. Twice the first row minus the second eliminates δ₂ and leaves 5δ₁ = −0.05. Then δ₁ = −0.01 and the second equation gives δ₂ = +0.02. Add this correction to the estimate, giving (1, 2).',
         },
       ],
       check:
@@ -257,7 +257,7 @@ print(j, row)`,
         text: 'The reported vector gives forces (2.02, 3.91, 7.05) N. Residual is (−0.02, 0.09, −0.05) N. Row margins are 3, 2 and 2 N/mm.',
       },
       {
-        text: 'The certified bound is 0.09/2 = 0.045 mm, below 0.05 mm. Solving gives (1, 2, 3) mm, with actual maximum error 0.02 mm. The report satisfies the numerical requirement.',
+        text: 'The certified bound is 0.09/2 = 0.045 mm, below 0.05 mm. For an independent solution, eliminate the outer coordinates using x = (2 + y)/4 and z = (7 + y)/3. The middle equation becomes 41y = 82 in the given units. Thus (x, y, z) = (1, 2, 3) mm and the actual maximum error is 0.02 mm. The report satisfies the numerical requirement.',
       },
       {
         text: 'The error calculation accepts the prescribed stiffness matrix and load as exact data. Model validity, manufacturing variability and load uncertainty need independent evidence.',

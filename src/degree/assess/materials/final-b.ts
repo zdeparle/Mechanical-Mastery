@@ -47,6 +47,7 @@ export default {
       ],
       hint:'Subtract the two records so the unknown zero drops out. Remove the compliance contribution at that force difference.',
       solution:[
+        {text:'The unknown zero adds the same travel at both loads. Subtract the readings to remove it. The fixture still stretches as load rises, so its compliance remains in the difference.',math:String.raw`\Delta L_{\rm read}=\Delta L_g+C_{\rm fixture}\Delta P`},
         {text:'The measured travel increases by 0.120 mm across a load change of 1.80 kN.',math:String.raw`\Delta L_g=0.120-0.010(1.80)=0.102\ \mathrm{mm}`},
         {text:'The modulus is the ratio of the stress and strain increments.',math:String.raw`E=\frac{1.80/15}{0.102/75}=88.235\ \mathrm{kN/mm^2}=88.235\ \mathrm{GPa}`},
       ],
@@ -63,6 +64,7 @@ export default {
       ],
       hint:'The stress amplitude is half of the peak-to-valley difference. Use the ratio to recover both endpoints.',
       solution:[
+        {text:'The given amplitude is half the stress range. Use the ratio to express both endpoints in terms of the maximum. Their midpoint stays positive because the cycle remains tensile.',math:String.raw`2\sigma_a=\sigma_{\max}-\sigma_{\min}=(1-R)\sigma_{\max}`},
         {text:'Solve for the stress extremes.',math:String.raw`\sigma_{\max}=\frac{2(72)}{1-0.2}=180,\quad \sigma_{\min}=36\quad(\mathrm{MPa})`},
         {text:'Intensity is proportional to the stress at fixed crack size. Use the mean stress of 108 MPa.',math:String.raw`K_m=1.15(108)\sqrt{\pi(0.00080)}=6.2265\ \mathrm{MPa}\sqrt{\mathrm m}`},
       ],
@@ -95,6 +97,7 @@ export default {
       ],
       hint:'In a cubic basis the plane indices give a normal. Distinguish the angle to the plane from the angle to this normal.',
       solution:[
+        {text:'In a cubic basis the plane indices give a normal direction. The angle to the plane complements the acute angle to this normal. Reversing the line direction must leave the answer unchanged.',math:String.raw`\phi=90^\circ-\angle_{\rm acute}(\mathbf v,\mathbf n),\qquad\mathbf n=(1,2,0)`},
         {text:'The projection onto the unit normal divided by line length is the sine of the acute line-to-plane angle.',math:String.raw`\sin\phi=\frac{|(2,1,-2)\cdot(1,2,0)|}{3\sqrt5}=\frac4{3\sqrt5}`},
         {text:'Take the positive acute angle and report it in degrees.',math:String.raw`\phi=\sin^{-1}(4/(3\sqrt5))=36.60^\circ`},
       ],
@@ -317,6 +320,7 @@ export default {
       hint:'Allocate extension to the fixed segment first and apply both remaining constraints to the variable segment.',
       solution:[
         {text:'Segment one carries 80 MPa and extends 0.16 mm, leaving 0.44 mm for segment two.',math:String.raw`\delta_1=\frac{8000(200)}{100(100000)}=0.160\ \mathrm{mm}`},
+        {text:'Both segments carry the full force. Divide force by allowable stress for one lower area bound. Divide force times length by modulus and the remaining travel for the other. The larger bound controls.',math:String.raw`\frac{P}{A_2}\le100\ \mathrm{MPa},\qquad\frac{P L_2}{E_2 A_2}\le0.44\ \mathrm{mm}`},
         {text:'Find both area bounds and round upward to the next available size.',math:String.raw`A_2\ge\max\left(\frac{8000}{100},\frac{8000(400)}{70000(0.44)}\right)=103.90\ \mathrm{mm^2}\quad\Rightarrow\quad 110\ \mathrm{mm^2}`},
       ],
       check:'The selected area gives about 0.576 mm total extension. The next smaller area gives 0.617 mm and exceeds the limit.',

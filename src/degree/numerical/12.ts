@@ -49,7 +49,7 @@ export default {
           math: String.raw`\frac{3u_n-4u_{n-1}+u_{n-2}}{2h}\approx u'(L)`,
         },
         {
-          text: 'For pure Neumann data on −u″ = q, integrate the entire equation. The sum of the outward derivatives must equal minus the source integral. Even compatible derivatives leave an arbitrary additive constant. Specify a reference value or mean to fix it.',
+          text: 'For pure Neumann data on −u″ = q, integrate the entire equation. The outward derivatives are −u′(0) and +u′(L). Their sum is u′(L) − u′(0), the integral of u″. It must equal minus the integral of q. Even compatible derivatives leave an arbitrary additive constant. Specify a reference value or mean to fix it.',
         },
       ],
     },
@@ -72,7 +72,7 @@ print([error(h) for h in (.5, .25, .125)])`,
           },
         },
         {
-          text: 'Check the linear residual in the discrete equations and compare the same physical quantity on at least three grids. Use coincident points or a controlled interpolation. For a single dominant error power with nonzero differences the apparent order is',
+          text: 'Check the linear residual in the discrete equations and compare the same physical quantity on at least three grids. Use coincident points or a controlled interpolation. If the quantity is a peak, search between samples as well. A mesh can reproduce all nodal values and still misplace the peak. For a single dominant error power with nonzero differences the apparent order is',
           math: String.raw`p_{\rm obs}=\log_2\left|\frac{Q_h-Q_{h/2}}{Q_{h/2}-Q_{h/4}}\right|`,
         },
         {
@@ -260,7 +260,7 @@ print([error(h) for h in (.5, .25, .125)])`,
         text: 'The discrete midpoints are 42, 41.25 and 41.0625 °C. The successive differences have magnitude ratio 0.75/0.1875 = 4, giving observed order two.',
       },
       {
-        text: 'The exact center is 41 °C. The discrete solution exceeds the analytic function at the nodes by 16h²x(1 − x) with distances inserted in meters. Its negative centered second derivative cancels the quartic residual −32h².',
+        text: 'The exact center is 41 °C. The discrete solution exceeds the analytic function at the nodes by 16h²x(1 − x) with distances inserted in meters. The exact quartic has fourth derivative 384. The centered second derivative adds 384h²/12 = 32h² to its exact curvature. Because the equation uses the negative second derivative, this leaves a residual of −32h². The proposed correction has zero endpoints and contributes +32h² to every interior row before scaling by h².',
       },
       {
         text: 'Only eight subintervals achieve the specified midpoint accuracy among the tested grids. The test checks the source scaling, boundary handling and discretization for this known field. Physical heat generation still needs separate evidence.',

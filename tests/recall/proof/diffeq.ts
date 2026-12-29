@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:20-16*(1-.1/.5)**2, slip:4+32*.2, pick:0,
+    reason:"For h=.1 the options yield 1.22, 1.23 and 1.21. The defining recipe gives 1.1+.1×1.2=1.22."},
+  {answer:integral(x=>1/(x-2)**2,3,5), slip:1/(3-2), pick:2,
+    reason:"Exact local solution y=4+a/(1+at) approaches 4 for a>0 and falls toward negative infinity at finite positive time for a<0."},
+  {answer:1.2/Math.E+integral(t=>.3*Math.exp(-.1*(10-t)),0,10), slip:1.2+.3*10, pick:1,
+    reason:"For step input the remaining concentration gap scales as exp(−Qt/V). Replacing Q by 2Q rescales time without altering the asymptote."},
+  {answer:3*integral(t=>t*Math.exp(-t),1,40,12000), slip:3*Math.exp(-1), pick:1,
+    reason:"Writing x=e^(−3t)u gives u″=0. Its data u(0)=0 and u′(0)=2 select u=2t and exclude both alternatives."},
+  {answer:10/((2**2-2*1**2+0**2)), slip:10/1, pick:0,
+    reason:"Substitution in order gives 3 sin(2t), zero, and 3 cos(2t). The first satisfies the equation at every time."},
+  {answer:(2*5+1)-2*(5-3), slip:2*0+1, pick:2,
+    reason:"At s=2 direct integration of (t−2)e^(−2t) gives e^−4/4. Alternatives evaluate to e^−4/2 and 1/4."},
+  {answer:integral(t=>2*Math.exp(-(3-t)),0,1), slip:0*Math.exp(-3), pick:1,
+    reason:"At τ=2,3,4 the input is present and kernel ages are 3,2,1. Outside this interval the input itself is zero. Only the middle interval includes the full overlap."},
+  {answer:7*Math.exp(-1)+integral(t=>6*Math.exp(-2*(.5-t)),0,.5), slip:4*Math.exp(-1), pick:0,
+    reason:"The difference of the two variation-of-constants formulas retains only exp(At)(z₁(0)−z₂(0)). Both alternative equations introduce a spurious input."},
+  {answer:(-5+Math.sqrt(25-16))/2, slip:(-5-Math.sqrt(25-16))/2, pick:2,
+    reason:"The scalar flow y′=±y³ can point either toward or away from zero while its derivative at zero vanishes. Both combined systems share the stated eigenvalues."},
+  {answer:-6/(3*2*1), slip:-(1*6+0*2), pick:0,
+    reason:"For a₀=2 and a₁=3 the equation forces y″(0)=−2. Hence a₂=−1, a value excluded by the other two relations for these data."},
+  {answer:(2*Math.PI/(4*3))**2, slip:2*Math.PI/12, pick:1,
+    reason:"The endpoint pairs (LX′(0),X(L)) are (π,0), (0,0), (0,−1). Only the middle shape satisfies both boundaries."},
+  {answer:2*(integral(t=>-2+4*t,0,3)-2*2)/5, slip:(-2*5+12*3/2)/5, pick:2,
+    reason:"At zero frequency the time-shift phase factor is unity. The same nonzero mean survives and cannot be scaled or removed."},
+  {answer:(.4/(2*Math.PI))**2/2e-5, slip:(.4/Math.PI)**2/2e-5, pick:0,
+    reason:"Writing the solution in terms of diffusion length √(αt), a threefold smaller wavelength reaches the same fractional damping at one ninth the time."},
+  {answer:(-120/1000)*1000/30, slip:Math.abs(-120)/30, pick:1,
+    reason:"Each spatial coefficient solves an independent oscillator equation. Initial data (0,v₂) give v₂ sin(ω₂t)/ω₂, while (0,0) for the other modes forces zero."},
+] satisfies Proof[]

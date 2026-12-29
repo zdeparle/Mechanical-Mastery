@@ -30,7 +30,7 @@ export default {
       decide('How should the midpoint monitoring proposal be judged?',
         [
           ['Adopt it because the zero resultant force guarantees a quiet rail.', 'The pair has a nonzero projection onto the second mode even though its resultant vanishes.'],
-          ['Reject it because the midpoint suppresses the excited shape while the two inspected points exceed the limit.', 'One observation can be exactly zero on a vibrating structure. The force points are second-mode antinodes.'],
+          ['Reject it because the midpoint misses the excessive motion.', 'One observation can be exactly zero on a vibrating structure. The force points are second-mode antinodes.'],
           ['Adopt it after increasing instrument gain at midspan.', 'Amplifying a geometric zero cannot recover this second-mode response.'],
         ], 1,
         'Compare both the load projection and the observation factor for each mode.', [
@@ -59,9 +59,9 @@ export default {
         ]),
       decide('Which finding follows for the instrumented rail?',
         [
-          ['Both points now pass because the left instrument reads below the limit.', 'One-sided added mass breaks the symmetry that made the two amplitudes equal.'],
-          ['The right amplitude must match the uninstrumented prediction.', 'Both modal coordinates change when the mass matrix changes.'],
-          ['The left point passes but the right point remains above the limit.', 'The new first-mode contribution reduces one side and increases the other.'],
+          ['Results at both points pass on the left reading alone.', 'One-sided added mass breaks the symmetry that made the two amplitudes equal.'],
+          ['The right side retains the uninstrumented amplitude.', 'Both modal coordinates change when the mass matrix changes.'],
+          ['Only the left point falls below the limit.', 'The new first-mode contribution reduces one side and increases the other.'],
         ], 2,
         'At the right point reverse only the second shape value. Keep the complex first-mode contribution.', [
           t('The right observation is the signed combination of the same modal coordinates.', String.raw`X_R=q_1/\sqrt2-q_2,\qquad |X_R|=1.71859\ \mathrm{mm}`),

@@ -20,7 +20,7 @@ export default {
       ]},
     {title:'Turn an initial state into modal amplitudes',steps:[
         {text:'Expand x as a sum of shapes multiplied by time-dependent scalar coordinates qⱼ. Premultiply by the mass-weighted transpose of one mode to isolate its contribution. Define modal mass Mⱼ for the chosen normalization.',math:String.raw`M_j=\boldsymbol\phi_j^{\mathsf T}\mathbf M\boldsymbol\phi_j,\quad q_j(0)=\frac{\boldsymbol\phi_j^{\mathsf T}\mathbf M\mathbf x(0)}{M_j},\quad \dot q_j(0)=\frac{\boldsymbol\phi_j^{\mathsf T}\mathbf M\dot{\mathbf x}(0)}{M_j}`},
-        {text:'Each oscillatory mode evolves as an independent free oscillator. For zero initial velocity, its coordinate is the initial amplitude times cos ωⱼt. For a zero-frequency rigid mode use constant velocity motion rather than division by zero frequency.'},
+        {text:'Each oscillatory mode evolves as an independent free oscillator. For a positive angular frequency, its motion is qⱼ(0) cos(ωⱼt) + [q̇ⱼ(0)/ωⱼ] sin(ωⱼt). The sine term drops out for a release with zero velocity. For a zero-frequency rigid mode use constant velocity motion rather than division by zero frequency.'},
         {text:'An individual coordinate can show beats or an apparent loss of amplitude even without damping. Energy can shift between the physical masses and springs as the modal phases change. In the undamped linear model each independent modal energy stays constant.'},
       ]},
   ],
@@ -29,7 +29,7 @@ export default {
       steps:[
         {text:'The in-phase shape (1, 1) gives no coupling extension. Each mass moves against its own 200 N/m spring, giving ω₁ = √(200/2) = 10 rad/s.'},
         {text:'For the opposite shape (1, −1), the coupling spring extends by twice one mass displacement in magnitude. Each mass sees an effective 200 + 2(300) = 800 N/m, so ω₂ = 20 rad/s.'},
-        {text:'The shapes have zero mass-weighted cross product. Both diagonal terms of the actual K are 500 N/m, with off-diagonals −300 N/m.'},
+        {text:'The mass-weighted inner product is (1, 1) · (2, −2) = 0. Both diagonal terms of the actual K are 500 N/m, with off-diagonals −300 N/m.'},
       ],check:'As coupling stiffness tends to zero, the two identical uncoupled oscillators have equal frequencies. The chosen symmetric shapes remain useful but are no longer unique.'},
     {title:'Find the free translation mode',prompt:'Two 1 kg carriages are connected to each other by a 50 N/m spring with no grounding springs. Compute the eigenvalues and interpret a launch with both speeds +0.30 m/s and the spring initially relaxed.',
       steps:[
@@ -74,8 +74,8 @@ export default {
     deliverables:['Form M and K, find the squared frequencies and both shapes, and check their mass orthogonality.','Determine both modal masses and initial amplitudes. Write the complete physical response and compute both positions at t = π/10 s.','Compute the initial energy directly and again as a sum of modal energies. Explain the second carriage movement despite its initial rest.'],
     review:[
         {text:'The mass matrix has diagonal (1, 2). The stiffness matrix has rows (300, −200) and (−200, 400) in N/m. The determinant equation 2λ² − 1000λ + 80000 = 0 gives 100 and 400 s⁻².'},
-        {text:'The corresponding shapes are (1, 1) and (1, −0.5). Their mass product is 1 − 1 = 0. Modal masses are 3 and 1.5 kg. The initial modal amplitudes are 1 and 2 mm.'},
-        {text:'The response in millimeters is x₁ = cos(10t) + 2 cos(20t) and x₂ = cos(10t) − cos(20t). At π/10 s the positions are +1 and −2 mm. Initially the two contributions to x₂ cancel, then their phases separate.'},
+        {text:'The corresponding shapes are (1, 1) and (1, −0.5). Their mass product is 1 − 1 = 0. Modal masses are 3 and 1.5 kg. For each mode the initial mass-weighted numerator is 1 × 3 + 2 × 0 = 3 kg·mm because the first shape components are both one. Dividing by the respective modal masses gives 1 and 2 mm.'},
+        {text:'The response in millimeters is x₁ = cos(10t) + 2 cos(20t) and x₂ = cos(10t) − cos(20t). At π/10 s the positions are +1 and −2 mm. Initially the two contributions to x₂ cancel, then their phases separate. The coupling spring supplies the initial acceleration. With x₁ positive and x₂ zero, the force on carriage 2 is 200(x₁ − x₂) = +0.60 N, giving +0.30 m/s².'},
         {text:'The initial physical strain energy is 0.5(100 + 200)(0.003²) = 1.35 mJ. Modal energies are 0.15 and 1.20 mJ. Their sum agrees and remains fixed.'},
       ]},
   readings:[

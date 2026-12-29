@@ -106,3 +106,15 @@ A capstone draft also saves its working position when the learner navigates away
 Each field in a weekly unit uses the same profile and export path as the workshop. A local draft is available to a guest on this device. A signed-in learner can reopen the assignment on a second device after synchronization. The problem key includes the subject, week, problem number and a digest of the question and scoring conditions. The first recorded outcome is retained when a learner revises a response. An edit to feedback alone does not invalidate it.
 
 The assignment text and the state of the optional review are separate records. The review can be closed again. Neither writing a note nor reading the sample solution establishes independent performance.
+
+Weekly and investigation problems save the first checked response in a separate record. The original number keeps the units the student entered. A choice uses the option index before display order is shuffled. If an older saved problem has only one check, its last submitted value is the original. Never infer an original from a draft or a record with several checks. A changed question keeps its earlier wording, choices and work under the previous edition.
+
+Opening an assignment review saves the text at that moment for later comparison. A first copy made after a review was already seen is labeled accordingly. A student's correction, critique of a sample and evidence for individual criteria remain editable. Downloaded notes can include all of these responses. The generic print view excludes them.
+
+Review questions keep separate records for their starting date, first opening, hint and answer. An edit to the weekly problem or a change to a later draft cannot replace the first check. The response record and current draft can arrive in either order. A review that appears on two devices only counts once after sync.
+
+### Checking storage for long courses
+
+Run `node --import tsx scripts/check-study-size.ts` to build a private, in-memory test set. The command uses the published course indexes and generated text. It makes no network calls, creates no accounts and uses no personal information. It validates an export, uploads batches into a temporary journal, then checks every returned revision through the same paging logic used by the server.
+
+This exercise includes two checks per weekly and investigation problem, a 1,000-character assignment draft and a 1,200-character revision with a shared opening, 2,000-character reports, both stages of each extended problem, all four papers per subject and each available prerequisite, follow-up and writing guide. It reserves two forecasts per investigation. It omits workshop activity, additional attempts at exams, work on earlier editions and the separate senior design notebook. Compression depends on the answers and the random identifiers. This estimate describes a sample profile. Longer submissions and repeated exams can exceed it.

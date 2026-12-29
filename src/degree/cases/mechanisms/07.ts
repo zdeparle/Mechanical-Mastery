@@ -29,7 +29,7 @@ export default {
         ]),
       decide('Which test conclusion can the design group record at 720 rpm?',
         [
-          ['Both stated screens pass. The maximum root stress over the rise remains unevaluated.', 'The minimum push exceeds its bound and the single required stress point passes.'],
+          ['Both checks pass without establishing the peak root stress.', 'The minimum push exceeds its bound and the single required stress point passes.'],
           ['The follower separates because acceleration becomes negative.', 'A negative acceleration can result from a positive push smaller than the inward force.'],
           ['The root stress passes everywhere because the tested instant has peak positive acceleration.', 'The load also depends on follower travel per radian, whose peak occurs elsewhere.'],
         ], 0,
@@ -60,7 +60,7 @@ export default {
         [
           ['Keep the original return force because the rise geometry is unchanged.', 'The faster time history multiplies acceleration by 2.25.'],
           ['Increase return force until both contact and root margins grow.', 'Higher inward force increases the driven torque at the stress-check instant.'],
-          ['Change another design variable or reduce speed because no constant return setting passes both screens.', 'Even the lowest setting allowed by contact exceeds the root stress limit.'],
+          ['Revise the design because no return force meets both checks.', 'Even the lowest setting allowed by contact exceeds the root stress limit.'],
         ], 2,
         'Check the quarter-rise stress at the least admissible return force. Determine how that stress changes as P increases.', [
           t('At the contact-limited setting the quarter-rise push is P plus the inertial amplitude.', String.raw`\sigma_F=\frac{1.40(P+97.716)(24/\beta)}{60(8)(2)(0.31)}=10.966\ \mathrm{MPa}`),

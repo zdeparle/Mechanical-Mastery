@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Differentiating x² + 0.60² = ℓ² twice gives xẋ = ℓℓ̇ and xẍ = ℓ̇² + ℓℓ̈ − ẋ². Retain both speed-squared terms.',
+      'The initial pair (−0.25 m/s, −0.028125 m/s²) becomes (−0.3333 m/s, −0.1580 m/s²) after 1.25 s. At 2.00 s the span reaches its geometric minimum.',
+      'For constant leftward speed use ℓ̇ = −0.25x/ℓ. At 0.45 m the span shortens at 0.15 m/s, tending to zero as x approaches zero.',
+    ],
+    excerpt: 'I set carriage acceleration to zero because the retractor speed is constant.',
+    diagnosis: 'The ratio between span change and carriage travel changes as the line approaches vertical.',
+    revision: 'With ℓ̈ = 0 the initial carriage acceleration is (0.20² − 0.25²)/0.80 m/s². The commanded span speed would require unbounded carriage speed near the eye.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Your velocity (6, −1.2x) m/s gives acceleration (0, −7.2) m/s². With h = √(1 + 0.04x²), curvature times speed squared gives 7.2/h inward.',
+      'The upward reaction and forward drive are (13.05, 0) N at x = 0 and (12.12, −4.85) N at x = 2 m. Gravity would accelerate the descent too rapidly.',
+      'Contact requires 9.81 − 0.20u² ≥ 0 for horizontal speed u. The ceiling is about 7.004 m/s. At 7.5 m/s the surface would have to pull.',
+    ],
+    excerpt: 'I set tangential drive to zero along the track because speed stays at 6 m/s.',
+    diagnosis: 'Only the horizontal component is prescribed. The vertical speed grows in magnitude on the downhill part.',
+    revision: 'At x = 2 m the total speed is 6√1.16 m/s. Project the required upward nongravitational force onto the downhill tangent to recover braking.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The radial force changes from −19.2 to −9.60 N while the transverse force remains −2.40 N. Angular momentum falls from 2.88 to 0.72 kg·m²/s, an impulse of −2.16 N·m·s.',
+      'Radial work +4.32 J and slot work −8.64 J sum to the −4.32 J kinetic energy change. Radial speed remains fixed.',
+      'Without the slot torque, conserved angular momentum gives 16 rad/s and cable work +17.28 J. Explain why transverse kinetic energy now rises.',
+    ],
+    excerpt: 'A smooth slot cannot do work, so I kept only the radial actuator work.',
+    diagnosis: 'The slot wall moves in the laboratory frame. Its normal force is perpendicular to relative sliding but has a component along the cart’s absolute velocity.',
+    revision: 'Integrate slot power rFθω with constant ω = 4 rad/s. Four times the angular impulse gives −8.64 J.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'The force and power caps meet at 6 m/s. Integrating the 200 N branch gives 2.291 s and 7.907 m to reach that speed, inside 9 m.',
+      'Mechanical input about 1581.45 J supplies 900 J of kinetic energy and 681.45 J of resistance loss.',
+      'Above crossover, 1200/v balances 20v at √60 ≈ 7.746 m/s. Holding 8 m/s would already need 1280 W, so length alone cannot suffice.',
+    ],
+    excerpt: 'The constant-force solution approaches 10 m/s. With enough track we will reach 8.',
+    diagnosis: 'Maintaining 200 N above 6 m/s would exceed the drive’s power rating. The extrapolated branch no longer applies.',
+    revision: 'At 8 m/s the power cap permits only 150 N while resistance is 160 N. Find the lower balance speed before planning a longer track.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'The incoming material brings zero horizontal momentum. With no drive, v = (320 − 8t)/(80 + 8t) m/s gives 280 kg·m/s, 2.333 m/s and 15.27 m after 5 s.',
+      'Holding 4 m/s requires 40 N, supplying 800 J over 20 m. Resistance removes 160 J while the stored mass gains 320 J horizontally.',
+      'The closed cart-plus-material system receives 640 J net work. Its horizontal kinetic energy rises from 640 to 960 J. The remaining 320 J leaves horizontal mechanical energy during capture.',
+    ],
+    excerpt: 'At constant speed the cart needs only 8 N to offset resistance.',
+    diagnosis: 'The cart’s mass grows. Each second it brings 8 kg from zero horizontal velocity to 4 m/s.',
+    revision: 'Supply 32 N for the incoming momentum rate and 8 N against resistance. Check that their combined work also covers dissipative capture.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Crank motion gives vₐ = (−0.64, +0.48) m/s. Enforcing zero vertical speed at B yields coupler rate −1.60 rad/s and slider velocity (−0.768, 0) m/s.',
+      'Intersect line OA with the vertical through B at (0.360, 0.480) m. Rotating C’s offset from that center gives (−0.560, +0.240) m/s. Confirm by adding relative velocity at A.',
+      'Using +8 rad/s on the coupler would drive B upward at 2.88 m/s. The shared pin constrains translation while permitting different angular rates.',
+    ],
+    excerpt: 'The instant center lies on OA, so I took the crank pivot as the coupler center.',
+    diagnosis: 'The normal to velocity at A determines a line of possible centers. You also need the direction of B’s velocity.',
+    revision: 'Use the horizontal guide to construct the second normal at x = 0.360 m. Its intersection with OA fixes the instantaneous center for this link.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The guide gives ω = −1.60 rad/s. With aₐ = (−3.84, −5.12) m/s², setting aᵦᵧ = 0 gives α = +16.384 rad/s².',
+      'The full horizontal result is −3.29728 m/s². Omitting +0.080α gives −4.608 m/s², consistent with the report but not proof of its cause.',
+      'Use the positive square root for B to the right of A. Centered differences at 1 and 0.5 ms give about −3.297268 and −3.297277 m/s², approaching the analytic value.',
+    ],
+    excerpt: 'The crank rotates steadily, so I dropped angular acceleration from the coupler calculation.',
+    diagnosis: 'The coupler changes orientation relative to the crank. Its angular speed can vary even when the crank’s rate is fixed.',
+    revision: 'Set −5.12 + 0.300α + 0.080(1.60)² equal to zero. Carry the resulting positive α into the horizontal component too.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The hole removes 0.50 kg. Its missing first moment places the remaining center at x = −8 mm. Shift the hole’s inertia to the original axis to obtain 0.152175 kg·m² remaining.',
+      'A 0.40 kg trim mass on the stated support at +0.150 m adds +0.060 kg·m and 0.00900 kg·m². The corrected inertia is 0.161175 kg·m².',
+      'Torques rise from 6.400 to 6.447 N·m. At fixed restoring first moment B the added mass is B/r but the added inertia is Br.',
+    ],
+    excerpt: 'I moved the trim weight farther out to reduce both added mass and drive torque.',
+    diagnosis: 'The mass needed for balance falls as 1/r. The torque calculation weights that mass by radius squared.',
+    revision: 'Substitute m = 0.060/r into mr². A larger radius reduces the required mass while increasing its torque contribution at fixed acceleration.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Combine base, tangential and inward accelerations to give (−0.9383, −0.3108) m/s² at G. The pin on the arm supplies (−5.63, +57.00) N.',
+      'About A the moving-pivot correction is −1.80 N·m. The motor supplies +16.372 N·m. About G the pin moment leaves 0.720 N·m net.',
+      'Omitting base acceleration overestimates motor torque by 1.80 N·m. The carriage receives (+5.63, −57.00) N and the opposite motor couple.',
+    ],
+    excerpt: 'Taking moments about the pin removes its force, so I used only Iₐα on the right.',
+    diagnosis: 'The force does have zero moment about A. The pivot itself accelerates, adding a moment term through the offset mass center.',
+    revision: 'Include r_G/A crossed with m aₐ. Its value −0.150 × 6 × 2 N·m lowers the required motor torque relative to a fixed pivot.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'At 30 N the top route gives 3.0 m/s² with zero friction. The lower route gives 1.286 m/s² and −17.14 N friction, within the 19.62 N bound.',
+      'The lower route needs 4/7 of the pull in friction magnitude, reaching the limit at 34.335 N. The top still rolls at 40 N with zero friction.',
+      'For the slipping lower route use −14.715 N kinetic friction. The separate accelerations +2.5285 m/s² and +1.606 rad/s² give positive bottom acceleration about 2.850 m/s².',
+    ],
+    excerpt: 'After the spool slips on the floor with the lower routing I used α = −a/R to calculate rotation.',
+    diagnosis: 'That constraint belongs to rolling at the floor. Once contact slides, translation and spin must follow their own balances.',
+    revision: 'Apply the kinetic force and take its torque about the center together with the cord torque. Verify the assumed direction from a + Rα at release.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Iₒ = 0.81 kg·m². The near and far hits give impulses 5.40 and 4.154 N·s, angular speeds 2.00 and 3.077 rad/s and outgoing striker speeds −1.40 and −0.154 m/s.',
+      'Pin impulse 3(0.45)ω − J gives −2.70 and 0 N·s. Substituting ω = aJ/Iₒ gives zero at 0.60 m.',
+      'Subtract final kinetic energies from 8 J for losses 5.40 and 4.154 J. A flexible beam could alter contact velocity and support impulse through bending.',
+    ],
+    excerpt: 'At the farther hit the bearing feels no peak force because its net impulse vanishes.',
+    diagnosis: 'A force history can have positive and negative portions with equal area. The ideal impulse balance carries no time resolution.',
+    revision: 'Claim only zero net horizontal pin impulse for that strike. A peak-force estimate requires contact timing and the compliance of the beam and bearing.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Spin angular momentum is 15 kg·m²/s along +x. Steering about +z requires +30 N·m along y on the rotor, with the opposite moment on the frame.',
+      'For upward force positive, A + B = 98.1 N and 0.20(A − B) = 30 N·m. B = −25.95 N and A = 124.05 N require a downward load path at B.',
+      'At first unloading 15Ω = 19.62 N·m, giving 1.308 rad/s. Reverse steering and the bearing demands exchange.',
+    ],
+    excerpt: 'The two bearings each carry half the weight because the rotor’s center stays fixed.',
+    diagnosis: 'Equal vertical forces balance weight but generate zero steering couple. The spin momentum keeps changing direction.',
+    revision: 'Preserve the force sum while imposing the required difference of 150 N. One bearing force must reverse at the stated steering speed.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The pivot inertia is 0.81 kg·m². Differentiate potential 13.2435(1 − cos θ) + 5.4 sin²θ J to obtain 0.81θ̈ + 13.2435 sin θ + 10.8 sin θ cos θ = 0.',
+      'Downward stiffness 24.0435 N·m/rad gives 0.867 Hz. Without the spring the result falls to 0.644 Hz.',
+      'At the upright position stiffness is −2.4435 N·m/rad. Positive restoring stiffness requires k > 36.7875 N/m. The threshold itself needs a higher-order test.',
+    ],
+    excerpt: 'I reversed the signs of both stiffnesses when moving from hanging to upright.',
+    diagnosis: 'Gravity loses its restoring role. The horizontal spring still stores positive energy for small deviations to either side.',
+    revision: 'Differentiate sin θ cos θ. Its derivative cos 2θ equals +1 at both orientations, leaving +10.8 N·m/rad from the spring.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Taking x = 0.10 cos θ, F = 30 cos θ − 20 sin θ N and T = −0.10F sin θ. At the four angles F is 30, 7.071, −20 and −35.36 N and T is 0, −0.50, 2 and 2.50 N·m. Peak force is 36.06 N.',
+      'Torque spans −0.803 to 2.803 N·m with mean 1 and RMS 1.620 N·m. At 45° the motor absorbs 5 W. Damper loss per turn is 2π J.',
+      'The faster case gives 28.28 N peak force, 2.828 N·m peak torque and 1.732 N·m RMS. With proportional current and constant resistance, winding loss rises about 14.3%.',
+    ],
+    excerpt: 'The smaller peak force should reduce winding heat.',
+    diagnosis: 'Torque also depends on crank angle. Heating in the proposed motor model follows mean square torque over the turn.',
+    revision: 'Compare 3.000 with 2.625 in squared torque units. The higher speed cancels spring and inertia forces while increasing the damping contribution.',
+  },
+]

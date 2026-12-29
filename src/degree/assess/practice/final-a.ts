@@ -94,6 +94,7 @@ export default {
       hint:'Pass forward to the earliest project completion, then work backward through D to B.',
       solution:[
         {text:'C and D finish at days 9 and 6. E starts at 9 and finishes at 12.',math:String.raw`EF_C=3+6,\qquad EF_D=\max(3,4)+2`},
+        {text:'Work backward from E. Its earliest start is day 9, so either predecessor can finish as late as day 9. D needs two days and cannot begin until B is finished. That puts the latest finish of B at day 7.',math:String.raw`LF_D=9,\qquad LS_D=9-2=7,\qquad LF_B=7`},
         {text:'D can start as late as day 7. B must then finish by day 7.',math:String.raw`TF_B=(7-4)-0=3\ \mathrm{days}`},
       ],
       check:'Starting B at day 3 makes the two branches finish together at day 9 without delaying E.',
@@ -132,7 +133,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A community exhibit charges 900 USD at signing and another 900 USD at the end of year 1 for equipment access. A 250 USD deposit credit is returned at the end of year 2. At 6% effective annually, find the net present cost to the exhibit operator.',
+      prompt:'A supplier charges a community exhibit operator 900 USD at signing and another 900 USD at the end of year 1 for equipment access. The supplier returns a 250 USD deposit credit to the operator at the end of year 2. At 6% effective annually, find the net present cost to the exhibit operator.',
       label:'Net present cost (USD)', unit:'', value:900+900/1.06-250/1.06**2, abs:0.51,
       slips:[
         {value:1550,feedback:'This adds dated amounts without moving them to one date.'},
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Mark signing as year zero and express the deposit return as a credit.',
       solution:[
+        {text:'Use positive numbers for costs to the operator. The two payments raise present cost. The returned deposit is a receipt, so subtract its discounted value. Each item is discounted for the number of years it is outstanding.',math:String.raw`(C_0,C_1,C_2)=(+900,+900,-250)\ \mathrm{USD}`},
         {text:'The signing fee needs no discount. The second fee and refund occur at different dates.',math:String.raw`P_C=900+900/1.06-250/(1.06)^2`},
         {text:'The payment at year 1 adds 849.06 USD and the later credit removes 222.50 USD, giving 1526.56 USD.'},
       ],
@@ -317,6 +319,7 @@ export default {
       solution:[
         {text:'For net saving A, the break-even equation is',math:String.raw`30000=A[1-(1.08)^{-5}]/0.08`},
         {text:'Invert the factor.',math:String.raw`A=30000(0.08)/[1-(1.08)^{-5}]=7513.69\ \mathrm{USD/yr}`},
+        {text:'The continuous threshold is between two whole-dollar savings. Test both neighbors using the same present-worth factor. One is insufficient and the other just exceeds the extra investment.',math:String.raw`\Delta PW(7513)\approx-2.77\ \mathrm{USD},\qquad\Delta PW(7514)\approx1.22\ \mathrm{USD}`},
       ],
       check:'If only whole-dollar savings can be specified, 7514 USD is the smallest nonnegative-worth commitment under the supplied assumptions.',
     }},

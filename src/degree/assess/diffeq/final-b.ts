@@ -33,6 +33,7 @@ export default {
       ],
       hint:'For positive x and y the parenthetical factors vanish at equilibrium. Evaluate the Jacobian there and solve its characteristic equation.',
       solution:[
+        {text:'Both equilibrium coordinates are positive, so set the two bracketed growth factors to zero. Differentiate the full products before substituting that equilibrium.',math:String.raw`3-x-y=0,\quad x-1=0,\qquad J(x,y)=\begin{bmatrix}3-2x-y&-x\\y&x-1\end{bmatrix}`},
         {text:'The positive equilibrium is (1, 2). Its Jacobian has negative trace and positive determinant.',math:String.raw`J_*=\begin{bmatrix}-1&-1\\2&0\end{bmatrix},\qquad\det(\lambda I-J_*)=\lambda^2+\lambda+2`},
         {text:'The imaginary magnitude gives the angular frequency of the linearized motion.',math:String.raw`\lambda=\frac{-1\pm i\sqrt7}{2},\qquad\omega_d=\sqrt7/2\approx1.32288`},
       ],
@@ -150,6 +151,7 @@ export default {
       hint:'Write the two cosine decay factors. Subtract endpoint values before attempting to solve for the time.',
       solution:[
         {text:'Both cosine modes have zero derivatives at the two ends. Each decays at diffusivity times squared wave number.',math:String.raw`T(x,t)=25+4e^{-0.01\pi^2t}\cos(\pi x)+6e^{-0.04\pi^2t}\cos(2\pi x)`},
+        {text:'At x = 0 each cosine is +1. At x = 1 the first reverses sign while the second returns to +1. Differencing the readings therefore isolates the slower decaying component.',math:String.raw`\cos(0)-\cos(n\pi)=1-(-1)^n`},
         {text:'The constant and the even mode cancel. The remaining endpoint difference is positive and decreases monotonically.',math:String.raw`1=8e^{-0.01\pi^2 t},\qquad t=\frac{\ln8}{0.01\pi^2}\approx21.069\ \mathrm s`},
       ],
       check:'Both endpoints tend to the common mean of 25 °C. The 1 K difference is reached only once despite the two distinct modal rates.',
@@ -198,6 +200,7 @@ export default {
       ],
       hint:'Multiply each scalar equation by exp(t). The first transformed derivative is constant and the next one is linear in time.',
       solution:[
+        {text:'Both equations have the same decay term. Multiply each by the same integrating factor. The upstream exponential becomes a constant, while the downstream forcing still depends on the upstream state.',math:String.raw`(e^t x)'=1,\qquad(e^t y)'=3e^t x`},
         {text:'The auxiliary state exp(t)x starts at zero and has unit derivative.',math:String.raw`e^t x=t,\qquad (e^t y)'=3e^tx=3t`},
         {text:'Integrate the second equation with zero initial value and divide out the common factor.',math:String.raw`y=\tfrac32t^2e^{-t},\qquad y(2)=6e^{-2}=0.81201`},
       ],
@@ -254,7 +257,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'choice',
-      prompt:'An odd periodic extension is formed from a smooth profile on 0 < x < L whose right limit at x = 0 is +5. The sine-series partial sums are used directly at the origin. Which description is correct?',
+      prompt:'An odd periodic extension is formed from a bounded smooth profile on 0 < x < L whose right limit at x = 0 is +5. The sine-series partial sums are used directly at the origin. Which description is correct?',
       correct:0,
       options:[
         {text:'Each partial sum equals zero there, matching the midpoint of the extension’s jump.',feedback:'Every sine basis function vanishes at zero. Odd symmetry supplies a left limit of −5 and hence a zero midpoint.'},
@@ -264,6 +267,7 @@ export default {
       ],
       hint:'Evaluate a single sine mode at the origin. Then identify the left and right limits of the periodic extension.',
       solution:[
+        {text:'Evaluate exactly at the endpoint before considering any limit in the number of terms. Each finite coefficient multiplies a sine that vanishes there. Moving toward the endpoint from inside is a different operation.',math:String.raw`\lim_{x\downarrow0} f(x)=5,\qquad \sin(n\pi\,0/L)=0`},
         {text:'The odd extension approaches opposite one-sided values, whose arithmetic mean is zero.',math:String.raw`f(0^-)=-5,\qquad f(0^+)=5,\quad [f(0^-)+f(0^+)]/2=0`},
         {text:'The sine basis realizes that value term by term.',math:String.raw`S_N(0)=\sum_{n=1}^N b_n\sin(n\pi\,0/L)=0`},
       ],
@@ -329,6 +333,7 @@ export default {
       ],
       hint:'Find the angular frequency of each excited mode. Convert each modal initial velocity to the coefficient of its time sine by dividing by its own frequency.',
       solution:[
+        {text:'A mode with initial displacement starts as a cosine in time. A mode with only initial velocity starts as a sine whose derivative must reproduce that velocity. Divide by its own angular frequency to set the displacement amplitude.',math:String.raw`q_n(t)=q_n(0)\cos(\omega_nt)+\frac{\dot q_n(0)}{\omega_n}\sin(\omega_nt),\qquad\omega_n=cn\pi/L`},
         {text:'The first and third angular frequencies are 2π and 6π rad/s. In mm the third modal sine coefficient is 24π divided by 6π.',math:String.raw`1000u=6\sin(\pi x/2)\cos(2\pi t)+4\sin(3\pi x/2)\sin(6\pi t)`},
         {text:'At x = 1 the spatial factors are +1 and −1. At t = 1/8 the time factors both equal √2/2.',math:String.raw`1000u(1,1/8)=6/\sqrt2-4/\sqrt2=\sqrt2\ \mathrm{mm}`},
       ],

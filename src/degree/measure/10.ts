@@ -60,11 +60,11 @@ export default {
           text: 'With no leakage, evaporation or change in storage between the meter and collector, net mass divided by density and elapsed time gives the mean volumetric flow over the interval. A tare removes the initial mass. Record the actual start and stop convention.',
         },
         {
-          text: 'For a steady fluid and positive Δp, logarithmic differentiation of the meter model with fixed D gives the local fractional sensitivities. Increasing d affects both throat area and β.',
+          text: 'For a steady fluid and positive Δp, logarithmic differentiation of the meter model with fixed D gives the local fractional sensitivities. Increasing d affects both throat area and β. In ln Q the area term contributes 2 to the coefficient of δd/d. Differentiating −½ ln(1 − β⁴) contributes another 2β⁴/(1 − β⁴), so the total is 2/(1 − β⁴).',
           math: String.raw`\frac{\delta Q}{Q}\approx\frac{\delta C_d}{C_d}+\frac{2}{1-\beta^4}\frac{\delta d}{d}+\frac{\delta(\Delta p)}{2\Delta p}-\frac{\delta\rho}{2\rho}`,
         },
         {
-          text: 'Combine independent contributions in quadrature after multiplying by their coefficients. A shared density estimate creates covariance across the meter and the collection calculation. For their difference, form the density sensitivity of the difference before combining.',
+          text: 'Combine independent contributions in quadrature after multiplying by their coefficients. A shared density estimate creates covariance across the meter and the collection calculation. Write Q₁ for the meter and Q₂ for collection. A common fractional density error e changes Q₁ − Q₂ by approximately (−Q₁/2 + Q₂)e. This sign matters because the same density enters the collector as 1/ρ.',
         },
         {
           text: 'A fluctuating pressure also changes the reduction. Predict which average is larger for two equal-duration intervals with positive pressures and fixed meter coefficient. The common scale factor is omitted.',
@@ -254,7 +254,7 @@ print(average_flow, round(flow_from_average, 3))`,
         text: 'For the meter combine relative terms 0.006/0.970, (2/0.9375)·0.02/20 and 0.20/24 in quadrature. The standard uncertainty is about 0.980 L/min. Collection gives 90 times the quadrature sum of 0.20/45 and 0.10/30, or 0.500 L/min.',
       },
       {
-        text: 'The difference has standard uncertainty about 1.100 L/min. The discrepancy exceeds the review threshold of about 2.201 L/min. Inspect a pressure zero and tap-head record, then compare the collector timing and mass balance with independent records. One disagreement cannot identify a coefficient error on its own.',
+        text: 'The difference has standard uncertainty about 1.100 L/min. The discrepancy exceeds the review threshold of about 2.201 L/min. A positive zero error on the pressure channel raises the meter result. Missing the first part of the collection while the timer runs lowers the other estimate. Check the pressure zero and tap heights independently, then compare the collection timestamps with a separate record of the diversion and weighing. One disagreement cannot identify a coefficient error on its own.',
       },
     ],
   },

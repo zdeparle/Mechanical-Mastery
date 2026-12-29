@@ -14,7 +14,7 @@ export default {
     s('Walk around the loop',
       t('Choose a traversal direction. Each voltage rise is positive and each drop negative. In a lumped circuit with induced voltages accounted for by the elements, adding the signed changes around a closed loop must return to the starting potential.'),
       t('Connect R₁ from supply Vs to a sense node and R₂ from that node to the zero reference. With no other connection at the sense node, the same current passes through both resistors.',String.raw`V_s-iR_1-iR_2=0,\qquad V_o=iR_2=V_s\frac{R_2}{R_1+R_2}`),
-      t('This voltage is measured across the lower resistor. Interchanging the supply and output labels would change the physical question. Verify both endpoints by letting R₂ approach zero and then grow very large relative to R₁.')),
+      t('This voltage is measured across the lower resistor. Interchanging the supply and output labels would change the physical question. Hold R₁ fixed and positive. As R₂ approaches zero the node is pulled to reference. As R₂ grows without bound, the current tends to zero and the drop across R₁ vanishes, leaving Vₒ close to Vₛ.')),
     s('Attach the instrument to the drawing',
       t('A real input can draw current. Model the receiving instrument as RL from the sense node to reference. Its terminals now coincide with those of R₂. The upper resistor carries both lower-branch currents.',String.raw`R_b=\frac{R_2R_L}{R_2+R_L},\qquad V_{\rm loaded}=V_s\frac{R_b}{R_1+R_b}`),
       t('If both divider resistances are scaled down together, the unloaded ratio is unchanged. Loading by a fixed input resistance becomes less important, while supply current and dissipation increase.'),
@@ -24,7 +24,7 @@ export default {
     ex('Trace a loaded sensor','A 10 V supply drives R₁ = 2 kΩ and R₂ = 3 kΩ. A 6 kΩ controller input connects across R₂. Find the two output voltages.',[
       t('Unloaded, the node is 10 × 3/5 = 6 V. The controller changes the lower resistance to 3 × 6/(3 + 6) = 2 kΩ.'),
       t('With two equal effective legs the node is 5 V. The signed change relative to the unloaded value is −1/6, or −16.7%.')],
-      'The upper current is 2.5 mA, equal to the sum 5/3 + 5/6 mA.'),
+      'The upper current is 2.5 mA. It splits into 5/3 mA through R₂ and 5/6 mA through the controller. Their sum checks the voltage without reducing the resistors again.'),
     ex('Locate a wiring mistake','A 12 V source drives a 1 kΩ resistor into a node at 4 V. Two branches draw 3 and 2 mA from the node. What additional current path is implied at steady state?',[
       t('The upper resistor drops 8 V, so it carries 8 mA toward the node. The two identified branches remove 5 mA.'),
       t('Another 3 mA must leave, or one of the readings or the network description is incorrect.')],
@@ -53,6 +53,6 @@ export default {
     ['Use a node balance to express the loaded midpoint voltage in terms of input resistance.','Determine the minimum input resistance and test a 220 kΩ input.','Check the limit at both ends of travel and explain why the midpoint result alone cannot specify relative error across the entire range.'],
     [t('Use (5 − V)/5000 = V/5000 + V/RL. Solving gives V = 2.5RL/(RL + 2500) with resistances in ohms.'),
      t('The ratio must be at least 0.99, requiring RL ≥ 247.5 kΩ. At 220 kΩ the voltage is 2.472 V, below 2.475 V.'),
-     t('The ideal end contacts tie the wiper directly to 0 or 5 V. Relative error is undefined at zero. For an ideal uniform track at fraction x, the source resistance is 10,000x(1 − x) Ω. Its maximum is at midtravel, so the midpoint is the worst nonzero fractional loading for this model. Real contact resistance and source impedance can change it.')]),
+     t('The ideal end contacts tie the wiper directly to 0 or 5 V. Relative error is undefined at zero. For a wiper fraction x measured from the lower end, the two resistances are 10,000x and 10,000(1 − x) Ω. Apply the same node balance at 0 < x < 1 to get V/(5x) = RL/[RL + 10,000x(1 − x)]. The extra term in the denominator is the source resistance in ohms. Its maximum is at midtravel, so the midpoint is the worst nonzero fractional loading for this model. Real contact resistance and source impedance can change it.')]),
   readings:[reading("MIT 6.002 · Basic circuit analysis method","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l2/",'Write a current equation without first reducing the network.'),reading("All About Circuits · Introduction to network theorems","https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/introduction-network-theorems/",'Identify the information preserved by a series or parallel replacement.')]
 } satisfies Week

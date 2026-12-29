@@ -39,7 +39,7 @@ export default {
       title: 'Spend evaluations where they change the result',
       steps: [
         {
-          text: 'For a sufficiently smooth function on [a,b] with derivative bounds M₂ and M₄, uniform-panel error bounds follow by integrating the local error and summing all panels. The constants below use h equal to one subinterval width.',
+          text: 'For a sufficiently smooth function on [a,b] with derivative bounds M₂ and M₄, uniform-panel error bounds follow by integrating the local error and summing all panels. For one trapezoid the interpolation error is bounded pointwise by M₂ times the product of distances to its endpoints divided by two. Integrating that bound gives M₂h³/12. There are (b − a)/h subintervals. For Simpson’s rule the fourth-derivative bound applies over each pair. In both expressions h is one subinterval width.',
           math: String.raw`|I-T|\le\frac{(b-a)h^2M_2}{12},\qquad |I-S|\le\frac{(b-a)h^4M_4}{180}`,
         },
         {
@@ -76,7 +76,7 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
           math: String.raw`I\approx d\,[f(c-d/\sqrt3)+f(c+d/\sqrt3)]`,
         },
         {
-          text: 'A recorder cannot recover a value between already sampled timestamps. Any interpolation adds a model. If a narrow pulse lies between every node used by a coarse and fine rule, both may report zero. Split at known discontinuities and investigate the sampling bandwidth before accepting a small difference.',
+          text: 'A recorder cannot recover a value between already sampled timestamps. Any interpolation adds a model. A narrow pulse can fit between neighboring nodes of the finest grid. If that grid includes every coarse node, both rules can report zero despite a positive pulse area. Split at known discontinuities and investigate the sampling bandwidth before accepting a small difference.',
         },
       ],
     },
@@ -185,7 +185,7 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
         {
           value: 10,
           feedback:
-            'A trapezoid uses the midpoint with half the requested Simpson weight relative to the endpoints.',
+            'The composite trapezoid gives 0.25(2 + 2·16 + 6) = 10 J. Simpson’s rule uses relative weights 1, 4, 1 and a different overall scale.',
         },
       ],
       prompt:
@@ -260,7 +260,7 @@ print(round(fine, 7), round((fine-coarse)/15, 7))`,
         text: 'The three estimates are −10, −9.625 and −9.6015625 N·s. The differences are +0.375 and +0.0234375 N·s, whose ratio is sixteen.',
       },
       {
-        text: 'The four-panel fine correction from two panels is +0.025 N·s, about +0.002083 m/s. The eight-panel correction is +0.0015625 N·s, about +0.0001302 m/s. Only the eight-subinterval estimate meets the target before extrapolation.',
+        text: 'The four-panel fine correction from two panels is +0.025 N·s, about +0.002083 m/s. The eight-panel correction is +0.0015625 N·s, about +0.0001302 m/s. The speed tolerance corresponds to 12 × 0.002 = 0.024 N·s of impulse error. The four-subinterval error of 0.025 N·s misses by just 0.001 N·s. Only the eight-subinterval estimate meets the target before extrapolation.',
       },
       {
         text: 'Integrating the quartic gives −120·0.4/5 = −9.6 N·s. The final speed is 1 − 9.6/12 = 0.2 m/s. With readings alone, unmeasured force between times and sensor error would require separate evidence.',

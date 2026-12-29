@@ -16,7 +16,7 @@ export default {
     {title:'Refer every term to the same motion',steps:[
         {text:'Select one generalized coordinate q. Near equilibrium, each translating component has speed aᵢq̇ and each rotating component angular velocity bⱼq̇. Use the motion ratios at equilibrium. Summing the kinetic energies gives a generalized inertia.',math:String.raw`M=\sum_i m_i a_i^2+\sum_j I_j b_j^2,\qquad K=\tfrac12 M\dot q^2`},
         {text:'Use central rotational inertia when separately including a body’s center translation. For a rigid link about a fixed pivot, using its pivot inertia alone already includes this translation.'},
-        {text:'An initially unstrained spring extending by dᵢq contributes kᵢdᵢ² to the stiffness. A viscous damper with that same motion ratio contributes cᵢdᵢ² to damping. With preloaded springs and nonlinear geometry, include the effect of changing moment arms by differentiating the full potential twice.'},
+        {text:'An initially unstrained spring extending by dᵢq contributes kᵢdᵢ² to the stiffness. A viscous damper with that same motion ratio contributes cᵢdᵢ² to damping. With a preloaded linear spring, let s(q) be its extension. Differentiating the potential ½ks² twice gives k(ds/dq)² + ks d²s/dq² at equilibrium. The second term captures a changing motion ratio under preload. It can raise or lower the effective stiffness.'},
         {text:'Changing from length to angle as the coordinate changes the numerical coefficients. It should preserve the natural frequency, provided all inertia and stiffness terms are transformed together.',math:String.raw`\omega_n=\sqrt{\frac{k_{\rm eff}}{M}},\qquad f_n=\frac{\omega_n}{2\pi}`},
       ]},
     {title:'Decide how much of the mechanism moves together',steps:[
@@ -32,7 +32,7 @@ export default {
         {text:'The tangent stiffness is 800 + 600000(0.050)² = 2300 N/m. The small-motion natural angular frequency is √(2300/4) = 23.98 rad/s or 3.816 Hz.'},
         {text:'The secant stiffness from the unloaded origin is 65/0.050 = 1300 N/m. It would underpredict the local oscillation frequency.'},
       ],check:'Measuring a small additional force and displacement around the loaded position tests the tangent stiffness directly.'},
-    {title:'Choose a coordinate for a rocker',prompt:'A rocker has pivot inertia 0.18 kg·m². A spring of stiffness 2400 N/m attaches with displacement 0.15θ m for small angle θ. A 2 kg point mass at another station moves 0.30θ m. Ignore gravity in this horizontal assembly and use zero spring preload.',
+    {title:'Choose a coordinate for a rocker',prompt:'A bare rocker has pivot inertia 0.18 kg·m² before adding the point mass below. A spring of stiffness 2400 N/m attaches with displacement 0.15θ m for small angle θ. A 2 kg point mass at another station moves 0.30θ m. Ignore gravity in this horizontal assembly and use zero spring preload. Find the undamped frequency first in rocker angle and then in point-mass displacement.',
       steps:[
         {text:'The effective angular inertia is 0.18 + 2(0.30²) = 0.36 kg·m². The restoring stiffness is 2400(0.15²) = 54 N·m/rad.'},
         {text:'The natural angular frequency is √(54/0.36) = 12.25 rad/s.'},
@@ -71,7 +71,7 @@ export default {
         {text:'The corresponding cyclic frequency is 5.033 Hz.'},
       ],check:'The predicted period is about 0.199 s, the reciprocal of the cyclic frequency.'},
   ],
-  assignment:{title:'Model a cable-driven carriage',brief:'A horizontal 6 kg carriage is connected by a taut inextensible cable to a drum of radius 0.10 m and inertia 0.030 kg·m². A spring of stiffness 3200 N/m and mass 1.50 kg stretches directly with the carriage. A second massless spring of stiffness 800 N/m stretches twice as far through an ideal lever. Both are initially unloaded at equilibrium. Treat the heavy spring velocity as linear along its length and neglect damping.',
+  assignment:{title:'Model a cable-driven carriage',brief:'A horizontal 6 kg carriage is coupled to a drum of radius 0.10 m and inertia 0.030 kg·m² by a taut, massless, inextensible cable loop. The loop stays in tension without slip during reversals, and its preload is balanced at equilibrium. A spring of stiffness 3200 N/m and mass 1.50 kg stretches directly with the carriage. A second massless spring of stiffness 800 N/m stretches twice as far through an ideal lever. Both are initially unloaded at equilibrium. Treat the heavy spring velocity as linear along its length and neglect damping.',
     deliverables:['Build the model in carriage displacement. Calculate the undamped frequency with all inertias included.','Rebuild it in drum angle and compare frequencies. Quantify the bias if both drum and spring masses are ignored.','Propose an observation to test the model at higher excitation frequency and name a missing coordinate if the prediction fails.'],
     review:[
         {text:'The drum contributes 0.030/0.10² = 3.0 kg and the heavy spring contributes 0.50 kg. Effective mass is 9.50 kg. The springs contribute 3200 + 800(2²) = 6400 N/m. The frequency is about 4.131 Hz.'},

@@ -23,7 +23,7 @@ export default {
           text: 'Repeatability describes precision under specified repeat conditions over a short interval. Reproducibility concerns precision under specified changed conditions. In a shop study those changes might include operators, fixtures, locations or days. State explicitly which changes the study includes.',
         },
         {
-          text: 'Select parts representing the intended range. In a crossed design every operator measures every part with independently repeated setups. Randomize order where feasible, hide earlier results and separate repeats enough to prevent simple recall. Consecutive display samples from one mounting miss repositioning variation.',
+          text: 'Select parts representing the intended range. If the extremes are deliberately overrepresented, the resulting part variance can exceed the variance in routine production. A small ratio of measurement spread to that study spread may then be misleading. In a crossed design every operator measures every part with independently repeated setups. Randomize order where feasible, hide earlier results and separate repeats enough to prevent simple recall. Consecutive display samples from one mounting miss repositioning variation.',
         },
         {
           text: 'If each operator sees a different batch of parts, operator differences are entangled with batch differences. Destructive testing may require a nested design or matched material specimens. The crossed formulas here require the same stable parts and equal replication.',
@@ -62,7 +62,7 @@ interaction = 3
 print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
             output: '[16.0, 10.0, 8.0]',
             explain:
-              'Independent repeat errors average down. The same operator and part retain the same effects through the repeats. Even unlimited repeats leave a variance contribution of 7 μm² under this model.',
+              'Independent repeat errors average down. The same operator and part retain the same effects through the repeats. Across new operator and part pairings, these shared effects contribute to uncertainty in the reported mean even when the three readings on any one pairing agree closely. Even unlimited repeats leave a variance contribution of 7 μm² under this model.',
           },
         },
       ],
@@ -243,13 +243,13 @@ print([repeat/r + operator + interaction for r in (1, 3, 9)])`,
     ],
     review: [
       {
-        text: 'Cell means are (5, 15), (27, 33) and (49, 51). Part means are 10, 30 and 50. Operator means are 27 and 33. The grand mean is 30. Repeat, interaction, operator and part mean squares are 2, 16, 108 and 1600 μm². With degrees of freedom 6, 2, 1 and 2 they reconstruct 3352 μm².',
+        text: 'Cell means are (5, 15), (27, 33) and (49, 51). Part means are 10, 30 and 50. Operator means are 27 and 33. The grand mean is 30. For part 1 with A, the interaction contrast is 5 − 10 − 27 + 30 = −2 μm. The six contrasts are (−2, 2), (0, 0) and (2, −2) μm. Twice their squared sum gives 32 μm² over two degrees of freedom. Repeat, interaction, operator and part mean squares are 2, 16, 108 and 1600 μm². With degrees of freedom 6, 2, 1 and 2 they reconstruct 3352 μm².',
       },
       {
         text: 'The four variance components in that order are 2, 7, 15.333 and 396 μm². Measurement standard deviation is about 4.933 μm and its sixfold spread uses about 29.60% of the tolerance width. A use decision needs a specified criterion and estimates of uncertainty and bias.',
       },
       {
-        text: 'The separate reference limits are 7 and 13 μm. The new mean signals a change. Preserve its history and check reference condition, operator and environment. Two operators provide only one degree of freedom for their main effect. More representative operators and days would test transfer to routine work.',
+        text: 'The separate reference limits are 7 and 13 μm. The new mean exceeds the upper limit by 0.5 μm. This signals a possible change under the rule, even though chance excursions are possible. Preserve its history and check reference condition, operator and environment. Two operators provide only one degree of freedom for their main effect. More representative operators and days would test transfer to routine work.',
       },
     ],
   },

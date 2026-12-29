@@ -23,7 +23,7 @@ export default {
         'The geometric setting exceeds the effective angle by 1.343°.',[[5.69931658,'The section law gives effective incidence. A finite wing also has downwash.']]),
       decide('Which interpretation of the assumed pressure profile survives a change of section model?',[
         ['It fixes a unique viscous profile drag.','The normal pressure difference leaves skin friction and detailed surface pressures undetermined.'],
-        ['It specifies a lift integral, while the inferred incidence uses additional theory.','Pressure integrated over the projected area gives lift in this approximation. Inferring an angle uses an assumed response law.'],
+        ['It gives sectional lift without fixing incidence by itself.','Pressure integrated over the projected area gives lift in this approximation. Inferring an angle uses an assumed response law.'],
         ['It establishes that the test was free of tunnel interference.','Unbounded flow is an assumption of this exercise.']],1,'Identify which calculation used the slope of 2π per radian.',[
           t('Changing the coefficient slope changes the required angle even when the target loading is unchanged.')],
         'A lift integral alone cannot identify all of the forces or the mechanism that produced it.')
@@ -46,7 +46,7 @@ export default {
       decide('Can an incidence for this second insert be inferred by treating the supplied efficiency as a measured local downwash correction everywhere?',[
         ['Yes, area fixes induced angle point by point.','The coefficient and area give no local spanwise information.'],
         ['Yes, the efficiency specifies one unique circulation distribution.','Several distributions can have the same integrated drag.'],
-        ['No, a loading model or a separate lift curve is needed.','A single integrated drag factor does not supply a field of effective angles.']],2,'Compare the information in a span integral with that in a function of span.',[
+        ['No, because efficiency leaves local loading unresolved.','A single integrated drag factor does not supply a field of effective angles.']],2,'Compare the information in a span integral with that in a function of span.',[
           t('Uniform downwash followed from the first case’s loading. The new efficiency describes an integrated loss.')],
         'Independent slope information would support an incidence prediction.')
     ],

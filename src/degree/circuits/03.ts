@@ -18,7 +18,7 @@ export default {
     s('Alternatively, circulate currents around faces',
       t('For a planar circuit drawn without crossing branches, assign clockwise currents to the interior faces. A resistor belonging only to mesh 1 carries I₁ in that reference. In a shared resistor the two clockwise paths traverse opposite directions.'),
       t('With unique resistances R₁, R₂ and common resistance Rm, write the sum of drops in each loop equal to its signed source rise. The current in the common branch in the mesh-1 direction is I₁ − I₂.',String.raw`\begin{bmatrix}R_1+R_m&-R_m\\-R_m&R_2+R_m\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}V_1\\V_2\end{bmatrix}`),
-      t('A negative mesh result means the actual circulation is opposite the assumed arrow. For an ideal current source shared by adjacent meshes use the known current difference and a larger loop omitting the unknown source voltage.'))
+      t('A negative mesh variable reverses that contribution in every branch around its face. In a shared branch the physical direction still follows the signed difference. For example, I₁ = −1 A and I₂ = −3 A give +2 A in the first direction. For an ideal current source shared by adjacent meshes use the known current difference and a larger loop omitting the unknown source voltage.'))
   ],
   worked:[
     ex('Solve two node voltages','Node a connects to 12 V through 2 kΩ and to node b through 2 kΩ. Node b connects to ground through 4 kΩ. An ideal source injects 1 mA into b from ground. Find both voltages.',[
@@ -44,7 +44,7 @@ export default {
     decide('An ideal 5 V source connects two unknown node voltages. Which pair of equations avoids introducing the source current as an additional unknown?',[
       ['Balance current around both nodes and impose 5 V between them.','The internal current cancels, and the signed voltage completes the system.'],['Open the source and balance the nodes separately.','That imposes zero current without justification.'],['Impose 5 V and omit the current balance.','A single difference generally leaves a common offset unknown.']],0,'Consider the contour enclosing both source terminals.',[
       t('The current through the ideal voltage source leaves one node and enters the other. Their summed current balance removes it.')],
-      'The external connections determine the remaining voltage degree of freedom.'),
+      'If neither terminal has any connection to a reference, a common shift of both potentials still satisfies the equations. A path that fixes this offset is needed to find both node voltages.'),
     num('A 12 mA ideal current source injects into a node connected to ground by 2 kΩ and 4 kΩ branches. Find the node voltage.','Node voltage','V',16,.005,'Sum the two conductances in millisiemens.',[
       t('The total conductance is 0.75 mS. Dividing 12 mA by 0.75 mS gives 16 V.')],
       'The branches carry 8 and 4 mA, accounting for the injected current.')
@@ -53,6 +53,6 @@ export default {
     ['Build a two-node conductance matrix and recover the return potentials.','Predict the indicated voltage with the motor running and then with only its current set to zero.','Explain how measuring a differential signal at the sensor terminals would change the result in this model.'],
     [t('In siemens the equations are 30Va − 20Vb = 2.0 and −20Va + 25Vb = 0.020. The determinant is 350. Solving gives Va = 50.4/350 = 0.1440 V and Vb = 40.6/350 = 0.1160 V.'),
      t('The indicated signal is 1.1160 V. With motor injection zero, Vb = 0.60/350 = 0.001714 V, so the reading is about 1.001714 V. Motor operation alone changes the indicated value by 114.29 mV.'),
-     t('An ideal differential input sensing the signal and b subtracts the shared offset and returns 1.000 V in both states. Real inputs need adequate common-mode range and rejection. Verify the voltages along both return paths.')]),
+     t('An ideal differential input sensing the signal and b subtracts the shared offset and returns 1.000 V in both states. Real inputs need adequate common-mode range and rejection. For the running case, 0.028 V across the connecting trace sends 0.56 A from a to b. At b, 0.56 A plus 0.020 A leaves through the 0.200 Ω return, giving the same 0.116 V.')]),
   readings:[reading("MIT 6.002 · Basic circuit analysis method","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l2/",'Compare a node equation with the corresponding branch-current equations.'),reading("MIT 6.002 · Superposition, Thévenin and Norton","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l3/",'Identify the linearity that permits a second solution with the motor injection set to zero.')]
 } satisfies Week

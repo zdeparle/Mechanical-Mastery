@@ -20,9 +20,9 @@ export default {
         'Checking the entire assembly gives the sum of all three weights plus the signed vertical momentum rate of the two hanging masses.',
         [[116.574,'The drum weight has no moment about the axle but it contributes to the bearing load.']]),
       decide('A second calculation treats the drum and masses as one system. Which power balance should reproduce the motor demand?',[
-        ['Use only the change in gravitational potential energy.','All three bodies also gain kinetic energy at this instant.'],
-        ['Use the rate of change of total kinetic and gravitational potential energy.','Each taut cord transfers power internally and the fixed bearing does no work.'],
-        ['Add the powers of the two tensions to the total mechanical energy rate.','That counts internal transfers twice when the drum and both masses are inside the boundary.']
+        ['Use the rate of change of gravitational energy alone.','All three bodies also gain kinetic energy at this instant.'],
+        ['Use the rate of change of total mechanical energy.','Each taut cord transfers power internally and the fixed bearing does no work.'],
+        ['Add both tension powers to the mechanical energy rate.','That counts internal transfers twice when the drum and both masses are inside the boundary.']
       ],1,'Pair the power a cord delivers to its mass with the power it removes from the drum. Their endpoint speeds agree while taut.',
         [t('The effective inertia is 0.102 + 4.80 × 0.160² + 7.00 × 0.100² = 0.29488 kg·m². Kinetic power is 12.031 W. Potential energy rises at 2.268 W, giving motor power 14.299 W.')],
         'Dividing the resulting power by the nonzero angular speed should return the signed torque.')
@@ -40,7 +40,7 @@ export default {
       decide('Which constraint is admissible immediately after the new command begins?',[
         ['Both cords stay taut because the angular speed remains positive.','Positive speed determines the velocity directions. The accelerations determine the needed tensions.'],
         ['B goes slack because it is moving downward.','The new command slows the descent of B. It requires extra upward tension.'],
-        ['A goes slack while B remains taut.','A would need to accelerate downward faster than gravity. A cord from above cannot supply that force.']
+        ['A alone releases because it would need negative tension.','A would need to accelerate downward faster than gravity. A cord from above cannot supply that force.']
       ],2,'Compare the downward acceleration the drum requests at A with free fall. Test the sign of the other tension too.',
         [t('The taut equations demand −14.352 N at A and +124.67 N at B. Replace the inadmissible negative tension by zero and release the A constraint.')],
         'Both mass velocities are continuous at the command change because no impulse is applied.'),

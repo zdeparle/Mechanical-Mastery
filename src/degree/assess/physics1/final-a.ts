@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Determine C from the mass, then weight each mass element by the square of its distance from the shaft.',
       solution:[
+        {text:'For an element dr, mass grows with r squared. The same element contributes its mass times another r squared to the inertia. Moving material toward the tip therefore matters twice in this integral.',math:String.raw`dm=Cr^2\,dr,\qquad dI=r^2\,dm=Cr^4\,dr`},
         {text:'Integrate the density once for mass and once with a radial weight for inertia.',math:String.raw`M=\frac{CL^3}{3},\qquad I=\int_0^L r^2\lambda(r)\,dr=\frac{CL^5}{5}`},
         {text:'Eliminate the unknown density coefficient and apply the torque balance.',math:String.raw`I=\frac35ML^2=0.240\,\mathrm{kg\,m^2},\qquad \alpha=\frac{0.960}{0.240}=4.00\,\mathrm{rad/s^2}`},
       ],
@@ -81,6 +82,7 @@ export default {
       ],
       hint:'Write translation downhill and rotation about the center. Determine how much friction is needed before comparing it with its static limit.',
       solution:[
+        {text:'Imagine the surface perfectly smooth. Gravity would accelerate the center downhill with no moment about the center. The bottom point would start slipping downhill, so static friction must act uphill for rolling.',math:String.raw`a_{\rm cm}=R|\alpha|,\qquad I_{\rm cm}|\alpha|=fR`},
         {text:'Uphill friction supplies the angular acceleration. Pure rolling relates its magnitude to the center acceleration.',math:String.raw`mg\sin\theta-f=ma,\qquad fR=I_{\rm cm}\frac aR`},
         {text:'Eliminating a gives one third of the downslope weight component as the required friction.',math:String.raw`a=\tfrac23g\sin\theta,\qquad f=\tfrac13mg\sin\theta`},
         {text:'Divide by the normal reaction at impending slip.',math:String.raw`\mu_{\min}=\frac{f}{mg\cos\theta}=\frac{\tan30^\circ}3\approx0.19245`},
@@ -89,7 +91,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'An isolated 0.500 kg mass oscillates freely on a linear spring with viscous damping. Positive displacement peaks are 0.500 s apart. Each positive peak is 1/e times its predecessor. Find the spring stiffness. Include the frequency shift due to damping.',
+      prompt:'A 0.500 kg mass oscillates freely on a linear spring with viscous damping. Positive displacement peaks are 0.500 s apart. Each positive peak is 1/e times its predecessor. Find the spring stiffness. Include the frequency shift due to damping.',
       math:String.raw`m\ddot x+c\dot x+kx=0`,
       label:'Stiffness', unit:'N/m', value:8*Math.PI**2+2, abs:0.08,
       slips:[
@@ -98,6 +100,7 @@ export default {
       ],
       hint:'Infer the decay rate and the oscillation rate independently. One controls the ratio of peaks and one controls their spacing.',
       solution:[
+        {text:'Successive positive peaks have the same phase one oscillation apart. A sinusoidal factor repeats exactly there. Dividing the peak heights therefore isolates the exponential decay over one full damped period.',math:String.raw`x(t)=Ae^{-\beta t}\cos(\omega_d t+\phi),\qquad \frac{x(t+T_d)}{x(t)}=e^{-\beta T_d}\quad(x(t)\ne0)`},
         {text:'Write the envelope as exp(−βt). One damped period gives a factor exp(−1).',math:String.raw`\beta(0.500)=1,\qquad \beta=2\,\mathrm{s^{-1}},\qquad \omega_d=4\pi\,\mathrm{rad/s}`},
         {text:'The undamped natural frequency satisfies the characteristic equation of the linear oscillator.',math:String.raw`\omega_n^2=\omega_d^2+\beta^2,\qquad k=0.500(16\pi^2+4)\approx80.96\,\mathrm{N/m}`},
       ],
@@ -243,6 +246,7 @@ export default {
       hint:'Use the circular-orbit force balance to express both kinetic and potential energies as functions of radius before subtracting.',
       solution:[
         {text:'Gravity supplies the inward acceleration. The kinetic energy is half the magnitude of the negative potential energy.',math:String.raw`v^2=\mu/r,\qquad E=\frac{\mu m}{2r}-\frac{\mu m}r=-\frac{\mu m}{2r}`},
+        {text:'The higher circular orbit has half the kinetic energy and half the magnitude of gravitational potential energy. The loss of kinetic energy offsets only half the gain in potential energy.',math:String.raw`\Delta K=-280\ \mathrm{MJ},\qquad \Delta U=+560\ \mathrm{MJ}`},
         {text:'Convert the center distances to meters and subtract the initial energy from the final energy.',math:String.raw`\Delta E=\frac{\mu m}2\left(\frac1{r_1}-\frac1{r_2}\right)=2.80\times10^8\,\mathrm J`},
         {text:'This equals 280 MJ.'},
       ],
@@ -259,6 +263,7 @@ export default {
       hint:'Cut the wire at a distance measured upward from the free end. Which length of wire hangs below that cut?',
       solution:[
         {text:'At distance z from the free end, the section carries the weight of length z. Area cancels from the stress.',math:String.raw`T(z)=\rho A g z,\qquad \epsilon(z)=\frac{\rho g z}{E}`},
+        {text:'The top carries the entire wire while the free end carries none. As weight per length is constant, strain rises linearly between these extremes. Its average is half the strain at the top.',math:String.raw`\bar\varepsilon=\frac{\varepsilon(0)+\varepsilon(L)}2=\frac{\rho gL}{2E}`},
         {text:'Integrate the extension of each element using the unloaded coordinate.',math:String.raw`\delta=\int_0^L\epsilon(z)\,dz=\frac{\rho gL^2}{2E}=1.911\times10^{-5}\,\mathrm m`},
         {text:'The extension is 19.11 μm.'},
       ],
@@ -275,6 +280,7 @@ export default {
       hint:'Find the amplitude relative to the neutral position. Then combine the average energy per length with the pulse speed.',
       solution:[
         {text:'The peak displacement is 3 mm. The angular frequency is 100π rad/s and the propagation speed depends on tension and density.',math:String.raw`c=\sqrt{T/\mu}=\sqrt{4000}\,\mathrm{m/s}`},
+        {text:'At a fixed material point the transverse velocity has peak magnitude ωA. The mean of its square is half that peak squared. This determines the mean kinetic energy carried per meter of string.',math:String.raw`\left\langle\frac{dK}{dx}\right\rangle=\tfrac12\mu\langle v_y^2\rangle=\tfrac14\mu\omega^2A^2`},
         {text:'The kinetic and elastic energies have equal means in a traveling sinusoid. Multiply their sum per unit length by c.',math:String.raw`\bar P=\tfrac12\mu c\omega^2 A^2=\tfrac12\sqrt{T\mu}(100\pi\cdot0.003)^2\,\mathrm W`},
         {text:'Substitute the peak amplitude in meters and retain the mean over the full cycle.',math:String.raw`\bar P\approx0.562\,\mathrm W`},
       ],

@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:19.99+.3*(20.04-19.99), slip:(20.04+19.99)/2, pick:2,
+    reason:"Giving the suppliers conditional means zero and one yields an expected delivery value of .1. The offered weights give .5, .9 and .1 respectively."},
+  {answer:100*(.04*.75)/(.04*.75+.96*.05), slip:.75*100, pick:0,
+    reason:"For a mark rate of .2 and production counts 300 and 100, expected marked counts are 60 and 20. General cancellation of the common rate preserves the 3:1 ratio."},
+  {answer:100*(1-(.1+.9*.1*.2)), slip:100*(1-.1*.2), pick:1,
+    reason:"At p=.8 and q=.5 the choices give .64, .60 and .20. Enumerating the three successful conditional paths gives .8×.75=.60."},
+  {answer:100*Math.exp(-1)/Math.exp(-.36), slip:100*Math.exp(-(.4**2)), pick:2,
+    reason:"A constant hazard integrates to .2 over every 100 h interval. The conditional survival is exp(−.2) at every starting age."},
+  {answer:Math.hypot(5-.6*3,3*Math.sqrt(1-.6**2)), slip:Math.hypot(5,3), pick:0,
+    reason:"In variance notation Var(X−Y)=Var(e₁)+Var(e₂)+Var(d)+Var(d)−2Var(d). Only the shared drift disappears."},
+  {answer:Math.hypot(6/Math.sqrt(9),4/Math.sqrt(36)), slip:Math.sqrt((36+16)/36), pick:1,
+    reason:"In the zero-measurement-error limit each cluster has six exact copies of one value. Only adding distinct independent clusters changes the between-unit variance contribution."},
+  {answer:Array.from({length:100},(_,i)=>i+1).find(n=>1.96*12/Math.sqrt(n)<=3)!, slip:Math.round((1.96*12/3)**2), pick:2,
+    reason:"The standardized sample mean is standard normal under the stated model. Its central .95 event is equivalent to interval coverage of μ, independent of any next observation."},
+  {answer:Math.round(1e4*(.5+integral(z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI),0,1)))/100, slip:100*(1-.8413), pick:0,
+    reason:"The new rejection region is a strict subset of the previous one with positive normal probability between the cutoffs under any finite fixed alternative."},
+  {answer:Math.sqrt(([1,3,1,3].reduce((s,x)=>s+x*x,0)-4*2**2)/(4*3)), slip:Math.sqrt(4/3), pick:0,
+    reason:"For A=[0,10] and paired B=[9,1], differences [−9,9] become [−1,1] after separate sorting. This demonstrates lost pairing and a false precision gain."},
+  {answer:((36-48)/Math.sqrt(48))**2, slip:(36-48)**2/36, pick:2,
+    reason:"The common numerator cancels in the ratio, leaving 100/25=4 for the smaller category relative to the larger."},
+  {answer:8*Math.hypot(1,1/4), slip:8/Math.sqrt(16), pick:1,
+    reason:"At every leverage h the prediction variance exceeds the fitted-mean variance by σ². This includes h=1/n, so the center is no exception."},
+  {answer:(12+8-3+4)-(12+2-3+1), slip:4+2, pick:0,
+    reason:"The finite difference is independent of u and equals 3+5v. Setting this equal to three has the unique solution v=0."},
+  {answer:48*(25-5)/(3*(5-1)), slip:48/(3*4), pick:2,
+    reason:"The ratio is (60/60)×(12/2)=6. Equal unscaled sums do not fix the ratio to one."},
+  {answer:((0+(-6))-(14+0))/2, slip:-6-14, pick:1,
+    reason:"Using cell means 0,5 at low B and 0,−5 at high B gives identical marginal means for the two A levels. The interaction contrast is −10."},
+] satisfies Proof[]

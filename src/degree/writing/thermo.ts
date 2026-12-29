@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'At fixed 0.024 m³ the masses 0.040 and 0.100 kg give 0.600 and 0.240 m³/kg. Adding 98 kPa gives 143 and 358 kPa absolute.',
+      'During filling a fixed boundary cutting the inlet admits 0.060 kg and its energy. During sealed cooling mass stays fixed. Heat can cross in both intervals and rigid walls do no displacement work.',
+      'The changes in specific volume and absolute pressure establish a state change. Identify the stored-energy properties and inlet energy history needed to isolate wall heat.',
+    ],
+    excerpt: 'The valve is closed in both photographs, so I treated the entire record as a closed system.',
+    diagnosis: 'The two endpoint masses differ. A boundary enclosing only the tank contents has admitted air during the interval.',
+    revision: 'Separate the 0.060 kg filling event from the subsequent sealed interval. Include the energy carried by that air when finding the heat transfer.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The mean specific volume 0.170 m³/kg gives quality 0.09980, or about 0.1996 kg vapor and 1.8004 kg liquid.',
+      'Dividing the liquid volume 0.001878 m³ by 0.340 m³ gives 0.552%, consistent with 0.55% at the stated precision.',
+      'Weight each specific enthalpy by phase mass for about 1,286 kJ total. Explain how the large specific-volume contrast changes the weighting.',
+    ],
+    excerpt: 'Liquid fills about half a percent of the vessel, so I assigned it half a percent of the mass.',
+    diagnosis: 'Each kilogram of vapor occupies vastly more space than a kilogram of liquid. The level reading measures space occupied.',
+    revision: 'Divide the indicated liquid volume 0.00187 m³ by 0.001043 m³/kg. About 1.79 kg is liquid, close to the scale-based estimate.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Pressure times volume gives 18 and 90 kJ. Dividing by mRT gives apparent Z values 1.000 and 0.9091.',
+      'Under ideal behavior the masses would be 0.200 and 1.000 kg. Indicated minus ideal is 0 and +0.100 kg. One additive offset cannot fit both.',
+      'At 540 kPa and 300 K compare 0.600 and 0.700 kg raw predictions. Include an independent tare and span check before attributing departures to gas behavior.',
+    ],
+    excerpt: 'I subtracted 0.100 kg everywhere because that makes the high-pressure run ideal.',
+    diagnosis: 'That adjustment halves the first run’s inferred mass. The first pressure and temperature already agree with its uncorrected mass.',
+    revision: 'Evaluate the same correction at both states. The discrepancy could involve scale nonlinearity, temperature variation or gas behavior. A third calibrated point can challenge the alternatives.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'For work out positive, 1 kPa·L equals 1 J. The three strokes give +600, +675 and 0 J. The last changes pressure at fixed volume.',
+      'Net work by the gas is 1.275 − 1.50 = −0.225 kJ. Including −0.40 kJ heat gives ΔU = −0.175 kJ.',
+      'Dropping electrical work yields −1.675 kJ. Changing its sign gives −3.175 kJ instead. Check the alternatives for heat and boundary work too.',
+    ],
+    excerpt: 'I reconstructed the report by treating the electrical supply as work leaving the gas.',
+    diagnosis: 'Reversing an input changes the result by twice its magnitude. The report differs from the balanced answer by just one input magnitude.',
+    revision: 'Evaluate −0.40 − 1.275 without any electrical term. The match points to an omission as one possible cause.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Each endpoint has pV = 12 kJ. Equal temperatures follow, but the isothermal integral gives 12 ln 2 = 8.318 kJ against 9.00 kJ measured.',
+      'A straight pressure drop from 400 to 200 kPa over 0.030 m³ has mean pressure 300 kPa and exactly the required area.',
+      'The endpoint ΔU is zero, giving +9.00 kJ heat. At 0.045 m³ compare the straight path’s 300 kPa with the isothermal 266.7 kPa.',
+    ],
+    excerpt: 'The gas finished at its starting temperature, proving the whole expansion was isothermal.',
+    diagnosis: 'Matching endpoint temperatures leaves every intermediate temperature unobserved. The work record constrains the path through its area.',
+    revision: 'At midvolume a straight pressure path gives pV = 13.5 kJ, above either endpoint. It matches the measured work while allowing the gas to warm and cool.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The mass imbalance 0.02 kg/s stores 1 kg in 50 s. Enthalpy rates 268 in and 264.6 kW out plus 3 kW net external input give +320 kJ stored.',
+      'Steady operation requires 1.00 kg/s leaving with 271 kW of stream energy, hence 271 kJ/kg.',
+      'Correcting flow alone leaves 1 kW accumulating at 270 kJ/kg. Name a storage or instrument check before assigning a cause.',
+    ],
+    excerpt: 'I increased the outlet flow to 1.00 kg/s and declared the bench steady.',
+    diagnosis: 'The mass balance then closes. The exiting enthalpy rate still falls below incoming energy per second.',
+    revision: 'Keep the stated outlet enthalpy and calculate 268 + 4 − 1 − 270 = 1 kW. A further 50 kJ would accumulate over the interval.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The speed rise consumes (240² − 40²)/2000 = 28 kJ/kg. Static enthalpy drops 40 kJ/kg, leaving 12 kJ/kg unaccounted for.',
+      'At 0.20 kg/s that gap implies +2.40 kW shaft output if insulated, or −2.40 kW heat input without shaft work.',
+      'Holding both claims requires outlet speed 285.66 m/s. Verify port locations, profiles and static versus stagnation properties before interpreting the residual.',
+    ],
+    excerpt: 'I used the whole 40 kJ/kg enthalpy decrease as shaft output.',
+    diagnosis: 'Much of that decrease appears as kinetic energy. Static enthalpy omits the bulk flow speed contribution.',
+    revision: 'Add C²/2000 to each static enthalpy in kJ/kg. Only the resulting 12 kJ/kg stream-energy difference remains for heat or work.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Hot-side loss is 60 kW and cold-side gain 52.8 kW. Their 7.2 kW difference leaves the shell if the steady readings are exact.',
+      'For the insulated alternative use 15 + 60/1.6 = 52.5 °C as an inferred cold outlet, distinct from the 48 °C reading.',
+      'At parallel outlets the temperature difference would be −2.5 K. Counterflow end differences 47.5 and 35 K remain positive. Check probes together and measure shell loss independently.',
+    ],
+    excerpt: 'A 52.5 °C cold outlet exceeds the 50 °C hot outlet, so neither arrangement is possible.',
+    diagnosis: 'The two outlet temperatures occur at opposite physical ends in counterflow. Heat transfer depends on temperatures facing one another locally.',
+    revision: 'Pair 52.5 °C with 100 °C and 15 °C with 50 °C. These differences permit counterflow, subject to enough conductance.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The machine boundary gives heating COP 4.5 and evaporator input 7.0 kW. Close its balance with 2.0 kW of compressor work.',
+      'Including the fan gives 9/2.4 = 3.75 useful heating per electrical input. The 300 K and 270 K reservoirs permit a reversible heating COP of 10.',
+      'With a 250 K source the ceiling falls to 6. The minimum ideal work for 9 kW rises to 1.5 kW. Check the machine map before assuming unchanged compressor demand.',
+    ],
+    excerpt: 'I credited the fan’s 0.40 kW as extra space heat because all of its electricity becomes heat.',
+    diagnosis: 'The stated fan dissipation occurs outside the useful space. Its location determines which output receives the credit.',
+    revision: 'Include 0.40 kW in electrical input and external rejection. Only 9 kW enters the heated reservoir.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'The stream gains 0.300 kW/K while the reported heat imports 0.375 kW/K. Generation of −0.075 kW/K flags an inconsistent record.',
+      'For rejection L in kW at 300 K use −0.075 + L/300 ≥ 0. The lower bound is 22.5 kW.',
+      'At L = 36 kW the generation is 0.045 kW/K and destruction 13.5 kW. Reconcile the remaining 114 kW of net heat with shaft and stream energy.',
+    ],
+    excerpt: 'I set rejection to 22.5 kW because every steady entropy balance must give zero generation.',
+    diagnosis: 'Steady operation fixes the stored entropy. Irreversibility can still generate entropy that leaves through the boundary.',
+    revision: 'Treat 22.5 kW as the zero-generation limit. The independent 36 kW record satisfies the inequality with positive internal generation.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Multiply the two enthalpy rises by 0.40 kg/s to recover 60 and 76 kW. Ideal over actual gives compressor efficiency 0.7895.',
+      'Motor efficiency is 76/84 = 0.9048. Its product with compressor efficiency gives 60/84 = 0.7143 for ideal task per electrical input.',
+      'Separate the 8 kW motor difference from 16 kW extra shaft work. At the adiabatic compressor the latter raises discharge enthalpy.',
+    ],
+    excerpt: 'I assigned the entire 24 kW shortfall to compressor casing heat.',
+    diagnosis: 'Only 76 kW crosses the shaft, and the compressor model excludes heat leakage. The difference from ideal compression remains in the stream.',
+    revision: 'Balance the motor first. Then compare the measured and ideal specific rises, whose 40 kJ/kg difference at this flow accounts for 16 kW.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The isentropic pressure relation gives a^3.5, or about 11.31 and 46.77 for the two settings.',
+      'For a = 2, T₂ and T₄ are both 600 K, with 1200 kW heat, 600 kW net and 50% efficiency. For a = 3 use 900 and 400 K, 600 kW heat, 400 kW net and 66.7%.',
+      'Choose 2 for maximum power and 3 for the lower heat cost of 1.50 kJ per kJ work. Verify pressure capability and actual component efficiencies.',
+    ],
+    excerpt: 'The more efficient cycle should deliver more shaft power at the same flow.',
+    diagnosis: 'Efficiency is a fraction of heat input. The more efficient setting also accepts only half as much heat at this flow.',
+    revision: 'Compare turbine output minus compressor demand in each cycle. The higher pressure requirement reduces net work per kilogram from 300 to 200 kJ/kg.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The valve preserves enthalpy. Baseline 150 kJ/kg cooling needs 0.100 kg/s and 4.50 kW. Modified 165 kJ/kg needs 0.09091 kg/s and 4.545 kW.',
+      'Condenser duties are 19.50 and 19.545 kW. COP falls from 3.333 to 3.300 because compression work per kilogram grows proportionally faster.',
+      'The roughly 45 W shaft difference calls for uncertainty estimates. Check phase states, compressor operating points, heat-transfer approaches and electrical auxiliaries.',
+    ],
+    excerpt: 'The modified refrigerant flow is lower, so the compressor uses less power.',
+    diagnosis: 'Compressor power depends on both flow and specific work. The work rises from 45 to 50 kJ/kg.',
+    revision: 'Hold cooling duty at 15 kW while recalculating each mass flow. Multiplying by the new work per kilogram gives slightly higher power despite the smaller flow.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Rejection rises from 2000 to 4250 kW. Electrical yield stays 35%, while useful energy fraction falls from 80% to 57.5%.',
+      'The first shift generates 8.826 kW/K. Multiplying by 300 K gives 2647.7 kW destroyed, matching 7272.7 kW input exergy less 4625 kW useful exergy.',
+      'Second-shift useful exergy is 4062.5 kW and destruction 3210.2 kW. Compare separate production at matched power, timed heat demand and temperature, with consistent auxiliary accounting.',
+    ],
+    excerpt: 'Diverting 2250 kW of process heat destroys 2250 kW of work potential.',
+    diagnosis: 'Heat at 400 K has limited work potential in a 300 K environment. Its energy and its maximum reversible work differ.',
+    revision: 'Multiply 2250 kW by 1 − 300/400. The lost useful work potential is 562.5 kW, matching the increase in exergy destruction.',
+  },
+]

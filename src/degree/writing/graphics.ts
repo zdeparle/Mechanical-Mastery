@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Locate the 30 N load, supports, lens and a named keep-out in matched views. Distinguish your layout choices from the required 90 × 60 mm footprint.',
+      'Label the front-view moment 1.20 N·m clockwise. The lens budget leaves 0.096 mm or 0.0006 rad of pitch. Predicting pitch needs the spatial load line, restraints and rotational compliance.',
+      'Compare settled loaded and unloaded lens heights at one locked station against a fixed reference. Name an unanswered question about acceleration or vibration.',
+    ],
+    excerpt: 'I divided 1.20 N·m by 0.0006 rad to specify the minimum pitch stiffness.',
+    diagnosis: 'Those quantities refer to different axes. The rightward offset gives a moment normal to the front view, while pitch is about the left-to-right axis.',
+    revision: 'Keep the angular allowance. Obtain the fore-aft load offset and any coupling between rotations before relating the applied moment to lens drop.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Align the top view above the front and the right view to its right. Follow the point (70, 40, 22) mm across all three projections. Distinguish hidden edges from the axis.',
+      'The rear step reaches z = 22 mm. Front bore limits are x = 15 and 25 mm. Side limits are y = 7 and 17 mm, leaving 8 mm to the step.',
+      'For the blind version show a hidden floor at z = 4 mm in both elevations and the same plan circle. Call out the 6 mm depth.',
+    ],
+    excerpt: 'The bore center is at y = 12 and the step at y = 25. The gap is 13 mm.',
+    diagnosis: 'That measures from the centerline. The hole removes material another 5 mm toward the step.',
+    revision: 'Locate the rear tangent at y = 17 mm in plan. Project it to the right view and measure 25 − 17 = 8 mm of solid material.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The plan cut passes through y = 15 mm. Its arrows establish viewing direction. Hatch the plate around a 12 mm seat above a 6 mm passage and trace the head separately.',
+      'The radial gap is 1 mm, projection −0.5 mm and shoulder thickness 5 mm. Your section removes 84 + 30 mm² from 600 mm², leaving 486 mm².',
+      'A 0.5 mm washer brings the head flush. Check a possible seating interference such as the under-head fillet against the recess edge.',
+    ],
+    excerpt: 'I subtracted the full 6 × 12 hole and then the 12 × 7 counterbore.',
+    diagnosis: 'The upper 7 mm of the through hole occupies space already counted in the counterbore.',
+    revision: 'Split the section at the shoulder. Remove the recess over 7 mm and only the narrow passage over the final 5 mm. This restores the 42 mm² counted twice.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Trace cavity minus slider minus strip on the bearing faces. The nominal 0.20 mm gap can vary from 0.05 to 0.35 mm.',
+      'Write both extreme inequalities with the same strip nominal. They meet at exactly 1.95 mm, leaving no room to shift the nominal.',
+      'One proposal, 1.95 ± 0.02 mm, gives gaps 0.12–0.38 mm. Identify how the process and gauge would demonstrate the tighter thickness.',
+    ],
+    excerpt: 'Reducing the strip to 1.94 mm fixes the tight assembly and gives me extra margin.',
+    diagnosis: 'A thinner strip raises both ends of the gap interval. The loosest assembly now reaches 0.41 mm.',
+    revision: 'Center the gap at 0.25 mm first. To reserve 0.02 mm at each extreme, reduce the sum of half-tolerances from 0.15 to 0.13 mm.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'A noncollinear base triangle arrests vertical motion and both tilts. Two fence normals constrain lateral shift and yaw. One end stop fixes longitudinal shift. Place the downward seating load inside the triangle.',
+      'Project the angular error to the hole. A 60 mm baseline gives 0.030 mm, while 90 mm gives 0.020 mm against 0.025 mm allowed.',
+      'Record lift-and-reseat trials with verified contacts. Explain how weighting a free face in a fit can rotate the reported coordinate frame.',
+    ],
+    excerpt: 'The pads differ by only 0.018 mm, below the hole’s 0.025 mm allowance.',
+    diagnosis: 'The mismatch tilts the locating line. Error at the hole grows with distance from the fixed contact.',
+    revision: 'For 60 mm separation the hole lies 100/60 times the baseline away. Use 90 mm so the projected shift stays within the allocation.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Identify near and far walls. Cold diametral clearance spans 16–46 µm. Applying each expansion factor to its limiting diameter gives 10.0896 to 40.1017 µm warm.',
+      'At 6 µm offset the tight pair gives +2 µm cold and −0.9552 µm warm on the near side. A negative free gap indicates geometric overlap.',
+      'The offset ceiling is 4.0448 µm for a 1 µm wall gap. Verify axis parallelism and form along the engagement before drawing insertion conclusions.',
+    ],
+    excerpt: 'The warm clearance exceeds the 6 µm offset, so the pin still fits.',
+    diagnosis: 'Diametral clearance includes space on both sides. Offset consumes the gap on just one side.',
+    revision: 'The concentric wall gap is 10.0896/2 = 5.0448 µm. Subtract 6 µm on the near side and add it on the far side.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The corner plane predicts 20 µm at (40, 40) and 10 µm at the center. All four corner residuals vanish while the center is +18 µm.',
+      'For every trial plane, its center height equals the mean of its corners. The center residual therefore exceeds at least one corner residual by 18 µm or more. The 15 µm limit fails.',
+      'Show that a corner-only scan would miss the rise entirely. Add interior traces and a check on support or measurement uncertainty.',
+    ],
+    excerpt: 'Moving the fitted plane up 9 µm gives errors of only ±9 µm, so the patch passes.',
+    diagnosis: 'The specified quantity is the full separation between residual extremes. Translating the plane shifts both by the same amount.',
+    revision: 'Take the highest residual minus the lowest. After the shift this is +9 − (−9) = 18 µm, exactly the range before the shift.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The 0.030 mm size departure gives a position zone of Ø0.130 mm. Required diameters grow from 0.050 to 0.140 mm. The exit margin is −0.010 mm.',
+      'The offsets are codirectional, so radius reaches 0.065 mm at 17.78 mm depth. Distinguish this geometric crossing from the unmeasured pin contact. For other directions interpolate both components.',
+      'The same axis needs an ideal diameter of at least 6.040 mm under the modifier. A fixed Ø0.100 mm zone gives no extra position allowance as size grows.',
+    ],
+    excerpt: 'I used the 17.78 mm result to predict exactly where the pin will jam.',
+    diagnosis: 'The zone limits where the bore axis may lie relative to the drawing frame. It contains no information about the mating pin’s size or alignment.',
+    revision: 'Report an exit position failure. Ask for pin geometry, approach alignment and contact evidence before using the reported stop to diagnose interference.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Use width, height, diameter and pitch as inputs. Construct the midline and derive the centers at x = (W ± 50)/2 and y = H/2 in mm.',
+      'Your three center pairs are (15, 20)/(65, 20), (9, 12)/(59, 12) and (8, 15)/(58, 15) mm. Ligaments of 11, 5 and 4 mm pass, pass and fail respectively.',
+      'Allow a 4 mm radius plus 5 mm of material at each edge. W ≥ 68 mm and H ≥ 18 mm. Explain how a width edit propagates to both centers.',
+    ],
+    excerpt: 'A 66 mm plate leaves the first hole 8 mm from the edge, comfortably over 5 mm.',
+    diagnosis: 'Eight millimetres locates the center. The nearest boundary lies one radius closer to the edge.',
+    revision: 'Subtract 4 mm to find a 4 mm ligament. Centering means the opposite side fails by the same amount.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Reference both passages through the full thickness and place the pocket floor 3 mm above the underside. The two sections should show depths of 5 and 9 mm.',
+      'Use V = (3200 − 32π)t − 400(t − 3) in mm³. Volumes 22,795.75 and 33,593.63 mm³ weigh 61.55 and 90.70 g. A 4 mm perforated layer excluding the pocket adds 10,797.88 mm³.',
+      'Explain which material an internal corner radius would leave behind compared with the ideal square pocket.',
+    ],
+    excerpt: 'I preserved the 5 mm pocket depth when rebuilding the plate at 12 mm.',
+    diagnosis: 'The controlled dimension is the remaining floor. A fixed depth would leave 7 mm under the pocket in the thicker version.',
+    revision: 'Reference the cut to the underside offset. The additional 4 mm above the pocket must remain empty, removing 1,600 mm³ from your thicker version.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'A shared axis and an axial seat leave one rotation. Mark −45°, +60° and the intermediate 0° pose.',
+      'The wall gap is 86 − L cos θ in mm. The maximum allowed L is 83 mm. For L = 86 mm, endpoint gaps 25.19 and 43 mm conceal zero clearance at 0°.',
+      'Insertion needs 43 mm against 40 mm available. Distinguish installing the pin before the cover from providing later access through a service opening or revised pin path.',
+    ],
+    excerpt: 'The two travel stops each have more than 20 mm of room, so any intermediate angle clears too.',
+    diagnosis: 'The horizontal reach is largest where the arm points directly at the barrier. That pose lies inside the travel interval.',
+    revision: 'At zero angle the pad’s right edge reaches 15 + 86 + 9 = 110 mm. Shorten the arm by at least 3 mm for the required gap.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Revision A gives 0.09–0.23 mm of total width clearance. Draft B gives 0.03–0.17 mm. At the stated tolerances the nominal slot must lie in [12.13, 12.17] mm.',
+      'Connect the B purchase request to the released A instruction and gauge limits. Flag the 0.03 mm shortfall and name the authorization needed before ordering.',
+      'Trace the 40 A plates to applicable records and inspections. A key change reopens the width stack. A datum change also reopens alignment and fixture checks.',
+    ],
+    excerpt: 'The gauge sheet includes 12.12 mm, which appears on both revisions. We can order either one.',
+    diagnosis: 'A shared acceptable size does not make the tolerance ranges interchangeable. Draft B permits much smaller slots and lacks change approval.',
+    revision: 'Hold the order. At 12.06 mm against a 12.03 mm key, B leaves only 0.03 mm. Resolve the revision and align the request, gauge and instructions.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Record the instrument, temperature, marked sections and directions, including reseating. Sampled two-point sizes cannot establish axis straightness or a full mating envelope.',
+      'Subtract 0.003 mm and expand the combined uncertainty to ±0.005 mm. The three intervals are [7.982, 7.992], [7.988, 7.998] and [7.992, 8.002] mm. Hold the pin for the unresolved last station.',
+      'Even perfect repetition leaves ±0.003 mm from the reference. At the fixed last mean of 7.997 mm any remaining repeatability variance pushes the upper endpoint above 8.000 mm.',
+    ],
+    excerpt: 'I pooled all three station means to make the final uncertainty smaller.',
+    diagnosis: 'The stations describe different sections of the part. Pooling them hides a local oversize risk and changes the quantity under inspection.',
+    revision: 'Retain each corrected mean and interval. Improve the reference or method at the last station and repeat under controlled conditions before making a disposition.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Identify the underside, front fence and left stop in order. Connect both plate views, the bore section and separate sweep to a parts list, revision, inspection order and unresolved attachment details.',
+      'The tight pin leaves 0.010 mm. Changing position to Ø0.050 mm yields 0.015 mm. The wall gap falls to 2 mm at 0°. A 55 mm arm restores 3 mm.',
+      'Keep the changes proposed and the static decision open. Use one external reference and locked station before and after 30 N, accepting only a settled drop whose upper decision limit is ≤0.12 mm. Reopen clearance and load checks for a longer lens.',
+    ],
+    excerpt: 'Both clearance changes fit on the drawing. That completes the camera release.',
+    diagnosis: 'Dimensional checks do not establish compliance under load. Material, joint behavior and lens leverage still matter.',
+    revision: 'Record the new geometry for verification. Require controlled as-built dimensions and a traceable loaded-minus-unloaded lens measurement before closing the static requirement.',
+  },
+]

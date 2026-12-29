@@ -16,6 +16,7 @@ export default {
       hint:'Measure time in fractions of the window. Which factor gets simpler when differentiated?',
       solution:[
         {text:'Write x as elapsed time divided by T. One unit of x spans three seconds.',math:String.raw`J=(12\,\mathrm{N\,s})\int_0^1 x\cos(\pi x/2)\,dx`},
+        {text:'Choose the ramp as the factor to differentiate so that it becomes one. Integrating the cosine introduces 2/π from the phase scale. Integration by parts leaves only a sine integral.',math:String.raw`\int_0^1x\cos\frac{\pi x}{2}\,dx=\left[\frac{2x}{\pi}\sin\frac{\pi x}{2}\right]_0^1-\frac2\pi\int_0^1\sin\frac{\pi x}{2}\,dx`},
         {text:'Differentiate the ramp and integrate the cosine. The cosine in the second term contributes at the lower limit.',math:String.raw`\left[\frac{2x}{\pi}\sin\frac{\pi x}{2}+\frac4{\pi^2}\cos\frac{\pi x}{2}\right]_0^1=\frac2\pi-\frac4{\pi^2}`},
         {text:'Scale by force and time to recover the impulse.',math:String.raw`J=12\left(\frac2\pi-\frac4{\pi^2}\right)\,\mathrm{N\,s}\approx2.776\,\mathrm{N\,s}`},
       ],
@@ -33,6 +34,7 @@ export default {
       hint:'Replace the cosine squared by one minus the sine squared. Average each remaining even power over a cycle.',
       solution:[
         {text:'After substitution the two means have powers four and six.',math:String.raw`\frac{\overline P}{64\,\mathrm W}=\langle\sin^4\theta\rangle-\langle\sin^6\theta\rangle`},
+        {text:'Write c for cos(2θ). After expanding the powers, terms in c and c³ vanish on averaging. The constant terms and the c² terms survive, with the latter carrying a factor of one half.',math:String.raw`\left\langle\frac{(1-c)^2}{4}\right\rangle=\frac{1+1/2}{4},\qquad\left\langle\frac{(1-c)^3}{8}\right\rangle=\frac{1+3/2}{8}`},
         {text:'In the half-angle identity, the cosine and its cube average to zero over a turn. The cosine squared averages to one half.',math:String.raw`\sin^2\theta=\frac{1-\cos2\theta}{2},\qquad\langle\sin^4\theta\rangle=\frac38,\quad\langle\sin^6\theta\rangle=\frac5{16}`},
         {text:'Subtract the means before restoring the power scale.',math:String.raw`\overline P=(64\,\mathrm W)\left(\frac{6-5}{16}\right)=4\,\mathrm W`},
       ],
@@ -49,6 +51,7 @@ export default {
       ],
       hint:'Choose an angle whose sine is x/3. Set the angular limits before doing the integration.',
       solution:[
+        {text:'Scale x by the radius 3 before taking the inverse sine. This sends the upper limit to π/6. The positive square root initially gives an absolute value, which the chosen angle range resolves.',math:String.raw`u=\arcsin(x/3),\quad dx=3\cos u\,du,\quad\sqrt{9-x^2}=3|\cos u|`},
         {text:'On this interval the cosine stays positive. The differential cancels the radical.',math:String.raw`x=3\sin u,\qquad I=9\int_0^{\pi/6}\sin^2 u\,du`},
         {text:'The doubled angle at the upper endpoint is π/3.',math:String.raw`I=9\left[\frac u2-\frac{\sin2u}{4}\right]_0^{\pi/6}=\frac{3\pi}{4}-\frac{9\sqrt3}{8}`},
       ],
@@ -101,6 +104,7 @@ export default {
       hint:'At a fixed x, measure from the rotation axis to each edge. Which edge traces the outer rim?',
       solution:[
         {text:'For interior x, the line lies below the square root. The outer radius reaches the line.',math:String.raw`R=3-x,\qquad r=3-\sqrt{x}`},
+        {text:'A vertical slice sweeps an annulus. Its hole is the empty space between the rotation axis and the nearer curve. Subtract the two disk areas before simplifying.',math:String.raw`dV=\pi[(3-x)^2-(3-\sqrt x)^2]\,dx`},
         {text:'Integrate the difference of disk areas. The constant terms cancel.',math:String.raw`V=\pi\int_0^1(6\sqrt{x}-7x+x^2)\,dx`},
         {text:'Evaluate all three terms with the same horizontal limits.',math:String.raw`V=\pi\left(4-\frac72+\frac13\right)=\frac{5\pi}{6}\,\mathrm{m^3}`},
       ],
@@ -151,6 +155,7 @@ export default {
       ],
       hint:'Write both powers of x + 1. Multiplying through by the denominator lets you evaluate at −1 and −2.',
       solution:[
+        {text:'Clear the denominator using one term for each power of the repeated factor. Substituting −1 and −2 into this polynomial identity isolates B and C even though the original fraction is undefined there.',math:String.raw`3x+5=A(x+1)(x+2)+B(x+2)+C(x+1)^2`},
         {text:'The double-pole coefficient is 2. The coefficient at the pole −2 is −1. Matching the quadratic terms gives the last coefficient.',math:String.raw`\frac{3x+5}{(x+1)^2(x+2)}=\frac1{x+1}+\frac2{(x+1)^2}-\frac1{x+2}`},
         {text:'The middle term integrates to a reciprocal. Combine the other terms as a log ratio.',math:String.raw`A=\left[\ln\frac{x+1}{x+2}-\frac2{x+1}\right]_0^1=1+\ln\frac43`},
       ],

@@ -15,6 +15,7 @@ export default {
       hint:'First compute the full-stream mean. Within each route, add its own variance to the squared distance of its mean from the overall mean.',
       solution:[
         {text:'The overall mean follows from the route proportions.',math:String.raw`\mu=0.70(20)+0.30(30)=23\ \mathrm s`},
+        {text:'Write a lift’s deviation as scatter around its own route mean plus that route’s offset from 23 s. Within each route the scatter averages to zero, so the cross term drops out.',math:String.raw`E[(X-23)^2\mid j]=\sigma_j^2+(\mu_j-23)^2`},
         {text:'Decompose mean squared deviation into within-route variation and route offsets.',math:String.raw`\sigma^2=0.70(2^2+3^2)+0.30(3^2+7^2)=26.5\ \mathrm{s^2}`},
         {text:'Take the square root to return to seconds.',math:String.raw`\sigma=\sqrt{26.5}=5.1478\ \mathrm s`},
       ],
@@ -172,6 +173,7 @@ export default {
       ],
       hint:'Use the correction appropriate for a population variance defined with denominator N. Sampling every unit would give zero error.',
       solution:[
+        {text:'Imagine drawing all 100 in random order. Their sum is fixed, so its covariance with the first draw is zero. The first variance is offset by 99 equal covariances.',math:String.raw`0=\sigma^2+99\operatorname{Cov}(X_1,X_2),\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2+35\operatorname{Cov}(X_1,X_2)}{36}`},
         {text:'The independent-draw standard error would be 12/√36 = 2 h. Without replacement the sample observations have negative covariance.',math:String.raw`\operatorname{Var}(\bar X)=\frac{12^2}{36}\frac{100-36}{100-1}`},
         {text:'Take the square root on the time scale.',math:String.raw`\operatorname{SE}(\bar X)=2\sqrt{64/99}=1.6081\ \mathrm h`},
       ],

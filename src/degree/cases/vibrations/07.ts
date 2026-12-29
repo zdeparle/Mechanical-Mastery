@@ -30,7 +30,7 @@ export default {
         [
           ['Both requirements pass on the table-mounted reading.', 'That probe directly observes travel, while absolute motion includes table displacement.'],
           ['The mount exceeds its travel limit while the housing stays inside the absolute limit.', 'The larger reading belongs to the absolute probe and the tighter limit belongs to that same quantity.'],
-          ['The travel margin is positive, but the absolute housing limit is exceeded.', 'The respective peaks are about 0.227 and 0.404 mm. The absolute limit is 0.390 mm.'],
+          ['Travel passes while absolute housing motion exceeds the limit.', 'The respective peaks are about 0.227 and 0.404 mm. The absolute limit is 0.390 mm.'],
         ], 2,
         'Pair each acceptance limit with its own reference frame.', [
           t('The linear spring and damper deform with the relative motion. The travel margin is approximately 0.523 mm.'),
@@ -57,7 +57,7 @@ export default {
         ]),
       decide('Can a permitted relocation guarantee both requirements for every phase?',
         [
-          ['No. Even a perfectly balanced rotor leaves excessive absolute motion from the table alone.', 'For arbitrary phase the worst absolute motion cannot be smaller than the base-only response.'],
+          ['No. The table alone exceeds the absolute motion limit.', 'For arbitrary phase the worst absolute motion cannot be smaller than the base-only response.'],
           ['Yes. Perfect balance removes all harmonic motion from the housing.', 'It removes the rotating force. The spring and damper still transmit table motion.'],
           ['Yes. Tune the residual unbalance to cancel the table at the original phase.', 'A favorable cancellation at one restart does not control the others.'],
         ], 0,

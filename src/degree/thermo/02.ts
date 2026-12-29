@@ -13,12 +13,12 @@ export default {
       t('The saturation table lists endpoint properties. Subscript f denotes saturated liquid, g saturated vapor and fg the difference g minus f. Pressure and temperature at saturation cannot tell you how much of either phase is present.')),
     s('Use a mass fraction to combine properties',
       t('Quality x is the mass of vapor divided by the total mass of the liquid and vapor. To find the volume, multiply each mass by its own specific volume and add. Divide that total by mass to get the mixture relation.',String.raw`x=\frac{m_g}{m_f+m_g},\qquad v=(1-x)v_f+xv_g=v_f+xv_{fg}`),
-      t('The same mass weighting works for specific internal energy u, enthalpy h and entropy s. For density, first find mixture specific volume and invert. A mass-weighted average of the two densities would give the wrong volume.'),
+      t('The same mass weighting works for specific internal energy u, enthalpy h and entropy s. For example, total enthalpy is liquid mass times hf plus vapor mass times hg. Divide by total mass and solve for quality to get x = (h − hf)/(hg − hf). For density, first find mixture specific volume and invert. A mass-weighted average of the two densities would give the wrong volume.'),
       t('Vapor occupies the fraction xvg/v of the total volume. When vapor is far less dense than liquid, even a small x can fill most of a vessel. A sight glass gives geometric information that needs interpretation before it becomes a mass measurement.')),
     s('Keep the interpolation inside the right region',
       t('If a table brackets a single-phase state in temperature at a fixed pressure, estimate a property y from the fraction of the interval traversed. Hold the other coordinate fixed and carry units on each column.',String.raw`y\simeq y_a+\frac{T-T_a}{T_b-T_a}(y_b-y_a)`),
       t('For two off-grid coordinates, interpolate along rows and then between the results only when the selected rectangle lies within the same smooth region. A line joining subcooled liquid to superheated vapor can skip the latent change entirely.'),
-      t('An inferred quality outside zero to one is a diagnostic. Revisit phase, units, table reference and measurement error. Near the critical point the two endpoint values approach one another, making a quality inversion especially sensitive to small errors.'))
+      t('An inferred quality outside zero to one is a diagnostic. Revisit phase, units, table reference and measurement error. If specific volume has an uncertainty Δv and the table values are exact, the corresponding quality uncertainty is Δv/(vg − vf). Near the critical point the denominator shrinks. At the critical point there are no distinct liquid and vapor endpoints to invert.'))
   ],
   worked:[
     ex('Interpret a nearly full sight glass','At 100 kPa use rounded water values Tsat = 99.61 °C, vf = 0.001043 m³/kg and vg = 1.694 m³/kg. A tank contains 1.00 kg at saturation with x = 0.010. What fraction of the volume is vapor?',[
@@ -26,7 +26,7 @@ export default {
       t('Divide the first volume by their sum to get 0.9425. About 94% of the volume holds only 1% of the mass.')],
       'Both phase volumes must be positive and sum to the total.'),
     ex('Read the enthalpy column','For saturated water at 100 kPa take hf = 417.5 kJ/kg and hg = 2675.0 kJ/kg. Find mixture enthalpy at x = 0.40.',[
-      t('The difference hfg is 2257.5 kJ/kg. Add the fraction already vaporized to the saturated-liquid baseline.'),
+      t('The difference hfg is 2257.5 kJ/kg. Multiply the enthalpy difference by the vapor mass fraction. Add that enthalpy increment to the saturated-liquid baseline.'),
       t('The result is 417.5 + 0.40 × 2257.5 = 1320.5 kJ/kg.')],
       'At x = 1 the expression recovers hg. Multiplying x by hg alone would omit the liquid contribution.'),
     ex('Reject an impossible quality','At a fixed pressure a table gives vf = 0.001 and vg = 0.800 m³/kg. A sample has v = 0.900 m³/kg. Can it be represented as a saturated mixture?',[
@@ -53,6 +53,6 @@ export default {
     ['Use the scale to find quality and the mass of each phase.','Predict the liquid volume fraction and compare it with the reported percentage.','Find total enthalpy and explain why the volume reading alone would give a poor mass weighting.'],
     [t('The overall v is 0.170 m³/kg. Quality is (0.170 − 0.001043)/(1.694 − 0.001043) ≈ 0.09980. This gives about 0.1996 kg vapor and 1.8004 kg liquid.'),
      t('Liquid occupies roughly 1.8004 × 0.001043 = 0.001878 m³. That is 0.552% of the total, consistent with the displayed 0.55% after rounding.'),
-     t('Total enthalpy is 2[417.5 + x(2257.5)] ≈ 1286 kJ. Weighting by visible volume would assign nearly all mass to the vapor and greatly overstate enthalpy.')]),
+     t('Total enthalpy is 2[417.5 + x(2257.5)] ≈ 1286 kJ. The sensor can still supply a mass check. Its indicated liquid volume is 0.0055(0.340) = 0.00187 m³. Dividing by vf gives about 1.79 kg of liquid. Using 0.55% directly as the liquid mass fraction would instead assign almost all the mass to vapor and greatly overstate enthalpy.')]),
   readings:[reading("Engineering thermodynamics · 2.3 Phase diagrams","https://pressbooks.bccampus.ca/thermo1/chapter/phase-diagrams/",'Follow the constant-pressure heating path across the saturation dome.'),reading("Engineering thermodynamics · 2.4 Thermodynamic tables","https://pressbooks.bccampus.ca/thermo1/chapter/thermodynamic-tables/",'Locate the saturated-liquid, difference and saturated-vapor columns.'),reading("Engineering thermodynamics · Appendix A: Thermodynamic Properties of Water","https://pressbooks.bccampus.ca/thermo1/back-matter/thermodynamic-properties-of-water/",'Find the row at 100 kPa and repeat the sight-glass calculation with its precision.')]
 } satisfies Week

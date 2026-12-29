@@ -15,13 +15,13 @@ export default {
       ]},
     {title:'Compare stress at the same station',steps:[
         {text:'Construct both bending moment diagrams. At each x combine the two perpendicular bending moments into a resultant. Their individual maxima can occur at different positions. Adding the maxima as if they acted at one cut can invent a load state.',math:String.raw`M_b(x)=\sqrt{M_y(x)^2+M_z(x)^2}`},
-        {text:'For a solid circular shaft the extreme fiber can be found by rotating the section coordinates into the resultant bending plane. The outer shear comes from the internal torque T at that cut. These are nominal stresses away from shoulders and keyways.',math:String.raw`\sigma_b=\frac{32M_b}{\pi d^3},\qquad \tau=\frac{16T}{\pi d^3}`},
+        {text:'For a solid circular shaft the extreme fiber can be found by rotating the section coordinates into the resultant bending plane. The torsional shear at the outside radius comes from the internal torque T at that cut. The formulas here cover bending and torsion only. A transverse force can produce additional shear. These are nominal stresses away from shoulders and keyways.',math:String.raw`\sigma_b=\frac{32M_b}{\pi d^3},\qquad \tau=\frac{16T}{\pi d^3}`},
         {text:'A gear applying torque at one station and an output coupling removing it at another leave a torque-carrying interval between them. An ideal bearing on that interval does not absorb the drive torque. Check both sides of a gear station where the internal torque changes.'},
       ]},
     {title:'Check the displacement that changes mesh geometry',steps:[
         {text:'A gear carried by a flexible shaft can move laterally relative to its mate, tilt its axis and rotate elastically relative to a sensor or coupling. These are distinct observables. For a transverse point load P at an interior station with b = L − a on a uniform simply supported shaft, the displacement magnitude at the load and total local slope magnitude are',math:String.raw`\delta_a=\frac{Pa^2b^2}{3EIL},\qquad |\theta_a|=\frac{Pab|a-b|}{3EIL}`},
         {text:'For one load and equal bending stiffness about both transverse axes, P can be the transverse resultant. For multiple stations, superpose signed deflection and slope components in each plane first. A centered load gives zero local slope by symmetry but can still move the center substantially.'},
-        {text:'Torsional lag follows a different integral. Both bending and torsion vary with the fourth power of diameter for a uniform round section. Local stresses vary with the third power.',math:String.raw`\Delta\phi=\int\frac{T(x)}{GJ(x)}\,dx,\qquad I=\frac{\pi d^4}{64},\qquad J=2I`},
+        {text:'Torsional lag follows a different integral. For a solid uniform round shaft, bending and torsional stiffness both scale as d⁴. At fixed load and span the gear displacement, slope and twist therefore scale as 1/d⁴. Nominal outer bending and torsional stresses scale as 1/d³.',math:String.raw`\Delta\phi=\int\frac{T(x)}{GJ(x)}\,dx,\qquad I=\frac{\pi d^4}{64},\qquad J=2I`},
         {text:'A real mesh responds to relative movement of both gears and housings. Bearing flexibility, support movement and shaft steps may matter more than a small change in nominal diameter.'},
       ]},
   ],
@@ -65,7 +65,7 @@ export default {
       ],check:'A gear aligned in angle can still experience a center-distance change due to this displacement.'},
     {kind:'number',label:'Required diameter',unit:'mm',value:30,abs:0.02,slips:[
         {value:58.59375,feedback:'This uses a first power of the deflection ratio. The circular bending inertia scales with diameter to the fourth.'},
-      ],prompt:'A straight uniform 24 mm shaft deflects 0.48828125 mm at a gear. With the same material, span and load, what uniform diameter reduces the calculated deflection to 0.200 mm?',hint:'Deflection is inversely proportional to d⁴. Solve the diameter ratio using a fourth root.',
+      ],prompt:'A uniform solid circular shaft of diameter 24 mm deflects 0.48828125 mm at a gear under a prescribed transverse force. Use small-deflection beam bending with rigid supports. With the same material, geometry apart from diameter, and load, what uniform diameter reduces the calculated deflection to 0.200 mm?',hint:'Deflection is inversely proportional to d⁴. Solve the diameter ratio using a fourth root.',
       solution:[
         {text:'The old-to-new displacement ratio is 2.44140625.'},
         {text:'Its fourth root is 1.25. The required diameter is 1.25(24) = 30.0 mm.'},
@@ -76,7 +76,7 @@ export default {
     review:[
         {text:'Transverse resultant is 1500 N. The bearing vectors are (−540, +720) and (−360, +480) N. Gear moment magnitude is 1500(180)(270)/450 = 162000 N·mm. Only the final 270 mm transmits the 72 N·m.'},
         {text:'For diameters 25, 30 and 35 mm the respective bending stresses are 105.61, 61.12 and 38.49 MPa. Nominal torsional shear magnitudes are 23.47, 13.58 and 8.55 MPa on the transmitting side.'},
-        {text:'The displacements are about 0.68434, 0.330024 and 0.17814 mm. Slope magnitudes are 1.267, 0.611 and 0.330 mrad. Lags are 0.3724°, 0.1796° and 0.0969°.'},
+        {text:'Using N and mm, evaluate I = πd⁴/64 and E = 200,000 N/mm². At d = 30 mm, I ≈ 39,760.78 mm⁴ and the load-point displacement is about 0.33002369 mm. The three displacements are about 0.68434, 0.330024 and 0.17814 mm. Slope magnitudes are 1.267, 0.611 and 0.330 mrad. Lags are 0.3724°, 0.1796° and 0.0969°.'},
         {text:'Only 35 mm meets every stated bound. The 30 mm result exceeds the idealized displacement bound by about 0.000024 mm, smaller than the displayed precision in a three-decimal table. Real material variation, bearing compliance and relative motion of the mating gear could easily dominate this difference.'},
       ]},
   readings:[

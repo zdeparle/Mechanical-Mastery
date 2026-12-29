@@ -26,7 +26,7 @@ export default {
           text: 'For trial intercept a and slope b, minimize the sum of squared vertical residuals eᵢ = yᵢ − a − bxᵢ. Setting the derivative with respect to a to zero forces residuals to sum to zero, so the line passes through the two sample means.',
         },
         {
-          text: 'Substitute a = ȳ − bx̄ and differentiate with respect to b. Define the centered sums below. If Sₓₓ > 0, the fitted slope is Sₓᵧ/Sₓₓ. The slope carries response units per input unit.',
+          text: 'Substitute a = ȳ − bx̄ and differentiate with respect to b. Define the centered sums below. The centered loss is Σ[(yᵢ − ȳ) − b(xᵢ − x̄)]². Its derivative with respect to b is 2bSₓₓ − 2Sₓᵧ. For Sₓₓ > 0 the second derivative is positive, so the fitted slope Sₓᵧ/Sₓₓ minimizes the loss. If all inputs coincide, the data cannot separate an intercept and slope. The slope carries response units per input unit.',
           math: String.raw`S_{xx}=\sum_i(x_i-\bar x)^2,\quad S_{xy}=\sum_i(x_i-\bar x)(y_i-\bar y)`,
         },
         {
@@ -67,7 +67,7 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
       title: 'Choose the right interval for the question',
       steps: [
         {
-          text: 'At a chosen x₀, the predicted response is ŷ₀ = a + bx₀. Its fitted mean uncertainty depends on the distance from the sample center. Define the dimensionless factor h₀ below.',
+          text: 'At a chosen x₀, the predicted response is ŷ₀ = a + bx₀. Its fitted mean uncertainty depends on the distance from the sample center. Write the prediction as ȳ + b(x₀ − x̄). The mean error and slope error are uncorrelated because Σ(xᵢ − x̄) = 0. Their variance contributions are σ²/n and σ²(x₀ − x̄)²/Sₓₓ. Their sum is σ² times the dimensionless factor h₀ below.',
           math: String.raw`h_0=\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}`,
         },
         {
@@ -247,7 +247,7 @@ print(fit([0,1,2], [1,4,7]), fit([2,3,4], [1,4,7]))`,
         text: 'The centered sums are Sₓₓ = 1750 N² and Sₓᵧ = 35 N·V. The fitted signal is 0.100 + 0.020x in V with x in N. Residuals are +0.03, −0.02, −0.01, −0.01, −0.02 and +0.03 V. Their squared sum is 0.0028 V², giving s ≈ 0.02646 V and R² ≈ 0.9960.',
       },
       {
-        text: 'At 25 N the prediction is 0.600 V and h₀ = 1/6. The mean half-width is about 0.02998 V while the individual half-width is about 0.07933 V. The latter exceeds the requirement even under the provisional assumptions.',
+        text: 'At 25 N the prediction is 0.600 V and h₀ = 1/6. The mean half-width is about 0.02998 V while the individual half-width is about 0.07933 V. The implied interval for one future reading is about [0.5207, 0.6793] V. The required band about the prediction is [0.550, 0.650] V. The individual interval exceeds the requirement even under the provisional assumptions.',
       },
       {
         text: 'The high R² does not justify release. Both endpoints have positive residuals and interior points have negative residuals. Randomize repeated load levels, check drift and hysteresis, then test any revised model on fresh readings.',

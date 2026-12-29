@@ -25,7 +25,7 @@ export default {
         [[95.9722543353,'This is vapour crossing the jet section. The subsequent loss of directed kinetic energy changes the equilibrium split.']]),
       decide('How can the separator deliver more vapour than crosses the jet section with no external heater?',[
         ['The jet loses directed kinetic energy, leaving more enthalpy in the slow outlet streams.','Total flow energy is conserved. At the fixed downstream pressure the enthalpy increase changes the equilibrium quality.'],
-        ['An adiabatic separator must preserve the incoming phase masses separately.','Total mass is conserved. A phase can gain or lose mass by evaporation or condensation.'],
+        ['An insulated separator preserves the two phase masses separately.','Total mass is conserved. A phase can gain or lose mass by evaporation or condensation.'],
         ['The separator adds a second flow-work term to the inlet enthalpy.','The pressure-volume work is already included in enthalpy. Adding it twice would invent an input.']
       ],0,'Compare the two control volumes at the same pressure. Which term present at the internal boundary vanishes at both slow outlets?',
         [t('The jet brings 0.720 × 155²/2000 = 8.649 kW as kinetic energy. Dividing by the latent enthalpy predicts about 10.0 g/s of additional vapour.')],
@@ -48,7 +48,7 @@ export default {
         [[13.0289017341,'This assumes zero heat. More heat allows more vapour and therefore fewer droplets.']]),
       decide('Would a thermometer at saturation temperature in the upper line disprove the droplet estimate?',[
         ['Yes, because every droplet would make the line subcooled.','A saturated liquid droplet can coexist with saturated vapour at the same temperature.'],
-        ['No, saturation temperature alone leaves quality unknown.','An independent phase separation or enthalpy measurement is needed to distinguish the phase masses.'],
+        ['No, because saturation temperature leaves quality unknown.','An independent phase separation or enthalpy measurement is needed to distinguish the phase masses.'],
         ['Yes, because the upper meter measures vapour alone.','The instrument reads the total mass routed through the upper line.']
       ],1,'Consider two equilibrium mixtures at the same pressure with slightly different proportions.',
         [t('Both mixtures share the saturation temperature. Even an exact temperature cannot resolve this difference.')],

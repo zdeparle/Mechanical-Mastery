@@ -47,6 +47,7 @@ export default {
       ],
       hint:'Use the chain rule twice. At 90° the first derivative of the square root vanishes while its second derivative remains positive.',
       solution:[
+        {text:'Call the horizontal rod projection h. Differentiate its squared length constraint with respect to angle. At 90° the first derivative of h vanishes. Differentiating once more gives the curvature term.',math:String.raw`hh'=-r^2\sin\theta\cos\theta,\qquad (h')^2+hh''=-r^2\cos(2\theta)`},
         {text:'The rod projection is 40 mm. The derivatives with respect to angle are evaluated with radians.',math:String.raw`x^\prime=-0.030,\quad x^{\prime\prime}=0.030^2/0.040=0.0225\quad(\mathrm m)`},
         {text:'Combine the two terms of the time derivative.',math:String.raw`\ddot x=x^{\prime\prime}\omega^2+x^\prime\alpha=0.0225(20)^2-0.030(80)=6.60\ \mathrm{m/s^2}`},
       ],
@@ -80,6 +81,7 @@ export default {
       hint:'Use tooth counts to split the working center distance. Relate radial and tangential components at the given working angle.',
       solution:[
         {text:'The pinion working radius is one quarter of the center distance.',math:String.raw`r_{w1}=124(24)/(24+72)=31\ \mathrm{mm}`},
+        {text:'The pressure angle is measured from the pitch tangent. Project the same normal tooth force onto radial and tangential directions. Only the latter produces pinion torque.',math:String.raw`F_r=F_n\sin\alpha_w,\quad F_t=F_n\cos\alpha_w,\quad\frac{F_r}{F_t}=\tan\alpha_w`},
         {text:'Solve the component relation and take the moment about the pinion axis.',math:String.raw`|T_1|=r_{w1}\frac{F_r}{\tan\alpha_w}=\frac{0.031(420)}{\tan25^\circ}=27.9215\ \mathrm{N\,m}`},
       ],
       check:'The normal line of action has moment arm 31 cos 25° mm. Using the full normal force of 420/sin 25° N with this shorter arm gives the same torque.',

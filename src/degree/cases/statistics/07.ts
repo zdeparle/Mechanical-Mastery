@@ -19,7 +19,7 @@ export default {
         'The two weighted standard errors are about 0.0272 and 0.0292 kWh. Their independent combination lies between the larger term and their sum.',
         [[.0563378280144,'Adding the standard errors directly would describe perfectly positively correlated errors.'],[.0637651942677,'Each operating weight enters twice when computing a variance.']]),
       decide('Which finding should go into the budget review?',[
-        ['The agreed evidence threshold is met because the estimated mean is under budget.','The estimate alone ignores the margin required by the agreed interval.'],
+        ['The sample mean under budget is sufficient for approval.','The estimate alone ignores the margin required by the agreed interval.'],
         ['The study establishes that the true mean exceeds 1.500 kWh.','The interval includes means on both sides of the spending threshold.'],
         ['The evidence falls short of the agreed condition for supporting the budget.','The upper endpoint is slightly above 1.500 kWh. The study leaves both lower and higher population means plausible.']
       ],2,'Use the stated two-sided multiplier and evaluate the unrounded upper endpoint before printing it.',
@@ -43,7 +43,7 @@ export default {
         [[1.48193842097,'This uses the correct group sizes but omits the shared daily conditions.']]),
       decide('A reviewer says pairing should always improve precision. How does that claim apply here?',[
         ['It holds because both readings are observed on the same day.','A shared day can move both energy readings upward together, increasing the variation of their sum.'],
-        ['Pairing can help a difference while hurting a weighted sum.','A plus sign preserves the covariance term. A subtraction reverses its sign.'],
+        ['Pairing helps the difference but can hurt the weighted sum.','A plus sign preserves the covariance term. A subtraction reverses its sign.'],
         ['Pairing is irrelevant because each route still has 16 observations.','Within-day dependence changes the sampling variance of any weighted combination using both routes.']
       ],1,'Compare the cross terms in the variance of a sum and a difference for the same two route readings.',
         [t('The standard error here is 0.05096 kWh versus 0.03968 kWh for independent groups of the same sizes. The budget evidence again falls short.')],

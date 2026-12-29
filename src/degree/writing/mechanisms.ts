@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Count the carriage and ground among four bodies. Four lower pairs leave one generic freedom. Triangle closure requires 30 ≤ √(x² + 60²) ≤ 210 mm.',
+      'Intersect with the command to get 0 to 201.246 mm. Two elbows exist at each of 0 and 180 mm. No elbow reaches 210 mm.',
+      'At zero the elbow coordinates are (±87.14, 82.5) mm. A signed area distinguishes the branches until tangency, where it vanishes.',
+    ],
+    excerpt: 'I commanded x to the total length of the two links.',
+    diagnosis: 'The carriage stays above the base. At full extension some of the reach still goes toward the 60 mm vertical offset.',
+    revision: 'Subtract 60² from 210² before taking the square root. At this limit the links align and the two possible elbow positions merge.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Both cranks stay strictly inside the 20 to 180 mm closure band. Their required ranges are 90 to 150 and 80 to 160 mm.',
+      'The interior angle spans 58.75° to 112.41° or 51.32° to 125.10°. The corresponding minimum acute angles demand about 365.5 or 400.3 N at 25 N·m.',
+      'Compare the near limit 35.013 mm with the far limit about 39.93 mm. Only 30 mm among the candidates passes. Reserve room for tolerances and verify stroke and clearance.',
+    ],
+    excerpt: 'The rocker reaches an angle above 90°, so it has plenty of leverage in the far pose.',
+    diagnosis: 'The moment arm contains the sine. An angle near 180° offers as little leverage as one near zero.',
+    revision: 'Fold the obtuse endpoint back to its supplement. At 40 mm the far endpoint gives only 54.90°, and the near endpoint is worse at 51.32°.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'At 90° both sliders move at −1.20 m/s. Positions 113.14 and 195.96 mm give positive accelerations 12.73 and 7.35 m/s². Rightward pin forces are 325.46 and 314.70 N.',
+      'Guide reactions +115.07 and +64.24 N differ by 44.2% at this sample. Compare dead-center accelerations (−48, +24) and (−43.2, +28.8) m/s². Search the full cycle for peak load.',
+      'Torques −13.02 and −12.59 N·m absorb about 391 and 378 W. Adding 360 W from the pull gives negative kinetic energy rates. The longer rod adds 80 mm to outer reach.',
+    ],
+    excerpt: 'Positive acceleration means the motor is adding power to the slider.',
+    diagnosis: 'Kinetic energy changes with acceleration projected along velocity. The slider is moving left and slowing while the constant-force element assists that motion.',
+    revision: 'For the short rod, 2 × 12.73 × (−1.20) ≈ −30.55 W. Subtract the 360 W supplied by the pull to obtain motor power near −390.55 W.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Differentiate with respect to normalized travel time first. Multiply the first derivative by hω/β and the second by h(ω/β)². Peaks are 0.4297 m/s and −19.34 m/s².',
+      'Half rise gives 23.785°. Bracket a stationary point between 0.45 and 0.46 of the rise. Its 24.257° peak exceeds the limit.',
+      'At three-quarter rise the axial demand is −1.60 N. Reduce speed below 27.85 rad/s for contact margin and try a 30 mm prime radius for 21.22°. Check the return and curvature separately.',
+    ],
+    excerpt: 'I solved both problems by reducing cam speed.',
+    diagnosis: 'Speed changes inertia. The pressure angle depends on rise per radian and radial distance, which remain fixed.',
+    revision: 'At lower speed compare the unchanged 24.257° peak with the 24° limit. Increase prime radius as a separate intervention and recheck both requirements.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Base radii 28.191 and 56.382 mm and base pitch 8.856 mm stay fixed. Working radii divide spacing in thirds as the angle rises from 20° to 21.664°.',
+      'Tangential load falls from 1200 to 1186.8 N. Separating load rises from 436.8 to 471.4 N. Check both resultants against 36 N·m divided by the pinion base radius.',
+      'Active lengths 14.482, 13.049 and 11.670 mm give ratios 1.635, 1.473 and 1.318 in spacing order. Keep 90.5 mm for further backlash and tolerance checks.',
+    ],
+    excerpt: 'The larger spacing preserves the tooth count ratio, so the same number of pairs share the load.',
+    diagnosis: 'Speed ratio follows tooth count. Contact overlap depends on how much of the fixed line of action remains available between the tip limits.',
+    revision: 'At 91 mm divide 11.670 by 8.856. A ratio near 1.318 still permits continuous ideal meshing but misses the project minimum of 1.40.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The planet has 24 teeth. The carrier runs at +300 rpm. Planet spin relative to it is −1500 rpm and absolute spin is −1200 rpm.',
+      'Sun, ring and carrier torques on the train are +8, +24 and −32 N·m. Their powers +1508, −503 and −1005 W sum to zero within rounding.',
+      'Fixing the ring raises carrier speed to 450 rpm. The carrier takes all 1508 W while the housing supplies a stationary 24 N·m reaction.',
+    ],
+    excerpt: 'The ring receives positive torque, so it supplies power like the sun.',
+    diagnosis: 'A signed torque does not tell you the energy direction without the signed angular velocity at the same port.',
+    revision: 'At −200 rpm, +24 N·m gives about −503 W into the train. At zero rpm the identical moment transfers zero power.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Minimum effective widths are 18.75 and 16.67 mm at the roots and about 20.75 mm in contact. At full coverage choose 24 mm.',
+      'At 80% coverage the 24 mm face offers 19.2 mm, enough for both roots but giving about 676 MPa contact pressure. The 30 mm face retains 24 mm.',
+      'Use factored tangential load 1800 N for tooth bending and normal load about 1916 N for contact. The two limits describe different stress fields.',
+    ],
+    excerpt: 'At 80% coverage I multiplied peak contact pressure by 1.25.',
+    diagnosis: 'That factor applies to root stress in this model. Line-contact pressure varies with the square root of load per effective width.',
+    revision: 'Multiply 604.3 MPa by √(1/0.8) to obtain about 675.6 MPa. The pressure still fails, but the extent of the miss is smaller.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The lead tangent is 0.1061. Raising takes 4.047 N·m and about 127 W at 300 rpm. Compare 1800 N times 0.030 m/s with input for 42.47% efficiency.',
+      'A limiting tension ratio 2.193 gives mean 120.33 N and transverse load 240.67 N. At 140 N the spans carry 184.97 and 95.03 N with ratio about 1.95.',
+      'Taking torque needed to drive lowering as positive gives +0.541 N·m at 0.14 and −0.419 N·m at 0.08. Separate running friction from evidence for holding.',
+    ],
+    excerpt: 'I sized the shaft for 89.93 N of transverse belt load because that is the tension difference.',
+    diagnosis: 'Both parallel spans pull the pulley in the same transverse direction while creating opposing moments.',
+    revision: 'Use the difference for transmitted torque. At 140 N mean tension add the span forces for 280 N transverse load, in addition to axial thrust.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Bearing reactions in the two transverse directions are (−540, +720) and (−360, +480) N. Peak moment is 162 N·m. Only the last 270 mm carries torque.',
+      'In ascending diameter order compare bending 105.61, 61.12, 38.49 MPa and shear 23.47, 13.58, 8.55 MPa. Displacements are 0.68434, 0.330024, 0.17814 mm, slopes about 1.267, 0.611, 0.330 mrad and lags 0.3724°, 0.1796°, 0.0969°.',
+      'The 30 mm shaft misses the displacement limit by about 0.024 µm. Only 35 mm passes. Bearing compliance and relative gear displacement matter at this scale.',
+    ],
+    excerpt: 'The displacement equals 0.330 mm in my report. I released the 30 mm option.',
+    diagnosis: 'The tabulated precision hides which side of the limit the computed result falls on.',
+    revision: 'Compare 0.33002369 mm with 0.330000 mm before formatting the table. Explain the ideal-model failure separately from confidence in the physical prediction.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'At 24 mm check bending 92.10 MPa and shear 33.16 MPa against peak equivalent 186.83 MPa. Scale stresses by inverse diameter cubed. Yield factors rise from 1.93 to 3.76 and life factors from 0.930 to 1.817.',
+      'The original fatigue factor is 1.60 for bending. The 28 mm life multiplier 1.477 requires a continuous bound about 28.14 mm, hence 30 mm in the list.',
+      'At 28 mm with the new shoulder the equivalent peak is about 104 MPa and life utilization 0.6044. Both multipliers exceed 1.50. Verify actual geometry, finish and fatigue data.',
+    ],
+    excerpt: 'I reduced the elastic peak by applying the new fatigue factor of 1.40.',
+    diagnosis: 'The fatigue correction describes sensitivity to a notch under cycling. The peak elastic estimate uses the local stress concentration directly.',
+    revision: 'Use 1.53 × 58.00 MPa in the peak combination. Retain 1.40 × 58.00 MPa for the alternating term in the separate life check.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Resolve torque into 6000 N. The key sees 23.44 MPa shear and 53.57 MPa flank pressure. The 28.57 mm flank bound governs length. Trace thrust through a retainer to a locating bearing.',
+      'A fit at 18 to 35 MPa must resist about 6139 N combined. The lower corner supplies only 5429 N and needs at least 20.36 µm diametral interference at μ = 0.08.',
+      'Raising the lower bound leaves hub strength and removal unresolved. At 35 MPa and μ = 0.13, the zero-torque axial slip estimate approaches 17.15 kN.',
+    ],
+    excerpt: 'I checked torque and thrust against the full fit capacity separately.',
+    diagnosis: 'Both components draw on friction at the same interface. The traction vector must fit inside one limiting circle.',
+    revision: 'Combine 6000 N circumferential and 1300 N axial by the square root of the sum of squares. Compare that single demand with μpπdL.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Transverse reactions are (+1300, −750) and (+100, +450) N. Only A reacts −900 N axially. Radial magnitudes are about 1501 and 461 N. At A the dynamic equivalent is 2175 N and static factor 3.13.',
+      'Across 360 mm the shaft grows 0.216 mm and housing 0.1656 to 0.3312 mm. Shaft minus housing spans −0.1152 to +0.0504 mm.',
+      'Include initial offsets to obtain −0.1352 to +0.0704 mm. Negative travel can fall short by 0.0152 mm, introducing an unmodeled axial restraint.',
+    ],
+    excerpt: 'Even the largest thermal movement fits inside ±0.120 mm.',
+    diagnosis: 'The initial position can already use part of the available travel on either side.',
+    revision: 'Pair the hottest housing with the most negative offset. Adding −0.020 mm to −0.1152 mm reaches a stop before the predicted free expansion is complete.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Each moving interval supplies 108,000 revolutions. Equivalent load is 2.4764 kN and mean running speed 450 rpm. The heavy interval accounts for eight ninths of modeled damage.',
+      'The target requires about 17.01 kN. Select 18 kN for 14,222 running hours or about 17,778 scheduled hours under the stated repeated block.',
+      'At 10% higher load the requirement becomes 18.71 kN. Select 21 kN for roughly 16,968 running hours. Assess stationary loading, vibration and lubrication separately.',
+    ],
+    excerpt: 'I assigned three quarters of the damage weight to the slow interval because it lasts six of eight running hours.',
+    diagnosis: 'For a rolling life expressed in revolutions the slower interval also accumulates turns more slowly. Damage then depends on load cubed.',
+    revision: 'The two intervals have equal turns. Their load ratio of two translates into an eight-to-one damage ratio under the supplied model.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'With the tooth-only factor, 30 mm passes the nominal contact screen at 649 MPa. Higher torque gives about 681 MPa there, so choose 36 mm and recheck both roots.',
+      'At higher load the 30 mm shaft misses both movement limits despite a life multiplier near 1.52. At 35 mm verify 0.04577 mm, 0.11847° and a multiplier near 2.41.',
+      'Each bearing sees 480 million target turns. Required rating rises from 6.878 to 7.566 kN. Select 9.0 kN each. Verify torque, deflection, alignment, contact distribution and static loads.',
+    ],
+    excerpt: 'I used the tooth service factor again to estimate the bearing rating and shaft deflection.',
+    diagnosis: 'The exercise reserves that allowance for tooth checks. Applying it to all three selections invents a heavier shaft and bearing duty.',
+    revision: 'Use the actual 2128 N normal load for peak nominal shaft bending and split it equally for bearing reactions. Apply the 10% duty change to those forces once.',
+  },
+]

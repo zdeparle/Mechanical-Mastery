@@ -25,7 +25,7 @@ export default {
           math: String.raw`x_i^{(k+1)}=\frac{b_i-\sum_{j\ne i} a_{ij}x_j^{(k)}}{a_{ii}}`,
         },
         {
-          text: 'Gauss–Seidel sweeps in a chosen order and immediately uses updated components in later rows. Its iteration changes when the row order changes. Both methods have the same fixed point whenever they converge to a solution of the original equations.',
+          text: 'Gauss–Seidel sweeps in a chosen order and immediately uses updated components in later rows. Its iteration changes when the row order changes. A fixed point of either method satisfies the original equations. If A is nonsingular, both methods must return the same vector when they converge. If the system has multiple solutions, two converged sweeps need not select the same one.',
         },
         {
           text: 'For a sparse matrix a sweep can use only the stored nonzero coefficients. The speed advantage depends on how many sweeps are needed and the cost of checking convergence.',
@@ -51,7 +51,7 @@ print(jacobi_y, y)`,
       title: 'Translate a change between sweeps into an error bound',
       steps: [
         {
-          text: 'Write a stationary iteration as xₖ₊₁ = Gxₖ + c. A fixed point x* satisfies the same equality. Subtraction gives eₖ₊₁ = Geₖ for the error in either consistent sign convention.',
+          text: 'Write a stationary iteration as xₖ₊₁ = Gxₖ + c. A fixed point x* satisfies x* = Gx* + c. The spectral radius of G is the largest absolute value of its eigenvalues. Subtraction gives eₖ₊₁ = Geₖ for the error in either consistent sign convention.',
         },
         {
           text: 'In exact arithmetic all starting vectors converge to the unique fixed point when the spectral radius of G is less than one. An induced norm bound ‖G‖ ≤ q < 1 suffices. A norm above one leaves the spectral test open.',
@@ -60,7 +60,7 @@ print(jacobi_y, y)`,
           text: 'For Jacobi, the infinity norm is the largest ratio of the absolute off-diagonal row sum to the diagonal magnitude. Strict row diagonal dominance gives a bound below one.',
         },
         {
-          text: 'Under contraction each following update has norm at most q times the previous one. Sum the geometric tail beyond the current iterate.',
+          text: 'Under contraction each following update has norm at most q times the previous one. If the latest update has norm d, then the future updates have norms at most qd, q²d, q³d and so on. Their sum is bounded by qd/(1 − q). Starting the tail with d would also count the step already completed.',
           math: String.raw`\|x_*-x_k\|\le\frac{q}{1-q}\|x_k-x_{k-1}\|`,
         },
         {
@@ -72,7 +72,7 @@ print(jacobi_y, y)`,
       title: 'Estimate the strongest repeated action',
       steps: [
         {
-          text: 'Power iteration applies a matrix repeatedly to a vector, normalizing after each multiplication. For a real symmetric matrix with a unique eigenvalue largest in magnitude and a start with nonzero projection on its eigenspace, the other components lose relative weight.',
+          text: 'Power iteration applies a matrix repeatedly to a vector, normalizing after each multiplication. For a real symmetric matrix let λ₁ be nonzero and strictly larger in magnitude than all other eigenvalues. Start with a nonzero component along its unit eigenvector. After k multiplications each other component relative to the leading one has acquired a factor (λᵢ/λ₁)ᵏ. Normalizing the vector preserves these ratios.',
         },
         {
           text: 'With unit Euclidean length, the Rayleigh quotient estimates the signed eigenvalue. The eigenpair residual measures how far the image departs from a scalar multiple of the trial vector.',
@@ -262,7 +262,7 @@ print(jacobi_y, y)`,
     ],
     review: [
       {
-        text: 'Use xₖ₊₁ = (10 + yₖ)/4 and yₖ₊₁ = (3 + xₖ)/3. The two absolute row sums of G are 1/4 and 1/3, giving q = 1/3. Half the last update norm bounds the remaining error.',
+        text: 'Use xₖ₊₁ = (10 + yₖ)/4 and yₖ₊₁ = (3 + xₖ)/3. The rows of G are (0, 1/4) and (1/3, 0). Their absolute row sums are 1/4 and 1/3, giving q = 1/3. Half the last update norm bounds the remaining error.',
       },
       {
         text: 'The first five pairs rounded to five decimals are (2.5, 1), (2.75, 1.83333), (2.95833, 1.91667), (2.97917, 1.98611) and (2.99653, 1.99306). The bounds are 1.25, 0.41667, 0.10417, 0.03472 and 0.00868 K.',

@@ -65,15 +65,15 @@ export default {
         'Could a fixed finite polynomial cover every length up to L?',
         [
           [
-            'The total stays finite because the interval has finite length.',
-            'An unbounded integrand can have an infinite integral on a finite interval. Check this endpoint explicitly.',
+            'Yes, because the load interval has finite length.',
+            'A finite interval can still have an infinite improper integral. Examine the logarithm as the moving endpoint approaches L.',
           ],
           [
-            'The exact force grows without bound as the active endpoint approaches L.',
+            'No, because force is unbounded near L.',
             'The logarithm diverges as 1 − a tends to zero. Each finite polynomial integral stays finite there.',
           ],
           [
-            'The same absolute tolerance extends by continuity to the endpoint.',
+            'Yes, because continuity preserves the error limit up to L.',
             'The singularity at x = L removes the positive lower bound on the denominator.',
           ],
         ],
@@ -143,15 +143,15 @@ export default {
         'Which change can address the display limitation while keeping the force tolerance?',
         [
           [
-            'Retain twice as many nonzero powers.',
+            'Double the retained powers at each reported input.',
             'More powers reduce truncation error at a given input. The same display still represents a range of true forces.',
           ],
           [
-            'Always report the force at the largest possible endpoint.',
+            'Use the upper endpoint behind each displayed value.',
             'That avoids underestimation but puts the full force range into the opposite endpoint error.',
           ],
           [
-            'Narrow the true-input interval behind each reading and reserve part of the budget for approximation.',
+            'Narrow the input interval represented by each reading.',
             'A smaller force spread can leave room for the series error. Both contributions need a new bound.',
           ],
         ],

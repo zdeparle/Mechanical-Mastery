@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Rationalize the subtraction to h²/[√(L² + h²) + L]. At 200 µm, h² divided by a denominator near 4 m gives 10.000 nm.',
+      'Extension increases over the positive offset range. The bounds are about 9.506 and 10.506 nm. The allowed offsets straddle the 10.2 nm decision.',
+      'Separate loss of numerical digits in subtracting nearly equal lengths from uncertainty in the physical offset. A tighter offset measurement addresses the latter.',
+    ],
+    excerpt: 'My high-precision calculation at 200 µm returns almost exactly 10 nm, so the span passes.',
+    diagnosis: 'Increasing arithmetic precision refines the result for one chosen offset. It leaves the possible 205 µm reading untouched.',
+    revision: 'Solve h² = 2Lδ + δ² at δ = 10.2 nm. The limiting h is near 202 µm, inside the measured interval. Acceptance is unresolved.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Multiplication gives (2.02, 3.91, 7.05) N. Load minus prediction gives (−0.02, +0.09, −0.05) N. Row margins are 3, 2 and 2 N/mm.',
+      'Divide the maximum residual magnitude by the minimum margin for 0.045 mm. The exact solution (1, 2, 3) mm has maximum discrepancy 0.020 mm. Both checks pass.',
+      'Identify the prescribed matrix and load as assumed data. Separate computation accuracy from experimental stiffness and force validation.',
+    ],
+    excerpt: 'The largest residual is 0.09, above 0.05. I rejected the displacement report.',
+    diagnosis: 'One number is a force error in newtons, the other a displacement tolerance in millimetres. Their relation depends on stiffness.',
+    revision: 'Divide 0.09 N by the guaranteed margin of 2 N/mm. The resulting displacement bound 0.045 mm is smaller than the allowed error.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The off-diagonal Jacobi entries 1/4 and 1/3 give q = 1/3. The update multiplier q/(1 − q) is one half.',
+      'Tabulate paired updates from the same old state. Bounds fall through 1.25, 0.41667, 0.10417, 0.03472 and 0.00868 K. The last pair (2.99653, 1.99306) first qualifies.',
+      'Compare with (3, 2) K. The fifth error is about 0.00694 K. Compute the bound on stored values before formatting the trace.',
+    ],
+    excerpt: 'I updated x to 2.5 and immediately used it to get y = 1.8333 on sweep one.',
+    diagnosis: 'That sequential update changes the iteration matrix. The contraction estimate you derived was for simultaneous updates.',
+    revision: 'With the old x = 0 the first y must be 1. Save both trial components before replacing either old value, then recompute the update norms.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'The continuous mismatch 18 − 0.20Q² changes sign between 8 and 12 and is strictly decreasing. Six bisections give a midpoint bound 0.03125 L/min.',
+      'The bracket [9.4375, 9.5] gives midpoint 9.46875. Divide the 0.06855 m residual magnitude by minimum slope magnitude 3.2 for a bound about 0.02143 L/min.',
+      'Increasing static head changes the root from √90 to √85 L/min, a drop of 0.2673 L/min. This exceeds the requested numerical tolerance.',
+    ],
+    excerpt: 'I accepted the solution when the pump and system heads differed by less than 0.05 m.',
+    diagnosis: 'The target specifies flow error. A head residual measures a different quantity and requires a slope bound for conversion.',
+    revision: 'Use the final bracket half-width directly. Even this 0.06855 m head residual is compatible with the specified 0.05 L/min location tolerance.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Use residuals x² + y² − 25 and (x − 6)² + y² − 25. The Jacobian rows (2x, 2y) and (2x − 12, 2y) give determinant 24y, zero along the base.',
+      'The first correction (−1, 4/3) gives (3, 13/3) cm. At step two the length error is 0.01026 cm. Step three lowers it to about 0.0000164 cm.',
+      'The circles meet at (3, ±4) cm. Keep the upper intersection. At y = 0 a vertical change has no first-order effect on either squared length.',
+    ],
+    excerpt: 'My residual is in square centimetres, so I compared it with (0.001 cm)².',
+    diagnosis: 'A difference of squares is the length error times the sum of the two lengths. Squaring the tolerance gives a different test.',
+    revision: 'Divide each absolute residual by the actual length plus 5 cm. A residual of 0.000164 cm² here represents only about 0.0000164 cm of length error.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Centering gives 4.29 mV at 100 kPa and 0.225 mV/kPa gain. Both the residual sum and the centered pressure-weighted sum vanish. The squared sum is 0.00575 mV².',
+      'The fixed line predicts 4.965 mV at 103 kPa. Measured minus predicted is +0.135 mV, outside the 0.10 mV acceptance band.',
+      'Repeat endpoint and interior pressures in randomized order. Preserve a fresh out-of-range check to distinguish a repeatable curve from time drift.',
+    ],
+    excerpt: 'Both normal equations are satisfied, so the sensor calibration passes.',
+    diagnosis: 'Orthogonality checks the least-squares solution on its training data. It gives no accuracy guarantee at an unmeasured pressure.',
+    revision: 'Evaluate the reserved point separately. Its 0.135 mV discrepancy exceeds the limit, motivating repeat measurements before increasing model order.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'At 1.5 the line gives 4, the quadratic 4.5 and the natural spline 4.375 L/min. The zero end curvatures leave 4M₁ = −24.',
+      'Both smooth fits exceed 4.2 and then fall back to 4 at command 2. The piecewise line has slopes 4 and 0, satisfying both rules everywhere.',
+      'The table satisfies a mathematical shape requirement. Check intermediate valve commands in both directions for actual response and hysteresis.',
+    ],
+    excerpt: 'The natural spline is smoothest and hits every recorded point, so it must preserve the plateau.',
+    diagnosis: 'Natural boundary conditions constrain endpoint curvature. They allow an interior overshoot between equal readings.',
+    revision: 'On the second interval use s = x − 1. The term (1 − s) − (1 − s)³ adds 0.375 at midspan. Retain the linear plateau for this rule.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Centered slopes 30.8, 30.2 and 30.05 mm/s yield successive differences 0.60 and 0.15 mm/s. Their ratio four suggests second order.',
+      'Combining truncation and sample bounds gives 0.90, 0.40 and 0.45 mm/s. The middle spacing h = 0.050 s minimizes this tested bound.',
+      'The nominal extrapolation gives 30.0 mm/s. Absolute combination weights give sample uncertainty up to 0.60 mm/s even before remaining truncation.',
+    ],
+    excerpt: 'The extrapolated value ends in zeros, so I can report the velocity to hundredths.',
+    diagnosis: 'Extrapolation may cancel a leading discretization term while amplifying measurement errors. The apparent precision came from the nominal values.',
+    revision: 'Use (4 × 0.4 + 0.2)/3 mm/s to bound propagated sample error. Its size rules out a claim of hundredth-level accuracy from these data.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Simpson impulses for 2, 4 and 8 panels are −10, −9.625 and −9.6015625 N·s. Changes +0.375 and +0.0234375 have ratio 16.',
+      'The velocity target permits 0.024 N·s of impulse error. Divide each refinement difference by 15. Four panels miss by 0.001 N·s beyond tolerance. Eight give estimated error 0.0015625 N·s.',
+      'The exact integral is −9.6 N·s and final velocity +0.20 m/s. A measured record alone leaves between-sample behavior and sensor error unresolved.',
+    ],
+    excerpt: 'The eight-panel answer differs from the four-panel answer by 0.0234 N·s, so that is its error.',
+    diagnosis: 'The difference contains the error of both grids. Under fourth-order scaling the coarser error is sixteen times the finer one here.',
+    revision: 'Divide the signed difference by 15 for the fine correction and check against −9.6 N·s. The fine estimate is too negative by 0.0015625 N·s.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Derive R = 1 + z + z²/2 + z³/6 + z⁴/24 using z = −h/2. Apply it to the 80 K excess. End temperatures are 50.000000, 49.453668 and 49.431536 °C.',
+      'Refinement differences divided by 15 give 0.036422 and 0.001475 °C. Only four steps meet the actual 0.010 °C tolerance.',
+      'Compare with 20 + 80/e = 49.430355 °C. The two-step error is only 0.023312 °C. Higher terms matter in the coarse estimate.',
+    ],
+    excerpt: 'Fourth-order convergence means halving h divides every error by exactly sixteen.',
+    diagnosis: 'The factor sixteen describes the leading global error as h becomes small. A coarse estimate can contain sizable higher-order contributions.',
+    revision: 'Compare the one-step miss 0.569645 °C with the two-step miss 0.023312 °C. Their ratio is about 24.4, so first verify refinement behavior.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The exact modes multiply by exp(−h) and exp(−1000h). At 0.10 s their weighted sum is 0.9048374 V. Both forward Euler fast factors, −19 and −9, are unstable.',
+      'For the coarse and fine steps, backward Euler gives 0.9057308 and 0.9052870 V. Trapezoidal gives 0.8865020 and 0.9057037 V. Only the coarse trapezoidal value fails the 0.001 V rule among these four.',
+      'Five backward Euler steps suffice for the endpoint. To assess the first millisecond, shorten initial steps and compare against both exact modes there.',
+    ],
+    excerpt: 'The trapezoidal factors have magnitude below one, so the 20 ms step must be accurate enough.',
+    diagnosis: 'Stability prevents unlimited growth. A decaying negative factor can leave a sizable oscillatory contribution after five steps.',
+    revision: 'For the fast mode at 20 ms the factor is −9/11. Its fifth power still contributes about −0.0183 V after weighting, far above the error budget.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Differentiation gives q = 128 + 192x − 192x² K/m² with both ends at 20 °C. The quartic exposes error hidden by a quadratic profile.',
+      'Midpoints 42, 41.25 and 41.0625 °C give successive differences 0.75 and 0.1875 °C, consistent with order two.',
+      'Against the exact 41 °C center only eight panels meet the strict 0.10 °C target. This tests the discrete equation and boundary handling for a known field.',
+    ],
+    excerpt: 'I removed the quartic and found zero error. That proves my program has higher than second-order convergence.',
+    diagnosis: 'Centered second differences reproduce a quadratic exactly. The reduced test removes the derivative that drives the leading error.',
+    revision: 'Keep the quartic. The nodal correction 16h²x(1 − x) predicts center error 4h² and makes the expected order measurable.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'At GΔt/C = 0.6, the explicit state is (60, −20, 60) K. The implicit state is about (21.429, 57.143, 21.429) K. Both conserve 1000 J, but the first undershoots.',
+      'The difference satisfies D′ = −0.6D. Combining D = 100 exp(−1.8) K at 3 s with energy conservation gives (27.823, 44.353, 27.823) K.',
+      'The explicit center weight 1 − 2GΔt/C requires Δt ≤ 2.5 s for positivity. Test time and space refinement and the physical conductance and capacity assumptions separately.',
+    ],
+    excerpt: 'The two solvers preserve total energy, so either predicts the temperature correctly.',
+    diagnosis: 'The same total can hide a physically implausible distribution. The explicit center drops below every initial cell temperature.',
+    revision: 'Check the range as well as conservation. Even the bounded implicit center is about 12.79 K too warm against the exact three-cell solution.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Eliminate height with h = 400/r². On [√20, √40] cm the strictly convex cost π(800/r + 3.2r²) has minimum 240π at r = 5 cm. Verify a bounded search brackets 5.',
+      'Heights are 19.753, 16.660, 14.793, 11.111 and 9.467 cm. The 6.5 cm radius fails. The remaining catalog costs in order are 762.081, 754.288, 755.158 and 780.790. Choose 4.9 cm, about 0.306 above the continuous minimum.',
+      'Equal unit rates replace 3.2 by 2. The 6 cm radius wins at 645.074 units. The changed objective matters more than extra digits in the old optimum.',
+    ],
+    excerpt: 'I kept 4.9 cm after the price change because it is nearest the original optimum.',
+    diagnosis: 'A lower end price reduces the penalty for a large radius. The continuous minimum and the catalog ranking both move.',
+    revision: 'Keep the same feasibility filter and recompute every surviving cost. At equal rates the 4.9 cm option costs 663.772 versus 645.074 at 6 cm.',
+  },
+]

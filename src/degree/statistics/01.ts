@@ -41,7 +41,7 @@ export default {
           math: String.raw`\bar x=\frac{1}{n}\sum_{i=1}^n x_i,\qquad s^2=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1}`,
         },
         {
-          text: 'The sample standard deviation s is the positive square root of s² and has the original units. The unbiasedness statement for s² does not automatically extend to s. Describe a fully enumerated finite population using its own variance convention when appropriate.',
+          text: 'The sample standard deviation s is the nonnegative square root of s² and has the original units. It is zero when all observed values agree. The unbiasedness statement for s² does not automatically extend to s. Describe a fully enumerated finite population using its own variance convention when appropriate.',
         },
         {
           text: 'Sort the values to find the median. For even n, average the middle two. For quartiles here use the medians of the lower and upper halves, excluding the overall median if n is odd. Their difference is the interquartile range. Different software conventions can yield different quartiles.',
@@ -70,7 +70,7 @@ print(sum(x)/len(x), middle)`,
           math: String.raw`Y_{ij}=X_i+b+\epsilon_{ij},\qquad \operatorname{Var}(Y_{ij})=\sigma_X^2+\sigma_\epsilon^2`,
         },
         {
-          text: 'An average of m repeats on the same part retains the part and bias terms. Its repeat-error variance is σ²ε/m. The difference between two readings on one part eliminates both the part dimension and a constant bias, leaving a difference of errors.',
+          text: 'An average of m repeats on the same part retains the part and bias terms. Its repeat-error variance is σ²ε/m, so its total variance across sampled parts is σ²X + σ²ε/m. Doubling the repeats halves only the second term. The difference between two readings on one part eliminates both the part dimension and a constant bias, leaving a difference of errors.',
         },
         {
           text: 'A stable reference with a documented value helps estimate bias. Reposition the instrument between repeats if repositioning is part of normal use. Change operators and days deliberately if the intended measurement process includes those changes.',
@@ -253,7 +253,7 @@ print(sum(x)/len(x), middle)`,
         text: 'The pin means are −3, 1, 3, 7 and −7 μm. Their mean is 0.2 μm and median is 1 μm. The sum of squared deviations is 116.8 μm², giving a sample variance of 29.2 μm² among five pin means.',
       },
       {
-        text: 'Each second reading exceeds its partner by 2 μm. Procedure and measurement order change together. A repeatable warm-up effect could produce this pattern even if the two procedures agree under identical conditions.',
+        text: 'The five pins are the sampled units. Taking second minus first gives +2 μm for every pair. A zero sample spread in those differences describes this record only. It does not establish perfect repeatability within either procedure. Procedure and measurement order change together. A repeatable warm-up effect could produce this pattern even if the two procedures agree under identical conditions.',
       },
       {
         text: 'Randomize and balance the two orders across additional randomly selected pins. Include independent repositioned repeats within each procedure and interleave a stable reference. The current data describe sampled pin averages under the fixed sequence. Their scatter can include measurement variation and the record alone cannot establish absolute bias.',

@@ -66,6 +66,7 @@ export default {
       hint:'Use a half step in both middle stages, then a whole step for the fourth. Combine slopes with weights 1, 2, 2, 1.',
       solution:[
         {text:'In slope form the intermediate arguments include the time and state increments.',math:String.raw`k_1=1,\quad k_2=0.1+1+0.1k_1=1.2,\quad k_3=0.1+1+0.1k_2=1.22`},
+        {text:'Both middle stages evaluate the slope at t = 0.10. The third revises the predicted state using the second slope. The final increment gives these two middle slopes double weight.',math:String.raw`y_+=y_0+\frac{h}{6}(k_1+2k_2+2k_3+k_4)`},
         {text:'The last slope uses the third predictor. Average all four slopes for the final state.',math:String.raw`k_4=0.2+1+0.2k_3=1.444,\quad y_+=1+\tfrac{0.2}{6}(1+2.4+2.44+1.444)=1.2428`},
         {text:'Evaluate the four slopes explicitly.',program:{source:'t, y, h = 0, 1, .2\ndef f(t, y):\n    return t + y\na = f(t, y)\nb = f(t+h/2, y+h*a/2)\nc = f(t+h/2, y+h*b/2)\nd = f(t+h, y+h*c)\nprint(round(y + h*(a+2*b+2*c+d)/6, 7))',output:'1.2428',explain:'The middle stages share a time coordinate but use different state predictors.'}},
       ],
@@ -181,6 +182,7 @@ export default {
       hint:'Differentiate the objective first, take the full signed step and then enforce the box constraint.',
       solution:[
         {text:'At the starting point the derivative is positive.',math:String.raw`J^\prime(8)=4(8-3)=20,\quad \tilde z=8-0.50(20)=-2`},
+        {text:'The tentative step has crossed the minimum at 3 and gone outside the feasible interval. Projection returns a feasible iterate. It does not promise that this single update finds the minimizing point.',math:String.raw`J(0)=19,\qquad J(3)=1`},
         {text:'The closest feasible point to −2 is the lower endpoint.',math:String.raw`z_+=\min(10,\max(0,-2))=0`},
       ],
       check:'The cost drops from 51 to 19. The gradient at zero points toward further improvement in the feasible positive direction when negated, so this is an intermediate iterate.',
@@ -230,6 +232,7 @@ export default {
       hint:'Evaluate both residuals and both derivatives at the old gain. Project the negative residual onto the one-column Jacobian.',
       solution:[
         {text:'The prediction vector is (4, 8). The derivatives are 2ax at a = 2.',math:String.raw`r=(-1,-3)^T,\quad J=(4,8)^T`},
+        {text:'The ordinary fit minimizes the squared length of the predicted residual after a small change in a. Differentiate that scalar quadratic in d and set the result to zero.',math:String.raw`Q(d)=(-1+4d)^2+(-3+8d)^2,\qquad \tfrac12 Q'(d)=80d-28`},
         {text:'Minimize the norm of r + Jd.',math:String.raw`d=-\frac{J^Tr}{J^TJ}=\frac{4+24}{16+64}=0.35,\quad a_+=2.35`},
       ],
       check:'The corresponding square is 5.5225, slightly above the best constant coefficient 5.4. The difference is the quadratic term d² omitted during linearization.',
@@ -279,6 +282,7 @@ export default {
       hint:'Write one equation for each endpoint value. Replace the new displacement by its expression in terms of the new velocity.',
       solution:[
         {text:'The new displacement uses the new velocity. The new force uses both new state components.',math:String.raw`x_+=1+0.20v_+,\qquad v_+=0.20(-25x_+-4v_+)`},
+        {text:'Substitute the updated position into the second balance. The spring contribution generates a second power of the time step because position itself depends on the new velocity.',math:String.raw`(1+4h+25h^2)v_+=-25h,\qquad h=0.20`},
         {text:'Eliminating x₊ gives a single linear equation.',math:String.raw`2.8v_+=-5,\quad v_+=-1.78571\ \mathrm{m/s}`},
       ],
       check:'The updated position is 0.642857 m. Its change divided by 0.20 s agrees with the new velocity, as required by backward Euler.',
@@ -308,6 +312,7 @@ export default {
       ],
       hint:'Write each face rate as conductance times reservoir temperature less the unknown new cell temperature. Keep the heater separate.',
       solution:[
+        {text:'Count heat into the cell as positive. In backward Euler every reservoir exchange uses the unknown final cell temperature, while the reservoir temperatures remain fixed.',math:String.raw`C\frac{T_+-T_0}{h}=\sum_j G_j(T_j-T_+)+\dot Q_{\rm heater}`},
         {text:'The storage rate equals the two endpoint exchange rates plus the heater.',math:String.raw`(30/5)(T_+-45)=2(20-T_+)+4(80-T_+)+20`},
         {text:'Collect all terms multiplying the new temperature.',math:String.raw`(6+2+4)T_+=270+40+320+20=650,\qquad T_+=54.1667^\circ\mathrm C`},
         {text:'Substitute the new temperature into the rate balance.',program:{source:'t = (6*45 + 2*20 + 4*80 + 20)/(6 + 2 + 4)\nnet = 2*(20-t) + 4*(80-t) + 20\nprint(round(t, 5), round(net*5 - 30*(t-45), 6) == 0)',output:'54.16667 True',explain:'The heater contributes at a known rate. Both face rates use the same updated cell temperature.'}},

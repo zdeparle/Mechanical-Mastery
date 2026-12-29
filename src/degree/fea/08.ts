@@ -28,13 +28,13 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
       ]},
   ],
   worked:[
-    {title:'Recover a stress without a matrix library',prompt:'Take nodes (0,0), (40,0), (0,20) mm. Their displacement pairs in mm are (0,0), (0.040,0) and (0.010,−0.005). Use plane stress with E = 200 GPa and ν = 0.25.',
+    {title:'Recover a stress without a matrix library',prompt:'Take nodes (0,0), (40,0), (0,20) mm. Their displacement pairs in mm are (0,0), (0.040,0) and (0.010,−0.005). Use plane stress with E = 200 GPa and ν = 0.25. Reconstruct both displacement components and find the three in-plane stresses.',
       steps:[
         {text:'The weights are 1 − x/40 − y/20, x/40 and y/20. Hence u = 0.001x + 0.0005y and v = −0.00025y.'},
         {text:'Strains are (0.001, −0.00025, 0.0005). The negative transverse strain exactly matches free Poisson contraction for this axial strain.'},
         {text:'Normal stresses are 200 and 0 MPa. Shear modulus is 80000 MPa, giving 40 MPa shear stress.'},
       ],check:'Direct interpolation at each of the three vertices recovers the supplied displacements. This checks the field before any constitutive calculation.'},
-    {title:'Interpret one diagonal term',prompt:'For the same 40 by 20 mm right triangle, take thickness 2 mm, E = 120 GPa and ν = 0.20 in plane stress. Find the stiffness entry for a horizontal displacement of node 2 with all other components fixed.',
+    {title:'Interpret one diagonal term',prompt:'Number the vertices (0,0), (40,0) and (0,20) mm in that order. Use thickness 2 mm, E = 120 GPa and ν = 0.20 in plane stress. Find the stiffness entry for a horizontal displacement of node 2 with all other components fixed.',
       steps:[
         {text:'The shape N₂ = x/40 has derivative 1/40 in x and zero in y. A unit horizontal motion there creates only axial strain.'},
         {text:'The relevant modulus entry is 120000/(1 − 0.20²) = 125000 MPa. Element volume is 2(40 × 20/2) = 800 mm³.'},
@@ -78,8 +78,8 @@ print(dx)`,output:'[-0.25, 0.25, 0.0]',explain:'The last shape depends only on y
     review:[
         {text:'The interior point should move (+0.0370, −0.0197) mm. Strains are (0.001, 0.0005, −0.0001). Plane stresses in MPa are (120,80,−4).'},
         {text:'For each triangle the interior force is thickness times area times its B block transposed times stress. The area cancels the double area in each derivative. The remaining terms involve oriented differences of consecutive outer coordinates.'},
-        {text:'The four outer differences sum to zero around the closed rectangle, giving zero interior resultant. Equivalently, each interior edge has opposite traction on its two sides with the same nodal weights.'},
-        {text:'Total energy is 0.5(120 × 0.001 + 80 × 0.0005 + 0.0004)(60 × 40 × 2) = 384.96 N·mm. Superpose a rigid rotation and translation alone for a second test of zero strain and zero energy.'},
+        {text:'For a boundary edge with increments (Δx,Δy), the interior shape gradient times area is (−Δy,Δx)/2. With 2 mm thickness, multiplying by the stress matrix gives the interior holding force. In order from the lower edge around the rectangle these forces are (−240,4800), (−4800,160), (240,−4800) and (4800,−160) N. They sum to zero. Equivalently, each interior edge has opposite traction on its two sides with the same nodal weights.'},
+        {text:'Total energy is 0.5(120 × 0.001 + 80 × 0.0005 + 0.0004)(60 × 40 × 2) = 384.96 N·mm. For a separate test replace the original field with u = 0.010 − 0.0002y and v = −0.020 + 0.0002x in mm. The cross derivatives cancel and both normal derivatives vanish. Every element should store zero energy.'},
       ]},
   readings:[
     {title:'University of Alberta, triangular elements',url:'https://engcourses-uofa.ca/books/introduction-to-solid-mechanics/finite-element-analysis/two-dimensional-solid-elements/triangular-elements/',lookFor:'Derive affine shape functions and the constant strain-displacement matrix.'},

@@ -135,7 +135,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'Three actuators generate planar forces along a = (1, 0), b = (0, 1) and c = (0.6, 0.8). Each coefficient is a nonnegative force in newtons. The required resultant is (9, 8) N. No upper bounds apply except nonnegativity of all three commands. What is the greatest admissible command on c?',
+      prompt:'Three actuators generate planar forces along a = (1, 0), b = (0, 1) and c = (0.6, 0.8). Each coefficient is a nonnegative force in newtons. The required resultant is (9, 8) N. No actuator has a separate upper limit. What is the greatest admissible command on c?',
       label:'Third command', unit:'N', value:10, abs:0.012,
       slips:[
         {value:15,feedback:'This makes the x command zero. Check whether the y command could still stay nonnegative.'},
@@ -144,6 +144,7 @@ export default {
       hint:'Let the third command vary. Express both remaining commands from the desired resultant and require both to be nonnegative.',
       solution:[
         {text:'The required Cartesian commands are the residual components after applying t along c.',math:String.raw`u=9-0.6t,\qquad v=8-0.8t`},
+        {text:'Once c supplies more than 8 N vertically, meeting the target would require b to pull in reverse. The horizontal actuator can still supply the positive remainder at that boundary.',math:String.raw`0.8t\le8,\qquad 0.6t\le9`},
         {text:'A pull-only command cannot supply a negative residual. Both bounds must hold.',math:String.raw`0\le t\le\min(9/0.6,\ 8/0.8)=10\ \mathrm N`},
       ],
       check:'The commands (3, 0, 10) achieve the target. Any larger third command would exceed the required y force before b contributes.',

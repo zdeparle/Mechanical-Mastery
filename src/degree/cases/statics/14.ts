@@ -64,11 +64,11 @@ export default {
         [
           ['The contact angle changes when torque reverses.', 'The semicircular wrap stays fixed.'],
           [
-            'The ratio bound changes because one end pulls on a longer arm.',
+            'Unequal arm lengths change the limiting tension ratio.',
             'The arm lengths enter the lever balance. The wrap and friction bound are unchanged.',
           ],
           [
-            'The lever can require a tension at its limit while the contact still has friction reserve.',
+            'A tension limit can be reached before slip begins.',
             'A static band can use less than its limiting ratio. Both restrictions must be checked.',
           ],
         ],
@@ -128,15 +128,15 @@ export default {
         'At μ = 0.35, can the same effort-free arrangement also hold an applied clockwise couple of equal magnitude?',
         [
           [
-            'No. Balancing the lever requires the opposite tension ordering.',
+            'No, the lever requires the opposite tension ordering.',
             'The lever still requires L greater than R, so it can balance only positive applied drum torque.',
           ],
           [
-            'Yes. The capstan ratio can be applied either way.',
+            'Yes, friction permits the reversed tension ratio.',
             'Friction alone permits either ordering. The lever imposes a second condition.',
           ],
           [
-            'Yes. The pivot supplies the additional balancing moment.',
+            'Yes, the pivot adds a balancing moment.',
             'The ideal pivot transmits force but no couple.',
           ],
         ],

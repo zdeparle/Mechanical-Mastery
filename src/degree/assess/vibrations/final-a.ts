@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Recover the third harmonic force and apply the receptance measured at that same frequency.',
       solution:[
+        {text:'The given response magnitude is displacement per unit force at 60 rad/s. Select the component at three times the fundamental before applying that response. The overall square-wave peak is distributed over many harmonics.',math:String.raw`\omega_3=3(20)=60\ \mathrm{rad/s},\qquad F_3=\frac{48}{3\pi}\ \mathrm N`},
         {text:'The third force coefficient is 16/π N. Multiply by the displacement response per newton in SI units.',math:String.raw`X_3=(16/\pi)(0.080\times10^{-3})\ \mathrm m`},
         {text:'A harmonic displacement has acceleration peak equal to squared angular frequency times displacement peak.',math:String.raw`a_3=60^2X_3=1.467\ \mathrm{m/s^2}`},
       ],
@@ -39,7 +40,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'At one forcing frequency the complex modal displacements in millimeters are q₁ = 2 + i and q₂ = 1 − 2i. The real shapes are φ₁ = (1, 1) and φ₂ = (1, −1). A differential sensor reports x₁ − x₂/2. Find the peak magnitude of this sensor output using the same complex convention for both modal responses.',
+      prompt:'At one forcing frequency the complex peak-amplitude modal displacements in millimeters are q₁ = 2 + i and q₂ = 1 − 2i. The real shapes are φ₁ = (1, 1) and φ₂ = (1, −1). A differential sensor reports x₁ − x₂/2. Find the peak magnitude of this sensor output using the same complex convention for both modal responses.',
       math:String.raw`\mathbf x=\phi_1 q_1+\phi_2 q_2`,
       label:'Sensor amplitude', unit:'mm', value:Math.sqrt(12.5), abs:0.003,
       slips:[
@@ -48,6 +49,7 @@ export default {
       ],
       hint:'Apply the sensor row to each shape to get signed modal observation factors.',
       solution:[
+        {text:'Apply the differential sensor row to each mode shape. The second shape has opposite signs at the two points, so subtraction makes that mode more visible. These gains act on complex amplitudes at one frequency.',math:String.raw`[1,-\tfrac12]\phi_1=\tfrac12,\qquad[1,-\tfrac12]\phi_2=\tfrac32`},
         {text:'The sensor sees one half of the first modal displacement and three halves of the second.',math:String.raw`y=0.5q_1+1.5q_2=2.5-2.5i\ \mathrm{mm}`},
         {text:'Take magnitude only after complex superposition.',math:String.raw`|y|=\sqrt{2.5^2+2.5^2}=3.536\ \mathrm{mm}`},
       ],
@@ -65,7 +67,8 @@ export default {
       hint:'Use the absorber equation to express Y in terms of X before solving the primary equation.',
       solution:[
         {text:'The dynamic coefficients at 30 rad/s are 6300 and 350 N/m on the diagonal with −800 N/m off diagonal.',math:String.raw`350Y=800X,\qquad 6300X-800Y=24`},
-        {text:'Elimination gives the primary response, with meters converted to millimeters.',math:String.raw`X=\frac{24}{6300-800^2/350}=5.367\times10^{-3}\ \mathrm m`},
+        {text:'Use the second row to express absorber motion as Y = (800/350)X. Substitute into the first row. The moving absorber changes the effective force required for each metre of primary displacement.',math:String.raw`(6300-800^2/350)X=24`},
+        {text:'The response is positive for this particular force phase. Report the magnitude in millimetres.',math:String.raw`|X|=\frac{24}{6300-800^2/350}\ \mathrm m\approx5.367\ \mathrm{mm}`},
       ],
       check:'The determinant is 1,565,000 (N/m)², so the specified undamped forcing frequency is distinct from both coupled poles.',
     }},
@@ -168,7 +171,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A linear oscillator with viscous damping coefficient 45 N·s/m vibrates steadily at 12 Hz with displacement amplitude 1.50 mm. Assume all dissipated mechanical energy is lost in this damper. Find the energy dissipated per cycle.',
+      prompt:'A linear oscillator with viscous damping coefficient 45 N·s/m executes steady sinusoidal motion at 12 Hz with displacement amplitude 1.50 mm. Assume all dissipated mechanical energy is lost in this damper. Find the energy dissipated per cycle.',
       label:'Energy per cycle', unit:'J', value:45*Math.PI*24*Math.PI*.0015**2, abs:0.00004,
       slips:[
         {value:.5*45*(24*Math.PI*.0015)**2,feedback:'That is mean dissipated power. Convert from joules per second to joules per cycle.'},
@@ -176,6 +179,7 @@ export default {
       ],
       hint:'Integrate the instantaneous power c times velocity squared over one period.',
       solution:[
+        {text:'The damper force opposes velocity. The positive rate at which it removes mechanical energy is c times velocity squared. For sinusoidal motion the squared sine has cycle average one half.',math:String.raw`x=X\cos\omega t,\qquad P_{\rm loss}=c\dot x^2=c\omega^2 X^2\sin^2\omega t`},
         {text:'For peak displacement X the mean square velocity is ω²X²/2.',math:String.raw`\overline P=\tfrac12 c\omega^2 X^2`},
         {text:'Multiply the mean power by the cycle period.',math:String.raw`E_d=\pi c\omega X^2=\pi(45)(24\pi)(0.00150)^2=0.02398\ \mathrm J`},
       ],
@@ -262,7 +266,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'Two equal positive impulses of 0.24 N·s are applied to a 2.0 kg undamped oscillator initially at rest. They are separated by one quarter of the natural period. The natural angular frequency is 30 rad/s. Find the free displacement amplitude after the second impulse.',
+      prompt:'Two equal positive impulses of 0.24 N·s are applied to a 2.0 kg undamped oscillator initially at rest at the unforced equilibrium. They are separated by one quarter of the natural period. The natural angular frequency is 30 rad/s. Find the free displacement amplitude after the second impulse.',
       label:'Residual amplitude', unit:'mm', value:4*Math.SQRT2, abs:0.003,
       slips:[
         {value:8,feedback:'Both impulses would add directly to velocity if simultaneous. Here a quarter period separates them.'},
@@ -271,6 +275,7 @@ export default {
       hint:'Find the state immediately before the second impulse and change velocity without changing displacement.',
       solution:[
         {text:'The first velocity jump is 0.12 m/s. A quarter cycle later that motion is at its displacement peak.',math:String.raw`x^-=0.12/30=0.004\ \mathrm m,\qquad v^-=0`},
+        {text:'A finite impulse changes velocity instantly while leaving displacement continuous. Just after the second impulse the oscillator has both a spring deflection and a velocity. Their contributions to the new free amplitude represent two energy terms.',math:String.raw`\tfrac12kX^2=\tfrac12k(x^-)^2+\tfrac12m(v^-+J/m)^2`},
         {text:'The second impulse adds 0.12 m/s. Use quadrature components of the new free response.',math:String.raw`X=\sqrt{(4)^2+(4)^2}=5.657\ \mathrm{mm}`},
       ],
       check:'The second impulse occurs when the incoming velocity is zero. It adds the same energy as the first impulse, increasing amplitude by √2.',
@@ -303,6 +308,7 @@ export default {
       ],
       hint:'Compare the shape-weighted kinetic energies with and without the point mass at the same generalized speed.',
       solution:[
+        {text:'The trial motion gives different speeds to different points of the beam. Weight each mass element by its squared shape value when computing kinetic energy. The point mass sits at unit modal amplitude, so all of its mass contributes.',math:String.raw`M_{\rm beam}=\frac6L\int_0^L\sin^2(\pi x/L)\,dx=\frac6L\frac L2=3\ \mathrm{kg}`},
         {text:'The mean of sin² over the span is one half, giving a beam modal mass of 3 kg. The midspan mass contributes its full 2 kg.',math:String.raw`M_0=6/2=3,\qquad M_1=3+2=5\ \mathrm{kg}`},
         {text:'The trial shape and generalized stiffness are unchanged.',math:String.raw`f_R=42\sqrt{3/5}=32.533\ \mathrm{Hz}`},
       ],

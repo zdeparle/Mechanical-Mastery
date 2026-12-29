@@ -38,7 +38,7 @@ export default {
       title: 'Measure evidence and distinguish two kinds of error',
       steps: [
         {
-          text: 'For a specified test statistic, a p-value measures the chance under the null reference of an outcome at least as unfavorable to that null as the observed statistic. In an upper-tail normal test it is 1 − Φ(zobs). For a symmetric two-sided test use 2[1 − Φ(|zobs|)].',
+          text: 'For a specified test statistic, a p-value measures the chance under the null reference of an outcome at least as unfavorable to that null as the observed statistic. In an upper-tail normal test it is 1 − Φ(zobs). For a two-sided standard normal reference use 2[1 − Φ(|zobs|)]. In a t test evaluate the corresponding tails of the t distribution at the stated degrees of freedom.',
         },
         {
           text: 'Rejecting a true null is a Type I error. The significance level α limits this probability under the null model. A Type II error occurs when the rule misses a specific true alternative. Its probability β depends on the alternative, the spread and the sample size.',
@@ -59,7 +59,7 @@ export default {
           math: String.raw`1-\beta(\delta)=\Phi\left(\frac{\delta\sqrt n}{\sigma}-z_{1-\alpha}\right)`,
         },
         {
-          text: 'Invert the power formula for a target 1 − β and round upward. The expression assumes known σ, normal independent data, an upper-tail test and a fixed sample size. For unknown spread, a planning estimate of σ requires a sensitivity check.',
+          text: 'To reach target power 1 − β, require δ√n/σ − z₁₋α ≥ z₁₋β. When the sum of the two quantiles is positive, isolate √n, square, then round the minimum count up. If target power is no greater than α, this inequality imposes no extra sample-size requirement. The expression assumes known σ, normal independent data, an upper-tail test and a fixed sample size. For unknown spread, a planning estimate of σ requires a sensitivity check.',
           math: String.raw`n\ge\left[\frac{(z_{1-\alpha}+z_{1-\beta})\sigma}{\delta}\right]^2`,
         },
         {
@@ -210,7 +210,7 @@ print(size(2), size(1))`,
       correct: 0,
       solution: [
         {
-          text: 'State the acceptable difference range in advance. An equivalence claim needs enough precision to rule out both unacceptable directions using an appropriate confidence or testing rule.',
+          text: 'State the acceptable difference range in advance. Test each boundary against a shift toward the allowed band. For two one-sided tests at 5% each, both must reject. With matching central intervals and the usual continuous reference, this amounts to placing the entire 90% confidence interval strictly inside the two limits.',
         },
       ],
       check: 'A very wide interval containing zero may also contain unacceptable effects.',
@@ -239,7 +239,7 @@ print(size(2), size(1))`,
   assignment: {
     title: 'Preplan a force-shift investigation',
     brief:
-      'A stable process has known σ = 4 N and independent normal output. The null is μ ≤ 30 N. Detect an increase to 32 N with at least 80% power at upper-tail α = 0.05. Use z₀.₉₅ = 1.645, z₀.₈₀ = 0.842, Φ(0.855) = 0.80372, Φ(0.8045) ≈ 0.78944 and Φ(1.375) = 0.91543.',
+      'A stable process has known σ = 4 N and independent normal output. The null is μ ≤ 30 N. Detect an increase to 32 N with at least 80% power at upper-tail α = 0.05. Use z₀.₉₅ = 1.645, z₀.₈₀ = 0.842, Φ(0.855) ≈ 0.80372, Φ(0.80449) ≈ 0.78944 and Φ(1.375) ≈ 0.91543.',
     deliverables: [
       'Select the minimum sample size and express the decision rule in newtons.',
       'Compute power at the target alternative and verify that one fewer observation would be inadequate.',
@@ -250,7 +250,7 @@ print(size(2), size(1))`,
         text: 'The continuous requirement is [(1.645 + 0.842)·4/2]² ≈ 24.74. Use 25 observations. The rejection threshold is 30 + 1.645·4/5 = 31.316 N.',
       },
       {
-        text: 'At μ = 32 N the power is Φ(2·5/4 − 1.645) = Φ(0.855) ≈ 0.80372. With 24 observations it drops to Φ(0.8045) ≈ 0.78944.',
+        text: 'At μ = 32 N the power is Φ(2·5/4 − 1.645) = Φ(0.855) ≈ 0.80372. With 24 observations it drops to Φ(2√24/4 − 1.645) ≈ Φ(0.80449) ≈ 0.78944.',
       },
       {
         text: 'The observed standardized mean is (31.10 − 30)/0.8 = 1.375. The upper-tail p-value is 0.08457. The rule does not reject. This single result is compatible with a missed shift. Repeated unplanned testing would change the false-alarm probability, so design any follow-up separately.',

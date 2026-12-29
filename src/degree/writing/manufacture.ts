@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Identify the bore datum axis and face. Check straightness, holder clearance, entry and exit access and the effect of clamps at full depth.',
+      'At the largest pilot the original casting keeps 0.40 mm, 0.05 mm over requirement. The relaxed one keeps only 0.30 mm. Compare S and eligible C at 3000 versus 4200 for 150, then 11100 versus 8700 for 600.',
+      'At 0.40 mm eccentricity cap the pilot at 38.50 mm diameter. Check radial reach ≤ 19.65 mm relative to the bore datum at both ends and bound intermediate form.',
+    ],
+    excerpt: 'The cheap casting has 1.4 mm excess diameter, so 0.4 mm eccentricity leaves plenty of stock.',
+    diagnosis: 'The diameter difference covers opposite sides together. Eccentricity removes the full offset from one side alone.',
+    revision: 'Divide the 1.4 mm by two before deducting the offset. The resulting 0.30 mm falls short of the required radial allowance by 0.05 mm.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Coupon calibration gives B = 200 s/cm². Volumes divided by cooling areas give the relevant lengths for the square law. Check 288 s at the junction, 450 s for A and 392 s for B.',
+      'Both usable volumes 27 and 20 cm³ exceed 18 cm³. Both reservoirs last at least 345.6 s. Compare neck times with 288 s to find margins −38 and +27 s.',
+      'Choose B for a trial. A cooling trace showing liquid persisting at the junction after the neck seals would defeat the proposed feeding sequence.',
+    ],
+    excerpt: 'Neither neck stays open to 345.6 s, so I rejected both candidates.',
+    diagnosis: 'The 20% extension applies to reservoir freezing. The neck must remain open through junction freezing.',
+    revision: 'Use the 315 s neck record against 288 s for B. Then compare the separate 392 s reservoir estimate with 345.6 s.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Set ε = ln(30/h) with h in mm. Force in N is (180 + 120ε)24000/h. Integrated work in N·mm is 24000(180ε + 60ε²).',
+      'At 15 mm force exceeds capacity by 21.1 kN despite 0.814 kJ energy margin. At 16 mm the margins are about 16.85 kN and 1.215 kJ. Force remains tighter.',
+      'Request load against height over the whole stroke. Barreling would challenge uniform strain and contact area. Confirm the thicker dimension is acceptable before revising the trial.',
+    ],
+    excerpt: 'I multiplied final flow stress by total strain to calculate the required work.',
+    diagnosis: 'That assigns the maximum flow stress to every earlier increment of deformation, overstating work for this hardening law.',
+    revision: 'Integrate from zero strain to ln 2. The average flow stress is 180 + 60 ln 2 MPa, yielding about 3.686 kJ at 15 mm.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Deduct two 4 mm setbacks from the outside leg sum. Add a quarter circle of radius 2.76 mm to the 72 mm tangent total for 76.335 mm.',
+      'Use released readings 88.6° and 90.2° surrounding 90°. Interpolation gives a command of 93.75°. Verify the result after release.',
+      'The opposite 0.4 mm leg errors leave the sum unchanged. Check bend position and recover actual allowance from blank length minus the two measured tangents.',
+    ],
+    excerpt: 'The longer first leg means we used too much sheet. I shortened the blank by 0.4 mm.',
+    diagnosis: 'The second leg already lacks the same amount. Reducing total material would compound the shortfall.',
+    revision: 'Check for a 0.4 mm shift toward the second edge. At fixed radius and angle an unchanged bend allowance supports a location error.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Chip thickness ratios 0.50 and 0.40 give speeds 1.00 and 0.80 m/s. At zero rake the respective shear angles are 26.57° and 21.80° and face friction ratios 0.40 and 0.50.',
+      'Use the cutting-direction force at 2 m/s. Mechanical powers 1.20 and 1.44 kW predict meter readings 2.00 and 2.30 kW. Measured excess is zero then +0.15 kW.',
+      'At unchanged idle the second run would imply about 0.738 incremental efficiency. Repeat a matched idle reading and synchronize meter and force data to test for an auxiliary draw.',
+    ],
+    excerpt: 'The unexplained draw must be the larger thrust force doing extra work.',
+    diagnosis: 'In this orthogonal model thrust acts perpendicular to the cutting velocity. A larger transverse force need not transfer power.',
+    revision: 'For B calculate 720 × 2 W, divide by 0.80 and add idle once. The remaining 150 W needs an independent explanation.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Two milling passes take 36 s. Include the 4 mm point travel for 15 mm per hole and 32 s total drilling and positioning. Change and handling add 24 s. The log exceeds the 92 s model by 9 s.',
+      'The new requested feed is 720 mm/min. At the 660 cap milling takes 32.73 s and each tooth advances about 0.0458 mm. Ideal total becomes 88.73 s.',
+      'Record command start and first constant-feed engagement to bound entry delay. Compare each pass duration and waiting interval before assigning a cause to the residual.',
+    ],
+    excerpt: 'The 20% rpm increase reduces my whole 101 s cycle by a factor of 1.2.',
+    diagnosis: 'Only the milling segment changes. The feed ceiling further limits that segment’s speedup.',
+    revision: 'Subtract 36 s and add 32.73 s to the ideal budget. Carry the unexplained 9 s into a separate forecast only if the delay repeats.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Guard the reading at 35.016 mm. Thirteen increases from part one permit 14 parts. Tool life allows 20 cuts at 100 m/min and 11 complete cuts at 120 m/min.',
+      'Use batches of 14 and 11. With one change per batch, mean minutes per accepted part are about 2.286 and 2.114 respectively under the model.',
+      'Measure early and late parts on independent repeats with a check standard. Faster drift, an unfavorable reset or shorter observed edge life can reduce the permitted count.',
+    ],
+    excerpt: 'I divided the available 26 µm by 2 µm per part and changed after 13 parts.',
+    diagnosis: 'The first recorded part is already present before any increase. Thirteen increments connect fourteen observations.',
+    revision: 'Part 14 reads 34.990 + 13 × 0.002 = 35.016 mm. Its upper bound equals the inclusive limit. Check the cutting-time constraint separately.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The first displayed plateau is 48.4 g at 3 s. Gate closure, another packing limit or a change below 0.1 g resolution could account for it.',
+      'At 4 s both pitches meet 118.7 to 119.3 mm. The first gives 1% directional shrinkage and fails lift by 0.2 mm. Balanced cooling clears lift by 0.1 mm.',
+      'Randomize replicated cooling conditions within lot and cavity. Hold conditioning and free-state supports constant. Record temperatures and repeat pitch and lift measurements before changing tooling.',
+    ],
+    excerpt: 'I specified a larger cavity pitch to compensate for the measured 1% shrinkage.',
+    diagnosis: 'The contracted dimension already falls inside the required band. The observed failure concerns free corner lift.',
+    revision: 'Hold the pitch geometry fixed while testing cooling balance. The second sample at 118.9 mm and 0.4 mm lift gives a reason to pursue that comparison.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'At 0.05 mm per layer, recoating takes 7000 and 3500 s. Support-inclusive exposures take 5000 and 5600 s. Complete times are 12480 and 11800 s.',
+      'B reaches postprocessing at 9100 s. It ties A at 3380 s downstream, leaving 680 s of time advantage at the proposed 45 min setting.',
+      'B needs verified channel access and support clearance. Orient a coupon along the critical service load and separately check channel geometry or flow on the part.',
+    ],
+    excerpt: 'The half-height build should take half as long as A.',
+    diagnosis: 'Only layer overhead halves. Extra support raises exposure time and creates a much larger downstream burden.',
+    revision: 'Add B’s 3500 s recoating, 5600 s exposure and 2700 s downstream time. The saving is about 5.45% of A’s time, conditional on proving access.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Absorbed energies are 420 and 440 J/mm. Free pointer shifts +0.70 and +0.46 mm reject A and leave B only 0.04 mm inside the limit.',
+      'Multiply each differential shortening by 400/160. Predictions +0.65 and +0.35 mm leave measured-minus-predicted residuals +0.05 and +0.11 mm.',
+      'Survey both rails at several stations after release to detect curvature. Identify which service item must come out and check whether the joint obstructs access.',
+    ],
+    excerpt: 'B used less electrical energy, which proves the smaller shift came from less heat entering the frame.',
+    diagnosis: 'Transfer fractions change between processes. The lower electrical total actually corresponds to the larger absorbed energy here.',
+    revision: 'Compute 165 × 0.80 = 132 kJ for B versus 180 × 0.70 = 126 kJ for A. Examine differential shortening and distortion before assigning a cause.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Subtract 4 µm standard bias from each mean. The corrected results 8, 18 and 9 µm give bounded intervals [5,11], [15,21] and [6,12] µm.',
+      'Each repeat pair spans 2 µm while seating means span 10 µm. The middle seating straddles the upper limit and conflicts with the first interval. Hold the part for investigation.',
+      'Compare repeated fixed-seat readings with repeated removal and replacement in each of two nests. Log temperature and contact points while keeping the gauge and part unchanged.',
+    ],
+    excerpt: 'My average of the corrected readings is well inside the tolerance, so I accepted the carrier.',
+    diagnosis: 'Different seatings can introduce persistent shifts. Even their bounded intervals need not share any common value.',
+    revision: 'The first interval ends at 11 µm and the second begins at 15 µm. A single dimension plus only the assumed reading errors cannot explain both.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The group means 12, 13, 17 and 13 µm face limits 7.626 and 16.374. Ranges 5, 6, 4 and 16 µm face limits 0 and 13.692.',
+      'Use the historical range estimate 6/2.059 ≈ 2.914 µm. Cp is about 1.716 and Cpk about 1.373 because the lower specification is closer.',
+      'Check for a shift before group three and mixed conditions or unusual readings in group four. Resolve those signals before fitting a new common baseline.',
+    ],
+    excerpt: 'No value fell outside the drawing band. All four groups therefore confirm process stability.',
+    diagnosis: 'Product limits test individual conformity. Control limits test whether group statistics are consistent with the qualified history.',
+    revision: 'Group three exceeds the mean limit by 0.626 µm. Group four has a passing mean but an excessive range. Preserve both signals.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Apply each stage’s yield and all downstream yields to its entry rate. Good-output ceilings are 65.664, 65.664 and 57.6 per hour. Demand needs about 67.01 first entries per hour.',
+      'The last station limits average output to 460.8 per shift. Raising first-stage capacity to 100 leaves that ceiling unchanged. The demand rate is 55 good units per hour.',
+      'Expected variable spend is 8.41 credits per start. Divide by 0.8208 yield and add 640/440 for about 11.70 credits per good unit. Check hourly starvation and pass fractions.',
+    ],
+    excerpt: 'I charged each good part for one visit to each station, then added the fixed cost.',
+    diagnosis: 'Some entrants consume resources and fail before the last station. Their costs must be carried by the accepted output.',
+    revision: 'For each start expect 0.90 visits to station two and 0.855 to station three. Divide the resulting expected spend by the fraction reaching acceptance.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Seven corrected readings meet the 3 to 27 µm guarded band. The 28 µm result remains unresolved. Means 15 and 24 µm face limits 9 and 21. Historical Cpk is 1.25. Alignment is undocumented and nominal capacity 54 per hour.',
+      'Solve the zero-event probability for the old setup to obtain about 2.47% as the upper defect bound. Restrict the inference to representative independent inspections of that setup.',
+      'Contain the affected run. At 28 µm a verified error bound no greater than 2 µm could settle the bore. Require alignment evidence, restored stability, Cpk ≥ 1.20 and demonstrated good throughput.',
+    ],
+    excerpt: 'I accepted the new run because the earlier pilot had zero failures and Cpk exceeded the requirement.',
+    diagnosis: 'The later group mean is 3 µm above the control limit. Historical capability assumes a process that still follows the established baseline.',
+    revision: 'Investigate the shift first. Preserve the old pilot as historical evidence while obtaining a new stable record and the missing face alignment report.',
+  },
+]

@@ -176,6 +176,7 @@ export default {
       hint:'Use the fixed-voltage work balance. Convert the local capacitance gradient from pF per millimeter to F per meter.',
       solution:[
         {text:'At zero displacement the linear term sets dC/dx. The quadratic correction has zero derivative there.',math:String.raw`C'(0)=-3\ \mathrm{pF/mm}=-3(10^{-9})\ \mathrm{F/m}`},
+        {text:'At constant voltage the source exchanges charge as the plates move. Subtract the change in stored energy from the source work. The remainder is mechanical work delivered by the field.',math:String.raw`F_x\,dx=V\,d(CV)-d\!\left(\tfrac12 CV^2\right)=\tfrac12 V^2\,dC`},
         {text:'At fixed voltage the electrical work V² dC exceeds the change of field energy by V² dC/2.',math:String.raw`F_x=\tfrac12V^2C'(0)=\tfrac12(20)^2[-3(10^{-9})]=-0.600\ \mu\mathrm N`},
       ],
       check:'Reversing voltage polarity would leave this force unchanged because the voltage enters squared.',
@@ -214,7 +215,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A 60-turn sensing coil moves through a fixed field gradient. Flux per turn has local derivative −0.0040 Wb/m along increasing x. The leads follow the sign convention e = −N dΦ/dt. Coil resistance is 12 Ω and the connected input resistance is 48 Ω. With negligible inductance the input reads +0.144 V in the emf polarity. Determine the signed instantaneous speed along x.',
+      prompt:'A 60-turn sensing coil moves through a fixed field gradient. Flux per turn has local derivative −0.0040 Wb/m along increasing x. The leads follow the sign convention e = −N dΦ/dt. Coil resistance is 12 Ω and the connected input resistance is 48 Ω. With negligible inductance the input reads +0.144 V in the emf polarity. Determine the signed instantaneous velocity component along x.',
       label:'Velocity along x', unit:'m/s', value:0.75, abs:0.0012,
       slips:[
         {value:0.6,feedback:'This treats the input reading as the open-circuit emf. Include the loss across the coil resistance.'},
@@ -223,6 +224,7 @@ export default {
       hint:'Recover the generated emf from the loaded divider. The flux derivative with respect to time is its spatial derivative times velocity.',
       solution:[
         {text:'The instrument receives 48/60 of the generated voltage.',math:String.raw`e=0.144(12+48)/48=0.180\ \mathrm V`},
+        {text:'In a fixed field the coil samples different flux values as it translates. Use the chain rule. Positive motion sees falling flux, so the stated leads should indicate a positive voltage.',math:String.raw`\dot\Phi=\frac{d\Phi}{dx}v_x,\qquad e=-N\dot\Phi`},
         {text:'Account for the number of turns and the oriented flux gradient.',math:String.raw`v=e/[-N(d\Phi/dx)]=0.180/[60(0.0040)]=+0.750\ \mathrm{m/s}`},
       ],
       check:'The current is 3.0 mA. The 36 mV internal drop plus the measured 144 mV recovers the generated emf.',

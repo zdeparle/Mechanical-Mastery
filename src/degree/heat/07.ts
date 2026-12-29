@@ -17,7 +17,7 @@ export default {
       t('Use the property evaluation specified by the correlation. A common constant-property estimate for an external plate uses the film temperature (Ts + T∞)/2. Check whether the properties vary enough to make this inadequate.')),
     s('Select the appropriate flat-plate result',
       t('Consider a smooth, isothermal plate with a laminar boundary layer from the leading edge, constant properties, negligible buoyancy and near-zero pressure gradient. For these exercises use the following similarity approximations with 0.6 ≤ Pr ≤ 50 and ReL below 500,000. The Reynolds limit is an assumed transition screen.',String.raw`Nu_x=0.332 Re_x^{1/2}Pr^{1/3},\qquad \overline{Nu}_L=0.664 Re_L^{1/2}Pr^{1/3}`),
-      t('The local coefficient behaves as x to the power −1/2. Integrating it along the plate gives the average coefficient, twice the local value at L. For a uniform surface temperature use the average with the total exposed area.',String.raw`\dot Q=\bar h_L bL(T_s-T_\infty)`),
+      t('The local coefficient behaves as x to the power −1/2. For constant width let h(L) be the local value at the trailing edge. At position x the approximation gives h(L)√(L/x). Its integral from 0 to L is 2Lh(L), so the mean coefficient is 2h(L). The ideal singularity at x = 0 is integrable. For a uniform surface temperature use the average with the total exposed area.',String.raw`\dot Q=\bar h_L bL(T_s-T_\infty)`),
       t('Inlet turbulence, surface steps and transition can invalidate the assumed laminar profile. For a nonuniform surface temperature integrate hₓ[Ts(x) − T∞] over the surface. A uniform-flux boundary also changes the appropriate correlation.'))
   ],
   worked:[
@@ -25,11 +25,11 @@ export default {
       t('The outward heat flux is −0.026 × (−24,000) = 624 W/m².'),
       t('Dividing by 30 K gives h = 20.8 W/(m²·K).')],
       'The positive heat rate points from the warmer surface into the fluid.'),
-    ex('Predict cooling from one face','A 0.40 m long by 0.30 m wide plate is 25 K hotter than a 4 m/s stream. Use ν = 1.6 × 10⁻⁵ m²/s, Pr = 0.729 and kf = 0.026 W/(m·K). Assume the laminar model.',[
+    ex('Predict cooling from one face','A 0.40 m long by 0.30 m wide plate is 25 K hotter than a 4 m/s stream. Use ν = 1.6 × 10⁻⁵ m²/s, Pr = 0.729 and kf = 0.026 W/(m·K). Use the isothermal laminar model to estimate the convective heat rate from one exposed face.',[
       t('ReL = 100,000 and Pr to the one-third power is 0.90. The average Nu is about 188.98.'),
-      t('Average h is about 12.28 W/(m²·K). One face transfers 12.28 × 0.12 × 25 ≈ 36.85 W.')],
+      t('Average h is about 12.28 W/(m²·K). Using the unrounded coefficient, one face transfers approximately 12.28355 × 0.12 × 25 = 36.85 W to two decimal places.')],
       'Using the trailing-edge coefficient over the entire area would halve the rate.'),
-    ex('Check the effect of length','A plate is doubled in length along the flow with width, temperatures, fluid and speed fixed. Assume laminar behavior over both lengths.',[
+    ex('Check the effect of length','A plate is doubled in length along the flow with width, temperatures, fluid and speed fixed. Assume an isothermal plate and laminar behavior over both lengths. Compare the changes in mean coefficient and total heat rate.',[
       t('The average Nu increases by √2. Dividing by the new length makes the average h smaller by 1/√2.'),
       t('Area doubles, so the total heat rate increases by √2.')],
       'The new downstream portion transfers less heat per area than the original portion.')
@@ -41,7 +41,7 @@ export default {
     num('An average Nusselt number of 200 is based on a 0.20 m plate length. Use fluid conductivity 0.026 W/(m·K). Find the average coefficient.','Average h','W/(m²·K)',26,.01,'Rearrange Nu = hL/kf.',[
       t('The coefficient is 200 × 0.026/0.20 = 26 W/(m²·K).')],
       'Use the same length as the given Nusselt number.'),
-    num('A laminar isothermal plate has a trailing-edge h of 15 W/(m²·K). The local h follows x to the power −1/2. One exposed face has area 0.10 m² and is 20 K warmer than the stream. Find its heat rate.','Heat rate','W',60,.01,'Integrate the local law to find the area average.',[
+    num('A rectangular isothermal plate of constant width has a laminar boundary layer and a trailing-edge h of 15 W/(m²·K). The local h follows x to the power −1/2. One exposed face has area 0.10 m² and is 20 K warmer than the stream. Find its heat rate.','Heat rate','W',60,.01,'Integrate the local law to find the area average.',[
       t('The average is twice the trailing value, or 30 W/(m²·K). Heat rate is 30 × 0.10 × 20 = 60 W.')],
       'The highest transfer per unit area is near the leading edge.',[[30,'The trailing-edge coefficient underestimates the average for this profile.']]),
     decide('A plate’s local Nu doubles when the distance from the leading edge quadruples. Properties stay fixed. How does the local h change?',[

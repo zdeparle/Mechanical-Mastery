@@ -53,7 +53,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A fixture locates a long bar on two pads 240 mm apart. With the left pad as the height datum, the right pad sits 0.036 mm higher. The rigid bar follows the pads with both in contact. Find the signed height error at a feature 400 mm from the left pad along the same horizontal baseline, using small-angle geometry. Positive means higher.',
+      prompt:'A fixture locates a long bar on two pads 240 mm apart. With the left pad as the height datum, the right pad sits 0.036 mm higher. The rigid bar follows the pads with both in contact. Find the signed height error at a feature 400 mm to the right of the left pad along the same horizontal baseline, using small-angle geometry. Positive means higher.',
       label:'Feature height error', unit:'μm', value:60, abs:0.02,
       slips:[
         {value:36,feedback:'The feature is beyond the right pad. Extend the tilted reference line beyond the pad span.'},
@@ -62,6 +62,7 @@ export default {
       hint:'Find the slope of the seated bar, then extrapolate to the feature station.',
       solution:[
         {text:'The pad mismatch tilts the fixture reference by approximately 150 μrad.',math:String.raw`\theta\simeq0.036/240=0.00015\ \mathrm{rad}`},
+        {text:'The feature is 160 mm beyond the high pad. Extrapolate the same positive slope over that overhang. It contributes an additional 24 μm on top of the 36 μm at the right pad.',math:String.raw`\Delta z_{\rm beyond}=36\,\frac{400-240}{240}=24\ \mu\mathrm m`},
         {text:'Multiply the slope by the full distance from the zero-height pad.',math:String.raw`e_z=(0.00015)(400)=0.060\ \mathrm{mm}=60\ \mathrm{\mu m}`},
       ],
       check:'The left pad has zero error and the right has 36 μm in this convention. The extrapolated value should exceed both.',
@@ -95,6 +96,7 @@ export default {
       solution:[
         {text:'With absolute mean offset d, the limiting distance is 0.15 − d in millimeters.',math:String.raw`C_{pk}=\frac{0.15-d}{3(0.025)}\ge1.40`},
         {text:'Subtract the required distance from the half-width.',math:String.raw`d_{\max}=0.15-1.40(0.075)=0.045\ \mathrm{mm}`},
+        {text:'Convert the permitted offset to micrometres. As a check, move the mean toward the upper limit by this amount and compare the remaining gap with the required multiple of the process spread.',math:String.raw`d_{\max}=45\ \mu\mathrm m,\quad 50.15-50.045=0.105\ \mathrm{mm}=4.2\sigma`},
       ],
       check:'At the limit the closer side is 4.2 standard deviations away. Recentering would restore Cpk to 2.0 at the same spread.',
     }},
@@ -246,7 +248,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'Two longitudinal seams on an idealized panel are 180 mm apart. On release the upper seam shortens 0.24 mm more than the lower. Use a small-angle model in which the differential shortening rotates the end section by that difference divided by seam spacing. A reference point lies 600 mm from the rotation center. Ignoring translation and other distortions, estimate the magnitude of its transverse shift.',
+      prompt:'Two longitudinal seams on an idealized panel are 180 mm apart. On release the upper seam shortens 0.24 mm more than the lower. Use a small-angle model in which the differential shortening rotates the end section by that difference divided by seam spacing. A reference point lies 600 mm from the rotation axis. Measure its transverse shift along the initial tangent to its circular motion. Ignoring translation and other distortions, estimate the magnitude of its transverse shift.',
       label:'Transverse shift', unit:'mm', value:0.8, abs:0.001,
       slips:[
         {value:0.24,feedback:'The seam difference sets the rotation through the seam spacing. The point has a different lever arm.'},
@@ -255,6 +257,7 @@ export default {
       hint:'Turn differential contraction into an angle before applying it to the inspection point.',
       solution:[
         {text:'The prescribed compatibility model gives a small end-section rotation.',math:String.raw`|\theta|\simeq0.24/180=1.333\times10^{-3}\ \mathrm{rad}`},
+        {text:'A point at radius r has tangential displacement r sin θ. The assigned rotation is just over a milliradian, so the tangent displacement is very close to the arc length. Use the magnitude because the requested shift is unsigned.',math:String.raw`|e|=r|\sin\theta|\approx r|\theta|`},
         {text:'Scale that angle by the distance to the feature.',math:String.raw`|e|\simeq600|\theta|=0.800\ \mathrm{mm}`},
       ],
       check:'Equal shortening of both seams would remove this rotational contribution even if common contraction remained.',

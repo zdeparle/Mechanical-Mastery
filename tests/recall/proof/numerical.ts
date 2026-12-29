@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:1e6*(Math.sqrt(1+4e-6)-1), slip:1e6*(Number(Math.sqrt(1+4e-6).toFixed(4))-1), pick:1,
+    reason:"At R=10¹⁶ and t=1 in binary64, the first result is zero. The third omits πt² symbolically. Only the second is both exact algebraically and avoids cancellation."},
+  {answer:(-6e-3)/(20/1000), slip:.006/.02, pick:2,
+    reason:"For diag(1,10⁻⁷), load e₁ and residual 10⁻⁸e₂ attain the error bound .1, while a residual of the same length parallel to e₁ gives 10⁻⁸. Equality is possible but unnecessary."},
+  {answer:.2/(1-.6)-.2, slip:.2/(1-.6), pick:0,
+    reason:"For g(x)=0.9x+.01 on [0,.1], x₀=0 gives x₁=.01 and limit .1. It converges with error .09, excluding both the premature certificate and the supposed .5 limit."},
+  {answer:.09/(15/1000), slip:.09/15, pick:1,
+    reason:"On [−40,40], f=.001x has a .03 N residual at x=30 mm, far from zero. The cubic x³−x also changes endpoint signs with several roots."},
+  {answer:[1,2].reduce(x=>x-(x-2)**3/(3*(x-2)**2),5)-2, slip:2+3*(2/3)**2, pick:2,
+    reason:"Writing e=x+1 changes the ordinary update to e_next=e−e²/(2e)=e/2 for e nonzero. A sign change is not required for this root."},
+  {answer:102+(110-102)/(1+3**2), slip:(102*3+110)/4, pick:0,
+    reason:"Weighting A by .8 gives variance .80 in units of A’s variance, less than 8/9 at 2:1 and 2.6 at 1:4. The positive quadratic has a unique minimum."},
+  {answer:2*Math.sqrt(2*.025/.8), slip:8*.025/.8, pick:1,
+    reason:"For f=x² on [0,1] the midpoint chord error is 1/4. After bisection each interval’s midpoint error is 1/16. The same h² scaling holds for the general bound."},
+  {answer:(4*14.2-14.8)/3, slip:2*14.2-14.8, pick:2,
+    reason:"For abs(t), centered estimates equal zero at all spacings but the two one-sided derivatives differ. No smooth error expansion can recover a nonexistent derivative."},
+  {answer:integral(t=>-3+52.5*t-56.25*t*t,0,.8), slip:.4*((-3+9)/2+(9+3)/2), pick:0,
+    reason:"For samples at 0,1,4 the proposed weights fail integration of t, whose endpoint values already differ. The count of samples is adequate for interpolation."},
+  {answer:1000*Math.abs((16*1.243-1.246)/15-1.243), slip:1000*(1.246-1.243), pick:1,
+    reason:"On y′=y the RK4 stability polynomial misses the fifth exponential coefficient by 1/120. Squaring the half-step polynomial leaves a fifth-order discrepancy of 1/1920, one sixteenth as large."},
+  {answer:15/(1+40*.1), slip:15*(1-40*.1), pick:2,
+    reason:"Starting at one gives −.75, +.5625, −.421875. This excludes both growth and monotone decay and is much slower than repeated multiplication by .14."},
+  {answer:-(25-18), slip:25-18, pick:0,
+    reason:"Any two distinct positive constants meet the same zero-gradient equations. Existence and nonuniqueness follow without solving a discrete matrix."},
+  {answer:-(30/50)*2.5, slip:-2.5, pick:1,
+    reason:"For unequal cell capacities, applying flux amount q as −q,+q contributes zero. A plain temperature mean changes the weighted sum in general. A smaller unequal pair can still leave a residual."},
+  {answer:29.1-28.4-(.2+.15), slip:29.1-28.4, pick:2,
+    reason:"The allowed second-minus-first differences range from −.2 to +1.0. Both signs are feasible, precluding a guaranteed winner or tie."},
+] satisfies Proof[]

@@ -19,7 +19,7 @@ export default {
         t('No current derivative remains. The predicted voltage is 2π + 3 ≈ 9.2832 V.')],
         'At positive speed and positive steady current the terminal voltage exceeds the back emf.',[[4,'Eight is the angular rate in revolutions per second. Convert to radians per second.']]),
       decide('Run P logs 9.30 ± 0.04 V and run Q logs 6.29 ± 0.04 V. The bounds apply to mean terminal voltage. Under the stated model which record is compatible?',[
-        ['P only.','The prediction lies inside the first interval and outside the second.'],['Q only.','The second reading resembles the induced voltage with the armature drop omitted.'],['Both, since a positive voltage identifies forward motion.','The measured current fixes a specific additional drop.']],0,'Construct both measurement intervals and compare the complete voltage model.',[
+        ['P only.','The prediction lies inside the first interval and outside the second.'],['Q only.','The second reading resembles the induced voltage with the armature drop omitted.'],['Both runs.','The measured current fixes a specific additional drop.']],0,'Construct both measurement intervals and compare the complete voltage model.',[
           t('P permits 9.26 to 9.34 V, while Q permits 6.25 to 6.33 V. Only the first contains the prediction.')],
         'Compatibility alone does not prove which device produced the file.')
     ],
@@ -39,7 +39,7 @@ export default {
         t('The passive input is VI = −4.9248 W. The export magnitude is 4.9248 W.')],
         'Mechanical conversion supplies about 9.425 W, of which copper loss consumes 4.5 W.',[[9.42477796,'Subtract winding loss before reporting terminal export.']]),
       decide('The terminal measurement is correct. Can it alone establish that a remote supply receives the same power?',[
-        ['Yes, because armature current is negative.','Terminal power can be routed to another element.'],['No. Account for the conversion path and any local storage or dissipation.','A motor boundary and a remote supply boundary can enclose changing stored energy.'],['No, because a motor can never export energy.','The signed terminal product already shows export from this motor.']],1,'Move the energy balance from the motor terminals to the full drive.',[
+        ['Yes, since armature current is negative.','Terminal power can be routed to another element.'],['No, because the drive can absorb that energy internally.','A motor boundary and a remote supply boundary can enclose changing stored energy.'],['No, a motor cannot export energy.','The signed terminal product already shows export from this motor.']],1,'Move the energy balance from the motor terminals to the full drive.',[
           t('An ideal conductor to a receiving bus would allow equality. Local storage could instead absorb energy during this interval.')],
         'A supply claim needs a defined electrical boundary.')
     ],

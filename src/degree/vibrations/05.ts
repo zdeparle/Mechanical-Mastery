@@ -15,7 +15,7 @@ export default {
     {title:'Take the complex difference before the magnitude',steps:[
         {text:'For harmonic displacement amplitudes X, Y and Z, let r = Ω/ωₙ. A double derivative contributes −Ω². The relative response and the absolute response follow from the same denominator.',math:String.raw`\frac ZY=\frac{r^2}{1-r^2+i2\zeta r},\qquad \frac XY=1+\frac ZY=\frac{1+i2\zeta r}{1-r^2+i2\zeta r}`},
         {text:'At low r the mass follows the base and relative travel is small. At high r the absolute motion becomes small and the mass motion relative to the support approaches the negative of the base motion.'},
-        {text:'Define absolute displacement transmissibility as T = |X/Y|. Squaring and comparing the two magnitude squares shows T < 1 for r > √2 in this viscous single-mode model.',math:String.raw`T^2=\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}`},
+        {text:'Define absolute displacement transmissibility as T = |X/Y|. Subtract the numerator of T² below from its denominator. The damping terms cancel and leave r²(r² − 2). When this is positive, T < 1, giving r > √2 for displacement isolation.',math:String.raw`T^2=\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}`},
         {text:'Near resonance greater damping usually reduces the absolute response. Above √2, increasing damping increases T, even though T remains below one. A damper that limits resonant travel can also transmit unwanted high-frequency motion.'},
       ]},
     {title:'Distinguish motion isolation from force isolation',steps:[
@@ -34,7 +34,7 @@ export default {
     {title:'Estimate the required static travel',prompt:'A vertically mounted instrument must have an absolute displacement ratio below one at a 12 Hz input. Assume a linear spring, viscous damping and g = 9.81 m/s². Find the limiting natural frequency and static deflection for this criterion alone.',
       steps:[
         {text:'Isolation requires 12/fₙ > √2, so fₙ must be below 8.485 Hz.'},
-        {text:'The static deflection must exceed g/(2π × 8.485)² ≈ 0.00345 m, or 3.45 mm.'},
+        {text:'The exact strict threshold is δ > 2g/(2π × 12)². This is approximately 3.451 mm.'},
         {text:'At exact equality the ratio is one. Meaningful isolation needs additional margin, which may demand still more travel.'},
       ],check:'The damping ratio does not move this particular crossover. It does change how far below one the response lies.'},
   ],
@@ -75,7 +75,7 @@ export default {
     review:[
         {text:'For ζ = 0.10 the absolute amplitudes at r = 1 and 3 are 2.550 and 0.0727 mm. Relative amplitudes are 2.500 and 0.5609 mm. The low-frequency test fails both requirements.'},
         {text:'For ζ = 0.30 the absolute values are 0.972 and 0.1256 mm and the relative values are 0.833 and 0.5488 mm. The high-frequency absolute bound fails.'},
-        {text:'At r = 1 the absolute ratio must be at most 3, giving ζ ≥ 1/√32 ≈ 0.1768. Relative travel requires ζ ≥ 1/6. At r = 3 the absolute ratio limit 0.2 gives ζ² ≤ 1.56/34.56, or ζ ≤ 0.2125 approximately. Relative travel there is at most 0.5625 mm even at zero damping.'},
+        {text:'At r = 1 the absolute ratio must be at most 3, giving ζ ≥ 1/√32 ≈ 0.1768. Relative travel requires ζ ≥ 1/6. At r = 3, squaring the absolute ratio limit gives 1 + 36ζ² ≤ 0.04(64 + 36ζ²). Rearranging gives ζ² ≤ 1.56/34.56. The common interval is 1/√32 ≤ ζ ≤ √(1.56/34.56), about 0.1768 to 0.2125. Relative travel there is at most 0.5625 mm even at zero damping.'},
         {text:'At ζ = 0.20 the absolute values are 1.346 and 0.09655 mm, and relative values are 1.250 and 0.5563 mm. Both points pass. A ramp involves a time-varying input phase, transient state and intermediate frequencies that this two-point test omits.'},
       ]},
   readings:[

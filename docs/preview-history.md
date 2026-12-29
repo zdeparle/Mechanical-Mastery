@@ -160,3 +160,11 @@ Both the working build and a clean archive passed 1,509 tests and all 208 Python
 The clean archive passed 1,589 tests. All 219 Python examples ran. The compiled browser sample passed 123 checks with 12 intentional skips. All 68 extended problems fit a 360 px screen and produced three-page blank worksheets. The hosted walkthrough verified 1,005 public responses and saved 53 screenshots. A disposable account carried the new work across two browsers. The account was then removed.
 
 [GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52527799266) passed the preview checks. The production site remains on the earlier release.
+
+### Prerequisite checks and predictions in the lab · 14:09 UTC
+
+[Commit 83123424](https://github.com/zdeparle/Mechanical-Mastery/commit/83123424cc45d0abb5716027b32d9345edcd5f4a) reached the protected preview at 14:09:07 UTC as `dpl_9JXEY8rGLRFrxV9PbmUYJH19rDwQ`. All 34 subjects gained an optional check with three brief refreshers and six questions. In 121 investigations the learner can make a forecast before revealing new readings. Older responses keep the units and choices originally on the page.
+
+The clean installation passed 1,606 tests. Python reproduced 274 outputs including the archived examinations. Of 162 selected browser checks, 146 passed, 14 were intentionally limited to other engines and two passed on a focused rerun. All six new build-log links and the corrected temperature-error problem worked at 360 px. The hosted check verified 1,039 responses. Two browsers recovered the separate prerequisite responses, committed forecast, notes, lab calculations, project work and exam submission. The test account was deleted.
+
+[GitHub Actions](https://github.com/zdeparle/Mechanical-Mastery/actions/runs/52537834177) completed the preview checks successfully. Full media publication remains a separate check on the production branch.

@@ -5,14 +5,15 @@ import {useVault} from '../core/vault'
 import {Link,useRoute} from '../core/route'
 import {findStudy} from './discovery'
 import {courses,findCourse,href,weekId,terms,openingWeeks,weeksInTerm,type Course} from './catalog'
-import {problemKey,workbookKey,type WeekEntry,type Work} from './mark'
+import {problemKey,workbookKey,type WeekEntry} from './mark'
+import {practiceWork} from './first'
 import {weeks} from './editions'
 import {investigations} from './investigations'
 import {scanner,isDesign,fromLesson} from './project/brief'
 import {readiness} from './readiness'
 import {entryPath} from './entry/record'
 import {extended} from './extended'
-import {caseKey,caseUrl,type StageWork} from './cases/record'
+import {caseProgress,caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {papers} from './papers'
 import {examLink,resume} from './paper'
@@ -23,6 +24,8 @@ import {readTerm,termUrl} from './term'
 import {TermPlan} from './TermPlan'
 import './course.css'
 
+import {recallPath} from './recall/record'
+const Recall=lazy(()=>import('./recall/Recall'))
 const Notebook=lazy(()=>import('./project/Notebook'))
 const Readiness=lazy(()=>import('./entry/Readiness'))
 const Extended=lazy(()=>import('./cases/Extended'))
@@ -76,7 +79,7 @@ const label=(n:number)=>n===0?'Planned':n===weeksInTerm?'14 weeks open':n===1?'W
 
 function Revision({row}:{row:WeekEntry}){
   const db=useVault()
-  const count=row.problems.filter((_,i)=>db.get<Work>(problemKey(row,i))?.tries).length
+  const count=row.problems.filter((_,i)=>practiceWork(db,problemKey(row,i))?.tries).length
   const notes=db.get<string>(workbookKey(row.course,row.id,'notes'))
   return <small>{count?count+' of '+row.problems.length+' problems tried':row.problems.length+' problems'} · {notes?.trim()?'Assignment started':'Take-home assignment'}</small>
 }
@@ -120,7 +123,7 @@ function ExtendedList({course}:{course?:string}){
       <small role="status">{visible.length} problems in {findCourse(selected)?.title} · {extended.length} across {subjects.length} subjects</small>
     </div>}
     <div>{visible.map(r=>{
-      const checks=(['main','transfer'] as const).filter(part=>db.get<StageWork>(caseKey(r,part))?.first)
+      const checks=caseProgress(db,r).stages.filter(s=>s.checked)
       return <Link key={r.course+r.week} className="ruled-row" href={caseUrl(r)}>
         <span>{r.title}<small>Week {r.week} · {r.main+r.transfer} questions · {checks.length?checks.length+' of 2 parts checked':'Two written arguments'}</small></span>
         <ArrowRight size={18} aria-hidden/>
@@ -204,7 +207,7 @@ function Sequence(){
           <Link href={href(c.id)} aria-label={c.title+' syllabus'}>Syllabus</Link></div></>}
       </div>
     })}</section>
-    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
+    <div className="actions"><Link href={termUrl(1,1)}>Weekly timetable</Link><Link href={recallPath}>Practice from memory</Link><Link href="#investigations">Data investigations</Link><Link href="#extended">Extended problems</Link><Link href="#exams">Course exams and past papers</Link><Link href="#sequence">All eight terms</Link></div>
     <p className="inkline">Need a reminder about derivatives or definite integrals? Start with the <Link href="/learn/foundations">optional foundations</Link>. The <Link href="/learn">48 workshop lessons</Link> are available throughout.</p>
     <div className="degree-spread" id="sequence">
       <aside className="stack head-rule">
@@ -253,6 +256,7 @@ function Reader({row}:{row:WeekEntry}){
 }
 export function Courses({id,mode}:{id:string,mode:string}){
   const {query}=useRoute()
+  const recall=id==='recall'&&!mode
   const notebook=id==='senior-design'&&!mode
   const timetable=!id&&!mode&&query.has('term')
   const {term,week}=readTerm(query)
@@ -261,7 +265,8 @@ export function Courses({id,mode}:{id:string,mode:string}){
   const row=weeks.find(w=>w.course===id&&w.id===mode)
   const study=investigations.find(r=>r.course===id&&mode==='lab-'+r.week)
   const problem=extended.find(r=>r.course===id&&mode==='case-'+r.week)
-  useEffect(()=>{document.title=[check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook])
+  useEffect(()=>{document.title=[recall?'Practice from memory':check?'Prerequisite check':notebook?'Senior design notebook':timetable?'Term '+term+' · Week '+week:problem?.title??study?.title??row?.title,c?.title??'Undergraduate coursework','Mechanical Mastery'].filter(Boolean).join(' · ')},[check,row,study,problem,c,timetable,term,week,notebook,recall])
+  if(recall)return <Suspense fallback={<Loader label="Opening your review schedule…"/>}><Recall/></Suspense>
   if(notebook)return <Suspense fallback={<Loader label="Opening the senior design notebook…"/>}><Notebook/></Suspense>
   if(timetable)return <TermPlan term={term} week={week}/>
   if(!id&&!mode)return <Sequence/>

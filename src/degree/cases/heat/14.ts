@@ -60,7 +60,7 @@ export default {
         [
           ['It cannot meet the target anywhere because heater power fell.', 'A larger mass coefficient lowers the temperature required to reach the target in the drier part of the range.'],
           ['It meets the target throughout because the mass transfer coefficient rose by 50%.', 'The wettest inlet exceeds the concentration compatible with the available power.'],
-          ['It can meet the target at the dry end, but the full contract range needs another change.', 'The limiting concentration lies inside the offered range.'],
+          ['It covers part of the range because available power runs out toward the wet end.', 'The limiting concentration lies inside the offered range.'],
         ], 2,
         'Compare both endpoints with the concentration at the joint power and evaporation boundary.', [
           t('At 0.600 mol/m³ the required temperature is about 22.09 °C. The two sensible losses are small and the total demand is about 32.73 W.'),

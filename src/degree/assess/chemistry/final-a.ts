@@ -54,7 +54,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'An ideal solution already contains 4.00 mmol/L of X⁻ with nonreacting counterions. It is at the threshold of saturation with a possible solid MX₂ containing M²⁺. At this temperature Ksp = 3.20 × 10⁻⁹. Neglect ion pairing and use each concentration divided by 1 mol/L as activity. What dissolved M²⁺ concentration corresponds to the threshold?',
+      prompt:'An ideal solution contains 4.00 mmol/L of free X⁻ with nonreacting counterions. At this concentration it is at the threshold of saturation with a possible solid MX₂ containing M²⁺. At this temperature Ksp = 3.20 × 10⁻⁹. Neglect ion pairing and use each concentration divided by 1 mol/L as activity. What dissolved M²⁺ concentration corresponds to the threshold?',
       label:'Threshold concentration', unit:'mmol/L', value:0.2, abs:0.0004,
       slips:[
         {value:0.0008,feedback:'For each formula unit two X⁻ ions appear. Square the X⁻ activity in the product.'},
@@ -62,6 +62,7 @@ export default {
       ],
       hint:'Use the total free ion concentrations at the stated condition. Convert millimolar X⁻ to a dimensionless activity before squaring it.',
       solution:[
+        {text:'Dissolution of one formula unit releases one metal ion and two anions. The coefficient two determines the exponent on anion activity. Its free concentration at saturation is already given.',math:String.raw`\mathrm{MX}_2(s)\rightleftharpoons \mathrm M^{2+}+2\mathrm X^-,\qquad Q=a_M a_X^2`},
         {text:'At saturation the ion product equals the solubility product.',math:String.raw`a_M a_X^2=K_{\rm sp},\qquad a_X=4.00(10^{-3})`},
         {text:'Solve for the activity of M²⁺ and convert to the requested amount concentration.',math:String.raw`a_M=\frac{3.20(10^{-9})}{(0.00400)^2}=2.00(10^{-4}),\qquad c_M=0.200\ \mathrm{mmol/L}`},
       ],
@@ -110,6 +111,7 @@ export default {
       hint:'Convert the amount of centers to a photon count and the energy of one photon to joules. Multiply before changing the final unit.',
       solution:[
         {text:'The number of absorbed photons equals the number of centers.',math:String.raw`N=0.500(10^{-6})\,6.022(10^{23})=3.011(10^{17})`},
+        {text:'The quoted energy belongs to one photon. Use the electronvolt conversion once per photon and the photon count once for the full sample. Reserve the millijoule conversion for the end.',math:String.raw`E_\gamma=(2.40\ \mathrm{eV})\frac{1.602\times10^{-19}\ \mathrm J}{\mathrm{eV}}`},
         {text:'Each photon supplies 3.8448 × 10⁻¹⁹ J.',math:String.raw`E=3.011(10^{17})\,3.8448(10^{-19})=0.11577\ \mathrm J=115.77\ \mathrm{mJ}`},
       ],
       check:'A full mole of these photons would carry about 231.5 kJ. Scaling that basis by half a micromole gives the same energy.',
@@ -174,6 +176,7 @@ export default {
       ],
       hint:'Calculate the change in total species count for one extent of the reaction. Mass conservation does not enforce a constant number of particles.',
       solution:[
+        {text:'Let ξ denote the moles of reaction. Keep a column for each species. Adding the three final amounts shows why the number of moles can fall while the total mass stays fixed.',math:String.raw`n_X=8-2\xi,\quad n_{Y_2}=6-\xi,\quad n_{XY}=2\xi`},
         {text:'The net stoichiometric change is 2 − 2 − 1 = −1 mole per mole of reaction. Thus the inventory drop fixes the extent.',math:String.raw`\xi=(14.0-10.8)/1=3.2\ \mathrm{mol}`},
         {text:'Each extent consumes two X.',math:String.raw`n_X=8.0-2(3.2)=1.60\ \mathrm{mol}`},
       ],
@@ -221,6 +224,7 @@ export default {
       ],
       hint:'Divide two logarithmic rate ratios to eliminate the activation energy and gas constant.',
       solution:[
+        {text:'Divide two Arrhenius expressions to cancel the unknown prefactor. Take a logarithm. Comparing changes from the same reference temperature also removes the common activation energy.',math:String.raw`\ln\frac{k_T}{k_{300}}=\frac{E_a}{R}\left(\frac1{300}-\frac1T\right)`},
         {text:'The slope of ln k against reciprocal temperature is constant. Use the ratio of the two reciprocal-temperature spans.',math:String.raw`\frac{\ln(k_{360}/k_{300})}{\ln3}=\frac{1/300-1/360}{1/300-1/330}=\frac{11}{6}`},
         {text:'Exponentiate the resulting logarithm.',math:String.raw`k_{360}/k_{300}=3^{11/6}\approx7.494`},
       ],
@@ -253,6 +257,7 @@ export default {
       ],
       hint:'Write each equilibrium concentration in terms of an increase x in C in mol/L. Keep only roots with nonnegative inventories.',
       solution:[
+        {text:'The initial quotient is below the equilibrium value. Let x be the positive numerical increase of C in mol/L. Each reactant falls by x and B sets its maximum feasible value.',math:String.raw`Q_0=\frac{0.10}{(0.50)(0.30)}=\frac23<4,\qquad 0<x<0.30`},
         {text:'In units of the standard concentration, the quotient becomes a rational function of x.',math:String.raw`4=\frac{0.10+x}{(0.50-x)(0.30-x)}\quad\Rightarrow\quad 4x^2-4.2x+0.50=0`},
         {text:'The larger root exceeds the available B. The smaller root gives the increase in C.',math:String.raw`x=\frac{4.2-\sqrt{9.64}}{8}\approx0.1369,\qquad [C]_{\rm eq}=0.2369\ \mathrm{mol/L}`},
       ],
@@ -301,6 +306,7 @@ export default {
       hint:'Integrate the current trace in amperes. Assign the specified fraction of charge to dissolution before converting charge to lost atoms.',
       solution:[
         {text:'The mean current is 5.0 mA and the total charge is 3.00 C. Of this, 2.10 C contributes to metal loss.',math:String.raw`Q_M=0.70\left(\frac{2+8}{2}\right)10^{-3}(600)=2.10\ \mathrm C`},
+        {text:'Faraday’s constant converts charge to the amount of electrons. Each metal atom contributes three electrons, so the amount of metal lost is one third as large.',math:String.raw`n_e=\frac{Q_M}{F},\qquad n_M=\frac{n_e}{3}`},
         {text:'Convert electron moles to metal moles using the coefficient three. The metal molar mass is 54,000 mg/mol.',math:String.raw`m=\frac{2.10(54000)}{3(96500)}=0.3917\ \mathrm{mg}`},
       ],
       check:'The total dissolved mass places no unique bound on peak penetration without a model or measurement of its spatial distribution.',
@@ -315,6 +321,7 @@ export default {
       ],
       hint:'Recover the cubic cell volume from its mass and density. Relate edge length to the touching line across the cube.',
       solution:[
+        {text:'One conventional cell contains its own center atom plus one eighth of each corner atom. Convert molar mass to the mass of those atoms. Dividing by bulk density gives volume per cell.',math:String.raw`m_{\rm cell}=\left(1+\frac88\right)\frac{M}{N_A},\qquad a^3=m_{\rm cell}/\rho`},
         {text:'Eight shared corners contribute one atom per cell, with another at its center. Use centimeters in the density equation.',math:String.raw`a^3=\frac{2(60.0)}{7.50(6.022\times10^{23})}\ \mathrm{cm^3},\qquad a\approx0.2984\ \mathrm{nm}`},
         {text:'The body diagonal spans two corner radii and one center diameter.',math:String.raw`4r=\sqrt3a,\qquad r\approx0.1292\ \mathrm{nm}`},
       ],

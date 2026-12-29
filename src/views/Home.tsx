@@ -1,5 +1,5 @@
 import {ArrowRight,ArrowUpRight,Check} from 'lucide-react'
-import {useEffect,useState} from 'react'
+import {lazy,Suspense,useEffect,useState} from 'react'
 import {Link,useRoute,go} from '../core/route'
 import {uid,useSaved,useVault,usePrefs} from '../core/vault'
 import {lastVisit,useBook,remember} from '../core/shelf'
@@ -14,12 +14,14 @@ import {Select} from '../ui/controls'
 import type {Setup} from '../core/take'
 import type {Sheet} from '../core/sheets'
 import './home.css'
+const CourseDesk=lazy(()=>import('../degree/CourseDesk'))
 const lessons=[['08-01','Why shift gears?'],['06-03','Why does the rail bend?'],['09-02','What drives a piston?']]
 const builds=[['08-01','Gear trains'],['09-02','Piston motion'],['10-04','Inside a pump']]
 export function Home(){
   const {section,hash}=useRoute()
   const db=useVault(),book=useBook()
   const last=lastVisit()
+  const studying=section!=='welcome'&&(db.hasPrefix('coursework:')||db.hasPrefix('coursepaper:')||db.hasPrefix('coursegrade:'))
   const returning=(!!last||section==='today')&&section!=='welcome'
   const [minutes,duration]=useSaved('minutes',15)
   const [goal]=useSaved<Mode>('goal','build')
@@ -133,7 +135,7 @@ export function Home(){
         {groundwork&&<small>For a refresher, try <Link href={'/lesson/'+groundwork}>{titleFor(groundwork).toLowerCase()}</Link>.</small>}
       </div><div className="stack">
         {prefs.streaks&&<p className="mini">Consecutive practice days · {streak}</p>}
-        {prefs.reminders&&<><Tag>Review queue</Tag>
+        {prefs.reminders&&<><Tag>{studying?'Workshop review':'Review queue'}</Tag>
         <h2>{dueCount||'Nothing'} due today</h2>
         {dueCount?<p>{reviews.length===dueCount?'Start the session to review these first, or pick a single question below.':'Your session includes the first '+(reviews.length===1?'review':reviews.length+' reviews')+'. The rest stay in the queue.'}</p>
           :nextReview?<p>Next up on {calendarLabel(nextReview.dueDay!)} · <Link href={'/progress/'+nextReview.skill}>{titleFor(nextReview.skill)}</Link></p>
@@ -142,11 +144,12 @@ export function Home(){
         </>}<div className="actions"><Link href="/practice">Choose practice</Link><Link href="/progress">See my evidence</Link></div>
       </div>
     </section>}
+    {studying?<Suspense fallback={<section className="page head-rule"><Link href="/courses">Your coursework</Link></section>}><CourseDesk reminders={prefs.reminders}/></Suspense>:
     <section className="page split head-rule">
       <div className="stack"><Tag>Undergraduate coursework</Tag><h2>Start with calculus and physics</h2><Link href="/courses" className="link">See the eight terms <ArrowRight size={18}/></Link></div>
       <div className="stack"><p>Work through the math and the mechanics together. Each week includes worked examples, a problem set and a take-home engineering assignment.</p>
       <Link href="/courses/calc2">Calculus II</Link><Link href="/courses/physics1">Physics I · Mechanics</Link></div>
-    </section>
+    </section>}
     {!returning&&<section className="page split head-rule"><div className="stack"><h2>Start at the conveyor</h2><p>Use distance, time and direction to catch a parcel as a belt reverses. Follow that thread all the way to the forces that stop it.</p><Link className="link" href="/learn/foundations">Review the foundations <ArrowRight size={18}/></Link></div>
       <div className="stack"><h2>Pick up an old skill</h2><p>Think you remember statics? Try a few questions without notes. See which assumptions you still spot and which ones need a second look.</p><Link className="link" href="/placement">Test what I know <ArrowRight size={18}/></Link></div></section>}
   </div>

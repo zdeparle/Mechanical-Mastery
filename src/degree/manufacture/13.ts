@@ -18,8 +18,8 @@ export default {
         {text:'A longer queue may keep a bottleneck supplied while adding delay. Once starved time is small, doubling inventory at unchanged throughput doubles average time in the cell. One photograph of a queue cannot establish the required time averages.'},
       ]},
     {title:'Account for rework and repeated cost',steps:[
-        {text:'Suppose two stages cost a and b per item entering each. A first-stage reject never incurs b. For a long run of one start on average, expected spend is a plus the probability of reaching stage two times b. Divide by the expected accepted fraction.',math:String.raw`c_{\rm good}=\frac{a+y_1 b}{y_1 y_2}+\frac{F}{N_{\rm good}}`},
-        {text:'If some units return for a second visit, count those visits against station capacity as well as cost. Draw the return path and say whether failed repairs can return again. First-pass yield and final shipped yield then differ.'},
+        {text:'Suppose two stages cost a and b per item entering each. A first-stage reject never incurs b. With N starts the first stage processes all N while the second processes Ny₁ on average. Variable spend averages a + y₁b per start. The expected number of accepted units is Ny₁y₂. Divide by the expected accepted fraction.',math:String.raw`c_{\rm good}=\frac{a+y_1 b}{y_1 y_2}+\frac{F}{N_{\rm good}}`},
+        {text:'If some units return for a second visit, count those visits against station capacity as well as cost. For a fraction r returning exactly once to the same bench, each new arrival consumes 1 + r visits on average. Divide visit capacity by 1 + r before applying eventual pass yield. Draw the return path and say whether failed repairs can return again. First-pass yield and final shipped yield then differ.'},
         {text:'Machine availability and yield describe different losses. If a measured hourly rate already includes downtime, multiplying by availability again will depress the estimate. Audit the denominator of every quoted percentage.'},
       ]},
   ],
@@ -77,7 +77,7 @@ print(round(new,1),round(good,1))`,output:'109.1 101.5',explain:'Separate the ex
     deliverables:['Find all three good-output limits and the minimum average first-stage release needed to meet demand.','Compare shift demand and the proposed upgrade with the current limiting rate.','Estimate cost per good part at demand and identify one observation that might disprove your capacity forecast.'],
     review:[
         {text:'The ceilings are 65.664, 65.664 and 57.6 good units per hour. Demand requires 55 per hour, which needs about 67.01 starts per hour at the first stage.'},
-        {text:'At full ideal output the current line averages 460.8 good units per shift. Raising only the first rate leaves the final constraint at 57.6 per hour.'},
+        {text:'At full ideal output the current line averages 460.8 good units per shift. At demand the required rates of entry are about 67.01, 60.31 and 57.29 units per hour. The final station has only about 2.71 attempts per hour to spare. Raising only the first rate to 100 increases its good-output ceiling to 82.08 per hour while leaving the final constraint at 57.6.'},
         {text:'Variable cost per start is 4 plus 0.90 times 3 plus 0.855 times 2, or 8.41. Divide by 0.8208 and add 640 divided by 440 to obtain about 11.70 credits per good part.'},
         {text:'Record starvation, blocked intervals and actual pass fractions by hour. A mean capacity above demand cannot guarantee a particular shift’s shipment.'},
       ]},

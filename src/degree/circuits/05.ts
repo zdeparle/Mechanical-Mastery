@@ -14,14 +14,14 @@ export default {
     s('Keep the winding current in the model',
       t('For a constant inductance L, magnetic flux linkage is proportional to current. A changing current produces a voltage. Under passive references, positive voltage drives the referenced current upward.',String.raw`v=L\frac{di}{dt},\qquad i(t)=i(0)+\frac{1}{L}\int_0^t v(\xi)\,d\xi,\qquad E_L=\tfrac12 Li^2`),
       t('With bounded voltage the current in the inductor cannot jump. Voltage across it can reverse quickly as a driving circuit changes. This is why a winding can deliver energy back to a circuit even as its current continues in the same direction.'),
-      t('Current plays a role like velocity in an inertial system. An ideal inductor with steady current has zero terminal voltage. Real windings have resistance, and real magnetic structures can exhibit saturation, hysteresis and position-dependent inductance.')),
+      t('Inductor current plays the role of velocity in an inertial system. Integrating v i = Li di/dt from zero current gives ½Li², just as integrating force times velocity gives ½mv² for a mass accelerated from rest. An ideal inductor with steady current has zero terminal voltage. Real windings have resistance, and real magnetic structures can exhibit saturation, hysteresis and position-dependent inductance.')),
     s('Draw the circuit twice',
       t('Before a switch changes, use the stated history. For a settled DC circuit treat an ideal capacitor as an open branch and an ideal inductor as a short when finding terminal voltage and branch current. Record those two state variables with their reference signs.'),
       t('Immediately afterward carry those values into the new connections. At that instant represent the capacitor by its known voltage and the inductor by its known current. Solve for the other quantities and the initial slopes before considering the long-time behavior.'),
       t('An ideal switch that forces unequal ideal capacitor voltages together, or interrupts inductor current with no path, can demand an impulse. Include appropriate resistance, stray capacitance or another physical mechanism before claiming a finite peak.'))
   ],
   worked:[
-    ex('Charge a sensor input','A 10 μF ideal capacitor starts at 1 V. It receives 3 mA for 5 ms. Find the final voltage and increase in stored energy.',[
+    ex('Charge a sensor input','A 10 μF ideal capacitor starts at 1 V. A constant 3 mA enters the positive plate for 5 ms. Find the final voltage and increase in stored energy.',[
       t('The added charge is 15 μC. Dividing by 10 μF gives a 1.5 V rise, so the final voltage is 2.5 V.'),
       t('The energy change is ½ × 10 μF × (2.5² − 1²) = 26.25 μJ.')],
       'The average voltage during the linear rise is 1.75 V. Its product with added charge gives the same energy.'),
@@ -53,6 +53,6 @@ export default {
     ['Find the initial resistor current and each initial voltage slope with a stated sign.','Determine the final voltage by charge conservation.','Compare initial and final field energies and account for the difference. Would a smaller positive resistance change the final voltage?'],
     [t('The initial current from the small capacitor to the large one is 12/2000 = 6 mA. The two slopes are −1500 V/s and +750 V/s.'),
      t('Charge on the linked plates totals 48 μC. At equilibrium it is shared across 12 μF, giving 4 V.'),
-     t('Initial energy is 288 μJ. Final energy is 96 μJ. The 192 μJ difference dissipates in the resistor. A smaller positive resistance gives a faster, higher-current transient with the same final voltage and total dissipation under this ideal model.')]),
+     t('Initial energy is 288 μJ. Final energy is 96 μJ. The 192 μJ difference dissipates in the resistor. To see the destination directly, let i flow from plate 1 to plate 2. The rate of change of total field energy is v₁(−i) + v₂i = −(v₁ − v₂)i = −Ri². Integrating until both voltages agree accounts for the full deficit. A smaller positive resistance gives a faster, higher-current transient with the same final voltage and total dissipation under this ideal model.')]),
   readings:[reading("MIT 6.002 · Capacitors and first-order systems","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l12/",'Use the current integral to predict a change in capacitor voltage.'),reading("MIT 6.002 · State and memory","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l14/",'Identify the variables needed to continue a simulation after a switch changes.'),reading("MIT 6.002 · Energy and power","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l22/",'Trace energy between a field and an external resistor.')]
 } satisfies Week

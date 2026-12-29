@@ -38,7 +38,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A rectangular hatch is 1.50 m long down an incline at 30° above horizontal. Its upper edge lies 0.50 m vertically below the water surface. Width is constant. Exterior air pressure equals that above the water. Measure along the incline from the upper edge. Where does the net hydrostatic resultant act? Take density and g as uniform.',
+      prompt:'A rectangular hatch is 1.50 m long down an incline at 30° above horizontal. Its horizontal upper edge lies 0.50 m vertically below the water surface. Width is constant. Exterior air pressure equals that above the water. Measure along the incline from the upper edge. Where does the net hydrostatic resultant act? Take density and g as uniform.',
       label:'Distance down hatch', unit:'m', value:(.5*1.5**2/2+.5*1.5**3/3)/(.5*1.5+.5*1.5**2/2), abs:0.001,
       slips:[
         {value:0.75,feedback:'That is the area centroid. The pressure grows along the hatch.'},
@@ -47,6 +47,7 @@ export default {
       hint:'Use the pressure at strip s as a weight when computing the first moment of the load.',
       solution:[
         {text:'The pressure profile is proportional to vertical depth. Width, density and gravity cancel in the moment ratio.',math:String.raw`h(s)=0.50+s\sin 30^\circ=0.50+0.50s`},
+        {text:'A strip of width b and sloping length ds sees pressure ρgh normal to the hatch. Use the along-hatch distance s as the lever arm. Vertical depth sets the pressure, while sloping distance sets the moment.',math:String.raw`dF=\rho g h(s)b\,ds,\qquad s_R\int dF=\int s\,dF`},
         {text:'Divide the moment about the upper edge by total force.',math:String.raw`s_R=\frac{\int_0^{1.5}s(0.50+0.50s)\,ds}{\int_0^{1.5}(0.50+0.50s)\,ds}=\frac{1.125}{1.3125}=0.8571\ \mathrm m`},
       ],
       check:'The line lies between the centroid at 0.75 m and the triangular-load limit at 1.00 m.',
@@ -86,7 +87,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A steady radial impeller passes 25 kg/s. At the inlet radius 0.10 m, absolute tangential speed is −3.0 m/s. At the outlet radius 0.24 m it is +8.0 m/s. The rotor turns at +80 rad/s. Neglect all torques on the fluid except the rotor torque. Find the signed power delivered from the rotor to the fluid.',
+      prompt:'A steady radial impeller passes 25 kg/s. At the inlet radius 0.10 m, the tangential component of absolute velocity is −3.0 m/s. At the outlet radius 0.24 m it is +8.0 m/s. The rotor turns at +80 rad/s. Neglect all torques on the fluid except the rotor torque. Find the signed power delivered from the rotor to the fluid.',
       label:'Rotor power to fluid', unit:'kW', value:4.44, abs:0.005,
       slips:[
         {value:3.24,feedback:'The incoming swirl is negative. Subtracting that angular momentum adds to the required torque.'},
@@ -96,6 +97,7 @@ export default {
       solution:[
         {text:'The rotor raises the specific angular momentum from −0.30 to +1.92 m²/s.',math:String.raw`T_z=25[0.24(8)-0.10(-3)]=55.5\ \mathrm{N\,m}`},
         {text:'Torque and shaft speed are positive under the same convention.',math:String.raw`P=T_z\omega=55.5(80)=4440\ \mathrm W`},
+        {text:'Convert the shaft power to the requested kilowatts. Reversing the swirl from negative to positive adds more angular momentum than starting from zero, so the inlet contribution increases the required drive power.',math:String.raw`4440\ \mathrm W=+4.44\ \mathrm{kW}`},
       ],
       check:'The same outlet swirl with zero inlet swirl would require 600 W less power.',
     }},
@@ -166,7 +168,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A uniform horizontal water jet travels at 16 m/s with cross section 600 mm². An isolated large plate moves away in the same direction at a constant 6 m/s. All jet fluid reaching the plate turns sideways with zero relative normal exit velocity. Use ρ = 1000 kg/m³. Ignore gravity, air drag and pressure differences. Find the horizontal force magnitude on the plate while the jet reaches it.',
+      prompt:'A uniform horizontal water jet travels at 16 m/s with cross section 600 mm². An isolated large plate perpendicular to the jet moves away in the same direction at a constant 6 m/s. All jet fluid reaching the plate turns sideways with zero relative normal exit velocity. Use ρ = 1000 kg/m³. Ignore gravity, air drag and pressure differences. Find the horizontal force magnitude on the plate while the jet reaches it.',
       label:'Plate force', unit:'N', value:60, abs:0.1,
       slips:[
         {value:96,feedback:'That uses one factor of absolute jet speed. Mass intercepted per second also depends on plate motion.'},
@@ -175,6 +177,7 @@ export default {
       hint:'Choose a boundary moving with the plate. Identify the approaching mass rate and the change in normal velocity separately.',
       solution:[
         {text:'In the constant-speed plate frame the jet approaches at 10 m/s.',math:String.raw`\dot m_{\rm hit}=1000(600\times10^{-6})(16-6)=6\ \mathrm{kg/s}`},
+        {text:'In the laboratory frame the intercepted water exits with a horizontal speed of 6 m/s. The normal speed vanishes only relative to the plate. The same 10 m/s difference determines both the intercepted mass rate and the change in horizontal speed.',math:String.raw`V_{x,\rm out}=U_{\rm plate},\qquad V_{x,\rm in}-V_{x,\rm out}=16-6=10\ \mathrm{m/s}`},
         {text:'The fluid loses that relative velocity component. The plate receives the opposite reaction.',math:String.raw`F=\dot m_{\rm hit}(16-6)=60\ \mathrm N`},
       ],
       check:'As plate speed approaches jet speed, both intercepted mass flow and change in velocity tend to zero.',
@@ -190,6 +193,7 @@ export default {
       ],
       hint:'Evaluate the specific energy carried through each end using that end’s correction factor.',
       solution:[
+        {text:'The same mean speed does not guarantee the same kinetic energy flux. The larger exit correction factor means more energy leaves in the velocity profile. Only the pressure energy left over after that increase is dissipated.',math:String.raw`g h_L=\frac{p_1-p_2}{\rho}-(\alpha_2-\alpha_1)\frac{V^2}{2}`},
         {text:'Subtract the kinetic energy increase from the static pressure energy released per unit mass.',math:String.raw`g h_L=8+(1.05-2.00)3^2/2=3.725\ \mathrm{J/kg}`},
         {text:'Divide by gravity to obtain a length.',math:String.raw`h_L=3.725/9.81=0.3797\ \mathrm m`},
       ],

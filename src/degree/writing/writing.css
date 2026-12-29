@@ -1,0 +1,11 @@
+.assignment-notes blockquote{font-family:var(--serif);font-size:1.24em;line-height:1.45;border-left:3px solid var(--oxide);margin:0;padding:.3rem 0 .3rem 1rem}
+.assignment-notes .evidence-lines{counter-reset:check;list-style:none;margin:0;padding:0}
+.assignment-notes .evidence-lines>li{counter-increment:check;padding-block:1.4rem;border-top:1px solid var(--rule)}
+.assignment-notes .evidence-lines>li:first-child{border-top:0}
+.assignment-notes .evidence-lines>li>p:first-child{font-weight:600}
+.assignment-notes .evidence-lines>li>p:first-child:before{content:counter(check,decimal-leading-zero) ' / ';font-variant-numeric:tabular-nums;color:var(--oxide)}
+.assignment-notes select{width:min(100%,19rem)}
+.assignment-notes .field,.assignment-notes select,.assignment-notes textarea{min-width:0;max-width:100%}
+.assignment-saved .draft-lines{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25rem;overflow:auto}
+.assignment-saved,.assignment-saved p,.assignment-notes blockquote{min-width:0;overflow-wrap:anywhere}
+.assignment-notes h4{font-size:1em;margin:0}

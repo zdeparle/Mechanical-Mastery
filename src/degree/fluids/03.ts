@@ -11,26 +11,26 @@ export default {
       t('A flat gate holds liquid on one side and the same atmospheric pressure acts above the free surface and on the dry side. Taking gauge pressure leaves p = ρgy at vertical depth y. At rest every force element is normal to the gate.'),
       t('Integrate pressure over the submerged face. With uniform density the area average of a linear depth field equals the depth of the area centroid. This determines the force magnitude on a plane.',String.raw`F=\int_Ap\,dA=\rho gA\bar y`),
       t('For a vertical face, equate moments about the free-surface axis. The parallel-axis theorem separates the centroid depth from a positive correction involving the horizontal centroidal second moment of area.',String.raw`y_{cp}=\frac{\int_A y^2\,dA}{A\bar y}=\bar y+\frac{I_G}{A\bar y}`),
-      t('The center of pressure is deeper than the area centroid. On an inclined gate use the distance along the surface for moments and vertical depth for pressure. A constant offset pressure across the two sides adds a separate force through the centroid.')),
+      t('For this vertical face the center of pressure is deeper than the area centroid. The depth alone need not fix its lateral position. For a face symmetric about a vertical line, matching pressure at mirrored points puts the resultant on that line. On an inclined gate use the distance along the surface for moments and vertical depth for pressure. A constant offset pressure across the two sides adds a separate force through the centroid.')),
     s('Replace the submerged shape by the fluid it displaces',
       t('Imagine a parcel of resting liquid with the shape of the submerged object. Pressure forces from surrounding liquid must balance the weight of this parcel. Replacing it by the object leaves the same resultant pressure force on the wetted shape.'),
       t('In a uniform fluid the buoyant force acts upward through the centroid of the displaced volume B. For a freely floating body it balances the total weight, including payload.',String.raw`F_B=\rho g V_{\rm displaced},\qquad V_{\rm float}=\frac{m_{\rm total}}{\rho}`),
-      t('A cable or floor contact contributes another force. In that case, keep buoyancy equal to displaced weight and include the external reaction in the free-body diagram.')),
+      t('A cable or small support adds an external force to the free-body diagram. The displaced-weight result assumes liquid can exert pressure on the submerged boundary, including underneath. If a flat base seals against the floor, integrate pressure over the actual wetted faces and include the contact reaction.')),
     s('Check the first few degrees of heel',
       t('As a floating platform tilts, the submerged wedge on one side grows while the other shrinks. The center of buoyancy moves. For small heel of a symmetric hull the updated buoyancy line crosses the upright centerline at the metacenter M.'),
       t('Let K be a fixed bottom datum. For the initial heel axis use the second moment of the waterplane about its centroidal axis of rotation. Subtract the gravity-center height from the metacenter height.',String.raw`BM=\frac{I_{\rm waterplane}}{V_{\rm displaced}},\qquad GM=KB+BM-KG`),
       t('Positive GM gives an initial restoring moment of magnitude approximately W GM times the small angle in radians. Negative GM gives a destabilizing tendency. A free liquid surface inside, large heel or deck immersion requires further analysis. This screen alone cannot establish stability through a full motion.'))
   ],
   worked:[
-    ex('Place a latch','A vertical rectangular gate is 1.0 m wide and 1.5 m deep, with its upper hinge at the free surface. A horizontal latch acts at the bottom. Use water density 1000 kg/m³ and g = 9.81 m/s².',[
+    ex('Place a latch','A vertical rectangular gate is 1.0 m wide and 1.5 m deep, with its upper hinge at the free surface. A horizontal latch acts at the bottom, normal to the gate. Take the hinge as frictionless and the weight line through its axis. The dry side and liquid surface share atmospheric pressure. Find the required latch force. Use water density 1000 kg/m³ and g = 9.81 m/s².',[
       t('The wetted area is 1.5 m² and centroid depth 0.75 m. Force is 11.036 kN. A triangular distribution places the resultant at two thirds of the depth, 1.0 m below the hinge.'),
-      t('Taking moments about the hinge gives latch force 11.036 × 1.0/1.5 = 7.358 kN.')],
+      t('Taking moments about the hinge gives latch force 11.03625 × 1.0/1.5 = 7.3575 kN, about 7.358 kN.')],
       'Using the area centroid for the moment would underpredict the latch force by one quarter.'),
     ex('Read a submerged scale','A 20 kg block of volume 0.006 m³ hangs fully submerged in still water of density 1000 kg/m³. Find the supporting cable tension for g = 9.81 m/s².',[
       t('The displaced fluid has mass 6 kg. The buoyancy of 58.86 N acts upward.'),
       t('Tension is the remaining weight, (20 − 6) × 9.81 = 137.34 N.')],
       'A block of equal mass and larger volume would load the cable less until it became buoyant enough to slacken it.'),
-    ex('Check a rectangular float','A box float has a 2.0 m long by 1.2 m wide waterplane and a 0.30 m draft. KG = 0.42 m. Find initial GM about the long centerline.',[
+    ex('Check a rectangular float','A rectangular box float with a flat bottom and vertical sides has a 2.0 m long by 1.2 m wide waterplane and a 0.30 m draft. Take the bottom as the height datum and assume fixed contents. KG = 0.42 m. Find initial GM about the long centerline.',[
       t('The underwater volume is 0.72 m³ and KB = 0.15 m. The waterplane second moment is 2 × 1.2³/12 = 0.288 m⁴.'),
       t('BM is 0.40 m. The initial height GM = 0.15 + 0.40 − 0.42 = 0.13 m, giving a restoring tendency.')],
       'The transverse width is cubed because roll is about the long axis.')

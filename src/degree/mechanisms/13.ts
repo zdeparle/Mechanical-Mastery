@@ -16,7 +16,7 @@ export default {
     {title:'Weight exposure by rolling cycles',steps:[
         {text:'Divide a repeated duty block into intervals. For interval i with time tᵢ in hours and speed magnitude nᵢ in rpm, the bearing completes Nᵢ = 60nᵢtᵢ revolutions. Determine Pᵢ from the actual load components and applicable factors for that interval.'},
         {text:'Adopt a linear accumulation model for the basic fatigue calculation. Each interval consumes a fraction equal to actual revolutions divided by the predicted life in revolutions under that condition.',math:String.raw`D_{\rm block}=\sum_i\frac{N_i}{10^6(C/P_i)^p}`},
-        {text:'Setting the sum equal to damage under a single equivalent load for the same total revolutions gives a power mean. Add loads after applying their appropriate power.',math:String.raw`P_{\rm eq}=\left(\frac{\sum_i N_i P_i^p}{\sum_i N_i}\right)^{1/p}`},
+        {text:'Setting the sum equal to damage under a single equivalent load for the same total revolutions gives a power mean. Multiply each load raised to p by the corresponding revolution count. Divide their sum by total revolutions, then take the pth root to return to force units. The bearing rating C cancels only because it is common to all intervals for the candidate being evaluated.',math:String.raw`P_{\rm eq}=\left(\frac{\sum_i N_i P_i^p}{\sum_i N_i}\right)^{1/p}`},
         {text:'A stop contributes no rolling revolutions in this calculation. A stationary load can still cause local deformation, fretting or damage from vibration. If all intervals are stationary, the formula has no meaningful rolling-load average.'},
       ]},
     {title:'Match the target and the clock',steps:[
@@ -75,8 +75,8 @@ export default {
     deliverables:['Compute revolution fractions, equivalent load and mean running speed. Identify the fraction of modeled damage from the heavier interval.','Find the smallest listed C meeting the nominal target. Report its scheduled hours as well as running hours.','Repeat with both loads raised. Explain what data remain essential during the stopped interval.'],
     review:[
         {text:'Each moving interval contributes 108000 revolutions. The heavy interval contributes 27/(27 + 3.375) = 88.89% of the calculated damage. The power mean is 2.4764 kN and running speed averages 450 rpm.'},
-        {text:'The required C is about 17.01 kN. The three basic lives are about 8230, 14222 and 22584 running hours. The 18 kN choice is the first nominal pass. It corresponds to about 17778 scheduled hours at this duty.'},
-        {text:'A shared 10% load increase gives required C ≈ 18.71 kN. The 18 kN option falls below target and the 21 kN option passes the basic calculation.'},
+        {text:'The 12,000 running hours contain 12,000/8 = 1500 complete blocks, or 324 million revolutions. Thus C must be at least Peq × 324^(1/3) ≈ 17.01 kN. The three basic lives are about 8230, 14222 and 22584 running hours. The 18 kN choice is the first nominal pass. It corresponds to about 17778 scheduled hours at this duty.'},
+        {text:'A shared 10% load increase gives required C ≈ 18.71 kN. Divide each nominal life by 1.10³. The 18 kN option falls to about 10,685 running hours. The 21 kN option passes at about 16,968 running hours, corresponding to 16,968 × 10/8 ≈ 21,210 scheduled hours.'},
         {text:'The stationary load, static rating, vibration environment, lubrication and mounting arrangement remain necessary for a broader selection. The scheduled-hour conversion gives no extra evidence of resistance to stationary damage.'},
       ]},
   readings:[

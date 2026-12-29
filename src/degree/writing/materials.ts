@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Stress and extension bounds for A are 50 and 67.5 mm², requiring 80 from stock. B needs 75 and 180 mm², requiring 200.',
+      'A reaches 112.5 MPa and 0.3375 mm at 374.4 g. B reaches 45 MPa and 0.360 mm at 360 g. The listed B is lighter.',
+      'With 0.450 mm allowed, choose 60 mm² A at 280.8 g over 160 mm² B at 288 g. Both consume the full nominal extension allowance. Check actual area and modulus.',
+    ],
+    excerpt: 'A wins because its continuous minimum weighs 315.9 g against 324 g for B.',
+    diagnosis: 'Both continuous optima lie between listed sizes. The mass penalty for stepping to available stock differs between materials.',
+    revision: 'Apply each area limit before returning to the mass comparison. Rounding A up to 80 mm² adds 58.5 g, enough to reverse its advantage.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Halve each recorded angle before applying Bragg’s law. Initial d and a are 0.1540 and 0.3080 nm. After processing they are about 0.15494 and 0.30988 nm.',
+      'The spacing ratio sin 30°/sin 29.8° gives a fractional increase of about +0.00609. The lower angle is consistent with larger spacing.',
+      'Compare a calibrated scan of a matched, stress-relieved reference at the same temperature. Measure multiple orientations before claiming a particular stress state.',
+    ],
+    excerpt: 'The peak shifted to lower angle, proving a tensile load acted along one axis.',
+    diagnosis: 'This peak measures one spacing projection. Temperature or a change in the stress-free spacing could produce a similar shift.',
+    revision: 'Report the inferred spacing increase separately. Test longitudinal and transverse spacings against the proposed elastic loading model before assigning its cause.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Using 10¹² sites, the equilibrium counts are about 45.4 million at 1000 K and 2061 at 500 K. The ratio is exp(10) ≈ 22,026.',
+      'The slowly cooled sample approaches 2061 immediately. The frozen sample retains the hot count initially. Given transport, sinks and sufficient time, both approach the lower count.',
+      'Distinguish the equilibrium target from the time to reach it. A polished grain image lacks direct sensitivity to the atomic vacancy count.',
+    ],
+    excerpt: 'Both thermometers read 500 K, so the two samples must have identical defect populations.',
+    diagnosis: 'The equilibrium law contains no cooling rate or transport time. During rapid cooling the vacancies may not have redistributed.',
+    revision: 'Use the hot equilibrium count for the frozen history just after cooling. A defect-sensitive measurement during the subsequent hold could test the relaxation assumption.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Fit σ₀ = 110 MPa and k = 700 MPa·√µm from the first two coupons. Keeping 49 µm independent gives a prediction of 210 MPa.',
+      'The observed-minus-predicted residual is +30 MPa. Inverting the fit gives a required size near 29 µm to explain 240 MPa by size alone.',
+      'Compare that 20 µm discrepancy with independent grain measurements on several fields. Compare coupons of matched measured size with controlled prior reductions.',
+    ],
+    excerpt: 'The third coupon is stronger than predicted, so I can identify work hardening as the cause.',
+    diagnosis: 'A grain-size bias or a difference in processing could explain the same positive residual. The initial fit has only two points.',
+    revision: 'Ask whether the reported 49 µm could plausibly represent 29 µm. If repeats rule out a discrepancy that large, compare prior deformation histories at verified similar size.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Normalizing the increase gives 0.50. Set x/(2√Dt) = 0.47694 with x = 0.000500 m to obtain about 27,480 s or 7.63 h.',
+      'The back-face coordinate is 0.668. The half-space model predicts about 0.476% solute and a nonzero outward flux there, conflicting with the impermeable boundary.',
+      'Specify a finite slab with fixed front concentration and zero rear gradient. Seek a measured connection between composition, process history and hardness.',
+    ],
+    excerpt: 'The target depth is inside the part, so the infinite-depth solution is valid there.',
+    diagnosis: 'The rear boundary can influence an interior location. The half-space solution still has a substantial gradient at that surface.',
+    revision: 'Check the model at 0.700 mm as well as 0.500 mm. Use the finite thickness and no-flux condition before presenting the time as a prediction for this part.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Above the reaction the 8–48 tie line gives equal primary α and liquid masses. That liquid becomes the eutectic portion. Below, use the 8–88 tie line.',
+      'The total β fraction by mass is 0.25. Check that 0.75 × 8 + 0.25 × 88 returns 28 wt% B.',
+      'Divide each phase mass by its density and normalize. The 18.18% predicted β volume fraction is consistent with 18% area. Assess sampling over multiple representative fields.',
+    ],
+    excerpt: 'I compared 18% area with 25% by mass and found seven percentage points missing.',
+    diagnosis: 'A section samples space. Denser β occupies less volume per gram than α.',
+    revision: 'Take a one-gram sample. Its β volume is 0.25/6 cm³ out of 0.25/6 + 0.75/4 cm³ total. That predicts about 18% area on representative sections.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Interpolate within 15–25 mm. At 18 mm the predictions are 43.4 HRC for A and 49.3 HRC for B.',
+      'Both slopes are negative, so 21 mm governs. A reaches 39.8 and B 46.6 HRC there. Their 45 HRC crossings are 16.67 and 22.78 mm.',
+      'B clears the mapped interval by just 1.6 points at worst. Verify the mapping and measure finished hardness and toughness after the complete process.',
+    ],
+    excerpt: 'A starts at 59 HRC and B only 56. I ranked A higher for the shaft.',
+    diagnosis: 'The first readings represent a different cooling condition from the critical shaft location. A loses hardness more rapidly over the mapped interval.',
+    revision: 'Compare both materials at 18 mm and at the adverse 21 mm endpoint. Only B stays above the required hardness across the stated range.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Plot strains 0.001, 0.003, 0.004 against stresses 200, 320, 360 MPa. The first secant from zero gives E = 200 GPa.',
+      'Stress relative to the 0.2% offset line changes from +120 to −40 MPa. The crossing is three quarters through the last segment, at strain 0.00375 and 350 MPa or 8.75 kN.',
+      'Unloading from the last point leaves 0.00220 strain or 0.110 mm. Identify the missing unloading record and possible curvature between sparse samples.',
+    ],
+    excerpt: 'I looked up the load at 0.002 strain as the 0.2% proof load.',
+    diagnosis: 'The 0.002 specifies the horizontal offset of an elastic line. Total strain at its intersection also contains recoverable elastic strain.',
+    revision: 'Solve against σ = 200000(ε − 0.002) in MPa. At 350 MPa the extra elastic strain is 0.00175, placing the intersection at 0.00375.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Insert depth in metres. At 125 MPa the intensity endpoints are 9.93 and 12.41 MPa√m.',
+      'Monotonicity makes 150 MPa with 2.50 mm the critical pair. The resulting 14.89 MPa√m exceeds 14.0. Equality occurs near 2.21 mm at that stress.',
+      'Identify missing crack shape, toughness, residual stress and yielding evidence. A possible exceedance in the stated range cannot establish a fracture event.',
+    ],
+    excerpt: 'Even the largest depth gives less than 14 at 125 MPa, so the uncertainty range passes.',
+    diagnosis: 'The separate stress record permits a larger tensile stress together with that depth. The nominal comparison uses only one slice of the allowed range.',
+    revision: 'Apply the factor 150/125 to the upper nominal intensity. The modeled combination exceeds the screen, so the full interval cannot be cleared.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'The 80 MPa range gives ΔK from 4.48 to 8.97 MPa√m, inside the fit. The 100 MPa peak gives 5.60 to 11.21 MPa√m, below the separate screen.',
+      'Integrate dN/da using a in metres. The factor 2(1/√0.001 − 1/√0.004) divided by C(80√π)³ gives about 1.109 million cycles.',
+      'Freezing the initial rate gives 3.33 million cycles. Explain the acceleration and why variation in loading, flaw size and detection still matters.',
+    ],
+    excerpt: 'I used the starting growth rate for the whole 3 mm because the stress range is constant.',
+    diagnosis: 'The stress intensity range increases with √a even at fixed stress range. Cubing it makes growth accelerate.',
+    revision: 'At four times the depth, the modeled growth rate is eight times the initial rate. Integrating its reciprocal cuts the constant-rate estimate to one third.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The first 120 s retain 60% of the force, giving τ ≈ 234.9 s. Repeating that factor predicts 57.6 N at 240 s.',
+      'The reserved reading is 12.4 N higher than predicted. Using 70/96 instead of 96/160 yields a time constant near 380 s.',
+      'A parallel elastic branch could leave a sustained force. Verify insert shortening independently during the hold, track temperature and reserve a further reading to test the new model.',
+    ],
+    excerpt: 'I adjusted one time constant to match the first and last readings. That resolves the discrepancy.',
+    diagnosis: 'A single exponential must have equal ratios over equal durations. Fitting endpoints can hide disagreement at the intermediate reading.',
+    revision: 'Compare 96/160 with 70/96. The unequal ratios challenge constant-rate exponential decay even before choosing another model.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'With strain magnitude 0.004 the polymer starts at 720 N and ends at 200 N. To stay strictly above 300 N at eight hours, modulus must exceed 750 MPa.',
+      'Unchanged strain gives 96,000 N in the ideal ceramic. A 500 N target means 5 MPa and only 20.8 microstrain.',
+      'Distinguish equal initial force from constant force throughout the hold. Record actual insert shortening and temperature. Inspect edges and contact for chipping or eccentric loading.',
+    ],
+    excerpt: 'I would keep both samples at 500 N for eight hours to compare stress relaxation.',
+    diagnosis: 'Holding force fixes nominal stress. The changing strain would measure creep under this model.',
+    revision: 'Set individual initial shortenings to reach the same starting force. Hold each measured shortening fixed and compare how the force changes with time.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Density gives fiber volume fraction 0.50, predicting a common-strain modulus of 39 GPa, 7 GPa above the reading.',
+      'The stiffness fit gives fraction 0.40 and density 1.72 g/cm³, 0.13 g/cm³ below the reported value.',
+      'Measure representative phase areas and voids, inspect orientation and repeat stiffness using gauge-section strain independent of grip motion.',
+    ],
+    excerpt: 'I averaged the two fractions and reported 45% fiber to reconcile the records.',
+    diagnosis: 'Averaging hides two incompatible exact constraints. No single fraction under the supplied assumptions reproduces both observations.',
+    revision: 'At 45% fiber the predictions are 1.785 g/cm³ and 35.5 GPa. Report both discrepancies and investigate the common-strain and density assumptions.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'At 5 kN, stress requires 27.78, 41.67, 55.56 mm² and extension requires 40, 114.29, 200 mm². Composite stock exceeds the 130 mm² space.',
+      'Initially choose 259.2 g aluminum over 280.8 g steel. At 5.5 kN aluminum needs 125.71 mm² for extension, beyond its stock size. The 45 mm² steel still passes.',
+      'Steel extends 0.4889 mm, leaving 0.0111 mm. Compare mount separation against gauge extension with uncertainty small enough to resolve joint travel near 11 µm.',
+    ],
+    excerpt: 'At the higher load aluminum needs only 125.71 mm², so it fits the 130 mm² envelope.',
+    diagnosis: 'The envelope is an upper limit on space. The available aluminum section has only 120 mm².',
+    revision: 'Compare required area with both stock and envelope. At 5.5 kN the listed aluminum extends about 0.524 mm, while steel remains just inside the limit.',
+  },
+]

@@ -27,7 +27,7 @@ export default {
           math: String.raw`\begin{aligned}SS_B&=\sum_i n_i(\bar y_i-\bar y)^2\\SS_W&=\sum_i\sum_j(y_{ij}-\bar y_i)^2\\SS_T&=SS_B+SS_W\end{aligned}`,
         },
         {
-          text: 'For N observations and g groups the between-group degrees of freedom are g − 1 and the within-group degrees of freedom are N − g. Under the null both mean squares estimate the same variance. A large ratio is evidence against equal means.',
+          text: 'For N observations and g groups the between-group degrees of freedom are g − 1 and the within-group degrees of freedom are N − g. For independent normal errors with a common variance, the two sums of squares use orthogonal parts of the data. Under equal means, dividing each sum by the common variance gives independent chi-square variables at their respective degrees of freedom. That is why the ratio of mean squares has an F distribution. A large ratio is evidence against equal means.',
           math: String.raw`F=\frac{MS_B}{MS_W}=\frac{SS_B/(g-1)}{SS_W/(N-g)}`,
         },
         {
@@ -69,7 +69,7 @@ print(between, within, between+within)`,
       title: 'Estimate variation among randomly selected parts',
       steps: [
         {
-          text: 'Suppose g parts are drawn independently from production and each receives m independent repeat measurements under one protocol. In Yᵢⱼ = μ + Aᵢ + εᵢⱼ, the random part effect Aᵢ has mean zero and variance σ²ₐ. Repeat errors have mean zero and variance σ²ₑ and are independent of all part effects.',
+          text: 'Draw g parts independently from production. Record m repeats on each under one protocol. Given the actual parts, the repeat errors are mutually independent. Before conditioning on the part, two readings on it share the same unknown part effect. In Yᵢⱼ = μ + Aᵢ + εᵢⱼ, the random part effect Aᵢ has mean zero and variance σ²ₐ. Repeat errors have mean zero and variance σ²ₑ and are independent of all part effects.',
         },
         {
           text: 'Within-part deviations remove the part term, so the within mean square estimates σ²ₑ. A part mean has variance σ²ₐ + σ²ₑ/m. Multiplication by m explains the expected between-part mean square.',
@@ -106,7 +106,7 @@ print(between, within, between+within)`,
     {
       title: 'Evaluate a prespecified contrast',
       prompt:
-        'Three independent groups of size three have means 11, 12 and 16 MPa. The common within-group mean square is 2 MPa². Before sampling the team chose C minus the average of A and B. Use a 95% multiplier of 2.447 at six degrees of freedom.',
+        'Three independent groups of three observations from normal populations with a common variance have means 11, 12 and 16 MPa. The common within-group mean square is 2 MPa². Before sampling the team chose C minus the average of A and B. Use a 95% multiplier of 2.447 at six degrees of freedom.',
       steps: [
         {
           text: 'Weights are −0.5, −0.5 and 1. They sum to zero. The contrast estimate is 16 − (11 + 12)/2 = 4.5 MPa.',
@@ -120,7 +120,7 @@ print(between, within, between+within)`,
     {
       title: 'Resolve two variance components',
       prompt:
-        'A balanced one-way random part study uses four independent repeats per part. Between and within mean squares are 41 and 5 μm². Estimate part variance and single-reading variance.',
+        'A balanced one-way random part study uses four repeats per part with independent measurement errors. Between and within mean squares are 41 and 5 μm². Estimate part variance and single-reading variance.',
       steps: [
         {
           text: 'The repeatability variance estimate is 5 μm². Subtract it from 41 and divide by four to get part variance 9 μm².',
@@ -245,7 +245,7 @@ print(between, within, between+within)`,
   assignment: {
     title: 'Separate gauge repeatability from part variation',
     brief:
-      'Four randomly selected spacers have deviations in μm measured three times each. Readings grouped by part are A (−3, −1, −2), B (2, 0, 1), C (0, 1, −1) and D (4, 6, 5). Assume a balanced random part model with independent repositioned repeats, one operator, a stable instrument and no drift.',
+      'Four randomly selected spacers have deviations in μm measured three times each. Readings grouped by part are A (−3, −1, −2), B (2, 0, 1), C (0, 1, −1) and D (4, 6, 5). Assume a balanced random part model with an independent measurement error after each repositioning, one operator, a stable instrument and no drift.',
     deliverables: [
       'Calculate group means, the grand mean and both mean squares with their degrees of freedom.',
       'Estimate part and repeatability standard deviations and the correlation of two repeats on the same part.',

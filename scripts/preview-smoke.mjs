@@ -176,7 +176,7 @@ try{
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
   const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:365,weeklyUnits:476,courseExamples:1302,courseProblems:2051,fullSequences:34,subjectsWithChecks:34,entrySkills:102,entryQuestions:204,reviewSubjects:19,reviewWeeks:266,reviewQuestions:532,assignmentGuides:294,evidencePoints:903,stagedInvestigations:121,comparisonTrials:130,reservedReadings:595,courseMidterms:68,courseFinals:68,courseExamQuestions:2176,extendedCases:68,caseSubjects:34,caseTasks:389,courseInvestigations:136,investigationTasks:546,investigationRows:1018,scenarios:2650,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -276,7 +276,8 @@ try{
   await btn(a,'Check answer').click()
   await a.locator('#review').filter({hasText:'Follow-up · Correct without a hint'}).waitFor()
   if(!await a.locator('#review').filter({hasText:'First question · Incorrect'}).count())throw Error('first attempt replaced')
-  await a.locator('#review').evaluate(h=>h.scrollIntoView({block:'start'}))
+  await a.locator('#response').evaluate(h=>h.matches(':focus')||h.focus())
+  await a.locator('#review').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
   await capture(a,'study-plan')
   stage='weekly units'
   await a.goto('/courses/diffeq/01#problem-1')
@@ -693,6 +694,46 @@ try{
     await a.goto('/courses/calc2/01#assignment')
     await a.getByRole('textbox',{name:'Your work',exact:true}).fill('Check both limits of the integral.')
     await btn(a,'Review the assignment').click()
+    const draftChange='Include the lever arm before integrating.'
+    const critique='A uniform average preserves the force but changes the moment.'
+    const note='Compare the moments about the mounting point.'
+    await a.getByLabel('Your diagnosis (optional)').fill(critique)
+    await btn(a,'Compare your diagnosis').click()
+    await a.getByText('A corrected argument',{exact:true}).waitFor()
+    await a.locator('#assignment .assignment-notes').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'diagnosis')
+    await a.locator('#assignment summary').filter({hasText:'Review each point'}).press('Enter')
+    await a.getByLabel('Evidence for point 1').selectOption('shown')
+    await a.getByLabel('Evidence for point 2').selectOption('revise')
+    await a.getByLabel('Line or page reference 2').fill(note)
+    await a.getByRole('textbox',{name:'Your work',exact:true}).fill(draftChange)
+    await a.locator('#assignment .evidence-lines').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'evidence')
+    stage='return to a physics question'
+    await a.goto('/courses/physics1/01#problem-2')
+    const distanceEntry=a.locator('#problem-2').getByRole('textbox')
+    await distanceEntry.fill('4 m')
+    await distanceEntry.press('Enter')
+    await a.locator('#problem-2 [role="status"]').filter({hasText:'Try again'}).waitFor()
+    await distanceEntry.fill('850 cm')
+    await distanceEntry.press('Enter')
+    await a.locator('#problem-2 [role="status"]').filter({hasText:'Correct'}).waitFor()
+    await a.locator('#problem-2').getByRole('button',{name:'Show solution',exact:true}).click()
+    await a.locator('#return-practice a').click()
+    await btn(a,'Start question 1').waitFor()
+    await capture(a,'review-schedule')
+    await btn(a,'Start question 1').click()
+    await a.getByRole('radio',{name:/12 cm right and 23 cm left/}).waitFor()
+    const followupPath=new URL(a.url()).pathname+new URL(a.url()).search
+    if(await a.locator('main').getByText(/Physics I|Worked solution/).count())throw Error('topic before recall')
+    await capture(a,'from-memory')
+    await a.getByRole('radio',{name:/12 cm right and 23 cm left/}).check()
+    await a.getByLabel('How sure are you?').selectOption('unsure')
+    await btn(a,'Check answer').press('Enter')
+    await a.locator('#response').filter({hasText:'Correct, marked unsure'}).waitFor()
+    await a.locator('summary').filter({hasText:'Worked solution'}).press('Enter')
+    await a.locator('#response').evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(a,'review-result')
     stage='private prerequisites'
     await a.goto('/courses/physics1/readiness?skill=1#check')
     await btn(a,'Get a hint').click()
@@ -740,6 +781,7 @@ try{
     stage='private extended problem'
     await a.goto('/courses/robotics/case-07')
     const argument='Velocity transforms by rotation. Relative joint rates must respect both limits.'
+    await a.locator('main .extended-reader h1,main.extended-reader h1').waitFor()
     await a.getByLabel('Your plan (optional)').fill('Rotate first.')
     await a.locator('#A1 input').fill('0.25 rev')
     await a.locator('#A2 input').fill('0.3 rad/s')
@@ -797,8 +839,32 @@ try{
     stage='resumed coursework'
     await b.goto('/courses/calc2/01#assignment')
     await btn(b,'Hide review').waitFor()
-    if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!=='Check both limits of the integral.')throw Error('assignment transfer')
-    console.log('Verified the assignment and review on a second device')
+    if(await b.getByRole('textbox',{name:'Your work',exact:true}).inputValue()!==draftChange)throw Error('assignment transfer')
+    await b.locator('#assignment summary').filter({hasText:'Your work at first review'}).click()
+    await b.locator('.draft-lines').filter({hasText:'Check both limits of the integral.'}).waitFor()
+    await b.getByText('A corrected argument',{exact:true}).waitFor()
+    await b.locator('#assignment summary').filter({hasText:'Review each point'}).click()
+    if(await b.getByLabel('Your diagnosis (optional)').inputValue()!==critique||
+        await b.getByLabel('Line or page reference 2').inputValue()!==note||
+        await b.getByLabel('Evidence for point 2').inputValue()!=='revise')throw Error('review transfer')
+    console.log('Verified first draft, revision, critique and self-assessment on a second device')
+    stage='resumed correction'
+    await b.goto('/courses/physics1/01#problem-2')
+    const corrected=b.locator('#problem-2')
+    await corrected.locator('summary').filter({hasText:'Compare with your first answer'}).press('Enter')
+    await corrected.locator('.past-answer').filter({hasText:'4 m'}).waitFor()
+    if(await corrected.getByRole('textbox').inputValue()!=='850 cm')throw Error('answer transfer')
+    await corrected.getByText('First try · Incorrect',{exact:true}).waitFor()
+    await corrected.evaluate(h=>h.scrollIntoView({block:'start',behavior:'instant'}))
+    await capture(b,'correction')
+    console.log('Recovered a corrected distance and the separate first check on a second device')
+    stage='resumed recall'
+    await b.goto(followupPath)
+    await b.locator('#response').filter({hasText:'Correct, marked unsure'}).filter({hasText:'12 cm right and 23 cm left'}).waitFor()
+    if(await b.locator('main input').count())throw Error('repeated recall')
+    await b.getByRole('link',{name:'Back to schedule'}).click()
+    await b.getByText('Nothing due today',{exact:true}).waitFor()
+    console.log('Recovered the first return, confidence and upcoming problem on another device')
     stage='resumed prerequisites'
     await b.goto('/courses/physics1/readiness?skill=1#check')
     await b.locator('#response').filter({hasText:'Correct with a hint'}).filter({hasText:'Felt unsure'}).waitFor()

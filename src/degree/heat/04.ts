@@ -12,8 +12,8 @@ export default {
       t('Take the heat conducted into a slice, subtract the heat conducted out, then subtract the convective loss hP dx (T − T∞). At steady state with no generation, the excess temperature θ follows a linear equation.',String.raw`\frac{d}{dx}\left(k A_c\frac{d\theta}{dx}\right)-hP\theta=0,\qquad \theta=T-T_\infty,\quad m=\sqrt{\frac{hP}{k A_c}}`),
       t('The length 1/m measures how far a temperature disturbance penetrates along a long fin. A large conductivity or conduction area keeps more of the fin warm. A large exposed perimeter or convection coefficient steepens the axial temperature decrease.')),
     s('Close the equation at the tip',
-      t('Prescribe θb at the base. At an ideal insulated tip the temperature slope vanishes. This also approximates a tip whose convective area contributes very little. A hyperbolic cosine centered at the tip satisfies the zero-slope condition.',String.raw`\frac{\theta(x)}{\theta_b}=\frac{\cosh[m(L-x)]}{\cosh(mL)}`),
-      t('Evaluate the base heat rate using Fourier’s law. Fin efficiency divides the actual rate by the rate if all the exposed fin area were at base temperature.',String.raw`\dot Q_f=mkA_c\theta_b\tanh(mL),\qquad \eta_f=\frac{\dot Q_f}{hPL\theta_b}=\frac{\tanh(mL)}{mL}`),
+      t('Prescribe θb at the base. At an ideal insulated tip the temperature slope vanishes. This also approximates a tip whose convective area contributes very little. Write the general excess temperature as a sum of cosh and sinh terms with argument m(L − x). At the tip, cosh has zero slope and sinh has slope −m. Insulation therefore removes the sinh term. Setting the remaining coefficient from θ(0) = θb gives the profile.',String.raw`\frac{\theta(x)}{\theta_b}=\frac{\cosh[m(L-x)]}{\cosh(mL)}`),
+      t('At x = 0 the derivative is −mθb tanh(mL). Multiply by −kAc to find the heat supplied at the base. Fin efficiency divides the actual rate by the rate if all the exposed fin area were at base temperature.',String.raw`\dot Q_f=mkA_c\theta_b\tanh(mL),\qquad \eta_f=\frac{\dot Q_f}{hPL\theta_b}=\frac{\tanh(mL)}{mL}`),
       t('For mL much smaller than one, tanh(mL) approaches mL and the fin is nearly isothermal. For large mL the heat rate approaches a ceiling. Another centimetre adds little while the material requirement continues to grow.')),
     s('Compare the entire sink with the bare base',
       t('Fin effectiveness compares its heat transfer with what the same footprint could have rejected as bare base. With the same h, effectiveness is ηf PL/Ac. An efficient but very short fin may add little useful area.'),
@@ -25,11 +25,11 @@ export default {
       t('The tip rise is 60/cosh(1.50) ≈ 25.51 K.'),
       t('Efficiency is tanh(1.50)/1.50 ≈ 0.6034. The fin transfers about 60.3% of the heat that an isothermal surface of equal area could transfer.')],
       'The mean excess temperature implied by efficiency is between the base and tip values.'),
-    ex('Compare lengths','A fin has m = 50 m⁻¹. Increasing its length from 20 to 40 mm doubles the lateral area. What happens to the heat rate if the same insulated-tip model applies?',[
+    ex('Compare lengths','A fin has m = 50 m⁻¹. Hold the cross section, k, h and base-to-air temperature difference fixed. Increasing its length from 20 to 40 mm doubles the lateral area. What happens to the heat rate if the same insulated-tip model applies?',[
       t('The dimensionless lengths are 1 and 2. All factors before tanh stay fixed.'),
       t('The heat-rate ratio is tanh(2)/tanh(1) ≈ 1.266. Doubling length gains only about 26.6% in rate.')],
       'Efficiency falls because the new area sits toward the cooler tip.'),
-    ex('Subtract the footprints','A 0.010 m² base has ten fins, each covering 0.00010 m². Each fin exposes 0.0030 m² with efficiency 0.80. Use h = 20 W/(m²·K) and θb = 30 K.',[
+    ex('Subtract the footprints','A 0.010 m² base has ten fins, each covering 0.00010 m². Each fin exposes 0.0030 m² with efficiency 0.80. Use h = 20 W/(m²·K) and θb = 30 K. Find the heat rate for the fins and exposed base together.',[
       t('Exposed base area is 0.0090 m². The effective fin area is 10 × 0.80 × 0.0030 = 0.0240 m².'),
       t('The heat rate is 20 × 30 × 0.0330 = 19.8 W.')],
       'The bare base alone would transfer 6 W at this h and temperature rise.')

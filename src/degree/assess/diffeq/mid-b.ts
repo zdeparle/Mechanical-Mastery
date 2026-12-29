@@ -33,6 +33,7 @@ export default {
       ],
       hint:'For y above two, consider the logarithm of the ratio (y − 2)/(y + 2). Its derivative along the solution is constant.',
       solution:[
+        {text:'Since the requested state remains above 2, both y − 2 and y + 2 are positive along this segment. Separate variables and split the two linear factors to find the logarithm.',math:String.raw`\frac{dy}{4-y^2}=-\frac14\left(\frac1{y-2}-\frac1{y+2}\right)dy=dt`},
         {text:'Differentiate the log ratio using the differential equation.',math:String.raw`\frac{d}{dt}\ln\frac{y-2}{y+2}=\frac{4y'}{y^2-4}=-4`},
         {text:'The ratio starts at 1/2 and reaches 1/5 at the target.',math:String.raw`e^{-4t}=\frac{1/5}{1/2}=\frac25,\qquad t=\frac{\ln(5/2)}4\approx0.22907`},
       ],

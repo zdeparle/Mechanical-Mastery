@@ -27,7 +27,7 @@ export default {
           math: String.raw`E[g(X)]=\sum_x g(x)p(x),\qquad \operatorname{Var}(X)=E[X^2]-E[X]^2`,
         },
         {
-          text: 'An indicator equals one if an event occurs and zero otherwise. Its expectation is the event probability. Expectations add even for dependent indicators. For independent indicators their variances also add.',
+          text: 'An indicator equals one if an event occurs and zero otherwise. Its expectation is the event probability. Expectations add even for dependent indicators. For independent indicators their variances also add. If two indicators describe the same failure, their sum is twice one indicator and its variance is four times the single variance. Adding the two variances would then understate the spread.',
         },
         {
           text: 'For independent Bernoulli trials, a failure indicator with probability p has variance p(1 − p). A fixed count of n such trials gives the binomial moments below.',
@@ -50,7 +50,7 @@ export default {
           math: String.raw`P(T=k)=(1-p)^{k-1}p,\quad P(T>k)=(1-p)^k,\quad E[T]=1/p`,
         },
         {
-          text: 'The mean follows by summing P(T > k) from k = 0 onward. A geometric waiting time is memoryless. Even after many misses, the conditional chance of a hit on the next trial is still p. Wear or changing operators can invalidate this assumption.',
+          text: 'For each possible waiting time T, exactly T terms of the sequence 1{T > k}, k = 0, 1, … equal one. Their expected sum is therefore E[T] = 1 + (1 − p) + (1 − p)² + … = 1/p. A geometric waiting time is memoryless. Even after many misses, the conditional chance of a hit on the next trial is still p. Wear or changing operators can invalidate this assumption.',
         },
       ],
     },
@@ -260,7 +260,7 @@ print(round(covered, 6), round(1-covered, 6))`,
         text: 'The Poisson estimate with mean 0.6 is 1 − 1.6exp(−0.6) ≈ 0.12190. This approximation crosses the decision threshold. Use the exact finite-trial model when its assumptions hold.',
       },
       {
-        text: 'The revised probability is 0.01 + 0.99·0.11836 ≈ 0.12718. One spare misses the target under this scenario. Evaluate added stock or a separate common-event response and obtain evidence for the shared-event rate before relying on the baseline decision.',
+        text: 'The revised probability is 0.01 + 0.99·0.11836 ≈ 0.12718. One spare misses the target under this scenario. With two spares the no-event tail starts at three. Subtract the additional mass 66·0.05²·0.95¹⁰ from 0.11836 before weighting by 0.99 and adding the unchanged 0.01. The revised risk is about 2.94%, below the target. Compare the cost of that extra spare with a separate common-event response and check the assumed event rate.',
       },
     ],
   },

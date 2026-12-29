@@ -8,7 +8,7 @@ export default {
   needs:['Bridge output, differential amplification and common-mode range.','Analog filtering, sample rate and bin-width conventions.'],
   sections:[
     s('Keep the units on the signal as it moves',
-      t('A rating of 2 mV/V at full load means that each volt of excitation produces a 2 mV differential change between zero and rated load. Treat that as a measured sensitivity. Applying an extra quarter-bridge factor would count the wiring twice.'),
+      t('A rating of 2 mV/V at full load means that each volt of excitation produces a 2 mV differential change between zero and rated load. Use this rated sensitivity for a nominal calculation. Confirm the actual sensitivity during calibration. Applying an extra quarter-bridge factor would count the wiring twice.'),
       t('Use S in volts per volt, E in volts and Fr for the rated force. For a linear sensor with zero-load differential voltage b, an ideal gain G and an output reference V₀, write a model before choosing components.',String.raw`v_d=b+SE\frac{F}{F_r},\qquad v_o=V_0+Gv_d,\qquad K_F=\frac{d v_o}{dF}=\frac{GSE}{F_r}`),
       t('If the converter reference and excitation are proportional, the desired signal divided by converter span can remain nearly constant when excitation drifts. Check separately how the output reference, bridge imbalance and input offset track that excitation.')),
     s('Reserve space for the largest plausible excursion',
@@ -23,9 +23,9 @@ export default {
   worked:[
     ex('Allow a reverse stroke','A bidirectional 1 kN load cell delivers 2 mV/V at positive rated load and the negative of that at reverse rated load. E = 5 V. The output reference is 1.65 V with a usable range of 0.15 to 3.15 V. Allow ±0.50 mV input error. Find the largest ideal positive gain.',[
       t('A rated load gives ±10 mV. With the error the input extremes become ±10.5 mV. Each output direction has 1.50 V available.'),
-      t('The limit is 1.50/0.0105 = 142.86. Gain 128 leaves 1.50 − 128 × 0.0105 = 0.156 V in either direction.')],
+      t('The exact limit is 1.50/0.0105 = 1000/7. The rounded value 142.86 is slightly above it. Use 142 or less if only integer gains are available. Gain 128 leaves 1.50 − 128 × 0.0105 = 0.156 V in either direction.')],
       'A gain of 150 would only meet the limit if the input error vanished.'),
-    ex('Count codes in a force step','For that cell use gain 128, a 3.3 V converter span and 12 bits with equal bins. Find the ideal size of a force bin and the nominal code change for a one-newton step.',[
+    ex('Count codes in a force step','Use a linear 1 kN cell rated 2 mV/V with 5 V excitation, gain 128, a 3.3 V converter span and 12 bits with equal bins. Consider changes well away from clipping. Find the ideal size of a force bin and the nominal code change for a one-newton step.',[
       t('Sensitivity is 128 × 0.010/1000 = 1.28 mV/N. Bin width is 3300/4096 = 0.80566 mV.'),
       t('One bin represents 0.6294 N and a one-newton change spans about 1.59 bins. Depending on starting voltage the observed code step can be one or two.')],
       'Repeated output noise of several bins could conceal the change.'),
@@ -50,9 +50,9 @@ export default {
       'Report the number of missed steps and false detections with the number of trials.')
   ],
   assignment:assignment('Release review for a force channel','A ±500 N cell gives ±2.0 mV/V with 5 V excitation. Combined input zero and drift can reach ±0.40 mV. A differential amplifier offers gains of 100, 125 or 150 with 1.65 V output reference. Its usable range is 0.20 to 3.10 V. Assume valid common-mode levels. A 12-bit converter spans 0 to 3.30 V with equal bins. After choosing the gain, use recorded calibration points of 0 N at 1.655 V and 400 N at 2.655 V. A separate 250 N check gives 2.285 V. The check limit is ±1.5 N.',
-    ['Select the largest gain with adequate swing. Calculate output margin and nominal newtons per bin.','Compare uncorrected input drift in newtons with the ideal bin size.','Compute the independent residual. Decide whether the channel passes and specify the next test.'],
+    ['Select the largest gain with adequate swing. Calculate output margin and nominal newtons per bin.','Express the worst combined input zero and drift, before correction, in newtons and compare it with the ideal bin size.','Compute the independent residual. Decide whether the channel passes and specify the next test.'],
     [t('The output has ±1.45 V available. The largest input magnitude is 10.40 mV, limiting gain to about 139.4. At 125 the margin is 0.15 V per side. Sensitivity is 2.50 mV/N, so a 3.30 V/4096 bin spans about 0.322 N.'),
-     t('The input changes by 20 μV/N. A 400 μV input disturbance represents 20 N, much larger than one bin. A fixed offset may be tared. Drift after taring requires further control.'),
+     t('The input changes by 20 μV/N. The 400 μV bound on combined zero and drift represents 20 N before correction, about 62 ideal bins. The separate drift contribution is unknown. A fixed offset may be tared. Drift after taring requires further control.'),
      t('The fit gives 400 × (2.285 − 1.655) = 252 N. Residual +2 N exceeds the stated ±1.5 N allowance. Hold the release. Repeat independent checks in both directions and across temperature while retaining zero readings and reference uncertainty.')]),
   readings:[reading("NI · Bridge-based sensors","https://www.ni.com/docs/en-US/bundle/ni-daqmx/page/bridgesensors.html",'Relate bridge excitation and sensitivity to the differential voltage seen by a reader.'),reading("Analog Devices · Data acquisition signal chains","https://www.analog.com/en/resources/analog-dialogue/articles/ac-and-dc-data-acquisition-signal-chains-made-easy.html",'Follow a small differential signal through gain, filtering and digitization.'),reading("Analog Devices · What the Nyquist criterion means","https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",'Define the analog bandwidth and possible aliases before approving the sample rate.')]
 } satisfies Week

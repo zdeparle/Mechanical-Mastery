@@ -68,7 +68,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'An adiabatic turbine drives a compressor through a transmission that passes on 94% of the turbine shaft power. The turbine receives 0.80 kg/s, has an isentropic enthalpy drop of 300 kJ/kg and efficiency 0.85. The adiabatic compressor has isentropic enthalpy rise 120 kJ/kg and efficiency 0.75. All references use the actual exit pressures. Neglect port kinetic and elevation changes. What compressor mass rate balances the available power?',
+      prompt:'At steady state an adiabatic turbine drives a compressor through a transmission that passes on 94% of the turbine shaft power. The turbine receives 0.80 kg/s, has an isentropic enthalpy drop of 300 kJ/kg and efficiency 0.85. The adiabatic compressor has isentropic enthalpy rise 120 kJ/kg and efficiency 0.75. All references use the actual exit pressures. Neglect port kinetic and elevation changes. What compressor mass rate balances the available power?',
       label:'Compressor flow', unit:'kg/s', value:.8*300*.85*.94*.75/120, abs:0.0015,
       slips:[
         {value:1.275,feedback:'This gives all turbine shaft power directly to the compressor. Account for transmission loss.'},
@@ -76,6 +76,7 @@ export default {
       ],
       hint:'Convert the turbine drop to available shaft power and the compressor rise to actual work required per unit mass.',
       solution:[
+        {text:'Use positive magnitudes for work output and demand. The turbine delivers less work than the reversible reference, while the compressor needs more. Apply the transmission factor only after finding the actual turbine output.',math:String.raw`w_t=\eta_t w_{t,s}=255\ \mathrm{kJ/kg},\qquad w_c=w_{c,s}/\eta_c=160\ \mathrm{kJ/kg}`},
         {text:'The transmission delivers a fraction of the actual turbine power.',math:String.raw`\dot W_c=0.80(300)(0.85)(0.94)=191.76\ \mathrm{kW}`},
         {text:'The actual compressor input per kilogram is 160 kJ/kg.',math:String.raw`\dot m_c=\frac{191.76}{120/0.75}=1.1985\ \mathrm{kg/s}`},
       ],
@@ -109,6 +110,7 @@ export default {
       hint:'Express each temperature as the previous one times a ratio. Expansion starts from the larger cutoff volume.',
       solution:[
         {text:'Compression raises temperature by 16 to the power 0.4. The constant-pressure leg then doubles it.',math:String.raw`T_2=300(16)^{0.4},\quad T_3=2T_2`},
+        {text:'Sketch the four state volumes using the clearance volume V₂ as the unit. Heat addition doubles volume at constant pressure. Expansion returns the cylinder to its original volume, so its volume ratio is smaller than the compression ratio.',math:String.raw`V_1:V_2:V_3:V_4=16:1:2:16,\qquad \frac{V_4}{V_3}=8`},
         {text:'Expansion spans a volume ratio of 16/2 = 8.',math:String.raw`T_4=T_3(1/8)^{0.4}=300(2)^{1.4}=791.70\ \mathrm K`},
       ],
       check:'The compression ratio cancels from this particular exit temperature at fixed cutoff and initial temperature. It still influences the peak temperature and net work.',
@@ -147,7 +149,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A piston expands quasistatically from 5.0 to 13.0 L against a linearly increasing gauge pressure from 40 to 120 kPa. Atmospheric pressure stays at 96 kPa. The piston starts and ends at rest. Find total moving-boundary work by the gas, including atmospheric displacement.',
+      prompt:'Gas in a piston cylinder expands quasistatically from 5.0 to 13.0 L. The gauge pressure at the moving face increases linearly with volume from 40 to 120 kPa. Atmospheric pressure stays at 96 kPa. The piston starts and ends at rest. Find total moving-boundary work by the gas, including atmospheric displacement.',
       label:'Boundary work', unit:'kJ', value:1.408, abs:0.002,
       slips:[
         {value:0.64,feedback:'This integrates gauge pressure alone. Include work displacing the atmosphere.'},
@@ -155,6 +157,7 @@ export default {
       ],
       hint:'Convert both endpoints to absolute pressure before taking the area under the straight segment.',
       solution:[
+        {text:'Each litre swept displaces atmosphere and works against the gauge pressure. The atmospheric contribution is constant while the gauge contribution follows the stated line. Integrating those two parts separately gives the total work by the gas.',math:String.raw`W_b=p_{\rm atm}\Delta V+\int_{V_1}^{V_2}p_g(V)\,dV`},
         {text:'The absolute endpoint pressures are 136 and 216 kPa.',math:String.raw`\bar p=(136+216)/2=176\ \mathrm{kPa}`},
         {text:'The swept volume is 0.0080 m³. Each kPa·m³ is a kJ.',math:String.raw`W_b=176(0.0080)=1.408\ \mathrm{kJ}`},
       ],
@@ -314,6 +317,7 @@ export default {
       hint:'Find the ambient rejection by energy conservation. Sum reservoir entropy changes and multiply by environmental temperature.',
       solution:[
         {text:'Energy balance fixes the ambient heat rate.',math:String.raw`\dot Q_0=1800-510-720=570\ \mathrm{kW}`},
+        {text:'The reservoir-facing interfaces lie inside the selected boundary. Use the absolute temperatures where heat crosses it. The cycle stores no net entropy, and the electrical output carries energy without carrying entropy.',math:String.raw`\dot S_{\rm gen}=\sum_{\rm out}\frac{\dot Q_{\rm out}}T-\sum_{\rm in}\frac{\dot Q_{\rm in}}T,\qquad\dot B_{\rm dest}=T_0\dot S_{\rm gen}`},
         {text:'Reservoir entropy rates add for the plant with its interfaces. The source loses entropy.',math:String.raw`\dot S_{\rm gen}=720/450+570/300-1800/900=1.50\ \mathrm{kW/K},\quad \dot B_{\rm dest}=300(1.50)=450\ \mathrm{kW}`},
       ],
       check:'The source supplies 1200 kW of work potential. The delivered services carry 510 + 720(1 − 300/450) = 750 kW, leaving 450 kW destroyed.',

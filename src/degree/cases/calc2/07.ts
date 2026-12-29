@@ -67,15 +67,15 @@ export default {
         'Which support recommendation follows from the model?',
         [
           [
-            'Select an interior support coordinate and verify the vertical force there.',
+            'Use one support at the mass center’s x-coordinate.',
             'The weight line falls inside the stated range. A reaction equal to the weight closes both balances.',
           ],
           [
-            'Use the horizontal midpoint even if it falls outside the support range.',
+            'Use one support at the midpoint of the horizontal span.',
             'The midpoint ignores the varying slope and lies outside the support range.',
           ],
           [
-            'Specify two supports because the rail also has a nonzero vertical centroid.',
+            'Use two supports to balance the height of the mass center.',
             'A vertical force produces a moment about a point through its horizontal separation. Height adds no couple.',
           ],
         ],

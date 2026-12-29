@@ -21,7 +21,7 @@ export default {
     {title:'Accumulate temperature over repeated events',steps:[
         {text:'Assign a fraction of each event energy to the component being checked. For short events and uniform internal temperature, treat each as an instantaneous rise h equal to deposited energy divided by heat capacity. Between events assume linear cooling to fixed ambient with time constant τ.'},
         {text:'If the interval is Δt, the previous temperature excess decays by a factor q before the next rise. At periodic operation the peak excess just after one stop equals the previous peak times q plus h.',math:String.raw`q=e^{-\Delta t/\tau},\qquad \theta_{j+1}^{+}=q\theta_j^{+}+h,\qquad \theta_\infty^{+}=\frac{h}{1-q}`},
-        {text:'Check both peak and average duty. In the long-interval limit the peak approaches one pulse. At short intervals the response is close to the steady rise from mean power. A lumped bulk temperature can miss a much hotter sliding surface.'},
+        {text:'Check both peak and average duty. In the long-interval limit the peak approaches one pulse. At short intervals, 1 − exp(−Δt/τ) approaches Δt/τ, so the peak approaches hτ/Δt in relative terms. The same expression gives the exact mean rise in this model. Integrate the cooling curve over one period and divide by Δt to see why. A lumped bulk temperature can miss a much hotter sliding surface.'},
       ]},
   ],
   worked:[
@@ -31,7 +31,7 @@ export default {
         {text:'Uniform pressure gives an effective radius of about 46.67 mm and torque of 33.6 N·m.'},
         {text:'For a required 33 N·m the decision changes with the model. Obtain a supported pressure and friction estimate over the intended life.'},
       ],check:'Both radii lie between the contact limits. Using the outer radius alone would give an optimistic 43.2 N·m.'},
-    {title:'Synchronize a pair of rotors',prompt:'Free rotors with inertias 0.20 and 0.30 kg·m² start at +100 and −20 rad/s. A passive clutch brings them to common speed. Ignore external torque.',
+    {title:'Synchronize a pair of rotors',prompt:'Free rotors with inertias 0.20 and 0.30 kg·m² start at +100 and −20 rad/s. A passive clutch brings them to common speed. Neglect external torque and other losses. Find the signed final angular velocity and the energy dissipated during slip.',
       steps:[
         {text:'Initial angular momentum is 0.20(100) + 0.30(−20) = 14 kg·m²/s. The final speed is 14/0.50 = 28 rad/s.'},
         {text:'Initial kinetic energy is 1000 + 60 = 1060 J. Final kinetic energy is 0.5(0.50)(28²) = 196 J.'},
@@ -70,11 +70,11 @@ export default {
         {text:'A quarter of the periodic peak must be 3 K, giving a peak rise of 12 K.'},
       ],check:'The pre-pulse rise is 9 K and the next pulse brings it to 12 K.'},
   ],
-  assignment:{title:'Set an interval between indexer stops',brief:'A free indexing rotor of inertia 0.40 kg·m² is stopped from 100 rad/s by a constant 40 N·m brake without drive torque. Two active faces have wear-model radii 30 and 70 mm at their inner and outer edges and μ = 0.25. A component absorbs 80% of each stop energy, has heat capacity 400 J/K and cools with time constant 100 s. Treat stops as instantaneous heat pulses at intervals of 8, 12 or 20 s in a 25 °C room. The exercise limits its predicted bulk temperature to 65 °C.',
+  assignment:{title:'Set an interval between indexer stops',brief:'A free indexing rotor of inertia 0.40 kg·m² is stopped from 100 rad/s by a constant 40 N·m brake without drive torque. Two active faces carry the same axial force. Each has inner radius 30 mm, outer radius 70 mm and μ = 0.25. Assume uniform wear. A component absorbs 80% of each stop energy, has heat capacity 400 J/K and cools with time constant 100 s. Use intervals of 8, 12 or 20 s from one stop onset to the next in a 25 °C room. For the thermal calculation, replace each stop by an instantaneous heat pulse. Assume reacceleration adds no heat to this component. The exercise limits its predicted bulk temperature to 65 °C.',
     deliverables:['Determine required axial force, actual deceleration time and deposited heat per stop.','Compare each interval using mean deposited power and periodic peak temperature. Find the shortest theoretical interval under this thermal model.','Select an interval and identify a measurement that could invalidate the lumped prediction.'],
     review:[
         {text:'The effective radius is 0.050 m. Required axial force is 1600 N. Angular impulse gives a 1 s stop. Initial kinetic energy is 2000 J and 1600 J enters the component, adding 4 K per pulse.'},
-        {text:'Mean deposited powers are 200, 133.3 and 80 W. Limiting temperature rises are about 52.03, 35.37 and 22.07 K. The 8 s option exceeds 65 °C. Of the choices, 12 s is the shortest accepted interval.'},
+        {text:'Mean deposited powers are 200, 133.3 and 80 W. Limiting temperature rises are about 52.03, 35.37 and 22.07 K. Adding ambient gives peaks of 77.03, 60.37 and 47.07 °C. At 8 s, even the mean rise of 4(100)/8 = 50 K exceeds the available 40 K. Of the choices, 12 s is the shortest accepted interval.'},
         {text:'The boundary solves 4/(1 − exp(−Δt/100)) = 40 K. It occurs at −100 ln(0.90) ≈ 10.54 s. The 1 s stop is short relative to the 100 s time constant.'},
         {text:'Compare synchronized surface and bulk temperature histories over repeated cycles. Strong radial gradients, friction fade or changing cooling invalidate parts of the simple screen.'},
       ]},

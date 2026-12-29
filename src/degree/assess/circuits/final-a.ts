@@ -46,6 +46,7 @@ export default {
       ],
       hint:'Find the resistance seen from the capacitor terminals with the ideal voltage source set to zero. Distinguish relative attenuation from absolute gain.',
       solution:[
+        {text:'Find the decay resistance by setting the ideal source voltage to zero. That puts the left end of the source resistor at ground, so the capacitor can discharge through both resistors.',math:String.raw`C\dot v=-v\left(\frac{1}{R_s}+\frac{1}{R_{\rm in}}\right)`},
         {text:'The input and source resistances then appear in parallel. The DC gain before normalization is 6/(3 + 6).',math:String.raw`R_{\rm eq}=3\parallel6=2\ \mathrm{k\Omega},\quad H(0)=2/3`},
         {text:'The pole time constant is one millisecond. The relative corner is its reciprocal in angular frequency.',math:String.raw`f_c=\frac{1}{2\pi(2000)(0.50\times10^{-6})}=159.155\ \mathrm{Hz}`},
       ],
@@ -267,6 +268,7 @@ export default {
       hint:'For a linear ramp use the mean of current squared over its on interval. Weight by duty and add transition energy per second.',
       solution:[
         {text:'With normalized on-time u, current is 1 + 2u in amperes. Its mean square while conducting is 13/3 A².',math:String.raw`P_{\rm cond}=0.40(0.060)\int_0^1(1+2u)^2\,du=0.104\ \mathrm W`},
+        {text:'Expand the square before averaging over on-time. The 40% multiplier then accounts for the rest of the period, during which the current contributes no resistive loss.',math:String.raw`\int_0^1(1+4u+4u^2)\,du=1+2+\tfrac43=\tfrac{13}3`},
         {text:'The extra energy is given per full cycle. Count it once at the switching frequency.',math:String.raw`P_{\rm total}=0.104+18\times10^{-6}(5000)=0.194\ \mathrm W=194\ \mathrm{mW}`},
       ],
       check:'The switching part is 90 mW. Using 3 A throughout the on interval would overstate conduction loss. Losses in other devices lie outside this calculation.',
@@ -298,6 +300,7 @@ export default {
       ],
       hint:'Find the closest integer multiple of the sample rate, then take the absolute frequency difference.',
       solution:[
+        {text:'Only phase advances modulo whole turns are visible at sample times. Express the analog phase advance per sample in cycles, then remove whole turns until the remainder is within half a cycle.',math:String.raw`\frac{3650}{1600}=2+0.28125\quad\text{cycles per sample}`},
         {text:'The nearest sample-rate multiple is 2 × 1600 = 3200 Hz.',math:String.raw`|3650-3200|=450\ \mathrm{Hz}`},
         {text:'This is below 800 Hz. At integer sample indices the added two cycles per sample leave the cosine unchanged.',math:String.raw`\cos(2\pi\,3650n/1600)=\cos(2\pi\,450n/1600)`},
       ],

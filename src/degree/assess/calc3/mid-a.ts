@@ -50,6 +50,7 @@ export default {
       hint:'Compute the curvature from derivatives with respect to u. Then use the acceleration component that changes the velocity direction.',
       solution:[
         {text:'At u = 1 the first two derivatives give the tangent scale and the cross product needed for curvature.',math:String.raw`\mathbf r'=(1,1,2),\quad\mathbf r''=(0,1,4),\quad\mathbf r'\times\mathbf r''=(2,-4,1)`},
+        {text:'A change in path timing can change tangential acceleration. The normal part comes from turning the velocity direction and depends on physical speed and curvature. Use the speed limit at equality.',math:String.raw`v=|\mathbf r'|\dot u,\qquad a_n=v^2\kappa\le2.00\ \mathrm{m/s^2}`},
         {text:'Curvature depends on path geometry. The normal acceleration also depends on traversal speed.',math:String.raw`\kappa=\frac{\sqrt{21}}{6^{3/2}}\ \mathrm{m^{-1}},\qquad v_{\max}=\sqrt{\frac{2}{\kappa}}\approx2.533\ \mathrm{m/s}`},
       ],
       check:'The inferred radius of curvature is about 3.21 m. Squaring the speed and dividing by that radius should recover 2.00 m/s².',
@@ -100,6 +101,7 @@ export default {
       hint:'The boundary makes the product vanish. In the interior maximize the logarithm and compare marginal gains per unit of budget.',
       solution:[
         {text:'The feasible triangle is compact. A positive interior value beats every edge. For positive inputs the logarithm preserves the maximum.',math:String.raw`\nabla(2\ln x+\ln y+\ln z)=\lambda(1,2,1)`},
+        {text:'The powers in the objective determine the allocation. In budget units the marginal conditions give twice as much to x as to either 2y or z. Equal spending across the three variables would miss this weighting.',math:String.raw`\frac2x=\lambda,\quad \frac1y=2\lambda,\quad \frac1z=\lambda\quad\Rightarrow\quad x:2y:z=2:1:1`},
         {text:'Solve the three equations and use the full budget.',math:String.raw`x=2/\lambda,\quad y=1/(2\lambda),\quad z=1/\lambda,\quad 4/\lambda=12`},
         {text:'The sole positive candidate gives the global maximum.',math:String.raw`(x,y,z)=(6,1.5,3),\qquad x^2yz=162`},
       ],
@@ -133,6 +135,7 @@ export default {
       hint:'Only the component of a connector along the common perpendicular is unchanged by both line parameters.',
       solution:[
         {text:'The direction cross product is nonzero. Use it to identify the common normal and subtract the line origins.',math:String.raw`\mathbf n=(1,1,0)\times(1,0,1)=(1,-1,-1),\qquad\Delta=(-1,3,4)`},
+        {text:'Changing either line parameter adds a vector perpendicular to the common normal. The normal component of every connector is therefore fixed. The two independent directions let us cancel all of its remaining components.',math:String.raw`(\Delta+s\mathbf d_2-t\mathbf d_1)\cdot\mathbf n=\Delta\cdot\mathbf n`},
         {text:'The shortest connector is perpendicular to both lines. Its length is the absolute projection of any connector onto that direction.',math:String.raw`d=\frac{|\Delta\cdot\mathbf n|}{|\mathbf n|}=\frac{8}{\sqrt3}\approx4.619\ \mathrm{cm}`},
       ],
       check:'The nearest points have parameters t = 1/3 and s = −4/3. Their difference is a scalar multiple of (1, −1, −1).',
@@ -200,6 +203,7 @@ export default {
       ],
       hint:'Both inequalities force the overlap into the first quadrant. Determine which radius is smaller on either side of θ = π/4.',
       solution:[
+        {text:'The two disks meet at the origin and at (1, 1). Each radial ray must stop at the first circle it reaches. The ray through the second intersection marks the switch in which circle is closer.',math:String.raw`r^2\le2r\cos\theta,\quad r^2\le2r\sin\theta,\quad\sin\theta=\cos\theta\ \text{at}\ \pi/4`},
         {text:'For positive radius both inequalities bound r. The smaller bound is 2 sin θ up to π/4 and 2 cos θ thereafter.',math:String.raw`0\le r\le\min(2\cos\theta,2\sin\theta),\qquad 0\le\theta\le\pi/2`},
         {text:'Use symmetry across y = x, with the polar area element.',math:String.raw`A=2\int_0^{\pi/4}\int_0^{2\sin\theta} r\,dr\,d\theta=4\int_0^{\pi/4}\sin^2\theta\,d\theta=\frac\pi2-1\ \mathrm{m^2}`},
       ],

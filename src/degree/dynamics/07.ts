@@ -10,7 +10,7 @@ export default {
     {title:'Differentiate a rigid velocity field',steps:[
         {text:'For two fixed material points A and B, differentiate the velocity relation in an inertial frame. The angular velocity changes, and the separation vector also turns. Write r from A to B, with positive angular velocity and angular acceleration counterclockwise.',math:String.raw`\mathbf a_B=\mathbf a_A+\alpha\mathbf k\times\mathbf r-\omega^2\mathbf r`},
         {text:'The angular acceleration term is perpendicular to the line between the points. The second term in relative acceleration points toward A for either sign of angular velocity. The total acceleration of B includes the acceleration of A.'},
-        {text:'A fixed pivot has zero velocity and zero acceleration. A point of instantaneous zero velocity has no such guarantee. At the bottom of a wheel rolling steadily along a straight line, the rim point has zero velocity but an upward acceleration toward the wheel center.'},
+        {text:'A fixed pivot has zero velocity and zero acceleration. A point of instantaneous zero velocity has no such guarantee. For a wheel rolling without slip at steady speed along stationary level ground, the bottom rim point has zero velocity but an upward acceleration toward the wheel center.'},
       ]},
     {title:'Change the observer carefully',steps:[
         {text:'A vector written in rotating axes can change because its components change and because its basis rotates. For frame angular velocity Ω, the following transport identity takes a derivative in the inertial frame I from one measured in the rotating frame R.',math:String.raw`\left(\frac{d\mathbf b}{dt}\right)_I=\left(\frac{d\mathbf b}{dt}\right)_R+\boldsymbol\Omega\times\mathbf b`},
@@ -70,13 +70,13 @@ export default {
         {text:'Thus α = 2.40/0.30 = +8.0 rad/s².'},
       ],check:'The guide still permits a nonzero horizontal acceleration of B.'},
   ],
-  assignment:{title:'Audit a slider-crank acceleration record',brief:'A crank turning steadily at +8 rad/s about the origin reaches A = (0.060, 0.080) m. The next link connects A to B = (0.360, 0) m in a horizontal guide. The link stays on the branch with B to the right of A. A sensor reports −4.61 m/s² at B. Treat the mechanism as rigid and backlash-free.',
-    deliverables:['Recover the coupler angular speed, pin acceleration at A and coupler angular acceleration.','Calculate the signed acceleration at B and determine which missing term could explain the report.','Check independently by writing B position as a function of crank angle and taking a centered second difference for two successively smaller time steps.'],
+  assignment:{title:'Audit a slider-crank acceleration record',brief:'A crank turning steadily at +8 rad/s about the origin reaches A = (0.060, 0.080) m. The next link connects A to B = (0.360, 0) m in a horizontal guide. The link stays on the branch with B to the right of A. A sensor reports a horizontal acceleration of −4.61 m/s² at B, with rightward positive. Treat the mechanism as rigid and backlash-free.',
+    deliverables:['Recover the signed coupler angular velocity, pin acceleration at A and coupler angular acceleration. Take counterclockwise as positive.','Calculate the signed acceleration at B and determine which missing term could explain the report.','Check independently by writing B position as a function of crank angle and taking a centered second difference for two successively smaller time steps.'],
     review:[
         {text:'The velocity at A is (−0.64, 0.48) m/s. The guide fixes the vertical component at B to zero, giving coupler ω = −1.60 rad/s. Acceleration at A is −64 times its radius, or (−3.84, −5.12) m/s².'},
         {text:'The vertical acceleration condition is 0 = −5.12 + 0.300α + 0.080(1.60²). Thus α = +16.384 rad/s². The horizontal acceleration is −3.84 + 0.080α − 0.300(1.60²) = −3.29728 m/s².'},
         {text:'Omitting the angular acceleration contribution gives −4.608 m/s², close to the reported value. This agreement suggests a possible error but cannot establish its cause.'},
-        {text:'Use θ = atan2(0.08, 0.06) + 8t. The link length squared is 0.0964 m². At t = 0 the second difference with h = 0.001 s and then 0.0005 s approaches −3.29728 m/s².',math:String.raw`x_B=0.10\cos\theta+\sqrt{0.0964-0.0100\sin^2\theta}`},
+        {text:'Use θ = atan2(0.08, 0.06) + 8t. The link length squared is 0.0964 m². At t = 0 the centered difference gives −3.29726775 m/s² with h = 0.001 s and −3.29727694 m/s² with h = 0.0005 s. Halving h reduces the discrepancy from the analytic value by about four, consistent with second-order truncation error.',math:String.raw`x_B=0.10\cos\theta+\sqrt{0.0964-0.0100\sin^2\theta}`},
       ]},
   readings:[
     {title:'MIT 16.07, rotating axes',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec08/',lookFor:'Derive the two appearances of the relative velocity when differentiating in rotating axes.'},

@@ -8,7 +8,7 @@ export default {
   workshop:'04-01',
   sections:[
     {title:'Identify the circles that do different jobs',steps:[
-        {text:'Consider external spur gears on fixed parallel axes. Let z be tooth count and m the transverse module, a length equal to reference pitch diameter divided by tooth count. The circular pitch along the reference circle is πm. For a reference pressure angle α, the base circle and base pitch are smaller by cos α.',math:String.raw`d=mz,\qquad r_b=\frac{mz}{2}\cos\alpha,\qquad p_b=\pi m\cos\alpha`},
+        {text:'Consider external spur gears on fixed parallel axes. Let z be tooth count and m the transverse module, a length equal to reference pitch diameter divided by tooth count. The circular pitch along the reference circle is πm. Multiply the reference radius and circular pitch by cos α to obtain the base radius and base pitch. Both are fixed by the manufactured tooth geometry even if shaft spacing later changes.',math:String.raw`d=mz,\qquad r_b=\frac{mz}{2}\cos\alpha,\qquad p_b=\pi m\cos\alpha`},
         {text:'An involute is the path of an endpoint of a taut line unwound from a base circle. Its normal is tangent to that base circle. For two mating involutes the common normal lies along a line tangent to both base circles. This fixed line of action crosses the centerline at the working pitch point.'},
         {text:'Matching base pitch lets successive teeth take over contact. For a standard pair use matching module and reference pressure angle, compatible profiles and suitable tooth clearance. Correct base pitch alone cannot rule out interference between tips and roots.'},
       ]},
@@ -34,7 +34,7 @@ export default {
       steps:[
         {text:'Initially the ratio is 9.6/6 = 1.60. Two pairs share contact over 60% of a tooth period and one pair over 40%.'},
         {text:'The shortened length is 8.4 mm, giving a ratio of 1.40. The fraction with just one engaged pair rises to 60%.'},
-        {text:'The pitch period has not changed. More of that period depends on a single tooth pair carrying the load.'},
+        {text:'At unchanged base-circle speed the time for one base pitch has not changed. More of that period depends on a single tooth pair carrying the load.'},
       ],check:'A value averaged over a tooth period should not be used to divide peak load equally among a fractional number of teeth.'},
   ],
   practice:[
@@ -75,7 +75,7 @@ export default {
         {text:'The base radii are 28.191 and 56.382 mm. Base pitch is about 8.856 mm. Working radii change from 30 and 60 mm to 30.333 and 60.667 mm. Working angle rises from 20° to 21.664°.'},
         {text:'Tangential force falls from 1200 to 1186.8 N. Separating force rises from 436.8 to 471.4 N. The normal remains 36/0.028191 ≈ 1277 N by the fixed base-radius moment arm.'},
         {text:'Active lengths are 14.482 and 11.670 mm. The corresponding ratios are 1.635 and 1.318. The 91 mm proposal misses the overlap requirement despite having the same speed ratio.'},
-        {text:'At 90.5 mm the active length is 13.049 mm and the ratio is 1.473. That nominal alternative passes this screen. Backlash, center tolerance, shaft deflection and the real tooth profiles still need review.'},
+        {text:'At 90.5 mm the working radii are 30.167 and 60.333 mm. The angle is 20.852°, giving about 1193.4 N tangential and 454.6 N separating at the same normal load. The active length is 13.049 mm and the ratio is 1.473. That nominal alternative passes this screen. Backlash, center tolerance, shaft deflection and the real tooth profiles still need review.'},
       ]},
   readings:[
     {title:'Carnegie Mellon, mechanisms, the involute curve',url:'https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html',lookFor:'Trace the connection between an unwound line, a base circle and the common normal.'},

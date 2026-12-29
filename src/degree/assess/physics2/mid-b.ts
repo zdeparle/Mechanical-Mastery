@@ -32,6 +32,7 @@ export default {
       ],
       hint:'Integrate charge in thin spherical shells. Divide each enclosed charge by its Gaussian surface area when forming the field ratio.',
       solution:[
+        {text:'Enclosed charge counts spherical shells. The factor from shell area grows with radius even though density falls. Integrate only as far as the Gaussian surface being tested.',math:String.raw`Q(r)=4\pi\rho_0\int_0^r(1-s/R)s^2\,ds`},
         {text:'Using u = r/R, common constants cancel. The charge integral is proportional to u³/3 − u⁴/4.',math:String.raw`\frac{Q(R/2)}{Q(R)}=\frac{1/24-1/64}{1/3-1/4}=\frac5{16}`},
         {text:'Spherical symmetry and Gauss’s law add the inverse-square area ratio.',math:String.raw`\frac{E(R/2)}{E(R)}=\frac5{16}\frac{R^2}{(R/2)^2}=\frac54=1.25`},
       ],
@@ -95,6 +96,7 @@ export default {
       hint:'Find each divider’s open voltage and equivalent resistance. In the transfer loop both internal resistances add to the bridge resistance.',
       solution:[
         {text:'The unloaded dividers give 5 and 2 V. Suppress the common ideal supply to find their equivalent resistances.',math:String.raw`R_A=2\parallel2=1.0\ \mathrm{k\Omega},\qquad R_B=4\parallel1=0.8\ \mathrm{k\Omega}`},
+        {text:'As current leaves A its voltage falls below 5 V. Current entering B raises it above 2 V. The remaining difference is the voltage across the joining resistor.',math:String.raw`A=5-1.0I,\quad B=2+0.8I,\quad A-B=2I\quad(\mathrm V,\ I\text{ in mA})`},
         {text:'The driving difference is 3 V across a total 3.8 kΩ.',math:String.raw`I_{AB}=\frac{5-2}{1.0+2.0+0.8}=0.78947\ \mathrm{mA}`},
       ],
       check:'Loading lowers A to about 4.211 V and raises B to about 2.632 V. Their difference gives the same current through 2 kΩ.',
@@ -142,6 +144,7 @@ export default {
       ],
       hint:'Use a two-leg path, first along x at y = 0 and then along y at x = 2. Voltage falls by the integral of the field along the path.',
       solution:[
+        {text:'The cross derivatives agree on the plane, so either rectangular path works. Walk first from (0, 0) to (2, 0), then to (2, 3). Each leg uses only the field component along it.',math:String.raw`\partial_y E_x=\partial_x E_y=2,\quad V_B-V_A=-\int_A^B\mathbf E\cdot d\mathbf r`},
         {text:'The horizontal component on the first leg is 3 V/m. The vertical component on the second leg is also 3 V/m.',math:String.raw`\int_A^B\mathbf E\cdot d\mathbf r=3(2)+[2(2)-1](3)=15\ \mathrm V`},
         {text:'Use the signed potential change relative to the specified reference.',math:String.raw`V_B=V_A-15=6-15=-9\ \mathrm V`},
       ],

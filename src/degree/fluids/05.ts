@@ -12,8 +12,8 @@ export default {
       t('Choose the unit normal n outward. In a fixed control volume the signed outward flux plus the rate of storage must vanish. A velocity tangent to a side contributes no mass through it.',String.raw`\frac{d}{dt}\int_{CV}\rho\,dV+\int_{CS}\rho\,\mathbf{u}\cdot\mathbf{n}\,dA=0`),
       t('For a moving or deforming boundary, use fluid velocity relative to the local surface in the flux, (u − us)·n, and differentiate the mass in the changing volume. A moving sealed piston changes volume without passing any mass through its face.')),
     s('Replace a profile by the right mean',
-      t('Volume flow Q integrates the velocity component normal to a section. Define a mean speed U = Q/A along the chosen flow direction. If density is uniform across the section, mass flow is ρQ. With density variation, integrate the product ρuₙ.'),
-      t('For axisymmetric flow through a circular pipe, each thin annulus has area 2πr dr. The centerline receives little area weight. A parabolic profile illustrates how a single central reading can misrepresent the total.',String.raw`Q=2\pi\int_0^R u(r)r\,dr,\qquad u=u_c(1-r^2/R^2)\ \Longrightarrow\ U=\frac{u_c}{2}`),
+      t('Volume flow Q integrates the velocity component normal to a section. Define U = Q/A as a signed average of normal velocity along the chosen direction. With no reverse flow through the section, its magnitude is the mean normal speed. If some fluid flows backward, those regions subtract from net discharge. If density is uniform across the section, mass flow is ρQ. With density variation, integrate the product ρuₙ.'),
+      t('For axisymmetric flow through a circular pipe, each thin annulus has area 2πr dr. The centerline receives little area weight. For example, the region r ≤ R/2 covers only one quarter of the disk. For the profile below, using s = r/R gives U = 2uc∫₀¹(1 − s²)s ds = 2uc(1/2 − 1/4). A parabolic profile illustrates how a single central reading can misrepresent the total.',String.raw`Q=2\pi\int_0^R u(r)r\,dr,\qquad u=u_c(1-r^2/R^2)\ \Longrightarrow\ U=\frac{u_c}{2}`),
       t('Mean speed reproduces the mass flow for uniform density. An integral involving speed squared or cubed generally needs a different correction. Save the original profile for momentum and energy calculations.')),
     s('Move from a device balance to a pointwise law',
       t('For a fixed volume, convert the surface flux into an integral of its divergence. If the mass balance holds for every sufficiently small volume in a smooth field, its integrand vanishes.',String.raw`\partial_t\rho+\nabla\cdot(\rho\mathbf{u})=0,\qquad \frac{D\rho}{Dt}+\rho\nabla\cdot\mathbf{u}=0`),
@@ -21,7 +21,7 @@ export default {
       t('Steady flow only removes explicit time dependence. A steady gas nozzle can have different inlet and outlet volume rates because the density changes. Check mass first, then decide whether a volume shortcut is justified.'))
   ],
   worked:[
-    ex('Measure an unseen inlet','A vertical tank with cross section 2 m² rises at 3 mm/s. The discharge is 5 L/s. Assume incompressible liquid, no other ports and no leakage. Find the supply rate.',[
+    ex('Measure an unseen inlet','The liquid surface rises at 3 mm/s in a stationary vertical tank with constant horizontal cross section 2 m². The discharge is 5 L/s. Assume incompressible liquid, no other ports and no leakage. Find the supply rate.',[
       t('Storage increases by 2 × 0.003 = 0.006 m³/s, or 6 L/s.'),
       t('The inlet must supply the 5 L/s exit and 6 L/s storage, giving 11 L/s.')],
       'A larger inlet than outlet is consistent with the rising surface.'),
@@ -53,6 +53,6 @@ export default {
     ['Derive the first branch flow from its profile. Compute the second from the tank record.','Calculate inlet minus measured outlets and give it as a percentage of inlet.','The allowed absolute imbalance is 2% of inlet. Decide what the data establish and what they cannot isolate.'],
     [t('The mean in the first branch is 2.0 m/s. Its flow is 2π(0.005)² × 60,000 ≈ 9.425 L/min. The tank records 0.70 × 0.006/30 = 0.00014 m³/s = 8.40 L/min.'),
      t('Inlet minus measured outlets is 18.0 − 9.425 − 8.40 ≈ +0.175 L/min, about 0.97% of inlet.'),
-     t('The nominal record falls within 2%. The difference can come from a biased meter, an imperfect profile, uncertain tank area or an unmeasured path. Compare measurement uncertainty and repeat with an independent reference before concluding that the junction is leak-free.')]),
+     t('The allowed absolute imbalance is 0.02 × 18.0 = 0.36 L/min. The nominal difference is within this band, leaving about 0.185 L/min before the nearest limit. The difference can come from a biased meter, an imperfect profile, uncertain tank area or an unmeasured path. Compare measurement uncertainty and repeat with an independent reference before concluding that the junction is leak-free.')]),
   readings:[reading("Purdue ME 309 · Conservation of Mass","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/ConservationOfMass_Reading.pdf",'Track the sign of inward flow and the motion of a control surface.'),reading("Purdue ME 309 · The Continuity Equation","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/ContinuityEquation_Reading.pdf",'Derive the local continuity equation and identify where incompressibility enters.')]
 } satisfies Week

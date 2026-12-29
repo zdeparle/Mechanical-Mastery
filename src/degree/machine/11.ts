@@ -35,7 +35,7 @@ export default {
       steps:[
         {text:'The required exposure is 60(1500)(10000) = 900 million revolutions.'},
         {text:'Invert the cube law to obtain C ≥ 1.2(900)^(1/3) ≈ 11.59 kN.'},
-        {text:'A 12 kN candidate gives 1000 million revolutions, or roughly 11111 h at this speed.'},
+        {text:'A 12 kN candidate gives (12/1.2)³ = 1000 million revolutions. Dividing 10⁹ by 90000 revolutions per hour gives about 11111 h.'},
       ],check:'Doubling speed at the same load would halve the hours for a fixed revolution rating. Verify the bearing speed limit separately.'},
   ],
   practice:[
@@ -70,10 +70,10 @@ export default {
         {text:'The result is 0.08192 mm.'},
       ],check:'The increase in second moment by about 2.44 compensates for the reduction in deflection by that factor.'},
   ],
-  assignment:{title:'Specify a gear shaft and its two supports',brief:'A uniform solid shaft spans 240 mm with a central gear load of 1600 N fixed in the housing frame. It turns at 1200 rpm and carries steady torque of 28 N·m up to the gear. Check the critical section immediately beside it. Compare diameters 22, 25 and 28 mm, E = 200 GPa. Use Kₐ = 1.6, Kₘ = 1.3, Sₑ = 180 MPa, Sᵤ = 600 MPa and U ≤ 1. Require center deflection ≤ 0.120 mm. Each pure radial ball bearing has C = 6 kN and must achieve 5000 h individual basic rating life. Ignore other loads.',
+  assignment:{title:'Specify a gear shaft and its two supports',brief:'Model a uniform solid shaft as a simply supported beam over a 240 mm span. A central transverse gear load of 1600 N is fixed in the housing frame. It turns at 1200 rpm and carries steady torque of 28 N·m up to the gear. Check the critical section immediately beside the gear on the torque-carrying side. Compare diameters 22, 25 and 28 mm, E = 200 GPa. Use Kₐ = 1.6, Kₘ = 1.3, Sₑ = 180 MPa, Sᵤ = 600 MPa and U ≤ 1. Require center deflection ≤ 0.120 mm. Each pure radial ball bearing has C = 6 kN and must achieve 5000 h individual basic rating life. Ignore other loads.',
     deliverables:['Tabulate the fatigue and displacement screens, retaining precision near any limit.','Check each bearing at nominal load and with radial gear force increased to 2000 N.','Recheck the selected shaft under the revised load with torque unchanged. Explain how to allow 0.15 mm differential axial growth.'],
     review:[
-        {text:'The nominal peak moment is 96 N·m. Fatigue utilizations are about 0.867, 0.591 and 0.420. Deflections are 0.20036, 0.12016 and 0.07636 mm. Only 28 mm clears the strict displacement screen. The 25 mm result would be obscured by rounding.'},
+        {text:'The nominal peak moment is 96 N·m. Fatigue utilizations are about 0.867, 0.591 and 0.420. Deflections are 0.20036, 0.12016 and 0.07636 mm. Only 28 mm clears the strict displacement screen. At 25 mm, I = π(25)⁴/64 ≈ 19175 mm⁴. Substitution gives 0.120158 mm, exceeding the allowance by about 0.158 μm. Reporting only 0.120 mm conceals that difference.'},
         {text:'Nominal bearing loads are 800 N each, giving about 5859 h. At 1000 N each the life falls to 3000 h. The revised bearing requirement calls for C of at least 1(360)^(1/3) ≈ 7.114 kN per bearing.'},
         {text:'For 28 mm the bending term and deflection rise by 25%, while the steady torque term stays fixed. Utilization becomes about 0.519 and displacement about 0.09545 mm. Bearing selection now controls.'},
         {text:'Use one locating arrangement and a verified nonlocating support with sufficient axial accommodation including assembly variation. Recheck fits, loads and clearances with the actual selected bearing geometry.'},

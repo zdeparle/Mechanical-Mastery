@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Convert 5 mg to 5 × 10⁻⁶ kg. The negative charge gives aᵧ = −4.8 m/s². After 0.020 s the exit state is −0.96 mm and −0.096 m/s.',
+      'The 0.030 s drift adds −2.88 mm. The final −3.84 mm center misses the slot center by only 0.16 mm, inside tolerance.',
+      'Twice the forward speed gives −0.96 mm at collection and fails. Both the exit deflection and the drift displacement scale with inverse speed squared.',
+    ],
+    excerpt: 'I stopped updating y at the field exit since the electric force went to zero.',
+    diagnosis: 'Zero lateral force preserves the signed lateral velocity acquired inside the field. The droplet keeps moving sideways.',
+    revision: 'Carry the exit velocity through the drift time. Doubling forward speed halves that velocity and the time over which it acts.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'A Gaussian surface inside sleeve metal requires −3 nC/m on its inner face. The specified sleeve total then leaves +1 nC/m outside.',
+      'With outward positive, the fields in radial order are 0, +26.98, 0 and +1.798 kV/m. Identify the enclosed charge at both vacuum radii.',
+      'A total sleeve charge of −3 nC/m cancels the exterior field. The gap still encloses the original core charge.',
+    ],
+    excerpt: 'The sleeve is negative, so the field outside must point inward.',
+    diagnosis: 'An exterior Gaussian surface surrounds the core as well as the sleeve. The combined charge is positive.',
+    revision: 'Add +3 and −2 nC/m before calculating the exterior field. The outer surface carries the remaining +1 nC/m.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Use V(b) = 0 to fix the integration constant. The result V(r) = K ln(b/r) with K = 12/ln 4 V also gives V(a) = 12 V.',
+      'At 4 mm find 6 V and 2.164 kV/m outward. The average over 6 mm of gap is 2.00 kV/m.',
+      'For ΔV = −6 V the field does −12 nJ on −2 nC. The inward electric force cannot carry that charge outward from rest.',
+    ],
+    excerpt: 'Half the voltage drop must occur halfway between the conductors, at 5 mm.',
+    diagnosis: 'The radial field weakens with radius. Equal voltage changes correspond to equal radius ratios in this field.',
+    revision: 'The first factor of two in radius, from 2 to 4 mm, accounts for 6 V. Doubling again from 4 to 8 mm accounts for the other 6 V.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'At gaps 160 and 240 µm the ideal capacitances are 11.0625 and 7.375 pF. Their normalized difference is 0.20, giving +40 µm.',
+      'The measured sum grows to 22.4375 pF while the difference stays 3.6875 pF. Readout +32.87 µm has bias −7.13 µm. Remove 2 pF from each channel before dividing.',
+      'The center still reads zero. Use an independently known off-center position and its reverse to reveal the gain change.',
+    ],
+    excerpt: 'I matched the two stray capacitances so they cancel in the ratio.',
+    diagnosis: 'They cancel in the difference. The sum gains twice the stray capacitance.',
+    revision: 'Keep the original numerator and subtract 4 pF from the measured denominator. A zero-only calibration cannot expose this denominator error.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Use A = 100RθI² with I in amperes and solve ΔT = A/(1 − 0.00385A). Both denominators are positive. The rises are 0.02500 and 0.10004 K.',
+      'The intrinsic slopes are 0.1925 and 0.385 mV/K. Both clear the sensitivity floor. Only 0.50 mA stays below the heating ceiling.',
+      'At the chosen current evaluate electrical resistance at the limiting rise of 0.080 K. The largest thermal resistance is about 3199 K/W.',
+    ],
+    excerpt: 'I doubled current to double the sensitivity and expected the temperature rise to double as well.',
+    diagnosis: 'Sensitivity is proportional to current, while resistive heating begins with current squared. Rising resistance also feeds back into heating at fixed current.',
+    revision: 'Use the hot resistance in the steady energy balance. The larger current gives roughly four times the heating, enough to invalidate that setting.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The unloaded divider gives 2 V. With the source shorted, 60 and 40 kΩ in parallel give 24 kΩ at the output.',
+      'The meter lowers the final value to 5/3 V. Its capacitor sees 20 kΩ, so τ = 0.20 ms and v(0.50 ms) ≈ 1.530 V.',
+      'The loaded response settles to 1% in 0.921 ms. It never reaches 1.98 V. A 2.376 MΩ meter just meets 1% DC loading, leaving no finite-time allowance.',
+    ],
+    excerpt: 'I waited five time constants and reported a reading within 1% of 2 V.',
+    diagnosis: 'The exponential transient decays toward the loaded equilibrium. Even complete settling leaves about 16.7% error against 2 V.',
+    revision: 'Compare the limiting voltage with the requested band before computing a delay. Increase input resistance above the DC minimum to leave room for finite settling.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The signed half-difference gives +4.0 mV at positive current. The half-sum gives a fixed +0.6 mV.',
+      'For V(+y) − V(−y), use −IB/(nqt) with negative q. A +0.040 T field reproduces +4.6 and −3.4 mV including offset.',
+      'An unwanted voltage proportional to current also changes sign. Reverse B at fixed current to reject field-independent contributions.',
+    ],
+    excerpt: 'Current reversal removed the offset, so every remaining millivolt must be Hall voltage.',
+    diagnosis: 'A resistive voltage from misaligned contacts could also be odd in current. The first reversal cannot separate it.',
+    revision: 'Measure both equal-magnitude field directions with the same current. Their half-difference isolates field-odd terms under the stated assumptions.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Sum the single-coil law at z − 25 mm and z + 25 mm. The pair gives 0.899176 mT at center and 0.899074 mT at 5 mm.',
+      'Relative to its own center the pair changes by −0.0114%, passing 0.1%. The single coil changes by −1.481%, failing.',
+      'Symmetry cancels odd derivatives. The second derivative contains 4z² − a² for each coil, zero at its half-radius offset. Check transverse variation and finite sensing volume separately.',
+    ],
+    excerpt: 'Symmetry makes the center slope zero, proving the pair has no variation over the probe.',
+    diagnosis: 'A single centered coil also has zero center slope. Its curvature still produces appreciable variation across 5 mm.',
+    revision: 'Show why spacing the pair by one radius removes the quadratic term. Retain a separate field check away from the axis before claiming volume uniformity.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The 2 V open-circuit emf drives 20 and 2 mA through the two total resistances. The terminal readings are 1.50 and 1.95 V.',
+      'Reaction opposes motion with magnitudes 0.100 and 0.010 N. Only the 975 Ω recorder meets both the 1.90 V floor and 0.020 N ceiling.',
+      'At 975 Ω input, 4 mW mechanical power splits into 3.9 mW delivered and 0.1 mW winding loss. Both inequalities permit R ≥ 475 Ω.',
+    ],
+    excerpt: 'I divided 2 V by the 75 Ω input alone to estimate the drag.',
+    diagnosis: 'The measured voltage appears across the recorder, but the induced emf drives current through the winding too.',
+    revision: 'Include 25 Ω in series. The resulting 20 mA produces 0.10 N of drag, and 0.50 V is lost inside the winding.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'At 500 rad/s use Z = 5 − 75i Ω for 0.02661 A and 0.00354 W. At 1000 rad/s Z = 5 Ω gives 0.4 A and 0.8 W.',
+      'The coil and capacitor see 0.665 and 2.661 V RMS at the lower frequency. At resonance both see 20 V RMS in opposition, exceeding the individual limits.',
+      'At resonance 50 Ω per reactance allows 0.30 A. Across the 5 Ω net impedance that permits at most 1.50 V RMS from the source.',
+    ],
+    excerpt: 'The two reactive voltages cancel, so neither element sees a voltage at resonance.',
+    diagnosis: 'Phasor cancellation applies to their series sum. Each component still carries the full current and has nonzero reactance.',
+    revision: 'Multiply 0.4 A by 50 Ω for each element separately. The two 20 V magnitudes explain the failed paper criterion despite a 2 V source.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Use the stated RMS field directly in ε₀cE². The intensity 106.2 W/m² over 0.001 m² intercepts 0.1062 W.',
+      'The absorbed 70% gives 0.07434 W and 2.2302 J over 30 s. Keep the energy result separate from any temperature estimate.',
+      'Absorption transfers P/c per full-power equivalent and reversal twice that. The mixed force 0.4602 nN lies between 0.354 and 0.708 nN.',
+    ],
+    excerpt: 'Reflected light leaves with its energy, so only absorbed power contributes force.',
+    diagnosis: 'The reflected momentum changes direction. A backward outgoing wave increases the target’s forward momentum gain.',
+    revision: 'Use incoming momentum minus outgoing momentum along the incident axis. The result is [1 − (−0.30)]P/c.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'At 125 mm, image distance is 31.25 mm and signed magnification −0.25. The field spans 48 mm. A +100 µm move maps to −25 µm or about −4.17 pitches.',
+      'The two constraints require 0.24 ≤ |m| ≤ 12/45. With refocusing, 118.75 ≤ dₒ ≤ 129⅙ mm. Retain the upper bound without rounding outward.',
+      'The detector motion reverses sign. Verify a calibrated displacement and contrast at the center and edges before asserting usable resolution.',
+    ],
+    excerpt: 'I specified 129.17 mm as the maximum distance because it rounds to the calculated limit.',
+    diagnosis: 'That decimal lies slightly beyond the exact far limit. The magnification decreases as the object moves farther away.',
+    revision: 'Use dₒ = 25(1 + 1/0.24) mm for the exact endpoint. On a hundredth-millimetre grid choose 129.16 mm or less.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The signed count is 320.25 cycles. Divide by twice the refractive index when converting vacuum wavelength to motion, giving +101.29975 µm.',
+      'The vacuum estimate is high by +27.35 nm. Losing a positive cycle changes the reading by −316.31 nm.',
+      'Explain how periodic brightness can hide complete turns and direction. A calibrated quadrature pair with adequate time sampling can track phase continuously.',
+    ],
+    excerpt: 'A phase increment of π/2 adds half a fringe, so I used 320.5 cycles.',
+    diagnosis: 'One whole cycle spans 2π radians. The extra optical path from a return trip is a separate factor in the displacement conversion.',
+    revision: 'Add 0.25 cycle to the unwrapped count first. Then convert each cycle to 632.8/(2 × 1.00027) nm of physical travel.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'The projected period is 20 µm or five detector intervals. The 13.42 µm Airy diameter clears the geometric screen. Identify a missing contrast or receiver-response test.',
+      'Each four-edge count represents 10 µm of object travel. The 7,500 Hz cycle rate produces 30,000 edges/s, above the 25,000 limit.',
+      'The ideal speed ceiling is 0.25 m/s. Compare signed position error against an independent reference at repeated positions, speeds and directions.',
+    ],
+    excerpt: 'I divided 0.30 m/s by 40 µm and obtained 7,500. The decoder has plenty of room.',
+    diagnosis: 'That result counts cycles per second. The decoder must accept four distinct edges during each cycle.',
+    revision: 'Multiply the cycle rate by four before comparing with its aggregate capacity. The optical checks can pass while the requested speed exceeds the counting limit.',
+  },
+]

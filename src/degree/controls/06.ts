@@ -56,7 +56,7 @@ print(gain(-2+3j), gain(-1+3j))`,
           math: String.raw`\theta_q=\frac{(2q+1)\pi}{n-m},\quad \sigma_a=\frac{\sum p_i-\sum z_j}{n-m},\quad q=0,\ldots,n-m-1`,
         },
         {
-          text: 'On a real locus segment solve dK/ds = 0 for a potential repeated root. Keep only candidates on the correct segment with nonnegative gain and verify the characteristic equation and its derivative. A stationary point of the algebraic gain curve alone is insufficient.',
+          text: 'For K(s) = −D(s)/N(s), differentiate D(s) + K(s)N(s) = 0. At a point with dK/ds = 0 this gives D′ + KN′ = 0, precisely the derivative condition for a repeated root. Keep only candidates on the correct segment with nonnegative gain and verify the characteristic equation and its derivative. A stationary point of the algebraic gain curve alone is insufficient.',
         },
       ],
     },
@@ -222,11 +222,11 @@ print(gain(-2+3j), gain(-1+3j))`,
       slips: [
         {
           value: 4,
-          feedback: 'Four is the magnitude of the breakaway location. Evaluate the gain at that point.',
+          feedback: 'Four is half the spacing between the poles. They meet at the midpoint s = −6. At that point multiply the two distances of four to recover the required gain.',
         },
       ],
       prompt:
-        'For G(s) = 1/[(s + 2)(s + 10)] determine the gain at which the two real closed-loop poles coincide.',
+        'For a unity negative feedback loop with L(s) = K/[(s + 2)(s + 10)], find the positive K at which the two real closed-loop poles coincide.',
       hint: 'Require a zero discriminant for the closed quadratic.',
       solution: [
         { text: 'The polynomial is s² + 12s + 20 + K. The discriminant 144 − 4(20 + K) is zero at K = 16.' },
@@ -251,7 +251,7 @@ print(gain(-2+3j), gain(-1+3j))`,
         text: 'At s = −2 + i√8, the product s(s + 2)(s + 6) equals −16(1 + i√8). The numerator is 1 + i√8. Therefore G(s) = −1/16 and the required gain is 16. The conjugate follows by real coefficients.',
       },
       {
-        text: 'The full polynomial is s³ + 8s² + 28s + 48 = (s + 4)(s² + 4s + 12). The third pole is −4. The command transfer retains both that pole and the zero at −3, so the canonical second-order formula does not give exact overshoot.',
+        text: 'The full polynomial is s³ + 8s² + 28s + 48 = (s + 4)(s² + 4s + 12). The third pole is −4. For unity feedback the command numerator is 16(s + 3). The third pole at −4 and the zero at −3 remain distinct, so the canonical second-order formula does not give exact overshoot.',
       },
     ],
   },

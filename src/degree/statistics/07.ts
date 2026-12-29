@@ -47,7 +47,7 @@ export default {
           math: String.raw`\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1},\qquad \bar x\pm t\frac{s}{\sqrt n}`,
         },
         {
-          text: 'For the same independent normal model, (n − 1)S²/σ² has a chi-square distribution. Let qₚ be its cumulative p quantile with n − 1 degrees of freedom. Inverting gives an asymmetric confidence interval for the population variance.',
+          text: 'For the same independent normal model, (n − 1)S²/σ² has a chi-square distribution. Let qₚ be its cumulative p quantile with n − 1 degrees of freedom. Start with qlow ≤ (n − 1)S²/σ² ≤ qhigh. With positive quantiles, the large quantile goes into the denominator of the lower variance endpoint. The small quantile gives the upper endpoint. This reverses their order and gives an asymmetric confidence interval for the population variance.',
           math: String.raw`\left[\frac{(n-1)s^2}{q_{1-\alpha/2}},\frac{(n-1)s^2}{q_{\alpha/2}}\right]`,
         },
         {
@@ -62,7 +62,7 @@ export default {
           text: 'An elementary normal interval for a proportion inserts the observed fraction into its own standard error. At zero successes that standard error vanishes. Instead, test candidate probabilities using each candidate’s own variance and retain those within z standard errors.',
         },
         {
-          text: 'Solving the resulting quadratic gives the approximate Wilson score interval below. Use p̂ = k/n, d = 1 + z²/n and the two-sided standard normal critical value z.',
+          text: 'Retain each candidate p for which n(p̂ − p)² ≤ z²p(1 − p). Move all terms to the left to get (n + z²)p² − (2np̂ + z²)p + np̂² ≤ 0. The interval between the roots is the approximate Wilson score interval below. Use p̂ = k/n, d = 1 + z²/n and the two-sided standard normal critical value z.',
           math: String.raw`\frac{\hat p+z^2/(2n)}{d}\ \pm\ \frac z d\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}`,
         },
         {
@@ -231,7 +231,7 @@ print(round(center-center, 4), round(2*center, 4))`,
         },
       ],
       prompt:
-        'Nine independent normally distributed lengths have sample standard deviation 0.60 mm. With unknown population variance and t₀.₉₇₅ = 2.306 for eight degrees of freedom, find the two-sided 95% confidence half-width for the mean to four decimals.',
+        'Nine independent lengths from one normal population have sample standard deviation 0.60 mm. With unknown population variance and t₀.₉₇₅ = 2.306 for eight degrees of freedom, find the two-sided 95% confidence half-width for the mean to four decimals.',
       hint: 'Multiply the estimated standard error by the critical t value.',
       solution: [
         { text: 'The estimated standard error is 0.60/3 = 0.20 mm. Multiplying by 2.306 gives 0.4612 mm.' },
@@ -256,7 +256,7 @@ print(round(center-center, 4), round(2*center, 4))`,
         text: 'The variance interval is [0.36/19.023, 0.36/2.700], about [0.01892, 0.13333] A². Taking square roots gives approximately [0.138, 0.365] A for σ. Each interval has its own coverage statement.',
       },
       {
-        text: 'The upper mean limit exceeds 8.30 A, so the stated acceptance criterion is unmet. This result alone does not show that the mean exceeds 8.30 A. A statement about individual currents requires an individual-value prediction or population-content analysis.',
+        text: 'The upper mean limit exceeds 8.30 A, so the stated acceptance criterion is unmet. This result alone does not show that the mean exceeds 8.30 A. For one new independent compressor under the same normal model, the prediction error Xnew − X̄ has variance σ²(1 + 1/n). The corresponding 95% prediction interval is 8.20 ± 2.262·0.20√1.1, about [7.726, 8.674] A. It is wider because the next unit adds its own variation. A claim about a fraction of all units would require a population-content analysis.',
       },
     ],
   },

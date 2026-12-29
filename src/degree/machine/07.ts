@@ -29,7 +29,7 @@ export default {
         {text:'The direct load is (0, −1000) N per fastener. The couple is −300000 N·mm and the group sum is 4(30² + 40²) = 10000 mm².'},
         {text:'At (+30,+40), the rotational force is (1200, −900) N. Adding direct shear gives (1200, −1900) N, with magnitude about 2247 N.'},
         {text:'Both right fasteners have that magnitude. At the left pair the vertical component is only −100 N, with the same 1200 N horizontal magnitude.'},
-      ],check:'The two right vertical components and two left vertical components sum to −4000 N. Opposite horizontal components cancel while contributing to the clockwise moment.'},
+      ],check:'The two right vertical components and two left vertical components sum to −4000 N. The two upper horizontal components point right. They cancel the lower pair as forces, but all four add clockwise moments. The vertical forces contribute −108000 N·mm and the horizontal forces contribute −192000 N·mm.'},
     {title:'Check the ends of a straight weld',prompt:'An ideal vertical line weld spans y = −50 to +50 mm at x = 0 with 4 mm effective throat. A 2 kN horizontal force to the right acts at y = +25 mm. Find the endpoint shear stresses.',
       steps:[
         {text:'Area is 400 mm². Direct shear is 5 MPa in +x. The couple is −50000 N·mm.'},
@@ -47,10 +47,10 @@ export default {
       ],check:'Each individual force would rotate the isolated plate clockwise about the centroid.'},
     {kind:'number',label:'Fastener resultant',unit:'N',value:1250,abs:0.5,slips:[
         {value:1750,feedback:'The two contributions are perpendicular. Add them as vectors.'},
-      ],prompt:'Two identical fasteners at (0, ±40) mm transmit a force (0, −2000) N and an additional counterclockwise couple of 60 N·m about the centroid. Find the upper fastener force magnitude.',hint:'The rotational load on this fastener is horizontal and the direct load is vertical.',
+      ],prompt:'Two identical fasteners at (0, ±40) mm connect a rigid plate to a support. Both are engaged in bearing with equal linear stiffness. Neglect friction. The group transmits a force (0, −2000) N at its centroid and an additional counterclockwise couple of 60 N·m. Find the upper fastener force magnitude.',hint:'The rotational load on this fastener is horizontal and the direct load is vertical.',
       solution:[
         {text:'A pair of opposite horizontal forces separated by 80 mm must have magnitude 60000/80 = 750 N.'},
-        {text:'The direct vertical share is 1000 N. Resultant magnitude is √(750² + 1000²) = 1250 N.'},
+        {text:'At the top the horizontal force points left to transmit the positive couple. A rigid translation shared by equal, engaged elements supplies 1000 N downward at each fastener. Resultant magnitude is √(750² + 1000²) = 1250 N.'},
       ],check:'The opposite fastener has the same magnitude and opposite horizontal component.'},
     {kind:'choice',correct:2,options:[
         {text:'Yes, the bolt stiffnesses are equal.',feedback:'Equal stiffness gives equal force only under equal elastic displacement after engagement.'},
@@ -74,8 +74,8 @@ export default {
     review:[
         {text:'For 60 mm the couple is −360000 N·mm. Horizontal components have magnitude 1080 N. Right vertical components are −2940 N and left components −60 N. The peak is about 3.132 kN.'},
         {text:'For 30 mm the horizontal magnitudes are 540 N and vertical components are −2220 N at right and −780 N at left. The peak is about 2.285 kN. This option passes. Both cases give −6000 N total vertical force.'},
-        {text:'For an offset e in mm, each right-hand force has magnitude √((18e)² + (1500 + 24e)²) N. Set this equal to 2500 N to find the positive boundary near 37.7 mm.'},
-        {text:'The direct forces have zero net moment about the centroid. Rotational components recover the full couple. Clearance, plate flexibility or unequal bearing stiffness can invalidate the assumed distribution.'},
+        {text:'For an offset e in mm, each right-hand force has magnitude √((18e)² + (1500 + 24e)²) N. At the limit, 900e² + 72000e − 4000000 = 0 with e in mm. The positive root is about 37.746 mm. On a 0.1 mm grid, 37.7 mm passes and 37.8 mm fails.'},
+        {text:'The direct forces have zero net moment about the centroid. For e = 30 mm the vertical forces contribute −115200 N·mm and the horizontal pair at each height contributes −32400 N·mm. Their sum recovers −180000 N·mm. Clearance, plate flexibility or unequal bearing stiffness can invalidate the assumed distribution.'},
       ]},
   readings:[
     {title:'MIT Fundamentals of Design, structural connections',url:'https://pergatory.mit.edu/2.007/resources/FUNdaMENTALs%20Book%20pdf/FUNdaMENTALs%20Topic%209.PDF',lookFor:'Trace force transfer through fasteners, plates and welded connections.'},

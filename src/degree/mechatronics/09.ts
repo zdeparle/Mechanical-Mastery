@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Reverse speed, then reverse acceleration',steps:[
         {text:'For matched positive and negative speeds of magnitude w at steady operation, the average signed torque isolates d under the symmetry assumption. Half the difference isolates the combined friction demand at that speed.',math:String.raw`d=\frac{\tau_++\tau_-}{2},\qquad H(w)=\frac{\tau_+-\tau_-}{2}=bw+F`},
-        {text:'Use two different speed magnitudes to determine slope b and intercept F. A third magnitude tests the straight-line assumption. If the paired means depend on speed, investigate asymmetric friction, a changing load or current-sensor bias.'},
+        {text:'Use two different speed magnitudes to determine slope b and intercept F. A third magnitude tests the straight-line assumption. If the paired means depend on speed, investigate asymmetric friction, a changing load or a speed-dependent measurement bias. A constant sensor bias shifts every paired mean by the same amount and is indistinguishable from d in these trials alone.'},
         {text:'To find inertia, compare two passages through the same nonzero speed and direction under different accelerations. Subtract their torques to cancel the modeled speed-dependent load. Align the torque and acceleration estimates in time.',math:String.raw`J=\frac{\tau_1-\tau_2}{\dot\omega_1-\dot\omega_2}`},
       ]},
     {title:'Probe the motion outside the motor model',steps:[
@@ -32,7 +32,7 @@ export default {
       ],check:'At negative 30 rad/s the sum of negative 0.06, negative 0.04 and positive 0.02 N·m reproduces negative 0.08 N·m.'},
     {title:'Use the same speed twice',prompt:'At positive 40 rad/s, measured motor torque is 0.30 N·m while accelerating at 100 rad/s² and 0.06 N·m while decelerating at 60 rad/s². Assume identical sliding resistance at this speed. Estimate inertia and the resisting torque.',
       steps:[
-        {text:'The signed accelerations differ by 160 rad/s². The applied torques differ by 0.24 N·m, giving J of 0.0015 kg·m².'},
+        {text:'The second passage still has positive speed, but its acceleration is −60 rad/s². The acceleration difference is 100 − (−60) = 160 rad/s². The applied torques differ by 0.24 N·m, giving J of 0.0015 kg·m².'},
         {text:'Subtract the acceleration torque of 0.15 N·m from the first measured torque. The remaining resistance demand is 0.15 N·m.'},
         {text:'During deceleration, the resistance exceeds the motor torque. The rotor slows even while the motor still produces positive torque.'},
       ],check:'The second passage gives 0.06 minus negative 0.09, or 0.15 N·m of resistance again.'},
@@ -74,8 +74,8 @@ export default {
     review:[
         {text:'The steady means both give d of 0.02 N·m. Friction demands are 0.07 and 0.11 N·m. The slope is 0.001 N·m per radian per second and the sliding intercept is 0.05 N·m.'},
         {text:'The accelerating pair gives inertia 0.16 divided by 160, or 0.001 kg·m². The steady component at 40 rad/s is 0.11 N·m, also the mean torque of those two passages.'},
-        {text:'The withheld prediction is 0.14 N·m, leaving positive 0.02 N·m residual. This misses the stated requirement even though the identification records agree exactly.'},
-        {text:'Repeat matched passages with synchronized independent acceleration and current records. Compare steady trials before and after warming. A changing steady intercept favors a load or friction change over a timing-only explanation.'},
+        {text:'The withheld prediction is 0.11 + 0.001(30) = 0.14 N·m. Measured minus predicted is +0.02 N·m, twice the allowed magnitude. This misses the stated requirement even though the identification records agree exactly.'},
+        {text:'Repeat matched passages with synchronized independent acceleration and current records. Repeat the dynamic comparison with the current timestamps shifted through the independently measured range of possible clock errors. A timing mismatch should matter most where torque changes rapidly and have little effect on steady plateaus. Compare steady trials before and after warming. A changing steady intercept favors a load or friction change over a timing-only explanation.'},
       ]},
   readings:[
     {title:'Northwestern, Modern Robotics, actuation, gearing and friction',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/',lookFor:'Locate the friction and inertia terms that appear at a motor-side coordinate.'},

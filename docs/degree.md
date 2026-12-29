@@ -39,11 +39,25 @@ The link stores only the term and week. Attempts, help and drafts come from the 
 
 1. Read the opening question. On paper, identify the system, coordinates, units and relevant model limits.
 2. Work through the derivation and try each example before opening its steps. Look for an independent check on the result.
-3. Attempt the problem set. A valid first answer, later correction and answer after a hint are tracked separately. An invalid entry costs no attempt.
+3. Attempt the problem set. A valid first answer, later correction and answer after a hint are tracked separately. An invalid entry costs no attempt. After editing, open **Compare with your first answer** to see the original value or option and the explanation it prompted. For an older problem with multiple checks and no saved original, the reader can only recover the last checked answer.
 4. Record your reasoning under **Your work**. Compare the completed assignment with the review. The check is self-assessed and carries no independent score.
 5. Use the section readings to investigate an assumption or a second method. A linked workshop experiment is a chance to test a prediction in a model.
 
 Use physical equipment with appropriate supervision. A simulated trial only tests the stated model. An engineering program also needs team experience, supervised fabrication, physical experiments, design critique and assessed communication.
+
+## Reviewing a written assignment
+
+Try [the first Calculus II assignment](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/calc2/01#assignment). Write the argument you would submit, including the limits on your model. Opening the review saves a copy of that draft. You can keep editing the current version. If you first read the feedback before this feature was available, the page identifies the saved copy as later work.
+
+Where a sample is available, read it as a reviewer. Locate the unsupported step and explain which conclusion it affects. **Compare your diagnosis** opens the explanation and one possible repair. Look for evidence in your own answer for each requested deliverable. A bare check mark records a judgment, so quote the line or calculation that supports it. Use **Download assignment notes** to keep both drafts, your comments and the checks together. This file can contain private work. The blank worksheet excludes personal responses.
+
+## Practice from memory
+
+[The review schedule](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/recall) lists fresh questions prompted by practice in a lesson. To see how it works, check [problem 2 in Physics I](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/physics1/01#problem-2) or open its solution. The first follow-up is available immediately after help or a missed answer, or the next local day after a correct first try without help. Editing the weekly answer cannot postpone a scheduled review.
+
+The first question asks you to select or apply a method without seeing the lesson title. Try it before opening the hint. The second problem comes seven local days after an unaided correct answer, or the following day after help, a miss or a skip. Opening a question early stays in its record even if you answer it later. The report distinguishes elapsed time from dates on the calendar. An interrupted question takes priority, followed by a mix of subjects when possible.
+
+Each response, including a skip, is recorded separately. Use the solution and the link back to the lesson to diagnose an error. Two examples can expose a gap. They cannot establish mastery of a topic or predict an exam score.
 
 ## Working with supplied data
 
@@ -84,6 +98,10 @@ Storage exercises follow the [NIST table of decimal and binary prefixes](https:/
 When changing a weekly or investigation prompt, option or numerical contract, retain the previous prompt and its original option labels under its existing record key in [the wording archive](../src/degree/earlier.json). The reader looks up this description only when a user has earlier work. Do not include a solution, grading key or learner response. Rebuild the index and run [the migration tests](../tests/weekly/earlier.test.ts). A spelling correction in an explanation or worked step keeps the same question identity.
 
 [Investigation fingerprints](../scripts/lab-editions.json) track the evidence and grading separately. If the data, model or instructions change, check whether the meaning of the work has changed before updating the record fingerprint. Reuse the original notebook and column selections only if they still describe the same experiment. A changed question receives a new key even where its report remains valid. [The staged tests](../tests/investigations/visible-solutions.test.ts) recompute each available answer with the unreleased values masked.
+
+When revising a two-part problem, find the old subject, week and fingerprint in [the list of issued problems](../scripts/case-editions.json). Copy the original source to `src/degree/cases/<subject>/<week>-<fingerprint>.ts` before changing the live `<week>.ts`. Regenerate the index with `npm run courses:index`. Keep every earlier edition. A reader with saved work can reopen that version, including the original options and explanation. [Tests for saved problems](../tests/cases/versions.test.ts) check the separation of attempts.
+
+Run `npm run courses:index` when adding [new practice](../src/degree/recall) or [assignment guidance](../src/degree/writing). Match each pair to the intended weekly question, use two distinct contexts and check units independently. Match every written criterion to one requested deliverable. Run `node --import tsx --test tests/recall/*.test.ts tests/writing/*.test.ts`. To exercise the review forms at phone width, build the site, serve it locally with `npm run preview -- --port 5275` and run `node --import tsx scripts/check-recall.ts 5275`. Append one or more subject IDs to limit the browser pass.
 
 ## Publishing an investigation
 

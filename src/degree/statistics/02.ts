@@ -43,7 +43,7 @@ export default {
           math: String.raw`P_{n,k}=\frac{n!}{(n-k)!},\qquad \binom nk=\frac{P_{n,k}}{k!}`,
         },
         {
-          text: 'For a uniform sample of k items from N distinct items, D of which are marked, count samples with exactly j marks by choosing separately from the marked and unmarked groups. Restrict j so both selections are possible.',
+          text: 'For a uniform sample of k items from N distinct items, D of which are marked, count samples with exactly j marks by choosing separately from the marked and unmarked groups. Both j and k − j must fit their respective groups. Since 0 ≤ j ≤ D and 0 ≤ k − j ≤ N − D, the range is max(0, k − N + D) ≤ j ≤ min(k, D).',
           math: String.raw`P(J=j)=\frac{\binom Dj\binom{N-D}{k-j}}{\binom Nk}`,
         },
         {
@@ -78,7 +78,7 @@ print(hits, total)`,
           math: String.raw`P(C_i\mid E)=\frac{P(E\mid C_i)P(C_i)}{\sum_jP(E\mid C_j)P(C_j)}`,
         },
         {
-          text: 'A second screen may share a failure mechanism with the first. To multiply sensitivities for two positive results, establish independence conditional on being faulty. Multiplying false-positive probabilities requires a separate independence assumption among good parts.',
+          text: 'A second screen may share a failure mechanism with the first. For two flags, the multiplication rule within the faulty group gives P(first | fault)P(second | first, fault). The second factor equals the ordinary sensitivity of the second test only if knowing the first outcome does not change the chance of a second flag within that group. Multiplying false-positive probabilities requires a separate independence assumption among good parts.',
         },
       ],
     },
@@ -253,7 +253,7 @@ print(hits, total)`,
         text: 'The expected workload is 425 flags. Of the flag probability, 230/425 ≈ 54.12% is associated with true faults. The share originating at B is 222/425 ≈ 52.24%.',
       },
       {
-        text: 'B supplies 180/250 = 72% of actual faults under this model. False positives shift the composition of the bench population. The claim about the majority is correct for these rates, but requires the flag calculation. A different false-positive rate could change it.',
+        text: 'B supplies 180/250 = 72% of actual faults under this model. False positives shift the composition of the bench population. The claim about the majority is correct for these rates, but requires the flag calculation. For example, raise only the false-positive rate to 3% in both depots. Expected flags from A become 64.4 + 207.9 = 272.3, while B contributes 165.6 + 84.6 = 250.2. A now supplies most flags even though B still supplies most faults.',
       },
     ],
   },

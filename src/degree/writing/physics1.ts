@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'In time order the slopes are +1.2, −1.2, 0 and +0.6 m/s². Areas of +2.4, +1.8, −1.2 and −1.2 m take x from 0.30 to 2.70, 4.50, 3.30 and 2.10 m.',
+      'Split at the turn at 4 s. The 5.10 m peak escapes the sample check. The return changes 4.8 m outward into 1.8 m net and 7.8 m traveled.',
+      'Shifting every velocity by ±0.06 m/s bounds the interpolants and hence their integrals. Peak positions 4.8615 and 5.3415 m straddle the limit. Measure x near 4 s.',
+    ],
+    excerpt: 'My highest recorded position was 4.50 m. We have half a metre to spare.',
+    diagnosis: 'A position maximum can occur between velocity readings. The second interval contains forward travel followed by a partial return.',
+    revision: 'From 2 to 4 s the area is 2.4 m. Add it to 2.70 m before counting the reverse leg. The nominal result exceeds 5 m, though the velocity bounds allow either outcome.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The descending root satisfies 4.90t² − 4.90t = h for a drop h. In receiver coordinates the package advances at U + 1.50 m/s from a starting offset −d.',
+      'The end speeds bound a linear range of leads. Its midpoint and half-span are 2.50 and 0.20 m at launch height. At the lower height use 2.50t and 0.20t in metres with t ≈ 1.09333 s.',
+      'The fast package misses the old forward edge by 0.252 m. The required span grows to 0.4373 m, wider than the entire old 0.40 m opening.',
+    ],
+    excerpt: 'I moved the center to 2.7333 m and kept the original width because every speed gets the same extra flight time.',
+    diagnosis: 'The extra horizontal distance is relative speed times extra time. Faster launches gain more distance.',
+    revision: 'At the lower height the two leads differ by 0.40 × 1.09333 m. A rounded center of 2.7333 m with half-width 0.2187 m covers both.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Two spans change with the cradle. With both coordinates positive down, 2y + z stays constant. Your balances give a = 9.80(48 − 2m)/(48 + 4m) and T = m(9.80 + 2a) in SI.',
+      'For 20 through 23 kg, match accelerations 0.6125, 0.4455, 0.2882 and 0.1400 m/s² to tensions 220.50, 224.51, 228.28 and 231.84 N. The lightest exceeds the acceleration limit and the heaviest exceeds sensor range.',
+      'The faster qualifying choice, 21 kg, takes 1.641 s. Counterweight rise is 1.20 m. A measured ratio near one instead of two calls the routing into question.',
+    ],
+    excerpt: 'The cradle gets twice the lift, so the counterweight acceleration should be half as large.',
+    diagnosis: 'The force advantage comes from using two moving cable spans. Both lengths change at once.',
+    revision: 'A 1 cm descent adds 2 cm to the two spans together. The free end must rise 2 cm. Differentiate that signed relation twice before writing the counterweight balance.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Compare 3.60 m/s² steady demand with μg = 3.724 m/s². During acceleration use the vector length of Rα and R(αt)². Its peak occurs just before the ramp ends.',
+      'For T = 1 s the first equality occurs at 0.9896 s. Once the puck slides, table angle no longer specifies puck position.',
+      'The ideal lower bound is about 1.2592 s. At 1.26 s demand reaches 3.72385 m/s². Required and available forces both scale with puck mass.',
+    ],
+    excerpt: 'Neither 3.6 inward nor 1.2 tangential exceeds 3.724, so the one-second ramp works.',
+    diagnosis: 'One contact supplies both perpendicular force components. Allocating the whole friction budget to each direction counts the same capacity twice.',
+    revision: 'Take the square root of 3.6² + 1.2² just before the end. The result, 3.795 m/s², is too large. Extending the ramp reduces the tangential component.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'With u = t/3, v = 12u(1 − u) m/s and a = 4(1 − 2u) m/s². Both endpoint speeds vanish. The motor force 60 − 96u N changes sign at 1.875 s.',
+      'Extrema of force times speed give +81 W at 0.75 s and −33.33 W at 2.50 s. Delivery alone exceeds its rating despite the 24 W signed average.',
+      'The 96.68 J delivered and 24.68 J absorbed differ by 72 J, exactly the resistance work magnitude. Separate conversion efficiencies give 108.51 J drawn.',
+    ],
+    excerpt: 'The shuttle ends at rest, so its 72 J net work costs 72/0.80 = 90 J from the source.',
+    diagnosis: 'That applies the driving conversion to energy flowing both ways. Braking returns only half of the absorbed mechanical work.',
+    revision: 'The shuttle already carries kinetic energy when the motor force reverses. Charge 96.68/0.80 J for propulsion and credit 0.50 × 24.68 J for braking.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Energy gives v² = 2g[h − R(1 − cos θ)] − 2D/m. The inward reaction mv²/R + mg cos θ ranges from its minimum at the top to its maximum at the bottom.',
+      'High loss governs contact and low loss governs overload. The admissible interval spans about 1.06531 to 1.07347 m. At 1.07 m the extremes are 0.0575 and 14.9575 N.',
+      'A 10 mm setting band cannot fit an 8.16 mm interval. At nominal 1.07 m the adverse ends require −0.00375 and 15.01875 N. Lowering the largest approach loss relaxes the contact bound.',
+    ],
+    excerpt: 'The greatest friction loss is the worst case, so I tested only 0.160 J at both locations.',
+    diagnosis: 'Loss reduces speed everywhere. That makes top contact harder to maintain but eases the force demand at the bottom.',
+    revision: 'Check the highest release with 0.120 J lost for the bottom limit. Check the lowest release with 0.160 J lost for the top. A negative required reaction signals separation.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Contact impulses cancel. The pull leaves the pair with 1.168 kg·m/s. Velocities +0.336 and +1.333 m/s give a separation-to-approach ratio of 0.2933.',
+      'Your displacement integral weights force by time remaining. The pulse centroid is 11/3 ms, giving 12.477 mm of advance and −0.04991 J of pull work.',
+      'Account for 1.5652 J removed internally. With duration and impulse alone, final velocities and kinetic energy remain fixed. Separating pull work from internal transfer needs displacement or pulse timing.',
+    ],
+    excerpt: 'The carts lost 1.615 J of kinetic energy, all absorbed by the bumper.',
+    diagnosis: 'The external pull does negative work while A continues moving right. A loss from translation can have more than one destination.',
+    revision: 'Start with 2.310 J, subtract 0.04991 J removed by the pull and 0.69489 J still in translation. The remainder includes any stored deformation and vibration.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Differencing the bare trials gives 0.240 kg·m² and 0.240 N·m of drag. With the ring’s geometric 0.210 kg·m² added, unchanged drag would predict 5.769 s.',
+      'The loaded slopes +3.20 and −0.800 rad/s² separate the 0.450 kg·m² inertia from 0.360 N·m of drag. The increase matches the annulus geometry.',
+      'Over 112.5 rad, +202.5 J of drive work and −40.5 J of drag work give the 162 J energy gain. Test for equal coast times above and below 18 rad/s.',
+    ],
+    excerpt: 'The loaded run took longer, so the ring must have more inertia than the drawing predicts.',
+    diagnosis: 'The powered run identifies net torque divided by inertia. Extra bearing drag also lengthens that run.',
+    revision: 'Subtract the coast acceleration from the powered acceleration. The common drag cancels and 1.80/4.00 gives 0.450 kg·m². Use the coast slope again to recover drag.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'With right and counterclockwise positive, use 3a = 10 + f, 0.027α = 0.15f − 10h and α = −a/0.15. Friction reverses at h = +0.060 m.',
+      'Required friction is +1.429, −2.857 and −7.143 N against a 3.528 N bound. The lower route slides right at the floor. With −2.646 N friction, a = +2.451 m/s² and α = +18.63 rad/s² give a + Rα > 0.',
+      'For the upper route 1.28 m of cord travel supplies 12.8 J. Translation plus spin gives 2.469 m/s, agreeing with the acceleration check.',
+    ],
+    excerpt: 'Since the spool accelerates right, friction must point left for every route.',
+    diagnosis: 'Static friction opposes the tendency to slip at the floor. Raising the pull increases clockwise torque and can drive the contact point backward.',
+    revision: 'On the upper route the required +1.429 N friction acts right. Its torque reduces the clockwise acceleration enough to keep the contact point from sliding.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'With loads in kN and lengths in mm, engagement occurs at P = 10g. Drop changes from P/10 to (P + 12g)/22. Outer tensions are 5δ each and the center takes 12 max(0, δ − g).',
+      'For g = 0.150 mm, δ = 0.22727 mm. The outer pair each carries 1.13636 kN at 22.73 MPa and the center 0.92727 kN at 15.45 MPa. Equal outer moments cancel.',
+      'The smallest gap maximizes center stress at 20 MPa. The largest gives 0.25455 mm drop and 25.45 MPa outside. Round the 0.19167 mm gap limit down to 0.19 mm.',
+    ],
+    excerpt: 'Once all three are taut I divide 3.20 kN in proportion to all three stiffnesses.',
+    diagnosis: 'The center hanger spends the first 0.150 mm taking up clearance. The outer pair already carries load when the center begins to stretch.',
+    revision: 'Apply the stiffness split only to the 1.70 kN beyond engagement. The center receives 12/22 of that increment, or 0.92727 kN.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The local circular speed is 1,000 m/s, so the tangential start is apoapsis. At 900 m/s find periapsis radius 1,633.61 km, altitude 133.61 km, speed 1,322.22 m/s and half-period about 5,808 s.',
+      'Writing q = v/1000 gives rₚ = 2400q²/(2 − q²) km, increasing in q. At 875 m/s this is inside the moon. At 895 m/s altitude is only 103.42 km.',
+      'The threshold actual speed is about 897.758 m/s. Command 903 m/s to allow for the low error endpoint. Its 1.46 km altitude margin depends on the assumed local surface radius.',
+    ],
+    excerpt: 'The predicted pass at 875 m/s reaches periapsis about 11 km below the surface, then returns outward.',
+    diagnosis: 'The conic equations continue through a mathematical turning point even when a physical surface interrupts the trajectory first.',
+    revision: 'Compare the formal radius 1,488.61 km with 1,500 km. The path meets the surface before it can turn. Exclude that case from any free-flight return calculation.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'A 0.40 s halving time gives σ = 1.733 s⁻¹ and ωd = 15.708 rad/s. With ωₙ = 15.803 rad/s, infer k = 499.49 N/m, c = 6.931 N·s/m and ζ = 0.10965. Without mass only ratios are identified.',
+      'The displacement peak is 9.1845 mm near 2.4847 Hz. At the specified 2.50 Hz the fitted response is 9.1705 mm.',
+      'Even perfect spring tuning leaves cΩ in the denominator, limiting motion to 9.1845 mm at 2.50 Hz. Check base motion and compare decay across amplitudes to test the damping model.',
+    ],
+    excerpt: 'The measured 10 mm suggests a slightly different spring. I can bring the system closer to resonance.',
+    diagnosis: 'At the given force and frequency, varying stiffness can cancel only the real part of the dynamic stiffness. Damping imposes a ceiling below the 9.7 mm lower reading.',
+    revision: 'Measure base and stage motion against the same reference. If the base is quiet, look for a change in damping rather than fitting the spring to an unattainable amplitude.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'A 6 m round trip gives 50 m/s and 50 N tension. The −1/4 reflection gives a 3 mm transmitted pulse. An impedance ratio 5/3 implies 30 m/s and 0.05556 kg/m downstream.',
+      'Differentiating the pulse gives velocity amplitude Aπ/D. Integrating impedance times velocity squared gives 1.5791 mJ incident, 0.09870 mJ reflected and 1.48044 mJ transmitted.',
+      'The 0.210 s prediction falls outside 0.212 to 0.214 s. Two downstream detectors 1.50 m apart sharing a clock should see a 0.050 s delay if the inferred speed is right.',
+    ],
+    excerpt: 'The transmitted height is three quarters of the original. Its energy must be nine sixteenths of the original.',
+    diagnosis: 'The two strings have different impedances. Equal displacement histories would carry different energies on them.',
+    revision: 'Multiply the squared amplitude ratio 9/16 by 5/3 to obtain 15/16. The other 1/16 returns along the first string.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'The long open duct permits 150, 300, 450, 600 and 750 Hz. The shorter mixed-end duct permits 150, 450 and 750 Hz. Every observed peak is shared.',
+      'Sweep around 300 Hz near the long duct’s pressure antinode at 0.280 m. Vary the drive location and verify sensitivity at a shared mode before interpreting a missing peak.',
+      'The moving receiver hears 455.36 Hz and a 5.36 Hz beat for either duct. A stationary receiver should remove the beat with correctly matched sources.',
+    ],
+    excerpt: 'My pressure probe at 0.560 m detected no 300 Hz peak. That rules out the long duct.',
+    diagnosis: 'That station lies at the pressure node for the long duct’s second mode. A real resonance could have nearly zero pressure response there.',
+    revision: 'Move toward a quarter of the long duct’s length. Scan for a repeatable resonance as drive frequency varies. A tone at the supplied frequency alone cannot identify a mode.',
+  },
+]

@@ -44,9 +44,9 @@ export default {
         'A positive side loss explains part of the centre decay. Less longitudinal diffusion is needed than in a fit that omits the loss.',
         [[4.59160684091,'This uses only the second mode and assigns all its decay to axial diffusion.']]),
       decide('Does the pair of observations support the proposed uniform, nonnegative loss law?',[
-        ['Yes, a positive loss rate and a positive diffusivity reproduce both amplitudes.','The second rate lies between the first rate and four times that rate. Both inferred coefficients have the required signs.'],
+        ['Yes, because positive values of both coefficients fit the readings.','The second rate lies between the first rate and four times that rate. Both inferred coefficients have the required signs.'],
         ['No, any side loss would lower the centre reading below its previous value.','The longitudinal diffusivity was left free in this trial. Different pairs can give the same centre reading.'],
-        ['The side loss remains unidentifiable because both temperatures came from one instant.','Each observed amplitude has its own known initial value. That supplies two independent rates.']
+        ['No, because simultaneous readings cannot identify the side loss.','Each observed amplitude has its own known initial value. That supplies two independent rates.']
       ],0,'Write the two rates as the sum of a common loss and a wave-number-dependent part. Isolate the common term.',
         [t('Write r₁ = d + β and r₂ = 4d + β. Then β = (4r₁ − r₂)/3 ≈ 0.000953 s⁻¹. Both signs are admissible.')],
         'As β tends to zero with diffusivity fixed the ratio r₂/r₁ tends to four.')

@@ -1,0 +1,199 @@
+import type {Assessment} from '../../types'
+
+export default {
+  id:'mid-b', title:'Mechanical vibrations · Midterm B', minutes:100,
+  description:'Distinguish damping regimes and excitation mechanisms using signed time records, phase and balance data. Keep force, base motion and rotating unbalance as separate inputs.',
+  questions:[
+    {week:'01',task:{
+      kind:'choice',
+      prompt:'An ideal vertical spring of constant stiffness supports a suspended point mass. Gravity is uniform. In one trial the model uses total downward extension from the unloaded spring length. In another it uses downward displacement measured from the static equilibrium. What changes between the two descriptions?',
+      correct:0,
+      options:[
+        {text:'The constant weight term drops out with no frequency change.',feedback:'The shift subtracts the weight-induced extension while leaving the linear spring slope unchanged.'},
+        {text:'Gravity adds to the linear restoring stiffness.',feedback:'Weight is a constant force and has no displacement derivative in this model.'},
+        {text:'Moving the coordinate origin changes the mass referred to the coordinate.',feedback:'A constant offset leaves velocity and acceleration unchanged.'},
+        {text:'Removing static extension lowers the frequency.',feedback:'The extension shift removes a constant forcing term. The stiffness-to-mass ratio stays the same.'},
+      ],
+      hint:'Subtract the static equilibrium equation from the equation of motion.',
+      solution:[
+        {text:'Let z denote extension from the unloaded position. Static extension is mg/k.',math:String.raw`m\ddot z=mg-kz,\qquad x=z-mg/k`},
+        {text:'Only a constant was subtracted, so the accelerations coincide.',math:String.raw`m\ddot x+kx=0,\qquad\omega_n=\sqrt{k/m}`},
+      ],
+      check:'A nonlinear spring can have different local tangent stiffness at another loaded equilibrium. The constant-stiffness assumption matters here.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'An underdamped free vibration starts at +12 mm with zero velocity. Its measured poles are −3 ± 4i s⁻¹. Find the first positive time at which displacement crosses equilibrium.',
+      label:'First zero crossing', unit:'s', value:(Math.PI-Math.atan(4/3))/4, abs:0.0005,
+      slips:[
+        {value:Math.PI/8,feedback:'The cosine alone would have a nonzero initial velocity after multiplication by the decaying exponential.'},
+        {value:Math.atan(4/3)/4,feedback:'The tangent at the first crossing is negative. Select the correct quadrant for a positive time.'},
+      ],
+      hint:'Construct the sine coefficient from zero initial velocity. Then look for the first quadrant in which the two terms can cancel.',
+      solution:[
+        {text:'The general response is an exponential multiplying sine and cosine. The derivative at zero fixes the sine term.',math:String.raw`x=e^{-3t}[12\cos(4t)+9\sin(4t)]\ \mathrm{mm}`},
+        {text:'The first positive root has 4t in quadrant two.',math:String.raw`\tan(4t)=-4/3,\quad t=[\pi-\arctan(4/3)]/4=0.55357\ \mathrm s`},
+      ],
+      check:'At π/8 seconds the remaining sine contribution is positive. The zero occurs later but before π/4 seconds.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'Two successive positive peaks in a free displacement record are 18.0 and 12.0 mm, separated by 0.30 s. The vibrating mass is independently known to be 5.0 kg. In a viscously damped single-mode model, estimate the damping coefficient.',
+      label:'Viscous damping', unit:'N·s/m', value:10*Math.log(1.5)/.30, abs:0.01,
+      slips:[
+        {value:5*Math.log(1.5)/.30,feedback:'The exponential decay rate is c divided by twice the mass. Restore the factor of two.'},
+        {value:10*Math.log(1.5),feedback:'The logarithmic decrement is per cycle. Divide by the measured cycle duration for a rate per second.'},
+      ],
+      hint:'Compare peak amplitudes at matching phase so the oscillatory multiplier cancels.',
+      solution:[
+        {text:'The first-to-second peak ratio measures the decay over one damped period.',math:String.raw`\ln(18/12)=\frac{c}{2m}(0.30)`},
+        {text:'Use the independent mass to recover an absolute damping value.',math:String.raw`c=2(5)\ln(1.5)/0.30=13.516\ \mathrm{N\,s/m}`},
+      ],
+      check:'A second equal interval would predict a peak of 8 mm. The implied decay rate is about 1.352 s⁻¹.',
+    }},
+    {week:'04',task:{
+      kind:'choice',
+      prompt:'A viscously damped oscillator has damping ratio 0.40. A force shaker sweeps frequency with constant force amplitude. Compare the frequency of maximum steady displacement, the damped free-oscillation frequency and the undamped natural frequency. Assume a linear one-coordinate system.',
+      correct:3,
+      options:[
+        {text:'All three frequencies coincide.',feedback:'The three definitions agree only in the zero-damping limit of these formulas.'},
+        {text:'The damped free frequency is below the displacement peak, which lies below the natural frequency.',feedback:'The displacement peak includes twice the squared damping ratio under the square root.'},
+        {text:'The steady displacement peak coincides with the undamped natural frequency.',feedback:'The damping part grows with forcing frequency, shifting the response maximum.'},
+        {text:'The displacement peak is lowest, then the damped free frequency, then the undamped natural frequency.',feedback:'The squared frequency ratios are 0.68, 0.84 and 1.00.'},
+      ],
+      hint:'Minimize the squared magnitude of force dynamic stiffness for the driven problem. Compare with the free pole frequency.',
+      solution:[
+        {text:'A nonzero displacement peak exists for the given damping ratio at constant drive force.',math:String.raw`\omega_p^2/\omega_n^2=1-2\zeta^2=0.68`},
+        {text:'The free oscillation follows the imaginary part of the homogeneous roots.',math:String.raw`\omega_d^2/\omega_n^2=1-\zeta^2=0.84`},
+      ],
+      check:'The constant-force premise is important. A rotating unbalance supplies a frequency-dependent input.',
+    }},
+    {week:'05',task:{
+      kind:'number',
+      prompt:'A linear base-isolated instrument must have absolute displacement transmissibility at r = 1 no greater than 3.0. Using the supplied relation, find the smallest positive damping ratio that meets this one-frequency limit.',
+      math:String.raw`T=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`,
+      label:'Minimum damping ratio', unit:'', value:1/Math.sqrt(32), abs:0.0002,
+      slips:[
+        {value:1/6,feedback:'That would use only the relative-motion numerator at r = 1. The numerator here also includes the damping term.'},
+        {value:1/Math.sqrt(8),feedback:'Remember that 2ζ is the damping term when r = 1.'},
+      ],
+      hint:'Square the inequality at r = 1 and isolate the term involving 1/ζ².',
+      solution:[
+        {text:'At the natural frequency the denominator is 2ζ.',math:String.raw`T^2=1+1/(4\zeta^2)\le9`},
+        {text:'For positive damping this imposes a lower bound.',math:String.raw`\zeta_{\min}=1/\sqrt{32}=0.17678`},
+      ],
+      check:'This single-frequency condition does not establish the maximum over a complete frequency sweep.',
+    }},
+    {week:'06',task:{
+      kind:'choice',
+      prompt:'A point unbalance of fixed mass-radius product U excites a linear machine of mass M, stiffness k and finite damping c. As shaft speed grows far beyond the one modeled resonance, what asymptotic displacement amplitude does this model predict?',
+      math:String.raw`X=\frac{U\omega^2}{\sqrt{(k-M\omega^2)^2+(c\omega)^2}}`,
+      correct:1,
+      options:[
+        {text:'Zero as 1/ω², as for a fixed force magnitude',feedback:'The unbalance forcing amplitude grows with ω².'},
+        {text:'A finite limit U/M',feedback:'The inertial term grows at the same rate as the input magnitude.'},
+        {text:'Unbounded growth proportional to ω²',feedback:'The dynamic stiffness also grows, balancing the increase in forcing.'},
+        {text:'A finite limit U/k',feedback:'That expression has the wrong dimensions for displacement and drops inertia.'},
+      ],
+      hint:'Divide numerator and denominator by the same power of shaft speed.',
+      solution:[
+        {text:'Divide through by ω² and keep the units of each remaining term.',math:String.raw`X=\frac{U}{\sqrt{(k/\omega^2-M)^2+(c/\omega)^2}}`},
+        {text:'The stiffness and damping terms divided by speed powers vanish in this asymptotic model.',math:String.raw`\lim_{\omega\to\infty}X=U/M`},
+      ],
+      check:'A real machine can have additional modes. This limit belongs only to the supplied one-coordinate model.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'An undamped oscillator has mass 4.0 kg and stiffness 1600 N/m. Immediately before a short impulse, displacement is +6.0 mm and velocity is −0.050 m/s. The idealized impulse is +0.84 N·s. Find the amplitude of subsequent free oscillation about the same equilibrium.',
+      label:'Free amplitude', unit:'mm', value:10, abs:0.008,
+      slips:[
+        {value:8,feedback:'That is the velocity-equivalent displacement after the impulse. Include the initial spring displacement too.'},
+        {value:Math.hypot(6,10.5),feedback:'The velocity jump adds to a negative incoming velocity. Use the post-impulse total velocity.'},
+      ],
+      hint:'Apply impulse–momentum first. The displacement stays continuous through a finite impulse.',
+      solution:[
+        {text:'The velocity change is +0.21 m/s, so the outgoing velocity is +0.16 m/s. Natural frequency is 20 rad/s.',math:String.raw`v^+=-0.050+0.84/4=0.160\ \mathrm{m/s}`},
+        {text:'Use the energy or quadrature amplitude of undamped motion.',math:String.raw`X=\sqrt{0.006^2+(0.160/20)^2}=0.010\ \mathrm m`},
+      ],
+      check:'The total energy after the impulse is 0.080 J, equal to ½kX² at the subsequent extreme.',
+    }},
+    {week:'01',task:{
+      kind:'number',
+      prompt:'A rigid lever pivots about a fixed horizontal axis with moment of inertia 0.90 kg·m². Its mass center lies on that axis. Two linear springs act tangentially at radii 0.20 and 0.30 m about the unloaded equilibrium, with stiffnesses 1500 and 900 N/m respectively. Each develops a restoring torque for small rotation. Neglect joint friction. Find natural angular frequency.',
+      label:'Natural angular frequency', unit:'rad/s', value:Math.sqrt(141/.9), abs:0.007,
+      slips:[
+        {value:Math.sqrt(570/.9),feedback:'Spring extension scales with radius and converting spring force to moment introduces a second radius factor.'},
+        {value:Math.sqrt(21/.9),feedback:'Both springs resist rotation even if their motions have opposite linear signs. Add their energy contributions.'},
+      ],
+      hint:'Express the extension of each spring as its lever arm times the small angle.',
+      solution:[
+        {text:'Each spring stores ½k(rθ)² to leading order, so the equivalent rotational stiffness is a sum.',math:String.raw`K_\theta=1500(0.20)^2+900(0.30)^2=141\ \mathrm{N\,m/rad}`},
+        {text:'The mass center lies on the pivot and gravity adds no torque.',math:String.raw`\omega_n=\sqrt{K_\theta/J}=\sqrt{141/0.90}=12.517\ \mathrm{rad/s}`},
+      ],
+      check:'Removing either spring would reduce stiffness and natural frequency.',
+    }},
+    {week:'03',task:{
+      kind:'choice',
+      prompt:'A linear oscillator has roots −4 ± 12i s⁻¹ from free decay. An extra static 16 N changes equilibrium by 10 mm. A separate ideal impulse of 1.0 N·s produces a 0.20 m/s velocity jump from rest. Treat all values as exact with no other impulses. What follows?',
+      correct:2,
+      options:[
+        {text:'The data admit a common mass of 5 kg because the impulse identifies it directly.',feedback:'That mass and the measured static stiffness would require a squared natural frequency of 320 s⁻², contradicting the decay.'},
+        {text:'The data admit a common mass of 10 kg because the decay and static tests agree.',feedback:'A 10 kg mass would gain 0.10 m/s under the stated impulse. The recorded jump is larger.'},
+        {text:'Decay and static tests require twice the impulse-based mass.',feedback:'The three independent records overdetermine the linear model and identify an inconsistency.'},
+        {text:'The mismatch disappears on changing only the damping coefficient.',feedback:'The fitted roots already fix both normalized stiffness and normalized damping.'},
+      ],
+      hint:'Use the fitted poles and static flexibility to infer one mass. Use impulse–momentum to infer another.',
+      solution:[
+        {text:'The static stiffness is 1600 N/m and the squared pole magnitude is 160 s⁻².',math:String.raw`m_{\rm static+decay}=1600/(4^2+12^2)=10\ \mathrm{kg}`},
+        {text:'The impulse alone gives a different inertia for the same coordinate.',math:String.raw`m_{\rm impulse}=1.0/0.20=5\ \mathrm{kg}`},
+      ],
+      check:'Investigate calibration, coordinate definitions and unmodeled modes before assigning the discrepancy to one test.',
+    }},
+    {week:'04',task:{
+      kind:'number',
+      prompt:'A harmonic force acts on a 5.0 kg mass attached to a 1200 N/m spring and a 35 N·s/m viscous damper. The forcing frequency is 20 rad/s. Find displacement phase lag relative to force in degrees in the interval [0°, 180°]. Use steady response and a positive force reference.',
+      label:'Phase lag', unit:'°', value:Math.atan2(700,-800)*180/Math.PI, abs:0.04,
+      slips:[
+        {value:Math.atan(700/800)*180/Math.PI,feedback:'The real part of dynamic stiffness is negative. Select a lag above 90°.'},
+        {value:-Math.atan2(700,-800)*180/Math.PI,feedback:'That signed response phase is negative. The specified lag convention requests its positive magnitude.'},
+      ],
+      hint:'Use both real and imaginary parts of dynamic stiffness to choose the phase quadrant.',
+      solution:[
+        {text:'The complex force-to-displacement ratio is k − mω² + icω.',math:String.raw`D=1200-5(20)^2+i(35)(20)=-800+700i\ \mathrm{N/m}`},
+        {text:'The lag is the angle of this second-quadrant denominator.',math:String.raw`\phi=180^\circ-\tan^{-1}(700/800)=138.814^\circ`},
+      ],
+      check:'The forcing frequency is above √(1200/5), so the displacement lag should exceed 90° for positive damping.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'A rigid rotor has a single unbalance of 80 g·mm at axial location z = 120 mm. Two correction planes are available at z = 0 and 300 mm. All corrections may be placed opposite the original angular direction. In the plane at 300 mm, correction radius is 40 mm. Find the required correction mass in that plane for simultaneous force and couple balance.',
+      label:'Mass in far plane', unit:'g', value:0.8, abs:0.001,
+      slips:[
+        {value:2,feedback:'That places the full static correction at the far plane. The axial moment condition splits it between planes.'},
+        {value:1.2,feedback:'That corresponds to the share of unbalance needed in the near plane at this radius. Use the moment about z = 0.'},
+      ],
+      hint:'Balance signed mass-radius moments about the first plane so its correction drops out.',
+      solution:[
+        {text:'The second correction provides the full opposing moment about z = 0.',math:String.raw`U_2(300)=80(120),\qquad |U_2|=32\ \mathrm{g\,mm}`},
+        {text:'Convert the required unbalance magnitude to a mass at radius 40 mm.',math:String.raw`m_2=32/40=0.800\ \mathrm g`},
+      ],
+      check:'The remaining correction of 48 g·mm at z = 0 completes the static balance. Both corrections oppose the original unbalance.',
+    }},
+    {week:'07',task:{
+      kind:'number',
+      prompt:'A linear undamped oscillator starts at rest at equilibrium. Stiffness is 500 N/m and natural angular frequency is 10 rad/s. A force ramps from zero to 20 N at a constant rate over 0.20 s. Find displacement at the end of the ramp using the supplied step-superposition expression.',
+      math:String.raw`x(t)=\frac{\dot F}{k}\int_0^t[1-\cos(\omega_n(t-\tau))]\,d\tau`,
+      label:'End displacement', unit:'mm', value:40*(1-Math.sin(2)/2), abs:0.01,
+      slips:[
+        {value:40,feedback:'That is the static displacement under the final force. The ramp ends before a quasistatic response is established.'},
+        {value:40*(1-Math.cos(2)),feedback:'That would apply the entire 20 N as a step at time zero. Here force increments are spread over 0.20 s.'},
+      ],
+      hint:'Represent the ramp as the sum of infinitesimal force steps, each acting for its own remaining time.',
+      solution:[
+        {text:'At constant slope 100 N/s, integrate the response to each increment from its application time τ to the observation time.',math:String.raw`x(t)=\frac{100}{500}\int_0^t[1-\cos(10(t-\tau))]\,d\tau`},
+        {text:'Evaluate the integral at t = 0.20 s.',math:String.raw`x=\frac{100}{500}\left[0.20-\sin(2)/10\right]=21.814\ \mathrm{mm}`},
+      ],
+      check:'For very early times the linear terms of t and sin(10t)/10 cancel. The initial displacement and velocity both vanish.',
+    }},
+  ],
+} satisfies Assessment

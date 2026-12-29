@@ -5,6 +5,9 @@ import {validSurvey,validStand} from '../rail/benchSchema.js'
 import {validMath} from '../refresh/schema.js'
 import {validAdjustment,validAssessment,validDecision,validProposalDraft} from '../design/schema.js'
 import {validDesignNote} from '../degree/project/validation.js'
+import {fixedPractice} from '../degree/first-validation.js'
+import {fixedDraft,validWriting} from '../degree/writing/validation.js'
+import {fixedRecall,validRecall} from '../degree/recall/validation.js'
 import {fixedCheck,validCheck} from '../degree/entry/validation.js'
 import {validCase} from '../degree/cases/validation.js'
 import {validProjectRecord} from '../projects/schema.js'
@@ -101,7 +104,7 @@ function validValue(key:string,value:unknown):boolean{
       &&int(v.index,0,n-1)&&bool(v.review)&&list(v.rows,r=>object(r)&&text(r.entry,100)&&text(r.notes,2600)
         &&bool(r.flag)&&confidence(r.confidence),n,n)
   }
-  if(v===null)return !fixedCheck(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
+  if(v===null)return !fixedPractice(key)&&!fixedCheck(key)&&!fixedRecall(key)&&!fixedDraft(key)&&!['submit','answer','seen'].includes(type)&&!/^coursework:.*:lab-[a-f0-9]{12}-release[12]$/.test(key)
   switch(type){
     case 'coursework':{
       if(!/^coursework:[a-z][a-z0-9-]{1,28}:(?:0[1-9]|1[0-4]):/.test(key))return false
@@ -110,6 +113,10 @@ function validValue(key:string,value:unknown):boolean{
       if(part.startsWith('design-'))return validDesignNote(key,v)
       if(part.startsWith('case-'))return validCase(key,v)
       if(part.startsWith('entry-'))return validCheck(key,v)
+      if(part.startsWith('recall-'))return validRecall(key,v)
+      if(part.startsWith('writing-'))return validWriting(key,v)
+      if(fixedPractice(key))return object(v)&&Object.keys(v).length===2&&text(v.submitted,100)
+        &&!!v.submitted.trim()&&one(v.first,'miss','met','guided')
       if(part==='notes')return text(v,12000)
       if(part==='review')return bool(v)
       const lab=/^lab-[a-f0-9]{12}-(prediction|opened|staged|analysis|report|review|guided|forecast[12]|release[12]|q[1-5])$/.exec(part)

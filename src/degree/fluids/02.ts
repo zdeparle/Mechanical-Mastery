@@ -8,7 +8,7 @@ export default {
   needs:['Force balance in one direction.','Density, specific weight and a vertical coordinate.'],workshop:'10-01',
   sections:[
     s('Choose the pressure datum',
-      t('Absolute pressure uses vacuum as its zero. Gauge pressure uses a selected reference, often local atmospheric pressure. A differential instrument measures pressure at its high port minus pressure at its low port. Record that connection with the reading.',String.raw`p_{\rm abs}=p_{\rm gauge}+p_{\rm atm},\qquad \Delta p=p_H-p_L`),
+      t('Absolute pressure uses vacuum as its zero. Here gauge pressure uses the local atmosphere as its zero. If an instrument uses a different datum, use its actual reference pressure in place of atmospheric pressure below. A differential instrument measures pressure at its high port minus pressure at its low port. Record that connection with the reading.',String.raw`p_{\rm abs}=p_{\rm gauge}+p_{\rm atm},\qquad \Delta p=p_H-p_L`),
       t('A suction gauge can read a negative value while the absolute pressure remains positive. Vapor pressure, ideal gas relations and compressibility checks use an absolute scale. A net force on a wall exposed to the atmosphere on its opposite side can often use gauge pressure directly.'),
       t('A pressure difference can be expressed as an equivalent column height Δp/(ρg). The height depends on the reference fluid. A metre of oil and a metre of water usually represent different pressures.')),
     s('Balance a horizontal slice',
@@ -17,7 +17,7 @@ export default {
       t('For a density that varies with elevation, integrate ρ(z)g over the vertical interval. A single density is an approximation whose quality depends on that variation. The hydrostatic result also presumes negligible acceleration.')),
     s('Walk the instrument one segment at a time',
       t('Start at a point of known pressure. For each segment add ρg times the distance descended or subtract it for a rise. Change density at an interface and carry the pressure across it, neglecting capillary jumps.'),
-      t('For a U-tube with equal-elevation taps in the same line liquid, let h be the height of the right interface above the left. The lower U contains a denser immiscible liquid. Traversing both legs cancels the common elevations.',String.raw`p_L-p_R=(\rho_{\rm heavy}-\rho_{\rm line})gh`),
+      t('For a U-tube with equal-elevation taps in the same line liquid, let h be the height of the right interface above the left. The lower U contains a denser immiscible liquid. Descend from the left tap a distance d to the low interface, rise h through the heavy fluid and rise d − h to the right tap. The two line-fluid contributions sum to +ρline gh. The heavy fluid contributes −ρheavy gh to pR − pL. Rearranging gives the signed difference below.',String.raw`p_L-p_R=(\rho_{\rm heavy}-\rho_{\rm line})gh`),
       t('The denser liquid is depressed on the higher-pressure side. If tap elevations differ, return to the segment walk. Check for trapped gas or a different fill fluid before assigning a line pressure from a remote gauge.'))
   ],
   worked:[
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Correct a remote measurement','A still water column has taps A and B respectively 4.0 m and 1.0 m above the floor. Each tap runs to a separate gauge at floor level through a static, isolated impulse line filled with oil of density 800 kg/m³. The separating diaphragms introduce no pressure offset. Floor readings are 126.392 kPa and 132.278 kPa gauge. Use water density 1000 kg/m³ and g = 9.81 m/s².',
     ['Recover both tap pressures with a signed elevation sketch.','Check the difference against static water over the given height.','Explain the effect of incorrectly treating both impulse lines as water-filled.'],
     [t('Move upward through oil from each gauge. Tap A is 126.392 − 31.392 = 95.000 kPa. Tap B is 132.278 − 7.848 = 124.430 kPa.'),
-     t('The lower tap exceeds the higher tap by 29.430 kPa. A 3 m water column gives exactly this difference in the stated model.'),
+     t('The lower tap exceeds the higher tap by 29.430 kPa. The floor gauges differ by only 5.886 kPa because the longer oil column adds 23.544 kPa more pressure on the high-tap side. A 3 m water column gives exactly this difference in the stated model.'),
      t('Using water in the corrections gives 87.152 and 122.468 kPa. The inferred 35.316 kPa difference is 5.886 kPa too large. Identical fill material in both lines does not cancel unequal heights.')]),
   readings:[reading("Purdue ME 309 · The Hydrostatic Pressure Distribution","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/HydrostaticPressureDistribution_Reading.pdf",'Follow the pressure balance with an upward vertical coordinate.'),reading("Purdue ME 309 · Barometry and Manometry","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/BarometryAndManometry_Reading.pdf",'Traverse the interfaces in a multi-liquid instrument.'),reading("Purdue ME 309 · Density and Pressure","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/DensityAndPressure_Reading.pdf",'Distinguish reference pressure from the pressure acting on one face.')]
 } satisfies Week

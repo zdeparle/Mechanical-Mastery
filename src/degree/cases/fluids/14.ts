@@ -31,7 +31,7 @@ export default {
         [
           ['Reject the flow model because high total pump delivery implies turbulent flow in the sample tube.', 'The Reynolds number uses the sample velocity and its own diameter.'],
           ['Reject pressure compliance because shutoff pressure exceeds the limit.', 'This screen applies to the stated steady operating point. The pump has positive flow there.'],
-          ['Accept the operating point under the stated model and verify that the tube remains fully developed.', 'The sample flow clears the target, the common pressure is below its cap and the estimated tube Reynolds number is about 75.'],
+          ['Accept the modeled point because both limits pass with a laminar sample flow.', 'The sample flow clears the target, the common pressure is below its cap and the estimated tube Reynolds number is about 75.'],
         ], 2,
         'Compute a tube Reynolds number using the sample branch alone.', [
           t('Convert sample flow to mean velocity or use the equivalent diameter relation.', String.raw`Re_D=\frac{4\rho q}{\pi D\mu}\approx74.8`),

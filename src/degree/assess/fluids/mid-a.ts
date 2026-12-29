@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Sketch a continuous piecewise linear velocity profile. Identify the quantity shared by the two slopes.',
       solution:[
+        {text:'Take y across the gap and u along the moving plate. With no streamwise pressure gradient or body force, the tangential forces on a thin slice must balance. The stress is constant, but the viscosity change makes the velocity slope jump.',math:String.raw`\frac{d\tau}{dy}=0,\qquad \frac{du_i}{dy}=\frac{\tau}{\mu_i}`},
         {text:'Tangential equilibrium makes shear stress constant through both layers. Each layer takes a different share of the speed difference.',math:String.raw`\Delta U_i=\tau h_i/\mu_i`},
         {text:'Add the two changes between the solid boundaries.',math:String.raw`\tau=\frac{0.90}{0.00050/0.10+0.00075/0.30}=120\ \mathrm{Pa}`},
       ],
@@ -29,6 +30,7 @@ export default {
       ],
       hint:'At the elevation of the right interface, both paths must give the same pressure.',
       solution:[
+        {text:'Compare pressures at the oil–water interface height. The right path crosses 0.40 m of oil. The left path crosses only 0.25 m of water. Equal pressure at equal elevation applies within the same connected static water.',math:String.raw`p_{\rm lower}=p_{\rm upper}+\rho g\,\Delta h\qquad(\Delta h>0\text{ downward})`},
         {text:'Descend from each gas to the same elevation in connected water.',math:String.raw`p_A+1000g(0.25)=p_B+750g(0.40)`},
         {text:'Solve in the requested subtraction order.',math:String.raw`p_A-p_B=(300-250)g=490.5\ \mathrm{Pa}`},
       ],
@@ -62,6 +64,7 @@ export default {
       ],
       hint:'Differentiate v along the moving tracer using its instantaneous horizontal speed.',
       solution:[
+        {text:'The tracer moves between locations as the velocity field changes in time. Differentiate its vertical velocity v(x(t),y(t),t) along that moving point. The coordinate derivatives are the local velocity components.',math:String.raw`\frac{dv}{dt}=\frac{\partial v}{\partial t}+\frac{\partial v}{\partial x}\dot x+\frac{\partial v}{\partial y}\dot y,\qquad (\dot x,\dot y)=(u,v)`},
         {text:'The coefficient of x changes at unit rate. The y component also varies with x.',math:String.raw`a_y=\partial_t v+u\partial_x v+v\partial_y v=x+u(2+t)`},
         {text:'Evaluate u and the velocity gradient at the same instant.',math:String.raw`a_y=2+(-3)(3)=-7\ \mathrm{m/s^2}`},
       ],
@@ -157,6 +160,7 @@ export default {
       ],
       hint:'On each annular strip multiply the local density and normal velocity before summing.',
       solution:[
+        {text:'The area of a thin annulus is its circumference times its radial thickness. Multiply speed by density at the same radius before summing the annuli, since the fastest region also has the lowest density.',math:String.raw`d\dot m=\rho(r)V_n(r)\,2\pi r\,dr,\qquad d[(r/R)^2]=2r\,dr/R^2`},
         {text:'With s = (r/R)² the area of a strip is πR² ds.',math:String.raw`\dot m=12\pi R^2\int_0^1(1-s)(1+0.6s)\,ds`},
         {text:'Expand the product and integrate.',math:String.raw`\dot m=12\pi(0.10)^2(1-0.2-0.2)=0.22619\ \mathrm{kg/s}`},
       ],

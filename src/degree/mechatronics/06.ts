@@ -10,7 +10,7 @@ export default {
     {title:'Assign one positive direction',steps:[
         {text:'Define positive angular velocity ω and positive electromagnetic torque in the same direction. Choose positive current i so that it generates positive torque. Let v be terminal voltage with current entering its positive terminal. A positive product vi means the motor receives electrical power.'},
         {text:'For a permanent-magnet brushed motor, current produces torque and rotation induces a voltage often called back EMF. Use a linear model with constant resistance R, inductance L and motor constants Kₜ and Kₑ.',math:String.raw`v=Ri+L\frac{di}{dt}+K_e\omega,\qquad \tau_e=K_t i`},
-        {text:'In consistent SI units, with speed in radians per second, ideal conversion gives equal numerical torque and voltage constants. A speed rating expressed in rpm per volt requires conversion and inversion. A loaded speed includes resistance drop and cannot directly identify Kₑ.'},
+        {text:'Ideal conversion equates induced electrical power (Kₑω)i and mechanical power (Kₜi)ω. Canceling the common product for nonzero current and speed gives equal numerical constants in consistent SI units with speed in radians per second. A speed rating expressed in rpm per volt requires conversion and inversion. A loaded speed includes resistance drop and cannot directly identify Kₑ.'},
       ]},
     {title:'Place the requested torque inside the envelope',steps:[
         {text:'Collect inertia J about the motor shaft. For positive operation let a positive external load torque oppose motion and let b be viscous drag. The difference between produced and resisting torque accelerates the inertia.',math:String.raw`J\dot\omega=K_t i-b\omega-\tau_{\rm load}`},
@@ -72,10 +72,10 @@ export default {
   assignment:{title:'Check a controller’s requested operating points',brief:'A model drive offers up to 20 V and 4 A positive current. The motor has R of 1.2 Ω, L of 3 mH and equal SI constants of 0.08. Three records list speed in rad/s, requested torque in N·m and current derivative in A per second. A is (80, 0.32, 0), B is (200, 0.32, 0) and C is (150, 0.24, 2,000). Ignore drive losses. Treat C as an instant during a current ramp.',
     deliverables:['Determine voltage and current margins for all three records.','Find the steady torque ceiling at B and the maximum positive current derivative at C.','Close the electrical power balance for A and specify a trace that could distinguish current limiting from voltage limiting.'],
     review:[
-        {text:'A and B request 4 A, leaving zero current margin. Voltages are 11.2 and 20.8 V, leaving positive 8.8 and negative 0.8 V. Only A is feasible at steady current.'},
+        {text:'A and B request 4 A, leaving zero current margin. Voltages are 11.2 and 20.8 V, leaving positive 8.8 and negative 0.8 V. Of the two steady-current requests, A reaches the current ceiling while B would also exceed the voltage ceiling.'},
         {text:'At B the voltage ceiling permits 3.333 A, or about 0.267 N·m. C needs 3 A and 21.6 V. Current headroom remains 1 A but voltage falls short by 1.6 V.'},
-        {text:'At C the resistive and induced terms consume 15.6 V. The remaining 4.4 V across 3 mH permits about 1,467 A per second at this instant.'},
-        {text:'At A electrical input is 44.8 W, copper loss 19.2 W and conversion 25.6 W. Log requested and measured current, speed, actual terminal voltage and drive flags on a common clock.'},
+        {text:'At C the resistive and induced terms consume 15.6 V. The remaining 4.4 V across 3 mH permits 4.4/0.003 ≈ 1466.67 A/s at this instant. As current rises at the same speed, the resistive drop grows and the available slope falls.'},
+        {text:'At A electrical input is 44.8 W, copper loss 19.2 W and conversion 25.6 W. Log requested and measured current, speed, terminal voltage and drive flags on a common clock. At fixed speed, a current plateau at 4 A with spare voltage points to the current limit. A voltage plateau at 20 V with current below its request instead supports voltage limitation.'},
       ]},
   readings:[
     {title:'Northwestern, brushed DC motor theory',url:'https://hades.mech.northwestern.edu/index.php/Brushed_DC_Motor_Theory',lookFor:'Trace how winding resistance, induced voltage and load appear in the motor equations.'},

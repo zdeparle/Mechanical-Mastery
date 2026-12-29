@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Subtract the 18.00 g filter before applying composition. The 8.00 g wet gain contains 2.00 g water and 6.00 g solids, including 4.50 g carbonate.',
+      'One mole of CaCO₃ contains one mole of Ca. The mass factor 40/100 gives 1.80 g calcium, or 22.5% of the wet gain.',
+      'Both ignoring the other solids and applying 75% to the wet gain predict 2.40 g. A calcium assay tests the mass. The worksheet distinguishes calculation errors.',
+    ],
+    excerpt: 'The second analyst got 2.40 g, so they definitely used the wrong wet mass.',
+    diagnosis: 'The result alone cannot identify that error. Multiplying the correct dry mass by the calcium fraction of pure carbonate gives the same number.',
+    revision: 'List both reconstructions, 8 × 0.75 × 0.40 and 6 × 0.40. Check the analyst’s intermediate carbonate mass and which inputs produced it.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The 400 nm arrow starts higher than the 600 nm arrow. Both terminate at the same ground level.',
+      'With wavelength in metres, hc/λ gives 4.9695 and 3.313 in units of 10⁻¹⁹ J. The upper levels differ by 1.6565 × 10⁻¹⁹ J.',
+      'Separate detector response from transition probability. A known spectral source tests relative sensitivity. Population inference also needs the emission model.',
+    ],
+    excerpt: 'I counted twice as many blue photons, so twice as many atoms occupied the higher state.',
+    diagnosis: 'Counts combine the number of emitters, emission probability and detection efficiency. Different efficiencies can mimic different populations.',
+    revision: 'Even equal populations produce a twofold count ratio if the combined response at 400 nm is twice as large. Calibrate that response before inferring occupancy.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Show opposite arrows on linear AX₂. Mark both central lone pairs on bent BX₂ and the 104° angle between equal bond arrows.',
+      'AX₂ has zero vector sum. On BX₂ the perpendicular components cancel and the two bisector components add to 2μ cos 52° ≈ 1.231μ.',
+      'Identify an induced response absent from this isolated permanent-dipole estimate. State temperature and frequency for a proposed liquid permittivity comparison.',
+    ],
+    excerpt: 'The bond dipoles cancel, so an electric field cannot polarize AX₂.',
+    diagnosis: 'The vector model sums permanent bond contributions in the stated geometry. It does not constrain the change in charge distribution under an applied field.',
+    revision: 'Conclude zero permanent moment within this model. Leave induced polarization and interactions with neighboring molecules open to a separate measurement.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Compare the initial amounts divided by their reaction coefficients. Oxygen limits extent to 0.100/3 mol, giving at most 6.80 g oxide.',
+      'The gain corresponds to 0.0750 mol oxygen molecules and extent 0.0250 mol. Final masses are 2.70 g metal, 5.10 g oxide and 0.800 g gas.',
+      'Conversion is 50% for Al and 75% for O₂. The 7.80 g coupon plus remaining gas closes the 8.60 g system balance.',
+    ],
+    excerpt: 'Since the coupon gained 2.40 g, only 2.40 g of oxide formed.',
+    diagnosis: 'The aluminum in the oxide was already on the coupon. Only oxygen crossed onto it and increased the recorded mass.',
+    revision: 'Combine the 2.40 g incoming oxygen with the 2.70 g aluminum consumed. This gives 5.10 g oxide while leaving the coupon gain unchanged.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Use initial partial pressures 100 and 3 kPa. With 1 kPa·L = 1 J, the inventories are about 0.4009 mol dry gas and 0.01203 mol vapor.',
+      'Dry pressure falls to 90 kPa. The unconstrained vapor prediction 2.70 kPa exceeds 0.50 kPa. About 0.00980 mol leaves the gas phase.',
+      'Add partial pressures to obtain 90.5 kPa. The 92.7 kPa all-gas estimate exceeds this by 2.2 kPa.',
+    ],
+    excerpt: 'The cell is sealed, so the gas amount stays fixed as it cools.',
+    diagnosis: 'The seal conserves total water. The amount in the vapor phase changes when the equilibrium limit is reached.',
+    revision: 'Use 0.50 kPa in the final gas law for water. The resulting 0.00223 mol vapor plus condensed water accounts for the original water inventory.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'The 1250 J calibration applies to the full assembly. Its heat capacity is 500 J/K, with 420 J/K attributable to the liquid.',
+      'An assembly gain of 900 J corresponds to reaction heat −900 J. Divide by 0.0150 mol of extent for −60.0 kJ/mol.',
+      'Counting the vessel twice gives −69.6 kJ/mol, 16% too large in magnitude. An uncounted outward leak biases the inferred magnitude downward.',
+    ],
+    excerpt: 'I added 80 J/K for the vessel because the liquid is not the only thing that warms up.',
+    diagnosis: 'The calibration already heated that vessel and the same liquid together. Dividing energy by the measured rise captured both contributions.',
+    revision: 'Use 500 J/K once. If 90 J escaped during the reaction, the reaction supplied 990 J and its molar enthalpy would be −66.0 kJ/mol.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'Mark the 15 to 25 °C rise ending at 160 s, the 25 °C plateau ending at 1,120 s and the final rise to 30 °C at 1,240 s.',
+      'The three intervals absorb 16, 96 and 12 kJ. The two specific heat capacities are 2.00 and 3.00 kJ/(kg·K), with latent heat 120 kJ/kg.',
+      'Half-melt occurs at 640 s. An independent phase-fraction reading at 400 s should indicate 25% liquid under constant net input.',
+    ],
+    excerpt: 'Temperature did not rise for 960 s, so I omitted that interval from the energy record.',
+    diagnosis: 'Temperature is constant during the modeled phase change even as energy continues entering the material.',
+    revision: 'Include 100 W for the full 960 s. The 96 kJ absorbed during melting accounts for most of the 124 kJ input.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'The dissolved inventory falls from 2.00 to 1.80 mol. A representative 0.100 mol/L leak removes 2.00 L and leaves another 2.00 L lost by evaporation.',
+      'Adding pure solvent to 20 L restores volume with only 1.80 mol remaining. The result is 0.0900 mol/L.',
+      'Evaporating first gives 2.222 L evaporated and 1.778 L leaked at 0.1125 mol/L. Show how an intermediate concentration distinguishes the histories.',
+    ],
+    excerpt: 'The endpoints imply a 2 L leak, which proves leakage came first.',
+    diagnosis: 'The inferred leak depends on the concentration at the time liquid escaped. Both sequences preserve the same start and finish.',
+    revision: 'Under evaporation first, divide 0.200 mol by 0.1125 mol/L instead. This second feasible history shows why the event order must come from other evidence.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The first ten minutes give −ln(0.8)/10 ≈ 0.022314 min⁻¹. Applying the same remaining fraction predicts 64 and 51.2 mmol/L.',
+      'The slope of ln k against 1/T is negative. Its magnitude Eₐ/R is about 4,750 K, giving k ≈ 0.0372 min⁻¹ at 310 K.',
+      'A quarter remains after ln 4/0.0600 ≈ 23.1 min at 320 K. Compare an independent 330 K decay with the predicted k ≈ 0.0941 min⁻¹.',
+    ],
+    excerpt: 'My calculation at 310 K agrees with the curve fitted through 300 and 320 K, so the extrapolation is validated.',
+    diagnosis: 'That value was calculated from the fit and lies between its two temperatures. It supplies no independent evidence outside the fitted range.',
+    revision: 'Reserve a record above 320 K. Compare its log-concentration slope with the predicted negative coefficient and look for departures from a straight trend.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'The feasible first solution has 0.200 mol of each species. Check both A + B and A + C against the original 0.400 mol.',
+      'Immediately after doubling volume all three concentrations equal 0.100 mol/L. With the stated reference, Q = 0.100 < K.',
+      'Using A + B = 0.200 mol/L in the larger volume gives B ≈ 0.12361 mol/L or 0.24721 mol. Concentration falls despite a gain in amount.',
+    ],
+    excerpt: 'B fell from 0.200 to 0.124 mol/L, so the net reaction after dilution consumed B.',
+    diagnosis: 'The comparison crosses a volume change. Dilution alone initially lowered B to 0.100 mol/L before reaction could occur.',
+    revision: 'Compare 0.12361 with 0.100 mol/L at the same final volume. Multiplying by 2 L confirms the amount grew by about 0.04721 mol.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Dilution on mixing gives 0.300 and 0.200 mmol/L. Relative to 1 mol/L their product is 6.00 × 10⁻⁸, above Ksp.',
+      'Subtract 0.100 mmol/L of each ion for the precipitate. The remaining free concentrations 0.200 and 0.100 mmol/L reproduce 2.00 × 10⁻⁸.',
+      'Specify which ideal condition could fail in the field, for instance insufficient residence time to approach equilibrium or another species reducing free-ion activity.',
+    ],
+    excerpt: 'The quadratic also gives 0.400 mmol/L precipitate. I chose the larger root to estimate the maximum deposit.',
+    diagnosis: 'The mixture contains only 0.200 mmol/L of X⁻. The larger root would consume more than the inventory and leave negative free concentrations.',
+    revision: 'Apply 0 ≤ x ≤ 0.200 mmol/L before selecting the root. Only 0.100 mmol/L is feasible for the equilibrium calculation.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Convert 24.0 kJ/mol to 24,000 J/mol for the entropy comparison. Standard Gibbs energy vanishes at 400 K. At 300 K it is +6.00 kJ/mol and K ≈ 0.0902.',
+      'At Q = 0.0100 the RT ln Q contribution is about −11.49 kJ/mol. Adding it gives a forward slope of −5.49 kJ/mol.',
+      'Restrict the standard-state claim to the supplied temperature range. State that Q < K favors forward change and a separate rate model governs observable progress.',
+    ],
+    excerpt: 'Positive standard Gibbs energy below 400 K prevents forward reaction at 300 K.',
+    diagnosis: 'The standard value applies at Q = 1. The specified mixture has Q well below the equilibrium quotient.',
+    revision: 'At 300 K compare 0.0100 with 0.0902. The sign favors forward change for this mixture. It gives no time to reach equilibrium.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Both intervals supply 19.3 C. Two electrons per atom give 0.000200 mol metal, 0.0112 g and 0.00140 cm³ removed.',
+      'Across 14 cm² the mean loss is 1.00 µm. The same volume distributed evenly on 0.140 cm² gives 100 µm there.',
+      'The maximum must reach at least the mean. Any upper bound needs additional evidence such as a local depth map relative to the original surface.',
+    ],
+    excerpt: 'The worst possible pit is 100 µm deep because I put all the lost mass into 1% of the face.',
+    diagnosis: 'That footprint is an example you chose. The total charge places no minimum on the affected area in this model.',
+    revision: 'The same volume on half that patch gives 200 µm. Report 1 µm as a lower bound on peak depth and leave its upper limit unresolved.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Mass and drop are 108 g and 1.74 K for P, 176 g and 3.84 K for Q. Include contact resistance in both totals.',
+      'P exceeds the peak-loss allowance by 15 µm. Q retains 4 g, 0.16 K and 22 µm of margin, supporting another trial.',
+      'At 20% higher contact resistance the drops are 2.028 and 4.128 K. Q needs contact resistance ≤1/75 K/W. Measure it over repeated assemblies and map local depth on replicate plates.',
+    ],
+    excerpt: 'P is lighter, cooler and has half the mean loss. I selected it for release.',
+    diagnosis: 'The stated exposure limit controls the deepest loss. P’s 55 µm peak exceeds 40 µm despite its smaller mean.',
+    revision: 'Carry Q into the interface trial. A contact increase of just over 11.1% exhausts its thermal margin, so the nominal record alone cannot justify release.',
+  },
+]

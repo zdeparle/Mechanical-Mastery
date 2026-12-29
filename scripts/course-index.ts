@@ -240,7 +240,10 @@ console.log({investigations:cases.length,observations,labTasks:exercises-countBe
 
 // Extended problems are separate practice. Hash the givens and grading
 // contract. A copy edit in worked feedback should not retire a student's work.
-const extended:string[]=[]
+const extended:string[]=[],earlierCases:string[]=[]
+const caseInventory=new Set<string>()
+const issuedProblems='scripts/case-editions.json'
+let retiredTasks=0,retiredMath=0
 const caseStart={tasks:exercises,math:equations}
 const caseRoot='src/degree/cases'
 for(const subject of readdirSync(caseRoot,{withFileTypes:true})){
@@ -250,13 +253,17 @@ for(const {id:course} of courses){
   const dir=caseRoot+'/'+course
   if(!existsSync(dir))continue
   const files=readdirSync(dir).filter(f=>f.endsWith('.ts')).sort()
-  assert.deepEqual(files,['07.ts','14.ts'],course+' needs two extended problems')
+  assert.deepEqual(files.filter(f=>!f.includes('-')),['07.ts','14.ts'],course+' needs two extended problems')
   for(const f of files){
-    const path=dir+'/'+f,week=f.slice(0,2)
+    const match=/^(07|14)(?:-([0-9a-f]{12}))?\.ts$/.exec(f)
+    assert(match,f)
+    const [,week,previous]=match
+    const mathCount=equations
+    const path=dir+'/'+f
     const item:import('../src/degree/cases/types').StudyCase=(await import('../'+path)).default
     const {title,weeks,setup,main,transfer,rubric}=item
-    assert(title.trim()&&!names.has(title)&&setup.trim(),path)
-    names.add(title)
+    assert(title.trim()&&(previous||!names.has(title))&&setup.trim(),path)
+    if(!previous)names.add(title)
     assert(weeks.length>=2&&weeks.length<=4&&weeks.length===new Set(weeks).size,path)
     assert(weeks.every(w=>/^(0[1-9]|1[0-4])$/.test(w)&&w<=week&&Number(w)<=(weeksCount.get(course)??0)),path)
     if(week==='14')assert(weeks.some(w=>Number(w)>7),path)
@@ -274,19 +281,33 @@ for(const {id:course} of courses){
           slips++
         }
       }
-      return [s.brief,s.math,s.tasks.map(q=>exercise(q)),s.defend]
+      return [s.brief,s.math,s.tasks.map(q=>exercise(q,!!previous)),s.defend]
     })
     assert(slips>=2&&main.defend!==transfer.defend,path)
     const edition=createHash('sha256').update(text([setup,groups,rubric])).digest('hex').slice(0,12)
     const fields={course,week,title,edition,main:main.tasks.length,transfer:transfer.tasks.length}
-    extended.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./cases/"+course+'/'+week+"').then(m=>m.default)},")
+    const key=course+'/'+week+'-'+edition
+    assert(!caseInventory.has(key),key+' already issued')
+    caseInventory.add(key)
+    if(previous){
+      assert.equal(edition,previous,'Earlier extended problem changed in place')
+      retiredTasks+=fields.main+fields.transfer
+      retiredMath+=equations-mathCount
+    }
+    const list=previous?earlierCases:extended
+    list.push('  {'+text(fields).slice(1,-1)+",read:()=>import('./cases/"+course+'/'+f.slice(0,-3)+"').then(m=>m.default)},")
   }
 }
-const extIndex="// Generated from extended practice problems.\nimport type {CaseEntry} from './cases/types'\nexport const extended:CaseEntry[]=[\n"+extended.join('\n')+'\n]\n'
+const issuedCases:string[]=JSON.parse(readFileSync(issuedProblems,'utf8'))
+for(const key of issuedCases)assert(caseInventory.has(key),'Missing issued extended problem '+key)
+const caseLedger=JSON.stringify([...caseInventory].sort(),null,2)+'\n'
+if(process.argv.includes('--write'))writeFileSync(issuedProblems,caseLedger)
+else assert.equal(readFileSync(issuedProblems,'utf8'),caseLedger,'Record the new extended problems with npm run courses:index.')
+const extIndex="// Generated from extended practice problems.\nimport type {CaseEntry} from './cases/types'\nexport const extended:CaseEntry[]=[\n"+extended.join('\n')+'\n]\nexport const earlierCases:CaseEntry[]=[\n'+earlierCases.join('\n')+'\n]\n'
 const extPath='src/degree/extended.ts'
 if(process.argv.includes('--write'))writeFileSync(extPath,extIndex)
 else assert.equal(readFileSync(extPath,'utf8'),extIndex,'Run npm run courses:index to refresh extended practice.')
-console.log({extended:extended.length,caseTasks:exercises-caseStart.tasks,caseMath:equations-caseStart.math})
+console.log({extended:extended.length,caseTasks:exercises-caseStart.tasks-retiredTasks,caseMath:equations-caseStart.math-retiredMath,previousCases:earlierCases.length})
 
 // Only names and assessment editions are public before a learner opens the
 // subject. A revised worked example does not change what was asked.
@@ -319,3 +340,62 @@ const entryPath='src/degree/readiness.ts'
 if(process.argv.includes('--write'))writeFileSync(entryPath,entryIndex)
 else assert.equal(readFileSync(entryPath,'utf8'),entryIndex,'Run npm run courses:index to refresh prerequisite checks.')
 console.log({prerequisiteChecks:readiness.length,skills:readiness.length*3,checks:exercises-atEntry.tasks,equations:equations-atEntry.math})
+
+const atReturn={tasks:exercises,math:equations}
+const recall:string[]=[]
+const editions=new Set<string>()
+const banks=readdirSync('src/degree/recall').filter(p=>p.endsWith('.ts')&&!['record.ts','validation.ts','types.ts','queue.ts'].includes(p))
+for(const name of banks)assert(courses.some(c=>name===c.id+'.ts'),'Unknown review set '+name)
+for(const {id:course} of courses){
+  if(!banks.includes(course+'.ts'))continue
+  const rows:import('../src/degree/recall/types').RecallPair[]=(await import('../src/degree/recall/'+course+'.ts')).default
+  assert.equal(rows.length,weeksInTerm,course)
+  const items=await Promise.all(rows.map(async({week,anchor,checks,objective},i)=>{
+    assert.equal(week,weekId(i))
+    const row:Week=(await import('../src/degree/'+course+'/'+week+'.ts')).default
+    assert(Number.isInteger(anchor)&&row.practice[anchor-1]&&objective.trim().length>15)
+    assert.deepEqual(checks.map(q=>q.kind).sort(),['choice','number'])
+    assert(checks.every(q=>q.solution.length>=2))
+    const questions=checks.map(q=>exercise(q))
+    const edition=createHash('sha256').update(text([course,week,questions])).digest('hex').slice(0,12)
+    assert(!editions.has(edition));editions.add(edition)
+    return {week,anchor,edition}
+  }))
+  recall.push('  {'+text({course,items}).slice(1,-1)+",read:()=>import('./recall/"+course+"').then(m=>m.default)},")
+}
+const recallIndex="// Generated from fresh practice pairs. No answer keys.\nimport type {SetInfo} from './recall/record'\nexport const recallSets:SetInfo[]=[\n"+recall.join('\n')+'\n]\n'
+const recallFile='src/degree/returns.ts'
+if(process.argv.includes('--write'))writeFileSync(recallFile,recallIndex)
+else assert.equal(readFileSync(recallFile,'utf8'),recallIndex,'Run npm run courses:index to refresh spaced review.')
+console.log({reviewSubjects:recall.length,reviewWeeks:editions.size,freshQuestions:exercises-atReturn.tasks,equations:equations-atReturn.math})
+
+const guides:string[]=[]
+let writingWeeks=0,evidence=0
+const pagesRead=new Set<string>()
+for(const {id:course} of courses){
+  if(!existsSync('src/degree/writing/'+course+'.ts'))continue
+  const rows:import('../src/degree/writing/record').Guide[]=(await import('../src/degree/writing/'+course+'.ts')).default
+  assert.equal(rows.length,weeksInTerm,course)
+  const items=await Promise.all(rows.map(async({week,criteria,excerpt,diagnosis,revision},i)=>{
+    assert.equal(week,weekId(i))
+    const {assignment:a}:Week=(await import('../src/degree/'+course+'/'+week+'.ts')).default
+    assert.equal(criteria.length,a.deliverables.length,course+'/'+week)
+    assert(criteria.length>0&&criteria.length<100)
+    for(const line of [...criteria,excerpt,diagnosis,revision]){
+      assert(typeof line==='string'&&line.trim().length>=18&&!/[\r\n]|\b(?:TODO|TBD|undefined|NaN)\b/.test(line))
+      assert(!pagesRead.has(line),'Repeated review text in '+course+' '+week+' '+line)
+      pagesRead.add(line)
+    }
+    writingWeeks++
+    evidence+=criteria.length
+    // The student keeps the same first draft when a review is improved.
+    const edition=createHash('sha256').update(text([a.title,a.deliverables,excerpt])).digest('hex').slice(0,12)
+    return {week,edition,size:criteria.length}
+  }))
+  guides.push('  {'+text({course,items}).slice(1,-1)+",read:()=>import('./writing/"+course+"').then(m=>m.default)},")
+}
+const guideIndex="// Assignment review metadata. The reader opens the selected subject on demand.\nimport type {Publication} from './writing/record'\nexport const writing:Publication[]=[\n"+guides.join('\n')+'\n]\n'
+const guideFile='src/degree/assignments.ts'
+if(process.argv.includes('--write'))writeFileSync(guideFile,guideIndex)
+else assert.equal(readFileSync(guideFile,'utf8'),guideIndex,'Run npm run courses:index to refresh assignment reviews.')
+console.log({assignmentGuides:guides.length,writingWeeks,evidence})

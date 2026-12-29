@@ -1,4 +1,4 @@
-import {useId,useState} from 'react'
+import {useId,useLayoutEffect,useRef,useState} from 'react'
 import {Link} from '../../core/route'
 import {useSaved,useVault} from '../../core/vault'
 import {Fold} from '../../ui/base'
@@ -31,12 +31,23 @@ function Result({task,reply}:{task:Exercise,reply:Response}){
 }
 
 export function Question({row,i,entry,stage,reply}:{row:SubjectCheck,i:number,entry:Entry,stage:Stage,reply?:Response}){
+  return <FirstAttempt task={entry.checks[stage==='initial'?0:1]} reply={reply}
+    field={part=>entryKey(row,i,stage,part)}/>
+}
+
+export function FirstAttempt({task,reply,field:key,prepare}:{task:Exercise,reply?:Response,
+  field:(part:'draft'|'hint'|'answer')=>string,prepare?:(r:Response)=>Response}){
   const id=useId(),db=useVault()
-  const task=entry.checks[stage==='initial'?0:1]
-  const key=(part:'draft'|'hint'|'answer')=>entryKey(row,i,stage,part)
   const [draft,save]=useSaved<Draft>(key('draft'),blank)
   const [helped,hint]=useSaved(key('hint'),false)
   const [warning,warn]=useState('')
+  const move=useRef(false)
+  useLayoutEffect(()=>{
+    if(move.current&&reply){
+      move.current=false
+      document.getElementById('response')?.focus()
+    }
+  },[reply])
   function change(patch:Partial<Draft>){
     warn('')
     save(prev=>({...prev,...patch}))
@@ -44,11 +55,12 @@ export function Question({row,i,entry,stage,reply}:{row:SubjectCheck,i:number,en
   function check(skip:boolean){
     const answer=recordResponse(task,draft,helped,skip)
     if(!answer){warn(evaluate(task,draft.entry).note);return}
-    if(!db.put(key('answer'),answer)){
-      warn('Couldn’t record this response. Return to the skill list to check for an earlier answer.')
+    move.current=true
+    if(!db.put(key('answer'),prepare?prepare(answer):answer)){
+      move.current=false
+      warn('Couldn’t save this response. Check for an earlier answer before trying again.')
       return
     }
-    requestAnimationFrame(()=>document.getElementById('response')?.focus())
   }
   return <>
     <p id={id} className="entry-prompt">{task.prompt}</p>

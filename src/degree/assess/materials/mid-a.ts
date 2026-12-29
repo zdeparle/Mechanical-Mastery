@@ -62,6 +62,7 @@ export default {
       hint:'Check that slip lies in the specified plane. Take two signed dot products with the unit tensile axis.',
       solution:[
         {text:'The normal and slip direction are perpendicular. With e along the load the normalized dot products have opposite signs.',math:String.raw`\mathbf e\cdot\mathbf n=3/\sqrt{10},\qquad \mathbf e\cdot\mathbf s=-1/\sqrt{10}`},
+        {text:'The tensile traction across the chosen plane points along the loading axis. Its projection onto the positive slip direction is negative. Reversing the specified slip direction would reverse only this signed component.',math:String.raw`\mathbf t=(150\ \mathrm{MPa})(\mathbf e\cdot\mathbf n)\mathbf e,\qquad \tau_R=\mathbf s\cdot\mathbf t`},
         {text:'The shear component of the uniaxial traction is the product of axial stress and both projections.',math:String.raw`\tau_R=150(3/\sqrt{10})(-1/\sqrt{10})=-45.0\ \mathrm{MPa}`},
       ],
       check:'The magnitude of the Schmid factor is 0.30, within the geometric upper bound of 0.50. Reversing the specified slip direction would reverse the sign.',
@@ -76,6 +77,7 @@ export default {
       ],
       hint:'Write the flux on both sides using the unknown interface concentration. Equate those signed fluxes at steady state.',
       solution:[
+        {text:'The second layer is twice as thick and half as diffusive. Its diffusion resistance is four times as large, so it must carry four times the concentration drop for the same flux.',math:String.raw`\frac{L_2/D_2}{L_1/D_1}=4,\qquad \Delta c_j=J\,L_j/D_j`},
         {text:'For interface value c and positive transport from the first to the second layer, both layers carry the same flux.',math:String.raw`\frac{2\times10^{-10}}{0.001}(10-c)=\frac{10^{-10}}{0.002}(c-2)`},
         {text:'Divide by the smaller coefficient. The result is a linear balance for c.',math:String.raw`4(10-c)=c-2,\qquad c=8.40\ \mathrm{mol/m^3}`},
       ],
@@ -100,7 +102,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A supplied end-quench hardness record has 52 HRC at 8 mm from the cooled end and 40 HRC at 20 mm. Interpolate linearly in distance. At each location the reported hardness could be 2 HRC above the actual value. What is the greatest equivalent distance in this interval whose lower-bound hardness is at least 44 HRC?',
+      prompt:'A supplied end-quench hardness record has 52 HRC at 8 mm from the cooled end and 40 HRC at 20 mm. Interpolate linearly in distance. At each location the reported hardness can overstate actual hardness by at most 2 HRC. What is the greatest equivalent distance in this interval whose lower-bound hardness is at least 44 HRC?',
       label:'Limiting equivalent distance', unit:'mm', value:14, abs:0.018,
       slips:[
         {value:16,feedback:'This uses the nominal curve at 44 HRC. The required lower bound must include the possible overstatement.'},
@@ -109,6 +111,7 @@ export default {
       hint:'Turn the lower-bound condition into a nominal hardness requirement. Apply the measured slope within the supplied interval.',
       solution:[
         {text:'The lower-bound reading is nominal hardness minus two, so nominal hardness must be at least 46 HRC.',math:String.raw`H_{\rm nom}(d)=52-\frac{52-40}{20-8}(d-8)\quad(d\ \mathrm{in\ mm})`},
+        {text:'Every extra millimeter from the cooled end costs one point of hardness on this segment. At 8 mm the guaranteed hardness is 50 HRC, leaving six points to spend.',math:String.raw`H_{\rm low}(8)=52-2=50,\qquad H_{\rm low}(8)-44=6`},
         {text:'Solve for the farthest point on this decreasing segment.',math:String.raw`52-(d-8)=46\quad\Rightarrow\quad d=14.0\ \mathrm{mm}`},
       ],
       check:'At 14 mm the nominal value is 46 HRC and its lower bound is 44 HRC. A location on an actual part would need an independent mapping to equivalent cooling conditions.',

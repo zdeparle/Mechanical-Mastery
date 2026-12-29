@@ -19,7 +19,7 @@ export default {
         t('The fifth interval adds 0.8 × 0.008 = 0.0064 mm to 0.992 mm.')],
         'The error continues to shrink without changing sign.'),
       decide('Which argument establishes the upper travel limit for the entire first run under this ideal model?',[
-        ['The position stays below the limit in the first two samples.','Later samples still need an argument.'],['After saturation ends, each step removes a fraction strictly between zero and one of the remaining positive error. Held motion is monotone within each step.','Both the recurrence and intersample motion are covered.'],['The velocity cap alone bounds position for all time.','A bounded velocity could continue indefinitely.']],1,'Inspect the unsaturated error multiplier and the motion between sample instants.',[
+        ['The first two position samples are below the travel limit.','Later samples still need an argument.'],['Held motion shrinks the remaining error without overshoot.','After saturation ends the error multiplier is 0.2, so error stays positive and decreases. Motion at a held velocity is monotone within each interval.'],['The velocity cap bounds the total displacement for any run.','A bounded velocity could continue indefinitely.']],1,'Inspect the unsaturated error multiplier and the motion between sample instants.',[
           t('Positive error is multiplied by 0.2. The request decreases, so saturation cannot return while this model holds.')],
         'The result relies on the exact held-velocity assumption.')
     ],
@@ -40,7 +40,7 @@ export default {
         t('Piecewise linear motion makes this the maximum on the stated interval, 0.36 mm above the target.')],
         'The permitted overshoot is only 0.050 mm.'),
       decide('The delayed recurrence, once unsaturated, has characteristic roots of magnitude below one. Does that settle the design decision?',[
-        ['No. A stable local response can violate transient limits and this trace already does.','The performance criteria apply before the response settles.'],['Yes. Stability guarantees the upper limit.','Stability places no such bound on early overshoot.'],['Yes. Clipping guarantees no reversal.','A negative command is allowed.']],0,'Distinguish eventual decay from the actual transient.',[
+        ['No. A transient here exceeds the limit.','The performance criteria apply before the response settles.'],['Yes. Stability guarantees the upper limit.','Stability places no such bound on early overshoot.'],['Yes. Clipping guarantees no reversal.','A negative command is allowed.']],0,'Distinguish eventual decay from the actual transient.',[
           t('With the delay, eₖ₊₁ = eₖ − 0.8eₖ₋₁ in the linear region. Roots have magnitude √0.8, yet the sampled trace has already failed.')],
         'Local pole locations do not certify the nonlinear trajectory.')
     ],

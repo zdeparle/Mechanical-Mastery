@@ -48,9 +48,10 @@ export default {
       hint:'Integrate the equation for temperature twice, imposing both face temperatures before setting the slope to zero.',
       solution:[
         {text:'For length L the generated parabola adds to the linear boundary interpolation.',math:String.raw`T=30+20x/L+\frac{\dot q'''}{2k}x(L-x)`},
+        {text:'Differentiate the temperature field. Net heat flux vanishes where the heat leaving to the left changes direction and begins flowing right. The 20 K face difference adds a positive slope, shifting this point toward the warmer side.',math:String.raw`0=T'(x)=\frac{20}{L}+\frac{\dot q'''}{2k}(L-2x)`},
         {text:'The curvature is negative. The zero of its first derivative lies inside the wall.',math:String.raw`x_{\max}=\frac L2+\frac{k(20)}{\dot q'''L}=0.012\ \mathrm m`},
       ],
-      check:'The maximum shifts 2 mm toward the warmer side because less heat flows out through that side.',
+      check:'The maximum lies 12 mm from the cooler face and 8 mm from the warmer one. Each side discharges the heat generated on its side of that point, giving 24 and 16 kW/m², respectively.',
     }},
     {week:'04',task:{
       kind:'choice',
@@ -191,6 +192,7 @@ export default {
       ],
       hint:'Use generation per unit surface area to determine the fraction leaving on the right.',
       solution:[
+        {text:'Take a square metre of slab and use +x for signed heat flux. The left face loses heat toward negative x. The right-face flux must exceed that signed left-face flux by the generation within this column.',math:String.raw`q''_x(0)=-4000\ \mathrm{W/m^2},\qquad q''_x(L)-q''_x(0)=\dot q'''L`},
         {text:'Energy balance requires the two outward face fluxes to sum to the source strength times thickness.',math:String.raw`q''_R=1.2\times10^6(0.010)-4000=8000\ \mathrm{W/m^2}`},
         {text:'The outward normal on the right points along +x.',math:String.raw`T'_R=-q''_R/k=-8000/40=-200\ \mathrm{K/m}`},
       ],

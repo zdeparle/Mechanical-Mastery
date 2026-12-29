@@ -15,11 +15,11 @@ export default {
     {title:'Measure direction as well as size',steps:[
         {text:'Define molding shrinkage s along one axis relative to cavity length. Report flow direction, packing history and temperature. Fiber alignment and cooling history can give a different transverse shrinkage even on the same molded plate.',math:String.raw`s_i=\frac{L_{c,i}-L_{p,i}}{L_{c,i}},\qquad L_{c,i}=\frac{L_{p,i}}{1-s_i}`},
         {text:'A uniform scale change can make every hole pitch too small while leaving a face planar. A strain difference across thickness can instead curve the face. Record flatness and both in-plane spans in the free state before changing an entire tool scale.'},
-        {text:'For geometrically similar walls under the same thermal boundary conditions, the diffusion time to the same normalized core temperature scales with thickness squared over diffusivity. Compare wall thicknesses using one definition of thickness in both tests.',math:String.raw`\frac{t_2}{t_1}\approx\left(\frac{d_2}{d_1}\right)^2\frac{\alpha_1}{\alpha_2}`},
+        {text:'In a diffusion time t, heat spreads a distance of order √(αt), where α is thermal diffusivity. If the initial profiles and surface conditions match in dimensionless form, reaching the same normalized core temperature requires αt/d² to remain constant for similar walls of thickness d. Compare wall thicknesses using one definition of thickness in both tests.',math:String.raw`\frac{t_2}{t_1}\approx\left(\frac{d_2}{d_1}\right)^2\frac{\alpha_1}{\alpha_2}`},
       ]},
     {title:'Ask where the sheet came from',steps:[
         {text:'Thermoforming stretches a heated sheet into a shape. With constant density, no loss and a known contributing patch, the starting volume equals the integral of final thickness over developed surface area. Include the walls and floor but exclude any clamped material outside that patch.'},
-        {text:'An average thickness follows immediately. Local thickness depends on the order of contact, slip and stretch. A region that touches the mold early may stop stretching while a neighboring wall continues to thin.',math:String.raw`\bar t_f=\frac{A_0t_0}{A_f}`},
+        {text:'An average thickness follows immediately. This thin-sheet calculation uses developed area along the middle surface and neglects curvature corrections through the thickness. Local thickness depends on the order of contact, slip and stretch. A region that touches the mold early may stop stretching while a neighboring wall continues to thin.',math:String.raw`\bar t_f=\frac{A_0t_0}{A_f}`},
         {text:'Marking a grid on a trial sheet links a final patch to its starting area. A measured area expansion of four predicts roughly one quarter of the starting thickness for that patch. Compare the estimate with section measurements near radii and corners.'},
       ]},
   ],
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'The displayed mass first reaches 48.4 g at 3 s. Solidification at the gate and a different packing limit are both possible. Finer changes could lie below the displayed resolution.'},
         {text:'Both pitches fall in the 118.7 to 119.3 mm band. The first has 1 percent shrinkage but fails the free lift limit by 0.2 mm.'},
-        {text:'The second improves lift by 0.3 mm and clears the screen. Repeat paired trials across cavities and material lots with the same conditioning time and calibrated free-state support.'},
+        {text:'The second improves lift by 0.3 mm and clears the screen. Within each cavity and material lot, run both cooling conditions in randomized order and repeat after each condition has stabilized. Keep conditioning time and free-state supports the same.'},
         {text:'Record mold temperatures, pressure histories and lift uncertainty. The single comparison supports testing cooling balance before a permanent dimensional tool change.'},
       ]},
   readings:[

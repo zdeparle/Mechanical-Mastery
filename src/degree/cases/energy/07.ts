@@ -21,7 +21,7 @@ export default {
         t('Net power is 75 + 31.111 − 2 = 104.111 MW. Divide by 250 MW and multiply by 100.')],
         'The recovered heat is internal to the combined plant.',[[42.4444444,'The extra recovery-unit electrical demand has not yet been deducted.']]),
       decide('A proposal derives flow solely from cooling the gas to 150 °C. Why can the result violate the recovery specification?',[
-        ['The gas can reach its overall discharge target while becoming too cool at the boiling exit.','The latent duty must be delivered at sufficiently high temperature.'],['No water can evaporate below the exhaust inlet temperature.','The hotter gas can supply boiling heat.'],['A cold-end approach above 20 K proves every intermediate approach is adequate.','Stream slopes change at the phase boundary.']],0,'Check the temperature at each change of heat capacity behavior.',[
+        ['Meeting the exhaust target leaves too little temperature difference at the boiling exit.','The latent duty must be delivered at sufficiently high temperature.'],['No water can evaporate below the exhaust inlet temperature.','The hotter gas can supply boiling heat.'],['The cold-end difference establishes adequate approach throughout.','Stream slopes change at the phase boundary.']],0,'Check the temperature at each change of heat capacity behavior.',[
           t('At 56.91 kg/s, boiling alone cools the gas to about 243.9 °C, below the required 250 °C.')],
         'Conservation alone cannot guarantee a required local temperature difference.')
     ],
@@ -41,7 +41,7 @@ export default {
         t('The gas temperature is 500 − 40.0813 × 1,800/340 ≈ 287.805 °C.')],
         'The approach at this boundary now exceeds 57 K.'),
       decide('If the minimum approach alone is relaxed from 20 K to 15 K in the revised case, what changes in the modeled maximum?',[
-        ['It rises in proportion to the extra approach.','The limiting stack floor does not change.'],['It stays unchanged while both cold-end and internal approaches remain above the new threshold.','The stack restriction still caps total heat recovery.'],['It falls because the gas capacity rate is smaller.','That rate was already used in the revised case.']],1,'Determine which inequality is active at the revised point.',[
+        ['It rises in proportion to the extra approach.','The limiting stack floor does not change.'],['It stays fixed because the stack floor still binds.','The stack restriction still caps total heat recovery.'],['It falls because the gas capacity rate is smaller.','That rate was already used in the revised case.']],1,'Determine which inequality is active at the revised point.',[
           t('Both approach checks are slack. Lowering their threshold cannot increase the stack-limited duty.')],
         'Review the governing inequality after each change.')
     ],

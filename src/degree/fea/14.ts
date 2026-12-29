@@ -29,7 +29,7 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
     {title:'Choose evidence for a release review',steps:[
         {text:'Start with a reduced model that reproduces reactions, section forces and far-field deformation. Use a full model when asymmetry matters. If reflecting the upper half across the horizontal centerline, restrain normal displacement on the cut, apply the appropriate fraction of total load and keep physical thickness unchanged.'},
         {text:'Refine separately around the bore and the attachment. Preserve the same physical geometry and compare the same reported components. A large fixed-edge peak may arise where an ideal clamp ends abruptly. Test a measured support radius and compliance separately from a change of mesh.'},
-        {text:'For proportional conservative loading with stationary supports, check strain energy against one half of the consistent applied force vector dotted with the displacement vector. A distributed pin load may require a work-equivalent displacement, rather than a displacement at an arbitrary point on the bore.',math:String.raw`u_P=\frac{f^Tu}{P},\qquad U=\tfrac12P u_P`},
+        {text:'For an initially unstressed linear elastic model with stationary supports and proportional loading from zero, check strain energy against half the dot product of the consistent applied force vector and displacement vector. Conservative loading alone does not ensure this one-half factor if the response is nonlinear. A distributed pin load may require a work-equivalent displacement, rather than a displacement at an arbitrary point on the bore.',math:String.raw`u_P=\frac{f^Tu}{P},\qquad U=\tfrac12P u_P`},
         {text:'Report the domain of the conclusion. If only one region is adequately modeled, label what has been verified there and identify the missing evidence for the rest of the part.'},
       ]},
   ],
@@ -40,7 +40,7 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
         {text:'Projected area is 2(10)(8) = 160 mm². Nominal bearing pressure is 75 MPa.'},
         {text:'The chosen cosine amplitude is 2(12000)/(π × 8 × 10) ≈ 95.49 MPa. Its ratio to projected pressure is 4/π.'},
       ],check:'The different numbers reflect different definitions. A local equivalent stress near the bore requires solving the surrounding elastic field.'},
-    {title:'Explain a discrepancy in energy',prompt:'A discretized 10 kN load is represented by parallel forces of 2, 5 and 3 kN. Their simultaneous displacements along the force direction are 0.040, 0.050 and 0.060 mm. Find the work-equivalent displacement and the strain energy after a proportional ramp.',
+    {title:'Explain a discrepancy in energy',prompt:'In a linear elastic model with stationary supports and zero initial stress, a 10 kN load is represented by parallel forces of 2, 5 and 3 kN. Their simultaneous displacements along the force direction are 0.040, 0.050 and 0.060 mm. Find the work-equivalent displacement and the strain energy after a proportional ramp.',
       steps:[
         {text:'The force-displacement dot product is 2(0.040) + 5(0.050) + 3(0.060) = 0.510 kN·mm, or 0.510 J.'},
         {text:'Dividing by 10 kN gives 0.0510 mm. The final energy is half the dot product, 0.255 J.'},
@@ -57,7 +57,7 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
       ],check:'For symmetric loading, each 200 mm² ligament carrying 8 kN would give the same average.'},
     {kind:'number',label:'Cosine pressure amplitude',unit:'MPa',value:63.66198,abs:0.02,slips:[
         {value:50,feedback:'This is the projected bearing average, which differs from the peak of the cosine distribution.'},
-      ],prompt:'A half-bore pressure p₀ cos θ acts radially on a 15 mm radius, 8 mm thick lug. Find p₀ for a +12 kN horizontal resultant.',hint:'Projection of the radial force introduces a second cosine in the horizontal integral.',
+      ],prompt:'A radial pressure p₀ cos θ acts outward from the bore center over the right semicircle of a 15 mm radius hole in an 8 mm thick lug. Measure θ from +x and leave the other half unloaded. Find p₀ for a +12 kN horizontal resultant.',hint:'Projection of the radial force introduces a second cosine in the horizontal integral.',
       solution:[
         {text:'The force is π(8)(15)p₀/2 in N with p₀ in MPa.'},
         {text:'Solving gives p₀ = 24000/(120π) ≈ 63.662 MPa.'},
@@ -82,9 +82,9 @@ print(round(fx))`,output:'12000',explain:'Horizontal pressure components add on 
   assignment:{title:'Review a lug analysis under two decisions',brief:'A thin linear elastic lug has width 54 mm, radius 12 mm and thickness 10 mm. A +18 kN force is represented by radial cosine pressure over the right half-bore. The support is idealized as a sharp clamp. Four synthetic mesh reports at h = 4, 2, 1 and 0.5 mm give work-equivalent displacements 0.055, 0.061, 0.06250 and 0.062875 mm, maximum unaveraged bore equivalent stresses 146, 158, 161 and 161.75 MPa, and clamp peaks 210, 260, 338 and 448 MPa. The fine run reports reaction −18.00 kN along x, zero transverse force and energy 0.565875 J. Limits are 0.065 mm for work-equivalent displacement and 170 MPa local equivalent stress throughout the lug.',
     deliverables:['Verify nominal stress, pressure amplitude, force and energy. State any missing equilibrium data.','Calculate convergence estimates for the displacement and bore. Decide whether a finite clamp value can be inferred from these reports.','A second converged fixture model adds 0.004 mm to work-equivalent motion. Write separate conclusions for discretization, model sensitivity and the evidence required before a whole-lug decision.'],
     review:[
-        {text:'Net area is 300 mm² and nominal stress 60 MPa. Projected pressure is 75 MPa. Cosine amplitude is about 95.49 MPa. Force balance closes and half of 18(0.062875) gives 0.565875 J. Check the net reaction moment about the bore because force balance alone is insufficient.'},
+        {text:'Net area is 300 mm² and nominal stress 60 MPa. Projected pressure is 75 MPa. Cosine amplitude is about 95.49 MPa. Force balance closes and half of 18(0.062875) gives 0.565875 J. The pin tractions have zero moment about the bore center because every force is radial. The clamp reaction forces and any support couples must therefore sum to zero moment about that same point. The reported resultant alone cannot establish this.'},
         {text:'Each displacement and bore sequence gives p = 2 in both windows. Conditional limits are 0.063 mm and 162 MPa, within their stated limits under this specific idealization. The sharp-clamp increments grow, so a positive-order finite peak extrapolation is unsupported.'},
-        {text:'The second model suggests 0.067 mm, exceeding the displacement criterion. Support uncertainty has a larger effect than the original numerical reserve. Measure support motion under representative force and include its uncertainty.'},
+        {text:'The second model suggests 0.067 mm, exceeding the displacement criterion. The original extrapolate leaves 0.065 − 0.063 = 0.002 mm reserve. Changing the support adds twice that much. Agreement under refinement of the first support model cannot resolve the fixture choice. Measure support motion under representative force and include its uncertainty.'},
         {text:'The original bore result does not close a whole-part stress requirement. Resolve the attachment footprint and edge geometry, examine a contact model for the pin, test material assumptions and report which evidence is still missing.'},
       ]},
   readings:[

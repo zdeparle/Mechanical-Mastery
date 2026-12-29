@@ -14,11 +14,11 @@ export default {
     s('Find the poles before interpreting a trace',
       t('Divide the equation by L and compare coefficients with the normalized oscillator. The undamped natural angular frequency and damping ratio for this series topology are',String.raw`\omega_n=\frac{1}{\sqrt{LC}},\qquad \zeta=\frac{R}{2}\sqrt{\frac{C}{L}},\qquad R_{\rm crit}=2\sqrt{\frac{L}{C}}`),
       t('For 0 < ζ < 1, the free response rings under an exponentially decaying envelope. The frequency within that envelope is lower than the undamped natural frequency.',String.raw`\omega_d=\omega_n\sqrt{1-\zeta^2},\qquad A_{\rm env}(t)=A_0 e^{-Rt/(2L)}`),
-      t('Critical damping gives a repeated root. Greater positive resistance gives two negative real roots. The resistance here includes series source and winding resistances. A parallel resistor connected across the capacitor would require a fresh equation.')),
+      t('The characteristic roots are −ζωₙ ± ωₙ√(ζ² − 1). For 0 < ζ < 1 their imaginary parts set the ringing frequency and their common real part sets the decay. Critical damping gives a repeated root at −ωₙ, with response (A + Bt)exp(−ωₙt). Greater positive resistance gives two negative real roots. The resistance here includes series source and winding resistances. A parallel resistor connected across the capacitor would require a fresh equation.')),
     s('Choose the observation as carefully as the excitation',
       t('During free oscillation energy trades between the electric field and the magnetic field. With the source set to zero the total stored energy decreases at rate Ri² for a positive resistor. This gives a direct check on a simulated trace.'),
       t('Under fixed-amplitude sinusoidal voltage, series current peaks where the inductive and capacitive reactances cancel, at ωn for constant positive R. The capacitor voltage has another response because its magnitude also depends on frequency.'),
-      t('For capacitor voltage divided by source voltage, the squared denominator is (1 − r²)² + (2ζr)² with r = ω/ωn. Its nonzero minimum occurs at r = √(1 − 2ζ²) only for ζ below 1/√2. A free ring-down is possible even without a distinct capacitor-voltage peak.'))
+      t('For capacitor voltage divided by source voltage, the squared denominator is (1 − r²)² + (2ζr)² with r = ω/ωn. Differentiate the squared denominator to obtain 4r(r² + 2ζ² − 1). For 0 < ζ < 1/√2 it has a minimum at positive r = √(1 − 2ζ²). At larger damping the minimum is at zero frequency. At ζ = 0 the ideal undamped circuit driven at resonance has no bounded sinusoidal steady state. A free ring-down is possible even without a distinct capacitor-voltage peak.'))
   ],
   worked:[
     ex('Read the three frequencies','A series network has L = 10 mH, C = 1 μF and R = 100 Ω. Find ωn, ζ and ωd. Compare with the capacitor-voltage peak.',[
@@ -26,7 +26,7 @@ export default {
       t('The free oscillation frequency is 8660 rad/s. The capacitor-voltage peak is 10,000√(1 − 2 × 0.5²) = 7071 rad/s. The series current peak is at 10,000 rad/s.')],
       'The three frequencies answer three distinct measurement questions.'),
     ex('Fit a decay rate','Two successive positive maxima of an unforced capacitor voltage about equilibrium are 4.0 V and 2.0 V, 2.00 ms apart. With L = 30 mH, estimate total series resistance.',[
-      t('The envelope ratio over one period is 0.50. Solve exp(−α × 0.002) = 0.50 to obtain α = 346.57 per second.'),
+      t('The two positive maxima occur at the same phase one damped period apart. The oscillating factor cancels in the ratio, leaving the envelope ratio 2/4 = 0.50. Solve exp(−α × 0.002) = 0.50 to obtain α = 346.57 per second.'),
       t('Use R = 2Lα = 20.79 Ω.')],
       'Comparing peaks with opposite signs would require a half-period time interval and magnitudes.'),
     ex('Bound the current with energy','An ideal lossless series LC loop starts with 50 V across 1 μF and zero current in 10 mH. Find the largest current magnitude.',[

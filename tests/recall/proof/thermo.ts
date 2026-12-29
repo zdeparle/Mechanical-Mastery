@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:96+(26-18), slip:96-18, pick:0,
+    reason:"With internal absolute pressure 120 and ambient changing from 100 to 94, the indicated difference goes from 20 to 26 kPa. Its change is independent of the initial values."},
+  {answer:100*.002/(.002+.198), slip:100*.5, pick:1,
+    reason:"Using one unit of liquid specific volume, phase volumes for unit mixture mass are 20 and 0.8. Their ratio is 25."},
+  {answer:integral(t=>.6+.0004*t,600,400), slip:(.6+.0004*600)*(400-600), pick:2,
+    reason:"The rigid path has W=0. A positive pressure expansion can have W>0 and compensating extra heat. State dependence of u(T) makes only ΔU invariant."},
+  {answer:-5-(-12-4), slip:12-5-4, pick:0,
+    reason:"The boundary has Q=0 and Wout=−18. Therefore ΔU=18, excluding both double counting and the closed-isolated confusion."},
+  {answer:integral(v=>120*(.2/v)**2,.2,.1), slip:(.1-.2)*(120+480)/2, pick:1,
+    reason:"A strictly positive integrand on the interior of a positive-width interval has a positive integral. Thus WA−WB>0 despite identical endpoint state functions."},
+  {answer:2*220+2*85, slip:2*220, pick:2,
+    reason:"Admitting one kilogram with u=200 and pv=50 stores 250 kJ. A final positive pv makes its own enthalpy larger still. The other identities fail."},
+  {answer:410-(260-60)*(260+60)/2000, slip:410-260**2/2000, pick:0,
+    reason:"With no net work, heat or height change, Δh=−Δke. The sign of Δke is strictly negative during deceleration."},
+  {answer:.6*((80-20)/(80-35)-1), slip:.6*(35-20)/(80-20), pick:1,
+    reason:"Solving 280(1−f)+400f=420 requires f=7/6, impossible for two positive inlet flows."},
+  {answer:9*315/270-9, slip:9*(315-270)/315, pick:2,
+    reason:"The total reservoir entropy rate is 7/320−6/280>0. A reversible claim would require equality. The first law also balances."},
+  {answer:(105*400-30000)/400, slip:30e3/400, pick:0,
+    reason:"The balance −50=−60+Sgen fixes Sgen=10. It is positive, so decreasing system entropy is allowed."},
+  {answer:(362-.25*290)/.75, slip:290+.75*(362-290), pick:1,
+    reason:"Choosing 100 units of actual input gives 80 ideal units. Dividing 100 by 80 gives 1.25. Neither .8 nor 1.2 reproduces the ratio."},
+  {answer:(1200-540)-(760-300), slip:1200-760, pick:0,
+    reason:"The change in the difference of powers equals the difference in their increments. Positive 60 minus positive 80 is negative 20."},
+  {answer:(438-246)/(438-390)-1, slip:(438-246)/(438-390), pick:2,
+    reason:"For the valve alone all steady balance terms except incoming and outgoing enthalpy cancel. Its outlet enthalpy follows independently of the downstream quality."},
+  {answer:100*(1-(4500-1350-900)/4500), slip:100*(1350+1800)/4500, pick:1,
+    reason:"Useful credit changes from 600−180=420 to 600−80=520 at fixed power. The increase is neither zero nor the full 180 kW."},
+] satisfies Proof[]

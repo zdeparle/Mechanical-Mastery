@@ -19,6 +19,20 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Come back to a different problem',
+    changes:[
+      ['/courses/recall','Practice from memory','Start from any of the listed weeks. When you return, the new question leaves out the lesson title and your earlier answer until you respond.'],
+      ['/courses/physics1/01#problem-2','Compare two attempts','The guide reverses direction. Work out what a travel counter would record. After you edit a checked answer, you can compare the two values and revisit the original feedback.'],
+      ['/courses/calc2/01#assignment','Test a fixture recommendation','Two loads have the same total force. Compare their moments before deciding where to put one equivalent force. Save your draft and diagnose a sample answer.'],
+      ['/courses/physics1/01#assignment','Review your first physics assignment','Compare the reasoning in your notes with a worked solution. Point to the line in your work that supports each conclusion.'],
+      ['/courses/fluids/06#problem-1','Predict the force from a jet','Separate the normal force on a plate from the force parallel to it. Check which assumptions you need to find the total.'],
+      ['/courses/calc2/01#problem-3','From a force pulse to a turning shaft','Find the impulse over part of a pulse. Come back later for a different problem with a new physical setting.'],
+      ['/courses/physics1/01#problem-2','Follow the travel counter','An accelerating carriage reverses. Find the length of guide it crossed, then compare that distance with its displacement.'],
+      ['/courses/computing','Check a calculation','Test what happens when data are missing, time stamps disagree or a sensor curve gives two possible inputs.'],
+      ['/courses/graphics','Check the drawing against the part','Read datums, limits and fits. Decide which variations matter when the parts go together.']
+    ]
+  },
+  {
     title:'Prerequisite checks and predictions in the lab',
     changes:[
       ['/courses/calc2/readiness','Check your calculus','Differentiate a product, reconstruct a change from a rate and work with radians. Try a fresh question after each worked refresher.'],
@@ -330,6 +344,8 @@ export function Status(){
       <h2>Course inventory</h2>
       {error&&!v?<button className="link" onClick={retry}>Retry inventory</button>:!v?<p>Checking this edition…</p>:<>
       {!!v.counts.weeklyUnits&&<p><Link href="/courses">Undergraduate coursework</Link> has {v.counts.weeklyUnits} weekly units in {v.counts.openSubjects} of {v.counts.plannedSubjects} subjects, with {v.counts.courseExamples} worked examples and {v.counts.courseProblems} practice problems. Each week includes one take-home assignment. The workshop is counted separately below.</p>}
+      {!!v.counts.assignmentGuides&&<p>There are {v.counts.assignmentGuides} take-home assignments with a sample argument to critique. The review notes cover {v.counts.evidencePoints} specific checks across {v.counts.subjectsWithGuides} subjects.</p>}
+      {!!v.counts.reviewQuestions&&<p><Link href="/courses/recall">Practice from memory</Link> has {v.counts.reviewQuestions} fresh questions for {v.counts.reviewWeeks} weeks in {v.counts.reviewSubjects} subjects. Your schedule uses the date of your own work.</p>}
       {!!v.counts.subjectsWithChecks&&<p><Link href="/courses/calc2/readiness">Prerequisite checks</Link> sample {v.counts.entrySkills} starting skills across {v.counts.subjectsWithChecks} subjects. Each skill has a worked refresher between two questions, with {v.counts.entryQuestions} questions in total.</p>}
       {!!v.counts.courseInvestigations&&<p><Link href="/courses#investigations">Data investigations</Link> include {v.counts.courseInvestigations} studies across {v.counts.investigationSubjects} subjects. They contain {v.counts.investigationRows} rows of synthetic observations, {v.counts.investigationTasks} analysis problems and one written report per study.</p>}
       {!!v.counts.stagedInvestigations&&<p>In {v.counts.stagedInvestigations} investigations you can make a forecast before the next trial. The {v.counts.comparisonTrials} comparisons include {v.counts.reservedReadings} withheld readings. You can also reveal the data without answering.</p>}

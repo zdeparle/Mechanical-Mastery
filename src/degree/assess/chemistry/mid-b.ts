@@ -93,6 +93,7 @@ export default {
       ],
       hint:'Calculate total energy gained by vessel and liquid. Subtract the contribution of the separate source before assigning the sign to the reaction.',
       solution:[
+        {text:'Put the vessel and liquid on one side of an energy ledger. Both warm through the same interval. The reaction and the separate source each contribute to that warming.',math:String.raw`(C_{\rm vessel}+mc)\Delta T=-q_{\rm rxn}+Q_{\rm source}`},
         {text:'The surroundings gain energy from two distinct inputs.',math:String.raw`q_{\rm surr}=[95+120(3.75)](2.00)=1090\ \mathrm J,\qquad q_{\rm from\ reaction}=1090-110=980\ \mathrm J`},
         {text:'At constant pressure with only expansion work, the heat lost by the reacting system gives its enthalpy change. Express it per mole of extent.',math:String.raw`\Delta_r H=\frac{-0.980}{0.0250}=-39.2\ \mathrm{kJ/mol}`},
       ],
@@ -173,6 +174,7 @@ export default {
       ],
       hint:'Obtain the mean molar mass from density and the ideal gas relation. In an ideal mixture that mean is linear in mole fraction.',
       solution:[
+        {text:'For the whole ideal mixture, divide its mass by the total amount of gas. Replace amount per volume with the ideal-gas value. The liter units cancel against those in density.',math:String.raw`\bar M=\frac{m/V}{n/V}=\frac{\rho}{p/(RT)}`},
         {text:'A mole occupies 20 L under these conditions. Its mass gives the mixture molar mass.',math:String.raw`\bar M=\rho RT/p=0.680(8.314)(300)/124.71=13.60\ \mathrm{g/mol}`},
         {text:'Let x be the neon mole fraction. Solve the two-component weighted mean.',math:String.raw`13.60=4(1-x)+20x,\quad x=0.600=60.0\%`},
       ],
@@ -188,6 +190,7 @@ export default {
       ],
       hint:'Work backward from the final solid. First bring all of it back to the melting temperature in an energy ledger.',
       solution:[
+        {text:'Separate the two stages. Only the liquid still present must freeze, but the entire store then cools through 12 K as a solid. Those two energy terms therefore use different masses.',math:String.raw`Q_{\rm removed}=m_{l,0}L_f+m_{\rm total}c_s\Delta T_{\rm drop}`},
         {text:'Cooling the fully solid store releases sensible energy. The rest comes from the initial liquid fraction freezing.',math:String.raw`Q_s=1.50(2.0)(12)=36\ \mathrm{kJ},\qquad Q_f=96-36=60\ \mathrm{kJ}`},
         {text:'Each kilogram of freezing liquid releases 160 kJ.',math:String.raw`m_l=60/160=0.375\ \mathrm{kg}`},
       ],

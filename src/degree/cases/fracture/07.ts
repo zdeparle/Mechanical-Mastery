@@ -20,9 +20,9 @@ export default {
         t('Divide the drop in inverse square root of depth by half of C times (1.12 × 80 × √π)³. This yields about 54,330.41 cycles.')],
         'The endpoint ΔK is (80/220) × 20 = 7.273 MPa·√m, still inside the assigned interval.',[[27817.16924,'This uses the larger A range to reach the B cutoff depth.'],[2612.43137,'The peak stress sets the cutoff, while the intensity range governs the rate.']]),
       decide('Which statement explains the effect of switching to B at 1.80 mm?',[
-        ['Both growth rate and peak intensity fall.','The maximum stress rises from 120 to 220 MPa.'],
-        ['The smaller range slows growth while the larger peak reduces the available depth interval.','The model treats range and peak as separate inputs.'],
-        ['The crack immediately reaches the intensity cutoff.','The starting B intensity is below 20 MPa·√m.']],1,'Compare the two stresses at the same depth before considering growth.',[
+        ['The rate and peak intensity both decrease after switching.','The maximum stress rises from 120 to 220 MPa.'],
+        ['Growth slows and allowable depth decreases.','The model treats range and peak as separate inputs.'],
+        ['The peak criterion is reached at the instant of switching.','The starting B intensity is below 20 MPa·√m.']],1,'Compare the two stresses at the same depth before considering growth.',[
           t('At fixed depth, peak intensity scales linearly with maximum stress. Growth scales with the cube of stress range under the given fit.')],
         'A lower local rate says little about remaining cycles without an endpoint.')
     ],
@@ -43,7 +43,7 @@ export default {
         'The maximum under A alone at the same depth is about 11.65 MPa·√m.'),
       decide('Which schedule reaches the peak criterion within the specified history?',[
         ['Only the early excursion.','The early excursion sees the smaller depth.'],
-        ['Both, because the end depth exceeds the B cutoff.','Reaching that depth on A does not apply a 220 MPa peak.'],
+        ['Both excursions.','Reaching that depth on A does not apply a 220 MPa peak.'],
         ['Only the late excursion.','The maximum stress and maximum depth coincide only in that schedule.']],2,'Test the actual load paired with the crack size at each instant.',[
           t('The early excursion reaches 18.529 MPa·√m. The subsequent A block stays below 11.65 MPa·√m. The late trial exceeds 20 MPa·√m.')],
         'The order changes the peak criterion even with a memoryless growth law.')

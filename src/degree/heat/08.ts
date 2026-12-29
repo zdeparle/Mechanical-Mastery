@@ -9,14 +9,14 @@ export default {
   sections:[
     s('Average temperature by transported energy',
       t('In a pipe, temperature can vary from the wall to the centerline. The bulk temperature Tm is the uniform temperature that would carry the same thermal energy rate in the flowing stream. Assume constant specific heat and no phase change.',String.raw`T_m=\frac{1}{\dot m}\int_A \rho u T\,dA,\qquad \dot m=\int_A\rho u\,dA`),
-      t('Fluid near a no-slip wall contributes less energy flux than a fast-moving core of equal area. A direct arithmetic average of traverse temperatures generally differs from the bulk value.'),
+      t('At the same density and temperature, fluid near a no-slip wall contributes less to the enthalpy flow than the same area in a fast core. Even at different temperatures, the local weight in the bulk temperature is proportional to mass flux ρu. A direct arithmetic average of traverse temperatures generally differs from the bulk value.'),
       t('A thermally developed profile has a fixed normalized shape, (Ts − T)/(Ts − Tm), along the tube. The bulk temperature itself can still change. Hydrodynamic development concerns the velocity profile and can end at a different location.')),
     s('Match the boundary condition to the correlation',
-      t('Use inside diameter D and the fluid conductivity kf. In a fully developed laminar flow of a constant-property fluid in a circular tube, the prescribed wall condition changes the temperature profile and Nusselt number.',String.raw`Nu_D=\frac{hD}{k_f}=\begin{cases}3.66& T_s\ \text{constant}\\4.36& q_s''\ \text{uniform}\end{cases}`),
+      t('Use inside diameter D and the fluid conductivity kf. Consider steady circular-tube flow with fully developed laminar velocity and thermal profiles, constant fluid properties, negligible viscous heating and negligible axial heat conduction. Changing the wall condition changes the normalized temperature profile and its Nusselt number.',String.raw`Nu_D=\frac{hD}{k_f}=\begin{cases}3.66& T_s\ \text{constant}\\4.36& q_s''\ \text{uniform}\end{cases}`),
       t('For smooth, long, fully developed turbulent tube flow with modest property variation, a common estimate is Dittus–Boelter. In these comparisons require Re above 10,000, 0.7 ≤ Pr ≤ 160 and L/D ≥ 10. Use mean bulk properties with n = 0.4 for heating the fluid or 0.3 for cooling it.',String.raw`Nu_D=0.023Re_D^{0.8}Pr^n`),
       t('These formulas describe different flow and thermal conditions. Avoid silently carrying a constant developed value through a short heated entry or applying a turbulent fit in transition. Evaluate the thermal development length and local property variation first.')),
     s('Integrate the moving energy balance',
-      t('A length dx with wetted perimeter P transfers hP(Ts − Tm)dx into the fluid. With constant wall temperature, h and heat-capacity rate C = ṁcp, the gap to the wall decays exponentially.',String.raw`C\frac{dT_m}{dx}=hP(T_s-T_m),\qquad \frac{T_{m,o}-T_s}{T_{m,i}-T_s}=\exp\left(-\frac{hPL}{C}\right)`),
+      t('A length dx with wetted perimeter P transfers hP(Ts − Tm)dx into the fluid. With constant wall temperature, h and heat-capacity rate C = ṁcp, set g = Tm − Ts. The balance becomes dg/dx = −(hP/C)g. Over a distance C/(hP) the gap falls to 1/e of its original magnitude.',String.raw`C\frac{dT_m}{dx}=hP(T_s-T_m),\qquad \frac{T_{m,o}-T_s}{T_{m,i}-T_s}=\exp\left(-\frac{hPL}{C}\right)`),
       t('At uniform imposed wall flux into the fluid, heat added per unit length is fixed. The bulk temperature now changes linearly. The local wall temperature follows from Ts − Tm = q″s/h.',String.raw`T_{m,o}=T_{m,i}+\frac{q_s'' PL}{\dot m c_p}`),
       t('The integrated rate is always ṁcp(Tm,o − Tm,i) in this sensible-heat model. Use it to check the sign and compare it with the power supplied across the wall.'))
   ],
@@ -35,7 +35,7 @@ export default {
       'A finite passive tube can approach the prescribed wall temperature from below.')
   ],
   practice:[
-    num('A 10 mm circular tube has an isothermal wall. Use fully developed laminar flow with kf = 0.60 W/(m·K). Find h.','Coefficient','W/(m²·K)',219.6,.05,'Select the constant-temperature Nusselt value.',[
+    num('A circular tube of inside diameter 10 mm has an isothermal wall. Use fully developed laminar flow with kf = 0.60 W/(m·K). Find h.','Coefficient','W/(m²·K)',219.6,.05,'Select the constant-temperature Nusselt value.',[
       t('The relation gives h = 3.66 × 0.60/0.010 = 219.6 W/(m²·K).')],
       'The Nusselt number uses inside diameter.',[[261.6,'The 4.36 value belongs to uniform wall heat flux.']]),
     num('A steady single-phase stream receives 1.6 kW through its wall. With ṁ = 0.050 kg/s and cp = 4000 J/(kg·K), find its bulk temperature rise.','Rise','ΔK',8,.001,'Divide the heat rate by ṁcp.',[
@@ -51,7 +51,7 @@ export default {
   ],
   assignment:assignment('Interpret a jacketed test line','A fluid enters a 3.0 m tube at 15 °C. A jacket maintains the inner wall at 75 °C. The flow is 0.040 kg/s with cp = 4000 J/(kg·K). At the exit the bulk temperature is 45 °C. Use constant properties, no other heat transfer and an effective uniform h. The inside diameter is 20 mm.',
     ['Infer the total conductance hPL and average h.','Predict the outlet from a second identical 3.0 m section in series and find the total rate.','A colleague doubles the original temperature rise. Explain the error and identify a condition that would instead make the linear model valid.'],
-    [t('The first section halves the gap to the wall. Thus hPL = 160 ln 2 = 110.90 W/K and h = 110.90/(π × 0.020 × 3) ≈ 588.36 W/(m²·K).'),
+    [t('The first section halves the gap to the wall. Thus hPL = 160 ln 2 ≈ 110.90 W/K and h = 160 ln 2/(π × 0.020 × 3) ≈ 588.36 W/(m²·K).'),
      t('The second section halves the remaining 30 K gap to 15 K. The final bulk temperature is 60 °C and total heat rate is 160 × 45 = 7200 W.'),
      t('Driving temperature difference falls as the stream warms. Doubling the first rise would predict a 75 °C outlet, the exact wall temperature. Uniform imposed heat flux at constant capacity rate would instead give a linear rise.')]),
   readings:[reading("Portland State · Internal flow and thermal development","https://web.pdx.edu/~yongkang/main/class/Internal%20Flow.pdf",'Compare the entrance lengths, wall conditions and developed Nusselt numbers.'),reading("F-Chart · Laminar pipe flow boundary conditions","https://www.fchartsoftware.com/ees/heat_transfer_library/internal_flow/hs1024.htm",'Check the two limiting boundary conditions for a laminar circular passage.'),reading("MIT Unified Engineering · 18.5 Heat Exchangers","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node131.html",'Trace the origin of the exponential wall-to-stream temperature gap.')]

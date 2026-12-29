@@ -61,6 +61,7 @@ export default {
       ],
       hint:'The rotated face carries no tangential traction. Set that expression to zero at the signed angle.',
       solution:[
+        {text:'The principal direction is a plane normal. A clockwise rotation makes its signed angle negative. Project the traction onto the perpendicular tangent and set that component to zero.',math:String.raw`n=(\cos\theta,\sin\theta),\qquad s=(-\sin\theta,\cos\theta),\quad s^T\boldsymbol\sigma n=0`},
         {text:'Let θ = −15°. In the rotated axes, the transformed shear must vanish.',math:String.raw`0=-\frac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau_{xy}\cos2\theta`},
         {text:'The coefficient of sine is 60 MPa in magnitude. Solve for the signed shear.',math:String.raw`\tau_{xy}=60\tan(-30^\circ)=-34.64\ \mathrm{MPa}`},
       ],
@@ -108,6 +109,7 @@ export default {
       ],
       hint:'Recover the two membrane stresses first. Use them as the diagonal entries of one plane stress tensor.',
       solution:[
+        {text:'Split the shell lengthwise to expose the pressure on a projected rectangle. Then cut across the circumference to balance the pressure on an end disk. Both use thin-wall areas.',math:String.raw`2tL\sigma_\theta=2prL,\qquad 2\pi rt\sigma_z=p\pi r^2`},
         {text:'The longitudinal cut gives the hoop component. End equilibrium gives half that amount axially.',math:String.raw`\sigma_\theta=pr/t=80\ \mathrm{MPa},\qquad \sigma_z=pr/(2t)=40\ \mathrm{MPa}`},
         {text:'The stress circle has mean 60 MPa and radius 25 MPa.',math:String.raw`\sigma_1=60+\sqrt{20^2+15^2}=85.0\ \mathrm{MPa}`},
       ],
@@ -298,6 +300,7 @@ export default {
       ],
       hint:'Write the amplitude and mean as functions of the unknown maximum, keeping the minimum fixed.',
       solution:[
+        {text:'Keep the minimum fixed when changing the peak. The amplitude is half the range while the mean is halfway between the endpoints. Only the amplitude term uses the fully reversed strength.',math:String.raw`\sigma_a=(S-30)/2,\qquad \sigma_m=(S+30)/2`},
         {text:'Let S denote the peak in MPa. The two normalized terms sum to one at the boundary.',math:String.raw`\frac{S-30}{2(150)}+\frac{S+30}{2(600)}=1`},
         {text:'Multiply by 1200 to isolate the peak.',math:String.raw`4(S-30)+(S+30)=1200\quad\Rightarrow\quad S=258\ \mathrm{MPa}`},
       ],

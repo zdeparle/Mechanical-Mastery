@@ -14,14 +14,14 @@ export default {
     s('Map a strain gauge to a bridge voltage',
       t('For a bonded gauge in its calibrated range, the gauge factor G relates fractional resistance change x to axial strain ε. In a quarter bridge set R₁ = R(1 + x) and the other three arms to R. Direct subtraction gives the exact result for that model.',String.raw`x=\frac{\Delta R}{R}=G\varepsilon,\qquad \frac{v_d}{E}=\frac{x}{2(2+x)}\approx\frac{x}{4}`),
       t('The approximation replaces 2 + x by 2. For x positive the approximate signal is higher than the exact one by a fraction x/2 of the exact result. The effect may matter in a precision calibration even when the strain is small.'),
-      t('For a bending beam put a gauge in tension at R₁ and one with equal compression at R₂. Their sum stays 2R and the left midpoint becomes E(1 − x)/2. With a balanced right pair the differential ratio is x/2. Check gauge location, wiring and sign before claiming doubled sensitivity.')),
+      t('For a bending beam put a gauge in tension at R₁ and one with equal compression at R₂. Their sum stays 2R and the left midpoint becomes E(1 − x)/2. With equal fixed resistors on the right, the right midpoint stays at E/2. Subtract E(1 − x)/2 on the left to obtain the differential ratio x/2. Check gauge location, wiring and sign before claiming doubled sensitivity.')),
     s('Design a check that isolates the error',
       t('Two wires in series with a remote quarter-bridge arm add their resistance to that arm. A tare removes a constant shift. Lead resistance can still drift with temperature. A properly wired three-wire arrangement can cancel matched lead changes to first order.'),
       t('For a balanced bridge of four equal arms R, suppressing the ideal excitation makes each midpoint see R/2 to the common rail. A load between the midpoints therefore sees source resistance R. The differential input resistance of the reader attenuates a small signal.',String.raw`v_{\rm read}=v_{\rm open}\frac{R_{\rm in}}{R_{\rm in}+R_{\rm th}}`),
       t('Record a no-load zero after thermal equilibrium, a known load and a return to zero. A shunt resistor across one arm supplies a repeatable electrical change. That comparison tests the electrical chain. A mechanical reference also checks how the fixture and bond transmit strain.'))
   ],
   worked:[
-    ex('Recover a small tensile signal','A 350 Ω gauge at R₁ has G = 2.0 and reads 500 με. The other three resistors are 350 Ω. Use 5 V excitation. Find the signed differential output.',[
+    ex('Recover a small tensile signal','A nominal 350 Ω gauge in R₁ has G = 2.0 and experiences 500 με in tension. Use an ideal high-impedance reader with right-minus-left polarity. The other three resistors are 350 Ω. Use 5 V excitation. Find the signed differential output.',[
       t('The strain is 0.0005 so x = 0.001 and R₁ = 350.35 Ω.'),
       t('The exact quarter-bridge output is 5 × 0.001/4.002 = 1.2494 mV. The first-order estimate is 1.2500 mV.')],
       'The left midpoint is slightly lower than the right.'),
@@ -49,7 +49,7 @@ export default {
       t('The shunt proves that a known resistance change still passes through the reader. It cannot establish that the original strain reaches the foil.')],
       'Document fixture position, load direction and temperature during the comparison.')
   ],
-  assignment:assignment('Separate force from temperature drift','A 350 Ω upper-left quarter-bridge gauge has G = 2.10 and 4 V excitation. With a high-impedance reader the right-minus-left signal rises by 0.84 mV during a load cycle. A matched unloaded control shows that the two leads together added 0.035 Ω during that interval. Assume the active gauge experienced the same lead change. Use first-order sensitivity.',
+  assignment:assignment('Separate force from temperature drift','A 350 Ω upper-left quarter-bridge gauge has G = 2.10 and 4 V excitation. With a high-impedance reader the right-minus-left signal rises by 0.84 mV during a load cycle. A matched unloaded control shows that its two series leads added 0.035 Ω during that interval. Neglect the initial lead resistance relative to 350 Ω and all other sources of drift. Assume the active gauge experienced the same lead change. Use first-order sensitivity.',
     ['Infer the uncorrected and lead-corrected strains.','Predict the signal for a matched adjacent half bridge with opposite mechanical strains and negligible lead error.','Describe a comparison that tests whether the temperature correction transfers to the active fixture.'],
     [t('Uncorrected strain is 4 × 0.00084/(4 × 2.10) = 400 με. The leads mimic 0.035/(350 × 2.10) = 47.62 με. Subtraction gives about 352.38 με.'),
      t('With opposite active strains the expected differential output is 4 × 2.10 × 352.38 × 10⁻⁶/2 ≈ 1.48 mV.'),

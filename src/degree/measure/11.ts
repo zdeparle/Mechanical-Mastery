@@ -38,7 +38,7 @@ export default {
       title: 'Choose how to estimate speed',
       steps: [
         {
-          text: 'Counting signed transitions during a fixed gate Δt gives an average speed. The change in reported speed corresponding to one count is 60/(CΔt) rpm. At low speed, few counts arrive per gate. A longer gate improves this increment while reducing temporal detail.',
+          text: 'Counting signed transitions during a fixed gate Δt gives the mean angular velocity. With no reversals its magnitude is the mean speed. With reversals, sum the unsigned count increments to estimate distance in turns before dividing by the gate duration. The change in reported speed corresponding to one count is 60/(CΔt) rpm. At low speed, few counts arrive per gate. A longer gate improves this increment while reducing temporal detail.',
           math: String.raw`n_{\rm rpm}=\frac{60\Delta c}{C\Delta t}`,
         },
         {
@@ -55,7 +55,7 @@ gates = [0.01, 0.05, 0.25]
 print([round(60/(counts*t), 3) for t in gates])`,
             output: '[5.0, 1.0, 0.2]',
             explain:
-              'Each fivefold increase in gate duration divides the speed increment by five while averaging over five times as much motion.',
+              'Each fivefold increase in gate duration divides the speed increment by five, at the cost of averaging over a fivefold longer time. A brief speed change can be hard to see in the longest gate.',
           },
         },
       ],
@@ -105,7 +105,7 @@ print([round(60/(counts*t), 3) for t in gates])`,
         },
       ],
       check:
-        'A fixed 0.25 s gate would give a 0.4 rpm step per count. Timing precision alone excludes encoder pitch variation and speed ripple.',
+        'A fixed 0.25 s gate would give a 0.4 rpm step per count. This timing bound treats every count interval as an equal angle. Pitch variation changes that angle, and speed ripple can make a gate average unrepresentative of the instantaneous speed.',
     },
     {
       title: 'Check a transverse displacement channel',
@@ -177,7 +177,7 @@ print([round(60/(counts*t), 3) for t in gates])`,
       abs: 0.005,
       slips: [{ value: 0.75, feedback: 'That is the speed in turns per second. Multiply by 60 for rpm.' }],
       prompt:
-        'A gate of 0.20 s contains +90 signed counts from a decoder specified at 600 counts per revolution. Find average speed in rpm.',
+        'During steady forward rotation a 0.20 s gate contains +90 signed counts from a decoder specified at 600 counts per revolution. Find average speed in rpm.',
       hint: 'The decoder rating already includes any edge multiplication.',
       solution: [
         {

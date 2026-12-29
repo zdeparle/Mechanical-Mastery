@@ -27,7 +27,7 @@ export default {
           math: String.raw`x(t)=e^{At}x(0)+\int_0^t e^{A(t-\tau)}B u(\tau)\,d\tau`,
         },
         {
-          text: 'By the characteristic polynomial identity for A, higher powers add no directions beyond the first n. In an unconstrained linear time-invariant model the pair (A,B) is reachable when the matrix below has rank n.',
+          text: 'By the Cayley–Hamilton theorem, A satisfies its own characteristic polynomial. Multiplying that identity by B expresses AⁿB as a linear combination of the first n directions. Higher powers add no new directions. In an unconstrained linear time-invariant model the pair (A,B) is reachable when the matrix below has rank n.',
           math: String.raw`\mathcal R=[\,B\quad AB\quad\cdots\quad A^{n-1}B\,]`,
         },
         {
@@ -49,7 +49,7 @@ export default {
           text: 'Match its coefficients to the desired quadratic. Position gain adds effective stiffness in N/m. Velocity gain adds damping in N·s/m. A numerically larger gain is not in itself evidence of a more aggressive design when units differ.',
         },
         {
-          text: 'Predict the reachable directions for this normalized stage. Its input vector is the second column of the identity and the input reaches displacement through one state transition.',
+          text: 'Predict the reachable directions for this normalized stage. Its input vector is twice the second column of the identity. The input reaches acceleration directly and affects position through the velocity state.',
           program: {
             source: `A = [[0, 1], [-6, -5]]
 B = [0, 2]
@@ -114,7 +114,7 @@ print(AB, det)`,
         },
       ],
       check:
-        'At a 0.1 m command and zero velocity the controller provides −0.8 + 1.0 = 0.2 N, exactly the spring force.',
+        'Once position equals the 0.10 m command and velocity is zero, the request is −8(0.10) + 10(0.10) = 0.20 N. At the same command from rest at x = 0 the request would instead be 1.00 N.',
     },
     {
       title: 'Recover the reference scale from a matrix',
@@ -239,7 +239,7 @@ print(AB, det)`,
   assignment: {
     title: 'Assign poles on a translating cart',
     brief:
-      'A cart obeys 2ẍ + 6ẋ + 4x = u + d in SI units. Use measured position and speed with u = −kₓx − kᵥẋ + Nr. Target poles are −3 and −4 s⁻¹. The actuator is limited to ±2 N. Consider a 0.10 m step from rest and a later constant opposing load of 0.60 N.',
+      'A cart obeys 2ẍ + 6ẋ + 4x = u + d in SI units. Use measured position and speed with u = −kₓx − kᵥẋ + Nr. Target poles are −3 and −4 s⁻¹. The actuator is limited to ±2 N. Consider a step from zero command and rest at x = 0 to a 0.10 m command, followed by a constant opposing load of 0.60 N.',
     deliverables: [
       'Form the state matrices with position first and verify reachability. Choose the feedback gains and N for nominal steady position tracking.',
       'Check initial effort and determine whether a purely linear step response is credible for this step.',

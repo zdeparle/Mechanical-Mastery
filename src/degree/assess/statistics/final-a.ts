@@ -62,6 +62,7 @@ export default {
       ],
       hint:'Use the combined marked proportion to obtain expected counts within each method. Include marked and unmarked cells.',
       solution:[
+        {text:'Use one pooled mark rate under the null, retaining the number inspected by each method. The unmarked count fills the remainder of each row.',math:String.raw`E_{ij}=\frac{(\text{row total})_i(\text{column total})_j}{200}`},
         {text:'The overall proportion marked is 30/200. Expected counts under equal proportions are (18, 102) and (12, 68).',math:String.raw`O=\begin{bmatrix}24&96\\6&74\end{bmatrix},\qquad E=\begin{bmatrix}18&102\\12&68\end{bmatrix}`},
         {text:'Every squared deviation is 36. Divide by the respective expected counts and sum.',math:String.raw`X^2=36\left(\frac1{18}+\frac1{102}+\frac1{12}+\frac1{68}\right)=5.88235`},
       ],
@@ -69,7 +70,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A fitted linear displacement model uses 12 independent observations with normal errors of constant variance. At x₀ = 8, the fitted value is 21.0 mm. The predictor mean is 5 and Sxx = 90. Residual standard error is 0.60 mm. Use t = 2.228 for a two-sided 95% interval. Find the upper prediction endpoint for one new independent reading at x₀.',
+      prompt:'A fitted straight-line displacement model with intercept uses 12 independent observations with normal errors of constant variance. At x₀ = 8, the fitted value is 21.0 mm. The predictor mean is 5 and Sxx = 90. Residual standard error is 0.60 mm. Use t = 2.228 for a two-sided 95% interval. Find the upper prediction endpoint for one new independent reading at x₀.',
       label:'Upper prediction endpoint', unit:'mm', value:21+2.228*.60*Math.sqrt(1+1/12+9/90), abs:0.005,
       slips:[
         {value:21+2.228*.60*Math.sqrt(1/12+9/90),feedback:'This gives the upper confidence endpoint for the fitted mean. One new observation adds its own residual variance.'},
@@ -78,6 +79,7 @@ export default {
       hint:'Compute the leverage at the requested input. A prediction interval for an individual observation adds one to that leverage inside the variance factor.',
       solution:[
         {text:'The fitted-mean variance factor depends on both the sample size and distance from the design center.',math:String.raw`h_0=1/12+(8-5)^2/90=0.183333`},
+        {text:'A new observation can miss the fitted line for two independent reasons. The estimated line can miss the true mean, and that individual reading adds fresh random error.',math:String.raw`\operatorname{Var}(Y_{\rm new}-\hat y_0)=\sigma^2+\sigma^2h_0`},
         {text:'For a new reading combine residual and fitted-mean uncertainty.',math:String.raw`U=21+2.228(0.60)\sqrt{1+0.183333}=22.4542\ \mathrm{mm}`},
       ],
       check:'The upper prediction endpoint is farther from the fit than the upper mean-response endpoint. The stated model assumes the new reading follows the same error distribution.',
@@ -110,6 +112,7 @@ export default {
       ],
       hint:'Use the two centered normal equations. The intercept disappears after centering, but the cross-product of the predictors remains.',
       solution:[
+        {text:'Center each variable to absorb the intercept. At the minimum the residual has zero inner product with each centered predictor. Expand those two conditions to get the slope equations.',math:String.raw`r=y_c-b_xx_c-b_zz_c,\qquad x_c^T r=z_c^T r=0`},
         {text:'The slope equations follow from the centered predictor products.',math:String.raw`10b_x+4b_z=26,\qquad4b_x+5b_z=7`},
         {text:'Eliminate b_z by taking five times the first equation less four times the second.',math:String.raw`34b_x=130-28=102,\qquad b_x=3`},
       ],
@@ -316,6 +319,7 @@ export default {
       ],
       hint:'With r replicates per cell there are 2r observations at each level of A. Add the two independent mean variances.',
       solution:[
+        {text:'Each of four cell means gets weight +½ or −½ in the A contrast. Every cell mean uses r independent runs. Squaring the weights shows how replication controls precision.',math:String.raw`\widehat E_A=\tfrac12(\bar y_{++}+\bar y_{+-}-\bar y_{-+}-\bar y_{--})`},
         {text:'Each level mean has variance 9/(2r). The difference has twice this variance.',math:String.raw`\mathrm{SE}(\widehat E_A)=\sqrt{9/(2r)+9/(2r)}=3/\sqrt r`},
         {text:'Round upward to the smallest integer meeting the requirement.',math:String.raw`r\ge(3/0.80)^2=14.0625\quad\Rightarrow\quad r=15`},
       ],

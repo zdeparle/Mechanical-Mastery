@@ -38,11 +38,11 @@ export default {
       title: 'Stop on the required quantity',
       steps: [
         {
-          text: 'After n completed halvings of an interval of initial width W, the retained width is W/2ⁿ. Reporting its midpoint gives a maximum location error half that width, ignoring function-evaluation uncertainty and finite rounding of the endpoints.',
+          text: 'After n completed halvings of an interval of initial width W, the retained width is W/2ⁿ. Report the midpoint of the retained interval, which need not be the last trial point. With exact signs and arithmetic this midpoint lies within half the retained width of a root that remains in that interval.',
           math: String.raw`|x_{\rm mid}-x_*|\le\frac{W}{2^{n+1}}`,
         },
         {
-          text: 'A small residual also supports a location bound when the function is differentiable and a positive lower bound m on |f′| holds throughout the bracket. By the mean value theorem,',
+          text: 'A small residual also supports a location bound when the function is differentiable and a positive lower bound m on |f′| holds throughout the bracket. For a candidate inside that bracket the mean value theorem gives f(x̂) − f(x*) = f′(ξ)(x̂ − x*) at an intermediate ξ. Use f(x*) = 0 and the lower bound on slope to obtain',
           math: String.raw`|\hat x-x_*|\le\frac{|f(\hat x)|}{m}`,
         },
         {
@@ -121,7 +121,7 @@ print(a, b)`,
       prompt: 'Solve x² + x − 2 = 0 on [0.5, 1.5]. Compare iterations g(x) = 2 − x² and h(x) = 2/(1 + x).',
       steps: [
         {
-          text: 'Both maps fix x = 1. The first has derivative −2 at the root and sends 1.5 to −0.25 outside the interval. It does not furnish a local attraction guarantee.',
+          text: 'Both maps fix x = 1. The first has derivative −2 at the root and sends 1.5 to −0.25 outside the interval. Its derivative magnitude exceeds one at the root, so sufficiently small nonzero errors grow on the next step.',
         },
         {
           text: 'The second maps the full interval into [0.8, 4/3]. Its derivative magnitude is 2/(1 + x)², at most 8/9 here. Thus h is a contraction on the prescribed interval.',
@@ -265,7 +265,7 @@ print(a, b)`,
         text: 'The mismatch f = 18 − 0.20Q² falls strictly from +5.2 to −10.8 m. Six halvings give a maximum midpoint error of 2/64 = 0.03125 L/min.',
       },
       {
-        text: 'The six trials are 10, 9, 9.5, 9.25, 9.375 and 9.4375 L/min. The final bracket [9.4375, 9.5] has midpoint 9.46875. There the residual is about +0.06855 m. A minimum slope magnitude of 3.2 gives a second bound about 0.02143 L/min rounded upward.',
+        text: 'The six trials are 10, 9, 9.5, 9.25, 9.375 and 9.4375 L/min. The final bracket [9.4375, 9.5] has midpoint 9.46875. There the residual is about +0.06855 m. Over [8, 12] the derivative magnitude is 0.40Q ≥ 3.2 m per (L/min). Using the unrounded residual gives an error bound of 0.02143 L/min rounded upward.',
       },
       {
         text: 'The nominal exact root is √90 ≈ 9.4868 L/min. With 7 m static head the root becomes √85 ≈ 9.2195 L/min, a reduction of about 0.2673 L/min. The model change dominates the requested numerical tolerance.',

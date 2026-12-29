@@ -29,7 +29,7 @@ export default {
       steps:[
         {text:'Initial diametral clearance is 0.020 mm. The bore grows by 40.020(12 × 10⁻⁶)(10) ≈ 0.00480 mm.'},
         {text:'The shaft grows by 40.000(12 × 10⁻⁶)(60) = 0.0288 mm.'},
-        {text:'The predicted free diameters overlap by about 0.0040 mm. The signed hot clearance is about −4.0 μm.'},
+        {text:'The shaft gains nearly 0.0240 mm more diameter than the bore. The first 0.020 mm consumes the original clearance. The free diameters then overlap by about 0.0040 mm. The signed hot clearance is about −4.0 μm.'},
       ],check:'If both warmed equally, the original positive clearance would scale slightly upward. The temperature difference drives the change of sign here.'},
     {title:'Add directional compliance',prompt:'Two rails have effective transverse stiffnesses 30 and 60 kN/mm. An assembly leaves 0.030 mm mismatch after free play. A proposed relief adds 10 kN/mm in series on one side. Estimate the change in parasitic reaction.',
       steps:[
@@ -64,19 +64,19 @@ export default {
       ],check:'The two displacements are 0.012 and 0.008 mm. Their sum matches the mismatch.'},
     {kind:'number',label:'Maximum small-angle yaw',unit:'rad',value:0.0002,abs:0.000002,slips:[
         {value:0.0004,feedback:'That is the full reversal range. The centered starting position uses only half the available travel.'},
-      ],prompt:'A rigid cover pivots on a zero-play pin. A second locating pin 150 mm away has 0.060 mm total transverse clearance in a slot. From a centered position, find the one-sided angular travel to contact using a small-angle approximation.',hint:'Distinguish the full travel across a slot from the motion on one side of its centerline.',
+      ],prompt:'A rigid cover pivots on a zero-play pin. A second pin 150 mm away is centered in a slot parallel to the line between pins. Total clearance across the slot is 0.060 mm and its ends remain clear. Find the one-sided angular travel to side contact using a small-angle approximation.',hint:'Distinguish the full travel across a slot from the motion on one side of its centerline.',
       solution:[
         {text:'One-sided transverse motion is 0.030 mm.'},
         {text:'The angle is 0.030/150 = 0.00020 rad.'},
       ],check:'An indicator 300 mm from the pivot in the same direction would move about 0.060 mm.'},
   ],
-  assignment:{title:'Design a floating guide support',brief:'A pair of rail mounts 400 mm apart uses support and frame materials with expansion coefficients 23 and 12 μm/(m·K). Both rise by 25 K. Initial signed spacing error lies within ±0.020 mm. Magnitudes up to 0.030 mm are taken up freely. The remaining mismatch loads a 25 kN/mm path in series with a selectable relief stiffness. Choose among 2, 4 and 8 kN/mm. Maximum parasitic reaction is 0.36 kN. A separate centered stiffness test applies 0.12 kN through this same engaged series path with a displacement limit of 0.040 mm.',
+  assignment:{title:'Design a floating guide support',brief:'A pair of rail mounts 400 mm apart uses support and frame materials with expansion coefficients 23 and 12 μm/(m·K). Both rise by 25 K. Measure spacing error along the line between mounts as free support spacing minus free frame spacing. Initial error lies within ±0.020 mm. Magnitudes up to 0.030 mm are taken up freely. The remaining mismatch loads a 25 kN/mm path in series with a selectable relief stiffness. Choose among 2, 4 and 8 kN/mm. Maximum parasitic reaction is 0.36 kN. A separate centered stiffness test applies 0.12 kN through this same engaged series path with a displacement limit of 0.040 mm.',
     deliverables:['Calculate thermal mismatch, extreme signed errors and maximum elastic mismatch.','Check the reaction and the separate loaded displacement for all three stiffness choices.','Repeat the reaction check at a 35 K rise. Recommend which physical direction to relieve or isolate if no available choice works.'],
     review:[
         {text:'Differential growth at 25 K is 400(11 × 10⁻⁶)(25) = 0.110 mm. The total lies from +0.090 to +0.130 mm. Maximum elastic mismatch is 0.100 mm.'},
         {text:'Effective stiffnesses are about 1.852, 3.448 and 6.061 kN/mm. Reactions are about 0.185, 0.345 and 0.606 kN. The separate displacement test gives 0.0648, 0.0348 and 0.0198 mm. Only 4 kN/mm meets both requirements.'},
         {text:'At 35 K maximum elastic mismatch is 0.154 + 0.020 − 0.030 = 0.144 mm. The middle choice reaches about 0.497 kN. The softest choice meets reaction but still fails displacement.'},
-        {text:'The revised force screen requires at most 2.50 kN/mm effective stiffness while the displacement test requires at least 3.00 kN/mm. Separate thermal accommodation from the working load path or revise the mismatch and temperature bounds.'},
+        {text:'The revised force screen requires at most 2.50 kN/mm effective stiffness while the displacement test requires at least 3.00 kN/mm. If working force is transverse to the spacing, one fixed mount and one mount free along the spacing can absorb growth while retaining transverse stiffness. For a working force along the spacing, that release would also lose location. A separate load path or a smaller mismatch is needed.'},
       ]},
   readings:[
     {title:'MIT 2.72, interfaces and alignment',url:'https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/resources/mit2_72s09_lec09/',lookFor:'Identify which contact faces establish location and which transmit working loads.'},

@@ -39,7 +39,7 @@ export default {
       title: 'Understand the spacing of stored values',
       steps: [
         {
-          text: 'Assume IEEE binary64 arithmetic with round-to-nearest, ties to even. A normal number has 53 significant binary digits including its leading bit. Within a power-of-two interval the spacing is constant and it doubles when crossing into the next higher interval.',
+          text: 'Assume IEEE binary64 arithmetic with round-to-nearest, ties to even. A normal number has 53 significant binary digits including its leading bit. For positive normal numbers the gap to the next larger value stays constant within each power-of-two interval, apart from the overflow boundary. At a power of two above the smallest normal value the gap above is twice the gap below. Subnormal values have the same spacing as the smallest normal interval.',
           math: String.raw`2^e\le x<2^{e+1}\quad\Longrightarrow\quad \text{spacing}=2^{e-52}`,
         },
         {
@@ -88,7 +88,7 @@ print(a, b)`,
         'For a unit-length horizontal link in normalized coordinates, one end moves transversely by h = 10⁻⁸. Compare direct evaluation of √(1 + h²) − 1 with an equivalent expression.',
       steps: [
         {
-          text: 'The squared change is 10⁻¹⁶, less than half the binary64 spacing above one. Under the stated rounding, 1 + h² rounds to one. Direct subtraction then returns zero.',
+          text: 'The squared transverse offset h² is 10⁻¹⁶, just below half the binary64 spacing above one, 2⁻⁵³ ≈ 1.1102 × 10⁻¹⁶. Under the stated rounding, 1 + h² rounds to one. Direct subtraction then returns zero.',
         },
         {
           text: 'Multiply by the conjugate to preserve the small quantity in the numerator.',
@@ -110,7 +110,7 @@ print(a, b)`,
           text: 'Nominal clearance is 0.010 mm. Smallest clearance uses the smallest slot and largest insert, giving 10.006 − 10.004 = 0.002 mm.',
         },
         {
-          text: 'Largest clearance is 10.014 − 9.996 = 0.018 mm. The interval half-width 0.008 mm is 80% of the nominal clearance.',
+          text: 'Largest clearance is 10.014 − 9.996 = 0.018 mm. The interval half-width is 0.004 + 0.004 = 0.008 mm, or 80% of nominal clearance. With only hard bounds, both extreme errors can occur together. Combining them by a root sum of squares would not give a guaranteed bound.',
         },
         {
           text: 'An accurately rounded subtraction of the nominal values cannot shrink this physical uncertainty interval.',
@@ -262,7 +262,7 @@ print(a, b)`,
         text: 'Use h²/[√(L² + h²) + L]. At nominal h the denominator is nearly 4 m and the extension is approximately 10.000 nm.',
       },
       {
-        text: 'The extension increases with positive h. Endpoint evaluations give about 9.506 and 10.506 nm. The nominal estimate is below 10.2 nm but the upper endpoint exceeds it. The data cannot guarantee acceptance.',
+        text: 'The extension increases with positive h. Endpoint evaluations give about 9.506 and 10.506 nm. The nominal estimate is below 10.2 nm but the upper endpoint exceeds it. The data cannot guarantee acceptance. As an independent check, set the extension to δ = 10.2 nm. Squaring L + δ gives a limiting offset h = √(2Lδ + δ²) ≈ 202.0 μm, inside the measured interval.',
       },
       {
         text: 'The conjugate form protects the small computed difference. A higher precision calculation would refine those endpoint values. A narrower uncertainty on the offset would be needed to narrow the physical interval.',

@@ -15,7 +15,7 @@ export default {
     {title:'Account for the speed-dependent input',steps:[
         {text:'Use a one-direction support model with total translating mass M including all moving rotor mass, stiffness k and viscous coefficient c. Let r = Ω/ωₙ and ζ = c/(2Mωₙ). Substitute the unbalance force in the standard direct-force response.',math:String.raw`|X|=\frac{|U|}{M}\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`},
         {text:'At low speed the displacement grows approximately as Ω². At high speed it tends to |U|/M in this idealization. The increasing input force offsets the decay of the force-to-motion transfer function. Additional modes can invalidate this single-mode limit.'},
-        {text:'For 0 < ζ < 1/√2 the peak of this unbalance response occurs above the undamped natural frequency. Differentiating its square with respect to r² gives the peak condition below.',math:String.raw`r_{\rm peak}=\frac1{\sqrt{1-2\zeta^2}}`},
+        {text:'For 0 < ζ < 1/√2 the peak of this unbalance response occurs above the undamped natural frequency. Let u = r². The squared normalized response is u²/[1 + (4ζ² − 2)u + u²]. Its derivative has the sign of 2u[1 − (1 − 2ζ²)u], giving the peak condition below.',math:String.raw`r_{\rm peak}=\frac1{\sqrt{1-2\zeta^2}}`},
         {text:'A component at once per revolution is consistent with unbalance. Other synchronous sources include shaft runout and periodic process forces. Confirm phase behavior and sensitivity to a known change before assigning cause.'},
       ]},
     {title:'Use an influence coefficient instead of guessing a phase',steps:[
@@ -29,7 +29,7 @@ export default {
       steps:[
         {text:'The unbalance is 300 g·mm = 0.000300 kg·m. Dividing by the total mass gives a length scale of 0.000050 m or 50 μm.'},
         {text:'The normalized amplitude is 4/√(9 + 0.60²) = 1.307. The displacement amplitude is about 65.4 μm.'},
-        {text:'At the same support natural frequency with r = 1, the displacement would be 50/0.30 ≈ 166.7 μm.'},
+        {text:'At r = 1 with the same mass, support and damping ratio, the displacement would be 50/0.30 ≈ 166.7 μm.'},
       ],check:'Using a fixed force while changing spin speed would miss the r² numerator and give a different trend.'},
     {title:'Resolve a pure couple',prompt:'Two 20 g·mm unbalances at opposite angular positions act in planes 0.30 m apart on a rigid rotor turning at 500 rad/s. Find the resultant unbalance force and the magnitude of the rotating couple.',
       steps:[
@@ -73,8 +73,8 @@ export default {
   assignment:{title:'Reconstruct a single-plane balance trial',brief:'At one simulated speed, the synchronous displacement is V₀ = 30 + 40i μm. With a trial unbalance of 20 g·mm at the zero reference angle the reading becomes 40 + 20i μm. Positive phase is counterclockwise. Assume one linear correction plane and unchanged operating conditions. The trial is removed. Available corrections have magnitude 45 g·mm on a 15° angular grid.',
     deliverables:['Recover the complex influence coefficient. Compute the exact total correction vector, its magnitude and phase.','Evaluate the two adjacent available angles by complex addition. Test a 5 μm residual-amplitude requirement.','Explain why a single low predicted residual is insufficient to conclude that all bearing vibration has been corrected.'],
     review:[
-        {text:'The response change is 10 − 20i μm, so H = 0.5 − i μm per g·mm. Complex division gives Uc = 20 − 40i g·mm. Magnitude is 44.72 g·mm at −63.435°.'},
-        {text:'At −60° the 45 g·mm correction predicts residual displacement about 2.279 − 1.986i μm, magnitude 3.023 μm. At −75° the magnitude is about 10.11 μm. Only −60° meets the simulated target.'},
+        {text:'The response change is 10 − 20i μm, so H = 0.5 − i μm per g·mm. Multiply −(30 + 40i)/(0.5 − i) by (0.5 + i)/(0.5 + i). The denominator becomes 1.25 and the numerator becomes 25 − 50i, giving Uc = 20 − 40i g·mm. Magnitude is 44.72 g·mm at −63.435°.'},
+        {text:'At −60° the 45 g·mm correction predicts residual displacement about 2.279 − 1.986i μm, magnitude 3.023 μm. At −75° the residual is about −7.643 + 6.620i μm, of magnitude 10.11 μm. Only −60° meets the simulated target.'},
         {text:'The prediction concerns one sensor, speed and component. Another bearing or orthogonal direction could respond to a couple or a different mode. A new measurement across the relevant conditions is needed to test the model.'},
       ]},
   readings:[

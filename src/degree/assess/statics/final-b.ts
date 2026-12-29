@@ -30,6 +30,7 @@ export default {
       hint:'Find the cut force using global force balance. Project it onto a unit vector normal to the strut.',
       solution:[
         {text:'The applied couple affects the cut moment only. The two applied forces determine the force at the cut.',math:String.raw`\mathbf F_{\rm cut}=-(450,-100-80)=(-450,180)\ \mathrm N`},
+        {text:'Rotate the positive tangent counterclockwise by a quarter turn to obtain the positive normal. Both components of the cut force then have positive projections onto it.',math:String.raw`\hat t=(4/5,3/5),\qquad\hat n=(-t_y,t_x)`},
         {text:'The positive normal points up and left. Its projection gives the required shear component.',math:String.raw`\hat n=(-3,4)/5,\qquad \mathbf F_{\rm cut}\cdot\hat n=\frac{1350+720}{5}=414\ \mathrm N`},
       ],
       check:'The tangent projection is −252 N. Combining it with the transverse component recovers the magnitude of the original cut force.',
@@ -53,7 +54,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A continuous straight beam is pinned at x = 0 and rests on a vertical roller at x = 4 m. It extends to x = 5 m. A downward 3 kN/m uniform load covers only the first 4 m. A downward 6 kN load acts at the free tip. Find the greatest absolute bending moment along the beam, including the support sections. No hinge cuts the beam over the roller.',
+      prompt:'A continuous straight beam is pinned at x = 0 and rests on a roller with vertical reaction at x = 4 m. It extends to x = 5 m. A downward 3 kN/m uniform load covers only the first 4 m. A downward 6 kN load acts at the free tip. Find the greatest absolute bending moment along the beam, including the support sections. No hinge cuts the beam over the roller.',
       label:'Largest absolute moment', unit:'kN·m', value:6, abs:0.008,
       slips:[
         {value:3.375,feedback:'That is the largest sagging moment in the loaded span. Compare the hogging moment over the roller.'},
@@ -63,6 +64,7 @@ export default {
       solution:[
         {text:'Whole-beam moments give the roller reaction. The left reaction follows from vertical force balance.',math:String.raw`4B_y=12(2)+6(5),\qquad B_y=13.5,\quad A_y=4.5\ \mathrm{kN}`},
         {text:'On the first span, shear changes sign at x = 1.50 m. Integrate or take moments at the cut.',math:String.raw`V=4.5-3x,\quad M=4.5x-1.5x^2,\quad M(1.5)=3.375\ \mathrm{kN\,m}`},
+        {text:'A roller supplies no applied couple, but the beam is continuous across it. Isolate the one-meter overhang. The interior section at the support must balance the tip load’s moment.',math:String.raw`|M(4)|_{\rm overhang}=(6\ \mathrm{kN})(1\ \mathrm m)`},
         {text:'The overhang load gives a negative moment over B, returning linearly to zero at the tip.',math:String.raw`M(4)=-6(1)=-6\ \mathrm{kN\,m},\qquad \max |M|=6\ \mathrm{kN\,m}`},
       ],
       check:'The left-span formula at x = 4 gives 18 − 24 = −6 kN·m. The moment matches across the roller because there is no point couple there.',
@@ -95,6 +97,7 @@ export default {
       hint:'Find the direction of the block relative to the wedge. On the block, combine the inclined normal with limiting friction and separate the vertical and horizontal balances.',
       solution:[
         {text:'The block moves up the sloped surface toward the left relative to the wedge. Friction on it points down and right. The contact force’s upward component supports its weight.',math:String.raw`N(\cos15^\circ-0.200\sin15^\circ)=3.00\ \mathrm{kN}`},
+        {text:'Resolve the contact force on the block before reversing it for the wedge. The normal points up and right. Limiting friction on the block adds to its rightward component and reduces its upward component.',math:String.raw`\mathbf F_{\rm contact}=N(\sin15^\circ,\cos15^\circ)+0.2N(\cos15^\circ,-\sin15^\circ)`},
         {text:'The floor contributes no horizontal force. The drive opposes the horizontal reaction on the wedge.',math:String.raw`P=N(\sin15^\circ+0.200\cos15^\circ)=3\tan(15^\circ+\arctan0.200)\ \mathrm{kN}`},
         {text:'The resulting horizontal demand includes the rubbing loss.',math:String.raw`P\approx1.483\ \mathrm{kN}`},
       ],
@@ -207,6 +210,7 @@ export default {
       ],
       hint:'Resolve the stay along AQ and take the component of moment about the hinge axis. The hinge cannot contribute there.',
       solution:[
+        {text:'Use the one moment balance the hinge cannot influence. Project the cross product onto x. The coordinate along the hinge drops out, which is why the loads’ x coordinates need no moment arm.',math:String.raw`M_x=yF_z-zF_y,\qquad Q-A=(-3,0,4)\ \mathrm m`},
         {text:'The 3–4–5 stay provides an upward component 4T/5. Its x component has zero moment about x.',math:String.raw`\sum M_x=2(4T/5)+100-300(0.800)-100(2)=0`},
         {text:'The two downward forces require +440 N·m in total. The stay must provide the part left after the motor.',math:String.raw`T=\frac{440-100}{1.60}=212.5\ \mathrm N`},
       ],
@@ -255,6 +259,7 @@ export default {
       ],
       hint:'Find the mean of the two moments and the radius of the inertia circle. A nonzero product makes the radius larger than half the coordinate difference.',
       solution:[
+        {text:'Rotate a centroidal axis through angle θ. The transformed moment oscillates about the mean. Its greatest possible departure is the length of the two coefficients of cosine and sine.',math:String.raw`I(\theta)=\frac{I_x+I_y}2+\frac{I_x-I_y}2\cos2\theta-I_{xy}\sin2\theta`},
         {text:'The two principal moments lie symmetrically about the mean. Compute their offset from it.',math:String.raw`\bar I=(17+33)/2=25,\qquad R=\sqrt{\left[(17-33)/2\right]^2+(-6)^2}=10\ \mathrm{cm^4}`},
         {text:'Choose the smaller of the pair.',math:String.raw`I_{\min}=\bar I-R=15\ \mathrm{cm^4}`},
       ],
@@ -270,6 +275,7 @@ export default {
       ],
       hint:'Collapse each straight edge to a mass at its midpoint. The fitting adds mass even if its first moment vanishes.',
       solution:[
+        {text:'Treat the frame as three uniform line masses. Each centroid is halfway between that edge’s endpoints. The diagonal therefore has the same x centroid as the lower edge, despite its greater length.',math:String.raw`x_{CA}=(4+0)/2,\qquad L_{CA}=\sqrt{4^2+3^2}\ \mathrm m`},
         {text:'The edge lengths are 4, 3 and 5 m. Their masses are 8, 6 and 10 kg at x coordinates 2, 4 and 2 m.',math:String.raw`\sum m_i x_i=8(2)+6(4)+10(2)+6(0)=60\ \mathrm{kg\,m}`},
         {text:'Include all four terms in the total mass.',math:String.raw`\bar x=\frac{60}{8+6+10+6}=2.00\ \mathrm m`},
       ],
@@ -303,6 +309,7 @@ export default {
       hint:'At incipient sliding include the upward component of tension in the normal force. Maximize the resulting angular factor multiplying tension.',
       solution:[
         {text:'Vertical equilibrium gives N = W − T sin θ. The horizontal component just balances limiting friction.',math:String.raw`T(\cos\theta+0.750\sin\theta)=0.750(800)`},
+        {text:'For a fixed tension, increasing the pull angle sacrifices some forward force but also reduces friction. The smallest tension comes from maximizing their combined effect per newton of pull.',math:String.raw`(\cos\theta,\sin\theta)\cdot(1,0.750)\le\sqrt{1+0.750^2}`},
         {text:'The bracket is largest when the unit direction aligns with (1, 0.750), an admissible angle.',math:String.raw`\tan\theta=0.750,\qquad T_{\min}=\frac{600}{\sqrt{1+0.750^2}}=480\ \mathrm N`},
       ],
       check:'At this angle the pull is 384 N forward and 288 N upward. The normal reaction is 512 N and its friction limit is 384 N.',
@@ -319,6 +326,7 @@ export default {
       hint:'Build the potential from gravity, the constant horizontal force and the spring. Set its first derivative to zero before evaluating the second.',
       solution:[
         {text:'With θ in radians the potential contains the horizontal force term −80x. Use equilibrium to identify k.',math:String.raw`U=-50\cos\theta-80\sin\theta+\tfrac12k\theta^2,\quad 0=25-40\sqrt3+k\pi/6`},
+        {text:'The zero first derivative fixes the unknown stiffness at this particular angle. Keep that stiffness constant when differentiating again. The equilibrium relation need not hold at neighboring angles.',math:String.raw`U'=50\sin\theta-80\cos\theta+k\theta,\quad k=\frac{40\sqrt3-25}{\pi/6}`},
         {text:'Differentiate again. The positive value implies local stability in this coordinate.',math:String.raw`U''(\pi/6)=25\sqrt3+40+\frac{6(40\sqrt3-25)}{\pi}\approx167.87\ \mathrm{J/rad^2}`},
       ],
       check:'An infinitesimal positive rotation must produce a negative change in net torque. Its slope is the negative of this positive curvature.',

@@ -32,6 +32,7 @@ export default {
       hint:'Imagine a large batch of records. Count true flags and false flags on the same total-record basis.',
       solution:[
         {text:'Among 10,000 records the model expects 400 excited and 9600 unexcited records.',math:String.raw`N_{\rm true}=400(0.95)=380,\qquad N_{\rm false}=9600(0.06)=576`},
+        {text:'Conditioning on a flag changes the group being sampled. Even with only 6% of unexcited records flagged, that larger pool supplies more flags than the excited group.',math:String.raw`P(F)=P(F\mid E)P(E)+P(F\mid E^c)P(E^c)`},
         {text:'Only the flagged population appears in the denominator.',math:String.raw`100P(E\mid F)=100(380)/(380+576)=39.749\%`},
       ],
       check:'False flags outnumber true flags despite the high detection rate. The large unexcited population explains that outcome.',
@@ -47,6 +48,7 @@ export default {
       hint:'Let demand be binomial. Weight each possible demand greater than two by the number left after using the tray.',
       solution:[
         {text:'For X requests, shortage is the positive part of X − 2. Its probability-weighted count is the desired mean.',math:String.raw`E[(X-2)_+]=\sum_{k=3}^{6}(k-2)\binom6k(0.15)^k(0.85)^{6-k}`},
+        {text:'Three requests leave one unfilled. Four leave two, so those tests contribute twice their probability to the average shortage. A stockout probability would count both events just once.',math:String.raw`E[S]=P(X=3)+2P(X=4)+3P(X=5)+4P(X=6)`},
         {text:'Equivalently start from E[X] − 2 and remove negative contributions from X = 0 and X = 1.',math:String.raw`0.9-2+2(0.85)^6+6(0.15)(0.85)^5=0.0536338`},
       ],
       check:'Shortages of at least one occur less often than this expected count because some shortages require multiple units. The number is an average across tests.',
@@ -62,6 +64,7 @@ export default {
       ],
       hint:'The denominator is survival to the already observed age. Condition before taking the probability of drift.',
       solution:[
+        {text:'Let T denote time to first drift. Survival to hour 300 already implies survival to hour 200, so the intersection of those two events is simply the later event.',math:String.raw`P(T>300\mid T>200)=\frac{P(T>300,\ T>200)}{P(T>200)}`},
         {text:'The conditional survival ratio removes instruments that had already drifted before hour 200.',math:String.raw`S(300)/S(200)=\exp[-(300^2-200^2)/400^2]=e^{-0.3125}`},
         {text:'Drift during the interval is the complement.',math:String.raw`100(1-e^{-0.3125})=26.8384\%`},
       ],
@@ -101,7 +104,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'Ten independent normally distributed deflection readings give sample standard deviation 0.18 mm, using denominator n − 1. For a two-sided 95% interval on the population standard deviation use the supplied chi-square quantiles for nine degrees of freedom. Find the upper endpoint in millimeters.',
+      prompt:'Ten independent deflection readings from one normal population give sample standard deviation 0.18 mm, using denominator n − 1. For a two-sided 95% interval on the population standard deviation use the supplied chi-square quantiles for nine degrees of freedom. Find the upper endpoint in millimeters.',
       math:String.raw`\chi^2_{0.025,9}=2.700,\qquad \chi^2_{0.975,9}=19.023`,
       label:'Upper standard deviation', unit:'mm', value:.18*Math.sqrt(9/2.7), abs:0.0005,
       slips:[
@@ -110,6 +113,7 @@ export default {
       ],
       hint:'Use the chi-square distribution of (n − 1)s² divided by the true variance. Inverting the ratio reverses the endpoint order.',
       solution:[
+        {text:'The normal-sample pivot has nine degrees of freedom. For fixed observed scatter, increasing the candidate population variance decreases the pivot. That reverses the endpoints when solving for variance.',math:String.raw`2.700\le\frac{9s^2}{\sigma^2}\le19.023`},
         {text:'The upper variance endpoint uses the smaller positive quantile.',math:String.raw`U_{\sigma^2}=9(0.18)^2/2.700=0.108\ \mathrm{mm^2}`},
         {text:'The square root is increasing on this interval.',math:String.raw`U_\sigma=\sqrt{0.108}=0.32863\ \mathrm{mm}`},
       ],
@@ -157,6 +161,7 @@ export default {
       ],
       hint:'Use the derivatives with respect to length and angle. The angular standard deviation is already in radians.',
       solution:[
+        {text:'Keep first-order terms in the two perturbations. The angle derivative assumes radians. The covariance term vanishes because the two errors are uncorrelated.',math:String.raw`\delta y\approx\sin\theta\,\delta L+L\cos\theta\,\delta\theta`},
         {text:'The length contribution is 0.5(0.0040) m. The angular contribution is 2 cos(30°)(0.0020) m.',math:String.raw`\operatorname{Var}(y)\approx(\sin\theta\,\sigma_L)^2+(L\cos\theta\,\sigma_\theta)^2`},
         {text:'Express the two contributions in millimeters before combining them.',math:String.raw`\sigma_y\approx\sqrt{2^2+(2\sqrt3)^2}=4.00\ \mathrm{mm}`},
       ],

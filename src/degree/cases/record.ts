@@ -1,5 +1,6 @@
 import {href} from '../catalog'
-import {extended} from '../extended'
+import {extended,earlierCases} from '../extended'
+import type {Vault} from '../../core/vault'
 import {evaluate,workbookKey} from '../mark'
 import type {Exercise} from '../types'
 import type {CaseEntry,CaseStage,Part,StudyCase} from './types'
@@ -9,6 +10,64 @@ export const caseUrl=(row:Pick<CaseEntry,'course'|'week'>)=>href(row.course,'cas
 export function caseKey(row:CaseEntry,slot:Part|'plan'|'rubric'){
   const n=slot==='main'||slot==='transfer'?row[slot]:''
   return workbookKey(row.course,row.week,'case-'+row.edition+'-'+slot+n)
+}
+
+type Book=Pick<Vault,'entry'>
+function lastChange(db:Book,row:CaseEntry){
+  let at=-1
+  for(const part of ['plan','main','transfer','rubric'] as const){
+    const change=db.entry(caseKey(row,part))
+    if(change?.value!=null)at=Math.max(at,change.at)
+  }
+  return at
+}
+/** A choice is stored by index. Never load a previous paper's answers
+ * under today's option labels. Show the original paper to its owner. */
+export function copies(db:Book,live:CaseEntry){
+  return earlierCases.filter(e=>e.course===live.course&&e.week===live.week&&lastChange(db,e)>=0)
+    .sort((a,b)=>lastChange(db,b)-lastChange(db,a))
+}
+export function workingCopy(db:Book,live:CaseEntry,requested?:string|null){
+  if(requested===live.edition||!requested&&lastChange(db,live)>=0)return live
+  const saved=copies(db,live)
+  const selected=saved.find(e=>e.edition===requested)
+  return selected??(lastChange(db,live)>=0?live:saved[0]??live)
+}
+export function copyUrl(row:CaseEntry){
+  return caseUrl(row)+'?edition='+row.edition
+}
+export function caseHistory(db:Book,row:CaseEntry){
+  const live=caseFor(row.course,row.week)!
+  const saved=copies(db,live)
+  const other=[live,...saved].filter(r=>r.edition!==row.edition)
+  // A rewritten distractor does not make an otherwise familiar problem new.
+  function familiar(part:Part){
+    return other.some(r=>{
+      const w=db.entry<StageWork>(caseKey(r,part))?.value
+      return !!w&&(!!w.first||helped(w))
+    })
+  }
+  const priorSetup=other.some(r=>{
+    const w=db.entry<StageWork>(caseKey(r,'main'))?.value
+    return !!w&&helped(w)
+  })
+  return {live,saved,other,main:familiar('main'),transfer:priorSetup||familiar('transfer')}
+}
+
+// A second wording neither doubles the amount of work done nor erases a
+// successful first check. Attribute a review link to the original response.
+export function caseProgress(db:Book,live:CaseEntry){
+  const archived=copies(db,live)
+  const editions=[live,...archived]
+  const stages=(['main','transfer'] as const).map(part=>{
+    const attempts=editions.flatMap(row=>{
+      const first=db.entry<StageWork>(caseKey(row,part))?.value?.first
+      return first?[{row,independent:!first.guided&&first.correct===row[part]}]:[]
+    })
+    const independent=attempts.some(a=>a.independent)
+    return {part,independent,checked:!!attempts.length,review:independent?undefined:attempts[0]?.row}
+  })
+  return {editions,stages}
 }
 
 // Save the original argument and checked answers together. An edit is a

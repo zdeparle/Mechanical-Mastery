@@ -14,7 +14,8 @@ export default {
       ],
       hint:'In an end view find the shortest distance from the pilot axis to the raw surface.',
       solution:[
-        {text:'The nearest raw radius around the pilot axis is Draw/2 − 0.45 mm. The largest finished radius is 32.05 mm.',math:String.raw`D_{\rm raw}/2-0.45-32.05\ge0.80`},
+        {text:'Draw a diameter through both axes. An offset toward one edge consumes stock on that side. The nearest point of the raw surface is one raw radius minus the offset from the pilot axis.',math:String.raw`r_{\rm near}=D_{\rm raw}/2-e`},
+        {text:'Use the largest finished radius and the largest permissible offset together. The remaining radial thickness at this nearest point must reach 0.80 mm.',math:String.raw`D_{\rm raw}/2-0.45-32.05\ge0.80`},
         {text:'Solve at equality for the smallest acceptable actual diameter.',math:String.raw`D_{\rm raw,min}=2(0.80+0.45+32.05)=66.60\ \mathrm{mm}`},
       ],
       check:'With the largest allowed offset the opposite side has 1.70 mm stock. The closer side controls cleanup.',
@@ -49,7 +50,8 @@ export default {
       hint:'Update both area and flow stress at the final height.',
       solution:[
         {text:'The billet volume is constant. The final compressive strain magnitude uses a logarithmic ratio.',math:String.raw`A_f=500(60/40)=750\ \mathrm{mm^2},\qquad \epsilon_f=\ln(60/40)`},
-        {text:'Apply the current stress to the current area. One MPa is one N/mm².',math:String.raw`F=750[160+120\ln(1.5)]=156.492\ \mathrm{kN}`},
+        {text:'Because the material hardens, the instantaneous stress at the end exceeds the mean over the stroke. Use the final true strain in the supplied law to find that end value.',math:String.raw`\sigma_f=160+120\ln(1.5)\approx208.656\ \mathrm{MPa}`},
+        {text:'Apply that stress to the current area. The product of MPa and mm² is in newtons. Divide by one thousand to report kilonewtons.',math:String.raw`F=\frac{750[160+120\ln(1.5)]}{1000}\ \mathrm{kN}\approx156.492\ \mathrm{kN}`},
       ],
       check:'Both the current area and the hardening stress exceed their initial values. The end load exceeds the initial 80 kN.',
     }},
@@ -64,6 +66,7 @@ export default {
       hint:'The two straight lengths stop at tangencies. Add the neutral-axis arc joining them.',
       solution:[
         {text:'Offset the inside radius by the calibrated fraction of thickness.',math:String.raw`R_n=3.0+0.40(2.0)=3.80\ \mathrm{mm}`},
+        {text:'The stated straight lengths already stop at the arc tangencies. Add only the arc at the neutral surface. Because the bend turns through one third of a revolution, this arc is one third of the neutral circumference.',math:String.raw`L_{\rm bend}=\frac{120^\circ}{360^\circ}2\pi R_n\approx7.959\ \mathrm{mm}`},
         {text:'Use the swept angle in radians to get the arc length.',math:String.raw`L=42+28+3.80(120\pi/180)=77.959\ \mathrm{mm}`},
       ],
       check:'The arc exceeds the inside arc by 1.676 mm. No outside-leg setback is needed for tangent lengths.',
@@ -96,6 +99,7 @@ export default {
       hint:'Find the axial distance between the point and the start of full diameter from a half-angle triangle.',
       solution:[
         {text:'The drill radius is 5 mm and the half-angle to the axis is 60°.',math:String.raw`h_p=5/\tan60^\circ=2.887\ \mathrm{mm}`},
+        {text:'The leading point reaches the exit first. The full cutting diameter trails it by the point height. When the full diameter is 1 mm past the bottom, the point must already be 1 mm plus that height beyond the plate.',math:String.raw`s=2+18+1+h_p\approx23.887\ \mathrm{mm}`},
         {text:'Feed speed is 144 mm/min or 2.4 mm/s. Include approach and full-diameter breakthrough.',math:String.raw`t=(2+18+1+h_p)/2.4=9.953\ \mathrm s`},
       ],
       check:'The 18 mm material thickness alone takes 7.5 s. The extra travel accounts for about 2.45 s.',
@@ -143,6 +147,7 @@ export default {
       hint:'Calculate the reservoir modulus from its actual cooling surfaces.',
       solution:[
         {text:'Volume is πD³/4. The side area is πD² and the top area is πD²/4.',math:String.raw`M_r=V/A=(\pi D^3/4)/(5\pi D^2/4)=D/5`},
+        {text:'The junction face transfers heat to more metal in this model. Only the side and top count as cooling area. Dividing the two freezing-time laws then cancels the common mold constant.',math:String.raw`\frac{t_r}{t_j}=\left(\frac{M_r}{M_j}\right)^2,\qquad M_j=10\ \mathrm{mm}`},
         {text:'Take the square root of the required time ratio before applying the modulus ratio.',math:String.raw`(D/50)^2\ge1.44\quad\Rightarrow\quad D\ge60\ \mathrm{mm}`},
       ],
       check:'The threshold modulus is 12 mm. A timing calculation alone cannot establish available feed mass or path continuity.',
@@ -176,6 +181,7 @@ export default {
       hint:'Project the forces and determine the shear area before taking the quotient.',
       solution:[
         {text:'The projection removes the opposing component of thrust.',math:String.raw`F_s=720\cos30^\circ-240\sin30^\circ=503.54\ \mathrm N`},
+        {text:'The uncut area is the projection of the shear plane. Dividing by the sine of the shear angle enlarges that area. Force parallel to the plane divided by this actual area gives the mean shear stress.',math:String.raw`A_s\sin\phi=bt_0,\qquad A_s=\frac{3.0(0.25)}{0.5}=1.50\ \mathrm{mm^2}`},
         {text:'The inclined shear area is 1.50 mm².',math:String.raw`\tau_s=503.54/1.50=335.69\ \mathrm{MPa}`},
       ],
       check:'The inferred stress is an area average for the stated shear-plane idealization. It gives no spatial stress distribution.',

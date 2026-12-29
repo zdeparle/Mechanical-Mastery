@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Expand the resisting force for a small increment from the given equilibrium.',
       solution:[
+        {text:'Write compression as the equilibrium value plus a small change ξ. The constant applied load balances the pad at the equilibrium compression. Only the change in pad force restores the moving mass.',math:String.raw`F(x_0+\xi)-F(x_0)=F'(x_0)\xi+O(\xi^2),\qquad x_0=0.010\ \mathrm m`},
         {text:'The constant preload cancels the equilibrium force. The coefficient of the linear perturbation is the tangent stiffness.',math:String.raw`k_t=900+3(4.0\times10^6)(0.010)^2=2100\ \mathrm{N/m}`},
         {text:'The linearized equation is mξ″ + ktξ = 0.',math:String.raw`\omega_n=\sqrt{2100/3}=26.458\ \mathrm{rad/s}`},
       ],
@@ -47,6 +48,7 @@ export default {
       ],
       hint:'Invert the measured static flexibility, then use the magnitude of the complex pole.',
       solution:[
+        {text:'Use the pole product to recover natural frequency. The observed 32 rad/s describes damped oscillation. The real part of each pole also contributes to the stiffness-to-mass ratio.',math:String.raw`(s+6-32i)(s+6+32i)=s^2+12s+(6^2+32^2)=s^2+\frac cm s+\frac km`},
         {text:'The measured static flexibility fixes stiffness. The fitted poles are −6 ± 32i.',math:String.raw`k=1/(0.00020)=5000\ \mathrm{N/m},\qquad k/m=6^2+32^2`},
         {text:'Solve for mass from the stiffness-to-mass ratio.',math:String.raw`m=5000/1060=4.717\ \mathrm{kg}`},
       ],
@@ -96,6 +98,7 @@ export default {
       hint:'Subtract phasors before taking magnitudes. The correction response must cancel the initial response.',
       solution:[
         {text:'Divide the complex change by the trial mass to get response per gram.',math:String.raw`a=(Z_1-Z_0)/2=1+2i\ \mathrm{\mu m/g}`},
+        {text:'With the trial removed, start again from the original response. The complex response to the correction must cancel both components of that original vector. Subtracting the two measured magnitudes would lose the phase information.',math:String.raw`Z_0+a\,m_c=0,\qquad m_c=-\frac{6+2i}{1+2i}=-2+2i\ \mathrm g`},
         {text:'The correction phasor is −Z₀/a. Its magnitude fixes the mass.',math:String.raw`m_c=|Z_0|/|a|=\sqrt{40/5}=2.828\ \mathrm g`},
       ],
       check:'The complex correction is −2 + 2i g, whose product with 1 + 2i gives −6 − 2i μm.',

@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Write dN under the specified wear law, then find the torque per interface.',
       solution:[
+        {text:'A thin ring has area 2πr dr. The inverse-radius pressure cancels the circumference factor. Averaging the lever arm then gives the midpoint of the radial interval.',math:String.raw`dF=2\pi r p(r)\,dr,\qquad R_m=\frac{\int r\,dF}{\int dF}`},
         {text:'Under uniform wear p(r)r is constant. Equal radial increments carry equal normal force, giving the midpoint radius.',math:String.raw`R_m=(45+85)/2=65\ \mathrm{mm}`},
         {text:'All three faces contribute friction torque.',math:String.raw`F=63/[3(0.24)(0.065)]=1346.15\ \mathrm N`},
       ],
@@ -108,6 +109,7 @@ export default {
       ],
       hint:'Start with the variance of a − b and then add the independent variance of c.',
       solution:[
+        {text:'Square the deviation of the signed stack from its mean, then average. The product of the two correlated dimension errors carries the signs of their coefficients in the stack.',math:String.raw`(\delta a-\delta b)^2=\delta a^2+\delta b^2-2\delta a\,\delta b`},
         {text:'The covariance between the first two dimensions is 0.75(6)(6) = 27 μm².',math:String.raw`\sigma_g^2=6^2+6^2-2(27)+4^2=34\ \mathrm{\mu m^2}`},
         {text:'Convert the variance to a standard deviation in micrometers.',math:String.raw`\sigma_g=\sqrt{34}=5.831\ \mathrm{\mu m}`},
       ],
@@ -141,6 +143,7 @@ export default {
       ],
       hint:'At p equal to the lower endpoint, a completely successful set of sixty trials has probability 0.05.',
       solution:[
+        {text:'Ask which proposed success rate makes a perfect record just a five-percent event. Still lower rates would make the observed outcome even more surprising.',math:String.raw`\Pr(60\text{ successes}\mid p_L)=0.05`},
         {text:'Independence gives a probability p⁶⁰ for sixty successful first missions.',math:String.raw`\ln p_L=\ln(0.05)/60`},
         {text:'Exponentiate and convert the probability to percent.',math:String.raw`100p_L=100\exp[\ln(0.05)/60]=95.130\%`},
       ],
@@ -189,6 +192,7 @@ export default {
       ],
       hint:'Apply each expansion coefficient to its own reference width. Keep the initial positive gap.',
       solution:[
+        {text:'A length of 40 mm is 0.040 m. Use lengths in meters with coefficients in micrometers per meter per kelvin. Growth of the strip consumes clearance.',math:String.raw`g(T)=g_0+\Delta w_{\rm groove}-\Delta w_{\rm strip}`},
         {text:'The groove grows 32.20 μm, while the strip’s unconstrained growth is 111.832 μm.',math:String.raw`\Delta g=35[40.00(0.023)-39.94(0.080)]\ \mathrm{\mu m}`},
         {text:'Add the reference clearance of 60 μm.',math:String.raw`g_{\rm hot}=60+32.20-111.832=-19.632\ \mathrm{\mu m}`},
       ],
@@ -221,6 +225,7 @@ export default {
       ],
       hint:'Use continuous torque to bound the ratio from below and maximum speed to bound it from above.',
       solution:[
+        {text:'Start with output power equal to efficiency times input power. A larger ratio relieves the motor torque demand but raises its speed at the same load speed.',math:String.raw`T_L\omega_L=\eta T_m\omega_m,\qquad T_m=\frac{T_L}{\eta i}`},
         {text:'For forward transmission, the motor supplies 36/(0.90i) N·m at the specified steady load.',math:String.raw`i\ge36/[0.90(4.5)]=8.889`},
         {text:'The speed constraint gives i ≤ 1800/160 = 11.25. The feasible integers are 9, 10 and 11.',math:String.raw`i_{\min}=9`},
       ],
@@ -317,6 +322,7 @@ export default {
       ],
       hint:'Solve for the limiting two tensions using both their sum and ratio. Then write the net force on the sled.',
       solution:[
+        {text:'At fixed total tension, moving one newton from slack to tight adds two newtons of drive. The limiting ratio therefore gives the largest available force difference.',math:String.raw`F=T_t-T_s=520-2T_s,\qquad 520-T_s\le2.25T_s`},
         {text:'At limiting traction the slack span carries 520/(1 + 2.25) = 160 N and the tight span carries 360 N.',math:String.raw`F_{\rm belt}=360-160=200\ \mathrm N`},
         {text:'Subtract resistance before dividing by mass.',math:String.raw`a_{\max}=(200-50)/25=6.00\ \mathrm{m/s^2}`},
       ],

@@ -9,14 +9,14 @@ export default {
   sections:[
     s('Build an imaginary outlet for comparison',
       t('Specify the measured inlet state and outlet pressure. The reference process is adiabatic and internally reversible, so the reference outlet has s₂s = s₁. Its pressure matches the actual outlet. In a property table these two facts determine h₂s, including a possible two-phase state.'),
-      t('For an ideal gas with constant k = cp/cv, set the ideal-gas entropy change to zero and solve for the temperature ratio. Use absolute pressure at both ports.',String.raw`T_{2s}=T_1\left(\frac{p_2}{p_1}\right)^{(k-1)/k}`),
-      t('Under the adiabatic, one-stream assumptions, entropy can only increase from the inlet. At fixed outlet pressure, dh = T ds, so an irreversible outlet has greater enthalpy than its isentropic counterpart. This fact determines the direction of both shaft-efficiency ratios.')),
+      t('For an ideal gas with constant k = cp/cv, set Δs = 0. Rearranging gives ln(T₂s/T₁) = (R/cp) ln(p₂/p₁). Replace R/cp by (k − 1)/k and exponentiate. Use absolute pressure at both ports.',String.raw`T_{2s}=T_1\left(\frac{p_2}{p_1}\right)^{(k-1)/k}`),
+      t('For one stream at steady state through an adiabatic device, outlet specific entropy equals inlet specific entropy plus the nonnegative generation rate divided by mass flow. It can stay constant in the reversible limit. At fixed outlet pressure, dh = T ds, so an irreversible outlet has greater enthalpy than its isentropic counterpart. This fact determines the direction of both shaft-efficiency ratios.')),
     s('Compare a useful output with the best output',
       t('In a turbine at negligible port speed and height changes, a greater exit enthalpy leaves a smaller drop for the shaft. Define turbine efficiency as actual work delivered divided by the isentropic work available at the same exit pressure.',String.raw`\eta_t=\frac{h_1-h_2}{h_1-h_{2s}},\qquad h_2=h_1-\eta_t(h_1-h_{2s})`),
       t('A nozzle also produces a useful output, here the increase in kinetic energy. With no work connection, negligible heat and height change, the nozzle efficiency is the actual kinetic energy increase divided by the isentropic increase. Retain the inlet speed when it is appreciable.'),
       t('Because kinetic energy depends on speed squared, the ratio of outlet speeds is the square root of the efficiency only if both calculations neglect inlet speed. State whether a quoted efficiency refers to kinetic energy gain or another convention.')),
     s('Compare a required input with the least input',
-      t('In an adiabatic compressor or pump the actual enthalpy rise exceeds the minimum for the reference pressure change. Divide the minimum by the actual input, keeping both as positive magnitudes.',String.raw`\eta_c=\frac{h_{2s}-h_1}{h_2-h_1},\qquad h_2=h_1+\frac{h_{2s}-h_1}{\eta_c}`),
+      t('In a steady adiabatic compressor or pump, the enthalpy rise equals or exceeds the isentropic rise. With negligible kinetic and potential energy changes these rises give the corresponding shaft work inputs per kilogram. Divide the minimum by the actual input, keeping both as positive magnitudes.',String.raw`\eta_c=\frac{h_{2s}-h_1}{h_2-h_1},\qquad h_2=h_1+\frac{h_{2s}-h_1}{\eta_c}`),
       t('A motor then supplies the shaft work. If its efficiency is shaft output divided by electrical input, divide the required shaft power by motor efficiency to estimate electrical power. Draw two nested boundaries to keep the losses separate.'),
       t('A calculated efficiency above unity calls for a check of heat transfer, port conditions, reference states, instrumentation and the definition being used. Substantial heat rejection during compression changes the appropriate comparison.'))
   ],
@@ -35,7 +35,7 @@ export default {
       'The result lies between the inlet and ideal exit speeds.')
   ],
   practice:[
-    num('An adiabatic turbine has h₁ = 1100, h₂ = 760 and h₂s = 700 kJ/kg at the same exit pressure. Ignore port speed and height changes. Find isentropic efficiency as a fraction.','Turbine efficiency','',.85,.001,'Divide actual enthalpy drop by ideal drop.',[
+    num('An adiabatic turbine receives a stream at h₁ = 1100 kJ/kg. At the specified discharge pressure the actual and isentropic outlets have h₂ = 760 and h₂s = 700 kJ/kg respectively. Ignore port speed and height changes. Find isentropic efficiency as a fraction.','Turbine efficiency','',.85,.001,'Divide actual enthalpy drop by ideal drop.',[
       t('The actual drop is 340 kJ/kg and the ideal drop is 400 kJ/kg. Their ratio is 0.850.')],
       'The ideal outlet releases more work.'),
     num('A compressor inlet has h = 310 kJ/kg. At the target pressure the isentropic outlet has h = 520 kJ/kg. Take ηc = 0.75 under adiabatic shaft assumptions. Find actual discharge enthalpy.','Discharge enthalpy','kJ/kg',590,.05,'Divide the ideal rise by efficiency and add the baseline.',[
@@ -53,6 +53,6 @@ export default {
     ['Find ideal shaft power, actual shaft power and compressor isentropic efficiency.','Determine motor efficiency and the product of the two efficiencies.','Allocate the difference between electricity used and ideal shaft power. Explain why the compressor penalty need not be heat released by the casing.'],
     [t('Ideal and actual powers are 60 and 76 kW. The compressor ratio is 60/76 = 0.7895.'),
      t('Motor efficiency is 76/84 = 0.9048. Their product is 60/84 = 0.7143, which compares the ideal fluid task with the terminal input.'),
-     t('The 24 kW difference consists of 8 kW motor loss and 16 kW extra compression work relative to the chosen benchmark. In the adiabatic model that extra work raises discharge enthalpy. Quantifying exergy destruction would require the entropy change and environment.')]),
+     t('The power differences are 84 − 76 = 8 kW in the motor and 0.40(190 − 150) = 16 kW of extra shaft work relative to isentropic compression. Together they account for 84 − 60 = 24 kW. In the adiabatic model that extra work raises discharge enthalpy. Quantifying exergy destruction would require the entropy change and environment.')]),
   readings:[reading("Engineering thermodynamics · 6.7 Specific entropy of a state","https://pressbooks.bccampus.ca/thermo1/chapter/6-7-determining-the-specific-entropy-of-a-state/",'Use p₂ and s₁ as the two coordinates of the isentropic state.'),reading("Engineering thermodynamics · 6.10 Applications of the second law of thermodynamics in open systems","https://pressbooks.bccampus.ca/thermo1/chapter/applications-of-the-second-law-of-thermodynamics-in-open-systems/",'Compare the definitions for a work producer and a work consumer.'),reading("Engineering thermodynamics · Appendix A: Thermodynamic Properties of Water","https://pressbooks.bccampus.ca/thermo1/back-matter/thermodynamic-properties-of-water/",'Check where an isentropic expansion could finish inside the saturation region.')]
 } satisfies Week

@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:integral(t=>Math.abs(4-2*t),0,3)+2, slip:(4-2)*3/2-2, pick:2,
+    reason:"Enumerating R from 0 to 35 yields only R=12 with R−(35−R)=−11. Both R,L and R/2,L,R/2 achieve the readings."},
+  {answer:((2-3)*.4)-(1.5*.4), slip:(2-3)*Math.sqrt(.16), pick:1,
+    reason:"In a fixed frame x=Vt, y=ut−gt²/2. Subtracting Vt from x leaves the same nonzero vertical root, while the two horizontal distances differ."},
+  {answer:Math.hypot(120-90,(120-90)*4/3), slip:12*10-90, pick:2,
+    reason:"A fixed upward projection of T sin θ grows between zero and T. The vertical reaction falls by exactly that increment."},
+  {answer:Math.sqrt((90/5-10)*8), slip:Math.sqrt(90*8/5), pick:0,
+    reason:"For N≥0 the available inward acceleration never exceeds g. The two proposed positive forces give 0.8g and −1.2g."},
+  {answer:integral(t=>18*(-t)-6*(-.25),0,1), slip:-18*.5-6*.25, pick:1,
+    reason:"In an east–north basis the velocity is (v,0) and the force is (0,T). Their scalar product vanishes for any positive v,T."},
+  {answer:Array.from({length:101},(_,j)=>j/100).sort((x,y)=>(30*x*x-12*x)-(30*y*y-12*y))[0], slip:12/30, pick:0,
+    reason:"For any small nonzero x both U(x)<U(0) and xF(x)>0. A finite displacement has a force pointing outward."},
+  {answer:.5*(1+4+10*.1), slip:.5*1-(-.5*4), pick:2,
+    reason:"Using mv=10 and B=1, contact durations 1 and 2 give 9 and 8 respectively. In general the difference is B times the extra duration."},
+  {answer:.1*((.6*100)-(.8*50)), slip:.06*100+.08*50, pick:1,
+    reason:"The three cross products in N·cm are −25, 0 and +24. Only the inward radial direction lies on the line through the pivot."},
+  {answer:(6*.12+2*.4*.5*(.4*6))/(.12+2*.5*.2**2), slip:6*(.4/.2)**2, pick:2,
+    reason:"For L=4, I increasing from 2 to 4 changes ω from 2 to 1 and K from 4 to 2. K scales inversely with I for every fixed nonzero L."},
+  {answer:(750/.3-900)*.3, slip:750/2, pick:2,
+    reason:"For stiffness ratio 3:1 the common displacement forces a 3:1 reaction ratio. In general the larger stiffness always carries more for positive common displacement."},
+  {answer:2*(9000/4000)*Math.sqrt(9000/4000), slip:2*Math.sqrt(6**3), pick:0,
+    reason:"The period-squared ratios for radius factors 2, 8 and 4 are 1, 64 and 8. Only the first preserves period."},
+  {answer:-Math.log(4/18)/3, slip:-Math.log(4/18), pick:1,
+    reason:"The first two decrements in natural-log amplitude are both ln(4/3). Only 3.375 continues that log spacing."},
+  {answer:(15*.01*(-.12))/.01, slip:-15*(-.12), pick:1,
+    reason:"A local line y=x transported right has time derivative −1 at unit speed and transported left has derivative +1. Any positive slope preserves those signs."},
+  {answer:344*(1/200)/4, slip:344/(2*200), pick:2,
+    reason:"Measured in quarter wavelengths the choices give 2, 2.5 and 3. Only an odd integer gives unlike ends."},
+] satisfies Proof[]

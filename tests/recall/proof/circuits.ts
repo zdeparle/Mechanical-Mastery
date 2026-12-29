@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:-(30e-3*5)*8, slip:8*.03*5, pick:0,
+    reason:"The actual current enters B, which is at higher potential. The absorbed power is 6×.5=3 W. The result 12 has units of ohms."},
+  {answer:1/(1/2-1/4), slip:2, pick:2,
+    reason:"Two equal 1 kΩ legs with a 1 kΩ meter give one third of supply. Two 10 kΩ legs with the same meter give one twelfth. The loading factor decreases monotonically."},
+  {answer:(6-3/2)/(1/2+1/4), slip:6/(1/2+1/4), pick:1,
+    reason:"Summing nodal equations cancels only internal branch currents. The source sets a difference and alone cannot set either endpoint relative to ground."},
+  {answer:15/.4-11/.4, slip:11/.4, pick:0,
+    reason:"At a 2 kΩ load the three choices give +3 V, −3 V, +4 V. Only the first also has the required open voltage and slope."},
+  {answer:(1-7)/3000*1000, slip:(1-1)/3, pick:1,
+    reason:"The differential relations give bounds abs(Δv)≤Imax Δt/C and abs(Δi)≤Vmax Δt/L. Neither current through the capacitor nor voltage across the inductor must be continuous."},
+  {answer:-4*Math.log((1+1)/(7+1)), slip:-4*Math.log(1/7), pick:2,
+    reason:"The first three gaps are 8, 8/e and 8/e². Their differences are unequal and their ratios equal 1/e, not 1/2."},
+  {answer:2*.04/Math.sqrt(.04*100e-6)-7, slip:2*.04/Math.sqrt(.04*100e-6), pick:0,
+    reason:"Normalize L=C=1,R=2. After C becomes four the characteristic equation is s²+2s+.25=0 with positive discriminant. The general damping ratio doubles."},
+  {answer:integral(t=>24*Math.cos(t)*5*Math.cos(t-Math.PI/3),0,2*Math.PI)/(2*Math.PI), slip:24*5/2, pick:1,
+    reason:"The complex powers are conjugates with real part VI/2 and imaginary parts ±√3VI/2. Magnitudes are equal and the imaginary signs differ."},
+  {answer:-Math.acos(.5)*180/Math.PI, slip:-Math.atan(1)*180/Math.PI, pick:2,
+    reason:"At ωRC=1 the transfer function is (1−j)/2. Its magnitude is √(.25+.25), excluding both rational fractions."},
+  {answer:18*.3/9, slip:.018*.3/9, pick:0,
+    reason:"Integrating v=L di/dt over the two tests gives equal negative voltage-time areas. A rectangular pulse of twice the magnitude must last half as long."},
+  {answer:Math.min(3.5,.85*(12+3)/3), slip:.85*(12+3)/3, pick:1,
+    reason:"For positive input 5 V and saturated output −3 V with equal resistors, Kirchhoff balance yields +1 V. The amplifier input current is still zero, disproving both yes claims."},
+  {answer:1000*(6*306/606-3), slip:6000*.02/4, pick:2,
+    reason:"With excitation 2 and unit arms, increasing the upper left to 1.1 gives 2/2.1−1<0. The sign holds for every positive resistance increase."},
+  {answer:Math.acos(Math.cos(2*Math.PI*1840/1500))*1500/(2*Math.PI), slip:1840-750, pick:0,
+    reason:"For every integer n, cos(2π·.88n+φ)=cos(2π·.12n−φ). The ambiguity persists for arbitrarily long acquisitions."},
+  {answer:(2.9-.1)/(.014), slip:1.4/.005, pick:1,
+    reason:"Bounds from the endpoints are G≤1/.008 and G≤1.8/.008. The first is strictly smaller, so only the positive side is active."},
+] satisfies Proof[]

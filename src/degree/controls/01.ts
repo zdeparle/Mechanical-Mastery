@@ -46,7 +46,7 @@ export default {
           math: String.raw`y=Tr+PSd-Tn,\qquad S+T=1`,
         },
         {
-          text: 'Increasing gain reduces the static effect of a load. It also makes the output approach the reference minus the measurement offset. The controller has no independent information that identifies this offset as a sensor error.',
+          text: 'Increasing gain reduces the static effect of a load. It also makes the output approach the reference minus the measurement offset. The controller has no independent information that identifies this offset as a sensor error. In fact r − y = e + n. If the displayed error vanishes while the sensor reads 0.2 mm high, the true position is still 0.2 mm short.',
         },
         {
           text: 'Predict the true and reported positions as gain increases with a fixed +0.2 mm sensor bias. The numbers are numerical values in mm and N.',
@@ -71,7 +71,7 @@ print(for_gain)`,
           text: 'Specify initial state, command amplitude, load, sensor uncertainty and actuator bounds. Separate the maximum error during a transient from the error after a required settling time. Define the time window over which each limit must hold.',
         },
         {
-          text: 'A static result can screen whether the required equilibrium is achievable. Check that the calculated actuator effort is allowed. If it is outside the limit, replace the linear actuator relation by its limited value and verify consistency with the requested command.',
+          text: 'A static result can screen whether the required equilibrium is achievable. Check that the calculated actuator effort is allowed. If it is outside the limit, impose the candidate actuator limit, solve the plant again and recompute the controller request. A positive saturated equilibrium is consistent only if the recalculated request is at least the upper limit. Reverse the inequality at the lower limit.',
         },
         {
           text: 'For a nominal constant command, a feedforward force u_ff = r/P can remove the nominal static error with an exact model. Errors in compliance, external load and sensor bias still matter. An abrupt command may call for far more force initially than at equilibrium.',
@@ -247,7 +247,7 @@ print(for_gain)`,
         text: 'Without feedforward the equilibria at gains 4 and 8 are about 7.711 and 8.224 mm. The corresponding forces are 4.356 and 4.612 N. With 4.5 N feedforward and gain 4 the equilibrium is 8.711 mm and force is 4.856 N. All three equilibrium forces are feasible.',
       },
       {
-        text: 'The last sensor value is about 8.911 mm, giving measured error 0.089 mm and physical error 0.289 mm. Only this case meets the stated equilibrium target under the assumed constants.',
+        text: 'The last sensor value is about 8.911 mm, giving measured error 0.089 mm and physical error 0.289 mm. Only this case meets the stated equilibrium target under the assumed constants. The remaining physical error margin is just 0.30 − 0.289 ≈ 0.011 mm. The built-in reading alone would suggest a much larger margin.',
       },
       {
         text: 'Initially the request is 4.5 + 4(9 − 0.2) = 39.7 N, so only 5 N can be supplied. Static feasibility does not establish settling time, overshoot, dynamic stability or performance with uncertain parameters.',

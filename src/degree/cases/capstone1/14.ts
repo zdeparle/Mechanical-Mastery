@@ -18,8 +18,8 @@ export default {
       num('With the geometry and load fixed, find the minimum EI that meets the complete budget.','Flexural rigidity','N·m²',2252.252252,.01,'Both displacement and rotation vary inversely with EI.',[
         t('At the limiting rigidity the mechanical movement is 37 µm. Multiply 2,500 by 33.333333/37 ≈ 0.900901.')],
         'A rigidity below the current 2,500 is possible because the original margin was positive.'),
-      decide('A proposed review combines tip displacement and offset movement by the root of their squared sum. Is that defensible here?',[
-        ['Yes, because one term uses radians and the other metres.','The offset converts rotation to a displacement before addition.'],['No. The same force produces movements with known common direction at the read point.','The two displacements are mechanically linked.'],['Yes, because the beam is linear.','Linearity permits signed superposition, not statistical independence.']],1,'Ask what happens to each contribution when the load doubles.',[
+      decide('A review combines tip displacement and offset motion by the square root of the sum of their squares. Is that defensible here?',[
+        ['Yes, the inputs use different units.','The offset converts rotation to a displacement before addition.'],['No, both motions follow the same load.','The same force produces both motions in the same direction at the read point. Add them with their physical signs.'],['Yes, the beam responds linearly.','Linearity permits signed superposition, not statistical independence.']],1,'Ask what happens to each contribution when the load doubles.',[
           t('For any given downward force both contributions act together. A root-sum-square rule would understate movement.')],
         'Separate physical terms need not be independent random errors.')
     ],
@@ -39,7 +39,7 @@ export default {
         t('Mechanical demand is now 40 µm. The full budget requires 53 µm, leaving −3 µm.')],
         'This is a budget shortfall under the stated model.'),
       decide('The chosen new extension is specified at 78 ± 3 mm. What should the review record?',[
-        ['Every permitted unit qualifies because the nominal length is below 80 mm.','The upper drawing limit reaches 81 mm.'],['No unit could qualify.','Lengths from 75 through 80 mm meet both bounds.'],['The drawing allows a violation and needs tighter or shifted limits.','The maximum permissible extension must be respected by each allowed unit.']],2,'Intersect the drawing interval with the functional interval.',[
+        ['The nominal length below 80 mm clears the drawing.','The upper drawing limit reaches 81 mm.'],['No unit could qualify.','Lengths from 75 through 80 mm meet both bounds.'],['The drawing still permits an out-of-range unit.','The maximum permissible extension must be respected by each allowed unit.']],2,'Intersect the drawing interval with the functional interval.',[
           t('At 81 mm the geometric term is 25 + 12.15 = 37.15 µm, beyond the allocation.')],
         'Review the full tolerance range before freezing the design.')
     ],

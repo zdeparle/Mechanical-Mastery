@@ -75,11 +75,11 @@ export default {
             'The same strict upper bound on length ratio applies at every correction.',
           ],
           [
-            'Only eventual convergence is known. An accepted state can leave the region first.',
+            'The state can leave the region before converging to zero.',
             'Transient growth can matter, but here the scaled one-step bound excludes an exit.',
           ],
           [
-            'Each correction must shrink both individual coordinates.',
+            'Both individual errors shrink and neither can grow on any step.',
             'Starting on the y-axis creates an x error through coupling.',
           ],
         ],

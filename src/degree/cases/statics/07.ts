@@ -125,15 +125,15 @@ export default {
         'The revised bed uses an offset of −80 mm. What changes at the proposed unloading point?',
         [
           [
-            'The negative offset cancels part of the upward force.',
+            'Side force reverses and cancels part of the upward force.',
             'The components are perpendicular. A reversal changes the sign of the side load.',
           ],
           [
-            'B lifts first because the pull crosses to the other side.',
+            'Side force reverses and B is the first foot to lift.',
             'An x-directed pull has no moment about x.',
           ],
           [
-            'The locator reverses its y force, but the combined limit is still exceeded.',
+            'Side force reverses and the resultant exceeds the limit.',
             'The resultant uses the square of each component. The offset magnitude is too large.',
           ],
         ],

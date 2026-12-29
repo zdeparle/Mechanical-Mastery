@@ -10,7 +10,7 @@ export default {
     {title:'Use travel per motor radian',steps:[
         {text:'Define an effective travel radius r as carriage travel in meters divided by motor rotation in radians. A belt pulley of radius R behind a motor-to-pulley reduction G gives R divided by G. A screw of lead p behind the same reduction gives p divided by 2πG.'},
         {text:'At constant transmission ratio, translation and shaft speed satisfy v equal to rω. In positive power delivery, model the output power as fraction η of transmission input. A resisting axial force F then requires a motor-side torque of Fr divided by η.',math:String.raw`r=\frac{p}{2\pi G}\ \text{for a screw},\qquad \omega=\frac{v}{r},\qquad \tau_{\rm in}=\frac{Fr}{\eta}`},
-        {text:'Use the actual direction of power flow. The same efficiency appears on a different side of the balance during backdriving. Some mechanisms may not backdrive under the proposed load at all. Near rest, separate friction and breakaway data are important.'},
+        {text:'Use the actual direction of power flow. When a moving carriage drives the rotary input, the power reaching the shaft is the reverse efficiency times the mechanical power supplied by the carriage. The returned torque magnitude is then ηᵣₑᵥ|F|r. Measure or specify that efficiency separately. Some mechanisms may not backdrive under the proposed load at all. Near rest, separate friction and breakaway data are important.'},
       ]},
     {title:'Choose one acceleration accounting method',steps:[
         {text:'For an ideal transmission the kinetic energy of a translating mass m can be expressed using motor speed. Matching coefficients gives an equivalent motor-side inertia. Deeper reduction decreases the reflected load inertia quadratically.',math:String.raw`\tfrac12 mv^2=\tfrac12(mr^2)\omega^2,\qquad J_{\rm load}=mr^2`},
@@ -20,7 +20,7 @@ export default {
     {title:'Average losses before predicting temperature',steps:[
         {text:'With fixed winding resistance, heating depends on mean squared current. Use magnitudes squared across all intervals, including braking, holding and any idle period. At positive speed a negative current can remove kinetic energy from the load while heating the winding.',math:String.raw`I_{\rm rms}=\sqrt{\frac{\sum i_j^2 t_j}{\sum t_j}},\qquad \bar P_{\rm Cu}=R I_{\rm rms}^2`},
         {text:'For a single thermal node define temperature rise θ above ambient. During constant heat input P, its equilibrium rise is P times thermal resistance Rₜ and the time constant is thermal resistance times capacity. Propagate the end of each interval into the next.',math:String.raw`\theta_{\rm out}=P R_t+(\theta_{\rm in}-P R_t)e^{-\Delta t/\tau}`},
-        {text:'At periodic operation the mean rise in this linear model equals average heat times thermal resistance. Long heating intervals can take the peak well above that mean. A short cold-start record rarely reveals the repeated-duty maximum.'},
+        {text:'Over a complete periodic cycle the net change in stored heat is zero. Mean loss θ̄/Rₜ must therefore equal mean input power. Hence θ̄ = P̄Rₜ, even when the instantaneous temperature varies considerably. Long heating intervals can take the peak well above that mean. A short cold-start record rarely reveals the repeated-duty maximum.'},
       ]},
   ],
   worked:[
@@ -39,7 +39,7 @@ for _ in range(80):
     hot = 48 + (cool-48)*exp(-2/10)
     cool = hot*exp(-3/10)
 print(round(hot,2), round(cool,2))`,output:'22.11 16.38',explain:'The cycle converges because each five-second period reduces the effect of a previous temperature error by a factor of about 0.607.'}},
-        {text:'The peak tends to about 22.11 K and the minimum to 16.38 K. A 21 K rise limit would be missed by a mean-only screen.'},
+        {text:'At the repeated peak H, the preceding minimum is H exp(−0.3). Substituting into the heating step gives H = 48[1 − exp(−0.2)]/[1 − exp(−0.5)] ≈ 22.11 K. The minimum is about 16.38 K. A 21 K rise limit would be missed by a mean-only screen.'},
       ],check:'At the end of a cycle the cool endpoint becomes the next starting rise. Resetting it to zero each cycle would erase accumulated heat.'},
   ],
   practice:[
@@ -78,7 +78,7 @@ print(round(hot,2), round(cool,2))`,output:'22.11 16.38',explain:'The cycle conv
     deliverables:['Calculate required angular speed, motor torque, current and voltage for each candidate.','Explain which constraint rules out each rejected ratio.','Check mean winding heat for the supplied duty and request the evidence needed to bound peak rise.'],
     review:[
         {text:'The effective radii are 0.010, 0.005 and 0.0025 m per radian. Shaft speeds are 40, 80 and 160 rad/s. Load-side demand including acceleration is 30 N.'},
-        {text:'Adding rotor acceleration gives torques of about 0.3373, 0.1747 and 0.0993 N·m. The current demands are about 3.373, 1.747 and 0.993 A. Required voltages are about 10.75, 11.49 and 17.99 V.'},
+        {text:'Adding rotor acceleration gives torques of about 0.3373, 0.1747 and 0.0993 N·m. For ratio 4, the load requires 30(0.005)/0.90 = 0.16667 N·m at the motor and the rotor adds 0.000020(2)/0.005 = 0.008 N·m. Dividing each total torque by 0.10 N·m/A gives current demands of about 3.373, 1.747 and 0.993 A. Required voltages are about 10.75, 11.49 and 17.99 V.'},
         {text:'Ratio 2 exceeds the current screen. Ratio 8 exceeds the voltage screen. Ratio 4 survives this operating point. The thermal record gives mean squared current 1.5 A² and mean winding heat 3 W.'},
         {text:'Mean rise is 15 K, leaving 1 K. Obtain the time constant and transient cooling data to check the peak. The single acceleration point also leaves braking and peak current slew untested.'},
       ]},

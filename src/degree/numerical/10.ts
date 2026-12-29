@@ -43,7 +43,7 @@ export default {
           text: 'Heun’s second-order method instead predicts an endpoint with Euler and averages the initial and predicted endpoint rates. Both methods match the second-order Taylor terms for smooth problems.',
         },
         {
-          text: 'Classical RK4 evaluates two midpoint rates from different trial states. Here each k is a rate. Multiply by h only where converting that rate into a state change.',
+          text: 'Classical RK4 starts with the same k₁ and k₂ as explicit midpoint. The first midpoint rate k₂ predicts a second midpoint state and that state gives k₃. The endpoint trial uses k₃. Here each k is a rate. Multiply by h only where converting that rate into a state change.',
           math: String.raw`\begin{aligned}k_3&=f(t+h/2,y+hk_2/2)\\ k_4&=f(t+h,y+hk_3)\\ y^+&=y+\tfrac h6(k_1+2k_2+2k_3+k_4)\end{aligned}`,
         },
         {
@@ -66,7 +66,7 @@ print(trial, k2, y+h*k2)`,
       title: 'Estimate, reject and verify',
       steps: [
         {
-          text: 'Take one step of length h and two steps of length h/2 starting from exactly the same state. For a smooth order-p method the coarse local error scales like h to the power p + 1. The two half-step errors together are approximately 2⁻ᵖ times as large.',
+          text: 'Take one step of length h and two steps of length h/2 starting from exactly the same state. For a smooth order-p method the coarse local error scales like h to the power p + 1. Each half step contributes about 2⁻⁽ᵖ⁺¹⁾ of the coarse local error. Across both half steps their leading total is about 2 × 2⁻⁽ᵖ⁺¹⁾ = 2⁻ᵖ times the coarse error.',
         },
         {
           text: 'Estimate the signed correction to the fine result. Normalize each component by an absolute tolerance in its own units plus a dimensionless relative tolerance times a state scale. A positive absolute allowance matters near zero.',
@@ -214,7 +214,7 @@ print(trial, k2, y+h*k2)`,
       correct: 0,
       solution: [
         {
-          text: 'Split the integration into smooth pieces. Specify the one-sided input at the transition and carry the continuous state forward unless the physics specifies a jump.',
+          text: 'End the old interval with the left-limit input, including its final RK stage. Start the next interval with the right-limit input. Carry the continuous state forward unless the physical model specifies a state jump.',
         },
       ],
       check:
@@ -255,7 +255,7 @@ print(trial, k2, y+h*k2)`,
     ],
     review: [
       {
-        text: 'For z = −h/2, substituting each rate into the next gives R = 1 + z + z²/2 + z³/6 + z⁴/24. For n steps the final temperature is 20 + 80Rⁿ. The three results are 50.000000, 49.453668 and 49.431536 °C.',
+        text: 'Set z = −h/2. For nonzero starting excess, divide each stage state by that excess. The four ratios are 1, 1 + z/2, 1 + z/2 + z²/4 and 1 + z + z²/2 + z³/4. Multiply their weighted average with weights (1, 2, 2, 1)/6 by z and add 1 to obtain R = 1 + z + z²/2 + z³/6 + z⁴/24. For n steps the final temperature is 20 + 80Rⁿ. The three results are 50.000000, 49.453668 and 49.431536 °C.',
       },
       {
         text: 'The estimated magnitudes from successive differences divided by fifteen are 0.036422 and 0.001475 °C. The four-step calculation meets the target by this estimate.',

@@ -24,7 +24,7 @@ export default {
           math: String.raw`\frac{V_m}{V_s}=\frac{R_i}{R_s+R_i},\qquad \frac{V_s-V_m}{V_s}=\frac{R_s}{R_s+R_i}`,
         },
         {
-          text: 'If a cable and input add total capacitance C in parallel with Rᵢ, the response has the same resistive DC gain and a time constant (Rₛ in parallel with Rᵢ) times C. A high input resistance alone cannot guarantee adequate bandwidth.',
+          text: 'If a cable and input add total capacitance C in parallel with Rᵢ, the response has the same resistive DC gain and a time constant (Rₛ in parallel with Rᵢ) times C. Even as the recorder resistance tends to infinity, the DC ratio tends to one while the time constant tends to RₛC. The cable alone can therefore limit bandwidth.',
           math: String.raw`\tau=\frac{R_sR_i}{R_s+R_i}C,\qquad \frac{V_m(s)}{V_s(s)}=\frac{R_i}{R_s+R_i}\frac1{1+s\tau}`,
         },
         {
@@ -73,7 +73,7 @@ print(errors)`,
           math: String.raw`\overline{ab}=a_0b_0+\tfrac12 AB\cos\phi`,
         },
         {
-          text: 'For shaft power, multiply synchronized torque and angular speed samples before averaging. A product of separate means loses their covariance. Verify timing from a shared event or a characterized common input, including differential filter delays.',
+          text: 'For shaft power, multiply synchronized torque and angular speed samples before averaging. A product of separate means loses their covariance. For sampled data, the complete-cycle identity also requires enough phase coverage to average out the oscillatory terms. Sampling once per period at the same phase would not do that. Verify timing from a shared event or a characterized common input, including differential filter delays.',
         },
       ],
     },
@@ -230,7 +230,7 @@ print(errors)`,
   assignment: {
     title: 'Reconcile a shaft-power discrepancy',
     brief:
-      'A synthetic shaft record has torque T(t) = 2 + 0.4cos(2π·40t) N·m and speed ω(t) = 100 + 10cos(2π·40t + 60°) rad/s. Average over complete cycles. The speed channel is acquired 1/480 s later than the torque channel but labeled with the torque timestamp. Assume linear channels and otherwise exact data.',
+      'A synthetic shaft record has torque T(t) = 2 + 0.4cos(2π·40t) N·m and speed ω(t) = 100 + 10cos(2π·40t + 60°) rad/s. Use continuous averages over complete cycles, or assume uniform sampling that integrates the 40 and 80 Hz terms exactly. The speed channel is acquired 1/480 s later than the torque channel but labeled with the torque timestamp. Assume linear channels and otherwise exact data.',
     deliverables: [
       'Derive the synchronized mean shaft power and compare with multiplying the two means.',
       'Determine the apparent phase and reported mean power with the timestamp error. Repeat for reversed skew of the same magnitude.',
@@ -244,7 +244,7 @@ print(errors)`,
         text: 'A delay of 1/480 s at 40 Hz advances the recorded speed phase by 30°. The apparent relative phase is 90°, giving 200 W. Reversing the skew gives 30° and an apparent mean of about 201.732 W.',
       },
       {
-        text: 'Compare simultaneous reference tones supplied to both channels with their normal filters and clock settings. Estimate relative phase across the relevant band and preserve actual sample timestamps. A single 40 Hz phase correction cannot characterize all frequency-dependent delays.',
+        text: 'Compare simultaneous reference tones supplied to both channels with their normal filters and clock settings. Estimate relative phase across the relevant band and preserve actual sample timestamps. A pure time skew gives phase proportional to frequency. Plot the unwrapped measured phase difference against frequency. A changing slope points to additional response differences between channels. A single 40 Hz correction cannot establish their behavior across the band.',
       },
     ],
   },

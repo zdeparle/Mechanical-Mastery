@@ -9,7 +9,7 @@ export default {
   sections:[
     {title:'Use time order before pooling a distribution',steps:[
         {text:'A rational subgroup collects successive pieces produced closely enough to represent short-term variation. A series of subgroups spread across a shift can reveal a change between periods. Mixing machines or widely separated times inside every subgroup can hide that change.'},
-        {text:'For each group compute the mean and range. A stable historical study supplies the grand mean and average range. Assume independent groups of a fixed size and approximately normal short-term variation for the conventional constants used here.'},
+        {text:'For each group compute the mean and range. A stable historical study supplies the grand mean and average range. Use fixed-size subgroups with independent observations from one approximately normal short-term distribution under baseline conditions. Successive groups must also be independent for the usual signal probabilities. Serial correlation can change the spread of group means even when the individual histogram looks unchanged.'},
         {text:'Check the range against its limits before interpreting the mean chart. An unstable spread undermines the estimated scale. Freeze the approved baseline during monitoring. Refitting it after every new group can pull the reference toward the shift.',math:String.raw`D_3\bar R\le R_i\le D_4\bar R,\qquad \bar{\bar x}-A_2\bar R\le\bar x_i\le\bar{\bar x}+A_2\bar R`},
       ]},
     {title:'Keep control limits separate from specifications',steps:[
@@ -18,7 +18,7 @@ export default {
         {text:'Investigate a signal against tool changes, temperature, material and inspection history. A rare fluctuation is possible under a stable process. Repeated tests and additional run rules change the chance of at least one false signal.'},
       ]},
     {title:'Read the distance to the nearer specification',steps:[
-        {text:'Under a stable, adequately sampled model estimate short-term σ from within-group variation. For a conventional range estimator, divide the average range by the size-dependent constant d₂. Define L and U as the individual lower and upper specifications.'},
+        {text:'Under a stable, adequately sampled model estimate short-term σ from within-group variation. For normally distributed readings in a subgroup of size n, the expected range is d₂σ. Divide the average range by d₂ to estimate σ. Substitution into the three-standard-error band gives A₂ = 3/(d₂√n), so for four pieces and d₂ = 2.059 the factor is about 0.729. Define L and U as the individual lower and upper specifications.'},
         {text:'Potential capability compares the full specification width with six standard deviations. The centering-sensitive index counts the smaller distance from the mean to either specification in units of three standard deviations.',math:String.raw`C_p=\frac{U-L}{6\sigma},\qquad C_{pk}=\min\left(\frac{U-\mu}{3\sigma},\frac{\mu-L}{3\sigma}\right)`},
         {text:'At the midpoint the indices agree. Moving the mean to a limit drives the second index to zero. A mean outside the interval yields a negative value. A fitted index still needs uncertainty and distribution checks before supporting a forecast of nonconforming production.'},
       ]},
@@ -76,7 +76,7 @@ print(cpk(9), cpk(0))`,output:'1.25 2.0',explain:'Taking the smaller distance se
     review:[
         {text:'Range limits are 0 and 13.692 μm. Mean limits are 7.626 and 16.374 μm. Group means are 12, 13, 17 and 13. Ranges are 5, 6, 4 and 16.'},
         {text:'The third mean signals a possible upward shift. The fourth range signals spread even though its mean passes. Every listed individual reading remains within the drawing.'},
-        {text:'The baseline deviation estimate is about 2.914 μm. Cp is about 1.716 and Cpk about 1.373, controlled by the lower limit.'},
+        {text:'The baseline standard deviation estimate is 6/2.059 ≈ 2.914 μm. The specification width is 30 μm, and the center is 12 μm from the lower limit versus 18 μm from the upper one. Cp is about 1.716 and Cpk about 1.373, controlled by the lower limit.'},
         {text:'Check time-stamped changes before group three and individual outliers or mixed conditions in group four. Restore a defensible stable baseline before predicting future production.'},
       ]},
   readings:[

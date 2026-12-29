@@ -6,7 +6,7 @@ const fits=async(p:Page)=>expect(await p.evaluate(()=>document.documentElement.s
 const rail='/courses/calc2/case-07'
 const first=(p:Page)=>p.getByRole('textbox',{name:'Rail mass (kg)'})
 const second=(p:Page)=>p.getByRole('textbox',{name:'Horizontal center (mm)'})
-const correct=(p:Page)=>p.getByRole('radio',{name:/Select an interior support/})
+const correct=(p:Page)=>p.getByRole('radio',{name:/Use one support at the mass center’s x-coordinate/})
 async function access(p:Page){
   const audit=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
   expect(audit.violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])).toEqual([])
@@ -72,7 +72,7 @@ test('a full solution is checked together and a correction preserves its first a
   const chunks:Buffer[]=[]
   for await(const chunk of stream)chunks.push(Buffer.from(chunk))
   const output=Buffer.concat(chunks).toString('utf8')
-  for(const s of ['768 g','998.125 g','Integrate the horizontal','I took moments','Include the smallest tip','Select an interior support'])expect(output).toContain(s)
+  for(const s of ['768 g','998.125 g','Integrate the horizontal','I took moments','Include the smallest tip','Use one support at the mass center’s x-coordinate'])expect(output).toContain(s)
   expect(output).not.toContain('55.5003')
   await p.goto('/courses/calc2')
   const record=p.getByRole('region',{name:'Your coursework'})
@@ -149,4 +149,47 @@ test('the course index, search and linked weeks open the correct case without le
   await p.getByRole('link',{name:/Week 06 · Jacobians/}).click()
   await expect(p).toHaveURL(/\/courses\/robotics\/06$/)
   await fits(p)
+})
+
+test('a student can compare wording changes without moving old answers onto new choices',async({page:p})=>{
+  await p.goto('/courses')
+  await p.locator('.opening-pair').waitFor()
+  await p.evaluate(()=>new Promise<void>((resolve,reject)=>{
+    const opening=indexedDB.open('mechanical-mastery-v2',2)
+    opening.onerror=()=>reject(opening.error)
+    opening.onsuccess=()=>{
+      const db=opening.result,tx=db.transaction('entries','readwrite')
+      const put=(part:string,value:unknown)=>{
+        const key='coursework:calc2:07:case-35a5d8723192-'+part
+        tx.objectStore('entries').put({path:'guest/'+key,record:{key,rev:'prior',at:2,value},pending:false})
+      }
+      const entries=['998.125 g','0.531732 m','0'],argument='Force through the center of mass.'
+      put('plan','Find the integrated moment.')
+      put('main3',{entries,argument,hints:[false,false,false],viewed:false,tries:1,
+        first:{entries,argument,guided:false,correct:3},last:entries})
+      tx.onerror=()=>reject(tx.error)
+      tx.oncomplete=()=>{db.close();resolve()}
+    }
+  }))
+  await p.goto(rail)
+  await expect(p.getByText('Your earlier edition')).toBeVisible()
+  await expect(p.getByRole('radio',{name:/Select an interior support/})).toBeChecked()
+  await expect(p.locator('#main-argument summary')).toContainText('3 of 3 correct without help')
+  await p.getByRole('link',{name:'Open revised problem'}).click()
+  await expect(correct(p)).not.toBeChecked()
+  await expect(first(p)).toHaveValue('')
+  await expect(p.getByLabel('Your plan (optional)')).toHaveValue('')
+  await expect(p.getByText(/seen this part in another edition/)).toBeVisible()
+  await first(p).fill('998.125 g')
+  await second(p).fill('0.531732 m')
+  await correct(p).check()
+  await button(p,'Check part A').click()
+  await expect(p.locator('#main-argument summary')).toContainText('3 of 3 correct with help')
+  await p.getByRole('link',{name:'Return to earlier work'}).click()
+  await expect(p.getByRole('radio',{name:/Select an interior support/})).toBeChecked()
+  await expect(p.getByLabel('Your plan (optional)')).toHaveValue('Find the integrated moment.')
+  await expect(p.locator('#main-argument summary')).toContainText('3 of 3 correct without help')
+  await p.goto('/courses/calc2')
+  const record=p.getByRole('region',{name:'Your coursework'})
+  await expect(record).toContainText('Extended problems · 1 part checked · 1 fully correct on the first try without help')
 })

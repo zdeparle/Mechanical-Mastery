@@ -15,11 +15,11 @@ export default {
     {title:'Decide what changes as demand grows',steps:[
         {text:'For positive demand D and allowable capacity R in the same units, define utilization U and a fractional margin M for the current case. State whether R already includes a prescribed reduction from a material test result.',math:String.raw`U=\frac{D}{R},\qquad M=\frac{R}{D}-1`},
         {text:'When all stresses scale with one applied load, the ratio R/D tells how much that load can be multiplied to hit the limit. A fixed bias B such as preload breaks this correspondence. If the variable load contributes V > 0 and both act in the same direction, solve for its scale directly.',math:String.raw`B+\lambda V=R\quad\Longrightarrow\quad\lambda=\frac{R-B}{V}`},
-        {text:'For opposing contributions, a larger variable load may first unload the part and then reverse the stress. Solve both signed inequalities and keep the admissible interval. At a contact that opens, rebuild the equilibrium model before extrapolating further.'},
+        {text:'For opposing contributions a growing load can first unload the part and then reverse the stress. For example, with stress 30 − 20λ MPa and a symmetric limit of ±50 MPa, solve −50 ≤ 30 − 20λ ≤ 50. Nonnegative λ up to 4 fits, and the stress reverses sign at λ = 1.5. At a contact that opens, rebuild the equilibrium model before extrapolating further.'},
       ]},
     {title:'Bounds and statistical spreads answer different questions',steps:[
         {text:'A bounded force and a bounded area give a conservative tensile stress from the largest force and smallest area, provided area stays positive. If the extremes depend on one shared variable, vary that variable once and preserve the relation between inputs.'},
-        {text:'For small measurement errors, propagate standard uncertainties through the local sensitivities. For a difference, two positive correlated errors can cancel. With standard uncertainties u and correlation ρ, the linear relation is exact.',math:String.raw`u^2(x-y)=u_x^2+u_y^2-2\rho u_xu_y`},
+        {text:'For small measurement errors, propagate standard uncertainties through the local sensitivities. In a difference, positively correlated errors can partly cancel. If two additive errors are identical, they cancel exactly even when both enter with negative values. With standard uncertainties u and correlation ρ, the linear relation is exact.',math:String.raw`u^2(x-y)=u_x^2+u_y^2-2\rho u_xu_y`},
         {text:'A standard uncertainty describes spread. A contractual limit may demand an interval that holds for every allowed assembly. Report which question your calculation answers and what evidence justifies the input model.'},
       ]},
   ],
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'The minimum section supports 90(60) = 5400 N at the allowable. The positive command can reach (5.4 − 1.8)/1.05 ≈ 3.429 kN.'},
         {text:'A subtractive command must leave 0.30 kN, so its limit is (1.8 − 0.30)/1.05 ≈ 1.429 kN. A common magnitude is governed by residual tension.'},
-        {text:'At variable bias, use the high value for overload and the low value for loss of tension. The new limits are about 3.286 and 1.286 kN. Round setpoints inward to the available control increment.'},
+        {text:'At variable bias, use the high value for overload and the low value for loss of tension. The exact limits are (5.4 − 1.95)/1.05 and (1.65 − 0.30)/1.05 kN. Both round upward at three decimals. If the command increment is 0.001 kN, round inward to 3.285 and 1.285 kN. Use the smaller bound for a symmetric command.'},
         {text:'Measure installed bias and actual force in both directions, including reversal transients. Confirm that the assumed tensile load path remains engaged and that the area used is the smallest net section.'},
       ]},
   readings:[

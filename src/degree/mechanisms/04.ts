@@ -11,7 +11,7 @@ export default {
         {text:'A disk cam turns through a rise angle β measured in radians. Let θ count from the start of rise, u = θ/β and h be the required lift. Choose a normalized function f from 0 to 1. During constant positive angular speed ω, the interval lasts β/ω.',math:String.raw`s=h f(u),\quad v=\frac{h\omega}{\beta}f'(u),\quad a=h\left(\frac{\omega}{\beta}\right)^2 f''(u),\quad j=h\left(\frac{\omega}{\beta}\right)^3 f'''(u)`},
         {text:'A dwell has constant position and zero velocity and acceleration. A rise joined directly to a dwell should be checked at both endpoints for the derivatives that need to match. A jump in velocity calls for an impulsive acceleration in the rigid model. An acceleration jump demands a sudden force change.'},
         {text:'A cycloidal rise joins dwells with zero velocity and acceleration at both ends. Its jerk is finite within the rise but changes abruptly at the dwell. A 3–4–5 polynomial is another possible law with matching displacement, velocity and acceleration endpoints.',math:String.raw`f_{\rm cyc}=u-\frac{\sin(2\pi u)}{2\pi},\qquad f_{345}=10u^3-15u^4+6u^5`},
-        {text:'For a return over its own interval use s = h[1 − f(u)]. Change all derivative signs accordingly. A variable-speed cam also contributes a term proportional to angular acceleration in the follower acceleration.'},
+        {text:'For a return over its own interval use s = h[1 − f(u)]. Change all derivative signs accordingly. With variable speed, apply the chain rule twice to get a = h[(ω/β)²f″(u) + (α/β)f′(u)], where α is the angular acceleration. Even at the point of zero f″ the second term may matter.'},
       ]},
     {title:'Measure the force-angle penalty',steps:[
         {text:'In the frame of the cam, the path of the roller center is the pitch curve. For a centered radial translating roller follower let R be the distance to its center at zero lift. This prime radius includes the roller radius. The pitch-curve radius varies as R + s.'},
@@ -21,7 +21,7 @@ export default {
       ]},
     {title:'Ask whether the cam needs to pull',steps:[
         {text:'Choose the outward lift direction as positive. Let a separate return device exert inward force P(s), including any axial weight component where appropriate. Neglect friction. The cam normal force N has axial projection N cos φ.',math:String.raw`N\cos\phi-P(s)=ma,\qquad N=\frac{ma+P(s)}{\cos\phi}`},
-        {text:'In an open cam with a single pushing surface and |φ| below 90°, the numerator must remain nonnegative. At zero force contact is marginal. A negative result requires a different restraint or a changed motion law.'},
+        {text:'In an open cam with a single pushing surface and |φ| below 90°, the numerator must remain nonnegative. At zero force contact is marginal. A negative result means that the assumed surface contact cannot produce the prescribed acceleration. The follower may separate. Recheck the speed, the return force and the motion law before treating any calculated negative force as a real load.'},
         {text:'Increasing speed leaves the geometric pressure-angle profile unchanged but increases acceleration as speed squared. Increasing R reduces pressure angle at a given θ. It leaves the sign of ma + P unchanged if the prescribed follower history and return law are unchanged.'},
       ]},
   ],
@@ -75,7 +75,7 @@ export default {
     deliverables:['Derive the normalized velocity and acceleration. Compute peak speed and the most negative acceleration.','Test pressure angle at half rise and across the entire interval. Use a derivative or a converged numerical search to locate the largest angle.','Check contact and determine a speed bound and a prime-radius change that address the two separate failures. List checks still needed before making a cam.'],
     review:[
         {text:'The derivatives are 1 − cos(2πu) and 2π sin(2πu). With β = 2π/3 the peak speed is 0.4297 m/s and the most negative acceleration is −19.337 m/s² at u = 0.75.'},
-        {text:'At half rise the angle is 23.785°. Maximizing f′/(R + hf) gives the interior condition f″(R + hf) = h(f′)². The peak is about 24.257° at u = 0.4525. Sampling only the midpoint would miss the limit.'},
+        {text:'At half rise the angle is 23.785°. Maximizing f′/(R + hf) gives the interior condition f″(R + hf) = h(f′)². At u = 0.45 the derivative of f′/(R + hf) is positive and at u = 0.46 it is negative. Bisect that interval and compare the root with the zero-slope endpoints and the rest of the rise. The peak is about 24.257° at u = 0.4525. Sampling only the midpoint would miss the limit.'},
         {text:'At u = 0.75 the required axial force is 10 − 0.60(19.337) = −1.60 N. The limiting speed is β√[10/(0.60 × 2π × 0.015)] = 27.85 rad/s. Use a lower speed for positive margin.'},
         {text:'Increasing the prime radius to 30 mm reduces the peak angle to about 21.22°. This change alone cannot restore contact at 30 rad/s. The return segment, curvature and roller offset, stresses and real follower dynamics still require evaluation.'},
       ]},

@@ -15,12 +15,12 @@ export default {
     {title:'Account for the time after the interrupt',steps:[
         {text:'A hardware event can latch a time even while the processor is busy. An interrupt requests service. A masked interval or higher-priority handler may delay the first instruction. A captured time and a software read of the current timer therefore answer different questions.'},
         {text:'Bound the response of a simple job from release to completion by adding its own worst-case execution, blocking from an indivisible section and every permitted higher-priority interruption. Include context overhead within the given terms.',math:String.raw`R_{\rm job}\le B+C+\sum_i N_i C_i`},
-        {text:'For periodic interference the number of arrivals may depend on this very response time. Increase the trial interval until the assumed counts cover it or a deadline is exceeded. Average utilization below 100 percent alone cannot establish a short deadline.'},
+        {text:'For periodic interference the number of arrivals may depend on this very response time. As a simple example with no prior work pending, suppose blocking and execution total 92 μs. One higher-priority task can arrive at release and every 100 μs thereafter, taking 12 μs each time. One arrival raises the bound to 104 μs and admits another arrival. Two give 116 μs, which finishes before a third can arrive. Average utilization below 100 percent alone cannot establish a short deadline.'},
       ]},
     {title:'Qualify a sampled switch',steps:[
         {text:'A bouncing switch can alternate between logic levels before settling. In a simple digital filter, increment a run count for each asserted sample and reset it on any deassertion. Declare the level qualified on the Nth consecutive asserted sample.'},
         {text:'If a clean transition arrives just before sampling, the Nth asserted sample occurs roughly N minus one intervals later. Just after sampling it can take almost N full intervals. A narrow pulse may never qualify.',math:String.raw`(N-1)T_s\le t_{\rm qualify}-t_{\rm edge}\le NT_s`},
-        {text:'This bound assumes regular samples and a stable level, with no further processing delay. Input synchronization, bounce and a delayed task can each add time. Record raw and qualified states separately for diagnosis.'},
+        {text:'This bound starts at a clean edge with the run counter at zero, regular samples and no further processing delay. If bounce has already produced consecutive high samples, the qualifier could assert sooner after the last physical edge. Input synchronization, bounce and a delayed task can each add time. Record raw and qualified states separately for diagnosis.'},
       ]},
   ],
   worked:[
@@ -78,7 +78,7 @@ for t, level in enumerate([0, 1, 0, 1, 1, 1, 1]):
     deliverables:['Select the timer register and bound job completion relative to the sample.','Bound recognition and reporting time for arbitrary edge phase and evaluate both the local period and end-to-end deadline.','Compare reducing qualification to three samples with retaining four and shortening the sample period to 0.45 ms. State the test needed before changing the filter.'],
     review:[
         {text:'At 2 MHz a 500 μs period needs 1,000 ticks and register 999. The worst job completes within 275 μs, before the next release.'},
-        {text:'Four stable samples may consume up to 2 ms before the final job begins. The 2.275 ms report bound exceeds the requirement by 0.075 ms. Timely individual jobs alone are insufficient.'},
+        {text:'Four stable samples may consume up to 2 ms before the final job begins. The 2.275 ms report bound exceeds the requirement by 0.075 ms. For an edge 0.010 ms after sampling, four highs arrive 0.490, 0.990, 1.490 and 1.990 ms later. If the last job takes 0.275 ms, the report arrives after 2.265 ms. Timely individual jobs alone are insufficient.'},
         {text:'Three samples at the original period give 1.775 ms. Four at 0.45 ms give 2.075 ms and require register 899. Check that the interference bound remains valid at the higher rate.'},
         {text:'Replay recorded bounce and narrow pulses at different phases. Either revision changes which disturbances can masquerade as a valid input.'},
       ]},

@@ -30,7 +30,7 @@ export default {
         {text:'The changes are +0.030 and +0.0075 mm. Their ratio is 4, so p = ln(4)/ln(2) = 2.'},
         {text:'The fine estimate needs an additional 0.0075/(4 − 1) = 0.0025 mm. Extrapolated displacement is 0.5200 mm.'},
         {text:'The result lies on the opposite side of a hypothetical 0.519 mm limit from the last mesh. Resolve the discrepancy with a further refinement and review of modeling uncertainties.'},
-        {text:'A second numerical sequence uses an order inferred from three displacements. Predict the updated extrapolate.',program:{source:String.raw`from math import log2
+        {text:'For a different fixture, the displacements in mm at successive halvings of mesh size are 0.250, 0.280 and 0.295. Predict the order and the limit before running the calculation.',program:{source:String.raw`from math import log2
 a, b, c = 0.25, 0.28, 0.295
 p = log2((a-b)/(b-c))
 limit = c + (c-b)/(2**p - 1)
@@ -39,7 +39,7 @@ print(round(p, 2), round(limit, 3))`,output:'1.0 0.31',explain:'Each successive 
     {title:'Investigate a growing local maximum',prompt:'A continuum model with a point force reports nearby stress maxima 80, 113 and 160 MPa as element size halves twice. A component 5 mm away gives 49.0, 50.0 and 50.2 MPa. What can be inferred?',
       steps:[
         {text:'The maximum increments increase from 33 to 47 MPa. They do not support extrapolation to a finite value with positive p under the assumed model.'},
-        {text:'At a fixed offset the increments instead fall from 1.0 to 0.2 MPa. The offset sequence suggests a local limit near 50.25 MPa if the trend persists.'},
+        {text:'At a fixed offset the increments instead fall from 1.0 to 0.2 MPa. At the offset the change ratio is 1.0/0.2 = 5. The estimated remaining increase is 0.2/(5 − 1) = 0.05 MPa, suggesting a limit near 50.25 MPa if the trend persists.'},
         {text:'The point force is a candidate singular idealization. Recover the resultant and obtain the actual force distribution or a defensible contact model before assessing local strength.'},
       ],check:'The offset trend is evidence about that particular location. It does not establish the admissibility of the actual loaded surface.'},
   ],
@@ -81,7 +81,7 @@ print(round(p, 2), round(limit, 3))`,output:'1.0 0.31',explain:'Each successive 
         {text:'Both windows give p = 2 for displacement and offset stress. Extrapolates are 0.800 mm and 84 MPa. The displacement approaches the limit without a demonstrated reserve.'},
         {text:'At h = 0.25 mm the assumed displacement law predicts 0.7996875 mm. Agreement at that point would support the discretization estimate while leaving input and model error unresolved.'},
         {text:'Peak increments are 43, 56 and 76 MPa, incompatible with the positive-order model of convergence to a finite value. The second-mesh pass cannot support the stress claim.'},
-        {text:'Represent the physical support footprint, contact and actual edge geometry. Verify force transfer, refine around the revised feature and compare uncertainty in displacement with the allowed reserve before declaring compliance.'},
+        {text:'Represent the physical support footprint, contact and actual edge geometry. Verify force transfer and refine around the revised feature. For an inclusive limit, use a predeclared rule such as requiring the displacement estimate plus a justified upper allowance for all remaining errors to be at most 0.800 mm. At the current extrapolate any positive allowance leaves the claim unresolved.'},
       ]},
   readings:[
     {title:'NASA Glenn Research Center, spatial convergence',url:'https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html',lookFor:'Identify the assumptions required by the observed-order and extrapolation formulas.'},

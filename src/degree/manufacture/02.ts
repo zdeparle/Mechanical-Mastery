@@ -20,7 +20,7 @@ export default {
     {title:'Budget material twice',steps:[
         {text:'The pattern may be larger than the final part to compensate for contraction after solidification. If a length contracts by fraction s of the hot length, invert the retained fraction to estimate the required hot dimension. Include finishing stock in the cold target.',math:String.raw`L_{\rm hot}=\frac{L_{\rm cold}}{1-s}`},
         {text:'Define the casting yield as the cleaned casting mass divided by the mass poured into the mold. Gates, runners and feeders lower that yield even if the foundry remelts them. Rejects and finish machining change the shipped mass again.'},
-        {text:'If the usable feed fraction is f, only f times the feeder volume can compensate a given volume deficit. A time margin and a volume margin are separate conditions. Neither can open a frozen neck.'},
+        {text:'If the usable feed fraction is f, only f times the feeder volume can compensate a given volume deficit. If the last junction freezes at time t, compare three independent requirements. The usable liquid must cover the deficit, the feeder must remain liquid through its specified time margin, and a connected route must remain open through t. A large reservoir cannot feed through a frozen neck.'},
       ]},
   ],
   worked:[
@@ -75,8 +75,8 @@ export default {
     review:[
         {text:'The coupon gives B of 200 seconds per square centimeter. The junction has modulus 1.20 cm and freezes in 288 s.'},
         {text:'Both reservoirs exceed the required 345.6 s. A freezes in 450 s and B in 392 s. Usable volumes are 27 and 20 cm³ against 18 cm³ required.'},
-        {text:'Only B has a measured path through minute 4.8. A closes 38 s early even though its time and volume reserves look more generous.'},
-        {text:'Record cooling histories at the junction and neck across repeat pours, then compare sections for residual shrinkage. A slower junction or earlier seal can overturn a single successful trial.'},
+        {text:'The measured closure at 315 s for B leaves 27 s beyond the predicted junction freeze at 288 s. The 345.6 s minimum applies to the reservoir, so the neck does not have to stay open that long. A closes 38 s early even though its time and volume reserves look more generous.'},
+        {text:'Record cooling histories at the junction and neck across repeat pours, then compare sections for residual shrinkage. A junction still partly liquid at 315 s with B’s neck already sealed would contradict the predicted ordering. Check the two temperature records against the measured freezing interval for the alloy.'},
       ]},
   readings:[
     {title:'MIT 2.008, metal casting',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec21_pdf/',lookFor:'Identify which mold features guide liquid during casting and which supply metal during contraction.'},

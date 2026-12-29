@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Use cylindrical distance from the bore. At each admissible radius find the upper and lower heights left inside the sphere.',
       solution:[
+        {text:'The bore removes the axis and everything within 1 cm of it, including both polar caps. At fixed radius the sphere sets both remaining heights. The bore sets a lower radial limit, independent of angle.',math:String.raw`r\ge1,\qquad z^2\le5-r^2,\qquad 5-r^2\ge0`},
         {text:'The radial interval starts at the bore and ends at the sphere’s equator. At radius r the height is twice the positive square root.',math:String.raw`V=\int_0^{2\pi}\int_1^{\sqrt5}\int_{-\sqrt{5-r^2}}^{\sqrt{5-r^2}}r\,dz\,dr\,d\theta`},
         {text:'With u = 5 − r² the radial integral reduces to a square root.',math:String.raw`V=4\pi\int_1^{\sqrt5} r\sqrt{5-r^2}\,dr=2\pi\int_0^4\sqrt u\,du=\frac{32\pi}3\ \mathrm{cm^3}`},
       ],
@@ -49,6 +50,7 @@ export default {
       hint:'Check the dot product and the lengths of the two directions. Orthogonal components add in squared magnitude.',
       solution:[
         {text:'Both direction vectors have length 3 and their dot product is zero. The signed scalar readings are therefore independent orthogonal components.',math:String.raw`F_a=(10-10+4)/3=4/3,\qquad F_b=(20-5-4)/3=11/3`},
+        {text:'The leftover vector is perpendicular to both measured directions. Decompose the force into three mutually perpendicular vectors, so their squared lengths add even when one signed reading is negative.',math:String.raw`\mathbf F=F_a\hat a+F_b\hat b+\mathbf F_\perp,\qquad |\mathbf F|^2=F_a^2+F_b^2+|\mathbf F_\perp|^2`},
         {text:'Subtract both squared readings from the squared force magnitude.',math:String.raw`|\mathbf F_\perp|=\sqrt{129-(4/3)^2-(11/3)^2}=\frac{32}3\ \mathrm N`},
       ],
       check:'The unit vector (−2, 2, −1)/3 is perpendicular to both axes. Its force reading has magnitude 32/3 N.',
@@ -65,6 +67,7 @@ export default {
       hint:'Find both the squared perpendicular radius from the z axis and the arc length per unit t.',
       solution:[
         {text:'The z coordinate lengthens the wire even though it does not enter its distance from the axis.',math:String.raw`r_\perp^2=x^2+y^2=5t^2,\qquad ds=\sqrt{1+4+4}\,dt=3\,dt`},
+        {text:'The density is specified per meter of actual wire. A parameter step dt spans three times that much arc length numerically. Multiply by the density to get a mass element before applying the lever arm.',math:String.raw`dm=\lambda(t)\,ds=6(1+t)\,dt\quad(\mathrm{kg})`},
         {text:'Multiply radius squared by the local mass element.',math:String.raw`I_z=\int_0^1 5t^2\,2(1+t)\,3\,dt=30\left(\frac13+\frac14\right)=17.5\ \mathrm{kg\,m^2}`},
       ],
       check:'The wire mass is 9 kg and its greatest squared radius is 5 m². An inertia of 17.5 kg·m² falls below the 45 kg·m² endpoint bound.',
@@ -98,6 +101,7 @@ export default {
       ],
       hint:'Use the flux form of the planar integral theorem. The remaining integrand is linear, so its area average occurs at the triangle’s centroid.',
       solution:[
+        {text:'Use the flux form of Green’s theorem because the field is dotted with the outward normal. It adds the derivatives along the corresponding coordinate axes. The circulation form would differentiate across axes instead.',math:String.raw`\oint_{\partial D}\mathbf F\cdot\hat n\,ds=\iint_D(\partial_xF_x+\partial_yF_y)\,dA`},
         {text:'The field is smooth on the full triangle. The two nonpolynomial terms drop out of the divergence.',math:String.raw`\nabla\cdot\mathbf F=4x+x=5x`},
         {text:'The triangle has area 3 and centroid coordinate x = 2. Integrate its first moment.',math:String.raw`\Phi=5\iint_D x\,dA=5(3)\frac{1+4+1}{3}=30`},
       ],
@@ -204,7 +208,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A moving point lies on both smooth surfaces shown and currently passes through (1, 1, 1). Its x coordinate increases at 0.300 units per second. Determine the signed rate of change of its z coordinate. Use the two constraints simultaneously.',
+      prompt:'A moving point lies on both smooth surfaces shown and currently passes through (1, 1, 1). The coordinates are dimensionless and x increases at 0.300 per second. Determine the signed rate of change of its z coordinate. Use the two constraints simultaneously.',
       math:String.raw`x^2+y^2+z^2=3,\qquad 2x-y+3z=4`,
       label:'Signed z rate', unit:'1/s', value:-0.225, abs:0.0003,
       slips:[
@@ -213,6 +217,7 @@ export default {
       ],
       hint:'The velocity is orthogonal to both gradients. Write the two dot products using the given x component.',
       solution:[
+        {text:'On either surface the constraint value is constant in time. The velocity must be perpendicular to both surface gradients. Use the same rate vector in both equations.',math:String.raw`(2x,2y,2z)\cdot\dot{\mathbf r}=0,\qquad(2,-1,3)\cdot\dot{\mathbf r}=0`},
         {text:'Differentiate the equations in time at the specified point.',math:String.raw`0.300+\dot y+\dot z=0,\qquad 0.600-\dot y+3\dot z=0`},
         {text:'Add the equations to remove the y rate.',math:String.raw`4\dot z=-0.900\quad\Rightarrow\quad\dot z=-0.225\ \mathrm{s^{-1}}`},
       ],
@@ -230,6 +235,7 @@ export default {
       hint:'Substitute x and y into the exponent first. Match the area scale to the direction of the given map.',
       solution:[
         {text:'The affine shift cancels in the exponent. The linear part controls the area change.',math:String.raw`3x+y-1=7u,\qquad \left|\frac{\partial(x,y)}{\partial(u,v)}\right|=|2(3)-(-1)(1)|=7`},
+        {text:'A small rectangle in the parameter triangle maps to a parallelogram spanned by (2, 1) and (−1, 3) times the side lengths. Its area is seven times larger. Keep the original triangle for the new bounds.',math:String.raw`I=\int_0^1\int_0^{1-u}7e^u\,dv\,du`},
         {text:'At fixed u the v interval has length 1 − u. Integrate by parts or differentiate the indicated antiderivative.',math:String.raw`I=7\int_0^1(1-u)e^u\,du=7[(2-u)e^u]_0^1=7(e-2)`},
       ],
       check:'The physical triangle has area 7/2. The mean field is 2(e − 2), between the endpoint field values 1 and e.',
@@ -245,6 +251,7 @@ export default {
       ],
       hint:'Integrate the first component with respect to x. Determine the remaining function of y and z by matching the other components.',
       solution:[
+        {text:'Build a potential by integrating the first component with respect to x. The integration constant may depend on both remaining coordinates. Differentiate the result in those two directions to identify that function.',math:String.raw`\phi(x,y,z)=\int(1/x+ye^{xy})\,dx=\ln x+e^{xy}+g(y,z)`},
         {text:'For x positive the logarithm is single-valued. The x integration supplies ln x + exp(xy), leaving a function g.',math:String.raw`g_y=2z,\quad g_z=2y+z\quad\Rightarrow\quad \phi=\ln x+e^{xy}+2yz+z^2/2`},
         {text:'The field equals the gradient of this potential. Subtract endpoint values.',math:String.raw`\int_A^B\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)=\ln2+2+3\ln2+9/2-1=\tfrac{11}2+4\ln2`},
       ],
@@ -327,6 +334,7 @@ export default {
       ],
       hint:'Find the curl. Use an upward area vector from two triangle edges, remembering that a triangle is half a parallelogram.',
       solution:[
+        {text:'Walk from the positive x intercept to the y intercept and then to the z intercept. Viewed from above, the projected triangle runs counterclockwise. This fixes the edge order for the cross product.',math:String.raw`A=(6,0,0),\quad B=(0,3,0),\quad C=(0,0,2),\quad \mathbf A=\tfrac12(B-A)\times(C-A)`},
         {text:'The curl is constant, so its flux depends only on the oriented area vector. The plane intercepts are 6, 3 and 2.',math:String.raw`\nabla\times\mathbf F=(2,1,1),\quad \mathbf A=\tfrac12(-6,3,0)\times(-6,0,2)=(3,6,9)`},
         {text:'Stokes’ theorem converts the rim integral to the curl dotted with the upward area vector.',math:String.raw`\oint_C \mathbf F\cdot d\mathbf r=(2,1,1)\cdot(3,6,9)=21`},
       ],

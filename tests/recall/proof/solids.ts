@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:12000/(2*Math.PI*4**2), slip:12000/(Math.PI*4**2), pick:0,
+    reason:"Take d=2. The first resisting area is π and the second is π/2. Under equal load the second nominal stress doubles."},
+  {answer:25e3*360e-6, slip:25e3*.3*(-.0012), pick:1,
+    reason:"For equal transverse stresses, zero lateral strain is compatible with σt=νσaxial/(1−ν) even for positive ν. The constrained observation alone cannot determine ν."},
+  {answer:-75*(.42-.18), slip:-75*.42, pick:2,
+    reason:"The free solution contracts and satisfies unilateral nonpenetration. A closed-contact solution needs a tensile reaction, excluded by the model."},
+  {answer:30*((32+30*.2)/80-.2), slip:32*(30/80), pick:0,
+    reason:"The unilateral extension max(0,.3−.5) equals zero. Vertical equilibrium therefore reduces to T₁=P."},
+  {answer:1000*(.3/(900/60)-.4/(1600/40)), slip:1000*(.3*60/900+.4*40/1600), pick:1,
+    reason:"Unit lengths and rigidity with torques ±1 give twists ±1 and energies 1/2 each. Their sum has zero angle and positive stored energy."},
+  {answer:(70*300*4+210*100*14)/(70*300+210*100), slip:(300*4+100*14)/400, pick:2,
+    reason:"Taking centroid heights ±h and positive weights EuA>ElA gives a positive weighted height h(Eu−El)/(Eu+El). It lies above the interface and below the upper centroid."},
+  {answer:180*100/(2*4), slip:180*25, pick:0,
+    reason:"On a fixed length L the transferred force qL is unchanged and count L/p doubles, forcing the average share to halve."},
+  {answer:1000*integral(x=>(-1+5*x)/50,0,.8), slip:1000*3*.8/50, pick:1,
+    reason:"At κ=L=1 the slope triangle has height one and base two, with zero terminal slope and rise one. General scaling multiplies the rise by κL²."},
+  {answer:3*5/(1+.4*5), slip:3/.4, pick:2,
+    reason:"The derivative of dk/(1+fk) with respect to k is d/(1+fk)², positive for d>0. Its asymptote is d/f."},
+  {answer:(Math.max(0,-110,-50)-Math.min(0,-110,-50))/2, slip:(-50+110)/2, pick:0,
+    reason:"The three candidate differences are 70, 30 and 40 MPa. Their half-ranges are ordered the same way."},
+  {answer:2*290-160+40, slip:290-(160-40)/2, pick:1,
+    reason:"Under equal diagonal tensor entries a, the +45° direction has strain a+εxy. A reading below a implies εxy<0 and γ=2εxy<0."},
+  {answer:(.8*Math.PI*90**2*.75)/(2*Math.PI*90*1.5), slip:.8*90/(2*1.5), pick:2,
+    reason:"A circumferential membrane force pr per unit length balances lateral pressure. A transverse cut needs only the tie forces by hypothesis. Poisson strain alone does not add an axial force."},
+  {answer:Math.sqrt(1.5*((110-50)**2+(50-50)**2+(-10-50)**2)), slip:110-(-10), pick:0,
+    reason:"The deviatoric tensor σ−trace(σ)I/3 is invariant under −25I. For the nonhydrostatic example (10,0,0) the old and new equivalent stresses are both 10."},
+  {answer:Math.min(1350*(Math.PI/1.5)**2,2000*(Math.PI/2)**2)/1000, slip:1350*(Math.PI/1.5)**2/1000, pick:1,
+    reason:"The first-mode squared wavenumber of B is a quarter that of A. Multiplying by its fourfold EI gives equal products."},
+] satisfies Proof[]

@@ -1,5 +1,7 @@
 import katex from 'katex'
 import type {Entry} from '../src/degree/entry/types'
+import type {Guide} from '../src/degree/writing/record'
+import {recallSets} from '../src/degree/returns'
 import {entryPath} from '../src/degree/entry/record'
 import {courses,findCourse,terms,href,type Course} from '../src/degree/catalog'
 import type {Investigation,InvestigationEntry} from '../src/degree/labs/types'
@@ -25,6 +27,7 @@ export function CatalogReading(){
     <p>Start with <a href={href('calc2','01')}>Calculus II</a> and <a href={href('physics1','01')}>Physics I</a>. Read a derivation,
       work through the examples on paper and use the assignments to test the model.</p>
     <a href={scanner}>Senior design notebook</a>
+    <a href="/courses/recall">Practice from memory</a>
     {terms.map((title,i)=><section key={title} className="stack head-rule">
       <p className="mini">Term {i+1}</p><h2>{title}</h2>
       {courses.filter(c=>c.term===i+1).map(c=>{
@@ -77,7 +80,7 @@ function Steps({rows}:{rows:Step[]}){
   </div>)}</div>
 }
 
-export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:WeekEntry}){
+export function WeekReading({course,unit:w,next,guide}:{course:Course,unit:Week,next?:WeekEntry,guide?:Guide}){
   return <article className="flow degree static-course">
     <header className="stack">
       <a href={href(course.id)}>{course.title}</a><p className="mini">Term {course.term} / Week {w.id}</p>
@@ -122,7 +125,17 @@ export function WeekReading({course,unit:w,next}:{course:Course,unit:Week,next?:
         <details><summary>Scanner requirements R1–R7</summary><Requirements/></details>
         <a href={fromLesson(course.id,w.id)}>Senior design notebook</a>
       </>}
-      <details><summary>Review the assignment</summary><Steps rows={w.assignment.review}/></details>
+      <details><summary>Review the assignment</summary><Steps rows={w.assignment.review}/>
+        {guide&&<>
+          <h3>Find the flaw</h3>
+          <p>Which step would you question in this sample answer?</p>
+          <blockquote>{guide.excerpt}</blockquote>
+          <details><summary>Compare your diagnosis</summary><p>{guide.diagnosis}</p><p>{guide.revision}</p></details>
+          <h3>Check your evidence</h3>
+          <p>Underline the line that supports each point. Revise any claim you cannot justify.</p>
+          <ol>{guide.criteria.map(s=><li key={s}>{s}</li>)}</ol>
+        </>}
+      </details>
     </section>
     <section id="readings" className="stack head-rule">
       <h2>Further reading</h2>
@@ -321,4 +334,29 @@ export function ReadinessReading({course,entries}:{course:Course,entries:Entry[]
     <p id="review">A short check can miss gaps. Revisit any uncertain or missed skills with a fresh problem after a few days.</p>
     <a href={href(course.id,'01')}>Open week 1</a>
   </article>
+}
+
+export function RecallReading(){
+  return <>
+    <a href="/courses">Undergraduate coursework</a>
+    <h1>Practice from memory</h1>
+    <p>With JavaScript on, this page schedules new problems from the lessons you’ve tried. For a paper session, pick one starting problem below and leave two blank pages in your notebook.</p>
+    <section className="stack head-rule">
+      <h2>Plan a short review</h2>
+      <ol>
+        <li>Work through the starting problem. Write the question number and date on your first blank page.</li>
+        <li>The next day, cover the text. Reconstruct the model from the givens, including units, sign convention and one limiting case. Then check your answer.</li>
+        <li>If a step needed help, try again tomorrow. Otherwise set a date a week later. Choose a problem from a different setting, explain why the same method works and say what would make it fail.</li>
+      </ol>
+      <p>Record what you could do before looking back. Mark steps that needed a hint so you can focus on those next time.</p>
+    </section>
+    <section className="stack head-rule"><h2>Starting problems</h2>
+      {recallSets.map(({course,items})=><details key={course}>
+        <summary>{findCourse(course)!.title}</summary>
+        <ol>{items.map(t=><li key={t.week}>
+          <a href={href(course,t.week)+'#problem-'+t.anchor}>Week {Number(t.week)} · Problem {t.anchor}</a>
+        </li>)}</ol>
+      </details>)}
+    </section>
+  </>
 }

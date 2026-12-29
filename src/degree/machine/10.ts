@@ -24,13 +24,13 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Compare two ratios for a translating stage',prompt:'An 8 kg carriage follows a 25 mm drum at 2 m/s². The drum has inertia 0.001 kg·m², rotor inertia is 0.0002 kg·m² and guide resistance is 12 N. Compare ideal reductions 3 and 6 during acceleration.',
+    {title:'Compare two ratios for a translating stage',prompt:'A horizontal 8 kg carriage accelerates at 2 m/s² without slip on a drum of radius 25 mm. The drum has inertia 0.001 kg·m², rotor inertia is 0.0002 kg·m² and guide resistance is 12 N. Compare the motor torques for ideal reductions of 3 and 6 during acceleration. At a carriage speed of 1 m/s, which ratio needs more mechanical power?',
       steps:[
         {text:'The translating load contributes 8(0.025²) = 0.005 kg·m² at the drum. Total output inertia is 0.006 kg·m². Output acceleration is 2/0.025 = 80 rad/s².'},
         {text:'Output torque is 0.006(80) + 12(0.025) = 0.78 N·m. Motor torque is 0.016g + 0.78/g.'},
         {text:'At g = 3 the demand is 0.308 N·m. At g = 6 it is 0.226 N·m. The larger ratio doubles motor speed at the same carriage speed.'},
       ],check:'At a carriage speed of 1 m/s the two motor powers are 36.96 and 54.24 W. The extra power accelerates the faster rotor.'},
-    {title:'Include a stationary hold',prompt:'A motor delivers +2 N·m for 0.2 s, −1 N·m for 0.2 s and +0.5 N·m for 0.6 s while stationary. Estimate RMS torque over the repeated cycle.',
+    {title:'Include a stationary hold',prompt:'A motor delivers +2 N·m for 0.2 s and −1 N·m for 0.2 s while moving. It then holds position with +0.5 N·m for 0.6 s. Estimate RMS torque over the repeated cycle.',
       steps:[
         {text:'Squared torque contributions integrated over each segment are 0.80, 0.20 and 0.15 in squared torque times seconds.'},
         {text:'The cycle lasts 1.0 s. RMS torque is √1.15 ≈ 1.072 N·m.'},
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'For ratios 2, 4 and 8 the accelerating torques are 2.56, 1.52 and 1.24 N·m. Cruise torques are 0.40, 0.20 and 0.10 N·m. Braking torques are −1.76, −1.12 and −1.04 N·m. Rest contributes zero.'},
         {text:'Peak speeds are 50, 100 and 200 rad/s. RMS demands are about 1.566, 0.949 and 0.811 N·m. Ratio 4 alone clears the motor limits.'},
-        {text:'Peak motoring powers are 128, 152 and 248 W. Peak returning magnitudes are 88, 112 and 208 W. Motor speed decreases linearly through braking, so the returned energies are 11, 14 and 26 J.'},
+        {text:'Peak motoring powers are 128, 152 and 248 W. Peak returning magnitudes are 88, 112 and 208 W. Braking torque is constant and motor speed falls linearly to zero in 0.25 s. The triangular return pulse at ratio 4 has area 112(0.25)/2 = 14 J. Ratios 2 and 8 return 11 and 26 J respectively.'},
         {text:'At ratio 4 the energy fits the specified drive limit but peak return exceeds it. No listed pairing satisfies the entire brief. A revised brake trajectory or absorption path requires a fresh cycle check.'},
       ]},
   readings:[

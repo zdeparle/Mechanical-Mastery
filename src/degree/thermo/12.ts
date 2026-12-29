@@ -14,11 +14,11 @@ export default {
     s('Let the piston move during heat addition',
       t('The ideal Diesel cycle adds heat at constant pressure. Define cutoff ratio rc = v₃/v₂. At fixed pressure T₃/T₂ = rc. Expansion back to the original volume now spans v₄/v₃ = r/rc.'),
       t('Calculate compression and expansion temperatures using their different volume ratios. Heat input is cp(T₃ − T₂) while rejection is cv(T₄ − T₁). Combining them gives',String.raw`\eta_D=1-\frac{1}{r^{k-1}}\frac{r_c^k-1}{k(r_c-1)}`),
-      t('For rc greater than one and k greater than one, the last factor exceeds one. At equal r the ideal Diesel efficiency is below the ideal Otto value. Real engines may operate at very different compression ratios. The comparison alone cannot rank their fuel use.')),
+      t('For the usual cycle 1 < rc < r, so expansion to v₁ remains possible. With k > 1 the slope of xᵏ increases beyond x = 1, where it equals k. Hence the secant slope from 1 to rc is larger than k and the last factor exceeds one. At equal r the ideal Diesel efficiency is below the ideal Otto value. Real engines may operate at very different compression ratios. The comparison alone cannot rank their fuel use.')),
     s('Count compressor work in a gas turbine',
       t('For an ideal Brayton cycle, compression and expansion are isentropic. Heat enters and leaves at two constant pressures. With no pressure loss the compressor and turbine have matching pressure ratios rp = p₂/p₁ = p₃/p₄.'),
       t('Put a = rp raised to (k − 1)/k. Then T₂ = aT₁ and T₄ = T₃/a. The specific work available after driving the compressor is the difference of two large quantities.',String.raw`\eta_B=1-\frac{1}{a},\qquad \frac{w_{\rm net}}{c_p}=T_3(1-1/a)-T_1(a-1)`),
-      t('At fixed T₁ and T₃, differentiate the work expression with respect to a. The slope T₃/a² − T₁ vanishes at a = √(T₃/T₁). The second derivative is negative. Efficiency increases with a throughout the feasible heat-addition range, even after net work peaks.'))
+      t('At fixed T₁ and T₃, differentiate the work expression with respect to a. The slope T₃/a² − T₁ vanishes at a = √(T₃/T₁). The second derivative is negative. Positive heat addition and compression require 1 < a < T₃/T₁. Within that interval efficiency increases with a even after net work peaks. As a approaches its upper bound the heat added and net work both approach zero. At that endpoint their ratio is undefined.'))
   ],
   worked:[
     ex('Recover the Otto states','Take T₁ = 300 K, r = 8, k = 1.4 and T₃ = 1800 K. Estimate T₂, T₄ and thermal efficiency.',[
@@ -45,7 +45,7 @@ export default {
       ['Efficiency rises and net specific work falls.','The efficiency and work expressions have different slopes beyond the maximum.'],['Efficiency and net work both rise.','The heat input per kilogram can decrease.'],['Both immediately become zero.','The maximum-work point lies inside the feasible range.']],0,'Differentiate each expression with respect to the temperature ratio a.',[
       t('The efficiency slope is 1/a². The work slope divided by cp is T₃/a² − T₁, which has become negative.')],
       'Efficiency is a ratio. Net work also depends on the heat input.'),
-    num('A Brayton model has compressor temperatures 300 and 520 K and turbine temperatures 1250 and 750 K. Take constant cp = 1.005 kJ/(kg·K). Find net specific work delivered by the shaft pair with adiabatic components and negligible port kinetic energy.','Net specific work','kJ/kg',281.4,.05,'Subtract the compression rise from the expansion drop.',[
+    num('A Brayton plant has measured compressor temperatures 300 and 520 K and turbine temperatures 1250 and 750 K, each pair in inlet-to-outlet order. Use constant cp = 1.005 kJ/(kg·K), steady adiabatic components and negligible changes in port speed and elevation. Find net specific work delivered by the shaft pair.','Net specific work','kJ/kg',281.4,.05,'Subtract the compression rise from the expansion drop.',[
       t('The net temperature difference is 500 − 220 = 280 K. Multiplication by cp gives 281.4 kJ/kg.')],
       'The turbine alone would deliver 502.5 kJ/kg.',[[502.5,'Reserve part of the turbine work for the compressor.']])
   ],
@@ -53,6 +53,6 @@ export default {
     ['Recover the required pressure ratios for each choice.','Find T₂, T₄, heat input, net power and efficiency for each.','Select a setting for maximum power and another for minimum heat per unit work. Explain why the equipment limits still matter.'],
     [t('Invert the isentropic relation to obtain rp = a^3.5. The two pressure ratios are 11.31 and 46.77.'),
      t('At a = 2, T₂ = T₄ = 600 K. Heat input is 600 kJ/kg, or 1200 kW. Net power is 600 kW at 50% efficiency. At a = 3, T₂ = 900 K and T₄ = 400 K. Heat input is 300 kJ/kg, or 600 kW. Net power is 400 kW at 66.7% efficiency.'),
-     t('Choose a = 2 for power. It equals √(1200/300). The larger ratio needs less heat per unit work in this ideal comparison. Check compressor staging, pressure capability and real efficiencies before claiming either operating point is attainable.')]),
+     t('Choose a = 2 for power. It equals √(1200/300). Among these two settings, a = 3 needs 600/400 = 1.50 kJ of heat per kJ of work, compared with 1200/600 = 2.00 at a = 2. It cannot supply the 600 kW available at a = 2 under the stated flow limit. Check compressor staging, pressure capability and real efficiencies before claiming either operating point is attainable.')]),
   readings:[reading("MIT Unified Engineering · The internal combustion engine","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node26.html",'Follow the equal compression and expansion ratios through both isentropic legs.'),reading("Purdue ME 200 · Air-standard Diesel cycle","https://engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec37_Reading_Wassgren.pdf",'Identify the two volumes that define cutoff.'),reading("MIT Unified Engineering · Brayton cycle","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html",'Derive the temperature at maximum net work for fixed minimum and maximum temperatures.')]
 } satisfies Week

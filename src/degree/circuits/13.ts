@@ -17,7 +17,7 @@ export default {
       t('Resolution counts bins. Accuracy additionally depends on reference drift, noise, offset, nonlinearity and whether the acquisition circuit settled. Use the actual transition convention when working from a converter data sheet.')),
     s('Ask what can produce the same sequence',
       t('Sampling a cosine at t = n/fs gives the same values when the frequency changes by any integer multiple of fs. A cosine at fs − f also produces the same zero-phase samples as one at f. For a real tone, fold its frequency into the interval from zero to fs/2.',String.raw`f_{\rm alias}=\min_{k\in\mathbb{Z}}|f-k f_s|`),
-      t('For a strictly band-limited low-pass waveform choose fs greater than twice the highest retained frequency. Signals exactly at half the sample rate can vanish at particular phases. A physical filter needs space to transition from the useful band to the frequencies that must be suppressed.'),
+      t('For a strictly band-limited low-pass waveform choose fs greater than twice the highest retained frequency. For example, a sine at fs/2 sampled from its rising zero crossing gives sin(πn) = 0 at every integer n. Starting a quarter period later would instead produce alternating extreme values. A physical filter needs space to transition from the useful band to the frequencies that must be suppressed.'),
       t('An analog antialias filter acts before sampling. Once interference folds onto a real vibration in the same band, an ordinary digital filter cannot separate the two from those samples alone. Repeat the measurement with a different sampling rate and a controlled analog bandwidth to test an alias hypothesis.'))
   ],
   worked:[
@@ -27,7 +27,7 @@ export default {
       'A lost guarantee means the result is uncertain. A wrong bit is possible.'),
     ex('Report an interval','A 10-bit converter with a 4.096 V reference uses the lower-edge convention. Its input is 1.235 V. Find the code and the midpoint estimate.',[
       t('Bin width is 4.096/1024 = 4 mV. The ratio 1.235/0.004 is 308.75, so the code is 308.'),
-      t('The interval runs from 1.232 V inclusive to 1.236 V exclusive. Its midpoint is 1.234 V.')],
+      t('The interval runs from 1.232 V inclusive to 1.236 V exclusive. At exactly 1.236 V the index becomes 309. Its midpoint is 1.234 V.')],
       'The actual input differs from the estimate by 1 mV, within half a bin.'),
     ex('Move the sampling clock','A sensor signal contains a 960 Hz sinusoid. Compare sample rates of 1000 and 1200 samples per second without input filtering.',[
       t('With the first clock, 960 Hz lies 40 Hz below 1000 Hz. Its in-band alias is 40 Hz.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Investigate a false shaft order','A stationary test fixture reports a 120 Hz line when sampled at 1000 samples/s and a 320 Hz line at 1200 samples/s. Suspect one unchanged interference tone between 600 and 1000 Hz. The intended vibration band extends to 150 Hz. A proposed first-order analog low-pass filter has a 200 Hz corner. The requirement is amplitude ratio ≥ 0.95 at 150 Hz and ≤ 0.05 at the suspected interference frequency.',
     ['Find a tone consistent with both records and the stated frequency interval.','Evaluate both filter limits with the single-pole magnitude law.','Explain what extra data would support a different filter choice.'],
     [t('In the suspected range the first record gives 1000 − 120 = 880 Hz. The other gives 1200 − 320 = 880 Hz. A real steady 120 Hz input alone cannot account for both peaks.'),
-     t('The gain is 1/√(1 + (f/200)²). It is 0.80 at 150 Hz and approximately 0.222 at 880 Hz. Both specifications fail.'),
+     t('The gain is 1/√(1 + (f/200)²). It is 0.80 at 150 Hz and approximately 0.222 at 880 Hz. Both specifications fail. Even changing the corner cannot repair this one-pole design. The 150 Hz passband needs fc ≥ 150/√(1/0.95² − 1) ≈ 456.4 Hz. Rejection at 880 Hz needs fc ≤ 880/√(1/0.05² − 1) ≈ 44.1 Hz.'),
      t('Specify attenuation across every band that can alias into the measurement, together with phase tolerance, source impedance and signal amplitude. A higher-order filter or a faster acquisition stage with filtered decimation may work. Verify with known tones before interpreting the recorded peaks.')]),
   readings:[reading("MIT 6.002 · The digital abstraction","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l4/",'Separate the voltages a driver guarantees from those a receiver interprets.'),reading("Analog Devices · Analog-to-digital conversion","https://wiki.analog.com/university/courses/electronics/text/chapter-20",'Identify the transition rule and code range before converting readings.'),reading("Analog Devices · What the Nyquist criterion means","https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",'Compare spectra before and after sampling.'),reading("Analog Devices · Antialiasing filters","https://www.analog.com/en/resources/faqs/FAQ_antialiasing_filter.html",'Place interference rejection upstream of the first sampler.')]
 } satisfies Week

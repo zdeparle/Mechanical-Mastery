@@ -8,14 +8,14 @@ export default {
   workshop:'07-01',
   sections:[
     {title:'Replace one inertia with a linear map',steps:[
-        {text:'For a rigid body, the velocity of a particle relative to the mass center G is ω × r, with r measured from G. The particle contributes r × (ω × r) times its mass to angular momentum about G. Integrating gives the inertia tensor.',math:String.raw`\mathbf H_G=\mathbf I_G\boldsymbol\omega,\qquad \mathbf I_G=\int\left[(\mathbf r\cdot\mathbf r)\mathbf 1-\mathbf r\mathbf r^{\mathsf T}\right]dm`},
+        {text:'For a rigid body, the velocity of a particle relative to the mass center G is ω × r, with r measured from G. The particle contributes r × (ω × r) times its mass to angular momentum about G. Use r × (ω × r) = (r·r)ω − (r·ω)r. The expression is linear in ω. Integrating its coefficients over the body gives the inertia tensor, with 1 denoting the identity matrix.',math:String.raw`\mathbf H_G=\mathbf I_G\boldsymbol\omega,\qquad \mathbf I_G=\int\left[(\mathbf r\cdot\mathbf r)\mathbf 1-\mathbf r\mathbf r^{\mathsf T}\right]dm`},
         {text:'The diagonal xx entry is the integral of y² + z² over mass. The xy entry is the negative integral of xy under this matrix convention. The symmetric tensor has an orthogonal basis of principal axes that makes the matrix diagonal.'},
         {text:'In body-fixed principal axes the momentum components are I₁ω₁, I₂ω₂ and I₃ω₃. Unless the active inertias are equal or the body spins about one principal direction, angular momentum and angular velocity need not point the same way.',math:String.raw`K_{\rm rot}=\tfrac12\boldsymbol\omega\cdot\mathbf H_G=\tfrac12\sum_{i=1}^{3}I_i\omega_i^2`},
       ]},
     {title:'Take the derivative in the correct frame',steps:[
         {text:'The applied moment about G equals the inertial derivative of angular momentum. In a body-fixed frame the tensor is constant but the axes turn. Add the transport term to the derivative of the components.',math:String.raw`\mathbf M_G=\mathbf I_G\dot{\boldsymbol\omega}_{\rm body}+\boldsymbol\omega\times(\mathbf I_G\boldsymbol\omega)`},
         {text:'In principal axes the first component takes the following form. Cycle the indices 1, 2, 3 for the other two equations. These are Euler’s equations for a rigid body.',math:String.raw`M_1=I_1\dot\omega_1+(I_3-I_2)\omega_2\omega_3`},
-        {text:'A torque-free rigid body has constant inertial momentum, but its components in rotating axes can change. Multiplying each principal equation by its angular speed and summing cancels the cross terms. The remaining power equals the rate of change of spin energy.'},
+        {text:'A torque-free rigid body has constant inertial momentum, but its components in rotating axes can change. Multiply each component equation by its signed angular velocity component and sum. The cross terms share the factor ω₁ω₂ω₃ and their three inertia differences sum to zero. The remaining power equals the rate of change of spin energy.'},
       ]},
     {title:'Steer a symmetric rotor',steps:[
         {text:'Consider an axisymmetric rotor whose mass center stays fixed. Its unit symmetry axis e remains horizontal while precessing at constant rate Ω around the fixed vertical k. Let spin speed ωₛ be the component along e. Let Iₛ be axial inertia and Iₜ either transverse principal inertia.'},
@@ -40,7 +40,7 @@ export default {
   practice:[
     {kind:'number',label:'Rotational energy',unit:'J',value:26,abs:0.01,slips:[
         {value:52,feedback:'This is the dot product of angular velocity and momentum. Kinetic energy is half of it.'},
-      ],prompt:'Principal inertias are (1, 2, 2.5) kg·m². Body angular velocity components are (2, 2, 4) rad/s. Compute rotational kinetic energy.',hint:'Each squared component carries its own inertia weight.',
+      ],prompt:'The principal inertias about the mass center are (1, 2, 2.5) kg·m². In the same principal-axis order, angular velocity components are (2, 2, 4) rad/s. Compute rotational kinetic energy about the mass center.',hint:'Each squared component carries its own inertia weight.',
       solution:[
         {text:'The contributions to twice the energy are 4, 8 and 40 J.'},
         {text:'Divide their sum by two to obtain 26 J.'},
@@ -73,7 +73,7 @@ export default {
     deliverables:['Calculate the external steering moment vector required on the rotor and the opposite reaction on the frame.','Find the two vertical bearing forces on the rotor. State whether simple upward-only supports can maintain this motion.','Determine the critical steering speed for first unloading. Predict how reversing the steering direction changes the result.'],
     review:[
         {text:'The spin angular momentum is 15 kg·m²/s along +x. Turning about +z requires +30 N·m about +y on the rotor and −30 N·m on the frame.'},
-        {text:'Let A and B also denote upward force components. They must obey A + B = 98.1 N and 0.20(A − B) = 30 N·m. Thus A = 124.05 N and B = −25.95 N.'},
+        {text:'Let A and B also denote upward force components. Vertical equilibrium gives A + B = 98.1 N. The −x offset of A crossed with an upward force gives a +y moment, while the +x offset of B gives a −y moment. Thus 0.20(A − B) = 30 N·m for forces in N. Thus A = 124.05 N and B = −25.95 N.'},
         {text:'The B bearing has to push downward on the rotor. An upward-only support cannot supply this solution. A captured bearing would need a suitable load path in that direction.'},
         {text:'At first unloading the couple equals half the weight times separation, 19.62 N·m. Dividing by 15 gives 1.308 rad/s. Reversing steering swaps A and B at the stated orientation.'},
       ]},

@@ -14,12 +14,12 @@ export default {
       ]},
     {title:'Turn advance is shared between two elastic changes',steps:[
         {text:'From a specified snug condition, ideal nut advance stretches the bolt and shortens the clamped stack. Their displacement magnitudes add. For a single-start thread the lead p equals its pitch. Let θ be additional turning angle in radians, with the bolt prevented from turning.',math:String.raw`a=\frac{p\theta}{2\pi},\qquad \Delta F=\frac{a}{1/k_b+1/k_m}`},
-        {text:'If contact asperities flatten permanently after tightening, part of the imposed advance is lost. With the nut position fixed and a permanent thickness loss e, the same series stiffness converts that loss into a preload decrease, up to complete unloading.'},
+        {text:'If contact asperities flatten permanently after tightening, part of the imposed advance is lost. At fixed nut position, permanent thickness loss e removes the same amount from the elastic advance. Starting from preload Fᵢ, the remaining clamp is the larger of zero and Fᵢ − e/(1/kᵦ + 1/kₘ).'},
         {text:'A longer compliant bolt can reduce force loss from the same settlement. Check its required extension space and its loading under external force. This simple law assumes the seating surfaces remain engaged and both parts unload approximately linearly.'},
       ]},
     {title:'Infer force cautiously from torque',steps:[
         {text:'A common empirical model uses nominal thread diameter d and a calibrated dimensionless nut factor K. Friction at the thread and bearing faces accounts for much of the applied torque. Surface finish, lubrication and reuse can change K.',math:String.raw`T=KF_i d`},
-        {text:'For a prescribed torque interval, the smallest clamp occurs at low torque and high K. The highest tensile preload occurs at high torque and low K. Check both against a permitted interval at the correct point in the assembly sequence.'},
+        {text:'For positive diameter and nut factor, Fᵢ = T/(Kd). With independent bounds, the smallest clamp occurs at low torque and high K. The highest tensile preload occurs at high torque and low K. Check both against a permitted interval at the correct point in the assembly sequence.'},
         {text:'A proof-load screen uses a supplied proof stress times an appropriate tensile stress area. Tightening also produces torsion and local thread stresses. A nominal axial calculation alone cannot establish a permissible assembly process. For a narrow window consider measuring elongation or clamp force directly on representative joints.'},
       ]},
   ],
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'Series stiffness is 112.5 kN/mm. The largest force drop is 1.125 kN, so assembly force must reach at least 10.125 kN.'},
         {text:'For the first process the lower setpoint is 10.125(0.23)(8)/0.96 ≈ 19.406 N·m while the upper is 15(0.16)(8)/1.04 ≈ 18.462 N·m. The interval is empty.'},
-        {text:'The alternative yields about 17.719 to 20.769 N·m. At 19 N·m the smallest retained clamp is 19(0.96)/(0.21 × 8) − 1.125 ≈ 9.732 kN. The greatest assembly force is about 13.722 kN.'},
+        {text:'The alternative yields about 17.719 to 20.769 N·m. At 19 N·m the smallest retained clamp is 19(0.96)/(0.21 × 8) − 1.125 ≈ 9.732 kN. The greatest assembly force is 19(1.04)/(0.18 × 8) ≈ 13.722 kN. Use no settlement credit for this check because the limit applies during assembly.'},
         {text:'Check installed elongation under controlled temperature against a calibrated force relation before and after representative seating cycles. Record the actual surface condition and repeatability as well as the mean force.'},
       ]},
   readings:[

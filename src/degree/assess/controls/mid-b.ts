@@ -81,6 +81,7 @@ export default {
       hint:'Let z = s + 1. The requested line becomes the imaginary axis of a translated polynomial.',
       solution:[
         {text:'Substitute s = z − 1. The characteristic becomes z³ + 7z² + 14z + 8 + K.',math:String.raw`p(z-1)=(z+1)(z+2)(z+4)+K`},
+        {text:'In the shifted plane, crossing the line means reaching the imaginary axis. For a nonzero crossing frequency the imaginary part fixes its value independently of gain.',math:String.raw`p(i\omega-1)=(8+K-7\omega^2)+i\omega(14-\omega^2)`},
         {text:'In the shifted cubic the Routh condition is 7·14 > 8 + K. The equality sets the pair on the boundary.',math:String.raw`K=98-8=90`},
       ],
       check:'At the boundary the shifted polynomial factors as (z + 7)(z² + 14). In the original coordinates the poles are −8 and −1 ± i√14.',
@@ -193,6 +194,7 @@ export default {
       ],
       hint:'Differentiate the static force requirement about the loaded position.',
       solution:[
+        {text:'Subtract the static force at the bias point from that at a neighboring position. Only the squared perturbation disappears in the local approximation.',math:String.raw`u(0.1+h)-u(0.1)=80h+200(0.2h+h^2)`},
         {text:'In steady operation acceleration and velocity vanish. The local force slope is 80 + 400x₀.',math:String.raw`\delta u=(80+400\cdot0.10)\delta x=120\,\delta x`},
         {text:'Invert the local slope and convert meters to millimeters.',math:String.raw`\delta x/\delta u=1000/120=8.333\ \mathrm{mm/N}`},
       ],

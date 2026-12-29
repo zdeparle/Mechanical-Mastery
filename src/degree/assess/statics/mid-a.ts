@@ -16,6 +16,7 @@ export default {
       hint:'Subtract the attachment coordinates first. Normalize both direction vectors, then project the tension.',
       solution:[
         {text:'The cable direction comes from the displacement to B. Its length is 7 m.',math:String.raw`\mathbf F=490\frac{(2,-3,6)}7=(140,-210,420)\ \mathrm N`},
+        {text:'The sensor direction comes from C minus A. Normalize that direction separately from the cable. Both nonzero sensor components oppose the corresponding cable components, so the reading should be negative.',math:String.raw`\widehat{AC}=\frac{C-A}{|C-A|}=\frac{(-4,3,0)}5`},
         {text:'The sensor reads a scalar projection along its positive axis.',math:String.raw`F_{AC}=\mathbf F\cdot\frac{(-4,3,0)}5=\frac{-560-630}{5}=-238\ \mathrm N`},
       ],
       check:'The sensor lies in the xy plane. The 420 N vertical component cannot enter this reading. A magnitude below the horizontal pull of about 252 N is plausible.',
@@ -113,6 +114,7 @@ export default {
       ],
       hint:'Take moments about the intersection of the other two cut lines. Begin with the top chord in assumed tension.',
       solution:[
+        {text:'Take moments about the intersection of the other two cut lines to remove their unknown forces. For a positive trial tension the remaining force points toward the removed truss, up and right.',math:String.raw`\mathbf F_{\rm chord}=N(4/5,3/5),\quad M_{B,{\rm chord}}=0 F_y-2F_x`},
         {text:'Use (3, 2) as a point on the sloped chord line. Its height above B gives the horizontal component a 2 m arm. The vertical component passes through B.',math:String.raw`\sum M_B=-30(3)+10(1)-2(4N/5)=0`},
         {text:'Solve using the stated tensile sign convention.',math:String.raw`N=-50\ \mathrm{kN}`},
         {text:'The negative sign indicates compression. The chord pushes down and left on the retained portion.'},
@@ -148,6 +150,7 @@ export default {
       hint:'Form a moment vector about any point on the hinge, then project that vector along the hinge.',
       solution:[
         {text:'Use the displacement from the hinge point O to the force point P.',math:String.raw`\mathbf M_O=(2,-1,0)\times(10,30,-20)=(20,40,70)\ \mathrm{N\,m}`},
+        {text:'Project the moment onto the directed hinge line. The line lies in the yz plane, so the x moment cannot contribute. Reversing the hinge direction would reverse the scalar result.',math:String.raw`\hat{\mathbf e}_{OQ}=\frac{Q-O}{|Q-O|}=(0,3/5,-4/5)`},
         {text:'Use the unit vector along OQ to extract the required component.',math:String.raw`M_{OQ}=\frac{(0,3,-4)\cdot(20,40,70)}5=-32\ \mathrm{N\,m}`},
       ],
       check:'Starting instead at Q adds a moment perpendicular to OQ. It cannot change the scalar moment along the hinge.',

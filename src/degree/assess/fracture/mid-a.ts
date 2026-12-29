@@ -31,10 +31,11 @@ export default {
       ],
       hint:'Determine which direction each positive quantity moves the ratio force over area.',
       solution:[
+        {text:'Average ligament stress is force divided by intact area. Increasing force raises this average. Increasing area lowers it. Since all combinations are allowed, reverse the choices of area endpoints when bounding the ratio.',math:String.raw`\frac{P_{\min}}{A_{\max}}\le\sigma_{\rm avg}\le\frac{P_{\max}}{A_{\min}}`},
         {text:'Largest force and smallest remaining area give the maximum stress.',math:String.raw`\sigma_{\max}=13\,000/42=309.52\ \mathrm{N/mm^2}`},
         {text:'One newton per square millimeter equals one megapascal. The upper bound on this average is 309.52 MPa.'},
       ],
-      check:'The other adverse combination gives 11 000/50 = 220 MPa. Neither estimate resolves a local crack-tip field or proves initiation history.',
+      check:'The lower bound is 11 000/50 = 220 MPa. Both limits concern average stress. Neither resolves the local field at the crack tip or proves where damage began.',
     }},
     {week:'03',task:{
       kind:'number',
@@ -48,6 +49,7 @@ export default {
       hint:'Identify the dimension named by the calibration before placing a length inside the square root.',
       solution:[
         {text:'Convert the report to the model convention.',math:String.raw`a=(5.0/2)\ \mathrm{mm}=0.0025\ \mathrm m`},
+        {text:'The coefficient Y is calibrated to the remote stress and half-length. The square root gives a length factor of √m. Using 2.5 directly would give MPa·√mm, a different unit with a different numerical value.',math:String.raw`\sqrt a=\sqrt{2.5\times10^{-3}\ \mathrm m}=0.050\sqrt{\mathrm m}`},
         {text:'Use the assigned remote stress once.',math:String.raw`K_I=1.12(130)\sqrt{\pi(0.0025)}=12.903\ \mathrm{MPa}\sqrt{\mathrm m}`},
       ],
       check:'Substituting total length instead would inflate the result by √2. This local intensity is distinct from a uniform tensile stress.',
@@ -112,6 +114,7 @@ export default {
       solution:[
         {text:'The inverse rate is proportional to 1/a.',math:String.raw`N=\int_{0.5}^{2.0}\frac{da}{6\cdot10^{-5}a}`},
         {text:'Use the dimensionless ratio of the endpoint lengths.',math:String.raw`N=\ln(2.0/0.50)/(6\cdot10^{-5})=23104.91`},
+        {text:'Each doubling takes the same number of cycles because the fitted rate is proportional to depth. Two doublings take the crack from 0.50 to 2.0 mm. Round only their combined duration to the requested cycle.',math:String.raw`N=\frac{2\ln2}{6\times10^{-5}}\approx23\,105\ \text{cycles}`},
       ],
       check:'The modeled interval lies between estimates obtained by holding the initial or final rate constant. It does not cover earlier initiation.',
     }},

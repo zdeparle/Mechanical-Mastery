@@ -15,6 +15,7 @@ const saved:Record<string,EarlierPrompt>=raw
 test('all previous responses remain individually reachable using their exact original choices',()=>{
   const all=new Set<string>(),live=new Set<string>()
   const db={entry<T>(key:string):Entry<T>|undefined{
+    if(key.endsWith('-first'))return undefined
     const version=saved[key]
     assert(version,key)
     const submitted=version.choices?'0':'2 mm'

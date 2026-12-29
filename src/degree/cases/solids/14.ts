@@ -19,7 +19,7 @@ export default {
         'The same stress at twice the diameter would require eight times the torque. The section modulus must have dimensions of length cubed.',
         [[179.307029,'Using the planar bending moment of area in torsion halves the torque for a circular section.']]),
       decide('Do the three readings support the proposed load model and the specified stress limit?',[
-        ['Yes. Poisson contraction fits the readings and the peak stress passes.','The inferred transverse stress is zero. Both extreme bending fibres reach the same equivalent stress in this first loading.'],
+        ['Yes. The readings fit Poisson contraction with peak stress below the limit.','The inferred transverse stress is zero. Both extreme bending fibres reach the same equivalent stress in this first loading.'],
         ['No. The negative diagonal reading shows a separate compressive hoop load.','A diagonal strain includes both shear and normal contributions. Reconstruct the transverse strain before inferring a load.'],
         ['No. Adding the bending stress to √3 times the shear stress gives more than 220 MPa.','The prescribed distortion-energy measure combines components through their squares.']
       ],0,'Add the diagonal readings to find εx + εy. Then test whether transverse stress vanishes before forming the equivalent stress.',
@@ -44,7 +44,7 @@ export default {
       decide('A monitor on A alone reports a falling equivalent stress. What is the appropriate finding for this section?',[
         ['Accept because the originally most stretched fibre improved.','The largest tensile strain need not locate the largest distortion energy after adding compression.'],
         ['Reject the monitor data because torsion cannot coexist with compression.','The assumed linear material permits both loads. The fall at A follows directly from axial superposition.'],
-        ['Keep the reading and flag an exceedance across the diameter.','The model predicts a real improvement at A and a larger deterioration on the opposite side.']
+        ['Flag the section because stress is too high on the opposite side.','The model predicts a real improvement at A and a larger deterioration on the opposite side.']
       ],2,'Compare the local change at A with the change in maximum absolute axial stress across the section.',
         [t('At A the result falls to 161.98 MPa. At the opposite fibre it rises above the specified ceiling. Both predictions follow from the same load increment.')],
         'A concentric tensile increment of the same magnitude would interchange the two governing locations.')

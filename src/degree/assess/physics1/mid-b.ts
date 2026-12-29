@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Subtract the two vertical position equations. The same gravitational displacement appears in both.',
       solution:[
+        {text:'Imagine a frame falling with the target. Gravity accelerates both bodies equally, so relative acceleration vanishes. At 45° the projectile’s horizontal and vertical launch components are equal.',math:String.raw`\mathbf r_{\rm target}-\mathbf r_{\rm projectile}=(12-(4+u)t,\ 8-ut)`},
         {text:'Let u be either launch component. Equal vertical positions require the projectile to close the original vertical gap.',math:String.raw`ut-\tfrac12gt^2=8-\tfrac12gt^2\quad\Longrightarrow\quad ut=8`},
         {text:'At that instant the two horizontal positions also match.',math:String.raw`ut=12-4t\quad\Longrightarrow\quad t=1\,\mathrm s,\quad u=8\,\mathrm{m/s}`},
         {text:'The requested magnitude uses both components.',math:String.raw`v_0=\sqrt{u^2+u^2}=8\sqrt2\,\mathrm{m/s}`},
@@ -81,6 +82,7 @@ export default {
       ],
       hint:'Locate the minimum of accumulated work. Compare the kinetic energy there with the required floor.',
       solution:[
+        {text:'The end of the test can hide a mid-run violation. Net power is the time derivative of kinetic energy. The first four seconds remove energy and the next four return it.',math:String.raw`K(t)=K_0+\int_0^t P_{\rm net}(s)\,ds=K_0+4t^2-32t`},
         {text:'Power is negative until 4 s and positive thereafter. Integrating from the start gives the largest energy loss at 4 s.',math:String.raw`\Delta K(4)=\int_0^4(8t-32)\,dt=-64\,\mathrm J`},
         {text:'The required speed floor corresponds to 8 J. The energy at entry must cover the loss and still leave that much.',math:String.raw`K_0\ge64+\tfrac12(4)(2^2)=72\,\mathrm J`},
         {text:'Take the positive speed at equality.',math:String.raw`v_{0,\min}=\sqrt{2(72)/4}=6.00\,\mathrm{m/s}`},
@@ -106,7 +108,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A 1.00 kg block strikes a compliant horizontal floor moving at 3.00 m/s downward and rebounds at 2.00 m/s upward. The floor force during contact is shown below. Contact lasts 0.100 s. Gravity also acts with g = 9.80 m/s². Find the peak force applied by the floor.',
+      prompt:'A 1.00 kg block moving downward at 3.00 m/s strikes a compliant horizontal floor. It rebounds upward at 2.00 m/s. Both velocities are measured in the same inertial frame. The floor force during contact is shown below. Contact lasts 0.100 s. Gravity also acts with g = 9.80 m/s². Find the peak force applied by the floor.',
       math:String.raw`N(t)=N_{\max}\sin(\pi t/T),\qquad 0\le t\le T`,
       label:'Peak normal force', unit:'N', value:5.98*Math.PI/.2, abs:0.12,
       slips:[
@@ -116,6 +118,7 @@ export default {
       hint:'Assign a sign to each velocity. Find the required upward impulse after including weight, then integrate the complete sine pulse.',
       solution:[
         {text:'Take upward as positive. Add the weight impulse magnitude to the required net momentum change.',math:String.raw`\int_0^T N(t)\,dt=m(v_f-v_i)+mgT=5.98\,\mathrm{N\,s}`},
+        {text:'The vertical momentum change is 5.00 N·s. Gravity contributes −0.98 N·s during contact, so the floor must deliver more than the net impulse. Integrating the force shape relates that impulse to its peak.',math:String.raw`\int_0^T\sin(\pi t/T)\,dt=\left[-\frac T\pi\cos(\pi t/T)\right]_0^T=\frac{2T}{\pi}`},
         {text:'The sine covers one positive half-wave. Its area equals the peak times 2T/π.',math:String.raw`\frac{2TN_{\max}}{\pi}=5.98\,\mathrm{N\,s}\quad\Longrightarrow\quad N_{\max}\approx93.93\,\mathrm N`},
       ],
       check:'The mean normal force is 59.8 N. Subtracting 9.8 N leaves an average net force of 50 N, enough for a 5 N·s change.',

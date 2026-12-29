@@ -20,14 +20,14 @@ export default {
     {title:'Audit the result through power',steps:[
         {text:'Multiply motor torque by angular velocity and use the yoke velocity identity. Slot sliding dissipates no energy in this model because the contact force is perpendicular to the relative sliding direction.',math:String.raw`T\omega=J\alpha\omega+Fv=\frac{d}{dt}\left(\tfrac12J\omega^2+\tfrac12mv^2+\tfrac12kx^2\right)+cv^2`},
         {text:'A negative Tω means the mechanism returns mechanical power to the drive. A controller must be able to accept or dissipate that return. Over a repeated steady cycle the three stored energies come back to their initial values. Net work then equals the integrated damping loss.'},
-        {text:'Peak absolute torque concerns instantaneous capacity. Mean torque gives energy per turn when averaged over crank angle. Root-mean-square torque over time can inform a heating model if current follows torque and resistance stays approximately constant. Angle samples are uniformly spaced in time only at constant speed.',math:String.raw`T_{\rm rms}=\sqrt{\frac1{\mathcal T}\int_0^{\mathcal T} T^2\,dt}`},
+        {text:'Peak absolute torque concerns instantaneous capacity. The angle average of torque times 2π gives net work per positive revolution. An unweighted time average gives the same mean torque only when speed is constant or the two averages happen to coincide. Root-mean-square torque over time can inform a heating model if current follows torque and resistance stays approximately constant. Angle samples are uniformly spaced in time only at constant speed.',math:String.raw`T_{\rm rms}=\sqrt{\frac1{\mathcal T}\int_0^{\mathcal T} T^2\,dt}`},
       ]},
   ],
   worked:[
     {title:'Separate dead-center force from motor torque',prompt:'A 2 kg yoke with no spring or damping runs at constant crank speed 12 rad/s and radius 0.050 m. Find F, T and the horizontal reaction on the balanced crank at θ = 0 and 45°.',
       steps:[
         {text:'At θ = 0, a = −7.20 m/s². The pin must supply −14.4 N and the shaft reaction on the crank is −14.4 N. The pin force passes through the shaft and T = 0.'},
-        {text:'At 45°, the acceleration is −5.091 m/s² and F = −10.18 N. The balancing motor torque is −0.050F sin 45° = +0.360 N·m.'},
+        {text:'At 45°, the acceleration is −5.091 m/s². The pin force F on the yoke and the shaft force on the crank each equal −10.18 N. On the crank itself the opposing pin force is +10.18 N. The balancing motor torque is −0.050F sin 45° = +0.360 N·m.'},
         {text:'The yoke velocity there is −0.4243 m/s. Pin power Fv = +4.32 W, equal to Tω.'},
       ],check:'Zero torque at dead center does not remove the radial load on the bearing. The 45° position has a smaller force and more torque.'},
     {title:'Allow a nonuniform input speed',prompt:'At θ = 90°, a 0.080 m crank has ω = 5 rad/s and α = +10 rad/s². Its balanced assembly inertia is 0.030 kg·m². The 4 kg yoke has only a 15 N·s/m damper. Compute instantaneous motor torque and mechanical power.',
@@ -56,7 +56,7 @@ export default {
         {text:'The returned spring energy cancels the damper loss.',feedback:'The spring also absorbs that same energy earlier in each period.'},
         {text:'The stated drive work conflicts with the energy balance.',feedback:'The integral of c times speed squared is positive for sustained motion with positive damping.'},
         {text:'Any constant crank speed implies zero drive work.',feedback:'The drive can supply continuous net energy to a load at constant shaft speed.'},
-      ],prompt:'A moving yoke drives a viscous damper against a fixed base with positive damping. A test reports zero net drive work over a steady turn. The spring and all other stores return to their initial energies. No other losses are modeled. Which conclusion follows?',hint:'Integrate the mechanical power balance over the complete period.',
+      ],prompt:'A yoke moves a viscous damper of positive damping against a fixed base. The drive is the only external source of energy. A test reports zero net drive work over a steady turn. The spring and all other stores return to their initial energies. No other losses are modeled. Which conclusion follows?',hint:'Integrate the mechanical power balance over the complete period.',
       solution:[
         {text:'All changes of stored energy integrate to zero over the period.'},
         {text:'The remaining damping loss must equal positive motor work if no other source is present.'},
@@ -69,13 +69,13 @@ export default {
         {text:'Take the square root to obtain 2.345 N·m.'},
       ],check:'The answer exceeds the mean and is below the peak magnitude of 4 N·m.'},
   ],
-  assignment:{title:'Review a drive over the entire revolution',brief:'A balanced horizontal crank of radius 0.10 m runs steadily at +10 rad/s. Its frictionless yoke has mass 3 kg, centered spring stiffness 600 N/m and viscous damping 20 N·s/m. Assume a captured pin and rigid guides. Compare with a revised steady speed √200 rad/s. No other energy source is present.',
+  assignment:{title:'Review a drive over the entire revolution',brief:'A balanced horizontal crank of radius 0.10 m runs steadily at +10 rad/s. Its frictionless yoke has mass 3 kg, centered spring stiffness 600 N/m and viscous damping 20 N·s/m. The pin runs in a frictionless slot perpendicular to the rigid guide. Measure θ counterclockwise from the positive travel axis so the yoke displacement from the undeflected spring position is x = (0.10 m) cos θ. Take the motor input as a pure couple. Count only the in-plane shaft reaction due to the pin and ignore weight. Compare with a revised steady speed √200 rad/s. For the heating estimate, assume torque is proportional to winding current and resistance stays constant.',
     deliverables:['Derive angle histories of pin force and motor torque. Evaluate both at 0°, 45°, 90° and 135°. Find peak resultant bearing force over the full turn.','Compute extreme, mean and root-mean-square motor torque. Identify a position where the motor absorbs energy. Check work per revolution independently through the damper.','Repeat the peak force and torque calculations at the revised speed. Explain why reducing peak bearing force may increase motor heating demand.'],
     review:[
         {text:'At the original speed F = 30 cos θ − 20 sin θ in N. The four values are 30, 7.071, −20 and −35.36 N. The peak magnitude is √1300 = 36.06 N. Torque at the same positions is 0, −0.50, 2.00 and 2.50 N·m.'},
-        {text:'The torque identity below gives mean 1.00 N·m, extremes −0.8028 and +2.8028 N·m and root-mean-square 1.620 N·m. At 45° the motor absorbs 5 W.',math:String.raw`T=1-\cos(2\theta)-1.5\sin(2\theta)`},
+        {text:'Expand T = −0.10F sin θ using double angles. The oscillating terms combine into a sinusoid of amplitude √(1² + 1.5²) N·m, so the extremes are 1 ± √3.25, or −0.8028 and +2.8028 N·m. The mean torque over a turn is 1.00 N·m. Mean square is 1² + 3.25/2, giving a root-mean-square of 1.620 N·m. At 45° the motor absorbs 5 W.',math:String.raw`T=1-\cos(2\theta)-1.5\sin(2\theta)`},
         {text:'Work per turn is 2π J. Mean speed squared of the yoke is 0.50 m²/s² and the period is 2π/10 s. Multiplying by c and period gives the same loss.'},
-        {text:'At √200 rad/s, k = mω² and the inertial and spring force terms cancel. Peak force becomes 28.28 N. Torque is 2.828 sin² θ in N·m with peak 2.828 and root-mean-square 1.732 N·m. The lower peak bearing load accompanies higher mean-square torque.'},
+        {text:'At √200 rad/s, k = mω² and the inertial and spring force terms cancel. Peak force becomes 28.28 N. Torque is 2.828 sin² θ in N·m with peak 2.828 and root-mean-square 1.732 N·m. Here the revised mean square is 3.000 instead of 2.625 in squared torque units. If current scales with torque and winding resistance remains constant, the predicted winding loss rises by 3/2.625 − 1 ≈ 14.3% even though peak bearing load falls.'},
       ]},
   readings:[
     {title:'MIT 2.003SC, equations for rigid-body rotation',url:'https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/finding-equations-of-motion-for-rigid-body-rotation/',lookFor:'Connect the separate body equations through equal and opposite pin forces.'},

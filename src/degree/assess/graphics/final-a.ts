@@ -15,6 +15,7 @@ export default {
       hint:'Find each bonus from its measured bore diameter. Compare the full zone diameter with twice the offset vector length, one hole at a time.',
       solution:[
         {text:'Both diameters satisfy the size requirement. The internal maximum-material size is the smallest permitted opening.',math:String.raw`T_A=0.100+0.024=0.124,\qquad T_B=0.100+0.040=0.140`},
+        {text:'Each offset vector ends at an axis. Its length is the required zone radius. A cylindrical position value specifies a diameter, so compare twice that offset with the available tolerance.',math:String.raw`D_{\rm req}=2\sqrt{\Delta x^2+\Delta y^2}`},
         {text:'Compute the diameters needed to include the two parallel axes.',math:String.raw`D_A=2\sqrt{0.030^2+0.040^2}=0.100,\quad D_B=2\sqrt{0.060^2+0.045^2}=0.150`},
         {text:'The lesser margin is negative at B.',math:String.raw`\min(0.124-0.100,\ 0.140-0.150)=-0.010\ \mathrm{mm}`},
       ],
@@ -173,6 +174,7 @@ export default {
       ],
       hint:'A thicker spacer reduces the gap and increases compression. Build both minimum and maximum compression from the extreme dimensions.',
       solution:[
+        {text:'Name the actual seal thickness t and actual spacer width s. Increasing either one raises compression. Increasing the cavity height lowers it. Those signs specify which manufacturing extremes must coincide.',math:String.raw`c=t-(H-s)=t+s-H,\qquad S-0.02\le s\le S+0.02`},
         {text:'The most compression occurs with thick seal, thick spacer and short cavity.',math:String.raw`3.08+(S+0.02)-6.98\le0.52\quad\Rightarrow\quad S\le4.40`},
         {text:'The least compression occurs at the opposite extremes.',math:String.raw`3.00+(S-0.02)-7.04\ge0.30\quad\Rightarrow\quad S\ge4.36`},
         {text:'The interval is feasible. Its upper endpoint is 4.40 mm.'},
@@ -255,6 +257,7 @@ export default {
       hint:'Locate the post relative to the pivot in polar coordinates. Check whether its direction lies inside the allowed sweep.',
       solution:[
         {text:'The fixed post lies 50 mm from the pivot at an angle of about 53.13°, within the sweep.',math:String.raw`R=\sqrt{30^2+40^2}=50,\qquad \theta=\tan^{-1}(40/30)`},
+        {text:'Call the post angle φ. Squared center distance decreases as the two radii align. Because φ lies inside the motion interval, the closest position is reached between the two stops.',math:String.raw`d^2=45^2+50^2-2(45)(50)\cos(\theta-\phi)`},
         {text:'The two centers are closest on the same radial line. Their separation reaches the difference in radii from the pivot.',math:String.raw`g_{\min}=|50-45|-4-3=-2.00\ \mathrm{mm}`},
       ],
       check:'Both endpoints are clear. At the critical angle the pad center is (27, 36) mm, exactly 5 mm from the post center.',

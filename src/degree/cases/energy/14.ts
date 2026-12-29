@@ -20,7 +20,7 @@ export default {
         t('Total cost is 0.10 × 144.444 + 0.25 × 112 ≈ 42.444 cost units.')],
         'The store uses heat produced at the mild COP.'),
       decide('The store supplier offers twice the energy capacity with all rates unchanged. Does this enlarge the maximum cold deficit that this five-hour charge can supply?',[
-        ['Yes. Double capacity permits double withdrawal.','The charging interval may prevent the store from filling.'],['Yes. A larger tank also raises discharge efficiency.','The stated efficiencies stay fixed.'],['No. At the highest allowed charge input, internal energy still falls short of the original capacity.','Five hours at 56 kW and 90% efficiency store only 252 kW·h.']],2,'Compare attainable stored energy with the existing tank capacity.',[
+        ['Yes. Double capacity permits double withdrawal.','The charging interval may prevent the store from filling.'],['Yes. A larger tank also raises discharge efficiency.','The stated efficiencies stay fixed.'],['No. The original tank cannot fill in five hours.','Five hours at 56 kW and 90% efficiency store only 252 kW·h.']],2,'Compare attainable stored energy with the existing tank capacity.',[
           t('The input limit binds before the existing 260 kW·h store can fill.')],
         'A capacity upgrade cannot create additional heat.')
     ],
@@ -41,7 +41,7 @@ export default {
         t('Compressor input is 70/2.5 = 28 kW. Resistance demand is 38.72/4 = 9.68 kW.')],
         'A constant 37.68 kW exceeds the site allowance.'),
       decide('Can changing only the schedule of resistance heat and store discharge within the cold block satisfy every requirement?',[
-        ['No. Even the total electric energy available for backup is insufficient.','At most 8 kW for four hours leaves only 32 kW·h.'],['Yes. Alternate the store and heater to avoid overlap.','Scheduling cannot recover the missing energy.'],['Yes. Empty the store earlier to release tank capacity.','There is no new charging source during the cold period.']],0,'Integrate the maximum permitted backup over the entire block.',[
+        ['No. Backup electricity falls short in total.','At most 8 kW for four hours leaves only 32 kW·h.'],['Yes. Alternate the store and heater to avoid overlap.','Scheduling cannot recover the missing energy.'],['Yes. Empty the store earlier to release tank capacity.','There is no new charging source during the cold period.']],0,'Integrate the maximum permitted backup over the entire block.',[
           t('The energy shortfall under the site limit is 38.72 − 32 = 6.72 kW·h.')],
         'The energy inequality rules out even an optimally timed schedule.')
     ],

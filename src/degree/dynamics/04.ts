@@ -9,12 +9,12 @@ export default {
   sections:[
     {title:'Choose the path and the system',steps:[
         {text:'Take a particle of constant mass m. Dot Newton’s second law with velocity. The left side becomes the total mechanical power supplied by the applied forces. The right side is the time derivative of kinetic energy. Integrate along the actual trajectory.',math:String.raw`\sum\mathbf F\cdot\mathbf v=\frac{d}{dt}\left(\tfrac12mv^2\right),\qquad K_B-K_A=\int_A^B\sum\mathbf F\cdot d\mathbf r`},
-        {text:'An ideal smooth stationary guide can apply a large force with zero work. A moving guide can transfer energy because its contact point moves along the force direction. Identify each force and the motion of its point of application before deleting a term.'},
+        {text:'An ideal smooth stationary guide can apply a large force with zero work. A moving guide can transfer energy when the contact point has a velocity component along the force. A purely tangential motion of a smooth guide does no work through its normal reaction. Identify each force and the motion of its point of application before deleting a term.'},
         {text:'For a conservative force, replace its work by the negative change in potential energy. A linear spring with extension x from its unloaded length has potential kx²/2. Preload enters through the initial extension. Counting both spring work and potential change in the same sum would count one exchange twice.'},
       ]},
     {title:'When distance alone is insufficient',steps:[
         {text:'A specified tangential force F(s) can be integrated directly over distance. For a viscous resistance −bv the loss depends on how fast each interval is traversed. In the time domain, the power removed is bv². It stays nonnegative for either direction of motion.'},
-        {text:'On a straight track, suppose a constant forward force F acts against linear resistance. With initial speed zero, separate the equation or use an integrating factor. Set τ = m/b and v∞ = F/b for positive F and b.',math:String.raw`m\dot v=F-bv,\qquad v(t)=v_\infty(1-e^{-t/\tau})`},
+        {text:'On a straight track, suppose a constant forward force F acts against linear resistance. Let u = F/b − v be the remaining speed gap. Newton’s law gives du/dt = −(b/m)u. For a start from rest the initial gap is F/b, so the gap decays exponentially. Set τ = m/b and v∞ = F/b for positive F and b.',math:String.raw`m\dot v=F-bv,\qquad v(t)=v_\infty(1-e^{-t/\tau})`},
         {text:'Integrating speed gives position measured from the starting point. For the inverse question use the desired speed to find t first. The terminal speed is approached asymptotically.',math:String.raw`x(t)=v_\infty\left[t-\tau(1-e^{-t/\tau})\right],\qquad t=-\tau\ln(1-v/v_\infty)`},
         {text:'At short times the acceleration approaches F/m. At late times the applied power remains positive while the kinetic energy stops increasing appreciably. The energy supplied then goes almost entirely into the resistance.'},
       ]},
@@ -28,7 +28,7 @@ export default {
     {title:'Start against a preloaded spring',prompt:'A 6 kg cart initially at rest is pushed along a frictionless guide by a constant 90 N over 0.30 m. The motion compresses a 400 N/m spring from 0.05 to 0.35 m. Find the final speed and the sign of acceleration at the end.',
       steps:[
         {text:'Applied work is 27 J. The increase in spring energy is 200(0.35² − 0.05²) = 24 J.'},
-        {text:'The net 3 J goes into kinetic energy. The positive speed is 1.00 m/s. The cart reaches the point because the net work stays positive throughout the open interval.'},
+        {text:'The net 3 J goes into kinetic energy. The positive speed is 1.00 m/s. At displacement x the net work is 90x − 200[(0.05 + x)² − 0.05²] = x(70 − 200x) joules for x in meters. For 0 < x ≤ 0.30 m both factors are positive, so the cart reaches 0.30 m without turning back.'},
         {text:'At the end the spring pushes back with 140 N. The net force is −50 N, so acceleration is −8.33 m/s².'},
       ],check:'The instantaneous force reverses before the cart stops. A negative final acceleration can coexist with a positive net work over the whole trip.'},
     {title:'Coast under linear resistance',prompt:'A 12 kg cart begins at 6 m/s and coasts against a resistance of 8v N for speed v in m/s. Find distance and time until speed reaches 2 m/s.',
@@ -73,7 +73,7 @@ export default {
   assignment:{title:'Check a drive proposal against a short track',brief:'A 50 kg cart starts at rest on a level 9.0 m track. A proposed drive supplies up to 200 N and 1.2 kW of mechanical power. Linear resistance is 20v N with speed v in m/s. Assume full available drive and no other losses. The target is 6 m/s at or before the end. A revised target is 8 m/s.',
     deliverables:['Derive time and distance to the first target, checking the active drive limit over the interval.','Account for mechanical input, kinetic energy and energy removed by resistance through that point.','Assess the revised target with both limits active as appropriate. Determine whether additional track alone would suffice.'],
     review:[
-        {text:'Below 6 m/s the force limit applies. The constant-force model gives τ = 2.5 s and v∞ = 10 m/s. The first target is exactly the crossover speed. Time is 2.291 s and distance is 7.907 m, within the track.'},
+        {text:'Below 6 m/s the force limit applies. The constant-force model gives τ = 2.5 s and v∞ = 10 m/s. The first target is exactly the crossover speed. The remaining speed gap at crossover is 40% of its initial value, so t = −2.5 ln 0.4 ≈ 2.291 s. Using that unrounded time gives x = 10[t − 2.5(0.60)] ≈ 7.907 m, within the track.'},
         {text:'Work delivered is about 1581.45 J and kinetic energy gain is 900 J. The 681.45 J balance is removed by resistance.'},
         {text:'Above 6 m/s, the acceleration depends on 1200/v − 20v. The new limiting speed is √60 = 7.746 m/s. At 8 m/s the required drag power would be 1280 W even at constant speed.'},
         {text:'A longer track alone cannot deliver the revised target from rest under this model. The 10 m/s asymptote belongs only to the hypothetical unlimited-power, constant-force extension.'},

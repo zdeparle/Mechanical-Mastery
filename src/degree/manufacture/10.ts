@@ -19,7 +19,7 @@ export default {
       ]},
     {title:'Separate springback, distortion and residual stress',steps:[
         {text:'A narrow heated region expands against cooler material. Local yielding can leave incompatible permanent strains. On cooling, uneven contraction can produce both a changed shape and a self-equilibrating stress field.'},
-        {text:'As a kinematic check, suppose two rails spaced b apart can slide longitudinally and share an end bar. For small differential end motion Δ, the bar rotates by about Δ divided by b. A point at distance a from the reference pivot moves about a times that angle.',math:String.raw`\theta\approx\Delta/b,\qquad y\approx a\theta`},
+        {text:'As a kinematic check, let two rails spaced b apart move longitudinally under a crossbar. Treat the end connections as free to rotate and allow the small transverse adjustment required for the bar to turn. For small differential end motion Δ, the bar rotates by about Δ divided by b. Relative to a reference pivot, a point at radius a moves a distance a times that angle along the tangent to first order. Any shared translation must be added separately for a reading in a fixed frame.',math:String.raw`\theta\approx\Delta/b,\qquad y\approx a\theta`},
         {text:'A real welded frame also bends and redistributes load. A restrained fixture may conceal most of the rotation until unclamping. Compare unloaded records at a common temperature and inspect critical dimensions again after any subsequent stress redistribution.'},
       ]},
   ],
@@ -40,7 +40,7 @@ export default {
   practice:[
     {kind:'number',label:'Mean lap shear',unit:'MPa',value:6,abs:0.01,slips:[
         {value:3,feedback:'There is one bonded interface in the specified lap.'},
-      ],prompt:'A 3.6 kN force transfers across a single rectangular bonded area 20 mm wide and 30 mm long. Compute the average shear stress.',hint:'Convert the total force into newtons before dividing by square millimeters.',
+      ],prompt:'A 3.6 kN in-plane shear force transfers across a single rectangular bonded area 20 mm wide and 30 mm long. Compute the average shear stress.',hint:'Convert the total force into newtons before dividing by square millimeters.',
       solution:[
         {text:'The bonded area is 600 mm² and the transferred force is 3,600 N.'},
         {text:'A quotient of 6 N per square millimeter is 6 MPa.'},
@@ -63,13 +63,13 @@ export default {
       ],check:'An assembly that remained flat after release could still contain residual stress. Geometry alone cannot reconstruct the stress field.'},
     {kind:'number',label:'Predicted lateral shift',unit:'mm',value:0.45,abs:0.002,slips:[
         {value:0.2,feedback:'The pointer is longer than the rail spacing, so the differential motion is magnified.'},
-      ],prompt:'Two guided rails are 200 mm apart. After release one end moves 0.30 mm farther than the other along the rails. In the small-rotation end-bar model, find the shift magnitude of a pointer 300 mm from the reference pivot.',hint:'Divide differential motion by the span to obtain radians, then multiply by the pointer length.',
+      ],prompt:'Two guided rails are 200 mm apart. After release one end moves 0.30 mm farther than the other along the rails. In the small-rotation end-bar model, find the shift magnitude of a pointer 300 mm from the reference pivot, measured relative to that pivot.',hint:'Divide differential motion by the span to obtain radians, then multiply by the pointer length.',
       solution:[
         {text:'The angle magnitude is 0.30 divided by 200, or 0.0015 rad.'},
         {text:'The pointer moves approximately 300 times 0.0015 mm, or 0.45 mm.'},
       ],check:'A pointer exactly 200 mm long would reproduce the 0.30 mm displacement difference.'},
   ],
-  assignment:{title:'Review the fixture for an assembled rail',brief:'A simulated frame has rail spacing 160 mm and a pointer arm of 400 mm. The allowable free pointer offset is 0.50 mm in magnitude. Process A shows end shortenings of 0.55 and 0.29 mm. B shows 0.47 and 0.33 mm. Actual free pointer shifts are 0.70 and 0.46 mm. Total electrical energies over 300 mm are 180 and 165 kJ, with estimated transfer fractions of 0.70 and 0.80. Treat all readings as exact for this screen.',
+  assignment:{title:'Review the fixture for an assembled rail',brief:'A simulated frame has rail spacing 160 mm and a pointer arm of 400 mm. The allowable free pointer offset is 0.50 mm in magnitude. Process A shows end shortenings of 0.55 and 0.29 mm. B shows 0.47 and 0.33 mm. Measured tangential shifts of the free pointer relative to the reference pivot are +0.70 and +0.46 mm, with positive defined by greater shortening of the first rail. Total electrical energies over 300 mm are 180 and 165 kJ, with estimated transfer fractions of 0.70 and 0.80. Treat all readings as exact for this screen.',
     deliverables:['Compare absorbed energy per length and measured free-state compliance with the requirement.','Predict both shifts using the rail model and calculate signed measured-minus-predicted residuals for the stated positive shifts.','Suggest a next measurement to check the simplification and a service-access question before changing the joint type.'],
     review:[
         {text:'A deposits about 420 J per millimeter and B about 440. Electrical energy alone gives the opposite ranking.'},

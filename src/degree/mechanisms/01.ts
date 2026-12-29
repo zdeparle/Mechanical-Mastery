@@ -15,7 +15,7 @@ export default {
       ]},
     {title:'Count equations, then check independence',steps:[
         {text:'Let n include the ground link, j₁ count binary joints allowing one relative planar motion and j₂ count joints allowing two. The generic planar mobility estimate is the number of moving coordinates minus the number of independent constraints expected from these joints.',math:String.raw`M=3(n-1)-2j_1-j_2`},
-        {text:'This count assumes a realizable geometry and independent restrictions. It can fail when constraints are redundant, when an internal component has a passive spin, or when a special configuration makes the instantaneous equations dependent.'},
+        {text:'This count assumes a realizable geometry and independent restrictions. Redundant constraints or a special configuration can change the rank. A different issue arises when a roller can spin freely. The count may be right for the full mechanism while including an internal motion that never changes the tool position.'},
         {text:'For an explicit check let q collect all moving coordinates and write the constraint equations as g(q) = 0. Differentiating gives linear velocity restrictions. At a regular configuration the number of independent instantaneous motions is the number of variables minus the rank of the constraint Jacobian.',math:String.raw`\frac{\partial\mathbf g}{\partial\mathbf q}\dot{\mathbf q}=0,\qquad M_{\rm inst}=\dim\mathbf q-\operatorname{rank}\!\left(\frac{\partial\mathbf g}{\partial\mathbf q}\right)`},
         {text:'At a singular configuration the linearized mobility can rise without a corresponding family of finite motions. Examine the original distance equations on both sides of that configuration before adding an actuator.'},
       ]},
@@ -31,7 +31,7 @@ export default {
         {text:'Count ground, the two carriages and the link. There are four links, two prismatic joints and two revolute joints. The estimate is 3(4 − 1) − 2(4) = 1.'},
         {text:'The two translating coordinates would be independent without the link. The fixed pin-to-pin length restricts the moving endpoint to a circle.'},
         {text:'Once a horizontal coordinate is prescribed, the vertical position can have two branches. A physical stop can select one.'},
-      ],check:'The distance equation gives the same one-dimensional motion at regular points. At a horizontal radius the chosen horizontal input becomes locally problematic.'},
+      ],check:'The distance equation gives the same one-dimensional motion at regular points. Write the carriage constraint as x² + y² = L² relative to the ground pin. Differentiating gives xẋ + yẏ = 0. At y = 0, x is nonzero and ẋ must vanish. The linkage can have vertical velocity there even though horizontal position is a poor local input.'},
     {title:'Identify a redundant guide',prompt:'A rigid carriage is constrained by two ideal parallel prismatic joints to the same frame. The guides have perfectly matching orientation and spacing. Does the generic count describe its actual motion?',
       steps:[
         {text:'With two links and two one-motion joints the count gives 3 − 4 = −1. A negative count signals a need to examine the restrictions.'},
@@ -71,7 +71,7 @@ export default {
         {text:'Feasible spacing lies between these bounds inclusive, giving 25 mm as the lower limit.'},
       ],check:'At either bound the three pin centers are collinear.'},
   ],
-  assignment:{title:'Decide which branch a pick arm can use',brief:'A planar arm has two serial links, 120 mm and 90 mm long, from a fixed base pivot to a tool. A separate carriage constrains the tool pin to the horizontal line y = 60 mm. Its x coordinate is commanded from 0 to 210 mm. All joints are ideal. Treat the tool connection as a revolute joint to the carriage and neglect link thickness.',
+  assignment:{title:'Decide which branch a pick arm can use',brief:'A planar arm has two serial links, 120 mm and 90 mm long, from a fixed base pivot at (0, 0) to a tool. The 120 mm link connects to the base. Use millimetres for both coordinates. A separate carriage constrains the tool pin to the horizontal line y = 60 mm. Its x coordinate is commanded from 0 to 210 mm. All joints are ideal. Treat the tool connection as a revolute joint to the carriage and neglect link thickness.',
     deliverables:['Count generic mobility and write the closure inequalities in terms of x.','Determine the feasible part of the commanded interval. Find the number of elbow locations at x = 0, 180 and 210 mm.','Compute the two elbow positions at x = 0. Propose a way to label one continuous branch and explain what happens near its outer endpoint.'],
     review:[
         {text:'Ground, two links and one carriage have three pins and one slide. The generic mobility is one. Center spacing must satisfy 30 ≤ √(x² + 60²) ≤ 210 mm.'},

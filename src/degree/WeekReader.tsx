@@ -19,6 +19,11 @@ import {evaluate,studyNumber,record,fresh,problemKey,workbookKey,type Work,type 
 import type {Week,Step,Exercise} from './types'
 import {Predict} from './Predict'
 import {previous} from './previous'
+import {copyKey} from './writing/record'
+import {WeeklyReminder} from './recall/Reminder'
+import {firstKey,practiceWork,saveFirst,singleAnswer,type FirstAnswer} from './first'
+import {rememberStart} from './recall/queue'
+const AssignmentReview=lazy(()=>import('./writing/Review'))
 const Earlier=lazy(()=>import('./Earlier'))
 
 export function Steps({rows}:{rows:Step[]}){
@@ -32,7 +37,18 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
   const db=useVault()
   const prior=previous(db,slot,former)
   const seenHelp=prior.some(e=>e.value.help||e.value.reveal)
-  const [work,save]=useSaved<Work>(slot,fresh)
+  const work=practiceWork(db,slot)??fresh
+  const original=db.get<FirstAnswer>(firstKey(slot))??singleAnswer(work)
+  function save(update:(current:Work)=>Work){
+    rememberStart(db,slot)
+    const current=practiceWork(db,slot)??fresh
+    const next=update(current)
+    if(next===current)return
+    if(current.tries===1)saveFirst(db,slot,current)
+    if(!db.put(slot,next))return
+    if(current.tries===0&&next.tries===1)saveFirst(db,slot,next)
+    rememberStart(db,slot)
+  }
   const [warning,alert]=useState('')
   const id=useId()
   const result=work.submitted===work.entry&&work.tries?evaluate(task,work.entry):null
@@ -74,6 +90,13 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
         <small>{work.first==='met'?'You solved this on the first try.':work.first==='miss'?'Your first attempt missed this one.':'Your first answer followed a hint, solution or supporting evidence.'}</small>
       </div>}
     </div>
+    {original&&original.submitted!==work.entry&&<Fold title="Compare with your first answer">
+      <div className="stack-tight original-comparison">
+        <p className="past-answer">{task.kind==='choice'?task.options[Number(original.submitted)]?.text??'Choice unavailable':original.submitted}</p>
+        <small>{original.first==='guided'?'You used help before checking this answer.':original.first==='miss'?'First try · Incorrect':'First try · Correct without help'}</small>
+        <p>{evaluate(task,original.submitted).note}</p>
+      </div>
+    </Fold>}
     {work.reveal&&<div className="sheet stack">
       <h4>Worked solution</h4>
       <Steps rows={task.solution}/>
@@ -84,23 +107,36 @@ export function Checkpoint({task,slot,index,guided=false,former}:{task:Exercise,
 
 function Assignment({a,row}:{a:Week['assignment'],row:WeekEntry}){
   const [notes,save]=useSaved(workbookKey(row.course,row.id,'notes'),'')
-  const [seen,show]=useSaved(workbookKey(row.course,row.id,'review'),false)
+  const db=useVault()
+  const reviewKey=workbookKey(row.course,row.id,'review')
+  const [seen,show]=useSaved(reviewKey,false)
+  const [warning,warn]=useState('')
+  function toggle(){
+    if(!seen&&!db.get(copyKey(row))&&!db.put(copyKey(row),{text:notes,reviewed:!!db.entry(reviewKey)})){
+      warn('Couldn’t save a comparison copy. Your current notes are still available.')
+    }
+    show(!seen)
+  }
   return <section id="assignment" className="head-rule stack">
     <Tag>Take-home assignment</Tag>
     <h2>{a.title}</h2><p>{a.brief}</p>
     <ol>{a.deliverables.map(d=><li key={d}>{d}</li>)}</ol>
     {isDesign(row.course)&&<Fold title="Scanner requirements R1–R7"><Requirements/></Fold>}
     <div className="field"><label htmlFor="assignment-work">Your work</label><textarea id="assignment-work" rows={7} maxLength={12000} value={notes} onChange={e=>save(e.target.value)}/></div>
-    <small>Autosaved with your coursework. Compare your reasoning with the review when you’re ready. This assignment is self-assessed.</small>
+    <small>Your work saves as you type. {!db.get(copyKey(row))&&!seen?'Opening the review saves a copy for comparison. ':''}You assess your own reasoning.</small>
+    {warning&&<p role="alert">{warning}</p>}
     {isDesign(row.course)&&<Link className="link" href={fromLesson(row.course,row.id)}>Log this decision in the project notebook <ArrowRight size={16}/></Link>}
-    <button className="link" aria-expanded={seen} onClick={()=>show(!seen)}>{seen?'Hide review':'Review the assignment'}</button>
-    {seen&&<div className="sheet stack"><h3>Review your model</h3><Steps rows={a.review}/></div>}
+    <button className="link" aria-expanded={seen} onClick={toggle}>{seen?'Hide review':'Review the assignment'}</button>
+    {seen&&<>
+      <div className="sheet stack"><h3>Review your model</h3><Steps rows={a.review}/></div>
+      <Suspense fallback={<p role="status">Opening review…</p>}><AssignmentReview row={row} work={a}/></Suspense>
+    </>}
   </section>
 }
 
 function Sidebar({row,unit}:{row:WeekEntry,unit:Week}){
   const db=useVault()
-  const answers=row.problems.map((_,i)=>db.get<Work>(problemKey(row,i)))
+  const answers=row.problems.map((_,i)=>practiceWork(db,problemKey(row,i)))
   const attempts=answers.filter(w=>w?.tries).length
   const first=answers.filter(w=>w?.first==='met').length
   const compact=useMedia('(max-width:840px)')
@@ -165,6 +201,7 @@ export function WeekReader({row,unit:u}:{row:WeekEntry,unit:Week}){
           <div className="stack"><h2>Problem set</h2>
             <p>Try each problem on paper. Hints and solutions are always available. The first attempt record distinguishes work done with help.</p></div>
           {u.practice.map((task,i)=><Checkpoint key={row.problems[i]} task={task} slot={problemKey(row,i)} index={i} former={row.former?.[i+1]}/>)}
+          <WeeklyReminder row={row}/>
         </section>
         {study&&<section className="head-rule stack-tight"><Tag>Data investigation</Tag>
           <h2><Link href={labUrl(study)}>{study.title}</Link></h2>

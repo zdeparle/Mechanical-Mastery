@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'number',
-      prompt:'A 10.00 g dry powder on a mass ledger consists only of MgO and MgCO₃. It contains 4.80 g of elemental Mg in total. For this model take molar masses Mg = 24.0, MgO = 40.0 and MgCO₃ = 84.0 g/mol. Find the mass of MgO in the powder.',
+      prompt:'A 10.00 g dry powder on a mass ledger consists only of MgO and MgCO₃. The Mg atoms in those two compounds account for 4.80 g in total. For this model take molar masses Mg = 24.0, MgO = 40.0 and MgCO₃ = 84.0 g/mol. Find the mass of MgO in the powder.',
       label:'Oxide mass', unit:'g', value:40*(.2*84-10)/44, abs:0.008,
       slips:[
         {value:8,feedback:'That assigns all the magnesium to MgO. The carbonate also carries one Mg per formula unit.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Both formula units contain one Mg. Use the total amount of Mg to fix the sum of their amounts, then use the total sample mass.',
       solution:[
+        {text:'Each formula unit contains one magnesium atom. Counting those atoms fixes the combined amount of the two compounds. Their unequal molar masses let the separate mass reading distinguish them.',math:String.raw`n_{\rm Mg}=n_{\rm MgO}+n_{\rm MgCO_3}`},
         {text:'Let x and y denote moles of oxide and carbonate. Count Mg atoms first, then weigh the compounds.',math:String.raw`x+y=4.80/24.0=0.200,\qquad 40x+84y=10.00`},
         {text:'Eliminate y. Convert the recovered oxide amount to grams.',math:String.raw`x=\frac{84(0.200)-10}{84-40}=0.15455\ \mathrm{mol},\qquad m_{\rm MgO}=40x=6.182\ \mathrm g`},
       ],
@@ -141,6 +142,7 @@ export default {
       ],
       hint:'Count total valence electrons with the signed charge correction. Subtract electrons already placed into bonds before pairing the rest.',
       solution:[
+        {text:'Count valence electrons for neutral atoms, then account for the ion. A negative charge means extra electrons. Each single bond contains a pair shared by two atoms and enters the inventory only once.',math:String.raw`N_{\rm valence}=\sum_i N_i-q/e,\qquad q/e=-3`},
         {text:'Four single bonds use eight of the available electrons.',math:String.raw`N_e=5+4(6)+3=32,\qquad N_{\rm nonbond}=32-8=24`},
         {text:'The remaining electrons form twelve pairs, with three on each outer atom.',math:String.raw`N_{\rm lone}=24/2=12`},
       ],

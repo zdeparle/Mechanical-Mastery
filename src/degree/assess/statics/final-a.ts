@@ -15,6 +15,7 @@ export default {
       hint:'Draw each lever alone. Eliminate the reaction at its pin by taking moments about that pin.',
       solution:[
         {text:'The effort turns the first lever counterclockwise. A rightward link pull at its upper attachment balances the moment.',math:String.raw`40(240)=T(80)\quad\Rightarrow\quad T=120\ \mathrm N`},
+        {text:'The two-force link pulls its end pins toward one another with equal magnitude. Move to the second lever and reverse the force direction. Its new moment arm is measured from the second pin.',math:String.raw`M_{{\rm link},2}=+120(0.060)=+7.20\ \mathrm{N\,m}`},
         {text:'The link pulls the second lever left. The workpiece acts right above the pin. The jaw applies the opposite force on the workpiece.',math:String.raw`120(60)=F(20)\quad\Rightarrow\quad F=360\ \mathrm N`},
       ],
       check:'Each stage multiplies force by three. In a small compatible motion the effort point travels nine times the jaw travel along the load lines.',
@@ -53,7 +54,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A beam runs from a pin at x = 0 to a vertical roller at x = 6.00 m. Its only load is a downward triangular intensity that grows uniformly from zero at the pin to 12.0 kN/m at the roller. Find the maximum bending moment magnitude anywhere in the beam. Neglect weight.',
+      prompt:'A beam runs from a pin at x = 0 to a roller with vertical reaction at x = 6.00 m. Its only load is a downward triangular intensity that grows uniformly from zero at the pin to 12.0 kN/m at the roller. Find the maximum bending moment magnitude anywhere in the beam. Neglect weight.',
       label:'Peak bending moment', unit:'kN·m', value:8*Math.sqrt(12), abs:0.03,
       slips:[
         {value:27,feedback:'This is the moment at midspan. A triangular load shifts the shear zero away from the middle.'},
@@ -61,6 +62,7 @@ export default {
       ],
       hint:'Find the reactions from the whole triangle. At a moving cut retain only the smaller triangle to its left.',
       solution:[
+        {text:'The load is a triangle. Its centroid lies two thirds of the span from the zero end. Apply its resultant to the whole beam to find reactions, then return to the actual intensity at interior cuts.',math:String.raw`W=\tfrac12(6)(12)=36\ \mathrm{kN},\qquad 6B_y=36(4)`},
         {text:'The 36 kN total acts at x = 4 m. The right support takes 24 kN, leaving 12 kN at the left.',math:String.raw`V(x)=12-\int_0^x 2s\,ds=12-x^2\quad(\mathrm{kN},\ x\text{ in m})`},
         {text:'Inside the span the slope of bending moment is shear. It changes sign at the positive root.',math:String.raw`M=12x-\frac{x^3}{3},\qquad V=0\ \Rightarrow\ x=\sqrt{12}\ \mathrm m`},
         {text:'The support moments vanish. This interior value is therefore the maximum.',math:String.raw`M_{\max}=8\sqrt{12}\approx27.71\ \mathrm{kN\,m}`},

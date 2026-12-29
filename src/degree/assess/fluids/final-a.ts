@@ -15,8 +15,10 @@ export default {
       ],
       hint:'Integrate twice. Which surface sets the slope of the velocity profile?',
       solution:[
+        {text:'Integrate the momentum equation once from the shear-free surface. The shear stress at height y balances the downslope weight per unit area of the layer above it, whose thickness is h − y.',math:String.raw`\mu u'(y)=\rho g\sin30^\circ(h-y)`},
         {text:'At the top the velocity derivative vanishes. At the solid surface the speed vanishes.',math:String.raw`u(y)=\frac{\rho g\sin30^\circ}{\mu}(hy-y^2/2)`},
         {text:'Divide the integral of velocity by film thickness.',math:String.raw`\bar u=\frac{\rho g h^2\sin 30^\circ}{3\mu}=0.023544\ \mathrm{m/s}`},
+        {text:'Convert the length unit after finding the depth average.',math:String.raw`0.023544\ \mathrm{m/s}=23.544\ \mathrm{mm/s}`},
       ],
       check:'The mean is two thirds of the free-surface speed and varies as the square of the thickness.',
     }},
@@ -64,6 +66,7 @@ export default {
       hint:'Express the measured difference in multiples of the local dynamic pressure.',
       solution:[
         {text:'The pressure change represents total loss because the endpoint speeds, profile factors and elevations match.',math:String.raw`K_{\rm all}=18000/(1000\cdot2^2/2)=9`},
+        {text:'Normalize every pressure loss by the same 2000 Pa dynamic pressure. The straight pipe contributes a dimensionless Darcy loss fL/D. A fitting already has a dimensionless K on that same speed basis.',math:String.raw`K_{\rm all}=f_D\frac LD+K_{\rm fittings}+K_{\rm valve},\qquad f_D\frac LD=6.0`},
         {text:'Deduct each known contribution using the Darcy convention.',math:String.raw`K_v=9-0.024(10/0.040)-1.40=1.60`},
       ],
       check:'The valve contributes 3.2 kPa. The straight run and known fittings contribute 12 and 2.8 kPa respectively.',
@@ -225,6 +228,7 @@ export default {
       hint:'First find the ratio of speeds. Keep the model in the numerator throughout the drag ratio.',
       solution:[
         {text:'Equality of Reynolds numbers fixes the speed ratio.',math:String.raw`V_m/V_p=(\nu_m/\nu_p)(L_p/L_m)=10`},
+        {text:'Equal drag coefficients compare forces normalized by dynamic pressure and projected area. Density enters that pressure even though it did not enter the Reynolds-number calculation with kinematic viscosity.',math:String.raw`\frac{F_m}{F_p}=\frac{\rho_m}{\rho_p}\left(\frac{V_m}{V_p}\right)^2\frac{A_m}{A_p}`},
         {text:'With equal drag coefficients, the area scale is the square of the length scale.',math:String.raw`F_m/F_p=0.8(10)^2(1/5)^2=3.2,\qquad F_p=96/3.2=30\ \mathrm N`},
       ],
       check:'The faster run more than offsets the smaller model area, giving greater drag on the model.',
@@ -306,6 +310,7 @@ export default {
       ],
       hint:'Use the chamber pressure as the exit static pressure at the onset of choking.',
       solution:[
+        {text:'At the onset of choking, the exit is just sonic and its static pressure still equals the chamber pressure. Use absolute pressure on both sides of the critical ratio. Only after solving for the reservoir pressure can you subtract the local atmosphere.',math:String.raw`p^*=p_b=165\ \mathrm{kPa\ absolute},\qquad p_{0,g}=p_0-p_{\rm atm}`},
         {text:'The critical absolute pressure ratio is approximately 0.52828.',math:String.raw`p_{0,\min}=p_b/(p^*/p_0)=165(1.20)^{3.5}\ \mathrm{kPa}`},
         {text:'Convert the resulting total pressure to a gauge reading.',math:String.raw`p_{0,g}=312.33-98=214.33\ \mathrm{kPa}`},
       ],

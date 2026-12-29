@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Equal radii place B on the perpendicular bisector. Rotate the unit direction from A to D by +90° to select the left normal.',
       solution:[
+        {text:'Equal radii put B on the perpendicular bisector of AD. To choose the left assembly, turn the unit vector from A toward D counterclockwise by 90°.',math:String.raw`\frac{D-A}{|D-A|}=(0.6,0.8),\qquad (v_x,v_y)\mapsto(-v_y,v_x)`},
         {text:'The distance between centers is 100 mm, the midpoint is (40, 60) and the left unit normal is (−0.8, 0.6).',math:String.raw`h=\sqrt{65^2-50^2}=\sqrt{1725}\ \mathrm{mm}`},
         {text:'Add the positive normal offset to the midpoint.',math:String.raw`B_x=40-0.8\sqrt{1725}=6.7735\ \mathrm{mm}`},
       ],
@@ -62,6 +63,7 @@ export default {
       hint:'Resolve the cam force along the guide before using the pressure angle to obtain its transverse component.',
       solution:[
         {text:'The cam must both oppose the return force and accelerate the follower outward.',math:String.raw`F_{\rm axial}=48+0.40(30)=60\ \mathrm N`},
+        {text:'Trace a small cam turn in the cam frame. The pitch point moves around the center and outward. The contact normal is perpendicular to this path, so its side-to-axial ratio equals the radial-to-circumferential travel ratio.',math:String.raw`\frac{|F_{\rm side}|}{F_{\rm axial}}=\frac{|ds|}{(R+s)|d\theta|}`},
         {text:'The radial-to-circumferential slope sets the pressure-angle tangent.',math:String.raw`|\tan\phi|=14/(32+8)=0.35,\quad F_{\rm side}=60(0.35)=21\ \mathrm N`},
       ],
       check:'The contact normal magnitude is √(60² + 21²) ≈ 63.57 N. Its axial projection restores the specified net force of 12 N.',
@@ -124,6 +126,7 @@ export default {
       ],
       hint:'Count moving planar coordinates, then subtract the rank of the actual constraint equations.',
       solution:[
+        {text:'Count two translations and one rotation per moving link. Fixed ground contributes none. Differentiate the fourteen position equations and ask how many independent rows act on the velocities.',math:String.raw`J(q)\dot q=0,\qquad J\in\mathbb R^{14\times15}`},
         {text:'The five moving links contribute fifteen planar coordinates. The stated redundancy makes the constraint rank thirteen.',math:String.raw`n_q=5(3)=15,\qquad r=14-1=13`},
         {text:'The null space of the velocity constraints contains the admissible instantaneous motions.',math:String.raw`M_{\rm inst}=n_q-r=2`},
       ],

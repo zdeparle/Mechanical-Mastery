@@ -9,13 +9,13 @@ export default {
   sections:[
     {title:'Replace motion by temperature',steps:[
         {text:'A straight insulated-sided conductor of area A and thermal conductivity k carries axial heat rate Q positive in the increasing x direction. Fourier’s law points heat toward lower temperature. Volumetric generation s in W/m³ makes the heat rate increase along the conductor.',math:String.raw`Q=-kA T',\qquad \frac{dQ}{dx}=sA`},
-        {text:'Multiply by a test function and integrate by parts as in the bar problem. A boundary heat rate entering the model contributes positively to the load vector. With constant properties and a two-node linear temperature field, the element conductance and uniform generation vector are as follows.',math:String.raw`K_e=\frac{kA}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix},\qquad f_e=\frac{sAL}{2}\begin{bmatrix}1\\1\end{bmatrix}`},
+        {text:'Multiply by a test function and integrate by parts as in the bar problem. With positive axial Q, the end term is w(0)Q(0) − w(L)Q(L). A positive Q enters at the left but leaves at the right. Writing both boundary loads as inward heat rates gives a positive contribution for heat entering at either end. With constant properties and a two-node linear temperature field, the element conductance and uniform generation vector are as follows.',math:String.raw`K_e=\frac{kA}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix},\qquad f_e=\frac{sAL}{2}\begin{bmatrix}1\\1\end{bmatrix}`},
         {text:'Every conductance entry has units W/K. Matrix times temperatures gives watts. The notation resembles an elastic spring, but temperature differences drive heat rather than storing mechanical strain energy.'},
       ]},
     {title:'Distinguish three boundary operations',steps:[
         {text:'A prescribed temperature fixes a degree of freedom. Its required heat input is recovered from the original equation after the solve. An imposed inward heat flux in W/m² is integrated over its physical boundary area and appears as a known input.'},
         {text:'At a convecting end, loss to a reservoir at T∞ is hAₛ(T − T∞), with film coefficient h and exposed area Aₛ. The unknown-temperature term adds to the diagonal, while the ambient term contributes on the right.',math:String.raw`K_{ii}\gets K_{ii}+hA_s,\qquad f_i\gets f_i+hA_sT_\infty`},
-        {text:'For convection along a distributed surface, integrate the interpolation over that surface. An end conductance is appropriate only when the surface temperature is represented by one nodal value. With constant properties and only temperature differences, Celsius and kelvin offsets cancel consistently.'},
+        {text:'For convection along a distributed surface, the contribution to row i, column j is the surface integral of hNᵢNⱼ. The ambient load in row i integrates hNᵢT∞. A shared face can therefore couple neighboring temperatures. An end conductance is appropriate only when the surface temperature is represented by one nodal value. With constant properties and only temperature differences, Celsius and kelvin offsets cancel consistently.'},
         {text:'If all surfaces have prescribed fluxes and the net input including generation is nonzero, steady equilibrium is impossible. Even with balance, temperatures remain undetermined up to a constant unless a temperature reference or a temperature-dependent boundary is provided.'},
       ]},
     {title:'Recover heat rates and local extrema',steps:[
@@ -35,7 +35,7 @@ export default {
       steps:[
         {text:'The strip generates 80 W. Symmetry requires 40 W leaving each end. A single element with both temperatures fixed interpolates a constant 30 °C, yet its recovered heat reactions are −40 W each.'},
         {text:'With two equal elements the conductance of each is 4 W/K. The central node receives 40 W from the two consistent generation vectors.'},
-        {text:'The center equation gives 8(Tₘ − 30) = 40, so Tₘ = 35 °C. This matches the exact parabolic field at the center.'},
+        {text:'The center equation gives 8(Tₘ − 30) = 40, so Tₘ = 35 °C. For comparison, integrate −kT″ = s with equal end temperatures. The rise is sx(L − x)/(2k), peaking at sL²/(8k) = 5 K halfway along the strip. The second mesh recovers the peak but still uses a constant gradient on each half.'},
       ],check:'Energy balance alone could not distinguish the two meshes. The one-element field would miss a temperature limit at 33 °C.'},
   ],
   practice:[

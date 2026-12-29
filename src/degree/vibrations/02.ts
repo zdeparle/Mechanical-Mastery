@@ -13,10 +13,10 @@ export default {
         {text:'For zero damping the roots are purely imaginary and the system preserves its initial energy. Positive damping removes mechanical energy at a rate c times velocity squared. Momentary zero velocity stops the dissipation at that instant even though stored displacement energy can be large.'},
       ]},
     {title:'Resolve the initial state',steps:[
-        {text:'For 0 ≤ ζ < 1 the free motion has a decaying sinusoidal form. Let a = ζωₙ and ω𝑑 = ωₙ√(1 − ζ²). The two constants follow from x(0) = x₀ and velocity v₀.',math:String.raw`x=e^{-at}\left(A\cos\omega_dt+B\sin\omega_dt\right),\quad A=x_0,\quad B=\frac{v_0+a x_0}{\omega_d}`},
+        {text:'For 0 ≤ ζ < 1 the free motion is sinusoidal with an exponential envelope. Its amplitude decays for positive damping and stays constant when ζ = 0. Let a = ζωₙ and ω𝑑 = ωₙ√(1 − ζ²). The two constants follow from x(0) = x₀ and velocity v₀.',math:String.raw`x=e^{-at}\left(A\cos\omega_dt+B\sin\omega_dt\right),\quad A=x_0,\quad B=\frac{v_0+a x_0}{\omega_d}`},
         {text:'Even when v₀ is zero the sine coefficient can be nonzero. The derivative of the decaying envelope contributes −aA to the initial velocity. The magnitude of displacement never exceeds √(A² + B²) exp(−at), though the actual peaks need not occur at the peaks of the sinusoidal factor.'},
         {text:'At critical damping ζ = 1 the two roots coincide. A second independent solution contains a factor of time. For ζ > 1 use both real exponentials.',math:String.raw`\begin{aligned}x_{\rm crit}&=[x_0+(v_0+\omega_nx_0)t]e^{-\omega_nt}\\x_{\rm over}&=C_1e^{s_1t}+C_2e^{s_2t}\end{aligned}`},
-        {text:'For the overdamped solution use C₁ + C₂ = x₀ and s₁C₁ + s₂C₂ = v₀. A large damping coefficient can leave one slow real root close to zero. Nonoscillatory motion can still cross equilibrium once for some initial conditions.'},
+        {text:'For the overdamped solution use C₁ + C₂ = x₀ and s₁C₁ + s₂C₂ = v₀. When c is large, the slow root is close to −k/c. To see the scale, write it as −2k divided by c + √(c² − 4mk) after rationalizing the quadratic formula. Nonoscillatory motion can still cross equilibrium once for some initial conditions.'},
       ]},
     {title:'Choose a metric that answers the design question',steps:[
         {text:'For travel clearance, find the stationary points by solving ẋ = 0 and include the initial value. For a settling requirement, verify that the entire future response stays inside the tolerance. A single sample close to a zero crossing does not guarantee settlement.'},
@@ -74,8 +74,8 @@ export default {
     deliverables:['Classify each damper and write the displacement from the common initial state.','Find the first peak time and displacement for each. Explain why later peaks cannot be larger here.','Test the entire post-0.50 s interval and make a choice. Explain the tradeoff in the slow real root.'],
     review:[
         {text:'All candidates have ωₙ = 10 rad/s. Their damping ratios are 0.60, 1.00 and 1.25. In order, their displacements in meters are',math:String.raw`0.05e^{-6t}\sin8t,\qquad 0.4te^{-10t},\qquad \frac{0.4}{15}(e^{-5t}-e^{-20t})`},
-        {text:'Setting velocity to zero gives first peak times 0.11591, 0.10000 and 0.09242 s. Peak displacements are 19.954, 14.715 and 12.599 mm. Later turning points have less spring energy because the damper removes mechanical energy between stops.'},
-        {text:'At 0.50 s the displacements are −1.884, +1.348 and +2.188 mm. The underdamped and overdamped models already fail the later tolerance at that time. Only the critical candidate meets the travel limit and decays monotonically within the later band.'},
+        {text:'Setting velocity to zero gives tan(8t) = 8/6, 1 − 10t = 0 and exp(15t) = 4, respectively. The first positive solutions are 0.11591, 0.10000 and 0.09242 s. Peak displacements are 19.954, 14.715 and 12.599 mm. Later turning points have less spring energy because the damper removes mechanical energy between stops.'},
+        {text:'At 0.50 s the displacements are −1.884, +1.348 and +2.188 mm. The underdamped and overdamped models already fail the later tolerance at that time. For critical damping the velocity is 0.4(1 − 10t) exp(−10t), negative for all t after 0.10 s. Its positive displacement therefore keeps falling from 1.348 mm at 0.50 s. Only this candidate satisfies both requirements.'},
         {text:'The strongest damper has the lowest early peak but leaves a slow exp(−5t) component. More damping can therefore increase late travel under this specified initial condition.'},
       ]},
   readings:[

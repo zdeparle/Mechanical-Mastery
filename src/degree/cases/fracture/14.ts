@@ -21,7 +21,7 @@ export default {
         'A common clock failure alone contributes one percentage point.',[[.463607675,'Squaring a loss probability that already contains clock failure counts two independent clocks.'],[100*(53.16/906)**2,'That accounts for the two channels conditional on clock success.']]),
       decide('What can a reviewer conclude about redundancy for this run?',[
         ['An extra identical channel would remove the one percent floor.','Every channel still depends on the same clock.'],
-        ['The calculated pair meets the target, with clock loss dominating the remaining risk.','Clock loss contributes 1.00 percentage point out of roughly 1.34.'],
+        ['The pair meets the target with risk dominated by clock loss.','Clock loss contributes 1.00 percentage point out of roughly 1.34.'],
         ['A negative check proves an ordinary batch.','Some porous batches pass the check.']],1,'Compare the two disjoint paths to job loss with the allowed total.',[
           t('About 0.341 percentage point of loss remains in the working-clock branch. The clock alone would exceed a target below 1%.')],
         'A different run duration requires appropriate channel and clock data.')

@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Write each true value as indication minus its total error, keeping a single variable b for the common offset.',
       solution:[
+        {text:'Define an indication error as displayed minus true load. A low reading on A hides extra force, while a high reading on B hides a smaller opposing force.',math:String.raw`A_{\rm ind}=A_{\rm true}+b+e_A,\qquad B_{\rm ind}=B_{\rm true}+b+e_B`},
         {text:'The same b appears with opposite signs in the difference.',math:String.raw`F=(2.50-b-e_A)-(1.20-b-e_B)=1.30-e_A+e_B`},
         {text:'The largest net force occurs at eA = −0.03 and eB = +0.05 kN.',math:String.raw`F_{\max}=1.30+0.03+0.05=1.38\ \mathrm{kN}`},
       ],
@@ -161,6 +162,7 @@ export default {
       hint:'Combine the rate change and force-to-stress conversion under the actual displacement constraint.',
       solution:[
         {text:'At the same compression, the peak force scales with rate.',math:String.raw`F_2/F_1=(1.10)^4`},
+        {text:'The same prescribed travel now requires 46.4% more force. A calculation that holds force fixed would describe another experiment and would predict a decrease.',math:String.raw`\frac{\tau_2}{\tau_1}=\frac{F_2}{F_1}\left(\frac{d_1}{d_2}\right)^3`},
         {text:'The cubic diameter in the stress denominator cancels three of the four powers.',math:String.raw`\tau_2=300(1.10)^4/(1.10)^3=330\ \mathrm{MPa}`},
       ],
       check:'A force-controlled trial would predict a decrease. This displacement-controlled result depends on keeping the correction factor fixed.',
@@ -176,6 +178,7 @@ export default {
       hint:'Find a lower installed length from travel and an upper installed length from seating force.',
       solution:[
         {text:'At full stroke the compressed length is L − 14. At rest the force is 6(75 − L).',math:String.raw`L-14\ge39+4,\qquad 6(75-L)\ge60`},
+        {text:'A short installation risks running out of stroke. A long one loses the required preload. Work from the two different ends of the travel range.',math:String.raw`L_{\min}=39+4+14,\qquad L_{\max}=75-\frac{60}{6}`},
         {text:'These give 57 ≤ L ≤ 65 mm. Center at 61 mm and retain equal reserve to both ends.',math:String.raw`t_{\max}=(65-57)/2=4.0\ \mathrm{mm}`},
       ],
       check:'At 57 mm rest length the full-stroke length is 43 mm. At 65 mm the rest force is exactly 60 N.',

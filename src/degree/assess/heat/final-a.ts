@@ -32,6 +32,7 @@ export default {
       ],
       hint:'Isolate the square of the stream speed. Compare the direction of the inequality as speed grows.',
       solution:[
+        {text:'Richardson number compares buoyancy to imposed flow inertia. With panel temperature fixed, only the denominator changes. Multiply the inequality by the positive speed squared before solving for the threshold.',math:String.raw`Ri\le0.10\quad\Longleftrightarrow\quad V^2\ge\frac{g\beta|\Delta T|L}{0.10}`},
         {text:'The buoyancy velocity scale squared is fixed by the panel and thermal conditions.',math:String.raw`g\beta\Delta T L=0.565056\ \mathrm{m^2/s^2}`},
         {text:'For positive speed Ri falls monotonically as V grows.',math:String.raw`V_{\min}=\sqrt{0.565056/0.10}=2.377\ \mathrm{m/s}`},
       ],
@@ -63,6 +64,7 @@ export default {
       ],
       hint:'Close the first surface’s view-factor row, then apply reciprocity to obtain the missing term in the second row.',
       solution:[
+        {text:'A planar surface cannot see itself. Its outgoing view fractions therefore sum to one across the other surfaces. Reciprocity relates the two directions of a path through area-weighted fractions, so unequal areas generally give unequal view factors.',math:String.raw`F_{11}=F_{22}=0,\qquad F_{12}+F_{13}=1,\qquad A_1F_{12}=A_2F_{21}`},
         {text:'The plane surfaces have zero self-view. Surface 1 sees surface 2 with fraction 0.60.',math:String.raw`F_{21}=(A_1/A_2)F_{12}=(0.30/0.50)(0.60)=0.36`},
         {text:'The unassigned view from 2 belongs to the third surface.',math:String.raw`F_{23}=1-F_{21}-F_{22}=0.64`},
       ],
@@ -102,7 +104,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A steady single-pass counterflow exchanger cools a hot stream from 150 to 90 °C while heating a cold stream from 30 to 110 °C. The hot stream capacity rate is 1.60 kW/K. Assume no heat loss, constant overall conductance and no phase change. Determine UA in W/K.',
+      prompt:'A steady single-pass counterflow exchanger cools a hot stream from 150 to 90 °C while heating a cold stream from 30 to 110 °C. The hot stream capacity rate is 1.60 kW/K. Assume no heat loss, constant capacity rates, uniform overall heat transfer coefficient and no phase change. Determine UA in W/K.',
       label:'Overall conductance', unit:'W/K', value:96000*Math.log(60/40)/20, abs:0.7,
       slips:[
         {value:1920,feedback:'An arithmetic mean of end differences is close here. Use the logarithmic mean for the distributed temperature driving force.'},
@@ -110,6 +112,7 @@ export default {
       ],
       hint:'Sketch counterflow arrows and list the two temperatures at each end before computing a mean.',
       solution:[
+        {text:'In counterflow a stream inlet sits opposite the other stream’s outlet. At the hot entrance the cold stream has already warmed to 110 °C. At the other end it has just entered at 30 °C. Pair temperatures at each physical end.',math:String.raw`\Delta T_1=T_{h,i}-T_{c,o}=40\ \mathrm K,\qquad\Delta T_2=T_{h,o}-T_{c,i}=60\ \mathrm K`},
         {text:'The duty is 1.60(150 − 90) = 96 kW. The paired gaps are 40 and 60 K, both positive.',math:String.raw`\Delta T_{\rm lm}=(60-40)/\ln(60/40)=49.326\ \mathrm K`},
         {text:'Divide duty by the logarithmic mean difference.',math:String.raw`UA=96000/\Delta T_{\rm lm}=1946.2\ \mathrm{W/K}`},
       ],
@@ -310,7 +313,7 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'An electronics case with exposed area 0.12 m² rejects 40 W at steady state to air and large surrounding surfaces, both at 300 K. Junction-to-case resistance is 0.50 K/W for all 40 W. The junction limit is 350 K. The case is isothermal and coated with emissivity 0.75. Assume view factor one, σ = 5.67 × 10⁻⁸ W/(m²·K⁴) and a uniform convection coefficient. Find the minimum coefficient meeting the limit.',
+      prompt:'An electronics case with exposed area 0.12 m² rejects 40 W at steady state to air and large surrounding surfaces, both at 300 K. Junction-to-case resistance is 0.50 K/W for all 40 W. The junction limit is 350 K. The case is isothermal and coated with emissivity 0.75. Assume diffuse gray exchange with a large black enclosure, view factor one, σ = 5.67 × 10⁻⁸ W/(m²·K⁴) and a uniform convection coefficient. Find the minimum coefficient meeting the limit.',
       label:'Minimum coefficient', unit:'W/(m²·K)', value:(40/.12-.75*5.67e-8*(330**4-300**4))/30, abs:0.005,
       slips:[
         {value:40/.12/30,feedback:'Radiation rejects part of the heat in parallel with convection.'},
@@ -318,6 +321,7 @@ export default {
       ],
       hint:'Convert the junction limit into a case limit before evaluating external heat rejection.',
       solution:[
+        {text:'The source, case and surroundings have three distinct temperatures. The full source power crosses the internal resistance first. At the exposed surface that same power splits between radiation and convection.',math:String.raw`T_c=T_j-P R_{jc},\qquad \frac P A=h(T_c-T_\infty)+\epsilon\sigma(T_c^4-T_{\rm sur}^4)`},
         {text:'The case can reach at most 330 K because the internal path adds 20 K. Its radiative flux at that limit is fixed.',math:String.raw`q''_r=0.75\sigma(330^4-300^4)=159.86\ \mathrm{W/m^2}`},
         {text:'External rejection rises with case temperature. At the minimum h, rejection just equals the source at the limiting case temperature.',math:String.raw`h_{\min}=\frac{40/0.12-q''_r}{330-300}=5.782\ \mathrm{W/(m^2 K)}`},
       ],

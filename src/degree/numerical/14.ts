@@ -37,7 +37,7 @@ export default {
       title: 'Reduce a bounded interval with function values',
       steps: [
         {
-          text: 'Suppose a deterministic scalar cost is strictly decreasing up to its minimum and strictly increasing thereafter over the current interval. For two interior points c < d, a lower cost at c discards everything strictly to the right of d. Reverse the comparison to discard the left side.',
+          text: 'Suppose a deterministic scalar cost is strictly decreasing up to its minimum and strictly increasing thereafter over the current interval. For two interior points c < d, a lower cost at c discards everything strictly to the right of d. If J(c) > J(d), discard the part left of c. If the two costs are exactly equal, strict decrease then strict increase puts the minimizer between c and d. A tie caused by rounded or noisy values gives no such guarantee.',
         },
         {
           text: 'Golden-section search places c and d so one interior evaluation survives each reduction. The retained length fraction ρ satisfies ρ² = 1 − ρ. The bracket width contracts geometrically.',
@@ -78,11 +78,11 @@ print(round(a, 3), round(b, 3))`,
           math: String.raw`x^+=x-\frac{J'(x)}{J''(x)}`,
         },
         {
-          text: 'For a smooth vector objective, the negative gradient is a local descent direction whenever it is nonzero. Scale variables first. A step of one in meters and one in millimeters can represent very different changes.',
+          text: 'For a smooth scalar objective of several variables, the derivative along the negative gradient is −‖∇J‖². This is a descent direction whenever the gradient is nonzero and the move is feasible. Scale variables first. A step of one in meters and one in millimeters can represent very different changes.',
           math: String.raw`x^+=x-\eta\nabla J(x),\qquad H(x)\,\delta=-\nabla J(x)`,
         },
         {
-          text: 'The second equation is the Newton system with Hessian H. A positive definite Hessian at an unconstrained stationary point gives a strict local minimum. A line search can reduce the step until a feasible descent condition is met. Global convexity provides stronger guarantees.',
+          text: 'The second equation is the Newton system with Hessian H. A positive definite Hessian at an unconstrained stationary point gives a strict local minimum. Test the proposed direction before a line search. If it points out of the feasible region from an active bound, shortening it alone may never give a feasible move. Construct a direction that respects the bound and check how the cost changes along it. Global convexity provides stronger guarantees.',
         },
         {
           text: 'At a constrained minimum the full gradient need not vanish. Check feasible directions, active limits and nearby discrete options. Recalculate the original engineering outputs independently and compare the cost difference with numerical and input uncertainty.',
@@ -259,7 +259,7 @@ print(round(a, 3), round(b, 3))`,
     ],
     review: [
       {
-        text: 'Using centimeters, h = 400/r² gives √20 ≤ r ≤ √40. Cost divided by π is 800/r + 3.2r². The derivative vanishes at r³ = 125 and the second derivative is positive. Both calculus and repeated golden-section reduction locate r = 5 cm, h = 16 cm, cost 240π ≈ 753.982 units.',
+        text: 'Using centimeters, h = 400/r² gives √20 ≤ r ≤ √40. Cost divided by π is 800/r + 3.2r². The derivative vanishes at r³ = 125 and the second derivative is positive. The calculus result is r = 5 cm, h = 16 cm, with cost 240π ≈ 753.982 units. Independently start golden-section search on [√20, √40]. After 20 reductions the bracket is less than 0.00013 cm wide and still contains 5 cm. Evaluate costs before rounding at each comparison.',
       },
       {
         text: 'Catalog heights are about 19.753, 16.660, 14.793, 11.111 and 9.467 cm. Exclude 6.5 cm radius. Costs for the four feasible options are 762.081, 754.288, 755.158 and 780.790 units. Choose 4.9 cm, about 0.306 units above the continuous minimum.',

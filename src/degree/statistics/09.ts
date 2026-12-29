@@ -23,7 +23,7 @@ export default {
           text: 'Write down which condition comes first in the difference and what a positive result means. If every machine receives both modes, a within-machine difference can remove a stable machine effect. The independent units for this comparison are the machines.',
         },
         {
-          text: 'Let Dᵢ = Aᵢ − Bᵢ for n independent pairs. If the differences are normally distributed with common variance, use a one-sample t interval on the differences. The two sets of raw measurements need not be independent within each pair.',
+          text: 'Let Dᵢ = Aᵢ − Bᵢ for n independent pairs. If the differences share a common normal distribution with positive variance, use a one-sample t interval on those n differences. The degrees of freedom are n − 1 because each independent pair yields one difference. The two sets of raw measurements need not be independent within each pair.',
           math: String.raw`\bar d\pm t_{1-\alpha/2,n-1}\frac{s_D}{\sqrt n}`,
         },
         {
@@ -80,7 +80,7 @@ print(d, mean(d), round(stdev(d), 4))`,
           text: 'These normal approximations require adequate event and nonevent counts. For sparse data consider a suitable exact test or a score-based interval. Even with adequate counts a pooled test and an unpooled interval need not agree exactly near a decision boundary.',
         },
         {
-          text: 'For paired binary observations, the two proportions are dependent. Count discordant pairs and use a matched procedure suited to that table. Reusing the independent-group calculation loses the match.',
+          text: 'For paired binary observations, the two proportions are dependent. Call the counts passing only the first screen and only the second b and c. The difference of observed pass proportions is (b − c)/n. Under independent identically distributed pairs and equal marginal pass rates, either direction of disagreement has probability one half conditional on disagreement. If b + c > 0, compare b with a binomial count in b + c trials. Reusing the independent-group calculation loses the match.',
         },
       ],
     },
@@ -260,7 +260,7 @@ print(d, mean(d), round(stdev(d), 4))`,
         text: 'The mean is 2 s. The sum of squared deviations is 12 s², giving sample standard deviation √(12/7) ≈ 1.3093 s and standard error √(12/56) ≈ 0.4629 s.',
       },
       {
-        text: 'The interval is 2 ± 2.365√(12/56), approximately [0.9052, 3.0948] s. It excludes zero but includes reductions below 1 s. The planned practical criterion is unmet.',
+        text: 'The interval is 2 ± 2.365√(12/56), approximately [0.9052, 3.0948] s. It excludes zero but includes reductions below 1 s. The planned practical criterion is unmet. The estimated reduction of 2 s clears the target as a point estimate, but the lower confidence limit of 0.9052 s does not. This interval also leaves reductions larger than 1 s plausible.',
       },
       {
         text: 'Retain each machine identifier, both raw times, procedure order and any run-level conditions. Differences alone do not identify the separate spreads or permit a comparison by randomized sequence without the order labels.',

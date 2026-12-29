@@ -9,8 +9,8 @@ export default {
   sections:[
     {title:'Keep solid mass separate from envelope volume',steps:[
         {text:'A compacted powder body contains solid particles and pores. Before sintering the compact is called green. Sintering can form strong bonds between particles and reduce pore volume. A mass balance predicts the resulting volume change only when the solid mass and composition are known.'},
-        {text:'For a compact without a separate binder or second phase, divide bulk density by the density of fully dense material. The resulting relative density q complements porosity p. Use the entire external volume, including internal pores.',math:String.raw`q=\frac{m}{\rho_s V},\qquad p=1-q`},
-        {text:'When solid mass and fully dense material density stay fixed, the volume ratio equals the inverse relative-density ratio. Isotropic shrinkage allows a cube root for each length. If binder leaves, start from solid mass after debinding or account for that loss.',math:String.raw`\frac{V_f}{V_i}=\frac{q_i}{q_f},\qquad \frac{L_f}{L_i}=\left(\frac{q_i}{q_f}\right)^{1/3}`},
+        {text:'For a compact without a separate binder or second phase, divide bulk density by the density of fully dense material. The resulting relative density q complements porosity p. Use the bulk volume of the material region, including its pores. For a hollow guide subtract the designed bore from the enclosing cylinder first. Otherwise a deliberate opening would count as porosity.',math:String.raw`q=\frac{m}{\rho_s V},\qquad p=1-q`},
+        {text:'For two states with the same solid mass and solid density, qV equals the same volume of solid material in both states. Divide the final and initial products to see why the bulk volume ratio is the inverse of the relative-density ratio. Isotropic shrinkage allows a cube root for each length. If binder leaves, start from solid mass after debinding or account for that loss.',math:String.raw`\frac{V_f}{V_i}=\frac{q_i}{q_f},\qquad \frac{L_f}{L_i}=\left(\frac{q_i}{q_f}\right)^{1/3}`},
       ]},
     {title:'Compare routes that start with powder',steps:[
         {text:'A die press compacts powder before sintering. Binder jetting selectively binds regions of successive layers, typically followed by additional processing to consolidate the material. Laser powder bed fusion instead uses local energy to fuse material during the build.'},
@@ -79,7 +79,7 @@ print(times)`,output:'[7800.0, 6900.0]',explain:'Six hundred fewer layers save 1
     deliverables:['Calculate layer overhead, exposure time and complete time excluding setup.','Determine the maximum downstream time B can tolerate before its time advantage vanishes.','State what would make B eligible and design one directional coupon and one part-level check.'],
     review:[
         {text:'A uses 1,400 layers and 5,000 s exposure. Adding 480 s downstream gives 12,480 s. B uses 700 layers and 5,600 s exposure. Adding 2,700 s gives 11,800 s.'},
-        {text:'B saves 680 s. Its downstream allowance at equality is 3,380 s, about 56.33 min.'},
+        {text:'B saves 680 s. Before downstream work, B uses 3,500 s of layer overhead plus 5,600 s of exposure. Its downstream allowance at equality is 12,480 − 9,100 = 3,380 s, about 56.33 min.'},
         {text:'Require access for complete support removal and evidence of a clear channel. A representative flow test could detect obstruction but may miss a locally thin wall.'},
         {text:'Test material with its gauge axis aligned to the governing service stress in the selected build orientation. A shorter estimate alone cannot resolve the access problem.'},
       ]},

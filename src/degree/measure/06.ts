@@ -51,7 +51,7 @@ print(fold)`,
           math: String.raw`M(f)=\frac{1}{\sqrt{1+(f/f_c)^{2m}}}`,
         },
         {
-          text: 'At a desired frequency fₚ require M(fₚ) above the allowed minimum. For an unwanted peak A at fᵤ require AM(fᵤ) below the residual allowance. Raising cutoff helps the first test and hurts the second. Check both ends of any cutoff tolerance.',
+          text: 'At a desired frequency fₚ require M(fₚ) above the allowed minimum. For an unwanted peak A at fᵤ require AM(fᵤ) below the residual allowance. Raising cutoff helps the first test and hurts the second. A cutoff tolerance creates two different checks. At positive f the smallest cutoff produces the smallest gain, governing passband retention. The largest cutoff produces the largest residual spur, governing rejection.',
         },
         {
           text: 'Once interference has folded onto a desired tone, a digital filter cannot separate the two from that sequence alone. Digital filtering is useful before a later reduction in sample rate. Reapply the alias calculation at that new rate.',
@@ -72,7 +72,7 @@ print(fold)`,
           text: 'For an in-range input the magnitude of rounding error is at most q/2. If the error is well modeled as uniform across one step, integrating e²/q from −q/2 to q/2 gives mean square q²/12. A fixed DC input can have a persistent error of one sign.',
         },
         {
-          text: 'Flag overload whenever x lies outside the specified interval. A saturated code has lost amplitude information. A narrower input range improves ideal code resolution only if the entire signal, including offset and transients, still fits.',
+          text: 'Flag overload whenever x lies outside the specified interval. A saturated code has lost amplitude information. The first and last codes also represent legitimate in-range bins, so a boundary code alone may not tell whether clipping occurred. Preserve any overload flags along with the data. A narrower input range improves ideal code resolution only if the entire signal, including offset and transients, still fits.',
         },
       ],
     },
@@ -142,7 +142,7 @@ print(fold)`,
       solution: [
         { text: 'The closest multiple of the rate is 2000 Hz. The difference has magnitude 150 Hz.' },
       ],
-      check: 'An equal-amplitude 150 Hz cosine with opposite initial phase can yield the same samples.',
+      check: 'If the 1850 Hz cosine has phase φ, a 150 Hz cosine of the same amplitude with phase −φ gives the same samples. Subtracting 2000 Hz gives −150 Hz and reversing the sign of the whole cosine argument leaves its value unchanged.',
     },
     {
       kind: 'choice',
@@ -247,7 +247,7 @@ print(fold)`,
     ],
     review: [
       {
-        text: 'The 950 Hz spur folds to 50 Hz within the desired band. At nominal cutoff the gains at 120 Hz are approximately 0.94089, 0.99171 and 0.99891 in order. The residuals are about 22.139, 0.982 and 0.044 mV.',
+        text: 'The 950 Hz spur folds to 50 Hz within the desired band. The required analog rejection is M(950 Hz) ≤ 1/500 = 0.002. Removing the folded line digitally would also remove a real 50 Hz component from the passband. At nominal cutoff the gains at 120 Hz are approximately 0.94089, 0.99171 and 0.99891 in order. The residuals are about 22.139, 0.982 and 0.044 mV.',
       },
       {
         text: 'The worst passband gains occur at 190 Hz cutoff and are about 0.92883, 0.98758 and 0.99799. Residuals are largest at 210 Hz cutoff and are approximately 24.403, 1.194 and 0.058 mV.',

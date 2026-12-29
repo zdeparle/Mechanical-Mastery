@@ -1,0 +1,13 @@
+.recall .recall-counts{margin:0;font-variant-numeric:tabular-nums}
+.recall .recall-counts>div,.recall-line{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:.72rem 0}
+.recall .recall-counts dd{margin:0}
+.recall .recall-line{align-items:center;padding-block:1rem}
+.recall .recall-line small{display:block;margin-top:.22rem}
+.recall .field,.recall select,.recall input{min-width:0;max-width:100%}
+.recall p,.recall h2,.recall .ruled-row>span{overflow-wrap:anywhere}
+.recall .actions .primary{height:auto;line-height:1.4}
+@media(max-width:540px){
+  .recall-line .primary{width:100%;justify-content:space-between}
+  .recall .degree-spread aside{position:static}
+  .recall .recall-counts>div{padding:.42rem 0}
+}

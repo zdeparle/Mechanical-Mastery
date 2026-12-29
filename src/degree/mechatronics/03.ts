@@ -15,7 +15,7 @@ export default {
     {title:'Reject missing information',steps:[
         {text:'The ideal sequence changes one bit per edge. An observed two-bit jump might mean two forward edges, two reverse edges, a disturbance or an incoherent read. Assigning a preferred direction would invent a displacement. Mark the affected estimate invalid.'},
         {text:'Even adjacent observations can conceal a complete missed cycle. Require an acquisition-rate bound or hardware decoding with overrun diagnostics. Simultaneous sampling of A and B matters because the state itself is a paired observation.'},
-        {text:'For a wrapping count register with even modulus M, select the representative increment in the signed half range. This reconstructs the true increment only when its magnitude is strictly less than half the modulus. At exactly half, opposite directions tie.',math:String.raw`\Delta c=\big((c_k-c_{k-1}+M/2)\bmod M\big)-M/2`},
+        {text:'For a wrapping count register with even modulus M, select the representative increment in the signed half range. This reconstructs the true increment only when its magnitude is strictly less than half the modulus. At exactly half, opposite directions tie. The modular formula returns the negative half by convention. Reject that result when inferring motion under the strict bound, and also reject any smaller increment that exceeds the physical speed limit.',math:String.raw`\Delta c=\big((c_k-c_{k-1}+M/2)\bmod M\big)-M/2`},
       ]},
     {title:'Estimate rate without inventing resolution',steps:[
         {text:'A fixed-window estimate divides signed displacement by elapsed time. One count of uncertainty in the difference changes speed by one position pitch divided by that time. A longer window sharpens the speed increments but responds later to acceleration.'},
@@ -30,7 +30,7 @@ export default {
         {text:'Only the positive 15-count candidate respects the speed bound. The position change is therefore positive 30 μm.'},
         {text:'A register reading of 9 on its own would reveal neither the previous turn count nor the last direction.'},
       ],check:'Adding 15 to 4,090 produces 4,105, whose remainder after one wrap is 9.'},
-    {title:'A decoder that declines a guess',prompt:'Use the declared forward order to process 00, 01, 11, 01, 00, 11. Assume every transition is captured until the first two-bit jump. How many counts are established before that jump?',
+    {title:'A decoder that declines a guess',prompt:'Use the declared forward order to process 00, 01, 11, 01, 00, 11. Assume every transition is captured until the first two-bit jump. What is the net signed count change before that jump, and is the full record valid?',
       steps:[
         {text:'The first two transitions contribute positive counts. The next two undo them. The last pair can be connected by either direction in two steps.'},
         {text:'Predict the signed count accumulated before ambiguity and the validity flag.',program:{source:String.raw`order = ["00", "01", "11", "10"]
@@ -49,7 +49,7 @@ print(count, valid)`,output:'0 False',explain:'A forward step has remainder one.
   practice:[
     {kind:'number',label:'Decoded pitch',unit:'μm',value:0.625,abs:0.001,slips:[
         {value:2.5,feedback:'This uses one count per channel-A cycle instead of four.'},
-      ],prompt:'Channel A yields 800 full cycles per motor turn. Count both edges of both channels. Four motor turns produce one 8 mm screw revolution of travel. Find nominal translation per decoded count.',hint:'Separate complete cycles from edge counts, then include the transmission.',
+      ],prompt:'Channel A yields 800 full cycles per motor turn. Count both edges of both channels. The reduction is four motor turns per screw turn, and the screw lead is 8 mm per turn. Find nominal translation per decoded count.',hint:'Separate complete cycles from edge counts, then include the transmission.',
       solution:[
         {text:'One motor revolution produces 3,200 counts. A screw revolution requires 12,800.'},
         {text:'Divide 8,000 μm by 12,800 to get 0.625 μm per count.'},
@@ -83,7 +83,7 @@ print(count, valid)`,output:'0 False',explain:'A forward step has remainder one.
     review:[
         {text:'The five short-window speeds in mm/s are 0, 0.5, 0, 0.5 and 0. The net displacement is 2 μm over 10 ms, giving 0.20 mm/s.'},
         {text:'The 4 ms edge interval indicates 0.25 mm/s between those edges. A finite counting window includes unknown fractional pitch at its endpoints, so the estimates can differ.'},
-        {text:'The last estimate expires at 13.1 ms. A quiet interval alone cannot distinguish rest, motion within one pitch and a failed signal.'},
+        {text:'The last estimate expires at 7.1 + 6.0 = 13.1 ms. Flag it as stale at that instant. Replacing it automatically with zero would turn missing information into an asserted stop. A quiet interval alone cannot distinguish rest, motion within one pitch and a failed signal.'},
         {text:'Compare with an independent load-side measurement or a longer trace and record hardware overflow and illegal transitions. Preserve the time of the last trustworthy edge.'},
       ]},
   readings:[

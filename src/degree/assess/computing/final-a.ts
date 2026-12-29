@@ -16,6 +16,7 @@ export default {
       hint:'The upper edge has p ≥ 400. Resolve both maxima in that part of the number line before solving for p.',
       solution:[
         {text:'For p at least 400 N the relative allowance is at least 2 N. It controls over the absolute allowance.',math:String.raw`p-400\le0.005p`},
+        {text:'At the upper endpoint, p itself sets the scale for the relative test. Collect terms in p before solving. Replacing p by 400 in the allowance would impose a tighter comparison.',math:String.raw`p-0.005p\le400\quad\Rightarrow\quad0.995p\le400`},
         {text:'The threshold appears on both sides of the inequality.',math:String.raw`p\le\frac{400}{0.995}=402.010050\ldots\ \mathrm N`},
         {text:'Test the two neighboring millinewton values.',program:{source:'from math import isclose\nfor_test = [402.010, 402.011]\nprint([isclose(p, 400, rel_tol=0.005, abs_tol=1.50) for p in for_test])',output:'[True, False]',explain:'These points lie on opposite sides of the real threshold. Neither relies on exact representation of the boundary itself.'}},
       ],
@@ -265,6 +266,7 @@ export default {
       ],
       hint:'Use the full two-sided time span in the difference. Worst-case endpoint errors add, and truncation grows with the square of h.',
       solution:[
+        {text:'Place one reading at its positive error limit and the other at its negative limit. Their difference can shift by twice the instrument bound. Shortening the time span amplifies this error while reducing the smooth-model error.',math:String.raw`|\delta D|\le\frac{0.008+0.008}{2h}\quad(\mathrm{mm/s},\ h\text{ in s})`},
         {text:'At half-spacing h seconds the measurement allowance is 0.016 divided by 2h. Add the smooth truncation bound.',math:String.raw`B(h)=0.008/h+500h^2\quad(\mathrm{mm/s})`},
         {text:'Evaluate all three allowed choices before selecting the minimum.',math:String.raw`B(0.010)=0.85,\qquad B(0.020)=0.60,\qquad B(0.040)=1.00`},
         {text:'Print the bounds in the stated order.',program:{source:'bounds = []\nfor h_ms in [10, 20, 40]:\n    h = h_ms / 1000\n    bounds.append(round(0.008/h + 500*h*h, 3))\nprint(bounds)',output:'[0.85, 0.6, 1.0]',explain:'Each value is an upper bound. An individual measured error could be much smaller.'}},
@@ -314,6 +316,7 @@ export default {
       ],
       hint:'Write a row for each state. Calculate both new entries from the same row before overwriting either one.',
       solution:[
+        {text:'Save both old values before assigning either new one. If the acceleration sees an already updated position, the two rates no longer describe the same instant.',math:String.raw`(x_{k+1},v_{k+1})=(x_k+hv_k,\ v_k+h(5-2v_k-4x_k))`},
         {text:'Initially the acceleration is 3 m/s². At the first updated state it falls to 2 m/s².',math:String.raw`(x_1,v_1)=(0.100,1.300),\qquad(x_2,v_2)=(0.230,1.500)`},
         {text:'Use the velocity from the second state in the last position update.',math:String.raw`x_3=0.230+0.100(1.500)=0.380\ \mathrm m`},
         {text:'Compute the two rates before updating either state.',program:{source:'x, v = 0.0, 1.0\nh = 0.1\nfor _ in range(3):\n    a = 5 - 2*v - 4*x\n    x, v = x + h*v, v + h*a\nprint(round(x, 3), round(v, 3))',output:'0.38 1.608',explain:'Python evaluates both expressions on the right-hand side before assigning the new x and v.'}},
@@ -331,6 +334,7 @@ export default {
       ],
       hint:'Compute the two means and centered sums with the four training rows only. Use the reserved point after the slope and intercept are fixed.',
       solution:[
+        {text:'Keep the validation row aside. With a free intercept, the fitted line passes through the training means. Center the four pairs before forming the ratio that gives the slope.',math:String.raw`b=\frac{\sum(x_i-\bar x)(F_i-\bar F)}{\sum(x_i-\bar x)^2},\qquad a=\bar F-b\bar x`},
         {text:'The training means are 1.75 mm and 4.75 N. The centered cross sum and square sum determine the slope.',math:String.raw`b=\frac{52-4(1.75)(4.75)}{21-4(1.75)^2}=\frac{15}{7}\ \mathrm{N/mm},\qquad a=4.75-1.75b=1\ \mathrm N`},
         {text:'Predict at 3 mm, then subtract the prediction from the held-out observation.',math:String.raw`r=7.10-(1+3b)=7.10-\frac{52}7\approx-0.32857\ \mathrm N`},
         {text:'Retain the fifth observation outside both training lists.',program:{source:'x = [0, 1, 2, 4]\ny = [1, 4, 4, 10]\nxb, yb = sum(x)/len(x), sum(y)/len(y)\nsxy = sum((u-xb)*(v-yb) for u, v in zip(x, y))\nb = sxy / sum((u-xb)**2 for u in x)\na = yb - b*xb\nprint(round(a, 3), round(b, 5), round(7.10 - (a + 3*b), 5))',output:'1.0 2.14286 -0.32857',explain:'The rounded numbers are for display only. The residual uses the full stored coefficients.'}},

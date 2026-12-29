@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Write the interface contract',steps:[
         {text:'Let G be positive motor revolutions per screw revolution, p the screw lead in millimeters per turn, C decoded counts per motor turn, and s a direction sign. Latch count c₀ at a known carriage reference x₀. Convert subsequent signed counts to engineering units before comparison.',math:String.raw`\hat x=x_0+s\frac{p}{GC}(c-c_0)`},
-        {text:'The controller forms error as target minus estimated position. Specify how positive control effort changes actual position. In the simulation a positive effort must increase the reported coordinate for ordinary negative position feedback with positive gain.'},
+        {text:'The controller forms error as target minus estimated position. If the target lies to the right, the motor must move the carriage right even when raw counts decrease to the right. Apply the sign once in the position conversion. Specify how positive control effort changes actual position. In the simulation a positive effort must increase the reported coordinate for ordinary negative position feedback with positive gain.'},
         {text:'For every interface record source, sign, unit, scale, reference, update period, range and validity. A correct gain acting on counts instead of millimeters has the wrong physical dimensions. A plausible number from an earlier cycle may also have expired.'},
       ]},
     {title:'Spend the allowed error explicitly',steps:[
@@ -61,7 +61,7 @@ export default {
       solution:[
         {text:'Eighty millimeters per second is 80 micrometers per millisecond.'},
         {text:'Multiplying by 0.45 ms bounds the displacement by 36 μm.'},
-      ],check:'A reversal during the interval can reduce the signed net displacement without exceeding this bound.'},
+      ],check:'A reversal can reduce the magnitude of the net displacement. Total distance traveled still cannot exceed 36 μm in this interval.'},
     {kind:'number',label:'Remaining error allowance',unit:'μm',value:12,abs:0.05,slips:[
         {value:48,feedback:'This is the amount already committed before adding reading error.'},
       ],prompt:'An inclusive tracking limit is 60 μm. Charge worst-case magnitudes of 13 μm for feedback error, 18 for compliance, 7 for calibration and 10 for sample age. How much remains for reading error?',hint:'The terms are deterministic bounds with no guaranteed cancellation.',
@@ -74,9 +74,9 @@ export default {
     deliverables:['Specify the signed count-to-position interface and ideal target count.','Reconstruct feedback, true tracking error and the worst-case bound at this instant.','Explain what this record verifies and design a bidirectional test for a separate settled-position requirement.'],
     review:[
         {text:'One count represents negative 1 μm of positive-axis displacement. The target increment is negative 3,000 counts, giving a target count of 9,000.'},
-        {text:'The estimate is 7.980 mm. Target minus estimate is 20 μm and target minus probe is 55 μm. The estimate differs from the probe by 35 μm.'},
+        {text:'The estimate is 7.980 mm. Target minus estimate is 20 μm and target minus probe is 55 μm. The estimate exceeds the probe reading by 35 μm, so target minus probe is 20 + 35 = 55 μm. This is the observed error. Next compute a bound that can be used without the probe.'},
         {text:'The possible measurement discrepancy is bounded by 5 plus 20 plus 2 plus 15, or 42 μm. Adding 20 μm gives a tracking bound of 62 μm. The record is consistent with the 65 μm requirement at this instant.'},
-        {text:'Repeat complete approaches from both directions under stated payloads. Define a settling window and compare every scheduled independent sample. A single passing update cannot establish sustained performance.'},
+        {text:'For example, for the earlier ±0.05 mm settled requirement, repeat both approaches under each declared payload. Compare the independent probe with target every millisecond from 300 through 350 ms after each command. Retain the approach direction and maximum error for each run. A single passing update cannot establish sustained performance.'},
       ]},
   readings:[
     {title:'Northwestern ME 333, introduction to mechatronics',url:'https://hades.mech.northwestern.edu/index.php/ME_333_Introduction_to_Mechatronics',lookFor:'Identify how sensor interfaces, microcontroller timing and actuation form one system.'},

@@ -16,7 +16,7 @@ export default {
     {title:'Model the contact patch separately',steps:[
         {text:'At one instant approximate two outward-curving tooth flanks by parallel elastic cylinders with local radii ρ₁ and ρ₂. Combine their curvature and compliance. The curvature radii at contact generally differ from the gear pitch radii.',math:String.raw`\frac1{R^*}=\frac1{\rho_1}+\frac1{\rho_2},\qquad \frac1{E^*}=\frac{1-\nu_1^2}{E_1}+\frac{1-\nu_2^2}{E_2}`},
         {text:'Use the normal load per effective face length w = KFₙ/b. In the Hertz line-contact approximation the half-width a and maximum pressure p₀ are as follows. This assumes a narrow elastic patch, negligible friction, uniform loading along the width and small strains.',math:String.raw`a=\sqrt{\frac{4wR^*}{\pi E^*}},\qquad p_0=\frac{2w}{\pi a}=\sqrt{\frac{wE^*}{\pi R^*}}`},
-        {text:'The ideal pressure distribution across the strip is semielliptic. Its integral per unit length is w. At fixed geometry, doubling face width halves nominal root stress but lowers peak pressure only by a factor of √2.'},
+        {text:'For the ideal contact strip, p(x) = p₀√[1 − (x/a)²] between −a and +a. Its integral is the half-ellipse area πap₀/2, equal to w. The mean pressure is w/(2a) = πp₀/4. At fixed geometry, doubling face width halves nominal root stress but lowers peak pressure only by a factor of √2.'},
         {text:'A contact pressure comparison is a surface-durability screen. Pitting, scuffing, lubrication-film behavior, sliding velocity and edge contact need separate evidence. Comparing Hertz pressure directly to a uniaxial tensile yield value would ignore the multiaxial state below the surface.'},
       ]},
     {title:'Turn the screens into design bounds',steps:[
@@ -75,9 +75,9 @@ export default {
     deliverables:['Determine the minimum effective width from each root and the contact screen. Compare the nominal options.','Repeat with only 80% of each face carrying the full load. Recommend the narrowest listed option satisfying both scenarios.','Explain why replacing the normal force by the tangential force or treating the pressure limit as a bending limit would distort the choice.'],
     review:[
         {text:'Factored tangential force is 1800 N and factored normal force is 1800/cos 20° = 1915.5 N. The root width bounds are 18.75 and 16.67 mm. The contact bound is about 20.75 mm.'},
-        {text:'At full width the 18 mm option misses the pinion and pressure limits. At 24 mm root stresses are 78.13 and 62.50 MPa and peak pressure is 604.3 MPa. This is the narrowest nominal pass.'},
+        {text:'At full width, 18 mm clears the gear root but misses the pinion and pressure limits. With 80% coverage the same part offers 14.4 mm effective width, below all three bounds. At 24 mm root stresses are 78.13 and 62.50 MPa and peak pressure is 604.3 MPa. This is the narrowest nominal pass.'},
         {text:'With 80% effective width the 24 mm option has only 19.2 mm working width. Pressure rises to 675.6 MPa, while both roots still pass. A 30 mm nominal width provides 24 mm effective width and meets these screens.'},
-        {text:'The normal contact force exceeds its tangential component, and the surface criterion addresses a different state and failure mode. The width recommendation remains conditional on the assumed contact and alignment model.'},
+        {text:'With 80% contact the continuous width bound is 20.7452/0.80 ≈ 25.93 mm. Substituting the smaller tangential force for the normal load would understate the contact-width requirement by a factor cos 20°. The pressure screen addresses surface contact while the form factor controls nominal root bending. The width recommendation remains conditional on the assumed contact and alignment model.'},
       ]},
   readings:[
     {title:'Union College MER 419, spur gear bending stress',url:'https://rbb.union.edu/courses/MER419/content/data/Lectures/MER419%20L19%20Spur%20Gear%20Bending%20Stress.pdf',lookFor:'Check the convention used for the tooth form factor and applied tangential load.'},

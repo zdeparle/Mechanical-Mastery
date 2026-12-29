@@ -8,7 +8,7 @@ export default {
   needs:['Initial capacitor voltage and inductor current.','First-order differential equations and logarithms.'],workshop:'11-04',
   sections:[
     s('Reduce the network after the switch moves',
-      t('A capacitor connected to a linear resistive network often sees a Thévenin source V∞ through a resistance Rth. Solve for that source in the post-switch configuration. Carry the actual capacitor voltage from just before the switch when current is bounded.'),
+      t('Consider a capacitor connected after switching to a constant Thévenin source V∞ through a finite positive resistance Rth. A negative active resistance would produce growth in the same linear model. Solve for that source in the post-switch configuration. Carry the actual capacitor voltage from just before the switch when current is bounded.'),
       t('The resistor current enters the capacitor. Equating the two laws yields a differential equation whose departure from equilibrium decays at a rate proportional to the departure itself.',String.raw`C\frac{dv}{dt}=\frac{V_\infty-v}{R_{\rm th}},\qquad \tau_C=R_{\rm th}C`),
       t('For a series RL circuit, Kirchhoff’s voltage balance gives L di/dt = Vs − Ri. The final current is Vs/R and the time constant is L/R. More resistance speeds a free RL decay while slowing an RC charge for the respective single-element models.')),
     s('Reuse the same response in different physical systems',
@@ -16,7 +16,7 @@ export default {
       t('At one time constant, 36.8% of the original difference remains. For a rising step from zero the output has reached 63.2% of its final value. With a nonzero initial state apply these percentages to the change.'),
       t('Check the initial derivative (x∞ − x₀)/τ. The tangent at the start intersects the final-value line one time constant later. This provides a quick graphical check on both the sign and the timescale.')),
     s('Write the measurement error in the requested units',
-      t('For a monotonic single-pole transient with positive τ, an allowed residual fraction f of the initial change gives a direct settling-time bound. Smaller tolerances cost time logarithmically.',String.raw`\frac{|x(t)-x_\infty|}{|x(0^+)-x_\infty|}=e^{-t/\tau}\le f,\qquad t\ge-\tau\ln f`),
+      t('For a nonzero initial step, positive τ and 0 < f < 1, a monotonic single-pole transient reaches a residual fraction f after a finite wait. If the initial error is already inside the band, no settling time is needed. An exact zero residual for a nonzero step would take indefinitely long. Smaller tolerances cost time logarithmically.',String.raw`\frac{|x(t)-x_\infty|}{|x(0^+)-x_\infty|}=e^{-t/\tau}\le f,\qquad t\ge-\tau\ln f`),
       t('For an absolute error requirement, divide the allowed error by the largest possible initial step to find f. If a multiplexer switches between sensors, that largest step depends on the previous channel as well as the next one.'),
       t('A measured trace with a slow second tail, overshoot or a clipped slope may need another state or a nonlinear model. A time constant fitted at one point cannot validate the full settling interval.'))
   ],
@@ -31,7 +31,7 @@ export default {
       'At that instant only 1% of the initial magnetic energy remains.'),
     ex('Use an absolute error budget','A circuit has τ = 0.40 ms. Switching channels can change the final reading by 4 V. Find the minimum time to reduce the residual below or equal to 2 mV.',[
       t('The permitted fraction is 0.002/4 = 0.0005.'),
-      t('The time is at least 0.40 ln(2000) = 3.0404 ms. A discrete timing setting should round upward.')],
+      t('The minimum is 0.40 ln(2000) ≈ 3.04036 ms. With a timing increment of 0.01 ms choose 3.05 ms. The 3.04 ms setting leaves about 2.002 mV and just misses the requirement.')],
       'The common five-time-constant estimate leaves about 27 mV on a 4 V step.')
   ],
   practice:[
@@ -53,6 +53,6 @@ export default {
     ['Predict the residual at the existing dwell for both sources.','Find a common dwell that satisfies both and the maximum two-channel scan rate if overhead vanishes.','Suggest a circuit change if retaining the original scan rate matters more than component count.'],
     [t('A sees 2.0 kΩ and τ = 0.10 ms, leaving 3 exp(−10) V = 0.136 mV. B sees 10 kΩ and τ = 0.50 ms, leaving 3 exp(−2) V = 406 mV.'),
      t('The limiting dwell is 0.50 ln(1000) = 3.454 ms for B. With equal dwell the fastest complete two-channel scans occur at about 144.76 per second before overhead.'),
-     t('A buffer on B could reduce its effective source resistance. For 1 ms dwell the total must be at most 0.001/(50 × 10⁻⁹ ln 1000) ≈ 2.90 kΩ, leaving about 1.90 kΩ for the source. Verify the buffer’s own settling and capacitive-load behavior.')]),
+     t('A buffer on B could reduce its effective source resistance. For 1 ms dwell the total must be at most 0.001/(50 × 10⁻⁹ ln 1000) ≈ 2895.30 Ω. Subtract 1000 Ω for the switch. An integer-ohm source specification must stay at or below 1895 Ω. Rounding the source limit up to 1.90 kΩ would leave about 3.03 mV. Verify the buffer’s own settling and capacitive-load behavior.')]),
   readings:[reading("MIT 6.002 · Capacitors and first-order systems","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l12/",'Derive the first-order equation from the branch current.'),reading("MIT 6.002 · State and memory","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l14/",'Keep the initial condition when changing the circuit at a switching event.')]
 } satisfies Week

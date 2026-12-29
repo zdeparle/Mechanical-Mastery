@@ -27,7 +27,7 @@ export default {
           math: String.raw`\hat b=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad \hat a=\bar y-\hat b\bar x`,
         },
         {
-          text: 'Use a nonzero fitted sensitivity to convert a later response back to the estimated input. This inversion differs from refitting x on y because the latter minimizes errors along the other axis.',
+          text: 'Use a nonzero fitted sensitivity to convert a later response back to the estimated input. Refitting x on y minimizes residuals along the other axis. The two fitted slopes are reciprocals only for a perfect nonconstant straight-line relationship. With scatter, their product is the squared sample correlation.',
           math: String.raw`\hat x=\frac{y_{\rm new}-\hat a}{\hat b}`,
         },
         {
@@ -58,7 +58,7 @@ print(mid, max(gap))`,
           },
         },
         {
-          text: 'Repeat measurements under the same conditions reveal short-term scatter. A systematic change over time at a fixed reference is drift. A continuously increasing time trend can look like hysteresis if all rising measurements precede all falling ones. Interleaved checks help separate mechanisms.',
+          text: 'Repeat passes in each direction after the same settling time to estimate within-direction scatter. Pooling both directions first would fold the history effect into the apparent repeatability. A systematic change over time at a fixed reference is drift. A continuously increasing time trend can look like hysteresis if all rising measurements precede all falling ones. Interleaved checks help separate mechanisms.',
         },
       ],
     },
@@ -251,7 +251,7 @@ print(mid, max(gap))`,
         text: 'The midpoints are 500, 1500, 2500, 3500 and 4500 mV. The line is y = 500 + 40p with p in kPa. Maximum separation is 40 mV at 50 kPa, equivalent to 1 kPa or 1% of span.',
       },
       {
-        text: 'Rising input errors are 0, −0.25, −0.50, −0.25 and 0 kPa. The independent check converts to 60.0 kPa and has error −0.40 kPa. The check alone passes, while the 50 kPa rising error exceeds 0.45 kPa. The complete screen fails.',
+        text: 'Rising input errors are 0, −0.25, −0.50, −0.25 and 0 kPa. The independent check converts to 60.0 kPa and has error −0.40 kPa. The check alone passes, while the 50 kPa rising error exceeds 0.45 kPa. The complete screen fails. The independent check tests a new input, but its pass cannot override the error at 50 kPa. Keep the two results separate because the directional midpoints at the original levels helped define the line.',
       },
       {
         text: 'The later intercept is 12 mV higher. The new endpoint slope is 4008/100 = 40.08 mV/kPa, up 0.2%. A zero-only correction leaves 8 mV at the upper endpoint, equivalent to 0.20 kPa at the original slope. Recheck the directional response across the range.',

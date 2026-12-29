@@ -110,6 +110,7 @@ export default {
       ],
       hint:'Find the energy transferred and the entropy changes of both bodies. A reversible comparison path can give the material’s entropy change.',
       solution:[
+        {text:'The material warms over a temperature range. Compute its entropy change along an imagined reversible path between the same states. The reservoir itself remains at one temperature during the real heat transfer.',math:String.raw`dS_m=C\,dT/T,\qquad\Delta S_{\rm res}=-Q/T_{\rm res}`},
         {text:'Heat capacity gives 9000 J transferred. Integrate the material entropy change over its temperature range.',math:String.raw`\Delta S_m=\int_{300}^{360}\frac{150}{T}\,dT=150\ln(360/300)=27.348\ \mathrm{J/K}`},
         {text:'The reservoir stays at 360 K and loses the same heat. Add both entropy changes.',math:String.raw`S_{\rm gen}=27.348-9000/360=2.348\ \mathrm{J/K}`},
       ],
@@ -190,6 +191,7 @@ export default {
       hint:'Choose one liter of solution as a basis. Convert density to total mass and then subtract the dissolved mass before using molality.',
       solution:[
         {text:'A liter has mass 1030 g. It contains 50 g of solute and hence 980 g of solvent.',math:String.raw`m_{\rm solvent}=1030-0.400(125)=980\ \mathrm g`},
+        {text:'The freezing-point relation uses moles per kilogram of solvent. The chosen one-liter basis gives the solute amount directly. The denominator excludes the solute’s own mass.',math:String.raw`b=\frac{n_{\rm solute}}{m_{\rm solvent}}=\frac{0.400\ \mathrm{mol}}{0.980\ \mathrm{kg}}`},
         {text:'The molality is about 0.4082 mol/kg. Multiply by the specified freezing-point constant.',math:String.raw`\Delta T_f=1(1.86)(0.400/0.980)=0.7592\ \mathrm K`},
       ],
       check:'Less than one kilogram of solvent is present per liter of solution. Molality therefore has a slightly larger numerical value than molarity in this example.',

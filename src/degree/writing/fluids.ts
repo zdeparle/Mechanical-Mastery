@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'The common slope is 12 N·s/m. Subtracting slope times speed leaves 0.60 N. Multiplying the slope by gap over area gives 0.120 Pa·s.',
+      'At 0.40 m/s the predicted force is 5.40 N. Observed minus predicted is −0.60 N.',
+      'Measure gap under load and film temperature during repeated rising and falling speed sequences. A bearing-only comparison would test the assumed intercept.',
+    ],
+    excerpt: 'I used the fourth reading to prove that the oil warmed and its viscosity fell to 0.105 Pa·s.',
+    diagnosis: 'That inference holds the gap fixed. The slope depends on viscosity divided by the gap, so another change can produce the same force.',
+    revision: 'Keep viscosity at 0.120 Pa·s and solve for thickness. A gap near 0.343 mm also fits the fourth reading. Distinguish these hypotheses before selecting one.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Trace upward from each gauge through oil. Subtract 31.392 and 7.848 kPa respectively to obtain 95.000 kPa at A and 124.430 kPa at B.',
+      'The lower tap exceeds the upper by 29.430 kPa, matching 3 m of water. The unequal oil heads explain the smaller floor reading difference.',
+      'Water-filled corrections would give 87.152 and 122.468 kPa. Their difference 35.316 kPa is high by 5.886 kPa.',
+    ],
+    excerpt: 'The gauges sit on the same floor with identical oil, so their difference already gives the tap difference.',
+    diagnosis: 'A common floor fixes only the lower endpoints. The high tap has 3 m more oil beneath it.',
+    revision: 'Add the extra 23.544 kPa oil contribution back to the measured 5.886 kPa difference. Compare the recovered 29.430 kPa with water hydrostatics.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Displacement 1.80 m³ gives 0.40 m draft and KB = 0.20 m. For roll use the transverse dimension cubed to obtain BM = 0.46875 m.',
+      'Raising one fifth of the mass by 0.55 m shifts KG up 0.11 m. GM falls from +0.08875 to −0.02125 m, indicating initial upright instability.',
+      'Only 0.03875 m of total center rise remains above the 0.05 m target. The battery can rise 0.19375 m. Restrict the conclusion to initial small-angle stability.',
+    ],
+    excerpt: 'Moving the battery leaves mass and draft unchanged. The pontoon should have the same stability.',
+    diagnosis: 'Draft determines the submerged geometry here. The restoring tendency also depends on the vertical position of the system’s mass center.',
+    revision: 'Keep KB and BM fixed and increase KG from 0.58 to 0.69 m. The new gravity center lies above the initial metacenter.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Integrating the changing field gives x = t + t² and y = t²/2 + t³/3 in SI. The endpoint is (2, 5/6) m.',
+      'Horizontal acceleration is +2 m/s² from local change. Vertical acceleration comes from moving through the spatial gradient and reaches +3 m/s².',
+      'Freeze the field at 1 s for dy/dx = x/3. Through the endpoint the streamline is y = x²/6 + 1/6, missing the origin.',
+    ],
+    excerpt: 'The vertical velocity has no time term, so the particle cannot accelerate vertically.',
+    diagnosis: 'The particle moves into regions of different x. Even a steady vertical velocity field can change along that trajectory.',
+    revision: 'Restore the factor of 1 s⁻¹ in v = (1 s⁻¹)x(t). Following the particle at 1 s gives (1 s⁻¹)(3 m/s) = 3 m/s².',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Area-weight the parabolic profile for mean speed 2.0 m/s and flow 9.425 L/min. Tank accumulation gives another 8.40 L/min.',
+      'Inlet minus both recorded outlets is about +0.175 L/min, or +0.97% of inlet.',
+      'Compare with the 0.36 L/min allowance. The nominal record passes. Check for meter bias, assumed profile error or an unrecorded flow before claiming a leak-free junction.',
+    ],
+    excerpt: 'I multiplied the centerline speed by pipe area and found that the first branch alone exceeds the inlet.',
+    diagnosis: 'The 4 m/s value occurs only on the axis. Outer annuli carry lower speed and have larger area per unit radius.',
+    revision: 'Integrate 4(1 − r²/R²) against 2πr dr. The recovered mean speed is half the centerline value and the two measured outlets nearly close the balance.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Continuity gives 36 kg/s and 6 m/s at exit. Pressure pushes into the control volume with components (+840, −288) N.',
+      'Momentum changes at (−108, +216) N. Wall on fluid is (−948, +504) N. Fluid on elbow reverses both signs and bracket on elbow restores the original pair.',
+      'The bracket magnitude is about 1073.65 N, far above 241.5 N from momentum alone. Distinguish this resultant from individual attachment forces.',
+    ],
+    excerpt: 'I used the momentum change as the bracket force because it is the only restraint.',
+    diagnosis: 'Momentum gives the sum of forces on the fluid. Pressure forces at the inlet and outlet also act on that control volume.',
+    revision: 'Subtract the signed pressure vector before reversing the fluid-wall interaction. Then balance the elbow to obtain the force the bracket must apply.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'List static, dynamic and total pressure in kPa as A (90, 2, 92), B (57, 32, 89) and C (84, 2, 86).',
+      'The two total-pressure losses are each 3 kPa or about 0.306 m of water.',
+      'B to C recovers 27 of 30 kPa available, or 90%. The 3 kPa deficit contradicts lossless operation for these readings.',
+    ],
+    excerpt: 'The diffuser gained 27 kPa, so it added energy to the water.',
+    diagnosis: 'Static pressure rises as velocity falls. The same section can lose total mechanical energy.',
+    revision: 'Add dynamic pressure at each end. The total drops from 89 to 86 kPa, accounting for the missing part of the potential recovery.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Zero mean requires pressure-driven motion opposing the slider. With x along travel, dp/dx = +180,000 Pa/m.',
+      'Using s = y/h gives u/U = 3s² − 2s. It is negative for 0 < s < 2/3 and reaches unity at the moving plate.',
+      'The minimum is −0.20 m/s at s = 1/3. Top-wall stress magnitude 120 Pa times 0.60 m/s gives 72 W/m² supplied by the drive.',
+    ],
+    excerpt: 'There is no net flow, so the slider needs no power.',
+    diagnosis: 'Opposing regions can carry equal and opposite volume flow while velocity gradients dissipate energy.',
+    revision: 'Evaluate du/dy at the top, where it equals 4U/h. The nonzero viscous traction explains the drive demand despite zero mean flow.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Match prototype Reynolds number 2.4 × 10⁶. The model needs 7.2 m/s, within the 8 m/s facility limit.',
+      'Use the density ratio, squared speed ratio and squared length ratio. Model force divided by full-size force is 1.9125, so 153 N predicts 80 N.',
+      'Near a free surface compare Froude numbers. At matched Reynolds number the model Froude number is twelve times larger, so wave effects may invalidate the force transfer.',
+    ],
+    excerpt: 'A quarter-size model should produce a sixteenth of the prototype force because its area is smaller.',
+    diagnosis: 'The model also runs six times faster in a different liquid. Equal force coefficients do not imply equal dynamic pressure.',
+    revision: 'Multiply 1/16 by 6² and 0.85. The model actually produces the larger force under the stated similarity assumptions.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Each strip spans 0.010 m². The original sum of u(U − u) is 60 m²/s², giving 0.720 N drag and 7.20 W tow power.',
+      'The revised sum is 41.5 m²/s². That gives 0.498 N and 4.98 W at the same towing speed.',
+      'A smaller central deficit could coexist with a wider wake. Preserve the full transverse survey and verify pressure recovery on both runs.',
+    ],
+    excerpt: 'I multiplied the velocity deficit by upstream speed in every downstream strip.',
+    diagnosis: 'The actual mass rate passing each downstream area is ρuA. A strip with low speed carries less mass than the same area upstream.',
+    revision: 'For a 7 m/s strip the momentum-deficit factor is 7 × 3 = 21 m²/s². Weight all four strips with their own local velocities.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Mean speed 1.592 m/s gives Re ≈ 31,831. Darcy coefficient 5.2 and local sum 8.1 give 6.586 and 10.259 kPa respectively.',
+      'The line loses 16.845 kPa, over budget. Subtract 5.2 and the other fittings’ 2.1 from the allowed total coefficient to get valve K ≤ about 4.54.',
+      'At K = 3 the loss is 13.05 kPa with 1.95 kPa margin at the specified rate. Recheck the pump intersection when line resistance changes.',
+    ],
+    excerpt: 'The new valve removes three loss coefficients, so the pressure loss must drop by exactly that amount of dynamic pressure in service.',
+    diagnosis: 'That subtraction holds at unchanged velocity. A different operating flow changes the dynamic pressure itself.',
+    revision: 'State the 13.05 kPa result at 0.50 L/s. Solve the new network and pump curves together before reporting a service pressure change.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Equate pump and system heads separately. The initial operating point is 4 L/s at 22 m. The open valve moves it to 5 L/s at 17.5 m.',
+      'Available minus required suction head is 6 − 0.20q² m. The original 2.8 m margin passes. The new 1.0 m margin fails.',
+      'The limit is q ≤ √22.5 ≈ 4.743 L/s. Check liquid temperature, tank level and suction losses before revising the model.',
+    ],
+    excerpt: 'Opening the valve reduced the required system head, so the suction condition improved.',
+    diagnosis: 'The new flow is larger. Available suction head decreases while required suction head increases in this model.',
+    revision: 'Evaluate both suction curves at 5 L/s. Available 6 m minus required 5 m leaves only 1 m, below the 1.5 m requirement.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The critical absolute back pressure is about 211.31 kPa. The 260 kPa case remains subsonic. The 190 and 130 kPa cases meet the ideal choking criterion.',
+      'Convert 50 mm² to 50 × 10⁻⁶ m². The ideal choked rate is about 0.04519 kg/s. The recorded mean 0.0429 kg/s is about 94.9% of it.',
+      'Both low back pressures share the same ideal capacity. Compare the small recorded difference with repeatability and upstream stability before claiming a trend.',
+    ],
+    excerpt: 'I scaled the last mass flow in proportion to the larger reservoir-to-exit pressure drop.',
+    diagnosis: 'Both back pressures already put the ideal converging exit at sonic conditions. The reservoir conditions and throat area then set mass flow.',
+    revision: 'Use the same choked prediction for both runs. The records differ by only 0.0002 kg/s and offer no evidence of proportional capacity growth.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'At equal branch head the clean equivalent coefficient is 1.44. Total flow 1.273 L/s splits into 0.764 and 0.509 L/s, leaving 0.014 and 0.009 L/s.',
+      'Fouling raises the coefficient to 16/9. Total flow falls to 1.231 L/s, head rises from 4.761 to 4.968 m, and B gets only 0.410 L/s while A receives 0.821.',
+      'Meeting B at 0.50 L/s requires 4 m across both branches. At 1.50 L/s total the 7.375 m demand exceeds 3.50 m available. Compare filter drops at measured branch rates.',
+    ],
+    excerpt: 'I added the two minimum flows to find the pump head needed after fouling.',
+    diagnosis: 'At the target B pressure drop, unrestricted A receives more than its minimum. The branch flow split follows equal head loss.',
+    revision: 'Set 4qA² equal to 16 × 0.50². This forces A to 1.00 L/s and raises both the common loss and the total flow used in the pump equation.',
+  },
+]

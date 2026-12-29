@@ -39,7 +39,7 @@ export default {
         [
           ['Hold both cavities because a pooled normal population misses the requirement.', 'The pooled population is a mixture. The specification explicitly names each identified cavity.'],
           ['Ignore cavity identity in future because both individual means lie within the limits.', 'Means alone do not bound variation. Removing identity would make the required separate comparison impossible.'],
-          ['Record both individual passes and retain separate monitoring with cavity IDs.', 'Each identified stream meets the stated index. The pooled spread includes their systematic separation.'],
+          ['Retain separate monitoring because each cavity passes on its own.', 'Each identified stream meets the stated index. The pooled spread includes their systematic separation.'],
         ], 2,
         'Read the population named by the acceptance rule. Then check whether a mixture has the assumed distribution.', [
           t('Both individual indices exceed 1.33. A mixture of two separated normal populations need not follow a single normal distribution.'),

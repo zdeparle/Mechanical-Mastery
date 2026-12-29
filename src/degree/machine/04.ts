@@ -19,7 +19,7 @@ export default {
       ]},
     {title:'Intersect the constraints',steps:[
         {text:'For the exercises, use a supplied straight design line with intercepts A in alternating shear and B in mean shear. These illustrative intercepts are on the same corrected-stress basis as b. The separate peak limit P checks a different failure mode.',math:String.raw`U=\frac{\tau_a}{A}+\frac{\tau_m}{B}\le1,\qquad \tau_m+\tau_a\le P`},
-        {text:'Substituting the endpoint forces makes each bound linear in preload for a prescribed stroke. Solve for a lower bound from seating and upper bounds from clearance, peak stress and fatigue. If they cross, the design needs another change such as wire geometry or motion.'},
+        {text:'With continuous contact and a closing stroke s, the alternating component is bks/2 while the mean is bk(x₀ + s/2). Substituting these into the design line makes the fatigue bound linear in x₀. Solve for a lower bound from seating and upper bounds from clearance, peak stress and fatigue. If they cross, the design needs another change such as wire geometry or motion.'},
         {text:'Allow for build variation before choosing a nominal length. Verify guidance against buckling and check spring surge when cyclic excitation approaches a spring mode. A static load range cannot represent these effects without a dynamic model or measurements.'},
       ]},
   ],
@@ -72,10 +72,10 @@ export default {
   assignment:{title:'Resolve a conflict between preload and life',brief:'A guided spring of rate 10 N/mm works over 8 mm. Initial compression differs from nominal by at most 0.5 mm. It must maintain at least 40 N, stay 3 mm clear of solid out of 18 mm total available travel, and satisfy a 300 MPa peak limit. Use stress slope 2 MPa/N and fatigue intercepts A = 200 MPa and B = 320 MPa. Ignore other variation.',
     deliverables:['Find nominal bounds from each requirement.','Choose a nominal compression and show both endpoint cases with fatigue utilization.','The seating requirement increases to 55 N. Test feasibility, then find the largest stroke that can work at the smallest new nominal compression.'],
     review:[
-        {text:'The minimum nominal compression is 4.5 mm. Clearance and peak stress each limit nominal compression to 6.5 mm. Amplitude is 80 MPa and the upper allowable mean is 192 MPa, so the largest actual compression at the start is 5.6 mm. The nominal fatigue bound is 5.1 mm.'},
+        {text:'The minimum nominal compression is 4.5 mm. Clearance and peak stress each limit nominal compression to 6.5 mm. Amplitude is 80 MPa and the upper allowable mean is 192 MPa, so the largest actual compression at the start is 5.6 mm. Subtract 0.5 mm for the high-compression assembly error. The nominal fatigue bound is 5.1 mm, so the feasible interval is 4.5 to 5.1 mm inclusive.'},
         {text:'For a nominal 4.8 mm, initial forces span 43 to 53 N. Peak forces span 123 to 133 N. Utilization spans 0.91875 to 0.98125.'},
         {text:'The higher seat load requires 6.0 mm nominal, above the 5.1 mm fatigue bound. At 6.5 mm actual and stroke s in mm the utilization is 10s/200 + (130 + 10s)/320.'},
-        {text:'Setting utilization to unity gives s ≈ 7.308 mm. At this stroke the peak and clearance screens still pass. An equality leaves no extra allowance for unmodeled variation.'},
+        {text:'Solving U = 1 gives s = 95/13 mm, about 7.30769 mm. At this exact stroke the maximum stress is about 276.15 MPa and the remaining clearance is 18 − 6.5 − 95/13 ≈ 4.19 mm. A command in 0.001 mm increments would have to round down to 7.307 mm. An equality leaves no extra allowance for unmodeled variation.'},
       ]},
   readings:[
     {title:'Fairfield University MEEG 3311, mechanical springs',url:'https://www.faculty.fairfield.edu/wdornfeld/ME311/MEEG3311MachineDesignNotes10.pdf',lookFor:'Compare the roles of presetting, stress corrections and fatigue data for wire springs.'},

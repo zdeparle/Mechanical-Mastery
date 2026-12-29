@@ -32,7 +32,7 @@ export default {
           text: 'The centered second derivative is [f(x + h) − 2f(x) + f(x − h)]/h². It has second-order truncation error when the fourth derivative is bounded. A second derivative amplifies small sample errors more strongly than a first derivative.',
         },
         {
-          text: 'At a left boundary there is no earlier sample. Matching the constant, linear and quadratic Taylor terms gives a second-order one-sided alternative on an equally spaced grid.',
+          text: 'At a left boundary there is no earlier sample. Seek weights a, b and c on the values at offsets 0, h and 2h, then divide by h. Matching constants, slopes and quadratics requires a + b + c = 0, b + 2c = 1 and b + 4c = 0. Solving gives the second-order one-sided formula below.',
           math: String.raw`f'(x)\approx\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}`,
         },
         {
@@ -47,7 +47,7 @@ export default {
           text: 'Suppose both position readings in a centered first difference can be wrong by at most ε. The numerator error can reach 2ε. Dividing by the interval 2h gives a derivative error bound ε/h from the data alone.',
         },
         {
-          text: 'If |f‴| ≤ M on the interval, the total bound below combines smooth-function truncation and worst-case input error. Differentiate it with respect to h for M and ε positive.',
+          text: 'If |f‴| ≤ M on the interval, the total bound below combines smooth-function truncation and worst-case input error. For positive M and ε the derivative is Mh/3 − ε/h². Setting this to zero gives Mh³ = 3ε. The derivative changes from negative to positive, so this choice minimizes the bound.',
           math: String.raw`B(h)=\frac{M h^2}{6}+\frac{\epsilon}{h},\qquad h_{\rm opt}=\left(\frac{3\epsilon}{M}\right)^{1/3}`,
         },
         {
@@ -66,7 +66,7 @@ export default {
           math: String.raw`D_{\rm ext}=D_{h/2}+\frac{D_{h/2}-D_h}{2^p-1}`,
         },
         {
-          text: 'For centered derivatives with a smooth even-power expansion, p = 2 removes the h² term. Three grids provide an order check by comparing consecutive differences. Their absolute ratio should approach 2ᵖ before roundoff dominates.',
+          text: 'For centered derivatives with a smooth even-power expansion, p = 2 removes the h² term. Three grids provide an order check by comparing consecutive differences. When the leading coefficient is nonzero, both successive differences should have the same sign and their ratio should approach 2ᵖ. Opposite signs warn of oscillatory error, noise or competing terms. A zero difference makes the ratio test inconclusive.',
         },
         {
           text: 'Predict the correction for a cubic at x = 1. The symmetry of this stencil makes the leading-term formula exact for this polynomial.',
@@ -256,7 +256,7 @@ print(coarse, fine, (4*fine - coarse)/3)`,
         text: 'The estimates are 30.8, 30.2 and 30.05 mm/s. The successive difference magnitudes are 0.6 and 0.15 mm/s, giving apparent order two.',
       },
       {
-        text: 'The combined bounds are 0.8 + 0.1 = 0.9, 0.2 + 0.2 = 0.4 and 0.05 + 0.4 = 0.45 mm/s. Of these choices h = 0.050 s minimizes the bound.',
+        text: 'The combined bounds are 0.8 + 0.1 = 0.9, 0.2 + 0.2 = 0.4 and 0.05 + 0.4 = 0.45 mm/s. The continuous minimum is at h = (3 × 0.010/480)^(1/3) ≈ 0.0397 s. Among the available choices h = 0.050 s gives the smallest bound.',
       },
       {
         text: 'The extrapolated nominal estimate is (4·30.05 − 30.2)/3 = 30.0 mm/s. With distinct endpoint readings the input-error bound is (4·0.4 + 0.2)/3 = 0.6 mm/s before any remaining truncation error. The nominal pattern alone cannot justify extra measured digits.',

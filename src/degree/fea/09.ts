@@ -10,7 +10,7 @@ export default {
         {text:'Number the corners of a reference square counterclockwise from (−1,−1). Let ξᵢ and ηᵢ be their signed coordinates. Each bilinear shape function equals one at its own corner and zero at the other three. The isoparametric construction uses those weights for geometry and for field interpolation.',math:String.raw`N_i=\tfrac14(1+\xi_i\xi)(1+\eta_i\eta),\qquad x=\sum_i N_ix_i,\qquad u=\sum_i N_i u_i`},
         {text:'The rules for y and v are identical. A distorted physical quadrilateral can still reproduce any affine displacement in physical x and y because the coordinate and field maps share the same basis.'},
         {text:'Let J have physical-coordinate rows and reference-coordinate columns. The gradient as a column transforms by the inverse transpose. The signed determinant measures local area scaling.',math:String.raw`J=\frac{\partial(x,y)}{\partial(\xi,\eta)},\qquad \nabla_{x,y}N_i=J^{-T}\nabla_{\xi,\eta}N_i,\qquad dA=\det J\,d\xi\,d\eta`},
-        {text:'Use a positive, one-to-one mapping. A zero determinant prevents gradient recovery and a sign change indicates folding. For a straight-sided bilinear quadrilateral the determinant is affine over the reference square. Checking its four corner values reveals the extreme signs. Also check connectivity and the physical boundary.'},
+        {text:'Use a positive, one-to-one mapping. A zero determinant prevents gradient recovery and a sign change indicates folding. For a straight-sided bilinear quadrilateral, write the position vector as a + bξ + cη + dξη. The two columns of J are b + dη and c + dξ. Their determinant is affine because the potential ξη term contains the determinant of two identical d columns, which is zero. Checking its four corner values reveals the extreme signs. Also check connectivity and the physical boundary.'},
       ]},
     {title:'Choose enough integration points',steps:[
         {text:'The stiffness integrand includes physical derivatives, the material law, thickness and the determinant. For a rectangle or parallelogram the map is affine and a two-by-two Gauss rule integrates the constant-property bilinear element stiffness exactly. For general distorted quadrilaterals the inverse Jacobian can make the integrand rational.'},
@@ -23,7 +23,7 @@ print(round(v, 3))`,output:'5.333',explain:'Each sample contributes four thirds.
     {title:'Tell excess stiffness from a missing constraint',steps:[
         {text:'At one center point the planar strain operator can measure at most three independent strain combinations for eight displacements. A free nondegenerate element should have three rigid motions. With one unstabilized point it has at least two additional zero-energy patterns, often called hourglass modes.'},
         {text:'For instance, assigning horizontal displacements proportional to ξη gives alternating nodal signs. Both derivatives vanish at the center despite nonzero deformation elsewhere. A center-only energy calculation misses it.'},
-        {text:'An exactly integrated bilinear quadrilateral can instead be too stiff in bending. A desired varying axial strain can bring unwanted shear because the field lacks the required quadratic displacement term. Investigate element formulation, order and aspect ratio before weakening integration. A verified stabilization scheme requires its own energy and convergence checks.'},
+        {text:'An exactly integrated bilinear quadrilateral can instead be too stiff in bending. For example, the field u = −κxy and v = κx²/2 has axial strain −κy and zero shear. On an axis-aligned rectangle the bilinear space can reproduce u, but it cannot supply the quadratic v whose derivative cancels u,y. The remaining shear introduces spurious energy. Investigate element formulation, order and aspect ratio before weakening integration. A verified stabilization scheme requires its own energy and convergence checks.'},
       ]},
   ],
   worked:[
@@ -77,7 +77,7 @@ print(round(v, 3))`,output:'5.333',explain:'Each sample contributes four thirds.
     review:[
         {text:'Vertices are (0,0), (4,0), (8,4) and (0,4) mm. The determinant 2(3 + η) ranges from 4 to 8 mm². Both rules recover the trapezoid area of 24 mm².'},
         {text:'Coordinate interpolation reproduces u = 0.001x. The strain vector is (0.001,0,0), giving σₓ = 100 MPa and energy 0.5(100)(0.001)(24)(2) = 2.4 N·mm.'},
-        {text:'For the second trial both reference derivatives vanish at the center. At (0,1) they are (0.01,0) mm. Solving the transpose Jacobian system gives physical derivatives 0.0025 and −0.00125.'},
+        {text:'For the second trial both reference derivatives vanish at the center. At (0,1) they are (0.01,0) mm. Here x,ξ = 4 mm, x,η = 1 mm, y,ξ = 0 and y,η = 2 mm. The chain rule gives 4u,x = 0.01 and u,x + 2u,y = 0 after dividing by 1 mm. Therefore u,x = 0.0025 and u,y = −0.00125.'},
         {text:'The center rule gives zero energy for that mode while a neighborhood away from the center stores positive energy. Area and stiffness integrate different functions, so checking area alone misses this defect.'},
       ]},
   readings:[

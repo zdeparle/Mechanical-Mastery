@@ -7,7 +7,7 @@ import {findCourse,href} from '../catalog'
 import {termUrl,progress} from '../term'
 import {weeks} from '../editions'
 import {investigations} from '../investigations'
-import type {Work} from '../mark'
+import {practiceWork} from '../first'
 import {Equation} from '../../ui/formula'
 import {Checkpoint,Steps} from '../WeekReader'
 import {PrintBlank,PaperProblems} from '../Worksheet'
@@ -63,7 +63,7 @@ function LabPaper({row,lab,view}:Props&{view:TrialState}){
 }
 function Progress({row,view}:{row:InvestigationEntry,view:TrialState}){
   const db=useVault()
-  const responses=Array.from({length:row.tasks},(_,i)=>db.get<Work>(labKey(row,`q${i+1}`)))
+  const responses=Array.from({length:row.tasks},(_,i)=>practiceWork(db,labKey(row,`q${i+1}`)))
   const {first,attempted,revise}=progress(responses)
   const next=responses.findIndex((w,i)=>!!view.problems[i].task&&!w?.tries)
   const content=<>
@@ -97,7 +97,7 @@ function LabReport({row,lab,view,replies}:Props&{view:TrialState}&History){
       'Synthetic data · Mechanical Mastery · '+labUrl(row),'',lab.question,'',lab.predict,prediction||'','']
     for(const [i,t] of view.seen.entries())lines.push(...formatTrial(t,replies[i]))
     for(const [i,q] of lab.tasks.entries()){
-      const a=db.get<Work>(labKey(row,`q${i+1}`))?.entry
+      const a=practiceWork(db,labKey(row,`q${i+1}`))?.entry
       const text=a&&q.kind==='choice'?q.options[Number(a)]?.text:a
       lines.push(String(i+1)+'. '+q.prompt,q.kind==='number'?q.label+(q.unit?' ('+q.unit+')':''):'Decision',text??'','')
     }
@@ -131,7 +131,7 @@ function MakeForecast({row,trial,index}:{row:InvestigationEntry,trial:Trial,inde
   const [draft,save]=useSaved(labKey(row,`forecast${index}`),'')
   const [,lock]=useSaved<Forecast|undefined>(labKey(row,`release${index}`),undefined)
   const db=useVault()
-  const guided=trial.affected.filter(n=>!db.get<Work>(labKey(row,`q${n}`))?.tries)
+  const guided=trial.affected.filter(n=>!practiceWork(db,labKey(row,`q${n}`))?.tries)
   const hasText=!!draft.trim()
   const first=guided[0]
   function reveal(){

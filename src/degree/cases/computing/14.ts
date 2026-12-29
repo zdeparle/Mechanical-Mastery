@@ -63,15 +63,15 @@ export default {
         'Which regression test best checks the event handling independently of the original sample spacing?',
         [
           [
-            'Integrate each entire timestamp interval, then clip once.',
+            'Integrate each timestamp interval and clip once at its end.',
             'An interior maximum can be invisible to both endpoint values.',
           ],
           [
-            'Insert all interpolated power zeros and compare a simple one-clip-per-piece reference run.',
+            'Insert each power reversal and check the storage after each piece.',
             'The inserted points preserve the power curve and separate charging from discharging.',
           ],
           [
-            'Sort the powers from smallest to largest before integrating.',
+            'Sort the powers low to high and then integrate.',
             'Changing order changes both the areas and the available storage.',
           ],
         ],
@@ -126,10 +126,10 @@ export default {
         'At 7.90 W the first crest exceeds capacity. At 8 W it reaches only 149.9 J.',
       ),
       decide(
-        'Which function gives a useful signed residual for a bracketed search over the allowed draw?',
+        'Which residual is positive for overflow and negative for unused capacity throughout the run, with zero for exact contact?',
         [
           [
-            'Discarded energy alone.',
+            'Total discarded energy over the run.',
             'Spill becomes zero over an entire acceptable interval, obscuring the boundary.',
           ],
           [
@@ -137,7 +137,7 @@ export default {
             'A late withdrawal can erase evidence of a higher earlier value.',
           ],
           [
-            'Largest unconstrained energy minus capacity.',
+            'Peak unclipped energy minus capacity.',
             'Raising the draw lowers every positive-time energy. Evaluate both crests before selecting the larger.',
           ],
         ],

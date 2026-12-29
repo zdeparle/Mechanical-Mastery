@@ -15,7 +15,7 @@ export default {
     {title:'Recover the peak from the period',steps:[
         {text:'At periodic steady operation, a winding returns to the same current each period. Its mean inductive voltage is zero. With constant speed-induced voltage E, constant R and an imposed switching waveform, the average current follows directly.',math:String.raw`\bar i=(\bar v-E)/R`},
         {text:'For a unipolar cycle with nearly constant current, estimate each segment’s slope using the mean current in the resistive drop. Multiply the positive slope by on-time to get approximate peak-to-peak ripple.',math:String.raw`\Delta i_{\rm pp}\approx \frac{(V-E-R\bar i)D}{fL}=\frac{VD(1-D)}{fL}`},
-        {text:'When ripple is large, propagate each constant-voltage interval exactly. Its equilibrium is the current approached if that state persisted. Solve for the periodic initial value by requiring one complete cycle to return to the start.',math:String.raw`i_{\rm end}=i_\infty+(i_{\rm start}-i_\infty)e^{-R\Delta t/L},\qquad i_\infty=(v-E)/R`},
+        {text:'When ripple is large, propagate each constant-voltage interval exactly. Its equilibrium is the current approached if that state persisted. Let a and b be the decay factors during the on and off intervals. With constant-state equilibrium currents A and B, a cycle starting at i₀ reaches i₁ = ai₀ + (1 − a)A and then i₂ = bi₁ + (1 − b)B. Requiring i₂ = i₀ gives i₀ = [b(1 − a)A + (1 − b)B]/(1 − ab).',math:String.raw`i_{\rm end}=i_\infty+(i_{\rm start}-i_\infty)e^{-R\Delta t/L},\qquad i_\infty=(v-E)/R`},
       ]},
     {title:'Ask where braking energy goes',steps:[
         {text:'When motor terminal power is negative, the drive can absorb energy, return it to a source or charge a DC-link capacitor. A source that supplies current need not accept reverse power. An assumed negative motor power alone cannot establish a safe bus voltage.'},
@@ -29,7 +29,7 @@ export default {
         {text:'The unipolar average is 14.4 V, giving 3.2 A. The bipolar average is only 4.8 V, giving negative 1.6 A.'},
         {text:'For positive speed the two mean electromagnetic torques point in opposite directions. A controller built for the wrong duty map can issue a braking command when it intends to accelerate.'},
         {text:'The bipolar duty for zero average current is about 0.667 because the average voltage must balance 8 V.'},
-      ],check:'For the same induced voltage a unipolar duty of one third would give zero average current. Zero current and zero voltage are distinct operating points.'},
+      ],check:'For the same induced voltage a unipolar duty of one third would give zero average current. Zero mean current and zero mean voltage are different conditions at this nonzero speed. Even zero mean current can leave ripple and copper loss.'},
     {title:'Check a ripple estimate against the exact cycle',prompt:'A unipolar bridge uses 24 V at 20 kHz with half duty. The winding has 1 mH and 2 Ω. Induced voltage is 8 V. Find the periodic current extrema under the ideal switched model.',
       steps:[
         {text:'Average current is 2 A. The small-ripple expression predicts 0.30 A peak to peak, giving endpoints near 1.85 and 2.15 A.'},
@@ -80,8 +80,8 @@ print(round(low,4), round(high,4))`,output:'1.85 2.15',explain:'Each half-cycle 
     review:[
         {text:'Both mean voltages are 8 V and both average currents are 2 A. The approximate peak-to-peak changes are 0.96 and 0.48 A.'},
         {text:'Use state equilibria of 14 and negative 6 A. With on and off intervals of 40 and 60 μs at 10 kHz, steady endpoints are about 1.524 and 2.483 A. Halving both intervals gives about 1.761 and 2.241 A.'},
-        {text:'Only the higher rate passes the ideal peak screen. Its switching losses and dead-time effects need a separate check. Changing the switch rate has not resolved the specified brake event.'},
-        {text:'The returned energy raises the modeled bus to about 31.24 V. The ceiling permits only 0.648 J of additional capacitor storage. Determine where the remaining energy could go before advancing the concept.'},
+        {text:'Only the higher rate passes the ideal peak screen. Its switching losses and dead-time effects need a separate check. The brake event is a separate energy record. The specified 0.80 J still reaches the capacitor even at the higher switching rate in this exercise.'},
+        {text:'The returned energy raises the modeled bus to about 31.24 V. The ceiling permits only 0.648 J of additional capacitor storage. The model would need at least 0.80 − 0.648 = 0.152 J to go elsewhere during this event to hold the stated ceiling. The energy total alone gives no peak power requirement for another path.'},
       ]},
   readings:[
     {title:'Texas Instruments, DRV8840 current paths and decay modes',url:'https://www.ti.com/lit/ds/symlink/drv8840.pdf',lookFor:'Compare explicit drive states and the current paths used during decay.'},

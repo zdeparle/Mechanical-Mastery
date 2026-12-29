@@ -53,7 +53,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A rectangular straight fin has cross-sectional area 20 mm², exposed perimeter 24 mm and length 50 mm. Use k = 150 W/(m·K) and h = 50 W/(m²·K). Assume an insulated tip, uniform base temperature and negligible radiation. What percentage of the isothermal-fin heat rate does it actually transfer?',
+      prompt:'A rectangular straight fin has cross-sectional area 20 mm², exposed perimeter 24 mm and length 50 mm. Use k = 150 W/(m·K) and h = 50 W/(m²·K). Assume steady one-dimensional conduction, an insulated tip, uniform base temperature above uniform ambient and negligible radiation. What percentage of the isothermal-fin heat rate does it actually transfer?',
       math:String.raw`m=\sqrt{hP/(k A_c)}`,
       label:'Fin efficiency', unit:'%', value:100*Math.tanh(1), abs:0.03,
       slips:[
@@ -62,6 +62,7 @@ export default {
       ],
       hint:'Compare the insulated-tip fin solution to the limiting rate hPL times the base excess.',
       solution:[
+        {text:'An isothermal fin holds every point at the base excess temperature. With an insulated tip, only the lateral area PL exchanges heat. The real fin has less temperature excess away from the base, so its efficiency must be smaller than one.',math:String.raw`\dot Q_{\rm iso}=hPL\theta_b,\qquad \dot Q_{\rm fin}=k A_c m\theta_b\tanh(mL)`},
         {text:'Use SI lengths. The parameter is 20 m⁻¹ so mL = 1.',math:String.raw`\eta_f=\frac{\sqrt{hPkA_c}\,\theta_b\tanh(mL)}{hPL\theta_b}=\frac{\tanh(mL)}{mL}`},
         {text:'Insert the dimensionless length and express the ratio in percent.',math:String.raw`100\eta_f=100\tanh(1)=76.16\%`},
       ],
@@ -96,6 +97,7 @@ export default {
       ],
       hint:'Identify the coefficient that decreases as the time step grows.',
       solution:[
+        {text:'The new surface temperature is a weighted average of the surface, neighbor and air temperatures if the coefficients are nonnegative. The neighbor and air terms already are. Check the remaining weight as the step grows.',math:String.raw`1-2Fo(1+Bi_\Delta)\ge0,\qquad Bi_\Delta=\frac{1800(0.002)}{12}`},
         {text:'The surface grid Biot number is 0.30. The old surface value receives nonnegative weight only below this limit.',math:String.raw`Fo\le 1/[2(1+0.30)]=0.384615`},
         {text:'This is stricter than the interior bound. Convert Fourier number back to seconds.',math:String.raw`\Delta t_{\max}=0.384615(0.002)^2/(1.2\times10^{-5})=0.12821\ \mathrm s`},
       ],
@@ -112,6 +114,7 @@ export default {
       ],
       hint:'Differentiate the fluid profile at the wall and equate its conductive flux there to the convection definition.',
       solution:[
+        {text:'At the wall a stationary fluid layer transports heat in the normal direction by conduction. The reported convection coefficient describes that very same heat flux relative to the wall-to-stream temperature difference.',math:String.raw`q''_s=-k_f\left.\frac{dT}{dy}\right|_{0}=h_x(T_s-T_\infty)`},
         {text:'The wall gradient is −67,500 K/m. The flux into the fluid is positive.',math:String.raw`q''_s=-k_f T'(0)=0.030(45)(1500)=2025\ \mathrm{W/m^2}`},
         {text:'Use the wall and free-stream temperatures defining this local h.',math:String.raw`h_x=2025/(70-25)=45\ \mathrm{W/(m^2 K)}`},
       ],
@@ -151,16 +154,17 @@ export default {
     }},
     {week:'02',task:{
       kind:'choice',
-      prompt:'Two uniform parallel conduction paths of equal length carry heat between isothermal faces at different temperatures. A has four times the conductivity of B and one quarter of the area. B covers the rest. Neglect edge losses, contact resistance and lateral flow. What fraction of total heat rate passes through A?',
+      prompt:'Two uniform parallel conduction paths of equal length carry heat between isothermal faces at different temperatures. Path A occupies one quarter of the total face area and has four times the conductivity of path B. Path B occupies the other three quarters. Neglect edge losses, contact resistance and lateral flow. What fraction of total heat rate passes through A?',
       correct:1,
       options:[
         {text:'One quarter because its area sets the flow fraction',feedback:'The conductivity of each path affects its conductance.'},
-        {text:'Four sevenths from a 4 to 3 conductance ratio',feedback:'The conductivity advantage partially offsets the smaller area.'},
+        {text:'Four sevenths from a 4 to 3 conductance ratio',feedback:'The fourfold conductivity advantage more than offsets A’s smaller area. Its conductance is four thirds that of B.'},
         {text:'Four fifths because the conductivity ratio is four to one',feedback:'The two paths have unequal areas. Weight each conductivity by its active area.'},
         {text:'Three quarters because path B has the lower conductivity',feedback:'The fraction follows the ratio of parallel conductances to their sum.'},
       ],
       hint:'Compute kA/L for each path before comparing heat rates.',
       solution:[
+        {text:'The two paths span the same temperature difference. Under one-dimensional conduction each path carries heat in proportion to its conductivity times its own cross section because the two lengths match.',math:String.raw`\dot Q_i=\frac{k_i A_i}{L}\Delta T,\qquad \frac{\dot Q_A}{\dot Q_B}=\frac{k_A}{k_B}\frac{A_A}{A_B}`},
         {text:'Normalize total area to one and kB to one. Both paths share the same temperature difference.',math:String.raw`G_A:G_B=4(1/4):1(3/4)=4:3`},
         {text:'Divide the first conductance by the total.',math:String.raw`\dot Q_A/\dot Q=4/(4+3)=4/7`},
       ],
@@ -176,6 +180,7 @@ export default {
       ],
       hint:'Shift the temperature origin to the new steady state.',
       solution:[
+        {text:'Power enters at 180 W while heat loss grows with temperature rise. The rise stops growing when that loss reaches 180 W. Subtract this equilibrium temperature to obtain a simple decay law for the remaining gap.',math:String.raw`900\dot T=180-6(T-25),\qquad \frac{d}{dt}(T-55)=-\frac{T-55}{150}`},
         {text:'The steady temperature is 55 °C and the time constant is 150 s.',math:String.raw`T(t)=55-30e^{-t/150}`},
         {text:'At 45 °C the remaining difference is 10 K.',math:String.raw`t=150\ln(30/10)=164.79\ \mathrm s`},
       ],

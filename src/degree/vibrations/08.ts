@@ -8,7 +8,7 @@ export default {
   workshop:'07-01',
   sections:[
     {title:'State the spectrum convention',steps:[
-        {text:'Let a load repeat with period T and angular frequency ω₀ = 2π/T. Use a constant mean F̄ and real cosine and sine coefficients for positive integer harmonics. The coefficient of a line represents a peak amplitude component.',math:String.raw`F(t)=\bar F+\sum_{n=1}^{\infty}[a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)]`},
+        {text:'Let a load repeat with period T and angular frequency ω₀ = 2π/T. Use a constant mean F̄ and real cosine and sine coefficients for positive integer harmonics. The cosine and sine coefficients are signed components. The peak amplitude of a harmonic combines both.',math:String.raw`F(t)=\bar F+\sum_{n=1}^{\infty}[a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)]`},
         {text:'Multiply by the basis function of interest and integrate over a full period. Distinct harmonics are orthogonal. For positive n the squared sine and cosine integrate to T/2, which determines the normalization.',math:String.raw`a_n=\frac{2}{T}\int_0^T F(t)\cos(n\omega_0t)\,dt,\qquad b_n=\frac{2}{T}\int_0^T F(t)\sin(n\omega_0t)\,dt`},
         {text:'The corresponding complex peak for a real-part convention is aₙ − ibₙ. Its magnitude is √(aₙ² + bₙ²). The mean is the ordinary time average. A two-sided complex Fourier series assigns half the peak amplitude to each member of a positive and negative frequency pair.'},
       ]},
@@ -18,7 +18,7 @@ export default {
         {text:'Add complex responses at a common frequency before taking magnitudes. At different integer harmonics, mean-square values add over a full common period. Peaks of different harmonics need not occur together.',math:String.raw`x_{\rm rms}^2=\bar x^2+\frac12\sum_{n\ge1}|X_n|^2`},
       ]},
     {title:'Ask what the sampled data can distinguish',steps:[
-        {text:'Collect N equally spaced samples at fₛ samples per second. The frequency spacing of the discrete Fourier transform is fₛ/N. An integer number of cycles in the DFT interval aligns a pure sinusoid with a frequency bin. A noninteger count spreads energy into neighboring bins.'},
+        {text:'Collect N equally spaced samples at fₛ samples per second. The N-point discrete Fourier transform repeats a record of period N/fₛ and has frequency spacing fₛ/N. The elapsed time between the first and last samples is shorter by one sample interval. An integer number of cycles in the DFT interval aligns a pure sinusoid with a frequency bin. A noninteger count spreads energy into neighboring bins.'},
         {text:'A taper can reduce leakage into distant bins but changes amplitude normalization and broadens the main lobe. Zero padding samples the same finite-record spectrum more densely. Resolving close lines often requires a genuinely longer record.'},
         {text:'Analog content above fₛ/2 can fold into the recorded band. Use an analog low-pass filter before sampling with room for its transition band. A later digital filter cannot separate two components that have already folded onto the same sequence.'},
         {text:'A shaft-order component follows a multiple of shaft rotation frequency. Varying speed during a single record can smear such a line. A tachometer and angle-based resampling can help distinguish orders from fixed-frequency disturbances.'},
@@ -28,7 +28,7 @@ export default {
     {title:'Compute a two-level periodic load',prompt:'A force is +8 N over the first half of every period and −8 N over the second half. Find its mean and the first two nonzero harmonic amplitudes under the sine convention.',
       steps:[
         {text:'The equal positive and negative halves cancel in the mean. The periodic extension is odd about the switching point, so cosine terms vanish.'},
-        {text:'Integrate each half against sin(nω₀t). Even terms cancel. Odd positive terms give bₙ = 32/(nπ) N.'},
+        {text:'Integrate each half against sin(nω₀t). The first half gives 8[1 − cos(nπ)]/(nω₀) before normalization. The sign change in the force makes the second half contribute the same amount. Applying 2/T gives 16[1 − (−1)ⁿ]/(nπ) N. Even terms cancel. Odd positive terms give bₙ = 32/(nπ) N.'},
         {text:'The fundamental amplitude is 10.186 N and the third harmonic amplitude is 3.395 N.'},
       ],check:'An individual harmonic can exceed the maximum of the summed waveform. Other components cancel part of it at some phases.'},
     {title:'Find an alias on a short record',prompt:'An instrument samples a 170 Hz cosine at 240 samples/s without an effective analog filter. It records 1200 samples. Find its apparent nonnegative line frequency below Nyquist and the DFT bin spacing.',
@@ -48,7 +48,7 @@ export default {
       ],check:'A 90 Hz line at this single speed alone cannot prove an order relationship.'},
     {kind:'number',label:'Total RMS displacement',unit:'mm',value:5,abs:0.005,slips:[
         {value:4,feedback:'This is the RMS of the oscillatory components alone. The 3 mm mean also contributes to the requested value.'},
-      ],prompt:'Over a full cycle displacement follows x = 3 + 4 cos θ + 4 sin 2θ in millimeters. Find its root-mean-square value including the offset.',hint:'The mean contributes its full square. Each distinct sinusoid contributes half its squared peak.',
+      ],prompt:'Over a full cycle displacement follows x = 3 + 4 cos θ + 4 sin 2θ in millimeters. The phase θ advances uniformly in time. Find the time root-mean-square value including the offset.',hint:'The mean contributes its full square. Each distinct sinusoid contributes half its squared peak.',
       solution:[
         {text:'The mean square is 3² + 4²/2 + 4²/2 = 25 mm².'},
         {text:'Its square root is 5.00 mm.'},
@@ -70,7 +70,7 @@ export default {
         {text:'Multiplying by 200² gives 0.800 m/s².'},
       ],check:'For a pure sinusoid the acceleration is opposite the displacement at a displacement maximum.'},
   ],
-  assignment:{title:'Investigate a third-order vibration complaint',brief:'A zero-mean square force alternates between ±10 N at 20 Hz. For a first prediction retain only its first, third and fifth harmonic components. A direct-force oscillator has m = 2.0 kg, undamped natural frequency 60 Hz and ζ = 0.04. An accelerometer is sampled at 160 samples/s for a 0.50 s DFT interval. No analog filter specification is available.',
+  assignment:{title:'Investigate a third-order vibration complaint',brief:'A zero-mean square force alternates between ±10 N with 20 complete cycles per second, spending half a cycle at each level. For a first prediction retain only its first, third and fifth harmonic components. A direct-force oscillator has m = 2.0 kg, undamped natural frequency 60 Hz and ζ = 0.04. An accelerometer is sampled at 160 samples/s for a 0.50 s DFT interval. No analog filter specification is available.',
     deliverables:['Calculate the three force peaks and corresponding steady displacement and acceleration peaks. Estimate oscillatory displacement RMS for the retained components.','Identify which measured bins can contain folded energy from these three components and explain why a 60 Hz acceleration peak cannot be assigned to a single harmonic.','Propose a second measurement to isolate the three frequencies. Explain why an actual square input requires care above the fifth harmonic.'],
     review:[
         {text:'The three force peaks are 12.732, 4.244 and 2.546 N. With k = 2(2π × 60)² ≈ 284245 N/m, displacement peaks are about 50.37, 186.64 and 5.03 μm. Their combined RMS is 136.74 μm.'},

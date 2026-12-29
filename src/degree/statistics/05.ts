@@ -24,7 +24,7 @@ export default {
           math: String.raw`p_X(x)=\sum_y p(x,y),\qquad p_{Y\mid X}(y\mid x)=\frac{p(x,y)}{p_X(x)}`,
         },
         {
-          text: 'Independence requires the joint mass to factor as pₓ(x)pᵧ(y) across the support. Knowing the marginals alone does not determine which pairs occurred. Sorting each measurement column separately destroys the physical pairing.',
+          text: 'Independence requires p(x,y) = pₓ(x)pᵧ(y) for every pair of marginal values. A missing pair whose individual values both have positive probability already disproves independence. Knowing the marginals alone does not determine which pairs occurred. Sorting each measurement column separately destroys the physical pairing.',
         },
         {
           text: 'For a continuous pair, integrate the joint density over the region of interest. Hold x fixed, integrate over allowed y, then integrate the resulting one-variable function over x. The inner limits may depend on x.',
@@ -127,7 +127,7 @@ print(y, cov)`,
           text: 'The approximate variance is 2² + 5² + 2·0.4·2·5 = 37 W². The standard deviation is √37 ≈ 6.08 W.',
         },
         {
-          text: 'The exact expected product also includes covariance. Here E[Fv] = 50·2 + 0.4·1·0.10 = 100.04 W.',
+          text: 'In the expansion of Fv the discarded term is (F − 50)(v − 2), using N and m/s. Its mean is the covariance. Hence the first-order variance is approximate while the expected product can be obtained exactly. Here E[Fv] = 50·2 + 0.4·1·0.10 = 100.04 W.',
         },
       ],
       check:
@@ -260,7 +260,7 @@ print(y, cov)`,
         text: 'The mean clearance is 0.050 mm. At correlation +0.60 the variance is 0.020² + 0.015² − 2·0.60·0.020·0.015 = 0.000265 mm². The standard deviation is 0.016279 mm. Standardizing zero gives about −3.0715 and an interference probability near 0.001065.',
       },
       {
-        text: 'At zero correlation the standard deviation is 0.025 mm and the probability is about 0.022750. At −0.60 it becomes 0.031385 mm and the probability rises to about 0.05557.',
+        text: 'At zero correlation the standard deviation is 0.025 mm and the probability is about 0.022750. At −0.60 the variance is 0.000985 mm², giving a standard deviation of 0.031385 mm and a standardized limit of −1.5931. The probability rises to about 0.05557. The mean gap is unchanged in all three cases.',
       },
       {
         text: 'Positive pairing makes large bore dimensions tend to accompany large shaft dimensions, partly canceling in a difference. Random mixing or selective matching can alter that dependence. Separate bore and shaft lists do not identify the required joint model.',

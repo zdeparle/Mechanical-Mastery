@@ -30,6 +30,7 @@ export default {
       hint:'Determine the slope from the two unloading readings. Extrapolate to zero stress before dividing by the gauge length.',
       solution:[
         {text:'The measured extension decreases linearly with stress. The inverse slope includes the gauge length.',math:String.raw`\frac{\Delta L}{\Delta\sigma}=\frac{0.425-0.275}{210-90}=0.00125\ \mathrm{mm/MPa}`},
+        {text:'At the lower reading the coupon still carries 90 MPa. Continue along the same unloading line until stress is zero. Only the remaining extension at that intercept is permanent.',math:String.raw`\Delta L_{\rm recovered}=90(0.00125)=0.1125\ \mathrm{mm}`},
         {text:'Subtract the remaining elastic recovery from the lower reading.',math:String.raw`\varepsilon_r=\frac{0.275-90(0.00125)}{250}=0.000650=650\ \mu\varepsilon`},
       ],
       check:'The unloading modulus is 200 GPa. Restoring a stress of 210 MPa would add 1050 microstrain to the residual.',
@@ -61,6 +62,7 @@ export default {
       ],
       hint:'Use vertical displacement a at x = 0 and slope b in mm per meter. Deflections at the rods are a, a + b and a + 3b.',
       solution:[
+        {text:'A rigid bar can translate and rotate. Let a be its downward motion at x = 0 and b its slope in mm/m. Each rod extends by the local bar motion, then pulls upward in proportion to its stiffness.',math:String.raw`u(x)=a+bx,\qquad F_0=10a,\quad F_1=30(a+b),\quad F_3=20(a+3b)`},
         {text:'Write force balance in kN and moment balance about the left end in kN·m.',math:String.raw`60a+90b=15,\qquad 90a+210b=30`},
         {text:'The solution gives a = 0.10 mm and b = 0.10 mm/m. The x = 1 rod follows the bar at that point.',math:String.raw`F_1=30(a+b)=6.00\ \mathrm{kN}`},
       ],
@@ -155,6 +157,7 @@ export default {
       ],
       hint:'Cut each span and keep all applied torques to its right. The two signed twist contributions must cancel.',
       solution:[
+        {text:'Cut one span at a time and keep the part to the right. The tip torque crosses both cuts. The junction couple crosses only the cut inside the first span.',math:String.raw`T_1-T_2=180\ \mathrm{N\,m},\qquad T_2=T`},
         {text:'Call the tip couple T. The internal torque driving the first span is 180 + T, and the second span carries T.',math:String.raw`\phi=\frac{(180+T)0.50}{3000}+\frac{T(0.80)}{2400}`},
         {text:'Set the total twist to zero. Collect all contributions of the tip couple.',math:String.raw`0=0.030+0.00050T\quad\Rightarrow\quad T=-60.0\ \mathrm{N\,m}`},
       ],

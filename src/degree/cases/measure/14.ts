@@ -29,9 +29,9 @@ export default {
         ]),
       decide('Which conclusion is justified for the fin revision?',
         [
-          ['The data support some mean improvement, while the required improvement remains unconfirmed.', 'The lower endpoint is positive and just short of the requirement.'],
+          ['A positive gain is supported without confirming the promised gain.', 'The lower endpoint is positive and just short of the requirement.'],
           ['Accept the claimed improvement from the point estimate.', 'The decision rule acts on a guarded lower endpoint.'],
-          ['Reject any physical cooling benefit because the qualification rule was missed.', 'The guarded interval lies above zero. Evidence for some benefit is different from meeting the target.'],
+          ['Rule out any improvement from the missed qualification limit.', 'The guarded interval lies above zero. Evidence for some benefit is different from meeting the target.'],
         ], 0,
         'Place both zero and the performance threshold on the same scale as the guarded interval.', [
           t('The guarded lower endpoint falls about 0.0102 K below the required improvement. Rounding it to a single decimal place could change the decision.'),
@@ -58,7 +58,7 @@ export default {
         ]),
       decide('How should the revised study be reported?',
         [
-          ['The original sample has doubled in size and the claim passes because there are twelve modules.', 'The same six modules supply both probe assignments.'],
+          ['The claim passes with twice as many independent modules.', 'The same six modules supply both probe assignments.'],
           ['The observed mean fell, so the decision cannot improve.', 'A lower mean can have a stronger lower bound after removal of a systematic contribution.'],
           ['The mean target passes under the stable-offset assumption, with little margin to spare.', 'The paired design leaves about 0.019 K above the specified threshold.'],
         ], 2,

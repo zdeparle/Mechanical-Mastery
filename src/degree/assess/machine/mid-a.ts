@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'number',
-      prompt:'A simulated indexing move starts and finishes at rest over 0.42 m in 0.70 s. Its trapezoidal velocity profile has linear acceleration for 0.20 s, constant speed for 0.35 s and linear deceleration for 0.15 s. Find the larger magnitude of the two constant accelerations.',
+      prompt:'A simulated indexing move starts and finishes at rest over 0.42 m in 0.70 s. Its trapezoidal velocity profile has a linear increase in speed for 0.20 s, constant speed for 0.35 s and a linear decrease in speed for 0.15 s. Find the larger magnitude of the two constant accelerations.',
       label:'Peak acceleration', unit:'m/s²', value:.42/(.35+.175)/.15, abs:0.005,
       slips:[
         {value:4,feedback:'That is the acceleration magnitude on the longer ramp. Compare with the shorter stopping ramp.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Find plateau speed from the two triangular areas and the rectangular area.',
       solution:[
+        {text:'During either ramp the average speed is half the plateau value V. Add the two triangular areas and the rectangular area under the speed trace.',math:String.raw`0.42=\tfrac12(0.20)V+0.35V+\tfrac12(0.15)V`},
         {text:'The displacement is the plateau speed times the effective duration of the three regions.',math:String.raw`V=0.42/[0.35+(0.20+0.15)/2]=0.80\ \mathrm{m/s}`},
         {text:'The same speed change occurs over different times.',math:String.raw`|a|_{\max}=\max(0.80/0.20,0.80/0.15)=5.333\ \mathrm{m/s^2}`},
       ],
@@ -95,6 +96,7 @@ export default {
       ],
       hint:'Set shear demand equal to friction capacity using the remaining compression at that same load.',
       solution:[
+        {text:'As the separating force rises, the bolt takes a quarter of the increment. The rest unloads the contact. Friction capacity therefore falls even as the required transverse force rises.',math:String.raw`V_{\rm cap}=0.20(18-0.75P),\qquad V_{\rm req}=0.30P`},
         {text:'Prior to separation the clamp falls by (1 − C)P.',math:String.raw`0.30P=0.20[18-0.75P]`},
         {text:'Collect the two load-dependent terms and check the solution lies on the closed branch.',math:String.raw`P=3.6/0.45=8.00\ \mathrm{kN},\qquad F_c=12.0\ \mathrm{kN}`},
       ],
@@ -112,6 +114,7 @@ export default {
       hint:'Find the sign of the moment first. Compare the fasteners on each side of the centroid.',
       solution:[
         {text:'The clockwise moment is −300 kN·mm. The group sum is 4(40² + 30²) = 10,000 mm².',math:String.raw`M_z/\sum r_j^2=-0.030\ \mathrm{kN/mm}`},
+        {text:'At either x coordinate the sign of y only reverses the horizontal component. Compare the two vertical components to locate the critical column.',math:String.raw`f_y(+40)=-1-1.20,\qquad f_y(-40)=-1+1.20\quad(\mathrm{kN})`},
         {text:'On the right, the moment adds −1.20 kN vertically to the −1 kN direct share. Horizontal magnitude is 0.90 kN on all four.',math:String.raw`f_{\max}=\sqrt{0.90^2+2.20^2}=2.377\ \mathrm{kN}`},
       ],
       check:'The left pair has upward net vertical component +0.20 kN each. Summing all four vertical components returns −4.0 kN.',
@@ -175,6 +178,7 @@ export default {
       ],
       hint:'Reconstruct the total installed displacement needed before the settlement loss.',
       solution:[
+        {text:'At a common preload the bolt lengthens while the stack shortens. Both motions consume nut advance. Settlement consumes part of that same travel, so allow for it up front.',math:String.raw`\delta_{\rm retained}=F\left(\frac1{k_b}+\frac1{k_m}\right)`},
         {text:'At the retained force the sum of elastic displacements is 0.125 mm.',math:String.raw`\delta_{\rm installed}=15/180+15/360+0.025=0.150\ \mathrm{mm}`},
         {text:'Convert advance to the fraction of one turn using the thread lead.',math:String.raw`\theta=360^\circ(0.150/1.50)=36.0^\circ`},
       ],

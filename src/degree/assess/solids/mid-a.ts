@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Calculate both the area of the inclined face and the force normal to it.',
       solution:[
+        {text:'A straight section carries 96 MPa in compression. Tilting the normal changes both the area resisting load and the component of load normal to that area. Expect two factors of the direction cosine.',math:String.raw`\sigma_x=-36000/375=-96\ \mathrm{MPa}`},
         {text:'The actual glued area projects to the given transverse area.',math:String.raw`A_g=375/\cos60^\circ=750\ \mathrm{mm^2}`},
         {text:'The compressive normal force is half the axial force. Divide it by the full glued area.',math:String.raw`\sigma_n=\frac{-36000\cos60^\circ}{750}=-24\ \mathrm{MPa}`},
       ],
@@ -110,6 +111,7 @@ export default {
       ],
       hint:'Convert Q/I to inverse meters. Integrate the flow with its sign on the entire interval.',
       solution:[
+        {text:'A short seam length dx changes the flange force by q dx. Keep the signs when summing. Beyond the zero of V, the seam starts undoing part of the earlier force transfer.',math:String.raw`\Delta F=\int q\,dx,\qquad V=0\ \text{at}\ x=0.60/\sqrt2\ \mathrm m`},
         {text:'Using meters, Q/I = 4 per meter. The quadratic term averages one third of its final magnitude.',math:String.raw`\int_0^{0.60}V(x)\,dx=0.60(24-48/3)=4.8\ \mathrm{kN\,m}`},
         {text:'The accumulated flow is the change in axial resultant on this side of the seam.',math:String.raw`\Delta F=4(4.8)=+19.2\ \mathrm{kN}`},
       ],
@@ -144,6 +146,7 @@ export default {
       hint:'Use the material to the right of a cut to find its axial force. Then integrate the strain.',
       solution:[
         {text:'The cut carries the force on the remaining length. It vanishes at the right end.',math:String.raw`N(x)=\int_x^L p(s)\,ds=\frac{p_0}{2L}(L^2-x^2)`},
+        {text:'Each load element stretches only the length between its point of application and the fixed support. Integrating those contributions offers a second route to the same displacement.',math:String.raw`du_{\rm tip}=\frac{s\,p(s)\,ds}{EA},\qquad u_{\rm tip}=\frac{p_0}{LEA}\int_0^L s^2\,ds`},
         {text:'Sum the extensions of the loaded slices.',math:String.raw`u(L)=\int_0^L\frac{N(x)}{EA}\,dx=\frac{p_0L^2}{3EA}=0.0900\ \mathrm{mm}`},
       ],
       check:'An equivalent extension follows from the total 5400 N acting at its centroid 600 mm from the support, since the axial rigidity is constant.',

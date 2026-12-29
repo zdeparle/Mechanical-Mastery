@@ -9,7 +9,7 @@ export default {
   sections:[
     {title:'Turn a differential balance into virtual work',steps:[
         {text:'Let x increase along a straight bar. Define tensile axial force N = EA u′ and positive line load q acting in the positive x direction. Static equilibrium on a short segment requires N′ + q = 0. Fix the left end and prescribe force P on the right end.'},
-        {text:'Multiply by a virtual displacement w that vanishes at the prescribed left end and integrate. Integration by parts transfers a derivative onto w. The boundary term at the right carries the given end force.',math:String.raw`\int_0^L w' EA u'\,dx=\int_0^L w q\,dx+w(L)P`},
+        {text:'Multiply by a virtual displacement w that vanishes at the prescribed left end and integrate. Integration by parts transfers a derivative onto w. Before rearranging, the integrated derivative contributes [wN]₀ᴸ − ∫ w′N dx. The left term vanishes because w(0) = 0. The right term is w(L)P because N(L) = P. Moving the negative integral to the other side gives the weak form.',math:String.raw`\int_0^L w' EA u'\,dx=\int_0^L w q\,dx+w(L)P`},
         {text:'The left side is internal virtual work and the right side is external virtual work. The same displacement boundary that prescribes the trial solution forces the corresponding virtual displacement to vanish, even if the prescribed value itself is nonzero.'},
         {text:'This weak form requires first derivatives in the work integral. Continuous piecewise linear displacements can therefore be used even though their slopes can jump across elements. Equilibrium is enforced against the available virtual motions.'},
       ]},
@@ -21,7 +21,7 @@ export default {
       ]},
     {title:'Distinguish exact nodal values from exact fields',steps:[
         {text:'For constant EA and no distributed load, the exact displacement of a straight segment under end forces is linear. A two-node element can reproduce that field. A uniform distributed load instead gives a linearly varying force and a quadratic displacement.'},
-        {text:'The displacement line through the two exact endpoint values has slope equal to the average exact strain. For the constant-EA element the weak form with exact load integration can recover those nodal values while representing just one strain throughout the element.'},
+        {text:'The displacement line through the two exact endpoint values has slope equal to the average exact strain. For a constant-EA element, each test-function derivative is constant. Its internal work depends on the integral of u′, which is just the difference of the two end displacements. A straight interpolant through the exact nodal values gives that same difference. With exact load integration it therefore satisfies the discrete work equations.'},
         {text:'Compute support reactions from the full nodal balance including the distributed load vector. A stress recovered from the first element alone can differ from the exact support stress. Request the quantity needed by the design and check its own error.'},
       ]},
   ],
@@ -76,7 +76,7 @@ export default {
     review:[
         {text:'Equilibrium gives N(x) = 4(400 − x) N with x in mm. End motion is 4(400²)/(2 × 800000) = 0.400 mm. Fixed-end stress is 1600/8 = 200 MPa.'},
         {text:'The meshes all give the same 0.400 mm tip and −1600 N reaction. Their first-element stresses equal the exact average over the first element, giving 100, 150 and 175 MPa.'},
-        {text:'For n equal elements the first-element average is lower than the support value by a fraction 1/(2n). At least 25 elements are needed for 2% or less by that particular estimator.'},
+        {text:'For n equal elements the midpoint of the first lies at x = 200/n mm. The linear stress there equals its element average, 200 − 100/n MPa. The fractional shortfall is (100/n)/200 = 1/(2n). At least 25 elements are needed for 2% or less by that particular estimator.'},
         {text:'In this axial benchmark the reaction magnitude divided by the known area gives the support section stress directly. That shortcut would not resolve a local three-dimensional attachment stress.'},
       ]},
   readings:[

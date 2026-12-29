@@ -14,10 +14,10 @@ export default {
     s('Use geometry before solving temperatures',
       t('A diffuse view factor Fij is the fraction leaving surface i that reaches j directly. In a closed enclosure every outgoing ray strikes a surface. Reciprocity links the two directions through their areas.',String.raw`\sum_j F_{ij}=1,\qquad A_iF_{ij}=A_jF_{ji}`),
       t('A planar or convex outward face does not see itself. A concave enclosure wall can. Include all walls and apertures in the summation. A large surface can receive every ray from a small object while sending only a small fraction of its own radiation back.'),
-      t('In a nonparticipating space with diffuse surfaces, irradiation at i is the sum of Fij Jj. This expression uses reciprocity. The unknown radiosities of reflective surfaces are coupled because each can reflect the radiation it receives.')),
+      t('In a nonparticipating space, each diffuse patch j with uniform radiosity sends Aj Fji Jj to surface i. Divide by Ai and apply reciprocity to get Fij Jj. Sum these contributions over all emitting surfaces to obtain the irradiation at i. The unknown radiosities of reflective surfaces are coupled because each can reflect the radiation it receives.')),
     s('Select the simplest model supported by the geometry',
       t('For a small gray body surrounded by a very large isothermal enclosure at Tsur, irradiation approaches σTsur⁴. Net exchange reduces to εσA(Ts⁴ − Tsur⁴). Convection can act concurrently and uses its own fluid temperature.'),
-      t('For two very large parallel, opaque, diffuse gray plates with view factor one, multiple reflections change the denominator. Solving the two radiosity equations yields the net heat flux from plate 1 to plate 2.',String.raw`q''_{1\to2}=\frac{\sigma(T_1^4-T_2^4)}{1/\varepsilon_1+1/\varepsilon_2-1}`),
+      t('For two very large parallel, opaque, diffuse gray plates with view factor one, multiple reflections change the denominator. Plate 1 receives G₁ = J₂ and plate 2 receives G₂ = J₁. Both surface equations therefore contain the same net flux q = J₁ − J₂. The three drops from blackbody power at plate 1 to J₁, then J₂, then blackbody power at plate 2 are q(1 − ε₁)/ε₁, q and q(1 − ε₂)/ε₂. Adding the drops gives the net flux below.',String.raw`q''_{1\to2}=\frac{\sigma(T_1^4-T_2^4)}{1/\varepsilon_1+1/\varepsilon_2-1}`),
       t('The two-plate result returns blackbody exchange for ε₁ = ε₂ = 1. Equal temperatures give zero net transfer. For coupling radiation to a resistance model, factor the fourth-power difference into (T₁ − T₂)(T₁ + T₂)(T₁² + T₂²). The resulting effective coefficient depends on the temperatures.'))
   ],
   worked:[
@@ -29,7 +29,7 @@ export default {
       t('All radiation leaving the object reaches the wall. Reciprocity gives Fwall,object = 0.10/2.0 = 0.05.'),
       t('The remaining 0.95 is the wall’s self-view factor.')],
       'The wall is concave when viewed from the enclosed space.'),
-    ex('Exchange between gray plates','Two large parallel plates are at 500 and 300 K. Emissivities are 0.80 and 0.60. Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴).',[
+    ex('Exchange between gray plates','Two large parallel plates are at 500 and 300 K. Emissivities are 0.80 and 0.60. Assume opaque diffuse gray surfaces and unit mutual view factor. Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴) to find the net radiative flux.',[
       t('The blackbody difference is 3084.48 W/m². The gray resistance factor is 1/0.80 + 1/0.60 − 1 = 1.9167.'),
       t('The net rate per unit area is about 1609.29 W/m² from hot to cold.')],
       'Multiplying the numerator by the product of emissivities would ignore repeated reflections.')
@@ -51,7 +51,7 @@ export default {
   ],
   assignment:assignment('Choose a finish for a warm panel','A 0.20 m² panel operates at 355 K in 305 K air with large isothermal surroundings also at 305 K. Convection coefficient is 6 W/(m²·K). Two gray finishes have emissivities 0.20 and 0.80. Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴). Other paths are negligible. The device must reject 110 W at a panel temperature no higher than 355 K.',
     ['Compute the convection term and both net radiative contributions at the limit.','Decide which finish meets the nominal requirement.','Repeat the reasoning qualitatively for surroundings warmer than the panel, with the air still at 305 K.'],
-    [t('Convection removes 6 × 0.20 × 50 = 60 W. The net radiative terms are 16.39 and 65.58 W for the two finishes.'),
+    [t('Convection removes 6 × 0.20 × 50 = 60 W. The common blackbody difference is about 409.86 W/m². Multiplying by 0.20 m² and each emissivity gives 16.39 and 65.58 W.'),
      t('At the limit the totals are about 76.39 and 125.58 W. Only the higher-emissivity option meets the nominal 110 W requirement. Confirm local panel temperatures and uncertainty before a release decision.'),
      t('Warmer radiative surroundings reverse the sign of net radiation. With the same air-side term the high-emissivity surface would absorb more net radiation. Neither could reject 110 W at this limit under that changed condition.')]),
   readings:[reading("MIT Unified Engineering · 19.1 Ideal Radiators","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node134.html",'Identify the blackbody reference and the temperature scale.'),reading("MIT Unified Engineering · 19.2 Kirchhoff’s law and real surfaces","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node135.html",'Compare emission, absorption and reflection at a surface.'),reading("MIT Unified Engineering · 19.3 Radiation Heat Transfer Between Planar Surfaces","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node136.html",'Derive the resistance factor for parallel gray plates.'),reading("MIT Unified Engineering · 19.4 Radiation Heat Transfer Between Arbitrary Surfaces","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node137.html",'Apply reciprocity and enclosure summation to a geometry with unequal areas.')]

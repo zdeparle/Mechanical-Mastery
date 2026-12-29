@@ -15,7 +15,7 @@ export default {
       ]},
     {title:'Integrate curvature and load work',steps:[
         {text:'Form B from the second derivatives of the four shape functions. Integrating BᵀEIB for constant EI gives the local bending stiffness. Rows conjugate to displacement give forces and rows conjugate to rotation give moments.',math:String.raw`K_e=\frac{EI}{L^3}\begin{bmatrix}12&6L&-12&6L\\6L&4L^2&-6L&2L^2\\-12&-6L&12&-6L\\6L&2L^2&-6L&4L^2\end{bmatrix}`},
-        {text:'Integration of the four functions against a uniform signed transverse load q produces both forces and moments. The opposite end moments leave the resultant force balance intact and reproduce work under independent endpoint rotations.',math:String.raw`\mathbf f_q=q\begin{bmatrix}L/2&L^2/12&L/2&-L^2/12\end{bmatrix}^T`},
+        {text:'Integration of the four functions against a uniform signed transverse load q produces both forces and moments. For a unit virtual rotation at the left, the field is H₂. Its integral is L²(1/2 − 2/3 + 1/4) = L²/12, giving the left moment qL²/12. The integral of H₄ has the opposite sign. Neither moment contributes a transverse force.',math:String.raw`\mathbf f_q=q\begin{bmatrix}L/2&L^2/12&L/2&-L^2/12\end{bmatrix}^T`},
         {text:'After solving, recover the external end actions required on an isolated member as Kₑd − f_q. Reconstruct shear and moment along it with equilibrium and the original distributed load. The raw interpolated curvature of a cubic gives a linear moment and can miss a distributed load’s quadratic contribution.'},
       ]},
     {title:'Connect a frame without inventing restraint',steps:[
@@ -57,9 +57,9 @@ export default {
       ],check:'The full structure still needs a stability check because a hinge may create a mechanism.'},
     {kind:'number',label:'Tip rotation',unit:'rad',value:-0.004,abs:0.000005,slips:[
         {value:0.004,feedback:'The magnitude is correct. Downward bending gives clockwise rotation at the right tip.'},
-      ],prompt:'A uniform 2 m cantilever with EI = 150000 N·m² carries a downward 300 N tip force. Calculate signed tip slope with the stated bending convention.',hint:'The curvature diagram is triangular, ending at zero moment at the tip.',
+      ],prompt:'A horizontal 2 m cantilever with EI = 150000 N·m² is fixed at the left and carries a downward 300 N force at the right tip. Calculate the signed tip slope with counterclockwise rotation positive.',hint:'The curvature diagram is triangular, ending at zero moment at the tip.',
       solution:[
-        {text:'The root moment in the curvature diagram is −300(2) N·m and the tip moment is zero.'},
+        {text:'The internal moment at the fixed end is −300(2) N·m and the tip moment is zero. The external support couple on the beam is +600 N·m. Use the internal moment for curvature.'},
         {text:'Integrating the triangle gives θ₂ = −300(2²)/(2 × 150000) = −0.004 rad.'},
       ],check:'The tip displacement is also negative and the ratio of slope to displacement is 3/(2L).'},
     {kind:'number',label:'Frame joint stiffness',unit:'N/m',value:37500,abs:1,slips:[
@@ -73,7 +73,7 @@ export default {
   assignment:{title:'Check a uniformly loaded cantilever',brief:'A fixed-left beam has L = 2 m, EI = 240000 N·m² and q = −1200 N/m. Use one cubic bending element. Measure displacement upward and rotation counterclockwise. There are no applied point forces or couples.',
     deliverables:['Compute the consistent load vector and solve the two free equations. Recover the fixed reactions.','Compare cubic midspan deflection with the exact expression v = qx²(6L² − 4Lx + x²)/(24EI).','Explain the difference and specify how you would test a mesh with a node at the midpoint.'],
     review:[
-        {text:'The load vector is (−1200 N, −400 N·m, −1200 N, +400 N·m). Solving gives v₂ = −0.010 m and θ₂ ≈ −0.006667 rad. Reactions are +2400 N and +2400 N·m.'},
+        {text:'The load vector is (−1200 N, −400 N·m, −1200 N, +400 N·m). With displacements in metres and angles in radians the free rows are 360000v₂ − 360000θ₂ = −1200 and −360000v₂ + 480000θ₂ = 400. Add the two numerical rows to eliminate v₂ after dividing the moment equation by 1 m. This gives θ₂ = −800/120000 ≈ −0.006667 rad and v₂ = −0.010 m. Reactions are +2400 N and +2400 N·m.'},
         {text:'At s = 0.5, H₃ = 0.5 and H₄ = −0.25 m. The interpolated displacement is −3.333 mm. The exact value is −1200(24 − 8 + 1)/(24 × 240000) m, or −3.542 mm.'},
         {text:'The exact field is quartic, while a single element uses a cubic. The magnitude error is about 5.88% at midspan despite correct tip values.'},
         {text:'Form two 1 m elements with their own consistent loads. Share the middle displacement and slope, then compare the nodal displacement with −3.542 mm. Check recovered reactions and a second point inside an element as well.'},

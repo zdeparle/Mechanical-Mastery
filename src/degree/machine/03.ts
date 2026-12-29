@@ -15,11 +15,11 @@ export default {
     {title:'Specify the ends before counting turns',steps:[
         {text:'An end turn that seats against a flat support can transfer load without twisting like the interior coils. Use the active count from the specified end treatment. A common idealization for squared and ground ends assigns two turns to the ends and the rest to the active body.'},
         {text:'Increasing active turns at fixed D and d adds compliant wire in series. The rate falls while the shear stress under a given force stays nearly the same. Check whether the longer stack can still fit when all coils touch.'},
-        {text:'For small independent geometric changes, the first-order sensitivities show why rate measurements on finished springs can be valuable. If the outside diameter is fixed, changing wire size also changes the mean diameter.',math:String.raw`\frac{\Delta k}{k}\approx\frac{\Delta G}{G}+4\frac{\Delta d}{d}-3\frac{\Delta D}{D}-\frac{\Delta N}{N}`},
+        {text:'Logarithmic differentiation gives the first-order sensitivities below. With fixed outside diameter, ΔD = −Δd. Combining both diameter terms then gives a relative rate change of roughly (4 + 3/C)Δd/d if G and N stay fixed.',math:String.raw`\frac{\Delta k}{k}\approx\frac{\Delta G}{G}+4\frac{\Delta d}{d}-3\frac{\Delta D}{D}-\frac{\Delta N}{N}`},
       ]},
     {title:'Distinguish force control from imposed compression',steps:[
         {text:'The straight-wire torsion estimate omits the curvature of the helix and transverse shear. For conventional round-wire compression springs use the following Wahl estimate of peak shear on the inner side of the coil. The factor here already includes a direct shear contribution.',math:String.raw`\tau=K_W\frac{8FD}{\pi d^3},\qquad K_W=\frac{4C-1}{4C-4}+\frac{0.615}{C}`},
-        {text:'Under fixed force, thicker wire strongly reduces nominal shear. At fixed travel, force itself grows with the fourth power of d. Substituting F = kx leaves a nominal shear proportional to d for fixed D, N, G and x. Recalculate the curvature correction when C changes.'},
+        {text:'Under fixed force, thicker wire strongly reduces nominal shear. At fixed travel, force itself grows with the fourth power of d. Substituting F = kx gives nominal shear Gdx/(πD²N). With D, N, G and x fixed, a 10% increase in wire diameter raises this nominal stress by 10%, even though the larger wire resists a fixed load more effectively. Recalculate the curvature correction when C changes.'},
         {text:'These estimates assume elastic response without turn contact, significant lateral bowing or dynamic amplification. Verify the stress convention used by a supplied allowable before applying a correction. A supplier curve may already account for the spring geometry.'},
       ]},
   ],
@@ -70,11 +70,11 @@ export default {
       ],check:'An otherwise identical eight-active-turn spring is softer by the ratio 6/8.'},
   ],
   assignment:{title:'Choose the active length of a return spring',brief:'Compare seven, eight and nine active turns on 4 mm wire with a mean diameter of 28 mm and G = 80 GPa. Each spring has two additional inactive turns and free length 58 mm. Estimate solid length as total turns times wire diameter. At 160 N require compression from 10 to 12 mm and at least 3 mm remaining before solid. The peak corrected shear limit is 230 MPa. Assume guided quasistatic motion.',
-    deliverables:['Tabulate rate, travel, remaining clearance and peak stress for all three candidates.','Choose a spring and examine a 1 mm reduction in free length at unchanged force.','Exchange the force command for an 11 mm compression command. Compare forces and explain why the largest stress can shift to a different candidate.'],
+    deliverables:['Tabulate rate, travel, remaining clearance and peak stress for all three candidates.','Choose a spring and examine a 1 mm reduction in free length at unchanged force.','As a separate comparison, restore the original 58 mm free length and replace the force command with 11 mm compression for all three candidates. Compare forces and explain why the largest stress can shift to a different candidate.'],
     review:[
         {text:'The rates from seven to nine active turns are about 16.660, 14.577 and 12.958 N/mm. The corresponding deflections are 9.604, 10.976 and 12.348 mm.'},
         {text:'The clearances are 12.396, 7.024 and 1.652 mm. Each spring reaches about 216.2 MPa at 160 N. Only the eight-turn spring meets all requirements. Its clearance falls to 6.024 mm with the shorter free length.'},
-        {text:'At 11 mm travel the forces are about 183.3, 160.35 and 142.53 N. The seven-turn candidate now carries the largest force and reaches approximately 247.6 MPa. The nine-turn spring reaches the clearance limit of 3 mm.'},
+        {text:'At 11 mm travel the forces are about 183.3, 160.35 and 142.53 N. The seven-turn candidate now carries the largest force and reaches approximately 247.6 MPa. The nine-turn spring has 58 − 11 − 4(9 + 2) = 3 mm of clearance. At this command the eight-turn design retains 7 mm and stays below the peak shear limit.'},
         {text:'A decision made under one type of command needs rechecking after the actuator or stop is changed. Identify which quantity the real assembly actually controls.'},
       ]},
   readings:[

@@ -31,7 +31,7 @@ export default {
           math: String.raw`v=\frac{V_o}{V_s}=\frac{1+g}{2+g}-\frac12=\frac{g}{4+2g}\approx \frac{g}{4}`,
         },
         {
-          text: 'Exchanging the two output leads changes the sign. A temperature-driven resistance change in only the active arm mimics mechanical strain. Matched neighboring arms can cancel equal changes, but their temperature, lead resistance and mechanical loading must be established.',
+          text: 'Exchanging the two output leads changes the sign. A temperature-driven resistance change in only the active arm mimics mechanical strain. For example, identical fractional changes of both arms in the left divider leave its midpoint at one half of excitation. Verify matching of temperatures, lead effects and mechanical loading before assuming this cancellation.',
         },
       ],
     },
@@ -76,7 +76,7 @@ print(axial, bending)`,
           math: String.raw`T=G(\varepsilon_{+45}-\varepsilon_{-45})\frac{\pi d^3}{16},\qquad P=T\omega`,
         },
         {
-          text: 'This torque estimate scales with the cube of diameter at fixed measured strain. A 1% diameter bias creates approximately 3% torque bias. Use local dimensions and stiffness at the relevant temperature and avoid transferring the simple model across a shoulder or keyway without validation.',
+          text: 'This torque estimate scales with the cube of diameter at fixed measured strain. A 1% diameter bias creates approximately 3% torque bias. At a shoulder or keyway the surface strain may differ from the uniform-shaft prediction. Use local dimensions and stiffness at the test temperature. The formula also assumes no other significant source of surface shear at the grids.',
         },
       ],
     },
@@ -195,7 +195,7 @@ print(axial, bending)`,
     {
       kind: 'choice',
       prompt:
-        'A shaft pair reads +220 and −180 με on its +45° and −45° grids. Both channels acquire the same +50 με apparent strain. Assume matched gains. How does the shear estimate change?',
+        'A pair of strain gauges on one shaft reads +220 με on its +45° grid and −180 με on its −45° grid. Both channels then acquire the same +50 με apparent strain. Assume matched gains. How does the shear estimate change?',
       hint: 'Subtract the two channels in the same order before and after the change.',
       options: [
         { text: 'It is unchanged.', feedback: 'The equal additive terms cancel in the difference.' },
@@ -246,7 +246,7 @@ print(axial, bending)`,
         text: 'The means are 40 and 70 με. Both differences are 400 με. The inferred shear stress is 32 MPa, torque about 98.175 N·m and power about 12.337 kW. Saving only torque hides the 30 με common change.',
       },
       {
-        text: 'Undo the warm gain by dividing 270 by 1.02. Subtracting −130 then gives about 394.706 με. Torque is about 96.875 N·m and power about 12.174 kW. The apparent invariance depended on channel matching.',
+        text: 'Undo the warm gain by dividing 270 by 1.02. Subtracting −130 then gives about 394.706 με. Torque is about 96.875 N·m and power about 12.174 kW. The apparent invariance depended on channel matching. The corrected warm mean is (270/1.02 − 130)/2 ≈ 67.35 με. A sensitivity error on one grid changes both the common reading and the inferred shear.',
       },
       {
         text: 'The diameter ratio cubed is about 1.01205. The larger number raises the torque estimate by about 1.205%. An independent dimensional record tests geometry. Separate reference-strain checks at both temperatures test channel response. A known applied torque then checks the complete measurement path.',

@@ -38,7 +38,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'Elongated grains fill a region of volume 2.00 cm³ as identical rectangular boxes, 8.00 μm by 12.0 μm by 24.0 μm. Use a periodic model. Find the total internal boundary area in the region, counting each shared face once.',
+      prompt:'Elongated grains fill a region of volume 2.00 cm³ as identical rectangular boxes, 8.00 μm by 12.0 μm by 24.0 μm. Use the boundary area per unit volume of a periodic array and neglect edge effects. Find the total internal boundary area in the region, counting each shared face once.',
       label:'Boundary area', unit:'m²', value:0.5, abs:0.001,
       slips:[
         {value:1,feedback:'That counts each interface once from either grain. A single boundary has two owners.'},
@@ -46,6 +46,7 @@ export default {
       ],
       hint:'Treat each family of parallel interfaces separately. Count faces per length measured normal to that family.',
       solution:[
+        {text:'One box has two faces of each area. Counting this whole surface for every box would count each internal boundary from both adjacent grains.',math:String.raw`S_{\rm assigned}=\tfrac12(2ab+2bc+2ca)`},
         {text:'Each box contributes one face per direction after shared faces are divided by two.',math:String.raw`S_V=\frac{ab+bc+ca}{abc}=\frac1a+\frac1b+\frac1c`},
         {text:'Convert the volume to m³ and each inverse spacing to m⁻¹.',math:String.raw`S=(2.00\times10^{-6})(10^6)(1/8+1/12+1/24)=0.500\ \mathrm{m^2}`},
       ],
@@ -94,6 +95,7 @@ export default {
       ],
       hint:'Apply the lever rule within the last liquid packet first. Then express its α contribution on the basis of the whole specimen.',
       solution:[
+        {text:'Take just one gram of the final liquid before transformation. If x grams become α, the remaining 1 − x grams become β. The primary α sits outside this balance.',math:String.raw`0.15x+0.75(1-x)=0.55`},
         {text:'The fraction of α within the eutectic packet follows from the B balance.',math:String.raw`f_{\alpha|E}=(75-55)/(75-15)=1/3`},
         {text:'Only 40% of the specimen was liquid when this reaction began.',math:String.raw`100 f_{\alpha,\rm new}=100(0.40)(1/3)=13.333\%`},
       ],

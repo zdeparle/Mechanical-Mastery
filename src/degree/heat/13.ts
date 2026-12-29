@@ -18,14 +18,14 @@ export default {
     s('Locate the resistance that actually matters',
       t('Suppose A crosses a porous layer of thickness δ, then a moving gas film. With steady dilute transfer, unit partition coefficient, constant area, no generation and the same concentration scale, both layers carry the same flux. Add the concentration drops.',String.raw`N_A=\frac{c_{A,0}-c_{A,\infty}}{\delta/D_{\rm eff}+1/k_m}`),
       t('As the fan increases km, the gas resistance shrinks. If δ/Deff dominates, the fan has little influence. If concentration jumps at a material interface, use the equilibrium partition relation before adding resistances.'),
-      t('A stagnant carrier gas is a different boundary condition from equimolar counterdiffusion. For a steady isothermal binary gas film of thickness L with NB = 0, molar-average motion carries A too. With y the mole fraction of A and c the constant total concentration, integrate (1 − y)NA = −cDAB dy/dx.',String.raw`N_A=\frac{cD_{AB}}{L}\ln\!\left(\frac{1-y_{\infty}}{1-y_s}\right)`))
+      t('A stagnant carrier gas is a different boundary condition from equimolar counterdiffusion. For a steady isothermal binary gas film of thickness L with NB = 0, molar-average motion carries A too. Let y be the mole fraction of A and c the constant total molar concentration. With B stagnant, the total molar flux cu equals NA. Bulk motion therefore contributes cAu = yNA. Subtract it from the total A flux before integrating (1 − y)NA = −cDAB dy/dx.',String.raw`N_A=\frac{cD_{AB}}{L}\ln\!\left(\frac{1-y_{\infty}}{1-y_s}\right)`))
   ],
   worked:[
     ex('Track units through a membrane','In an equimolar plane diffusion model the concentration falls from 6 to 2 mol/m³ over 0.50 mm. Use D = 1.5 × 10⁻⁹ m²/s and area 0.20 m². Find the molar rate.',[
       t('The gradient is (2 − 6)/0.00050 = −8000 mol/m⁴. Multiplication by −D gives 12 × 10⁻⁶ mol/(m²·s).'),
       t('The area converts this flux to 2.4 × 10⁻⁶ mol/s or 2.4 μmol/s.')],
       'Swapping the two boundary concentrations reverses the flux.'),
-    ex('Estimate an evaporation load','A dilute surface model gives km = 0.020 m/s, a vapor concentration excess of 0.50 mol/m³ and area 0.30 m². Use M = 0.018 kg/mol and hfg = 2.40 MJ/kg.',[
+    ex('Estimate an evaporation load','A dilute surface model gives km = 0.020 m/s, a vapor concentration excess of 0.50 mol/m³ and area 0.30 m². Use M = 0.018 kg/mol and hfg = 2.40 MJ/kg. Find the latent heat rate needed to maintain this surface state.',[
       t('The molar rate is 0.020 × 0.50 × 0.30 = 0.0030 mol/s. Multiplication by M gives 0.000054 kg/s.'),
       t('Maintaining the same surface state needs 0.000054 × 2.40 × 10⁶ = 129.6 W just for evaporation.')],
       'A smaller energy supply undermines a fixed surface-temperature assumption.'),
@@ -50,9 +50,9 @@ export default {
       'Even infinite gas conductance would increase flux by only about 5.3%.')
   ],
   assignment:assignment('Separate two drying resistances','In two synthetic steady runs the same coated panel has a fixed concentration driving difference of 0.80 mol/m³. At gas coefficients 0.010 and 0.020 m/s, measured molar fluxes are 0.0040 and 0.00533 mol/(m²·s). Assume dilute transfer, constant concentration at the source, unit partition coefficient and a constant coating resistance. The coating is 0.20 mm thick.',
-    ['Fit the coating resistance using only the first run and infer the effective diffusivity.','Predict the second flux and compare with the supplied observation using a 1% relative band.','Estimate the upper bound on flux from increasing fan speed alone. Name a measurement that could invalidate the model.'],
+    ['Fit the coating resistance using only the first run and infer the effective diffusivity.','Predict the second flux and compare with the supplied observation using a 1% relative band based on the predicted flux.','Estimate the upper bound on flux from increasing fan speed alone. Name a measurement that could invalidate the model.'],
     [t('The first total resistance is 0.80/0.0040 = 200 s/m. Gas contributes 100 s/m, leaving 100 s/m in the coating. Deff = 0.00020/100 = 2 × 10⁻⁶ m²/s.'),
-     t('The second gas resistance is 50 s/m. The prediction is 0.80/150 ≈ 0.005333 mol/(m²·s). The observation differs by about 0.063% of the prediction, within the stated band.'),
+     t('The second gas resistance is 50 s/m. The prediction is 0.80/150 ≈ 0.005333 mol/(m²·s). The observed-minus-predicted difference divided by the unrounded prediction is −0.0625%, within the stated band.'),
      t('At infinite gas conductance the model tends to 0.0080 mol/(m²·s). Check surface temperature and source concentration independently during drying. Their drift could change the driving force even at fixed gas speed.')]),
   readings:[reading("Michigan Tech · Fick’s law","https://pages.mtu.edu/~fmorriso/cm3120/lectures/2020CM3120HandNotes_lect13%28FicksLaw%29.pdf",'Distinguish flux through a stationary plane from flux relative to the mixture.'),reading("Mass transfer and boundary layers · NAU course archive","https://sce.nau.edu/capstone/projects/ME/2025/SP25toF25_SRPEvap/Documents/Mass%20Transfer%20II-%20lecture%20note%206.pdf",'Identify what a mass transfer coefficient represents in a flowing stream.'),reading("Lienhard and Lienhard · A Heat Transfer Textbook, third edition","https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf",'Compare heat and mass transfer and examine the limits of the analogy.')]
 } satisfies Week

@@ -17,7 +17,7 @@ export default {
       t('A steady nozzle can accelerate fluid because speed varies along the passage. A steady bend can accelerate fluid at constant speed because velocity changes direction. Both effects enter through the convective term.')),
     s('Inspect a tiny marked square',
       t('In a two-dimensional flow the fractional rate of area change of an infinitesimal material square is the divergence. The out-of-plane vorticity measures twice the mean local spin of its perpendicular line elements.',String.raw`\nabla\cdot\mathbf{u}=\partial_x u+\partial_y v,\qquad \omega_z=\partial_x v-\partial_y u`),
-      t('The rate at which an initially right angle closes is the engineering shear rate ∂u/∂y + ∂v/∂x for the positive coordinate lines. It vanishes in solid-body rotation even though vorticity is nonzero.'),
+      t('The rate at which an initially right angle closes is the engineering shear rate ∂u/∂y + ∂v/∂x for the positive coordinate lines. A short line along +x rotates toward +y at rate ∂v/∂x. A short line along +y rotates counterclockwise at rate −∂u/∂y. Their difference is the closing rate of the angle and their average is the spin. The closing rate vanishes in solid-body rotation even though vorticity is nonzero.'),
       t('A field with zero divergence can stretch the square in one direction while shrinking it in the other. A field with zero vorticity can have curved streamlines. Ask whether the question concerns volume, distortion, spin or the path of the center.'))
   ],
   worked:[
@@ -26,7 +26,7 @@ export default {
       t('The axial acceleration is 5 × 3 = 15 m/s².')],
       'The centerline profile alone does not give the transverse derivatives needed for a full continuity check.'),
     ex('Sketch a steady streamline','A planar field is u = 2x, v = −2y in SI units. Find the streamline through (1 m, 3 m) in the first quadrant.',[
-      t('The tangent satisfies dy/dx = −y/x. Separate variables and integrate to obtain xy = constant.'),
+      t('The tangent satisfies dy/dx = −y/x. Multiplying by x gives x dy/dx + y = 0. This is d(xy)/dx = 0, so xy is constant.'),
       t('The point fixes xy = 3 m². As x grows, y decreases toward zero.')],
       'Divergence is 2 − 2 = 0. Fluid stretches along x and compresses along y.'),
     ex('Distinguish spin from shear','A planar velocity field is u = −4y and v = 4x with positions in metres and velocities in m/s. Describe the local motion.',[
@@ -53,6 +53,6 @@ export default {
     ['Integrate the two particle equations to obtain position at 1 s.','Find both components of material acceleration there.','Draw the instantaneous streamline through the final position. Does that streamline pass through the origin?'],
     [t('Integrating dx/dt = 1 + 2t gives x = t + t². Now dy/dt = x gives y = t²/2 + t³/3. The endpoint is (2, 5/6) m.'),
      t('The x acceleration is the local term 2 m/s². The y component is u∂v/∂x = 3 m/s² at t = 1 s. Differentiating the particle velocities gives the same pair.'),
-     t('Freeze t at 1 s. Then dy/dx = x/3 and the streamline is y = x²/6 + 1/6 in SI coordinates. It misses the origin by 1/6 m at x = 0. The pathline and final streamline agree in tangent at the endpoint.')]),
+     t('Freeze t at 1 s. Then dy/dx = x/3 and the streamline is y = x²/6 + 1/6 in SI coordinates. It misses the origin by 1/6 m at x = 0. At the endpoint the pathline has dy/dx = (dy/dt)/(dx/dt) = 2/3. The final streamline has slope x/3 = 2/3 there. Local tangency follows from the shared velocity even though the curves have different histories.')]),
   readings:[reading("Purdue ME 309 · Flow Visualization","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/FlowVisualization_Reading.pdf",'Relate tracer observations to the definitions of pathline, streamline and streakline.'),reading("MIT 8.09 · Fluid mechanics","https://live.ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/3bfed6897483f5c55bf615ed583af603_MIT8_09F14_Chapter_6.pdf",'Use the moving-particle derivative when interpreting acceleration in a field.')]
 } satisfies Week

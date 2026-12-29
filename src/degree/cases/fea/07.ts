@@ -20,7 +20,7 @@ export default {
         t('Stored energies are 90²/(2 × 900) = 4.5 N·mm and 150²/(2 × 500) = 22.5 N·mm.')],
         'Free thermal expansion stores no elastic energy by itself.',[[34.5,'Half the applied force dotted into the total displacement includes an initial-strain contribution.']]),
       decide('The temperature input is removed while the applied force stays fixed. In the stated linear model, what must happen?',[
-        ['Both axial forces remain the same. Only the vertical displacement changes.','Two independent equilibrium directions determine both axial forces. The tie still fixes the same horizontal extension.'],
+        ['Only vertical motion changes.','Two independent equilibrium directions determine both axial forces. The tie still fixes the same horizontal extension.'],
         ['Only the diagonal force drops.','A drop in that force would upset vertical balance.'],
         ['The entire displacement stays fixed.','That would prevent the loss of free extension and change the diagonal force.']],0,
         'Compare the number of unknown member forces with the independent equilibrium equations.',[

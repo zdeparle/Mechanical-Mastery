@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Translate both records to reference-time intervals, then choose the closest admissible event times.',
       solution:[
+        {text:'Convert both observations to the common reference time before asking how close the events could be. A clock running ahead shows a larger reading for the same instant. A lagging clock shows a smaller one.',math:String.raw`t_A=t_{\rm ref}+\delta_A,\qquad t_B=t_{\rm ref}-\delta_B,\quad \delta_A,\delta_B>0`},
         {text:'Clock A is ahead, so damage lies in [50.6,51.0] s. Clock B is behind, so the stop lies in [52.0,52.2] s.',math:String.raw`t_D=54.0-\delta_A,\qquad t_S=51.6+\delta_B`},
         {text:'Use latest damage and earliest stop.',math:String.raw`\Delta t_{\min}=52.0-51.0=1.0\ \mathrm s`},
       ],
@@ -69,7 +70,7 @@ export default {
     }},
     {week:'05',task:{
       kind:'choice',
-      prompt:'Two signed stress records at the same material point have extrema (−80,+160) MPa and (+20,+260) MPa. Which statement follows before applying any material-specific fatigue relation?',
+      prompt:'Two signed stress records at the same material point have extrema (−80,+160) MPa and (+20,+260) MPa. Use the fatigue convention that cycle mean is the midpoint of the extrema. Which statement follows before applying any material-specific fatigue relation?',
       correct:0,
       options:[
         {text:'The mean rises from 40 to 140 MPa at a constant 120 MPa amplitude.',feedback:'Each range is 240 MPa and the second cycle is shifted upward by 100 MPa.'},
@@ -80,6 +81,7 @@ export default {
       hint:'Compute the signed midpoint and half-range for each record independently.',
       solution:[
         {text:'Use two different combinations of the extrema.',math:String.raw`\sigma_m=(\sigma_{\max}+\sigma_{\min})/2,\quad\sigma_a=(\sigma_{\max}-\sigma_{\min})/2`},
+        {text:'Both extrema move up by the same 100 MPa. The common shift survives when the extrema are added and vanishes when they are subtracted. An added steady stress changes the cycle mean without changing the amplitude.'},
         {text:'The two midpoints are 40 and 140 MPa. Both half-ranges are 120 MPa, but a shared life is not established.'},
       ],
       check:'The stress ratios are −0.50 and about +0.077, another indication that the conditions differ.',

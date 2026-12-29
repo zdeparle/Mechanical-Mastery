@@ -44,7 +44,7 @@ export default {
           math: String.raw`E_{AB}=\frac{(\bar y_{++}-\bar y_{-+})-(\bar y_{+-}-\bar y_{--})}{2}`,
         },
         {
-          text: 'For a fitted model b₀ + bₐA + bᵦB + bₐᵦAB, each coded slope coefficient equals half its corresponding factorial effect. With r complete replicates and N = 4r runs, a single orthogonal effect contributes N times its squared coefficient to the treatment sum of squares.',
+          text: 'For a fitted model b₀ + bₐA + bᵦB + bₐᵦAB, each coded slope coefficient equals half its corresponding factorial effect. With r complete replicates and N = 4r runs, a single orthogonal effect contributes N times its squared coefficient to the treatment sum of squares. Each effect compares two half-sample means with weights +2/N or −2/N on all the runs. Squaring and adding those weights gives 4/N. With independent equal-variance errors this factor multiplies the error variance.',
           math: String.raw`SS_A=N\left(\frac{E_A}{2}\right)^2,\quad \operatorname{SE}(\widehat E_A)=2\sqrt{\frac{MS_{\rm error}}N}`,
         },
         {
@@ -74,7 +74,7 @@ print(effect(a), effect(b), effect(ab))`,
           text: 'Subtract these fitted values from the observations. Residual degrees of freedom are 4r − 1 − 3 − (r − 1) = 3(r − 1). The ordinary interval formulas assume independent normal errors with common variance and additive block effects. Without within-cell replication, block-by-treatment interaction cannot be separated from residual scatter.',
         },
         {
-          text: 'Two levels identify a linear contrast between endpoints. No pure quadratic term can be distinguished from an intercept when a coded factor takes only ±1. Add center runs or further levels to investigate curvature.',
+          text: 'Two levels identify a linear contrast between endpoints. No pure quadratic term can be distinguished from an intercept when a coded factor takes only ±1. Center runs can compare the common center with the average at the corners. One center setting alone cannot identify separate quadratic effects of A and B. Add settings that vary their squared values independently to separate them.',
         },
         {
           text: 'A fractional factorial deliberately omits combinations. For example, running only C = AB in a three-factor study makes the C and AB columns identical. Their effects are aliased. Plan additional runs before attributing an observed contrast to either one.',
@@ -264,7 +264,7 @@ print(effect(a), effect(b), effect(ab))`,
         text: 'The grand mean is 4.00 μm. Lot shifts are −0.30, +0.10 and +0.20 μm. Residual SS = 0.22 μm² on six degrees of freedom. The AB standard error is 2√[(0.22/6)/12] ≈ 0.11055 μm. The 95% interval is about [−1.771, −1.229] μm.',
       },
       {
-        text: 'The low-feed, low-speed combination has the smallest measured mean. One confirmation plan compares it with low-feed, high-speed on fresh lots, using an independently randomized order within each lot. Require the lower one-sided confidence bound on the mean reduction to exceed a prespecified 0.20 μm. Size that study before collecting data.',
+        text: 'The low-feed, low-speed combination has the smallest measured mean. One confirmation plan compares it with low-feed, high-speed on fresh lots, using an independently randomized order within each lot. Within each new lot define reduction as high-speed roughness minus low-speed roughness, both at low feed. Require a prespecified one-sided 95% lower confidence bound on that mean paired reduction to exceed 0.20 μm. Size that study before collecting data.',
       },
       {
         text: 'Only the tested settings are ranked here. Intermediate levels, throughput, tool life and lot-specific treatment changes need further investigation.',

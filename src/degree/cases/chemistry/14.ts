@@ -66,15 +66,15 @@ export default {
         'Imagine adding an identical empty film to that same equilibrated bath, removing nothing. What is the new equilibrium compared with the first?',
         [
           [
-            'More tracer is bound overall, but each film has lower fractional coverage.',
+            'More bound overall and less coverage per film.',
             'The increased site count draws down the free concentration and both films share the new equilibrium.',
           ],
           [
-            'Each film reaches the original coverage.',
+            'Twice as much bound and the same coverage per film.',
             'That would consume additional tracer without changing the free concentration. The inventory cannot support it.',
           ],
           [
-            'Total bound tracer stays fixed and is split evenly.',
+            'The same total bound and half the coverage per film.',
             'Holding the free amount fixed leaves the same equilibrium fraction required on both films.',
           ],
         ],

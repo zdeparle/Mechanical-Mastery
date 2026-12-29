@@ -78,6 +78,7 @@ export default {
       ],
       hint:'Find the signed charge transfer over both intervals, then divide by the signed change of voltage.',
       solution:[
+        {text:'Use the marked plate throughout. Positive current adds charge to it. The later negative current removes some charge even though the voltage ends above its initial value.',math:String.raw`C(v_f-v_i)=\int_0^{6\ \mathrm{ms}}i(t)\,dt`},
         {text:'Milliamperes times milliseconds give microcoulombs.',math:String.raw`\Delta q=3.0(4.0)-1.0(2.0)=10.0\ \mathrm{\mu C}`},
         {text:'The voltage rises by four volts.',math:String.raw`C=\Delta q/\Delta v=10/[2.5-(-1.5)]=2.50\ \mathrm{\mu F}`},
       ],
@@ -123,6 +124,7 @@ export default {
       ],
       hint:'Write the current as peak current times normalized time. Integrate the squared waveform over one ramp.',
       solution:[
+        {text:'Resistor heating follows the square of instantaneous current. By the halfway point the power is only a quarter of its final value. The area under the power curve is therefore not a triangle.',math:String.raw`i(T/2)=0.30\ \mathrm A,\qquad p(T/2)=30(0.30)^2=2.70\ \mathrm W`},
         {text:'With T = 0.020 s, the current is 0.60t/T in amperes.',math:String.raw`E=30(0.60)^2\int_0^T(t/T)^2\,dt=30(0.60)^2T/3`},
         {text:'Multiply by the ramp duration.',math:String.raw`E=10.8(0.020)/3=0.072\ \mathrm J=72\ \mathrm{mJ}`},
       ],
@@ -188,6 +190,7 @@ export default {
       ],
       hint:'The series current maximum gives the undamped natural frequency. A capacitor-voltage peak minimizes the supplied denominator.',
       solution:[
+        {text:'Current peaks where the two reactances cancel. That identifies the natural frequency. Capacitor voltage also depends on capacitive reactance, so maximize its own gain by minimizing the given denominator.',math:String.raw`\omega_0L=\frac{1}{\omega_0 C},\qquad f_0=1000\ \mathrm{Hz},\qquad |V_C/V_s|^2=1/D(r)`},
         {text:'Differentiate D at positive r. The nonzero stationary point exists because 2ζ² is below one.',math:String.raw`D^\prime(r)=4r(r^2-1+2\zeta^2)=0,\qquad r=\sqrt{1-2\zeta^2}`},
         {text:'The derivative changes from negative to positive there, so this is a denominator minimum.',math:String.raw`f_{\rm peak}=1000\sqrt{1-2(0.30)^2}=905.54\ \mathrm{Hz}`},
       ],

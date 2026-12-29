@@ -133,6 +133,7 @@ export default {
       hint:'Parameterize by azimuth and height. Check that the vector area element points radially outward before taking the field dot product.',
       solution:[
         {text:'Place the wall at radial distance z. Differentiate the parametrization in the order giving an outward radial part.',math:String.raw`\mathbf r=(z\cos\theta,z\sin\theta,z),\quad\mathbf r_\theta\times\mathbf r_z=(z\cos\theta,z\sin\theta,-z)`},
+        {text:'The radial component of the chosen vector points outward. Its vertical component points down because the wall widens upward. The vector already carries the surface area scale, so no extra normalization is needed.',math:String.raw`(\mathbf r_\theta\times\mathbf r_z)\cdot\hat e_r=z>0,\qquad(\mathbf r_\theta\times\mathbf r_z)\cdot\hat e_z=-z`},
         {text:'The azimuthal averages of the squared sine and cosine are both one half.',math:String.raw`\iint_S\mathbf F\cdot d\mathbf S=\int_1^3\int_0^{2\pi}z^2(\cos^2\theta+2\sin^2\theta-3)\,d\theta\,dz`},
         {text:'The axial term dominates.',math:String.raw`\Phi=-3\pi\int_1^3z^2\,dz=-26\pi`},
       ],
@@ -182,6 +183,7 @@ export default {
       ],
       hint:'Use the exponential expansion in s = x² + y². Restrict the extended function to y = 0 for the x partials.',
       solution:[
+        {text:'Introduce a single variable for the squared distance to the origin. Every approach to the origin then sends s to zero. Dividing the exponential series by s cancels its removable factor.',math:String.raw`s=x^2+y^2,\qquad e^s-1=s+\frac{s^2}{2}+\frac{s^3}{6}+\cdots`},
         {text:'The convergent series in s supplies a smooth extension. Its constant term fixes the missing value.',math:String.raw`(e^s-1)/s=1+s/2+s^2/6+\cdots,\qquad f(0,0)=1`},
         {text:'On the x axis read the coefficient of x² and convert it to a second derivative.',math:String.raw`f(x,0)=1+\tfrac12x^2+O(x^4)\quad\Rightarrow\quad f_{xx}(0,0)=1`},
       ],

@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Put the gauge port on an absolute scale and then follow the hydrostatic change downward.',
       solution:[
+        {text:'A vacuum indication reports the positive deficit below local atmospheric pressure. Moving to the lower tap adds hydrostatic head. With z positive upward, use the difference in elevation in the same sign convention.',math:String.raw`p_{\rm gauge,abs}=p_{\rm atm}-p_{\rm vacuum},\qquad p_2-p_1=-\rho g(z_2-z_1)`},
         {text:'The gauge pressure relative to atmosphere is negative.',math:String.raw`p_g^{\rm abs}=98.0-22.0=76.0\ \mathrm{kPa}`},
         {text:'Pressure rises with depth. The liquid head is in pascals before conversion.',math:String.raw`p_{\rm tap}=76.0+950(9.81)(1.80)/1000=92.775\ \mathrm{kPa}`},
       ],
@@ -47,6 +48,7 @@ export default {
       ],
       hint:'Relate the two heat capacities of an ideal gas, then integrate the one associated with internal energy.',
       solution:[
+        {text:'For an ideal gas, enthalpy differs from internal energy by RT per kilogram. Differentiate this relation in temperature. Even when heat capacity varies, their difference remains the specific gas constant.',math:String.raw`h=u+RT,\qquad \frac{du}{dT}=\frac{dh}{dT}-R=c_p(T)-R`},
         {text:'Subtract R at every temperature.',math:String.raw`c_v=0.660+0.00040T`},
         {text:'Integrate along the temperature interval. No pressure path is needed for ideal-gas internal energy.',math:String.raw`\Delta u=0.660(300)+0.00020(600^2-300^2)=252\ \mathrm{kJ/kg}`},
       ],
@@ -96,6 +98,7 @@ export default {
       hint:'Build the inlet enthalpy from the two given contributions. The unequal mass rates allow storage.',
       solution:[
         {text:'Combine the inlet pressure work with internal energy. The product of kPa and m³/kg is kJ/kg.',math:String.raw`h_i=250+300(0.40)=370\ \mathrm{kJ/kg}`},
+        {text:'Fixed walls do not imply steady storage. Use the inlet and outlet mass rates separately because mass is accumulating. Each stream carries flow work within its enthalpy, so only the external shaft power and heat loss remain to subtract.',math:String.raw`\frac{dE_{\rm cv}}{dt}=\dot m_i h_i-\dot m_o h_o-\dot W_{\rm out}-\dot Q_{\rm loss}`},
         {text:'Subtract both outward energy transfers and the discharge enthalpy rate.',math:String.raw`\dot E_{\rm cv}=0.80(370)-0.50(410)-20-9=62\ \mathrm{kW}`},
       ],
       check:'The mass inventory also increases, by 0.30 kg/s. The specified common reference matters because inlet and outlet mass rates differ.',
@@ -134,7 +137,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A single-phase property table at 0.70 MPa gives h = 2875 and 2975 kJ/kg at 220 and 260 °C respectively. At 0.90 MPa the same temperatures give 2855 and 2951 kJ/kg. The whole rectangle lies in one phase. Use successive linear interpolation. At 0.80 MPa and h = 2923.8 kJ/kg, estimate temperature.',
+      prompt:'A single-phase property table at 0.70 MPa gives h = 2875 and 2975 kJ/kg at 220 and 260 °C respectively. At 0.90 MPa the same temperatures give 2855 and 2951 kJ/kg. The whole rectangle lies in one phase. Treat enthalpy as bilinear in pressure and temperature. Interpolate at the target pressure before solving for temperature. At 0.80 MPa and h = 2923.8 kJ/kg, estimate temperature.',
       label:'Temperature', unit:'°C', value:244, abs:0.1,
       slips:[
         {value:239.52,feedback:'This inverts the 0.70 MPa row alone. Interpolate to the specified pressure first.'},
@@ -143,6 +146,7 @@ export default {
       hint:'At each of the two listed temperatures interpolate enthalpy in pressure. Then interpolate within the new pair.',
       solution:[
         {text:'At the midpoint pressure, average each constant-temperature pair.',math:String.raw`h_{220}=(2875+2855)/2=2865,\quad h_{260}=(2975+2951)/2=2963`},
+        {text:'At fixed pressure the fractional change in enthalpy now equals the fractional change in temperature. The target enthalpy is 58.8 kJ/kg above the cooler endpoint, within a span of 98 kJ/kg.',math:String.raw`\frac{T-220}{260-220}=\frac{2923.8-2865}{2963-2865}=0.60`},
         {text:'Locate the stated enthalpy in the 98 kJ/kg interval.',math:String.raw`T=220+40\frac{2923.8-2865}{2963-2865}=244^\circ\mathrm C`},
       ],
       check:'A forward interpolation 60% across that interval gives 2923.8 kJ/kg. Interpolating through a phase boundary would require a different treatment.',

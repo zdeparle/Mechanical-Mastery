@@ -122,15 +122,15 @@ export default {
         'Which revision note is justified for an uninstalled lead reading 108.90 mm?',
         [
           [
-            'This measured lead qualifies in the span model. Unsorted production needs a different tolerance or geometry.',
+            'Accept this spare by individual measurement.',
             'Its entire measurement interval fits. The permitted true length range is narrower than a full production band.',
           ],
           [
-            'Release every part from its original stock lot.',
+            'Release the entire stock lot from this reading.',
             'One selected member does not bound the lot.',
           ],
           [
-            'Reject the lead because no full manufacturing band fits.',
+            'Reject the spare under the production band.',
             'A measured individual can fall inside a narrow window even when a nominal cannot guarantee the lot.',
           ],
         ],

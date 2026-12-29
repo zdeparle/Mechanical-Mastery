@@ -44,7 +44,7 @@ export default {
           text: 'To produce each next row, subtract a scaled copy of the lower of the two preceding rows from the upper row so the first entry vanishes. Drop that zero and shift the remaining entries one place left. A positive rescaling of a row preserves the relevant signs.',
         },
         {
-          text: 'With a regular array, the number of first-column sign changes equals the number of right-half-plane roots counted with multiplicity. For s³ + as² + bs + c, the first column is 1, a, (ab − c)/a, c. Hence for positive coefficients strict stability requires ab > c.',
+          text: 'With a regular array, the number of first-column sign changes equals the number of right-half-plane roots counted with multiplicity. For s³ + as² + bs + c, the first column is 1, a, (ab − c)/a, c. For positive a, b and c, the only uncertain sign comes from ab − c. Strict stability holds exactly when ab > c. At equality the cubic factors as (s + a)(s² + b), so two roots are on the imaginary axis.',
         },
         {
           text: 'Predict the sign changes for a cubic with only positive coefficients. The implementation here covers a regular cubic only.',
@@ -244,10 +244,10 @@ print(column, changes)`,
         text: 'The characteristic polynomial is s³ + 6s² + 8s + K. Routh gives 0 < K < 48. At 48 the factors are (s + 6)(s² + 8), so the imaginary pair has angular frequency √8 rad/s.',
       },
       {
-        text: 'Substitute s = z − 0.5 to obtain z³ + 4.5z² + 2.75z + K − 2.625. The constant must be positive and below 4.5·2.75 = 12.375. Thus 2.625 < K < 15.',
+        text: 'Substitute s = z − 0.5 to obtain z³ + 4.5z² + 2.75z + K − 2.625. Writing the constant as C = K − 2.625, the shifted first column is 1, 4.5, (4.5·2.75 − C)/4.5 and C. It requires 0 < C < 12.375. Thus 2.625 < K < 15.',
       },
       {
-        text: 'Gain 20 is stable but fails the stronger decay requirement. Real parts bound exponential rates. Step overshoot also depends on frequencies, residues, zeros and how the command enters, so inspect the actual response.',
+        text: 'At K = 2.625 a pole lies at −0.5. At K = 15 the shifted polynomial is (z + 4.5)(z² + 2.75), so the conjugate pair has real part −0.5 in the original plane. Both boundaries are excluded. Gain 20 is stable but fails the stronger decay requirement. Real parts bound exponential rates. Step overshoot also depends on frequencies, residues, zeros and how the command enters, so inspect the actual response.',
       },
     ],
   },

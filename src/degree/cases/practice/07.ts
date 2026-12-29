@@ -22,7 +22,7 @@ export default {
         t('Present factor for one annual unit is 2.723248. Divide (9,000 − 1,800/1.05³) by this factor.')],
         'The quoted saving exceeds the break-even level by about 66.10 per year.'),
       decide('A report prefers A because a ratio of total gains to initial cost is higher for A. The two service outcomes and all relevant incremental flows are as stated. Which argument should govern?',[
-        ['Use the higher ratio because ratio rankings always preserve incremental value.','Ratios can favor a smaller scale while losing absolute worth.'],['Choose B under the stated present-worth criterion and disclose its small advantage.','B adds positive net worth on the same service and horizon.'],['Reject both because the original purchase prices are missing.','The incremental flows suffice for a mutually exclusive comparison with equal service.']],1,'Ask which comparison measures the value added by changing the choice.',[
+        ['Prefer A since higher benefit per dollar implies larger total worth.','Ratios can favor a smaller scale while losing absolute worth.'],['Choose B for its small present-worth advantage.','B adds positive net worth on the same service and horizon.'],['Reject both in the absence of original purchase prices.','The incremental flows suffice for a mutually exclusive comparison with equal service.']],1,'Ask which comparison measures the value added by changing the choice.',[
           t('The difference in net present worth is available directly. Separate totals would be needed to compare either with abandoning the service.')],
         'A preference within a required pair is distinct from a decision to undertake the program.')
     ],
@@ -42,7 +42,7 @@ export default {
         t('Required resale increment over the prior estimate is 391.4264 × 1.05³ ≈ 453.125. Add 1,800 to obtain 2,253.125.')],
         'The full revised difference is larger than the amount of its change.',[[453.125,'This is only the increase above the former resale estimate.']]),
       decide('The proponent suggests moving the inspection cost into the earlier paid study. What record is defensible?',[
-        ['Preserve the inspection as a differential future cost and issue a corrected comparison.','The inspection occurs only if B is selected.'],['Exclude the mandatory work because both fixtures produce the same service.','Equivalent service requires paying for that future work.'],['Count it equally against both options.','Only B requires this inspection.']],0,'Identify the cash flow avoided if A is chosen.',[
+        ['Include the pending inspection as a cost of the affected fixture.','The inspection occurs only if B is selected.'],['Exclude it for equivalent future service.','Equivalent service requires paying for that future work.'],['Count it equally against both options.','Only B requires this inspection.']],0,'Identify the cash flow avoided if A is chosen.',[
           t('B triggers the inspection. Retain its documented service basis and show why the previous comparison changed.')],
         'The prior study remains common to the choices.')
     ],

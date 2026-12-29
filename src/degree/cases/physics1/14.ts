@@ -72,15 +72,15 @@ export default {
         'Which claim about the limited carriage can the model support?',
         [
           [
-            'No trial reaches the limit because the impact impulse is brief.',
+            'No trial reaches the stop before turning.',
             'A short event can produce a finite change in momentum.',
           ],
           [
-            'Every trial reaches the limit and rebounds.',
+            'Every trial reaches the stop and rebounds.',
             'Some trials stop earlier. No law for impact with the travel limit is supplied.',
           ],
           [
-            'Some trials reach the limit while moving. The subsequent motion needs another contact model.',
+            'Some trials reach the stop with speed left.',
             'Compare available energy with all the work done before reaching the boundary.',
           ],
         ],
@@ -153,15 +153,15 @@ export default {
         'What would a simulated contact flag show 0.230 s after each turning point?',
         [
           [
-            'The weaker element has allowed separation. The stronger one retains compression.',
+            'Spring contact in the 11.0 N trial alone.',
             'Only the weaker element permits return.',
           ],
           [
-            'Both are still held because their speeds were zero.',
+            'Spring contact in both trials.',
             'Instantaneous rest requires a force balance to persist.',
           ],
           [
-            'Both have separated because resistance reverses at every turning point.',
+            'Spring contact in neither trial.',
             'Check static capacity before assigning a sliding direction.',
           ],
         ],

@@ -111,6 +111,7 @@ export default {
       ],
       hint:'Integrate the process once with a constant command. Set the coefficient of the starting state to zero after feedback.',
       solution:[
+        {text:'During one hold the state approaches a constant equilibrium with time constant 0.20 s. Subtract that equilibrium, let the deviation decay for one interval and add it back.',math:String.raw`x_{k+1}-\tfrac25 u_k=e^{-5(0.10)}(x_k-\tfrac25u_k)`},
         {text:'The exact sampled autonomous term is a = exp(−0.5) and the held-input coefficient is b = (2/5)(1 − a).',math:String.raw`x_{k+1}=a x_k+b u_k=(a-bK)x_k`},
         {text:'Solve for a zero multiplier at the next sample.',math:String.raw`K=\frac{e^{-0.5}}{0.4(1-e^{-0.5})}=3.854`},
       ],
@@ -227,6 +228,7 @@ export default {
       ],
       hint:'Form A − BK symbolically. The trace controls the sum of the closed-loop roots.',
       solution:[
+        {text:'Write the input contribution to the second state equation before collecting coefficients. The negative actuator gain reverses both signs from the state feedback law.',math:String.raw`-2u=2k_1x_1+2k_2x_2`},
         {text:'The new second row is (−5 + 2k₁, −1 + 2k₂). Desired trace is −6.',math:String.raw`-1+2k_2=-6`},
         {text:'Solve the trace equation and check that the remaining gain can supply the desired determinant.',math:String.raw`k_2=-2.50,\qquad 5-2k_1=25\quad\Rightarrow\quad k_1=-10`},
       ],
@@ -242,6 +244,7 @@ export default {
       ],
       hint:'Use pole sum to infer the final real root. Multiply the factors and compare every coefficient.',
       solution:[
+        {text:'Multiply the candidate factors first. The sum of all three poles must remain −9 because gain changes only the constant term.',math:String.raw`(s+1-i\sqrt5)(s+1+i\sqrt5)=(s+1)^2+5`},
         {text:'The pair contributes s² + 2s + 6. The cubic coefficient of s² is nine, requiring the remaining factor s + 7.',math:String.raw`(s+7)(s^2+2s+6)=s^3+9s^2+20s+42`},
         {text:'Compare the entire product with the available characteristic polynomial. The linear coefficient matches as well.',math:String.raw`s(s+4)(s+5)+K=s^3+9s^2+20s+K\quad\Rightarrow\quad K=42`},
       ],
@@ -275,6 +278,7 @@ export default {
       ],
       hint:'Square the loop magnitude equation and solve for the nonnegative value of ω².',
       solution:[
+        {text:'On the imaginary axis the integrator contributes one factor of frequency. The other factor is the distance from the pole at −8 to the evaluation point.',math:String.raw`|L(i\omega)|=\frac{60}{\omega\sqrt{64+\omega^2}},\qquad\omega>0`},
         {text:'The squared magnitude equals one when the product of the two squared denominator factors equals 3600.',math:String.raw`\omega^2(\omega^2+64)=3600`},
         {text:'Set a = ω² and factor the quadratic.',math:String.raw`(a-36)(a+100)=0\quad\Rightarrow\quad\omega_c=6\ \mathrm{rad/s}`},
       ],
@@ -298,7 +302,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'choice',
-      prompt:'For the displayed two-state model a fixed sensor measures y = x₂. Applied inputs are known. Which statement about initial-state recovery from noiseless output history is correct?',
+      prompt:'For the displayed two-state model a fixed sensor measures y = x₂. The only alternative sensor measures x₁ directly. Applied inputs are known. Which statement about initial-state recovery from noiseless output history is correct?',
       math:String.raw`\dot x_1=x_2,\qquad\dot x_2=-3x_2+u,\qquad y=x_2`,
       correct:0,
       options:[
@@ -310,6 +314,7 @@ export default {
       hint:'Consider trajectories differing only by a constant shift of the first state.',
       solution:[
         {text:'The velocity-only observability matrix has a missing position column.',math:String.raw`\mathcal O_v=\begin{bmatrix}0&1\\0&-3\end{bmatrix}`},
+        {text:'Pick two runs with the same initial speed and the same force history but different starting positions. Their speed traces agree at every instant while their separation stays constant.',math:String.raw`x_1(t)=x_1(0)+\int_0^t y(\tau)\,d\tau`},
         {text:'With position as output, the first derivative supplies the missing independent row.',math:String.raw`\mathcal O_x=\begin{bmatrix}1&0\\0&1\end{bmatrix}`},
       ],
       check:'Known input removes one uncertainty in the dynamics, but it supplies no absolute position datum for a velocity-only measurement.',
@@ -325,6 +330,7 @@ export default {
       hint:'Bound the true error at a recorded time and then at the midpoint of the longest gap.',
       solution:[
         {text:'At each measured time the true magnitude is at most 0.36 mm. Any intervening time is at most h/2 from its nearest sample.',math:String.raw`|e(t)|\le0.32+0.040+6.0h/2`},
+        {text:'The most remote time lies midway between samples. Either endpoint then allows an excursion of at most half the spacing times the rate bound. Closer to one endpoint the allowance shrinks.',math:String.raw`|e(t)-e(t_j)|\le 6.0|t-t_j|\le3.0h\quad(\mathrm{mm},\ h\text{ in s})`},
         {text:'The 0.090 mm remaining margin permits a gap of 0.030 s.',math:String.raw`h_{\max}=2(0.45-0.36)/6.0=0.030\ \mathrm s`},
       ],
       check:'A rate bound on actuator position alone would need adjustment if the reference moves. The stated bound is directly on tracking error.',

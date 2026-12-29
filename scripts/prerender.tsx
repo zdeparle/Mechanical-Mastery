@@ -5,7 +5,8 @@ import {extended} from '../src/degree/extended'
 import {caseUrl} from '../src/degree/cases/record'
 import {investigations} from '../src/degree/investigations'
 import {labUrl} from '../src/degree/labs/record'
-import {CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading} from './course-reading'
+import {writing} from '../src/degree/assignments'
+import {CatalogReading,CourseReading,ReadinessReading,WeekReading,LabReading,ExtendedReading,DesignReading,RecallReading} from './course-reading'
 import {courses,href} from '../src/degree/catalog'
 import {weeks} from '../src/degree/editions'
 import {publicEntry} from './entry'
@@ -118,11 +119,13 @@ for(const s of skills){
     <a href={path}>Try the lesson</a>
   </>)
 }
+await page('/courses/recall','Practice from memory','Plan a short review session after working through a lesson.',<RecallReading/>)
 await page('/courses/senior-design','Senior design notebook','Follow the archive scanner across two terms, from the project charter to the final defense.',<DesignReading/>)
 await page('/courses','Undergraduate coursework','Start with Calculus II and Physics I. Explore the eight-term engineering sequence.',<CatalogReading/>)
 for(const course of courses){
   const rows=weeks.filter(w=>w.course===course.id)
   if(!rows.length)continue
+  const guidance=await writing.find(r=>r.course===course.id)?.read()
   const check=readiness.find(r=>r.course===course.id)
   if(check)await page(entryPath(course.id),'Prerequisite check · '+course.title,
     'Sample three starting skills for '+course.title+' with worked examples and follow-up questions.',
@@ -131,7 +134,7 @@ for(const course of courses){
   for(const [i,row] of rows.entries()){
     const unit=await row.read()
     await page(href(course.id,row.id),row.title+' · '+course.title,row.question,
-      <WeekReading course={course} unit={unit} next={rows[i+1]}/>)
+      <WeekReading course={course} unit={unit} next={rows[i+1]} guide={guidance?.[i]}/>)
   }
 }
 for(const row of investigations){

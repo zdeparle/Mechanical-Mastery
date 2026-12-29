@@ -63,6 +63,7 @@ export default {
       hint:'The impedance magnitude fixes the magnitude of net reactance. Use the observed phase sign to select the capacitive branch.',
       solution:[
         {text:'The measured impedance magnitude is 50 Ω. Current leads, so reactance is negative.',math:String.raw`X=-\sqrt{50^2-30^2}=-40\ \Omega,\qquad X_L=500(0.080)=40\ \Omega`},
+        {text:'Choose current as the phase reference. The source voltage lies below the real axis because it lags current. The capacitor must both cancel the positive inductive reactance and supply the remaining negative reactance.',math:String.raw`Z=30+j(40-X_C)=30-j40\quad(\Omega),\qquad X_C=\frac1{\omega C}`},
         {text:'The relation X = XL − XC gives an 80 Ω capacitive magnitude.',math:String.raw`C=1/(500\cdot80)=25.0\ \mu\mathrm F`},
       ],
       check:'The reconstructed impedance is 30 − 40i Ω. Its magnitude is 50 Ω and its negative phase is consistent with the leading current.',
@@ -109,6 +110,7 @@ export default {
       ],
       hint:'Use signed lateral magnification to locate the virtual image. Then apply the lens equation with that sign.',
       solution:[
+        {text:'The central ray continues straight through a thin lens. Similar triangles on that ray tie signed image height to signed image distance. The virtual image is upright and lies on the object side.',math:String.raw`\frac{h_i}{h_o}=-\frac{s_i}{s_o},\qquad h_i/h_o>0,\quad s_o>0`},
         {text:'With a real object at positive distance, a positive magnification implies an image on the object side.',math:String.raw`m=-s_i/s_o=1/3\quad\Rightarrow\quad s_i=-100\ \mathrm{mm}`},
         {text:'The signed reciprocal distances add.',math:String.raw`\frac1f=\frac1{300}-\frac1{100}=-\frac1{150}\ \mathrm{mm^{-1}},\quad f=-150\ \mathrm{mm}`},
       ],
@@ -141,6 +143,7 @@ export default {
       ],
       hint:'Check the direction of each refractive-index step. Count phase reversals separately from propagation through the film.',
       solution:[
+        {text:'The second ray makes a round trip through the coating. Its extra propagation phase adds to a relative half-cycle from the two reflections. Opposite phase means an odd multiple of π in total.',math:String.raw`\Delta\phi=\frac{2\pi}{\lambda_0}(2nt)+\pi\pmod{2\pi}`},
         {text:'The air-to-coating reflection reverses phase. The coating-to-substrate reflection does not. Thus propagation must add a whole number of cycles for a reflected minimum.',math:String.raw`2nt=m\lambda_0,\qquad m=1,2,\ldots`},
         {text:'Take the first strictly positive order.',math:String.raw`t=\lambda_0/(2n)=640/[2(1.60)]=200\ \mathrm{nm}`},
       ],
@@ -188,6 +191,7 @@ export default {
       ],
       hint:'The circular contour encloses all the inner current and part of the return. Find the enclosed annular area fraction before applying Ampère’s law.',
       solution:[
+        {text:'An Amperian circle at 6 mm encloses the whole inner conductor and just the inner part of the return shell. Compare annular areas to count the returning current inside that circle.',math:String.raw`A_{\rm part}=\pi(6^2-5^2),\qquad A_{\rm shell}=\pi(7^2-5^2)\quad(\mathrm{mm^2})`},
         {text:'Uniform return current density makes the enclosed return fraction 11/24.',math:String.raw`I_{\rm enc}=9\left(1-\frac{6^2-5^2}{7^2-5^2}\right)=4.875\ \mathrm A`},
         {text:'The enclosed current is positive and the circular symmetry gives a uniform tangential field.',math:String.raw`B=\frac{\mu_0 I_{\rm enc}}{2\pi r}=\frac{2\times10^{-7}(4.875)}{0.006}=162.5\ \mu\mathrm T`},
       ],
@@ -268,6 +272,7 @@ export default {
       ],
       hint:'Find the component of velocity perpendicular to the field that cancels the electric force. The component parallel to B drops out of the force law.',
       solution:[
+        {text:'Resolve velocity into parts parallel and perpendicular to the magnetic field. The parallel part contributes nothing to the magnetic force. A straight, constant-velocity trajectory requires the electric and magnetic terms to cancel.',math:String.raw`\mathbf 0=q(\mathbf E+\mathbf v_\perp\times\mathbf B),\qquad q\ne0`},
         {text:'The magnetic term is (vyB, −vxB, 0). Setting E + v × B to zero requires vy = 0 and positive vx.',math:String.raw`v_x=900/0.030=30000\ \mathrm{m/s}`},
         {text:'The axial velocity is unconstrained by these fields but is given independently.',math:String.raw`v=\sqrt{30000^2+40000^2}=50000\ \mathrm{m/s}`},
       ],
@@ -301,6 +306,7 @@ export default {
       hint:'Recover intercepted power, then incident intensity using projected area. Use the RMS convention for the ratio of field squared to wave impedance.',
       solution:[
         {text:'The incident mean power crossing the detector is 0.150/0.75 = 0.200 W. Its projected area is 0.010 m².',math:String.raw`\langle S\rangle=\frac{0.150}{0.75(0.020)\cos60^\circ}=20.0\ \mathrm{W/m^2}`},
+        {text:'For a traveling plane wave the instantaneous energy flux equals electric field squared over wave impedance. Averaging the square defines the RMS field. A factor of one half would enter if using the peak field.',math:String.raw`\langle S\rangle=\frac{\langle E^2\rangle}{Z_0}=\frac{E_{\rm rms}^2}{Z_0}`},
         {text:'In vacuum the time-average intensity equals the squared RMS electric field divided by wave impedance.',math:String.raw`E_{\rm rms}=\sqrt{377(20.0)}=86.83\ \mathrm{V/m}`},
       ],
       check:'The incident intensity times physical area would overestimate intercepted power by a factor of two at this angle.',
@@ -316,6 +322,7 @@ export default {
       hint:'Convert the source spacing to an angular separation. Equate that angle to the first-minimum radius of the circular diffraction pattern.',
       solution:[
         {text:'The separation is small compared with range. Its angular value in radians is approximately the ratio of these lengths.',math:String.raw`\theta_s=(0.00080)/4.0=2.00\times10^{-4}`},
+        {text:'For a circular aperture the first dark ring sets the Rayleigh angle. The sources are just resolved when one central maximum reaches the first dark ring of the other. Increasing diameter narrows that ring.',math:String.raw`\theta_{\rm ring}\simeq1.22\,\lambda/D,\qquad\theta_{\rm ring}\le\theta_s`},
         {text:'At the ideal resolution threshold, 1.22 times wavelength divided by aperture equals the separation.',math:String.raw`D_{\min}=\frac{1.22(520\times10^{-9})}{2.00\times10^{-4}}=0.003172\ \mathrm m=3.172\ \mathrm{mm}`},
       ],
       check:'Doubling the range at the same emitter spacing would halve the angular separation and double the required aperture under this criterion.',

@@ -70,11 +70,11 @@ export default {
             'The heat from D alone is too small to account for the observed melt fraction.',
           ],
           [
-            'The volume alone allows zero B, but the combined records exclude it.',
+            'Zero B fits the volume alone and contradicts the heat record.',
             'Rearrangement leaves gas amount unchanged while contributing a separate heat signature.',
           ],
           [
-            'The volume alone fixes both amounts because the inert gas stays constant.',
+            'The volume and inert gas amount already fix both amounts.',
             'The two active channels affect the gas count differently. One leaves it unchanged.',
           ],
         ],
@@ -131,15 +131,15 @@ export default {
         'Which extra reading would resolve the final composition in this second record?',
         [
           [
-            'The final total pressure at the same temperature.',
+            'Total pressure at the final temperature.',
             'The volume ratio already fixes the total amount.',
           ],
           [
-            'The final mean molar mass.',
+            'Mean molar mass of the final gas.',
             'Total mass is conserved and the number of gas molecules is known.',
           ],
           [
-            'A calibrated partial pressure of B with known total pressure.',
+            'The ratio of B partial pressure to total pressure.',
             'The pressure ratio gives the B mole fraction, hence its amount and the leftover A.',
           ],
         ],

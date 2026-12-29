@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'A stream enters a circular tube at 20 °C. The wall is maintained at 80 °C. Stream heat capacity rate is 84 W/K and the product of convective coefficient and heated perimeter is 28 W/(m·K), constant along the tube. Ignore axial conduction and work. How much heated length is needed to raise the bulk temperature to 65 °C?',
+      prompt:'At steady state a stream enters a circular tube at 20 °C. The wall is maintained at 80 °C. Stream heat capacity rate is 84 W/K and the product of convective coefficient and heated perimeter is 28 W/(m·K), constant along the tube. Ignore axial conduction and work. How much heated length is needed to raise the bulk temperature to 65 °C?',
       label:'Heated length', unit:'m', value:3*Math.log(4), abs:0.004,
       slips:[
         {value:2.25,feedback:'Using the inlet temperature difference throughout overstates the local heat rate downstream.'},
@@ -14,7 +14,8 @@ export default {
       ],
       hint:'A slice receives heat in proportion to its local distance below the wall temperature.',
       solution:[
-        {text:'Integrate the flowing-stream energy balance for constant wall temperature.',math:String.raw`84\,dT_b/dx=28(80-T_b),\qquad\frac{80-T_b}{80-20}=e^{-x/3}`},
+        {text:'Balance a slice of length dx. The heat rate entering through the wall is proportional to the local difference between the wall temperature and the bulk temperature.',math:String.raw`84\,dT_b=28(80-T_b)\,dx`},
+        {text:'As the liquid warms, the local driving difference shrinks. Separate variables and integrate from the inlet to the requested outlet.',math:String.raw`\int_{20}^{65}\frac{dT_b}{80-T_b}=\int_0^L\frac{28}{84}\,dx,\qquad \ln\frac{80-20}{80-65}=\frac{L}{3}`},
         {text:'The target leaves a quarter of the initial wall-to-bulk difference.',math:String.raw`L=3\ln(60/15)=4.159\ \mathrm m`},
       ],
       check:'One half of this length would halve the initial 60 K gap. A second half halves it again.',
@@ -71,7 +72,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A condenser receives saturated vapor at 0.030 kg/s. Vapor enters at 95 °C, condenses completely and exits as liquid at 85 °C. At the stated pressure take latent heat 2280 kJ/kg and liquid heat capacity 4.2 kJ/(kg·K). Cooling water gains 12 K, with specific heat 4.18 kJ/(kg·K). Assume steady operation and no external losses. Find coolant mass flow.',
+      prompt:'A condenser receives saturated vapor at 0.030 kg/s. Vapor enters at 95 °C, condenses completely and exits as liquid at 85 °C. Assume condensation at a constant pressure with saturation temperature 95 °C. Take latent heat 2280 kJ/kg and liquid heat capacity 4.2 kJ/(kg·K). Cooling water gains 12 K, with specific heat 4.18 kJ/(kg·K). Assume steady operation and no external losses, work or appreciable changes in kinetic or potential energy. Find coolant mass flow.',
       label:'Coolant mass flow', unit:'kg/s', value:.03*(2280+42)/(4.18*12), abs:0.001,
       slips:[
         {value:.03*2280/(4.18*12),feedback:'The condensate also cools below saturation before it leaves.'},
@@ -79,6 +80,7 @@ export default {
       ],
       hint:'Add the heat released in each phase of the hot-stream path before balancing the coolant.',
       solution:[
+        {text:'Saturated vapor first releases latent heat at 95 °C. The resulting liquid then cools by 10 K. Both heat rates go to the coolant, so a calculation based only on latent heat would underestimate the required flow.',math:String.raw`\dot Q_{\rm latent}=0.030(2280)=68.4\ \mathrm{kW},\quad \dot Q_{\rm liquid}=0.030(4.2)(10)=1.26\ \mathrm{kW}`},
         {text:'Condensation removes the latent heat and subsequent liquid cooling removes another 42 kJ/kg.',math:String.raw`\dot Q=0.030[2280+4.2(95-85)]=69.66\ \mathrm{kW}`},
         {text:'The cooling water gains 50.16 kJ/kg.',math:String.raw`\dot m_c=69.66/[4.18(12)]=1.389\ \mathrm{kg/s}`},
       ],
@@ -126,6 +128,7 @@ export default {
       ],
       hint:'Write the same molar flux through both resistances, then add their concentration drops.',
       solution:[
+        {text:'The coating and external film carry the same steady molar flux. With unit partition coefficient there is no concentration jump at the interface. Add the concentration drops across the two regions to eliminate the unknown interface value.',math:String.raw`\Delta c=N_A\frac{\delta}{D}+N_A\frac{1}{k_m}`},
         {text:'The coating and outer film resistances on a concentration basis are 200 and 100 s/m.',math:String.raw`N_A=(3.0)/(0.00040/(2.0\times10^{-6})+1/0.010)=0.010\ \mathrm{mol/(m^2 s)}`},
         {text:'The total rate is the flux multiplied by area.',math:String.raw`\dot n_A=0.010(0.050)=0.00050\ \mathrm{mol/s}=0.50\ \mathrm{mmol/s}`},
       ],

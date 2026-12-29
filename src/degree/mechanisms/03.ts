@@ -8,7 +8,7 @@ export default {
   workshop:'02-02',
   sections:[
     {title:'Select the assembly before differentiating',steps:[
-        {text:'Let the crank of radius r rotate about the origin. Its pin A = (r cos θ, r sin θ) connects to a slider B = (x, e) by a rod of length l. Take the assembly with B to the right of A. Use a positive offset e for a guide above the crank center.'},
+        {text:'Let the crank of radius r rotate about the origin. Its pin A = (r cos θ, r sin θ) connects to a slider B = (x, e) by a rod of length l. Take the assembly with B to the right of A. Measure θ counterclockwise from +x, with +x to the right and +y upward. Use a positive offset e for a guide above the crank center.'},
         {text:'The horizontal projection D of the rod must be real. Write h for the vertical drop from A to the guide. A full turn without a vertical rod requires l greater than r + |e|.',math:String.raw`h=r\sin\theta-e,\qquad D=\sqrt{l^2-h^2},\qquad x=r\cos\theta+D`},
         {text:'With e = 0 and l greater than r the extreme positions occur at 0 and π radians. Their difference is 2r. With offset, those input angles generally cease to be dead centers. Locate extrema by differentiating or checking collinearity of the crank and rod.'},
       ]},
@@ -21,7 +21,7 @@ export default {
     {title:'Connect axial force, side load and crank torque',steps:[
         {text:'Treat the rod as an ideal two-force member with negligible mass. Let Fₓ be the horizontal force it applies to the slider and P the signed external horizontal force on the slider. Then Fₓ = ma − P. A positive Fₓ corresponds to a compressed rod on the chosen branch.'},
         {text:'The rod force also has vertical component −Fₓh/D. In a horizontal mechanism with no other in-plane transverse loads, the guide reaction is N = Fₓh/D. The larger the rod inclination, the greater the side force for a given horizontal demand.'},
-        {text:'With frictionless joints, negligible rod inertia and constant crank speed, power through the rod gives the drive torque T. This result also follows from moment balance on the crank.',math:String.raw`T=F_x\,x',\qquad T\omega=F_x v`},
+        {text:'For a horizontal mechanism with frictionless joints, negligible rod inertia, constant crank speed and no other crank loads, power through the rod gives the drive torque T. The ideal transverse guide does no work because its contact point moves horizontally. This result also follows from moment balance on the crank.',math:String.raw`T=F_x\,x',\qquad T\omega=F_x v`},
         {text:'At dead center x′ = 0. An axial force can be present with zero crank moment. Dividing a prescribed nonzero torque by zero to infer output force would ignore deformation, inertia and the loss of first-order motion transmission.'},
       ]},
   ],
@@ -65,7 +65,7 @@ export default {
       ],check:'At that instant the ideal pin force can contribute zero power even while accelerating the slider.'},
     {kind:'number',label:'Outer acceleration',unit:'m/s²',value:-12.5,abs:0.01,slips:[
         {value:-10,feedback:'This includes only the crank projection. Finite rod length increases the magnitude at outer dead center.'},
-      ],prompt:'At the outer dead center θ = 0, an in-line mechanism has r = 0.025 m, l = 0.100 m and ω = 20 rad/s. Determine signed rightward slider acceleration.',hint:'Use x″ = −r − r²/l at this pose. The x′α term vanishes.',
+      ],prompt:'At outer dead center θ = 0, an in-line slider-crank on the right-hand assembly branch has r = 0.025 m, l = 0.100 m and ω = 20 rad/s. Find slider acceleration with rightward positive.',hint:'Use x″ = −r − r²/l at this pose. The x′α term vanishes.',
       solution:[
         {text:'The second derivative is −0.025 − 0.025²/0.100 = −0.03125 m/rad².'},
         {text:'Multiplication by 20² gives −12.5 m/s².'},
@@ -77,7 +77,7 @@ export default {
         {text:'At 90° the two positions are 113.14 and 195.96 mm. Both velocities are −1.20 m/s. Acceleration is r²ω²/D, giving +12.73 and +7.35 m/s². The rod pushes right with 325.46 and 314.70 N.'},
         {text:'Guide reactions are +115.07 and +64.24 N. The longer rod reduces this sampled load by about 44.2%. A full-cycle search is still needed for the peak. Required motor torques are −13.02 and −12.59 N·m.'},
         {text:'At θ = 0 the accelerations are −48.0 and −43.2 m/s². At θ = 180° they are +24.0 and +28.8 m/s². The longer rod makes the two magnitudes closer and requires 80 mm more reach at outer dead center.'},
-        {text:'External pull supplies 360 W at 90°. Motor powers are about −390.55 and −377.64 W. Their sums with 360 W equal ma times velocity in the two cases. The motor must accept returned energy at this pose.'},
+        {text:'External pull supplies 360 W at 90°. Motor powers are about −390.55 and −377.64 W. Adding 360 W gives net power of −30.55 W and −17.64 W. These agree with ma times velocity in the two cases. The positive acceleration opposes the leftward motion, so the slider loses kinetic energy while the external pull supplies power. The motor must accept returned energy at this pose.'},
       ]},
   readings:[
     {title:'Carnegie Mellon, mechanisms, slider-crank geometry',url:'https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html',lookFor:'Identify the geometric constraint behind the displacement law.'},

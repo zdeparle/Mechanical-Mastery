@@ -1,8 +1,8 @@
-import {lazy,Suspense,useMemo,useState,useRef,type Dispatch,type SetStateAction} from 'react'
+import {lazy,Suspense,useLayoutEffect,useMemo,useState,useRef,type Dispatch,type SetStateAction} from 'react'
 import {ArrowRight,Download} from 'lucide-react'
 import {Back,Fold,Loader,Tag} from '../../ui/base'
-import {useMedia,useSaved} from '../../core/vault'
-import {Link} from '../../core/route'
+import {useMedia,useSaved,useVault} from '../../core/vault'
+import {Link,useRoute} from '../../core/route'
 import {Equation} from '../../ui/formula'
 import {findCourse,href,openingWeeks} from '../catalog'
 import {termUrl} from '../term'
@@ -12,7 +12,7 @@ import {displayed} from '../choices'
 import {Steps} from '../WeekReader'
 import {PrintBlank,PaperProblems} from '../Worksheet'
 import type {CaseEntry,CaseStage,Part,StudyCase} from './types'
-import {answerText,available,blankStage,caseFor,caseKey,caseUrl,changed,checkStage,helped,initialReview,marks,myWork,type StageWork,type WritingReview} from './record'
+import {answerText,available,blankStage,caseFor,caseKey,caseUrl,caseHistory,copyUrl,workingCopy,changed,checkStage,helped,initialReview,marks,myWork,type StageWork,type WritingReview} from './record'
 import './extended.css'
 
 type Props={row:CaseEntry,problem:StudyCase}
@@ -95,11 +95,22 @@ type AttemptProps={
   work:StageWork
   save:Update<StageWork>
   priorHelp?:boolean
+  familiar?:boolean
 }
-function Attempt({stage,part,work:w,save,priorHelp=false}:AttemptProps){
+function Attempt({stage,part,work:w,save,priorHelp=false,familiar=false}:AttemptProps){
   const [warnings,warn]=useState<string[]>([])
   const [show,display]=useState(false)
   const summary=useRef<HTMLDivElement>(null)
+  // Focus as soon as React commits the feedback. A delayed frame can
+  // otherwise steal a later keystroke from the writing checklist.
+  const toFocus=useRef<number|null>(null)
+  useLayoutEffect(()=>{
+    const i=toFocus.current
+    if(i===null)return
+    toFocus.current=null
+    if(i<0)summary.current?.focus()
+    else document.querySelector<HTMLInputElement>('#'+code(part,i)+' input')?.focus()
+  })
   const id=labels[part]
   const dirty=changed(w)
   const results=w.first?marks(stage,w.last):[]
@@ -111,18 +122,15 @@ function Attempt({stage,part,work:w,save,priorHelp=false}:AttemptProps){
   }
   function check(){
     const errors=marks(stage,w.entries).map(m=>m.state==='invalid'?m.note:'')
-    warn(errors)
     const first=errors.findIndex(Boolean)
-    if(first!==-1){
-      requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('#'+code(part,first)+' input')?.focus())
-      return
-    }
-    save(current=>checkStage(stage,current,priorHelp))
-    requestAnimationFrame(()=>summary.current?.focus())
+    toFocus.current=first
+    warn(errors)
+    if(first===-1)save(current=>checkStage(stage,current,priorHelp||familiar))
   }
   const guided=helped(w)||priorHelp
   return <form className="flow" aria-label={'Part '+id+' answers'} onSubmit={event=>{event.preventDefault();check()}}>
     <p className="caption">{stage.tasks.length} answers checked together. {w.first?'Editing keeps the first check on record.':
+      familiar?'You’ve seen this part in another edition. Your next check will count as guided practice.':
       guided?'Your first check will be marked as guided because you opened help.':'Opening a hint or worked solution counts as help on this and any later unchecked part.'}</p>
     {stage.tasks.map((q,i)=>{
       const item=code(part,i)
@@ -209,6 +217,7 @@ function Brief({stage}:{stage:CaseStage}){
 
 function Reader({row,problem:p}:Props){
   const course=findCourse(row.course)!
+  const history=caseHistory(useVault(),row)
   const next=row.week==='07'?caseFor(row.course,'14'):undefined
   const [plan,savePlan]=useSaved(caseKey(row,'plan'),'')
   const [a,saveA]=useSaved(caseKey(row,'main'),useMemo(()=>blankStage(row.main),[row]))
@@ -249,6 +258,13 @@ function Reader({row,problem:p}:Props){
       <Back href={href(row.course)+'#extended'}>{course.title}</Back>
       <Tag>{narrow?'Problem':'Extended problem'} / Term {course.term} / Week {row.week}</Tag>
       <h1>{p.title}</h1>
+      {history.saved.length>0&&<div className="inkline stack-tight">
+        <strong>{history.live===row?'Current edition':'Your earlier edition'}</strong>
+        <p>{history.live===row?'Your earlier work is still available with its original choices.':'The wording changed after you started. Your answers and drafts are shown with the choices you saw.'}</p>
+        <div className="actions">{history.other.map((copy,i)=><Link key={copy.edition} href={copyUrl(copy)}>
+          {copy===history.live?'Open revised problem':history.saved.length===1?'Return to earlier work':'Earlier copy '+(i+1)}
+        </Link>)}</div>
+      </div>}
       <div className="actions">
         <Link href={showB?'#transfer':'#A1'}>{showB?'Go to part B':'Go to questions'}</Link>
         <PrintBlank><CasePaper row={row} problem={p}/></PrintBlank>
@@ -269,12 +285,12 @@ function Reader({row,problem:p}:Props){
             </label>
           </div>
         </section>
-        <Attempt part="main" stage={p.main} work={a} save={saveA}/>
+        <Attempt part="main" stage={p.main} work={a} save={saveA} familiar={history.main}/>
         {showB?<section className="head-rule flow" id="transfer">
           <h2><em>B.</em> Changed conditions</h2>
           <Brief stage={p.transfer}/>
           <Fold title="Read the original givens"><Brief stage={p.main}/></Fold>
-          <Attempt part="transfer" stage={p.transfer} work={b} save={saveB} priorHelp={helped(a)}/>
+          <Attempt part="transfer" stage={p.transfer} work={b} save={saveB} priorHelp={helped(a)} familiar={history.transfer}/>
         </section>:<section className="head-rule stack-tight">
           <h2><em>B.</em> Changed conditions</h2>
           <p>Check part A or open its worked solution to see what changes.</p>
@@ -291,7 +307,8 @@ function Reader({row,problem:p}:Props){
   </article>
 }
 
-export default function ExtendedView({row}:{row:CaseEntry}){
+export default function ExtendedView({row:live}:{row:CaseEntry}){
+  const row=workingCopy(useVault(),live,useRoute().query.get('edition'))
   const Article=useMemo(()=>lazy(async()=>{
     const problem=await row.read()
     return {default:()=> <Reader row={row} problem={problem}/>}

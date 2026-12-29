@@ -26,7 +26,7 @@ export default {
           text: 'In a matched comparison, form blocks from similar units before treatment. Assign A and B at random to the two units within each block. If one unit can receive both treatments, randomize order and justify recovery between them. Carryover or irreversible changes can invalidate a crossover.',
         },
         {
-          text: 'Select a response, sign and decision criterion before looking at the treatment results. For friction power at fixed delivered work, a useful response is A minus B in watts. A positive difference favors B. State whether the required improvement concerns the mean, typical unit or worst case.',
+          text: 'Select a response, sign and decision criterion before looking at the treatment results. Compare friction power under the same delivered load, speed and duty. Let the response be the loss under A minus the loss under B, in watts. A positive difference favors B. State whether the required improvement concerns the mean, typical unit or worst case.',
         },
         {
           text: 'A paired design uses the independence of different blocks. If the same material lot or fixture day links several blocks, account for that grouping. Deliberate blocking can remove a shared source of variability without treating it as extra replication.',
@@ -240,7 +240,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
   assignment: {
     title: 'Decide whether a seal saves enough power',
     brief:
-      'Independent matched seal pairs were tested at fixed delivered work using randomized assignment. Calibrated steady losses in W for pairs 1–7 are A (82, 75, 90, 85, 80, 77, 79) and B (78, 70, 87, 79, 78, 73, missing). The B record for pair 3 was also transmitted twice with a verified identical record ID and value. Use complete pairs, A minus B and a two-sided 95% paired interval. Assume normal independent differences and missingness unrelated to the outcome. Require the lower endpoint to exceed 2.50 W. Use t = 2.571 for six pairs and 2.776 for five.',
+      'Independent matched seal pairs were tested under the same load, speed and time schedule, with randomized assignment within each pair. Calibrated steady losses in W for pairs 1–7 are A (82, 75, 90, 85, 80, 77, 79) and B (78, 70, 87, 79, 78, 73, missing). The B record for pair 3 was also transmitted twice with a verified identical record ID and value. Use complete pairs, A minus B and a two-sided 95% paired interval. Assume normal independent differences and missingness unrelated to the outcome. Require the lower endpoint to exceed 2.50 W. Use t = 2.571 for six pairs and 2.776 for five.',
     deliverables: [
       'Specify the independent unit, preserve an exclusion table and outline a repeatable reduction from raw power records.',
       'Compute the primary interval and apply the stated margin. Recompute without pair 4 as a sensitivity analysis, preserving the original result.',
@@ -254,7 +254,7 @@ print(keys, d, sorted(a.keys() ^ b.keys()))`,
         text: 'The six differences are 4, 5, 3, 6, 2 and 4 W. Their mean is 4 W and sample variance 2 W². The primary interval is approximately 2.516 to 5.484 W. Its lower endpoint narrowly exceeds 2.50 W.',
       },
       {
-        text: 'Without pair 4 the mean is 3.6 W and sample variance 1.3 W². The interval becomes about 2.185 to 5.015 W. Keep the original result and identify its sensitivity. Check differential calibration and the missing record, then confirm with new independent pairs under the same criterion.',
+        text: 'Without pair 4 the mean is 3.6 W and sample variance 1.3 W². The interval becomes about 2.185 to 5.015 W. The primary lower endpoint clears 2.50 W by just 0.016 W, while omitting pair 4 puts it about 0.315 W below the margin. Keep the original decision and report that sensitivity. Check differential calibration and the missing record, then confirm with new independent pairs under the same criterion.',
       },
     ],
   },

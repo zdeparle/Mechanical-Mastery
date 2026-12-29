@@ -83,6 +83,10 @@ export class Vault{
   snapshot=()=>this.version
   get<T>(key:string):T|undefined{return (this.records.get(key)?.value??undefined) as T|undefined}
   entry<T>(key:string){return this.records.get(key) as Entry<T>|undefined}
+  hasPrefix(prefix:string){
+    for(const [key,value] of this.records)if(key.startsWith(prefix)&&value.value!==null)return true
+    return false
+  }
   list<T>(prefix:string){
     return [...this.records.values()].filter(r=>r.value!==null&&r.key.startsWith(prefix)).sort((a,b)=>b.at-a.at) as Entry<T>[]
   }

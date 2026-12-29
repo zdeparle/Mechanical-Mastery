@@ -21,8 +21,8 @@ export default {
         'At 80%, the shoulder uses 0.16 rad/s.',[[140,'Inspect the elbow speed at this setting.']]),
       decide('What if the controller clips only the rate that exceeds its limit?',[
         ['It follows the same line at exactly the allowed percentage.','The other rate would have to scale by the same factor.'],
-        ['It changes horizontal speed while leaving vertical speed unchanged.','The elbow column has no vertical component at this pose.'],
-        ['It loses both components because the pose is singular.','The two tangent directions span the plane.']],1,'Inspect the vertical component of each velocity column.',[
+        ['It changes horizontal speed alone.','The elbow column has no vertical component at this pose.'],
+        ['It loses both components at a singular pose.','The two tangent directions span the plane.']],1,'Inspect the vertical component of each velocity column.',[
           t('Clipping gives (−0.132, 0.080) m/s. The ratio of the components has changed.')],
         'Compare against uniformly scaled motion of (−0.120, 0.064) m/s.')
     ],

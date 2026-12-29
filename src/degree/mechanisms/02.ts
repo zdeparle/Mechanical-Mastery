@@ -9,13 +9,13 @@ export default {
   sections:[
     {title:'Close the vector loop on a named branch',steps:[
         {text:'Put ground pivots O and D at (0, 0) and (g, 0). Let OA have length a at input angle θ, AB length b at angle β and DB length c at angle φ. Measure all angles from +x. Walking from O to B by the two available paths gives two equations.',math:String.raw`\begin{aligned}a\cos\theta+b\cos\beta&=g+c\cos\phi\\a\sin\theta+b\sin\beta&=c\sin\phi\end{aligned}`},
-        {text:'For a prescribed input, A is known and B lies at the intersection of circles centered on A and D. Set e along AD and n perpendicular to it. Subtract the two squared distances to obtain the projection u of AB along AD.',math:String.raw`d=|D-A|,\quad u=\frac{b^2-c^2+d^2}{2d},\quad B=A+u\mathbf e\pm\sqrt{b^2-u^2}\,\mathbf n`},
-        {text:'For positive d, opposite signs represent the two assemblies. A negative radicand means the prescribed input cannot be assembled. A near-zero value warrants a careful check of dimensions and roundoff before interpreting the mechanism as passing through a toggle.'},
+        {text:'For a prescribed input, A is known and B lies at the intersection of circles centered on A and D. Use the unit vector e = (D − A)/d and rotate it 90° counterclockwise to get the unit vector n. This convention puts the plus branch to the left when looking from A to D. Subtract the two squared distances to obtain the projection u of AB along AD.',math:String.raw`d=|D-A|,\quad u=\frac{b^2-c^2+d^2}{2d},\quad B=A+u\mathbf e\pm\sqrt{b^2-u^2}\,\mathbf n`},
+        {text:'For d > 0 and a positive radicand, opposite signs represent two assemblies. At a zero radicand the two positions coincide. A negative radicand means the prescribed input cannot be assembled. A near-zero value warrants a careful check of dimensions and roundoff before interpreting the mechanism as passing through a toggle.'},
       ]},
     {title:'Screen a full turn and the available lever arm',steps:[
         {text:'For positive a and g, the distance d runs from |g − a| to g + a over a full revolution. Require the entire interval to fit inside the closed range from |b − c| to b + c. Strict containment avoids tangencies and the zero-distance special case.'},
         {text:'The Grashof test for a generic four-bar compares the sum of shortest and longest lengths with the other two. A smaller sum permits at least one link to turn fully relative to a neighbor. Which link rotates relative to ground depends on the inversion. Equality permits a change-point configuration. The direct d test addresses a particular input choice.'},
-        {text:'Let μ be the interior angle between BA and BD. The law of cosines gives μ. A massless pin-ended coupler transmitting axial force F supplies moment magnitude Fc|sin μ| about D. A useful transmission angle is the smaller of μ and 180° − μ.',math:String.raw`\cos\mu=\frac{b^2+c^2-d^2}{2bc},\qquad |F|=\frac{|M_D|}{c|\sin\mu|}`},
+        {text:'Let μ be the interior angle between BA and BD. The law of cosines gives μ. When the massless coupler carries only its two end forces, they must act along AB. The perpendicular distance from D to their line of action is c|sin μ|. The transmitted moment magnitude is |F|c|sin μ|. A useful transmission angle is the smaller of μ and 180° − μ.',math:String.raw`\cos\mu=\frac{b^2+c^2-d^2}{2bc},\qquad |F|=\frac{|M_D|}{c|\sin\mu|}`},
         {text:'The worst acute transmission angle occurs at a distance endpoint because the interior angle increases monotonically with d. Choosing a minimum acceptable angle is a design decision based on allowable force and geometry. It does not by itself check interference or dynamic loading.'},
       ]},
     {title:'Synthesize a pivot from three desired positions',steps:[
@@ -75,7 +75,7 @@ export default {
     review:[
         {text:'The coupler and rocker cover distances from 20 to 180 mm. The two crank choices require 90 to 150 and 80 to 160 mm. Both close throughout without tangency.'},
         {text:'At 30 mm the interior angle runs from 58.75° to 112.41°. Its worst acute value is 58.75°, requiring at most about 365.5 N. At 40 mm the interior range is 51.32° to 125.10°. Its worst acute value is 51.32°, requiring about 400.3 N. Only the shorter listed crank passes.'},
-        {text:'At the near pose d = 120 − a. Requiring μ ≥ 55° gives a ≤ 120 − √(16400 − 16000 cos 55°) = 35.013 mm. The far pose must also satisfy μ ≤ 125°. Its bound on a is about 39.93 mm, so the near pose governs.'},
+        {text:'At the near pose d = 120 − a. Requiring μ ≥ 55° gives a ≤ 120 − √(16400 − 16000 cos 55°) = 35.013 mm. The far pose must also satisfy μ ≤ 125°. Since d = 120 + a there, the far bound is a ≤ √(16400 − 16000 cos 125°) − 120 ≈ 39.93 mm. The smaller near-pose limit governs.'},
         {text:'These are nominal geometric limits. A practical choice still needs tolerances, a check that the output stroke meets its purpose and a check for interference throughout the selected branch.'},
       ]},
   readings:[

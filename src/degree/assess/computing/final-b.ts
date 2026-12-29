@@ -65,6 +65,7 @@ export default {
       ],
       hint:'Convert half the initial bracket width into a linear speed bound. Halve that error once for each update.',
       solution:[
+        {text:'A midpoint can miss by half the final width. The requested limit is on rim speed, so first divide it by the known radius to get the allowed angular-speed error.',math:String.raw`|\Delta\omega|\le0.050/0.250=0.200\ \mathrm{rad/s},\qquad w_{\rm final}\le0.400\ \mathrm{rad/s}`},
         {text:'Initially the midpoint error is at most 48 rad/s. Radius converts that to 12 m/s.',math:String.raw`0.250\frac{120-24}{2(2^n)}\le0.050\quad\Rightarrow\quad2^n\ge240`},
         {text:'Seven halvings give a factor 128. Eight give 256, the smallest power of two meeting the inequality.',math:String.raw`12/256=0.046875\ \mathrm{m/s}`},
         {text:'Count only completed halvings.',program:{source:'error_bound = 0.25 * (120 - 24) / 2\nsteps = 0\nwhile error_bound > 0.050:\n    error_bound /= 2\n    steps += 1\nprint(steps, error_bound)',output:'8 0.046875',explain:'This loop budgets the required number of updates. It does not assume an observed small residual implies speed accuracy.'}},
@@ -107,7 +108,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'The Python lists t = [0, 2, 5, 6, 10] in milliseconds and x = [0, 6, 15, 11, 21] in millimeters describe observed positions. A routine forms the signed secant speed on each consecutive pair. It tags each pair at its time midpoint. At what timestamp does the largest absolute secant speed occur?',
+      prompt:'The Python lists t = [0, 2, 5, 6, 10] in milliseconds and x = [0, 6, 15, 11, 21] in millimeters describe observed positions. A routine forms the signed secant velocity on each consecutive pair. It tags each pair at its time midpoint. At what timestamp does the largest secant velocity magnitude occur?',
       label:'Timestamp of largest speed magnitude', unit:'ms', value:5.5, abs:0.006,
       slips:[
         {value:8,feedback:'That interval has the largest displacement. Its longer duration reduces the speed magnitude.'},
@@ -116,6 +117,7 @@ export default {
       hint:'Keep the interval start, stop and signed rate together while comparing absolute rates. Unequal durations change the ranking.',
       solution:[
         {text:'One millimeter per millisecond equals one meter per second. Divide each signed change by its own time interval.',math:String.raw`v=[6/2,\ 9/3,\ -4/1,\ 10/4]=[3,\ 3,\ -4,\ 2.5]\ \mathrm{m/s}`},
+        {text:'Keep the rate and its originating interval together. Compare magnitudes to select the interval, then use its original endpoints for the timestamp. The largest positive change in position spans four milliseconds.',math:String.raw`\frac{|11-15|}{6-5}=4>\frac{|21-11|}{10-6}=2.5\quad(\mathrm{mm/ms})`},
         {text:'The largest magnitude belongs to the negative interval from 5 to 6 ms.',math:String.raw`t_{\rm tag}=(5+6)/2=5.50\ \mathrm{ms}`},
         {text:'Keep the winning timestamp when an absolute rate increases.',program:{source:'t = [0, 2, 5, 6, 10]\nx = [0, 6, 15, 11, 21]\nbest = -1\nfor i in range(1, len(t)):\n    v = (x[i] - x[i-1]) / (t[i] - t[i-1])\n    if abs(v) > best:\n        best = abs(v)\n        stamp = (t[i] + t[i-1]) / 2\nprint(best, stamp)',output:'4.0 5.5',explain:'The index in the scan refers to the right endpoint of the interval. Both times are needed for the tag.'}},
       ],
@@ -166,6 +168,7 @@ export default {
       hint:'Compute the signed electrical energy interval by interval using the power samples. Write an energy balance for the motor alone.',
       solution:[
         {text:'Piecewise linear power gives exact trapezoidal areas for the assumed history.',math:String.raw`E_{\rm in}=2\frac{100+180}{2}+3\frac{180+140}{2}=760\ \mathrm J`},
+        {text:'Track energy crossing the motor boundary. Part of the electrical input is still stored when the record ends. Counting that increase as heat would overstate the loss during startup.',math:String.raw`E_{\rm in}=W_{\rm load}+\Delta E_{\rm stored}+Q_{\rm out}`},
         {text:'Input supplies work, storage growth and heat transfer to the surroundings.',math:String.raw`Q_{\rm out}=760-500-120=140\ \mathrm J`},
         {text:'Sum interval areas on the actual timebase.',program:{source:'time = [0, 2, 5]\npower = [100, 180, 140]\nenergy = 0.0\nfor i in range(1, len(time)):\n    dt = time[i] - time[i-1]\n    energy += dt * (power[i] + power[i-1]) / 2\nprint(energy, energy - 500 - 120)',output:'760.0 140.0',explain:'A replay needs the original time column, power units, interpolation rule, boundary definition and stored-energy change.'}},
       ],
@@ -216,6 +219,7 @@ export default {
       ],
       hint:'Derive the inverse from the identity trim(compensate(y, f), f) = y. Work upstream from the last stage.',
       solution:[
+        {text:'Trace the required delivery backward through the two function calls. Each stage removes a fraction of its own input. The second stage therefore acts on a smaller power than the first.',math:String.raw`P_{\rm delivered}=P_{\rm in}(1-0.10)(1-0.20)`},
         {text:'For a fraction below one, dividing by the retained fraction undoes the stage loss.',math:String.raw`P_{\rm before\ last}=540/(1-0.20)=675\ \mathrm W`},
         {text:'Undo the first stage separately.',math:String.raw`P_{\rm in}=675/(1-0.10)=750\ \mathrm W`},
         {text:'Use an inverse-domain check and a forward calculation.',program:{source:'def trim(value, fraction):\n    return value * (1 - fraction)\n\ndef compensate(delivered, fraction):\n    if not 0 <= fraction < 1:\n        raise ValueError("loss fraction")\n    return delivered / (1 - fraction)\n\np = compensate(compensate(540, 0.2), 0.1)\nprint(p, trim(trim(p, 0.1), 0.2))',output:'750.0 540.0',explain:'The second printed value is an independent check of the two inverse calls against the forward rule.'}},
@@ -233,6 +237,7 @@ export default {
       hint:'Write a force row and a moment row about x = 0. Keep the negative arm of A and the independent couple.',
       solution:[
         {text:'The first row is in newtons. On the second row both external loads contribute clockwise moments.',math:String.raw`A+B=500,\qquad -0.200A+0.600B=500(0.100)+30`},
+        {text:'The elimination operation has a physical meaning. Shifting the moment center to A removes its force, makes the lever arm of B 0.800 m and leaves the applied couple unchanged.',math:String.raw`(0.800\ \mathrm m)B=(0.300\ \mathrm m)(500\ \mathrm N)+30\ \mathrm{N\,m}`},
         {text:'Add 0.200 times the force equation to the moment equation.',math:String.raw`0.800 B=180\ \mathrm{N\,m},\qquad B=225\ \mathrm N`},
       ],
       check:'The other reaction is 275 N. In the original moment row the contributions are −55 and +135 N·m, leaving the required 80 N·m.',

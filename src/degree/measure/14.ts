@@ -42,7 +42,7 @@ export default {
           text: 'Write the reduction model, calibration rules, exclusions, control limits and decision rule before examining the operating record. Identify which reference points determine coefficients and which independently test them. Retain the original channels, timestamps and environmental conditions with units.',
         },
         {
-          text: 'For a linear channel y = a + bx, use reference pairs to estimate a and b. Report residuals in the physical units of x. Two points define a line exactly and supply no residual degrees of freedom. Include additional check points and evidence of linearity, drift and hysteresis where required.',
+          text: 'For a linear channel y = a + bx, use reference pairs to estimate a and b. Invert the line using x̂ = (y − a)/b with b nonzero. At a check point, report the signed residual x̂ − xᵣ in the physical units of the reference value xᵣ. Two points define a line exactly and supply no residual degrees of freedom. Include additional check points and evidence of linearity, drift and hysteresis where required.',
         },
         {
           text: 'Require simultaneous measurements over a documented steady interval. When fluctuations matter, evaluate averages of synchronized products. Check timing, filtering, saturation and the effect of variation within the interval. An energy ratio over a record uses the ratio of integrated powers.',
@@ -75,7 +75,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
           text: 'This project uses a lower guard value ηₚ − 2u(ηₚ) against a specified minimum. Treat the factor two as a stated engineering rule. An exact probability of compliance would require distributional and model assumptions beyond this arithmetic.',
         },
         {
-          text: 'Rank variance contributions before recommending better sensors. Set one uncertainty term to zero and recompute the result as an optimistic bound. If the criterion still fails, reducing only that term cannot resolve the decision at the current nominal operating point.',
+          text: 'Rank variance contributions before recommending better sensors. For independent contributions, set one term to zero and recompute the result as an optimistic bound. For correlated channels reconsider the shared source and its covariance terms together. If the criterion still fails, reducing only that term cannot resolve the decision at the current nominal operating point.',
         },
       ],
     },
@@ -103,7 +103,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
         { text: 'Pump efficiency is about 79.58%. The overall efficiency is 300/450 ≈ 66.67%.' },
       ],
       check:
-        'The product of pump efficiency and drive efficiency, 376.991/450, recovers the overall efficiency.',
+        'Drive efficiency is 376.991/450 ≈ 83.78%. Multiplying it by the pump efficiency cancels shaft power and gives 300/450.',
     },
     {
       title: 'Evaluate a shared calibration scale',
@@ -258,7 +258,7 @@ print(round(sum(ratios)/2, 3), round(sum(hydraulic)/sum(shaft), 3))`,
         text: 'Combine relative terms 2/160, 0.040/5, 0.05/7.8 and 2/1200 in descending order of contribution. Multiplying the quadrature sum by 0.81618 gives standard uncertainty about 0.01326 and a lower guard value about 0.78965. The record falls short of the specified evidence.',
       },
       {
-        text: 'Even eliminating pressure uncertainty leaves a lower guard value about 0.79923. Address both pressure and flow calibration and verify the torque zero and synchronized operating point. Repeat on independent records with the same rule. Report this study as a simulated review, with no claim of physical qualification.',
+        text: 'With pressure uncertainty set to zero, the remaining standard uncertainty is 0.81618√[(0.040/5)² + (0.05/7.8)² + (2/1200)²] ≈ 0.008477. Even this optimistic calculation leaves a lower guard value about 0.79923. Address both pressure and flow calibration and verify the torque zero and synchronized operating point. Repeat on independent records with the same rule. Report this study as a simulated review, with no claim of physical qualification.',
       },
     ],
   },

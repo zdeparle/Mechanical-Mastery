@@ -10,11 +10,11 @@ export default {
     {title:'Name the wear criterion before fitting a line',steps:[
         {text:'A wear test may end at a stated flank wear width or at the first unacceptable part. These endpoints measure different things. Report cutting minutes at a fixed feed, depth, tool material, workpiece condition and wear threshold.'},
         {text:'For matched tests a local Taylor relation connects cutting speed v and cutting time T. Raising the speed usually shortens life. Taking a ratio removes the dimensional constant and gives an exponent from two trials.',math:String.raw`v T^n=C,\qquad n=\frac{\ln(v_2/v_1)}{\ln(T_1/T_2)}`},
-        {text:'A pair of data points cannot test curvature or quantify scatter. Reserve an intermediate speed for a check and repeat trials in randomized order. A change in failure mode can make an otherwise precise interpolation meaningless.'},
+        {text:'To predict T₂, isolate the time ratio as T₂/T₁ = (v₁/v₂) raised to the power 1/n. A small n makes the predicted life particularly sensitive to speed. Two points alone cannot test curvature or quantify scatter. Reserve an intermediate speed for a check and repeat trials in randomized order. A change in failure mode can make an otherwise precise interpolation meaningless.'},
       ]},
     {title:'Read a profile from the geometry',steps:[
         {text:'In ideal turning a round nose retraces a circular arc one feed pitch f away on the next revolution. Halfway between tracks the crest is higher than the valley by the sagitta of an arc of radius R.'},
-        {text:'A right triangle has hypotenuse R and one leg f divided by two. Subtract its other leg from R. For feed small relative to radius, expanding the square root gives a useful estimate.',math:String.raw`h=R-\sqrt{R^2-(f/2)^2}\ \approx\ \frac{f^2}{8R}`},
+        {text:'A right triangle has hypotenuse R and one leg f divided by two. Subtract its other leg from R. To estimate the height at small feed, multiply the difference by the sum of the same terms and divide by that sum. The numerator becomes f²/4. The denominator is close to 2R when f is small compared with R.',math:String.raw`h=R-\sqrt{R^2-(f/2)^2}\ \approx\ \frac{f^2}{8R}`},
         {text:'This predicts geometric peak-to-valley height. A drawing that calls for an arithmetic mean roughness needs a specified profile filter, evaluation length and measurement. Built-up edge, vibration and elastic recovery can leave a much larger or differently shaped trace.'},
       ]},
     {title:'End a run at the first binding limit',steps:[
@@ -76,7 +76,7 @@ print(eligible[-1])`,output:'7',explain:'The range includes nine possible parts 
   assignment:{title:'Decide which tool-change policy to trial',brief:'A shaft has an upper diameter limit of 35.020 mm and ample lower margin. On part one the gauge reads 34.990 mm. The reading then rises 2 μm per part. Bound the unknown true diameter within 4 μm of each reading. Treat the drift as exact between checks. At 100 m/min tool life is 30 cutting minutes, n is 0.25, and each part takes 1.5 cutting minutes. At 120 m/min duration scales inversely with speed. Assume the same diameter drift per part for the comparison. Handling takes 0.5 min per part and an edge change takes 4 min per batch.',
     deliverables:['Find the longest complete run at each speed under both limits.','Compare mean time per good part including one change per repeated batch.','Design one additional measurement to challenge the assumed drift and state what would shorten either batch.'],
     review:[
-        {text:'The gauge reading may reach 35.016 mm inclusive. The allowed rise is 26 μm, or 13 increments. This permits 14 parts per batch under the dimensional model.'},
+        {text:'A true diameter could exceed the reading by 0.004 mm. Reserve this amount in the upper limit, leaving a maximum gauge reading of 35.016 mm inclusive. The allowed rise is 26 μm, or 13 increments. This permits 14 parts per batch under the dimensional model.'},
         {text:'The slow condition permits 20 parts by wear. The faster fit gives about 14.47 cutting minutes at 1.25 per part, allowing 11 complete cuts. Plan at most 14 and 11 respectively under these assumptions.'},
         {text:'The average times are 2 plus 4 divided by 14, or 2.286 min, and 1.75 plus 4 divided by 11, or 2.114 min.'},
         {text:'Track independent check-standard readings and replicate early and late part measurements at both speeds. Increased drift, inconsistent change offsets or a short wear-life tail can reverse the comparison.'},

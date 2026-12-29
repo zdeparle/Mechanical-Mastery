@@ -60,15 +60,15 @@ export default {
         'Which conclusion belongs on this section review?',
         [
           [
-            'Both width checks pass, and assembly uses the open end.',
+            'Both pass, with insertion from the open end.',
             'The throat blocks direct vertical insertion. Sliding along the rail preserves the end section.',
           ],
           [
-            'Both checks pass, so the foot can drop through the throat.',
+            'Both pass, with insertion through the throat.',
             'Capture requires the foot to extend beyond the throat on both sides.',
           ],
           [
-            'The section fails because one side gap becomes zero.',
+            'A zero gap on one side disqualifies the section.',
             'The clearance requirement applies to the total width difference. Contact on one side is allowed.',
           ],
         ],
@@ -125,15 +125,15 @@ export default {
         ],
       ),
       decide(
-        'What should the revised section control directly to preserve this reasoning?',
+        'Keeping the width limits, which additional information preserves the revised capture argument?',
         [
           [
-            'The distance from the mounting face to the pocket alone.',
+            'The pocket location from the mounting face.',
             'The throat could still move relative to that pocket.',
           ],
-          ['The throat and pocket widths alone.', 'Widths do not locate their centerlines.'],
+          ['A second check on pocket and throat sizes.', 'Widths do not locate their centerlines.'],
           [
-            'The signed throat-center offset from the pocket center, with both width ranges.',
+            'The throat offset from the pocket center.',
             'This controls the relative displacement used in the overlap proof.',
           ],
         ],

@@ -14,18 +14,18 @@ export default {
     s('Integrate the path rather than averaging endpoints',
       t('For a quasistatic ideal gas at constant temperature, p = mRT/V. Substituting this hyperbola into the work integral gives a logarithm. A straight chord between the endpoints lies above the curve during expansion.',String.raw`W_b=mRT\ln\frac{V_2}{V_1},\qquad \Delta U=0`),
       t('A more general empirical path has pVⁿ = C with a fixed exponent n. Integrating CV⁻ⁿ gives the endpoint expression below. It requires that both endpoint pairs satisfy the same path law.',String.raw`W_b=\frac{p_2V_2-p_1V_1}{1-n}\qquad(n\ne1)`),
-      t('At n = 1 integrate separately to recover the logarithm. For n close to one the two subtractions in the fraction can lose numerical precision. Check that the result approaches the logarithmic limit smoothly.')),
+      t('At n = 1 integrate separately to recover the logarithm. For n close to one, write p₂V₂ = p₁V₁ exp[(1 − n) ln(V₂/V₁)]. Since (exp z − 1)/z tends to one, the limiting work is p₁V₁ ln(V₂/V₁). Direct subtraction of nearby values can lose precision. Check that the result approaches the logarithmic limit smoothly.')),
     s('Separate the thermal condition from the path fit',
       t('Adiabatic means zero heat transfer. For a fixed mass of ideal gas with constant heat capacities, an internally reversible adiabatic process with only pressure work obeys pVᵏ = constant, with k = cp/cv.'),
       t('To obtain the relation, combine mcv dT = −p dV with the ideal equation. Divide by mcvT and integrate. Since R/cv = k − 1, the volume and temperature ratios satisfy',String.raw`\frac{T_2}{T_1}=\left(\frac{V_1}{V_2}\right)^{k-1}`),
       t('A fitted exponent alone cannot establish that insulation is effective or that losses are negligible. Check the energy balance with independent measurements. During a rapid irreversible compression a uniform gas pressure may be unavailable for the work integral.'))
   ],
   worked:[
-    ex('Compare two paths with common endpoints','Start at 300 kPa and 0.10 m³ and finish at 150 kPa and 0.20 m³. A fixed mass of ideal gas expands either isothermally or at 300 kPa followed by rigid cooling. Find Q and W for each path with only boundary work.',[
+    ex('Compare two paths with common endpoints','Start at 300 kPa and 0.10 m³ and finish at 150 kPa and 0.20 m³. A fixed mass of ideal gas follows one of two quasistatic paths. One is isothermal. The other starts with expansion at 300 kPa followed by rigid cooling. With only boundary work and negligible kinetic and potential energy changes, find Q and W for each path.',[
       t('Both endpoint pV products are 30 kJ. The endpoint temperatures therefore match and ΔU = 0 for either path.'),
       t('The isothermal route delivers 30 ln 2 = 20.79 kJ. The constant-pressure stroke delivers 300 × 0.10 = 30 kJ and rigid cooling adds no work. Net heat in equals work out for each route.')],
       'The second route receives more net heat and delivers 9.21 kJ more work.'),
-    ex('Recover a path exponent','A polytropic expansion doubles volume from 0.20 m³ to 0.40 m³ as absolute pressure falls from 400 to 100 kPa. Find n and W.',[
+    ex('Recover a path exponent','A quasistatic polytropic expansion doubles the volume from 0.20 m³ to 0.40 m³ as absolute pressure falls from 400 to 100 kPa. Find n and W.',[
       t('The ratio 400/100 equals 2ⁿ, hence n = 2. The products pV are 80 and 40 kJ.'),
       t('The work is (40 − 80)/(1 − 2) = +40 kJ.')],
       'The implied mean pressure of 200 kPa lies between the endpoints.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Challenge the isothermal label','An ideal gas starts at 400 kPa absolute and 0.030 m³ and ends at 200 kPa absolute and 0.060 m³. A calibrated boundary-work measurement shows 9.00 kJ delivered. Treat the numbers as exact. The report labels the stroke quasistatic and isothermal. Assume fixed mass, negligible kinetic and potential changes and no other work.',
     ['Check the endpoint temperatures and the reported work against the claimed path.','Construct another quasistatic pressure law that matches both endpoints and the measured work.','Find net heat and specify an intermediate observation that would distinguish the two proposed paths.'],
     [t('Both pV products are 12.0 kJ. Endpoint temperatures agree. An isothermal path would give 12 ln 2 = 8.318 kJ, which disagrees with 9.00 kJ.'),
-     t('A straight line from 400 to 200 kPa has mean pressure 300 kPa and sweep 0.030 m³, giving precisely 9.00 kJ. Many other traces could also fit the integral.'),
+     t('A straight line from 400 to 200 kPa has mean pressure 300 kPa and sweep 0.030 m³, giving precisely 9.00 kJ. For example, adding a small sinusoidal pressure term starting at zero and completing exactly one full period across the volume interval leaves the endpoints and total area unchanged. The work reading alone cannot identify the path.'),
      t('The endpoint internal energies agree, so net heat input is 9.00 kJ. At V = 0.045 m³ the straight path predicts 300 kPa and the isothermal path 266.7 kPa. A synchronized pressure and displacement sample could separate them.')]),
   readings:[reading("Engineering thermodynamics · 4.3 Work","https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/",'Recover the two work formulas from the pressure integral.'),reading("Engineering thermodynamics · 4.4 The first law of thermodynamics for closed systems","https://pressbooks.bccampus.ca/thermo1/chapter/4-5-the-first-law-for-closed-system/",'State the restrictions behind Q = ΔU.'),reading("Engineering thermodynamics · 5.1 Enthalpy","https://pressbooks.bccampus.ca/thermo1/chapter/5-1-enthalpy/",'Use H = U + pV to explain constant-pressure heating.')]
 } satisfies Week

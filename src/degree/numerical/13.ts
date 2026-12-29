@@ -42,10 +42,10 @@ export default {
           math: String.raw`T_i^+=(1-2r)T_i+rT_{i-1}+rT_{i+1},\qquad r=\frac{\alpha\,\Delta t}{\Delta x^2}=\frac{G\Delta t}{C}`,
         },
         {
-          text: 'For r ≤ 1/2 an interior cell cannot leave the range of its old neighbors and itself. This also covers an insulated end cell, which has only one conducting neighbor. A cell next to a fixed-temperature face has total outgoing conductance 3G when its other face has conductance G. That row needs r ≤ 1/3 for nonnegative weights.',
+          text: 'For r ≤ 1/2 an interior cell cannot leave the range of its old neighbors and itself. An insulated end cell has one conducting neighbor and retains weight 1 − r, so that row alone allows r up to 1. The tightest row sets the limit for the whole grid. A cell next to a fixed-temperature face has total outgoing conductance 3G when its other face has conductance G. That row needs r ≤ 1/3 for nonnegative weights.',
         },
         {
-          text: 'On a uniform periodic grid, insert a mode exp(i j θ) at cell index j. Neighboring contributions add to 2cos θ times the current mode. The worst alternating mode gives the familiar explicit diffusion stability condition.',
+          text: 'On a uniform periodic grid, insert a mode exp(i j θ) at cell index j. Neighboring contributions add to 2cos θ times the current mode. For an even number of periodic cells the alternating mode θ = π is present and gives the sharp explicit stability limit. With an odd number of cells the same bound is sufficient, since the highest represented frequency lies below π.',
           math: String.raw`R(\theta)=1-4r\sin^2(\theta/2),\qquad |R(\pi)|\le1\ \Longleftrightarrow\ 0\le r\le\tfrac12`,
         },
         {
@@ -249,7 +249,7 @@ print(new, sum(new))`,
         text: 'Both preserve 1000 J of excess energy. The forward step violates the initial range. For D = M − E, the balances give D′ = −3GD/C = −0.6D per second. Therefore D(3) = 100exp(−1.8) K.',
       },
       {
-        text: 'Use 2E + M = 100 to recover approximately (27.823, 44.353, 27.823) K. The implicit step has substantial center error even while preserving the range. Keep Δt ≤ C/(2G) = 2.5 s for nonnegative explicit weights and refine further for accuracy.',
+        text: 'Use 2E + M = 100 to recover approximately (27.823, 44.353, 27.823) K. The implicit center overshoots the exact value by about 12.79 K even though all three cells stay within the original range. The exact center is (100 + 2D)/3 and each end is (100 − D)/3, so the error follows directly from the decay of D. Keep Δt ≤ C/(2G) = 2.5 s for nonnegative explicit weights and refine further for accuracy.',
       },
       {
         text: 'This reference validates the time integrator on a fixed spatial model. Compare spatial refinements and validate conductances, capacities and boundary conditions against independent physical evidence before applying it to a bar.',

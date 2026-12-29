@@ -16,6 +16,7 @@ export default {
       hint:'Look for a linear combination of the first two coefficient rows equal to the third. Apply it to the measured values too.',
       solution:[
         {text:'Twice the first row minus the second reproduces all three coefficients in the last row.',math:String.raw`2(1,2,-1)-(3,-1,2)=(-1,5,-4)`},
+        {text:'The first two equations are independent, so they already admit a line of solutions in three unknowns. Eliminating the matching coefficients from the third equation leaves only a consistency test.',math:String.raw`R_3\leftarrow R_3-2R_1+R_2\quad\Rightarrow\quad 0=b-12-2`},
         {text:'The same combination must hold on the right. Otherwise elimination would give a nonzero constant equal to zero.',math:String.raw`b=2(6)-(-2)=14`},
       ],
       check:'For example, setting z to zero gives x = 2/7 and y = 20/7. The third expression then equals 14. Consistency does not make the three unknowns unique.',
@@ -147,6 +148,7 @@ export default {
       ],
       hint:'Solve for the change vector produced by the second coordinate unit vector. Use the first and last rows to express both outer components in terms of the middle one.',
       solution:[
+        {text:'Solve once for the original data and once for the perturbed data in symbols. Subtract the equations. Because the same matrix acts on both states, only one right-side entry survives.',math:String.raw`A(x+h)-Ax=(b+e_2)-b=e_2`},
         {text:'The measurement change is (0, 1, 0). Denote the corresponding input change by h.',math:String.raw`Ah=e_2,\qquad h_1=-h_2/2,\quad h_3=-h_2/3`},
         {text:'The middle equation fixes h₂ and hence h₁.',math:String.raw`(-1/2+2-1/3)h_2=1\quad\Rightarrow\quad h_2=6/7,\quad h_1=-3/7`},
       ],
@@ -197,6 +199,7 @@ export default {
       hint:'Find the signed triple product of the original edges. Apply the deformation factor and the tetrahedral share of the enclosing parallelepiped.',
       solution:[
         {text:'Expanding the first row gives the original signed parallelepiped volume.',math:String.raw`\det A=4(3\cdot5)-1(0-2)=62\ \mathrm{mm^3}`},
+        {text:'Take two edges as a triangular base and the third to set the height. The base area is half the corresponding parallelogram, and the pyramid occupies a third of the resulting prism.',math:String.raw`V_0=\frac13\left(\frac12 A_{\rm parallelogram}\right)h=\frac{|\det A|}{6}`},
         {text:'The deformed volume is scaled by the magnitude of the determinant of the deformation.',math:String.raw`V=|-1.50|\frac{62}6=15.5\ \mathrm{mm^3}`},
       ],
       check:'Swapping two vertex columns reverses the triple-product sign while describing the same physical region. The reported volume must remain unchanged.',

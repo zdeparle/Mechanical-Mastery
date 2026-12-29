@@ -27,7 +27,7 @@ export default {
           math: String.raw`q(t)=\frac{y_\infty-y(t)}{y_\infty-y(0)}=e^{-t/\tau}`,
         },
         {
-          text: 'For two positive remaining fractions at times t₁ and t₂, compute τ from their ratio. On a consistent first-order record, the natural logarithm of q decreases at a constant rate. Confirm that the applied input changes much faster than the probe or explicitly model the actual input.',
+          text: 'For t₂ > t₁ and a nonzero initial departure, the ideal fractions satisfy q₁ > q₂ > 0. Dividing the two exponentials removes the common initial value. Taking natural logs gives log(q₁/q₂) = (t₂ − t₁)/τ. Equal or increasing fractions do not give a finite positive decay time by this method. On a consistent first-order record, the natural logarithm of q decreases at a constant rate. Confirm that the applied input changes much faster than the probe or explicitly model the actual input.',
           math: String.raw`\tau=\frac{t_2-t_1}{\log(q_1/q_2)}`,
         },
         {
@@ -74,7 +74,7 @@ print([round(v, 4) for v in tau])`,
           math: String.raw`M(r)=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`,
         },
         {
-          text: 'At the natural frequency this ratio is 1/(2ζ) for positive damping. An underdamped instrument can amplify motion near resonance. Its usable range depends on the tolerated distortion and the mounting, not solely on the stated natural frequency.',
+          text: 'At the natural frequency this ratio is 1/(2ζ) for positive damping. For this low-pass response, a gain peak above the static value needs 0 < ζ < 1/√2. Differentiating the squared denominator gives 4r(r² + 2ζ² − 1). Thus the positive peak, when present, is at r = √(1 − 2ζ²). Underdamped motion alone does not guarantee that peak. Its usable range depends on the tolerated distortion and the mounting, not solely on the stated natural frequency.',
         },
         {
           text: 'A calibrated response may be inverted for a known single tone when signal and noise allow. Dividing by a small magnitude also amplifies measurement noise and model errors. In the time domain the inverse of a first-order lag differentiates the measured output, which can be noisy.',
@@ -250,7 +250,7 @@ print([round(v, 4) for v in tau])`,
         text: 'The departures 60, 30, 15, 7.5 and 3.75 °C halve every 0.4 s. Thus τ = 0.4/log 2 ≈ 0.57708 s and the 2% settling time is τ log 50 ≈ 2.2575 s.',
       },
       {
-        text: 'The amplitude condition limits f to √(1/0.95² − 1)/(2πτ) ≈ 0.09065 Hz. The phase condition gives tan(20°)/(2πτ) ≈ 0.10038 Hz. Use the lower limit under this monotone model.',
+        text: 'The amplitude condition limits f to √(1/0.95² − 1)/(2πτ) ≈ 0.09065 Hz. The phase condition gives tan(20°)/(2πτ) ≈ 0.10038 Hz. Amplitude decreases and the magnitude of phase lag increases with frequency, so testing the upper endpoint covers the rest of the low-frequency band in this model. Amplitude sets the tighter limit. Retain the exact expression when setting that edge.',
       },
       {
         text: 'At 0.20 Hz the ratio is 0.80954 and lag about 35.95°, failing both. At 0.08 Hz they are 0.96041 and 16.18°, passing both. Compare a fresh sinusoidal trial against a faster characterized reference under the intended flow, contact and mounting conditions.',

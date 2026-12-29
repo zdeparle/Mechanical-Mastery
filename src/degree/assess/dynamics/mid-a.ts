@@ -16,6 +16,7 @@ export default {
       hint:'After one derivative both coordinates and their rates appear. Use the product rule on each term in the second derivative.',
       solution:[
         {text:'The tangent constraint fixes the missing vertical speed.',math:String.raw`x\dot x/25+y\dot y/4=0\quad\Rightarrow\quad\dot y=-0.60\ \mathrm{m/s}`},
+        {text:'Apply the product rule to each term. Constant horizontal speed eliminates the horizontal acceleration term, but the squared horizontal speed remains. It contributes to the downward curvature acceleration.',math:String.raw`\frac{\dot x^2+x\ddot x}{25}+\frac{\dot y^2+y\ddot y}{4}=0`},
         {text:'Differentiate again and insert both velocity components.',math:String.raw`\ddot y=-\frac{4}{1.6}\left(\frac{2^2}{25}+\frac{0.60^2}{4}\right)=-0.625\ \mathrm{m/s^2}`},
       ],
       check:'The trajectory is concave downward on this branch. With zero horizontal acceleration the vertical acceleration must point downward.',
@@ -47,6 +48,7 @@ export default {
       ],
       hint:'At each turning point radial speed vanishes, but angular momentum about the origin is conserved. Express the remaining kinetic energy through radius.',
       solution:[
+        {text:'The spring acts through the origin, so angular momentum about that point is constant. Its potential is time independent. At either radial turning point the transverse motion alone carries kinetic energy.',math:String.raw`\dot r=0,\qquad v_\theta=H/(mr),\qquad K=\frac{H^2}{2mr^2}`},
         {text:'Compute angular momentum and total energy at the specified radius.',math:String.raw`H=2(1.20)(1.50)=3.60\ \mathrm{kg\,m^2/s},\quad E=\tfrac12(2)(1.50)^2+9(1.20)^2=15.21\ \mathrm J`},
         {text:'At either turning point E = H²/(2mr²) + kr²/2. Multiply by r² and factor.',math:String.raw`9r^4-15.21r^2+3.24=0\quad\Rightarrow\quad(r^2-1.44)(r^2-0.25)=0`},
         {text:'The other positive radius is 0.500 m. At this point the transverse speed is 3.60 m/s.'},
@@ -175,6 +177,7 @@ export default {
       ],
       hint:'Apply the momentum balance to the changing mass. The specified relative ejection velocity is constant even though the ground-frame release velocity changes.',
       solution:[
+        {text:'Take the cart and a small departing mass as a closed system over one short interval. The departing mass leaves at ground speed v − 2. Cancel the common translation and discard the product of small increments.',math:String.raw`mv=(m-\Delta m)(v+\Delta v)+\Delta m(v-2),\quad\Delta m>0\text{ released}`},
         {text:'For a positive release rate q, the ejected speed relative to the cart is −2 m/s. Its momentum transfer accelerates the cart forward.',math:String.raw`m\dot v=2q,\qquad \dot m=-q\quad\Rightarrow\quad dv=-2\,dm/m`},
         {text:'Integrate over the actual mass range.',math:String.raw`v_f=3+2\ln(24/18)=3.575\ \mathrm{m/s}`},
       ],

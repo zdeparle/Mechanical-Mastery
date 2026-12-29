@@ -32,7 +32,7 @@ export default {
       ],check:'The long move’s speed area is 0.18 m from the ramps plus 0.12 m from cruise, recovering 0.30 m.'},
     {title:'An arrival that falls between sample instants',prompt:'An ideal linear command advances 1.00 mm in 12 ms. A controller evaluates the path every 5 ms from zero, clamps the evaluation time to the requested end and holds each value until the next update. When is the final command first presented?',
       steps:[
-        {text:'The updates before and at arrival are at 0, 5 and 10 ms. The requested end at 12 ms falls inside the third hold interval.'},
+        {text:'The updates strictly before the requested arrival occur at 0, 5 and 10 ms. There is no update at 12 ms. The requested end at 12 ms falls inside the third hold interval.'},
         {text:'Predict the four sampled positions in millimeters, rounded to three decimals.',program:{source:String.raw`samples = []
 for ms in range(0, 16, 5):
     x = min(ms, 12)/12
@@ -44,14 +44,14 @@ print(samples)`,output:'[0.0, 0.417, 0.833, 1.0]',explain:'The clamp keeps the l
   practice:[
     {kind:'number',label:'Peak speed',unit:'m/s',value:0.4,abs:0.002,slips:[
         {value:0.6,feedback:'A full-speed pair of ramps would consume more than the available distance.'},
-      ],prompt:'A 0.080 m symmetric rest-to-rest move has acceleration magnitude 2 m/s² and a speed limit of 0.60 m/s. Find the peak speed under ideal acceleration steps.',hint:'Compare the stroke with the distance required to reach the speed ceiling and brake.',
+      ],prompt:'A 0.080 m symmetric rest-to-rest move allows 2 m/s² acceleration magnitude and a speed limit of 0.60 m/s. Find the peak speed of the minimum-time profile under ideal acceleration steps.',hint:'Compare the stroke with the distance required to reach the speed ceiling and brake.',
       solution:[
         {text:'The full-speed threshold is 0.36 divided by 2, or 0.18 m.'},
         {text:'The triangular peak is the square root of 2 times 0.080, giving 0.40 m/s.'},
       ],check:'Two 0.20 s ramps each cover 0.040 m and meet at the peak speed.'},
     {kind:'number',label:'Cruise time',unit:'s',value:0.5,abs:0.002,slips:[
         {value:1,feedback:'This allocates the entire stroke to constant speed.'},
-      ],prompt:'A 0.50 m move has speed ceiling 0.50 m/s and symmetric acceleration of 1 m/s². How long does the constant-speed portion last for the minimum-time trapezoidal profile?',hint:'Subtract both triangular ramp areas before dividing the remaining distance by speed.',
+      ],prompt:'A 0.50 m rest-to-rest move has a speed ceiling of 0.50 m/s and symmetric acceleration limit of 1 m/s². How long does the constant-speed portion last for the minimum-time trapezoidal profile?',hint:'Subtract both triangular ramp areas before dividing the remaining distance by speed.',
       solution:[
         {text:'The two ramps together cover 0.25 m.'},
         {text:'Cruise covers the remaining 0.25 m at 0.50 m/s, taking 0.50 s.'},
@@ -73,13 +73,13 @@ print(samples)`,output:'[0.0, 0.417, 0.833, 1.0]',explain:'The clamp keeps the l
         {text:'At 150 μm per millisecond the bound is 75 μm.'},
       ],check:'With zero initial delay the same hold duration would cost at most 60 μm.'},
   ],
-  assignment:{title:'Challenge the acceleration command',brief:'An ideal direct-drive stage moves 0.24 m with speed limit 0.60 m/s and symmetric acceleration limit 2 m/s². Moving mass is 6 kg and force constant is 12 N/A. Ignore external force and friction. Current may change at most 100 A per second and its magnitude may reach 1.5 A. The position command is held for 0.50 ms after a 0.15 ms delivery delay. Its separate hold-error allocation is 0.25 mm.',
+  assignment:{title:'Challenge the acceleration command',brief:'A direct-drive stage must travel 0.24 m from rest to rest. Begin with a minimum-time profile under only the 0.60 m/s speed limit and symmetric acceleration limit of 2 m/s². Moving mass is 6 kg and force constant is 12 N/A. Ignore external force and friction. Current may change at most 100 A per second and its magnitude may reach 1.5 A. The position command is held for 0.50 ms after a 0.15 ms delivery delay. Its separate hold-error allocation is 0.25 mm.',
     deliverables:['Find ideal move time and feedforward current for the three constant-acceleration segments.','Determine the minimum time to transition between ramp current and cruise current, and explain its effect on the ideal path.','Check the hold budget and specify the largest permitted hold period at the same delay and speed.'],
     review:[
         {text:'The paired ramps occupy 0.18 m. Cruise lasts 0.10 s between 0.30 s ramps, giving 0.70 s total. Acceleration, cruise and braking demand positive 1, zero and negative 1 A respectively.'},
         {text:'Amplitude fits. Each 1 A change needs at least 10 ms, so the ideal jumps are infeasible. Recompute the motion with smooth acceleration transitions and check travel, peak speed and total time again.'},
         {text:'The 0.65 ms age bound at 0.60 m/s permits 0.39 mm of reference displacement, outside the 0.25 mm allocation.'},
-        {text:'The total age must not exceed about 0.41667 ms. Subtract the 0.15 ms delay to leave at most about 0.26667 ms for the hold. Select a realizable period conservatively and check worst-case jitter.'},
+        {text:'The total age allowance is 0.25/0.60 = 5/12 ms. Subtracting the 0.15 ms delivery delay leaves 4/15 ms for the hold. With whole microseconds, 266 μs fits and 267 μs does not. Any additional jitter must come from the same budget.'},
       ]},
   readings:[
     {title:'Northwestern, Modern Robotics, point-to-point trajectories',url:'https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/',lookFor:'Compare rest-to-rest polynomial and piecewise trajectory requirements.'},

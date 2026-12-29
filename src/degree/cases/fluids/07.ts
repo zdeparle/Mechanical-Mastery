@@ -57,7 +57,7 @@ export default {
         ]),
       decide('What steady service should the actual overflow channel provide?',
         [
-          ['No flow because the tank finds an equilibrium below the lip.', 'At the lip the two jets still discharge less than the supply.'],
+          ['Zero flow, with a new equilibrium below the lip.', 'At the lip the two jets still discharge less than the supply.'],
           ['About 0.88 L/s, the missing west flow at the initial level.', 'The level rises, so both remaining jets accelerate before overflow is sustained.'],
           ['About 0.31 L/s once the level reaches the lip.', 'Use the two increased jet speeds at 4.60 m to find the remaining surplus.'],
         ], 2,

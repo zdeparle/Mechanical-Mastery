@@ -57,8 +57,8 @@ export default {
         ]),
       decide('Which mounting choice meets the warm-base criterion?',
         [
-          ['Retain the pad because it always adds outward heat flow.', 'The heat direction reverses whenever the base is warmer than the platen.'],
-          ['Neither choice can pass because the base itself is at the limit.', 'A spacer removes the base path. The temperature then depends on the air and pulse schedule.'],
+          ['Retain the pad to conduct heat away from the component.', 'The heat direction reverses whenever the base is warmer than the platen.'],
+          ['Rule out both choices with the base at the limit.', 'A spacer removes the base path. The temperature then depends on the air and pulse schedule.'],
           ['Use the insulating spacer under the stated warm-base conditions.', 'Cooling through the air alone gives a periodic peak of about 47.80 °C.'],
         ], 2,
         'Removing the pad changes the zero-power equilibrium and the time constant. Recompute both.', [

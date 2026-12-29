@@ -20,7 +20,7 @@ export default {
         t('The linear interpolation between 30 and 36 °C gives 33 °C, leaving 0.5 K difference.')],
         'A concave-down temperature curve lies above its chord.'),
       decide('An engineer cites exact global balance and exact nodal temperatures as proof that every calculated local heat flux is exact. How should you respond?',[
-        ['Agree because the reaction fixes the flux everywhere.','Generation changes axial heat flow with position.'],['Reject the inference because each linear element has a constant gradient while the continuum gradient varies.','The exact flow must change to remove heat produced inside the element.'],['Reject the inference because linear elements can never give exact nodal values.','This model does reproduce the nodal values.']],1,'Differentiate the two temperature fields within an element.',[
+        ['Agree because the reaction fixes the flux everywhere.','Generation changes axial heat flow with position.'],['Reject it because the element gradients are piecewise constant.','The exact flow must change to remove heat produced inside the element.'],['Reject it because linear interpolation precludes exact nodal values.','This model does reproduce the nodal values.']],1,'Differentiate the two temperature fields within an element.',[
           t('The first element gives −60 W in the positive X direction. The continuum ranges from −80 W at the base to −40 W at the middle.')],
         'The first element gives the mean heat flow over that interval.')
     ],

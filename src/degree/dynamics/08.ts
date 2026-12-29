@@ -19,7 +19,7 @@ export default {
       ]},
     {title:'Keep one origin for all parts',steps:[
         {text:'For a composite rotor, list each part’s mass, mass-center coordinates and central inertia about an axis parallel to the final axis. Shift each part before combining. For removed material subtract both its mass and its full shifted inertia.'},
-        {text:'An eccentric hole leaves the remaining mass center on the opposite side. A compensating mass in the same transverse plane must be placed to cancel the signed first moment. Adding material usually raises inertia even when it makes the center of mass coincide with the shaft.'},
+        {text:'If an intact disk starts centered on the shaft, removing mass on one side leaves a first moment of the opposite sign. For a rotor already off center, subtract the removed first moment from the original one. A compensating mass in the same transverse plane must be placed to cancel the signed first moment. Adding material usually raises inertia even when it makes the center of mass coincide with the shaft.'},
         {text:'A center of mass on the rotation axis eliminates net centrifugal force in ideal steady rotation. Two separated axial planes can still carry equal and opposite rotating forces that produce a couple. A thin single-plane model alone cannot check a long shaft for that effect.'},
       ]},
   ],
@@ -69,13 +69,13 @@ export default {
         {text:'Subtracting gives 0.155 kg·m².'},
       ],check:'This is about the original axis. The remaining material generally has a shifted center of mass.'},
   ],
-  assignment:{title:'Balance a lightened indexing disk',brief:'A uniform thin disk has radius 0.20 m and original mass 8.0 kg. A circular hole of radius 0.050 m is cut with center at x = +0.120 m, y = 0. Assume unchanged areal density. A point trim mass can be secured on the x axis at radius 0.150 m. All parts lie in one plane and the spin axis stays at the original center.',
-    deliverables:['Compute the hole mass, the remaining mass-center coordinate and the inertia after drilling.','Determine the side and size of the trim mass required for static balance. Compute the balanced inertia.','Compare the original and corrected torques for 40 rad/s² acceleration with negligible losses. Explain why balance and low inertia favor different trim locations.'],
+  assignment:{title:'Balance a lightened indexing disk',brief:'A uniform thin disk has radius 0.20 m and original mass 8.0 kg. A circular hole of radius 0.050 m is cut with center at x = +0.120 m, y = 0. Assume unchanged areal density. An ideal support of negligible mass spans the opening and the intact side. It can carry a point trim mass at x = +0.150 m or −0.150 m, y = 0. All parts lie in one plane and the spin axis stays at the original center.',
+    deliverables:['Compute the hole mass, the remaining mass-center coordinate and the inertia after drilling.','Determine the side and size of the trim mass required for static balance. Compute the balanced inertia.','Compare the original and corrected torques for 40 rad/s² acceleration with negligible losses. If the trim radius could vary on an ideal support, explain the tradeoff between added mass and added inertia for the same balance correction.'],
     review:[
         {text:'The removed area fraction is 1/16, so the hole removes 0.50 kg. The remaining first moment is −0.060 kg·m, giving a mass center at x = −0.0080 m.'},
         {text:'The original disk has I = 0.160 kg·m². The hole removes 0.50(0.050²/2 + 0.120²) = 0.007825 kg·m². The remaining value is 0.152175 kg·m².'},
         {text:'Static balance requires +0.060 kg·m. Place 0.40 kg at +0.150 m. It adds 0.00900 kg·m², giving a corrected inertia of 0.161175 kg·m².'},
-        {text:'Torque changes from 6.400 to 6.447 N·m. At a fixed correcting first moment, a larger trim radius needs less mass but adds more inertia. Material clearance and attachment loads also matter.'},
+        {text:'Torque changes from 6.400 to 6.447 N·m. The +0.150 m location lies over the hole and requires the stated support. For a correcting first moment B = 0.060 kg·m at radius r, added mass is B/r and added inertia is Br. A larger radius reduces the required mass while increasing its effect on drive torque. Material clearance and attachment loads also matter.'},
       ]},
   readings:[
     {title:'MIT 16.07, the inertia tensor',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec26/',lookFor:'Recover the inertia about a chosen axis from the distribution of mass.'},

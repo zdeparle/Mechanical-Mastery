@@ -15,6 +15,7 @@ export default {
       hint:'Convert all three dimensions to one length unit before finding the part mass. Division leaves a remainder that cannot make a whole part.',
       solution:[
         {text:'Every millimeter dimension contributes a factor of one thousandth to the product.',math:String.raw`m=7800(0.040)(0.030)(0.00150)=0.01404\ \mathrm{kg}`},
+        {text:'Check the last whole-piece boundary using grams. The allowance covers 35 pieces but would fall short for a 36th. The inspection piece occupies one slot in that total.',math:String.raw`35(14.04)=491.40\ \mathrm g,\qquad36(14.04)=505.44\ \mathrm g`},
         {text:'Divide the available mass by mass per part and retain only complete pieces before reserving one.',math:String.raw`n=\left\lfloor0.500/0.01404\right\rfloor-1=35-1=34`},
         {text:'Use integer milligrams for the final stock count.',program:{source:'stock_mg = 500000\npart_mg = 14040\nprint(stock_mg // part_mg - 1)',output:'34',explain:'The whole-number quotient counts complete parts. Integer units also avoid rounding at a stock boundary.'}},
       ],
@@ -38,7 +39,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'choice',
-      prompt:'A logger supplies a finite real speed, None for a missing reading or a nonfinite real for an instrument fault. An inspection branch must flag both kinds of invalid input before testing the signed speed limits. It must accept negative speeds and zero as valid data. With isfinite imported from math, which Python condition safely selects exactly the invalid readings?',
+      prompt:'A logger supplies a finite signed velocity, None for a missing reading or a nonfinite real for an instrument fault. An inspection branch must flag both kinds of invalid input before testing the velocity limits. It must accept negative velocities and zero as valid data. With isfinite imported from math, which Python condition safely selects exactly the invalid readings?',
       correct:0,
       options:[
         {text:'v is None or not isfinite(v)',feedback:'Python stops after a true first condition. Only numeric values reach isfinite, which rejects infinities and NaN.'},
@@ -49,6 +50,7 @@ export default {
       hint:'Trace expression evaluation from left to right for None, 0.0, a negative finite speed and positive infinity.',
       solution:[
         {text:'A safe condition first isolates the nonnumeric marker. A true left operand of or skips the right operand, so None never reaches the numeric function.'},
+        {text:'Trace zero as well as a missing value. For zero the left test is false and the right test becomes false because zero is finite. A truthiness test would incorrectly flag a stationary sensor.'},
         {text:'For all remaining values, isfinite distinguishes valid signed data from NaN and infinities. Negating it selects the invalid cases.'},
         {text:'Check the branch on five representative inputs.',program:{source:'from math import isfinite\nvalues = [None, 0.0, -3.0, float("inf"), float("nan")]\nbad = []\nfor v in values:\n    bad.append(v is None or not isfinite(v))\nprint(bad)',output:'[True, False, False, True, True]',explain:'The first and last two entries are invalid. Both real speeds pass this initial screen.'}},
       ],
@@ -140,7 +142,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A simulated interlock can grant motion only when the true difference A − B between two position readings lies strictly above 10 μm and at or below 30 μm. The readings are integers in micrometers. Unknown errors in A and B are bounded in magnitude by 3 μm and 2 μm and can have opposite signs. How many distinct integer readings of the difference guarantee motion under the stated rule?',
+      prompt:'A simulated interlock grants motion exactly when the true difference A − B between two position readings lies strictly above 10 μm and at or below 30 μm. The readings are integers in micrometers. Unknown errors in A and B are bounded in magnitude by 3 μm and 2 μm and can have opposite signs. How many distinct integer readings of the difference guarantee permission under the stated rule?',
       label:'Accepted integer differences', unit:'', value:10, abs:0,
       slips:[
         {value:11,feedback:'The lower physical boundary is strict. An indicated difference of 15 μm can correspond to exactly 10 μm and is excluded.'},
@@ -149,6 +151,7 @@ export default {
       hint:'Bound the error in the difference first. Require both endpoints of that interval to satisfy their respective comparison operators.',
       solution:[
         {text:'Opposite errors can change the difference by 5 μm. For indicated difference d the whole interval must fit.',math:String.raw`d-5>10,\qquad d+5\le30`},
+        {text:'Check both boundaries explicitly. An indication of 15 could mean a true difference of 10, which fails. An indication of 25 could mean 30, which passes because the upper limit is inclusive.',math:String.raw`d>15,\qquad d\le25`},
         {text:'Thus d must be one of the integers from 16 through 25 inclusive.',math:String.raw`25-16+1=10`},
       ],
       check:'At d = 25 μm the upper endpoint equals the permitted 30 μm. At d = 15 μm the lower endpoint merely touches the forbidden lower limit.',
@@ -197,6 +200,7 @@ export default {
       ],
       hint:'The endpoint errors enter through the interpolation weights. Their worst signed combination can reinforce the departure from the true line.',
       solution:[
+        {text:'The point lies one quarter of the way from 2 to 6. The interpolation forms the same weighted average of the endpoint errors. Because both weights are positive and sum to one, equal endpoint bounds survive unchanged.',math:String.raw`\delta p_{\rm line}=\tfrac34\delta p_2+\tfrac14\delta p_6`},
         {text:'At q = 3 the two weights are 0.75 and 0.25. Both endpoint errors may point the same way.',math:String.raw`E_{\rm data}\le0.75(0.30)+0.25(0.30)=0.30\ \mathrm{kPa}`},
         {text:'Use the actual distances from the query to the endpoints. Add the absolute allowances because their signs could agree.',math:String.raw`E\le0.30+\tfrac12(0.400)(1)(3)=0.90\ \mathrm{kPa}`},
       ],

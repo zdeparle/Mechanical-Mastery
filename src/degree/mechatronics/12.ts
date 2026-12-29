@@ -18,7 +18,7 @@ export default {
         {text:'Allow only one transition per snapshot. An invalid measurement, timeout or conflicting edge has priority over ordinary progress. A fault clears reference validity in this model. Acknowledging the fault can return to an unreferenced state, with an independent request needed to start again.'},
       ]},
     {title:'Bound the distance traveled after an event',steps:[
-        {text:'An event timestamp and the final stationary position generally differ. For an ideal test case with speed magnitude v held through delay τ followed by constant deceleration magnitude a, post-event travel is the sum of reaction and braking distances.',math:String.raw`d=v\tau+\frac{v^2}{2a}`},
+        {text:'The carriage can keep moving after the encoder event. Assign the reference coordinate to the captured count and compute any later displacement relative to that count. For an ideal test case with speed magnitude v held through delay τ followed by constant deceleration magnitude a, post-event travel is the sum of reaction and braking distances.',math:String.raw`d=v\tau+\frac{v^2}{2a}`},
         {text:'If speed, maximum delay and minimum attainable braking magnitude are bounded, this expression gives a travel bound under those assumptions. Add separate allowances for reference uncertainty and mechanical motion outside the sensor coordinate.'},
         {text:'A control calculation cannot qualify hardware protection. This exercise checks simulated event ordering and a nominal travel budget only. Independent hardware behavior, energy isolation and actual failure response require their own engineering evidence.'},
       ]},
@@ -42,7 +42,7 @@ export default {
             state = "Referenced"
     return state
 print(replay([(1,0),(0,1)]), replay([(1,1),(0,0)]))`,output:'Referenced Fault',explain:'The second branch is exclusive of the first. A newly armed state cannot process another event from the very same snapshot.'}},
-        {text:'The second record stays in Fault even after both inputs return low. Clearing input levels does not supply the missing order or grant a new origin.'},
+        {text:'In the second record the next snapshot contains no new edges. The supervisor stays in Fault. An edge record alone cannot tell us whether the two input levels have returned low. Clearing input levels does not supply the missing order or grant a new origin.'},
       ],check:'A hardware event record with independently resolved timestamps could distinguish events that are inseparable at this sampling resolution.'},
   ],
   practice:[
@@ -80,10 +80,10 @@ print(replay([(1,0),(0,1)]), replay([(1,1),(0,0)]))`,output:'Referenced Fault',e
   assignment:{title:'Write and challenge the reference sequence',brief:'Use Search, Armed, Referenced and Fault as defined here. A fresh index before arming is ignored unless a switch edge is simultaneous, which faults. From Armed, accept only a fresh later index strictly before 5 ms have elapsed since arming. Timeout wins at equality. Trial A has an index at 0 ms, switch at 2 and index at 6. Trial B has switch at 2 and index at 7. Trial C has both at 2. The valid index would map count 4,000 to −1.00 mm at positive 2 μm per count. The recorded stop for A is 4,080. Assume no other events.',
     deliverables:['Write a transition table with priorities, actions and reference validity.','Replay all three records and obtain the stationary coordinate only for a valid trial.','Compare A’s post-latch displacement with a nominal model of 40 mm/s through 1 ms followed by 8,000 mm/s² of constant braking. Propose a discriminating test for any mismatch.'],
     review:[
-        {text:'Search ignores A’s initial index. The switch arms at 2 ms, and the next index arrives 4 ms later, before timeout. Trial A alone reaches Referenced. B reaches the timeout boundary and C lacks a unique event order.'},
+        {text:'Each record starts in Search with an invalid reference. An isolated switch edge enters Armed and starts the timeout. Only a later index before timeout latches a valid coordinate. A simultaneous first edge pair or a timeout enters Fault with the reference invalid. Search ignores A’s initial index. The switch arms at 2 ms, and the next index arrives 4 ms later, before timeout. Trial A alone reaches Referenced. B reaches the timeout boundary and C lacks a unique event order.'},
         {text:'The 80-count displacement is 0.160 mm, giving a final coordinate of negative 0.840 mm. B and C have no valid coordinate under this rule.'},
         {text:'The nominal displacement is 0.040 mm during delay plus 0.100 mm in braking, totaling 0.140 mm. The record exceeds it by 0.020 mm.'},
-        {text:'An additional 0.5 ms at the same speed could explain that difference. Compare actual actuation timestamps with a velocity trace to distinguish extra delay from weaker deceleration.'},
+        {text:'An additional 0.5 ms at the same speed could explain that difference. At the stated 1 ms delay, the observed 0.160 mm would instead imply a braking distance of 0.120 mm and a constant deceleration near 6667 mm/s². Compare simulated actuation timestamps and the slope of a synchronized velocity trace to distinguish these two explanations.'},
       ]},
   readings:[
     {title:'LinuxCNC, homing sequence and coordinate references',url:'https://www.linuxcnc.org/docs/stable/html/config/ini-homing.html',lookFor:'Separate the coordinate assigned at the reference event from the final home position.'},

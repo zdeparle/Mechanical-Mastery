@@ -30,6 +30,7 @@ export default {
       ],
       hint:'The two ground springs give equal stiffness-to-mass ratios. Find the in-phase mode and use the trace for the other root.',
       solution:[
+        {text:'In each row the coupling spring acts on the relative displacement. It contributes positive diagonal entries and negative off-diagonal entries. In the in-phase motion of equal amplitudes that spring does no work.',math:String.raw`K=\begin{bmatrix}520&-120\\-120&320\end{bmatrix}\ \mathrm{N/m},\qquad M=\operatorname{diag}(2,1)\ \mathrm{kg}`},
         {text:'Write the eigenproblem for squared frequency. Row sums of the mass-normalized matrix are 200.',math:String.raw`M^{-1}K=\begin{bmatrix}260&-60\\-120&320\end{bmatrix},\qquad\lambda_1=200`},
         {text:'The trace equals the sum of both eigenvalues.',math:String.raw`\lambda_2=260+320-200=380,\qquad\omega_2=\sqrt{380}=19.494\ \mathrm{rad/s}`},
       ],
@@ -143,10 +144,11 @@ export default {
       ],
       hint:'Collect all terms containing the unknown next displacement on one side and express lengths in meters.',
       solution:[
+        {text:'Collect the unknown next position from the inertia and damping terms together. The damping contribution changes sign on the previous position because the centered velocity is a difference. The spring force uses the current position.',math:String.raw`(m+ch/2)x_{j+1}=(2m-kh^2)x_j-(m-ch/2)x_{j-1}+h^2F_j`},
         {text:'Multiplying by h² gives next and previous coefficients 1.04 and 0.96.',math:String.raw`1.04x_{j+1}=(2-0.040)(0.003)-0.96(0.002)+0.00020`},
         {text:'The right-hand side equals 0.00416 m in this mass-normalized substitution.',math:String.raw`x_{j+1}=0.00416/1.04=0.00400\ \mathrm m`},
       ],
-      check:'The three positions are equally spaced, so centered acceleration is zero. Damping gives 0.8 N and the spring 1.2 N, exactly balancing the force.',
+      check:'The answer is 4.00 mm. With positions 2, 3 and 4 mm, centered acceleration is zero and centered velocity is 0.10 m/s. The 0.8 N damping term and 1.2 N spring term balance the applied 2.0 N.',
     }},
     {week:'14',task:{
       kind:'choice',
@@ -320,6 +322,7 @@ export default {
       ],
       hint:'Find the modal force by projection and the link contribution by dissipation. At coincidence the inertial and stiffness terms cancel.',
       solution:[
+        {text:'Let q be the first-coordinate displacement. The damper stretches by 1.4q because its endpoints move in opposite directions. Dissipated power depends on relative speed squared. At the force peak, virtual work weights each applied force by its signed shape coefficient once.',math:String.raw`P_d=c(1.4\dot q)^2,\qquad \delta W=(15-0.4\cdot20)\delta q`},
         {text:'The force projection is 15 − 0.40(20) = 7 N. The relative endpoint modal displacement is 1.40 times the first coordinate.',math:String.raw`c_j=c(1.40)^2,\qquad |q|=7/(c_j\omega_j)`},
         {text:'At the first-coordinate limit, solve for the physical damper.',math:String.raw`c_{\min}=\frac{7}{(1.40)^2(2\pi\cdot85)(0.00025)}=26.75\ \mathrm{N\,s/m}`},
       ],

@@ -34,6 +34,7 @@ export default {
       hint:'Consider the equation for a component whose error is largest in magnitude. Compute each diagonal magnitude less the sum of the other magnitudes in its row.',
       solution:[
         {text:'Row margins are positive, with the second the smallest.',math:String.raw`\delta=\min(8-3-1,\,5-2-1,\,7-1-1)=2`},
+        {text:'Set e equal to the exact solution minus the computed one. In a row i where the error is largest, the other components cannot exceed its magnitude. Bound all possible cancellation in that row.',math:String.raw`r=Ae,\quad |r_i|\ge\left(|a_{ii}|-\sum_{j\ne i}|a_{ij}|\right)\|e\|_\infty`},
         {text:'For the largest error component the reverse triangle inequality bounds the corresponding residual from below.',math:String.raw`\|x-\hat x\|_\infty\le\|r\|_\infty/\delta=0.012/2=0.006`},
       ],
       check:'The bound covers the worst component independently of its position. An actual forward error can be smaller than this certificate.',
@@ -164,6 +165,7 @@ export default {
       ],
       hint:'Form the scalar quotient from the dot products. Retain the original vector scale when forming the residual.',
       solution:[
+        {text:'Choose the multiple of v closest to Av. At the minimum the remaining vector is perpendicular to v. This gives the quotient and explains why scaling the residual afterward would change the requested norm.',math:String.raw`v^T(Av-\lambda v)=0\quad\Rightarrow\quad\lambda=\frac{v^TAv}{v^Tv}`},
         {text:'Multiplying gives the image and the Rayleigh estimate.',math:String.raw`Av=(11,5)^T,\qquad \lambda=(2\cdot11+5)/(2^2+1^2)=5.4`},
         {text:'Subtract the predicted image, then use the Euclidean norm.',math:String.raw`r=(0.2,-0.4)^T,\quad\|r\|_2=\sqrt{0.2^2+0.4^2}=0.44721`},
       ],

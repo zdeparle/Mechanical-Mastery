@@ -9,12 +9,12 @@ export default {
   sections:[
     {title:'Use matching points of the motion',steps:[
         {text:'Measure displacement from the final equilibrium. Choose two positive maxima or two negative minima separated by N complete cycles of the same mode. Use their absolute amplitudes A₁ and A₂ and the elapsed time Δt. Consecutive extrema of opposite sign are only half a cycle apart.'},
-        {text:'The two states are at the same phase. The oscillatory factor therefore cancels from the ratio even though a peak of displacement need not coincide with a maximum of the underlying cosine. For a single viscously damped mode,',math:String.raw`T_d=\frac{\Delta t}{N},\qquad \omega_d=\frac{2\pi N}{\Delta t},\qquad a=\frac{\ln(A_1/A_2)}{\Delta t}`},
+        {text:'The two same-sign peaks selected N full cycles apart have the same phase. The oscillatory factor therefore cancels from the ratio even though a peak of displacement need not coincide with a maximum of the underlying cosine. For a single viscously damped mode,',math:String.raw`T_d=\frac{\Delta t}{N},\qquad \omega_d=\frac{2\pi N}{\Delta t},\qquad a=\frac{\ln(A_1/A_2)}{\Delta t}`},
         {text:'The logarithmic decrement δ is the log amplitude ratio per cycle. Recover the undamped angular frequency and the damping ratio without approximating the damped frequency by the natural one.',math:String.raw`\delta=aT_d,\qquad\omega_n=\sqrt{\omega_d^2+a^2},\qquad\zeta=\frac a{\omega_n}=\frac{\delta}{\sqrt{4\pi^2+\delta^2}}`},
         {text:'Use several well-resolved peaks to test whether log amplitude falls linearly with time. Near the sensor noise floor, a small absolute error can dominate the logarithm. A constant sensor gain cancels from ratios. A constant additive bias generally does not.'},
       ]},
     {title:'Find the missing scale',steps:[
-        {text:'Divide the free equation by mass. A displacement record with known initial displacement and velocity identifies c/m and k/m under the single-mode assumption, provided the motion excites a measurable response. Multiplying all three coefficients by the same positive factor leaves that entire free-motion equation unchanged.',math:String.raw`\frac{c}{m}=2a,\qquad\frac{k}{m}=\omega_n^2`},
+        {text:'Divide the free equation by mass. An underdamped, measurable single-mode decay identifies c/m and k/m from frequency and decay rate. In a nonoscillatory record, check that both independent solution terms are observable. One pure exponential supplies just one equation for the two ratios. Multiplying all three coefficients by the same positive factor leaves that entire free-motion equation unchanged.',math:String.raw`\frac{c}{m}=2a,\qquad\frac{k}{m}=\omega_n^2`},
         {text:'A static force increment ΔF producing an equilibrium shift Δx in the same coordinate supplies an independent stiffness k = ΔF/Δx. This assumes the spring slope is valid over the oscillation range and that fixtures do not contribute a separate displacement.'},
         {text:'Alternatively an ideal short impulse J produces a velocity jump J/m when other force impulses can be neglected. A calibrated impulse and independent velocity measurement set the mass scale. Finite pulse duration, an off-center hit or another active mode can spoil that inference.'},
       ]},
@@ -31,7 +31,7 @@ export default {
         {text:'The damped period is 0.20 s and the cyclic frequency is 5.0 Hz. The decay rate is ln(8)/0.60 = 3.466 s⁻¹.'},
         {text:'The per-cycle decrement is ln(8)/3 = ln(2), giving ζ ≈ 0.1097. Dividing raw readings would instead use a ratio of 10/3 and understate the loss.'},
       ],check:'Each full cycle halves the corrected amplitude. Three halvings take 8 mm to 1 mm.'},
-    {title:'Test two candidate parameter sets',prompt:'The same observed decay has a = 2 s⁻¹ and ωₙ = 20 rad/s. Candidate A has m = 1.5 kg, c = 6 N·s/m and k = 600 N/m. Candidate B has 2 kg, 8 N·s/m and 800 N/m. A calibrated additional 4 N produces 5.0 mm of static movement.',
+    {title:'Test two candidate parameter sets',prompt:'A separate decay test gives a = 2 s⁻¹ and ωₙ = 20 rad/s. Candidate A has m = 1.5 kg, c = 6 N·s/m and k = 600 N/m. Candidate B has 2 kg, 8 N·s/m and 800 N/m. A calibrated additional 4 N produces 5.0 mm of static movement. Which model survives both checks, and what velocity jump does it predict for an ideal 0.20 N·s impulse?',
       steps:[
         {text:'Both satisfy c/(2m) = 2 s⁻¹ and k/m = 400 s⁻². Either predicts the measured free response for a common initial state.'},
         {text:'The measured incremental stiffness is 4/0.005 = 800 N/m. Only B matches this second test.'},

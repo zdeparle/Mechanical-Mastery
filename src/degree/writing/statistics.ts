@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'The five independent pins give means −3, 1, 3, 7 and −7 µm. Their mean is 0.2 µm, median 1 µm and sample variance 29.2 µm² using four degrees of freedom.',
+      'Second minus first equals +2 µm on every pin. The procedure changed at exactly the same time as order within each pair.',
+      'Balance both procedure orders on more randomly sampled pins. Include repositioned repeats and an independent reference. Restrict the original conclusions to observed pin means and paired differences.',
+    ],
+    excerpt: 'Every pin shows the same shift, proving the second procedure reads 2 µm high.',
+    diagnosis: 'A consistent warm-up effect could produce the same five differences. Neither procedure was compared with known truth.',
+    revision: 'Reverse the order for some pins. If the shift follows measurement order rather than procedure identity, investigate drift. Use the reference to quantify absolute bias.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'For A the faulty and good counts 70 and 6930 give expected flags 64.4 and 138.6. For B use 180 and 2820, giving 165.6 and 56.4 flags.',
+      'The bench expects 425 flags. Among flags 230/425 ≈ 54.12% are faulty and 222/425 ≈ 52.24% come from B.',
+      'Distinguish the correct majority prediction from the unsupported argument. If false positives rose to 3%, A would supply 272.3 flags against B’s 250.2 despite unchanged faults.',
+    ],
+    excerpt: 'Since B supplies 72% of all faults, I assigned 72% of inspection work to B.',
+    diagnosis: 'Inspection receives true and false flags. The larger number of good units from A changes their composition.',
+    revision: 'Add both cells for each depot before normalizing. B contributes only 222 of the expected 425 inspections.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Expected demand is 0.6 modules. Subtract the exact probabilities of zero and one replacement to obtain 11.836% uncovered, just below 12%.',
+      'A Poisson mean of 0.6 gives 12.190% uncovered. Identify the decision change and retain the finite-trial calculation for the baseline.',
+      'Condition on the common event. The revised risk 0.01 + 0.99 × 0.11836 ≈ 12.718% fails. A second spare lowers the model risk to about 2.94%.',
+    ],
+    excerpt: 'We average fewer than one replacement, so a single spare must cover at least 88% of visits.',
+    diagnosis: 'Mean demand does not specify how much probability lies above the carried quantity. A rare common event concentrates several requests on one visit.',
+    revision: 'Calculate P(X ≥ 2) under each scenario. Keep the entire common-event probability in that tail even when a second spare is considered.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'New-seal survival over 250 h is 0.93941. Conditional on reaching 500 h, survival to 750 h is 0.73162. The respective failure probabilities are 0.06059 and 0.26838.',
+      'Use survival levels 0.90 and 0.50 to recover 324.59 h for 10% failed and 832.55 h for median life.',
+      'The exponential model gives 0.77880 survival at either age. Preserve exposure times for still-working seals, removals and operating conditions when comparing hazard shapes.',
+    ],
+    excerpt: 'For the used seal I reported S(750) as the chance of finishing the run.',
+    diagnosis: 'That counts early failures among all installations. The used seal has already survived those first 500 hours.',
+    revision: 'Restrict the reference group to survivors at 500 h. Divide S(750) by S(500) to obtain the conditional completion probability.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Mean clearance is 0.050 mm. The variance subtracts twice the covariance. At +0.60, σ = 0.016279 mm gives interference probability near 0.001065.',
+      'With zero correlation σ = 0.025 mm and risk 0.022750. At −0.60, σ = 0.031385 mm and risk about 0.05557. The mean remains fixed.',
+      'Connect each bore to its actual mating shaft. Separate size lists cannot establish the paired correlation after sorting or mixing.',
+    ],
+    excerpt: 'Positive correlation adds variation, so I added twice the covariance to the clearance variance.',
+    diagnosis: 'The shaft enters clearance with a minus sign. A larger shaft partly offsets a larger bore when the two tend to occur together.',
+    revision: 'Expand Var(B − S). The covariance term is −2 × 0.60 × 0.020 × 0.015 mm². This places the zero-gap boundary about 3.07 standard deviations below the mean.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Separate between-part and within-part contributions. The variance for n distinct parts with m readings each is 36/n + 16/(nm) N².',
+      'At 100 readings the two standard errors are 0.7211 and 1.2649 N. Choose 100 distinct parts for the mean. Repeats would help estimate instrument repeatability.',
+      'A shared run offset adds 0.25 N² once to each variance, giving 0.8775 and 1.3601 N across runs.',
+    ],
+    excerpt: 'Both plans have 100 measurements, so their standard errors must agree.',
+    diagnosis: 'Repeated readings share the same underlying part force. Only 25 distinct part effects are averaged in the second plan.',
+    revision: 'Keep the common 16/100 N² measurement term. Compare 36/25 with 36/100 N² for the part contribution and add the run effect separately.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The mean 8.20 A and centered sum of squares 0.36 A² give s = 0.20 A. The 95% mean interval is about [8.057, 8.343] A.',
+      'Divide 0.36 by the chi-square quantiles in reversed order. The variance interval [0.01892, 0.13333] A² becomes about [0.138, 0.365] A for standard deviation.',
+      'The upper mean limit exceeds 8.30 A. The claim remains unsupported. A new individual compressor requires additional variation in its prediction.',
+    ],
+    excerpt: 'The upper endpoint is above 8.30 A, proving that the population mean exceeds the specification.',
+    diagnosis: 'The interval spans both sides of 8.30 A. Failure to demonstrate a sufficiently low mean also leaves lower values plausible.',
+    revision: 'Report the unmet acceptance rule without asserting the direction of the true departure. For one future unit the wider prediction interval is about 7.726 to 8.674 A.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Round the continuous requirement of about 24.74 up to 25. With standard error 0.8 N the upper-tail rejection threshold is 31.316 N.',
+      'At a true 32 N the planned power is 0.80372. With 24 observations it is 0.78944, below the target.',
+      'The observed mean gives z = 1.375 and upper-tail p = 0.08457. Do not reject under the fixed plan. Specify a fresh design before collecting more data.',
+    ],
+    excerpt: 'I will add one observation at a time and stop the moment p drops below 0.05.',
+    diagnosis: 'The 5% false-alarm calculation used one planned look. Searching over repeated looks changes the chance of a threshold crossing under the null.',
+    revision: 'Keep the planned decision for the 25 observations. A sequential follow-up needs its own stopping rule and controlled false-alarm calculation.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Use eight machine-level differences. Their mean is 2 s, sample deviation 1.3093 s and standard error 0.4629 s.',
+      'With seven degrees of freedom the interval is [0.9052, 3.0948] s. It clears zero while falling short of the required lower limit of 1 s.',
+      'To evaluate order, retain sequence labels and resets. To estimate separate spreads, keep machine identifiers and both raw times.',
+    ],
+    excerpt: 'The interval excludes zero, so we proved the improvement is larger than one second.',
+    diagnosis: 'A positive effect and an effect above a specified practical margin are different claims. The lower endpoint allows reductions smaller than one second.',
+    revision: 'Report evidence of a positive mean reduction. The estimate 2 s is promising, while the planned margin criterion remains unmet.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Observed rates are 5%, 20% and 8%. Pooling gives 30/300 = 10%, with expected reject/pass pairs (12,108), (8,72) and (10,90).',
+      'Pearson χ² ≈ 12.667 on two degrees of freedom gives p ≈ 0.00178 and V ≈ 0.205. B’s reject cell contributes 8, the largest term.',
+      'The rates differ in this study. Randomly assign comparable assemblies within material lots and blind inspection to station to investigate the cause.',
+    ],
+    excerpt: 'B has eight extra rejects and eight fewer passes, so both cells contribute equally to the test.',
+    diagnosis: 'Pearson terms divide squared differences by each expected count. The same count change is larger relative to a small expected cell.',
+    revision: 'Compute 64/8 for B rejects and 64/72 for B passes. Both terms are positive, with most evidence from the reject excess.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The fit 0.100 V + (0.020 V/N)x gives residuals (+0.03, −0.02, −0.01, −0.01, −0.02, +0.03) V. Use four residual degrees of freedom for s = 0.02646 V and R² ≈ 0.9960.',
+      'At 25 N the mean half-width is 0.02998 V. One new reading needs 0.07933 V, beyond the ±0.050 V band.',
+      'Hold the endorsement. Repeat randomized load levels, check direction and drift, then test a revised fit against independent readings.',
+    ],
+    excerpt: 'The fitted mean is accurate within 0.030 V at 25 N. That covers our next measurement.',
+    diagnosis: 'The next sensor response adds its own variability to uncertainty in the fitted mean.',
+    revision: 'Use the square root of 1 + 1/6 in the prediction half-width. The resulting interval extends about 0.0793 V either side of 0.600 V.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Dividing each coded contrast sum by eight gives 31 + 4x − 3z + 2xz µm. The low-to-high speed effects are 4 and 12 µm at the two coolant settings.',
+      'Dropping interaction adds 32 µm² to squared error. Full-model MSE = 8/4 = 2 µm², giving F = 16 above 7.709.',
+      'At 1200 rpm the fixed predictions are 34 and 28 µm. Both reserved errors are +4 µm, beyond the limit. Add intermediate settings and reserve fresh cuts after any refit.',
+    ],
+    excerpt: 'The interaction passed its significance test, so the model can predict wear at the center speed.',
+    diagnosis: 'The test compares two models on endpoint data. At those speeds x² is always one, leaving curvature indistinguishable from the intercept.',
+    revision: 'Retain both failed center checks. A randomized follow-up spanning intermediate speeds could separate curvature from a common change in conditions.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'The part means are −2, 1, 0 and 5 µm around 1 µm overall. Between-part MS is 78/3 = 26 µm² and within-part MS is 8/8 = 1 µm².',
+      'Estimate part deviation √[(26 − 1)/3] = 2.887 µm, repeatability deviation 1 µm and within-part correlation 25/28 ≈ 0.893.',
+      'Single readings have estimated spread 3.055 µm across parts. Three-reading means still vary by 2.944 µm. Cross operators and days to examine reproducibility.',
+    ],
+    excerpt: 'Averaging three repeats divides the entire variance by three.',
+    diagnosis: 'All repeats share the same part deviation. Only the independent measurement contribution shrinks within a part.',
+    revision: 'Use 25/3 + 1/3 µm² for the variance of part means. Compare that with 25/3 + 1 µm² for individual readings.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Treatment means are 2.75, 6.25, 3.25 and 3.75 µm. A = +2.00, B = −1.00 and AB = −1.50 µm. Check AB against the change in feed effect from 3.50 to 0.50 µm.',
+      'Lot shifts −0.30, +0.10 and +0.20 µm leave MSE = 0.22/6 µm². The 95% interval for AB is about [−1.771, −1.229] µm.',
+      'Propose fresh randomized within-lot comparisons at low feed. For example, require a one-sided 95% lower bound above 0.20 µm for high-speed minus low-speed roughness. Flag unexplored intermediate settings.',
+    ],
+    excerpt: 'The negative B effect says higher speed improves finish, so I chose high speed at low feed.',
+    diagnosis: 'The main effect averages across feed settings. The measured interaction means the conditional speed effect matters at the chosen feed.',
+    revision: 'At low feed compare 2.75 with 3.25 µm. The lower speed gave the smoother mean there. Test that specific advantage in fresh lots.',
+  },
+]

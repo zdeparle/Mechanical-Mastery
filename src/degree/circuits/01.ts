@@ -10,7 +10,7 @@ export default {
     s('Describe what the probes measure',
       t('A circuit model replaces fields in space with terminals and components. When signals propagate across a device much faster than the changes of interest, and stray coupling is small, one voltage can describe each ideal wire node. Fast edges and long cables can undermine that approximation.'),
       t('Choose a reference direction through a terminal. Current is the time rate of net charge crossing in that direction. Voltage vab is the potential of a relative to b. Interchanging the leads reverses the reading.',String.raw`i=\frac{dq}{dt},\qquad v_{ab}=V_a-V_b`),
-      t('The arrows and polarities belong to the model. A negative result says the measured quantity points opposite the chosen reference. Retain those references throughout the calculation so that a reversal is legible.')),
+      t('The arrows and polarities belong to the model. A negative current means net positive charge moves against the arrow. A negative vₐᵦ means a is at a lower potential than b. Retain those references throughout the calculation so that a reversal is legible.')),
     s('Use the passive sign convention',
       t('Mark one device terminal positive for the voltage reference. If the positive current arrow enters that terminal, the product vi is the power absorbed by the device. When the arrow instead enters the negative terminal, use −vi for absorbed power.',String.raw`p_{\rm abs}(t)=v(t)i(t),\qquad E_{\rm abs}=\int_{t_1}^{t_2}p_{\rm abs}(t)\,dt`),
       t('Positive absorbed power can raise stored energy, leave through a shaft or become heat. Negative absorbed power means the device is delivering electrical energy at that instant. A motor with suitable drive electronics can change roles during braking.'),
@@ -24,7 +24,7 @@ export default {
     ex('Follow the sign through braking','A drive port measures +24 V. The current arrow enters its positive terminal. The measured current changes from +2.5 A to −1.5 A. Find absorbed power at both readings.',[
       t('Initially the product is +60 W. The port receives power from the supply.'),
       t('During braking the product is −36 W. The port is delivering 36 W back toward the circuit.')],
-      'A negative current by itself needs a voltage reference before it can identify the direction of power.'),
+      'Reverse only the current arrow for the second reading. Its value becomes +1.5 A and it enters the negative terminal, so absorbed power is still −24 × 1.5 = −36 W.'),
     ex('Integrate a short pulse','A sensor runs from 5 V. Current rises linearly from zero to 40 mA in 2 ms, then stays at 40 mA for 3 ms. Find energy drawn during these 5 ms.',[
       t('The triangular part supplies 0.5 × 0.040 × 0.002 = 40 μC. The rectangular part supplies 120 μC.'),
       t('Multiplying 160 μC by 5 V gives 800 μJ, or 0.800 mJ.')],
@@ -53,6 +53,6 @@ export default {
     ['Construct the signed power trace and integrate each segment.','Compute average absorbed power and the fraction of gross electrical draw returned during braking.','Decide whether the data alone establish motor efficiency and name the extra mechanical measurement needed.'],
     [t('The absorbed powers are +72, +12 and −48 W. The energies are +144, +12 and −24 J.'),
      t('Net input is 132 J over 3.50 s, giving 37.71 W average. The returned share is 24/(144 + 12) = 15.38% of gross electrical draw.'),
-     t('This electrical record leaves shaft work and losses combined. Measure synchronized shaft torque and angular velocity and integrate their product with a stated sign convention. Separate motoring and generating intervals before calculating direction-specific efficiencies.')]),
+     t('This electrical record leaves shaft work and losses combined. Measure synchronized shaft torque and angular velocity and integrate their product with a stated sign convention. Separate motoring and generating intervals before calculating direction-specific efficiencies. Equal stored energy at the start and finish closes the whole-cycle balance. Changes in stored energy inside each interval can still contribute to its apparent output.')]),
   readings:[reading("MIT 6.002 · Introduction and lumped abstraction","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l1/",'Identify the physical assumptions that let a wire become a single node.'),reading("MIT 6.002 · Energy and power","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l22/",'Compare instantaneous power and energy over a chosen interval.')]
 } satisfies Week

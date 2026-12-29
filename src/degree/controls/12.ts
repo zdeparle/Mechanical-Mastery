@@ -31,7 +31,7 @@ export default {
           text: 'These formulas describe exact samples for a constant applied input during each interval. A forward Euler approximation would use 1 − ah instead of exp(−ah), a different pole that can become unstable at large h even for a stable continuous mode.',
         },
         {
-          text: 'Specify when a measurement is acquired, when a calculation finishes and which command actually acts. A command applied partway through the interval requires separate contributions from the preceding and current command.',
+          text: 'Specify when a measurement is acquired, when a calculation finishes and which command actually acts. If a command takes effect a delay d into the interval, the old command acts for d seconds and the new command for h − d. For an integrator ẋ = bu, the exact change is b[d uₖ₋₁ + (h − d)uₖ]. At d = h this becomes a full-sample delay.',
         },
       ],
     },
@@ -49,7 +49,7 @@ export default {
           text: 'Sampling a continuous free mode exp(st) gives pole z = exp(sh). Its magnitude is exp(h Re s) and its phase is h Im s modulo 2π. Closing the loop after sampling generally gives different poles from sampling an already closed continuous loop.',
         },
         {
-          text: 'For a real monic quadratic z² + a₁z + a₀, the strict second-order Jury conditions below test the open unit disk. Equality at any boundary needs inspection.',
+          text: 'For a real monic quadratic p(z) = z² + a₁z + a₀, the strict second-order Jury conditions below test the open unit disk. The first condition bounds the magnitude of the root product. The other two require p(1) and p(−1) to be positive. For real roots they rule out a pair straddling either endpoint. For a conjugate pair the product is already the squared magnitude. Equality at any boundary needs inspection.',
           math: String.raw`|a_0|<1,\qquad 1+a_1+a_0>0,\qquad 1-a_1+a_0>0`,
         },
       ],
@@ -256,7 +256,7 @@ print(round(now, 3), round(late, 3))`,
         text: 'Immediate positions are 0.75, 0.9375, 0.984375 and 0.99609375 mm with no overshoot. Delayed positions are 0, 0.75, 1.50 and 1.6875 mm. The largest overshoot over those four updates is 68.75%.',
       },
       {
-        text: 'Immediate stability requires 0 < 15h < 2. Applying the quadratic conditions to z² − z + 15h gives 0 < 15h < 1 for the delayed case. At 0.080 s the product is 1.2, stable only with immediate application. The comparison concerns the modeled timing and does not establish real actuator performance.',
+        text: 'Immediate stability requires 0 < 15h < 2. For the delayed polynomial z² − z + 15h, the endpoint checks give 15h > 0 and 2 + 15h > 0. The product condition adds 15h < 1. Thus the delayed loop requires 0 < h < 1/15 s, half the upper limit for immediate control. At 0.080 s the product is 1.2, stable only with immediate application. The comparison concerns the modeled timing and does not establish real actuator performance.',
       },
     ],
   },

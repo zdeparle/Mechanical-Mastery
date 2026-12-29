@@ -33,7 +33,7 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
       steps:[
         {text:'The single free equation is (40 + 60)u₂ = 500, so the middle moves +5 mm.'},
         {text:'The left spring extends by 5 mm. The right spring shortens by 5 mm. The reactions on the structure are −200 and −300 N.'},
-        {text:'The two reactions sum to −500 N. Internal node forces cancel between applied and element contributions.'},
+        {text:'At the middle node, the extended left spring pulls left with 200 N and the compressed right spring pushes left with 300 N. Together they balance the applied +500 N.'},
       ],check:'Energy is 0.5(40 + 60)(5²) = 1250 N·mm, matching half of 500 N times 5 mm.'},
     {title:'Move a support under load',prompt:'A 20 N/mm left spring and a 30 N/mm right spring meet at a free node. The left end is fixed and the right end is moved +2 mm. A +40 N load acts at the free node and a +5 N load acts directly at the right end. Find the right reaction.',
       steps:[
@@ -45,7 +45,7 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
   practice:[
     {kind:'number',label:'Central diagonal',unit:'N/mm',value:125,abs:0.05,slips:[
         {value:60,feedback:'Assigning the final contribution overwrites two earlier elements at this shared node.'},
-      ],prompt:'A free node connects by three springs of 20, 45 and 60 N/mm to different neighboring nodes. Find the contribution of these springs to its global diagonal.',hint:'Ask what holding force the node requires when displaced by 1 mm with every neighbor fixed.',
+      ],prompt:'In a one-dimensional axial network, a free node connects to three different neighboring nodes through springs of 20, 45 and 60 N/mm. Find the contribution of these springs to its global diagonal.',hint:'Ask what holding force the node requires when displaced by 1 mm with every neighbor fixed.',
       solution:[
         {text:'Each spring resists the same 1 mm test displacement at the node.'},
         {text:'Adding the three force contributions gives 125 N for 1 mm, or 125 N/mm.'},
@@ -74,12 +74,12 @@ print(K[1])`,output:'[-40, 100, -60]',explain:'Node 1 receives both diagonal con
         {text:'The reaction is +50 − 15 = +35 N.'},
       ],check:'The left reaction is −50 N. All three external actions sum to zero.'},
   ],
-  assignment:{title:'Check a spring network with mixed boundary conditions',brief:'Nodes 1 through 4 form a chain with spring rates 20, 40 and 20 N/mm in order. Prescribe u₁ = 0 and u₄ = +1 mm. Apply +100 N to node 2 and −40 N to node 3. No other forces are applied.',
+  assignment:{title:'Check a spring network with mixed boundary conditions',brief:'Nodes 1 through 4 form a chain with spring rates 20, 40 and 20 N/mm in order. Prescribe u₁ = 0 and u₄ = +1 mm. Apply +100 N to node 2 and −40 N to node 3. Ramp both loads and the prescribed end motion proportionally from zero. No other loads act apart from the support reactions.',
     deliverables:['Assemble the full matrix and write the two free equations. Solve for u₂ and u₃.','Recover both reactions, every spring extension and total stored energy. Include work at the moving support.','Write a short assembly loop or spreadsheet and reverse the processing order. Predict which numerical results should remain unchanged.'],
     review:[
         {text:'The diagonal is 20, 60, 60, 20. The neighboring off-diagonals are −20, −40 and −20 in either direction. Free equations are 60u₂ − 40u₃ = 100 and −40u₂ + 60u₃ = −20.'},
-        {text:'Displacements are 2.6 and 1.4 mm. Extensions from left to right are 2.6, −1.2 and −0.4 mm. Reactions are −52 and −8 N. Their sum balances the +60 N resultant.'},
-        {text:'Element energies sum to 67.6 + 28.8 + 1.6 = 98 N·mm. With proportional loading, 0.5[100(2.6) − 40(1.4) − 8(1)] gives the same value.'},
+        {text:'Adding the rows gives 20(u₂ + u₃) = 80. Subtracting the second from the first gives 100(u₂ − u₃) = 120. Their sum and difference yield u₂ = 2.6 mm and u₃ = 1.4 mm. Extensions from left to right are 2.6, −1.2 and −0.4 mm. Reactions are −52 and −8 N. Their sum balances the +60 N resultant.'},
+        {text:'Element energies sum to 67.6 + 28.8 + 1.6 = 98 N·mm. Under the proportional ramp, applied loads do 0.5[100(2.6) − 40(1.4)] = 102 N·mm of work. The moving support does 0.5(−8)(1) = −4 N·mm. The net 98 N·mm matches the stored energy.'},
         {text:'Assembly order leaves the physical matrix unchanged apart from floating-point roundoff. A changed central diagonal suggests replacement of existing entries instead of accumulation.'},
       ]},
   readings:[

@@ -10,13 +10,13 @@ export default {
     s('Keep the generated heat in the balance',
       t('Consider a fixed slice of solid with constant cross section A. Subtract conductive heat leaving at x + dx from that entering at x, add heat generated within A dx and equate the result to the rate of sensible energy storage. Substitute Fourier’s law and divide by volume.',String.raw`\rho c\,\partial_t T=\partial_x(k\,\partial_x T)+\dot q'''`),
       t('For constant positive k at steady state this becomes T″ = −q‴/k. Positive uniform generation makes the temperature field concave downward. A linear interpolation between the boundary temperatures misses heat generated between the faces.'),
-      t('When k varies, keep it inside the derivative. Across a perfect interface with no surface source, temperature and normal heat flux are continuous. Different conductivities can produce different temperature slopes.')),
+      t('When k varies, keep it inside the derivative. Across a perfect interface with negligible storage and no surface source, temperature and normal heat flux are continuous when the same normal direction is used on both sides. If each body uses its own outward normal, the two signed normal fluxes sum to zero. Different conductivities can produce different temperature slopes.')),
     s('Use symmetry to locate the hottest plane',
       t('A slab spans −L to L, has uniform generation and constant conductivity, and both faces are held at Ts. Symmetry imposes zero slope at the center. Integrate the steady equation twice and use the face temperature to fix the constant.',String.raw`T(x)=T_s+\frac{\dot q'''}{2k}(L^2-x^2),\qquad T_{\max}-T_s=\frac{\dot q''' L^2}{2k}`),
       t('At x = L the outward flux is q‴L. This equals heat generation in the adjacent half-slab per unit face area. With convection to identical environments on both sides, the additional surface rise is q‴L/h.'),
       t('The length in this solution is half the full thickness. If the two boundary conditions differ, the maximum may move. Solve for the stationary point and compare it with both endpoints.')),
     s('Build a nodal equation from the heat paths',
-      t('Take nodes separated by a distance Δx, with an interior control volume extending halfway to either neighbor. At steady state the two inward conductive rates and the generated power sum to zero. For constant k and A this gives a simple update.',String.raw`T_i=\frac{T_{i-1}+T_{i+1}}{2}+\frac{\dot q'''(\Delta x)^2}{2k}`),
+      t('Take nodes separated by a distance Δx, with an interior control volume extending halfway to either neighbor. At steady state the two inward conductive rates and the generated power sum to zero. Each neighbor contributes kA times its temperature excess over the node, divided by Δx. The source contributes q‴ A Δx. Dividing through by kA/Δx explains why the source term contains Δx². For constant k and A this gives a simple update.',String.raw`T_i=\frac{T_{i-1}+T_{i+1}}{2}+\frac{\dot q'''(\Delta x)^2}{2k}`),
       t('For a square grid in a uniform two-dimensional plate the interior node averages its four neighbors and adds q‴Δx²/(4k). Near a boundary derive the balance again using the actual cell volume and exposed area.'),
       t('Inspect the global heat balance and compare a refined grid. A small algebraic residual checks whether the discrete equations were solved. It says less about an omitted heat source or a boundary placed at the wrong location.'))
   ],
@@ -25,7 +25,7 @@ export default {
       t('Half-thickness is 0.010 m. The rise is 10⁶ × 0.010²/(2 × 5) = 10 K.'),
       t('The center reaches 50 °C. Each face carries 10,000 W/m² outward.')],
       'Both faces together remove the generation 10⁶ × 0.020 W per square metre of plan area.'),
-    ex('Replace a fixed face by convection','Keep that plate and generation. Each face now sees 20 °C air with h = 250 W/(m²·K). Find the face and center temperatures.',[
+    ex('Replace a fixed face by convection','A 20 mm plate with k = 5 W/(m·K) generates 1.0 × 10⁶ W/m³ uniformly at steady state. Each face now sees 20 °C air with h = 250 W/(m²·K). Find the face and center temperatures.',[
       t('The heat leaving one face remains 10,000 W/m². Convection requires a 40 K surface rise.'),
       t('Each surface reaches 60 °C. The same 10 K internal rise places the center at 70 °C.')],
       'Better conduction lowers the center-to-face drop. Better surface cooling lowers both temperatures.'),
@@ -53,6 +53,6 @@ export default {
     ['Write and solve both interior equations.','Compare the warmest node with the exact center temperature. Explain the difference.','Check the surface heat flux using the analytical gradient and compare it with a one-interval difference at a face.'],
     [t('The source correction at each interior node is 400,000 × 0.010²/(2 × 4) = 5 K. Thus 2T₁ − T₂ = 50 and 2T₂ − T₁ = 50 in Celsius. Both nodes are at 50 °C.'),
      t('The exact peak at 15 mm is 40 + 400,000 × 0.015²/8 = 51.25 °C. The nodal values are exact for this quadratic, but neither node lies at the maximum.'),
-     t('Each face removes 400,000 × 0.015 = 6000 W/m². The adjacent secant gives only 4 × 10/0.010 = 4000 W/m². It represents the slope at 5 mm from the face. Adding the generation in that outer half-cell recovers the surface flux.')]),
+     t('Each face removes 400,000 × 0.015 = 6000 W/m². The adjacent secant gives only 4 × 10/0.010 = 4000 W/m². It represents the slope at 5 mm from the face. The missing generation per unit area is 400,000 × 0.005 = 2,000 W/m² in the outer half-cell. Adding it to 4,000 W/m² recovers the surface flux of 6,000 W/m².')]),
   readings:[reading("MIT Unified Engineering · 18.1 Temperature Distributions in the Presence of Heat Sources","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node127.html",'Use curvature and symmetry to check an internal heat-source solution.'),reading("MIT Unified Engineering · 16.2 Introduction to Conduction","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node116.html",'Track which direction the conductive rate takes at each face.')]
 } satisfies Week

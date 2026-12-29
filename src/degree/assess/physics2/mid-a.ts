@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Write the field of a slice with charge λ dx. Every slice has the same direction at the observation point.',
       solution:[
+        {text:'Cut a small length dx from the charged rod. The field is evaluated at zero, so the vector from this slice to the observation point is −x along the axis.',math:String.raw`dq=\lambda\,dx,\qquad d\mathbf E=k\,dq\,\frac{-x\hat{\mathbf x}}{x^3}`},
         {text:'Field from a positive slice at x points toward negative x at the origin. Its contribution falls as the inverse square of its distance.',math:String.raw`E_x=-k\lambda\int_{0.10}^{0.40}\frac{dx}{x^2}`},
         {text:'The charge density is 2.0 × 10⁻⁹ C/m. Evaluate the inverse-distance difference.',math:String.raw`E_x=-18(1/0.10-1/0.40)=-135\ \mathrm{V/m}`},
       ],
@@ -78,6 +79,7 @@ export default {
       hint:'The current through area A is n q A times signed drift speed. Use square meters with number density per cubic meter.',
       solution:[
         {text:'The ribbon area is 1.00 mm². In SI its current density is positive.',math:String.raw`J_x=1.6/(10^{-6})=1.60(10^6)\ \mathrm{A/m^2}`},
+        {text:'A signed drift distance vₓ dt sweeps volume A vₓ dt. Multiply by carrier number density and signed charge to get the conventional charge crossing the section.',math:String.raw`I\,dt=nqA v_{d,x}\,dt,\qquad J_x=nqv_{d,x}`},
         {text:'Divide current density by the signed mobile charge density.',math:String.raw`v_{d,x}=\frac{1.60(10^6)}{5.0(10^{28})(-1.60)(10^{-19})}=-0.000200\ \mathrm{m/s}=-0.200\ \mathrm{mm/s}`},
       ],
       check:'The product n q v is positive and reproduces the current density. This slow drift is distinct from the propagation speed of a changing signal.',

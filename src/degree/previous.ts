@@ -1,4 +1,5 @@
 import type {Entry} from '../core/records'
+import {practiceEntry} from './first'
 import type {Work} from './mark'
 import type {Vault} from '../core/vault'
 
@@ -9,7 +10,7 @@ export type EarlierPrompt={
 }
 export function previous(db:Pick<Vault,'entry'>,slot:string,former?:string[]){
   if(!former)return []
-  return former.map(code=>db.entry<Work>(slot.replace(/[0-9a-f]{12}(?=-q\d+$|$)/,code)))
+  return former.map(code=>practiceEntry(db,slot.replace(/[0-9a-f]{12}(?=-q\d+$|$)/,code)))
     .filter((e):e is Entry<Work>&{value:Work}=>!!e?.value&&!!(e.value.tries||e.value.entry.trim()||e.value.help||e.value.reveal))
     .sort((a,b)=>b.at-a.at)
 }

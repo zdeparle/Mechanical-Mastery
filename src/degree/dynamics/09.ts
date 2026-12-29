@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Transfer a moment to a moving point',steps:[
         {text:'For any point A, use the moment transfer formula with r from A to G. Replace the resultant force by m times the absolute acceleration of G. This first expression does not require A to be fixed in the body.',math:String.raw`\sum\mathbf M_A=I_G\alpha\mathbf k+\mathbf r_{G/A}\times m\mathbf a_G`},
-        {text:'If A is a material point in the body, the rigid acceleration relation separates its translation, angular acceleration and a centripetal term. Taking the moment about A removes the parallel centripetal term. The angular acceleration term combines with I_G by the parallel-axis theorem.',math:String.raw`\sum M_A=I_A\alpha+(\mathbf r_{G/A}\times m\mathbf a_A)_z`},
+        {text:'If A is a material point in the body, the rigid acceleration relation separates its translation, angular acceleration and a centripetal term. Taking the moment about A removes the parallel centripetal term. The moment of the tangential term is m|r|²α, since its acceleration is perpendicular to the arm. Adding this term to I_G α gives I_A α by the parallel-axis theorem.',math:String.raw`\sum M_A=I_A\alpha+(\mathbf r_{G/A}\times m\mathbf a_A)_z`},
         {text:'A stationary pivot makes the added term zero. A translating pivot moving at constant velocity also has zero acceleration. An instantaneous center of zero velocity can still have acceleration transverse to r and require the extra term.'},
       ]},
     {title:'Close the reaction equations',steps:[
@@ -28,7 +28,7 @@ export default {
       steps:[
         {text:'Take counterclockwise positive. Gravity supplies −mgL/2 about the pin. With end inertia mL²/3, the initial angular acceleration is −3g/(2L) = −18.39 rad/s².'},
         {text:'The center has zero centripetal acceleration at release. Its vertical acceleration is −3g/4. The horizontal reaction vanishes.'},
-        {text:'The vertical pin force is m(g − 3g/4) = 7.36 N upward. The rest of the weight produces the downward acceleration of the center.'},
+        {text:'The vertical pin force is m(g − 3g/4) = 7.36 N upward. The difference between weight and pin force is 3mg/4 downward, equal to the required mass times center acceleration.'},
       ],check:'Static vertical equilibrium would predict the full weight at the pin. That would suppress the actual release acceleration.'},
     {title:'Drive an eccentric rotor at constant speed',prompt:'A 4 kg rotor turns at a steady 20 rad/s about a fixed horizontal shaft. In the vertical plane its mass center is instantaneously 30 mm to the right of the shaft. Neglect losses and use g = 9.81 m/s². Find the shaft force and the applied torque for steady speed.',
       steps:[
@@ -58,7 +58,7 @@ export default {
         {text:'Acceleration at A lies along AG.',feedback:'The cross product of the offset with the pivot acceleration then vanishes.'},
       ],prompt:'A rigid planar link is attached at A to a moving carriage. Its mass center G is distinct from A and Iₐ is the mass moment about the normal axis through A. Which condition guarantees that the external moment about A equals Iₐα?',hint:'Inspect the direction of the extra moment in the moving-point equation.',
       solution:[
-        {text:'The correction is the moment of m times the pivot acceleration about the offset to G.'},
+        {text:'The correction is the cross product of the offset from A to G with m times the acceleration of A. It vanishes whenever that acceleration is zero.'},
         {text:'A parallel or antiparallel acceleration makes that correction zero.'},
       ],check:'A stationary pivot is an important special case because its acceleration is zero.'},
     {kind:'number',label:'Required moment',unit:'N·m',value:-0.9,abs:0.005,slips:[
@@ -75,7 +75,7 @@ export default {
         {text:'The center offset from A is (0.25981, 0.15000) m. Add the base acceleration, α times the rotated offset and −9 times the offset. The result is (−0.93827, −0.31077) m/s².'},
         {text:'Force balance gives a pin force on the arm of (−5.63, +57.00) N. Its opposite acts on the carriage. The motor housing also receives a reaction couple.'},
         {text:'The end inertia is 0.72 kg·m². About A the net moment is 0.72(4) − 0.15(6)(2) = 1.08 N·m. Gravity contributes −15.292 N·m, so motor torque is +16.372 N·m.'},
-        {text:'About G the pin moment is about −15.652 N·m. Adding the motor torque gives 0.720 N·m, equal to 0.18(4). Omitting the pivot correction would overpredict torque by 1.80 N·m.'},
+        {text:'The vector from G to the pin is (−0.25981, −0.15000) m. Its cross product with the pin force gives (−0.25981)(57.00) − (−0.15)(−5.63) ≈ −15.65 N·m, or −15.652 N·m before rounding the inputs. Adding the motor torque gives 0.720 N·m, equal to 0.18(4). Omitting the pivot correction would overpredict torque by 1.80 N·m.'},
       ]},
   readings:[
     {title:'MIT 2.003SC, equations for rigid-body rotation',url:'https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/finding-equations-of-motion-for-rigid-body-rotation/',lookFor:'Identify which point is fixed when reducing the moment balance to inertia times angular acceleration.'},

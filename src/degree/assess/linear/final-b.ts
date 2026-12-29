@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'A three-channel reading b = (4, 3, −1) is known to violate two exact sum constraints. Find the least Euclidean change to the full reading that puts it on both constraints. You may adjust all three entries.',
+      prompt:'A three-channel reading b = (4, 3, −1) must be corrected to satisfy two exact sum constraints. Find the minimum Euclidean norm of the correction. You may adjust all three entries.',
       math:String.raw`x+y=1,\qquad y+z=2`,
       label:'Smallest change magnitude', unit:'', value:Math.sqrt(24), abs:0.005,
       slips:[
@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Describe the intersection as an affine line parameterized by y. Minimize the squared distance to b along that line.',
       solution:[
+        {text:'The first sum is 7 instead of 1. The second is already 2, so every change in y must be offset by an opposite change in z. Projecting onto the first plane alone could spoil that second reading.',math:String.raw`\Delta x+\Delta y=-6,\qquad\Delta y+\Delta z=0`},
         {text:'Set y = t. Then x = 1 − t and z = 2 − t. Form the squared change from the reading.',math:String.raw`D^2=(-3-t)^2+(t-3)^2+(3-t)^2=3(t-1)^2+24`},
         {text:'The closest feasible point is (0, 1, 1).',math:String.raw`D_{\min}=\sqrt{24}\approx4.899`},
       ],
@@ -99,6 +100,7 @@ export default {
       ],
       hint:'Eliminate one coordinate and keep the two identical cross terms from the symmetric stiffness.',
       solution:[
+        {text:'The coupling appears in both symmetric off-diagonal entries when the quadratic form is expanded. The sum constraint then leaves one free coordinate. Minimizing twice the energy gives the same minimizing displacement.',math:String.raw`2U=x(5x+y)+y(x+3y),\quad y=6-x`},
         {text:'Replace y by 6 − x in the doubled energy.',math:String.raw`2U=5x^2+2x(6-x)+3(6-x)^2=6(x-2)^2+84`},
         {text:'The square is nonnegative and vanishes at x = 2, y = 4.',math:String.raw`U_{\min}=42\ \mathrm{N\,mm}`},
       ],
@@ -265,6 +267,7 @@ export default {
       hint:'Use the binomial expansion of (I + N)⁸. Identify which powers survive before multiplying by the initial state.',
       solution:[
         {text:'Because the cube of N vanishes, only the first three binomial terms remain.',math:String.raw`A^8=I+8N+28N^2`},
+        {text:'One application of N moves a component one place to the left and halves it. Two applications carry the third entry to the first. The coefficient 28 counts the ways to choose those two steps out of eight.',math:String.raw`Nx_0=(1,0.5,0)^T,\quad N^2x_0=(0.25,0,0)^T,\quad\binom82=28`},
         {text:'The first entries of Nx₀ and N²x₀ are 1 and 0.25 respectively.',math:String.raw`(x_8)_1=1+8(1)+28(0.25)=16`},
       ],
       check:'At update j the second coordinate is 2 + j/2. Summing half of that value for j = 0 through 7 adds 15 to the initial first coordinate.',
@@ -281,6 +284,7 @@ export default {
       hint:'Find three coefficients whose weighted sum of the given basis vectors is the requested input. The same coefficients combine the reported measurements.',
       solution:[
         {text:'Write the input as a multiple of each of the three supplied vectors. Solving the coordinate equations gives the coefficients.',math:String.raw`a+c=2,\quad a+b=3,\quad b+c=4\quad\Rightarrow\quad (a,b,c)=(0.5,2.5,1.5)`},
+        {text:'To isolate a, add the first two coordinate equations and subtract the third. Recover b and c by subtraction. These are coefficients for the supplied vectors, so use them on their reported measurements.',math:String.raw`2a=2+3-4,\quad b=3-a,\quad c=2-a`},
         {text:'The given measurement values are the weights in this basis.',math:String.raw`g(2,3,4)=5(0.5)+2(2.5)+7(1.5)=18`},
       ],
       check:'In standard coordinates g(x, y, z) = 5x + 2z. It reproduces all three basis values and the requested output.',
@@ -314,13 +318,14 @@ export default {
       hint:'Find the two eigenvalues of the Gram matrix. Translate them into singular values before bounding the inverse gain.',
       solution:[
         {text:'The sum and difference vectors diagonalize the Gram matrix.',math:String.raw`\lambda_1=13+5=18,\quad\lambda_2=13-5=8,\quad \sigma_{\min}=\sqrt8`},
+        {text:'A unit input along a right singular direction creates output of length σ. The pseudoinverse reverses that mapping. Along the weakest observed direction even a small output disturbance has a large inverse gain.',math:String.raw`Av_i=\sigma_i u_i,\qquad A^+u_i=v_i/\sigma_i`},
         {text:'The largest gain of the pseudoinverse is the reciprocal of the least positive singular value. A disturbance along its paired left singular vector attains the bound.',math:String.raw`\max\|\Delta x\|=0.120/\sqrt8\approx0.042426`},
       ],
       check:'Any component perpendicular to the column space produces zero reconstructed change. Concentrating the full disturbance along the weak channel is feasible under the stated norm bound.',
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A free planar joint is tied to three fixed anchors by small-displacement axial springs. The rows of C convert a joint displacement q in millimeters into signed extensions. The diagonal entries of D are positive spring stiffnesses in N/mm. Find the signed external force in x required to hold the prescribed displacement in static equilibrium. There are no other forces at the joint.',
+      prompt:'A free planar joint is tied to three fixed anchors by small-displacement axial springs. The rows of C convert a joint displacement q in millimeters into signed extensions. The diagonal entries of D are positive spring stiffnesses in N/mm. Find the signed external force in x required to hold the prescribed displacement in static equilibrium. The springs are unstressed at q = 0. There are no other forces at the joint.',
       math:String.raw`C=\begin{bmatrix}1&0\\-0.6&0.8\\0&1\end{bmatrix},\quad D=\operatorname{diag}(400,500,600),\quad q=\begin{bmatrix}0.10\\-0.10\end{bmatrix}`,
       label:'Required external x force', unit:'N', value:82, abs:0.09,
       slips:[
@@ -330,6 +335,7 @@ export default {
       hint:'Map joint motion to extensions first, then to axial forces. The transpose maps those forces back to the joint coordinates.',
       solution:[
         {text:'Form the three signed extensions and the corresponding member demands.',math:String.raw`e=Cq=(0.10,-0.14,-0.10)^T\ \mathrm{mm},\qquad De=(40,-70,-60)^T\ \mathrm N`},
+        {text:'Try an infinitesimal motion in x. Its spring extensions are the first column of C times that motion. The external holding force must supply the corresponding increase of stored energy.',math:String.raw`f^T\delta q=(De)^TC\,\delta q\quad\Rightarrow\quad f=C^TDe`},
         {text:'The external holding force follows from virtual work. Its x component receives a contribution from each row with a nonzero x coefficient.',math:String.raw`f=C^TDe,\qquad f_x=40+(-0.6)(-70)=+82\ \mathrm N`},
       ],
       check:'The y force is −116 N. Half of fᵀq is 9.9 N·mm, which equals the sum of the three elastic energies.',

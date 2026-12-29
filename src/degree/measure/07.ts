@@ -91,11 +91,11 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
           text: 'The transform period is 600/2400 = 0.25 s and the spacing is 4 Hz. The 92 Hz tone completes 23 cycles in that period, placing it at bin 23.',
         },
         {
-          text: 'Padding produces a 1 Hz grid, moving the sampled frequency label to bin 92. Only 0.25 s of underlying data was observed.',
+          text: 'Padding produces a 1 Hz grid, moving the sampled frequency label to bin 92. The original transform period remains 0.25 s. The actual first-to-last sample span is 599/2400 ≈ 0.24958 s.',
         },
       ],
       check:
-        'Two tones separated by 1 Hz accumulate only one quarter-cycle of relative phase over the actual record. The new grid alone cannot guarantee separation.',
+        'Two tones separated by 1 Hz accumulate only one quarter-cycle of relative phase over the original transform period. The new grid alone cannot guarantee separation.',
     },
     {
       title: 'Recover the missing factor of two',
@@ -182,7 +182,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
         },
       ],
       prompt:
-        'At a coherent, isolated interior bin the unscaled transform magnitude is 80 m/s². The window weights sum to 256. Find peak sinusoidal acceleration.',
+        'A real sinusoid at an isolated interior frequency bin has unscaled transform magnitude 80 m/s². It is coherent with the record. The window weights sum to 256, and the negative-frequency image contributes zero at this bin. Find peak sinusoidal acceleration.',
       hint: 'Combine the equal amplitudes at the two conjugate bins.',
       solution: [{ text: 'The peak is 2·80/256 = 0.625 m/s².' }],
       check: 'Each of the two exponentials contributes half the recovered peak.',
@@ -237,7 +237,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
   assignment: {
     title: 'Reconcile two vibration spectra',
     brief:
-      'Generate a paper record xₙ = 1.5cos(2π·10n/128) + 0.4cos(2π·17n/128) in m/s² for n = 0 through 127. The rate is 1024 samples per second. Use first a rectangular and then a periodic Hann window. Neither channel has a bias or noise floor.',
+      'Generate a paper record xₙ = 1.5cos(2π·10n/128) + 0.4cos(2π·17n/128) in m/s² for n = 0 through 127. The rate is 1024 samples per second. Use first a rectangular and then a periodic Hann window. The two tones occupy one channel. Assume no bias or noise.',
     deliverables: [
       'Determine the frequency, unscaled coefficient magnitude and reconstructed peak for each tone under both windows.',
       'Obtain the one-sided Hann density at the central bin and two neighboring bins for each tone. Sum with the bin width to estimate total RMS.',
@@ -248,7 +248,7 @@ print(round(sum(w)/n, 3), round(sum(x*x for x in w), 3))`,
         text: 'The grid is 8 Hz. The tones are 80 and 136 Hz. The rectangular magnitudes are 96 and 25.6 with weight sum 128. The periodic Hann magnitudes are 48 and 12.8 with weight sum 64. Both recover peaks 1.5 and 0.4 m/s².',
       },
       {
-        text: 'Multiplying by the periodic Hann shifts a scaled copy to each adjacent bin with half the central magnitude. With squared-weight sum 48, the central densities are 0.09375 and about 0.006667 in (m/s²)²/Hz. Each adjacent density is one quarter of its corresponding center.',
+        text: 'Write the periodic Hann as ½ minus two complex exponentials at ±1 bin, each with coefficient ¼. Multiplication gives ½ of the rectangular coefficient at its original bin and −¼ of that coefficient at each adjacent bin. The tones here are far enough apart that these copies do not overlap. With squared-weight sum 48, the central densities are 0.09375 and about 0.006667 in (m/s²)²/Hz. Each adjacent density is one quarter of its corresponding center.',
       },
       {
         text: 'Multiply the total across the six bins by 8 Hz. The mean square is 1.205 (m/s²)² and RMS is about 1.098 m/s², agreeing with the time record. The original tones are coherent and well separated. A half-bin shift spreads the second line beyond three bins, so use a wider integration and check against weighted time-domain energy.',

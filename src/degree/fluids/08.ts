@@ -9,11 +9,11 @@ export default {
   sections:[
     s('Identify the terms before canceling any',
       t('For an incompressible Newtonian liquid of constant density and viscosity, a pressure gradient, viscous forces and gravity together determine the local acceleration. The momentum equation is coupled to zero velocity divergence.',String.raw`\rho\left(\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u\right)=-\nabla p+\mu\nabla^2\mathbf u+\rho\mathbf g,\qquad \nabla\cdot\mathbf u=0`),
-      t('Each term in the momentum equation has units of force per volume. A negative streamwise pressure gradient drives positive flow. Curvature of the velocity profile supplies the compensating viscous term in a fully developed straight passage.'),
+      t('Each term in the momentum equation has units of force per volume. A negative streamwise pressure gradient supplies a positive force per volume along the chosen axis. A moving wall or gravity can still drive the actual flow the other way. Curvature of the velocity profile supplies the compensating viscous term in a fully developed straight passage.'),
       t('Steady removes the local time derivative. Fully developed unidirectional motion removes streamwise changes in velocity and all transverse velocities. Those additional facts make the convective term vanish. A developing inlet still has convective acceleration.')),
     s('Solve between two plates',
       t('Let x run horizontally along the flow and y from a fixed lower plate to a top plate moving at U. The gap is h. For steady fully developed flow with uniform driving gradient G = −dp/dx, the streamwise equation becomes μu″ = −G.'),
-      t('Integrate twice. No slip imposes u(0) = 0 and u(h) = U, fixing the two constants. The result adds a linear wall-driven profile to a pressure-driven parabola.',String.raw`u(y)=U\frac{y}{h}+\frac{G}{2\mu}y(h-y),\qquad \bar u=\frac{U}{2}+\frac{Gh^2}{12\mu}`),
+      t('Integrate twice to get u(y) = −Gy²/(2μ) + ay + b. No slip at y = 0 gives b = 0. At y = h, setting u = U gives a = U/h + Gh/(2μ). The result adds a linear wall-driven profile to a pressure-driven parabola.',String.raw`u(y)=U\frac{y}{h}+\frac{G}{2\mu}y(h-y),\qquad \bar u=\frac{U}{2}+\frac{Gh^2}{12\mu}`),
       t('An adverse gradient can produce reverse flow near one wall even while the moving plate carries liquid forward. A zero cross-sectional mean does not imply zero shear or zero local speed.')),
     s('Change the shape to a circular pipe',
       t('In a horizontal circular pipe the radial viscous term includes a radius factor. For steady axisymmetric fully developed laminar flow, integrate once and require finite velocity at the axis. A term proportional to ln r would violate that requirement.',String.raw`\frac{1}{r}\frac{d}{dr}\left(r\frac{du}{dr}\right)=-\frac{G}{\mu},\qquad u(r)=\frac{G}{4\mu}(R^2-r^2)`),
@@ -25,7 +25,7 @@ export default {
       t('The mean is 1800 × 0.002²/(12 × 0.020) = 0.030 m/s.'),
       t('At the midpoint the parabola gives 1800 × 0.002²/(8 × 0.020) = 0.045 m/s.')],
       'The plane profile has peak-to-mean ratio 1.5. A circular tube gives 2.'),
-    ex('Find the wall traction','A 10 mm diameter tube loses 6 kPa over 3 m. Find the fully developed wall stress magnitude.',[
+    ex('Find the wall traction','A horizontal circular tube of diameter 10 mm loses 6 kPa over 3 m in steady flow. Find the fully developed wall stress magnitude.',[
       t('Pressure force over length L equals wall shear acting over perimeter times length. Divide the circular end area by its perimeter to obtain D/4.'),
       t('Wall stress is 6000 × 0.010/(4 × 3) = 5.0 Pa.')],
       'The fluid exerts downstream traction on the stationary wall.'),
@@ -35,7 +35,7 @@ export default {
       'The tube spans 250 diameters. The calculation excludes any additional entrance or fitting losses.')
   ],
   practice:[
-    num('The upper plate moves at 1.2 m/s over a fixed lower plate, with steady fully developed Newtonian flow and no pressure gradient. Find the mean speed.','Mean speed','m/s',.6,.001,'Average the two ends of a linear profile.',[
+    num('A horizontal upper plate moves at 1.2 m/s over a fixed parallel lower plate. Assume steady fully developed laminar Newtonian flow, no slip and no streamwise pressure gradient or body force. Find the mean speed.','Mean speed','m/s',.6,.001,'Average the two ends of a linear profile.',[
       t('No slip fixes the endpoints at 0 and 1.2 m/s. The mean is 0.60 m/s.')],
       'The speed at half the gap is also 0.60 m/s.'),
     num('A horizontal circular tube of diameter 8 mm loses 4 kPa over 4 m of fully developed flow. Find the wall shear stress magnitude.','Wall stress','Pa',2,.001,'Divide the pressure force by the wetted wall area.',[
@@ -49,10 +49,10 @@ export default {
       t('Pressure drop scales as 1/R⁴. The multiplier is 16, so the new drop is 60 kPa.')],
       'At fixed flow the smaller area also quadruples mean speed.',[[15,'That scaling follows the area change alone. The shear gradient changes as well.']])
   ],
-  assignment:assignment('Find a blocked-flow condition','A horizontal slider moves at 0.60 m/s over a fixed surface with a 1.0 mm gap filled by a Newtonian liquid of viscosity 0.050 Pa·s. The gap is wide compared with its height. An adverse constant pressure gradient creates zero net flow. Assume steady developed motion and no slip.',
+  assignment:assignment('Find a blocked-flow condition','A horizontal slider moves at 0.60 m/s over a fixed surface with a 1.0 mm gap filled by a Newtonian liquid of viscosity 0.050 Pa·s. The gap is wide compared with its height. An adverse constant pressure gradient creates zero net flow. Take x along the plate velocity and y upward from the fixed surface. Assume steady developed motion and no slip.',
     ['Find the signed dp/dx for zero mean flow.','Express u/U in terms of s = y/h. Locate the interior zero and identify the reverse-flow region.','Find the most negative velocity. Explain why the top drive can still consume power.'],
     [t('Setting U/2 + Gh²/(12μ) = 0 gives G = −6μU/h². Thus dp/dx is +180,000 Pa/m, a rise in the direction of motion.'),
      t('Substitution gives u/U = s − 3s(1 − s) = 3s² − 2s. The interior zero is s = 2/3. The fluid travels backward between the stationary wall and this zero.'),
-     t('The minimum occurs at s = 1/3, where u/U = −1/3 and u = −0.20 m/s. The top gradient is 4U/h, so the drive works against a resisting fluid traction even with zero volume flow.')]),
+     t('The minimum occurs at s = 1/3, where u/U = −1/3 and u = −0.20 m/s. The top gradient is 4U/h, giving resisting traction of magnitude 4μU/h = 120 Pa. The drive supplies 120 × 0.60 = 72 W/m². The pressure field supplies no net power because the volume flow is zero.')]),
   readings:[reading("MIT 8.09 · Fluid mechanics","https://live.ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/3bfed6897483f5c55bf615ed583af603_MIT8_09F14_Chapter_6.pdf",'Match each term of the continuum momentum equation to a force or acceleration.'),reading("MIT 2.25 · Couette and Poiseuille flows","https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/1a114d602956fa0dd328155f9b45f93d_MIT2_25F13_Couet_and_Pois.pdf",'Check the boundary conditions for pressure-driven and wall-driven profiles.'),reading("Purdue ME 309 · Pipe Flows · Introduction","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Introduction_Reading.pdf",'Identify the part of a pipe for which a fully developed profile is defensible.')]
 } satisfies Week

@@ -15,7 +15,7 @@ export default {
     {title:'Keep value, validity and time separate',steps:[
         {text:'Define an observation as valid only when both channels are fresh, use a coherent reference and carry no relevant diagnostic fault. An invalid reading cannot be substituted with zero residual. Mark the comparison unavailable and follow a separate validity response.'},
         {text:'For a supplied simulation, require three consecutive valid residuals strictly above a threshold in magnitude to latch a mismatch. An in-band sample resets the run count. A missing sample interrupts the run and raises a data-quality flag. Keep both the first threshold crossing and the later confirmation time.'},
-        {text:'With sample period T and a persistent excursion that begins at arbitrary phase, three consecutive samples can take up to 3T before confirmation. Extra processing and communication delays remain. A shorter excursion may never be confirmed.'},
+        {text:'With period T and uninterrupted valid sampling, a persistent excursion beginning at arbitrary phase can take up to 3T to confirm. Repeated gaps can postpone confirmation indefinitely even while a separate data-quality flag is active. Extra processing and communication delays remain. A shorter excursion may never be confirmed.'},
       ]},
     {title:'Ask what each monitor can miss',steps:[
         {text:'A watchdog timer can detect missing service by a software task. If an unrelated periodic interrupt keeps servicing it while the control state stops changing, the watchdog may stay quiet. A progress check should refer to a completed valid sequence of operations.'},
@@ -64,7 +64,7 @@ print(bad, latch)`,output:'3 6',explain:'The missing sample flags a data problem
         {text:'A separate reference artifact tied directly to the camera can expose this failure. Include such a check in a separate acceptance trial.'},
       ],check:'Injecting an equal simulated bias into both channels should preserve the residual while changing each coordinate.'},
     {kind:'number',label:'Confirmation time',unit:'ms',value:10,abs:0.01,slips:[
-        {value:6,feedback:'Counting equality as a violation would change the stated rule.'},
+        {value:6,feedback:'At 6 ms the new run contains just one violation. The earlier 20 μm observation reset it. A latch needs two more consecutive violations.'},
       ],prompt:'At times 0, 2, 4, 6, 8 and 10 ms, valid residual magnitudes are 20, 21, 20, 22, 24 and 23 μm. The latch requires three consecutive magnitudes strictly greater than 20 μm. At which time is the latch first set?',hint:'Equality resets this specified run because the comparison is strict.',
       solution:[
         {text:'The 21 μm observation at 2 ms is followed by equality at 4 ms, which clears the run.'},
@@ -83,7 +83,7 @@ print(bad, latch)`,output:'3 6',explain:'The missing sample flags a data problem
     review:[
         {text:'The first four thresholds are 20, 35, 40 and 35 μm. None is exceeded. At 3 ms the residual equals the threshold exactly.'},
         {text:'Missing data at 4 ms raises its own event. Each subsequent threshold is 20 μm. The residuals at 5, 6 and 7 ms confirm a mismatch at 7 ms.'},
-        {text:'The stationary repeat has threshold 15 μm and confirms again on its third sample. This challenges a pure skew explanation.'},
+        {text:'Start the separate stationary replay with a cleared latch and run count. Its zero-skew threshold is 15 μm. All three residuals exceed it, so the third confirms a new mismatch. This challenges a pure skew explanation.'},
         {text:'A sensor zero shift and a physical displacement between the two reference points could both persist at rest. Compare with an independent fixture reference and inject separate timing and offset errors to verify the diagnostic responses.'},
       ]},
   readings:[

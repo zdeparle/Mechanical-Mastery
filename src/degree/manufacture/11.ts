@@ -9,8 +9,8 @@ export default {
   sections:[
     {title:'Locate a body before trying to hold it',steps:[
         {text:'A rigid body in space has three independent translations and three rotations. For a maintained, frictionless point contact, the small displacement normal to its support is zero. A normal n at position r turns a translation u and rotation vector ω into one scalar constraint.',math:String.raw`\mathbf n\cdot(\mathbf u+\boldsymbol\omega\times\mathbf r)=0`},
-        {text:'Three noncollinear pads under a planar base can locate height, pitch and roll. Two spaced locators on a perpendicular side can locate lateral position and yaw. A final stop locates travel along that side. This is a 3-2-1 arrangement.'},
-        {text:'Clamping should maintain seating as service forces change. Point contacts can push but cannot pull. The constraint count assumes contact stays closed. Six poorly placed contacts can leave a free rotation, while excess contacts can force a warped surface into a misleading shape.'},
+        {text:'Three noncollinear pads under a planar base can locate height, pitch and roll. Put two locators along the perpendicular side, separated along the line where that side meets the base. Their average displacement locates the side at the midpoint and their difference detects yaw. Two contacts one above the other at the same station would miss yaw. A final stop locates travel along that side. This is a 3-2-1 arrangement.'},
+        {text:'Clamping should maintain seating as service forces change. Point contacts can push but cannot pull. The constraint count assumes contact stays closed. In a coordinate check, one row per contact has coefficients n on translation and r × n on rotation. Six independent rows are needed to constrain all six small motions. Six poorly placed contacts can leave a free rotation, while excess contacts can force a warped surface into a misleading shape.'},
       ]},
     {title:'Distinguish repeatability from accuracy',steps:[
         {text:'Measure a stable check artifact with the same setup. A positive average reading error suggests a positive bias, so subtract that estimated bias from a part reading. Check the range of sizes, temperatures and contact forces over which the estimate applies.'},
@@ -24,7 +24,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'The height error becomes a location error',prompt:'A 12 μm contaminant raises one end of an otherwise ideal side reference over a 120 mm locator baseline. In the resulting plane of rotation, a feature is 300 mm from the unchanged pivot. Estimate lateral shift from the small rotation.',
+    {title:'The height error becomes a location error',prompt:'A 12 μm contaminant raises one end of an otherwise ideal side reference over a 120 mm locator baseline. In that plane a feature lies on the line through both locators, 300 mm from the unchanged pivot. Estimate its shift normal to that line under the small rotation.',
       steps:[
         {text:'The 0.012 mm differential displacement divided by 120 mm gives a rotation of about 0.0001 rad.'},
         {text:'At 300 mm that becomes approximately 0.030 mm, or 30 μm. The feature moves farther than the contaminant thickness because it lies beyond the locator pair.'},
@@ -43,7 +43,7 @@ print(x, x-4, x+4)`,output:'25017.0 25013.0 25021.0',explain:'A positive calibra
   practice:[
     {kind:'number',label:'Rotation-induced shift',unit:'μm',value:24,abs:0.01,slips:[
         {value:8,feedback:'Only the displaced locator has that shift. The feature is farther from the pivot.'},
-      ],prompt:'One side locator shifts 8 μm relative to another 100 mm away. Estimate the magnitude of lateral error at a feature 300 mm from the unchanged pivot using small rotation.',hint:'The feature and locator distances form a lever ratio.',
+      ],prompt:'One side locator shifts laterally by 8 μm relative to another 100 mm away. A feature lies on the line through the original locators, 300 mm from the unchanged pivot. Estimate the magnitude of its lateral error using small rotation.',hint:'The feature and locator distances form a lever ratio.',
       solution:[
         {text:'The locator pair defines an angular change of 0.008 mm divided by 100 mm.'},
         {text:'Multiplying by 300 mm gives 0.024 mm, equal to 24 μm.'},

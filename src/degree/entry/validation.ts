@@ -6,7 +6,9 @@ export function fixedCheck(key:string){
   return part==='answer'||part==='hint'
 }
 export function validCheck(key:string,v:unknown){
-  const part=entryField.exec(key)?.[2]
+  return validResponse(entryField.exec(key)?.[2],v)
+}
+export function validResponse(part:string|undefined,v:unknown){
   if(part==='hint')return v===true
   if(!part||!v||Array.isArray(v)||typeof v!=='object')return false
   const fields=v as Record<string,unknown>

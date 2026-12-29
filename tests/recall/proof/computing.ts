@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:3*20/60+(9-3)*4/60, slip:(9+3)*.5*20/60, pick:0,
+    reason:"At 2 W for 1 s and 4 W for 3 s the sum is 14 J. Equal weights produce 12 J and division by duration changes the dimension."},
+  {answer:Array.from({length:50},(_,i)=>i*2.5).slice(8,25).at(-1)!-8*2.5, slip:Array(50).fill(0).slice(8,25).length*2.5, pick:1,
+    reason:"The three index sequences are [2,3,4], [2,3,4,5] and [1,2,3,4]. Only the middle list matches all required timestamps."},
+  {answer:Math.min(26.064-25.95,26.1-26.064), slip:(26.1-25.95)/2, pick:2,
+    reason:"Both 502 and 504 satisfy the measurement bound. Their different classifications preclude either unconditional verdict."},
+  {answer:[48,-24,12,-6,3,-1.5].findIndex(x=>Math.abs(x)<=1.5), slip:[48,-24].findIndex(x=>x<=1.5), pick:1,
+    reason:"The accepted set is [−0.2,+0.2]. The last value is outside, regardless of update size, and no updates remain."},
+  {answer:(-1.8*2*Math.PI)*1500/60, slip:-1.8*1500/60, pick:2,
+    reason:"Multiplying each finite candidate by zero gives zero. Empty feasibility differs from a valid zero or a clipped result."},
+  {answer:80-(3.3-1.5)/.05, slip:(4.5-3.3)/.05, pick:0,
+    reason:"At the candidate loads 40/3 and 35 N, direct forward evaluation gives 1+3×(40/3)/20=3 and 4−2×15/30=3."},
+  {answer:(.72*1000-5*40)/1000, slip:.72+0*.04, pick:1,
+    reason:"A symmetric trough with midpoint zero gives 4 J, refuting both equality at 8 and a floor of 8. The product of the upper bound and duration is 20 J."},
+  {answer:.015*100/.5, slip:.015/.5, pick:2,
+    reason:"In hundredths of a millimeter the errors are 4, 5, 3 and the limit is 3. Only the last passes."},
+  {answer:-.2+.6*(160/240), slip:.6*160/240, pick:1,
+    reason:"The support equations have determinant x₂−x₁=0 with consistent right side. There is one free reaction parameter."},
+  {answer:Math.ceil(Math.log2(12/.1)), slip:Math.ceil(Math.log2(12/.05)), pick:0,
+    reason:"At 0,4,8 the cubic in the check gives −70,+6,+18. Its three roots disprove the other two claims."},
+  {answer:integral(t=>2-8*t,0,.5)+integral(t=>-2+4*(t-.5),.5,2.5), slip:1.25*((2-2)/2+(-2+6)/2), pick:2,
+    reason:"The single triangle under the polyline has base 5 and height 6. A quadratic through the samples gives another integral, so the exactness claim fails."},
+  {answer:.48-(18-13)/50, slip:(13-10)/50, pick:1,
+    reason:"A constant 5 and a triangular trace 5→7→5 have identical endpoints but different event status. Neither definite claim follows."},
+  {answer:Math.hypot(-3,-1,1,3)/2, slip:(-3-1+1+3)/4, pick:0,
+    reason:"Warming +4 and cooling −4 give zero mean and RMS 4. Alternating +1 and −1 gives RMS 1 at the same mean. No zero correction can remove that distinction."},
+  {answer:[90,90,90,-50,-50,-50,-50,10,10].reduce((s,p)=>s+p,0), slip:290+200, pick:2,
+    reason:"All four extreme import-minus-return values are 11, 15, 15, 19 J. Only the widest interval covers them all."},
+] satisfies Proof[]

@@ -1,0 +1,33 @@
+import type {Proof} from './common'
+import {integral} from './common'
+
+export default [
+  {answer:(-8*2+5*(-1)+3*2)/Math.hypot(2,-1,2), slip:-8*2+5*(-1)+3*2, pick:2,
+    reason:"On the x axis, d=(5,2,1) yields components +5 and −5. Both produce vector (5,0,0) under opposite basis directions."},
+  {answer:Math.hypot(5-1,2-2,-1-7), slip:(25-9)/(6-2), pick:0,
+    reason:"In coordinates aligned to the plane normal the ray has constant nonzero normal coordinate relative to the plane. No parameter solves the intersection equation."},
+  {answer:Math.pow(6,3)/Math.abs(6*(-4)), slip:36/Math.hypot(4,3), pick:1,
+    reason:"For a circle parameterized at angular rates ω and 2ω, the computed curvature is 1/R in both cases and acceleration scales as ω²."},
+  {answer:3*.125*(-.25)/(.125**2+.25**2), slip:3*1*0/(1+0), pick:2,
+    reason:"Paths y=±x² give +1/2 and −1/2 respectively. The axes give zero. No candidate common limit survives."},
+  {answer:((5*.1-6*.2+8*(-.1))/.1), slip:-6*2-8, pick:0,
+    reason:"For a differentiable steady field each contour has zero derivative along its tangent. The stationary derivative vanishes separately."},
+  {answer:225/(1+4), slip:15/Math.sqrt(5), pick:1,
+    reason:"Completing the square gives 5(v−F/5)²+4F²/5. Strict positivity of the square away from v=F/5 excludes both alternatives."},
+  {answer:integral(t=>8+6*t,0,1), slip:integral(u=>8+6*u**2,0,1), pick:2,
+    reason:"Taking unit flux and R=2 gives annulus area 3π and total area 4π. Only the three-quarter fraction fits."},
+  {answer:integral(r=>2*Math.PI*r*(4-r*r),0,2), slip:Math.PI*4*4, pick:0,
+    reason:"The inequality gives a base disk of radius 3. The proposed base areas are 9π, 3π and zero. Only the first agrees."},
+  {answer:7*Math.sqrt((4+9)*(25+1)-(10+3)**2), slip:7*(2-15), pick:1,
+    reason:"For u=2x, v=−2y a unit parameter square maps to sides 0.5 and 0.5 m. The determinant is −4 as required."},
+  {answer:Math.hypot(2,0)**2+3*Math.hypot(-1,1)**2, slip:4+25+3*(1+1+4), pick:2,
+    reason:"The squared norm of a point crossed with the unit axial direction is unchanged by adding any multiple of that direction. Thus the integral is invariant."},
+  {answer:integral(t=>4*(1+t)*t+2*((1+t)**2+12*t*t),0,1), slip:2*2*2, pick:0,
+    reason:"A one-dimensional descent with U(x)=12−12x for 0≤x≤1 gives F=+12. The line-integral theorem establishes the same result for every stated path."},
+  {answer:-3*3*4-2*4*3, slip:3*3*4+2*4*3, pick:1,
+    reason:"At the rightmost point of each circle the retained area points left on the outer boundary and right on the inner. Traversal must go upward on the outer and downward on the inner."},
+  {answer:integral(()=>3*(4-.5),0,2), slip:4*2*3, pick:2,
+    reason:"Each vertical stream tube crosses the projected footprint once. No tube is added or lost by changing the planar slope."},
+  {answer:integral(()=>.8,0,15)-(-3), slip:15*.8-3, pick:0,
+    reason:"A constant upward vector on a rectangular box gives zero flux on four vertical walls, net negative on five faces, and no net flux overall. Both pointwise alternatives fail."},
+] satisfies Proof[]

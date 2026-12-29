@@ -47,6 +47,7 @@ export default {
       ],
       hint:'Shift current by Vc/R to get an ordinary homogeneous exponential before imposing the zero-current endpoint.',
       solution:[
+        {text:'A constant voltage term prevents direct exponential decay to zero. Shift current by a constant that absorbs that voltage into the resistance term. Use this equation only until the first zero.',math:String.raw`j=i+V_c/R,\qquad L\dot j=-Rj`},
         {text:'The shifted current decays with time constant L/R = 4.0 ms.',math:String.raw`i(t)+V_c/R=(I_0+V_c/R)e^{-Rt/L}`},
         {text:'At the specified time the current is zero. Isolate the clamp magnitude.',math:String.raw`V_c=\frac{RI_0}{e^{Rt/L}-1}=\frac{7.2}{e-1}=4.1902\ \mathrm V`},
       ],
@@ -78,6 +79,7 @@ export default {
       ],
       hint:'Write the output as the open-loop gain times the difference between the input and the fed-back signal.',
       solution:[
+        {text:'A positive finite output requires a small positive difference between the amplifier inputs. Setting them exactly equal would discard the very error the question asks you to retain.',math:String.raw`V_+-V_-=\frac{V_o}{4000}`},
         {text:'The returned voltage is 0.0200 times the output.',math:String.raw`V_o=4000(0.0300-0.0200 V_o)`},
         {text:'Collect the output terms before dividing.',math:String.raw`81V_o=120\quad\Rightarrow\quad V_o=1.48148\ \mathrm V`},
       ],
@@ -175,6 +177,7 @@ export default {
       ],
       hint:'Compute the offset fraction of converter span at both excitations. The slope in span fraction per newton is independent of excitation.',
       solution:[
+        {text:'Divide the whole amplifier output by excitation E. The bridge contribution scales with E before this division. The fixed offset stays in volts and therefore leaves an inverse dependence on E.',math:String.raw`y=\frac{300(0.001)(F/200)E+0.012}{E}`},
         {text:'At zero force the fixed voltage contributes different fractions of converter full scale.',math:String.raw`\Delta y=0.0120/4.00-0.0120/5.00=0.000600`},
         {text:'Each newton changes the normalized output by gain times rated ratio divided by rated force.',math:String.raw`K=300(0.00100)/200=0.00150\ \mathrm{N^{-1}},\quad\Delta\hat F=0.000600/0.00150=+0.400\ \mathrm N`},
       ],
@@ -205,6 +208,7 @@ export default {
       ],
       hint:'Current lag means the impedance angle is positive. Extract its imaginary part before using the inductor law.',
       solution:[
+        {text:'Choose current as the angle reference. Resistor voltage is in phase and inductor voltage is in quadrature. The imaginary part of their vector sum belongs to the inductor.',math:String.raw`Z=\frac{V}{I}=20(\cos30^\circ+j\sin30^\circ)\ \Omega`},
         {text:'The impedance magnitude is 20 Ω. The reactive component is positive because current lags.',math:String.raw`X_L=(10.0/0.50)\sin30^\circ=10.0\ \Omega`},
         {text:'Divide reactance by angular frequency.',math:String.raw`L=X_L/(2\pi f)=10/(400\pi)=7.95775\ \mathrm{mH}`},
       ],
@@ -284,6 +288,7 @@ export default {
       ],
       hint:'Suppress the ideal excitation for the output-resistance calculation. Each midpoint sees its two arms in parallel to the common rail.',
       solution:[
+        {text:'Set the ideal excitation to zero for the output resistance test. The top and bottom nodes now coincide. A test current entering the left midpoint must return through the right pair.',math:String.raw`V_{\rm test}=I_{\rm test}(R_{\rm left}+R_{\rm right})`},
         {text:'The left midpoint sees 150 Ω and the right midpoint 300 Ω. Between midpoints these contributions are in series.',math:String.raw`R_{\rm th}=(300\parallel300)+(600\parallel600)=150+300=450\ \Omega`},
         {text:'The differential input loads the open-circuit signal through this resistance.',math:String.raw`V_{\rm read}=1.80\frac{4050}{4050+450}=1.620\ \mathrm{mV}`},
       ],

@@ -28,7 +28,7 @@ export default {
     {title:'Center a gap before tightening tolerances',prompt:'An assembly gap must stay between 0.10 and 0.40 mm. Its nominal value is 0.30 mm with independent bounded contributions of ±0.06, ±0.04 and ±0.03 mm at unit sensitivity. Can a nominal adjustment alone meet the specification?',
       steps:[
         {text:'The maximum stack half-width is 0.13 mm. Present bounds are 0.17 to 0.43 mm. Only the high end fails.'},
-        {text:'The allowed midpoint is 0.25 mm. Decreasing nominal gap by 0.05 mm centers the interval.'},
+        {text:'To hold the entire interval, nominal gap must be at least 0.10 + 0.13 = 0.23 mm and at most 0.40 − 0.13 = 0.27 mm. Choosing 0.25 mm centers it with a 0.05 mm reduction.'},
         {text:'The resulting bounds are 0.12 to 0.38 mm. Both sides have 0.02 mm reserve.'},
       ],check:'The 0.26 mm stack width is narrower than the 0.30 mm permitted range. If it were wider, no simple shift could solve the problem.'},
     {title:'Test a statistical claim',prompt:'Two independent spacer thicknesses are subtracted from a housing depth. Their standard deviations are 0.012 and 0.016 mm. Depth standard deviation is 0.015 mm and depth is independent of both spacers. Find gap standard deviation and the effect of a fixed +0.04 mm depth bias.',
@@ -71,10 +71,10 @@ export default {
       ],check:'At the bound, 0.050 + 2(0.035) = 0.120 mm, reaching both output limits.'},
   ],
   assignment:{title:'Allocate precision to a serviceable cartridge',brief:'A cartridge needs an operating axial gap from 0.15 to 0.35 mm after any permitted replacement. At assembly the nominal gap is 0.28 mm. Three unit-sensitivity dimensions have independent bounds ±0.060, ±0.035 and ±0.025 mm. Operating growth closes the gap by 0.010 to 0.050 mm. Option A halves the first half-width for two cost points, B reduces the second to 0.010 mm for one point and C reduces the third to 0.005 mm for two points. Options may be combined. Nominal geometry stays fixed.',
-    deliverables:['Compute the baseline gap and remaining assembly tolerance budget after growth.','Choose the least-cost option set satisfying arbitrary interchangeability. Show why cheaper combinations fail.','A production check reads an assembled cold gap with bounded error ±0.008 mm. Determine which readings guarantee the operating limits and explain why a check on one cartridge does not cover later replacements.'],
+    deliverables:['Calculate the cold and operating gap intervals and the assembly half-width allowed after accounting for operating growth.','Choose the least-cost option set satisfying arbitrary interchangeability. Show why cheaper combinations fail.','A production check reads an assembled cold gap with bounded error ±0.008 mm. Determine which readings guarantee the operating limits and explain why a check on one cartridge does not cover later replacements.'],
     review:[
-        {text:'Growth is centered at 0.030 mm with a ±0.020 mm range. Operating gap is centered at 0.25 mm. The initial half-width is 0.140 mm, giving 0.110 to 0.390 mm. The dimensional budget is 0.080 mm.'},
-        {text:'At least 0.040 mm must be removed from the dimensional stack. No individual option removes enough. A and B remove 0.055 mm, while B and C remove 0.045 mm. Both cost three points and meet the requirement.'},
+        {text:'Growth is centered at 0.030 mm with a ±0.020 mm range. Operating gap is centered at 0.25 mm. The cold dimensional half-width is 0.060 + 0.035 + 0.025 = 0.120 mm, giving 0.160 to 0.400 mm. Subtract the greatest closure from the smallest cold gap and the least closure from the largest. Operating bounds are 0.110 to 0.390 mm. The dimensional budget is 0.080 mm.'},
+        {text:'At least 0.040 mm must be removed from the dimensional stack. No individual option removes enough. A and B remove 0.055 mm, while B and C remove 0.045 mm. Both cost three points and meet the requirement. At two points or less the available packages are A, B or C alone, or no change. Their largest reduction is only 0.030 mm.'},
         {text:'The true cold gap must be at least 0.200 and at most 0.360 mm to survive every allowed growth. A reading from 0.208 to 0.352 mm places the entire measurement interval inside those bounds.'},
         {text:'The two least-cost packages reserve 0.015 and 0.005 mm respectively at either operating limit. A post-assembly reading describes only the installed parts. Interchangeability needs control of the replacement dimensions too.'},
       ]},

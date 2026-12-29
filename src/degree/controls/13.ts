@@ -32,7 +32,7 @@ export default {
           math: String.raw`Y=TR+PS D_i+S D_o-TN`,
         },
         {
-          text: 'For actuator effort substitute the output back into the controller law. A high-frequency sensor perturbation can produce a large actuator command even when the physical output barely moves.',
+          text: 'For actuator effort substitute the output back into the controller law. The reference term becomes C(1 − T)R = CSR and the input disturbance term becomes −CPS Dᵢ = −T Dᵢ. A high-frequency sensor perturbation can produce a large actuator command even when the physical output barely moves.',
           math: String.raw`U=CS(R-D_o-N)-T D_i`,
         },
       ],
@@ -44,7 +44,7 @@ export default {
           text: 'For |L| much larger than one, |S| is usually small and T approaches one. Slow physical output disturbances are attenuated, while slowly varying sensor error can induce almost equal and opposite true motion. At high frequency, small loop magnitude tends to suppress the output response to sensor noise.',
         },
         {
-          text: 'An important vulnerability occurs where L approaches −1. The small distance |1 + L| makes |S| large. The maximum of |S| over all frequencies is the reciprocal of the minimum distance of the loop trajectory to −1 when this distance is positive.',
+          text: 'An important vulnerability occurs where L approaches −1. The small distance |1 + L| makes |S| large. For example, a real L = −0.9 gives |S| = 10 while L = +0.9 gives about 0.526. The loop magnitudes are identical. The maximum of |S| over all frequencies is the reciprocal of the minimum distance of the loop trajectory to −1 when this distance is positive.',
         },
         {
           text: 'Predict both magnitudes at the complex loop value below. Include the complex phase before taking an absolute value.',
@@ -256,7 +256,7 @@ print(round(abs(S), 4), round(abs(T), 4), round(abs(S+T), 4))`,
         text: 'At zero the three magnitudes are 0.1, 0.9 and 0.09. At 5 rad/s they are about 1.1180, 1.1180 and 1.0062. At 20 rad/s they are about 1.1043, 0.1562 and 0.3123.',
       },
       {
-        text: 'The 20 rad/s sensor tone produces about 0.00312 mm output motion and 5·1.1043·0.020 ≈ 0.1104 N command ripple. Only the position limit passes. The uncertainty product already exceeds one at 5 rad/s, so the sufficient stability condition fails.',
+        text: 'The 20 rad/s sensor tone produces about 0.00312 mm output motion and 5·1.1043·0.020 ≈ 0.1104 N command ripple. Only the position limit passes. At 5 rad/s, |1 + L| = √(0.4² + 0.8²) = √0.8 and |L| = 1. Thus |WT| = 0.9/√0.8 > 1 even before rounding. This single violation defeats the sufficient stability condition.',
       },
       {
         text: 'Investigate the near-critical loop behavior around 5 rad/s and the high-frequency command path. Compare any filter or gain change against phase and tracking requirements. The data neither locate the full peak nor demonstrate instability of a particular physical plant.',

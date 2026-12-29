@@ -68,16 +68,16 @@ export default {
         'Which explanation reconciles the horizontal momentum and energy changes?',
         [
           [
-            'The sample and shuttle conserve momentum because their friction forces cancel.',
+            'The contact pair cancels, so the two bodies conserve momentum.',
             'The drive supplies an external impulse throughout sliding.',
           ],
           [
-            'The contact can accelerate the sample and dissipate energy while the drive supplies momentum.',
+            'The drive adds momentum and sliding dissipates energy.',
             'Friction does positive work on the slower sample and more negative work on the faster shuttle.',
           ],
           [
-            'Friction removes kinetic energy from each body individually.',
-            'Friction on the sample acts in the direction of its laboratory motion.',
+            'Both bodies lose kinetic energy and momentum to friction.',
+            'Friction accelerates the sample in the laboratory. The drive offsets the opposite impulse on the shuttle.',
           ],
         ],
         1,
@@ -152,15 +152,15 @@ export default {
         'What disposition does this model support for the shorter deck?',
         [
           [
-            'Reject on length.',
+            'The length check fails.',
             'Including shuttle deceleration reduces total rearward slip sufficiently.',
           ],
           [
-            'Reject on common speed.',
+            'The speed check fails.',
             'During coasting the combined momentum still includes the earlier drive impulse.',
           ],
           [
-            'Accept both checks under the given assumptions.',
+            'Both checks pass.',
             'The common speed and available length both clear their respective limits.',
           ],
         ],

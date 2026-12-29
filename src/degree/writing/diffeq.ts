@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Show that 0.20ω′ = −0.10ω and ω(0) = 40 give a 2 s time scale. The derivative of 40 exp(−t/2) equals −ω/2.',
+      'At 2 s the three Euler speeds are 10, 12.656 and 13.744 rad/s. Errors of 4.715, 2.059 and 0.971 rad/s leave only the quarter-second step inside tolerance.',
+      'The convex exact curve stays above its forward tangent. The Euler factor 1 − h/2 reaches zero at h = 2 s and changes sign above it.',
+    ],
+    excerpt: 'The one-second update decreases speed without reversing it. That proves the step is adequate.',
+    diagnosis: 'Qualitative decay does not settle the specified error in speed. The numerical update removes too much angular speed at each step.',
+    revision: 'Apply two half-retention factors to get 10 rad/s. Compare that value to 40/e ≈ 14.715 rad/s before accepting a time step.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'From the initial slope find a = 0.5 s⁻¹ and b = 1/24 rad⁻¹. Integration gives 12 exp(−t/2) and 12/(1 + t/2) in rad/s.',
+      'The 2 s predictions are 4.415 and 6 rad/s. Only the second falls inside [5.9, 6.3]. State the speed range still untested.',
+      'Both approach zero asymptotically. They reach 3 rad/s at 2 ln 4 ≈ 2.773 s and 6 s respectively.',
+    ],
+    excerpt: 'Extrapolating the initial slope gives zero speed at 2 s for either model.',
+    diagnosis: 'The initial slope belongs to ω = 12 rad/s. Both proposed laws reduce the deceleration magnitude as speed falls.',
+    revision: 'For the quadratic model, plot 1/ω against time. It starts at 1/12 and increases by 1/24 per second. No finite value of t makes its reciprocal vanish.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Divide by 0.50 to obtain ω′ + 0.5ω = 6 − 0.5t. The integrating factor exp(t/2) gives ω = 14 − t − 10 exp(−t/2) in rad/s.',
+      'The slope changes sign at t = 2 ln 5 ≈ 3.219 s. Speed reaches 8.781 rad/s and both torque magnitudes equal about 2.195 N·m.',
+      'At 8 s the prediction is 5.817 rad/s. Initially the drive has a 2 N·m surplus, giving +4 rad/s² while drive torque decreases.',
+    ],
+    excerpt: 'As soon as drive torque falls the rotor starts slowing down.',
+    diagnosis: 'Acceleration tracks the net torque. A decreasing positive drive can still exceed viscous drag.',
+    revision: 'At release the drive supplies 3 N·m against just 1 N·m of resistance. Speed keeps rising until the two magnitudes match.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Consecutive positive peaks have the same phase. The half ratio over 0.50 s gives α = 2 ln 2 s⁻¹ and ωd = 4π rad/s. Recover ωₙ ≈ 12.643 rad/s, c ≈ 1.386 N·s/m and k ≈ 79.918 N/m.',
+      'Inside the exponential use 8 cos(4πt) + (8α/4π) sin(4πt) in mm. At t = 1 s the next positive crest is 2 mm.',
+      'A repeatable drift in period or crest ratio beyond measurement scatter would challenge a single unforced constant-coefficient fit.',
+    ],
+    excerpt: 'My displacement is 8 exp(−αt) cos(4πt) mm. It matches both measured peak heights.',
+    diagnosis: 'At the supposed first maximum its derivative is −8α mm/s. Matching two values misses the zero-velocity information.',
+    revision: 'Add a sine coefficient whose derivative at zero is +8α. The corrected response has zero slope at both reported crests and predicts the next one.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'At 10 rad/s inertia and stiffness cancel. The remaining dynamic stiffness is 60 N/m and the displacement 66.67 mm passes the single-point test.',
+      'Complete the square in Ω². The denominator squared reaches 3276 at Ω = √82 rad/s versus 7632 and 16272 at the ends. Peak displacement is 69.886 mm.',
+      'The 68 mm requirement fails. Name a change such as a rapid frequency ramp that would prevent the assumed transient decay.',
+    ],
+    excerpt: 'I checked the natural frequency because that is always where displacement is greatest.',
+    diagnosis: 'In this damped system the damping contribution increases with frequency. Canceling the spring term alone does not minimize the full denominator.',
+    revision: 'Compare the response at 9.055 rad/s with that at 10 rad/s. The lower frequency gives about 3.22 mm more displacement and changes the decision.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Power transforms to 20[exp(−2s) − exp(−7s)]/s. Divide by 10s + 2 for the temperature transform using zero initial excess.',
+      'Each delayed step begins at zero excess. The sensor warms continuously from 2 to 7 s and peaks at switch-off with 6.321 K excess.',
+      'Cooling gives 2.325 K at 12 s. The bath takes 36.79 J during heating and another 63.21 J afterward, closing the 100 J input balance.',
+    ],
+    excerpt: 'The heater turns off at 7 s, so I set the second temperature branch to zero there.',
+    diagnosis: 'Removing power changes the rate of temperature change. The sensor still stores 63.21 J at switch-off.',
+    revision: 'Start free cooling from the final heated value. Multiply 6.321 K by exp[−(t − 7)/5] for times after the switch.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The ideal impulse gives 0.100 m amplitude. Under the rectangle, x = 0.05[1 − cos(10t)] m and v = 0.5 sin(10t) m/s.',
+      'Preserve both state values at 0.2 s. The free amplitude √[x² + (v/10)²] is 0.08415 m, a 15.85% reduction that fails the 10% rule.',
+      'At fixed impulse show the ratio |sin(ωT/2)|/(ωT/2). It approaches one for a short pulse and can vanish over a full period.',
+    ],
+    excerpt: 'The pulse areas are equal, so both leave the mass with identical velocity.',
+    diagnosis: 'The spring also delivers impulse during the finite loading interval. Displacement accumulates before release.',
+    revision: 'Use the pulse solution at switch-off to obtain v ≈ 0.455 m/s and x ≈ 0.0708 m. Both contribute to the subsequent free oscillation.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Steady excesses are 2.25 and 0.75 K. The common pattern decays at 2 min⁻¹ and the opposing pattern at 4 min⁻¹.',
+      'Adding gives S′ = 6 − 2S. Subtracting gives D′ = 6 − 4D. At half a minute their half-sum and half-difference give 1.597 and 0.300 K.',
+      'The steady difference 1.5 K misses the target. Preserving room losses gives D∞ = 6/(2 + 2g), requiring g ≥ 2 min⁻¹.',
+    ],
+    excerpt: 'I increased both off-diagonal entries from 1 to 2 and left the diagonal at −3.',
+    diagnosis: 'Exchange removes heat from one body at the same rate it adds it to the other. Changing only incoming terms also changes the total loss law.',
+    revision: 'At g = 2 use diagonal −4 and off-diagonal +2. Their row sums stay −2 and the new difference decays at 6 min⁻¹.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The Jacobian gives a saddle at (0, 0). At (±1, 0) its trace −0.5 and determinant 2 indicate stable spirals.',
+      'For E = v²/2 + U the derivative is −0.5v². The release energy 0.18 cannot reach the 0.25 barrier even before allowing for dissipation.',
+      'The energy-only lower bound is √0.5 in speed magnitude. Equality cannot suffice with positive dissipation. A larger speed still needs a trajectory check.',
+    ],
+    excerpt: 'I set the initial speed to √0.5 so the stage will reach the saddle with exactly zero speed.',
+    diagnosis: 'That equality allocates all kinetic energy to climbing the potential and allows no loss during motion.',
+    revision: 'Integrate E′ = −0.5v² over the attempted climb. Any nonzero motion removes energy, leaving less than the required 0.25 at the proposed arrival.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Expanding the product gives (1 + x)y″ + y′ − y = 0. Equating powers gives (n + 2)(n + 1)aₙ₊₂ = aₙ − (n + 1)²aₙ₊₁, starting at n = 0.',
+      'Terms with coefficients 1/2, −1/3, 7/24 and −1/4 give 1.027181 through degree four and 1.026937 through degree five. Their difference measures one term.',
+      'Division by 1 + x exposes the coefficient singularity at −1. At the insulated tip y′ = 0 and y″ = 1, consistent with rising temperature toward the heat supply.',
+    ],
+    excerpt: 'Zero heat flow at the tip means the solution is constant near x = 0.',
+    diagnosis: 'Insulation constrains the first derivative at one point. Lateral loss remains in the differential equation.',
+    revision: 'Evaluate the equation at zero. The positive excess requires positive curvature, so the first correction is x²/2 even though the linear coefficient vanishes.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'The left fixed end selects sin(kx). The right boundary gives kL = nπ for two fixed ends or odd multiples of π/2 for zero slope. Test k = 0 separately with a linear shape.',
+      'For speed 60 m/s, the fixed pair gives 25, 50, 75 Hz. The mixed pair gives 12.5, 37.5, 62.5 Hz.',
+      'The observed 37.5 Hz fits the second mixed mode. Check for transverse motion at the guided end and a node 0.80 m from the fixed end.',
+    ],
+    excerpt: 'The sliding end has zero force, so its displacement must vanish.',
+    diagnosis: 'For small slopes the transverse force is proportional to slope. A sliding end can move even when that force vanishes.',
+    revision: 'Impose X′(L) = 0. In the observed mode X is proportional to sin(3πx/2L), with a displacement antinode at L.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'The mean torque is 3 N·m. At 10, 30 and 50 Hz the sine amplitudes are 12/π, 4/π and 12/(5π) N·m. Integrating over the loaded half-turn explains the missing even harmonics.',
+      'Full RMS is √18 N·m. Subtract retained mean squares before taking the square root to obtain √(9 − 72/π²) ≈ 1.306 N·m RMS error.',
+      'The third harmonic coincides with 30 Hz. At release the series gives the midpoint 3 N·m. Predicting motion requires the shaft response as well as the torque spectrum.',
+    ],
+    excerpt: 'I used the largest Fourier coefficient to pick the frequency most likely to move the shaft.',
+    diagnosis: 'A small applied harmonic can produce a large response where the structure amplifies it. Torque amplitude alone gives no displacement ranking.',
+    revision: 'Check the third harmonic at 30 Hz against the measured or modeled transfer function, then compare its response with the 10 Hz fundamental.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Both modes vanish at x = 0 and have zero slope at L. At the tip their opposite signs give 30 exp(−t/τ) − 10 exp(−9t/τ) K, with τ ≈ 40.528 s.',
+      'The derivative changes sign at τ ln(3)/8 ≈ 5.566 s. The 23.245 K peak triggers the flag. The initial 20 K and 40 s reading near 11.18 K miss it.',
+      'Integrating the heat equation gives a rate proportional to the tip slope minus the base slope. The tip slope is zero and the base slope positive, proving net cooling.',
+    ],
+    excerpt: 'Since both modes decay and there is no heater, the tip must cool immediately.',
+    diagnosis: 'The faster mode contributes a negative tip temperature. Its decay removes a negative contribution faster than the slow positive mode falls.',
+    revision: 'Evaluate the initial tip rate as (−30 + 90)/τ K/s. It is positive while heat continues to leave through the base.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Multiply the two initial spatial terms by cos(40πt) and cos(80πt). In mm the midpoint reads 4 cos(40πt), the quarter point 2√2 cos(40πt) + 2 cos(80πt).',
+      'Integrating squared initial slope gives 72n²π²Aₙ²/(4L) with amplitudes in metres. Both modes carry about 0.001895 J.',
+      'At 0.0125 s the midpoint reads zero and the quarter point −2 mm. Choose the quarter point to isolate the second mode at that instant.',
+    ],
+    excerpt: 'The first mode starts with double the amplitude, so it carries four times the energy.',
+    diagnosis: 'String strain depends on slope. The second mode has twice the spatial frequency to compensate for half the amplitude.',
+    revision: 'Compare nAₙ for the two modes. Both products equal 4 mm, giving equal elastic energies at release.',
+  },
+]

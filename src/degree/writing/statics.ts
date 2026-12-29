@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'For A, B and C the projections per newton are 14/15, 1/3 and 0.8. Tensions 964, 2700 and 1125 N give transverse magnitudes 346, 2546 and 675 N and signed y loads −321, +1800 and 0 N. Only C passes.',
+      'Moving A by 1/15 m brings its y component to −300 N. The resulting 957.36 N tension and 326.39 N transverse magnitude also qualify.',
+      'At 0.200 m travel the moved A gives 287.49 N transverse, below C’s 675 N. Locate the reference and support points before assessing moments.',
+    ],
+    excerpt: 'A has the smallest transverse force, so I chose it without using the slot.',
+    diagnosis: 'The y limit applies independently. A small total transverse force can still put too much load along y.',
+    revision: 'For A the factor 900/2.8 multiplies the signed anchor coordinate y. Require |y| ≤ 14/15 m before comparing eligible routings.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Separate joint balances give 1000 N in the left cable and 750 N in the right. Both imply 600 N in the horizontal tie.',
+      'At 500 N load the original right cable would carry 833.33 N. A 66.67 N left restraint fits the 80 N rating while the cable fails its own 800 N criterion.',
+      'To supply (600, 500) N over a 4 m run, use height 10/3 m and cable length 5.207 m. The resulting 781.02 N tension fits.',
+    ],
+    excerpt: 'I added a horizontal restraint at B. It reduces the cable tension by taking some of its load.',
+    diagnosis: 'A horizontal restraint contributes no vertical lift. With fixed cable angle the 500 N vertical demand alone fixes the tension.',
+    revision: 'Change the cable direction so the required tie balance also holds. Raise the anchor and provide the new length to keep B at the prescribed coordinates.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'The resultant (60, 80, 100) N and moment (15, 6, 20) N·m have nonzero dot product 3380 N²·m. A single force cannot supply the parallel component.',
+      'The closest point (50, 15, −42) mm advances to (75.2, 48.6, 0) mm on the plate. The line fits the window and the parallel couple needs 23.90 N·m.',
+      'Add (10.14, 13.52, 16.90) to (4.86, −7.52, 3.10) in N·m. The recovered moment checks the crossing, which lies only 1.4 mm below the upper edge.',
+    ],
+    excerpt: 'My closest point projects onto the plate at (50, 15), so I used that as the actuator location.',
+    diagnosis: 'Orthogonal projection onto the plate moves the point off the required force line.',
+    revision: 'Move along the resultant. A 42 mm rise requires 25.2 mm in x and 33.6 mm in y. Check edge distance at that intersection.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'For kN and m, Bᵧ = (0.960 + 1.60x + H)/2.40, Aᵧ = 2.40 − Bᵧ and Aₓ = −H. The original lower and upper corners give 0.500 and 2.700 kN at B.',
+      'At H = +0.400 kN the pin pull limit caps Bᵧ at 2.550 kN, giving x = 2.975 m. The roller retains 0.050 kN reserve.',
+      'Compression only requires Aᵧ ≥ 0. The resulting stop is 2.750 m. A negative computed reaction would require hold-down.',
+    ],
+    excerpt: 'I chose x = 3.050 m because the roller just reaches its rating.',
+    diagnosis: 'That choice uses 2.600 kN upward at B against only 2.400 kN total downward. The pin would need to pull down by 0.200 kN.',
+    revision: 'Apply the 0.150 kN anchorage limit first. Recalculate the carriage position with 2.550 kN at B and the worst clockwise hose moment.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'The hinge-axis moment requires cable force (−210, −280, 420) N, of magnitude 546.72 N. The tool keeps the same transverse arm wherever it sits along x.',
+      'With x in m, A = (210, 140, 480 − 160x) N and B = (0, 140, 160x − 180) N. A sets the lower end near 0.67151 m. The interval extends to 1.50 m.',
+      'At 0.68 m, A and B carry 448.88 and 157.07 N. Releasing A in x would leave the cable’s −210 N component unbalanced.',
+    ],
+    excerpt: 'A’s vertical reaction is under 450 N at x = 0.50 m, so I accepted that position.',
+    diagnosis: 'The 450 N criterion applies to the full bearing vector. Two horizontal components already consume part of the capacity.',
+    revision: 'At 0.50 m use the norm of (210, 140, 400) N. It exceeds 450 N. Move to at least 0.68 m when choosing whole centimetres.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Integrate 9.81(h − z)(0.8 + 0.4z) over 0 ≤ z ≤ h for force in kN. Multiply the integrand by z for moment about the hinge.',
+      'At 1.50 m the pressure center is 0.550 m above the hinge versus 0.500 m at constant width. The latch and hinge oppose the water with 3.035 and 8.001 kN.',
+      'At 1.60 m demand reaches 3.750 kN. Both moment terms increase with h. The 3.451 and 3.524 kN demands at 1.56 and 1.57 m bracket the greatest allowed whole-centimetre setting.',
+    ],
+    excerpt: 'The water pressure is triangular, so I used h/3 for the force height.',
+    diagnosis: 'Pressure varies linearly with depth. The force per unit height also contains the changing gate width.',
+    revision: 'Upper strips are wider here. Divide the integrated first moment 6.070 kN·m by 11.036 kN to obtain 0.550 m at the trial level.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'In kN, Aᵧ = 4 + Q/3 and Fᵧ = 2 + 2Q/3. On the right cut use DC = (Q − 6)/1.8, DE = −2Fᵧ/1.5 and BC = −0.8DC − DE with positive tension.',
+      'DC unloads at 6 kN. Its compression sets the lower bound 4.20 kN. DE compression caps Q at 8.25 kN before DC reaches its tensile limit.',
+      'At Q = 6 kN, joint E transfers 6 kN through CE to balance the load at C. A cable for DC loses the part of the range requiring compression.',
+    ],
+    excerpt: 'I removed DC because its force vanishes with 6 kN on each loaded joint.',
+    diagnosis: 'Zero force belongs to one loading pattern. Moving Q above or below that value reverses the sign in DC.',
+    revision: 'At Q = 4.20 kN the diagonal must push with 1 kN. At 8.25 kN it pulls with 1.25 kN. Preserve both actions to retain the interval.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'In kN, A = (1.2 − 0.3H, 3.2 − 0.3H) and B = (−1.2 − 0.7H, 0.8 + 0.3H). Identify the moment about K on the isolated left half.',
+      'The left hinge force is (−1.2 + 0.3H, 0.8 + 0.3H) kN. The convex squared norm gives endpoint magnitudes 1.5451 and 1.4153 kN.',
+      'Intersect with the test range to obtain about [−0.511845, 0.800] kN. The symmetric limit follows the smaller magnitude. At H = 0 the two forces on the right half lie along KB.',
+    ],
+    excerpt: 'I rounded the symmetric rating to ±0.512 kN.',
+    diagnosis: 'The excess at the negative end is small but outside the inclusive 1.50 kN limit. Reporting a limit involves a one-sided rounding decision.',
+    revision: 'Insert −0.512 into 2.08 − 0.24H + 0.18H² and compare with 2.25. Use ±0.511 kN if specifying thousandths.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'With the stated left-face convention, list left (−0.40, +2.90, −1.42) and right (−1.00, +1.40, −1.02) in kN and kN·m. Include +0.300 kN·m from the elevated horizontal tip force.',
+      'The clamp supplies (+0.400, +3.50) kN and +5.26 kN·m. Check the left cut independently. Right minus left gives jumps −0.600, −1.50 and +0.400 from the bracket.',
+      'Only the right side meets both limits. Identify missing bolt geometry, relative stiffness or bearing contact details before inferring local forces.',
+    ],
+    excerpt: 'I put the entire tip force on the beam axis because its vertical component has the same lever arm.',
+    diagnosis: 'The horizontal component also moved. Its original line lies 0.300 m above the axis.',
+    revision: 'Moving the force to the axis requires a compensating +0.300 kN·m couple. Retain it in both right-piece balances.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Upward reactions are 26/3 and 46/3 kN. From V = 26/3 − x²/2 and M = 26x/3 − x³/6, subtract 6 and 6(x − 2) respectively after 2 m. Add 8 kN·m after 4 m.',
+      'At 2 m shear falls from 20/3 to 2/3 kN with M = 16 kN·m. At 4 m shear stays −16/3 kN while M jumps from 12 to 20 kN·m. This exceeds 19.8.',
+      'Without the couple, reactions become 10 and 14 kN. The peak 19.5425 kN·m at √8 m passes. Both configurations give M(6) = 0.',
+    ],
+    excerpt: 'The only interior shear zero gave 16.11 kN·m, so I passed the original span.',
+    diagnosis: 'A stationary-point search covers the smooth portions. A concentrated couple allows a larger one-sided value without a shear zero.',
+    revision: 'Compare both sides of each action and both supports with the smooth peak. The right side at 4 m governs by a 0.20 kN·m excess.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Use N = 900 − 0.6P. Slip needs P = 900μ/(0.8 + 0.6μ) and tipping needs P = 360/(0.8h + 0.48) in SI.',
+      'At 0.900 m tipping starts at 300 N. Sliding thresholds 275.51 and 346.15 N put slip first at μ = 0.300 and tip first at μ = 0.400. The crossover is 1/3.',
+      'At slip the floor offset is μ(h + 0.300). At h = 0.69 m and μ = 0.4, the normal is 692.31 N and the resultant remains 4 mm inside the edge.',
+    ],
+    excerpt: 'I selected h = 0.70 m because the no-tip inequality still holds at equality.',
+    diagnosis: 'The requirement is strict event order. At the upper friction bound the proposed height brings both events to the same threshold.',
+    revision: 'Require 0.4(h + 0.300) < 0.400. The greatest whole-centimetre height below 0.700 m is 0.69 m.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'On lift the wedge sees upper friction up the slope and floor friction left. Both reverse on descent. With upper μ and floor b, thresholds are 2000 tan(12° ± arctan μ) ± 2100b N, upper signs for lift.',
+      'At (0.10, 0.04) the lower threshold is +136.43 N. At (0.20, 0.08) it is −143.91 N. Zero drive cannot hold both.',
+      'The high-friction corner requires 1029.75 N push and 143.91 N pull. The modeled push rating rounds up to 1030 N. Motion still needs kinetic friction and inertia.',
+    ],
+    excerpt: 'A positive lower threshold means I should push right to start lowering.',
+    diagnosis: 'The lower threshold marks the smallest signed force capable of holding the wedge. A positive value means the load tends to drive it backward at zero force.',
+    revision: 'In the low-friction case a rightward force can prevent retreat. In the high-friction case the wedge remains held at zero until sufficient left pull is applied.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Opposite flange first moments cancel. Each flange adds shifted terms (1012500, 200000, 450000) mm⁴ to its central values. Summing all three rectangles gives (2460000, 615000, 900000) mm⁴.',
+      'At 157.854° and 67.854°, the principal moments are about 2,826,300 and 248,700 mm⁴. Radii are 39.63 and 11.75 mm. Verify zero rotated product and unchanged sum.',
+      'Both drawing axes clear 300,000 mm⁴. The weak principal direction falls below it.',
+    ],
+    excerpt: 'I canceled the two flange products because the centroid offsets have opposite signs.',
+    diagnosis: 'Both coordinates change sign together. The first moments cancel but the products xᵢyᵢ have the same positive sign.',
+    revision: 'Each flange contributes 500 × 20 × 45 mm⁴ to Iₓᵧ. Restoring both terms rotates the principal directions away from the drawing axes.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'The potential ½kL² sin²θ + 2PL cos θ has derivative L sin θ(kL cos θ − 2P). At 180 N, zero is stable and ±41.41° are unstable.',
+      'The spring gains 42 J while load potential falls 36 J. The 6 J barrier confines smaller disturbances in the ideal conservative model. Equality leaves zero kinetic energy at the crest.',
+      'Critical load 240 N makes curvature vanish. The exact change −½kL²(1 − cos θ)² is negative nearby. The slider contributes through its second displacement derivative.',
+    ],
+    excerpt: 'I divided equilibrium by sin θ and found only the two bent positions.',
+    diagnosis: 'Division removed the very position where the slider’s first-order motion vanishes. At that angle the original equilibrium equation is automatically satisfied.',
+    revision: 'Retain both factors. Test θ = 0 separately with curvature L(kL − 2P). At 180 N that curvature is positive, while at the critical load the exact difference decides stability.',
+  },
+]

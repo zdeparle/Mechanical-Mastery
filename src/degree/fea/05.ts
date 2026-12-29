@@ -33,7 +33,7 @@ print(row)`,output:'[360, -480]',explain:'The two direction cosines have opposit
         {text:'Extension is 0.6(0.20) + 0.8(−0.10) = 0.040 mm. Axial stiffness is 5000000/500 = 10000 N/mm.'},
         {text:'The member is in 400 N tension. The holding force at the second end is (+240,+320) N.'},
       ],check:'Its dot product with the displacement is 48 − 32 = 16 N·mm, equal to axial force times extension. Half of this is stored energy.'},
-    {title:'Find the soft direction of a symmetric pair',prompt:'Two equal 1000 N/mm bars run from fixed supports to a free pin with direction vectors (0.8,0.6) and (−0.8,0.6). A downward force of 360 N acts on the pin.',
+    {title:'Find the soft direction of a symmetric pair',prompt:'Two equal 1000 N/mm bars run from fixed supports to a free pin with direction vectors (0.8,0.6) and (−0.8,0.6). A downward force of 360 N acts on the pin. Which direction is more compliant, how far does the pin move and what forces do the bars carry?',
       steps:[
         {text:'Off-diagonal terms cancel. The horizontal stiffness is 2(1000)(0.8²) = 1280 N/mm and the vertical stiffness is 720 N/mm.'},
         {text:'The pin moves vertically by −360/720 = −0.50 mm, with zero horizontal displacement.'},
@@ -49,7 +49,7 @@ print(row)`,output:'[360, -480]',explain:'The two direction cosines have opposit
         {text:'The projection is 0.6(0) + 0.8(−0.10) = −0.080 mm.'},
       ],check:'The shortening magnitude is below the relative motion magnitude, consistent with projection.'},
     {kind:'number',label:'Coupling stiffness',unit:'N/mm',value:-240,abs:0.05,slips:[
-        {value:240,feedback:'The horizontal direction cosine is negative. Its sign survives the cross product of the two components.'},
+        {value:240,feedback:'The horizontal direction cosine is negative. The off-diagonal term is kcs, an ordinary product of the two signed direction cosines and the axial stiffness.'},
       ],prompt:'A 500 N/mm axial member runs from a fixed end to a free node in direction (−0.6,+0.8). Find the x row, y column entry at the free node.',hint:'For unit positive vertical displacement, find the required horizontal holding force.',
       solution:[
         {text:'A 1 mm positive vertical movement extends the bar by 0.8 mm.'},
@@ -76,9 +76,9 @@ print(row)`,output:'[360, -480]',explain:'The two direction cosines have opposit
     deliverables:['Assemble the free two-by-two stiffness, solve for both movements and recover each axial force.','Check external work and element energy under proportional loading. Verify the vector balance independently.','Replace the oblique direction by (√0.99,0.10) while keeping the axial rate. Find the new forces and displacements. Both members are 300 mm long. Evaluate the linearization.'],
     review:[
         {text:'The free matrix has rows (960,480) and (480,640) N/mm. Vertical force balance requires −200 N in the oblique member and horizontal balance requires +240 N in the other.'},
-        {text:'Their extensions are −0.200 and +0.400 mm. The carriage moves (+0.400,−0.550) mm. Stored energy is 48 + 20 = 68 N·mm, matching half the external load dot displacement.'},
+        {text:'Their extensions are −0.200 and +0.400 mm. The horizontal extension directly gives u = +0.400 mm. Use the oblique projection 0.6u + 0.8v = −0.200 mm to find v = −0.550 mm. Stored energy is 48 + 20 = 68 N·mm, matching half the external load dot displacement.'},
         {text:'With a vertical direction cosine of 0.10, the oblique force becomes −1600 N. Horizontal force becomes 120 + 1600√0.99 ≈ 1712 N. The new motion is about (+2.853,−44.39) mm.'},
-        {text:'A vertical movement near 15% of member length strongly challenges a small-displacement model. Recompute actual lengths from the displaced geometry, reconsider buckling and add a meaningful transverse load path if needed.'},
+        {text:'A vertical movement near 15% of member length strongly challenges a small-displacement model. Add the predicted translation to the oblique vector (300√0.99, 30) mm and take its length. The resulting 301.69 mm implies 1.69 mm of extension, opposite to the linear prediction of 1.60 mm shortening. This is a check on the assumed geometry. Finding an equilibrium position requires a new solve with changing directions and an appropriate stability check.'},
       ]},
   readings:[
     {title:'University of Florida EML 4507, spring, bar and truss elements',url:'https://web.mae.ufl.edu/nkim/IntroFEA/Chapter1.pdf',lookFor:'Follow the transformation from a local bar force to four global end components.'},

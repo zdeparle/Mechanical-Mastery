@@ -16,6 +16,7 @@ export default {
       hint:'Differentiate to find when the travel direction changes. Add the lengths of the separate legs.',
       solution:[
         {text:'The sign of the cosine gives the direction. Its zeros in the record are at 1.50 and 4.50 seconds.',math:String.raw`v(t)=\frac{0.8\pi}{3}\cos(\pi t/3)\,\mathrm{m/s}\quad(t\text{ in seconds})`},
+        {text:'Split at each direction change. The final position is still below zero, but after 4.50 s the float rises from its lowest point. That last rise adds positive travel to the counter.',math:String.raw`D=\int_0^5 |v(t)|\,dt=\sum_j |z(t_{j+1})-z(t_j)|`},
         {text:'The successive heights in meters are zero, +0.8, −0.8 and −0.4√3.',math:String.raw`D=0.8+1.6+(0.8-0.4\sqrt3)=2.507\ \mathrm m`},
       ],
       check:'A full 6 s cycle covers 3.20 m. The missing final second would carry the float another 0.693 m back to zero.',
@@ -63,6 +64,7 @@ export default {
       ],
       hint:'At the upper speed limit the vehicle tends to slide up the bank. Resolve the actual friction force along the downward slope.',
       solution:[
+        {text:'At high speed the vehicle tends to climb the bank relative to the road. Static friction must point downhill. It adds inward force but reduces the upward component available to balance weight.',math:String.raw`f_{\rm inward}=\mu N\cos\theta,\quad f_{\rm up}=-\mu N\sin\theta`},
         {text:'Use horizontal inward and vertical upward axes. Limiting friction points inward and down.',math:String.raw`N(\sin\theta+\mu\cos\theta)=\frac{mv^2}{r},\qquad N(\cos\theta-\mu\sin\theta)=mg`},
         {text:'Divide the equations to eliminate the normal force. Divide numerator and denominator by cos θ.',math:String.raw`v^2=rg\frac{\tan\theta+\mu}{1-\mu\tan\theta}=\frac{392(0.60)}{0.9125}\,\mathrm{m^2/s^2}`},
         {text:'Take the positive root for speed.',math:String.raw`v\approx16.05\,\mathrm{m/s}`},
@@ -148,6 +150,7 @@ export default {
       ],
       hint:'For a small upward motion of the sled, find the change in total free rope length. Then draw the two tension forces on the sled and pulley together.',
       solution:[
+        {text:'Mark the sled position s uphill. Each supporting span shortens by s. The same two spans also pull uphill on the moving pulley, each with tension T in the ideal rope.',math:String.raw`\Delta\ell_{\rm wound}=2\Delta s,\qquad F_{\rm rope}=2T`},
         {text:'The take-up length is twice the distance the pulley moves. The same factor applies after two time derivatives.',math:String.raw`a_s=\tfrac12 a_\mathrm{rope}=0.60\,\mathrm{m/s^2}`},
         {text:'Project the weight along the incline and take uphill as positive.',math:String.raw`2T-mg\sin30^\circ=ma_s,\qquad T=\frac{12(4.90+0.60)}{2}=33.0\,\mathrm N`},
       ],

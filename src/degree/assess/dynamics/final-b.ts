@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Find the acceleration of the mass center, which is halfway along the horizontal rod. The drive couple supplies no resultant force.',
       solution:[
+        {text:'The center of mass lies halfway along the rod. Rotation contributes an inward horizontal acceleration and a transverse upward acceleration. Only the transverse part enters the vertical balance here.',math:String.raw`\mathbf a_G=(-\omega^2 L/2,\ \alpha L/2)`},
         {text:'At the stated angle the centripetal term is horizontal. The angular acceleration gives the vertical component.',math:String.raw`a_{Gy}=0.45(5)=2.25\ \mathrm{m/s^2}`},
         {text:'The pin reaction minus weight provides the net vertical force.',math:String.raw`R_y=6(9.80+2.25)=72.30\ \mathrm N`},
       ],
@@ -142,6 +143,7 @@ export default {
       ],
       hint:'Use the one-coordinate Lagrange equation. Compute both the time derivative of generalized momentum and the coordinate derivative of kinetic energy.',
       solution:[
+        {text:'In Lagrange’s equation the momentum derivative contributes the full mass-gradient term. The position derivative of kinetic energy subtracts half of it, leaving a force proportional to speed squared.',math:String.raw`\frac{d}{dt}(M\dot q)-\frac{\partial K}{\partial q}=M\ddot q+M'\dot q^2-\tfrac12M'\dot q^2`},
         {text:'For effective mass M = 3 + 4q², the inertia gradient is M′ = 8q. The potential derivative is 12q.',math:String.raw`M\ddot q+\tfrac12 M'\dot q^2+12q=10`},
         {text:'At the specified state the effective mass is 4 kg and the velocity-dependent term is 8 N.',math:String.raw`4\ddot q+8+6=10\quad\Rightarrow\quad\ddot q=-1.00\ \mathrm{m/s^2}`},
       ],
@@ -189,6 +191,7 @@ export default {
       ],
       hint:'Use the areal density. Integrate the contributions of x² and y² over the triangular domain, then add them for the perpendicular axis.',
       solution:[
+        {text:'Divide mass by the triangular area to get the uniform mass per area. A strip near the far vertex carries less mass than one near the origin, even for the same strip width.',math:String.raw`\rho_A=\frac{m}{ab/2},\qquad dm=\rho_A b(1-x/a)\,dx`},
         {text:'A vertical strip at x has height b(1 − x/a). With total mass m this gives the inertia about the y axis.',math:String.raw`I_y=\frac{2m}{ab}\int_0^a x^2 b(1-x/a)\,dx=\frac{ma^2}{6}`},
         {text:'An analogous horizontal strip gives mb²/6. Add the two orthogonal contributions.',math:String.raw`I_z=\frac{9}{6}(0.60^2+0.40^2)=0.780\ \mathrm{kg\,m^2}`},
       ],
@@ -221,6 +224,7 @@ export default {
       ],
       hint:'Compute slip as center speed plus R times signed angular velocity. Use its initial sign to choose kinetic friction and differentiate until the first zero.',
       solution:[
+        {text:'With counterclockwise spin positive, the rim velocity relative to the center points right at the bottom for positive spin. Add that contribution to translation to determine the direction of sliding before choosing the friction sign.',math:String.raw`v_{{\rm slip},0}=v_{G,0}+R\omega_0=3.0+0.30(2.0)`},
         {text:'The contact initially slides right at 3.60 m/s. Friction is 8 N left, so translation and spin have the following accelerations.',math:String.raw`a=-8/4=-2.0,\qquad\alpha=\frac{0.60-8(0.30)}{0.18}=-10.0\ \mathrm{rad/s^2}`},
         {text:'The horizontal slip rate is constant during this initial sliding phase.',math:String.raw`\dot v_{\rm slip}=a+R\alpha=-5.00\ \mathrm{m/s^2},\qquad t=3.60/5.00=0.720\ \mathrm s`},
       ],
@@ -237,6 +241,7 @@ export default {
       hint:'Compute the pin velocity from the bar rotation. Subtract the plate translation and require the difference to lie in the slot.',
       solution:[
         {text:'The pin velocity is perpendicular to OP in the positive rotation direction.',math:String.raw`\mathbf v_P=5(-0.40,0.20)=(-2,1)\ \mathrm{m/s}`},
+        {text:'Only motion along the slot is free. Project the relative velocity onto a perpendicular direction. Its projection vanishes even when the pin slides rapidly along the slot.',math:String.raw`(\mathbf v_P-u\mathbf i)\cdot(-1,1)=0`},
         {text:'With horizontal plate speed u, relative velocity is (−2 − u, 1). Its two components agree for a 45° slot.',math:String.raw`-2-u=1\quad\Rightarrow\quad u=-3.00\ \mathrm{m/s}`},
       ],
       check:'The pin slides at √2 m/s along the slot. Adding the plate translation to (1, 1) m/s gives the original pin velocity.',
@@ -301,6 +306,7 @@ export default {
       hint:'Write the particle’s outgoing speed, the plate’s center speed and the plate’s angular speed in terms of the same impulse. Apply restitution at the contact point.',
       solution:[
         {text:'A positive impulse J drives the plate to the right and produces clockwise rotation. The struck point therefore moves right faster than the center.',math:String.raw`v_p=6-J/2,\quad v_G=J/4,\quad\omega=-0.25J/0.25=-J,\quad v_C=J/4-0.25\omega=J/2`},
+        {text:'Restitution compares the two contacting material points. A unit impulse changes their relative normal speed by the sum of two translational terms and one rotational term from the offset contact.',math:String.raw`v_C-v_p=-6+J\left(\frac1{m_p}+\frac1{m_{\rm plate}}+\frac{r_y^2}{I_G}\right)`},
         {text:'The outgoing contact separation speed is half the incoming closing speed.',math:String.raw`v_C-v_p=0.50(6)\quad\Rightarrow\quad J-6=3,\qquad J=9.00\ \mathrm{N\,s}`},
       ],
       check:'The particle exits at 1.5 m/s and the struck point at 4.5 m/s. Their 3.0 m/s separation speed is consistent with the stated restitution.',
@@ -315,6 +321,7 @@ export default {
       ],
       hint:'Differentiate x for a changing input speed. Find the required horizontal force on the yoke, reverse it for the crank and take moments about the shaft.',
       solution:[
+        {text:'Differentiate the yoke position twice. At 90° the term involving speed squared disappears, yet the tangential acceleration term remains because the crank is speeding up.',math:String.raw`\dot x=-r\omega\sin\theta,\quad\ddot x=-r(\omega^2\cos\theta+\alpha\sin\theta)`},
         {text:'At the stated angle, yoke speed is −0.80 m/s and acceleration is −1.20 m/s². The pin must accelerate the yoke and overcome damping.',math:String.raw`F=ma+c\dot x=5(-1.20)+30(-0.80)=-30.0\ \mathrm N`},
         {text:'The yoke pushes right on the pin above the shaft, giving a clockwise 3 N·m moment. The motor supplies that difference and rotor acceleration.',math:String.raw`T-3=0.080(12)\quad\Rightarrow\quad T=3.96\ \mathrm{N\,m}`},
       ],

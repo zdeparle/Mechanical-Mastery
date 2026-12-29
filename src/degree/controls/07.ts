@@ -42,7 +42,7 @@ export default {
           math: String.raw`PM=180^\circ+\arg L(i\omega_c),\qquad GM=\frac1{|L(i\omega_\pi)|}`,
         },
         {
-          text: 'Here phase is expressed in degrees. Gain margin is a positive multiplier or 20log₁₀(GM) in dB. A pure delay τ adds phase −ωτ radians and leaves magnitude unchanged. For a nominally stable loop with a single ordinary limiting crossover, the delay consuming the available phase margin is PM in radians divided by ω_c.',
+          text: 'The phase-margin equation uses degrees. For a loop that winds through several turns, inspect every crossing of the negative real axis, including unwrapped phases such as −540°. Use the complete encirclement count for stability. Gain margin is a positive multiplier or 20log₁₀(GM) in dB. A pure delay τ adds phase −ωτ radians and leaves magnitude unchanged. For a nominally stable loop with a single ordinary limiting crossover, the delay consuming the available phase margin is PM in radians divided by ω_c.',
         },
         {
           text: 'Predict how much phase remains at 10 rad/s after adding a 0.020 s delay to a loop with a 50° nominal phase margin.',
@@ -72,7 +72,7 @@ print(round(remaining, 3), round(radians(50)/wc, 5))`,
           math: String.raw`N_{\rm cw}=Z-P,\qquad Z=P+N_{\rm cw}`,
         },
         {
-          text: 'For P = 0, stability requires zero net encirclements and no closed-loop roots on the boundary. For P = 1, stability requires one net counterclockwise encirclement. Always state the convention because other sources may count in the opposite direction.',
+          text: 'For P = 0, stability requires zero net encirclements and no closed-loop roots on the boundary. For P = 1, a stable loop likewise needs no boundary roots and must have one net counterclockwise encirclement. Indeed Z = 0 requires N = −1 under this sign convention. Always state the convention because other sources may count in the opposite direction.',
         },
         {
           text: 'Loop poles on the imaginary axis require an indented contour excluding those poles and inclusion of the mapped indentations. A trace passing through −1 signals a boundary root. Check hidden internal modes independently if any cancellations occurred.',
@@ -242,7 +242,7 @@ print(round(remaining, 3), round(radians(50)/wc, 5))`,
         text: 'The characteristic is s³ + 3s² + 3s + 1 + K. Positive-gain stability requires 9 > 1 + K, giving K < 8. The ratio of critical to nominal gain agrees with the frequency result.',
       },
       {
-        text: 'At 1 rad/s the 0.20 s delay adds 0.20 rad or about 11.46° lag. The remaining margin is about 33.54°, below the requirement. A total added delay π/4 ≈ 0.7854 s would consume the nominal 45° margin at this unique gain crossover.',
+        text: 'At 1 rad/s the 0.20 s delay adds 0.20 rad or about 11.46° lag. The remaining margin is about 33.54°, below the requirement. The 35° requirement allows only 10° more lag, or π/18 ≈ 0.1745 s at this crossover. A total added delay π/4 ≈ 0.7854 s would consume all 45° of nominal phase margin.',
       },
     ],
   },

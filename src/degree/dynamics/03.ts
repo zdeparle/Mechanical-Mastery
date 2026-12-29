@@ -9,14 +9,14 @@ export default {
   sections:[
     {title:'Differentiate the directions as well as the components',steps:[
         {text:'Choose a fixed pole O in an inertial plane. Let r be distance from O and θ increase counterclockwise in radians. The radial unit vector points outward. The transverse vector points 90° counterclockwise from it. Their Cartesian forms give the derivatives below.',math:String.raw`\mathbf e_r=(\cos\theta,\sin\theta),\quad \dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta,\qquad\dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r`},
-        {text:'Differentiate the position r times the radial unit vector. The radial component of velocity tracks how quickly the radius changes. The transverse component is r times angular speed. Only on a circle is the entire velocity transverse.',math:String.raw`\mathbf v=\dot r\,\mathbf e_r+r\dot\theta\,\mathbf e_\theta`},
+        {text:'Differentiate the position r times the radial unit vector. The radial component of velocity tracks how quickly the radius changes. The signed transverse component is r times angular velocity. Whenever ṙ = 0 the radial component vanishes. This can occur instantaneously at a turning radius on a noncircular orbit as well as throughout circular motion about the pole.',math:String.raw`\mathbf v=\dot r\,\mathbf e_r+r\dot\theta\,\mathbf e_\theta`},
         {text:'Differentiating again produces two copies of the same cross term. One comes from turning the direction of radial motion and one from changing the radius in the transverse speed.',math:String.raw`a_r=\ddot r-r\dot\theta^2,\qquad a_\theta=r\ddot\theta+2\dot r\dot\theta`},
         {text:'The radial coordinate acceleration can vanish while radial acceleration is large and negative. A measured distance history by itself misses this turning contribution.'},
       ]},
     {title:'Check the transverse force by angular momentum',steps:[
         {text:'Take moments about the fixed pole. A radial force has no moment arm and a transverse force has arm r. The derivative of angular momentum gives exactly the same cross term as the polar acceleration.',math:String.raw`H_O=mr^2\dot\theta,\qquad \sum M_O=r\sum F_\theta=\frac{d}{dt}(mr^2\dot\theta)`},
         {text:'A smooth radial slot supplies a force across the slot. If it turns at a fixed rate while the slider moves outward, that force increases angular momentum. A central cable has no such moment about its eye.'},
-        {text:'With no external moment about O, angular momentum is constant. Halving the radius multiplies angular speed by four and transverse speed by two. The kinetic energy can change because a radial force does work whenever the radius changes.'},
+        {text:'With no external moment about O, angular momentum is constant. Halving the radius multiplies angular speed by four and transverse speed by two. The instantaneous power of a radial force is Fᵣṙ. Even with zero moment about O it can exchange kinetic energy as r changes.'},
       ]},
     {title:'Reduce a conservative central-force problem to one coordinate',steps:[
         {text:'For a central force with potential V(r), the radial force is −dV/dr. Eliminate angular speed using the constant angular momentum H. The total energy becomes a radial kinetic term and an effective potential.',math:String.raw`E=\tfrac12m\dot r^2+V_{\rm eff}(r),\qquad V_{\rm eff}=V(r)+\frac{H^2}{2mr^2}`},
@@ -34,7 +34,7 @@ export default {
     {title:'Find a circular orbit around an ideal attractor',prompt:'A particle experiences inward force of magnitude mμ/r². Show how to find a circular orbit and assess its radial stability for nonzero angular momentum H.',
       steps:[
         {text:'Choose potential −mμ/r. Differentiate the effective potential and set the derivative to zero.',math:String.raw`\frac{m\mu}{r^2}-\frac{H^2}{mr^3}=0,\qquad r_c=\frac{H^2}{m^2\mu}`},
-        {text:'Using H = mr times transverse speed gives the circular speed √(μ/r). At the circular radius the second derivative of effective potential reduces to mμ/r³, which is positive.'},
+        {text:'Using |H| = mr times transverse speed gives the circular speed √(μ/r) for either direction of revolution. At the circular radius the second derivative of effective potential reduces to mμ/r³, which is positive.'},
         {text:'A small radial displacement at unchanged angular momentum encounters a restoring tendency. This conclusion uses the specified central field alone.'},
       ],check:'Directly balancing the inward force with mv²/r gives the same circular speed.'},
   ],
@@ -48,7 +48,7 @@ export default {
       ],check:'Reversing the angular velocity alone would preserve this radial component.'},
     {kind:'number',label:'Transverse acceleration',unit:'m/s²',value:0.6,abs:0.001,slips:[
         {value:1.8,feedback:'The slider is moving inward. Include both contributions from the changing radius and rotating radial direction.'},
-      ],prompt:'At one instant r = 0.40 m, radial speed is −0.20 m/s, angular velocity is +3 rad/s and angular acceleration is +4.5 rad/s². Find the transverse acceleration along increasing angle.',hint:'Combine the term from angular acceleration with the term due to radial motion.',
+      ],prompt:'At one instant r = 0.40 m, radial velocity is −0.20 m/s, angular velocity is +3 rad/s and angular acceleration is +4.5 rad/s². Find the transverse acceleration along increasing angle.',hint:'Combine the term from angular acceleration with the term due to radial motion.',
       solution:[
         {text:'The angular acceleration term is +1.80 m/s². The cross term is 2(−0.20)(3) = −1.20 m/s².'},
         {text:'The net transverse acceleration is +0.60 m/s².'},
@@ -74,8 +74,8 @@ export default {
     deliverables:['For trial A find both force components at each end and the net angular impulse on the cart.','Calculate work done by each force and verify the change in kinetic energy for trial A.','In trial B find the final angular speed and cable work. Explain why removing the rotating motor changes the radial work requirement.'],
     review:[
         {text:'Trial A has radial forces −19.2 and −9.60 N. Its transverse force is constant at −2.40 N. Angular momentum changes from 2.88 to 0.72 kg·m²/s. The angular impulse is −2.16 N·m·s.'},
-        {text:'Integrate the radial force −32r from 0.60 to 0.30 m for +4.32 J. The slot turns at 4 rad/s, so its work is 4 times the angular impulse, or −8.64 J. Net work −4.32 J equals the change in transverse kinetic energy. Radial speed stays fixed.'},
-        {text:'In trial B angular momentum stays at 2.88 kg·m²/s. The final angular speed is 16 rad/s. Transverse speed doubles from 2.4 to 4.8 m/s. Cable work is +17.28 J.'},
+        {text:'Integrate the radial force −32r from 0.60 to 0.30 m for +4.32 J. The wall power is Fθ(rω) = (rFθ)ω. Since ω stays at 4 rad/s, integrating that power gives 4 times the angular impulse, or −8.64 J. Net work −4.32 J equals the change in transverse kinetic energy. Radial speed stays fixed.'},
+        {text:'In trial B angular momentum stays at 2.88 kg·m²/s. The final angular speed is 16 rad/s. Transverse speed doubles from 2.4 to 4.8 m/s. The radial kinetic energy is unchanged, so cable work is ½(2)(4.8² − 2.4²) = +17.28 J.'},
         {text:'In trial A the slot removes angular momentum. Without that torque the cart must turn faster as it moves inward. The central cable must pull harder to maintain the same radial trajectory.'},
       ]},
   readings:[

@@ -31,7 +31,7 @@ export default {
           math: String.raw`\begin{aligned}S_{xx}b_1+S_{xz}b_2&=S_{xy}\\S_{xz}b_1+S_{zz}b_2&=S_{zy}\end{aligned}`,
         },
         {
-          text: 'If the predictor columns are orthogonal after centering, Sxz = 0 and the slopes separate. With many predictors use a numerically stable least-squares solver, retain the design columns and examine rank before interpreting individual coefficients.',
+          text: 'If the predictor columns are orthogonal after centering and neither column is constant, Sxz = 0 and the slopes separate. In general, solving for b₁ gives (SxySzz − SzySxz)/(SxxSzz − Sxz²) when the determinant is positive. With many predictors use a numerically stable least-squares solver, retain the design columns and examine rank before interpreting individual coefficients.',
         },
       ],
     },
@@ -66,7 +66,7 @@ print(changes)`,
       title: 'Challenge a fitted model',
       steps: [
         {
-          text: 'Adding terms can only reduce or preserve the training residual sum of squares. A nested comparison asks whether the reduction is large relative to remaining scatter. Let the full model have p independent coefficients including its intercept, and let the reduced model omit q terms.',
+          text: 'Adding terms can only reduce or preserve the training residual sum of squares. A nested comparison asks whether the reduction is large relative to remaining scatter. Let the full design have rank p including its intercept, with n > p observations. The reduced design spans a subspace of rank p − q. Count independent columns when finding q. Dropping a duplicated term can leave the rank unchanged and supplies no such test.',
         },
         {
           text: 'Under independent normal errors with common variance and the reduced model as null, compare the statistic below with an F reference at q and n − p degrees of freedom. Use exactly the same observations in both fits.',
@@ -259,7 +259,7 @@ print(changes)`,
         text: 'Full-model residuals are ±1 μm, so SSE = 8 μm². Removing the interaction adds 8·2² = 32 μm². The F statistic is 32/(8/4) = 16, above 7.709.',
       },
       {
-        text: 'At x = 0 the fit predicts 34 and 28 μm. Both errors are +4 μm, missing the tolerance. The interaction improved the endpoint fit but did not capture the center behavior. Add randomized intermediate speeds and consider curvature, then use new validation cuts.',
+        text: 'At x = 0 the fit predicts 34 and 28 μm. Both errors are +4 μm, missing the tolerance. The interaction improved the endpoint fit, but both center checks failed. In the training cuts x² is always one, so a quadratic speed term cannot be distinguished from the intercept there. The two missed predictions alone cannot isolate curvature from a common change in conditions. Add randomized intermediate speeds and consider curvature, then use new validation cuts.',
       },
     ],
   },

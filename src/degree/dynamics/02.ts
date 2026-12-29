@@ -9,12 +9,12 @@ export default {
   sections:[
     {title:'Use distance measured along the path',steps:[
         {text:'Let s increase in the direction of motion through the interval being studied. Write speed as v = ds/dt and the unit tangent as t. A short arc ds on a smooth curve turns the tangent through an angle ds/ρ, where ρ is the local radius of curvature. The unit normal n points toward the local center of curvature.'},
-        {text:'Differentiate velocity. The derivative of the scalar speed lies along t. The derivative of the unit tangent points along n. On a smooth interval traversed in one direction the chain rule also converts speed change in time to a derivative along the track.',math:String.raw`\mathbf a=\dot v\,\mathbf t+\frac{v^2}{\rho}\mathbf n,\qquad \dot v=v\frac{dv}{ds}=\frac12\frac{d(v^2)}{ds}`},
+        {text:'Differentiate velocity. The change in speed contributes dv/dt along the unit tangent. The tangent turns by 1/ρ radians per unit distance, or v/ρ radians per second. Multiplying that turning rate by the current speed gives an inward component v²/ρ. On a smooth interval traversed in one direction the chain rule also converts speed change in time to a derivative along the track.',math:String.raw`\mathbf a=\dot v\,\mathbf t+\frac{v^2}{\rho}\mathbf n,\qquad \dot v=v\frac{dv}{ds}=\frac12\frac{d(v^2)}{ds}`},
         {text:'If the particle reverses, define the tangent of motion again on the next interval or use a fixed signed path coordinate. Exactly at rest the normal term vanishes. At an inflection the curvature tends to zero and the inward direction can change sides.'},
       ]},
     {title:'Compute curvature from the available record',steps:[
         {text:'For a graph y = f(x), the tangent angle ψ satisfies tan ψ = f′. Differentiate that relation and divide by the distance factor ds/dx for motion with increasing x. The magnitude of dψ/ds is the curvature.',math:String.raw`\frac{1}{\rho}=\frac{|f''|}{[1+(f')^2]^{3/2}},\qquad v=|\dot x|\sqrt{1+(f')^2}`},
-        {text:'The sign of f″ determines which side of the curve contains the local center. At a horizontal crest that center lies below. At a horizontal valley it lies above. The normal acceleration is inward in either case.'},
+        {text:'The sign of f″ determines which side of the curve contains the local center. At a horizontal crest with negative second derivative the center lies below. At a horizontal valley with positive second derivative it lies above. A flat point with zero curvature has no finite center there. The normal acceleration is inward in either case.'},
         {text:'If an encoder gives v² as a function of distance, its local slope gives twice the tangential acceleration. Curvature still has to come from the geometry or a direction record. Scalar speed alone cannot give the direction change.'},
       ]},
     {title:'Test a contact assumption',steps:[
@@ -73,9 +73,9 @@ export default {
     deliverables:['Differentiate the path to find velocity and acceleration in fixed axes. Verify the inward component using curvature.','Calculate the normal reaction and signed drive force along increasing x at x = 0 and x = 2 m. Explain any braking.','Identify the highest horizontal speed consistent with nonnegative reaction throughout. A designer proposes 7.5 m/s. Explain the consequence.'],
     review:[
         {text:'The velocity is (6, −1.2x) m/s. Acceleration is (0, −7.2) m/s². With h = √(1 + 0.04x²), speed is 6h and curvature is 0.20/h³, so the inward component is 7.2/h.'},
-        {text:'Subtracting gravity from required total force leaves an upward vector of magnitude 5(9.81 − 7.2) = 13.05 N. Project along the upward track normal and forward tangent.',math:String.raw`N=\frac{13.05}{h},\qquad F_t=\frac{-0.2x(13.05)}{h}`},
+        {text:'Subtracting gravity from required total force leaves an upward vector of magnitude 5(9.81 − 7.2) = 13.05 N. Project this vector along the upward track normal (0.2x, 1)/h and the forward tangent (1, −0.2x)/h. The upward contact normal points opposite the principal normal of this downward-curving path.',math:String.raw`N=\frac{13.05}{h},\qquad F_t=\frac{-0.2x(13.05)}{h}`},
         {text:'At x = 0 the reaction is 13.05 N and drive force vanishes. At x = 2 m they are about 12.12 N and −4.85 N. Gravity alone would add more tangential speed than the command allows on this descent.'},
-        {text:'For horizontal speed u the reaction is 5(9.81 − 0.2u²)/h. The limiting speed is 7.004 m/s. At that speed the trajectory matches free flight throughout. At 7.5 m/s the prescribed curve would require an additional downward restraint.'},
+        {text:'For horizontal speed u the reaction is 5(9.81 − 0.2u²)/h. The limiting speed is 7.004 m/s. At that speed the trajectory matches free flight throughout. With no vertical reaction or tangential drive, horizontal velocity stays constant and the required vertical acceleration is exactly −g. At 7.5 m/s the prescribed curve would require an additional downward restraint.'},
       ]},
   readings:[
     {title:'MIT 16.07, intrinsic coordinates',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec06/',lookFor:'Use the rotating tangent to account for the acceleration normal to a path.'},

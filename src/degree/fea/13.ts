@@ -21,8 +21,8 @@ export default {
       ]},
     {title:'Record three independent sensitivities',steps:[
         {text:'Iteration tolerance controls how closely the discrete equations are balanced at the current increment. Reducing load increments can help resolve changing contact sets, multiple branches or irreversible material evolution. Refining the mesh tests spatial resolution of the contact region.'},
-        {text:'Run separate changes. At fixed mesh, compare a smaller load step and a tighter residual tolerance. For penalty contact, also vary the penalty and record penetration, force and numerical conditioning. Then refine the surfaces under a consistent contact formulation.'},
-        {text:'Predict the two iterates below for the nonlinear spring F = 10u + u³ at applied force 24. This example updates the derivative each time.',program:{source:String.raw`u = 1.0
+        {text:'Run separate changes. At fixed mesh, first reduce the increment while holding the residual tolerance fixed. Then repeat the original increments with a tighter tolerance. For penalty contact, also vary the penalty and record penetration, force and numerical conditioning. Then refine the surfaces under a consistent contact formulation.'},
+        {text:'Start at u = 1 mm and predict two Newton iterates for the spring law F = 10u + u³, with u in mm and F in N. The applied force is 24 N. This example updates the derivative each time.',program:{source:String.raw`u = 1.0
 for _ in range(2):
     residual = 10*u + u**3 - 24
     u -= residual / (10 + 3*u**2)
@@ -69,7 +69,7 @@ print(round(u, 4))`,output:'1.8182',explain:'The first step reaches 2.0. The sec
       ],check:'A smaller residual tolerance alone generally cannot remove the penetration built into a finite penalty law.'},
     {kind:'number',label:'Required penalty stiffness',unit:'N/mm',value:3900,abs:1,slips:[
         {value:4000,feedback:'This ignores the extra support force developed over the small penetration.'},
-      ],prompt:'A support of 100 N/mm faces a stop 0.40 mm away under a total force of 60 N. Find the minimum linear penalty stiffness limiting penetration to 0.005 mm.',hint:'At the maximum permitted penetration the original support carries force through the full displacement.',
+      ],prompt:'A 100 N/mm support starts unstretched with a one-sided stop 0.40 mm away. A total force of 60 N pushes toward the stop. Find the minimum linear penalty stiffness limiting penetration to 0.005 mm.',hint:'At the maximum permitted penetration the original support carries force through the full displacement.',
       solution:[
         {text:'At first contact the excess load is 60 − 100(0.40) = 20 N.'},
         {text:'Support and penalty act together over the penetration. Solve (100 + kₚ)(0.005) = 20 for kₚ = 3900 N/mm.'},
@@ -80,7 +80,7 @@ print(round(u, 4))`,output:'1.8182',explain:'The first step reaches 2.0. The sec
     review:[
         {text:'The rigid displacements are 0, 0.15, 0.25, 0.25, 0.20 and 0 mm. Only 90 N needs a positive stop reaction of 40 N. At 50 N the gap and reaction both vanish.'},
         {text:'At 90 N the excess force beyond closure is 40 N. Penetrations are 40/2000 = 0.020 mm and 40/20000 = 0.002 mm. Penalty forces are 36 and 39.6 N, so only the stiffer choice meets both tests.'},
-        {text:'At 40 N the free solution 0.20 mm leaves 0.05 mm clearance. The residual with zero contact reaction is 200(0.20) − 40 = 0 N. Keeping the rigid stop active would require a tensile reaction.'},
+        {text:'At 40 N the free solution 0.20 mm leaves 0.05 mm clearance. The residual with zero contact reaction is 200(0.20) − 40 = 0 N. Keeping the rigid stop active at 40 N would require R = 40 − 200(0.25) = −10 N. This violates R ≥ 0 even though the force residual could vanish.'},
         {text:'Check for a stale active set or an unintended tied constraint. In the given reversible model the final unloaded displacement and reaction must return to zero.'},
       ]},
   readings:[

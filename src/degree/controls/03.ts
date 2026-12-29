@@ -49,7 +49,7 @@ export default {
           text: 'Thus the measured feedback path includes H in the denominator. A disturbance added directly at the physical output instead of the plant input would have numerator one for its path to y. A block’s location relative to the summing point matters.',
         },
         {
-          text: 'A series chain multiplies transfer functions when each stage drives the next without unmodeled loading. Parallel outputs add with their assigned signs. Feedback paths require a well-defined simultaneous solution. Check for algebraic loops when direct feedthrough is present.',
+          text: 'A series chain multiplies transfer functions when each stage drives the next without unmodeled loading. Parallel outputs add with their assigned signs. Feedback paths require a well-defined simultaneous solution. If all three scalar blocks have direct feedthrough gains p, c and h, the instantaneous feedback equation has coefficient 1 + pch. A zero coefficient makes the instantaneous solution nonunique or inconsistent, depending on the other terms.',
         },
       ],
     },
@@ -76,7 +76,7 @@ print(round(display, 4), round(hidden, 4))`,
           },
         },
         {
-          text: 'A right-half-plane zero is different from a growing pole. It can coexist with stable poles and produce inverse response. Canceling a zero with an unstable controller pole can create the hidden-mode problem in another part of the loop.',
+          text: 'A right-half-plane zero can coexist with stable poles. For the inverse step response below, the output initially moves away from its eventual value even though all free modes decay. Canceling a zero with an unstable controller pole can create the hidden-mode problem in another part of the loop.',
         },
       ],
     },
@@ -254,7 +254,7 @@ print(round(display, 4), round(hidden, 4))`,
         text: 'A gives (s − 1)(s + 2) + (s − 1) = (s − 1)(s + 3). The command numerator is s − 1, so this selected path reduces to 1/(s + 3). B gives (s − 1)(s + 2) + (s + 3) = (s + 1)² and command transfer (s + 3)/(s + 1)².',
       },
       {
-        text: 'For A the disturbance transfer is (s + 2)/[(s − 1)(s + 3)]. The impulse response is 0.75exp(t) + 0.25exp(−3t) for t ≥ 0. The growing term remains exposed.',
+        text: 'For A the disturbance transfer is (s + 2)/[(s − 1)(s + 3)]. For a unit impulse, multiply by s − 1 and evaluate at s = 1 to find the growing residue 3/4. The other residue is 1/4 at s = −3. The impulse response is 0.75exp(t) + 0.25exp(−3t) for t ≥ 0. The growing term remains exposed.',
       },
       {
         text: 'Only B has both internal poles strictly in the left half-plane. Its DC reference gain is 3, so a unit command settles to three output units. A separate reference scale of 1/3 would correct this nominal static gain but would need its own performance checks.',

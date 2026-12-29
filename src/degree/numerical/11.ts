@@ -27,7 +27,7 @@ export default {
           text: 'Forward Euler has R = 1 + z. Its absolute stability region is the disk |1 + z| ≤ 1. On the real negative axis strict decay requires 0 < h|λ| < 2. For a positive initial value to remain nonnegative, the upper limit tightens to h|λ| ≤ 1.',
         },
         {
-          text: 'At h|λ| = 2 the sign flips and the magnitude never decays. A smaller step can still produce decaying oscillations where the physical mode never changes sign. Stability alone cannot justify the computed trajectory.',
+          text: 'At h|λ| = 2 the sign flips and the magnitude never decays. For 1 < h|λ| < 2 the factor is negative with magnitude below one. The numerical solution alternates while decaying, although the real exponential never changes sign. Stability alone cannot justify the computed trajectory.',
         },
         {
           text: 'For a diagonalizable constant matrix, test the factors of the individual eigenvalues. Strongly nonorthogonal modes can combine into large transient amplification. A scalar stability check alone does not bound the size of every intermediate state.',
@@ -38,7 +38,7 @@ export default {
       title: 'Trade an algebraic solve for a wider stability region',
       steps: [
         {
-          text: 'Backward Euler evaluates the rate at the unknown new state. For y′ = λy move that term to the left to derive its amplification. The trapezoidal method averages the old and new rates.',
+          text: 'Backward Euler evaluates the rate at the unknown new state. For y′ = λy move that term to the left to derive its amplification. The trapezoidal method averages the old and new rates. For this scalar mode the result is yₙ₊₁ = yₙ + z(yₙ + yₙ₊₁)/2. Collect the new-state terms on the left to read off the ratio.',
           math: String.raw`R_{\rm BE}(z)=\frac{1}{1-z},\qquad R_{\rm trap}(z)=\frac{1+z/2}{1-z/2}`,
         },
         {
@@ -113,7 +113,7 @@ print([round(r**3, 6) for r in factors])`,
         'For dimensionless y′ = −y², take a backward step from y = 1 with h = 0.5. Start Newton at w = 1. Choose the physically continuous nonnegative branch.',
       steps: [
         {
-          text: 'The residual is g(w) = w − 1 + 0.5w², with derivative 1 + w. The first correction is −0.5/2 = −0.25, giving w = 0.75.',
+          text: 'The residual is g(w) = w − 1 + 0.5w², with derivative 1 + w. The first correction is −0.5/2 = −0.25, giving w = 0.75. On the nonnegative branch g′ ≥ 1, so the remaining absolute residual also bounds the algebraic error in w.',
         },
         {
           text: 'The remaining residual is 0.75 − 1 + 0.5·0.75² = 0.03125. Continue until the solve criterion is met. The positive root of this discrete equation is √3 − 1 ≈ 0.73205.',
@@ -253,7 +253,7 @@ print([round(r**3, 6) for r in factors])`,
         text: 'Raise each mode’s factor to the appropriate fifth or tenth power before combining. Backward Euler gives 0.9057308 and 0.9052870 V. The trapezoidal method gives 0.8865020 and 0.9057037 V.',
       },
       {
-        text: 'Both backward estimates and the finer trapezoidal estimate meet the endpoint criterion. Backward Euler at 0.020 s uses only five steps and is a defensible endpoint choice here. It provides no sample inside the first millisecond. A transient requirement would demand smaller early steps and a separate accuracy check there.',
+        text: 'The endpoint errors are about 0.000893 and 0.000450 V for backward Euler and 0.01834 and 0.000866 V for the trapezoidal method, in decreasing step-size order. Both backward estimates and only the finer trapezoidal estimate pass. Backward Euler at 0.020 s uses only five steps and is a defensible endpoint choice here. It provides no sample inside the first millisecond. A transient requirement would demand smaller early steps and a separate accuracy check there.',
       },
     ],
   },

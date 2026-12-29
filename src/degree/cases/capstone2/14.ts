@@ -22,7 +22,7 @@ export default {
       decide('The review also asks whether all printed identifiers were linked to the correct digital records. No association record accompanies the table. What can you sign?',[
         ['Full workflow release at a setting in the supported interval.','The three modeled comparisons never test the association between a tag and a record.'],
         ['A demonstrated data-link failure.','Missing association evidence alone cannot show an actual wrong link.'],
-        ['A bounded recommendation for the three stated criteria, leaving association open.','Preserve the scope of the evidence and request an independent reconciliation.']],2,'List the observed quantities and identify the absent one.',[
+        ['A recommendation limited to the three tested criteria.','Preserve the scope of the evidence and request an independent reconciliation.']],2,'List the observed quantities and identify the absent one.',[
           t('A high contrast score may coexist with a swapped identifier. A separate record must connect each input with the output.')],
         'Visual performance and record identity answer different questions.')
     ],
@@ -42,9 +42,9 @@ export default {
         t('The lower score is 18 + 14.4 − 2.7 − 1.2 = 28.5. Subtracting 27 leaves 1.5 points.')],
         'The cover consumes 2.7 points of the original 4.2-point margin.'),
       decide('What should the reviewer do about the proposed pairing?',[
-        ['Reject the mixed-setting argument and verify the one common setting supported by the revised model.','At k = 12 all three bounded model tests pass. The two offered observations describe different settings.'],
+        ['Test the three criteria at one common modeled setting.','At k = 12 all three bounded model tests pass. The two offered observations describe different settings.'],
         ['Approve k = 13 using the temperature run one division lower.','Thermal rise increases with the setting. Its guarded value at 13 exceeds the ceiling.'],
-        ['Reject L3 at every possible setting.','The model still gives one admissible integer.']],0,'Intersect the updated contrast range with the unchanged thermal range.',[
+        ['Disqualify L3 across the proposed settings.','The model still gives one admissible integer.']],0,'Intersect the updated contrast range with the unchanged thermal range.',[
           t('L3 admits only k = 12. A high-setting image by itself cannot demonstrate performance at the intended lower setting.')],
         'The unresolved identity check remains a separate matter.')
     ],

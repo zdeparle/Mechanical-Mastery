@@ -15,7 +15,7 @@ export default {
     {title:'Unroll the layer that keeps its length',steps:[
         {text:'In a bend the outside stretches and the inside compresses. Approximate the layer with zero longitudinal strain as an arc at a fraction K of the thickness above the inner radius. Infer K from coupons of the same material and tooling.'},
         {text:'Define bend angle θ as the change in direction from flat. A 120 degree inside opening means a 60 degree bend. Multiply its radian measure by the neutral radius to find the developed arc.',math:String.raw`BA=\theta(R_i+Kt),\qquad L_{\rm flat}=\ell_1+\ell_2+BA`},
-        {text:'Here the straight lengths end at the tangent points. Outside dimensions measured to a virtual sharp corner extend beyond those points. For a simple bend, subtract an outside setback from each such leg before adding the arc.',math:String.raw`SB=(R_i+t)\tan(\theta/2)`},
+        {text:'Here the straight lengths end at the tangent points. Outside dimensions measured to a virtual sharp corner extend beyond those points. For a simple bend, draw radii perpendicular to the two outside tangent lines. The line from the bend center to the virtual corner bisects the angle between these two radii. The resulting right triangle gives an outside setback SB opposite θ/2 with adjacent side Rᵢ + t. Subtract SB from each outside leg before adding the arc.',math:String.raw`SB=(R_i+t)\tan(\theta/2)`},
       ]},
     {title:'Learn the unloaded shape from a trial',steps:[
         {text:'A bending moment leaves a gradient of stress across the sheet. Unloading recovers part of the curvature and usually opens the included angle. Define springback here as the reduction in bend angle between the loaded and released states.'},
@@ -74,8 +74,8 @@ export default {
     review:[
         {text:'Each outside setback is 4 mm, leaving 72 mm of straight stock. The neutral radius is 2.76 mm and the arc is 4.335 mm. The estimated blank is 76.335 mm.'},
         {text:'Between 92 and 94 degrees the required fraction of the interval is 1.4 divided by 1.6. The resulting command is 93.75 degrees. Verify after release on replicate samples.'},
-        {text:'The leg sum stays at 80 mm. Check for a 0.4 mm shift toward the shorter leg before changing material length.'},
-        {text:'Measure the initial blank and the two tangent lengths independently. A changed allowance affects their sum, while a shifted reference mainly affects their difference.'},
+        {text:'The leg sum stays at 80 mm. The 35 mm leg is 0.4 mm too long and the 45 mm leg is 0.4 mm too short. Check whether the bend line moved 0.4 mm toward the edge of the nominal 45 mm leg.'},
+        {text:'Measure the initial blank and the two tangent lengths independently. Subtract the measured tangent sum from the measured blank length to recover BA. A change of K alters this allowance at fixed radius, thickness and angle. A pure bend-line shift changes the leg difference by twice the shift and leaves BA fixed.'},
       ]},
   readings:[
     {title:'MIT 2.008, forging, extrusion and sheet metal',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec20_pdf/',lookFor:'Locate the separate mechanisms for shearing sheet and bending it into shape.'},

@@ -69,7 +69,7 @@ export default {
       solution:[
         {text:'Velocity reaches zero at 1.5 s and ends at +5 m/s. The leftward leg lasts 1.5 s and the rightward leg lasts 2.5 s.'},
         {text:'Each leg has a linear change of speed with one end at zero. Add the two triangle areas.',math:String.raw`D=\tfrac12(3)(1.5)+\tfrac12(5)(2.5)=8.5\,\mathrm m`},
-      ],check:'Subtracting the first leg from the second gives +4 m, the same displacement as the constant-acceleration formula.'},
+      ],check:'The counter adds 2.25 m to the left and 6.25 m to the right for a total of 8.50 m. The difference gives the displacement, +4.00 m.'},
     {kind:'choice',prompt:'During a smooth motion the velocity is proportional to the square of the time difference from a marker pulse, with positive coefficient. The same law holds on both sides of the pulse. What does a position record do there?',
       math:String.raw`v(t)=c(t-t_p)^2,\qquad c>0`,
       options:[

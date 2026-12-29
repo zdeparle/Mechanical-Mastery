@@ -20,7 +20,7 @@ export default {
     {title:'Compare routes on the same basis',steps:[
         {text:'A casting or forging can approach the final shape, while cut stock generally needs less dedicated tooling. Screen for material condition, section thickness, access and inspection first. A quoted low cost cannot recover a missing surface.'},
         {text:'For a fixed cost F and a cost v per accepted part, the average cost drops as a larger order spreads the fixed charge. Solve for a crossing only if the routes carry the same quality requirements and time horizon.',math:String.raw`\bar c=F/N+v,\qquad N_*=\frac{F_B-F_A}{v_A-v_B}`},
-        {text:'Ask whether the order fits a single tool life, batch or shift. A replacement set of dies adds a step in total cost. A quotation per part started also needs a yield correction before it can stand beside a quotation per part accepted.'},
+        {text:'Ask whether the order fits a single tool life, batch or shift. A replacement set of dies adds a step in total cost. If a fraction Y of starts is accepted and every start costs c, the variable cost per accepted part is c/Y. At 80% yield, 100 starts cover about 80 deliveries, so a quoted 12 per start becomes 15 per accepted unit before any scrap recovery.'},
       ]},
   ],
   worked:[
@@ -75,8 +75,8 @@ export default {
     review:[
         {text:'The worst centered radial allowance is 0.70 mm. Subtracting each offset leaves 0.40 and 0.30 mm. Only the original casting control clears the stock requirement.'},
         {text:'At 150 units S costs 3,000 against 4,200 for C. At 600 the totals are 11,100 and 8,700. The eligible routes cross at 300.'},
-        {text:'With a 0.40 mm offset, cap the largest pilot diameter at 38.50 mm. Recheck form, depth, the bore axis reference and the inspection uncertainty before accepting a revised specification.'},
-        {text:'The calculation assumes both axes remain straight. Two end readings alone cannot exclude a bulge between them.'},
+        {text:'Solving 20.00 − r − 0.40 ≥ 0.35 gives r ≤ 19.25 mm. With a 0.40 mm offset, cap the largest pilot diameter at 38.50 mm, or the nominal diameter at 38.30 mm if ±0.20 mm is retained. Recheck form, depth, the bore axis reference and the inspection uncertainty before accepting a revised specification.'},
+        {text:'The calculation assumes both axes remain straight. At both ends locate the pilot relative to the specified face and axis and check the maximum radial reach against 19.65 mm. Verify intermediate sections or an envelope bound as well. Check that the tool and holder clear the flange and clamps at full depth.'},
       ]},
   readings:[
     {title:'MIT 2.008, design and manufacturing overview',url:'https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/resources/mit2_008_s25_lec01_pdf/',lookFor:'Trace how material, geometry and demand narrow a manufacturing choice.'},

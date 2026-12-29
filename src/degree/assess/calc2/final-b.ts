@@ -16,6 +16,7 @@ export default {
       hint:'Find both parameter values at the crossing. Use their tangent slopes or the absolute value of the normalized tangent dot product.',
       solution:[
         {text:'Both coordinates vanish at t = −1 and t = 1. Differentiate before substituting either time.',math:String.raw`(x',y')=\left(2t,\tfrac12(3t^2-1)\right)`},
+        {text:'The two velocity arrows point more than 90° apart. A tangent line has no preferred arrow, so reversing one direction leaves the line unchanged. Choose the acute of the two supplementary angles.',math:String.raw`\mathbf v_-\cdot\mathbf v_+=-3,\qquad (-\mathbf v_-)\cdot\mathbf v_+=3`},
         {text:'The tangent vectors are (−2, 1) and (2, 1). The acute angle between the lines uses the magnitude of their dot product.',math:String.raw`\cos\alpha=\frac{|{-4+1}|}{\sqrt5\sqrt5}=\frac35`},
         {text:'Use the first-quadrant inverse cosine.',math:String.raw`\alpha\approx53.13^\circ`},
       ],
@@ -219,6 +220,7 @@ export default {
       ],
       hint:'Introduce a strictly positive lower cutoff. Substitute x = u² before evaluating the limit of the primitive.',
       solution:[
+        {text:'Keep the lower endpoint positive until after integration. Set u equal to the positive square root. The factor u in the differential cancels the denominator while the logarithm contributes a second factor of two.',math:String.raw`x=u^2,\qquad dx=2u\,du,\qquad\ln x=2\ln u`},
         {text:'For a cutoff ε the square-root substitution removes the power singularity.',math:String.raw`\int_\epsilon^1\frac{\ln x}{\sqrt{x}}\,dx=4\int_{\sqrt\epsilon}^{1}\ln u\,du`},
         {text:'Integration by parts gives u ln u − u. At the lower edge, writing u = exp(−s) shows that u ln u tends to zero.',math:String.raw`I=4\lim_{\epsilon\downarrow0}[u\ln u-u]_{\sqrt\epsilon}^{1}=-4`},
       ],
@@ -254,6 +256,7 @@ export default {
       hint:'Divide term n + 1 by term n. Find where that ratio is largest among n ≥ 5. Use it to sum the full geometric majorant.',
       solution:[
         {text:'The first omitted term has index five. The ratio decreases as n increases.',math:String.raw`\frac{a_{n+1}}{a_n}=\frac16\left(1+\frac1n\right)\le\frac15,\qquad n\ge5`},
+        {text:'The comparison must include the very first ratio after the fifth term. That ratio equals one fifth, so a smaller constant could fail immediately even though later ratios approach one sixth.',math:String.raw`a_5=5/6^5,\quad \frac{a_6}{a_5}=\frac{6}{5\cdot6},\quad a_{5+j}\le a_5(1/5)^j`},
         {text:'Use the fifth term as the first term of the geometric comparison.',math:String.raw`R_4\le\frac{5/6^5}{1-1/5}=\frac{25}{31104}\approx0.00080376`},
         {text:'The bound rounds upward to 0.000804 at six decimal places.'},
       ],
@@ -342,6 +345,7 @@ export default {
       hint:'Expand f at h and −h through the quadratic term. Bound both third-order remainders before dividing by 2h.',
       solution:[
         {text:'Terms of even degree cancel. Each endpoint remainder is no larger in magnitude than 12h³/6.',math:String.raw`f(\pm h)=f(0)\pm hf'(0)+\tfrac12h^2f''(0)+R_\pm,\qquad |R_\pm|\le2h^3`},
+        {text:'Subtract the two expansions. Even powers cancel exactly. The unknown remainders are evaluated at different intermediate points, so bound their difference by the sum of their magnitudes.',math:String.raw`D_h-f'(0)=\frac{R_+-R_-}{2h},\qquad |R_+-R_-|\le |R_+|+|R_-|`},
         {text:'The remainder difference is at most 4h³. Dividing by 2h gives the derivative error bound.',math:String.raw`|D_h-f'(0)|\le2h^2`},
         {text:'Solve at equality. The step lies inside the stated derivative interval.',math:String.raw`h_{\max}=\sqrt{0.0005/2}\approx0.0158114`},
       ],

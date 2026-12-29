@@ -32,6 +32,7 @@ export default {
       hint:'Recover the missing y and z differences by separate right triangles. Include the common x difference once.',
       solution:[
         {text:'The front view retains x and z, while the top retains x and y. The signs of the other two differences do not affect length.',math:String.raw`|\Delta z|=\sqrt{13^2-12^2}=5,\qquad |\Delta y|=\sqrt{20^2-12^2}=16\ \mathrm{mm}`},
+        {text:'The x difference appears in both projections. Adding the two squared projected lengths counts it twice. Remove one copy to recover exactly one of each coordinate difference.',math:String.raw`L^2=L_{\rm front}^2+L_{\rm top}^2-(\Delta x)^2`},
         {text:'Combine the three mutually perpendicular components.',math:String.raw`L=\sqrt{12^2+16^2+5^2}=\sqrt{425}\approx20.616\ \mathrm{mm}`},
       ],
       check:'A right-side projection would have length √281 mm. No projection can exceed the true edge length.',
@@ -46,6 +47,7 @@ export default {
       ],
       hint:'Sketch the circular bore in plan. The cutting plane appears as a chord a known perpendicular distance from the center.',
       solution:[
+        {text:'Look down the bore axis. The cutting plane traces a line across the circular opening. Its nearest point to the center bisects the chord, giving a right triangle with two known legs.',math:String.raw`d_\perp=6.00\ \mathrm{mm},\qquad c/2=8.00\ \mathrm{mm}`},
         {text:'Half of the chord is 8 mm. Radius joins its endpoint to the center.',math:String.raw`r^2=6^2+(16/2)^2=100\ \mathrm{mm^2}`},
         {text:'Convert radius to diameter.',math:String.raw`D=2r=20.0\ \mathrm{mm}`},
       ],
@@ -125,6 +127,7 @@ export default {
       ],
       hint:'Take moments about the narrow rail contact. A downward force to the left turns the tray opposite to the weights on the right.',
       solution:[
+        {text:'Take moments about the rail contact at x = 0. Both weights act to the right and turn the tray clockwise. A downward strap force on the left counters them. The rail force has zero arm.',math:String.raw`M_z=xF_y,\qquad M_{\rm strap}=(-40)(-T)\quad(\mathrm{N\,mm})`},
         {text:'Using millimeters for every arm gives a consistent moment equation.',math:String.raw`40T=36(100)+12(30)=3960\ \mathrm{N\,mm}`},
         {text:'Divide by the strap arm to find the downward force.',math:String.raw`T=3960/40=99\ \mathrm N`},
       ],

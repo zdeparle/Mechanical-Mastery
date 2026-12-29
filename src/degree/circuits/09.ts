@@ -17,7 +17,7 @@ export default {
       t('Far above its corner a first-order low-pass magnitude approaches fc/f. Each decade increase in frequency then removes about 20 dB. Near the corner use the full expression. Asymptotes alone would miss the 3.01 dB attenuation at fc.')),
     s('Translate a phase shift into a timing claim',
       t('For one sinusoid, a negative phase φ in radians can be represented by a positive lag −φ/ω, with the phase branch stated. That lag is frequency dependent. A general waveform contains several frequencies and may change shape.'),
-      t('A finite load across the capacitor reduces the DC gain and changes the time constant. With series R and load RL, the DC gain is RL/(R + RL). The effective resistance seen by C is R in parallel with RL.'),
+      t('A finite load across the capacitor reduces the DC gain and changes the time constant. With series R and load RL, the DC gain is RL/(R + RL). Set the ideal source to zero to find the resistance seen by C. Both R and RL now connect the capacitor node to reference. The full gain is the loaded DC gain multiplied by 1/[1 + jω(R ∥ RL)C].'),
       t('For a sensor, test the smallest acceptable gain in the signal band, the largest permitted gain at a disturbance and the allowed lag. If these inequalities give disjoint intervals for fc, one pole cannot meet the specification.'))
   ],
   worked:[
@@ -51,8 +51,8 @@ export default {
   ],
   assignment:assignment('Reject the impossible filter specification','An unloaded single-pole low-pass with unity DC gain must transmit a 20 Hz motion with amplitude ratio at least 0.98 while reducing a 200 Hz disturbance to at most 0.10. Treat both as steady sinusoids. An alternative sensor moves the disturbance to 2000 Hz.',
     ['Find the lower and upper bounds on corner frequency in the original specification.','Repeat for the alternative sensor and check a proposed 150 Hz corner at both relevant frequencies.','Find the motion phase lag at the proposed corner and recommend a next test.'],
-    [t('Rearrange the magnitude relation. The motion needs fc ≥ 20/√(1/0.98² − 1) = 98.5 Hz. The disturbance needs fc ≤ 200/√99 = 20.1 Hz. There is no overlap.'),
-     t('Moving the disturbance raises the upper limit to 201.0 Hz. At fc = 150 Hz the motion gain is 0.9912 and the 2000 Hz gain is about 0.0748. Both inequalities hold.'),
+    [t('For a unity-DC-gain low-pass, |H|² = 1/[1 + (f/fc)²]. At fixed positive f, raising fc raises gain. The passband sets a lower bound on fc and the rejection band sets an upper bound. The motion needs fc ≥ 20/√(1/0.98² − 1) = 98.5 Hz. The disturbance needs fc ≤ 200/√99 = 20.1 Hz. There is no overlap.'),
+     t('Moving the disturbance raises the upper limit to 201.0 Hz. At fc = 150 Hz the motion gain is 0.9912 and the 2000 Hz gain is about 0.0748. Both inequalities hold for the alternative sensor. At the original 200 Hz disturbance the same corner gives gain 1/√[1 + (200/150)²] = 0.60, six times the allowed value.'),
      t('The 20 Hz phase is −atan(20/150) = −7.59°, corresponding to about 1.05 ms. Compare this against the allowable timing error and measure loaded gain across component tolerances. A higher-order filter is another option for the original frequencies.')]),
   readings:[reading("MIT 6.002 · The impedance model","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l17/",'Find the impedance divider that describes each output location.'),reading("MIT 6.002 · Filters","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l18/",'Compare exact and asymptotic gain near the corner frequency.')]
 } satisfies Week

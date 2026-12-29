@@ -49,6 +49,7 @@ export default {
       ],
       hint:'Collect the coefficient of xⁿ from all terms, including the n multiplier from x times the derivative. Start from a₀ and a₁.',
       solution:[
+        {text:'Collect coefficients of the same power. Multiplication by x puts the derivative term back at the original index, whereas the unmultiplied derivative shifts it by one.',math:String.raw`[x^n]\,y'=(n+1)a_{n+1},\quad [x^n]\,xy'=na_n,\quad [x^n]\,y''=(n+2)(n+1)a_{n+2}`},
         {text:'The coefficient recurrence holds from n = 0, since the x times derivative term contributes zero there.',math:String.raw`(n+2)(n+1)a_{n+2}+(n+1)a_{n+1}+(n+2)a_n=0`},
         {text:'Substitute the initial coefficients 1 and −1 and advance through n = 3.',math:String.raw`a_2=-\tfrac12,\qquad a_3=\tfrac23,\qquad a_4=0,\qquad a_5=-\tfrac16`},
       ],
@@ -56,7 +57,7 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A boundary forcing parameter b appears in the equation below. What value of b allows at least one solution satisfying both endpoint conditions? The solution need not be unique.',
+      prompt:'A constant forcing parameter b appears in the equation below. What value of b allows at least one solution satisfying both endpoint conditions? The solution need not be unique.',
       math:String.raw`y''+y=\sin x+b,\qquad y(0)=y(\pi)=0`,
       label:'Compatible forcing b', unit:'', value:-Math.PI/4, abs:0.0011,
       slips:[
@@ -65,6 +66,7 @@ export default {
       ],
       hint:'Multiply by the homogeneous mode sin x and integrate from zero to π. Transfer both derivatives using the boundary conditions.',
       solution:[
+        {text:'Multiply the equation by sin x. Integrating the left side by parts twice gives only a boundary expression. Each term vanishes because both y and sin x vanish at the endpoints.',math:String.raw`\int_0^\pi (y''+y)\sin x\,dx=[y'\sin x-y\cos x]_0^\pi=0`},
         {text:'The left side integrates to zero against sin x because that mode satisfies the same homogeneous equation and endpoints.',math:String.raw`0=\int_0^\pi\sin x(\sin x+b)\,dx=\frac\pi2+2b`},
         {text:'Solve the compatibility condition. A bounded particular solution satisfying the two endpoints can then be constructed.',math:String.raw`b=-\pi/4,\qquad y=-\tfrac12x\cos x+b(1-\cos x)+C\sin x`},
       ],
@@ -98,6 +100,7 @@ export default {
       ],
       hint:'Integrate the projection twice by parts. The endpoint values of f and of sine vanish, leaving a constant second derivative.',
       solution:[
+        {text:'Project onto sin(nx) and integrate by parts. The profile vanishes at the two endpoints, and the next integration loses its boundary term because sin(nx) also vanishes there.',math:String.raw`I_n=\int_0^\pi f\sin(nx)\,dx=\frac1n\int_0^\pi f'\cos(nx)\,dx`},
         {text:'Write Iₙ for the projection integral. Boundary terms vanish in both integrations.',math:String.raw`I_n=-\frac1{n^2}\int_0^\pi f''(x)\sin(nx)\,dx=\frac{2[1-(-1)^n]}{n^3}`},
         {text:'At n = 3 the integral is 4/27. Normalize by the sine mode’s squared norm.',math:String.raw`b_3=\frac{2}{\pi}\frac{4}{27}=\frac{8}{27\pi}\approx0.09431`},
       ],
@@ -181,6 +184,7 @@ export default {
       hint:'Use the crossing interval to find the damped angular frequency. Combine it with the decay rate c/(2m).',
       solution:[
         {text:'Any real underdamped response is a decaying sinusoid with zeros separated by π divided by the damped frequency.',math:String.raw`\omega_d=\pi/0.50=2\pi\ \mathrm{rad/s},\qquad \beta=c/(2m)=2\ \mathrm{s^{-1}}`},
+        {text:'The characteristic roots describe both the oscillation and the decay. Completing the square in the characteristic equation isolates the oscillation frequency after the decay shift.',math:String.raw`s^2+\frac cm s+\frac km=0\quad\Rightarrow\quad\left(s+\frac{c}{2m}\right)^2=\frac{c^2}{4m^2}-\frac{k}{m}=-\omega_d^2`},
         {text:'The imaginary and real root components satisfy k/m = ωd² + β².',math:String.raw`k=2[(2\pi)^2+2^2]=86.96\ \mathrm{N/m}`},
       ],
       check:'The undamped frequency is slightly higher than 2π rad/s. The measured damped period is one second.',
@@ -280,6 +284,7 @@ export default {
       ],
       hint:'At the second event the first response has completed one damped cycle. Determine the residual amplitude multiplier, then compare with a fresh response.',
       solution:[
+        {text:'At the second impulse the first response has completed one full period. Its displacement has returned to zero but its velocity is positive. Cancel that velocity with an opposite impulse.',math:String.raw`3d=2\pi,\qquad h(d)=0,\quad h'(d)=\tfrac12 e^{-d}`},
         {text:'Write d = 2π/3. For any elapsed time u ≥ 0 after the second impulse, the first kernel has the original phase with a reduced envelope.',math:String.raw`h(d+u)=e^{-d}h(u),\qquad x(d+u)=[5e^{-d}+J_2]h(u)`},
         {text:'Set the multiplier to zero so the entire subsequent response vanishes.',math:String.raw`J_2=-5e^{-2\pi/3}\approx-0.61572\ \mathrm{N\,s}`},
       ],

@@ -32,6 +32,7 @@ export default {
       ],
       hint:'Divide the local slope expression by the deflection expression. This eliminates force and section stiffness.',
       solution:[
+        {text:'The force and bending stiffness are unknown, but both supplied expressions contain the same factor P/(3EIL). Divide them at the load point to eliminate it.',math:String.raw`\frac{|\theta_a|}{\delta_a}=\frac{ab|a-b|}{a^2b^2}`},
         {text:'With a = 100 mm and b = 300 mm, the slope-to-displacement ratio is |a − b|/(ab).',math:String.raw`|\theta_a|=0.240\frac{200}{100(300)}=0.00160\ \mathrm{rad}`},
         {text:'Convert the small rotation to degrees.',math:String.raw`|\theta_a|=0.00160(180/\pi)=0.09167^\circ`},
       ],
@@ -110,6 +111,7 @@ export default {
       ],
       hint:'Measure both expansions from the same locating station. The required quantity is a signed difference relative to the moving seat.',
       solution:[
+        {text:'Use a common origin at the locating station. A shaft tip moving outward increases the relative position, while an outward seat movement decreases it. Convert the initial 0.020 mm to +20 μm.',math:String.raw`x_f=(x_{s,0}+\Delta_s)-(x_{h,0}+\Delta_h)`},
         {text:'The shaft and housing grow by different amounts over the 0.500 m span.',math:String.raw`\Delta_s=12(0.500)(35)=210\ \mathrm{\mu m},\qquad\Delta_h=22(0.500)(25)=275\ \mathrm{\mu m}`},
         {text:'The seat moves farther outward. Add the relative thermal shift to the initial position.',math:String.raw`x_f=20+210-275=-45\ \mathrm{\mu m}`},
       ],
@@ -213,7 +215,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'choice',
-      prompt:'A uniform round shaft is made 10% larger in diameter everywhere without changing material, span, support geometry or specified external bending and torsional loads. Under the same small-deflection elastic model, which scaling is correct for nominal bending stress and torsional twist?',
+      prompt:'A uniform solid round shaft is made 10% larger in diameter everywhere without changing material, span, support geometry or specified external bending and torsional loads. Under the same small-deflection elastic model, which scaling is correct for nominal bending stress and torsional twist?',
       correct:1,
       options:[
         {text:'Both are divided by 1.10².',feedback:'Area scaling alone is insufficient. Bending stress and rotational stiffness depend on section moments.'},
@@ -223,6 +225,7 @@ export default {
       ],
       hint:'Start with bending stress Mc/I and twist TL/(GJ). Identify which numerator includes a distance that changes with diameter.',
       solution:[
+        {text:'Bending stress depends on the distance of the surface from the neutral axis. Twist comes from integrating twist per length and has no surface-distance factor.',math:String.raw`\sigma_b=\frac{M(d/2)}{I},\qquad\phi=\frac{TL}{GJ}`},
         {text:'For a solid circular shaft, both I and J scale with diameter to the fourth power. The outer radius scales linearly.',math:String.raw`\sigma_b=32M/(\pi d^3),\qquad\phi=32TL/(G\pi d^4)`},
         {text:'Holding moment, torque, length and material fixed gives the two distinct ratios.',math:String.raw`\sigma_{b,2}/\sigma_{b,1}=1.10^{-3},\qquad\phi_2/\phi_1=1.10^{-4}`},
       ],
@@ -256,6 +259,7 @@ export default {
       ],
       hint:'A required multiplier sets an upper bound on u. Remove the steady torsion term before solving the linear relation in q.',
       solution:[
+        {text:'Invert the requested multiplier inequality for positive utilization. The steady shear term uses the fixed torsional concentration. Changing q can spend only the remaining allowance on bending.',math:String.raw`u\le1/1.25,\qquad u_b\le1/1.25-\sqrt3K_{ts}S/S_u`},
         {text:'The utilization ceiling is 0.80. Torsion accounts for about 0.1264.',math:String.raw`K_f\le\left(0.80-\sqrt3\frac{1.30(32)}{570}\right)\frac{190}{90}=1.42202`},
         {text:'Invert the notch relation and retain the solution in the physical sensitivity interval.',math:String.raw`q_{\max}=(K_{f,\max}-1)/0.80=0.52753`},
       ],
@@ -320,7 +324,8 @@ export default {
       ],
       hint:'Find speed on the bearing shaft and total mesh force at the transmitting pitch circle. Convert the service duration into output revolutions.',
       solution:[
-        {text:'The pinion radius is 30 mm. The resulting tangential load is 900 N, and the wheel speed magnitude is one third of the input.',math:String.raw`P=\frac{0.900}{2\cos20^\circ}=0.47888\ \mathrm{kN},\qquad n_2=500\ \mathrm{rpm}`},
+        {text:'The mesh carries the same tangential force at pinion and wheel. Resolve the full normal force using the pressure angle. Because the wheel is centered, each bearing takes half of each transverse component.',math:String.raw`F_t=\frac{27}{0.030}=900\ \mathrm N,\qquad F_n=\frac{F_t}{\cos20^\circ},\qquad P=\frac{F_n}{2}`},
+        {text:'Use the output speed for the bearing revolution count. The torque and tooth count used to infer mesh force came from the faster pinion.',math:String.raw`n_2=1500(24/72)=500\ \mathrm{rpm},\qquad P=0.47888\ \mathrm{kN}`},
         {text:'Ten thousand hours at this speed correspond to 300 million revolutions. Invert the cubic life relationship.',math:String.raw`C=P(60\cdot500\cdot10000/10^6)^{1/3}=3.206\ \mathrm{kN}`},
       ],
       check:'The ideal output torque is 81 N·m. Dividing by the wheel radius of 0.090 m gives the same 900 N tangential force. An actual selection also requires static load and application checks.',

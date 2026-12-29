@@ -22,7 +22,7 @@ export default {
       decide('What does this uninterrupted rehearsal support?',[
         ['The full rig is qualified at every speed.','A single event does not establish performance at other conditions.'],
         ['The event fails because an upper bound equals its limit.','The stated rule admits equality.'],
-        ['This event meets the rehearsal rule, with no remaining allowance.','The whole supported interval lies inside the inclusive limit.']],2,'Use the exact wording of the limit and the scope of the run.',[
+        ['It passes because the rehearsal rule includes equality.','The whole supported interval lies inside the inclusive limit.']],2,'Use the exact wording of the limit and the scope of the run.',[
           t('Keep the correction and its bound attached to this event. A repeat under a changed clock state would need applicable evidence.')],
         'A point estimate alone cannot establish this conclusion.')
     ],
@@ -42,7 +42,7 @@ export default {
         t('There are 62 μm left for the largest delay of 1.950 ms. Their quotient gives about 31.7949 mm/s.')],
         'The original 40 mm/s exceeds this conditional ceiling.'),
       decide('What conclusion belongs in the replay log at the original speed?',[
-        ['The comparison is unresolved. Obtain a synchronized record across the suspected pause.','The supported interval spans both sides of the limit.'],
+        ['The possible movements straddle the limit.','The comparison is unresolved. A synchronized record across the possible pause would narrow the movement range.'],
         ['The movement definitely exceeded the limit.','The pause could have been zero and a compliant error remains possible.'],
         ['Use the midpoint of the pause range and approve that value.','The rule requires protection for every allowed delay.']],0,'Check the lower as well as the upper end of the supported interval.',[
           t('The interval [47, 81] μm crosses 65 μm. The log supports neither a guarded pass nor a definite failure.')],

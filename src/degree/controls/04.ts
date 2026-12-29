@@ -23,7 +23,7 @@ export default {
           text: 'For a step between two distinct equilibrium values, normalize the response by subtracting the initial value and dividing by the signed commanded change when the final value equals the command. If tracking is imperfect, state whether the reference for each metric is the commanded value or the achieved final value.',
         },
         {
-          text: 'A first-order model with DC gain K and time constant τ > 0 responds from rest to a step of amplitude A as KA[1 − exp(−t/τ)]. After one time constant it has covered about 63.2% of the change. Solve for the first crossing of fraction p between zero and one.',
+          text: 'A first-order model with DC gain K and time constant τ > 0 responds from rest to a step of amplitude A as KA[1 − exp(−t/τ)]. After one time constant it has covered about 63.2% of the change. Solve for the first crossing of fraction p between zero and one. All logarithms here are natural. In the first equation the subscript p identifies that fraction. The later peak-time equation uses a separate convention.',
           math: String.raw`t_p=-\tau\log(1-p),\qquad t_{90}-t_{10}=\tau\log 9`,
         },
         {
@@ -52,7 +52,7 @@ print(first, last_bad+1)`,
           math: String.raw`T(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}`,
         },
         {
-          text: 'For a unit step from rest the tracking error is a decaying sinusoid. Differentiating the response gives its first positive peak time. Evaluate the response there to obtain the fractional overshoot Mₚ.',
+          text: 'For a unit step from rest, the error is exp(−ζωₙt) times [cos(ω_dt) + (ζωₙ/ω_d) sin(ω_dt)]. The output slope is (ωₙ²/ω_d) exp(−ζωₙt) sin(ω_dt). Its first positive-time zero occurs when ω_dt = π. Evaluate the response there to obtain the fractional overshoot Mₚ.',
           math: String.raw`t_p=\frac{\pi}{\omega_d},\qquad M_p=e^{-\pi\zeta/\sqrt{1-\zeta^2}}`,
         },
         {
@@ -250,7 +250,7 @@ print(first, last_bad+1)`,
         text: 'The closed-loop denominator is s² + 6s + K. For K > 9 the damped frequency is √(K − 9) and ζωₙ = 3. At 25 the damping ratio is 0.6, first peak time 0.7854 s, overshoot 9.478% and ramp error 12/25 = 0.48 mm. At 36 they are 0.5, 0.6046 s, 16.303% and 0.3333 mm.',
       },
       {
-        text: 'The ramp requirement gives K ≥ 30. For K > 9, overshoot is exp[−3π/√(K − 9)]. The 12% cap requires K ≤ 9 + [3π/(−log 0.12)]² ≈ 28.759. The stable range 0 < K ≤ 9 has no overshoot and still fails the ramp target.',
+        text: 'Here Kᵥ = K/6, so a 2 mm/s ramp leaves a positive lag of 12/K mm. Requiring 12/K ≤ 0.40 gives K ≥ 30. For K > 9, overshoot is exp[−3π/√(K − 9)]. The 12% cap requires K ≤ 9 + [3π/(−log 0.12)]² ≈ 28.759. The stable range 0 < K ≤ 9 has no overshoot and still fails the ramp target.',
       },
       {
         text: 'There is no common proportional gain. Investigate added damping or a dynamic compensator, then recompute the poles, ramp constant, step response including any added zero, noise sensitivity and required actuator effort.',

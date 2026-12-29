@@ -43,7 +43,7 @@ export default {
           text: 'When a valid bracket is available, retain it. Reject a trial with a failed derivative evaluation, nonfinite value or a point outside the interval. A rule that accepts Newton only in the middle half of the bracket and otherwise uses the midpoint limits the worst-case retained width to three quarters.',
         },
         {
-          text: 'Update the bracket by signs after evaluating the accepted point. Check an exact zero first. A rejected trial supplies no information about which half contains the root.',
+          text: 'Update the bracket by signs after evaluating the accepted point. Check an exact zero first. If a trial is rejected before evaluating its residual, the trial position alone does not identify a half to keep. Evaluate the fallback and use its sign.',
         },
         {
           text: 'Here the tangent trial near zero would leave the admissible interval. Predict the accepted value.',
@@ -76,7 +76,7 @@ print(trial)`,
           text: 'With a nonsingular Jacobian near a regular root and smooth equations, the full step α = 1 can recover Newton’s fast local convergence. Away from a root, backtracking lowers α until a scaled residual decreases sufficiently or a declared failure threshold is reached.',
         },
         {
-          text: 'Scale mixed equations before comparing residual magnitudes. A length mismatch in millimeters and an angle mismatch in radians should be compared against their own tolerances. Likewise distinguish a squared-distance equation in mm² from the actual distance error in mm.',
+          text: 'Scale mixed equations before comparing residual magnitudes. A length mismatch in millimeters and an angle mismatch in radians should be compared against their own tolerances. For a bar of target length L > 0 and computed length d, the residual d² − L² has units of area. Divide by d + L to recover the signed length mismatch d − L.',
         },
         {
           text: 'Enforce assembly constraints explicitly. A zero residual on a reflected joint, a negative physical thickness or a parallel kinematic branch can violate the original engineering problem.',
@@ -253,7 +253,7 @@ print(trial)`,
         text: 'Use F₁ = x² + y² − 25 and F₂ = (x − 6)² + y² − 25 in cm². The Jacobian rows are (2x, 2y) and (2x − 12, 2y), with determinant 24y in numerical centimeter coordinates. It loses rank at y = 0.',
       },
       {
-        text: 'The first residual is (0, −12) cm². Solving for the correction gives (−1, 4/3) cm, reaching (3, 13/3) cm. Later y values are about 4.01282 and 4.0000205 cm, with x staying at 3.',
+        text: 'The first residual is (0, −12) cm². Solving for the correction gives (−1, 4/3) cm, reaching (3, 13/3) cm. Once x = 3, subtracting the two rows of each Newton system gives δₓ = 0. The remaining equation is 2yδᵧ = 16 − y², so the next height is (y + 16/y)/2. The second height is about 4.01282 cm, leaving a length error of 0.01026 cm. This requires a third step, to about 4.0000205 cm.',
       },
       {
         text: 'At the third iterate the squared residual magnitude per equation is about 0.000164 cm². Divide by the sum of actual and target lengths to get about 0.0000164 cm of length error. Both links pass.',

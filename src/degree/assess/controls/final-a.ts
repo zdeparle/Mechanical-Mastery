@@ -16,6 +16,7 @@ export default {
       hint:'Solve for z/p first and combine it with the product zp.',
       solution:[
         {text:'The phase equation specifies the frequency ratio.',math:String.raw`z/p=(1-\sin40^\circ)/(1+\sin40^\circ)=0.21744`},
+        {text:'The center lies halfway between the break frequencies on a logarithmic scale. The same factor takes you from the zero at z to the center and from the center to the pole.',math:String.raw`\frac{15}{z}=\frac{p}{15}=\sqrt{p/z}`},
         {text:'At the specified center frequency, z² = (zp)(z/p).',math:String.raw`z=15\sqrt{0.21744}=6.995\ \mathrm{rad/s}`},
       ],
       check:'The corresponding pole lies near 32.17 rad/s. Their product is 225 (rad/s)². Loop gain still needs checking at the selected frequency.',
@@ -64,6 +65,7 @@ export default {
       ],
       hint:'Write the error matrix A − LC and match its trace and determinant to the desired pair.',
       solution:[
+        {text:'Subtract the observer equation from the plant equation. Equal applied inputs cancel. The correction sees the first state error and therefore changes only the first column.',math:String.raw`\dot e=(A-LC)e=\begin{bmatrix}-\ell_1&1\\-4-\ell_2&-3\end{bmatrix}e`},
         {text:'For error x − x̂ the characteristic polynomial follows from the corrected first column.',math:String.raw`p_e=s^2+(3+\ell_1)s+3\ell_1+4+\ell_2`},
         {text:'Match s² + 15s + 56 to get ℓ₁ = 12 first.',math:String.raw`\ell_2=56-3(12)-4=16`},
       ],
@@ -228,6 +230,7 @@ export default {
       hint:'Separate the unconstrained request, clipped actuator signal and state increment in time order.',
       solution:[
         {text:'The current proportional and integral contributions request 7.5. The actual actuator delivers 5.',math:String.raw`v=3(2)+1.5=7.5,\qquad u-v=5-7.5=-2.5`},
+        {text:'Separate the two changes. Positive error alone would add 0.8 to the stored state. The gap between applied and requested commands removes 1.5 during this sample.',math:String.raw`\Delta I_e=0.10(4)(2),\qquad\Delta I_{\rm track}=0.10(6)(-2.5)`},
         {text:'The negative tracking term exceeds the positive integration term at this sample.',math:String.raw`I^+=1.5+0.10[8+6(-2.5)]=0.80`},
       ],
       check:'At unchanged error the next request would be 6.8, closer to the positive limit but still clipped.',
@@ -309,6 +312,7 @@ export default {
       hint:'Compute both complex path magnitudes and choose the source phases that maximize the resulting phasor.',
       solution:[
         {text:'Here PC = −0.60 − 0.80i has magnitude one. The common denominator has magnitude √0.80.',math:String.raw`|P|d_{\max}=0.20,\qquad |PC|n_{\max}=0.040`},
+        {text:'Alignment means equal phase after transmission. Here the noise path includes a minus sign and a complex gain. Turn the noise phase so that its transmitted contribution points along the disturbance contribution.',math:String.raw`\arg(-PCn)=\arg(Pd)\pmod{2\pi}`},
         {text:'The allowed phases can align the two output contributions. Add magnitudes before dividing by the common factor.',math:String.raw`|y|_{\max}=(0.20+0.040)/\sqrt{0.80}=0.26833`},
       ],
       check:'The attainable minimum with both inputs at their bounds and opposite output phases would be 0.16/√0.80. The maximum is a different phase choice.',

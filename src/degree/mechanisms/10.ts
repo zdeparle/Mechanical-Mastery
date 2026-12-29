@@ -22,7 +22,7 @@ export default {
         {text:'For the particular loading above, let B and S denote positive nominal bending amplitude and steady shear magnitude. One illustrative elastic first-yield check combines simultaneous local peak stresses at a critical material point.',math:String.raw`\sigma_{v,\max}=\sqrt{(K_t B)^2+3(K_{ts} S)^2},\qquad n_y=\frac{S_y}{\sigma_{v,\max}}`},
         {text:'For the target-life screen, use a supplied corrected fully reversed strength Sₙ and ultimate tensile strength Sᵤ. A common engineering approximation combines an alternating bending equivalent and a steady torsion equivalent in a Goodman-type relation.',math:String.raw`u=\frac{K_f B}{S_N}+\frac{\sqrt{3}\,K_{ts}S}{S_u},\qquad n_{\rm life}=\frac1u`},
         {text:'The two factors describe proportional scaling of the stated loads with fixed data. The fatigue expression is a model for this screening exercise with limited applicability to other stress paths. Nonproportional cycling, local plasticity, fretting or significant corrosion can call for measured data and more detailed criteria.'},
-        {text:'Check whether a fatigue strength already includes a notch or surface correction before applying another factor. A numerical margin cannot compensate for counting a correction twice or ignoring a new failure location.'},
+        {text:'Check whether the supplied alternating strength already represents the notch under study. Multiplying nominal alternating stress by Kf and also dividing a smooth-specimen strength by that same Kf would count the notch twice. Apply the same check to any surface correction. A numerical margin cannot compensate for counting a correction twice or ignoring a new failure location.'},
       ]},
   ],
   worked:[
@@ -76,8 +76,8 @@ export default {
     review:[
         {text:'The original Kf is 1.60. Nominal bending stresses in MPa are 92.10, 72.44, 58.00 and 47.16. The respective steady shear magnitudes are 33.16, 26.08, 20.88 and 16.98 MPa.'},
         {text:'Elastic peak equivalents are 186.83, 146.95, 117.66 and 95.66 MPa. The yield multipliers are 1.93, 2.45, 3.06 and 3.76. The life multipliers are 0.930, 1.183, 1.477 and 1.817.'},
-        {text:'The 30 mm choice is the first passing diameter. With constant factors both multipliers scale as d³. The life threshold is about 28.14 mm. Rounding the 28 mm multiplier to one decimal before comparison would hide the miss.'},
-        {text:'At 28 mm with the revised factors the fatigue utilization falls to about 0.6044, giving n ≈ 1.65. The lower Kₜ also improves the passing yield check. Confirm the revised fillet geometry, achievable finish, stress basis and applicable material data before relying on the improvement.'},
+        {text:'The 30 mm choice is the first passing diameter. With constant factors both multipliers scale as d³. With nlife(28) evaluated before rounding, the continuous life bound is d ≥ 28[1.50/nlife(28)]^(1/3) ≈ 28.14 mm. The yield check already passes at 28 mm. Rounding the 28 mm multiplier to one decimal before comparison would hide the miss.'},
+        {text:'At 28 mm with the revised factors the fatigue utilization falls to about 0.6044, giving n ≈ 1.65. For the revised elastic check, combine 1.53 × 58.00 MPa in bending with 1.5 × 20.88 MPa in shear. The equivalent peak is about 104.01 MPa and nᵧ ≈ 3.46. Thus both revised checks pass the illustrative 1.50 threshold at 28 mm. Confirm the revised fillet geometry, achievable finish, stress basis and applicable material data before relying on the improvement.'},
       ]},
   readings:[
     {title:'MIT 2.72, fatigue and modeling methods',url:'https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/resources/mit2_72s09_lec04/',lookFor:'Separate the fatigue strength adjustment from the estimate of theoretical elastic concentration.'},

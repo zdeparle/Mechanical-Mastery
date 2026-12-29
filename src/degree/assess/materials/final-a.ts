@@ -15,6 +15,7 @@ export default {
       hint:'Allocate the measured travel among the frame, the springback of the gauge length and the residual extension.',
       solution:[
         {text:'Subtract compliance external to the gauge.',math:String.raw`\Delta L_g=1.00-0.025(14.4)=0.640\ \mathrm{mm}`},
+        {text:'Motion within the gauge still includes recoverable stretch. Draw back along the unloading slope to zero stress. This removes an elastic strain σ/E over the original gauge length.',math:String.raw`\Delta L_g=\Delta L_p+L_0\sigma/E`},
         {text:'Unload along the modulus using the original-area stress and engineering strain.',math:String.raw`\sigma=14400/32=450\ \mathrm{MPa},\quad \Delta L_p=0.640-50(450/180000)=0.515\ \mathrm{mm}`},
       ],
       check:'The recovered 0.125 mm and retained 0.515 mm add to 0.640 mm. With the frame contribution they account for all measured travel.',
@@ -62,6 +63,7 @@ export default {
       ],
       hint:'A rate ratio removes the coefficient B. After estimating the exponent, compute the rate at the specified stress.',
       solution:[
+        {text:'Divide the two rate equations to eliminate the unknown constant B. Because stress remains within the fitted interval, use the resulting exponent to interpolate the steady rate.',math:String.raw`\frac{\dot\varepsilon_{100}}{\dot\varepsilon_{50}}=\left(\frac{100}{50}\right)^n=\frac{1.28\times10^{-6}}{1.6\times10^{-7}}`},
         {text:'Doubling stress raises the rate by a factor of eight.',math:String.raw`n=\ln8/\ln2=3,\quad \dot\varepsilon_s=1.6\times10^{-7}(75/50)^3=5.40\times10^{-7}\ \mathrm{s^{-1}}`},
         {text:'Divide the required steady strain by this rate.',math:String.raw`t=0.0027/(5.40\times10^{-7})=5000\ \mathrm{s}`},
       ],
@@ -94,6 +96,7 @@ export default {
       ],
       hint:'Compute the imposed strain and the insert’s stress-free thermal strain separately.',
       solution:[
+        {text:'Imagine the two parts warming separately. The frame would grow 550 microstrain, while the insert would grow only 300. Attachment stretches the insert beyond its own free length.',math:String.raw`\varepsilon_{\rm imposed}=550\times10^{-6},\qquad\varepsilon_{\rm free}=300\times10^{-6}`},
         {text:'Subtract free insert expansion from the actual change imposed by the frame.',math:String.raw`\varepsilon_e=(11-6)10^{-6}(50)=250\times10^{-6}`},
         {text:'Only the elastic part produces stress.',math:String.raw`\sigma=220000(250\times10^{-6})=+55\ \mathrm{MPa}`},
       ],
@@ -222,6 +225,7 @@ export default {
       hint:'Write the effective modulus first. Check that stress squared times length divided by stress yields energy per area.',
       solution:[
         {text:'The effective modulus under plane strain exceeds the ordinary Young’s modulus.',math:String.raw`E'=E/(1-\nu^2)=72/0.91=79.12\ \mathrm{GPa}`},
+        {text:'An intensity squared has units of stress squared times length. Dividing by the effective modulus leaves stress times length. That is energy per new crack area.',math:String.raw`\frac{(\mathrm{Pa}\sqrt{\mathrm m})^2}{\mathrm{Pa}}=\frac{\mathrm N}{\mathrm m}=\frac{\mathrm J}{\mathrm{m^2}}`},
         {text:'Use consistent pascals for both intensity and modulus.',math:String.raw`G=K_I^2/E'=(18\times10^6)^2(0.91)/(72\times10^9)=4095\ \mathrm{J/m^2}`},
       ],
       check:'This is 91% of the plane-stress energy release rate for the same intensity. It gives a driving measure without asserting fracture.',
@@ -302,6 +306,7 @@ export default {
       hint:'Normalize volumes on a common mass basis, then average the phase stresses over area.',
       solution:[
         {text:'Equal constituent volumes follow from the mass and density ratios.',math:String.raw`V_f=\frac{0.60/1800}{0.60/1800+0.40/1200}=0.50`},
+        {text:'The continuous phases have equal length, so volume fractions also give area fractions. Add the forces from the two phases at the same imposed strain and divide by total area.',math:String.raw`\bar\sigma=\frac{E_fA_f\varepsilon+E_mA_m\varepsilon}{A_f+A_m}`},
         {text:'Average the phase moduli for the specified parallel loading.',math:String.raw`\bar\sigma=[0.50(120000)+0.50(4000)](800\times10^{-6})=49.6\ \mathrm{MPa}`},
       ],
       check:'The phase stresses are 96 and 3.2 MPa. The average is exactly halfway between them because their cross-sectional areas are equal.',

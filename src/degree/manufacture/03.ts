@@ -14,11 +14,11 @@ export default {
       ]},
     {title:'Integrate a flow curve',steps:[
         {text:'At fixed temperature and strain rate, a fitted power law gives the flow stress during plastic deformation. K sets the stress scale and n controls hardening. Use the model only through the measured strain range.',math:String.raw`\sigma_f=K\varepsilon^n,\quad w=\int_0^{\varepsilon_f}\sigma_f\,d\varepsilon=\frac{K\varepsilon_f^{n+1}}{n+1}`},
-        {text:'The area under this curve is ideal plastic work per volume. Dividing it by final strain gives a mean stress. Multiplying the final stress by the entire strain would overstate the work for a hardening material.'},
+        {text:'The area under this curve is ideal plastic work per volume. Dividing it by final strain gives the end stress divided by n + 1 for this power law. At n = 0.2 the mean stress is 1/1.2 of the end stress. Multiplying the final stress by the entire strain would overstate the work for a hardening material.'},
         {text:'For an empirical law starting at zero stress, the lower end idealizes yielding. A measured initial yield plateau, prior cold work or changing temperature calls for a different curve or integration over the correct starting interval.'},
       ]},
     {title:'Check the machine at each position',steps:[
-        {text:'Ideal instantaneous force equals flow stress times current area. For a monotone hardening upset both factors increase. The largest need occurs near the end. Compare it with the force available there on a press capacity curve.',math:String.raw`F(h)=\sigma_f(h)\frac{V}{h},\qquad W=\int_{h_f}^{h_0}F(h)\,dh=Vw`},
+        {text:'Ideal instantaneous force equals flow stress times current area. For a monotone hardening upset both factors increase. The largest force occurs at the end. To see why the work integral below has reversed limits, use dε = −dh/h. Multiplying by Vσ gives the positive increment of plastic work as height falls. Compare it with the force available there on a press capacity curve.',math:String.raw`F(h)=\sigma_f(h)\frac{V}{h},\qquad W=\int_{h_f}^{h_0}F(h)\,dh=Vw`},
         {text:'In an ideal extrusion through a die, the homogeneous work estimate uses the logarithm of inlet area over outlet area. Constant throughput makes exit speed rise. Die friction and redundant shear consume additional energy.'},
         {text:'A press can meet total work while falling short at one position. Conversely a high peak force rating gives no assurance about available energy, speed or the behavior of the heated workpiece.'},
       ]},
@@ -76,9 +76,9 @@ print(work[-1],sum(work))`,output:'250.0 520.0',explain:'Pairing the list with i
   assignment:{title:'Review an upset against two machine limits',brief:'A billet has volume 24,000 mm³ and starts at 30 mm height. The proposed final height is 15 mm. A measured flow law in the working range is 180 MPa plus 120 MPa times true compression strain. Assume frictionless uniform flow. A model press offers 400 kN throughout and 4.5 kJ for the stroke. Check both constraints. Compare a revised 16 mm final height. Assume no lost material or other work.',
     deliverables:['Derive the load and work as functions of final height.','Compute the two margins for each design and identify the active constraint.','Request a confirming load record and explain what a barrel shape would change.'],
     review:[
-        {text:'At 15 mm the area is 1,600 mm². With strain ln 2 the end stress reaches 263.2 MPa and force reaches 421.1 kN. The force limit fails.'},
-        {text:'Integrate the law to obtain work per volume of 180 times strain plus 60 times strain squared. The original stroke needs about 3.686 kJ, within the ideal energy budget.'},
-        {text:'At 16 mm strain is 0.6286, area 1,500 mm² and load about 383.1 kN. Work is about 3.28 kJ. Both model checks pass, subject to the changed dimension being acceptable.'},
+        {text:'At 15 mm the area is 1,600 mm². With strain ln 2 the end stress reaches 263.2 MPa and force reaches 421.1 kN. This exceeds the force limit by 21.1 kN.'},
+        {text:'Integrate the law to obtain work per volume of 180 times strain plus 60 times strain squared. The original stroke needs about 3.686 kJ, leaving 0.814 kJ of ideal energy margin.'},
+        {text:'At 16 mm strain is 0.6286, area 1,500 mm² and load about 383.1 kN. Work is about 3.285 kJ. The 16 mm option leaves about 16.85 kN and 1.215 kJ. The remaining force margin is only about 4.2% of capacity, compared with 27% for energy. Both model checks pass, subject to the changed dimension being acceptable.'},
         {text:'Compare the complete load history to the available envelope. End restraint can increase the load and change contact area. Require a measured trial before extending the homogeneous prediction to a real process.'},
       ]},
   readings:[

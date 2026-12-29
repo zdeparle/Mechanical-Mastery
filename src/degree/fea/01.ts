@@ -35,7 +35,7 @@ export default {
       steps:[
         {text:'The intended area is 20(4) = 80 mm², so the axial extension should be 2800(80)/(70000 × 80) = 0.040 mm.'},
         {text:'At a modeled thickness of 1 mm with unchanged total force, the area falls to 20 mm². Extension rises to 0.160 mm.'},
-        {text:'Inspect both the thickness and whether the load was entered as a total force or an edge traction. With fixed traction the force itself scales with thickness.'},
+        {text:'Inspect both the thickness and whether the load was entered as a total force or an edge traction. At a fixed traction of 2800/80 = 35 MPa, the 1 mm model instead receives only 700 N. Its strain stays the same and the predicted extension returns to 0.040 mm.'},
       ],check:'A factor of four points to a testable hypothesis. Confirm it by inspecting the integrated force and section area rather than changing the modulus to fit the result.'},
   ],
   practice:[
@@ -45,7 +45,7 @@ export default {
       solution:[
         {text:'Stress equals 9000/90 = 100 MPa. Strain is 100/200000 = 0.0005.'},
         {text:'The extension is 300(0.0005) = 0.150 mm.'},
-      ],check:'A freely rigid translation of the rod would change either absolute end displacement without changing this difference.'},
+      ],check:'Add 1 mm to both end displacements. Each absolute value changes, but the right displacement minus the left stays at 0.150 mm.'},
     {kind:'choice',correct:2,options:[
         {text:'Refine the same axial bar mesh until the edge shear stabilizes.',feedback:'Axial bar kinematics contain no local adhesive shear field to recover.'},
         {text:'Use average bar stress as the adhesive shear.',feedback:'The force transfer geometry and stress components differ.'},
@@ -71,10 +71,10 @@ export default {
       ],check:'An elastic unloading along the same path would return this amount of work.'},
   ],
   assignment:{title:'Isolate a load-train error',brief:'Two nominally identical material coupons have uniform areas of 40 mm² and active lengths of 100 and 250 mm. At 4 kN the measured grip separations increase by 0.105 and 0.180 mm. Assume a shared linear fixture compliance in series and a common unknown Young modulus. A proposed simulation uses E = 200 GPa with rigid grips. Treat these readings as exact for the fit.',
-    deliverables:['Compute the proposed simulation predictions and signed discrepancies.','Infer a modulus and a shared fixture compliance from both measurements. Predict a 160 mm coupon at 2 kN.','Propose a validation measurement that tests a different physical assumption from an additional exact fit to two readings.'],
+    deliverables:['Compute both simulated grip extensions and their signed discrepancies, defined as observation minus simulation.','Infer a modulus and a shared fixture compliance from both measurements. Predict a 160 mm coupon at 2 kN.','Propose a validation measurement that tests a different physical assumption from an additional exact fit to two readings.'],
     review:[
         {text:'Rigid grips predict 0.050 and 0.125 mm. Each measurement exceeds that prediction by 0.055 mm. A shared displacement contribution is plausible.'},
-        {text:'Subtract the two observations. The extra 150 mm contributes 0.075 mm, giving strain 0.0005 under 100 MPa and E = 200 GPa. Fixture compliance is 0.055/4 = 0.01375 mm/kN.'},
+        {text:'For each coupon the grip motion is PL/(EA) + PC, where C is fixture compliance. Subtract the two observations at the same force to cancel PC. The extra 150 mm contributes 0.075 mm, giving strain 0.0005 under 100 MPa and E = 200 GPa. Fixture compliance is 0.055/4 = 0.01375 mm/kN.'},
         {text:'At 2 kN and 160 mm, bar extension is 0.040 mm and fixture movement is 0.0275 mm. Predicted grip travel is 0.0675 mm.'},
         {text:'Test the new coupon at several forces while measuring both the active span and grip motion. A force-dependent discrepancy or hysteresis would challenge the assumed shared linear compliance.'},
       ]},

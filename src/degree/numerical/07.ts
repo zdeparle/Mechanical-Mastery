@@ -28,7 +28,7 @@ export default {
           math: String.raw`s=\frac{x-x_i}{x_{i+1}-x_i},\qquad P(x)=(1-s)y_i+s y_{i+1}`,
         },
         {
-          text: 'When 0 ≤ s ≤ 1 the output remains between the two values. Perturbing each value by at most ε can change the interpolation by at most ε. If a twice continuously differentiable underlying function has |f″| ≤ M on an interval of length h, its exact-data line interpolation error is at most Mh²/8.',
+          text: 'When 0 ≤ s ≤ 1 the output remains between the two values. Perturbing each value by at most ε can change the interpolation by at most ε. If |f″| ≤ M throughout the interval, the degree-one interpolation remainder below bounds the exact-data error by M(x − xᵢ)(xᵢ₊₁ − x)/2. The two distances add to h, so their product is largest when each is h/2. This gives the uniform bound Mh²/8.',
         },
         {
           text: 'This example brackets the query explicitly before evaluating it. Decide which pair of samples the code uses.',
@@ -79,7 +79,7 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
           math: String.raw`M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}(y_{i+1}-2y_i+y_{i-1})`,
         },
         {
-          text: 'Recover the spline from the straight interpolant P and the two endpoint curvatures on each interval. Here s is the same local fraction as before.',
+          text: 'On each interval the second derivative of a cubic is linear. Interpolate the endpoint second derivatives, integrate twice and fix the two constants with the knot values. The result is the straight interpolant P plus a cubic correction that vanishes at both endpoints. Here s is the same local fraction as before.',
           math: String.raw`S=P+\frac{h^2}{6}\left[M_i((1-s)^3-(1-s))+M_{i+1}(s^3-s)\right]`,
         },
         {
@@ -257,7 +257,7 @@ print(i, y[i] + s*(y[i+1] - y[i]))`,
     ],
     review: [
       {
-        text: 'The straight segment gives 4 L/min. The polynomial 6x − 2x² gives 4.5 L/min. For the natural spline, 4M₁ = 6(4 − 8 + 0), so M₁ = −6. The second-interval correction gives 4.375 L/min at 1.5.',
+        text: 'The straight segment gives 4 L/min. The polynomial 6x − 2x² gives 4.5 L/min. For the natural spline, 4M₁ = 6(4 − 8 + 0), so M₁ = −6. On the second interval put s = x − 1 and use M₁ = −6, M₂ = 0. This gives S = 4 + (1 − s) − (1 − s)³. At s = 0.5 this is 4.375 L/min. The largest value is about 4.385 L/min at 1 − s = 1/√3.',
       },
       {
         text: 'The polynomial and spline both exceed the allowed maximum at the test point. Each must then fall back to 4 at command 2, so both also violate monotonicity. The piecewise line has slopes 4 and 0 and stays in [0, 4].',

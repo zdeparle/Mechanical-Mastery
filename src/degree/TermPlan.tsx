@@ -3,7 +3,8 @@ import {Tag,Back,Fold} from '../ui/base'
 import {Link,go} from '../core/route'
 import {useVault} from '../core/vault'
 import {terms,weeksInTerm,weekId,openingWeeks} from './catalog'
-import {problemKey,workbookKey,type Work} from './mark'
+import {problemKey,workbookKey} from './mark'
+import {practiceWork} from './first'
 import {entryPath} from './entry/record'
 import {isDesign,fromLesson} from './project/brief'
 import {caseUrl} from './cases/record'
@@ -18,7 +19,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
   const {active,finished}=history()
   const rows=blocks(term,week).map(row=>{
     const w=row.unit
-    const entered=w?w.problems.map((_,i)=>db.get<Work>(problemKey(w,i))):[]
+    const entered=w?w.problems.map((_,i)=>practiceWork(db,problemKey(w,i))):[]
     const notes=!!w&&!!db.get<string>(workbookKey(w.course,w.id,'notes'))?.trim()
     return {...row,...progress(entered),notes}
   })

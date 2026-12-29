@@ -14,7 +14,7 @@ export default {
         {text:'Record unresolved inputs explicitly. A maximum payload alone cannot determine motor size if travel time, gravity direction, friction and transmission efficiency are unspecified.'},
       ]},
     {title:'Convert cycle time into a load history',steps:[
-        {text:'For a symmetric rest-to-rest move of duration tₘ, let acceleration and braking each last tₐ, with 0 < tₐ ≤ tₘ/2. Between those intervals the cart runs at constant speed. The area of the velocity diagram is the stroke L.',math:String.raw`L=v_{\max}(t_m-t_a),\qquad v_{\max}=\frac{L}{t_m-t_a},\qquad |a|=\frac{v_{\max}}{t_a}`},
+        {text:'For a symmetric rest-to-rest move of duration tₘ, let acceleration and braking each last tₐ, with 0 < tₐ ≤ tₘ/2. Between those intervals the cart runs at constant speed. Assume constant acceleration on each ramp. The cruise rectangle covers vₘₐₓ(tₘ − 2tₐ), and each triangular ramp covers vₘₐₓtₐ/2. Adding the three areas gives the stroke L.',math:String.raw`L=v_{\max}(t_m-t_a),\qquad v_{\max}=\frac{L}{t_m-t_a},\qquad |a|=\frac{v_{\max}}{t_a}`},
         {text:'For a level carriage with constant resistance R opposing positive motion, a drive must provide ma + R along the direction of travel. Near the end of acceleration the speed is largest while full accelerating force is still acting. Check this state separately from steady travel and braking.'},
         {text:'Count reversals, holds and distance over the intended duty. A rolling guide accumulates travel, a return spring cycles between loads and a clamping joint may see vibration even while motion is stopped. A single number of operating hours can conceal different component exposures.'},
       ]},
@@ -26,7 +26,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Translate a stop requirement',prompt:'A 10 kg carriage must move 0.40 m from rest to rest in 0.60 s. Allow 0.10 s each for constant acceleration and braking. The guide opposes motion with 15 N. Ignore rotary inertia and loss. Find peak forward force and the force just after braking starts.',
+    {title:'Translate a stop requirement',prompt:'A 10 kg carriage must move 0.40 m from rest to rest in 0.60 s. Allow 0.10 s each for constant acceleration and braking. On a level guide, a constant 15 N opposes motion. Ignore rotary inertia and all other losses. Find peak forward force and the force just after braking starts.',
       steps:[
         {text:'The two ramps leave 0.40 s of cruise. Peak speed is 0.40/(0.60 − 0.10) = 0.80 m/s and acceleration magnitude is 8.0 m/s².'},
         {text:'During acceleration the drive provides 10(8) + 15 = 95 N. Just before the ramp ends it supplies 95(0.80) = 76 W mechanically.'},
@@ -71,12 +71,12 @@ export default {
         {text:'Multiplying by 12 gives 1440000 spring cycles.'},
       ],check:'The motor can experience a different number of direction changes even over this same year.'},
   ],
-  assignment:{title:'Choose an architecture for a sample positioner',brief:'A horizontal carriage must move 0.30 m in 0.50 s from rest to rest, with 0.10 s acceleration and braking ramps. Total translating mass is 8 kg and resistance is 12 N. Required absolute endpoint error at the carriage is at most 0.080 mm from either direction after settling. Candidates A, B and C have compatible output envelopes of 85, 90 and 100 N through 0.80 m/s in both directions. Verified endpoint error bounds in the stated duty are 0.060, 0.100 and 0.070 mm. Assume all meet the energy-return requirement.',
+  assignment:{title:'Choose an architecture for a sample positioner',brief:'A horizontal carriage must move 0.30 m in 0.50 s from rest to rest, with equal constant acceleration and deceleration magnitudes over 0.10 s at each end. Total translating mass is 8 kg and resistance is 12 N. Required absolute endpoint error at the carriage is at most 0.080 mm from either direction after settling. Candidates A, B and C have compatible output envelopes of 85, 90 and 100 N through 0.80 m/s in both directions. Verified endpoint error bounds in the stated duty are 0.060, 0.100 and 0.070 mm. Assume all meet the energy-return requirement.',
     deliverables:['Determine peak speed, forward force, braking force and largest mechanical power magnitude. Screen the candidates.','Among feasible designs compare normalized low-mass and service scores. A scores 0.85 and 0.50, B scores 0.95 and 0.95, and C scores 0.60 and 0.90. Test low-mass weights between 0.50 and 0.70.','A revised payload increases total mass to 10 kg with no other changes. Repeat the force screen and describe an endpoint test to repeat after a payload change.'],
     review:[
         {text:'Peak speed is 0.75 m/s and acceleration magnitude is 7.5 m/s². Required forces are +72 and −48 N. The largest mechanical power magnitude is 54 W. All meet the force-speed limits, but B fails endpoint accuracy.'},
         {text:'The feasible scores are 0.50 + 0.35w and 0.90 − 0.30w. C is preferred below w = 0.40/0.65 ≈ 0.6154 and A above that point. The stated range does not give a unique preference.'},
-        {text:'At 10 kg the peak forward force becomes 87 N and braking force −63 N. A fails forward force. C remains within its force envelope, but its original endpoint evidence is tied to the original duty.'},
+        {text:'At 10 kg the peak forward force becomes 87 N and braking force −63 N. A fails forward force by 2 N. B and C retain 3 and 13 N of forward margin. B already missed the endpoint requirement at the original load. C remains within its force envelope, but its original endpoint evidence is tied to the original duty.'},
         {text:'Test the actual carriage against the functional reference after approaches from both directions, with the new payload and a specified settling time. Record the error bound, measurement uncertainty and operating conditions before closing the revised requirement.'},
       ]},
   readings:[

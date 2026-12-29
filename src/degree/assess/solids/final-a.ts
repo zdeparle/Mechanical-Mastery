@@ -15,6 +15,7 @@ export default {
       ],
       hint:'Integrate twice. A simple support fixes a displacement while allowing rotation.',
       solution:[
+        {text:'A simple support fixes elevation while allowing rotation. Positive curvature makes the slope increase along the beam. Returning to the same elevation therefore requires a negative starting slope.',math:String.raw`y'(x)=y'(0)+\int_0^x \frac{M(t)}{EI}\,dt,\qquad y(0)=y(2)=0`},
         {text:'Measure x and y in meters. The left displacement fixes the additive constant in y.',math:String.raw`y'=0.1(x-x^2/4)+C,\qquad y=0.1(x^2/2-x^3/12)+Cx`},
         {text:'Enforce the other support elevation. The coefficient C is the initial slope.',math:String.raw`0=y(2)=0.1(2-8/12)+2C,\quad C=-1/15=-0.06667\ \mathrm{rad}`},
       ],
@@ -224,6 +225,7 @@ export default {
       hint:'For a downward unit tip load, the moment influence is −(2 − x). Split the real bending moment at the start of the loaded region.',
       solution:[
         {text:'Measure x in meters and M in kN·m. Before the load begins, use the resultant at x = 1.5. Within the load only the portion to the right acts.',math:String.raw`M(x)=\begin{cases}-0.30(1.5-x)&0\le x\le1,\\-0.15(2-x)^2&1\le x\le2.\end{cases}`},
+        {text:'Apply a virtual unit force downward at the tip. Its moment per unit force is the negative distance to the tip. Use that same virtual diagram across both parts of the span.',math:String.raw`m(x)=-(2-x),\qquad \delta_{\downarrow}=\int_0^2\frac{M(x)m(x)}{EI}\,dx`},
         {text:'Multiply the real and unit-load moments before integrating. The product is positive on both intervals.',math:String.raw`\delta=\frac{0.30\int_0^1(1.5-x)(2-x)\,dx+0.15\int_1^2(2-x)^3\,dx}{48}=\frac{0.475+0.0375}{48}=0.010677\ \mathrm m`},
         {text:'Multiply by 1000 mm per meter to obtain 10.677 mm downward.'},
       ],
@@ -257,6 +259,7 @@ export default {
       hint:'Find the strain mean and radius. Convert the mean to mean stress with E/(1 − ν) and the radius with E/(1 + ν).',
       solution:[
         {text:'Use microstrain units in the rosette calculation. The engineering shear is twice the diagonal reading minus the two axial readings.',math:String.raw`\bar\varepsilon=200,\quad\gamma_{xy}=800,\quad R_\varepsilon=\sqrt{300^2+400^2}=500`},
+        {text:'The principal strains are the mean plus or minus the strain-circle radius. In the principal axes plane stress couples the two readings. Substituting those strains separates the mean and radius terms.',math:String.raw`\sigma_1=\frac{E(\varepsilon_1+\nu\varepsilon_2)}{1-\nu^2}=E\left(\frac{\bar\varepsilon}{1-\nu}+\frac{R_\varepsilon}{1+\nu}\right)`},
         {text:'For isotropic plane stress the mean and deviatoric parts scale differently. Convert microstrain to strain.',math:String.raw`\sigma_1=104000(10^{-6})\left(\frac{200}{0.70}+\frac{500}{1.30}\right)=69.71\ \mathrm{MPa}`},
       ],
       check:'The two principal strains are +700 and −300 microstrain. Using them in the coupled plane-stress law gives the same greater stress.',
@@ -271,6 +274,7 @@ export default {
       ],
       hint:'Use symmetry to locate the neutral axis. The centroid of each skin lies 11 mm from that axis.',
       solution:[
+        {text:'Symmetry puts the neutral axis halfway through the core. Each skin center is 10 + 1 = 11 mm from that axis. Include this offset when accumulating the bending rigidity.',math:String.raw`I_{\rm skin}=\frac{bt^3}{12}+bt(11\ \mathrm{mm})^2`},
         {text:'Each layer contributes its modulus times its section inertia about the common bending axis. Units of rigidity are N·mm².',math:String.raw`D=4000\frac{50(20)^3}{12}+2(80000)\left[\frac{50(2)^3}{12}+100(11)^2\right]=2.07467(10^9)`},
         {text:'Curvature is 0.000030 per mm. Convert N·mm to N·m.',math:String.raw`M=D\kappa=62240\ \mathrm{N\,mm}=62.24\ \mathrm{N\,m}`},
       ],
@@ -310,7 +314,7 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A pin-ended elastic column has a stress-free first-mode bow. A gauge is zeroed after installation with no axial force. It then shows 0.45 mm additional outward motion under 6 kN compression. In the single-mode model the Euler load is 18 kN. Find the total offset from the straight chord at 12 kN compression.',
+      prompt:'A pin-ended elastic column has a stress-free first-mode bow. A midheight gauge is zeroed after installation with no axial force. It then shows 0.45 mm additional outward motion under 6 kN compression. In the single-mode model the Euler load is 18 kN. Find the total midheight offset from the straight chord at 12 kN compression.',
       label:'Total offset', unit:'mm', value:2.7, abs:0.004,
       slips:[
         {value:1.8,feedback:'That is the additional deflection at 12 kN. Include the stress-free bow for total offset.'},
@@ -318,6 +322,7 @@ export default {
       ],
       hint:'Express the first reading as amplified offset minus initial offset. Infer the unloaded bow before applying the second load.',
       solution:[
+        {text:'Let e denote the initial midheight bow and y the total offset there. Only y − e changes the stress-free curvature. The axial force acts through the full offset y.',math:String.raw`P_{\rm cr}(y-e)=Py,\qquad y=\frac{e}{1-P/P_{\rm cr}}`},
         {text:'The total offset is the initial bow e divided by the remaining load fraction. The gauge measures the difference.',math:String.raw`0.45=e\left(\frac{1}{1-6/18}-1\right)=e/2\quad\Rightarrow\quad e=0.90\ \mathrm{mm}`},
         {text:'At two thirds of the ideal Euler load, the total offset is three times the unloaded bow.',math:String.raw`y=\frac{0.90}{1-12/18}=2.70\ \mathrm{mm}`},
       ],

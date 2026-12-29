@@ -23,7 +23,7 @@ export default {
     }},
     {week:'02',task:{
       kind:'number',
-      prompt:'A light rope runs from one anchor down around a small smooth movable pulley and back up to another anchor. The left length rises 60° above horizontal toward the left. The right length rises 30° toward the right. The moving block carries 600 N downward, including its weight. A horizontal guide supplies the remaining force needed for equilibrium. Find the guide force on the block, positive to the right.',
+      prompt:'A light rope runs from one anchor down around a small smooth movable pulley and back up to another anchor. The left length rises 60° above horizontal toward the left. The right length rises 30° toward the right. The moving block carries 600 N downward, including its weight. A smooth vertical guide supplies a horizontal reaction through the pulley center. The downward load also passes through that center. Find the guide force on the block, positive to the right.',
       label:'Guide force', unit:'N', value:-600*(Math.sqrt(3)-1)/(Math.sqrt(3)+1), abs:0.3,
       slips:[
         {value:600*(Math.sqrt(3)-1)/(Math.sqrt(3)+1),feedback:'The shallower right segment pulls more strongly sideways. The guide must oppose that rightward resultant.'},
@@ -31,6 +31,7 @@ export default {
       ],
       hint:'The same rope pulls both sides. Determine its tension from the vertical loads before using horizontal balance.',
       solution:[
+        {text:'Isolate the pulley and block together. The same tension acts up each branch of one light rope. Horizontal components oppose, while both vertical components support the load.',math:String.raw`\mathbf T_L=T(-\cos60^\circ,\sin60^\circ),\quad\mathbf T_R=T(\cos30^\circ,\sin30^\circ)`},
         {text:'Equal tensions at unequal inclinations contribute different vertical components.',math:String.raw`T(\sin60^\circ+\sin30^\circ)=600\quad\Rightarrow\quad T=\frac{1200}{\sqrt3+1}\ \mathrm N`},
         {text:'The guide resists the difference in horizontal pulls.',math:String.raw`G_x=T(\cos60^\circ-\cos30^\circ)=-600\frac{\sqrt3-1}{\sqrt3+1}\approx-160.77\ \mathrm N`},
       ],
@@ -141,6 +142,7 @@ export default {
       ],
       hint:'Take moments about the pin. Draw the sloping stay from the mast tip toward the anchor and find the component that rotates the mast.',
       solution:[
+        {text:'Take moments about the base pin to eliminate both reactions. The anchor is left and below the mast tip. Its tension must create a counterclockwise moment to oppose the two loads.',math:String.raw`\mathbf T=T(-3/5,-4/5),\quad M_{\rm stay}=0\,T_y-4T_x`},
         {text:'The stay pulls the tip left with three fifths of its tension. Its vertical component passes through the pin.',math:String.raw`M_{\rm stay}=4(3/5)T`},
         {text:'Both prescribed loads turn clockwise. Solve the moment balance.',math:String.raw`T=\frac{300(2.50)+150(0.400)}{4(3/5)}=337.5\ \mathrm N`},
       ],

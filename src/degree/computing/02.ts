@@ -26,7 +26,7 @@ print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them
       t('Sum absolute steps to obtain travel visible in the record. With exact sample values and continuous one-dimensional travel this is a lower bound. A reversal between samples can increase the actual distance. Measurement noise can also invent apparent movement, so the bound depends on the exact-reading assumption.'))
   ],
   worked:[
-    ex('A short return stroke','Positions in mm are 18, 22, 27, 25 and 19 at 0.01 s intervals. Find signed mean velocity and the mean sampled speed over the record.',[
+    ex('A short return stroke','Positions in mm are 18, 22, 27, 25 and 19 at 0.01 s intervals. Find the signed mean velocity and time-averaged speed over the record. Assume linear motion between readings.',[
       t('The net change is +1 mm in 0.04 s, giving +25 mm/s.'),
       t('Travel adds magnitudes. The listed positions require at least 4 + 5 + 2 + 6 = 17 mm of motion. Dividing by 0.04 s gives 425 mm/s for the piecewise linear reconstruction.')],
       'The magnitude of mean velocity cannot exceed mean speed for this same reconstruction.'),
@@ -48,7 +48,7 @@ print(steps)`,'[4, 5, -2, -6]','The five positions make four steps. Summing them
   ],
   assignment:assignment('Reconcile the two odometers','The raw time stamps in seconds are [0, 0.2, 0.5, 0.6, 1.0]. The corresponding signed encoder counts are [10, 18, 21, 13, 9]. Each count is 0.5 mm. Model position as linear within each interval.',[
     'Build paired slices and calculate the four interval velocities in mm/s.',
-    'Report signed displacement, travel, average velocity and mean sampled speed.',
+    'Report signed displacement, total travel, average velocity and the time-averaged speed over the full record under this interpolation model.',
     'Compare the velocity from endpoint subtraction with the arithmetic mean of your four slopes. Explain the difference.',
     'Set aside the interpolation assumption and describe a motion that could increase the true distance while preserving every count.'
   ],[

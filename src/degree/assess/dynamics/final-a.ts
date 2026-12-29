@@ -293,7 +293,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A free rigid body has principal moments (2, 3, 4) kg·m² in a right-handed body frame. At one instant its angular velocity components are (1, −2, 5) rad/s. The derivatives of these body components are (3, 0, −1) rad/s². Compute the first component of the applied moment about the mass center in the body frame.',
+      prompt:'A rigid body under an unknown applied moment about its mass center has principal moments (2, 3, 4) kg·m² in a right-handed body frame. At one instant its angular velocity components are (1, −2, 5) rad/s. The derivatives of these body components are (3, 0, −1) rad/s². Compute the first component of the applied moment about the mass center in the body frame.',
       label:'First moment component', unit:'N·m', value:-4, abs:0.009,
       slips:[
         {value:6,feedback:'This differentiates the components without accounting for rotation of their basis. Include ω × H.'},
@@ -301,6 +301,7 @@ export default {
       ],
       hint:'Compute the principal-axis angular momentum components. The inertial derivative adds a cross product to the derivative of body components.',
       solution:[
+        {text:'Body components change both because angular momentum changes and because the axes turn. The applied moment equals the inertial derivative. Express that derivative in the rotating principal basis.',math:String.raw`\mathbf M_G=\left(\frac{d\mathbf H_G}{dt}\right)_{\rm body}+\boldsymbol\omega\times\mathbf H_G`},
         {text:'The first component of the angular momentum derivative in the moving basis is 6 N·m. The angular momentum vector is (2, −6, 20) in SI units.',math:String.raw`(\boldsymbol\omega\times\mathbf H)_1=(-2)(20)-5(-6)=-10\ \mathrm{N\,m}`},
         {text:'Add the two contributions in the same component order.',math:String.raw`M_1=I_1\dot\omega_1+(I_3-I_2)\omega_2\omega_3=6-10=-4.00\ \mathrm{N\,m}`},
       ],

@@ -118,7 +118,27 @@ export const oracles:Record<string,()=>Record<number,number>>={
  '14':()=>{
    near((6*4+6)/12,2.5);near(15-(2*2.5+12*.6+.003*1000),-.2)
    near(.6*.18,.108);near(.1/.6,.16667,.00001)
-   near(Math.max(12,22,26,20,16)+3+8*2/2,37)
+   const measured=[12,22,26,20,16]
+   const hard=3,rate=8,step=2
+   near(Math.max(...measured)+hard+rate*step/2,37)
+   // For a continuous error e, each endpoint bounds |e| by a line
+   // of slope ±rate. Bound every time in each interval, not just the grid.
+   const upper=measured.map(n=>Math.abs(n)+hard)
+   const peaks=upper.slice(1).map((right,i)=>{
+     const left=upper[i]
+     const t=root(t=>left+rate*t-(right+rate*(step-t)),0,step)
+     return Math.round((left+rate*t)*1e6)/1e6
+   })
+   assert.deepEqual(peaks,[28,35,34,29])
+   // A piecewise-linear trace reaches the limit without exceeding
+   // the speed bound or any of the five measurement intervals.
+   const path=[[0,12],[2,25],[3.25,35],[4,29],[6,20],[8,16]]
+   for(let i=1;i<path.length;i++){
+     const [t,e]=path[i],[t0,e0]=path[i-1]
+     assert(Math.abs(e-e0)<=rate*(t-t0))
+   }
+   measured.forEach((value,i)=>assert(Math.abs(path.find(([t])=>t===step*i)![1]-value)<=hard))
+   near(Math.max(...path.map(([,e])=>e)),35)
    return {1:root(t=>42+120*t-90,0,1),3:20+4+12*2/2,4:18-(10+4*1.8+.002*1000)}
  },
 }

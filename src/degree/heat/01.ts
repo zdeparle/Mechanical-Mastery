@@ -10,7 +10,7 @@ export default {
     s('Define the body and the heat-flow direction',
       t('Choose the material or assembly you want to track. Mark its stored thermal energy and every path across the boundary. A heat rate is energy per time in watts. A flux is rate per area. An internal source density is rate per volume.'),
       t('Take outward heat flux as positive and include heat generated within the body separately. For a fixed solid with no other energy transfers the balance follows directly from the first law.',String.raw`\frac{dE_{\rm th}}{dt}=\int_V \dot q'''\,dV-\int_A\mathbf q''\cdot\mathbf n\,dA`),
-      t('A resistor dissipating 18 W releases that heat throughout some material. Only in a steady state must the net outward heat rate equal 18 W. During warmup part of the energy raises the temperature.')),
+      t('A resistor dissipating 18 W releases that heat throughout some material. At steady state the net outward heat rate must equal 18 W. The converse needs care. Equal input and output at one instant give zero net storage rate then, even if heat is redistributing within the body. During warmup some of the input raises the temperature.')),
     s('Choose a transport law for each path',
       t('Within an isotropic stationary solid, Fourier’s law relates heat flux to the negative temperature gradient. A positive gradient along x means heat travels toward decreasing x. Thermal conductivity k has units W/(m·K).',String.raw`\mathbf q''=-k\nabla T`),
       t('At a solid-fluid interface an average convection coefficient h relates outward heat rate to the difference between surface temperature and a specified fluid temperature. It depends on the fluid, geometry and motion. A change in air speed can change h.'),
@@ -21,7 +21,7 @@ export default {
       t('A steady calculation with specified flux everywhere needs a compatible net energy balance. If every boundary is perfectly insulated while heat is generated, temperature must rise. Even compatible fluxes alone fix only temperature differences unless another condition sets the level.'))
   ],
   worked:[
-    ex('Convert source strength to area loading','A 40 mm by 30 mm component loses 12 W uniformly through one face. Its thickness is 5 mm. Find the outward flux and the uniform generation density consistent with steady state.',[
+    ex('Convert source strength to area loading','A 40 mm by 30 mm component loses 12 W uniformly through its 40 mm by 30 mm face. All other faces are insulated. Its thickness is 5 mm. Find the outward flux and the uniform generation density consistent with steady state.',[
       t('The face area is 0.0012 m², so the flux is 12/0.0012 = 10,000 W/m².'),
       t('The volume is 0.0012 × 0.005 = 6 × 10⁻⁶ m³. The source density is 2.0 × 10⁶ W/m³.')],
       'Multiplying the source density by the thickness gives the face flux when every other face is insulated.'),
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Review a proposed case temperature','A sealed instrument generates 18 W. Its exterior is idealized as a uniform 0.10 m² surface with emissivity 0.80 in a much larger isothermal enclosure. Ambient air and surrounding surfaces are both at 300 K. Use h = 7 W/(m²·K) and σ = 5.67 × 10⁻⁸ W/(m²·K⁴). A designer claims a steady 310 K case temperature. Ignore all other heat paths.',
     ['Evaluate both heat-loss terms at the proposed temperature.','State the sign of storage there. Bracket the steady temperature between two integer kelvins.','Identify one measurement needed before applying the result to a component temperature limit.'],
     [t('At 310 K convection removes 7.0 W. Radiation removes 0.8 × 5.67 × 10⁻⁸ × 0.10 × (310⁴ − 300⁴) ≈ 5.15 W.'),
-     t('Only about 12.15 W leaves, so the case is still warming. At 314 K the predicted loss is about 17.15 W. At 315 K it exceeds 18 W. The loss increases with temperature, so the steady root lies between those temperatures.'),
+     t('Only about 12.15 W leaves, so the case is still warming. At 314 K the predicted loss is about 17.15 W. At 315 K convection removes 10.50 W and radiation 7.92 W, a total of 18.42 W. The net storage rate switches from +0.85 W at 314 K to −0.42 W at 315 K. The loss increases with temperature, so the steady root lies between those temperatures.'),
      t('Measure the thermal drop from the component to the shell under load or estimate it from an independently checked resistance. Also check whether the exterior really stays close to uniform.')]),
   readings:[reading("MIT Unified Engineering · 16.1 Heat Transfer Modes","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node115.html",'Identify the mechanisms operating at a solid boundary.'),reading("MIT Unified Engineering · 16.2 Introduction to Conduction","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node116.html",'Interpret the sign in the conductive heat-flux law.'),reading("MIT Unified Engineering · 17.2 Combined Conduction and Convection","https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node123.html",'Write the matching heat rates at a convecting surface.')]
 } satisfies Week

@@ -78,6 +78,7 @@ export default {
       ],
       hint:'Reserve the translation allowance first. Use the angular part’s remaining allowance to constrain the contact spacing.',
       solution:[
+        {text:'A displaced second pad tilts the reference line about the first. The critical point sees that same slope over its own 240 mm lever arm. Increasing pad separation reduces this angular error.',math:String.raw`|\theta|_{\max}\simeq\frac{0.015}{L},\qquad |y_{\rm tilt}|\le 240\frac{0.015}{L}`},
         {text:'Unknown signs can reinforce. The angular contribution may consume at most 0.030 mm.',math:String.raw`0.020+240\frac{0.015}{L}\le0.050`},
         {text:'Solve the inequality with positive spacing.',math:String.raw`L\ge\frac{240(0.015)}{0.030}=120\ \mathrm{mm}`},
       ],
@@ -188,6 +189,7 @@ export default {
       hint:'Compare the mean residual on each diagonal. The difference is fixed for every plane. Then construct residuals that attain this difference as a full range.',
       solution:[
         {text:'Both diagonal midpoints coincide, so subtracting a plane shifts each diagonal mean by the same value.',math:String.raw`\frac{0+17}{2}-\frac{12-3}{2}=4\ \mathrm{\mu m}`},
+        {text:'Try equal residuals a at opposite corners (0,0) and (1,1), and b at the other two. Their difference must be four. Centering those levels about zero gives +2 and −2. Subtract them to recover plane heights.',math:String.raw`(0,12,-3,17)-(2,-2,-2,2)=(-2,14,-1,15)`},
         {text:'The overall residual range must enclose both diagonal means. To reach that lower bound, subtract the plane shown.',math:String.raw`p(u,v)=-2+16u+v\quad(\mathrm{\mu m})`},
         {text:'The four residuals attain the lower bound.',math:String.raw`[2,-2,-2,2]\ \mathrm{\mu m}\quad\Rightarrow\quad w_{\min}=4\ \mathrm{\mu m}`},
       ],

@@ -47,8 +47,9 @@ export default {
       ],
       hint:'Use the area under the true stress versus equivalent plastic strain curve as work per volume.',
       solution:[
+        {text:'During a small plastic strain increment the current flow stress acts through that increment. The area under the flow curve gives work per unit volume. A rectangle at the final stress would count too much work early in the stroke.',math:String.raw`dw=\sigma_f(\varepsilon)\,d\varepsilon`},
         {text:'The integral gives a work density in MJ/m³ because strain is dimensionless.',math:String.raw`w=\int_0^{0.50}320\sqrt\epsilon\,d\epsilon=(640/3)(0.50)^{3/2}=75.425\ \mathrm{MJ/m^3}`},
-        {text:'Multiply by the material volume in cubic meters and convert to kJ.',math:String.raw`W=75.425(10^6)(24\times10^{-6})=1810.2\ \mathrm J`},
+        {text:'The volume is 24 × 10⁻⁶ m³. Multiply by the integrated work density, then carry the result from joules to the requested kilojoules.',math:String.raw`W\approx75.425(10^6)(24\times10^{-6})\ \mathrm J=1810.2\ \mathrm J=1.8102\ \mathrm{kJ}`},
       ],
       check:'The mean flow stress is two thirds of the final stress, so the energy is two thirds of the end-stress rectangle.',
     }},
@@ -190,6 +191,7 @@ export default {
       hint:'Find the last permitted index from the dimension model, then compare it to the wear count.',
       solution:[
         {text:'The first part is already above the lower bound and subsequent diameters increase.',math:String.raw`j-1\le(25.020-24.970)/0.0025=20`},
+        {text:'The index starts at one for a fresh edge. There is no drift increment on that first part. Twenty allowed increments therefore cover the first part plus twenty subsequent parts, with equality at the upper limit included.',math:String.raw`D_1=24.970,\qquad D_{21}=24.970+20(0.0025)=25.020\quad\text{in mm}`},
         {text:'The dimensional condition admits j up to 21. The wear condition admits 28.',math:String.raw`N_{\max}=\min(21,28)=21`},
       ],
       check:'Part 21 has diameter 25.020 mm. Part 22 would be 25.0225 mm and exceed the limit.',

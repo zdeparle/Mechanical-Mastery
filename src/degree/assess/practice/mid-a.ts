@@ -15,6 +15,7 @@ export default {
       hint:'Convert the required accepted output to starts before adding decision-dependent opportunity costs.',
       solution:[
         {text:'Allow for rejects.',math:String.raw`n=900/0.90=1000,\qquad C_{\rm starts}=1000(7)=7000`},
+        {text:'Compare what changes if the job goes ahead. The prior study has already been paid under either decision. The displaced job still matters because starting the plates prevents the workshop from earning its net contribution.',math:String.raw`C_{\rm incremental}=C_{\rm new\ starts}+\text{net contribution forgone}`},
         {text:'Include the benefit forgone on the constrained machine.',math:String.raw`C_{\rm make}=7000+1200=8200\ \mathrm{USD}`},
       ],
       check:'Without the displaced job, the incremental cost would fall by 1200 USD. The prior study is unchanged either way.',
@@ -62,6 +63,7 @@ export default {
       hint:'Separate the two dated capital transactions from the already uniform service cost.',
       solution:[
         {text:'Move the resale to the purchase date.',math:String.raw`P_{\rm cap}=24000-4000/(1.10)^4`},
+        {text:'Four equal end-of-year capital charges must have the same present cost as the net capital commitment. Sum their discounted values before solving for the annual amount. Service is already a uniform annual expense.',math:String.raw`P_{\rm cap}=A_{\rm cap}\sum_{j=1}^{4}1.10^{-j}=A_{\rm cap}\frac{1-1.10^{-4}}{0.10}`},
         {text:'Convert capital to a four-year end-payment series and add service.',math:String.raw`A=P_{\rm cap}\frac{0.10}{1-(1.10)^{-4}}+1800=8509.42\ \mathrm{USD/yr}`},
       ],
       check:'Discounting the four annual amounts reproduces the purchase plus the four service payments less the discounted sale.',
@@ -109,6 +111,7 @@ export default {
       hint:'Build the taxable ledger separately from the cash ledger.',
       solution:[
         {text:'The hypothetical taxable income is 16 000 USD.',math:String.raw`T=0.25(42000-18000-8000)=4000`},
+        {text:'The 8000 USD deduction affects the classroom tax calculation without requiring a second cash payment. If starting with income after deductions and tax, add the deduction back to obtain operating cash.',math:String.raw`CF=(42\,000-18\,000-8000)(1-0.25)+8000`},
         {text:'Deduct actual cash expenses and tax from receipts.',math:String.raw`CF=42000-18000-4000=20000\ \mathrm{USD}`},
       ],
       check:'The same result is 75% of the 24 000 USD cash margin plus a 2000 USD depreciation tax effect.',
@@ -142,6 +145,7 @@ export default {
       solution:[
         {text:'The extra 6000 USD paid now replaces 7260 USD in two years.',math:String.raw`6000(1+i)^2=7260`},
         {text:'Select the positive accumulation factor.',math:String.raw`i=\sqrt{7260/6000}-1=0.10`},
+        {text:'The root is an effective annual rate. A factor of 1.10 compounds twice to 1.21, matching the ratio of delayed payment to the extra amount paid today.',math:String.raw`i=0.10=10\%\quad\text{per year}`},
       ],
       check:'Discounting 7260 at 10% for two years gives exactly 6000 USD. Adding 4000 restores the first bid.',
     }},

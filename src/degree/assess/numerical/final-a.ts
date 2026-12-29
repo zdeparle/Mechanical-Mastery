@@ -15,6 +15,7 @@ export default {
       hint:'Compare consecutive differences to infer the leading power before choosing the Richardson denominator.',
       solution:[
         {text:'Successive changes are 0.120 and 0.030 m/s. Their ratio is four for a halving of step.',math:String.raw`2^p=0.120/0.030=4,\quad p=2`},
+        {text:'Let ε be the signed error on the finest grid. The preceding estimate contains four times that error. Subtracting the two estimates therefore isolates three copies of ε.',math:String.raw`8.040-8.010=4\varepsilon-\varepsilon\quad\Rightarrow\quad\varepsilon=+0.010\ \mathrm{m/s}`},
         {text:'Use the two finest estimates and subtract their remaining leading error.',math:String.raw`v\approx8.010+\frac{8.010-8.040}{2^2-1}=8.000\ \mathrm{m/s}`},
       ],
       check:'The three reported errors relative to 8.000 form the sequence 0.160, 0.040, 0.010. A short refinement record supports this estimate but cannot prove an exact error law.',
@@ -260,6 +261,7 @@ export default {
       hint:'Map the two reference nodes to the physical interval. The mapped weights include the half-length of the interval.',
       solution:[
         {text:'Here the midpoint is 2 and the half-length is 1. The two abscissas are symmetric about 2.',math:String.raw`x_\pm=2\pm1/\sqrt3,\quad W\approx F(x_-)+F(x_+)`},
+        {text:'Write the symmetric nodes as 2 ± a. The constant and quadratic terms survive the sum. The two reference weights need no extra scale here because the interval half-length is one meter.',math:String.raw`(2+a)^3+(2-a)^3=16+12a^2,\qquad a^2=1/3`},
         {text:'The odd offset terms cancel when adding the cubics.',math:String.raw`W=6+2\left(16+12/3\right)=46\ \mathrm J`},
         {text:'Evaluate the two interior nodes and compare with the antiderivative.',program:{source:'from math import sqrt\ndef f(x):\n    return 3 + 2*x**3\ngauss = sum(f(2 + s/sqrt(3)) for s in (-1,1))\nprint(round(gauss, 6), 3*2 + (3**4-1)/2)',output:'46.0 46.0',explain:'The two independent computations agree despite sampling different points.'}},
       ],
@@ -309,6 +311,7 @@ export default {
       ],
       hint:'Write a row for each interior node. Keep the minus sign on the differential operator and multiply the source by the square of the spacing.',
       solution:[
+        {text:'The leading minus sign makes the central coefficient positive. Multiply by the spacing squared before moving either known boundary value to the right.',math:String.raw`-u_{i-1}+2u_i-u_{i+1}=6x_i h^2,\qquad h=1/3`},
         {text:'The left boundary contributes one to the first right-hand side.',math:String.raw`2u_1-u_2=1+2/9,\qquad -u_1+2u_2=4/9`},
         {text:'Add the first equation to twice the second to isolate the requested value.',math:String.raw`3u_2=19/9,\qquad u_2=19/27=0.703704`},
         {text:'Check the discrete rows using the manufactured cubic.',program:{source:'x = [i/3 for i in range(4)]\nu = [1-t**3 for t in x]\nr = [9*(2*u[i]-u[i-1]-u[i+1])-6*x[i] for i in (1,2)]\nprint(round(u[2], 7), max(map(abs, r)) < 1e-12)',output:'0.7037037 True',explain:'The check substitutes values from a continuous solution into the difference equations, independently of elimination.'}},

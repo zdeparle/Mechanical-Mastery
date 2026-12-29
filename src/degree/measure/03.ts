@@ -76,7 +76,7 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
           math: String.raw`\text{accept when }\hat y+U\le L`,
         },
         {
-          text: 'If the interval overlaps L, that rule withholds acceptance. A separate rule might classify a result as nonconforming only when the entire interval is above L. Specify the unresolved region and follow-up before seeing the data.',
+          text: 'If the upper endpoint is exactly L, this inclusive rule accepts. If the interval extends above L while its lower endpoint is at or below L, it withholds acceptance. A separate rule might classify a result as nonconforming only when the entire interval is above L. Specify the unresolved region and follow-up before seeing the data.',
         },
         {
           text: 'Compare with full internal precision. Round uncertainties and reported values together for communication, retaining enough digits to explain a close decision. A guard band reflects a chosen risk policy. Actual contracts or standards may specify a different rule.',
@@ -116,7 +116,7 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
     {
       title: 'Explain a guarded decision',
       prompt:
-        'A reported deviation is 9.8 μm with expanded uncertainty 0.4 μm. The upper allowable deviation is 10.0 μm. The declared rule accepts if the entire interval is within the upper limit and rejects as proven high only if the entire interval exceeds it.',
+        'A reported deviation is 9.8 μm with expanded uncertainty 0.4 μm. The upper allowable deviation is 10.0 μm. The declared rule accepts if the entire interval lies at or below the upper limit. It classifies the result as high only if the entire interval exceeds that limit.',
       steps: [
         {
           text: 'The expanded interval is [9.4, 10.2] μm. Its upper end exceeds 10.0 μm and its lower end is below that limit.',
@@ -249,7 +249,7 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
   assignment: {
     title: 'Make a decision near a pressure limit',
     brief:
-      'A pressure rise is the outlet minus inlet mean. Corrected readings average 151.8 and 49.7 kPa respectively. Each channel has four independent repeats, with sample standard deviations 0.30 and 0.40 kPa. Both share exactly the same additive reference offset of standard uncertainty 0.60 kPa. Each channel mean is then separately rounded to 0.1 kPa in export. Treat these rounding errors as independent uniform contributions separate from the repeat data. Accept only if estimate + 2u_c ≤ 102.6 kPa.',
+      'A pressure rise is the outlet minus inlet mean. Corrected readings average 151.8 and 49.7 kPa respectively. Each channel has four independent repeats, with sample standard deviations 0.30 and 0.40 kPa. Treat repeat errors on different channels as mutually independent as well. Both share exactly the same additive reference offset of standard uncertainty 0.60 kPa. Each channel mean is then separately rounded to 0.1 kPa in export. Treat these rounding errors as independent uniform contributions separate from the repeat data. Accept only if estimate + 2u_c ≤ 102.6 kPa.',
     deliverables: [
       'Write the difference model and show what happens to the shared offset. Build the standard uncertainty budget.',
       'Apply the rule with unrounded arithmetic. Explain the risk of rounding the expanded uncertainty to one decimal place first.',
@@ -257,7 +257,7 @@ print(round(sqrt(var-cross), 4), round(sqrt(var+cross), 4))`,
     ],
     review: [
       {
-        text: 'The pressure rise is 102.1 kPa. The identical additive reference term cancels. The variance estimate in kPa² is 0.30²/4 + 0.40²/4 + 2·0.1²/12 = 0.0641667. Thus u_c ≈ 0.25331 kPa.',
+        text: 'The pressure rise is 102.1 kPa. Let b be the common reference term and r the rounding error on each exported mean. The difference is (outlet + b + rout) − (inlet + b + rin). The two b terms cancel exactly, but the two distinct rounding terms remain. The variance estimate in kPa² is 0.30²/4 + 0.40²/4 + 2·0.1²/12 = 0.0641667. Thus u_c ≈ 0.25331 kPa.',
       },
       {
         text: 'The expanded allowance is about 0.50662 kPa and the upper result is 102.60662 kPa. Withhold acceptance. Rounding the allowance to 0.5 before comparison would incorrectly place the result exactly on the accepted boundary.',

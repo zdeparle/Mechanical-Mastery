@@ -30,7 +30,7 @@ export default {
         {text:'Spring energy is k(rθ)²/2. Its effective torsional stiffness is kr² = 5.00 N·m/rad. Lagrange’s equation gives 0.100θ̈ + 5.00θ = 0.'},
         {text:'The natural angular frequency is √50 = 7.071 rad/s, or 1.125 Hz.'},
       ],check:'Using x instead gives a translating inertia of m + I/r² = 10 kg. Dividing 500 N/m by that mass gives the same squared frequency.'},
-    {title:'Check a position-dependent inertia',prompt:'A point slider of mass m follows y = ax² in a horizontal plane without friction. Use x as the only coordinate and assume no in-plane applied force. Derive the equation of motion.',
+    {title:'Check a position-dependent inertia',prompt:'A point slider of mass m follows the fixed frictionless guide y = ax² in a horizontal plane. Use x as the only coordinate. The guide reaction is the only in-plane force. Derive the equation of motion.',
       steps:[
         {text:'The velocity components are ẋ and 2axẋ. The effective mass is m(1 + 4a²x²). It grows away from the vertex.'},
         {text:'With no potential variation, Lagrange’s equation reduces to the following after division by m.',math:String.raw`(1+4a^2x^2)\ddot x+4a^2x\dot x^2=0`},
@@ -69,13 +69,13 @@ export default {
         {text:'The square root of 18/0.50 is 6.00 rad/s.'},
       ],check:'The corresponding cyclic frequency is about 0.955 Hz.'},
   ],
-  assignment:{title:'Tune a suspended test arm',brief:'A uniform 3.0 kg slender rod of length 0.90 m hangs from an ideal fixed end pivot. A horizontal spring mechanism applies force −kx at a point 0.60 m below the pivot along the rod, with x the horizontal displacement of that point. Use k = 30 N/m, g = 9.81 m/s² and angle θ from the downward vertical, positive toward the right. Neglect damping and the linkage mass.',
+  assignment:{title:'Tune a suspended test arm',brief:'A uniform 3.0 kg slender rod of length 0.90 m hangs from an ideal fixed end pivot. A spring mechanism applies horizontal force −kx at a material point 0.60 m along the rod from the pivot, with x the horizontal displacement of that point. Assume the mechanism follows the point continuously through both upright and hanging configurations. Use k = 30 N/m, g = 9.81 m/s² and angle θ from the downward vertical, positive toward the right. Neglect damping and the linkage mass.',
     deliverables:['Write the kinetic and potential energies and derive the nonlinear equation of motion.','Linearize around the downward equilibrium. Find the natural frequency in Hz and compare it with the spring removed.','Repeat the local stability test around the upward vertical position. Determine the spring stiffness threshold for positive linear restoring stiffness there.'],
     review:[
-        {text:'The pivot inertia is 0.81 kg·m². The gravitational energy measured from the low position is mg(L/2)(1 − cos θ). The spring energy is k(0.60 sin θ)²/2.',math:String.raw`0.81\ddot\theta+13.2435\sin\theta+10.8\sin\theta\cos\theta=0`},
+        {text:'The pivot inertia is mL²/3 = 0.81 kg·m². The kinetic energy is 0.405θ̇² J for θ̇ in rad/s. The gravitational energy measured from the low position is mg(L/2)(1 − cos θ). The spring energy is k(0.60 sin θ)²/2.',math:String.raw`0.81\ddot\theta+13.2435\sin\theta+10.8\sin\theta\cos\theta=0`},
         {text:'At θ = 0 the two stiffnesses add to 24.0435 N·m/rad. The frequency is √(24.0435/0.81)/(2π) = 0.867 Hz. Removing the spring gives about 0.644 Hz.'},
         {text:'At θ = π the gravitational stiffness changes sign and the spring stiffness stays positive. The total becomes −2.4435 N·m/rad, making the upward position unstable in this model.'},
-        {text:'Positive linear stiffness there requires k(0.60²) greater than 13.2435, or k greater than 36.7875 N/m. At equality the linear stiffness test alone has no answer.'},
+        {text:'Positive linear stiffness there requires k(0.60²) greater than 13.2435, or k greater than 36.7875 N/m. At equality the linear test is inconclusive. For this mechanism the full potential gives more information. Relative to the upright value, the energy change then equals −(13.2435/2)(1 + cos θ)² J. It is negative on either side of the upright position, so at equality this equilibrium is unstable.'},
       ]},
   readings:[
     {title:'MIT 16.07, energy methods and Lagrange equations',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec20/',lookFor:'Trace the total time derivative and the partial coordinate derivative separately.'},

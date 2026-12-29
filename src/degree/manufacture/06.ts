@@ -13,7 +13,7 @@ export default {
         {text:'A turning depth of cut measures radial stock. Removing 1 mm of radial stock reduces the diameter by 2 mm. The exact annular area times axial travel gives removed volume even when the thin-layer approximation is poor.'},
       ]},
     {title:'Count active cutting edges',steps:[
-        {text:'In milling, feed per tooth is the nominal advance between successive cutting edges. With z effective teeth per revolution the table travels zn pitches each minute. Actual chip thickness also depends on immersion, edge geometry and runout.'},
+        {text:'In milling, feed per tooth is the nominal advance between successive cutting edges. With z effective teeth per revolution, the tool makes zn edge passages per minute at n rpm. The table advances by f_z for each passage. Actual chip thickness also depends on immersion, edge geometry and runout.'},
         {text:'The engaged width times axial depth times steady table speed gives volume per minute for a rectangular constant-width path. A partial final pass and a corner can change both engagement and load.',math:String.raw`v_f=f_z z n,\qquad Q=a_e a_p v_f`},
         {text:'A long tool may deflect enough to leave an oversize boss or an undersize pocket. If a tolerance requires a second pass, count its entire path even though it removes little material. A high steady removal rate leaves that time invisible.'},
       ]},
@@ -60,10 +60,10 @@ print(records)`,output:'[(18.0, 0.08), (15.0, 0.08), (15.0, 0.06)]',explain:'All
         {text:'The full-diameter depth is short by the point height.',feedback:'The corners trail the tip, leaving a conical bottom within the required length.'},
         {text:'The full-diameter depth is exactly 18 mm.',feedback:'That would require the corners and tip to lie at the same depth.'},
         {text:'The full-diameter depth is short by one radius.',feedback:'Use the axial height of the point, which depends on its included angle.'},
-      ],prompt:'A blind-hole print requires 18 mm of full cylindrical depth. The proposed hole record stops a pointed drill tip 18 mm below the face. What can you conclude if no other process follows?',hint:'Locate the cutting corners relative to the deepest point.',
+      ],prompt:'A blind-hole print requires 18 mm of full cylindrical depth. A drill with a 120 degree included conical point and diameter 10 mm stops with its tip 18 mm below the face. What can you conclude if no other process follows?',hint:'Locate the cutting corners relative to the deepest point.',
       solution:[
         {text:'The tip defines the deepest location but the outside corners define the end of the cylindrical wall.'},
-        {text:'A longer tip travel needs a separate check of bottom clearance or remaining wall thickness.'},
+        {text:'For a conical point shorter than the drilled depth, subtract its height from the tip depth. A 90 degree included point would have height equal to one radius. Other angles give different heights. Deeper tip travel also changes the remaining bottom thickness.'},
       ],check:'For a perfectly flat-bottom tool, ideal point height tends to zero and this distinction disappears.'},
     {kind:'number',label:'Feed travel time',unit:'s',value:6,abs:0.01,slips:[
         {value:4.5,feedback:'The tip would emerge, but the full circumference would still be inside the material.'},
@@ -78,7 +78,7 @@ print(records)`,output:'[(18.0, 0.08), (15.0, 0.08), (15.0, 0.06)]',explain:'All
     review:[
         {text:'Milling runs at 600 mm/min for 36 s total. Each drill stroke covers 15 mm at 150 mm/min, taking 6 s. Positioning and return bring the hole group to 32 s.'},
         {text:'Adding the 8 s change and 16 s handling gives 92 s. The remaining 9 s are unallocated. A single total cannot separate acceleration, probing and waiting.'},
-        {text:'At 3,600 rpm the nominal table speed becomes 720 mm/min. The ceiling limits travel to 660, giving about 32.73 s of milling and 88.73 s ideal cycle time. Tooth advance falls to about 0.0458 mm.'},
+        {text:'At 3,600 rpm the four edges give 14,400 passages per minute, so the nominal table speed becomes 720 mm/min. The ceiling limits travel to 660, giving about 32.73 s of milling and 88.73 s ideal cycle time. Tooth advance falls to about 0.0458 mm.'},
         {text:'Compare first and last in-cut time stamps with command start and completion. The 9 s residual should be carried into a forecast only if its cause persists.'},
       ]},
   readings:[

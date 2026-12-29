@@ -14,7 +14,7 @@ export default {
     s('Track the two grade lines',
       t('The hydraulic grade line is z + p/(ρg). Add the velocity head to obtain the energy grade line for an approximately uniform profile. A contraction can lower the first line sharply while leaving the second almost unchanged.'),
       t('For a passive real passage, irreversible dissipation reduces the available mechanical head. A diffuser can recover static pressure by slowing the stream even while total head falls. A pressure recovery alone gives no proof of zero loss.'),
-      t('For a nonuniform unidirectional profile, average kinetic energy transport with α. The mass flux carries kinetic energy proportional to velocity cubed. Fully developed laminar flow in a circular pipe gives α = 2.',String.raw`\alpha=\frac{\int_A u^3\,dA}{A U^3}`)),
+      t('For a nonuniform unidirectional profile, average kinetic energy transport with α. For uniform density, an area element with axial speed u carries mass at rate ρu dA. Multiplication by the kinetic energy per mass u²/2 gives the energy flow ρu³ dA/2. For the fully developed laminar profile u/U = 2(1 − s²) with s = r/R, the area average of (u/U)³ is 16 times the integral of s(1 − s²)³ from 0 to 1. This gives α = 2. The corresponding momentum factor is only 4/3 because it uses the square.',String.raw`\alpha=\frac{\int_A u^3\,dA}{A U^3}`)),
     s('Include machines and irreversible losses',
       t('Write the section balance for steady incompressible flow with one inlet and one outlet. Use positive pump head added, turbine head removed and loss head dissipated. Include kinetic correction factors when the profile matters.',String.raw`\frac{p_1}{\rho g}+\alpha_1\frac{U_1^2}{2g}+z_1+h_p=\frac{p_2}{\rho g}+\alpha_2\frac{U_2^2}{2g}+z_2+h_t+h_L`),
       t('The useful hydraulic power of a pump is ρgQhp. With hydraulic-output-to-shaft-input efficiency η, required shaft power is ρgQhp/η. A motor efficiency would enter separately if electrical demand is requested.'),
@@ -29,7 +29,7 @@ export default {
       t('The ideal static gain is 1000(6² − 2²)/2 = 16 kPa. The measured gain falls short by 4 kPa.'),
       t('The corresponding loss is 4000/(1000 × 9.81) = 0.408 m.')],
       'The hydraulic grade line rises about 1.22 m while the energy grade line falls.'),
-    ex('Lift between two reservoirs','Water flows at 8 L/s to a free surface 7 m above the source. The line dissipates 3 m of head. Both tanks are open. For ρ = 1000 kg/m³, g = 9.81 m/s² and pump efficiency 0.65, find shaft input.',[
+    ex('Lift between two reservoirs','Water flows at 8 L/s to a free surface 7 m above the source. The line dissipates 3 m of head. Both large open tanks share atmospheric pressure and have negligible surface speeds. Count all entrance and discharge losses in the stated 3 m. For ρ = 1000 kg/m³, g = 9.81 m/s² and pump efficiency 0.65, find shaft input.',[
       t('The pump adds 7 + 3 = 10 m. Hydraulic power is 1000 × 9.81 × 0.008 × 10 = 784.8 W.'),
       t('Shaft input is 784.8/0.65 ≈ 1.207 kW.')],
       'The shaft must supply more power than the fluid receives.')
@@ -38,7 +38,7 @@ export default {
     num('A level Pitot-static pair in an incompressible liquid of density 1000 kg/m³ reports 32 kPa stagnation minus static pressure. Neglect losses. Find speed.','Speed','m/s',8,.002,'Convert pressure to pascals and take the positive root.',[
       t('Speed is √(2 × 32000/1000) = 8 m/s.')],
       'Squaring the speed and multiplying by half the density recovers the reading.'),
-    num('Water moves at equal mean speeds and equal kinetic factors between two stations. The second lies 2 m higher. With negligible losses and no machine, find p₁ − p₂. Use ρ = 1000 kg/m³ and g = 9.81 m/s².','Pressure difference','kPa',19.62,.001,'The increase in elevation is supplied by pressure head.',[
+    num('Water flows steadily at equal mean speeds and equal kinetic factors between two stations. The second lies 2 m higher. With negligible losses and no machine, find p₁ − p₂. Use ρ = 1000 kg/m³ and g = 9.81 m/s².','Pressure difference','kPa',19.62,.001,'The increase in elevation is supplied by pressure head.',[
       t('The difference is ρg(z₂ − z₁) = 19,620 Pa.')],
       'A positive result means the higher section has lower pressure.'),
     num('A pump adds 6 m of head to 5.0 L/s of water. Density is 1000 kg/m³, g = 9.81 m/s² and pump efficiency is 75%. Find required shaft input.','Shaft power','W',392.4,.05,'Divide hydraulic power by the efficiency as a fraction.',[

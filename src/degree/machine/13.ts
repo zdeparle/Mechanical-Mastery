@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Count independent missions',steps:[
         {text:'Define a mission with a duration, duty, environment and pass criterion. Suppose n independent representative units each attempt one mission and each has the same success probability R. The chance of seeing no failures under that model is R raised to n.'},
-        {text:'For an all-success outcome the exact one-sided binomial lower confidence bound at confidence 1 − α solves the following equation. To plan a demonstration with target R₀, round the required count up.',math:String.raw`R_L^n=\alpha,\qquad R_L=\alpha^{1/n},\qquad n\ge\frac{\ln\alpha}{\ln R_0}`},
+        {text:'For an all-success outcome the exact one-sided binomial lower confidence bound at confidence 1 − α solves the following equation. For a prespecified all-success demonstration, require R₀ⁿ ≤ α. Taking logs gives n ln R₀ ≤ ln α. Because ln R₀ is negative for 0 < R₀ < 1, division reverses the inequality. Round the resulting count up.',math:String.raw`R_L^n=\alpha,\qquad R_L=\alpha^{1/n},\qquad n\ge\frac{\ln\alpha}{\ln R_0}`},
         {text:'This confidence procedure concerns repeated sampling under stated assumptions. It cannot assign the probability that a particular installed unit will last forever. An observed failure requires the full binomial calculation or a revised model.'},
         {text:'Repeated cycles on one specimen can provide valuable endurance evidence while sharing its material, assembly and accumulated wear. Counting each cycle as another independently manufactured unit would ignore those shared conditions.'},
       ]},
@@ -61,7 +61,7 @@ export default {
       solution:[
         {text:'The largest compatible actual magnitude for a given reading magnitude m is m + 8 μm.'},
         {text:'Requiring m + 8 ≤ 80 gives m ≤ 72 μm.'},
-      ],check:'A 73 μm reading is inconclusive under this rule. Its interval includes values on both sides of the limit.'},
+      ],check:'A reading of 72 μm is on the inclusive boundary. Any increase, even to 72.01 μm, allows a true error above the limit. A reading of 73 μm spans 65 to 81 μm and remains inconclusive.'},
     {kind:'number',label:'Demonstrated availability',unit:'%',value:98.5,abs:0.005,slips:[
         {value:99.125,feedback:'This includes active repair only. The definition also counts the wait for parts.'},
       ],prompt:'A machine is required for 800 h. It loses 7 h during active repairs and 5 h waiting for parts. Both delays count and do not overlap. Find observed availability as a percentage.',hint:'Count all disjoint intervals that the machine was unavailable while required.',
@@ -70,11 +70,11 @@ export default {
         {text:'Divide by 800 and multiply by 100 to get 98.5%.'},
       ],check:'Eliminating the wait alone could recover at most 5 h under the stated event record.'},
   ],
-  assignment:{title:'Review repeatability and service claims',brief:'A team reports an absolute carriage endpoint requirement of 0.060 mm after approach from either direction. A reference instrument with a ±0.008 mm error bound gives +0.046 mm from the left and −0.056 mm from the right on one prototype. A separate durability trial records 40 representative independent units completing a stated mission with zero failures. The fleet goal is a one-sided 90% lower confidence bound of 0.98 for that mission. Required uptime is tracked over 1000 h with two outages of 9 h each.',
+  assignment:{title:'Review repeatability and service claims',brief:'A team requires the magnitude of carriage endpoint error to be at most 0.060 mm after approaching the same target from either direction. A reference instrument with a ±0.008 mm error bound gives +0.046 mm from the left and −0.056 mm from the right on one prototype. A separate durability trial records 40 representative independent units completing a stated mission with zero failures. The fleet goal is a one-sided 90% lower confidence bound of 0.98 for that mission. Required uptime is tracked over 1000 h with two outages of 9 h each.',
     deliverables:['Classify each endpoint reading and propose a controlled test to distinguish drivetrain lost motion from an instrument zero error.','Determine the demonstrated lower bound and the required total independent all-success sample for the fleet goal.','Calculate observed availability and estimate the effect of halving each outage. Explain which claims the repair change leaves open.'],
     review:[
         {text:'The first interval runs from +0.038 to +0.054 mm and passes. The second runs from −0.064 to −0.048 mm and straddles the lower limit. Compare both directions using a second calibrated reference, holding temperature and payload fixed.'},
-        {text:'A constant zero shift common to the pair cannot alone explain the 0.102 mm difference. Compare motor and output traces to distinguish lost motion downstream of the motor from control behavior. Avoid identifying a specific faulty part from two readings.'},
+        {text:'Subtracting the observations cancels a common constant zero shift. Even allowing two opposing 0.008 mm instrument errors leaves at least 0.102 − 0.016 = 0.086 mm between the two true positions. Compare motor and output traces to distinguish lost motion downstream of the motor from control behavior. Avoid identifying a specific faulty part from two readings.'},
         {text:'The mission bound is 0.10^(1/40) ≈ 0.9441. A prespecified demonstration with the same model needs at least 114 independent all-success missions. Keep the trial plan explicit before combining evidence.'},
         {text:'Observed availability is 982/1000 = 0.982. Projected availability with both outages halved is 0.991. The shorter repair has no demonstrated effect on the failure probability or the endpoint errors.'},
       ]},

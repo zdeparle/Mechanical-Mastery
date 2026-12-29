@@ -45,9 +45,9 @@ export default {
         'At this gain the lower excursion is about 0.262 V and the upper one reaches 3.200 V.',
         [[1.55/.103,'This checks only the negative extreme. The positive DC offset consumes additional headroom on the other side.']]),
       decide('Which configuration can now support separate amplitude estimates for both known tones?',[
-        ['Use gain 12 and include the sampled interference at 272 Hz.','Both tones arrive through linear stages and occupy distinct sampled frequencies. Correct the filter response at the original physical frequencies.'],
-        ['Use gain 48 because the original filter remains in the chain.','The later filter cannot repair clipping that occurs before it.'],
-        ['Use gain 12 but continue to fit both tones at 22 Hz.','The new sampling clock folds 978 Hz to 1250 − 978 = 272 Hz.']
+        ['Fit 22 and 272 Hz at gain 12.','Both tones arrive through linear stages and occupy distinct sampled frequencies. Correct the filter response at the original physical frequencies.'],
+        ['Fit 22 and 272 Hz at gain 48.','The later filter cannot repair clipping that occurs before it.'],
+        ['Fit both components at 22 Hz using gain 12.','The new sampling clock folds 978 Hz to 1250 − 978 = 272 Hz.']
       ],0,'Check the first nonlinear boundary before reasoning about the frequency content of the samples.',
         [t('A gain of 12 respects the input swing. A one-second record contains whole cycles at both 22 and 272 Hz, so their sampled sine and cosine pairs can be separated.')],
         'Although the interference appears at 272 Hz digitally, it encountered the analogue filter at 978 Hz.')

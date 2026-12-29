@@ -34,6 +34,7 @@ export default {
       hint:'First show that the iterates cannot escape an interval. Then propagate the first inequality between successive iterates.',
       solution:[
         {text:'On the interval from zero to two the update increases and its outputs stay in that interval.',math:String.raw`0\le u_n\le2\quad\Longrightarrow\quad\sqrt2\le u_{n+1}\le2`},
+        {text:'A bound alone allows oscillation. Compare successive outputs of this increasing update. Once one step moves upward, applying the same increasing function to both sides shows that the next step moves upward too.',math:String.raw`u_n>u_{n-1}\quad\Rightarrow\quad\sqrt{2+u_n}>\sqrt{2+u_{n-1}}`},
         {text:'Starting with u₁ > u₀, induction gives a bounded increasing sequence. Continuity now permits taking limits.',math:String.raw`L^2-L-2=0,\qquad L\ge0\quad\Longrightarrow\quad L=2`},
       ],
       check:'The first values are 0, 1.414, 1.848 and 1.962. They fit the proof and approach two from below.',
@@ -84,6 +85,7 @@ export default {
       ],
       hint:'Find the angles at which the edges meet with positive radius. For an angle between them, identify the radial interval the scanner actually covers.',
       solution:[
+        {text:'Use rays with nonnegative radius so each chosen point is counted once. A ray contributes only if the scanning disk reaches past the mask. Inside those angles subtract the inner sector from the outer one.',math:String.raw`2\le r\le4\cos\theta,\qquad 4\cos\theta\ge2`},
         {text:'At a crossing, cos θ = 1/2. Each ray between the two symmetric crossing angles contributes only beyond radius 2.',math:String.raw`A=\frac12\int_{-\pi/3}^{\pi/3}\left(16\cos^2\theta-4\right)d\theta`},
         {text:'Use even symmetry and reduce the squared cosine.',math:String.raw`A=\int_0^{\pi/3}(4+8\cos2\theta)\,d\theta=\left[4\theta+4\sin2\theta\right]_0^{\pi/3}`},
         {text:'Evaluate the endpoints.',math:String.raw`A=\left(\frac{4\pi}{3}+2\sqrt3\right)\mathrm{m^2}`},
@@ -102,6 +104,7 @@ export default {
       hint:'Write the magnitude of term N + 1 before solving the error inequality. Check that the alternating estimate applies.',
       solution:[
         {text:'Positive magnitudes decrease to zero. Replacing n by N + 1 gives the denominator 2N + 1 for the next term before cubing.',math:String.raw`|S-S_N|\le\frac1{(2N+1)^3}\le10^{-5}`},
+        {text:'Check the two candidate truncations directly. Keeping 22 terms leaves 45 as the next odd base. Keeping 23 terms leaves 47. Compare their cubes with the required denominator of 100,000.',math:String.raw`45^3=91\,125<100\,000<103\,823=47^3`},
         {text:'The cube root lies between 46 and 47. The first allowed odd denominator is 47.',math:String.raw`2N+1\ge\sqrt[3]{10^5}\quad\Longrightarrow\quad N\ge23\ \text{for integer }N`},
       ],
       check:'At N = 22 the bound is 1/45³, about 0.00001097. At N = 23 it is 1/47³, about 0.00000963.',
@@ -285,6 +288,7 @@ export default {
       ],
       hint:'Start with the geometric series on |x| < 1. Find an operation that multiplies a coefficient by n without changing its power of x.',
       solution:[
+        {text:'To attach one factor of n to a power-series term, differentiate and restore the lost power by multiplying by x. Doing this twice gives n squared while leaving the evaluation point unchanged.',math:String.raw`x\frac{d}{dx}x^n=nx^n,\qquad x\frac{d}{dx}(nx^n)=n^2x^n`},
         {text:'Termwise differentiation is valid inside the radius. Multiply by x to keep the original powers.',math:String.raw`G(x)=\frac1{1-x},\qquad xG'(x)=\frac{x}{(1-x)^2}`},
         {text:'Apply the same operation once more.',math:String.raw`\sum_{n=1}^\infty n^2x^n=x\frac d{dx}\frac{x}{(1-x)^2}=\frac{x(1+x)}{(1-x)^3}`},
         {text:'At x = 1/3 the numerator is 4/9 and the denominator is 8/27.',math:String.raw`S=\frac32`},

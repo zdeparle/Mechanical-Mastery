@@ -78,6 +78,7 @@ export default {
       ],
       hint:'Set incremental present worth to zero and use the accumulation factor as the unknown.',
       solution:[
+        {text:'Compare the extra outlay against the two extra savings on a single date. The required return makes that difference zero. The identical residual values cancel from the incremental comparison.',math:String.raw`0=-10\,000+\frac{4000}{1+i}+\frac{7700}{(1+i)^2}`},
         {text:'Let x = 1 + i and clear denominators.',math:String.raw`10000x^2-4000x-7700=0`},
         {text:'The positive accumulation factor is 1.10. The other root is −0.70 and lies outside the required domain.',math:String.raw`i=1.10-1=0.10`},
       ],
@@ -173,6 +174,7 @@ export default {
       hint:'Form the year-3 payment from price and quantity, then remove general price growth.',
       solution:[
         {text:'Nominal invoice growth combines price and usage multipliers.',math:String.raw`C_3=5000(1.08)^3(0.95)^3`},
+        {text:'Every year the nominal invoice is multiplied by 1.08 × 0.95 = 1.026. A basket that cost one dollar initially costs 1.02 dollars a year later. Divide those multipliers before comparing purchasing power across years.',math:String.raw`\frac{C_{j+1,0}}{C_{j,0}}=\frac{1.026}{1.02}=1.005882\ldots`},
         {text:'Express the result in constant purchasing power.',math:String.raw`C_{3,0}=C_3/(1.02)^3=5088.76\ \mathrm{USD}`},
       ],
       check:'The net real multiplier per year is just above one. No additional present-worth factor belongs in a year-3 purchasing-power estimate.',

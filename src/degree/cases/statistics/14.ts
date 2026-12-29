@@ -21,7 +21,7 @@ export default {
       decide('Which decision matches this analysis?',[
         ['Authorize confirmation against the current mixture, leaving the best single dwell unresolved.','The lower endpoint clears the target. Neither individual endpoint was the specified reference by itself.'],
         ['Accept 3 s as superior to both other dwells on the strength of the interval.','The average error at 4 s is actually lower in this sample. A comparison against a mixture cannot establish both individual comparisons.'],
-        ['Reject the proposal because one observed improvement equals the 22 µm criterion.','Apply the threshold to the lower confidence endpoint for the mean improvement.']
+        ['Reject confirmation on the evidence of one 22 µm improvement.','Apply the threshold to the lower confidence endpoint for the mean improvement.']
       ],0,'Read the original reference policy literally. A comparison to a mixture estimates a specific weighted contrast.',
         [t('The current policy averages about 65.71 µm across these lots and the proposed one averages 39.00 µm. The 4 s column averages 35.29 µm. A different policy question would need its own planned analysis.')],
         'A common offset added to all three observations in one lot cancels from its contrast.')
@@ -44,7 +44,7 @@ export default {
       decide('What can the confirmation team defend?',[
         ['The high observed mean proves the target because drift cancels between lots.','The identical run order gives every contrast the same positive bias. Averaging preserves it.'],
         ['The process improvement is definitely below 22 µm.','The lower endpoint is a bound from an interval procedure. Falling below the target does not establish a smaller mean.'],
-        ['The result is sensitive to drift, so confirmation under the specified rule is incomplete.','Some admissible corrections leave the lower endpoint below the required value.']
+        ['Confirmation remains open because drift could alter the decision.','Some admissible corrections leave the lower endpoint below the required value.']
       ],2,'Evaluate the correction at both ends of its interval and separate performance from strength of evidence.',
         [t('At d = 2 µm the lower endpoint is 24.6175 µm. At d = 4 µm it is 21.6175 µm. The decisions differ.')],
         'Repeating the same order more often can narrow random uncertainty while preserving the confounding.')

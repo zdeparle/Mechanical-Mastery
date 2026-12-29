@@ -6,7 +6,7 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'number',
-      prompt:'An initially evacuated rigid receiver is filled from a line carrying an ideal gas at constant 340 K. During filling it loses 42 kJ as heat. An internal mixer takes 8.0 kJ of shaft work from outside. The final settled gas mass is 2.00 kg. Use constant cp = 1.00 and cv = 0.72 kJ/(kg·K) with a common energy datum. Neglect vessel heat capacity, kinetic and gravitational effects. Find the final gas temperature.',
+      prompt:'An initially evacuated rigid receiver is filled from a line carrying an ideal gas at constant 340 K, with no outflow. During filling it loses 42 kJ as heat. An internal mixer takes 8.0 kJ of shaft work from outside. The final settled gas mass is 2.00 kg. Use constant cp = 1.00 and cv = 0.72 kJ/(kg·K) with a common energy datum. Neglect vessel heat capacity, kinetic and gravitational effects. Find the final gas temperature.',
       label:'Final temperature', unit:'K', value:(680-42+8)/1.44, abs:0.3,
       slips:[
         {value:(680-42-8)/1.44,feedback:'Energy enters through the mixer shaft. Add this input to the energy delivered by the flowing gas.'},
@@ -14,6 +14,7 @@ export default {
       ],
       hint:'Include inlet flow work in the incoming energy, then use the property appropriate for stationary gas in a fixed tank.',
       solution:[
+        {text:'The line pushes gas into the receiver. That inlet flow work travels with the gas as part of its enthalpy. Once contained, the gas stores internal energy. The rigid tank contributes no moving-wall work.',math:String.raw`U_2-U_1=\int h_i\,dm_i+W_{\rm mixer,in}-Q_{\rm loss},\qquad U_1=0`},
         {text:'The incoming enthalpy and shaft input raise the stored energy. Heat loss reduces it.',math:String.raw`U_2=m c_p T_{\rm in}+W_{\rm in}-Q_{\rm loss}=680+8-42=646\ \mathrm{kJ}`},
         {text:'No mass was initially present. The final storage is internal energy.',math:String.raw`T_2=646/(2.00\times0.72)=448.61\ \mathrm K`},
       ],
@@ -47,6 +48,7 @@ export default {
       hint:'Compute the engine work first. Use the cooling COP at the refrigerator and then draw one boundary around both machines.',
       solution:[
         {text:'The engine delivers 36 kW, entirely consumed by the refrigerator. The refrigerator removes 180 kW from the cold space.',math:String.raw`\dot W=60(1-300/750)=36,\quad \dot Q_L=36\frac{250}{300-250}=180\quad(\mathrm{kW})`},
+        {text:'Track the two heat rates arriving at 300 K separately. The engine rejects the part of its input that remains after producing work. The refrigerator rejects both the heat removed from the cold space and its shaft input.',math:String.raw`\dot Q_{\rm eng,out}=60-36=24,\qquad\dot Q_{\rm ref,out}=180+36=216\quad\text{in kW}`},
         {text:'The shared shaft is internal to the combined boundary. Both external heat inputs ultimately reach 300 K.',math:String.raw`\dot Q_{300}=60+180=240\ \mathrm{kW}`},
       ],
       check:'The reservoir entropy changes sum to 240/300 − 60/750 − 180/250 = 0 kW/K, as required for the reversible pair.',
@@ -61,6 +63,7 @@ export default {
       ],
       hint:'The cyclic system has zero entropy change over the period. Infer generation from the entropy carried with heat.',
       solution:[
+        {text:'Take heat into the system as positive. Entropy can cross with heat and can be generated inside. A cycle restores the system entropy, so the generated amount must offset the net entropy leaving with heat.',math:String.raw`0=\Delta S_{\rm sys}=\frac{900}{600}-\frac{550}{300}+S_{\rm gen}`},
         {text:'Sum signed entropy transfers, then use zero cycle storage.',math:String.raw`S_{\rm gen}=550/300-900/600=1/3\ \mathrm{kJ/K}`},
         {text:'Multiply by the specified environmental temperature.',math:String.raw`W_{\rm lost}=T_0 S_{\rm gen}=285(1/3)=95\ \mathrm{kJ}`},
       ],
@@ -157,6 +160,7 @@ export default {
       ],
       hint:'Draw a mass stream at the extraction point. Apply each stage’s enthalpy drop only to the flow traversing that stage.',
       solution:[
+        {text:'Trace a kilogram of extracted steam through the first expansion only. It contributes to that stage’s work before leaving for heating. The second stage sees only the unextracted stream.',math:String.raw`\dot m_{\rm bleed}=0.20(5)=1\ \mathrm{kg/s},\qquad \dot m_{\rm second}=5-1=4\ \mathrm{kg/s}`},
         {text:'All five kilograms per second undergo the first drop and four continue.',math:String.raw`\dot W_t=5(3350-2900)+4(2900-2350)=4450\ \mathrm{kW}`},
         {text:'Subtract the pump demand once.',math:String.raw`\dot W_{\rm net}=4450-55=4395\ \mathrm{kW}`},
       ],
@@ -228,7 +232,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A motor draws 110 kW electrically and delivers 90% of this power to a steady compressor shaft. Gas enters at 295 K and leaves at 470 K. Its constant cp is 1.02 kJ/(kg·K) and mass rate is 0.50 kg/s. Neglect speed and elevation changes. Find the magnitude of heat leaving the compressor casing alone, excluding motor losses.',
+      prompt:'A motor draws 110 kW electrically and delivers 90% of this power to a steady compressor shaft. An ideal gas enters at 295 K and leaves at 470 K. Its constant cp is 1.02 kJ/(kg·K) and mass rate is 0.50 kg/s. Neglect speed and elevation changes. The motor rejects its losses separately. Find the magnitude of heat leaving the compressor casing alone, excluding motor losses.',
       label:'Compressor heat loss', unit:'kW', value:9.75, abs:0.015,
       slips:[
         {value:20.75,feedback:'This includes heat from the motor as well as the compressor. Draw the boundary at the shaft coupling.'},
@@ -236,6 +240,7 @@ export default {
       ],
       hint:'First find power crossing the shaft coupling. The gas gains only the portion represented by its enthalpy rise.',
       solution:[
+        {text:'Place the boundary around the compressor alone. Its input is mechanical power at the coupling. At steady state the difference between that shaft input and the enthalpy rise of the stream leaves through the casing.',math:String.raw`\dot W_{\rm shaft,in}=\dot m\,c_p(T_o-T_i)+\dot Q_{\rm casing,out}`},
         {text:'The motor delivers 99 kW to the compressor. The gas gains 89.25 kW.',math:String.raw`\dot W_{\rm shaft}=110(0.90),\qquad \Delta\dot H=0.50(1.02)(470-295)=89.25`},
         {text:'Only the difference leaves the compressor casing.',math:String.raw`\dot Q_{\rm loss}=99-89.25=9.75\ \mathrm{kW}`},
       ],

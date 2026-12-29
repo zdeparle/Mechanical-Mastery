@@ -1,22 +1,24 @@
 import {ArrowUpRight} from 'lucide-react'
 import {Link} from '../core/route'
-import {useVault} from '../core/vault'
+import {useVault,type Vault} from '../core/vault'
+import {copyKey,type Copy} from './writing/record'
 import {courses,href} from './catalog'
 import {investigations} from './investigations'
 import {labKey,labUrl} from './labs/record'
 import {extended} from './extended'
-import {caseKey,caseUrl,type StageWork} from './cases/record'
+import {caseKey,caseUrl,caseProgress,copyUrl,type StageWork} from './cases/record'
 import {previous} from './previous'
 import {readiness} from './readiness'
 import {entryKey,entryLink,type Draft,type Response} from './entry/record'
+import {Reminder} from './recall/Reminder'
 import {weeks} from './editions'
-import {problemKey,workbookKey,type Work} from './mark'
+import {problemKey,workbookKey} from './mark'
+import {practiceEntry} from './first'
 
 /** No completion flag inferred from a visit or a revealed solution. Use only
  * records that belong to the current problem edition and active profile. */
-export function StudyRecord({course}:{course?:string}){
-  const db=useVault()
-  const started=courses.filter(c=>!course||c.id===course).flatMap(c=>{
+export function studyProgress(db:Pick<Vault,'entry'|'get'>,course?:string){
+  return courses.filter(c=>!course||c.id===course).flatMap(c=>{
     let tried=0,first=0,assignments=0,at=-1,back='',label=''
     let revision='',reviewName='',older=0,previousLink='',lastEarlier=-1
     function includeOld(slot:string,former:string[]|undefined,target:string){
@@ -51,17 +53,19 @@ export function StudyRecord({course}:{course?:string}){
       if(w.course!==c.id)continue
       const path=href(c.id,w.id)
       const assignment=db.entry<string>(workbookKey(c.id,w.id,'notes'))
-      if(assignment?.value?.trim()){
+      const earlier=db.entry<Copy>(copyKey(w))
+      const changed=Math.max(assignment?.value?.trim()?assignment.at:-1,earlier?.value?.text.trim()?earlier.at:-1)
+      if(changed>=0){
         assignments++
-        if(assignment.at>at){
-          at=assignment.at
+        if(changed>at){
+          at=changed
           back=path+'#assignment'
           label='Week '+w.id+' · Assignment'
         }
       }
       for(const index of w.problems.keys()){
         if(w.former?.[index+1])includeOld(problemKey(w,index),w.former[index+1],path+'#problem-'+(index+1))
-        const entry=db.entry<Work>(problemKey(w,index))
+        const entry=practiceEntry(db,problemKey(w,index))
         const work=entry?.value
         if(!entry||!work)continue
         const target=path+'#problem-'+(index+1)
@@ -105,7 +109,7 @@ export function StudyRecord({course}:{course?:string}){
       }
       for(let i=1;i<=row.tasks;i++){
         if(row.former?.[i])includeOld(labKey(row,`q${i}`),row.former[i],path+'#problem-'+i)
-        const e=db.entry<Work>(labKey(row,`q${i}`))
+        const e=practiceEntry(db,labKey(row,`q${i}`))
         const w=e?.value
         if(!e||!w)continue
         const link=path+'#problem-'+i
@@ -123,36 +127,48 @@ export function StudyRecord({course}:{course?:string}){
       }
     }
     let parts=0,independent=0
-    for(const row of extended){
-      if(row.course!==c.id)continue
-      const url=caseUrl(row),name='Week '+row.week+' · Extended problem'
-      const plan=db.entry<string>(caseKey(row,'plan'))
-      if(plan?.value?.trim()&&plan.at>at){
-        at=plan.at
-        back=url+'#plan'
-        label=name+' · Plan'
-      }
-      for(const part of ['main','transfer'] as const){
-        const record=db.entry<StageWork>(caseKey(row,part)),work=record?.value
-        if(!record||!work)continue
-        const target=url+'#'+part,title=name+' '+(part==='main'?'A':'B')
-        if(work.first){
-          parts++
-          if(!work.first.guided&&work.first.correct===row[part])independent++
-          else if(!revision){revision=target;reviewName=title}
+    for(const live of extended){
+      if(live.course!==c.id)continue
+      const {editions,stages}=caseProgress(db,live)
+      const name='Week '+live.week+' · Extended problem'
+      const address=(row:typeof live)=>editions.length>1?copyUrl(row):caseUrl(row)
+      for(const {part,checked,independent:earned,review} of stages){
+        if(checked)parts++
+        if(earned)independent++
+        if(review&&!revision){
+          revision=address(review)+'#'+part
+          reviewName=name+' '+(part==='main'?'A':'B')
         }
-        if((work.first||work.argument.trim()||work.entries.some(v=>v.trim()))&&record.at>at){
-          at=record.at
-          back=target
-          label=title
+      }
+      for(const row of editions){
+        const url=address(row)
+        const plan=db.entry<string>(caseKey(row,'plan'))
+        if(plan?.value?.trim()&&plan.at>at){
+          at=plan.at
+          back=url+'#plan'
+          label=name+' · Plan'
+        }
+        for(const {part} of stages){
+          const record=db.entry<StageWork>(caseKey(row,part)),work=record?.value
+          if(!record||!work)continue
+          if((work.first||work.argument.trim()||work.entries.some(v=>v.trim())||work.viewed||work.hints.some(Boolean))&&record.at>at){
+            at=record.at
+            back=url+'#'+part
+            label=name+' '+(part==='main'?'A':'B')
+          }
         }
       }
     }
     return back?[{c,older,previousLink,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,at,back,label,revision,reviewName}]:[]
   }).sort((a,b)=>b.at-a.at)
+}
+export function StudyRecord({course}:{course?:string}){
+  const db=useVault()
+  const started=studyProgress(db,course)
   if(!started.length)return null
   return <section className="stack head-rule" aria-labelledby="study-record-title">
     <h2 id="study-record-title">Your coursework</h2>
+    <Reminder course={course}/>
     {started.map(({c,older,previousLink,sampled,skipped,followed,tried,first,assignments,labFirst,labTried,reports,parts,independent,back,label,revision,reviewName})=><div key={c.id} className="stack-tight">
       {!course&&<h3><Link href={href(c.id)}>{c.title}</Link></h3>}
       {older>0&&<small>Earlier editions · {older} saved {older===1?'record':'records'}{previousLink!==back&&<> · <Link href={previousLink}>View most recent</Link></>}</small>}

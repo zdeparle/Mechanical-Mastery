@@ -14,12 +14,12 @@ export default {
       ]},
     {title:'Check how damping enters',steps:[
         {text:'The modal damping matrix has entries φᵢᵀCφⱼ. If its off-diagonal entries vanish in the chosen modal basis, the equations remain independent. A sufficient form is Rayleigh damping, with C a linear combination of M and K.',math:String.raw`\mathbf C=a\mathbf M+b\mathbf K,\qquad 2\zeta_j\omega_j=a+b\omega_j^2`},
-        {text:'The mass-proportional coefficient a has units of inverse seconds. The stiffness-proportional coefficient b has units of seconds. Two measured ratios at distinct nonzero frequencies can determine them. Check other modes before extrapolating the fitted law.'},
+        {text:'The mass-proportional coefficient a has units of inverse seconds. The stiffness-proportional coefficient b has units of seconds. Two measured ratios at distinct nonzero frequencies can determine them. In a passive model require a + bωⱼ² ≥ 0 for each retained mode. Fitting two positive ratios alone can give a negative coefficient and predict unphysical growth outside the fitted range.'},
         {text:'A local damper on one carriage can couple the undamped modes. If the transformed damping has important off-diagonal terms, solve the full coupled dynamic stiffness matrix for harmonic motion. Assigning independent damping ratios would then be an approximation requiring validation.'},
       ]},
     {title:'Include the observation in the prediction',steps:[
         {text:'For a harmonic force with complex peak vector F, assume independent modal damping and positive modal frequencies. Divide each projected load by the corresponding complex modal stiffness.',math:String.raw`q_j=\frac{\boldsymbol\phi_j^{\mathsf T}\mathbf F}{M_j(\omega_j^2-\Omega^2+i2\zeta_j\omega_j\Omega)}`},
-        {text:'A sensor can measure a particular coordinate or a weighted difference between two coordinates. Represent it by a vector l so that output is lᵀx. Each modal term has both a force projection and an observation factor.',math:String.raw`Y=\sum_j(\mathbf l^{\mathsf T}\boldsymbol\phi_j)q_j`},
+        {text:'For a displacement sensor the output is a coordinate or a weighted combination of coordinates. For an acceleration measurement of the same absolute motion, multiply the harmonic displacement by −Ω². If model coordinates are relative to a moving support, first recover absolute motion. Represent it by a vector l so that output is lᵀx. Each modal term has both a force projection and an observation factor.',math:String.raw`Y=\sum_j(\mathbf l^{\mathsf T}\boldsymbol\phi_j)q_j`},
         {text:'A mode can disappear from this response because lᵀφⱼ vanishes. Several nonzero contributions can also cancel at a particular frequency. Sum complex quantities before taking the magnitude. This preserves the sign and phase needed to distinguish a sensor node from a cancellation.'},
       ]},
   ],
@@ -73,7 +73,7 @@ export default {
     deliverables:['Calculate the two modal masses, modal forces and complex displacement coordinates.','Reconstruct both physical displacement amplitudes. Compare the mass-weighted average (x₁ + 2x₂)/3 with a relative sensor x₁ − x₂.','Propose a second direct force pattern that excites only mode one. Explain what changes if a single physical damper is added from the first carriage to ground.'],
     review:[
         {text:'Modal masses are 3 and 1.5 kg. Both modal forces are 0.030 N. In millimeters q₁ = 10/(−300 + 10i) ≈ −0.03330 − 0.00111i and q₂ = 20/(16i) = −1.250i.'},
-        {text:'The physical complex responses are q₁ + q₂ and q₁ − 0.5q₂. Their magnitudes are 1.252 and 0.625 mm. The mass-weighted average equals q₁ alone, about 0.0333 mm in magnitude. The difference equals 1.5q₂ and has amplitude 1.875 mm.'},
+        {text:'The physical complex responses are q₁ + q₂ and q₁ − 0.5q₂. Their magnitudes are 1.252 and 0.625 mm. In the mass-weighted average the second-mode coefficient is [1 + 2(−0.5)]/3 = 0. The average equals q₁ alone, about 0.0333 mm in magnitude. The difference equals 1.5q₂ and has amplitude 1.875 mm.'},
         {text:'A force proportional to (1, 2) gives zero projection on the second shape. Check that the excitation channels share the intended phase and calibration.'},
         {text:'A damper with coefficient c at coordinate one contributes c to each entry of the two-by-two modal damping matrix for these shapes. It couples the modal equations. The simple independent estimates then need reassessment.'},
       ]},

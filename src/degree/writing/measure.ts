@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'Remove the positive zero error first. The +11.0 µm difference compares the two objects at 25 °C. Multiply the reference by its expansion factor before adding that difference.',
+      'The hot reference and part measure 100.006150 and 100.017150 mm. Divide by the part’s expansion factor for 100.005649 mm at 20 °C. The shortcut is about 5.75 µm high.',
+      'Attach the locations, load, temperatures, instrument IDs and correction history. Identify uncertainties in reference length, temperature, expansion coefficients, repeatability and zero.',
+    ],
+    excerpt: 'I removed the temperature effect by subtracting the expansion of the reference from both lengths.',
+    diagnosis: 'The part’s expansion coefficient is twice the reference value, so their thermal changes differ even at the same temperature.',
+    revision: 'Bring both lengths to 25 °C for the comparison. Reduce the reconstructed part length with its own factor 1.000115 before reporting at 20 °C.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'Pair rising and falling readings at the same pressure. Their midpoints follow 500 + 40p in mV. The maximum full separation of 40 mV represents 1% of span.',
+      'Rising errors are 0, −0.25, −0.50, −0.25 and 0 kPa. The −0.40 kPa check passes while the −0.50 kPa point rejects the complete screen.',
+      'The new endpoints imply +12 mV zero shift and 40.08 mV/kPa slope. A zero reset leaves 8 mV or 0.20 kPa of upper-end error.',
+    ],
+    excerpt: 'I used the largest deviation from the midpoint to report 0.5% hysteresis.',
+    diagnosis: 'That deviation measures one half of the directional separation for the chosen fit.',
+    revision: 'At 50 kPa compare 2520 with 2480 mV directly. Divide their 40 mV difference by the 4000 mV span.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'A single shared offset appears once with each sign. Two independent rounding variances of 0.1²/12 kPa² remain alongside the two repeat variances of the means.',
+      'The rise 102.1 kPa has standard uncertainty about 0.25331 kPa. Its guarded upper value 102.60662 exceeds the limit even though a rounded allowance would put it on the boundary.',
+      'Nine repeats reduce the upper value to about 102.44319 kPa at unchanged means and spreads. Confirm the shared reference is used at the same scale and effective time.',
+    ],
+    excerpt: 'I divided both display rounding errors by two because each mean contains four repeats.',
+    diagnosis: 'Export rounds each final mean once. Taking more samples upstream of the export leaves that rounding interval unchanged.',
+    revision: 'Scale only the two repeat variances by the repeat count. Retain both independent rounding contributions for the four- and nine-repeat cases.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'The departures from 80 °C halve every 0.4 s. A first-order time constant of 0.5771 s gives about 2.2575 s to the 2% band.',
+      'Amplitude and lag restrict the upper edge to about 0.09065 and 0.10038 Hz. At 0.20 Hz both fail. At 0.08 Hz gain 0.9604 and lag 16.18° pass.',
+      'Use an independent sinusoid and faster characterized reference with representative mounting and flow. A fit to one step cannot demonstrate unchanged thermal coupling.',
+    ],
+    excerpt: 'The temperature halves in 0.4 s, so I used a time constant of 0.4 s.',
+    diagnosis: 'It is the remaining error that halves. One time constant multiplies the error by e⁻¹.',
+    revision: 'Solve exp(−0.4/τ) = 0.5 for τ, then use τ ln 50 for settling. The measured record alone ends before that predicted time.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'The constant terms give 200 W. The synchronized oscillatory cross term adds 2 cos 60° = 1 W.',
+      'Later acquisition adds 30° to the speed phase, giving 200 W apparent mean. Reversing the skew gives 30° relative phase and 201.732 W.',
+      'Send the same reference through both complete channels across the band. Keep true timestamps and compare unwrapped phase slopes to distinguish a clock skew from filter dynamics.',
+    ],
+    excerpt: 'The speed channel was sampled late, so I subtracted 30° from its phase.',
+    diagnosis: 'At the torque timestamp the stored speed actually comes from later in the cycle. Its argument has already advanced.',
+    revision: 'Evaluate the speed at t + 1/480. The extra 40/480 turn raises relative phase to 90°, eliminating the mean oscillatory contribution.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Folding puts the spur at 50 Hz. Reject it before sampling because real 50 Hz content belongs to the wanted band.',
+      'For orders 2, 4 and 6 compare nominal gains 0.94089, 0.99171, 0.99891 and residuals 22.139, 0.982, 0.044 mV. Check gain at 190 Hz cutoff and leakage at 210 Hz.',
+      'Order 4 falls to 0.98758 and can leak 1.194 mV. Order 6 retains about 0.99799 with worst residual 0.058 mV. Check phase and overload independently.',
+    ],
+    excerpt: 'I tested both limits at 190 Hz because lowering the cutoff makes the filter more restrictive.',
+    diagnosis: 'A lower cutoff hurts desired amplitude but improves spur rejection. The two worst cases occur at opposite ends of tolerance.',
+    revision: 'Evaluate the 120 Hz response at the low edge and the 950 Hz response at the high edge. Compare the latter with 0.002 gain.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'At 80 and 136 Hz the raw magnitudes change from 96 and 25.6 to 48 and 12.8. Divide doubled magnitudes by weight sums 128 or 64 for the same two peaks.',
+      'Hann center densities are 0.09375 and about 0.006667 in (m/s²)²/Hz. Each neighbor carries a quarter of its center. Multiply the six-bin sum by 8 Hz for 1.205 (m/s²)².',
+      'RMS is about 1.098 m/s². A half-bin shift spreads energy beyond the original triplet. Check a wider sum against weighted time-domain energy.',
+    ],
+    excerpt: 'The Hann window cut both amplitudes in half because its line coefficients halved.',
+    diagnosis: 'The coherent window sum halved too. Raw spectral coefficients have different scales for different windows.',
+    revision: 'Recover the first peak as 2 × 48/64 = 1.5 m/s². For density use squared weights and include neighbors before comparing power.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Grid means change from 40 to 70 µε. Both differences are 400 µε, yielding 98.175 N·m and 12.337 kW. Torque alone hides the common change.',
+      'Correct 270 by dividing by 1.02. The warm shear becomes 394.706 µε and the inferred output falls to about 96.875 N·m or 12.174 kW.',
+      'Using 25.10 mm raises torque about 1.205%. Verify diameter independently and test each channel against known strain across temperature before a full torque check.',
+    ],
+    excerpt: 'I canceled the warming error because both displayed channels increased by 30 µε.',
+    diagnosis: 'That cancellation assumes equal channel sensitivities. A gain error can make unequal true changes look identical.',
+    revision: 'After correcting the positive grid its warm reading is about 264.71 µε. The true changes would be 24.71 and 30 µε, leaving a smaller shear difference.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Resistance gives 80.1 and 80.4 °C. Fit against current squared for 0.1 K/mA² slope and 80.0 °C intercept. A 1.5 mA test should give 80.225 °C.',
+      'Restore heat lost to ambient. The nominal surface is about 83.158 °C and the contact ratio alone gives 82.4 to 84.0 °C.',
+      'The range crosses 83 °C. Independent thermal coupling evidence is needed even if the electrical calibration becomes exact.',
+    ],
+    excerpt: 'My zero-current intercept removes self-heating, so it is the true surface temperature.',
+    diagnosis: 'At zero excitation the sensor still loses heat to ambient. The surface must be warmer to supply that loss at steady state.',
+    revision: 'Balance the two conductance paths. Add the 60 K sensor-to-ambient gap divided by the conductance ratio to the intercept.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'Meter flow is about 92.511 L/min. The catch gives 90.000 L/min. Preserve the requested sign as +2.511 L/min.',
+      'The throat diameter enters both area and the diameter ratio. Include its relative sensitivity 2/0.9375. Standard uncertainties about 0.980 and 0.500 L/min give a review threshold near 2.201 L/min.',
+      'The discrepancy triggers review. Verify pressure zero against an independent reference and compare diversion timing with the mass record before changing the coefficient.',
+    ],
+    excerpt: 'I scaled the discharge coefficient by 90/92.511 to calibrate away the disagreement.',
+    diagnosis: 'A biased pressure difference or missed collection interval could cause the same mismatch. Forcing equality would hide the cause.',
+    revision: 'Keep the original coefficient through the investigation. Test new synchronized flow points after checking both reference paths and reserve one independent point for validation.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'There are 2400 counts per turn. Ten turns in 0.50 s imply 1200 rpm and a 60 Hz line. Predicted acceleration is 2.842 m/s² peak or 2.010 m/s² RMS.',
+      'Divide by 0.950 to recover 2.00 m/s² RMS. The implied displacement is about 19.901 µm peak, only 0.493% below the probe.',
+      'After phase and sign corrections, displacement and acceleration should be opposed. Test another shaft speed to distinguish fixed frequency from shaft order.',
+    ],
+    excerpt: 'I divided the corrected acceleration by angular frequency squared and got only 14.07 µm, so the sensors disagree.',
+    diagnosis: 'The conversion preserved RMS amplitude while the probe reported peak. Those two displacement numbers use different conventions.',
+    revision: 'Multiply the inferred RMS displacement by √2 for this sinusoid, then compare against 20.0 µm peak. The 2% comparison passes.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Cell means (5, 15), (27, 33), (49, 51) give part means 10, 30, 50 and operator means 27, 33 µm. Weight mean squares 2, 16, 108 and 1600 by 6, 2, 1 and 2 for 3352 µm².',
+      'Exclude the part component 396 µm² from measurement variation. The other components 2, 7 and 15.333 µm² give 4.933 µm standard deviation. The sixfold spread consumes 29.6% of tolerance.',
+      'For four independent readings the reference limits are 7 to 13 µm. Investigate 13.5 µm across days and operators. Two operators supply just one degree of freedom for their effect.',
+    ],
+    excerpt: 'The historical upper limit is 10 + 3 × 2 = 16 µm, so no investigation is needed.',
+    diagnosis: 'That limit describes one reading. The monitored statistic is the average of four independent readings.',
+    revision: 'Use 2/√4 = 1 µm for the historical standard error. The mean exceeds the resulting upper limit by 0.5 µm.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Retain six independent pair differences from calibrated steady windows. Document the repeated ID and missing partner without counting either as new evidence.',
+      'Differences 4, 5, 3, 6, 2 and 4 W give 2.516 to 5.484 W. The lower endpoint narrowly passes. Omitting pair 4 yields 2.185 to 5.015 W as a sensitivity result.',
+      'Keep the primary decision visible. Investigate the missing record and differential calibration bias, then seek confirmation on new independent pairs with the same margin.',
+    ],
+    excerpt: 'I used the five-pair interval as my primary result because deleting the largest saving is more conservative.',
+    diagnosis: 'Selecting records based on the observed difference changes the planned analysis. There is no evidence of a recording error in pair 4.',
+    revision: 'Report the six-pair lower bound and its 0.016 W margin. Use the deletion result to explain why another independent set would be informative.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Lock both linear calibrations. Independent checks give +0.50 kPa and +0.020 N·m, adequate at those points. Keep the operating run outside the fit.',
+      'Hydraulic, shaft and electrical powers are 800, 980.177 and 1230 W. Losses split into about 180 and 250 W. Pump efficiency 81.618% and overall 65.041% imply different boundaries.',
+      'The pump’s guarded value is about 0.78965. Pressure dominates, then flow, torque and speed. Even perfect pressure leaves 0.79923. Address flow too and repeat independently under the original rule.',
+    ],
+    excerpt: 'The pump passes because eliminating pressure uncertainty raises the lower bound to 0.80.',
+    diagnosis: 'The displayed value was rounded before the decision. Even that improved uncertainty is hypothetical.',
+    revision: 'Keep the original decision at 0.78965. For planning compare the unrounded pressure-free bound near 0.79923 with 0.800. Neither reaches the requirement.',
+  },
+]

@@ -42,7 +42,7 @@ export default {
           math: String.raw`V=E(T_h)-E(T_r),\qquad T_h=E^{-1}\!\left[V+E(T_r)\right]`,
         },
         {
-          text: 'The reference temperature Tᵣ belongs to the transition to the instrument conductors. The compensation sensor must represent those terminals, including any temperature gradient. A room thermometer far from the terminals can give a misleading reference.',
+          text: 'The simple relation assumes both transitions to the instrument conductors are at the same reference temperature Tᵣ. A compensation sensor must represent that temperature. If a gradient separates the two terminals, one sensor reading may no longer define a valid common reference. A room thermometer far from the terminals can give a misleading reference.',
         },
         {
           text: 'First convert the reference temperature to its equivalent voltage. Add that voltage with the correct sign, then invert the table. Adding a temperature after inverting V alone is exact only under suitable linearity and zero-intercept conditions.',
@@ -116,7 +116,7 @@ print([round(x, 3) for x in raw], round(raw[1]+emf(20), 3))`,
           text: 'The reference contributes 0.808 mV. Restoring it gives 4.200 mV, which corresponds to 100 °C on the given monotonic calibration.',
         },
         {
-          text: 'Direct inversion of 3.392 mV gives about 81.48 °C. Adding 20 °C would produce 101.48 °C, about 1.48 K too high.',
+          text: 'To invert a reading e in mV, solve 0.00002T² + 0.04T − e = 0. The root inside the stated range is [√(0.04² + 0.00008e) − 0.04]/0.00004. At e = 3.392 this gives about 81.48 °C. Adding 20 °C would produce 101.48 °C, about 1.48 K too high.',
         },
       ],
       check: 'Substituting 100 and 20 °C into the difference of the two EMFs recovers the original voltage.',
@@ -244,7 +244,7 @@ print([round(x, 3) for x in raw], round(raw[1]+emf(20), 3))`,
     ],
     review: [
       {
-        text: 'The indicated temperatures are 80.1 and 80.4 °C. The slope in squared current is (80.4 − 80.1)/(4 − 1) = 0.1 K/mA² and the zero-current intercept is 80.0 °C. A third point tests the assumed line in squared current.',
+        text: 'The indicated temperatures are 80.1 and 80.4 °C. The slope in squared current is (80.4 − 80.1)/(4 − 1) = 0.1 K/mA² and the zero-current intercept is 80.0 °C. For example, at 1.5 mA the line predicts 80.0 + 0.1 × 1.5² = 80.225 °C before rounding. Test that prediction after the same settling procedure. An extra point is needed because two distinct currents already determine both line coefficients.',
       },
       {
         text: 'At zero current the inferred surface is 80 + 60/19 ≈ 83.158 °C. The contact range gives a minimum of 80 + 60/25 = 82.4 °C and a maximum of 80 + 60/15 = 84.0 °C.',

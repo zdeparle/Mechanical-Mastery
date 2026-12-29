@@ -31,7 +31,7 @@ export default {
         [
           ['The controller passes because every measured sample is within the displacement limit.', 'The limit applies to physical position at every instant. The synchronized clock misses the excursion.'],
           ['The sampled dynamics are unstable because the physical position keeps oscillating.', 'Periodic forcing sustains motion even though initial perturbations decay.'],
-          ['The sampled dynamics and command pass, while the continuous position violates its limit.', 'The settled command is only 2.50 mm/s in magnitude, yet the position peaks above 1.80 mm.'],
+          ['The position test fails because the trajectory crosses the limit between samples.', 'The settled command is only 2.50 mm/s in magnitude, yet the position peaks above 1.80 mm.'],
         ], 2,
         'Evaluate the perturbation multiplier separately from the two forced-response bounds.', [
           t('The multiplier −0.40 implies alternating decay of perturbations. The steady controller never changes its 2.50 mm/s opposing command.'),
@@ -66,8 +66,8 @@ export default {
         ]),
       decide('Does the faster update pass the complete screen under the given timing?',
         [
-          ['Yes. Position moves monotonically between each pair of samples and the command stays inside its limit.', 'In this phase arrangement the constant net velocity and the sine contribution have matching signs over each half-wave.'],
-          ['No. A sinusoidal speed maximum halfway through each interval must produce a larger displacement peak there.', 'A speed maximum marks the steepest position slope. A position extremum requires a change in slope sign.'],
+          ['Yes. The displacement extrema are sampled with the command inside its limit.', 'In this phase arrangement the constant net velocity and the sine contribution have matching signs over each half-wave.'],
+          ['No. An interior speed maximum implies a larger displacement there.', 'A speed maximum marks the steepest position slope. A position extremum requires a change in slope sign.'],
           ['The result is undecidable because the controller samples exactly twice per disturbance period.', 'The continuous disturbance and its phase are supplied. Integrate the model instead of reconstructing an unknown signal.'],
         ], 0,
         'Examine the sign of the total physical velocity over both open half-periods.', [

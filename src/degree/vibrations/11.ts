@@ -10,7 +10,7 @@ export default {
     {title:'Add a second place for energy to go',steps:[
         {text:'Let a primary mass M be attached to fixed ground by spring K and acted on by a direct harmonic force of complex peak F. Attach mass m to the primary through a spring k and damper c in parallel. Use absolute displacements X and Y as complex amplitudes. The attachment sees relative travel Y − X.'},
         {text:'For the force convention with time factor exp(iΩt), collect the attachment terms in q = k + iΩc. Omit primary damping initially. Equal and opposite internal forces give the matrix below.',math:String.raw`\begin{bmatrix}K-M\Omega^2+q&-q\\-q&q-m\Omega^2\end{bmatrix}\begin{bmatrix}X\\Y\end{bmatrix}=\begin{bmatrix}F\\0\end{bmatrix}`},
-        {text:'The determinant D controls the coupled poles. Solving for the forced response gives the primary displacement and stroke. Take magnitudes only after forming these complex ratios.',math:String.raw`\begin{aligned}D&=(K-M\Omega^2)(q-m\Omega^2)-qm\Omega^2\\X&=\frac{F(q-m\Omega^2)}D,\qquad Y-X=\frac{Fm\Omega^2}D\end{aligned}`},
+        {text:'The determinant D controls the coupled poles. Multiplying out the two diagonal entries and subtracting q² gives D. Replacing column one by the force vector gives the numerator F(q − mΩ²) for X. Replacing column two gives Fq for Y, so Y − X has numerator FmΩ². Take magnitudes only after forming these complex ratios.',math:String.raw`\begin{aligned}D&=(K-M\Omega^2)(q-m\Omega^2)-qm\Omega^2\\X&=\frac{F(q-m\Omega^2)}D,\qquad Y-X=\frac{Fm\Omega^2}D\end{aligned}`},
         {text:'Primary viscous damping, if present, adds iΩC to K − MΩ². The two masses now permit two independent motions even though the external forcing acts on only one.'},
       ]},
     {title:'Find a zero of the observed response',steps:[
@@ -25,7 +25,7 @@ export default {
       ]},
   ],
   worked:[
-    {title:'Tune a small auxiliary mass',prompt:'A machine experiences a steady 18 N harmonic force at 30 rad/s. A 2 kg absorber is available. Choose the ideal undamped spring and estimate the required relative travel amplitude for primary cancellation.',
+    {title:'Tune a small auxiliary mass',prompt:'A machine experiences a steady harmonic force of peak amplitude 18 N at 30 rad/s. A 2 kg absorber is available. Choose the ideal undamped spring and estimate the required relative travel amplitude for primary cancellation.',
       steps:[
         {text:'The target requires k = mΩ² = 2(30²) = 1800 N/m.'},
         {text:'At cancellation the primary forced component is zero. The absorber stroke amplitude is 18/1800 = 0.0100 m.'},
@@ -48,7 +48,7 @@ export default {
       ],check:'The stiffness is determined by the desired cancellation frequency and added mass. The resulting coupled resonances still depend on the primary system.'},
     {kind:'number',label:'Stroke amplitude',unit:'mm',value:8,abs:0.01,slips:[
         {value:0,feedback:'The primary response vanishes. The absorber moves to supply a counteracting spring force.'},
-      ],prompt:'A direct 24 N sinusoidal force acts at the ideal undamped primary antiresonance of an attachment with k = 3000 N/m. Find the magnitude of peak relative displacement in the harmonic particular solution.',hint:'The primary is stationary in the particular response. The spring must exert the full applied force in opposition.',
+      ],prompt:'A sinusoidal force of peak amplitude 24 N acts directly on the primary at the ideal undamped antiresonance of an attachment with k = 3000 N/m. Find the magnitude of peak relative displacement in the harmonic particular solution.',hint:'The primary is stationary in the particular response. The spring must exert the full applied force in opposition.',
       solution:[
         {text:'The required peak spring force is 24 N.'},
         {text:'Its extension amplitude is 24/3000 = 0.008 m or 8 mm.'},
@@ -71,10 +71,10 @@ export default {
       ],check:'This checks the ideal forced solution at one frequency. Any additional excursion needs its own allowance.'},
   ],
   assignment:{title:'Test an absorber beyond its tuned point',brief:'A 10 kg machine on a 1000 N/m support is driven by a 2 N peak force over 8 to 12 rad/s. Attach 1 kg through a 100 N/m spring. Compare zero attachment damping with c = 2 N·s/m and assume zero primary damping. A proposed specification permits 15 mm peak primary motion and 40 mm relative stroke throughout the entire band.',
-    deliverables:['Find both undamped coupled frequencies and the cancellation response at 10 rad/s. State what happens to the undamped frequency response at the coupled resonances.','With positive damping evaluate','X','and','Y − X','at 8, 10 and 12 rad/s. Decide whether these three samples suffice.','Refine a numerical sweep near both modes. Locate a violating point or bound the peaks, then recommend what to change or test next.'],
+    deliverables:['Find both undamped coupled frequencies and the cancellation response at 10 rad/s. State what happens to the undamped frequency response at the coupled resonances.','With positive damping evaluate the peak magnitudes of X and Y − X at 8, 10 and 12 rad/s. Decide whether these three samples suffice.','Refine a numerical sweep near both modes. Locate a violating point or bound the peaks, then recommend what to change or test next.'],
     review:[
         {text:'For the undamped model the squared frequencies solve λ² − 210λ + 10000 = 0, giving 8.543 and 11.705 rad/s after square roots. At 10 rad/s the primary harmonic component is zero and stroke is 20 mm. At either coupled pole the ideal resonant forcing has no bounded steady solution.'},
-        {text:'With c = 2 N·s/m the primary amplitudes are 9.738, 3.922 and 6.742 mm. Strokes are 15.820, 19.612 and 19.371 mm. All three samples pass, leaving most of the band unchecked.'},
+        {text:'With c = 2 N·s/m the primary amplitudes are 9.738, 3.922 and 6.742 mm. Strokes are 15.820, 19.612 and 19.371 mm. For example, at 10 rad/s the primary dynamic stiffness K − MΩ² vanishes and D = −100(100 + 20i). The stroke magnitude is 200/|D| m. All three samples pass, leaving most of the band unchecked.'},
         {text:'Using 0.001 rad/s steps in the band gives a primary peak near 8.584 rad/s of 19.142 mm and a relative peak near 8.646 rad/s of 45.799 mm. These sampled violations suffice to reject the candidate. They need not be exact global maxima.'},
         {text:'Retune or change the mass and damping under both constraints. Include measured primary damping, allowable attachment travel and the startup history before predicting behavior of an actual machine.'},
       ]},

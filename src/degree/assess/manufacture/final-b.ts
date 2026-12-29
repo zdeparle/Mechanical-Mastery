@@ -30,6 +30,7 @@ export default {
       hint:'Recover a volume ratio from equal masses, then take the scale factor appropriate to one length.',
       solution:[
         {text:'The green body volume exceeds its final volume because the mass is constant.',math:String.raw`V_g/V_f=\rho_f/\rho_g=7.5/6.0=1.25`},
+        {text:'Mass conservation fixes a volume ratio. Isotropic shrinkage applies the same linear factor in three perpendicular directions. Multiply the three length factors to recover the volume factor before taking the cube root.',math:String.raw`\frac{V_g}{V_f}=\left(\frac{L_g}{L_f}\right)^3`},
         {text:'For isotropic scaling the volume ratio is the cube of the length ratio.',math:String.raw`L_g=60(1.25)^{1/3}=64.633\ \mathrm{mm}`},
       ],
       check:'The green length is about 7.72% larger than final length. The corresponding green volume is 25% larger.',
@@ -140,6 +141,7 @@ export default {
       ],
       hint:'Translate each station limit into finished good pieces per hour before comparing them.',
       solution:[
+        {text:'Use five good pieces as a small accounting block. All five need one visit and one needs another. The finishing machine therefore spends six visits to deliver five distinct pieces.',math:String.raw`\frac{6\ \mathrm{visits}}{5\ \mathrm{pieces}}=1.20\ \mathrm{visits/piece}`},
         {text:'Forming can supply 60(0.90) = 54 usable pieces per hour. Finishing averages 1.20 visits per good piece.',math:String.raw`R_{\rm finish}=65/1.20=54.167\ \mathrm{pieces/h}`},
         {text:'The smaller of the two sustainable rates governs.',math:String.raw`R_{\rm line}=\min(54,54.167)=54.0\ \mathrm{pieces/h}`},
       ],
@@ -179,7 +181,7 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'A process report gives shrinkage along the melt flow direction as 2.0% of cavity length and across it as 0.5%. A square cavity has sides aligned with those directions. Which geometric prediction follows for the conditioned part, assuming no warpage or change of flow direction?',
+      prompt:'A process report gives shrinkage along the melt flow direction as 2.0% of cavity length and across it as 0.5%. A square cavity has sides aligned with those directions. The target after conditioning is a square. Which conclusion follows for the tooling if shrinkage fractions stay fixed, with no warpage or change of flow direction?',
       correct:3,
       options:[
         {text:'A common tool preserves the square shape.',feedback:'The retained length fractions differ between the two orthogonal directions.'},
@@ -190,6 +192,7 @@ export default {
       hint:'Write one retained-length fraction in each direction.',
       solution:[
         {text:'For the same cavity dimension A, the finished side lengths are unequal.',math:String.raw`L_\parallel=0.980A,\qquad L_\perp=0.995A`},
+        {text:'For a trial square cavity 100 mm on a side, the final dimensions would be 98.0 and 99.5 mm. The along-flow side comes out shorter. Enlarging both sides by the same factor would leave their ratio unchanged.'},
         {text:'Invert each relation at a common target L.',math:String.raw`A_\parallel=L/0.980>L/0.995=A_\perp`},
       ],
       check:'Using the average shrinkage might reduce average size error while leaving a shape error.',
@@ -243,7 +246,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A dimensions process has an independent historical mean of 12.000 mm and individual standard deviation of 0.018 mm. Use a fixed upper subgroup-mean limit of historical mean plus three standard errors for independent groups of size 9. A new subgroup mean is 12.023 mm. Find the signed amount by which this mean exceeds the upper limit. Report micrometers, positive above the limit.',
+      prompt:'A dimensional check has a historical mean of 12.000 mm and individual standard deviation of 0.018 mm. Use a fixed upper subgroup-mean limit of historical mean plus three standard errors for groups of nine independent measurements. A new subgroup mean is 12.023 mm. Find the signed amount by which this mean exceeds the upper limit. Report micrometers, positive above the limit.',
       label:'Signed excess', unit:'μm', value:5, abs:0.02,
       slips:[
         {value:-31,feedback:'That uses an individual standard deviation to set the group-mean limit. Account for subgroup size.'},
@@ -251,6 +254,7 @@ export default {
       ],
       hint:'Calculate the fixed upper limit using a subgroup mean standard deviation before comparing the new result.',
       solution:[
+        {text:'Each observation has a standard deviation of 18 μm. The average of nine independent observations has a smaller standard deviation. Apply the three-standard-error rule to that average, since the plotted statistic is a subgroup mean.',math:String.raw`s_{\bar x}=18/\sqrt9=6\ \mu\mathrm m,\qquad 3s_{\bar x}=18\ \mu\mathrm m`},
         {text:'A nine-piece mean has one third the individual standard deviation under independence.',math:String.raw`UCL=12.000+3(0.018/\sqrt9)=12.018\ \mathrm{mm}`},
         {text:'Subtract the upper limit from the new mean and change the length unit.',math:String.raw`12.023-12.018=0.005\ \mathrm{mm}=+5\ \mathrm{\mu m}`},
       ],
@@ -313,6 +317,7 @@ export default {
       ],
       hint:'Find the farthest point of the raw hole from the finish axis and compare it with the smallest final radius.',
       solution:[
+        {text:'For an internal bore, the raw opening must stay entirely inside the finished opening. Along the line joining the two axes, the farthest raw edge is a radius plus the offset from the finish axis. That side has the least metal to remove.',math:String.raw`r_{\rm far}=D_{\rm raw}/2+e,\qquad a_{\min}=D_{\rm finish}/2-r_{\rm far}`},
         {text:'The most demanding combination has the largest raw hole and smallest finish bore.',math:String.raw`a_{\min}=42.00/2-(40.70/2+e)=0.65-e`},
         {text:'Keep at least 0.50 mm for cleanup everywhere.',math:String.raw`e_{\max}=0.65-0.50=0.15\ \mathrm{mm}`},
       ],

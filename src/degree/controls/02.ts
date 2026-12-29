@@ -46,7 +46,7 @@ export default {
           math: String.raw`m\ddot\xi+c\dot\xi+f'(x_0)\xi=\delta u+\delta d`,
         },
         {
-          text: 'For a general differentiable state equation ẋ = f(x,u) and output y = g(x,u), calculate the matrices of partial derivatives at the chosen equilibrium. Each column describes a perturbation in one state or input.',
+          text: 'For a general differentiable state equation ẋ = f(x,u) and output y = g(x,u), evaluate A = ∂f/∂x, B = ∂f/∂u, C = ∂g/∂x and D = ∂g/∂u at the chosen equilibrium. Each column describes a perturbation in one state or input.',
           math: String.raw`\delta\dot x=A\,\delta x+B\,\delta u,\quad \delta y=C\,\delta x+D\,\delta u`,
         },
         {
@@ -77,7 +77,7 @@ print(for_steps)`,
           },
         },
         {
-          text: 'Model reduction is also an approximation. Neglecting armature inductance when L/R is short compared with the relevant command and mechanical time scales removes a state. The reduced model cannot reproduce the initial current transient or a high-frequency voltage response.',
+          text: 'Model reduction is also an approximation. Neglecting armature inductance when L/R is short compared with the relevant command and mechanical time scales removes a state. Setting L i̇ to zero gives i ≈ (V − kₑω)/R. Substitution into the shaft balance adds kₜkₑ/R to the effective viscous coefficient. This approximation cannot reproduce the initial current transient or a high-frequency voltage response.',
         },
         {
           text: 'Check the physical range. Contact loss, clearance, a change of friction direction or saturation can switch the governing equations. A tangent derived on one branch need not apply across the switch.',
@@ -265,7 +265,7 @@ print(for_steps)`,
         text: 'At +5 and −5 mm the exact changes are +2.655 and −2.355 N against +2.500 and −2.500 N. At +2.5 and −2.5 mm they are +1.288125 and −1.213125 N against +1.250 and −1.250 N.',
       },
       {
-        text: 'The neglected change in N is 6000ξ² + 40000ξ³ with ξ in m. Its magnitude on either small interval is bounded by 6000|ξ|² + 40000|ξ|³. The ±2.5 mm range passes with at most 0.038125 N error. The ±5 mm range fails. Starting from zero is outside both ranges and needs a larger-range model.',
+        text: 'The neglected change in N is 6000ξ² + 40000ξ³ with ξ in m. Its magnitude on either small interval is bounded by 6000|ξ|² + 40000|ξ|³. The ±2.5 mm range passes with at most 0.038125 N error. The ±5 mm range fails at both endpoints, where the errors are +0.155 and +0.145 N. The asymmetry comes from the cubic remainder changing sign. Starting from zero is outside both ranges and needs a larger-range model.',
       },
     ],
   },

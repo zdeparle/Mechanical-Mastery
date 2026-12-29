@@ -53,15 +53,15 @@ export default {
         'Suppose the last gauge were unavailable and the first three readings were all you had. Which claim would remain justified?',
         [
           [
-            'The middle gauge must be faulty because it enters twice.',
+            'The middle instrument is uniquely at fault.',
             'The unknown error magnitude can compensate for any nonzero coefficient.',
           ],
           [
-            'A fault would still be detectable, but its station would be ambiguous.',
+            'A fault of unknown location is present.',
             'Each possible pair of intact readings defines a line and assigns an error to the remaining reading.',
           ],
           [
-            'Three readings of a line cannot expose any fault.',
+            'The three readings cannot reveal any fault.',
             'A line has only two coefficients. The remaining difference still tests compatibility.',
           ],
         ],

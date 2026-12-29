@@ -43,7 +43,7 @@ export default {
       decide('Which change alone could account for a reversal from the original sign?',[
         ['Increasing the capacitance to 150 pF with the original resistor','The longer time constant preserves more of the first packet. Dividing by a larger positive capacitance cannot by itself reverse the sign.'],
         ['Delaying the sample with no additional packet or circuit change','After the second deposition exponential decay multiplies the entire voltage by a positive number.'],
-        ['Adding only the parallel resistance while keeping the original capacitance','The resulting time constant is even shorter than with the complete recorder, so still less negative charge survives to the second arrival.']
+        ['Adding the parallel resistance at the original capacitance','The resulting time constant is even shorter than with the complete recorder, so still less negative charge survives to the second arrival.']
       ],2,'The decisive event is the sign of the sum just after the second packet. Compare surviving negative charge with 144 pC.',
         [t('With only the extra resistor the time constant is 6.4 ms. The first packet retains a magnitude of 360 exp(−1.5) ≈ 80.3 pC at the second arrival, less than 144 pC.')],
         'As the leakage resistance tends to infinity, the voltage sign must again follow the total dose.')

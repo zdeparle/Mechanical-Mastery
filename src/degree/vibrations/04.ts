@@ -15,13 +15,13 @@ export default {
     {title:'Normalize the response without losing its phase',steps:[
         {text:'Set r = Ω/ωₙ. Divide the response amplitude by the static deflection F₀/k. Use a quadrant-aware arctangent for the positive displacement lag φ. The steady displacement is |X| cos(Ωt − φ).',math:String.raw`\frac{|X|}{F_0/k}=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \phi=\operatorname{atan2}(2\zeta r,1-r^2)`},
         {text:'At r = 1 the lag is 90° for positive damping. At high frequency displacement approaches the inertial amplitude F₀/(mΩ²) with nearly 180° lag. In the static limit the amplitude tends to F₀/k.'},
-        {text:'For fixed force amplitude, differentiate the squared denominator to find its smallest value. A positive-frequency displacement maximum exists for 0 < ζ < 1/√2. Otherwise the largest amplitude is at zero frequency.',math:String.raw`r_{\rm peak}=\sqrt{1-2\zeta^2},\qquad \frac{|X|_{\rm peak}}{F_0/k}=\frac{1}{2\zeta\sqrt{1-\zeta^2}}`},
+        {text:'For fixed force amplitude, differentiate the squared denominator with respect to r. Its derivative is 4r(r² + 2ζ² − 1). A finite positive-frequency displacement maximum exists for 0 < ζ < 1/√2. For ζ ≥ 1/√2 the largest amplitude is at zero frequency.',math:String.raw`r_{\rm peak}=\sqrt{1-2\zeta^2},\qquad \frac{|X|_{\rm peak}}{F_0/k}=\frac{1}{2\zeta\sqrt{1-\zeta^2}}`},
         {text:'The free underdamped frequency instead scales with √(1 − ζ²). For zero damping at exact resonance there is no bounded harmonic steady solution. A different input, such as rotating unbalance, also changes the numerator and can move the peak.'},
       ]},
     {title:'Check the energy budget',steps:[
         {text:'Velocity leads displacement by 90°. Average the product of the harmonic force and velocity over a cycle. With peak amplitudes F₀ and |X| the result contains a factor one half.',math:String.raw`\overline P=\frac12F_0\Omega |X|\sin\phi=\frac12 c\Omega^2|X|^2`},
         {text:'The first expression uses input force and measured phase. The second uses viscous dissipation. They agree when the system has reached periodic steady state and the damper accounts for the only loss.'},
-        {text:'For fixed force amplitude and constant positive damping, the velocity amplitude peaks at Ω = ωₙ. The spring and inertia then cancel, leaving force in phase with velocity. The peak average power is F₀²/(2c). Farther away, increasing damping can raise the absorbed power even while decreasing displacement.'},
+        {text:'Divide the dynamic stiffness by Ω to write the velocity amplitude as F₀/√[(k/Ω − mΩ)² + c²]. For fixed force amplitude and constant positive damping this peaks at Ω = ωₙ. The spring and inertia then cancel, leaving force in phase with velocity. The peak average power is F₀²/(2c). Farther away, increasing damping can raise the absorbed power even while decreasing displacement. A sweep reporting different frequencies for maximum average power and 90° displacement lag calls for checks of force amplitude, phase calibration, settling and other modes.'},
       ]},
   ],
   worked:[
@@ -64,7 +64,7 @@ export default {
       ],check:'A decaying oscillation in a free test remains possible because ζ is still below one.'},
     {kind:'number',label:'Mean power',unit:'W',value:4.8,abs:0.01,slips:[
         {value:9.6,feedback:'This is the instantaneous peak dissipation. The time average is one half of that value.'},
-      ],prompt:'A steady response has displacement peak amplitude 0.020 m at 40 rad/s. A viscous damper of 15 N·s/m is the only dissipative element. Compute mean power absorbed by the damper.',hint:'Velocity peak is frequency times displacement peak. The mean square of a sinusoid is half the squared peak.',
+      ],prompt:'An oscillator moves sinusoidally with peak displacement 0.020 m at 40 rad/s. A viscous damper of 15 N·s/m connects the moving mass directly to a fixed base. Compute mean power absorbed by the damper.',hint:'Velocity peak is frequency times displacement peak. The mean square of a sinusoid is half the squared peak.',
       solution:[
         {text:'The velocity amplitude is 0.80 m/s and its mean square is 0.32 m²/s².'},
         {text:'Multiply by 15 N·s/m to obtain 4.80 W.'},

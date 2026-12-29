@@ -60,7 +60,7 @@ export default {
       decide('Which service action meets the stated replacement policy?',
         [
           ['Retain A and install a 9.00 kN bearing at B.', 'The new required rating at A is below its existing 14.0 kN, and 9.00 kN suffices at B.'],
-          ['Retain both bearings because the roller now lies within the span.', 'B now carries a larger share of the continuous belt load.'],
+          ['Keep A and B with the roller now inside the span.', 'B now carries a larger share of the continuous belt load.'],
           ['Replace A with 11.0 kN and leave B unchanged.', 'A can pass with that rating, but B would remain undersized.'],
         ], 0,
         'Evaluate A separately after moving it. Retain passing hardware before ranking new parts.', [

@@ -61,15 +61,15 @@ export default {
         'What should be true of the local thickness gradient at the maximizing center?',
         [
           [
-            'Both partial derivatives vanish.',
+            'Both components of the gradient are zero.',
             'The search can move only along the track. A normal slope is possible.',
           ],
           [
-            'It points along the track toward increasing s.',
+            'It points along the track toward larger s.',
             'A nonzero component in that direction would permit an improvement along the track.',
           ],
           [
-            'Its component along the track vanishes even though the gradient is nonzero.',
+            'It points along a normal to the track.',
             'The mean and center value differ by a constant here. Only the tangent derivative must vanish at the interior maximum.',
           ],
         ],
@@ -130,15 +130,15 @@ export default {
         'How does the mask affect the original threshold decision?',
         [
           [
-            'The previous best station misses, but repositioning restores a passing reading.',
+            'Only the revised station passes.',
             'The vertical slope changes along the track, so the mask can penalize one location and improve another.',
           ],
           [
-            'Both old and revised stations still pass.',
+            'Both the original and revised stations pass.',
             'The old reading had a small margin. The vertical slope at that point reduces it.',
           ],
           [
-            'No station can pass because the visible area halves.',
+            'Neither of the two stations passes.',
             'The normalization area also halves. Compare averages.',
           ],
         ],

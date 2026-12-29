@@ -66,6 +66,7 @@ export default {
       hint:'Update from the old pressure each time. Compare the requested increment against the cap, then reevaluate the gap.',
       solution:[
         {text:'Initially half the gap is 21 kPa, and after the first move it is 15 kPa. Both exceed the cap.',math:String.raw`50\to62\to74\quad(\mathrm{kPa})`},
+        {text:'Track the remaining gap. A gap larger than 24 kPa activates the cap. At 74 kPa the gap has fallen to 18 kPa, so each further update halves it until the pre-update test succeeds.',math:String.raw`g=92-p,\qquad g_{\rm next}=g-\min(12,g/2)`},
         {text:'The next three increments are 9, 4.50 and 2.25 kPa. The first state within 3 kPa of the target is 89.75 kPa.',math:String.raw`74\to83\to87.5\to89.75`},
         {text:'Trace the capped update and print the stopping residual.',program:{source:'p = 50.0\nmoves = 0\nwhile 92 - p > 3 and moves < 20:\n    p += min(12, (92 - p) / 2)\n    moves += 1\nprint(moves, p, 92 - p)',output:'5 89.75 2.25',explain:'The cap limits the change, while the residual controls acceptance. Their values have different roles.'}},
       ],
@@ -200,6 +201,7 @@ export default {
       hint:'The speed cap bounds the integral of speed over elapsed time. Demonstrate that a forward leg and a backward leg can reach this bound and still match the endpoint.',
       solution:[
         {text:'The gap lasts 0.040 s. The speed bound caps the path length.',math:String.raw`D\le250(0.040)=10\ \mathrm{mm}`},
+        {text:'Check that reaching the speed bound throughout can also produce the required displacement. Call the forward and backward distances f and b. Travel adds them while the change in position subtracts them.',math:String.raw`f+b=10,\quad f-b=8-2=6\quad\Rightarrow\quad f=8,\ b=2\ \mathrm{mm}`},
         {text:'Take the stage 8 mm forward and then 2 mm back at the allowed speed. These legs require 32 and 8 ms.',math:String.raw`\Delta x=8-2=6\ \mathrm{mm},\qquad D=8+2=10\ \mathrm{mm}`},
       ],
       check:'The maximum is achievable only under the stated reversal model. A finite acceleration bound could require time below the speed cap.',

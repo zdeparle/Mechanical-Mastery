@@ -23,7 +23,7 @@ export default {
     }},
     {week:'09',task:{
       kind:'number',
-      prompt:'A maker space chooses a small or large workbench lot before demand is known. Payoff in USD for small is 4000 under low demand and 3000 under high. For large it is 1000 under low and 7000 under high. Prior demand probabilities are equal. A survey predicts low or high correctly with probability 0.80 in either state. Find the expected value of using this imperfect survey before paying for it, assuming optimal choices.',
+      prompt:'A maker space chooses a small or large workbench lot before demand is known. Payoff in USD for small is 4000 under low demand and 3000 under high. For large it is 1000 under low and 7000 under high. Prior demand probabilities are equal. A survey predicts low or high correctly with probability 0.80 in either state. How much does the survey increase expected payoff before its price is deducted? Optimize the lot choice with and without the forecast.',
       label:'Value of sample information (USD)', unit:'', value:800, abs:0.51,
       slips:[
         {value:1500,feedback:'That is the gain with perfect demand knowledge. This survey still misclassifies one fifth of either state.'},
@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Compute the best fixed expected payoff. Then compare decisions conditional on each possible survey result.',
       solution:[
+        {text:'The chance of a low forecast is the sum of two paths, a correct call under low demand and an error under high demand. Divide the first path probability by their sum. Equal priors and symmetric accuracy give the same result for a high forecast.',math:String.raw`P(L_s)=0.5(0.8)+0.5(0.2)=0.5,\qquad P(L\mid L_s)=0.4/0.5=0.8`},
         {text:'Without information the small lot yields 3500 and the large 4000. Symmetry gives equal signal probabilities and 80% posterior accuracy.',math:String.raw`E(S\mid L)=0.8(4000)+0.2(3000)=3800,\quad E(B\mid L)=2200`},
         {text:'For a high signal the large lot yields 5800 compared with 3200 for small. Average the better conditional payoffs and remove the best fixed payoff.',math:String.raw`EVSI=0.5(3800+5800)-4000=800\ \mathrm{USD}`},
       ],
@@ -53,7 +54,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A community lighting demonstration uses 48 000 USD of construction resources now. A regional agency transfers 18 000 USD to the city to help fund them. Visitors receive measured benefits worth 22 000 USD each year for three years and maintenance consumes 4000 USD each year. The city and agency are both in the social boundary. All annual flows are at year-end. Find net social present worth at 5% effective annually.',
+      prompt:'A community lighting demonstration uses 48 000 USD of construction resources now. A regional agency transfers 18 000 USD to the city to help fund them. Visitors receive measured benefits worth 22 000 USD each year for three years and maintenance consumes 4000 USD each year. Visitors, the city and the agency are all inside the social boundary. All annual flows are at year-end. Find net social present worth at 5% effective annually.',
       label:'Net social worth (USD)', unit:'', value:18000*(1-1.05**-3)/.05-48000, abs:0.51,
       slips:[
         {value:18000*(1-1.05**-3)/.05-30000,feedback:'The grant lowers the city outlay but is paid by another included party. There is no corresponding construction resource saving.'},
@@ -61,6 +62,7 @@ export default {
       ],
       hint:'Cancel transfers within the stated boundary and value the resource and service entries at the decision date.',
       solution:[
+        {text:'Enter the grant once as an agency payment and once as a city receipt. They cancel when adding the accounts. The grant still matters to the city, but it does not reduce the resources needed for construction.',math:String.raw`C_{0,\rm social}=48\,000+18\,000-18\,000=48\,000\ \mathrm{USD}`},
         {text:'Net recurring social benefit is 18 000 USD per year. The construction burden remains 48 000 USD.',math:String.raw`PW=-48000+18000[1-(1.05)^{-3}]/0.05`},
         {text:'The three-year benefit series is worth about 49 018.46 USD, leaving approximately 1018.46 USD of net social worth.'},
       ],
@@ -141,6 +143,7 @@ export default {
       ],
       hint:'Solve a one-sided inequality and remember that the log of 0.98 is negative.',
       solution:[
+        {text:'As the number of independent specimens rises, the chance of seeing no failures decreases. Solve for where that probability first crosses the planning limit. The probability here is conditional on the assigned 2% rate.',math:String.raw`0.98^n\le0.05\quad\Longrightarrow\quad n\ln(0.98)\le\ln(0.05)`},
         {text:'Taking logs reverses the inequality when dividing by the negative factor.',math:String.raw`n\ge\ln(0.05)/\ln(0.98)=148.284`},
         {text:'Select the smallest qualifying integer.',math:String.raw`0.98^{148}\approx0.0503,\qquad0.98^{149}\approx0.0493`},
       ],
@@ -189,6 +192,7 @@ export default {
       hint:'For each life include operations only through that retirement age. Convert the resulting present cost to a uniform annual amount.',
       solution:[
         {text:'Use sale value S and operating cost O on a common horizon n.',math:String.raw`A_n=\frac{12000+\sum_{j=1}^n O_j(1.1)^{-j}-S_n(1.1)^{-n}}{\sum_{j=1}^n(1.1)^{-j}}`},
+        {text:'For example, keeping the machine for two years incurs both operating charges but only the second sale credit. Move these amounts to the end of year two and equate them to two end-of-year payments A₂.',math:String.raw`A_2(1.10+1)=12\,000(1.10)^2+1300(1.10)+1600-7100=10\,450`},
         {text:'The one-, two- and three-year equivalents are 4800, 4976.19 and 5137.46 USD per year. The minimum occurs at one year.'},
       ],
       check:'The one-year ledger independently gives 12 000 × 1.10 + 1300 − 9700 = 4800 USD at year-end.',
@@ -212,7 +216,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'Two public plans have equal timing. The more costly plan adds 140 000 USD of present resource cost. It also adds 105 000 USD of measured access benefit and reduces a separately measured adverse effect by 12 000 USD in present terms. Another distinct benefit has not yet been valued. What minimum additional present benefit would make the upgrade’s net benefit nonnegative?',
+      prompt:'Two public plans have equal timing. The more costly plan adds 140 000 USD of present resource cost. It also adds 105 000 USD of measured access benefit and reduces a separately measured adverse effect by 12 000 USD in present terms. Another distinct benefit has not yet been valued. What minimum additional present benefit would make the upgrade’s incremental net benefit relative to the cheaper plan nonnegative?',
       label:'Threshold benefit (USD)', unit:'', value:23000, abs:0.51,
       slips:[
         {value:35000,feedback:'This excludes the measured reduction in an adverse effect. Avoided harm is a benefit on the supplied boundary.'},
@@ -220,6 +224,7 @@ export default {
       ],
       hint:'Write the change in net benefit and solve for the unknown benefit at equality.',
       solution:[
+        {text:'Count an avoided adverse effect as a benefit of switching plans. The avoided effect is already measured separately from improved access. Both reduce the amount the remaining benefit must cover.',math:String.raw`\Delta B_{\rm known}=105\,000+12\,000=117\,000\ \mathrm{USD}`},
         {text:'Apply the sign of each change.',math:String.raw`\Delta NB=105000+12000+B-140000`},
         {text:'Set the increment to zero.',math:String.raw`B_{\min}=140000-105000-12000=23000\ \mathrm{USD}`},
       ],
@@ -299,6 +304,7 @@ export default {
       ],
       hint:'Compare both complete cumulative inventories for the same integer number of delivered patterns.',
       solution:[
+        {text:'Each reusable pattern avoids 2.50 kg CO₂e of disposable impact and adds 0.70 kg CO₂e of cleaning. The resulting advantage must exceed the one-time 36 kg CO₂e cost of producing the reusable stencil.',math:String.raw`\text{advantage per pattern}=2.50-0.70=1.80\ \mathrm{kg\ CO_2e}`},
         {text:'Write the strict inequality.',math:String.raw`36+0.70n<2.50n\quad\Longrightarrow\quad n>20`},
         {text:'The first qualifying whole count is 21. At this count the reusable total is 50.7 kg CO₂e and the disposable total is 52.5 kg CO₂e.'},
       ],

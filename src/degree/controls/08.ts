@@ -41,7 +41,7 @@ export default {
           math: String.raw`C_{\rm lead}(s)=\frac{1+s/\omega_z}{1+s/\omega_p},\qquad \alpha=\frac{\omega_z}{\omega_p}<1`,
         },
         {
-          text: 'The phase is arctan(ω/ω_z) − arctan(ω/ω_p). Setting its derivative to zero puts the maximum at the geometric mean of the two break frequencies. At that point the magnitude is 1/√α.',
+          text: 'The phase is arctan(ω/ω_z) − arctan(ω/ω_p). Setting its derivative to zero gives ω_z/(ω_z² + ω²) = ω_p/(ω_p² + ω²). Cross multiplication and cancellation of the nonzero break-frequency difference give ω² = ω_zω_p. The phase is positive between its zero limits at low and high frequencies, so this is a maximum. At that point the magnitude is 1/√α.',
           math: String.raw`\omega_m=\sqrt{\omega_z\omega_p},\qquad \sin\phi_{\max}=\frac{1-\alpha}{1+\alpha}`,
         },
         {
@@ -238,10 +238,10 @@ print(w, round(mag, 3), round(phase, 3))`,
         text: 'At 4 rad/s the plant magnitude is 1/20 and the lead contributes 2. Thus K = 10. The phase margin is 180° − 90° − arctan(4/3) + arctan 2 − arctan 0.5 ≈ 73.740°. The ramp constant is K/3, giving error 0.300 mm.',
       },
       {
-        text: 'Lag adds magnitude √(16.16/16.01) and phase arctan 10 − arctan 40 ≈ −4.2785°. Set K = 10√(16.01/16.16) ≈ 9.95348. The new margin is 69.461°. The ramp constant is 4K/3 ≈ 13.2713 s⁻¹ and the error is 0.07535 mm.',
+        text: 'Lag adds magnitude √(16.16/16.01) and phase arctan 10 − arctan 40 ≈ −4.2785°. Set K = 10√(16.01/16.16) ≈ 9.95348. The new margin is 69.461°. For positive frequencies the integrator and lead zero together have squared magnitude 1/ω² + 1/4, strictly decreasing. The other factors in the compensated loop also decrease in magnitude, so this unity crossing is unique. The ramp constant is 4K/3 ≈ 13.2713 s⁻¹ and the error is 0.07535 mm.',
       },
       {
-        text: 'The new characteristic is s(s + 3)(s + 8)(s + 0.1) + 4K(s + 2)(s + 0.4). Its Routh first column is approximately 1, 11.1, 56.089, 91.650 and 31.851. All entries are positive. The high-frequency controller gain approaches 4K ≈ 39.81. Check sensor noise and actuator activity before accepting the design.',
+        text: 'The new characteristic is s(s + 3)(s + 8)(s + 0.1) + 4K(s + 2)(s + 0.4). The expanded coefficients in descending order are 1, 11.1, 25.1 + 4K, 2.4 + 9.6K and 3.2K. The Routh first column is approximately 1, 11.1, 56.089, 91.650 and 31.851. All entries are positive. The high-frequency controller gain approaches 4K ≈ 39.81. Check sensor noise and actuator activity before accepting the design.',
       },
     ],
   },

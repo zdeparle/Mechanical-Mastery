@@ -39,10 +39,10 @@ export default {
       title: 'Protect the data geometry',
       steps: [
         {
-          text: 'At the optimum Aᵀr = 0 for an unweighted linear fit. The resulting normal equations are useful for analysis, but forming AᵀA squares the two-norm condition number of a full-column-rank A.',
+          text: 'For an unweighted fit the loss is rᵀr. Changing coefficient j by a small amount t changes r to r − t times column j. At the minimum the derivative of that squared norm vanishes in every column direction, so Aᵀr = 0. The resulting normal equations are useful for analysis, but forming AᵀA squares the two-norm condition number of a full-column-rank A.',
         },
         {
-          text: 'A reduced QR factorization A = QR with orthonormal Q and nonsingular upper triangular R gives the same least-squares coefficients from a triangular solve. For weighted data, factor the scaled matrix.',
+          text: 'A reduced QR factorization A = QR with orthonormal Q and nonsingular upper triangular R gives the same least-squares coefficients from a triangular solve. For weighted data, factor the matrix after dividing each row by its standard deviation and use the correspondingly scaled observation vector in the projection. The unscaled residual need not be orthogonal to the original columns.',
           math: String.raw`R\hat\beta=Q^Tb,\qquad \hat b=QQ^Tb`,
         },
         {
@@ -129,7 +129,7 @@ print(gain, sum(y)/len(y))`,
           text: 'The least-squares correction is Jᵀr/(JᵀJ) = 30/20 = 1.5. The full trial is a = 2.5, with prediction (6.25, 12.5).',
         },
         {
-          text: 'The new residual (−2.25, −4.5) is smaller in norm, though the step overshot the exact positive parameter 2.',
+          text: 'The new residual (−2.25, −4.5) has squared norm 25.3125, down from 45. The step overshot the exact positive parameter 2. A trial multiplier of 2/3 would reach it exactly in this example, but the full step already improves the loss.',
         },
       ],
       check:
@@ -260,7 +260,7 @@ print(gain, sum(y)/len(y))`,
         text: 'The centered pressure column sums to zero. The average response is 4.29 mV and its gain is 2.25/10 = 0.225 mV/kPa. The five measured-minus-predicted residuals are −0.040, 0.035, 0.010, 0.035 and −0.040 mV.',
       },
       {
-        text: 'Their sum and their dot product with centered pressure are both zero. Their squared sum is 0.00575 mV². At 103 kPa the line predicts 4.965 mV, so the check differs by +0.135 mV and fails.',
+        text: 'Their sum and their dot product with centered pressure are both zero. Their squared sum is 0.00575 mV². The held-out 103 kPa lies beyond the largest training value, 102 kPa. The line predicts 4.965 mV there. The discrepancy of +0.135 mV fails the 0.10 mV rule. This tests an extrapolation, while a separate check between measured settings would test interpolation.',
       },
       {
         text: 'The two ends of the training interval have negative residuals. Repeat measurements at the endpoints and interior in randomized order, with a fresh external check. This helps distinguish reproducible curvature from time drift or a noisy small sample.',

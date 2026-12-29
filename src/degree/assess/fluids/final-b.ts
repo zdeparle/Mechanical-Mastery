@@ -62,6 +62,7 @@ export default {
       ],
       hint:'Use symmetry and scale the half-width coordinate to run from zero to one.',
       solution:[
+        {text:'Use symmetry about the wake centerline. On the positive side set s = y/0.10 and write the normalized speed as v. A strip contributes v times its velocity deficit because only the local mass flux carries that deficit.',math:String.raw`v=0.7+0.3s,\qquad u(U-u)=U^2 v(1-v),\qquad dy=0.10\,ds`},
         {text:'Let s = y/0.10 on the positive half. Integrate the speed fraction times the fractional deficit.',math:String.raw`\int_0^1(0.7+0.3s)(0.3-0.3s)\,ds=0.12`},
         {text:'Restore the two half-widths and the dimensional factors.',math:String.raw`D=1.25(0.60)(20^2)(0.20)(0.12)=7.20\ \mathrm N`},
       ],
@@ -109,6 +110,7 @@ export default {
       ],
       hint:'Write the available total head above vapor pressure starting at the reservoir surface.',
       solution:[
+        {text:'At the suction flange subtract vapor-pressure head from the total absolute pressure head. Between the surface and the flange, elevation and pipe friction consume available head. The kinetic term stays in the flange total.',math:String.raw`\frac{p_f}{\rho g}+\frac{V_f^2}{2g}=\frac{p_{\rm atm}}{\rho g}-z-h_L,\qquad \mathrm{NPSH}_a=\frac{p_f-p_v}{\rho g}+\frac{V_f^2}{2g}`},
         {text:'Apply the energy balance from the slow free surface to the flange at lift z.',math:String.raw`NPSH_a=\frac{91000-12000}{980(9.81)}-z-1.60`},
         {text:'At the limiting elevation the available head is 4.00 m.',math:String.raw`z_{\max}=\frac{79000}{980(9.81)}-1.60-4.00=2.62\ \mathrm m`},
       ],
@@ -317,6 +319,7 @@ export default {
       hint:'Find the common branch head that meets the stricter requirement. Recompute both branch flows at that head.',
       solution:[
         {text:'The common branch head must reach the larger of the two threshold values.',math:String.raw`h=\max(8\cdot0.90^2,18\cdot0.70^2)=8.82\ \mathrm m`},
+        {text:'The two branches connect the same headers. Their minimum flows require different heads, so at the limiting head one branch carries extra flow. Recover each actual flow before evaluating shared losses and pump head.',math:String.raw`q_1=\sqrt{8.82/8}=1.05,\qquad q_2=\sqrt{8.82/18}=0.70\quad\text{in L/s}`},
         {text:'At this head branch 1 takes 1.05 L/s and branch 2 takes 0.70 L/s. Add the pump and shared-line terms.',math:String.raw`H_0=8.82+3(1.75)^2=18.0075\ \mathrm m`},
       ],
       check:'A lower shutoff head would reduce the common branch head and leave branch 2 below its required flow.',

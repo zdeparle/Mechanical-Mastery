@@ -9,7 +9,7 @@ export default {
   sections:[
     {title:'Unload the compressed members',steps:[
         {text:'Apply a centered, quasistatic separating force P across the outer faces of a preloaded joint. Let B denote bolt tension and Q the positive magnitude of the remaining compression on the interface. An isolated half-joint gives B − Q = P. At zero applied load both equal the retained preload Fᵢ.'},
-        {text:'While the faces remain in contact, the small increase in bolt length equals the elastic recovery of the compressed stack. A change of gap δ therefore adds kᵦδ to bolt tension and removes kₘδ from compression.',math:String.raw`P=(k_b+k_m)\delta,\qquad C=\frac{k_b}{k_b+k_m}`},
+        {text:'While the faces remain in contact, the small increase in bolt length equals the elastic recovery of the compressed stack. Let δ denote the increase in distance between the bolt bearing faces. While the faying surfaces still touch, this adds kᵦδ to bolt tension and removes kₘδ from compression.',math:String.raw`P=(k_b+k_m)\delta,\qquad C=\frac{k_b}{k_b+k_m}`},
         {text:'The two force changes add to the applied load. A more compliant bolt takes a smaller fraction of P, which can reduce its cycle amplitude. The remaining fraction unloads the interface.',math:String.raw`B=F_i+CP,\qquad Q=F_i-(1-C)P`},
       ]},
     {title:'Change equations at separation',steps:[
@@ -19,7 +19,7 @@ export default {
       ]},
     {title:'Compare two different ends of preload variation',steps:[
         {text:'At low retained preload the contact and slip checks are weakest. At high retained preload the peak bolt tension and mean tensile stress tend to be highest. Both conditions belong in the review.'},
-        {text:'For one assembly with a fixed preload, compute maximum and minimum B at the two cyclic load endpoints. Divide by a specified thread stress area to obtain nominal stresses. If both endpoints are closed, the force amplitude is C times half the applied force range.'},
+        {text:'For one assembly with a fixed preload, compute maximum and minimum B at the two cyclic load endpoints. Divide by a specified thread stress area to obtain nominal stresses. If both endpoints are closed, the force amplitude is C times half the applied force range. The mean bolt force is the retained preload plus C times the mean of the two applied endpoints.'},
         {text:'Crossing into separation increases the incremental slope of B from C to unity. Recalculate both endpoints for each credible preload. Mixing the low force from one assembly and the high force from another can invent a fatigue cycle that no single bolt experiences.'},
       ]},
   ],
@@ -54,7 +54,7 @@ export default {
       ],check:'Mean stress is about 216.7 MPa. Adding the amplitude recovers 16 kN divided by area.'},
     {kind:'number',label:'Shear capacity',unit:'kN',value:3.6,abs:0.005,slips:[
         {value:4.8,feedback:'This is the initial threshold before applying the separating load.'},
-      ],prompt:'Four bolts each retain 6 kN. A total concurrent axial load of 8 kN divides equally. Use C = 0.25 and one interface with μ = 0.20. Find the gross-slip threshold.',hint:'Apply the friction law to the residual normal force across the loaded plane.',
+      ],prompt:'Four bolts each retain 6 kN. A total centered axial separating load of 8 kN divides equally. Use C = 0.25 and one interface with μ = 0.20. Find the gross-slip threshold.',hint:'Apply the friction law to the residual normal force across the loaded plane.',
       solution:[
         {text:'The total clamp drops from 24 kN by 0.75(8) = 6 kN.'},
         {text:'The remaining 18 kN supports 0.20(18) = 3.6 kN at the friction limit.'},
@@ -69,10 +69,10 @@ export default {
         {text:'The average includes the full preload. This shift can affect a mean-stress fatigue screen.'},
       ],check:'Check the retained clamp and bolt proof limit separately whenever preload changes.'},
   ],
-  assignment:{title:'Investigate a locating plate that moves on reversal',brief:'Two equal bolts clamp a plate across one interface. Retained preload per bolt is between 9 and 12 kN and C = 0.20. Total centered axial load varies from 0 to 16 kN and shares equally. At its maximum, shear may reach 1.5 kN in either direction. Use μ = 0.25, stress area 50 mm² per bolt, a nominal peak limit of 300 MPa and amplitude limit of 20 MPa. Use the stated friction model without partial slip.',
+  assignment:{title:'Investigate a locating plate that moves on reversal',brief:'Two equal bolts clamp a plate across one interface. Retained preload per bolt is between 9 and 12 kN and C = 0.20. Total centered separating load varies from 0 to 16 kN and shares equally. Shear magnitude never exceeds 1.5 kN and can reach that value in either direction at the maximum separating load. Use μ = 0.25, stress area 50 mm² per bolt, a nominal peak limit of 300 MPa and amplitude limit of 20 MPa. Use the stated friction model without partial slip.',
     deliverables:['Check opening, slip, peak stress and stress amplitude over the preload range.','Find the minimum retained preload per bolt that can satisfy friction at full load and the maximum permitted by peak stress.','Check a revised interval from 10 to 12 kN and define a displacement measurement that tests the model during reversal.'],
     review:[
-        {text:'At 9 kN each retains 9 − 0.8(8) = 2.6 kN compression. Contact persists, but total friction capacity is only 1.30 kN. At 12 kN, peak stress is 13.6 kN divided by 50 mm², or 272 MPa. Amplitude is 16 MPa at either preload.'},
+        {text:'At 9 kN each retains 9 − 0.8(8) = 2.6 kN compression. Contact persists, but total friction capacity is only 1.30 kN. At 12 kN, peak stress is 13.6 kN divided by 50 mm², or 272 MPa. For either retained preload the force range is 0.20 × 8 = 1.6 kN. Dividing half the range by 50 mm² gives an amplitude of 16 MPa.'},
         {text:'The required compression per bolt is 1.5/(2 × 0.25) = 3 kN. Minimum preload is 9.4 kN. Peak tension may reach 15 kN, so the preload ceiling is 13.4 kN.'},
         {text:'For the revised lower value the threshold rises to 2(0.25)(10 − 6.4) = 1.80 kN. Stress checks remain satisfied. These bounds assume equal load sharing and the specified friction coefficient.'},
         {text:'Measure relative tangential motion on opposite sides of the interface under synchronized axial and reversing shear loads. Distinguish recoverable plate deformation from a residual shift after unloading.'},

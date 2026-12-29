@@ -1,0 +1,285 @@
+import {numerical,decide,text} from '../instruction'
+import type {RecallPair} from './types'
+
+export default [
+  {
+    week:"01", anchor:3, objective:"Convert sample mass to the amount of a constituent using formula subscripts.",
+    checks:[
+      numerical("A dry 30.0 g sample is 85.0% Al₂O₃ by mass. The remaining material contains no aluminum. Use 102 g/mol for Al₂O₃. How many moles of aluminum atoms are in the sample?",
+        "Aluminum amount", "mol", .5, .0005,
+        "First isolate the mass of oxide. Each formula unit contains more than one aluminum atom.", [
+          text("The oxide mass is 0.850 × 30.0 = 25.5 g. Dividing by 102 g/mol gives 0.250 mol of formula units."),
+          text("Each unit contains two Al atoms. Their amount is 2 × 0.250 = 0.500 mol."),
+        ], "The corresponding oxygen amount is 0.750 mol, preserving the 2 to 3 atom ratio.",
+        [[.25, "This is the amount of Al₂O₃ formula units. Each supplies two aluminum atoms."]]),
+      decide("A formula unit of a salt contains two metal atoms and three identical X groups. Each X group contains four oxygen atoms. How many moles of oxygen atoms accompany one mole of metal atoms?", [
+          ["12 mol","This many oxygen atoms occur per formula unit, which also has two metal atoms."],
+          ["6 mol","Twelve oxygen atoms accompany two metal atoms in each unit."],
+          ["4 mol","Four counts a single X group. The formula contains three such groups."],
+        ], 1, "Count both elements in a complete formula unit.", [
+          text("Three groups with four oxygen atoms each give twelve oxygen atoms per unit."),
+          text("Divide by the two metal atoms to get six oxygen atoms per metal atom. The ratio also holds for molar amounts."),
+        ], "Half a mole of formula units supplies one mole of metal atoms and six moles of oxygen atoms."),
+    ]
+  },
+  {
+    week:"02", anchor:1, objective:"Infer an isotopic atom fraction from a weighted mean mass.",
+    checks:[
+      decide("An idealized element has two isotopes at 20 and 24 atomic mass units. Its mean atomic mass in a batch is 21 units. Which atom fraction is correct?", [
+          ["Half the atoms have mass 24.","Equal counts would put the mean at 22."],
+          ["Three quarters have mass 24.","That would put the mean at 23, near the heavy isotope."],
+          ["One quarter have mass 24.","The mean is one quarter of the way from 20 to 24."],
+        ], 2, "Each heavy atom adds four mass units compared with a light atom.", [
+          text("With heavy fraction f the mean is 20(1 − f) + 24f = 20 + 4f."),
+          text("Setting this equal to 21 gives f = 0.25."),
+        ], "Three atoms at 20 and one at 24 average to 21."),
+      numerical("A two-isotope sample has a mean molar mass of 64.70 g/mol. Use isotope molar masses 63.0 and 65.0 g/mol. What percentage of the atoms are the lighter isotope?",
+        "Light atom fraction", "%", 15, .01,
+        "Measure how far the mean sits below the heavier endpoint.", [
+          text("Replacing a heavy atom by a light atom changes the molar-mass contribution by 2.0 g/mol times its atom fraction."),
+          text("The mean lies 0.30 g/mol below 65.0. The light fraction is 0.30/2.0 = 0.15, or 15%."),
+        ], "The complementary 85% heavy fraction gives 0.15 × 63 + 0.85 × 65 = 64.70 g/mol.",
+        [[85, "This is the fraction of heavier atoms. The requested fraction counts the lighter isotope."]]),
+    ]
+  },
+  {
+    week:"03", anchor:4, objective:"Combine equal bond dipoles as vectors using the molecular geometry.",
+    checks:[
+      numerical("A bent molecule has two identical bond dipoles each 1.8 times a reference dipole magnitude D. They point from a common center toward the outer atoms, at an angle of 120° to each other. With no other contributions, find the ratio of the resultant magnitude to D.",
+        "Magnitude ratio", "", 1.8, .001,
+        "Resolve each bond along the angle bisector.", [
+          text("The angle from each bond to the bisector is 60°. Their transverse components cancel by symmetry."),
+          text("Each contributes 1.8D cos 60° = 0.9D along the bisector. The total magnitude is 1.8D, so the ratio is 1.8."),
+        ], "The resultant lies between zero for opposite directions and 3.6D for parallel directions.",
+        [[3.6, "Adding magnitudes assumes parallel bond dipoles. These two directions differ by 120°."]]),
+      decide("Four equal bond dipoles point from a center toward the corners of a square in one plane. If only one dipole doubles in magnitude, what is the direction of the net dipole?", [
+          ["Along the strengthened bond","The original four cancel. Only the added contribution survives."],
+          ["Opposite the strengthened bond","The opposite bond still cancels just the original part of that dipole."],
+          ["There is no net dipole","The opposite pairs no longer both have equal magnitudes."],
+        ], 0, "Separate the change from the original symmetric arrangement.", [
+          text("Before the change, each vector has an equal opposite. Their vector sum is zero."),
+          text("Doubling one adds another vector in its direction, so the resultant follows that strengthened bond."),
+        ], "The new magnitude equals one original bond dipole, even though the strongest bond now has twice that magnitude."),
+    ]
+  },
+  {
+    week:"04", anchor:2, objective:"Use stoichiometric coefficients to find reaction extent, product amount and leftover reactant.",
+    checks:[
+      decide("A closed ideal batch follows 3A + B → 2C to completion with no side reaction. It starts with 1.5 mol A, 0.8 mol B and no C. Which amount remains?", [
+          ["0.7 mol A","Subtracting equal amounts assumes a one-to-one reaction."],
+          ["0.3 mol B","All A reacts, using one third that amount of B."],
+          ["0.2 mol B","The amount of B consumed is fixed by the 3 to 1 ratio and the available A."],
+        ], 1, "Compare the available amounts divided by their reaction coefficients.", [
+          text("A permits 1.5/3 = 0.5 mol of reaction extent. B permits 0.8 mol, so A is limiting."),
+          text("The reaction consumes 0.5 mol B. The remaining B is 0.8 − 0.5 = 0.3 mol."),
+        ], "The 1.0 mol C produced equals twice the reaction extent."),
+      numerical("A conversion follows A + 3B → 4C. Begin with 0.90 mol A and 1.80 mol B. No C is initially present. What maximum amount of C can be produced with this reaction alone?",
+        "Product amount", "mol", 2.4, .001,
+        "Find how many reaction units each starting material could support.", [
+          text("A permits 0.90 mol of extent. B permits 1.80/3 = 0.60 mol. The smaller amount controls."),
+          text("Multiply 0.60 mol by the product coefficient four. The maximum output is 2.40 mol C."),
+        ], "Producing that amount leaves 0.30 mol A and no B. Any extra C would require more B.",
+        [[3.6, "The supply of A alone could produce 3.60 mol C, but that would demand 2.70 mol B."]]),
+    ]
+  },
+  {
+    week:"05", anchor:4, objective:"Recover a gas component’s partial pressure using absolute pressure and a clearly specified composition basis.",
+    checks:[
+      numerical("An ideal gas sample is at 124 kPa absolute, including 4 kPa of water vapor. Component A is 25% of the dry gas by mole. What is A’s partial pressure in the original wet sample?",
+        "Partial pressure", "kPa", 30, .01,
+        "Which gases belong in the denominator of the stated mole fraction?", [
+          text("The dry components contribute 124 − 4 = 120 kPa. For an ideal mixture their relative partial pressures equal their dry mole fractions."),
+          text("A supplies one quarter of 120 kPa, or 30 kPa."),
+        ], "A contributes slightly less than 25% of the wet pressure because water adds to the total.",
+        [[31, "This would be correct for a 25% mole fraction including water. The given fraction excludes water."]]),
+      decide("A rigid vessel holds two nonreacting ideal gases at fixed temperature. Extra gas B is then introduced without removing gas A. The final volume and temperature equal their starting values. How does A’s partial pressure change?", [
+          ["It rises with total pressure.","The rise belongs to the additional B molecules. The amount of A is unchanged."],
+          ["It falls with A’s mole fraction.","The total pressure also changes, offsetting that decrease in fraction."],
+          ["It stays fixed while total pressure rises.","For A, the amount, temperature and volume in its own pressure relation all stay fixed."],
+        ], 2, "Write the ideal pressure relation using only the amount of A.", [
+          text("For a component in an ideal mixture, pₐ = nₐRT/V. Each factor on the right is unchanged."),
+          text("Adding B increases total pressure and lowers A’s mole fraction, leaving their product unchanged."),
+        ], "Doubling the total amount at fixed temperature and volume would halve A’s fraction and double total pressure."),
+    ]
+  },
+  {
+    week:"06", anchor:3, objective:"Separate the heat gained by the surroundings from the signed reaction enthalpy per mole.",
+    checks:[
+      decide("At constant pressure a reaction warms its surroundings by 3 K. The combined surroundings heat capacity is 2 kJ/K. There is no external heat leak and the reaction does only expansion work. What is the enthalpy change of this reaction batch?", [
+          ["−6 kJ","The surroundings gained 6 kJ supplied by the reacting system."],
+          ["+6 kJ","The positive sign belongs to the surroundings, which warmed."],
+          ["−1.5 kJ","Dividing a temperature change by heat capacity does not produce energy."],
+        ], 0, "State which side of the energy balance gains heat.", [
+          text("The surroundings gain 2 × 3 = 6 kJ. The reaction therefore transfers −6 kJ as heat."),
+          text("At constant pressure with only expansion work, the reaction enthalpy change equals this signed heat."),
+        ], "Doubling the heat capacity would halve the temperature rise for the same heat transfer."),
+      numerical("A constant-pressure reaction consumes 0.080 mol of A and cools its surroundings by 1.6 K. Their combined heat capacity is 1.5 kJ/K. Ignore external losses and work other than expansion. What is the signed enthalpy change per mole of A consumed?",
+        "Molar change", "kJ/mol", 30, .01,
+        "A temperature drop means the surroundings release heat.", [
+          text("The surroundings lose 1.5 × 1.6 = 2.4 kJ, so the batch absorbs 2.4 kJ."),
+          text("At constant pressure divide +2.4 kJ by 0.080 mol to obtain +30 kJ/mol of A."),
+        ], "A batch consuming half as much A at the same molar change would absorb 1.2 kJ.",
+        [[-30, "The negative change describes the surroundings per mole reacted. The reaction absorbs the released heat."]]),
+    ]
+  },
+  {
+    week:"07", anchor:3, objective:"Track sensible heating separately from energy available for a phase change.",
+    checks:[
+      numerical("A 0.50 kg solid starts 10 K below its melting point. Its specific heat is 2 kJ/(kg·K) and latent heat of fusion is 160 kJ/kg. At constant pressure it receives 34 kJ with no loss. Assume equilibrium and no other transitions. What percentage of the original mass melts?",
+        "Melted fraction", "%", 30, .01,
+        "First reach the melting temperature.", [
+          text("The initial warming needs 0.50 × 2 × 10 = 10 kJ. The remaining 24 kJ can melt solid."),
+          text("Melting the entire sample would require 80 kJ at the melting point. The fraction melted is 24/80 = 0.30, or 30%."),
+        ], "The melted mass is 0.15 kg. Multiplying by 160 kJ/kg recovers the 24 kJ.",
+        [[42.5, "Using all 34 kJ for fusion skips the initial warming stage."]]),
+      decide("A pure substance is part liquid and part solid in equilibrium at fixed pressure. A small amount of heat is removed, leaving both phases present. Which change follows for positive latent heat of fusion?", [
+          ["The liquid fraction increases at constant temperature.","Melting would require added heat."],
+          ["The solid fraction increases at constant temperature.","Freezing releases heat while both phases remain at their common transition temperature."],
+          ["Both phases cool with unchanged proportions.","Coexistence of these phases at the fixed pressure sets the temperature."],
+        ], 1, "Which direction of phase change releases energy?", [
+          text("Solidification lowers the enthalpy by the latent heat times the mass that freezes."),
+          text("The temperature stays at the coexistence value while the solid fraction grows."),
+        ], "Once the last liquid freezes, further heat removal can cool the solid."),
+    ]
+  },
+  {
+    week:"08", anchor:3, objective:"Update dissolved amount and total volume independently through withdrawal and replacement.",
+    checks:[
+      decide("A well-mixed tank contains a dissolved nonvolatile salt. One quarter of the solution is drained without replacement and no salt precipitates. What happens immediately to the remaining concentration in mol/L?", [
+          ["It remains unchanged.","The dissolved amount and solution volume both fall to three quarters of their original values."],
+          ["It falls by one quarter.","The volume falls in the same proportion as the dissolved amount."],
+          ["It rises by one third.","That would require removing only solvent while retaining every salt ion."],
+        ], 0, "What concentration does the withdrawn portion have?", [
+          text("A representative withdrawal takes salt and solvent in their existing proportion."),
+          text("The new ratio is (0.75n)/(0.75V) = n/V. Restoring the volume with pure solvent later would dilute the tank."),
+        ], "Two identical bottles poured from one homogeneous solution initially have the same concentration."),
+      numerical("A well-mixed 20 L tank holds 0.60 mol/L of dissolved salt. Remove 5 L, replace it with pure water to 20 L and mix. Repeat the same withdrawal and refill once more. Assume no reaction or precipitation. Find the final concentration.",
+        "Concentration", "mol/L", .3375, .0005,
+        "The second withdrawal acts on a more dilute solution.", [
+          text("Each withdrawal removes one quarter of the current salt. Refilling restores the original volume without adding salt."),
+          text("The concentration after two cycles is 0.60 × 0.75² = 0.3375 mol/L."),
+        ], "The tank starts with 12 mol. It loses 3 mol first and then 2.25 mol, leaving 6.75 mol in 20 L.",
+        [[.3, "Removing 10 L at the original concentration ignores dilution before the second withdrawal."]]),
+    ]
+  },
+  {
+    week:"09", anchor:3, objective:"Distinguish a constant fractional decay from a constant absolute loss.",
+    checks:[
+      numerical("A dissolved tracer obeys first-order loss at fixed temperature. Its concentration drops from 36 to 12 mmol/L in 20 min. With the same conditions throughout, what concentration is expected after a further 10 min?",
+        "Concentration", "mmol/L", 12/Math.sqrt(3), .005,
+        "Two equal ten-minute decay factors multiply to the twenty-minute factor.", [
+          text("A 20 min interval leaves one third of the starting amount. First-order decay repeats its fractional change over equal time intervals."),
+          text("The 10 min factor is the positive square root of 1/3. The prediction is 12/√3 ≈ 6.93 mmol/L."),
+        ], "At 40 min the prediction would be 4 mmol/L. The 30 min value lies between 12 and 4.",
+        [[6, "Halving the concentration assumes a ten-minute half-life. Two such halves would have left a quarter after 20 min."]]),
+      decide("At fixed volume and temperature a species’ concentration at four equally spaced times is 40, 30, 22.5 and 16.875 mmol/L. Treat values as exact. Which observed pattern supports a first-order loss model?", [
+          ["A constant loss of 10 mmol/L per interval","The losses are 10, 7.5 and 5.625 mmol/L."],
+          ["A constant increment of reciprocal concentration","The reciprocal increments grow as the concentrations fall."],
+          ["A constant remaining fraction of 0.75 per interval","Each value is three quarters of its predecessor, as expected for exponential decay."],
+        ], 2, "Divide each concentration by the one immediately before it.", [
+          text("The ratios 30/40, 22.5/30 and 16.875/22.5 all equal 0.75."),
+          text("The first-order model predicts this fixed ratio for equal time differences. The observations support it without establishing a unique molecular mechanism."),
+        ], "At a new starting concentration, the model predicts the same ratio over one interval at this temperature."),
+    ]
+  },
+  {
+    week:"10", anchor:1, objective:"Compare a dimensionless reaction quotient with its equilibrium constant to predict the initial net direction.",
+    checks:[
+      decide("For 2A ⇌ B at fixed temperature, K = 3. The dimensionless activities are 0.40 for A and 0.60 for B. Which initial net direction is thermodynamically favored?", [
+          ["Reverse, toward A","The quotient is 3.75, above K. Converting B back to A reduces it."],
+          ["Forward, toward B","Using only one factor of A gives 1.5, but the reactant coefficient is two."],
+          ["Neither, because K exceeds one","The direction depends on the current quotient compared with K."],
+        ], 0, "Use each stoichiometric coefficient as a power of the corresponding activity.", [
+          text("The quotient is 0.60/(0.40)² = 3.75. It exceeds the equilibrium value of 3."),
+          text("Reaction toward A lowers the numerator and raises the denominator. This drives the quotient toward equilibrium."),
+        ], "At the same A activity, a B activity of 0.48 would give equilibrium."),
+      numerical("For A + 2B ⇌ C the equilibrium constant at a stated temperature is 8. At equilibrium the dimensionless activities of A and B are 0.20 and 0.25. Find the activity of C.",
+        "Activity", "", .1, .0001,
+        "The activity of B enters the quotient twice.", [
+          text("At equilibrium, rearrange the activity quotient to solve for the product.", String.raw`K=\frac{a_C}{a_Aa_B^2}\quad\Longrightarrow\quad a_C=K a_Aa_B^2`),
+          text("Multiply 8 × 0.20 × 0.25² = 0.100."),
+        ], "Substituting the result gives 0.100/0.0125 = 8, matching the equilibrium constant.",
+        [[.4, "A single factor of B would correspond to A + B ⇌ C. Here its coefficient is two."]]),
+    ]
+  },
+  {
+    week:"11", anchor:4, objective:"Compute equilibrium solubility from an ion product with the correct stoichiometric powers.",
+    checks:[
+      numerical("A sparingly soluble salt MX₂ dissolves as M²⁺ and two X⁻ ions. Excess solid is present in pure water. With ideal dilute activities based on 1 mol/L, Ksp = 3.2 × 10⁻⁸, and no other reactions, find the molar solubility.",
+        "Solubility", "mol/L", .002, .000005,
+        "Let s be the amount of salt dissolved per liter. How much X⁻ appears?", [
+          text("The ion concentrations in mol/L are s for M²⁺ and 2s for X⁻. The product is s(2s)² = 4s³."),
+          text("Thus s³ = 8 × 10⁻⁹ and s = 0.0020 mol/L."),
+        ], "The X⁻ concentration is 0.0040 mol/L. Multiplying its square by 0.0020 recovers the stated constant.",
+        [[.004, "This is the anion concentration. Each mole of dissolved salt gives two moles of that ion."]]),
+      decide("An ideal dilute solution is saturated with a 1-to-1 salt MX and contains excess solid. Add a small amount of X⁻ from a fully soluble salt at fixed temperature and negligible volume change. No complexes form. What happens as equilibrium returns?", [
+          ["More MX dissolves to restore the old ion ratio.","The equilibrium condition fixes a product, so the ion concentrations need not remain equal."],
+          ["Some MX precipitates and dissolved M⁺ decreases.","The added common ion initially raises the ion product above its equilibrium value."],
+          ["The original M⁺ level stays fixed because Ksp is fixed.","With more X⁻ in solution, the same product requires less M⁺."],
+        ], 1, "Compare the ion product immediately before and after the addition.", [
+          text("The initial saturated product equals Ksp. Raising only the X⁻ concentration makes the product too large."),
+          text("Precipitation removes equal amounts of both ions until the product again equals Ksp. The new M⁺ concentration is lower."),
+        ], "The extra dissolved X⁻ from the added salt leaves X⁻ more abundant than M⁺ at the new equilibrium."),
+    ]
+  },
+  {
+    week:"12", anchor:2, objective:"Distinguish a standard free-energy crossover from the actual direction at a specified composition.",
+    checks:[
+      decide("A reaction has ΔH° > 0 and ΔS° > 0, treated as constant over the temperature range of interest. At a temperature above ΔH°/ΔS°, which conclusion is justified without a reaction quotient?", [
+          ["The forward rate must be rapid.","Neither an energy sign nor a temperature threshold fixes the kinetic barrier."],
+          ["Every possible mixture favors the forward reaction.","The actual driving force also contains a composition term."],
+          ["The standard reaction Gibbs energy is negative.","The standard entropy term TΔS° exceeds the positive standard enthalpy."],
+        ], 2, "Separate the standard-state expression from the correction for the actual mixture.", [
+          text("In consistent units, ΔG° = ΔH° − TΔS°. The stated inequality makes this difference negative."),
+          text("For a particular mixture ΔG = ΔG° + RT ln Q. A sufficiently large Q can reverse the sign."),
+        ], "At equilibrium ΔG is zero even when ΔG° is negative."),
+      numerical("A model reaction has ΔH° = −36 kJ/mol and ΔS° = −90 J/(mol·K), constant over the temperature interval. At what positive absolute temperature does ΔG° vanish?",
+        "Crossover temperature", "K", 400, .01,
+        "Put entropy and enthalpy on the same energy scale.", [
+          text("Set ΔH° − TΔS° equal to zero. The two negative signs cancel in their ratio."),
+          text("Divide −36,000 J/mol by −90 J/(mol·K) to obtain 400 K."),
+        ], "At 300 K the standard change is −9 kJ/mol. At 500 K it is +9 kJ/mol.",
+        [[.4, "The raw numbers 36 and 90 use different energy units. Convert kilojoules to joules before dividing."]]),
+    ]
+  },
+  {
+    week:"13", anchor:4, objective:"Convert electrochemical charge to dissolved metal while accounting for electron count and current efficiency.",
+    checks:[
+      numerical("A metal forms M³⁺ ions. Of 965 C of measured anodic charge, 75% goes to this dissolution reaction. Use F = 96,500 C/mol of electrons and molar mass 54 g/mol. How much metal dissolves?",
+        "Mass loss", "g", .135, .0001,
+        "Separate the charge due to dissolution and count three electrons per atom.", [
+          text("The useful charge corresponds to 0.75 × 965/96,500 = 0.0075 mol electrons."),
+          text("Three electrons leave each metal atom, so 0.0025 mol metal dissolves. Multiplying by 54 g/mol gives 0.135 g."),
+        ], "At full current efficiency the mass loss would be 0.180 g. The stated efficiency gives three quarters of that.",
+        [[.405, "This multiplies moles of electrons directly by the metal molar mass. Each mole of metal supplies three moles of electrons."]]),
+      decide("Two specimens of equal molar mass dissolve under equal anodic charge, entirely through metal dissolution. One forms singly charged positive ions, the other doubly charged positive ions. Which mass loss is greater?", [
+          ["The singly charged case loses twice as much mass.","Equal electron amounts remove twice as many singly charged atoms."],
+          ["The doubly charged case loses twice as much mass.","Supplying twice as many electrons per atom reduces the number of atoms needed for the charge."],
+          ["The losses are equal.","Equal charge fixes the electron count. The number of atoms also depends on valence."],
+        ], 0, "Compare the metal atoms that supply two electrons in each reaction.", [
+          text("The metal amount dissolved equals charge divided by F and by the electrons per ion."),
+          text("The singly charged material loses twice as many moles. Equal molar masses preserve that ratio for mass."),
+        ], "Changing the molar masses would require comparing mass per mole of electrons."),
+    ]
+  },
+  {
+    week:"14", anchor:2, objective:"Count fractional sites in a cubic cell and use the actual material content to calculate density.",
+    checks:[
+      decide("A monatomic cubic unit cell contains atoms at all eight corners and at the centers of all six faces, with no other occupied sites. How many whole atoms does one cell contribute to the bulk count?", [
+          ["Seven","Each face-centered site is shared between two neighboring cells."],
+          ["Four","The corners contribute one atom in total and the six faces contribute three."],
+          ["Fourteen","Counting every depicted site as wholly inside the cell counts shared atoms repeatedly."],
+        ], 1, "How many cells share a corner, and how many share a face?", [
+          text("Each of eight corner atoms contributes one eighth. Each of six face atoms contributes one half."),
+          text("The count is 8/8 + 6/2 = 4 atoms per unit cell."),
+        ], "Tiling many cells gives the same average count as boundary effects vanish."),
+      numerical("A model cubic crystal has one atom at each corner and one at the body center. Its edge is 0.300 nm. Use molar mass 48.6 g/mol and 6.00 × 10²³ atoms/mol. Find the ideal density in g/cm³.",
+        "Density", "g/cm³", 6, .005,
+        "Count shared corners and convert the edge to centimeters before cubing.", [
+          text("Eight corner fractions plus the full center give two atoms. Their combined mass is 2 × 48.6/(6.00 × 10²³) = 1.62 × 10⁻²² g."),
+          text("The edge is 3.00 × 10⁻⁸ cm, giving 2.70 × 10⁻²³ cm³. Dividing mass by volume gives 6.00 g/cm³."),
+        ], "Doubling the edge at the same site count would reduce density by eight.",
+        [[3, "The center supplies one full atom, and the shared corners supply another. Both belong in the mass."]]),
+    ]
+  },
+] satisfies RecallPair[]

@@ -15,6 +15,7 @@ export default {
       hint:'Define true displacement y, form the sensor reading and substitute the control signal into the static plant.',
       solution:[
         {text:'The sensor voltage enters the negative feedback path before multiplication by controller gain.',math:String.raw`u=6[3.0-(0.50y+0.20)],\quad y=4u-1.5`},
+        {text:'Put the two offsets in displacement units. A positive bias makes the controller remove drive, so its effect on position has the same sign as the opposing load.',math:String.raw`y=72-12y-\underbrace{24(0.20)}_{4.8\ \mathrm{mm}}-1.5`},
         {text:'Collect all terms containing true displacement.',math:String.raw`13y=24(2.8)-1.5=65.7,\qquad y=5.054\ \mathrm{mm}`},
       ],
       check:'At this displacement the sensor reports about 2.727 V, leaving a positive command that supports both displacement and load.',
@@ -48,6 +49,7 @@ export default {
       hint:'For zero command, the controller opposes the measured output. Write the total plant input including d.',
       solution:[
         {text:'At this reference the controller gives u = −4(0.25)y. The disturbance is added to u.',math:String.raw`y=P(s)[d-4(0.25)y],\qquad y/d=5/(s+7)`},
+        {text:'Multiply through by the plant denominator. The new term on the left comes from feeding back the output. The disturbance never passes through the controller gain on its way into the actuator.',math:String.raw`(s+2)y=5d-5y`},
         {text:'The closed-loop pole is −7, so use the DC gain for a constant input.',math:String.raw`y_\infty=3(5/7)=2.14286`},
       ],
       check:'The resulting positive output creates a negative control action. The net plant input remains positive and smaller than d.',
@@ -176,6 +178,7 @@ export default {
       ],
       hint:'Form E = R/(1 + L) and take the final value for the stated stable tracking problem.',
       solution:[
+        {text:'The comparator sees the reference minus the plant response. Close that loop before taking a final value. The ramp contributes two powers of s in the denominator.',math:String.raw`E=R-LE,\quad sE(s)=\frac{0.30}{s+sL(s)}`},
         {text:'The low-frequency velocity constant is finite and nonzero.',math:String.raw`K_v=\lim_{s\to0}sL(s)=12(3)/(2\cdot6)=3\ \mathrm{s^{-1}}`},
         {text:'With R = 0.30/s² the remaining error equals slope divided by Kv.',math:String.raw`e_\infty=0.30/3=0.100\ \mathrm m`},
       ],

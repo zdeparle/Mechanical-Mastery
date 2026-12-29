@@ -161,6 +161,7 @@ export default {
       ],
       hint:'For a moving source the wavelength changes in front and behind. Divide the two observed frequencies to remove the unknown source frequency.',
       solution:[
+        {text:'During one emission period each crest advances by c/f₀ while the source advances by u/f₀. The spacing shrinks ahead and grows behind. The stationary microphone sees each spacing pass at sound speed c.',math:String.raw`\lambda_{\rm ahead}=\frac{c-u}{f_0},\qquad\lambda_{\rm behind}=\frac{c+u}{f_0},\quad f_{\rm heard}=\frac c\lambda`},
         {text:'Let u denote the source speed and c the sound speed. The received frequencies have opposite signs of u in the denominators.',math:String.raw`\frac{720}{600}=\frac{f_0c/(c-u)}{f_0c/(c+u)}=\frac{c+u}{c-u}`},
         {text:'Solve for the speed in terms of the sum and difference of the measurements.',math:String.raw`u=c\frac{720-600}{720+600}=330\frac{120}{1320}=30\,\mathrm{m/s}`},
       ],
@@ -322,6 +323,7 @@ export default {
       solution:[
         {text:'Differentiate the potential. The stationary point ahead has negative curvature, so it is the barrier.',math:String.raw`U'=6x-3x^2,\qquad U''(2)=-6,\qquad U(2)-U(1)=4-2=2\ \mathrm J`},
         {text:'The threshold orbit has zero limiting speed at the top. Energy conservation gives the critical launch speed.',math:String.raw`v_c=\sqrt{2[U(2)-U(1)]/m}=\sqrt{8}\ \mathrm{m/s}`},
+        {text:'Write x = 2 − h close to the maximum. The energy gap shrinks quadratically, so at the threshold the speed falls in proportion to h. Traversing the last distance would require an unbounded time.',math:String.raw`U(2)-U(2-h)=3h^2-h^3,\qquad \int_{0}^{\epsilon}\frac{dh}{h}=\infty`},
         {text:'At equality the bead approaches the peak asymptotically. A faster launch leaves positive kinetic energy at the crest.'},
       ],
       check:'The launch energy is 2 J of potential plus 2 J of kinetic energy. A slower launch has a turning point before the crest.',

@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'For 10, 12 and 14 mm pins, compare shear (76.39, 53.05, 38.98), bearing (150, 125, 107.14), net tension (76.14, 84.75, 95.54) and shear-out (58.37, 63.29, 69.12) in MPa.',
+      'Only 12 mm passes. In that same order, limiting loads are 12.441, 12.480, 12.744 and 12.893 kN. Pin shear allows about 3.67% more load.',
+      'Relate the larger hole to the loss of tongue material. Identify omitted pin bending and local hole stress concentration.',
+    ],
+    excerpt: 'The 14 mm pin has the lowest average shear, so I selected it.',
+    diagnosis: 'Increasing pin diameter reduces steel remaining in the tongue. A nominal pin-only comparison misses both plate failures.',
+    revision: 'Use the 14.3 mm hole in the net-width and edge calculations. At 12 kN both 95.54 MPa net tension and 69.12 MPa shear-out exceed their respective limits.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'The 8 kN point gives specimen stiffness 320,000 N/mm, E = 200 GPa and ν = 0.300. Using the crosshead gives only 76.92 GPa.',
+      'Movement outside the gauge is 0.020, 0.040 and 0.060 mm. Each pair supports 0.005 mm/kN of added compliance.',
+      'With the assumed elastic unloading slope, residual gauge strain is 0.125%. Loading supplies 0.850 J and unloading returns 0.225 J. The last loading slope alone cannot establish permanent set or explain the missing 0.625 J.',
+    ],
+    excerpt: 'The frame correction worked at 8 kN. I subtracted the same 0.040 mm at 12 kN.',
+    diagnosis: 'A constant compliance means additional motion per unit load stays constant. Its displacement changes with load.',
+    revision: 'At 12 kN subtract 0.060 mm from 0.160 mm. The result agrees with the 0.100 mm extensometer reading.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'Free growth 0.192 + 0.414 = 0.606 mm and compliance 0.0385714 mm/kN put first contact at 0.250/0.606 of full heating.',
+      'At full heating the common 9.230 kN compression gives −46.15 and −30.77 MPa. The interface moves +0.09970 mm. Adding aluminum growth of 0.15030 mm closes the gap.',
+      'Steel limits compression to 9 kN. The required actual gap is at least 0.258857… mm, so choose 0.29 mm nominal. Even 0.32 mm closes, and the next smaller nominal permits overload.',
+    ],
+    excerpt: 'I accepted a 0.26 mm nominal gap because it exceeds the required minimum.',
+    diagnosis: 'The minimum applies to the actual assembly. A negative gap deviation increases restraint and compressive load.',
+    revision: 'Add 0.030 mm to the minimum before rounding up. With 0.29 mm specified, the tightest gap is 0.260 mm and compression stays near 8.970 kN.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'Write outer movements d ± 500θ and central extension d + 0.020 mm. Before loading each outer force is −0.5714 kN and the middle +1.1429 kN.',
+      'At +100 mm, d = 0.12286 mm and θ = 0.000072 rad with the right end lower. Forces 8.6857, 11.4286 and 15.8857 kN meet limits, sum to 36 kN and supply 3600 kN·mm.',
+      'The end force limit gives |a| ≤ 6500/63 mm. Tension-only links cannot provide the unloaded compression. Check slack before using the same compatibility equations.',
+    ],
+    excerpt: 'The spreader is rigid, so all attachment points move down by the same amount.',
+    diagnosis: 'A rigid bar may rotate. Equal displacements would force equal outer reactions and leave the eccentric moment unbalanced.',
+    revision: 'Let the right attachment descend farther. A 7.2 kN outer-force difference across the two 500 mm arms balances the applied moment at +100 mm.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'In listed order, J ≈ 32572, 38430 and 50038 mm⁴. Pair stresses 40.53, 37.21 and 30.78 MPa with lags 1.861°, 1.577° and 1.211° and masses 2.646, 1.930 and 2.114 kg.',
+      'The 28/18 tube alone qualifies. Lag limits torque to about 118.1 N·m while shear alone permits 150.1 N·m.',
+      'Adding 0.15° at design torque raises its lag to 1.361°. No listed option then qualifies. Check local stresses at a coupling shoulder separately.',
+    ],
+    excerpt: 'Every shaft stays below 42 MPa, so I picked the 1.930 kg tube.',
+    diagnosis: 'The load must also stay within the angular lag budget. Elastic twist can exceed the requirement at acceptable stress.',
+    revision: 'Compute TL/(GJ) in radians before converting to degrees. The lighter tube’s 1.577° already exceeds the total allowance with rigid couplings.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Weight the layer centroids by EA to place the neutral axis 12.5 mm above the bottom. Rigidity 2.275 × 10⁹ N·mm² gives curvature 5.714 × 10⁻⁵ mm⁻¹.',
+      'Bottom to top, record +50, +10, +30 and −90 MPa. Both layers pass, with the upper limiting moment to about 137.2 N·m.',
+      'With slip use only centroidal contributions, giving 7.00 × 10⁸ N·mm² and 1.857 × 10⁻⁴ mm⁻¹. The axial force couple between layers disappears.',
+    ],
+    excerpt: 'Perfect bonding means the axial stresses agree where the layers meet.',
+    diagnosis: 'Bonding enforces the same longitudinal strain at the interface. Multiplying that strain by unequal moduli gives different stresses.',
+    revision: 'At the interface both materials are 2.5 mm below the neutral axis. The upper modulus is three times the lower, so +10 MPa becomes +30 MPa across the bond.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The parallel-axis terms give I ≈ 2.867 × 10⁶ mm⁴. The seam and neutral-axis first moments are 27,000 and 35,000 mm³.',
+      'A single seam transfers 84.77 N/mm. Dividing by the web thickness gives 8.48 MPa at the seam and 10.99 MPa at mid-depth using its larger Q.',
+      'Two rows permit about 47.19 mm pitch. Select 45 mm for 1.907 kN each. One row would carry 3.815 kN there. Even 35 mm fails, and slip could change composite action.',
+    ],
+    excerpt: 'There are four rows on the beam, so each connector carries one quarter of the seam load per pitch.',
+    diagnosis: 'The opposite flange has a separate shear transfer. Its connectors cannot carry a share of the force entering this flange.',
+    revision: 'Isolate one flange over 45 mm. Its 84.77 × 45 N transfer is shared by two connectors, giving about 1.907 kN per connector.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Integrate moments 800x and 400(1.2 − x) N·m using zero end deflections. At x = 0.40 m both displacement branches give −1.3653 mm and both slopes −0.0017067 rad.',
+      'The slope vanishes near x = 0.5468 m, where sag reaches 1.4864 mm. A probe under the force misses the 1.45 mm violation.',
+      'Scaling the peak by inverse rigidity requires about 25,627.36 N·m². Choose at least 25,628 in whole units. Measure both support elevations independently to check settlement.',
+    ],
+    excerpt: 'The bending moment peaks under the force, so that is where I measured maximum sag.',
+    diagnosis: 'Moment controls curvature. The deflection curve can keep descending after its curvature reaches a maximum.',
+    revision: 'Check slope at the load. It is still negative. Follow the right branch until its slope vanishes before comparing sag with the limit.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'The load diagram and unit-tip diagram give 30 mm free travel and 0.066667 mm/N flexibility. First touch occurs at 120 N/m.',
+      'An upward 240 N reaction gives 30 − 16 = 14 mm of beam travel and 6 + 8 = 14 mm at the spring. The clamp supplies 960 N upward and +720 N·m counterclockwise.',
+      'To hold 12 mm of drop, 270 N must develop over 6 mm of compression. The minimum is 45 N/mm. Stiffness has no effect before closure.',
+    ],
+    excerpt: 'I multiplied the spring rate by the full 14 mm of beam travel.',
+    diagnosis: 'The spring does not compress while the beam crosses the clearance. Only the travel beyond first touch stores spring energy.',
+    revision: 'Subtract 6 mm first. The resulting 8 mm compression at 30 N/mm gives 240 N, consistent with the beam flexibility.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'For normals at 0°, 10° and 45°, list (normal, shear) pairs (110, 40), (121.87, 27.33) and (120, −30) MPa. Only 10° passes both.',
+      'The major principal normal at 26.565° removes shear but raises tension to 130 MPa, above 125 MPa.',
+      'Over 8° to 12° show that normal stress increases and positive shear decreases. Peak normal stress 123.68 MPa passes. Peak shear 30.18 MPa at 8° fails.',
+    ],
+    excerpt: 'I checked 12° because that moves toward maximum tension. The entire installation range passes.',
+    diagnosis: 'The two demands reach their maxima at different ends. Approaching the principal normal reduces the shear magnitude here.',
+    revision: 'Use 12° for tension and 8° for shear. The latter exceeds 28 MPa despite the acceptable nominal angle.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Removing 120 microstrain from each grid leaves 500, 600 and −100. Engineering shear is +800 microstrain. Principal mechanical strains are 700 and −300 with major angle 26.565°.',
+      'Using plane stress, find σₓ = 103.30, σᵧ = 10.99 and τₓᵧ = 61.54 MPa. The −45° grid should read −80 microstrain total.',
+      'The ±24 microstrain common correction shifts each normal stress by up to 6.86 MPa. Shear, principal direction and spacing stay fixed.',
+    ],
+    excerpt: 'I subtracted the thermal strain from the two axial grids and left the diagonal grid unchanged.',
+    diagnosis: 'A grid at 45° still measures normal extension. Isotropic thermal expansion contributes equally in every direction.',
+    revision: 'Correct all three readings before forming 2ε₄₅ − ε₀ − ε₉₀. The common thermal term then cancels, as it must for pure shear.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Use A = 400π mm² and I = 2 × 10⁶π mm⁴. Pressure gives 60 MPa hoop and 30 MPa axial tension. Compression and bending leave 0 MPa axial at top and +40 MPa at bottom.',
+      'With 20 MPa shear the top principal pair is 66.06 and −6.06 MPa, the bottom pair 72.36 and 27.64 MPa. The larger tension occurs below.',
+      'External thrust ties remove 30 MPa axial at each point. Recompute principal stresses using −30 and +10 MPa axial with unchanged hoop and torsional terms.',
+    ],
+    excerpt: 'Once the ties carry the thrust, I removed both pressure stresses.',
+    diagnosis: 'The ties balance the end load. They do not balance the pressure opening a longitudinal cut through the cylindrical wall.',
+    revision: 'Keep 60 MPa hoop tension. At the top the revised principal pair becomes 15 ± √2425 MPa and at the bottom 35 ± √1025 MPa.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Both 200 and 220 MPa peaks stay below nominal yield. With initial amplitude 60 MPa and mean 140 MPa, Goodman utilization rises from 0.9467 to 1.0413.',
+      'At 2.0 mm the two intensities are 17.76 and 19.53 MPa√m. At 2.3 mm they are 19.04 and 20.945 MPa√m. Only the latter revised-load case exceeds 20.',
+      'Distinguish the smooth-coupon screen from fracture and growth of a confirmed flaw. Obtain flaw size, geometry, environment-specific growth data and cycle history for a life estimate.',
+    ],
+    excerpt: 'The original tie passes Goodman. That establishes the specified number of cycles even if the indication is a crack.',
+    diagnosis: 'The supplied fatigue strength belongs to uncracked coupons. A crack can propagate below the intensity associated with immediate fracture.',
+    revision: 'State the original smooth-tie result separately. For a confirmed crack compare peak intensity with toughness, then model growth before making any cycle-life claim.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'The area gives 12.5 MPa axial compression. Inertias 4320 and 27000 mm⁴ give formal Euler loads 5.922 and 37.01 kN. The first corresponds to 16.45 MPa, below the proportional limit.',
+      'Amplification raises the 1 mm bow to about 4.165 mm. Peak compression is only 38.53 MPa, yet the 3 mm alignment limit fails.',
+      'A straight braced member admits the second weak mode at 23.69 kN before the strong mode. Record installed shape, engagement and brace preload before analyzing the bowed member.',
+    ],
+    excerpt: 'I replaced the length by 600 mm in the old bow formula after adding the brace.',
+    diagnosis: 'The old sine shape has its maximum precisely where the ideal brace requires zero displacement. Its initial imperfection cannot be carried into the new boundary condition unchanged.',
+    revision: 'Use half-length scaling for the straight-member critical mode. For the measured member, first establish how installation changed the midpoint offset and introduced any reaction.',
+  },
+]

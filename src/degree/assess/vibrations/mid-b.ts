@@ -31,6 +31,7 @@ export default {
       ],
       hint:'Construct the sine coefficient from zero initial velocity. Then look for the first quadrant in which the two terms can cancel.',
       solution:[
+        {text:'The cosine coefficient must equal the initial 12 mm. Even at a displacement extremum the exponentially decaying factor has a slope. A nonzero sine coefficient is needed to cancel it and leave zero initial velocity.',math:String.raw`x=e^{-3t}(12\cos4t+B\sin4t),\qquad\dot x(0)=-3(12)+4B=0`},
         {text:'The general response is an exponential multiplying sine and cosine. The derivative at zero fixes the sine term.',math:String.raw`x=e^{-3t}[12\cos(4t)+9\sin(4t)]\ \mathrm{mm}`},
         {text:'The first positive root has 4t in quadrant two.',math:String.raw`\tan(4t)=-4/3,\quad t=[\pi-\arctan(4/3)]/4=0.55357\ \mathrm s`},
       ],
@@ -80,6 +81,7 @@ export default {
       hint:'Square the inequality at r = 1 and isolate the term involving 1/ζ².',
       solution:[
         {text:'At the natural frequency the denominator is 2ζ.',math:String.raw`T^2=1+1/(4\zeta^2)\le9`},
+        {text:'Squaring the positive amplitude ratio leaves a unit term and a damping-dependent term. The bound allows at most eight for the second term. Multiplication by the positive squared damping ratio preserves the inequality.',math:String.raw`\frac{1}{4\zeta^2}\le8\quad\Longrightarrow\quad \zeta^2\ge1/32`},
         {text:'For positive damping this imposes a lower bound.',math:String.raw`\zeta_{\min}=1/\sqrt{32}=0.17678`},
       ],
       check:'This single-frequency condition does not establish the maximum over a complete frequency sweep.',

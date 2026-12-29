@@ -16,6 +16,7 @@ export default {
       hint:'Differentiate before substituting the pressure. The constant C drops out of the relative sensitivity.',
       solution:[
         {text:'The derivative of the square root contributes half the reciprocal square root.',math:String.raw`\kappa_p=\left|\frac{p}{C\sqrt{p-475}}\frac{C}{2\sqrt{p-475}}\right|`},
+        {text:'A 0.01% change in the upstream pressure alone changes the drop by 0.048 kPa, or 0.96%. Taking the square root halves this relative change to first order.',math:String.raw`\frac{dv}{v}=\frac{dp}{2(p-475)}=\frac{p}{2(p-475)}\frac{dp}{p}`},
         {text:'At the nominal point the pressure difference is only 5 kPa.',math:String.raw`\kappa_p=480/(2\cdot5)=48`},
       ],
       check:'A 0.01% perturbation of upstream pressure produces roughly 0.48% change in speed locally. If that perturbation approaches the 5 kPa gap, a linear estimate becomes unreliable.',
@@ -65,6 +66,7 @@ export default {
       hint:'Bound the next step by the observed difference times the contraction constant. Sum the tail starting there.',
       solution:[
         {text:'If the current step is 0.018 mm, the next is at most 0.0126 mm.',math:String.raw`|x_{n+1}-x_n|\le0.70(0.018)`},
+        {text:'The 0.018 mm step has already been taken. Starting from its newer endpoint, bound the remaining distance by the sum of future steps. Each is at most 70% of the previous one.',math:String.raw`|x_*-x_n|\le 0.0126+0.00882+\cdots\quad(\mathrm{mm})`},
         {text:'The distance remaining is bounded by an infinite geometric series.',math:String.raw`|x_*-x_n|\le\sum_{j=1}^{\infty}0.018(0.70)^j=\frac{0.0126}{1-0.70}=0.042\ \mathrm{mm}`},
       ],
       check:'The bound becomes sharp for a positive affine contraction with multiplier 0.70 and steps all in the same direction.',
@@ -80,6 +82,7 @@ export default {
       ],
       hint:'Evaluate the residual vector and solve the two linearized equations for the correction. Even a zero residual row constrains that correction.',
       solution:[
+        {text:'Use one row per residual and one column per unknown. The Newton correction cancels the present residual to first order. Both derivatives must be evaluated at the same original point.',math:String.raw`J=\begin{bmatrix}2x&1\\1&2y\end{bmatrix},\quad F(x+\Delta x,y+\Delta y)\approx F+J\Delta`},
         {text:'The current residual is (−1, 0). The Newton system uses its negative.',math:String.raw`\begin{bmatrix}2&1\\1&4\end{bmatrix}\begin{bmatrix}\Delta x\\\Delta y\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}`},
         {text:'The second equation gives Δx = −4Δy. Substitution gives both updates.',math:String.raw`\Delta x=4/7,\quad\Delta y=-1/7,\quad x_{\rm new}=11/7`},
         {text:'Verify both residuals at the updated point.',program:{source:'x, y = 1 + 4/7, 2 - 1/7\nprint(round(x*x + y - 4, 6), round(x + y*y - 5, 6))',output:'0.326531 0.020408',explain:'The residual vector shrank but has not vanished. One full Newton step solves only the linearized system.'}},
@@ -115,6 +118,7 @@ export default {
       hint:'Solve for the interior second derivative. On a cubic segment, midpoint value equals the chord midpoint less h² times the sum of endpoint second derivatives divided by 16.',
       solution:[
         {text:'The outside second derivatives vanish. The interval lengths are one and two.',math:String.raw`6M_1=6(1/2-2)=-9,\quad M_1=-1.5`},
+        {text:'For a cubic, expand about the interval midpoint. Averaging its two endpoint values cancels the odd terms. The midpoint curvature equals the mean endpoint curvature because the second derivative is linear.',math:String.raw`\frac{y_L+y_R}{2}=S_{\rm mid}+\frac{h^2}{8}S''_{\rm mid},\qquad S''_{\rm mid}=\frac{M_L+M_R}{2}`},
         {text:'Evaluate the midpoint identity on the second interval, which has length two.',math:String.raw`S(2)=\frac{2+3}{2}-\frac{2^2}{16}(-1.5+0)=2.875`},
       ],
       check:'On 1 ≤ x ≤ 3 the cubic is 2 + 1.5t − 0.75t² + 0.125t³ with t = x − 1. It recovers both endpoint values and the required second derivatives.',

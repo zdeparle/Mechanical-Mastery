@@ -19,7 +19,7 @@ function verify(title:string,steps:Step[]){
   return examples
 }
 
-let count=0
+let count=0,archived=0
 for(const row of weeks){
   const {sections,worked,practice,assignment}=await row.read()
   const groups=[...sections.map(r=>r.steps),...worked.map(r=>r.steps),...practice.map(r=>r.solution),assignment.review]
@@ -33,6 +33,8 @@ for(const row of investigations){
 }
 for(const paper of papers){
   const {questions}=await paper.read()
-  count+=verify(paper.title,questions.flatMap(q=>q.task.solution))
+  const n=verify(paper.title,questions.flatMap(q=>q.task.solution))
+  if(paper.current)count+=n
+  else archived+=n
 }
-console.log('Verified',count,'printed results in Python 3.')
+console.log('Verified',count+archived,'printed results in Python 3.',count,'current and',archived,'from previous exams.')

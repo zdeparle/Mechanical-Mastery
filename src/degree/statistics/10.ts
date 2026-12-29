@@ -66,7 +66,7 @@ print(expected, sum(expected))`,
       title: 'Interpret discrepancies without overstating evidence',
       steps: [
         {
-          text: 'A signed Pearson residual (O − E)/√E reveals the direction of a cell’s mismatch. Its square is the cell contribution. Residuals from fitted tables are dependent. The largest one is a useful diagnostic, not an independently confirmed discovery.',
+          text: 'A signed Pearson residual (O − E)/√E reveals the direction of a cell’s mismatch. Its square is the cell contribution. Residuals from fitted tables are dependent. Look for the largest absolute residual. Its square contributes most to the total, and its sign tells which way the cell missed. Selecting that cell after inspecting the table makes it a lead for further study.',
         },
         {
           text: 'Report conditional rates alongside the test. A dimensionless association measure for an ordinary table with both dimensions at least two is Cramér’s V. It has no sign, so use the actual rates to describe direction.',
@@ -118,7 +118,7 @@ print(expected, sum(expected))`,
         'Four of eight items were assigned uniformly to group A. Exactly two items would fail regardless of group under the sharp no-effect model. Both failures landed in A. For a predeclared excess-in-A alternative, calculate the exact upper-tail probability.',
       steps: [
         {
-          text: 'Condition on the two failed items. There are 28 equally likely unordered pairs of failure positions among the eight positions, six of which place both failures in the four A positions.',
+          text: 'Under the sharp null the two failed items stay fixed as assignment varies. Among the 70 equally likely four-item groups A, 15 include both failures because the two remaining positions can be filled from six items. This gives the same result as counting positions instead. There are 28 equally likely unordered pairs of failure positions among the eight positions, six of which place both failures in the four A positions.',
         },
         {
           text: 'Two is the largest possible count in A, so the upper tail consists of that event alone. Its probability is 6/28 ≈ 0.2143.',
@@ -253,7 +253,7 @@ print(expected, sum(expected))`,
         text: 'Observed reject rates are 5%, 20% and 8%. The pooled rate is 30/300 = 10%. Expected pairs are (12, 108), (8, 72) and (10, 90).',
       },
       {
-        text: 'Row contributions are about 3.333, 8.889 and 0.444. Their sum is 12.667 with two degrees of freedom. The p-value is about 0.00178, so reject equality. V = √(12.667/300) ≈ 0.205. Station B’s reject cell contributes 8 by itself.',
+        text: 'Row contributions are about 3.333, 8.889 and 0.444. Their sum is 12.667 with two degrees of freedom. The p-value is about 0.00178, so reject equality. V = √(12.667/300) ≈ 0.205. Station B’s reject cell contributes (16 − 8)²/8 = 8 by itself. Its corresponding pass cell has an equally large absolute deviation but contributes only 8²/72 ≈ 0.889 because the expected count is much larger.',
       },
       {
         text: 'Station B has the highest observed rate. This result does not isolate a station effect if geometry or material differs by station. A follow-up could randomly distribute comparable assemblies to stations within material batches and blind the inspection to station identity.',

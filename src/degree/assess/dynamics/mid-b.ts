@@ -31,6 +31,7 @@ export default {
       hint:'Project gravity onto the supplied inward normal. The guide reaction also points inward on the inside surface.',
       solution:[
         {text:'The normal component of weight is positive in the chosen direction.',math:String.raw`\mathbf W\cdot\hat n=(-5\cdot9.80)(-0.6)=29.4\ \mathrm N`},
+        {text:'Take inward as positive. At this pose the track can push inward, and weight already supplies most of the required 32 N. The drive contributes only along the tangent.',math:String.raw`N+\mathbf W\cdot\hat n=mv^2/R,\qquad N\ge0`},
         {text:'The net inward force supplies curvature acceleration.',math:String.raw`N=m v^2/R-\mathbf W\cdot\hat n=5(4^2)/2.5-29.4=2.60\ \mathrm N`},
       ],
       check:'The positive result is compatible with one-sided contact. A small drop in speed could bring the required reaction to zero.',
@@ -110,6 +111,7 @@ export default {
       ],
       hint:'Resolve the transport equation along x at the stated instant. The angular-acceleration and Coriolis terms use y position and y relative velocity respectively.',
       solution:[
+        {text:'Differentiate position in the rotating basis twice. Rotation acts once on the changing relative velocity and once on the transport velocity through the changing position. These two contributions give the factor of two.',math:String.raw`\mathbf a=\mathbf a_r+\boldsymbol\alpha\times\mathbf r+\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)+2\boldsymbol\omega\times\mathbf v_r`},
         {text:'At fixed origin the x components of the transport terms are −αy, −ω²x and −2ωvᵣᵧ.',math:String.raw`a_x=a_{r,x}-(-3)(0.20)-2^2(0.40)-2(2)(-0.60)=a_{r,x}+1.40`},
         {text:'Subtract the moving-frame contributions from the measured inertial value.',math:String.raw`a_{r,x}=0.70-1.40=-0.700\ \mathrm{m/s^2}`},
       ],
@@ -189,6 +191,7 @@ export default {
       ],
       hint:'Write m v dv/dx = −(4 + 2v). Change the integration variable from distance to speed and separate the rational integrand.',
       solution:[
+        {text:'Use position instead of time as the independent variable while the slider is moving forward. The speed decreases, so the negative resistance gives positive travel as v drops from 6 to 2.',math:String.raw`8\dot v=8v\frac{dv}{dx}=-(4+2v),\qquad dx=-\frac{8v}{4+2v}\,dv`},
         {text:'Reverse the speed limits when removing the minus sign. Split the fraction into a constant and a reciprocal.',math:String.raw`x=\int_2^6\frac{8v}{4+2v}\,dv=4\int_2^6\left(1-\frac{2}{v+2}\right)\,dv`},
         {text:'Integrate over the speed interval. The logarithm takes a dimensionless ratio.',math:String.raw`x=4[4-2\ln(8/4)]=16-8\ln2=10.455\ \mathrm m`},
       ],

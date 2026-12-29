@@ -102,7 +102,7 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A synthetic two-channel alarm has a shared power interruption probability of 0.03 over a mission. Given no interruption, channel miss probabilities are 0.10 and 0.20, independently. Either working channel suffices. Find total probability that no channel can supply an alarm, as a percentage.',
+      prompt:'A synthetic two-channel alarm has a shared power interruption probability of 0.03 over a mission. An interruption disables both channels for the mission. Given no interruption, channel miss probabilities are 0.10 and 0.20, independently. Either working channel suffices. Find total probability that no channel can supply an alarm, as a percentage.',
       label:'Mission failure probability', unit:'%', value:4.94, abs:0.005,
       slips:[
         {value:2,feedback:'This is the conditional probability of both independent misses when power remains available. Include the shared event.'},
@@ -110,6 +110,7 @@ export default {
       ],
       hint:'Partition the sample space into the shared interruption and its complement before using channel independence.',
       solution:[
+        {text:'Partition missions by the shared power condition. The conditional miss probabilities describe only powered missions. Treating the two complete channel outcomes as independent would miss their common cause.',math:String.raw`P(F)=P(\text{outage})+P(\text{powered})P(F\mid\text{powered})`},
         {text:'With power the joint miss probability is 0.10 × 0.20 = 0.02.',math:String.raw`P(F)=0.03+(1-0.03)(0.02)`},
         {text:'The total is 0.0494, or 4.94%.'},
       ],
@@ -143,6 +144,7 @@ export default {
       hint:'Apply the trial count after the stated tie rule and include all outcomes at least as favorable.',
       solution:[
         {text:'For ten fair signs there are 1024 equally likely sequences.',math:String.raw`P(X\ge9)=\frac{\binom{10}{9}+\binom{10}{10}}{2^{10}}`},
+        {text:'A one-sided tail includes the observed nine favorable signs and the more extreme possibility of all ten. With nine favorable signs there are ten places for the single unfavorable sign. With all ten there is only one arrangement.',math:String.raw`\binom{10}{9}=10,\qquad\binom{10}{10}=1`},
         {text:'Convert the count of eleven qualifying sequences to percent.',math:String.raw`100(11/1024)=1.0742\%`},
       ],
       check:'This tail addresses a directional paired change under the null model. It is not a posterior probability of the hypothesized mechanism.',
@@ -261,7 +263,7 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'During one tensile cycle of a simulated coupon the stress ratio R = σ_min/σ_max is 0.25. The geometry and crack length are constant within the cycle, and the opening intensity varies linearly with tensile stress. A range ΔK = 12 MPa·√m is reported. Find the maximum intensity.',
+      prompt:'During one tensile cycle of a simulated coupon the stress ratio R = σ_min/σ_max is 0.25. The geometry and crack length are constant within the cycle, and the opening intensity is proportional to tensile stress. A range ΔK = 12 MPa·√m is reported. Find the maximum intensity.',
       label:'Peak intensity', unit:'MPa·√m', value:16, abs:0.005,
       slips:[
         {value:12,feedback:'The minimum intensity is positive. The range falls below the maximum.'},
@@ -269,6 +271,7 @@ export default {
       ],
       hint:'Relate the minimum to the peak first, then subtract to obtain the range.',
       solution:[
+        {text:'Use the same positive multiplier for both stresses because neither geometry nor crack size changes during this cycle. That multiplier cancels in the ratio, even though its numerical value is unknown.',math:String.raw`K_{\max}=C\sigma_{\max},\quad K_{\min}=C\sigma_{\min},\qquad K_{\min}/K_{\max}=R`},
         {text:'At fixed geometry the intensity ratio equals the stress ratio.',math:String.raw`K_{\min}=0.25 K_{\max},\qquad \Delta K=(1-0.25)K_{\max}`},
         {text:'Use the supplied range.',math:String.raw`K_{\max}=12/0.75=16\ \mathrm{MPa}\sqrt{\mathrm m}`},
       ],
@@ -302,6 +305,7 @@ export default {
       hint:'Apply the conditional survival ratio before simplifying the two exponential terms.',
       solution:[
         {text:'Reaching 900 h implies having reached 500 h.',math:String.raw`P(T>900\mid T>500)=S(900)/S(500)`},
+        {text:'The two survival probabilities refer to ages measured from the original start. Their ratio restricts the population to devices still running after 500 h. Replacing both ages by the extra 400 h would describe an unaged device.',math:String.raw`\frac{S(900)}{S(500)}=\frac{\exp[-(900/1000)^2]}{\exp[-(500/1000)^2]}`},
         {text:'Subtract the exponents of the two survival terms.',math:String.raw`100e^{-0.9^2+0.5^2}=100e^{-0.56}=57.121\%`},
       ],
       check:'A fresh unit’s 400 h survival would be larger. Increasing hazard makes the current age relevant.',

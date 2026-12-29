@@ -1,3 +1,5 @@
+import {recallSets} from './returns'
+import {writing} from './assignments'
 import {readiness} from './readiness'
 import {weeks} from './editions'
 import {investigations} from './investigations'
@@ -16,6 +18,10 @@ export function courseInventory(){
     courseExamples:weeks.reduce((n,row)=>n+row.examples,0),
     subjectsWithChecks:readiness.length,entrySkills:readiness.reduce((n,r)=>n+r.skills.length,0),
     entryQuestions:readiness.reduce((n,r)=>n+2*r.skills.length,0),
+    subjectsWithGuides:writing.length,assignmentGuides:writing.reduce((n,r)=>n+r.items.length,0),
+    evidencePoints:writing.reduce((n,r)=>n+r.items.reduce((k,t)=>k+t.size,0),0),
+    reviewSubjects:recallSets.length,reviewWeeks:recallSets.reduce((n,r)=>n+r.items.length,0),
+    reviewQuestions:recallSets.reduce((n,r)=>n+2*r.items.length,0),
     stagedInvestigations:investigations.filter(r=>r.trials>0).length,
     comparisonTrials:investigations.reduce((n,r)=>n+r.trials,0),reservedReadings:investigations.reduce((n,r)=>n+r.reserved,0),
     courseInvestigations:investigations.length,investigationSubjects:new Set(investigations.map(r=>r.course)).size,

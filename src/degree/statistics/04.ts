@@ -31,7 +31,7 @@ export default {
           math: String.raw`E[X]=\int x f(x)\,dx,\qquad \operatorname{Var}(X)=\int x^2f(x)\,dx-(E[X])^2`,
         },
         {
-          text: 'For a monotone increasing transformation Y = g(X), write P(Y ≤ y) as P(X ≤ g⁻¹(y)) within the transformed support and differentiate. The density gains a factor equal to the absolute derivative of the inverse. For a decreasing map the inequality reverses before differentiation.',
+          text: 'For Y = g(X) with a strictly increasing map, write P(Y ≤ y) as P(X ≤ g⁻¹(y)) within the transformed support. Differentiate where the inverse is smooth. A flat interval carrying positive probability can put a point mass at one output value, so this change of variables needs care when the map is not one-to-one. The density gains a factor equal to the absolute derivative of the inverse. For a decreasing map the inequality reverses before differentiation.',
         },
       ],
     },
@@ -61,11 +61,11 @@ export default {
           math: String.raw`S(t)=1-F(t),\qquad h(t)=\frac{f(t)}{S(t)},\qquad P(T>t+u\mid T>t)=\frac{S(t+u)}{S(t)}`,
         },
         {
-          text: 'Constant hazard λ produces S(t) = exp(−λt) and mean lifetime 1/λ. The conditional survival over an additional u depends only on u. A two-parameter Weibull model lets the hazard change with age through its positive shape β and time scale η.',
+          text: 'Since S′(t) = −f(t), the hazard is the negative slope of log S(t). For constant λ > 0 and S(0) = 1, integrating this slope gives S(t) = exp(−λt). Integrating S over positive time then gives mean lifetime 1/λ. The conditional survival over an additional u depends only on u. A two-parameter Weibull model lets the hazard change with age through its positive shape β and time scale η.',
           math: String.raw`S(t)=e^{-(t/\eta)^\beta},\qquad h(t)=\frac{\beta}{\eta}(t/\eta)^{\beta-1}`,
         },
         {
-          text: 'For positive age the hazard increases when β > 1, is constant at β = 1 and decreases for β < 1. At age η the survival equals exp(−1) for any shape. That age is generally neither the mean nor the median.',
+          text: 'For positive age the hazard increases when β > 1, is constant at β = 1 and decreases for β < 1. At age η the survival equals exp(−1) for any shape. Comparing shapes at equal η matches that one survival level. It need not match average lifetimes. That age is generally neither the mean nor the median.',
         },
         {
           text: 'Predict the chance of surviving one additional unit of time starting at age two. Compare a constant hazard with an increasing one at a common scale of four time units.',

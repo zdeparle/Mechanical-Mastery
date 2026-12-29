@@ -47,7 +47,7 @@ export default {
         [t('The β mass is 0.315 × 5.20 = 1.638 g and the α mass is 0.685 × 7.60 = 5.206 g. Their solute masses must be added before normalization.',String.raw`100\frac{0.24(1.638)+0.04(5.206)}{1.638+5.206}=8.787\%`)],
         'The implied mass fraction of β is below its volume fraction, so the composition lies below a direct area-weighted average.'),
       decide('How should the review treat this second lot?',[
-        ['Use the declared chemistry because equilibrium fixes the phase content uniquely.','That unique prediction conflicts with a second datum also assumed exact.'],
+        ['Adopt the composition printed on the lot certificate.','That unique prediction conflicts with a second datum also assumed exact.'],
         ['Average the two implied compositions.','Averaging conceals the inconsistency and supplies no explanation for it.'],
         ['Resolve the discrepancy before applying the original recommendation.','No single equilibrium composition under the stated assumptions satisfies both records.']
       ],2,'Ask whether the two records could describe the same specimen under the stated density and sampling assumptions.',

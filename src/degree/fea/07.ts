@@ -15,7 +15,7 @@ export default {
     {title:'Select the out-of-plane idealization',steps:[
         {text:'A thin plate with free faces and in-plane loading can often be approximated by zero out-of-plane stress away from local constraints. Thickness is free to change through Poisson strain. The isotropic plane stress law relates the in-plane vectors by the following matrix.',math:String.raw`D_{\rm ps}=\frac{E}{1-\nu^2}\begin{bmatrix}1&\nu&0\\\nu&1&0\\0&0&(1-\nu)/2\end{bmatrix}`},
         {text:'Plane strain models a long uniform region where out-of-plane strain and both associated shear strains can be taken as zero. Establish whether axial motion is actually restrained. A long body free to extend uniformly may require generalized plane strain.',math:String.raw`D_{\rm pe}=\frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix}1-\nu&\nu&0\\\nu&1-\nu&0\\0&0&(1-2\nu)/2\end{bmatrix}`},
-        {text:'For isotropic linear plane strain without initial strains, recover σ_z = ν(σₓ + σᵧ). Include it when computing three-dimensional equivalent stress. Both plane models have the same shear modulus G. Compare stiffness for the same imposed strain to see the effect of restricting lateral contraction.'},
+        {text:'For isotropic linear plane strain without initial strains, recover σ_z = ν(σₓ + σᵧ). Include it when computing three-dimensional equivalent stress. In the absence of transverse shear, the three normal stresses contribute half the sum of (σₓ − σᵧ)², (σᵧ − σ_z)² and (σ_z − σₓ)² to squared von Mises stress. Add 3τₓᵧ² before taking the square root. Both plane models have the same shear modulus G. Compare stiffness for the same imposed strain to see the effect of restricting lateral contraction.'},
       ]},
     {title:'Supply the dimensions omitted by the mesh',steps:[
         {text:'If the physical surface traction is force per area, a plane stress mesh with uniform thickness t carries edge line load equal to traction times thickness. A boundary resultant follows by integrating along the edge. In plane strain results often refer to a specified unit depth. State that depth before interpreting reaction units.'},
@@ -28,7 +28,7 @@ export default {
       steps:[
         {text:'Using MPa, plane stress gives σₓ = 200000(0.001)/(1 − 0.25²) ≈ 213.33 MPa and σᵧ ≈ 53.33 MPa. The third stress is zero.'},
         {text:'Under plane strain the prefactor is 200000/(1.25 × 0.50) = 320000 MPa. The stresses are σₓ = 240 MPa and σᵧ = 80 MPa.'},
-        {text:'Recover σ_z = 0.25(240 + 80) = 80 MPa. Both transverse directions now have zero strain and equal stress.'},
+        {text:'Recover σ_z = 0.25(240 + 80) = 80 MPa. Both transverse directions now have zero strain and equal stress. These principal stresses (240, 80, 80) MPa give a von Mises stress of 160 MPa. Dropping the third component would raise the reported value to about 212 MPa.'},
       ],check:'The extra out-of-plane restraint raises the force needed for the same imposed axial strain. A free uniaxial stress test would give yet another relation.'},
     {title:'Load one edge of a quarter model',prompt:'A 4 mm thick plate of full height 100 mm carries 12 MPa uniform axial traction on each of two opposing end faces. Symmetry allows the upper-right quarter to be modeled. Find the total force on its right edge.',
       steps:[
@@ -74,7 +74,7 @@ export default {
     review:[
         {text:'The engineering strain vector is (0.001, −0.0002, 0.0003). G = 50000 MPa gives 15 MPa shear. Plane stress gives σₓ = 120 MPa, σᵧ = 0 and σ_z = 0.'},
         {text:'Plane strain gives σₓ ≈ 126.667 MPa, σᵧ ≈ 6.667 MPa and σ_z ≈ 26.667 MPa. Both in-plane normal stresses rise with added restraint.'},
-        {text:'Multiply half the stress-strain dot product by 4000 mm³. The energies are 249 and about 259.67 N·mm. Plane stress traction on the right face gives a resultant (+12000,+1500) N.'},
+        {text:'Multiply half the stress-strain dot product by 4000 mm³. In plane stress the energy is 2000[120(0.001) + 0 + 15(0.0003)] = 249 N·mm. Plane strain gives about 259.67 N·mm. Its extra σ_z acts through zero strain. The change comes from the in-plane terms. Plane stress traction on the right face gives a resultant (+12000,+1500) N.'},
         {text:'An added translation has zero gradient. The rotation has a skew-symmetric gradient, so strains, stresses and energies stay unchanged in small-deformation theory.'},
       ]},
   readings:[

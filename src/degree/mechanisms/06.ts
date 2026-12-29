@@ -20,7 +20,7 @@ export default {
       ]},
     {title:'Label external torques on the gearset',steps:[
         {text:'For an ideal steady gearset with negligible inertia changes, external moments about the common axis sum to zero. Power supplied by a port equals the external torque on the train times that port’s signed speed. For a lossless model their sum also vanishes.',math:String.raw`T_S+T_R+T_C=0,\qquad T_S\omega_S+T_R\omega_R+T_C\omega_C=0`},
-        {text:'When the sun and ring speeds differ, combine the speed relation with the balances to obtain the following torque proportions. The signs refer to applied torques on the train.',math:String.raw`T_S:T_R:T_C=z_S:z_R:-(z_S+z_R)`},
+        {text:'Subtract ωC times the torque balance from the power balance. Then TS(ωS − ωC) + TR(ωR − ωC) = 0. Compare this with the speed equation above. When the sun and ring speeds differ, the coefficients of the two relative speeds must be proportional to zS and zR. Recover the carrier torque by equilibrium. The signs refer to applied torques on the train.',math:String.raw`T_S:T_R:T_C=z_S:z_R:-(z_S+z_R)`},
         {text:'An ideal stationary ring transmits a reaction torque at zero power. A moving ring carrying torque becomes a power port. For three moving ports with losses, a single multiplier on the sun power cannot generally determine every output. Specify a loss model and the actual power paths.'},
       ]},
   ],
@@ -57,7 +57,7 @@ export default {
         {text:'The ring absorbs all the power lost by the sun.',feedback:'Ring speed is zero, so its mechanical power is zero regardless of its torque.'},
         {text:'The mounting requires no strength check.',feedback:'A zero-speed mount can still transmit a substantial reaction torque.'},
         {text:'The support carries torque at zero power.',feedback:'The rigid housing has no angular displacement through which that torque can do work.'},
-      ],prompt:'An ideal planetary gearset has a stationary ring with a measured nonzero reaction torque. What does this mean for the ring support?',hint:'Use torque times the absolute angular velocity in the laboratory frame.',
+      ],prompt:'An ideal planetary gearset has a stationary ring with a measured nonzero reaction torque. What does this mean for the ring support?',hint:'Multiply the torque on the train by the signed angular velocity in the fixed laboratory frame.',
       solution:[
         {text:'The support moment is an essential term in the external torque balance.'},
         {text:'Its power contribution is the reaction torque multiplied by zero speed.'},
@@ -70,7 +70,7 @@ export default {
         {text:'The sun speed is −90(300)/30 = −900 rpm.'},
       ],check:'The sun turns faster in magnitude because it has the smaller pitch radius.'},
   ],
-  assignment:{title:'Audit a three-port transmission',brief:'An ideal planetary gearset has a 24-tooth sun, 72-tooth ring and one representative planet. The sun turns at +1800 rpm and the ring at −200 rpm. The applied sun torque is +8 N·m. The turn rates are steady. Ignore losses and assume ideal bearings supply no additional moment about the common axis.',
+  assignment:{title:'Audit a three-port transmission',brief:'An ideal simple planetary gearset has a 24-tooth sun, a 72-tooth ring and one representative planet. Assume concentric shafts, standard unshifted gears and a common module. The sun turns at +1800 rpm and the ring at −200 rpm. The applied sun torque is +8 N·m. The turn rates are steady. Ignore losses and assume ideal bearings supply no additional moment about the common axis.',
     deliverables:['Find the planet tooth count, carrier speed and planet spin in both the carrier and laboratory frames.','Compute all three signed torques on the train and signed powers. Identify the supplying and absorbing ports.','Keep the same sun speed and torque but hold the ring stationary. Repeat the carrier speed and power calculation and explain the change in housing demand.'],
     review:[
         {text:'The planet has 24 teeth. The weighted speed gives carrier +300 rpm. Relative to the carrier the planet spins at −1500 rpm, giving −1200 rpm in the laboratory frame.'},

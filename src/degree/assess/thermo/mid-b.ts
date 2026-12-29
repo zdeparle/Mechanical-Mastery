@@ -79,6 +79,7 @@ export default {
       hint:'Recover the final pressure before integrating the boundary work. Then use the signed first law.',
       solution:[
         {text:'At four times the initial volume the pressure is one eighth as large.',math:String.raw`p_2=640(0.040/0.160)^{1.5}=80\ \mathrm{kPa}`},
+        {text:'Volume rises, so the positive pressure produces positive work by the gas. Integrate the given power law with exponent n = 1.5. Replacing the integration constant at each endpoint with pVⁿ simplifies the antiderivative.',math:String.raw`W_b=\int_{V_1}^{V_2}C V^{-n}\,dV=\left[\frac{C V^{1-n}}{1-n}\right]_{V_1}^{V_2}=\frac{p_2V_2-p_1V_1}{1-n}`},
         {text:'Integrate the polytropic path and add the internal energy change.',math:String.raw`W_b=\frac{80(0.160)-640(0.040)}{1-1.5}=25.6\ \mathrm{kJ},\quad Q=-18.0+25.6=7.60\ \mathrm{kJ}`},
       ],
       check:'A positive heat input is consistent with an internal energy drop because the gas delivers even more work during expansion.',

@@ -14,6 +14,7 @@ export default {
       ],
       hint:'List all ways a negative call can arise, including correct negative calls on sound coupons.',
       solution:[
+        {text:'Condition on what was seen. A negative call can be a missed defect or a correct negative on a sound coupon. The miss rate among defective coupons gives only the numerator after weighting by the defect prevalence.',math:String.raw`P(D\mid -)=\frac{P(-\mid D)P(D)}{P(-\mid D)P(D)+P(-\mid D^c)P(D^c)}`},
         {text:'On a hypothetical base of 1000, 24 defective and 836 sound coupons test negative.',math:String.raw`P(-)=0.12(0.20)+0.88(0.95)=0.860`},
         {text:'The defective share of the negative group is',math:String.raw`100P(D\mid -)=100(0.024)/0.860=2.791\%`},
       ],
@@ -166,7 +167,7 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'A virtual elastic specimen has an initial compliance of 0.25 mm/kN and carries 4.0 kN. Grips hold the initial displacement fixed as compliance increases to 0.40 mm/kN. Neglect machine compliance. Find the decrease in stored elastic energy in joules.',
+      prompt:'A virtual linearly elastic specimen has an initial compliance of 0.25 mm/kN and carries 4.0 kN. Grips hold the initial displacement fixed as compliance increases to 0.40 mm/kN. Neglect machine compliance. Find the decrease in stored elastic energy in joules.',
       label:'Released energy', unit:'J', value:0.75, abs:0.001,
       slips:[
         {value:1.2,feedback:'This corresponds to a constant-force compliance change. Fixed grips cause the load to fall.'},
@@ -175,6 +176,7 @@ export default {
       hint:'Compute the common fixed displacement and the two corresponding load levels.',
       solution:[
         {text:'Initial displacement is 1.0 mm, so the final force falls to 2.5 kN.',math:String.raw`\delta=4(0.25)=1,\qquad P_f=1/0.40=2.5`},
+        {text:'At either fixed crack state, elastic energy is the area under a straight load versus displacement line. Replacing load by displacement divided by compliance shows directly why a more compliant specimen stores less energy at fixed grip motion.',math:String.raw`U=\tfrac12P\delta=\frac{\delta^2}{2C}`},
         {text:'Use one half force times displacement at each state.',math:String.raw`U_i-U_f=(4-2.5)(1.0)/2=0.75\ \mathrm{kN\,mm}=0.75\ \mathrm J`},
       ],
       check:'At fixed grips external work during the change is zero. Stored elastic energy decreases from 2 J to 1.25 J.',
@@ -224,13 +226,14 @@ export default {
       hint:'Compute the wear volume in cubic meters, then divide by the corresponding area in square meters.',
       solution:[
         {text:'The removed volume is',math:String.raw`V=(2\cdot10^{-5})(100)(3000)/(1.5\cdot10^9)=4\cdot10^{-9}\ \mathrm{m^3}`},
+        {text:'A volume divided by the area over which it is spread gives mean depth. As a unit check, one cubic metre contains a billion cubic millimetres. The small volume in SI units is four cubic millimetres.',math:String.raw`4\times10^{-9}\ \mathrm{m^3}=4\ \mathrm{mm^3},\quad 4/200=0.020\ \mathrm{mm}`},
         {text:'Convert 200 mm² to 0.0002 m².',math:String.raw`d=V/A=2\cdot10^{-5}\ \mathrm m=20\ \mu\mathrm m`},
       ],
       check:'The removed volume is 4 mm³. A localized groove could have a much greater peak depth for that same volume.',
     }},
     {week:'06',task:{
       kind:'choice',
-      prompt:'Under fully reversed loading, a supplied strain–life model uses σ′f/E = 0.004, ε′f = 0.12, b = −0.10 and c = −0.60. At N_f = 450 cycles, which contribution to strain amplitude is larger?',
+      prompt:'Under fully reversed loading, a supplied strain–life model uses σ′f/E = 0.004, ε′f = 0.12, b = −0.10 and c = −0.60. At N_f = 450 cycles, how do the elastic first term and the plastic second term compare?',
       math:String.raw`\varepsilon_a=(\sigma_f'/E)(2N_f)^b+\varepsilon_f'(2N_f)^c`,
       correct:0,
       options:[
@@ -241,6 +244,7 @@ export default {
       ],
       hint:'Divide the plastic contribution by the elastic one. Combine powers of the same reversal count.',
       solution:[
+        {text:'The notation N_f counts complete cycles. Each fully reversed cycle contains two reversals, which are the independent variable in both powers. A coefficient alone cannot tell which contribution dominates.',math:String.raw`2N_f=900,\qquad b=-0.10,\quad c=-0.60`},
         {text:'The ratio is independent of absolute strain units.',math:String.raw`\frac{\varepsilon_{a,p}}{\varepsilon_{a,e}}=\frac{0.12}{0.004}(2N_f)^{-0.60+0.10}`},
         {text:'There are 900 reversals at 450 cycles.',math:String.raw`30/\sqrt{900}=1`},
       ],
@@ -248,7 +252,7 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'Under an assigned constant-hazard model three specimens fail at 40, 70 and 90 h. Two others are independently right censored at 100 h each. All exposures begin at zero. Use the maximum-likelihood estimate of the exponential rate and find the predicted mean lifetime.',
+      prompt:'Five independent specimens share a positive constant hazard rate. Three specimens fail at 40, 70 and 90 h. Two others are independently right censored at 100 h each. All exposures begin at zero. Use the maximum-likelihood estimate of the exponential rate and find the predicted mean lifetime.',
       label:'Fitted mean', unit:'h', value:400/3, abs:0.1,
       slips:[
         {value:200/3,feedback:'This averages only the failures and omits the 200 observed hours without failure from censored tests.'},
@@ -256,6 +260,7 @@ export default {
       ],
       hint:'Use observed exposure from every specimen but count only failure events for the fitted hazard.',
       solution:[
+        {text:'Each failure contributes its event density. Each right-censored observation contributes survival through its observed time. The three events supply three factors of the rate, while every specimen contributes exposure to the exponential.',math:String.raw`L(\lambda)\propto\lambda^3e^{-\lambda\sum t_i},\qquad \frac{d\ln L}{d\lambda}=\frac3\lambda-\sum t_i`},
         {text:'The complete observed time totals 400 specimen-hours and three failures.',math:String.raw`\widehat\lambda=3/(40+70+90+100+100)=0.0075\ \mathrm{h^{-1}}`},
         {text:'Invert the rate for the exponential mean.',math:String.raw`\widehat E[T]=1/\widehat\lambda=133.33\ \mathrm h`},
       ],
@@ -319,6 +324,7 @@ export default {
       ],
       hint:'Use the largest compatible initial depth and the fastest allowed rate in each interval to obtain a lower time bound.',
       solution:[
+        {text:'To minimize the time required, start at the largest allowed initial depth and allow the fastest growth in each interval. A rate ceiling gives a lower bound on elapsed cycles because covering a fixed distance more slowly takes longer.',math:String.raw`\Delta a\le r_{\max}N\quad\Longrightarrow\quad N\ge\frac{\Delta a}{r_{\max}}`},
         {text:'The smallest required advances are 800 and 1200 μm across the two ranges.',math:String.raw`N_1\ge800/0.10=8000,\qquad N_2\ge1200/0.24=5000`},
         {text:'Add the separate bounds.',math:String.raw`N\ge8000+5000=13000\ \mathrm{cycles}`},
       ],

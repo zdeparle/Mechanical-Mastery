@@ -40,7 +40,7 @@ export default {
         [
           ['Stagger only the four cuts to reduce the highest blanking load.', 'The blanking press already has enough peak load capacity. The separate forming operation would still need review.'],
           ['Investigate separate reductions with energy replenishment between strokes.', 'Both force limits are met. The work demanded in one forming stroke exceeds its energy allowance.'],
-          ['Approve a continuous reduction because the forming force stays within capacity.', 'The energy consumed in a single stroke is limited independently of peak force.'],
+          ['Approve one reduction on the basis of peak force alone.', 'The energy consumed in a single stroke is limited independently of peak force.'],
         ], 1,
         'Compare each machine against its own requirements. Keep force and work in separate columns.', [
           t('The blanking force leaves about 4 kN of reserve. The forming peak leaves about 16 kN.'),

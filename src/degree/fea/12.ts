@@ -33,7 +33,7 @@ export default {
     {title:'Check a pinned column with one cubic beam',prompt:'A uniform pinned column of length L has only the two end slopes free in a one-element Euler–Bernoulli model. The rotational elastic matrix is EI/L times rows (4,2) and (2,4). The geometric matrix is L/30 times rows (4,−1) and (−1,4). Test the shape (1,−1).',
       steps:[
         {text:'The elastic matrix applied to this shape gives 2EI/L times the shape. The geometric matrix gives 5L/30 times it.'},
-        {text:'Their ratio gives a predicted critical force of 12EI/L². The same-sign slope shape would give 60EI/L².'},
+        {text:'Their ratio gives a predicted critical force of 12EI/L². For equal slopes (1,1) the elastic rows return 6EI/L times the shape and the geometric rows return 3L/30 times it. The resulting 60EI/L² exceeds the opposite-slope value, so the latter is the first mode in this two-coordinate model.'},
         {text:'The exact pinned benchmark is π²EI/L², so this single-element estimate is about 21.6% high.'},
       ],check:'A single cubic with opposite end slopes cannot reproduce the exact sinusoidal mode. Refine before using the result in a strength review.'},
   ],
@@ -73,8 +73,8 @@ export default {
     deliverables:['Assemble both reduced mass matrices and the reduced stiffness. Use coordinates at the midpoint and free end.','Solve each two-by-two generalized eigenproblem for the lower frequency. Compare with the benchmark.','For unit free-end amplitude report the sign and approximate magnitude of midpoint motion. Identify a physical test that would require more than the first mode.'],
     review:[
         {text:'The reduced stiffness is 2000000 times rows (2,−1) and (−1,1) N/m. Consistent mass is 1/3 times rows (4,1) and (1,2) kg. Lumped mass has diagonal entries 2 and 1 kg.'},
-        {text:'Set the determinant of K − λM to zero in each case and retain the smaller root. Consistent mass gives about 128.23 Hz, lumped mass about 121.81 Hz and the continuum gives 125 Hz.'},
-        {text:'In each first mode the midpoint moves in the same direction at about 0.707 times the tip. Verify by substituting into the second row, with the appropriate eigenvalue.'},
+        {text:'Write x = λ(1 kg)/(2000000 N/m) and divide the two dynamic stiffness rows by 2000000 N/m. Setting the determinant to zero gives 1 − 10x/3 + 7x²/9 = 0 for consistent mass and 1 − 4x + 2x² = 0 for lumped mass. Keep each smaller root and convert angular frequency to cycles per second. Consistent mass gives about 128.23 Hz, lumped mass about 121.81 Hz and the continuum gives 125 Hz.'},
+        {text:'In each first mode the midpoint moves in the same direction at about 0.707 times the tip. The second row gives the midpoint-to-tip ratio (1 − 2x/3)/(1 + x/3) for consistent mass and 1 − x for lumped mass. Substituting the corresponding smaller roots yields 1/√2 in both cases.'},
         {text:'A short axial impact contains frequencies beyond the first mode. Resolve higher modes, check time sampling and represent the contact duration before predicting peak strain.'},
       ]},
   readings:[

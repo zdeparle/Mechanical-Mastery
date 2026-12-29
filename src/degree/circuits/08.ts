@@ -16,7 +16,7 @@ export default {
       t('Series impedances add. Parallel admittances, the reciprocals of impedances, add. In a positive series reactance the current lags voltage. A net capacitive reactance gives a leading current.'),
       t('The magnitude of R + jX is √(R² + X²). Use the signs of both components when finding its angle. A series inductor and capacitor can have large individual voltage magnitudes that nearly cancel as phasors.')),
     s('Average the product rather than the signals',
-      t('Two zero-mean sinusoids can have positive average power. Multiplying their time signals produces a constant term and a term oscillating at twice the frequency. The latter averages to zero over a full period.'),
+      t('Two zero-mean sinusoids can have positive average power. Multiplying their time signals produces a constant term and a term oscillating at twice the frequency. The latter averages to zero over a full period. In detail, 2cos A cos B = cos(A − B) + cos(A + B). With both signals at frequency ω, the difference term holds the phase offset and the sum term oscillates at 2ω. The factor of two comes from multiplying two peak values expressed via RMS.'),
       t('For RMS phasors define complex power using the conjugate current. With φ equal to the voltage phase minus the current phase, its real part P is average power and the imaginary part Q is reactive power.',String.raw`S=\tilde V\tilde I^{*}=P+jQ,\qquad P=V_{\rm rms}I_{\rm rms}\cos\phi,\qquad Q=V_{\rm rms}I_{\rm rms}\sin\phi`),
       t('The magnitude |S| is apparent power in volt-amperes. For sinusoidal voltage and current the power factor is P/|S|. An ideal inductor exchanges field energy each cycle while its average absorbed power is zero. A resistive winding still dissipates I²R.'))
   ],
@@ -27,7 +27,7 @@ export default {
       'The peak-to-peak voltage is 8 V, a third way an instrument might report amplitude.'),
     ex('Solve a series winding','At a chosen frequency a winding has impedance 6 + j8 Ω. An applied 20 V RMS is the phase reference. Find current and heating.',[
       t('The magnitude is 10 Ω and the angle is +53.13°. Dividing voltage by impedance gives 2 A RMS at −53.13°, or 1.2 − j1.6 A.'),
-      t('Heating is 2² × 6 = 24 W. Complex power is 20(1.2 + j1.6) = 24 + j32 VA.')],
+      t('With the 6 Ω term representing winding loss, heating is 2² × 6 = 24 W. Complex power is 20(1.2 + j1.6) = 24 + j32 VA.')],
       'The magnitude 40 VA is also 20 V × 2 A. Power factor is 0.60 lagging.'),
     ex('Subtract series reactances','A 1000 rad/s source drives R = 12 Ω, L = 20 mH and C = 100 μF in series. Find the complex impedance.',[
       t('The inductor contributes j20 Ω. The capacitor contributes −j10 Ω.'),
@@ -41,7 +41,7 @@ export default {
     num('Find the positive reactance of an ideal 40 mH inductor at 50 Hz.','Inductive reactance','Ω',2*Math.PI*50*.04,.002,'First form angular frequency in rad/s.',[
       t('Compute 2π × 50 × 0.040 = 12.566 Ω.')],
       'An inductive reactance grows in proportion to frequency.',[[2,'Convert cycles per second to radians per second before multiplying by L.']]),
-    num('A single-phase sinusoidal supply has 24 V RMS and 2 A RMS at power factor 0.80 lagging. Find real power absorbed.','Average power','W',38.4,.01,'Multiply apparent power by power factor.',[
+    num('A single-phase sinusoidal load operates at 24 V RMS. Its current is 2 A RMS entering the positive terminal at power factor 0.80 lagging. Find the real power absorbed by the load.','Average power','W',38.4,.01,'Multiply apparent power by power factor.',[
       t('The apparent power is 48 VA. Its real component is 0.80 × 48 = 38.4 W.')],
       'For the stated lag, reactive power is positive under passive references.',[[48,'The voltage and current are out of phase. Account for their displacement.']]),
     decide('An ideal capacitor is driven by a nonzero sinusoidal voltage in steady state. Which statement describes its current and average power?',[
@@ -51,7 +51,7 @@ export default {
   ],
   assignment:assignment('Identify a coil from three readings','A stationary actuator is approximated by an ideal series R and L with no mechanical output. The sine test gives 12.0 V RMS, 0.60 A RMS and 4.32 W average input at 100 Hz. Assume negligible core loss and constant component values.',
     ['Infer resistance, impedance magnitude and inductance.','Predict RMS current and average input at 200 Hz under the same RMS voltage.','Explain why this result would need a new model if the armature started moving.'],
-    [t('R = 4.32/0.60² = 12 Ω and |Z| = 12/0.60 = 20 Ω. The positive reactance is √(400 − 144) = 16 Ω. Thus L = 16/(200π) = 25.46 mH.'),
+    [t('R = 4.32/0.60² = 12 Ω and |Z| = 12/0.60 = 20 Ω. The magnitude of reactance is √(400 − 144) = 16 Ω. The stated inductive model selects the positive sign. The three readings alone would also fit a series capacitor with reactance −16 Ω at 100 Hz. Thus L = 16/(200π) = 25.46 mH.'),
      t('At twice the frequency X = 32 Ω and |Z| = √1168 = 34.18 Ω. The predicted current is 0.351 A and power is 12 × 144/1168 = 1.48 W.'),
      t('Motion can change inductance and exchange mechanical work through the field. Real power at the terminals could then include mechanical output. Check current phase, motion and temperature independently before inferring resistance from watts.')]),
   readings:[reading("MIT 6.002 · Sinusoidal steady state","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l16/",'Reconstruct the real sinusoid from the phasor convention used in the notes.'),reading("MIT 6.002 · The impedance model","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l17/",'Check why inductive and capacitive reactance have opposite signs.'),reading("MIT 6.002 · Energy and power","https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l22/",'Verify the average power formula using a cycle integral.')]

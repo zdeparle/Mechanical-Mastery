@@ -1,0 +1,156 @@
+export default [
+  {
+    week: '01',
+    criteria: [
+      'With passive current positive into the port, powers +72, +12 and −48 W give energies +144, +12 and −24 J.',
+      'Net draw 132 J over 3.50 s gives 37.71 W. Returned energy divided by the gross 156 J input gives 15.38%.',
+      'To separate useful work from losses, integrate synchronized shaft torque times angular velocity. Account for possible changes in stored energy within each operating interval.',
+    ],
+    excerpt: 'The drive returned 24 J and used 132 J, so the recovery fraction is 24/132.',
+    diagnosis: 'The denominator has already credited the returned energy. The requested comparison uses all energy drawn before that credit.',
+    revision: 'Sum only the positive intervals to get 156 J. The 24 J credit then gives 15.38% of gross draw, a different quantity from motor efficiency.',
+  },
+  {
+    week: '02',
+    criteria: [
+      'At the wiper, balance (5 − V)/5000 against V/5000 + V/R. The result is V = 2.5R/(R + 2500) with resistance in ohms.',
+      'Requiring 2.475 V gives R ≥ 247.5 kΩ. The 220 kΩ proposal gives 2.472 V and falls short.',
+      'The ends give 0 and 5 V. At zero a relative error would divide by zero. For nonzero fractions x, source resistance 10,000x(1 − x) Ω peaks at midpoint.',
+    ],
+    excerpt: 'Both ends of travel read correctly. The controller input cannot be loading the wiper.',
+    diagnosis: 'The ideal end contacts connect directly to the source rails. The midpoint sees a finite output resistance.',
+    revision: 'Set the ideal source to zero and look back from the midpoint. Two parallel 5 kΩ halves give 2.5 kΩ, enough to cause the observed loading loss.',
+  },
+  {
+    week: '03',
+    criteria: [
+      'With voltages referenced to supply return, conductance rows (30, −20) and (−20, 25) S give Vₐ = 0.144 V and Vᵦ = 0.116 V.',
+      'The indicated signal is 1.116 V running and 1.001714 V with motor current zero. The change is about 114.29 mV.',
+      'A differential input sensing the local signal and b reports 1.000 V in both ideal states. Distinguish shared offset from actual sensor output.',
+    ],
+    excerpt: 'The sensor only returns 20 mA, so node b must sit at 0.020 × 0.200 = 4 mV.',
+    diagnosis: 'The shared trace brings current from a into b. The local source current is only one part of the current leaving through the 0.200 Ω return.',
+    revision: 'Check the 0.028 V trace drop. It supplies another 0.56 A to b, giving 0.58 A total and a 0.116 V return shift.',
+  },
+  {
+    week: '04',
+    criteria: [
+      'From each loaded voltage use Rₜ = 10 kΩ(5/V − 1). The two 5 V sources have 204.08 Ω and 2.50 kΩ series resistance.',
+      'A 50 kΩ controller sees 4.9797 V from A and 4.7619 V from B. Only A reaches the 4.95 V threshold.',
+      'For B the unity follower needs input resistance at least 247.5 kΩ. Test the source model against an independent 20 kΩ load, predicting 4.444 V.',
+    ],
+    excerpt: 'A unity buffer has zero output resistance, so its input resistance cannot matter.',
+    diagnosis: 'The output is isolated from controller loading, but the buffer still measures a source with finite series resistance.',
+    revision: 'Impose the 99% voltage requirement on the divider formed by B’s 2.50 kΩ and the follower input. A follower reproduces whatever voltage survives that loading.',
+  },
+  {
+    week: '05',
+    criteria: [
+      'Taking current from the small capacitor toward the large one, the initial 6 mA gives slopes −1500 and +750 V/s.',
+      'The linked positive plates share 48 µC across 12 µF, giving a common 4 V after settling.',
+      'Field energy drops from 288 to 96 µJ. The resistor receives 192 µJ since the energy derivative is −Ri². A smaller positive resistance changes timing and peak current.',
+    ],
+    excerpt: 'Reducing resistance reduces the heat generated because dissipation is proportional to R.',
+    diagnosis: 'The current waveform changes with resistance too. The initial charge and final common voltage fix the field energy change.',
+    revision: 'For every positive resistance in this ideal circuit, integrate Ri² over the transient. The result must equal the same 192 µJ deficit.',
+  },
+  {
+    week: '06',
+    criteria: [
+      'Include switch resistance. A and B have time constants 0.10 and 0.50 ms. After 1 ms the residuals are 0.136 and 406 mV.',
+      'B requires 0.50 ln(1000) ≈ 3.454 ms per channel. With equal dwell and no overhead that permits 144.76 complete scans per second.',
+      'A buffer on B would need effective source resistance at most about 1895 Ω at the original dwell. Verify its own settling into the sampling capacitor.',
+    ],
+    excerpt: 'My maximum scan rate is the reciprocal of 3.454 ms, about 290 scans per second.',
+    diagnosis: 'One dwell acquires a single channel. A complete scan under the common-dwell rule requires two.',
+    revision: 'Use the unrounded limiting dwell twice before taking its reciprocal. Distinguish channel conversions from completed A-and-B records.',
+  },
+  {
+    week: '07',
+    criteria: [
+      'The model gives 795.77 Hz undamped and 791.79 Hz damped. Envelope time constant 2L/R is 2.00 ms.',
+      'At 400 Ω, R/(2L) equals 1/√(LC). The repeated real pole gives critical damping with no sinusoidal free response.',
+      'Compare an electrical step at fixed mechanism position with independent displacement data. Check whether the transient follows the prescribed resistance change.',
+    ],
+    excerpt: 'The calculated electrical frequency is close to 800 Hz. That proves the mechanical system cannot be responsible.',
+    diagnosis: 'Frequency proximity is compatible with several causes, and the predicted frequency itself differs from the recorded peak.',
+    revision: 'Ask whether changing electrical damping removes the feature while independent displacement stays unchanged. A mechanical mode could remain in the motion record.',
+  },
+  {
+    week: '08',
+    criteria: [
+      'Using RMS values, the readings give R = 12 Ω and |Z| = 20 Ω. The inductive assumption selects +16 Ω reactance and L ≈ 25.46 mH.',
+      'At 200 Hz reactance rises to 32 Ω. The 12 V source drives about 0.351 A, with 1.48 W average loss.',
+      'Motion can change inductance and introduce mechanical energy transfer. Account for motion and temperature before recovering copper resistance from input power.',
+    ],
+    excerpt: 'I obtained a positive reactance just by taking the square root, proving the load is inductive.',
+    diagnosis: 'The three scalar readings determine reactance magnitude. Squaring removed the sign, so capacitive reactance of the same magnitude would also fit this frequency.',
+    revision: 'Use the stated series RL model for the prediction. Independent voltage-current phase data could test the sign assumption.',
+  },
+  {
+    week: '09',
+    criteria: [
+      'Solving the gain inequalities gives f_c ≥ 98.5 Hz for motion and f_c ≤ 20.1 Hz for rejection. No single corner meets both.',
+      'At 2000 Hz disturbance the upper bound becomes 201.0 Hz. With a 150 Hz corner the two gains are 0.9912 and 0.0748, both passing.',
+      'The motion phase is −7.59°, about 1.05 ms lag. Compare the timing allowance and test loaded response over tolerances.',
+    ],
+    excerpt: 'I chose a corner between the two required frequencies, so the original filter should work.',
+    diagnosis: 'Placing signals on opposite sides of the corner does not specify their attenuation. A single pole rolls off gradually.',
+    revision: 'At the proposed 150 Hz corner the original 200 Hz disturbance retains 60% amplitude. The alternative shifts it far enough away for the 10% requirement.',
+  },
+  {
+    week: '10',
+    criteria: [
+      'The 1 V and 8 V clamp cases give 12.97 and 3.73 ms decay with 13 and 20 V switch peaks. The circulation voltage and switch voltage have different references.',
+      'Initial field energy is 0.040 J. At ten releases per second the clamp average is bounded by 0.40 W since winding resistance also dissipates energy.',
+      'Only the modeled 8 V case meets both limits. Its 2 V margin calls for a waveform check including overshoot and clamp variation.',
+    ],
+    excerpt: 'I put the switch voltage of 20 V into the decay equation for the 8 V case.',
+    diagnosis: 'The circulating loop crosses the winding and the clamp. The supply changes the switch’s voltage relative to ground and is outside that local loop.',
+    revision: 'Use Ldi/dt = −Ri − 8 V during circulation. Integrate to zero current for the decay time and use 12 + 8 V in the separate switch check.',
+  },
+  {
+    week: '11',
+    criteria: [
+      'Input common mode 2.0 V is allowed. Gain 100 requests 0.45–2.85 V. Gain 150 requests −0.15–3.45 V, exceeding both usable endpoints.',
+      'The feasible 1.2 V sinusoidal peak requires 0.0151 V/µs at 2 kHz, below the stated slew limit.',
+      'At gain 100 a +50 µV offset adds +5 mV. Compare slow sweeps at both gains for a plateau tied to the output bounds.',
+    ],
+    excerpt: 'I multiplied the full 2.4 V swing by angular frequency and found a slew violation.',
+    diagnosis: 'The derivative of a sine uses its peak amplitude about the mean. Peak-to-peak swing is twice that value.',
+    revision: 'Use 2π × 2000 × 1.2 V/s. A constant offset shifts the mean and changes headroom while contributing zero slope.',
+  },
+  {
+    week: '12',
+    criteria: [
+      'Uncorrected bridge response gives 400 microstrain. The 0.035 Ω total lead change mimics 47.62 microstrain, leaving 352.38 microstrain mechanically.',
+      'Using equal opposite strains in adjacent arms doubles the first-order response for the corrected strain. The predicted output is 1.48 mV.',
+      'Compare unloaded active and control signals through matching temperature histories and cable routing. Repeat a known load at two temperatures to check gain.',
+    ],
+    excerpt: 'The half bridge doubles the quarter-bridge reading, so I expect 1.68 mV.',
+    diagnosis: 'The measured 0.84 mV includes a lead contribution absent from the proposed half bridge.',
+    revision: 'Remove the 0.10 mV lead effect before doubling. The mechanical 0.74 mV then predicts 1.48 mV.',
+  },
+  {
+    week: '13',
+    criteria: [
+      'Within 600–1000 Hz the same 880 Hz tone folds to 120 Hz at 1000 samples/s and 320 Hz at 1200 samples/s.',
+      'The proposed corner gives 0.80 gain at 150 Hz and 0.222 at 880 Hz. Both miss. Motion needs a corner above about 456 Hz while rejection requires at most about 44 Hz.',
+      'Specify the other folding bands, interference amplitudes, allowable phase lag and loading before comparing filter orders or acquisition rates.',
+    ],
+    excerpt: 'I will remove the 880 Hz interference with a digital filter after sampling at 1000 samples/s.',
+    diagnosis: 'The sampled interference already occupies 120 Hz, inside the desired vibration band. Its original frequency identity has been lost.',
+    revision: 'Reject unwanted content before folding or sample faster with suitable analog protection. Confirm the revised chain using known 120 and 880 Hz inputs.',
+  },
+  {
+    week: '14',
+    criteria: [
+      'Worst input magnitude 10.40 mV permits gain 125 with 0.15 V margin on each side. At 2.50 mV/N each 12-bit bin spans about 0.322 N.',
+      'The combined 400 µV input bound represents 20 N or about 62 bins. Distinguish an initial tare from subsequent drift.',
+      'The reserved check predicts 252 N, a +2 N residual outside ±1.5 N. Hold the decision and repeat independent checks over temperature and both load directions.',
+    ],
+    excerpt: 'The converter resolves less than half a newton, so the ±1.5 N accuracy target is assured.',
+    diagnosis: 'Bin width measures digital spacing. Offset, drift and calibration error can move a reading across many bins.',
+    revision: 'Use the independent 250 N record. Its 2.285 V corresponds to 252 N after calibration, so the channel misses the stated criterion despite fine quantization.',
+  },
+]

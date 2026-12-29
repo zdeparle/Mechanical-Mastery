@@ -18,7 +18,7 @@ export default {
     s('Add fittings on the correct velocity basis',
       t('A fitting loss coefficient K multiplies a specified velocity head. Some fittings use upstream speed and some use downstream speed. Keep different sections separate until the local speeds are known.',String.raw`h_L=\sum_i f_i\frac{L_i}{D_i}\frac{U_i^2}{2g}+\sum_j K_j\frac{U_{{\rm ref},j}^2}{2g}`),
       t('The traditional name minor losses describes the local nature of fittings. A partly closed valve can cost more head than the entire straight pipe. Closely spaced fittings can interact, weakening the assumption that isolated coefficients add.'),
-      t('At fixed volume flow, U scales as D⁻². With f held nearly constant, the straight-pipe loss scales approximately as D⁻⁵. In laminar flow the dependence becomes D⁻⁴ because f itself changes with diameter.'))
+      t('At fixed volume flow, U scales as D⁻². With f held nearly constant, the straight-pipe loss scales approximately as D⁻⁵. At fixed flow and viscosity, Re scales with UD and therefore with 1/D. In laminar flow the Darcy factor 64/Re scales with D. This cancels one inverse power, leaving D⁻⁴ as in the capillary law.'))
   ],
   worked:[
     ex('Calculate a small-bore loss','Oil of density 800 kg/m³ and viscosity 0.020 Pa·s flows at 0.40 m/s through a 10 mm bore over 2 m. Assume fully developed motion. Find the friction pressure drop.',[
@@ -26,7 +26,7 @@ export default {
       t('Dynamic pressure is 64 Pa. The drop is 0.40 × 200 × 64 = 5120 Pa.')],
       'The independent laminar expression 32μUL/D² also gives 5120 Pa.'),
     ex('Read a turbulent result','At Re = 100,000 and ε/D = 0.001 a solver reports Darcy f = 0.02217. Check the substitution and compute the head loss for L/D = 300 and U = 2 m/s with g = 9.81 m/s².',[
-      t('The reciprocal square root is about 6.716. The right side of the Colebrook equation is also about 6.715, consistent to the precision of f.'),
+      t('The reciprocal square root is about 6.716. The right side is 6.71538, leaving a residual of about +0.00072. Using the reported f ± 0.000005 brackets zero residual. Thus the small mismatch is consistent with a five-decimal factor.'),
       t('Head loss is 0.02217 × 300 × 4/19.62 ≈ 1.356 m.')],
       'The friction factor is dimensionless. The reported length is dissipated mechanical head.'),
     ex('Use the smaller pipe’s velocity','An upstream speed of 1 m/s rises to 4 m/s after a contraction. The fitting has K = 0.50 referenced to downstream speed. Use ρ = 1000 kg/m³. Find the pressure equivalent of the loss.',[
@@ -53,6 +53,6 @@ export default {
     ['Find speed, Re and the separate straight and local pressure losses.','Decide whether the nominal line passes and find the maximum valve K at the same speed.','A candidate valve has K = 3.0. Recheck the nominal budget and give one reason actual flow might change.'],
     [t('U = 0.00050/(π × 0.010²) ≈ 1.592 m/s and Re ≈ 31,831. Dynamic pressure is 1266.5 Pa. The distributed coefficient 5.2 gives 6.586 kPa and the local sum 8.1 gives 10.259 kPa.'),
      t('The total is about 16.845 kPa, above the limit. The valve may use at most 15000/1266.5 − 5.2 − 2.1 ≈ 4.54.'),
-     t('With K = 3 the total coefficient is 10.3 and the loss is about 13.05 kPa. A fixed-speed pump may deliver more flow at the new resistance. Solve for the intersection with its pump curve before predicting the actual duty.')]),
+     t('With K = 3 the total coefficient is 10.3 and the loss is about 13.05 kPa, leaving 1.95 kPa of margin at 0.50 L/s. Holding all coefficients fixed, the limit would be reached at 0.50√(15/13.0451) ≈ 0.536 L/s. A fixed-speed pump may deliver more flow at the new resistance. Solve for the intersection with its pump curve before predicting the actual duty.')]),
   readings:[reading("Purdue ME 309 · Pipe Flows · Introduction","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Introduction_Reading.pdf",'Distinguish an inlet region from a developed pressure gradient.'),reading("Purdue ME 309 · Pipe Flows · Major and Minor Head Losses, The Moody Plot, and Shaft Head","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Losses_Reading.pdf",'Follow the friction-factor convention and local velocity basis used in the loss model.'),reading("Purdue ME 309 · Pipe Flows · Type I, II, and III Pipe Systems","https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_PipeSystems_Reading.pdf",'Compare a pressure-drop calculation with the inverse flow or sizing problem.')]
 } satisfies Week

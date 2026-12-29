@@ -20,7 +20,7 @@ export default {
         [[255.0939339468,'The cold stream entropy rise includes entropy transferred from the hot side. Include the signed hot-stream change.'],[-46.1178397741,'For the whole adiabatic unit take outgoing entropy flow minus incoming entropy flow.']]),
       decide('Which layout can meet the temperature-difference requirement in this model?',[
         ['Either layout because the total entropy generation is positive.','A global entropy inequality cannot establish the local direction of heat transfer at each end.'],
-        ['Only counterflow.','Pair the hot inlet with the cold outlet and the hot outlet with the cold inlet. Both differences clear the bound.'],
+        ['Only counterflow maintains the specified end differences.','Pair the hot inlet with the cold outlet and the hot outlet with the cold inlet. Both differences clear the bound.'],
         ['Neither layout because the reported outlet temperatures cross.','Those outlets are at opposite physical ends in counterflow. Compare temperatures that actually meet across the wall.']
       ],1,'Locate the four temperatures physically along the exchanger. For constant capacity rates the difference is linear in cumulative heat transferred.',
         [t('Parallel flow would leave a final difference of 377.75 − 389 = −11.25 K. Counterflow gives end differences of 51 K and 92.75 K. The smaller is still above 12 K.')],

@@ -10,7 +10,7 @@ export default {
     {title:'Account for all kinetic energy once',steps:[
         {text:'Write every particle velocity as the center velocity plus its rotational velocity relative to the center. In the sum of particle energies the cross term contains the first mass moment about G and vanishes. For planar motion the result separates translation and spin.',math:String.raw`K=\frac12 m|\mathbf v_G|^2+\frac12 I_G\omega^2`},
         {text:'For a body turning about a fixed pivot O the center speed is |ω| times the pivot distance. Combining the terms gives Iₒω²/2 by the parallel-axis theorem. Adding the center energy a second time would double-count the translation.'},
-        {text:'An applied force contributes power at its own moving point P. A couple contributes moment times angular speed. This is why a fixed ideal pin can exert a large force and do zero work, while a moving pin may transfer power between links.',math:String.raw`\dot W=\mathbf F\cdot\mathbf v_P+M\omega`},
+        {text:'An applied force contributes power at its own moving point P. A couple contributes its signed moment times the signed angular velocity in the same convention. Opposite signs give negative power. This is why a fixed ideal pin can exert a large force and do zero work, while a moving pin may transfer power between links.',math:String.raw`\dot W=\mathbf F\cdot\mathbf v_P+M\omega`},
       ]},
     {title:'Choose the moment origin for an impact',steps:[
         {text:'During a short impact, force magnitudes can change too quickly to resolve. Integrate the force and moment equations over the contact interval. For a rigid body in a plane, the following angular balance about its mass center uses central inertia.',math:String.raw`m(\mathbf v_G^+-\mathbf v_G^-)=\sum\mathbf J,\qquad I_G(\omega^+-\omega^-)=\int\sum M_G\,dt`},
@@ -18,7 +18,7 @@ export default {
         {text:'Neglect weight impulse only after checking that the product of weight and contact time is small on the impulse scale of interest. Even if its moment disappears from the pivot equation, an impulsive support reaction can remain essential to linear momentum.'},
       ]},
     {title:'Close impact with the velocity of the actual contact',steps:[
-        {text:'Consider a striker of mass m moving at u toward a stationary hinged arm. A smooth normal impulse at radius a is perpendicular to the arm. Choose positive angular motion to move the contact in the incoming direction. Let J be the impulse on the arm.'},
+        {text:'Model the striker as a translating particle of mass m approaching a stationary hinged arm at speed u along the contact normal. Assume no other impulse on the striker along that line. A smooth normal impulse at radius a is perpendicular to the arm. Choose positive angular motion to move the contact in the incoming direction. Let J be the impulse on the arm.'},
         {text:'The striker leaves at u − J/m. The arm contact speed is aω, where Iₒω = aJ. Apply restitution between these two surface velocities. The denominator combines inverse striker mass and the rotational response per unit impulse.',math:String.raw`a\omega-(u-J/m)=eu,\qquad J=\frac{(1+e)u}{1/m+a^2/I_O}`},
         {text:'These formulas assume an effectively fixed hinge, planar rigid motion and negligible configuration change during impact. At higher frequencies, flexural waves and bearing compliance can invalidate the rigid-body impulse estimate.'},
       ]},
@@ -30,7 +30,7 @@ export default {
         {text:'Spin energy increases by 0.5(0.16)(225 − 25) = 16 J. The drive supplies 48 J. The contact force does zero work here because the material point at contact has zero velocity.'},
         {text:'Equivalently the rolling constraint gives an effective translational inertia m + I/R² = 12 kg.'},
       ],check:'Half that effective inertia times the change in speed squared gives 48 J again. Ignoring the wheel spin misses a third of the work.'},
-    {title:'Apply an impulse away from a free body’s center',prompt:'A 5 kg plate on a frictionless horizontal table is initially at rest. A +x impulse of 2.0 N·s acts along a line 0.15 m above its center in the xy plane. Its central inertia is 0.075 kg·m². Find the immediate velocity and angular speed with counterclockwise positive.',
+    {title:'Apply an impulse away from a free body’s center',prompt:'A 5 kg plate on a frictionless horizontal table is initially at rest. A +x impulse of 2.0 N·s acts along a line 0.15 m above its center in the xy plane. Its central inertia is 0.075 kg·m². Find the immediate center velocity and signed angular velocity with counterclockwise positive.',
       steps:[
         {text:'Linear impulse gives center velocity (+0.40, 0) m/s.'},
         {text:'The line above the center creates clockwise angular impulse −0.30 N·m·s. Dividing by central inertia gives ω = −4.0 rad/s.'},
@@ -63,19 +63,19 @@ export default {
       ],check:'Using center velocity would happen to agree only if its normal projection matched the contact point’s.'},
     {kind:'number',label:'Impulse magnitude',unit:'N·s',value:2.4,abs:0.01,slips:[
         {value:3,feedback:'The striker need not stop. The paddle contact moves in the same direction after this impact.'},
-      ],prompt:'A 1.0 kg striker moving at 3.0 m/s hits a stationary hinged paddle perpendicularly 0.30 m from its fixed pivot. Pivot inertia is 0.36 kg·m². Use e = 0 and neglect other angular impulses. Find the contact impulse magnitude.',hint:'At zero restitution the final normal velocities at contact agree. The paddle can still move.',
+      ],prompt:'A 1.0 kg particle moving at 3.0 m/s strikes a stationary hinged paddle normally 0.30 m from its fixed pivot. The line of impact is perpendicular to the radius. Pivot inertia is 0.36 kg·m². Use e = 0 and neglect all other impulses except the hinge reaction. Find the contact impulse magnitude.',hint:'At zero restitution the final normal velocities at contact agree. The paddle can still move.',
       solution:[
         {text:'The contact response coefficient is 0.30²/0.36 = 0.25 kg⁻¹.'},
         {text:'The impulse is 3/(1 + 0.25) = 2.40 N·s.'},
       ],check:'The outgoing striker speed is 0.60 m/s. Paddle speed at the contact is also 0.60 m/s.'},
   ],
-  assignment:{title:'Place the striker on a hinged test arm',brief:'A uniform slender 3.0 kg rod of length 0.90 m hangs vertically from a fixed upper pin. A smooth 1.0 kg striker approaches horizontally to the right at 4.0 m/s. The rod starts at rest. Take normal restitution 0.50, negligible gravitational impulse and negligible rotation during contact. Compare hits 0.30 m and 0.60 m below the pin.',
+  assignment:{title:'Place the striker on a hinged test arm',brief:'A uniform slender 3.0 kg rod of length 0.90 m hangs vertically from a fixed upper pin. Model a smooth 1.0 kg striker as a particle approaching horizontally to the right at 4.0 m/s. The rod starts at rest. Take normal restitution 0.50, negligible gravitational impulse and negligible rotation during contact. Compare hits 0.30 m and 0.60 m below the pin.',
     deliverables:['Find pivot inertia, contact impulse, rod angular velocity and striker velocity for both positions.','Use horizontal momentum of the rod to recover the pin impulse on the rod. Derive the impact radius giving zero horizontal pin impulse.','Check the energy loss in each impact. Explain which result would need reconsideration for a flexible beam.'],
     review:[
         {text:'Pivot inertia is mL²/3 = 0.81 kg·m². At 0.30 m the contact impulse is 5.40 N·s. The rod gains +2.00 rad/s and the striker leaves at −1.40 m/s. At 0.60 m the values are 4.154 N·s, +3.077 rad/s and −0.154 m/s.'},
         {text:'The pin impulse is 3(0.45)ω − J. It is −2.70 N·s for the near hit and zero for the farther one. Substituting ω = aJ/Iₒ gives the zero-impulse radius Iₒ/(3 × 0.45) = 0.60 m. This is the center of percussion for this idealization.'},
         {text:'Initial kinetic energy is 8.0 J. The final energies are 2.60 and about 3.846 J, giving losses of 5.40 and 4.154 J. In each case the relative separation speed is 2.0 m/s.'},
-        {text:'Flexibility could change the instantaneous velocity of the contact relative to the hinge and excite bending modes. The zero rigid-body impulse result would no longer guarantee a low peak bearing force.'},
+        {text:'Flexibility could change the instantaneous velocity of the contact relative to the hinge and excite bending modes. Even a zero net impulse does not bound the peak bearing force. Positive and negative force contributions can cancel over time. A peak estimate would require a force history and a model of beam and bearing flexibility.'},
       ]},
   readings:[
     {title:'MIT 16.07, rigid-body work and energy',url:'https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/resources/mit16_07f09_lec22/',lookFor:'Distinguish work at a moving force application point from the translation of the center.'},

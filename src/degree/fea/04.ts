@@ -10,7 +10,7 @@ export default {
     {title:'Match work for every available displacement pattern',steps:[
         {text:'Replacing a line load by forces at the nodes must reproduce its work under every test field in the chosen element space. For a two-node linear bar, a uniform test displacement checks the total force and a linearly increasing test checks its first moment along the bar.'},
         {text:'For a line load interpolated between end intensities q₁ and q₂ over length ℓ, integrate each shape function times the load. Load units are force per length.',math:String.raw`\mathbf f_q=\frac{\ell}{6}\begin{bmatrix}2q_1+q_2\\q_1+2q_2\end{bmatrix}`},
-        {text:'A load growing from zero to q₂ contributes one third of its total to the left node and two thirds to the right. An equal split preserves the resultant but changes the work under a stretching test field.'},
+        {text:'For a load growing linearly from zero to q₂, set s = x/ℓ. The right share is ℓq₂∫₀¹ s² ds = ℓq₂/3. Divide by the total ℓq₂/2 to see why the right node receives two thirds and the left only one third. An equal split preserves the resultant but changes the work under a stretching test field.'},
       ]},
     {title:'Separate total strain from elastic strain',steps:[
         {text:'For a uniform temperature increment ΔT, thermal strain εₜ equals αΔT. The displacement gradient measures total strain. Only the portion remaining after subtracting free thermal strain enters the linear stress law.',math:String.raw`\sigma=E(Bu-\varepsilon_T),\qquad \varepsilon_T=\alpha\Delta T`},
@@ -44,7 +44,7 @@ print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total 
   practice:[
     {kind:'number',label:'Right nodal force',unit:'N',value:240,abs:0.1,slips:[
         {value:210,feedback:'This is half the resultant. A growing load does more work at the right node.'},
-      ],prompt:'A linear two-node bar of length 120 mm has line load increasing from 2 to 5 N/mm. Find the consistent force at its right node.',hint:'Integrate the load times the shape function that increases from zero to one.',
+      ],prompt:'A linear two-node bar of length 120 mm carries a positive axial line load rising linearly from 2 N/mm at the left end to 5 N/mm at the right. Find the consistent force at its right node.',hint:'Integrate the load times the shape function that increases from zero to one.',
       solution:[
         {text:'The right share is 120(2 + 2 × 5)/6 = 240 N.'},
         {text:'The left share is 120(2 × 2 + 5)/6 = 180 N.'},
@@ -77,8 +77,8 @@ print(round(stress), round(stress * A))`,output:'-42 -2100',explain:'Zero total 
     deliverables:['Compute the mechanical and thermal nodal vectors for one linear element. Solve for end displacement and reaction.','Compare the element elastic force with the true force at the center and at both ends.','Use the exact field to predict the displacement of a midpoint node in one quadratic element. Quantify the difference from linear interpolation.'],
     review:[
         {text:'Mechanical loads are (+300,+300) N and thermal terms (−120,+120) N. Right displacement is 420/(300000/300) = 0.420 mm. The reaction is −420 − (300 − 120) = −600 N.'},
-        {text:'The element elastic force is 300000(0.420/300 − 0.0004) = 300 N. The exact force is 600 − 2x N for x in mm. The constant estimate is exact at the center and differs by 300 N at either end.'},
-        {text:'Integrate total strain to obtain u(x) = (600x − x²)/300000 + 0.0004x in mm. At 150 mm the exact displacement is 0.285 mm. A quadratic element can represent the entire field.'},
+        {text:'The element elastic force is 300000(0.420/300 − 0.0004) = 300 N. Cut a section at x and isolate the free segment. Its remaining line load requires a tensile force 2(300 − x) = 600 − 2x N. Uniform heating adds no force here because the right end can move. The constant estimate is exact at the center and differs by 300 N at either end.'},
+        {text:'Integrate total strain to obtain u(x) = (600x − x²)/300000 + 0.0004x in mm. At 150 mm the exact displacement is 0.285 mm. The exact field is quadratic, so one quadratic element with exact integration reproduces it. The midpoint discrepancy comes from the mechanical term −x²/300000. A linear element already captures the thermal term.'},
         {text:'Linear interpolation gives 0.210 mm at the midpoint, 0.075 mm too low, despite exact end displacement and force balance.'},
       ]},
   readings:[

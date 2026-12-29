@@ -13,23 +13,23 @@ export default {
       t('Grashof number compares buoyancy with viscous effects in the natural convection scaling. Include thermal diffusion through the Rayleigh number. For an external vertical plate, L is its height along gravity.',String.raw`Ra_L=Gr_L Pr=\frac{g\beta|T_s-T_\infty|L^3}{\nu\alpha_f}`)),
     s('Estimate the exchange on one vertical face',
       t('For an isolated, isothermal vertical plate in a large still fluid, take fluid properties at the film temperature. For laminar examples here with 10⁴ ≤ RaL ≤ 10⁹ use this form of the Churchill–Chu average correlation.',String.raw`\overline{Nu}_L=0.68+\frac{0.670\,Ra_L^{1/4}}{[1+(0.492/Pr)^{9/16}]^{4/9}}`),
-      t('Obtain average h from Nu times fluid conductivity divided by height. Multiply by area and the signed surface-to-air difference to get the outward heat rate. The coefficient changes with the unknown surface temperature, so a prescribed power can require iteration.'),
+      t('Obtain average h from Nu times fluid conductivity divided by height. Multiply by area and the signed surface-to-air difference to get the outward heat rate. The coefficient changes with the unknown surface temperature. For a prescribed positive power, choose trial surface temperatures above ambient, update the film properties and check the Rayleigh range at each trial. Bracket a change of sign in predicted loss minus supplied power, including other losses if present.'),
       t('A horizontal surface facing upward may develop rising plumes if hot. A hot surface facing downward tends to trap warm fluid above denser fluid. Narrow enclosures, tilted plates and confined channels have other length scales and correlations.')),
     s('Decide whether an imposed flow dominates',
       t('Use the same length, properties and temperature difference for a first comparison with a forced stream of speed U. The resulting Richardson number compares the buoyant acceleration scale with inertia.',String.raw`Ri=\frac{Gr_L}{Re_L^2}=\frac{g\beta|T_s-T_\infty|L}{U^2}`),
       t('When Ri is much smaller than one, forced flow often dominates. Values near one call for a mixed-convection model. When it is much larger, buoyancy can dominate. These are scale estimates whose interpretation depends on orientation and geometry.'),
-      t('Record whether the imposed stream helps, opposes or crosses buoyant motion. A downward fan flow can oppose the rising layer on a hot vertical wall. Blindly adding two independent convection coefficients can count the same fluid motion twice.'))
+      t('The magnitude above uses an absolute temperature difference and loses direction. Record whether the imposed stream helps, opposes or crosses buoyant motion. A downward fan flow can oppose the rising layer on a hot vertical wall. Blindly adding two independent convection coefficients can count the same fluid motion twice.'))
   ],
   worked:[
     ex('Set the property temperature','A vertical cover at 340 K faces air at 300 K. Estimate β for ideal-gas air using film temperature and check the relative density-change scale.',[
       t('The film temperature is 320 K. Thermal expansion coefficient is about 1/320 = 0.003125 K⁻¹.'),
       t('The scale βΔT is 0.125. Constant-property assumptions deserve a sensitivity check for a precision estimate.')],
       'Using the numerical temperature in degrees Celsius would overstate the expansion coefficient.'),
-    ex('Estimate a cabinet wall loss','A 0.20 m tall and 0.30 m wide vertical panel is 40 K above still air. Use g = 9.81 m/s², β = 1/320 K⁻¹, ν = 1.7 × 10⁻⁵ m²/s, αf = 2.4 × 10⁻⁵ m²/s and kf = 0.028 W/(m·K).',[
+    ex('Estimate a cabinet wall loss','A 0.20 m tall and 0.30 m wide vertical panel is 40 K above still air. Use g = 9.81 m/s², β = 1/320 K⁻¹, ν = 1.7 × 10⁻⁵ m²/s, αf = 2.4 × 10⁻⁵ m²/s and kf = 0.028 W/(m·K). Estimate convection from one isothermal face using the vertical-plate correlation.',[
       t('Pr = 0.7083 and RaL ≈ 2.404 × 10⁷. The laminar correlation gives average Nu ≈ 36.68.'),
       t('The mean coefficient is 36.68 × 0.028/0.20 = 5.135 W/(m²·K). This face convects about 12.32 W.')],
       'Surface radiation would have to be added separately in a total heat balance.'),
-    ex('Change the fan speed','Use the same panel and properties. Compare an upward stream at 0.50 m/s with one at 2.0 m/s.',[
+    ex('Change the fan speed','A vertical panel 0.20 m high is 40 K warmer than air. Use β = 1/320 K⁻¹ and g = 9.81 m/s². Compare Ri for upward air speeds of 0.50 and 2.0 m/s.',[
       t('The numerator of Ri is 9.81 × (1/320) × 40 × 0.20 = 0.24525 m²/s².'),
       t('The two values are 0.981 and 0.0613. The slower case needs a mixed-flow assessment. The faster case suggests forced convection could dominate.')],
       'Increasing speed fourfold reduces this ratio sixteenfold.')
@@ -52,7 +52,7 @@ export default {
   assignment:assignment('Map a weak-fan regime','An isothermal vertical panel is 0.40 m high and 30 K above air. Use β = 1/300 K⁻¹, ν = 1.6 × 10⁻⁵ m²/s, Pr = 0.70 and g = 10 m/s². A fan can impose upward flow at 0.20, 0.60 or 2.0 m/s. For this screen flag 0.1 ≤ Ri ≤ 10 for mixed-flow analysis. Treat the endpoints as inclusive.',
     ['Compute the natural-convection Rayleigh number.','Classify the three fan settings and give the speed interval corresponding to the flagged region.','Propose a measurement to test the effect of reversing the fan at the middle setting.'],
     [t('Gr is 10 × (1/300) × 30 × 0.40³/(1.6 × 10⁻⁵)² = 2.50 × 10⁸. Thus Ra = 1.75 × 10⁸.'),
-     t('Ri = 0.40/U². The three results are 10, 1.11 and 0.10. All three meet the stated screening rule, with speeds from 0.20 to 2.0 m/s inclusive.'),
+     t('Ri = 0.40/U². The three results are 10, 1.11 and 0.10. For positive U, the inclusive band 0.1 ≤ 0.40/U² ≤ 10 gives 0.04 ≤ U² ≤ 4 in m²/s². All three are flagged because speeds from 0.20 to 2.0 m/s are included.'),
      t('At matched surface and inlet temperatures, compare power needed to maintain the wall temperature in upward and downward flow. Hold radiation conditions fixed, check the actual velocity distribution and account for heat leaving through supports.')]),
   readings:[reading("CU Boulder LearnChemE · Natural convection","https://learncheme.com/quiz-yourself/interactive-self-study-modules/free-convection/free-convection-intro/",'Follow the buoyant motion and distinguish orientation-dependent temperature fields.'),reading("Lienhard and Lienhard · A Heat Transfer Textbook, third edition","https://people.sabanciuniv.edu/syesilyurt/courses/me309/ahttv124.pdf",'Use the natural convection chapter to check the vertical-plate correlation and its applicability.')]
 } satisfies Week

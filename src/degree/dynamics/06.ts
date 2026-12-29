@@ -14,9 +14,9 @@ export default {
         {text:'This equation applies to a pair of material points. A block sliding along a slot changes which point of the slotted body it touches. In that case an additional relative velocity is required.'},
       ]},
     {title:'Find a point of zero velocity at one instant',steps:[
-        {text:'If ω is nonzero, solve for a point I of the extended rigid plane whose velocity is zero. The vector from A to I is perpendicular to the velocity of A. The center can lie well outside the physical member.',math:String.raw`\mathbf r_{I/A}=\frac{\mathbf k\times\mathbf v_A}{\omega},\qquad \mathbf v_B=\omega\mathbf k\times\mathbf r_{B/I}`},
+        {text:'If ω is nonzero, solve for a point I of the extended rigid plane whose velocity is zero. The vector from A to I is perpendicular to the velocity of A. The center can lie well outside the physical member. To recover its position, set the velocity of I to zero and rotate the resulting vector equation by 90° again. Two such rotations reverse the original in-plane vector.',math:String.raw`\mathbf r_{I/A}=\frac{\mathbf k\times\mathbf v_A}{\omega},\qquad \mathbf v_B=\omega\mathbf k\times\mathbf r_{B/I}`},
         {text:'When two known velocity directions are nonparallel, draw the perpendicular through each corresponding point. Their intersection locates I. Known speed at one point then fixes the angular speed and the velocity at any other point.'},
-        {text:'Parallel velocity directions can produce distinct parallel normals, indicating translation, or coincident normals, giving insufficient information about the center. The speeds and positions decide. Equal velocities of two distinct material points imply zero angular speed in the plane.'},
+        {text:'For compatible nonzero velocities, distinct parallel normals require translation. Coincident normals leave the location undetermined by directions alone. Distinct parallel normals and unequal velocity vectors would contradict the rigid-body assumption. The speeds and positions decide. Equal velocities of two distinct material points imply zero angular speed in the plane.'},
         {text:'The instantaneous center describes velocities only. A point at zero velocity can have substantial acceleration. The current center also need not be the same material point at a later time.'},
       ]},
     {title:'Move through a chain one link at a time',steps:[
@@ -75,7 +75,7 @@ export default {
     deliverables:['Compute the velocity of A, the coupler angular velocity and the velocity of B.','Locate the coupler instantaneous center and use it to recover the full marker velocity. Check it independently using A.','A technician assigns the crank angular velocity to the coupler. Demonstrate which guide constraint this breaks and explain why a shared pin permits the actual difference.'],
     review:[
         {text:'The crank gives vₐ = (−0.64, +0.48) m/s. The coupler separation is (0.300, −0.080) m. Setting the vertical component at B to zero gives ω = −0.48/0.300 = −1.60 rad/s.'},
-        {text:'The signed velocity at B is −0.64 + 0.080(−1.60) = −0.768 m/s horizontally. The center lies on the line OA and on the vertical through B, at (0.360, 0.480) m.'},
+        {text:'The signed velocity at B is −0.64 + 0.080(−1.60) = −0.768 m/s horizontally. The line OA is normal to the velocity at A and has slope 0.080/0.060 = 4/3. The vertical through B is normal to its horizontal velocity. Their intersection at (0.360, 0.480) m gives the coupler center for this instant.'},
         {text:'Marker C is at (0.210, 0.130) m. Rotating its separation from the center and multiplying by −1.60 gives (−0.560, +0.240) m/s. Adding the relative velocity (+0.080, −0.240) to the pin velocity agrees.'},
         {text:'Assigning +8 rad/s to the coupler would produce +2.88 m/s vertically at B. The pin at A enforces shared translation and permits relative rotation.'},
       ]},

@@ -128,15 +128,15 @@ export default {
         'After including the vertical return, which comparison is correct?',
         [
           [
-            'The total returns to the original value.',
+            'It cancels all the extra work.',
             'Closing a path does not require zero circulation for this field.',
           ],
           [
-            'The return increases the positive change.',
+            'It adds to the extra work.',
             'At the rightmost point the vertical force is positive while displacement is downward.',
           ],
           [
-            'The return reduces the positive change but leaves an increase.',
+            'It cancels part of the extra work.',
             'The return removes less work than the ramp adds.',
           ],
         ],

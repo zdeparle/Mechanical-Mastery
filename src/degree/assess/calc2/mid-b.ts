@@ -113,6 +113,7 @@ export default {
       hint:'Measure height upward from the tip. Account separately for the area of a horizontal slice and how far it must rise.',
       solution:[
         {text:'At height y the tank radius is y/2. Only the water between y = 2 and y = 4 leaves the tank.',math:String.raw`dV=\frac{\pi y^2}{4}\,dy,\qquad \text{lift}=5-y`},
+        {text:'The tank widens in proportion to height. Each slice weighs ρg times its volume, but slices near the rim rise less than slices at the final waterline. Multiply each slice’s weight by its own travel.',math:String.raw`\frac{r(y)}y=\frac24,\qquad dW=\rho g\,dV(5-y)`},
         {text:'Use a weight density of 9.81 kN/m³ to obtain work in kilojoules.',math:String.raw`W=\frac{9.81\pi}4\int_2^4 y^2(5-y)\,dy`},
         {text:'Evaluate the two endpoint contributions.',math:String.raw`W=\frac{9.81\pi}4\left[\frac53 y^3-\frac{y^4}{4}\right]_2^4=\frac{9.81(25)\pi}{3}\,\mathrm{kJ}`},
       ],

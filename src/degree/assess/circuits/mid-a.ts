@@ -30,6 +30,7 @@ export default {
       hint:'Find the current arriving from the supply. Subtract the current through the known lower resistor to isolate the recorder current.',
       solution:[
         {text:'Use volts and kilohms to obtain milliamperes.',math:String.raw`I_{\rm top}=(12-4.5)/6=1.25,\quad I_{\rm lower}=4.5/6=0.75\quad(\mathrm{mA})`},
+        {text:'Current reaching s can leave through either lower branch. Subtract the share already accounted for by the known resistor before using Ohm’s law on the recorder.',math:String.raw`I_{\rm in}=I_{\rm top}-I_{\rm lower}=1.25-0.75\ \mathrm{mA}`},
         {text:'The recorder draws 0.50 mA at 4.50 V.',math:String.raw`R_{\rm in}=4.50/0.50=9.00\ \mathrm{k\Omega}`},
       ],
       check:'The parallel lower resistance is 3.6 kΩ. With the 6 kΩ upper resistor, the divider returns exactly 4.50 V.',
@@ -62,6 +63,7 @@ export default {
       hint:'Use the slope and intercept of terminal voltage versus output current. For maximum power the load equals the positive source resistance.',
       solution:[
         {text:'The measured slope gives a source resistance of 2 kΩ and an open-circuit intercept of 11 V.',math:String.raw`R_{\rm th}=(9-5)/(3-1)=2\ \mathrm{k\Omega},\quad V_{\rm th}=9+1(2)=11\ \mathrm V`},
+        {text:'For a current I in milliamperes the model gives load power in milliwatts. Complete the square. Its vertex is attainable at positive load voltage and current.',math:String.raw`P=I(11-2I)=15.125-2(I-2.75)^2`},
         {text:'At a matched load, half the open-circuit voltage appears across the load.',math:String.raw`P_{\max}=\frac{V_{\rm th}^2}{4R_{\rm th}}=\frac{121}{8}=15.125\ \mathrm{mW}`},
       ],
       check:'The matched current is 2.75 mA and the loaded voltage is 5.50 V. Their product slightly exceeds the 15 mW at the second measured state.',
@@ -85,7 +87,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'An initially charged 2.0 μF capacitor has voltage 8.0 V to ground. At t = 0 its positive terminal connects through 3.0 kΩ to an ideal 2.0 V source, with no other branches. How long until the capacitor voltage first reaches 3.0 V?',
+      prompt:'An initially charged 2.0 μF capacitor has voltage 8.0 V to ground. At t = 0 its positive terminal connects through 3.0 kΩ to a node held at +2.0 V relative to ground. The other capacitor terminal stays grounded. There are no other branches. How long until the capacitor voltage first reaches 3.0 V?',
       label:'Elapsed time', unit:'ms', value:6*Math.log(6), abs:0.014,
       slips:[
         {value:6*Math.log(8/3),feedback:'This assumes discharge toward zero. The final source voltage is 2 V.'},
@@ -93,6 +95,7 @@ export default {
       ],
       hint:'The exponential acts on the voltage difference from the final state. Find the ratio of target difference to initial difference.',
       solution:[
+        {text:'The source remains connected, so measure decay relative to its voltage. At 8 V the current leaves the charged plate and the excess voltage shrinks.',math:String.raw`C\frac{dv}{dt}=\frac{2-v}{R},\qquad\frac{d(v-2)}{dt}=-\frac{v-2}{RC}`},
         {text:'The time constant is 6 ms. Capacitor voltage starts at 8 V and approaches 2 V.',math:String.raw`v(t)=2+(8-2)e^{-t/(6\,\mathrm{ms})}`},
         {text:'At 3 V the remaining excess is one volt out of six.',math:String.raw`t=6\ln(6)\ \mathrm{ms}=10.7506\ \mathrm{ms}`},
       ],
@@ -142,6 +145,7 @@ export default {
       ],
       hint:'Write one voltage balance per mesh. The shared resistance produces negative mutual terms for these directions.',
       solution:[
+        {text:'Write the shared drop in the direction of each separate traversal. Opposite traversals reverse that drop, which explains both negative off-diagonal entries.',math:String.raw`2I_1+4(I_1-I_2)=2,\qquad6I_2+4(I_2-I_1)=12`},
         {text:'The clockwise balances with the common drop give a symmetric matrix.',math:String.raw`\begin{bmatrix}6&-4\\-4&10\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}2\\12\end{bmatrix}`},
         {text:'The determinant is 44. Solve for each current before subtracting.',math:String.raw`I_1=68/44,\quad I_2=80/44,\quad I_{\rm shared}=I_1-I_2=-12/44=-0.2727\ \mathrm A`},
       ],

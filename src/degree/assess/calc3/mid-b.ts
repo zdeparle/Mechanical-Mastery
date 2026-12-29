@@ -189,7 +189,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'A vehicle moves along a smooth curved guide. At one instant its speed is 6.00 m/s, its speed is decreasing at 2.00 m/s² and its total acceleration has magnitude 5.00 m/s². Find the local radius of curvature in meters. The vehicle has no motion relative to the guide except travel along it.',
+      prompt:'A vehicle moves along a smooth, stationary curved guide. At one instant its speed is 6.00 m/s, its speed is decreasing at 2.00 m/s² and its total acceleration has magnitude 5.00 m/s². Find the local radius of curvature in meters. The vehicle has no motion relative to the guide except travel along it.',
       label:'Curvature radius', unit:'m', value:36/Math.sqrt(21), abs:0.008,
       slips:[
         {value:7.2,feedback:'That value uses the full acceleration as the normal component. The speed change accounts for some of the magnitude.'},
@@ -197,6 +197,7 @@ export default {
       ],
       hint:'Separate the acceleration along the velocity from the component that changes direction. Then relate the normal part to the radius.',
       solution:[
+        {text:'Differentiate velocity as speed times the unit tangent. One contribution changes speed and the other turns the tangent. They are perpendicular because the tangent has constant length.',math:String.raw`\mathbf a=\dot v\,\hat t+v\frac{d\hat t}{ds}\frac{ds}{dt}=\dot v\,\hat t+\frac{v^2}{\rho}\hat n`},
         {text:'The signed tangential acceleration is −2 m/s². Orthogonality determines the magnitude of the normal component.',math:String.raw`a_n=\sqrt{5^2-(-2)^2}=\sqrt{21}\ \mathrm{m/s^2}`},
         {text:'Use the instantaneous speed to recover radius.',math:String.raw`\rho=\frac{v^2}{a_n}=\frac{36}{\sqrt{21}}\approx7.856\ \mathrm m`},
       ],

@@ -48,6 +48,7 @@ export default {
       ],
       hint:'A factor of four on a nonzero vector requires a nontrivial solution of (A − 4I)v = 0.',
       solution:[
+        {text:'The measured motion gives a nonzero vector v with Av = 4v. Rearranging places v in a nullspace. An invertible shifted matrix would force the observed motion to vanish.',math:String.raw`(A-4I)v=0,\quad v\ne0`},
         {text:'The shifted matrix must be singular.',math:String.raw`\det(A-4I)=(-2)(g-4)-1(-3)=0`},
         {text:'Solve for the missing entry.',math:String.raw`-2g+11=0\quad\Rightarrow\quad g=5.5`},
       ],
@@ -148,6 +149,7 @@ export default {
       ],
       hint:'Represent the derivative as a matrix on the ordered coefficient vector. Add twice the identity and apply the result twice.',
       solution:[
+        {text:'Build the matrix one column at a time. Apply T to each basis polynomial in storage order. Differentiation lowers the degree, so part of the quadratic coefficient reaches the linear channel.',math:String.raw`T(1)=2,\qquad T(t)=1+2t,\qquad T(t^2)=2t+2t^2`},
         {text:'If p has coefficients (a, b, c), the map gives (2a + b, 2b + 2c, 2c).',math:String.raw`[T]=\begin{bmatrix}2&1&0\\0&2&2\\0&0&2\end{bmatrix}`},
         {text:'Apply the map to each new vector in sequence.',math:String.raw`(2,-3,4)^T\mapsto(1,2,8)^T\mapsto(4,20,16)^T`},
       ],
@@ -216,6 +218,7 @@ export default {
       ],
       hint:'Write coefficients from a₀ to a₆. Add and subtract the two equal-value equations to separate even and odd powers.',
       solution:[
+        {text:'Separate out the unknown common value p(0). The remainder vanishes at both ±1 and has a double root at zero. Its four required factors leave a freely chosen quadratic or lower polynomial.',math:String.raw`p(x)=p(0)+x^2(x^2-1)q(x),\quad \deg q\le2`},
         {text:'The derivative condition sets a₁ = 0. Equality with the constant term at ±1 gives one even and one odd equation.',math:String.raw`a_2+a_4+a_6=0,\qquad a_1+a_3+a_5=0`},
         {text:'The three equations are independent, leaving four free coefficients.',math:String.raw`\dim=7-3=4`},
       ],
@@ -232,6 +235,7 @@ export default {
       ],
       hint:'Project b onto each Q column. Work upward from the last equation in R to recover both coefficients.',
       solution:[
+        {text:'The fitted vector is in the span of Q. At the minimum the residual is perpendicular to that span. Multiplying by the transpose of Q collapses the fit to a triangular system.',math:String.raw`Q^T(b-QRx)=0,\quad Q^TQ=I\quad\Rightarrow\quad Rx=Q^Tb`},
         {text:'The transformed observation uses the dot product with each normalized column.',math:String.raw`Q^Tb=(2/\sqrt2,\ 16/\sqrt6)^T`},
         {text:'The last row gives x₂. The first row then determines x₁.',math:String.raw`x_2=16/6=8/3,\qquad x_1+x_2=1\quad\Rightarrow\quad x_1=-5/3`},
       ],

@@ -98,7 +98,7 @@ print(round(indication, 3), round(indication-zero, 3))`,
     {
       title: 'Recover a length from a signed comparison',
       prompt:
-        'A reference length at the comparison temperature is 24.998 mm. A part-minus-reference comparator reads +9 μm. When both inputs are equal the comparator reads +2 μm. Estimate the part length under these conditions.',
+        'A reference length at the comparison temperature is 24.998 mm. A part-minus-reference comparator reads +9 μm. When both inputs are equal the comparator reads +2 μm. Assume a unit response slope with a stable additive offset over this range. Estimate the part length under these conditions.',
       steps: [
         {
           text: 'The indicated difference is high by 2 μm. The corrected part-minus-reference difference is +7 μm = +0.007 mm.',
@@ -111,7 +111,7 @@ print(round(indication, 3), round(indication-zero, 3))`,
     {
       title: 'Read a calibration record',
       prompt:
-        'A temperature probe reads 40.30 °C in a stable reference environment assigned 40.10 °C. Its certificate gives expanded uncertainty 0.08 °C at this point with coverage factor 2. Find the indicated error, correction and corresponding standard uncertainty for this calibration contribution.',
+        'A temperature probe reads 40.30 °C in a stable reference environment assigned 40.10 °C. The probe calibration certificate assigns expanded uncertainty 0.08 °C to the indicated error at this point with coverage factor 2. Find the indicated error, correction and corresponding standard uncertainty for this calibration contribution.',
       steps: [
         {
           text: 'The indication error is 40.30 − 40.10 = +0.20 °C. The additive correction is −0.20 °C at this point under the stated conditions.',
@@ -244,7 +244,7 @@ print(round(indication, 3), round(indication-zero, 3))`,
     ],
     review: [
       {
-        text: 'Correct the difference to +11.0 μm. Expand the reference by multiplying 100.0004 mm by 1 + 11.5 × 10⁻⁶·5. Add 0.0110 mm at 25 °C and divide the result by 1 + 23 × 10⁻⁶·5 to recover the part at 20 °C.',
+        text: 'Write R₂₀ for the reference length and L₂₀ for the part length. In millimetres, L₂₀ = [R₂₀(1 + 5αref) + (12.4 − 1.4)/1000]/(1 + 5αpart), with α in K⁻¹. The corrected difference of +11.0 μm applies at 25 °C. Expand the reference by multiplying 100.0004 mm by 1 + 11.5 × 10⁻⁶·5. Add 0.0110 mm at 25 °C and divide the result by 1 + 23 × 10⁻⁶·5 to recover the part at 20 °C.',
       },
       {
         text: 'The reference is approximately 100.006150 mm at 25 °C. The part is about 100.017150 mm there and 100.005649 mm at 20 °C. Skipping both expansion corrections would produce 100.011400 mm, about 5.75 μm too high.',

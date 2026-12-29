@@ -16,7 +16,7 @@ export default {
         [[.75,'Keep the sign of the curvature. The data rise toward an interior maximum.'],[110.5/34,'This division assumes that the constant column is orthogonal to z². Their dot product is ten.']]),
       decide('A search program rejects this request after testing only the two ends of travel. Which correction gives a defensible search?',[
         ['Reject the target whenever both endpoint residuals are negative.','A continuous residual can have two crossings and return to the original sign.'],
-        ['Test the peak and search each monotone branch separately.','This accounts for a double root at the peak as well as separate crossings. Apply the slope condition to each result.'],
+        ['Search each monotone side from the peak to its endpoint.','This accounts for a double root at the peak as well as separate crossings. Apply the slope condition to each result.'],
         ['Start Newton iteration at the stationary point to favour the nearest root.','At that point the derivative is zero. The usual Newton step cannot select the required branch.']
       ],1,'Sketch the sign of fitted power minus target on either side of the stationary point. A tangent contact needs a separate test.',
         [t('The odd normal equation is 10b = 9 W. With a = 13.60 W and b = 0.90 W, the fitted maximum is 13.87 W at z = 0.60. Both travel endpoints are below the target.')],
@@ -45,7 +45,7 @@ export default {
         [[Math.sqrt(.19/.75),'This spends the full power margin on position and leaves nothing for the separate power error.']]),
       decide('The supplier offers ±0.25 mm. Could an offset from the peak rescue that offer under the same bounds?',[
         ['Yes, move toward the branch with the smaller local slope.','The two symmetric endpoints have equal slope magnitudes at the centred setting. An offset worsens the farther endpoint.'],
-        ['No, even the centred interval has an endpoint below the requirement in the adverse case.','At the best centre the guaranteed power is about 13.6731 W. Moving the centre cannot raise its minimum.'],
+        ['No, because even the centered interval misses at one end.','At the best centre the guaranteed power is about 13.6731 W. Moving the centre cannot raise its minimum.'],
         ['Yes, because the derivative vanishes at the peak.','First-order sensitivity vanishes at the peak. The quadratic term still matters over a finite travel interval.']
       ],1,'Consider the greater of the two endpoint distances to the stationary point.',
         [t('For nominal offset e the larger distance is |e| + 0.25 mm. Its smallest possible value occurs at zero offset.')],

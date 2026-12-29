@@ -14,7 +14,7 @@ export default {
       ]},
     {title:'Follow the charge left by the last channel',steps:[
         {text:'After switching the input multiplexer, a sample capacitor may start close to the previous channel’s voltage. Approximate the new source, switch resistance and charging path by a single resistance R. For constant input the residual voltage decays exponentially during acquisition.'},
-        {text:'The worst residual has the sign of the old voltage minus the new one. To reach a chosen positive error E for a step larger than E, solve the exponential for time. A full-span step to half a bin takes about nine time constants at 12 bits.',math:String.raw`|e(t)|=|\Delta V|e^{-t/(RC)},\qquad t\ge RC\ln\frac{|\Delta V|}{E}`},
+        {text:'The worst residual has the sign of the old voltage minus the new one. To reach a chosen positive error E for a step larger than E, solve the exponential for time. For a full-span step, half a bin is 1/2ⁿ⁺¹ of the step for an n-bit converter. A 12-bit converter therefore needs ln(8192) ≈ 9.011 time constants.',math:String.raw`|e(t)|=|\Delta V|e^{-t/(RC)},\qquad t\ge RC\ln\frac{|\Delta V|}{E}`},
         {text:'Acquisition ends when the capacitor is isolated. A long conversion afterward does not charge it from the new channel. Check separate acquisition, conversion and amplifier-settling specifications before assigning the whole sampling period to charging.'},
       ]},
     {title:'Choose a test that changes the suspected cause',steps:[
@@ -34,7 +34,7 @@ export default {
       steps:[
         {text:'One bin spans about 805.7 μV. Half a bin is 402.8 μV.'},
         {text:'The acquisition lasts five time constants. The 3 V initial difference leaves a positive residual of about 20.21 mV, roughly 25 bins.'},
-        {text:'Solving for the half-bin criterion gives about 3.57 μs. At 3.60 μs the residual is about 370 μV for this particular step.'},
+        {text:'Solving for the half-bin criterion gives about 3.57 μs. At 3.60 μs this 3.0 V step leaves 3 exp(−9) V, about 370 μV. For the same time a 3.3 V step would leave about 407 μV.'},
       ],check:'A full 3.3 V step would require about 3.604 μs. The 3.60 μs test passes the smaller step but misses the full-span bound.'},
   ],
   practice:[
@@ -73,8 +73,8 @@ export default {
   assignment:{title:'Diagnose channel history in a current trace',brief:'A steady test source should produce 1.500 V at a 12-bit ADC with a 4.096 V span. A preceding 3.500 V channel gives averaged readings of 1.771 V at 1 μs acquisition and 1.537 V at 2 μs. A preceding 0.500 V channel instead gives 1.365 and 1.482 V. Treat these as rounded voltage estimates of the acquisition response. The remaining schedule permits at most 4.30 μs acquisition. Ignore other settling contributions for this model.',
     deliverables:['Fit a charging time constant independently from the two signed histories.','Check whether 4.30 μs covers half a bin for the worst measured step and for a full-span step.','Propose a discriminating follow-up test and list the delays that still belong outside the acquisition budget.'],
     review:[
-        {text:'The high-channel residual changes from 271 to 37 mV. The low-channel residual changes from negative 135 to negative 18 mV. Their magnitude ratios over 1 μs imply about 0.502 and 0.496 μs. Use 0.50 μs as a provisional model.'},
-        {text:'One bin is 1 mV. The measured 2 V step needs about 4.147 μs for a 0.5 mV residual. A full 4.096 V step needs about 4.505 μs, beyond the available time.'},
+        {text:'The high-channel residual changes from 271 to 37 mV. The low-channel residual changes from negative 135 to negative 18 mV. For times one microsecond apart, divide the first residual magnitude by the second to obtain exp(1 μs/τ). Thus 1/ln(271/37) ≈ 0.502 μs and 1/ln(135/18) ≈ 0.496 μs. Use 0.50 μs as a provisional model.'},
+        {text:'One bin is 1 mV. The measured 2 V step needs about 4.147 μs for a 0.5 mV residual. At 4.30 μs the model gives 2 exp(−4.30/0.50) V, about 0.368 mV. A full 4.096 V step needs about 4.505 μs, beyond the available time.'},
         {text:'Hold the target fixed and change source resistance while repeating a matched sequence. Check whether the inferred constant changes in the predicted direction.'},
         {text:'Keep switching overhead, conversion time, interrupt delay and data movement distinct. The fit is a diagnostic estimate and supplies no worst-case hardware guarantee.'},
       ]},

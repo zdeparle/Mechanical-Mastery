@@ -49,6 +49,7 @@ export default {
       hint:'Split each opening into an upper cylinder and a narrower lower cylinder with disjoint depth intervals.',
       solution:[
         {text:'The top 5 mm has radius 7 mm. Only the remaining 7 mm has radius 4 mm.',math:String.raw`V_{\rm one}=\pi[7^2(5)+4^2(12-5)]=357\pi\ \mathrm{mm^3}`},
+        {text:'As a check, count one full-depth small hole first. Above its shoulder only a ring of additional material remains to be removed. Subtracting a full large cylinder there would count the central core twice.',math:String.raw`V_{\rm one}=\pi(4^2)(12)+\pi(7^2-4^2)(5)`},
         {text:'Subtract four independent cuts from the stock.',math:String.raw`V=80(60)(12)-4(357\pi)=57600-1428\pi\approx53114\ \mathrm{mm^3}`},
       ],
       check:'Starting with four through holes and then removing only four 5 mm deep annuli gives the same result. Full cylinders counted twice would overstate the cut.',
@@ -98,6 +99,7 @@ export default {
       hint:'Trace what physically locates each unit in the inspection setup for both revisions. Ask what information was retained beyond pass or fail.',
       solution:[
         {text:'A feature’s positional error is evaluated relative to its established datum frame. Replacing a locating edge with a different feature can alter the origin or the direction of the axes.'},
+        {text:'For a simple translation, imagine a feature read at 10.02 mm from the old origin. A new origin 0.05 mm farther along the same axis changes its coordinate to 9.97 mm. The measured diameter does not change.',math:String.raw`x_{\rm new}=10.02-0.05=9.97\ \mathrm{mm}`},
         {text:'Compare the old and new setups, check raw geometry and part identity, and document which results can be reconstructed. A prior pass flag alone cannot recover a new position measurement.'},
       ],
       check:'A unit with an imperfect edge but a well-centered datum bore could shift substantially between the two frames. Check that risk before transferring evidence.',
@@ -224,6 +226,7 @@ export default {
       hint:'Start with two scalar coordinates per endpoint. Count independent scalar equations, then describe a motion for each remaining parameter.',
       solution:[
         {text:'Four independent endpoints give eight coordinates. Coincidence identifies two coordinates, the lengths supply two constraints and perpendicularity supplies one.',math:String.raw`8-2-2-1=3`},
+        {text:'Choose the meeting point freely in the plane and turn the first segment to any heading. Once a side has been chosen, both free ends now follow from their lengths and the right angle.',math:String.raw`(x_{\rm joint},y_{\rm joint},\theta)`},
         {text:'The resulting rigid elbow has two free translations and a common rotation. Its possible mirror branches are discrete choices.'},
       ],
       check:'Fixing the shared point at the origin would remove two motions. One line direction would then locate the elbow up to the permitted discrete branch.',
@@ -262,7 +265,7 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. Find the highest absolute pin temperature in degrees Celsius that meets the requirement under this model.',
+      prompt:'A pin at 20 °C has maximum diameter 20.000 mm, and its mating bore has minimum diameter 20.030 mm. The bore remains at 20 °C. The pin expands freely at a constant linear coefficient of 12 × 10⁻⁶ per kelvin. At least 0.010 mm diametral clearance must remain. Find the highest pin temperature in degrees Celsius that meets the requirement under this model.',
       label:'Maximum pin temperature', unit:'°C', value:20+.020/(20*12e-6), abs:0.11,
       slips:[
         {value:.020/(20*12e-6),feedback:'This is the allowable temperature rise. The requested reading starts from 20 °C.'},
@@ -270,6 +273,7 @@ export default {
       ],
       hint:'Use the difference between the initial clearance and the required final clearance as permitted diameter growth.',
       solution:[
+        {text:'Pair the smallest stationary bore with the largest expanded pin at the limiting temperature. Keep the specified clearance even after the pin grows.',math:String.raw`20.030-20.000(1+\alpha\Delta T)\ge0.010\quad(\mathrm{mm})`},
         {text:'The permitted increase is 0.030 − 0.010 = 0.020 mm. Apply it to the largest pin.',math:String.raw`\Delta T_{\max}=\frac{0.020}{20.000(12\times10^{-6})}=83.333\ \mathrm K`},
         {text:'Add the allowable rise to the reference temperature.',math:String.raw`T_{\max}=20+83.333=103.333^\circ\mathrm C`},
       ],
@@ -302,6 +306,7 @@ export default {
       ],
       hint:'Apply the square-root-of-count reduction only to the independent readings. Divide the expanded target by k before comparing variances.',
       solution:[
+        {text:'Average the readings in symbols. Each independent deviation enters with weight 1/n. The shared reference error enters n times with that weight, so its net coefficient remains one.',math:String.raw`\bar e=b+\frac1n\sum_{i=1}^n e_i,\qquad u^2(\bar e)=u_b^2+u_e^2/n`},
         {text:'The standard uncertainty target is 4 μm. Keep the reference contribution separate from the repeated measurements.',math:String.raw`2\sqrt{12^2/n+3^2}\le8\quad\Rightarrow\quad 144/n\le7`},
         {text:'The minimum count is the least integer meeting the derived lower bound.',math:String.raw`n\ge144/7\approx20.57\quad\Rightarrow\quad n_{\min}=21`},
       ],
@@ -317,6 +322,7 @@ export default {
       ],
       hint:'Test the narrowest hot fit and widest cold fit independently. Translate each into a limit on nominal key width.',
       solution:[
+        {text:'Write the clearance for any base as slot width minus the actual key width including growth. More growth threatens the lower clearance limit. No growth threatens the upper one.',math:String.raw`C=S-(W+e+g),\quad |e|\le0.010,\quad 0\le g\le0.020\quad(\mathrm{mm})`},
         {text:'Minimum clearance occurs with the narrowest slot and largest key after growth.',math:String.raw`18.060-(W+0.010+0.020)\ge0.030\quad\Rightarrow\quad W\le18.000`},
         {text:'Maximum clearance occurs with the widest slot and the smallest cold key.',math:String.raw`18.120-(W-0.010)\le0.140\quad\Rightarrow\quad W\ge17.990`},
         {text:'Both limits can be met. The largest common nominal width is 18.000 mm.'},

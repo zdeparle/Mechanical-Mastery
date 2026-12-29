@@ -65,6 +65,7 @@ export default {
       hint:'Convert torque to equivalent tangential force at the interface radius. The remaining axial capacity is the other leg of a right triangle.',
       solution:[
         {text:'The total friction limit in the supplied model is proportional to contact area. The torque consumes 3000 N circumferentially.',math:String.raw`F_\mu=0.10(12)\pi(40)(30)=4523.89\ \mathrm N,\quad F_t=60/0.020=3000\ \mathrm N`},
+        {text:'Unwrap a small patch of the cylinder. The axial and circumferential tractions lie at right angles. Uniform traction allows the same vector comparison after multiplying by area.',math:String.raw`F_t^2+F_a^2=F_\mu^2\quad\text{at incipient slip}`},
         {text:'Set the resultant demand equal to the limit and take the positive square root.',math:String.raw`F_{a,\max}=\sqrt{4523.89^2-3000^2}=3386\ \mathrm N\approx3.386\ \mathrm{kN}`},
       ],
       check:'The allowable axial force is less than the zero-torque capacity. The result assumes the given uniform pressure and friction without edge or assembly effects.',
@@ -136,7 +137,7 @@ export default {
     }},
     {week:'03',task:{
       kind:'number',
-      prompt:'An offset horizontal slider lies 12 mm below the crank center. At one instant the crank pin lies 18 mm above the center. The rod is 50 mm long and runs down to a slider on its right. The rod applies 480 N horizontally to the right on the slider. With a massless two-force rod, no gravity and no guide friction, find the signed vertical guide reaction on the slider. Take upward positive.',
+      prompt:'An offset horizontal slider lies 12 mm below the crank center. At one instant the crank pin lies 18 mm above the center. The rod is 50 mm long and runs down to a slider on its right. The horizontal component of the rod force on the slider is 480 N to the right. With a massless two-force rod, no gravity and no guide friction, find the signed vertical guide reaction on the slider. Take upward positive.',
       label:'Guide reaction', unit:'N', value:360, abs:0.45,
       slips:[
         {value:-360,feedback:'This is the vertical component from the rod on the slider. The guide must oppose it.'},
@@ -145,6 +146,7 @@ export default {
       hint:'The rigid rod’s force lies along it. Compare the relative vertical and horizontal offsets, then balance the slider vertically.',
       solution:[
         {text:'The vertical offset is 30 mm and the horizontal projection is 40 mm.',math:String.raw`D=\sqrt{50^2-(18+12)^2}=40\ \mathrm{mm}`},
+        {text:'A two-force rod pushes or pulls along its own axis. Here each 40 mm to the right corresponds to 30 mm downward, so its force components have the same signed ratio.',math:String.raw`\frac{F_y}{F_x}=\frac{\Delta y}{\Delta x}=-\frac{30}{40}`},
         {text:'A positive horizontal component along a down-right rod produces a negative vertical component. The guide balances it.',math:String.raw`F_y=-480(30/40)=-360\ \mathrm N,\qquad R_y=+360\ \mathrm N`},
       ],
       check:'The rod resultant is 600 N. Its components are in the same 3 to 4 ratio as the projected geometry, and net vertical force is zero.',
@@ -193,6 +195,7 @@ export default {
       hint:'Convert pitch to lead before comparing friction and lead angles. Their difference determines whether the required action drives or resists descent.',
       solution:[
         {text:'The two starts advance 8 mm per turn. The lead tangent exceeds the friction coefficient.',math:String.raw`\tan\lambda=8/(2\pi\cdot10)=0.127324>\tan\phi=0.10`},
+        {text:'With the lead angle larger than the friction angle, the axial load tends to drive the screw. The external torque must oppose descent. Predict a negative sign before computing its magnitude.',math:String.raw`\phi-\lambda<0\quad\Rightarrow\quad T_\downarrow<0`},
         {text:'Use the tangent difference identity and the radius in meters for torque.',math:String.raw`T_\downarrow=15\frac{0.10-0.127324}{1+0.10(0.127324)}=-0.40471\ \mathrm{N\,m}`},
       ],
       check:'The negative sign calls for braking in the stated running model. This steady sliding calculation cannot establish static holding performance.',
@@ -239,7 +242,9 @@ export default {
       ],
       hint:'Use carrier-relative speeds to obtain the carrier speed. The steady ideal torque proportions correspond to sun, ring and negative tooth-count sum.',
       solution:[
-        {text:'The tooth-weighted mean gives 300 rpm at the carrier. The external torques balance with TR = +18 N·m.',math:String.raw`n_C=\frac{36(500)+72(200)}{108}=300,\qquad T_C=-(9+18)=-27\ \mathrm{N\,m}`},
+        {text:'Close the geometry in the carrier frame. The sun and ring speeds relative to the carrier have opposite signs.',math:String.raw`36(500-n_C)+72(200-n_C)=0\quad\Rightarrow\quad n_C=300\ \mathrm{rpm}`},
+        {text:'Steady torque and power each sum to zero. Subtract carrier speed times the torque balance from the power balance. The common factor converting rpm to radians per second cancels.',math:String.raw`9(500-300)+T_R(200-300)=0\quad\Rightarrow\quad T_R=18\ \mathrm{N\,m}`},
+        {text:'The carrier supplies the opposing torque. Its positive speed makes its signed power negative.',math:String.raw`T_C=-9-18=-27\ \mathrm{N\,m}`},
         {text:'Multiply by signed angular speed.',math:String.raw`P_C=-27(300)(2\pi/60)=-848.23\ \mathrm W`},
       ],
       check:'Sun and ring powers are +471.24 and +376.99 W. They sum to the carrier’s delivered power magnitude, confirming both signs.',
@@ -272,6 +277,7 @@ export default {
       ],
       hint:'Integrate pressure across the footprint to get normal load per unit length. A unit semicircle has area π/2.',
       solution:[
+        {text:'Scale the transverse coordinate by the contact half-width. The normalized pressure is the upper semicircle of unit radius, whose area supplies the factor π/2.',math:String.raw`x=au,\qquad \int_{-1}^{1}\sqrt{1-u^2}\,du=\pi/2`},
         {text:'Substitute u = x/a in the pressure integral. Pressure in N/mm² times transverse width gives normal force per millimeter.',math:String.raw`w=\int_{-a}^{a}p(x)\,dx=\frac{\pi}{2}p_0 a=\frac{\pi}{2}(640)(0.080)=80.425\ \mathrm{N/mm}`},
         {text:'Multiply by the loaded face length to recover normal force, then project onto the working pitch tangent.',math:String.raw`F_t=w(18)\cos22^\circ=1342.23\ \mathrm N`},
       ],
@@ -305,6 +311,7 @@ export default {
       hint:'Count revolutions in the two intervals before applying the power mean.',
       solution:[
         {text:'Each phase contributes 18,000 revolutions, despite its different duration.',math:String.raw`N_1=45(400),\qquad N_2=15(1200)=N_1`},
+        {text:'A segment consumes its number of revolutions divided by life at that load. Equate the sum to the usage at a single equivalent load for all revolutions.',math:String.raw`N_1(P_1/C)^3+N_2(P_2/C)^3=(N_1+N_2)(P_{\rm eq}/C)^3`},
         {text:'The common rating cancels when equating accumulated usage.',math:String.raw`P_{\rm eq}^3=(2.0^3+5.0^3)/2=66.5,\qquad P_{\rm eq}=4.0514\ \mathrm{kN}`},
       ],
       check:'The higher-load interval accounts for 125/133 of the damage sum. The equivalent load lies above the simple mean and below 5 kN.',

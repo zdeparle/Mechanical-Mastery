@@ -38,7 +38,7 @@ export default {
       title: 'Manage derivative action and abrupt commands',
       steps: [
         {
-          text: 'An ideal derivative of a step command produces an impulse. Applying derivative action only to the negative measurement removes this direct reference kick. For a constant reference the ideal measured derivative equals the derivative of the error with the appropriate negative sign.',
+          text: 'An ideal derivative of a step command produces an impulse. Applying derivative action only to the negative measurement removes this direct reference kick. If the reference is constant, ė = −ẏₘ, so derivative action on the error and negative derivative action on the measurement coincide.',
         },
         {
           text: 'Practical derivative action often includes a first-order low-pass factor. With filter time τ_f > 0 the measurement contribution to the request is',
@@ -80,7 +80,7 @@ print(v, u, round(I, 3))`,
           },
         },
         {
-          text: 'Too small a tracking time can make an explicit sampled update oscillate. Test actuator rate limits, recovery after release, command reversal and repeated disturbances in a full closed-loop model before treating an anti-windup rule as adequate.',
+          text: 'With error fixed and a hard limit active, a small change in I carries to the next step multiplied by 1 − h/Tₜ. It alternates sign when h > Tₜ and stops decaying when h ≥ 2Tₜ, provided the same limit stays active. Test actuator rate limits, recovery after release, command reversal and repeated disturbances in a full closed-loop model before treating an anti-windup rule as adequate.',
         },
       ],
     },
@@ -248,7 +248,7 @@ print(v, u, round(I, 3))`,
         text: 'All three deliver +5 N on the first four samples. Ordinary requests are 6, 9, 12, 15 N with updated I of 3, 6, 9, 12 N. Conditional requests remain 6 N and I remains zero. Back-calculation requests 6, 8.5, 9.75, 10.375 N with updated I of 2.5, 3.75, 4.375, 4.6875 N.',
       },
       {
-        text: 'On the first negative error, requested forces are 11, −1 and 3.6875 N respectively. Delivered forces are 5, −1 and 3.6875 N. On the last sample the requests are 11, −1 and 3.6875 N again. The ordinary controller remains limited.',
+        text: 'On the first negative error, requested forces are 11, −1 and 3.6875 N respectively. Delivered forces are 5, −1 and 3.6875 N. Each negative-error sample subtracts 0.5 N from all three integral contributions. The ordinary loop remains clipped but has no tracking correction, and the other two are within limits. At zero error the requests therefore equal the updated states of 11, −1 and 3.6875 N. The ordinary controller remains limited.',
       },
       {
         text: 'The replay distinguishes how each algorithm stores effort for the same error sequence. In a closed loop the three applied forces change the future errors differently. Compare the same reference reversal and load on a common dynamic plant with matched initial states and effort limits.',
