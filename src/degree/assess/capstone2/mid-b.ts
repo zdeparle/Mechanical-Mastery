@@ -20,7 +20,7 @@ export default {
         {text:'Take the complement within the logged runs.',math:String.raw`n_{\rm retained}=42-22=20`},
       ],
       check:'Nine bearing-only, seven firmware-only and six joint records account for all 22 affected runs.',
-    },{count:['run','runs']})},
+    },{count:['run', 'runs', 'qualification run', 'qualification runs']})},
     {week:'02',task:{
       kind:'choice',
       prompt:'A projector hub bore reads 18.016 mm with a ±0.004 mm error bound. Its part limit is 18.000 to 18.015 mm inclusive. The assembled clearance is demonstrably in range. Contract rules require both the part and assembly limits and permit no automatic concession. How should the assembly be recorded?',

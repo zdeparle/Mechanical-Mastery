@@ -87,7 +87,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A slide gap is g = A − 2B − C. Nominals in millimeters are A = 50.00, B = 12.00 and C = 25.60. The actual common dimension B enters twice, as in a symmetric profile. A and C have symmetric half-tolerances 0.05 and 0.03 mm. All bounds can occur together. The required gap is 0.25 to 0.55 mm inclusive. Find the largest symmetric half-tolerance for B.',
-      label:'Half-tolerance for B', unit:'μm', value:35, abs:0.02,
+      label:'Half-tolerance for B', unit:'μm', value:35, abs:0, context:'length limit',
       slips:[
         {value:70,feedback:'The same dimension enters with coefficient two. A change of B alters the gap by twice that amount.'},
         {value:75,feedback:'The available ±0.15 mm gap range must also cover variation of A and C.'},
@@ -213,18 +213,19 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A repeated motor cycle demands torque +6 N·m for 1.0 s, −4 N·m for 2.0 s, +2 N·m while holding for 3.0 s and zero for 4.0 s. Treat heating as proportional to torque squared with the same coefficient in every phase. Find thermal-equivalent RMS torque over the full cycle.',
-      label:'RMS torque', unit:'N·m', value:Math.sqrt(8), abs:0.003,
+      prompt:'A test drive repeats an 8.0 s cycle. It delivers +4.0 N·m for 2.0 s, brakes at constant negative torque for 1.5 s, holds at +2.0 N·m for 2.5 s and delivers zero torque for 2.0 s. Heating is proportional to torque squared with the same coefficient in every phase. Under a 3.0 N·m whole-cycle RMS limit alone, find the largest permitted braking torque magnitude.',
+      label:'Braking torque magnitude', unit:'N·m', value:4.47213595499958, abs:0.003,
       slips:[
-        {value:0.4,feedback:'This is the signed average. Regenerative torque still contributes current-related heating.'},
-        {value:Math.sqrt(80/6),feedback:'The zero-torque interval contributes time even when its torque-squared contribution is zero.'},
+        {value:2.8284271247461903, feedback:'A six-second averaging window gives this limit. The two idle seconds remain part of every thermal cycle.'},
+        {value:5.163977794943222, feedback:'This assigns the entire allowance after the first drive phase to braking. The nonzero holding torque also uses part of the heating allowance.'},
       ],
-      hint:'Integrate squared torque with each phase duration before dividing by the whole period.',
+      hint:'Express the RMS limit as an allowance for the time integral of torque squared. Which phases have already used part of that allowance?',
       solution:[
-        {text:'The weighted square sum includes motion in both torque directions and a stationary hold.',math:String.raw`\int_0^{10}T^2dt=6^2(1)+4^2(2)+2^2(3)=80`},
-        {text:'Average over ten seconds and take the square root.',math:String.raw`T_{\rm rms}=\sqrt{80/10}=2.828\ \mathrm{N\,m}`},
+        {text:'The whole period sets the allowance. The final two seconds contribute zero torque-squared heating in this model.', math:'\\int_0^8 T^2\\,dt\\le 8(3.0)^2=72\\ \\mathrm{(N\\,m)^2\\,s}'},
+        {text:'Motion and hold use 32 and 10 of these units. Write the braking torque as −B with B positive.', math:'2(4)^2+1.5B^2+2.5(2)^2\\le72'},
+        {text:'At the limiting duty the brake uses all 30 remaining units.', math:'B_{\\max}=\\sqrt{30/1.5}\\ \\mathrm{N\\,m}\\approx4.472\\ \\mathrm{N\\,m}'},
       ],
-      check:'The stationary hold accounts for 15% of this torque-squared budget despite zero shaft power. Peak demand is a separate 6 N·m check.',
+      check:'Substitution gives a mean square of 9 (N·m)². A drive could still exceed its peak current or energy absorption limit at this braking torque.',
     }},
     {week:'06',task:{
       kind:'choice',
@@ -302,7 +303,7 @@ export default {
       hint:'Construct one renewal interval that contains both operation and a complete service outage.',
       solution:[
         {text:'The four service steps total 36 min or 0.60 h. Each recurrence therefore lasts 12.60 clock hours.',math:String.raw`A=\frac{t_{\rm up}}{t_{\rm up}+t_{\rm service}}`},
-        {text:'Normalize operating time by the entire interval.',math:String.raw`100A=100(12/12.60)=95.2381\%`},
+        {text:'Normalize operating time by the entire interval.',math:'A=\\frac{12}{12.60}\\approx95.2381\\%'},
       ],
       check:'A faster cartridge alone cannot remove the 28 minutes spent on access, restoration and checks.',
     }},

@@ -16,7 +16,7 @@ verify('Chemistry',a,[
  N(pv(mol(180,2,300),5,350)),
  N(solve([2,0,18],[3,-3,-84])[1]),
  C(0,'Higher pressure favors smaller specific volume. The negative melting slope identifies that phase as the liquid.'),
- C(3,'The ion model holds electron configuration and approximate shielding fixed as the nuclear charge changes from 9 to 12.'),
+ C(3,'Only potassium retains eighteen electrons. Proton counts 12, 11 and 9 then correspond to increasing radii at ten electrons.'),
  N(4*(8-2)/2),
  C(1,'A collection fraction of 0.7 realizes the upper bound and full collection the lower bound.'),
  N(-2.60+I(()=>150,1.2,4.2)/1000),
@@ -57,7 +57,7 @@ verify('Chemistry',c,[
  C(2,'Vapor at the product side requires 42 kJ/mol more than liquid for each of two moles.'),
  N(R(c=>c-4*(.6-c)*(.4-c),.1,.4)),
  N(100*(I(()=>1.6,270,290)+110+I(()=>2.4,290,305))*.4/80),
- C(1,'Both base to acid ratios start at unity. The two logarithmic shifts compare 2/3 with 19/21.'),
+ C(1,'Neutralization uses all four mmol of base in P. Q retains one mmol of base and eleven mmol of acid.'),
  N(I(t=>.7*(.002+.006*t/600)*54000/(96500*3),0,600)),
  N(rNM)
 ])

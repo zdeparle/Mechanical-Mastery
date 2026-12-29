@@ -13,7 +13,7 @@ verify('Computing',a,[
  N(Math.floor(500_000/(40*30*1.5*7.8))-1),
  N((-4+6-4-3)/(15+15+20+30)),
  C(0,'Short-circuit evaluation isolates None from numeric finiteness checks. Zero and negative finite data remain legal.'),
- N(Math.ceil(Math.log2(96/3))),
+ N((()=>{let x=0,n=0;while(Math.abs(98-8*x)>2.25&&n<30){x+=Math.min(2,Math.max(-2,(98-8*x)/16));n++}return n})()),
  C(2,'An actual nonzero conversion, legal zero and both invalid times identify all three target defects.'),
  N((2.3-offset)/slope),
  N(Math.min(...[-30,80].map(p=>Eknown+.2*p))),

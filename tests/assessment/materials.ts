@@ -13,10 +13,10 @@ verify('Materials',a,[
  N(R(c=>2*(10-c)-.5*(c-2),2,10)),
  C(3,'One gram of the starting liquid becomes one gram of eutectic microconstituent regardless of the internal phase balance.'),
  N(R(x=>52-(x-8)-2-44,8,20)),
- C(0,'Moving one x intercept and back by one y intercept preserves the in-plane intercept sum, with z arbitrary.'),
+ C(0,'The cross product of the two independent traces gives the opposite normal [−2, −2, 1].'),
  N(solve([1,-1000/(8.314*900),log(.0001)],[1,-1000/(8.314*750),log(.00001)])[1]),
  C(2,'Variation in processing strain supplies a second possible cause for a dislocation-dependent yield response.'),
- N(R(t=>.81/sqrt(2.25*t)-.36/2,.1,100)),
+ N(R(t=>.30*Math.sqrt((2+t)/2)*(.75/.50)-.90,0,30)),
  N(R(y=>.14*1.4+.6*y/100-.32*2,0,100))
 ])
 const grainCount=2e12/(8*12*24)
@@ -48,11 +48,11 @@ verify('Materials',c,[
  C(2,'Compatibility cancels common strain in each contribution to the force fraction.'),
  N(99.90/(1+80/48*64/20)),
  C(1,'Only [88,94] fits the acceptance interval.'),
- N(R(p=>Math.max(.48*p/48,.36*p/30)-1,0,1000)),
+ N(35.7*16/21),
  C(1,'The gauge and starting area are known, but neck area and strain are unmeasured.'),
  N(R(x=>x*x/(90+4*30)-.28**2/60,0,1)),
  N(R(G=>sqrt(G*72e9/(1-.30**2))-18e6,100,10000)),
- C(3,'With twice the specific volume, alpha occupies two of every three units of space.'),
+ C(3,'Nine volume units of alpha and four of beta weigh 45 and 30 mass units. Their combined solute fraction is 25.5/75.'),
  N((.012/(80*sqrt(.5*PI))**3)*(60*sqrt(1.125*PI))**3),
  N(R(t=>.6*log(t/.2)-.4*log(125/t),.2,125)),
  C(0,'Zero spring stress eliminates spring extension. The viscous strain rate becomes zero and its previous integral remains.'),

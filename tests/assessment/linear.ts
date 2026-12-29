@@ -53,7 +53,7 @@ verify('Linear',b,[
  C(1,'The scaled equation would require a solution to have both b₂ and b₂/1000 as its original row value.'),
  N(Math.min(...[[9,.6],[8,.8]].map(([limit,coefficient])=>limit/coefficient))),
  N(sub(apply(A,apply(B,v)),apply(B,apply(A,v)))[0]),
- C(3,'Substitute the two solves into PAx = LUx = Pb, then undo the permutation.'),
+ C(3,'Moving the third entry to the front of (2,4,1) yields b. Subtraction in the original order gives (1,2,−3).'),
  N(R(q=>dot([2,-3,1,4],[5,q,7,-2]),-50,50))
 ])
 const ls1=solve([2,1,4],[1,2,2])
@@ -67,7 +67,7 @@ verify('Linear',c,[
  C(0,'A telescoping sum of differences must vanish. The observed sum of one cannot be removed by any common translation.'),
  N(-.5*dot([10,0],solve([6,2,10],[2,4,0]))),
  N(dot([3,0],solve([1,2,5],[2,-1,0]))),
- C(1,'A pure error in the weak output direction is attainable. The input magnitude times the small singular gain reproduces that disturbance.'),
+ C(1,'A three-unit change along the weak right vector explains 0.15 of the signal. The orthogonal 0.20 is unreachable.'),
  N(power([[2,1,0],[0,2,2],[0,0,2]],2,[2,-3,4])[1]),
  C(3,'Any displacement q gives vᵀKq=(Cv)ᵀD(Cq)=0, so the prescribed nonzero work is impossible.'),
  N(det3([4,3,1],[2,2,3],[1,-1,2])/det2(4,3,2,2)),
@@ -77,7 +77,7 @@ verify('Linear',c,[
  C(1,'The λ=2 eigenspace is one-dimensional. A simple root contributes at most one independent eigenvector.'),
  N(power([[.6,2],[0,.2]],5,[0,1])[0]),
  N(sqrt(dot([2,-1],apply([[10,10],[10,20]],[2,-1])))),
- C(0,'The determinant product 100 × 0.01 is one while the first column has length 100.'),
+ C(0,'Apply each shear to the sum of the coordinate probes. Squaring the resulting coordinates gives 9 + 1 versus 1 + 1.'),
  N(norm(solve([1,1,0,4],[0,1,1,2],[-1,1,-1,0]))),
  N(sqrt(R(w=>det2(8-2*w,-2,-2,5-w),1,4)))
 ])
@@ -92,7 +92,7 @@ verify('Linear',d,[
  C(2,'At k=4 subtracting twice the first row removes every coefficient and the entire right side.'),
  N(.5*dot([2,4],apply([[5,1],[1,3]],[2,4]))),
  N(Math.min(...Array.from({length:6},(_,u)=>8-u+5-u+u))),
- C(3,'Total squared norm is 74 and the retained first term has square 64. Their difference is 10.'),
+ C(3,'Rank one leaves squared error 29. Rank two leaves squared error 13 and maximal omitted gain three.'),
  N(R(c=>dot([2,1,c],[1,3,1]),-10,10)),
  C(1,'M scales the first coordinate by two, making the cross inner product 2−2=0 for the specified shapes.'),
  N(dot(rowB,[7,1])),

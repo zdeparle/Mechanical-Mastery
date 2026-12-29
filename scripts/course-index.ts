@@ -57,7 +57,7 @@ function exercise(q:Exercise,archived=false){
   assert.equal(evaluate(q,'').state,'invalid')
   if(q.kind==='number'){
     if(q.context){
-      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm']}
+      const allowed={'length ratio':['με','mm/mm'],'revolutions':['rev'],'nonperiodic rate':['s⁻¹','1/s'],'length limit':['mm','μm']}
       assert(!q.discrete&&allowed[q.context].includes(q.unit),q.label)
       if(q.context==='length limit')assert(q.abs===0&&!q.rel,q.label)
     }

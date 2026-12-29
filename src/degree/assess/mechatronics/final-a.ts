@@ -315,19 +315,19 @@ export default {
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A drive review requires at least 1.5 V of positive terminal headroom when all adverse demands occur together. The 24 V source may fall to 22 V, the bridge can lose 1 V and back emf can reach 16 V. Winding resistance is at most 1.5 Ω. At a current demand of 2 A, find the maximum permitted positive current ramp for L = 2 mH.',
-      label:'Current ramp', unit:'A/s', value:250, abs:0.1,
+      prompt:'A linear drive requires +18 N at +1.40 m/s at one instant and +6 N at +2.00 m/s at another. Take a force constant of 6 N/A, induced voltage of 6 V per m/s, resistance 1.50 Ω and inductance 4.00 mH. The terminal supply allows 18.0 V. Ignore other demands. At what common positive current ramp does the smaller of the two remaining voltage reserves equal 1.00 V?',
+      label:'Common current ramp', unit:'A/s', value:875, abs:0.1,
       slips:[
-        {value:1000,feedback:'This uses all electrical headroom for the ramp without reserving 1.5 V.'},
-        {value:1250,feedback:'Using nominal supply voltage overlooks the specified low-voltage condition.'},
+        {value:125, feedback:'That combines 18 N from one instant and 2.00 m/s from the other. No specified point requires both together.'},
+        {value:1025, feedback:'This is the limit at the higher-thrust point. The higher-speed point has less room left for the inductive drop.'},
+        {value:1125, feedback:'This uses the full 18 V. The requested 1 V reserve must remain after adding the inductive voltage.'},
       ],
-      hint:'Start from the minimum delivered voltage. Subtract resistive, speed and reserve demands together.',
+      hint:'Find the voltage still available to the inductance at each complete operating point. One ramp has to fit both.',
       solution:[
-        {text:'Start with the lowest voltage the bridge can deliver and set aside the required reserve. Back emf and winding resistance must share the rest with the voltage needed to raise current.',math:String.raw`k_e\omega+Ri+L\dot i\le (22-1)-1.5=19.5\ \mathrm V`},
-        {text:'Identify the voltage available across the inductance.',math:String.raw`V_L=22-1-16-1.5(2)-1.5=0.5\ \mathrm V`},
-        {text:'Divide by inductance.',math:String.raw`\dot i_{\max}=0.5/0.002=250\ \mathrm{A/s}`},
+        {text:'Thrust divided by the force constant gives 3.00 A and 1.00 A. At each point subtract resistance drop and induced voltage from the 17.0 V budget after reserve.', math:'\\begin{aligned}V_{L,1}&=17-1.50(3)-6(1.40)=4.10\\ \\mathrm V\\\\V_{L,2}&=17-1.50(1)-6(2.00)=3.50\\ \\mathrm V\\end{aligned}'},
+        {text:'The smaller voltage allowance governs the common ramp. Divide by inductance in henries.', math:'\\dot i_{\\max}=\\frac{\\min(4.10,3.50)}{0.00400}=875\\ \\mathrm{A/s}'},
       ],
-      check:'The winding then requires 19.5 V against a minimum delivered 21 V, leaving exactly the required margin.',
+      check:'At 875 A/s, total demands are 16.40 and 17.00 V. The second point uses exactly the allowed voltage, despite its smaller thrust.',
     }},
   ],
 } satisfies Assessment

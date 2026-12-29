@@ -33,7 +33,7 @@ verify('Physics II',b,[
  C(0,'The magnetic force on negative carriers points toward −y. The compensating electric force is +y and the electrostatic potential increases along +y.'),
  N(R(q=>8*(-.30)/.5**3+q*.2/.2**3,0,2)),
  N(6-I(u=>dot([6*u+3,4*u-1],[2,3]),0,1)),
- C(2,'Logarithmic resistance derivatives of power are +1 at constant current and −1 at constant voltage.'),
+ C(2,'A fixed voltage magnitude of six yields energies 36 × 4/6 and 36 × 5/9. Current must fall with increasing resistance.'),
  N(I(s=>10*exp(-.5-(1-s)),0,1)),
  N(cross([0,.6,.8],[.4,0,0])[2]*25*.003*2)
 ])
@@ -80,7 +80,7 @@ verify('Physics II',d,[
  C(0,'Area doubles at fixed R and material. Uniform power density has a quadratic dependence on current density, which halves.'),
  N(-.018*ddt(t=>2*(1-exp(-(.020+t)/.04)))),
  N(R(v=>(15-v)/2.5-v/10-v/5,0,15)),
- C(2,'The two critical-angle sines straddle the actual incidence sine, 1/1.50 < sin(45°) < 1.30/1.50.'),
+ C(2,'At 1.30 only the lower setting permits transmission. At 1.20 or 1.40 one angle becomes critical, excluded by the observations.'),
  N(hypot(900/.030,40000)),
  C(1,'The surface flux is unchanged. Opposite sides cancel their motional terms pairwise.'),
  N(R(e=>e*e/377*.020*cos(PI/3)*.75-.150,0,120)),

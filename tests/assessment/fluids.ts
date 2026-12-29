@@ -71,7 +71,7 @@ verify('Fluids',d,[
  N((4*.5-(-4))/2),
  N(R(q=>[.004,.002].reduce((p,D,j)=>p+32*.08*(q*1e-6/(PI*D**2/4))*(.5/(j+1))/D**2,0)-90000,0,5)),
  C(2,'A 20 percent density decrease is compensated by multiplying the speed by 5/4.'),
- N(R(cd=>.5*1.2*25**2*.08*cd+2.5-14.5,0,1)),
+ N(solve([.6*.1*144,1,7.32],[.6*.1*400,1,15])[0]),
  N(-2*(5/2)*12*.30),
  C(1,'The pump surplus at each positive flow decreases. The old zero becomes negative.'),
  N(R(v=>1.2*v*v/2+1.2*g*.024-998*g*.024,0,100)),

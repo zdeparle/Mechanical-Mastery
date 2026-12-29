@@ -147,7 +147,7 @@ export default {
       solution:[
         {text:'Cut the continuum bar at x and balance the load to its right. The axial force then varies along the bar. A two-node element with linear displacement can supply only one constant strain, determined here by its free-end equation.',math:String.raw`N(x)=\int_x^Lq\,ds,\qquad f_R=\int_0^L(x/L)q\,dx`},
         {text:'The exact force is q(L − x) = 600 N at one quarter of the length. The element’s free nodal contribution is qL/2 = 400 N.',math:String.raw`\epsilon_{\rm exact}=600/(2\times10^6),\qquad\epsilon_h=400/(2\times10^6)`},
-        {text:'Subtract in the requested order and report microstrain.',math:String.raw`10^6(\epsilon_h-\epsilon_{\rm exact})=-100\ \mathrm{\mu\varepsilon}`},
+        {text:'Subtract in the requested order and report microstrain.',math:'\\epsilon_h-\\epsilon_{\\rm exact}=\\frac{400-600}{2\\times10^6}=-10^{-4}=-100\\ \\mu\\varepsilon'},
       ],
       check:'At midspan the two strains coincide. Agreement at one point cannot resolve the gradient along the element.',
     },'length ratio')},

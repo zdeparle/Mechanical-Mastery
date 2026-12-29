@@ -72,7 +72,13 @@ test('the four issued economics papers are still readable with their original an
       total+=verify(q)
       assert.equal(task.unit,'')
       assert.equal(task.value,q.value)
-      assert.equal(task.prompt,q.prompt)
+      if(old.id==='final-a'&&i===19){
+        const prior=subjects.find(p=>p.edition==='187b7759974bd196')
+        assert(prior&&!prior.current)
+        assert.equal(task.prompt,(await prior.read()).questions[i].task.prompt)
+        assert.equal(task.prompt.replace('Report the threshold to the nearest dollar.',
+          'Report the annual threshold in USD/yr, rounded to the nearest whole dollar per year.'),q.prompt)
+      }else assert.equal(task.prompt,q.prompt)
       assert.equal(task.abs,q.abs)
       assert.equal(task.rel,q.rel)
       assert.equal(syntax(q,q.value+' '+q.unit),'')

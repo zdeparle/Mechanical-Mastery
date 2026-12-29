@@ -63,7 +63,7 @@ verify('Manufacturing',d,[
  N(R(n=>81*(8/12)**n-24,1,7)),
  C(3,'A future run using only the second fixture cannot be predicted by an arbitrary pooled center across a demonstrated change.'),
  N(R(h=>PI/4*(25**2*h-20**2*50),1,80)),
- N(R(q=>Math.max(q/.9/60,1.20*q/65)-1,0,100)),
+ N(Math.min(84*.90,78*100/(100+20+5))),
  C(1,'A claim spanning multiple suppliers and conditions demands evidence across the proposed population.'),
  N(Math.max(4*8*PI,2*60+2*40)*1.5*240/1000),
  C(3,'The more rapidly shrinking direction requires a larger initial dimension to reach a common target.'),

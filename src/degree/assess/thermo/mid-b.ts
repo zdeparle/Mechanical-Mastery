@@ -32,7 +32,7 @@ export default {
       hint:'Let the enthalpy determine vapor mass first. Multiply each phase mass by its own specific volume.',
       solution:[
         {text:'Use the saturated enthalpy difference to determine quality and phase masses.',math:String.raw`x=(830-430)/(2430-430)=0.20,\quad m_g=1,\quad m_f=4\ \mathrm{kg}`},
-        {text:'The volume fraction compares vapor volume with total volume.',math:String.raw`100\frac{V_g}{V}=100\frac{1(0.650)}{1(0.650)+4(0.0011)}=99.328\%`},
+        {text:'The volume fraction compares vapor volume with total volume.',math:'\\frac{V_g}{V}=\\frac{1(0.650)}{1(0.650)+4(0.0011)}\\approx99.328\\%'},
       ],
       check:'The liquid contributes 80% of the mass and less than 1% of the volume. Sight-glass level should be interpreted with the vessel geometry.',
     }},
@@ -47,8 +47,8 @@ export default {
       ],
       hint:'Divide the final mass equation by the initial one. The unchanged vessel volume and gas constant cancel.',
       solution:[
-        {text:'Each inventory varies as absolute pressure divided by ZT at fixed volume.',math:String.raw`\frac{m_2}{m_1}=\frac{3.0}{8.0}\frac{0.86}{0.95}\frac{320}{300}=0.362105`},
-        {text:'Subtract the retained share from unity on the original mass basis.',math:String.raw`100(1-m_2/m_1)=63.7895\%`},
+        {text:'Each inventory varies as absolute pressure divided by ZT at fixed volume.',math:'\\frac{m_2}{m_1}=\\frac{3.0}{8.0}\\frac{0.86}{0.95}\\frac{320}{300}\\approx0.362105'},
+        {text:'Subtract the retained share from unity on the original mass basis.',math:'1-\\frac{m_2}{m_1}\\approx63.7895\\%'},
       ],
       check:'The initial gas has the smaller compressibility factor, which raises its inventory more strongly above the ideal estimate. The fractional withdrawal therefore exceeds 60%.',
     }},

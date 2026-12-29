@@ -15,7 +15,7 @@ export default {
       hint:'Account for exported and imported energy on the same side of the meter.',
       solution:[
         {text:'Combine the three signed intervals.',math:String.raw`E=(390-20)3+(180-20)5-4(2)=1902\ \mathrm{kW\,h}`},
-        {text:'Normalize by the complete rated interval.',math:String.raw`100E/(400\cdot10)=47.55\%`},
+        {text:'Normalize by the complete rated interval.',math:'\\frac{E}{P_{\\rm rated}\\,\\Delta t}=\\frac{1902}{400(10)}=0.4755=47.55\\%'},
       ],
       check:'The signed mean export is 190.2 kW, slightly below half the net rating.',
     }},
@@ -31,7 +31,7 @@ export default {
       solution:[
         {text:'Balance a mole of ethane on the wet basis first. Its six hydrogen atoms require three water molecules per fuel molecule. Those three oxygen atoms join four more in the carbon dioxide.',math:String.raw`\mathrm{C_2H_6}+\tfrac72\mathrm{O_2}\longrightarrow2\mathrm{CO_2}+3\mathrm{H_2O}`},
         {text:'One mole of ethane forms two CO₂ and three H₂O, consuming 3.5 mol O₂.',math:String.raw`n_{O_2,\rm in}=3.5+0.70=4.20,\qquad n_{N_2}=3.76(4.20)=15.792`},
-        {text:'Exclude water from the product total.',math:String.raw`y_{O_2,\rm dry}=100(0.70)/(2+0.70+15.792)=3.785\%`},
+        {text:'Exclude water from the product total.',math:'y_{O_2,\\rm dry}=\\frac{0.70}{2+0.70+15.792}\\approx3.785\\%'},
       ],
       check:'The remaining dry components are carbon dioxide and nitrogen. Their mole counts sum with oxygen to 18.492 mol.',
     }},
@@ -145,7 +145,7 @@ export default {
       hint:'Express the stated fuel rate as a power using the selected heating value.',
       solution:[
         {text:'Compute the input with the higher value.',math:String.raw`\dot Q_{\rm HHV}=0.10(51)=5.1\ \mathrm{MW}`},
-        {text:'Divide useful output by fuel input.',math:String.raw`\eta_{\rm HHV}=100(4.2/5.1)=82.35\%`},
+        {text:'Divide useful output by fuel input.',math:'\\eta_{\\rm HHV}=\\frac{4.2}{5.1}\\approx82.35\\%'},
       ],
       check:'Using the lower denominator gives about 91.30% for exactly the same plant. State the heating-value basis with the number.',
     }},
@@ -183,18 +183,19 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'An ideal open feedwater heater mixes bleed steam at 2700 kJ/kg with pumped condensate at 300 kJ/kg to deliver saturated liquid at 780 kJ/kg. Main boiler flow is 15 kg/s and the heater supplies all of it. Find the bleed mass flow, neglecting heat loss and storage.',
-      label:'Bleed flow', unit:'kg/s', value:3, abs:0.005,
+      prompt:'An open feedwater heater mixes pumped condensate at 260 kJ/kg with turbine bleed steam at 2810 kJ/kg. A meter on the condensate inlet alone reads 6.50 kg/s. The mixed outlet leaves at 860 kJ/kg. No other streams enter or leave. Assume steady adiabatic mixing with no shaft work and negligible changes of kinetic and potential energy. How much steam is extracted from the turbine each second?',
+      label:'Bleed steam flow', unit:'kg/s', value:2, abs:0.005,
       slips:[
-        {value:0.2,feedback:'This is a fraction of the boiler flow. The question asks for the mass rate.'},
-        {value:15*480/2700,feedback:'Each kilogram extracted replaces a kilogram of condensate in the outlet mixture. Include both inlet enthalpies.'},
+        {value:1.5294117647058822, feedback:'This applies the bleed fraction to the condensate meter reading. That fraction belongs to the combined outlet rate.'},
+        {value:1.387900355871886, feedback:'The extracted flow also leaves at 860 kJ/kg. Only its enthalpy drop to the outlet is available to heat the condensate.'},
+        {value:8.5, feedback:'That is the total outlet rate. Subtract the measured condensate contribution to isolate the extracted steam.'},
       ],
-      hint:'Express the condensate rate as total outlet flow minus bleed rate.',
+      hint:'Write the outlet mass rate as the measured rate plus the unknown extraction. The two incoming streams depart with the same outlet enthalpy.',
       solution:[
-        {text:'Close the mixer energy balance.',math:String.raw`2700b+300(15-b)=780(15)`},
-        {text:'Collect the bleed terms.',math:String.raw`b=15(780-300)/(2700-300)=3\ \mathrm{kg/s}`},
+        {text:'Call the bleed flow b in kg/s. The total leaving the heater is 6.50 + b. Multiply each stream rate by its specific enthalpy for a balance in kilowatts.', math:'6.50(260)+2810b=(6.50+b)860'},
+        {text:'Collect the terms containing b. Each kilogram of steam supplies 1950 kJ as it comes down to the mixed outlet enthalpy.', math:'b=\\frac{6.50(860-260)}{2810-860}=2.00\\ \\mathrm{kg/s}'},
       ],
-      check:'The remaining 12 kg/s of condensate carries 3600 kW of enthalpy. The bleed adds 8100 kW, giving 11 700 kW at the outlet.',
+      check:'The combined outflow is 8.50 kg/s at 860 kJ/kg, carrying 7310 kW. The two inlets carry 1690 and 5620 kW, which sum to the same rate.',
     }},
   ],
 } satisfies Assessment

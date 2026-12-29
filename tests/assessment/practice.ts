@@ -34,7 +34,7 @@ verify('practice',c,[
  N(18000*.08+5000+2600),C(1,'Even at maximum capacity forming costs 700 more.'),
  N(25000-4000-3000),N((100*(14*.30+1.2)+80*.3*3)/80),
  C(3,'Inspected installed quantity is the common service.'),
- N(9-2-4),N(R(v=>v*exp(.005*30)-18000,10000,18000)),
+ N(Array.from({length:15},(_,b)=>b).filter(b=>Math.max(Math.max(8,b+3)+3,b+3+6)+4===15).at(-1)!),N(R(v=>v*exp(.005*30)-18000,10000,18000)),
  C(0,'Independent review is required and the changed conditions are material.'),
  N((900*1.06**2+900*1.06-250)/1.06**2),
  C(2,'Yield evidence fails for the pilot and updated equipment is untested.'),

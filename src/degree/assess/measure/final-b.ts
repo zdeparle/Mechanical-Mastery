@@ -320,7 +320,7 @@ export default {
       hint:'Integrate the two power records separately before taking their ratio.',
       solution:[
         {text:'The hydraulic energies add, as do the shaft energies.',math:String.raw`E_h=30(1.20)+90(0.45)=76.5\ \mathrm{kJ},\quad E_s=30(1.80)+90(0.90)=135\ \mathrm{kJ}`},
-        {text:'The ratio of energies weights each plateau efficiency by its share of shaft energy.',math:String.raw`\eta_{\rm duty}=100(76.5/135)=56.667\%`},
+        {text:'The ratio of energies weights each plateau efficiency by its share of shaft energy.',math:'\\eta_{\\rm duty}=\\frac{76.5}{135}\\approx56.667\\%'},
       ],
       check:'The lower-efficiency plateau contributes 60% of the input energy. The duty result is closer to 50% than to 66.7%.',
     }},

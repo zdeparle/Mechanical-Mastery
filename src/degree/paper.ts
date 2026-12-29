@@ -13,6 +13,27 @@ export type Script={
   started:number,deadline:number,observed:number,finished:number,index:number,review:boolean,
   rows:ScriptRow[]
 }
+/** A link to an existing attempt must never fall through to a new paper. */
+export function resolvePaper(index:readonly Publication[],course:string,form:string,id:string|null,attempt?:Script){
+  const matches=(p:Publication)=>p.course===course&&p.id===form
+  if(id===null)return attempt?undefined:index.find(p=>matches(p)&&p.current)
+  if(!id||!attempt||attempt.id!==id||attempt.course!==course||attempt.form!==form)return
+  return index.find(p=>matches(p)&&p.edition===attempt.edition&&p.minutes===attempt.minutes&&p.length===attempt.rows.length)
+}
+
+export function elapsedTime(start:number,finish:number){
+  const elapsed=Math.max(0,Math.floor((finish-start)/1000))
+  const minutes=Math.floor(elapsed/60),seconds=elapsed%60
+  const units=(n:number,word:string)=>n+' '+word+(n===1?'':'s')
+  if(!minutes)return elapsed?units(seconds,'second'):'Less than a second'
+  return units(minutes,'minute')+(seconds?', '+units(seconds,'second'):'')
+}
+
+export function editionNote(index:readonly Publication[],attempt:Script){
+  const source=resolvePaper(index,attempt.course,attempt.form,attempt.id,attempt)
+  return !source?' · Edition unavailable':source.current?'':' · Earlier edition'
+}
+
 export const paperKey=(id:string)=>'coursepaper:'+id
 export const handInKey=(id:string)=>'coursegrade:'+id
 export const examLink=(course:string,id:string,run?:string)=>'/courses/'+course+'/'+id+(run?'?paper='+run:'')

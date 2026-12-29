@@ -56,7 +56,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A through bolt clamps a rigid stack consisting of a base 16.00 ± 0.10 mm thick, a cap 8.00 ± 0.08 mm thick and two washers each 1.50 ± 0.05 mm thick. A nut seated on the stack has height 6.00 ± 0.10 mm. The bolt’s under-head length is L ± 0.20 mm. What is the smallest nominal L that guarantees at least 2.00 mm projection beyond the nut? Ignore compression, thread runout and chamfers.',
-      label:'Minimum nominal bolt length', unit:'mm', value:35.58, abs:0.006,
+      label:'Minimum nominal bolt length', unit:'mm', value:35.58, abs:0, context:'length limit',
       slips:[
         {value:35,feedback:'This is the nominal stack plus the desired projection, with all tolerances omitted.'},
         {value:35.38,feedback:'This is the shortest acceptable actual bolt at the largest stack. The nominal length must also absorb the bolt’s own negative deviation.'},

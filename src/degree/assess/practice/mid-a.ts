@@ -96,7 +96,7 @@ export default {
       hint:'A real accumulation factor times the general price factor gives the money accumulation factor.',
       solution:[
         {text:'Separate general price growth.',math:String.raw`1.09=(1+r)(1.025)`},
-        {text:'Solve for the rate in constant purchasing power.',math:String.raw`100r=100(1.09/1.025-1)=6.3415\%`},
+        {text:'Solve for the rate in constant purchasing power.',math:'r=\\frac{1.09}{1.025}-1\\approx6.3415\\%'},
       ],
       check:'The positive result is smaller than the nominal money rate, consistent with a rising price index.',
     }},

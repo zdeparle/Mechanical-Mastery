@@ -56,7 +56,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A cassette fits between two stops separated by 120.00 ± 0.10 mm. It contains a block 116.40 ± 0.06 mm wide and two identical liners, each of nominal width t with independent ±0.04 mm variation. A total axial free space of at least 0.40 mm is required. Find the greatest permitted nominal width of each liner using worst-case limits. Neglect deformation.',
-      label:'Maximum nominal liner width', unit:'mm', value:1.48, abs:0.0015,
+      label:'Maximum nominal liner width', unit:'mm', value:1.48, abs:0, context:'length limit',
       slips:[
         {value:1.6,feedback:'This budgets only nominal dimensions. Include the shortest stop spacing and all material upper limits.'},
         {value:1.52,feedback:'This is the largest actual width each liner may reach under the equal allocation. Back off the positive thickness tolerance.'},
@@ -103,19 +103,19 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A profile trace gives heights of 10, 30 and 18 μm at x = 0, 20 and 80 mm. For this exercise, straightness is modeled by the smallest vertical range of residuals after subtracting any straight line. Measurements are exact. Find that minimum range for these three points. Use the unequal sample spacings.',
-      label:'Minimum vertical range', unit:'μm', value:18, abs:0.02,
+      prompt:'A profile trace records heights of 2, 22 and 26 μm at x = 0, 20 and 60 mm. In this fixture the reference line may be translated freely but its slope b may range from −0.20 to +0.30 μm/mm, including both endpoints. For each allowed line, subtract its height from every measured height. Find the smallest possible vertical range of the three residuals. Use the small-slope vertical model with exact inputs.',
+      label:'Minimum vertical range', unit:'μm', value:14, abs:0.02,
       slips:[
-        {value:20,feedback:'The raw height range includes tilt. A line following the slope between the endpoints removes some of that tilt.'},
-        {value:16,feedback:'The interior point lies one quarter of the way along the scan. Weight the endpoint heights by that actual fraction.'},
+        {value:12, feedback:'This uses the 0.40 μm/mm slope that levels the endpoints. The fixture cannot reach that slope.'},
+        {value:24, feedback:'That is the raw range. A positive allowed tilt can reduce it.'},
+        {value:7, feedback:'Centering the best residual band about zero gives this maximum magnitude. The full range spans both sides.'},
       ],
-      hint:'Evaluate the chord joining the two end heights at the interior x. Subtracting any fitted line preserves the interior departure from this chord.',
+      hint:'Whatever the third point does, the total range must be at least the residual difference between the first and second points.',
       solution:[
-        {text:'A line at x = 20 mm has value three quarters of its value at zero plus one quarter of its value at 80 mm.',math:String.raw`z_{\rm chord}=0.75(10)+0.25(18)=12\ \mathrm{\mu m}`},
-        {text:'For any subtracted line, the inner residual exceeds the weighted end residual by 18 μm. The range must reach at least that difference.',math:String.raw`30-12=18\ \mathrm{\mu m}`},
-        {text:'Subtract the end chord itself. The residuals are 0, 18 and 0 μm, which attain the lower bound.'},
+        {text:'The reference height cancels on subtraction. The first pair gives a bound for every allowed setting.', math:'r_{20}-r_0=20-20b\\ge20-20(0.30)=14\\ \\mathrm{\\mu m}'},
+        {text:'At b = 0.30 μm/mm, use a zero intercept. The third residual falls between the first two.', math:'(r_0,r_{20},r_{60})=(2,16,8)\\ \\mathrm{\\mu m}'},
       ],
-      check:'The result concerns three points in a vertical-distance model. Finer sampling could reveal a larger departure between them.',
+      check:'At this tilt subtracting an additional 9 μm gives residuals of −7, +7 and −1 μm. The range is still 14 μm.',
     }},
     {week:'01',task:{
       kind:'number',

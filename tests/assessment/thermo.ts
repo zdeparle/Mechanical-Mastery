@@ -63,7 +63,7 @@ verify('Thermo',d,[
  N((1.8*(.6/1.8)+.2*(.4/.2))/2),
  N(R(m=>m*120/.75-.94*.8*.85*300,0,3)),
  C(3,'Substitution in the two-phase enthalpy law recovers a quality between zero and one at the saturation temperature.'),
- N(R(t=>t*16**.4-(300*16**.4*2)*2**.4,300,1500)),
+ N(1350*(1.5/(3**(1/.4)))**.4),
  C(1,'The two ideal energy changes coincide. Only the constant-pressure process performs expansion work.'),
  N((410-250+460-410)*.9/(460-410)),
  N(I(v=>96+40+10*(v-5),5,13)/1000),

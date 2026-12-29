@@ -226,7 +226,7 @@ export default {
       hint:'Divide mass by fully dense density to find solid material volume.',
       solution:[
         {text:'The mass corresponds to 18.0 cm³ of fully dense material.',math:String.raw`V_s=140.4/7.80=18.0\ \mathrm{cm^3}`},
-        {text:'The remaining two cubic centimeters within the wall are pore volume.',math:String.raw`P=100(20-18)/20=10.0\%`},
+        {text:'The remaining two cubic centimeters within the wall are pore volume.',math:'P=\\frac{20-18}{20}=0.100=10.0\\%'},
       ],
       check:'The bulk density is 7.02 g/cm³, exactly 90% of the fully dense value.',
     }},

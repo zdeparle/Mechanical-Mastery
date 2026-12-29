@@ -197,6 +197,12 @@ After week seven, try a 12-question midterm. After week fourteen, try a 20-quest
 
 A student can type equivalent units, leave working notes, mark confidence and flag a question. The review page identifies unparseable entries and missing responses before submission. It withholds scores and solutions until hand-in. Reopen a submitted form to review missed and low-confidence work by week. A new attempt creates its own report. Use the course record to return to a specific practice problem or saved assignment. Only answered problems count toward the practice total.
 
+**Returning to a saved paper.** The link in the course record goes to the paper you opened. If it says **Earlier edition**, you can finish it or review the score with its original questions. The clock on a timed attempt keeps running. A new attempt uses the current edition. A revised form can still contain familiar problems. Choose the other form for a different set.
+
+In [Statics Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/statics/final-a), consider whether a drive can supply both a force and a couple. In [Controls Final A](https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app/courses/controls/final-a), decide what can happen between measured frequencies. For each, identify the information needed to defend a decision before working through the arithmetic.
+
+**Reporting a limiting size.** The instructions beside a drawing field distinguish an exact limit from an estimate with a tolerance. A millimeter reading of 4.50 and a micrometer reading of 4500 describe the same length. If a conversion would repeat indefinitely, keep at least 12 significant digits or enter the exact value in the original units. A nearby value on the wrong side of a clearance boundary can violate the drawing.
+
 ## Publishing a pair of exams
 
 1. Start with [the exam schema](../src/degree/types.ts). Save both forms in `src/degree/assess/{subject}`. Keep the seven-week and cumulative coverage separate. Give each question a specific week for review, a reasoned solution and an independent check.
@@ -204,6 +210,8 @@ A student can type equivalent units, leave working notes, mark confidence and fl
 3. Run `npm run courses:index`. Keep `issued.json`, `editions.ts`, `topics.ts` and `papers.ts` in the commit. The search index contains public titles, lesson questions, internal anchors and assignment names. It excludes grading keys and exam prompts.
 4. Include a separate solution in `tests/assessment/{subject}.ts` for each issued problem. Verify all current forms with `node --import tsx --test tests/assessment/publications.test.ts`. The tests compare each recorded answer or choice with a second calculation or an explanation of the underlying principle.
 5. For a previously issued form, retain the old file under its exact entry from `issued.json` followed by `.ts` before replacing the live file. The index fails if the old content changes or disappears. A saved attempt refers to one edition. This prevents later edits from changing the questions in a submitted report.
+
+When a paper changes, record its previous and current editions in [the amendment list](../tests/assessment/rotations.json). Include the original and replacement numerical keys for a changed problem. List individual fields for a correction that preserves the problem. Check the [independent limits](../tests/assessment/drawingLimits.test.ts) if a question asks for a dimensional boundary.
 
 ## Teaching a calculation in Python
 

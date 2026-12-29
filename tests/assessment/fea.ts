@@ -49,7 +49,7 @@ verify('fea',c,[
  N(I(x=>600*x/.4*(x-.1),0,.4)),
  C(3,'Only a boundary-driven affine patch with free interior tests both recovery and balance.'),
  N(dot([.6,-.8],[20*.8,10*.6])),N(dx[0]*dy[1]-dx[1]*dy[0]),
- C(2,'Free end rotations eliminate inter-member moments while the translations still coincide.'),
+ C(2,'The relative increment is (0, 0, −6). The two translational constraints vanish while a third rigid-joint constraint would fail.'),
  N(2400*(30/30+10/20)/40),N(solve([1,-.25,35],[-.25,1,-7])[1]),
  C(0,'A single straight segment between equal endpoint temperatures cannot show curvature.'),
  N(R(p=>250*(.4+p/1000)+2750*p/1000-130,0,100)),

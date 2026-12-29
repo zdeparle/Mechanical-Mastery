@@ -10,13 +10,13 @@ const polar=(a:number,b:number,x:number)=>x/(a+b*x*x)
 const cant=6*rad
 verify('aero',a,[
  N([.95,8.4].reduce((s,v,j)=>s+v*cos(j*PI/2-cant),0)),
- C(2,'An unchanged sound speed fixes speed at Mach match. Equal viscosity then gives one third Reynolds.'),
+ C(2,'With half the chord and 0.80 of sound speed, the common Mach condition fixes the speed ratio at 0.80 and the Reynolds condition fixes the viscosity ratio at 0.40.'),
  N(I(x=>(.25-x)*1.8*(1-x),0,1)),N(Math.hypot(4*.5+2,-4*.75)),
  C(0,'Only a regular trailing-edge condition selects the circulation of the attached branch.'),
  N(R(ang=>I(t=>ang*rad-.08*cos(t)*(1-cos(t)),0,PI),-10,10)),
  N(400*1.6*(160/(400*1.6))**2/(PI*.8*1.6)),
  C(3,'The force scale doubles and the moment scale is unchanged.'),
- N(100*((1-1.02**2)/1.02**2)),N((.15*540-(-.65*540))*.12),
+ N(R(b=>.04*1.0125/(1+b/100)**2-.0375,0,20)),N((.15*540-(-.65*540))*.12),
  C(1,'The integral of symmetric pressure times the antisymmetric x-normal cancels.'),
  N(R(g=>-25*g-.64*.5*25**2*.45,-10,0)),
 ])
@@ -46,7 +46,7 @@ verify('aero',c,[
  N(polar(.02,.05,peak)),N(Math.max(...[1.16,1.24].flatMap(f=>[294,306].map(q=>f/q*10)))),
  C(3,'A positive incidence perturbation produces further nose-up rotation.'),
  N(center),C(1,'No intersample assumptions have been supplied.'),
- N(R(t=>1-4*sin(t*rad)**2,0,90)),C(2,'The newly tripped interval adds a positive integrated shear difference.'),
+ N(R(t=>180*((1-4*sin(rad*t)**2)-1)+288,0,90)),C(2,'The newly tripped interval adds a positive integrated shear difference.'),
  N(I(t=>.20*(-1.2-8*sin(t)+.6*cos(2*t)),0,2*PI)),N(1.25*(32+28)/2*(32-28)/.08),
  C(3,'The validation interval ends before the reversed surface-flow observation.'),
  N(10*I(y=>(.80+4*y)*(.20-4*y),0,.05)),
@@ -58,7 +58,7 @@ const [C0,k]=solve([1,.3**2,.0245],[1,.7**2,.0445])
 const m=(x:number)=>.04*cos(x)+.02*cos(2*x)
 const worst=Math.max(...[-1,1].flatMap(i=>[-1,1].flatMap(j=>[-1,1].map(l=>(1.44+.03*i+.24*.05*j)/((300+4*l)*.1)))))
 verify('aero',d,[
- C(3,'Integral from zero to one fourth carries half the total friction.'),
+ C(3,'In the coordinate equal to the square root of x/L, force per unit coordinate is constant. The strip runs from 0.4 to 0.7.'),
  N(6*I(y=>(2*y-y*y)*(1-2*y+y*y),0,1)),N(-.03*50*.40-.25*.40*.50*50),
  N(rhoD(20,.03,25,1.2)+rhoD(23,.05,25,1.2)),
  C(1,'Steady adiabatic total enthalpy conservation uses cp for the two static temperatures.'),

@@ -48,7 +48,7 @@ export default {
       hint:'Establish a measured change from unloaded to loaded before comparing the model.',
       solution:[
         {text:'Correct the reference.',math:String.raw`\Delta_{\rm test}=0.470-0.020=0.450\ \mathrm{mm}`},
-        {text:'Compute the signed fraction.',math:String.raw`100(0.420-0.450)/0.450=-6.667\%`},
+        {text:'Compute the signed fraction.',math:'\\frac{0.420-0.450}{0.450}\\approx-6.667\\%'},
       ],
       check:'The model is stiffer in this loading direction. A single scalar error does not locate the source of that bias.',
     }},

@@ -98,7 +98,7 @@ export default {
       solution:[
         {text:'Take just one gram of the final liquid before transformation. If x grams become α, the remaining 1 − x grams become β. The primary α sits outside this balance.',math:String.raw`0.15x+0.75(1-x)=0.55`},
         {text:'The fraction of α within the eutectic packet follows from the B balance.',math:String.raw`f_{\alpha|E}=(75-55)/(75-15)=1/3`},
-        {text:'Only 40% of the specimen was liquid when this reaction began.',math:String.raw`100 f_{\alpha,\rm new}=100(0.40)(1/3)=13.333\%`},
+        {text:'Only 40% of the specimen was liquid when this reaction began.',math:'f_{\\alpha,\\rm new}=0.40\\left(\\frac13\\right)\\approx13.333\\%'},
       ],
       check:'Total α is 73.333% and β is 26.667%. Combining those with 15 and 75% B gives 31% B overall, matching the initial mixture.',
     }},
@@ -192,8 +192,8 @@ export default {
       ],
       hint:'Track cementite first. All of it lies inside one constituent in this model.',
       solution:[
-        {text:'Apply carbon conservation within pearlite to find its cementite fraction.',math:String.raw`f_{\theta|P}=\frac{0.76-0.02}{6.67-0.02}=0.11128`},
-        {text:'Only 64% of the steel is pearlite. All mass outside cementite is ferrite.',math:String.raw`100 f_\alpha=100-64 f_{\theta|P}=92.878\%`},
+        {text:'Apply carbon conservation within pearlite to find its cementite fraction.',math:'f_{\\theta|P}=\\frac{0.76-0.02}{6.67-0.02}\\approx0.11128'},
+        {text:'Only 64% of the steel is pearlite. All mass outside cementite is ferrite.',math:'f_\\alpha=1-0.64 f_{\\theta|P}\\approx92.878\\%'},
       ],
       check:'The total exceeds the proeutectoid 36% because most pearlite is also ferrite by mass. Pearlite is a mixture of phases.',
     }},

@@ -217,18 +217,19 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A diffuse opaque gray surface at 400 K receives uniform irradiation of 1000 W/m². The emissivity and absorptivity are both 0.60. Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴). Find the total outgoing radiative flux, including reflection.',
-      label:'Radiosity', unit:'W/m²', value:1270.912, abs:0.2,
+      prompt:'A diffuse opaque gray panel at 340 K has emissivity and absorptivity both equal to 0.750. A calibrated measurement gives total radiation leaving one face as 900 W/m², including reflected radiation. What irradiation reaches that face? Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴) and assume uniform surface conditions.',
+      label:'Incident irradiation', unit:'W/m²', value:1326.892464, abs:0.2,
       slips:[
-        {value:870.912,feedback:'That is emission alone. The opaque surface also reflects the unabsorbed share of the irradiation.'},
-        {value:270.912,feedback:'That is the net outward exchange after subtracting incoming irradiation. Report total outgoing flux.'},
+        {value:331.723116, feedback:'Subtracting emission leaves the reflected portion. Only a quarter of the incident radiation returns by reflection.'},
+        {value:442.297488, feedback:'The multiplier on irradiation in the outgoing signal is reflectivity. For an opaque surface here that is 0.250.'},
+        {value:900, feedback:'Equal incoming and outgoing radiation would require zero net exchange. The temperature alone does not impose that condition.'},
       ],
-      hint:'Separate what the surface emits from what it reflects.',
+      hint:'Subtract the thermal emission before using the reflected fraction to infer the incoming flux.',
       solution:[
-        {text:'For an opaque surface the reflected fraction is 1 − α.',math:String.raw`J=\epsilon\sigma T^4+(1-\alpha)G`},
-        {text:'The emitted and reflected contributions both leave the surface.',math:String.raw`J=0.60(5.67\times10^{-8})(400)^4+0.40(1000)=1270.912\ \mathrm{W/m^2}`},
+        {text:'Thermal emission is the emissivity times blackbody emission at the measured temperature.', math:'E=0.750(5.67\\times10^{-8})(340)^4\\approx568.277\\ \\mathrm{W/m^2}'},
+        {text:'The panel transmits nothing. Its reflectivity is 1 − 0.750 = 0.250. Write the measured radiosity as emission plus reflected irradiation.', math:'J=E+0.250G,\\qquad G=\\frac{900-E}{0.250}\\approx1326.89\\ \\mathrm{W/m^2}'},
       ],
-      check:'The net outward exchange is 270.912 W/m². It also equals emission minus absorbed irradiation.',
+      check:'The reflected part is about 331.72 W/m². Adding it to 568.28 W/m² of emission recovers the detector reading. The surface receives more radiation than it sends out.',
     }},
     {week:'06',task:{
       kind:'choice',

@@ -135,20 +135,20 @@ export default {
     }},
     {week:'13',task:{
       kind:'number',
-      prompt:'A virtual qualification protocol treats each first-use assembly as an independent Bernoulli trial with unknown success probability p. All 60 randomly sampled assemblies succeed. Using the supplied one-sided 95% lower confidence bound, report the lower bound in percent.',
-      math:String.raw`p_L^{60}=0.05`,
-      label:'Lower success bound', unit:'%', value:100*.05**(1/60), abs:0.005,
+      prompt:'A sample of 36 independently selected latches completes a prescribed three-stroke sequence on each latch. No stroke jams. Strokes on one latch may be dependent. Treat the complete sequences as independent Bernoulli trials with the same unknown probability q of at least one jam per sequence. Find the exact one-sided 90% upper confidence bound on q as a percentage. Use the zero-event equation with n independent trials.',
+      math:'(1-q_U)^n=1-\\text{confidence level}',
+      label:'Upper jam bound', unit:'%', value:6.195813336018574, abs:0.005,
       slips:[
-        {value:100,feedback:'All trials succeeded, but a finite clean sample does not establish certain success.'},
-        {value:100*(1-.05**(1/60)),feedback:'That is the upper failure fraction corresponding to the lower success bound.'},
+        {value:2.109456280993871, feedback:'Counting 108 strokes as independent trials would give this number for a different target. The measured event is a jam anywhere in one latch’s sequence.'},
+        {value:7.984650951989436, feedback:'The tail probability 0.05 gives a one-sided 95% upper bound. Use the confidence level assigned to this record.'},
       ],
-      hint:'At p equal to the lower endpoint, a completely successful set of sixty trials has probability 0.05.',
+      hint:'What object was sampled independently? Count one success or failure for each completed sequence.',
       solution:[
-        {text:'Ask which proposed success rate makes a perfect record just a five-percent event. Still lower rates would make the observed outcome even more surprising.',math:String.raw`\Pr(60\text{ successes}\mid p_L)=0.05`},
-        {text:'Independence gives a probability p⁶⁰ for sixty successful first missions.',math:String.raw`\ln p_L=\ln(0.05)/60`},
-        {text:'Exponentiate and convert the probability to percent.',math:String.raw`100p_L=100\exp[\ln(0.05)/60]=95.130\%`},
+        {text:'Each latch contributes a single observation of the entire duty. A clean duty has probability 1 − q regardless of the dependence among its three strokes.', math:'P(\\text{no jams in sample})=(1-q)^{36}'},
+        {text:'Set this probability to the upper-bound tail size of 0.10. Larger jam probabilities would make a perfect sample even less likely.', math:'q_U=1-\\exp\\left(\\frac{\\ln 0.10}{36}\\right)'},
+        {text:'Convert the duty-level probability to percent.', math:'q_U\\approx0.061958=6.1958\\%'},
       ],
-      check:'An operating population or mission different from the sampled one would need separate support. The calculation assumes independent representative units.',
+      check:'A 10% jam probability per duty would give only about a 2.25% chance of this clean record. It lies above the upper bound. The data alone do not resolve a per-stroke probability.',
     }},
     {week:'14',task:{
       kind:'choice',
@@ -252,7 +252,7 @@ export default {
     {week:'12',task:{
       kind:'number',
       prompt:'A housing clearance is g = D − d − 2t. With nominal dimensions centered in the required interval, the functional gap can vary by at most ±0.10 mm. Initially each of D, d and t is specified with half-tolerance 0.030 mm. Only the half-tolerance of t may be changed. Under a worst-case interval stack, find the smallest reduction in its half-tolerance that restores compliance.',
-      label:'Required reduction', unit:'μm', value:10, abs:0.01,
+      label:'Required reduction', unit:'μm', value:10, abs:0, context:'length limit',
       slips:[
         {value:20,feedback:'That is the required final half-tolerance of t. Report the reduction from its original value.'},
         {value:5,feedback:'The initial functional half-width exceeds the limit by 20 μm and responds twice as much as the t tolerance.'},

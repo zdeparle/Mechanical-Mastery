@@ -19,20 +19,20 @@ verify('Mechanisms',a,[
  C(1,'An axial force line through the crank center has zero lever arm at dead center.'),
  C(0,'One-sided polynomial derivatives of orders one and two vanish. The third derivative is 60 on the rise side.'),
  N(R(f=>6.5*(f+2*(100-f))-1040,0,100)),
- N(solve([30,0,0,-20*1500],[30,60,0,0],[0,24,80,0])[2])
+ N(R(n=>-n*(24/54)*(20/80)-160,-3000,0))
 ])
 const x=(t:number)=>{const u=PI/2+20*t+40*t*t; return .030*cos(u)+sqrt(.05**2-(.03*sin(u))**2)}
 const cam=(t:number)=>.018*(1-(.25+48*t/PI)+sin(2*PI*(.25+48*t/PI))/(2*PI))
 verify('Mechanisms',b,[
  N(6*3-2*(7+1)-1),
- C(0,'When both input centers and the first pin are aligned on opposite sides, 135 mm exceeds the maximum attainable 130 mm.'),
+ C(0,'A collinear input can demand 44 mm between endpoints of links whose difference in length is already 50 mm.'),
  N(second(x,0,.0001)),
  C(2,'Net inward force must be 36 N, so an inward 40 N leaves 4 N outward at contact.'),
  N(420/sin(25*deg)*cos(25*deg)*124/4000),
  C(1,'A fixed ring does no work. A quarter-speed carrier returns four times the sun torque, requiring 18 at the ring.'),
  N(R(T=>Math.max(1.4*T/.03/22/2.5/.30/150,1.4*T/.03/22/2.5/.38/105)-1,0,200)),
  C(3,'The tangent circles intersect uniquely. The rows of their distance Jacobian point in opposite directions.'),
- N(hypot(70-10,100-20)/2),
+ N(Math.hypot(39,13)*Math.hypot(8,44)*Math.hypot(31,31)/(2*(39*44-13*8))),
  N(second(cam,0,.0001)),
  N(R(p=>(p-120)*20+40*(300-120),-900,900)),
  N(R(p=>p*p*.75*2-1.2*520**2,100,800))
@@ -65,7 +65,7 @@ verify('Mechanisms',d,[
  N((.240/100-.240/300)/deg),
  N(2*R(y=>hypot(y,30)-50,0,60)),
  N(R(k=>(1.8*75*k)**2+3*(1.4*40*k)**2-350**2,0,5)),
- C(3,'A longitudinal sliding displacement need not truncate the loaded key flank, leaving no guaranteed axial reaction.'),
+ C(3,'The stops bound the displacement interval from −0.15 to +0.35 mm. At the lower bound the compressive stop force on the hub points right.'),
  N(R(t=>640*.075*sin(t*deg)-30,0,90)),
  N(20+500*1000*(12e-6*35-22e-6*25)),
  C(0,'The crank torque corresponding to 200 N is −7 N·m at +20 rad/s.'),
@@ -77,7 +77,7 @@ verify('Mechanisms',d,[
  C(1,'Both area inertias scale with the fourth power. Only the bending stress also scales with fiber distance.'),
  C(3,'In the stated carrier frame the weighted relative speeds sum to 18000−14000, which must vanish.'),
  N(R(q=>1.25*((1+.8*q)*90/190+sqrt(3)*32*1.30/570)-1,0,1)),
- C(0,'Load per length quadruples. A Hertz line contact widens by two, leaving twice the average and peak pressure.'),
+ C(0,'Strip area at fixed peak gives half the line load. Radius must decrease in the same proportion to leave peak pressure unchanged.'),
  N(Array.from({length:80},(_,i)=>7+i).find(l=>Math.min(35*8,70*3)*(l-6)*16>=80000)!),
  N(R(t=>.35+600*60*t/1e6*(6/24)**3-.8,0,2000)),
  N(R(r=>1e6*(r*1000*2*cos(20*deg)/(27/.03))**3-1500*24/72*60*10000,0,12))

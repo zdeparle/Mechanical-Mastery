@@ -70,19 +70,19 @@ export default {
     }},
     {week:'05',task:{
       kind:'number',
-      prompt:'A two-link planar wrist has links 0.5 and 0.3 m. A separate third revolute joint orients a 0.1 m pen holder, which must point along base +y at the target. For a tip target (0.5,0.4) m, what is the elbow angle in the interval (0°,180°) of the wrist solution? The elbow angle is measured counterclockwise from the first link. Assume the shoulder and pen joint can rotate freely.',
-      label:'Elbow angle', unit:'°', value:90, abs:0.01,
+      prompt:'A planar arm has its shoulder at the origin. Links of 0.50 m and 0.30 m connect the shoulder to the elbow and the elbow to the wrist. A 0.10 m holder points from wrist to tip along the base-frame unit vector (0.60,0.80). The tip must reach (0.26,0.48) m. Find the counterclockwise rotation from the forward direction of the first link to that of the second on the 0° to 180° branch. Shoulder and wrist rotations are unrestricted.',
+      label:'Elbow angle', unit:'°', value:117.81813928465394, abs:0.01,
       slips:[
-        {value:180/Math.PI*Math.acos((.41-.34)/.30),feedback:'This solves for the tip directly as if the link pair ended at the pen. Remove the oriented tool offset.'},
-        {value:-90,feedback:'The negative branch also reaches the wrist. The prompt selects positive elbow angle.'},
+        {value:98.04784624731153, feedback:'This places the wrist at the tip. Subtract the holder displacement first.'},
+        {value:62.181860715346076, feedback:'This is the triangle’s interior angle at the elbow. The specified joint angle starts from the forward extension of the first link.'},
+        {value:90, feedback:'A right angle would require the squared wrist radius to equal the sum of the squared link lengths. Check the tip offset in both coordinates.'},
       ],
-      hint:'Translate the desired tip pose back to the wrist before using the two-link cosine law.',
+      hint:'Remove the known tool vector before projecting the two remaining links onto one another.',
       solution:[
-        {text:'The wrist must be at (0.5,0.3) m.',math:String.raw`r_w^2=0.5^2+(0.4-0.1)^2=0.34\ \mathrm{m^2}`},
-        {text:'Solve the cosine law for the positive branch.',math:String.raw`\cos q_2=(0.34-0.5^2-0.3^2)/(2\cdot0.5\cdot0.3)=0`},
-        {text:'The two links are perpendicular because the dot product of their direction vectors is zero. Select the positive right-angle solution. The negative right-angle branch lies outside the requested interval.',math:String.raw`q_2=\arccos(0)=90^\circ`},
+        {text:'The wrist is inside the reachable annulus of radii 0.20 and 0.80 m.', math:'w=(0.26,0.48)-0.10(0.60,0.80)=(0.20,0.40)\\ \\mathrm m'},
+        {text:'The squared radius includes the dot product of the two forward link vectors.', math:'\\cos q_2=\\frac{0.20-0.50^2-0.30^2}{2(0.50)(0.30)}=-\\frac7{15},\\qquad q_2\\simeq117.82^\\circ'},
       ],
-      check:'With q₁ = 0°, q₂ = 90° and q₃ = 0° the chain reaches the tip with the required final heading.',
+      check:'At 90° the squared wrist reach would be 0.34 m². Reaching 0.20 m² requires a negative dot product between the forward link vectors, hence a rotation greater than 90°.',
     }},
     {week:'06',task:{
       kind:'number',

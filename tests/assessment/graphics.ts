@@ -15,7 +15,7 @@ verify('Graphics',a,[
  N(R(t=>sleeve(t)-.4,1,2)),
  C(2,'At equal x both side restraints have the same row in the planar motion equations. Base and end restraints provide only four more independent rows.'),
  N(20+25020*23e-6*20-25000*12e-6*80),
- N(30-contact(0,80,10,18,20)),
+ N(Math.min(...Array.from({length:501},(_,i)=>{const b=(i-200)/1000,r=[2,22-20*b,26-60*b];return Math.max(...r)-Math.min(...r)}))),
  N(solve([1,-1,48],[40,0,140*36+70*12])[1]),
  C(0,'A circular top opening terminating above the base has a vertical axis and blind depth.'),
  N(R(L=>2*(9-L)+8-18,0,9)),

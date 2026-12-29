@@ -240,9 +240,9 @@ export default {
       hint:'Choose a unit volume. Compute phase masses before taking the weighted mean of their compositions.',
       solution:[
         {text:'Take one cubic centimeter. The two masses are 1.8 and 3.6 g.',math:String.raw`w_\alpha=\frac{0.60(3)}{0.60(3)+0.40(9)}=\tfrac13,\qquad w_\beta=\tfrac23`},
-        {text:'Average the mass percentages with the converted weights.',math:String.raw`100c_B=\tfrac13(12)+\tfrac23(54)=40\%`},
+        {text:'Average the mass percentages with the converted weights.',math:'c_B=\\tfrac13(0.12)+\\tfrac23(0.54)=0.40=40\\%'},
       ],
-      check:'The B inventory is 2.16 g in 5.4 g of alloy. It lies closer to the β assay despite the smaller volume occupied by β.',
+      check:'A 1 cm³ portion contains 2.16 g of B in 5.40 g of alloy. The bulk mass percentage lies closer to the β assay because the denser β phase carries more mass.',
     }},
     {week:'12',task:{
       kind:'choice',

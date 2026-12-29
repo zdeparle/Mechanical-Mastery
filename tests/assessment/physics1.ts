@@ -1,5 +1,5 @@
 import {strict as assert} from 'node:assert'
-import {N,C,integral as I,root,verify,sin,cos,tan,atan,exp,log,sqrt,abs,PI,hypot}from './reference'
+import {N,C,integral as I,root,verify,sin,cos,atan,exp,sqrt,abs,PI,hypot}from './reference'
 import pA from '../../src/degree/assess/physics1/mid-a'
 import pB from '../../src/degree/assess/physics1/mid-b'
 // Integrate absolute speed over monotone legs and use independent force,

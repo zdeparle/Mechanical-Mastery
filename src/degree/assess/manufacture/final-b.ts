@@ -134,19 +134,19 @@ export default {
     }},
     {week:'13',task:{
       kind:'number',
-      prompt:'A production line has a 60 starts/h forming station with 90% yield. All accepted pieces visit a finishing station with 65 visits/h capacity. Exactly 20% of the incoming pieces need one additional finishing visit. Each incoming piece eventually passes finishing and no other operations constrain output. Use long-run fractional rates. Find the greatest sustained good-output rate in pieces per hour.',
-      label:'Good part rate', unit:'parts/h', value:54, abs:0.01,
+      prompt:'A forming station can start 84 pieces per hour. Exactly 90% advance to finishing. Every arriving piece needs one finishing visit, 20% of arrivals require a second visit, and one quarter of those second visits lead to a third and last visit. No pieces are lost in finishing. The finisher can perform 78 equal visits per hour. Assume steady fractional rates with enough space between stations. What is the maximum sustained output of good pieces per hour?',
+      label:'Good part rate', unit:'parts/h', value:62.4, abs:0.01,
       slips:[
-        {value:65/1.2,feedback:'That is the finishing capacity in good pieces per hour. Check upstream supply before choosing the line rate.'},
-        {value:60,feedback:'The first station rate is stated before yield loss.'},
+        {value:75.6, feedback:'The forming station could feed this many good pieces per hour. Check whether the finisher can handle all repeat visits.'},
+        {value:65, feedback:'This allows for second visits only. The third visits also use finishing time.'},
+        {value:53.793103448275865, feedback:'A quarter of the pieces needing a second visit need a third. The quarter applies to a subset of the arrivals.'},
       ],
-      hint:'Translate each station limit into finished good pieces per hour before comparing them.',
+      hint:'Count required finishing visits for a group of one hundred arriving pieces. Compare both stations in units of good output per hour.',
       solution:[
-        {text:'Use five good pieces as a small accounting block. All five need one visit and one needs another. The finishing machine therefore spends six visits to deliver five distinct pieces.',math:String.raw`\frac{6\ \mathrm{visits}}{5\ \mathrm{pieces}}=1.20\ \mathrm{visits/piece}`},
-        {text:'Forming can supply 60(0.90) = 54 usable pieces per hour. Finishing averages 1.20 visits per good piece.',math:String.raw`R_{\rm finish}=65/1.20=54.167\ \mathrm{pieces/h}`},
-        {text:'The smaller of the two sustainable rates governs.',math:String.raw`R_{\rm line}=\min(54,54.167)=54.0\ \mathrm{pieces/h}`},
+        {text:'Out of 100 arrivals, 20 need a second visit and five of those need a third. Each good piece uses 1.25 visits on average.', math:'v=1+0.20+0.20(0.25)=1.25'},
+        {text:'The forming station supplies at most 75.6 pieces per hour. The finishing constraint is tighter.', math:'\\dot N_{\\rm good}=\\min(84(0.90),78/1.25)=62.4\\ \\mathrm{h^{-1}}'},
       ],
-      check:'The finishing station would need 64.8 visits/h at this output, leaving 0.2 visits/h of capacity in this idealized steady model.',
+      check:'At 62.4 pieces per hour the first, second and third visits consume 62.4, 12.48 and 3.12 slots per hour. Those add to 78.',
     }},
     {week:'14',task:{
       kind:'choice',
@@ -295,7 +295,7 @@ export default {
     }},
     {week:'11',task:discrete({
       kind:'number',
-      prompt:'A fixture error study uses repeated independent seatings. Each reading has independent random error with standard deviation 12 μm and a calibration offset common to the full run with standard uncertainty 3 μm. Assume the two components are independent. What minimum whole number of seatings makes standard uncertainty of the mean at most 5 μm?',
+      prompt:'A fixture error study takes one reading at each of several independent seatings. Each reading has independent random error with standard deviation 12 μm and a calibration offset common to the full run with standard uncertainty 3 μm. Assume the two components are independent. What minimum whole number of seatings makes standard uncertainty of the mean at most 5 μm?',
       label:'Minimum seatings', unit:'', value:9, abs:0.01,
       slips:[
         {value:6,feedback:'The common offset persists in the mean. It uses part of the allowed uncertainty budget.'},
@@ -311,7 +311,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A qualification lot uses a cast internal passage as a pilot for boring to a finished diameter between 42.00 and 42.04 mm. At least 0.50 mm radial stock must remain everywhere before boring. The raw hole can be as large as 40.70 mm. Model both circular axes as parallel with offset e. What is the largest allowable axis offset that guarantees cleanup for every permitted diameter combination?',
-      label:'Maximum axis offset', unit:'mm', value:0.15, abs:0.001,
+      label:'Maximum axis offset', unit:'mm', value:0.15, abs:0, context:'length limit',
       slips:[
         {value:0.17,feedback:'For an internal bore the smallest finished diameter gives the least enlargement. Use the lower finished limit.'},
         {value:0.65,feedback:'That is the radial enlargement before reserving the required cleanup stock.'},

@@ -168,7 +168,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A spacer stack establishes a working gap G between two faces. The gap equals a fixed cavity height H minus a removable spacer S. H ranges from 6.98 to 7.04 mm. A seal of free thickness 3.00 to 3.08 mm must compress by at least 0.30 mm and at most 0.52 mm. Model compression as free thickness minus G. For a spacer specified with ±0.02 mm variation, what is the greatest nominal S meeting both limits in every combination?',
-      label:'Maximum nominal spacer', unit:'mm', value:4.4, abs:0.004,
+      label:'Maximum nominal spacer', unit:'mm', value:4.4, abs:0, context:'length limit',
       slips:[
         {value:4.42,feedback:'This is the greatest permissible actual spacer. Allow separately for its +0.02 mm deviation.'},
         {value:4.36,feedback:'This is the smallest viable nominal spacer, driven by minimum compression. Check the upper compression limit as well.'},
@@ -298,7 +298,7 @@ export default {
     {week:'13',task:{
       kind:'number',
       prompt:'A gap must lie between 0.180 and 0.240 mm inclusive. The inspection rule permits acceptance only when the entire interval formed by the reading plus or minus a documented absolute error bound lies within the specification. Two parts read 0.194 and 0.231 mm. With one common bound applied separately to each result, what is the largest bound that permits both to be accepted? Give micrometers.',
-      label:'Largest admissible error bound', unit:'μm', value:9, abs:0.012,
+      label:'Largest admissible error bound', unit:'μm', value:9, abs:0, context:'length limit',
       slips:[
         {value:14,feedback:'This protects the lower edge for the 0.194 mm part. The second reading is closer to its upper edge.'},
         {value:30,feedback:'Half the tolerance width would work only for a reading exactly at the center. Test the observed values individually.'},

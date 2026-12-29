@@ -16,7 +16,7 @@ import {reviews} from './reviews'
 import {sheetPath} from './review/plan'
 import {papers} from './papers'
 import type {Exercise,Assessment} from './types'
-import {solutionFor,type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
+import {elapsedTime,editionNote,resolvePaper,solutionFor,type Script,type ScriptRow,type Publication,syntax,answerLabel,paperKey,handInKey,examLink,resume,resultFor,due} from './paper'
 import {startPaper,handIn,revise,history} from './desk'
 import '../ui/problem.css'
 
@@ -41,6 +41,7 @@ function Start({pub,exam}:{pub:Publication,exam:Assessment}){
   const {active,finished}=history(pub.course)
   const earlier=finished.filter(p=>p.form===pub.id)
   const pending=active.find(p=>p.form===pub.id)
+  const unavailable=pending&&!resolvePaper(papers,pub.course,pub.id,pending.id,pending)
   const alternative=papers.find(p=>p.course===pub.course&&p.current&&p.id===pub.id.slice(0,-1)+(pub.id.endsWith('a')?'b':'a'))
   function begin(){
     if(starting.current)return
@@ -61,7 +62,9 @@ function Start({pub,exam}:{pub:Publication,exam:Assessment}){
       <p>Each answer is worth one point. Flag a question to come back to it. You’ll see the solutions, a breakdown by week and a suggested review after you submit.</p>
       {pending?<div className="inkline stack">
         <p>{pending.rows.filter(answered).length} answered · Started {shortDate(pending.started)}</p>
-        <div><Action href={resume(pending)}>Resume {nameOf(pub.id)}</Action></div>
+        {unavailable?<p>This edition is unavailable on this device. Reconnect to check for an update. Your saved answers are intact.</p>:
+          pending.edition!==pub.edition&&<p>This sitting keeps the earlier questions and marking rules you started with.</p>}
+        <div>{unavailable?<Action href="/status">Check for updates</Action>:<Action href={resume(pending)}>Resume {nameOf(pub.id)}</Action>}</div>
       </div>:<>
         <fieldset className="choices">
           <legend>Choose a pace</legend>
@@ -69,13 +72,13 @@ function Start({pub,exam}:{pub:Publication,exam:Assessment}){
           <label><input type="radio" name="pace" checked={timed} onChange={()=>time(true)}/>Timed · {pub.minutes} minutes</label>
         </fieldset>
         {timed&&<p className="inkline">The clock continues if you leave. The paper closes at the deadline, including while this browser is closed.</p>}
-        {earlier.length>0&&<p>This form repeats the same questions. Choose the other form for a different set.</p>}
+        {earlier.length>0&&<p>{earlier.some(p=>p.edition===pub.edition)?'You’ve completed this edition. A repeat uses the same questions.':'You took an earlier edition. You may recognize some of these questions.'} Choose the other form for a different set.</p>}
         <div className="actions"><button className="primary" onClick={begin}>Start {nameOf(pub.id)} <ArrowRight size={18}/></button></div>
       </>}
       {error&&<p role="alert">The paper could not be saved. Check local storage before starting.</p>}
       {alternative&&<Link href={examLink(pub.course,alternative.id)}>Use {nameOf(alternative.id)}</Link>}
     </section>
-    {earlier.length>0&&<section className="stack"><h2>Submitted papers</h2>{earlier.map(p=><Link className="ruled-row" key={p.id} href={resume(p)}>{savedLabel(p)} <ArrowRight size={18}/></Link>)}</section>}
+    {earlier.length>0&&<section className="stack"><h2>Submitted papers</h2>{earlier.map(p=><Link className="ruled-row" key={p.id} href={resume(p)}>{savedLabel(p)}{editionNote(papers,p)} <ArrowRight size={18}/></Link>)}</section>}
   </article>
 }
 
@@ -113,7 +116,7 @@ function Entry({task,row,update,warning}:{task:Exercise,row:ScriptRow,update:(r:
   </div>
 }
 
-function Sitting({p,exam}:{p:Script,exam:Assessment}){
+function Sitting({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
   const [ask,confirm]=useState(false)
   const [returnTo,focusRow]=useState<number>()
   const heading=useRef<HTMLHeadingElement>(null)
@@ -152,6 +155,7 @@ function Sitting({p,exam}:{p:Script,exam:Assessment}){
       <Timer p={p}/>
     </div>
     {error&&<p role="alert">{error}</p>}
+    {!current&&<small>Earlier edition · Your questions and marking rules are unchanged.</small>}
     {p.review?<div className="stack">
       <Tag>{exam.title}</Tag><h1 ref={heading} tabIndex={-1}>Review your paper</h1>
       {overview}{correction}
@@ -205,7 +209,7 @@ function Sitting({p,exam}:{p:Script,exam:Assessment}){
   </div>
 }
 
-function Review({p,exam}:{p:Script,exam:Assessment}){
+function Review({p,exam,current}:{p:Script,exam:Assessment,current:boolean}){
   const {marks,weeks:breakdown,right,empty,targets,mistakes,guesses}=resultFor(p,exam)
   const other=papers.find(r=>r.course===p.course&&r.current&&r.id===p.form.slice(0,-1)+(p.form.endsWith('a')?'b':'a'))
   const previous=other&&history(p.course).finished.some(row=>row.form===other.id)
@@ -217,7 +221,8 @@ function Review({p,exam}:{p:Script,exam:Assessment}){
       <Tag>{p.deadline&&p.finished>=p.deadline?'Time expired':'Submitted'} / {shortDate(p.finished)}</Tag>
       <h1>{exam.title}</h1>
       <p className="lead">{right} of {marks.length} correct · {empty} unanswered</p>
-      <p>{p.deadline?'Timed':'Untimed'} · {Math.ceil((p.finished-p.started)/60000)} minutes elapsed. Each correct answer earns one point. Use the breakdown to choose a problem to revisit.</p>
+      {!current&&<p className="inkline">Earlier edition · This score uses the questions and marking rules from your original paper.</p>}
+      <p>{p.deadline?'Timed':'Untimed'} · {elapsedTime(p.started,p.finished)} elapsed. Each correct answer earns one point. Use the breakdown to choose a problem to revisit.</p>
     </header>
     <div className="degree-spread">
       <aside className="stack head-rule">
@@ -280,7 +285,7 @@ function Open({pub,paper}:{pub:Publication,paper?:Script}){
   const Screen=useMemo(()=>lazy(async()=>{
     const exam=await pub.read()
     return {default:({attempt}:{attempt?:Script})=>!attempt?<Start pub={pub} exam={exam}/>:
-      attempt.finished?<Review p={attempt} exam={exam}/>:<Sitting p={attempt} exam={exam}/>}
+      attempt.finished?<Review p={attempt} exam={exam} current={pub.current}/>:<Sitting p={attempt} exam={exam} current={pub.current}/>}
   }),[pub])
   return <Suspense fallback={<Loader label="Opening paper…"/>}><Screen attempt={paper} key={paper?.id}/></Suspense>
 }
@@ -288,9 +293,8 @@ export default function Exam({course,form}:{course:string,form:string}){
   const {query}=useRoute(),id=query.get('paper')
   const db=useVault()
   const p=id?db.get<Script>(handInKey(id))??db.get<Script>(paperKey(id)):undefined
-  const pub=papers.find(r=>r.course===course&&r.id===form&&(id?r.edition===p?.edition:r.current))
+  const pub=resolvePaper(papers,course,form,id,p)
   useEffect(()=>{document.title=[pub?.title??'Course paper','Mechanical Mastery'].join(' · ')},[pub,id])
-  if(!pub||id!==null&&(!p||p.form!==form||p.course!==course||p.rows.length!==pub.length||p.minutes!==pub.minutes))
-    return <MissingPaper course={course}/>
+  if(!pub)return <MissingPaper course={course}/>
   return <Open pub={pub} paper={p}/>
 }

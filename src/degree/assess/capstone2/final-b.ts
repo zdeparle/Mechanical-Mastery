@@ -144,7 +144,7 @@ export default {
       solution:[
         {text:'An intervention ends only after the restoration check. There are 21 interventions, so checks alone remove 126 minutes. Keep the whole scheduled interval as the reference, including time unavailable for use.',math:String.raw`t_{\rm scheduled}=240(60)=14\,400\ \mathrm{min},\qquad t_{\rm checks}=(18+3)6=126\ \mathrm{min}`},
         {text:'Routine service and fault interventions have different durations but both require restoration checks.',math:String.raw`D=18(14+6)+3(52+6)=534\ \mathrm{min}`},
-        {text:'Divide available time by scheduled time.',math:String.raw`A=100\left(1-\frac{534}{240(60)}\right)=96.292\%`},
+        {text:'Divide available time by scheduled time.',math:'A=1-\\frac{534}{240(60)}\\approx96.292\\%'},
       ],
       check:'This is the observed availability for a specified term. Predicting another term requires a model for service and failures.',
     }},

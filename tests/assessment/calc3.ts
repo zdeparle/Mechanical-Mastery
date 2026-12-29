@@ -20,7 +20,7 @@ verify('Calc III',a,[
  N(2*3**4),
  N(I(u=>u*u*cos(u**3),0,1)),
  N(norm(sub([1+t,t,0],[s,3,4+s]))),
- C(1,'The second-order term is the original derivative times t squared, twice its coefficient is the initial acceleration.'),
+ C(1,"Expand the path around u=0 to second order. The displacement difference has leading term 2t²r′(0), giving equal first derivatives and a second derivative difference 4r′(0)."),
  N(derivative(x=>x**3/(1+2*x),1)),
  C(3,'The objective is at most x squared, hence one. Both endpoints of the x diameter achieve it.'),
  N(2*(PI/4-.5))
@@ -43,15 +43,15 @@ verify('Calc III',b,[
 ])
 verify('Calc III',c,[
  N(I(r=>2*PI*r*((9-r*r)-1),0,sqrt(8))),
- C(1,'A parameter double traversal of a nondegenerate annulus gives 6π for unit density.'),
+ C(1,"The interval v in [π,3π/2) maps onto just the upper half. Its additional mass is positive and smaller than the total."),
  N(norm([15,-30,15])),
  N(I(y=>3*(2-y)**2*y,0,2)/I(y=>3*(2-y)**2,0,2)),
- C(0,'Closed loop work must vanish if a global potential exists, irrespective of the excluded disk.'),
+ C(0,"Along the upper half the non-gradient work is +6π. Along the lower traversal from right to left it is −6π. Both scalar endpoint differences are identical."),
  N(I(x=>-x*x+x**3/3,0,1)+I(x=>-(x**3)+2*x**4/3,1,0)),
  C(3,'Substitute an arbitrary point on L translated by an arbitrary multiple of d. The value of 3x + y − z stays at 5.'),
  N(6*PI*I(z=>z*z,1,3)-81*PI+3*PI),
  N(derivative(t=>norm([cos(t)-sin(t),sin(t)+cos(t),1])*exp(t),log(2))),
- C(2,'Cut the ring by two radial edges. Contributions of the new edges cancel leaving outer minus inner circulation.'),
+ C(2,"Close the port with a matching outward patch of curl flux +4. The intact lateral flux is +5−18, so removing the patch gives −17."),
  N(second(x=>x===0?1:Math.expm1(x*x)/(x*x),0)),
  C(0,'At both z extremes the set contracts to the axis. Width grows up to the intersection plane then shrinks.'),
  N(.05*derivative(r=>PI*r*r*(80-3*(r-20)),20,.0001)),
@@ -61,7 +61,7 @@ verify('Calc III',c,[
  C(3,'On y=0 sufficiently small nonzero x gives a positive fourth-order term while along y=x² only the negative sixth power survives.'),
  N(6*I(t=>4*cos(t)**2*sin(t)*2,0,PI/2)-6*I(t=>cos(t)**2*sin(t),0,PI/2)),
  N(2*I(x=>(1+x)*hypot(1,sqrt(x)),0,3)),
- N(area((theta,phi)=>dot([6*sin(phi)*cos(theta),3*sin(phi)*sin(theta),4-3*cos(phi)],[sin(phi)*cos(theta),sin(phi)*sin(theta),cos(phi)])*9*sin(phi),0,2*PI,()=>0,()=>PI/2))
+ N(2*PI*I(r=>(2*r*r+1+.5*(4-r*r)**2)*r,0,2))
 ])
 const A=[6,0,0],B=[0,3,0],D=[0,0,2]
 const edge=(p:number[],q:number[])=>I(t=>{const [x,y,z]=sub(p,scale(sub(p,q),t));return dot([z,x,2*y],sub(q,p))},0,1)
@@ -70,7 +70,7 @@ verify('Calc III',d,[
  C(2,'At x and y equal one the forward determinant is −2, so unit parameter area corresponds locally to half a unit of physical area. Scaling both x and y by a multiplies area by a squared.'),
  N(Math.abs(dot([10,-5,2],unit(cross([1,2,2],[2,1,-2]))))),
  N(I(t=>5*t*t*(1+t)*2*3,0,1)),
- C(3,'The work around the unit square is a−1. For a=1 the candidate potential differentiates correctly everywhere.'),
+ C(3,"On x=0 equality of cross derivatives requires 3=5−a. At that value the field is the gradient of x² exp(y)+3xy−cos(x)+sin(y)."),
  N(I(y=>5*((4-1.5*(y-1))**2-1)/2,1,3)),
  C(0,'Nonproportional normals give two pivots. Proportional rows cannot select a line.'),
  N(area((x,y)=>dot([x*y,x,2*y],cross([1,0,y],[0,1,x])),0,1,()=>0,()=>2)),

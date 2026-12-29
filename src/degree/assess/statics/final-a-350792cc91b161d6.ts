@@ -1,0 +1,332 @@
+import type {Assessment} from '../../types'
+
+export default {
+  id:'final-a', title:'Statics · Final A', minutes:160,
+  description:'Work each question independently. Isolate enough bodies to expose the requested reaction, member force or moment. Assume rigid parts, massless links and frictionless pins unless stated otherwise. Use x right and y up for planar loads.',
+  questions:[
+    {week:'08',task:{
+      kind:'number',
+      prompt:'Two levers turn about separate fixed pins and are joined by a horizontal two-force link. Its left attachment is 80 mm above the first pin. Its right attachment is 60 mm above the second pin. A 40 N downward effort acts 240 mm left of the first pin on the first lever. A workpiece exerts a purely horizontal reaction 20 mm above the second pin on the second lever. Ignore lever weights. Find the magnitude of the force the second lever applies to the workpiece.',
+      label:'Jaw force', unit:'N', value:360, abs:0.4,
+      slips:[
+        {value:120,feedback:'This balances the first lever. Transfer the link force to the second lever and use its two arms.'},
+        {value:480,feedback:'Use the 60 mm arm at the second lever. The two fixed pins lie at different heights.'},
+      ],
+      hint:'Draw each lever alone. Eliminate the reaction at its pin by taking moments about that pin.',
+      solution:[
+        {text:'The effort turns the first lever counterclockwise. A rightward link pull at its upper attachment balances the moment.',math:String.raw`40(240)=T(80)\quad\Rightarrow\quad T=120\ \mathrm N`},
+        {text:'The two-force link pulls its end pins toward one another with equal magnitude. Move to the second lever and reverse the force direction. Its new moment arm is measured from the second pin.',math:String.raw`M_{{\rm link},2}=+120(0.060)=+7.20\ \mathrm{N\,m}`},
+        {text:'The link pulls the second lever left. The workpiece acts right above the pin. The jaw applies the opposite force on the workpiece.',math:String.raw`120(60)=F(20)\quad\Rightarrow\quad F=360\ \mathrm N`},
+      ],
+      check:'Each stage multiplies force by three. In a small compatible motion the effort point travels nine times the jaw travel along the load lines.',
+    }},
+    {week:'09',task:{
+      kind:'number',
+      prompt:'Isolate the part of a bent member to the right of a cut at the origin. A force (120, −300) N acts at (1.20, 0.600) m. A uniform 200 N/m downward load covers the horizontal interval x = 0.600 to 1.20 m. A 40 N·m clockwise couple also acts on this portion. No other loads act to the right. What signed moment does the removed portion exert at the cut on the retained portion? Use counterclockwise positive.',
+      label:'Cut moment on right portion', unit:'N·m', value:580, abs:0.6,
+      slips:[
+        {value:-580,feedback:'That is the external moment on the right portion. The removed part must supply the balancing moment.'},
+        {value:508,feedback:'The 120 N horizontal force acts above the cut and produces its own clockwise moment.'},
+      ],
+      hint:'Collapse only the load on the retained side. Include the horizontal force’s vertical offset and the applied couple.',
+      solution:[
+        {text:'The downward load has resultant 120 N at x = 0.900 m. Compute moments about the cut so that the cut force drops out.',math:String.raw`M_{\rm ext}=1.20(-300)-0.600(120)-0.900(120)-40=-580\ \mathrm{N\,m}`},
+        {text:'The exposed face on the retained right body needs the opposite action.',math:String.raw`M_{\rm cut}=-M_{\rm ext}=+580\ \mathrm{N\,m}`},
+      ],
+      check:'The same cut viewed on the left body carries a clockwise couple. The pair cancels when the bodies are rejoined.',
+    }},
+    {week:'01',task:{
+      kind:'choice',
+      prompt:'Two powered tendons pull on the same small eye. The first exerts F = (180, −240, 0) N. The second pulls toward a point whose displacement from the eye is (−3, 4, 12) m. Its tension can be chosen freely but cannot be negative. Which setting minimizes the magnitude of the resultant on the eye?',
+      correct:1,
+      options:[
+        {text:'0 N',feedback:'The horizontal projection opposes the first force. A small increase in tension initially reduces the total magnitude.'},
+        {text:'1500/13 N',feedback:'Cancel the component along the allowable direction. The perpendicular remainder is unaffected by tension.'},
+        {text:'300 N',feedback:'Equal magnitudes cancel only if the directions are opposite. The tendons here are oblique.'},
+        {text:'780 N',feedback:'Canceling horizontal force alone leaves a large vertical component. The objective is the full magnitude.'},
+      ],
+      hint:'Split the first force into components parallel and perpendicular to the adjustable pull. Which component can the adjustment change?',
+      solution:[
+        {text:'Form the unit direction from the eye and project the first force.',math:String.raw`\hat t=\tfrac1{13}(-3,4,12),\qquad \mathbf F\cdot\hat t=\frac{-540-960}{13}\ \mathrm N`},
+        {text:'The adjustable force changes only the parallel component. Its square is smallest at the feasible cancellation setting.',math:String.raw`|\mathbf F+T\hat t|^2=|\mathbf F_\perp|^2+(T-1500/13)^2`},
+      ],
+      check:'The perpendicularity condition is testable by a dot product. A negative optimal tension would require using the boundary T = 0 instead.',
+    }},
+    {week:'10',task:{
+      kind:'number',
+      prompt:'A beam runs from a pin at x = 0 to a roller with vertical reaction at x = 6.00 m. Its only load is a downward triangular intensity that grows uniformly from zero at the pin to 12.0 kN/m at the roller. Find the maximum bending moment magnitude anywhere in the beam. Neglect weight.',
+      label:'Peak bending moment', unit:'kN·m', value:8*Math.sqrt(12), abs:0.03,
+      slips:[
+        {value:27,feedback:'This is the moment at midspan. A triangular load shifts the shear zero away from the middle.'},
+        {value:48,feedback:'A concentrated resultant gives correct reactions but changes the moment inside the distributed load.'},
+      ],
+      hint:'Find the reactions from the whole triangle. At a moving cut retain only the smaller triangle to its left.',
+      solution:[
+        {text:'The load is a triangle. Its centroid lies two thirds of the span from the zero end. Apply its resultant to the whole beam to find reactions, then return to the actual intensity at interior cuts.',math:String.raw`W=\tfrac12(6)(12)=36\ \mathrm{kN},\qquad 6B_y=36(4)`},
+        {text:'The 36 kN total acts at x = 4 m. The right support takes 24 kN, leaving 12 kN at the left.',math:String.raw`V(x)=12-\int_0^x 2s\,ds=12-x^2\quad(\mathrm{kN},\ x\text{ in m})`},
+        {text:'Inside the span the slope of bending moment is shear. It changes sign at the positive root.',math:String.raw`M=12x-\frac{x^3}{3},\qquad V=0\ \Rightarrow\ x=\sqrt{12}\ \mathrm m`},
+        {text:'The support moments vanish. This interior value is therefore the maximum.',math:String.raw`M_{\max}=8\sqrt{12}\approx27.71\ \mathrm{kN\,m}`},
+      ],
+      check:'Integrating the shear from 0 to 6 m gives zero, as required by equal end moments. At x = 3 m the shear is still positive.',
+    }},
+    {week:'11',task:{
+      kind:'choice',
+      prompt:'A rigid crate rests on a horizontal floor. Its base is 1.00 m wide in the direction of intended motion. Its weight W acts over the middle. A horizontal rightward push P at height 1.40 m increases slowly. The coefficient of static friction is 0.300. Neglect deformation. What is the first limiting condition?',
+      correct:3,
+      options:[
+        {text:'Tipping at P = 0.300W, when the floor reaction reaches the edge.',feedback:'The vertical resultant has shifted 1.40(0.300) = 0.420 m. The edge is still farther away.'},
+        {text:'Tipping at P ≈ 0.357W, before sliding.',feedback:'That would be the tipping force if the required friction were available. Compare it with the sliding limit.'},
+        {text:'Sliding and tipping together at P ≈ 0.357W.',feedback:'Simultaneous limits require the friction coefficient to equal the half-width divided by the push height.'},
+        {text:'Sliding at P = 0.300W, with the floor resultant still inside the base.',feedback:'The friction limit is reached while a positive distance remains to the right edge.'},
+      ],
+      hint:'Compute separate thresholds for slip and lift-off. The smaller attainable threshold controls.',
+      solution:[
+        {text:'Horizontal and vertical equilibrium give the required friction and normal force.',math:String.raw`|f|=P,\qquad N=W,\qquad P_{\rm slip}=0.300W`},
+        {text:'Taking moments about the right edge gives the trial tipping load.',math:String.raw`1.40 P_{\rm tip}=0.50W\quad\Rightarrow\quad P_{\rm tip}\approx0.357W`},
+        {text:'The required static friction already exceeds its limit at that trial load. Sliding begins first.'},
+      ],
+      check:'The center of pressure at incipient sliding lies 80 mm inside the right edge. Increasing the friction coefficient beyond 0.357 would reverse the order.',
+    }},
+    {week:'12',task:{
+      kind:'number',
+      prompt:'A flexible brake band wraps 220° around a stationary drum of radius 0.160 m. The band must resist a 64.0 N·m applied torque, with slack-side tension held at 140 N. Assuming uniform Coulomb friction and negligible band stiffness and weight, find the minimum static friction coefficient for no slip.',
+      label:'Minimum coefficient', unit:'', value:Math.log(540/140)/(220*Math.PI/180), abs:0.0006,
+      slips:[
+        {value:Math.log(540/140)/220,feedback:'Use a wrap in radians in the exponential tension law.'},
+        {value:Math.log(400/140)/(220*Math.PI/180),feedback:'The torque fixes the tension difference. Add the slack tension to obtain the tight tension.'},
+      ],
+      hint:'Use torque balance on the drum before applying the friction law at the threshold.',
+      solution:[
+        {text:'Opposite tangential tensions create the resisting torque.',math:String.raw`(T_{\rm tight}-140)(0.160)=64\quad\Rightarrow\quad T_{\rm tight}=540\ \mathrm N`},
+        {text:'At the minimum coefficient the tension ratio equals the limiting ratio.',math:String.raw`\mu_{\min}=\frac{\ln(540/140)}{220\pi/180}\approx0.3516`},
+      ],
+      check:'The ratio is greater than one. Increasing wrap at fixed required torque and slack tension lowers the friction coefficient required.',
+    }},
+    {week:'02',task:{
+      kind:'number',
+      prompt:'A smooth collar of weight 600 N rests on a fixed straight rod that rises 3 units for every 4 units to the right. An extension spring pulls the collar horizontally right. Its current length is 0.950 m and its stiffness is 800 N/m. Assuming a linear spring with no initial tension at its free length, determine that free length.',
+      label:'Free length', unit:'m', value:0.3875, abs:0.0006,
+      slips:[
+        {value:0.5625,feedback:'This is the extension needed for the pull. Subtract it from the current length to find the unloaded length.'},
+        {value:0.5,feedback:'The horizontal spring pull has a component along the rod smaller than its total magnitude.'},
+      ],
+      hint:'Project both the weight and the spring force along the rod. The smooth contact reaction then drops out.',
+      solution:[
+        {text:'The upward tangent is proportional to (4, 3). A horizontal spring force must balance the downslope component of weight.',math:String.raw`\tfrac45F_s-\tfrac35(600)=0\quad\Rightarrow\quad F_s=450\ \mathrm N`},
+        {text:'Use the difference between current and free lengths in the spring law.',math:String.raw`L_0=0.950-\frac{450}{800}=0.3875\ \mathrm m`},
+      ],
+      check:'The required force is tensile and the free length is positive. The remaining two applied forces have resultant (450, −600) N perpendicular to the rod.',
+    }},
+    {week:'13',task:{
+      kind:'choice',
+      prompt:'An area has Ix = Iy = 50 cm⁴ and Ixy = 20 cm⁴ at its centroid. Use the displayed sign convention with centroid as origin, x right and y up. Which pair gives the principal moments and identifies the axis of the smaller moment?',
+      math:String.raw`I_{xy}=\int_A xy\,dA`,
+      correct:0,
+      options:[
+        {text:'30 and 70 cm⁴, with the smaller moment about the line y = x.',feedback:'Distances to the line y = x contain the difference y − x. Its square gives a negative cross term.'},
+        {text:'30 and 70 cm⁴, with the smaller moment about y = −x.',feedback:'For positive product of inertia the sum x + y has the larger integrated square.'},
+        {text:'50 and 50 cm⁴, with every centroidal line principal.',feedback:'Equal coordinate moments leave a possible nonzero product of inertia. Test axes at 45°.'},
+        {text:'10 and 90 cm⁴, with the smaller moment about y = x.',feedback:'A squared distance to y = x includes division by two because the normal vector is normalized.'},
+      ],
+      hint:'Write the squared perpendicular distance to each diagonal through the centroid. Integrate and compare.',
+      solution:[
+        {text:'For the rising diagonal, square the projection onto its unit normal.',math:String.raw`I_{y=x}=\frac12\int_A(y-x)^2\,dA=\frac{50+50-2(20)}2=30\ \mathrm{cm^4}`},
+        {text:'The other diagonal changes the cross term’s sign. Their product of inertia is zero because the two original moments are equal.',math:String.raw`I_{y=-x}=70\ \mathrm{cm^4},\qquad I_{x'y'}=(I_x-I_y)/2=0`},
+      ],
+      check:'The two principal values sum to 100 cm⁴, the same polar moment as the original pair.',
+    }},
+    {week:'03',task:{
+      kind:'number',
+      prompt:'A spatial load system is reduced at O to a force R and a couple M as shown. The engineer may shift the resultant to any parallel line and retain a residual couple. Find the smallest possible magnitude of that remaining couple.',
+      math:String.raw`\mathbf R=(30,40,0)\ \mathrm N,\qquad \mathbf M_O=(50,-10,60)\ \mathrm{N\,m}`,
+      label:'Residual couple', unit:'N·m', value:22, abs:0.03,
+      slips:[
+        {value:0,feedback:'A shift of a force produces a moment perpendicular to the force. It cannot cancel a component parallel to the force.'},
+        {value:60,feedback:'The z component is perpendicular to the entire horizontal force. It can be generated by a change in line of action.'},
+      ],
+      hint:'Separate the given moment into parts along and perpendicular to the resultant. Identify the part that a position vector crossed with R can produce.',
+      solution:[
+        {text:'Moving the force by r accounts for a moment perpendicular to R. The other component must remain in the couple.',math:String.raw`M_{\parallel}=\mathbf M_O\cdot\frac{\mathbf R}{|\mathbf R|}=\frac{1500-400}{50}=22\ \mathrm{N\,m}`},
+        {text:'A suitable position vector reproduces the complete perpendicular part, so this lower bound can be reached.',math:String.raw`\mathbf r=\frac{\mathbf R\times\mathbf M_O}{|\mathbf R|^2},\qquad \mathbf r\times\mathbf R=\mathbf M_{\perp}`},
+      ],
+      check:'The quantity R · M stays the same under translation because R · (r × R) vanishes. Dividing its magnitude by |R| must give the retained couple.',
+    }},
+    {week:'14',task:{
+      kind:'number',
+      prompt:'A lossless linkage has one independent angle θ, positive counterclockwise. Its loaded point follows the specified path. At θ = 60° that point experiences a constant force of 200 N right and 150 N down. No other load does work except a holding couple at the input. What signed input couple balances the linkage at this angle?',
+      math:String.raw`x=(0.120\ \mathrm m)\cos\theta,\quad y=(0.080\ \mathrm m)\sin\theta`,
+      label:'Holding couple', unit:'N·m', value:12*Math.sqrt(3)+6, abs:0.03,
+      slips:[
+        {value:12*Math.sqrt(3)-6,feedback:'A positive change in angle raises the point. The downward force does negative work, just as the rightward force does here.'},
+        {value:-12*Math.sqrt(3)-6,feedback:'The generalized moment of the force is negative. The holding couple must cancel its virtual work.'},
+      ],
+      hint:'Take a compatible small change in θ in radians. Use the resulting x and y changes in the load work.',
+      solution:[
+        {text:'The derivatives give travel per radian. Both force components oppose the indicated virtual motion.',math:String.raw`x'=-0.120\sin60^\circ,\qquad y'=0.080\cos60^\circ`},
+        {text:'The sum of external virtual work vanishes for either sign of the virtual rotation.',math:String.raw`M+200x'-150y'=0\quad\Rightarrow\quad M=12\sqrt3+6=26.785\ \mathrm{N\,m}`},
+      ],
+      check:'The units are force times length per radian. At θ = 90° the vertical travel per radian vanishes, leaving only the horizontal load term.',
+    }},
+    {week:'04',task:{
+      kind:'choice',
+      prompt:'A straight beam has a pin at the left end and vertical reactions from rollers at midspan and the right end. All contacts stay active. A known vertical force acts at a known point between the pin and midspan. What further information permits a unique split of vertical reactions?',
+      correct:2,
+      options:[
+        {text:'Use three moment balances, one about each support.',feedback:'For parallel reactions, shifting the moment center adds only a multiple of vertical force balance.'},
+        {text:'Write separate horizontal force balances at the two ends.',feedback:'The pin supplies the only horizontal reaction. Its value already follows from whole-body equilibrium.'},
+        {text:'Relate beam flexure to the prescribed support displacements.',feedback:'The three vertical unknowns need one relation beyond force and moment balance. Support displacement conditions provide it with a stiffness model.'},
+        {text:'Move the given vertical force to midspan and solve the revised balance.',feedback:'An arbitrary move changes the applied moment. Matching the original moment would still leave the same redundancy.'},
+      ],
+      hint:'Count independent vertical force and moment equations. Then ask what prevents an arbitrary redistribution of reaction among the three points.',
+      solution:[
+        {text:'Let the reactions be A, B and C from left to right. Equilibrium supplies two independent equations for the three vertical unknowns.',math:String.raw`A+B+C=P,\qquad B(L/2)+CL=Pa`},
+        {text:'A stiffness model relates loads to deflections. Enforcing the prescribed elevation at the intermediate support supplies the additional compatibility equation.'},
+      ],
+      check:'Adding vertical forces in the proportions +1, −2, +1 changes neither resultant nor moment. This is the reaction freedom that compatibility must resolve.',
+    }},
+    {week:'08',task:{
+      kind:'choice',
+      prompt:'A planar frame consists of two rigid pieces connected only by an ideal internal pin at H. Each piece has its own separate ground pin and its own known applied load. The three pins are noncollinear. No applied couple acts at H. Which procedure gives a valid additional equilibrium relation beyond the whole-frame balances?',
+      correct:1,
+      options:[
+        {text:'Set the vertical force at H to zero since a hinge allows rotation.',feedback:'Free rotation excludes a transmitted moment. Both force components can remain nonzero.'},
+        {text:'Sum moments about H for one piece with its loads and ground reactions.',feedback:'The internal pin force then drops out, while one ground reaction pair remains available to balance that piece’s applied load.'},
+        {text:'Retain the internal hinge force once on the whole-frame free body.',feedback:'The two hinge actions cancel when the pieces are reunited. A single retained action would be spurious.'},
+        {text:'Give the hinge a free moment on each piece, equal and opposite.',feedback:'An ideal pin cannot transmit a couple between freely rotating pieces.'},
+      ],
+      hint:'Consider which interactions cross the boundary around just one piece. Separate free rotation from free translation.',
+      solution:[
+        {text:'Taking moments of the whole frame about H combines the balances of both pieces into one equation.',math:String.raw`\sum M_H^{(1)}+\sum M_H^{(2)}=0`},
+        {text:'Equilibrium of each isolated piece requires its own moment sum to vanish. The hinge exerts a force through H with zero arm. One individual balance therefore adds an independent condition.'},
+      ],
+      check:'There are four external pin-force components. Three whole-frame equations and one piece moment equation suffice for this noncollinear geometry.',
+    }},
+    {week:'05',task:{
+      kind:'number',
+      prompt:'A vertical spindle is supported by a ball joint at O and a short frictionless journal at B = (0, 0, 1.20) m. The journal supplies only x and y forces. A downward 160 N weight acts at (0.500, 0, 0.600) m. A separate 60 N force acts along +x at (0, 0, 0.800) m. A stop prevents spin about z and transmits only a couple about z. Find the signed x reaction on the spindle at B.',
+      label:'Upper journal force in x', unit:'N', value:-128/1.2, abs:0.15,
+      slips:[
+        {value:-80/1.2,feedback:'The 60 N horizontal force acts 0.800 m above O and has a moment about y.'},
+        {value:128/1.2,feedback:'The weight and horizontal force both contribute positive moments about y. B must counter them.'},
+      ],
+      hint:'Take moments about y through the ball joint. A force in x and a force in z contribute through different arms.',
+      solution:[
+        {text:'The joint forces at O, the y force at B and the stop couple contribute zero to this equation.',math:String.raw`\sum M_y=1.20B_x+0.800(60)-0.500(-160)=0`},
+        {text:'Both applied loads turn the spindle the same way about y.',math:String.raw`B_x=-\frac{48+80}{1.20}=-106.67\ \mathrm N`},
+      ],
+      check:'Horizontal force balance then gives +46.67 N at the ball joint. Neither applied load requires torque from the spin stop.',
+    }},
+    {week:'09',task:{
+      kind:'choice',
+      prompt:'A beam passes through an unloaded cross section S with no support or joint there. A technician reports a tensile axial force of 12 kN, a 5 kN upward shear and a 3 kN·m clockwise bending moment acting on the left piece at the cut. Which action acts on the right piece at the same cut? Use global up and down for the directions.',
+      correct:3,
+      options:[
+        {text:'12 kN compression, 5 kN downward and 3 kN·m counterclockwise.',feedback:'The axial arrows reverse when switching faces. Both still pull outward, so both describe tension.'},
+        {text:'12 kN tension, 5 kN upward and 3 kN·m clockwise.',feedback:'This repeats the same physical force and moment directions on both pieces. Rejoining would leave a spurious force and couple.'},
+        {text:'12 kN compression, 5 kN upward and 3 kN·m counterclockwise.',feedback:'Every physical action reverses. Axial tension is identified relative to the cut face.'},
+        {text:'12 kN tension, 5 kN downward and 3 kN·m counterclockwise.',feedback:'Both pieces see a tensile pull away from themselves. In fixed global coordinates all physical vectors reverse.'},
+      ],
+      hint:'Sketch the two exposed faces side by side. Make every action cancel when the two pieces are rejoined.',
+      solution:[
+        {text:'The rightward normal of the left cut face reverses on the right piece. Tensile forces therefore pull right on the left piece and left on the right piece.',math:String.raw`\mathbf F_{\rm right}=-\mathbf F_{\rm left}`},
+        {text:'The net couple at the same reference point must also vanish. A clockwise applied action is paired with a counterclockwise one.',math:String.raw`\mathbf M_{\rm right}=-\mathbf M_{\rm left}`},
+      ],
+      check:'Adding the two cut free bodies must recover the original beam with zero residual action at S.',
+    }},
+    {week:'12',task:{
+      kind:'number',
+      prompt:'A square-thread screw supports 8.00 kN axially. Its mean radius is 12.0 mm, lead is 4.00 mm per revolution and the thread friction coefficient is 0.160. Neglect collar friction and assume impending slow lowering. Find the applied torque magnitude required in the lowering direction.',
+      label:'Lowering torque', unit:'N·m', value:96*(.16-1/(6*Math.PI))/(1+.16/(6*Math.PI)), abs:0.02,
+      slips:[
+        {value:15.36,feedback:'This includes friction on a level ramp. The thread lead provides a downhill gravity component and changes the normal reaction.'},
+        {value:96*(.16+1/(6*Math.PI))/(1-.16/(6*Math.PI)),feedback:'This is the raising torque. Reverse the impending relative motion and the direction of friction for lowering.'},
+      ],
+      hint:'Unwrap one turn of the helix. Compare the friction angle with the lead angle and use the force balance for impending descent.',
+      solution:[
+        {text:'The lead angle is smaller than the friction angle, so the load cannot back-drive this ideal screw by itself.',math:String.raw`\tan\lambda=\frac{4}{2\pi(12)}=\frac1{6\pi},\qquad \tan\phi=0.160`},
+        {text:'For downward motion, friction acts up the unwrapped ramp. The horizontal effort to load ratio is the tangent of the angle difference.',math:String.raw`T=Wr_m\tan(\phi-\lambda)=96\frac{0.160-1/(6\pi)}{1+0.160/(6\pi)}\approx10.18\ \mathrm{N\,m}`},
+      ],
+      check:'As lead angle approaches friction angle from below, the required lowering torque tends to zero.',
+    }},
+    {week:'13',task:{
+      kind:'number',
+      prompt:'A T section is built from two nonoverlapping rectangles. A centered vertical web 20 mm wide extends from y = 0 to 80 mm. A flange 100 mm wide extends from y = 80 to 100 mm. Find the area moment of inertia about the horizontal centroidal axis of the complete section.',
+      label:'Centroidal area moment', unit:'mm⁴', value:28280000/9, abs:3000,
+      slips:[
+        {value:920000,feedback:'The individual centroidal moments omit the distances between the rectangle centers and the composite centroid.'},
+        {value:20*80**3/3+100*(100**3-80**3)/3,feedback:'That value is about the bottom edge. Shift from the edge to the composite centroid.'},
+      ],
+      hint:'Locate the common axis using the area-weighted heights. For each rectangle include the square of its own offset from that axis.',
+      solution:[
+        {text:'The web contributes 1600 mm² at 40 mm and the flange 2000 mm² at 90 mm.',math:String.raw`\bar y=\frac{1600(40)+2000(90)}{3600}=67.7778\ \mathrm{mm}`},
+        {text:'Use the rectangle heights perpendicular to the requested axis, then transfer both moments to that axis.',math:String.raw`I=\frac{20(80)^3+100(20)^3}{12}+1600(40-\bar y)^2+2000(90-\bar y)^2`},
+        {text:'The local terms contribute 920,000 mm⁴ and the offsets provide the rest.',math:String.raw`I\approx3.14222\times10^6\ \mathrm{mm^4}`},
+      ],
+      check:'The moment about the bottom edge must exceed the centroidal value by the total area times the squared centroid height.',
+    }},
+    {week:'06',task:{
+      kind:'number',
+      prompt:'A rectangular lamina occupies 0 ≤ x ≤ 100 mm and 0 ≤ y ≤ 80 mm. A semicircular notch of radius 20 mm is removed at the middle of its right edge. The diameter lies on x = 100 mm and the arc curves into the plate. Find the x coordinate of the remaining area centroid.',
+      label:'Centroid coordinate', unit:'mm', value:(400000-200*Math.PI*(100-80/(3*Math.PI)))/(8000-200*Math.PI), abs:0.04,
+      slips:[
+        {value:(400000-200*Math.PI*100)/(8000-200*Math.PI),feedback:'A semicircle’s centroid lies inside its curved area, away from its diameter.'},
+        {value:(400000-200*Math.PI*(100+80/(3*Math.PI)))/(8000-200*Math.PI),feedback:'The removed area lies to the left of the right edge. Check the sign of the centroid offset.'},
+      ],
+      hint:'Locate the notch centroid relative to its vertical diameter. Convert that distance to a coordinate from the left edge before subtracting areas.',
+      solution:[
+        {text:'A semicircle of radius r has area πr²/2 and first moment 2r³/3 about its diameter. Here its centroid lies inward from x = 100.',math:String.raw`x_n=100-\frac{4(20)}{3\pi}\ \mathrm{mm},\qquad A_n=200\pi\ \mathrm{mm^2}`},
+        {text:'Subtract the notch first moment from the rectangle’s, then divide by the remaining area.',math:String.raw`\bar x=\frac{8000(50)-200\pi x_n}{8000-200\pi}\approx46.46\ \mathrm{mm}`},
+      ],
+      check:'The removed centroid is near 91.5 mm. Removing that area shifts the result left by only a few millimeters and leaves y unchanged.',
+    }},
+    {week:'07',task:{
+      kind:'choice',
+      prompt:'A section through a pin-jointed planar truss crosses three loaded bars whose distinct axes all pass through the same point P. All other forces acting on the retained free body are known. Assume the truss itself is stable and the known forces are consistent. Can the three signed bar forces be found from this one free body alone?',
+      correct:2,
+      options:[
+        {text:'Yes. Moments about P determine one of the cut forces.',feedback:'Every cut force passes through P. Its moment there vanishes.'},
+        {text:'Yes. Three distinct moment centers give three independent equations.',feedback:'Concurrency makes one combination of all planar equilibrium equations independent of the unknowns. Changing centers cannot restore that lost information.'},
+        {text:'No. The equations for these three cut forces have rank two.',feedback:'The moment about P checks the known loads. The remaining two component balances cannot determine three independent bar forces.'},
+        {text:'No. This concurrency makes the entire truss a mechanism.',feedback:'This finding concerns one free-body choice. The rest of the truss can supply additional equations.'},
+      ],
+      hint:'Draw extensions of all three cut lines. List the unknowns appearing in each planar equilibrium equation when P is the moment center.',
+      solution:[
+        {text:'The moment equation about P contains only the known loads. Their moments must already sum to zero.',math:String.raw`\sum M_P^{\rm known}=0`},
+        {text:'The three axial magnitudes enter through just two components of force balance.',math:String.raw`N_1\hat u_1+N_2\hat u_2+N_3\hat u_3=-\mathbf R_{\rm known}`},
+        {text:'An adjacent joint or a cut that changes the force lines can supply the missing information.'},
+      ],
+      check:'A small change to the three forces that adds a closed triangular force polygon also leaves zero moment about P. The isolated body cannot distinguish the change.',
+    }},
+    {week:'11',task:{
+      kind:'number',
+      prompt:'A uniform 5.00 m ladder of weight 200 N rests against a smooth vertical wall. Its foot is 3.00 m from the wall on a floor with static friction coefficient 0.400. A 600 N person stands on the centerline. What is the greatest distance along the ladder from the foot at which static equilibrium is possible? Treat the person as a point load and ignore dynamic effects.',
+      label:'Distance along ladder', unit:'m', value:980/360, abs:0.004,
+      slips:[
+        {value:1.633333,feedback:'This is the horizontal projection of the distance along the ladder. Use the 3–4–5 slope to recover the requested distance.'},
+        {value:1280/360,feedback:'The ladder’s own weight contributes a moment about the foot. Reserve part of the available moment for it.'},
+      ],
+      hint:'Find the maximum wall reaction from floor friction. Then use the foot as a moment center and the horizontal projections of both weights.',
+      solution:[
+        {text:'The wall supplies only a horizontal force. The floor supports both weights and supplies the opposing horizontal force.',math:String.raw`N_{\rm floor}=800\ \mathrm N,\qquad H_{\max}=0.400(800)=320\ \mathrm N`},
+        {text:'The wall contact lies 4 m above the floor. A distance s along the ladder has horizontal projection 3s/5.',math:String.raw`4(320)=200(1.5)+600(3s/5)\quad\Rightarrow\quad s=2.7222\ \mathrm m`},
+      ],
+      check:'At the midpoint the wall needs 300 N. Another 0.222 m along the ladder adds the remaining 20 N of horizontal force.',
+    }},
+    {week:'14',task:{
+      kind:'number',
+      prompt:'An upright uniform rod of length 2.00 m and weight 120 N pivots at its bottom in a vertical plane. A compact tip mass adds 80 N. A torsional spring at the pivot has zero torque when upright. The tip also drives a massless horizontal spring of stiffness 25 N/m through an ideal slide that transmits only horizontal force. The horizontal spring is relaxed when upright. Find the torsional stiffness at which the quadratic term in potential energy about upright vanishes. Enter the coefficient in N·m per radian.',
+      label:'Torsional stiffness', unit:'N·m/rad', value:180, abs:0.2,
+      slips:[
+        {value:280,feedback:'The horizontal spring also resists small motions of the rod. Its contribution is stiffness times squared tip radius.'},
+        {value:300,feedback:'The rod’s weight acts at the midpoint. The tip load acts at the full rod length. Recheck the separate gravity moments.'},
+      ],
+      hint:'For angle θ from upright, use the tip’s horizontal displacement and both masses’ heights to assemble the potential. Examine its second derivative at zero.',
+      solution:[
+        {text:'The gravitational term decreases with rotation. The pivot spring deforms by θ, and the horizontal spring by 2 sin θ.',math:String.raw`U(\theta)=280\cos\theta+\tfrac12 k_\theta\theta^2+\tfrac12(25)(2\sin\theta)^2`},
+        {text:'The quadratic coefficient is half the curvature. Set that curvature to zero.',math:String.raw`U''(0)=-280+k_\theta+100=0\quad\Rightarrow\quad k_\theta=180\ \mathrm{N\,m/rad}`},
+        {text:'A larger stiffness gives positive curvature. At the threshold the quadratic test alone cannot classify stability.'},
+      ],
+      check:'With the horizontal spring removed, the required torsional stiffness rises by 100 N·m per radian. Its contribution depends on the square of its arm.',
+    }},
+  ],
+} satisfies Assessment

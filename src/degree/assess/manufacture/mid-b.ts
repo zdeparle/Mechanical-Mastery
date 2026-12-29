@@ -33,7 +33,7 @@ export default {
       hint:'List the part mass at each boundary and retain the original poured mass as denominator.',
       solution:[
         {text:'The final accepted shape contains only the separated casting less machining losses.',math:String.raw`m_f=9.90-1.10=8.80\ \mathrm{kg}`},
-        {text:'Use the original melt charge allocated to the pour.',math:String.raw`Y=100(8.80/13.20)=66.667\%`},
+        {text:'Use the original melt charge allocated to the pour.',math:'Y=\\frac{8.80}{13.20}=\\frac23\\approx66.667\\%'},
       ],
       check:'A balance gives 8.80 kg in the part, 1.10 kg of chips and 3.30 kg in feed and runner metal.',
     }},
@@ -196,6 +196,6 @@ export default {
         {text:'The dimensional condition admits j up to 21. The wear condition admits 28.',math:String.raw`N_{\max}=\min(21,28)=21`},
       ],
       check:'Part 21 has diameter 25.020 mm. Part 22 would be 25.0225 mm and exceed the limit.',
-    },{count:['part','parts','parts/edge']})},
+    },{count:['part', 'parts', 'parts/edge', 'part/edge', 'part per edge', 'parts per edge']})},
   ],
 } satisfies Assessment

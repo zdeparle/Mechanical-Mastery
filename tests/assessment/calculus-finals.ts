@@ -1,12 +1,11 @@
 import {strict as assert} from 'node:assert'
-import {N,C,integral as I,root,verify,sin,cos,tan,atan,exp,log,sqrt,abs,PI,hypot}from './reference'
+import {N,C,integral as I,root,verify,sin,cos,tan,atan,exp,log,sqrt,PI,hypot}from './reference'
 import a from '../../src/degree/assess/calc2/final-a'
 import b from '../../src/degree/assess/calc2/final-b'
 const sum=(n:number,f:(k:number)=>number)=>Array.from({length:n},(_,i)=>f(i+1)).reduce((s,x)=>s+x,0)
 const first=(f:(i:number)=>boolean)=>Array.from({length:200},(_,i)=>i+1).find(f)!
 const fact=(k:number):number=>k<=1?1:k*fact(k-1)
 const poly=(x:number)=>sum(5,n=>(-1)**(n-1)*x**(2*n-2)/fact(n-1))
-const distance=(u:number)=>sqrt((1+u)**2-4)
 verify('Calculus II',a,[
   N(1/sqrt(5-1)-(5-4)/4/(5-1)**1.5), // differentiate y=(x-4)sqrt(x-1)
   C(2,'sqrt(2+u) has derivative no larger than 1/sqrt(8) on [0,2], a contraction toward 2.'),

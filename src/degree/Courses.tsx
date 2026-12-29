@@ -16,7 +16,7 @@ import {extended} from './extended'
 import {caseProgress,caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {papers} from './papers'
-import {examLink,resume} from './paper'
+import {editionNote,examLink,resume} from './paper'
 import {history} from './desk'
 import {shortDate} from '../core/route'
 import {StudyRecord} from './StudyRecord'
@@ -55,7 +55,7 @@ function CoursePapers({course}:{course?:string}){
     {records.active.length>0&&<div className="inkline stack-tight">
       <h3>Open papers</h3>
       {records.active.map(p=><Link href={resume(p)} key={p.id}>
-        Resume {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {p.rows.filter(r=>r.entry.trim()).length} answered
+        Resume {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {p.rows.filter(r=>r.entry.trim()).length} answered{editionNote(papers,p)}
       </Link>)}
     </div>}
     {!course&&<div className="paper-choose">
@@ -73,7 +73,7 @@ function CoursePapers({course}:{course?:string}){
     {records.finished.length>0&&<div className="stack-tight">
       <h3>Submitted papers</h3>
       {records.finished.map(p=><Link href={resume(p)} key={p.id}>
-        {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {shortDate(p.finished)} · {p.deadline?'Timed':'Untimed'}
+        {tests.find(t=>t.id===p.form&&t.course===p.course)?.title} · {shortDate(p.finished)} · {p.deadline?'Timed':'Untimed'}{editionNote(papers,p)}
       </Link>)}
     </div>}
     <p className="caption">Use your results to plan a review. Course papers and workshop quizzes have separate records.</p>

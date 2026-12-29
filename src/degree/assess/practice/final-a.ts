@@ -85,19 +85,19 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'All tasks use finish-to-start links with no lag and unlimited resources. A takes 3 days and B takes 4 days, both starting as early as day zero. C takes 6 days after A. D takes 2 days after both A and B. E takes 3 days after both C and D. For the earliest possible project finish, find total float of task B.',
-      label:'Total float', unit:'day', value:3, abs:0,
+      prompt:'With unlimited resources and zero-lag finish-to-start links, A lasts 8 days and B lasts 3 days. Both can start on day zero. C lasts 3 days after both A and B. D lasts 6 days after B alone. E lasts 4 days after both C and D. Find the total float of B if the project must keep its earliest possible finish.',
+      label:'Total float', unit:'day', value:2, abs:0,
       slips:[
-        {value:1,feedback:'The difference between initial task durations does not establish the latest allowable finish of B. Trace its path through D.'},
-        {value:5,feedback:'D must finish before E. Reserve D’s own two days before finding B’s latest finish.'},
+        {value:5, feedback:'C starts at day eight. Its allowance alone ignores that D also needs B.'},
+        {value:8, feedback:'This is the latest time B could finish if it fed C alone. D also needs B, and B itself takes three days.'},
+        {value:0, feedback:'B must precede D, but the D branch finishes before the later merge. Measure its spare time.'},
       ],
-      hint:'Pass forward to the earliest project completion, then work backward through D to B.',
+      hint:'Find the earliest start of E. Work backward through C and D separately and use the earlier deadline for B.',
       solution:[
-        {text:'C and D finish at days 9 and 6. E starts at 9 and finishes at 12.',math:String.raw`EF_C=3+6,\qquad EF_D=\max(3,4)+2`},
-        {text:'Work backward from E. Its earliest start is day 9, so either predecessor can finish as late as day 9. D needs two days and cannot begin until B is finished. That puts the latest finish of B at day 7.',math:String.raw`LF_D=9,\qquad LS_D=9-2=7,\qquad LF_B=7`},
-        {text:'D can start as late as day 7. B must then finish by day 7.',math:String.raw`TF_B=(7-4)-0=3\ \mathrm{days}`},
+        {text:'C finishes at day eleven and D at day nine. E can therefore run from day eleven to day fifteen.', math:'ES_E=\\max(\\max(8,3)+3,\\ 3+6)=11'},
+        {text:'The latest starts of C and D are days eight and five. B must finish by day five.', math:'TF_B=\\min(11-3,11-6)-3-0=2\\ \\mathrm{days}'},
       ],
-      check:'Starting B at day 3 makes the two branches finish together at day 9 without delaying E.',
+      check:'Delay B by two days and both C and D finish on day eleven. A third day of delay moves D and the project finish one day later.',
     }},
     {week:'02',task:{
       kind:'number',
@@ -303,13 +303,13 @@ export default {
       hint:'Use the probability of observing all successes at the proposed upper limit.',
       solution:[
         {text:'Take the positive fortieth root of the success probability.',math:String.raw`1-p_U=0.05^{1/40}`},
-        {text:'Convert the complement to percent.',math:String.raw`100p_U=100(1-0.05^{1/40})=7.216\%`},
+        {text:'Convert the complement to percent.',math:'p_U=1-0.05^{1/40}\\approx7.216\\%'},
       ],
       check:'The bound is conditional on independent, fully observed, representative trials. An interrupted cycle is not a completed success.',
     }},
     {week:'14',task:{
       kind:'number',
-      prompt:'A verified energy-saving rig costs an additional 30 000 USD today. Its only monetary effect is an equal net saving at each of the next five year-ends. At 8% effective annually and zero terminal difference, what annual saving gives zero incremental present worth? Report the threshold to the nearest dollar.',
+      prompt:'A verified energy-saving rig costs an additional 30 000 USD today. Its only monetary effect is an equal net saving at each of the next five year-ends. At 8% effective annually and zero terminal difference, what annual saving gives zero incremental present worth? Report the annual threshold in USD/yr, rounded to the nearest whole dollar per year.',
       label:'Saving threshold', unit:'USD/yr', value:30000*.08/(1-1.08**-5), abs:0.51,
       slips:[
         {value:6000,feedback:'This treats all five savings as time-zero receipts. Discount their individual dates.'},

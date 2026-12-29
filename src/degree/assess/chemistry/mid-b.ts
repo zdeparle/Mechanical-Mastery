@@ -62,7 +62,7 @@ export default {
       hint:'Use the amount of product to recover actual extent. Compare remaining B₂ with its own initial amount.',
       solution:[
         {text:'Two product units form per extent. Three B₂ units disappear per extent.',math:String.raw`\xi=84/2=42\ \mathrm{mmol},\quad n_{B_2}=180-3(42)=54\ \mathrm{mmol}`},
-        {text:'The reference for this percentage is the initial B₂ inventory.',math:String.raw`100(54/180)=30.0\%`},
+        {text:'The reference for this percentage is the initial B₂ inventory.',math:'\\frac{54}{180}=0.300=30.0\\%'},
       ],
       check:'The maximum feasible extent was 60 mmol. An actual extent of 42 mmol leaves both reactants present.',
     }},

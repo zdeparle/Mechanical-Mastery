@@ -19,6 +19,16 @@ const labels=[
 ] as const
 const checkpoints=[
   {
+    title:'Take a fresh exam',
+    changes:[
+      ['/courses/statics/final-a','Will the carriage slide or tip?','In question 5 the drive pulls above the floor and applies a couple at the same time. Find the first limit.'],
+      ['/courses/aero/mid-a','Which speed did the tunnel instruments report?','The tunnel display and an independent calculation give different drag coefficients for the same run. Question 9 asks you to trace the discrepancy to a speed reading.'],
+      ['/courses/machine/final-a','How hard can the motor brake?','Question 14 gives you eight seconds of operation. Use the full duty cycle to check the heating limit.'],
+      ['/courses/controls/final-a','What lies between the test frequencies?','In question 8 a test samples a feedback loop at regular intervals. Decide what the sweep establishes about stability.'],
+      ['/courses/capstone2/final-a','Does the displacement channel agree with the rail?','In question 4 all three readings share a reference error. Estimate the discrepancy where the block touches the rail.']
+    ]
+  },
+  {
     title:'Take a closer look at the mechanics',
     changes:[
       ['/courses/calc3/12#idea-4','Which way does a square of fluid turn?','Follow two edges. One rotates counterclockwise while their average rotation is clockwise. Check the rate of change in area separately.'],

@@ -19,7 +19,7 @@ verify('mechatronics',a,[
  N((3**2*1.2+.004*3*500+.08*100*3)/3),N(R(p=>24*p/100-24*(1-p/100)-9-1.5*2,0,100)),
  C(2,'A motor reference can agree with target despite downstream rotational play.'),
  N(change(27,4071,4096)/2600*2400),N(R(t=>240/(250*t)-.6,.1,10)),
- C(0,'The machine exports 12 W after dissipation of 4 W.'),
+ C(0,'The +6 V resistive drop implies +3 A. The shaft delivers 33 W to the machine, covering 18 W loss plus 15 W electrical export.'),
  N(12/.0015*.6/20000),
 ])
 let time=45
@@ -30,7 +30,7 @@ verify('mechatronics',b,[
  N(Math.max(...[2,3].map(x=>818-806.5-x))),
  N(R(t=>1.6*(t+.03)/.06+240*.06-20,-.03,5*.06-.03)),
  C(2,'Peak capacitor energy needs the cumulative net power as a function of time.'),
- N(R(t=>18+24+7+120*t-85,0,1)),
+ N(R(t=>9+12+(50+30)*t-65,0,2)),
  C(3,'First three adjacent high readings begin at index four and end at six.'),
  N(Math.min(...[[-.2,.1],[.35,3.15]].map(([v,b])=>(b-1.4)/v))),
  N(.5*50-.04*50-.004*50*45),
@@ -55,7 +55,7 @@ verify('mechatronics',c,[
  C(3,'Positive headroom divided by larger resistance gives smaller current.'),
  N(R(i=>i+2*(-.3)+.4-1.8,-4,4)),N(R(p=>(18*(1-p/100)-9)/.9-2,0,100)),
  C(2,'The commanded finite acceleration jump calls for an unavailable jump in current.'),
- N(45.3-110*.002-45),N(R(di=>16+1.5*2+.002*di+1+1.5-22,0,2000)),
+ N(45.3-110*.002-45),N(R(di=>Math.max(6*1.4+1.5*18/6,6*2+1.5*6/6)+.004*di+1-18,0,2000)),
 ])
 let state=1,output=0,peak=0
 for(const e of [2,.5,-1]){

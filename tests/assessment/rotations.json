@@ -1,0 +1,2059 @@
+[
+  {
+    "id": "aero/final-a",
+    "before": "12565a74a78d6fdf",
+    "after": "f816d3713fe20531",
+    "revisions": [
+      {
+        "slot": 11,
+        "because": "Week 04 worked case 3 evaluates the same pressure equality at 30°. Instead interpret a differential tap referenced to stagnation pressure, then invert a nonzero coefficient for the surface location.",
+        "old": 30,
+        "next": 39.23152048359226
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "abs",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aero/final-b",
+    "before": "c5975687f76b886d",
+    "after": "e856a7fb4908b169",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "Week 08 recall 1 asks which cumulative segment gives half the laminar drag. The previous exam asks the reverse of that exact quarter-length result. A measuring strip inside the plate instead requires two cumulative limits."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 19,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aero/mid-a",
+    "before": "fa22e9d871fd5fc8",
+    "after": "5338040e12cacc37",
+    "revisions": [
+      {
+        "slot": 2,
+        "because": "Week 02 worked case 1 already shows the incompatibility for a one-third-scale model in the same gas. Instead choose the speed and kinematic viscosity that would permit simultaneous matching with a different speed of sound."
+      },
+      {
+        "slot": 9,
+        "because": "Week 02 worked case 3 explicitly computes the signed percentage error for the same +2% speed bias. The new reduction infers a hidden speed bias from a known force calibration error and two coefficient estimates.",
+        "old": -3.8831218762014563,
+        "next": 3.9230484541326494
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "aero/mid-b",
+    "before": "5eac7d7e5d44b743",
+    "after": "3b24e2e6b9beeca7",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 12,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calc3/final-a",
+    "before": "e609c265d62c8d6e",
+    "after": "3c58d5deec76ad48",
+    "revisions": [
+      {
+        "slot": 2,
+        "because": "The lecture already evaluates a 4π polar sweep and practice 09.4 repeats twofold coverage. A partial extra sweep over a nonuniform positive field breaks the constant-factor shortcut."
+      },
+      {
+        "slot": 5,
+        "because": "Example 11.3 and practice 12.4 already give the old zero-curl exception. Two open routes now require computing a signed discrepancy without knowing the potential term."
+      },
+      {
+        "slot": 10,
+        "because": "Practice 12.1 and recall 12.2 directly name the orientation of both circles in the old annulus. A cylindrical wall with a side opening requires three local orientation decisions."
+      },
+      {
+        "slot": 20,
+        "because": "The old radius-three upper hemisphere and affine field match the assignment geometry and constant-divergence reduction. A variable divergence now depends on changing slice area.",
+        "old": 226.1946710584651,
+        "next": 96.34217471008698
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "calc3/final-b",
+    "before": "6390e540bd2cedeb",
+    "after": "7846b7336f42673f",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Example 11.2 already gives the original (2xy,x²) mixed terms, and the assignment determines a coefficient by matching cross derivatives. This family requires simultaneous matching of two independent terms."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "calc3/mid-a",
+    "before": "07dd2a1cf89ae136",
+    "after": "d57d256cfdb9943b",
+    "revisions": [
+      {
+        "slot": 9,
+        "because": "The expanded week 03 lecture now works the original stopped-controller conclusion explicitly. This comparison requires finding what cancels when two moving programs have different ramps."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "capstone1/final-a",
+    "before": "1b711d182695f0bc",
+    "after": "9a3d750c05f329cd",
+    "revisions": [
+      {
+        "slot": 19,
+        "because": "Move from the sample-count formula to a reservation decision, preserving valid jobs and whole-block restrictions.",
+        "old": 119,
+        "next": 50
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 19,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capstone1/final-b",
+    "before": "ce3972f4c8036e04",
+    "after": "570585cccea53cb1",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 19,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capstone1/mid-a",
+    "before": "ddcedf3b7987bbbd",
+    "after": "0c3b268bddba065b",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 9,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capstone2/final-a",
+    "before": "f12bdbb78fcda5c9",
+    "after": "35b987a94341f625",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "Infer a mismatch from two independent fits with a common additive shift. The recall check needs just one intercept.",
+        "old": 0.215,
+        "next": -0.04
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 17,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capstone2/final-b",
+    "before": "d112a7cc1600ea58",
+    "after": "39055e84da2a9281",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 9,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capstone2/mid-b",
+    "before": "e58460f6989f3c63",
+    "after": "55aee1c432804c8b",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemistry/final-a",
+    "before": "e7bf15876511c884",
+    "after": "89bbbe8ea00d9eff",
+    "revisions": [
+      {
+        "slot": 18,
+        "because": "Require a buffer-capacity decision after a change of volume. A memorized pH ordering cannot select the model."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 17,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemistry/final-b",
+    "before": "f33d2b29a2d078ac",
+    "after": "3551106912749f09",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 3,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 6,
+        "fields": [
+          "check",
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 11,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chemistry/mid-a",
+    "before": "d0195b5aeee1bee9",
+    "after": "251579267c902664",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Check which ion invalidates an electron-count comparison before applying a radius trend."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "chemistry/mid-b",
+    "before": "1794f89bcd565b10",
+    "after": "6a9fa8a6090abe28",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "circuits/mid-a",
+    "before": "54bb50ced20c4ff9",
+    "after": "38ef308cf1a2296d",
+    "revisions": [
+      {
+        "slot": 3,
+        "because": "Week 03 recall 2 gives the same 3 V source, 6 mA injection and 2 and 4 kΩ paths as this question. Here the test sink removes current, one resistor leads to a known positive supply and the student must check the actual pair of node potentials."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "computing/final-a",
+    "before": "9d5643502a7f6699",
+    "after": "8aa6e272c09b261b",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 10,
+        "fields": [
+          "check",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "computing/mid-a",
+    "before": "20c970bd98b5626e",
+    "after": "00efc267bc522634",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "An unconstrained geometric residual gave the same count as the recall check. Require the clamp and the exact stopping comparison.",
+        "old": 5,
+        "next": 8
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "controls/final-a",
+    "before": "6614c6278683e3ee",
+    "after": "a80b24a910292067",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Practice 13.4 already rejects finite-grid evidence alone. A certified slope and a complete tail bound now make the grid informative."
+      },
+      {
+        "slot": 10,
+        "because": "Practice 14.4 already rejects relabeled tuning data. Three records now differ in both independence and the plant revision represented."
+      },
+      {
+        "slot": 16,
+        "because": "Example 10.3 and the old paper have the same state matrix, B-to-C product and answer N = 2. Here both scaled states persist at equilibrium and both enter the output.",
+        "old": 2,
+        "next": 1.8333333333333333
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 11,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "controls/final-b",
+    "before": "5b1d2b9e48095876",
+    "after": "ebd9cc7395144e43",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Practice 03.2 already names the missing initial-condition response. The new unforced stage requires choosing initial data to suppress one of two natural modes."
+      },
+      {
+        "slot": 16,
+        "because": "Example 12.2, the tutorial pause and the old paper all use hK = 1.2 with a full delay. Here an exact quarter-interval hold changes the stability comparison. The study guide derives a half-interval update but does not settle this case."
+      },
+      {
+        "slot": 19,
+        "because": "Example 11.1 already compares a velocity sensor and a position sensor with an unobservable translation. Mixing both states requires checking which mode the calibration suppresses."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "controls/mid-a",
+    "before": "986b4ce525220f25",
+    "after": "b4b5dc90f3f5ce9f",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Practice 05.1 and the cubic trace both give two unstable poles with positive coefficients. The new cubic isolates a zero root before counting open-half-plane roots."
+      },
+      {
+        "slot": 7,
+        "because": "Practice 07.1 and 07.5 already convert a single phase margin to a critical delay. Two loads require preserving a specified residual margin at both crossovers.",
+        "old": 61.08652381980153,
+        "next": 17.453292519943293
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "controls/mid-b",
+    "before": "afcb40caf478af3f",
+    "after": "701e82f7b5f41e3a",
+    "revisions": [
+      {
+        "slot": 9,
+        "because": "Example 04.3 already shows an undamped step with a misleading finite DC value. A split command tests whether a particular response settles even if the plant has no decay."
+      },
+      {
+        "slot": 11,
+        "because": "Example 07.2 gives precisely the original response −0.25 and margin 12.04 dB. The replacement asks for remaining headroom from a revised calibration.",
+        "old": 12.041199826559248,
+        "next": 3.8764005203222567
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "diffeq/final-a",
+    "before": "574b6382909e35bd",
+    "after": "a8d67f45c797c751",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "The new compatibility example already tunes a uniform correction to a load. The unknown here is an endpoint displacement and the boundary term survives projection.",
+        "old": -0.7853981633974483,
+        "next": -0.35619449019234484
+      },
+      {
+        "slot": 6,
+        "because": "Example 12.2 gives the entire sine series of x(1−x). The original just rescales this parabola. A pinned asymmetric triangular release requires both pieces and retains its second harmonic.",
+        "old": 0.0943140403507528,
+        "next": 0.3948602353909777
+      },
+      {
+        "slot": 10,
+        "because": "The lecture gives the traveling-wave derivative identity for a purely right-running pulse. A prescribed split needs both pieces of the initial data."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "diffeq/final-b",
+    "before": "7d808bba88305a90",
+    "after": "5c02b5f41fca8498",
+    "revisions": [
+      {
+        "slot": 7,
+        "because": "Example 12.3 gives the half-range cosine series of the original linear ramp on a rescaled interval. The profile frequency falls between basis frequencies, testing when orthogonality applies.",
+        "old": -0.8105694691387022,
+        "next": -0.08488263631567752
+      },
+      {
+        "slot": 18,
+        "because": "Example 02.3 already solves the stabilizing cubic in the original, and reversing the sign settles the other half. Coupling now changes the invariant set while preserving the Jacobian."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "diffeq/mid-a",
+    "before": "4932997c1178416b",
+    "after": "608c7f91d45aa805",
+    "revisions": [
+      {
+        "slot": 2,
+        "because": "Practice 02.4 and recall 02.1 already supply both sides of the squared-root equilibrium in the original. A one-sided fractional power changes whether the boundary is attained."
+      },
+      {
+        "slot": 10,
+        "because": "Example 03.3 gives the same initial point, same y terms and level 4 as the original, with a single changed coefficient of dx. A nonpolynomial integrating term now determines the missing function of y."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "diffeq/mid-b",
+    "before": "9aff81378adb3ffc",
+    "after": "d2e6d2ee7dc3eaaa",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "The added lecture explicitly illustrates sign alternation with one fixed 0.30 s step. An alternating schedule now requires testing a full pair and distinguishing individual growth from eventual decay."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "dynamics/final-a",
+    "before": "51765c86393bee5b",
+    "after": "153a5ef19aa0f819",
+    "revisions": [
+      {
+        "slot": 19,
+        "because": "Add the moment of a known force about the mass center before inferring the driving couple. The original principal-axis example stopped at the net moment.",
+        "old": -4,
+        "next": 2
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "energy/final-a",
+    "before": "fb80a057637b1eb9",
+    "after": "29eb61fa0bad6158",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 9,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energy/final-b",
+    "before": "6b53963a5f8c8634",
+    "after": "ebb3b6ac3f89bf8c",
+    "revisions": [
+      {
+        "slot": 17,
+        "because": "Week 07 worked case 1 begins with exactly the same 36% gas conversion and 75% recovery, and worked case 3 already uses the same 4 MW auxiliary draw. Instead infer the recovery fraction needed to support a specified net export.",
+        "old": 47.44,
+        "next": 71.42857142857142
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 9,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 11,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energy/mid-a",
+    "before": "7b25911d4dddb5c1",
+    "after": "29d897dfdaac660c",
+    "revisions": [
+      {
+        "slot": 12,
+        "because": "Week 06 worked case 3, the assignment and this item all use a 20% bleed fraction on a known total-flow basis. The new instrument reports only the unbled condensate. The student must distinguish that stream from the total heater outlet.",
+        "old": 3,
+        "next": 2
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 2,
+        "fields": [
+          "solution.2.math"
+        ]
+      },
+      {
+        "slot": 9,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energy/mid-b",
+    "before": "788ce6e7ec82db73",
+    "after": "b0d93bbd420e7444",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 2,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 6,
+        "fields": [
+          "solution.2.math"
+        ]
+      },
+      {
+        "slot": 12,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fea/final-a",
+    "before": "9ea0715285e1db6c",
+    "after": "6ed5db5c926b4e73",
+    "revisions": [
+      {
+        "slot": 15,
+        "because": "Week 06 practice 2 already asks which degrees of freedom to tie at an internal pin. This diagnostic requires choosing an admissible virtual motion that would expose an accidental rigid connection."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 20,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fea/final-b",
+    "before": "533e64280c385732",
+    "after": "133f666b64f7ef94",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 3,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fea/mid-a",
+    "before": "db36e05388acb400",
+    "after": "e18ba09f61a03987",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 9,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fluids/final-b",
+    "before": "cc0ac7c447006397",
+    "after": "eed2bde2270def3d",
+    "revisions": [
+      {
+        "slot": 14,
+        "because": "Separate an unknown constant force offset from a velocity-dependent term. Prior tasks already gave 0.4 from a single load.",
+        "old": 0.4,
+        "next": 0.5
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "fracture/final-a",
+    "before": "5012f82ef092233a",
+    "after": "3f845db27257c53f",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "Week 11 practice 2 gives the same Weibull shape, scale, B10 quantile and numerical answer. This calibration eliminates an unknown scale between two cumulative failure fractions.",
+        "old": 324.59284597450124,
+        "next": 626.5076907332552
+      },
+      {
+        "slot": 12,
+        "because": "Week 08 worked example 2 uses the same 10% inaccessible population and repeated coverage. This item gives overlapping inspection footprints, then asks about the population left after the first miss."
+      },
+      {
+        "slot": 19,
+        "because": "Week 13 worked example 1 and practice 2 already give the forward alarm-and-response event tree. Here a residual loss budget must be apportioned after accounting for undetected triggers.",
+        "old": 2.6,
+        "next": 81.25
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "solution.2.math"
+        ]
+      },
+      {
+        "slot": 3,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 6,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fracture/final-b",
+    "before": "0b6423ec6e1f4180",
+    "after": "f8c53df28f19c6eb",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Week 11 recall 2 already contrasts shapes one and three on opposite sides of the shared scale. With unequal scales the crossing must first be located and both orderings checked."
+      },
+      {
+        "slot": 7,
+        "because": "Week 12 practice 3 and worked example 2 already compute total loss from shared and conditional branch failures. This inverse diagnostic recovers the shared interruption probability from the observed total.",
+        "old": 4.94,
+        "next": 5
+      },
+      {
+        "slot": 9,
+        "because": "After a single tie is removed, the previous test is exactly the nine-of-ten upper tail in week 13 worked example 2. This study uses a prespecified indifference band and a three-term upper tail.",
+        "old": 1.07421875,
+        "next": 14.453125
+      },
+      {
+        "slot": 20,
+        "because": "Week 14 worked example 2 and the former exam both leave a 12.5% posterior for the deeper history after one negative. A second observation now favors the opposite history and must enter each joint likelihood.",
+        "old": 12.5,
+        "next": 33.333333333333336
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 3,
+        "fields": [
+          "discrete.count"
+        ]
+      },
+      {
+        "slot": 4,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 12,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 14,
+        "fields": [
+          "check",
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 19,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fracture/mid-a",
+    "before": "66a318c7a1fe4707",
+    "after": "6e37bd875abff827",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 8,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fracture/mid-b",
+    "before": "f94b1572341de68c",
+    "after": "ae963b7a02588d8f",
+    "revisions": [
+      {
+        "slot": 7,
+        "because": "Week 07 practice 4 and recall 1 repeat the same 1 to 4 mm integral with an exponent of three. A new fourth-power fit requires selecting a supported endpoint and integrating its reciprocal rate.",
+        "old": 32864.834742496816,
+        "next": 14277.8693069806
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "graphics/final-a",
+    "before": "ac47c80eb7d34646",
+    "after": "6355082ba2c1502f",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 11,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      },
+      {
+        "slot": 19,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "graphics/final-b",
+    "before": "465efbd6400a8212",
+    "after": "2988f0de4536deb3",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 11,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      },
+      {
+        "slot": 20,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "graphics/mid-a",
+    "before": "3d97b6dc07bc36ec",
+    "after": "1c09b2be1f17d524",
+    "revisions": [
+      {
+        "slot": 7,
+        "because": "A restricted alignment is distinct from simply drawing a line between the two endpoints as in practice.",
+        "old": 18,
+        "next": 14
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "graphics/mid-b",
+    "before": "b4eeb2b6d6745f3c",
+    "after": "1827f03377d915cd",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heat/final-a",
+    "before": "def4807f3f8c3b16",
+    "after": "f72d9654c6e57b51",
+    "revisions": [
+      {
+        "slot": 14,
+        "because": "Week 10 worked case 1 already computes radiosity with the same temperature, emissivity and outward bookkeeping. Invert a detector reading with independent temperature data to recover the incident radiation instead.",
+        "old": 1270.912,
+        "next": 1326.892464
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "heat/final-b",
+    "before": "18f041ead8033508",
+    "after": "4f72909052b1678a",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "Week 08 worked case 3 gives the same three temperatures and remaining gap fraction of one quarter. This case asks for extra cooling length after a measured first section and requires inferring the attenuation per meter.",
+        "old": 4.1588830833596715,
+        "next": 4.400612716811213
+      },
+      {
+        "slot": 3,
+        "because": "Week 10 worked case 3 has the same 500 K and 300 K plates, first emissivity and exchange calculation. Only one emissivity changes. A controlled coating comparison now asks for a signed change in the heat needed to maintain the hotter plate.",
+        "old": 1370.88,
+        "next": 337.9909090909091
+      },
+      {
+        "slot": 15,
+        "because": "Week 06 worked case 2 gives the identical 100 °C to 20 °C surface step, similarity coordinate 0.50 and final answer 61.64 °C. The new problem infers an unknown surface temperature from an interior probe at a different similarity coordinate.",
+        "old": 61.64,
+        "next": 74.93114622425946
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "heat/mid-a",
+    "before": "7acc6f2a5046e704",
+    "after": "7c3ee700afe08b13",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linear/final-a",
+    "before": "8918e4758f78e5f5",
+    "after": "807c8e963909dabe",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Separate a component amplified by a weak direction from one outside the column space."
+      },
+      {
+        "slot": 18,
+        "because": "The old determinant question changed only the diagonal scale. Compare a common probe and a separating probe through two shears."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "linear/final-b",
+    "before": "e9e8c6482c092e97",
+    "after": "3888254e9f23801a",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "A retained-rank decision must meet both directional and aggregate limits. Earlier questions asked only for one norm."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "linear/mid-b",
+    "before": "b103a7ce452c1c3a",
+    "after": "c39b6ace1ed72e6b",
+    "revisions": [
+      {
+        "slot": 11,
+        "because": "Diagnose an omitted permutation using the coordinates of the residual, instead of repeating the ordered solves."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "machine/final-a",
+    "before": "cb4c5a77e9cba461",
+    "after": "c5742c618ff3df6a",
+    "revisions": [
+      {
+        "slot": 14,
+        "because": "Week 10 worked example 2 and practice 4 already compute RMS torque from signed plateaus and a hold or idle period. The new duty leaves one torque unknown. Students must allocate the remaining heat budget while carrying both hold and idle time.",
+        "old": 2.8284271247461903,
+        "next": 4.47213595499958
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 6,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      },
+      {
+        "slot": 19,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "machine/final-b",
+    "before": "0ab4d9f8364f98e9",
+    "after": "32865f8598d907e3",
+    "revisions": [
+      {
+        "slot": 9,
+        "because": "Week 13 recall 1 and worked example 1 both turn a clean independent sample into a lower success bound. The new record clusters strokes by assembly and asks for the opposite one-sided endpoint for an entire sequence.",
+        "old": 95.12970866899025,
+        "next": 6.195813336018574
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 16,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "machine/mid-a",
+    "before": "d07e9b5e02a5ed0a",
+    "after": "81e8ece0042cd5fd",
+    "revisions": [
+      {
+        "slot": 3,
+        "because": "Week 03 worked example 1 and recall 1 already use the 27 mm envelope and 3 mm wire. The new comparison uses one measured rate to eliminate an unknown common modulus. A fixed outside envelope couples the wire and mean diameters.",
+        "old": 7.232666015625,
+        "next": 10.0142521171875
+      },
+      {
+        "slot": 7,
+        "because": "Week 07 worked example 1 uses the same force, offset and bolt radii on a rectangle with the coordinates exchanged. In this group the fastener farthest from the centroid need not carry the greatest resultant.",
+        "old": 2.3769728648009427,
+        "next": 1.25
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "machine/mid-b",
+    "before": "864f266126b9e265",
+    "after": "7452590b482b6a81",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 8,
+        "fields": [
+          "prompt"
+        ]
+      },
+      {
+        "slot": 11,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manufacture/final-a",
+    "before": "17fbccffb9da713f",
+    "after": "cecfcb42dd2d6dac",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 14,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manufacture/final-b",
+    "before": "94b72c9764b58bec",
+    "after": "28b0205b70db4339",
+    "revisions": [
+      {
+        "slot": 9,
+        "because": "The first stage governed a repeated 54 parts/h result. The new case requires a conditional third visit and a downstream capacity check.",
+        "old": 54,
+        "next": 62.4
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 19,
+        "fields": [
+          "prompt"
+        ]
+      },
+      {
+        "slot": 20,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manufacture/mid-a",
+    "before": "1484692ad8129890",
+    "after": "38bddf9d0eaf94b8",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "abs",
+          "context"
+        ]
+      },
+      {
+        "slot": 7,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manufacture/mid-b",
+    "before": "b4d43b33623d21b2",
+    "after": "c57e4b677df636b9",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 2,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 12,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials/final-a",
+    "before": "512c7fac05b21340",
+    "after": "d24efeceaf042e60",
+    "revisions": [
+      {
+        "slot": 11,
+        "because": "Week 04 worked example 2 and the former question compare two critical shears divided by two given orientation factors. This inverse problem asks for the threshold at which the controlling system would change.",
+        "old": 83.33333333333334,
+        "next": 27.2
+      },
+      {
+        "slot": 15,
+        "because": "Week 06 worked example 3 gives the same equal-mass, two-to-one-density split. The previous exam requested its complement as an area estimate. Here the phase masses must first satisfy an independent solute balance."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 7,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 9,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials/final-b",
+    "before": "044afdf5108c955e",
+    "after": "eac37639c6805dbc",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 15,
+        "fields": [
+          "check",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials/mid-a",
+    "before": "3d0eece5deca67ac",
+    "after": "926d99da4ebf4748",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Week 02 worked example 1 already identifies the plane from exactly those axis intercepts. This item reverses the inference, requiring both measured trace directions to agree with a candidate plane."
+      },
+      {
+        "slot": 11,
+        "because": "Week 05 recall 1 already changes both depth and diffusivity and asks for the time at one fixed threshold. This case tracks a different contour within an ongoing exposure, which changes the similarity coordinate and the time origin.",
+        "old": 9,
+        "next": 6
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 12,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "materials/mid-b",
+    "before": "75f9dc8ad396af13",
+    "after": "c1cf36f25d5e0c31",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 6,
+        "fields": [
+          "solution.2.math"
+        ]
+      },
+      {
+        "slot": 12,
+        "fields": [
+          "solution.0.math",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure/final-a",
+    "before": "e8529429d442b2cd",
+    "after": "fbbad0ae4a5846d5",
+    "revisions": [
+      {
+        "slot": 12,
+        "because": "Week 08 recall 1 and the existing item ask directly for the same diagonal-grid subtraction. Requiring a signed voltage calibration first checks whether the student can still remove common normal strain with unequal channel gains."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "abs",
+          "prompt",
+          "solution.2.math"
+        ]
+      },
+      {
+        "slot": 3,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 20,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure/final-b",
+    "before": "5bb961caea0e4060",
+    "after": "af9dd4a64e7d283d",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 20,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "measure/mid-b",
+    "before": "a06ecbe5ababc93b",
+    "after": "e1d6e00c79462f6f",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Week 05 worked case 2 already converts exactly 1 V and 80 dB into the keyed interference level. Work back from an output allowance with gain, then enforce the integer rating without rounding the limit downward."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "mechanisms/final-b",
+    "before": "e574338c59f46e13",
+    "after": "87e659715da13a38",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Week 11 practice 3 already asks for axial retention independent of key torque capacity. The new assembly has opposing stops, so the learner must follow the contact sequence through a thrust reversal and identify the reaction on the hub."
+      },
+      {
+        "slot": 17,
+        "because": "Week 07 practice 3 already cuts effective face width to one quarter, and both recall items use forward width scaling. The new item uses a measured strip and peak to infer two changing Hertz inputs."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "mechanisms/mid-a",
+    "before": "d3046529585e9970",
+    "after": "f77a23fb283be3bf",
+    "revisions": [
+      {
+        "slot": 12,
+        "because": "Week 06 worked example 1 and practice 1 already propagate +1500 rpm through several of the original tooth counts. The new train mixes external and internal meshes and asks for the upstream motor speed.",
+        "old": -150,
+        "next": -1440
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 8,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mechanisms/mid-b",
+    "before": "c7cf0d5b2c90faa0",
+    "after": "b3e1d7da76b74fa5",
+    "revisions": [
+      {
+        "slot": 2,
+        "because": "Week 02 practice 2 and the old exam both fail the outer closure test by 5 mm. A different linkage now reaches every large separation yet cannot fold through the nearest approach."
+      },
+      {
+        "slot": 9,
+        "because": "The old three positions translate week 02 practice 4 by (10, 20) mm and preserve its 50 mm radius exactly. Oblique chords now require solving independent equal-distance equations.",
+        "old": 50,
+        "next": 25
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mechatronics/final-a",
+    "before": "0bab115be2ec63a1",
+    "after": "f8f73634a871efd0",
+    "revisions": [
+      {
+        "slot": 20,
+        "because": "Week 14 worked case 2 already finds a 250 A/s ramp from the voltage left after simultaneous demands. Here two mutually exclusive records compete to set one allowable rate. Combining separate peaks would reject a valid ramp.",
+        "old": 250,
+        "next": 875
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "mechatronics/final-b",
+    "before": "c08c6e8f53b1d79c",
+    "after": "2a94a65ee928d76a",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 11,
+        "fields": [
+          "abs",
+          "prompt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mechatronics/mid-a",
+    "before": "09538af0a01de2aa",
+    "after": "44496e26805ba793",
+    "revisions": [
+      {
+        "slot": 11,
+        "because": "Week 06 worked case 2 gives the same current, induced voltage, terminal voltage and signed power balance as the issued item. Reverse shaft rotation and infer current from the opposing signed voltages before testing both power directions."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "mechatronics/mid-b",
+    "before": "d8fb87795703e4ef",
+    "after": "d478e890284d1411",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Week 01 worked case 2 already finds 0.30 ms by subtracting fixed bounds and dividing by speed. The new age allowance depends on the motion of both ends of a gap and cancellation of a shared reference offset.",
+        "old": 0.3,
+        "next": 0.55
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "numerical/final-a",
+    "before": "ef74c6d9e6417721",
+    "after": "71ab4668b9882da2",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "Change the refinement factor and distinguish a common instrument offset from a step-size error.",
+        "old": 8,
+        "next": 6
+      },
+      {
+        "slot": 9,
+        "because": "The evaluation error of the residual must be included before using a slope bound.",
+        "old": 4,
+        "next": 5
+      },
+      {
+        "slot": 16,
+        "because": "The worked example and exam shared a unit half-width, masking Jacobian errors. Require shifting and rescaling.",
+        "old": 46,
+        "next": 52
+      },
+      {
+        "slot": 18,
+        "because": "Select the implicit root continuous at zero step. Positivity alone no longer picks one root.",
+        "old": 0.6180339887498949,
+        "next": 0.625
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "numerical/final-b",
+    "before": "3ab90b1e7b503deb",
+    "after": "a698e86e337703d5",
+    "revisions": [
+      {
+        "slot": 14,
+        "because": "Replace another square-law gain update by a rational gain whose derivative differs at each setting.",
+        "old": 2.35,
+        "next": 1.544
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "numerical/mid-a",
+    "before": "5a6f7387e3e5b359",
+    "after": "47a55924c96c9540",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "Use a difference of path lengths instead of the small-angle cosine identity in practice."
+      },
+      {
+        "slot": 9,
+        "because": "Check the numerical consequence of a missed row permutation. Avoid a second ordered-solves question in the same curriculum."
+      },
+      {
+        "slot": 11,
+        "because": "Go beyond a single secant intercept by applying a stated safeguard followed by a bracket update.",
+        "old": 2.9,
+        "next": 1.8
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 8,
+        "fields": [
+          "prompt",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "numerical/mid-b",
+    "before": "b9219beb74449300",
+    "after": "3ad19e87bf39d142",
+    "revisions": [
+      {
+        "slot": 9,
+        "because": "Challenge finite discontinuity and interval shrinkage, separated from the pole used in practice."
+      },
+      {
+        "slot": 12,
+        "because": "Separate a common reference offset from independent local errors with nonuniform nodes.",
+        "old": 0.05,
+        "next": 0.07
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 8,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "physics2/final-b",
+    "before": "7c7dcb0cdea1a9d9",
+    "after": "5e5fe25b7e514cda",
+    "revisions": [
+      {
+        "slot": 16,
+        "because": "Infer an unknown index from paired observations, including the endpoint convention. Earlier examples asked for propagation at a single angle."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "physics2/mid-b",
+    "before": "234bcea128fc00a2",
+    "after": "092de61fe9ac65a7",
+    "revisions": [
+      {
+        "slot": 10,
+        "because": "Ask for source identification from an energy record with unequal timing, instead of repeating the feedback rule."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "practice/final-a",
+    "before": "187b7759974bd196",
+    "after": "ce4cd80489a3bf2c",
+    "revisions": [
+      {
+        "slot": 6,
+        "because": "Require the backward pass to use the more restrictive of two successors, avoiding recall of a three-day float.",
+        "old": 3,
+        "next": 2
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 19,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 20,
+        "fields": [
+          "prompt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practice/mid-a",
+    "before": "2d7cdee846d43de5",
+    "after": "041110ee2333cf06",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 6,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practice/mid-b",
+    "before": "d8bb959e8711d241",
+    "after": "05a8bbc8742bb0dc",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 2,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robotics/final-a",
+    "before": "258b813458c66b63",
+    "after": "0cdc13df73fc8fde",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "Recall 11.2 also takes an interior projection onto a sloped segment. This track ends before that projection so clamping now governs the clearance.",
+        "old": 10,
+        "next": 19
+      },
+      {
+        "slot": 8,
+        "because": "Practice 13.2 already rejects lateral velocity at the axle. Here a finite sequence produces lateral displacement while preserving the final heading."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "robotics/final-b",
+    "before": "59956a78eba018a4",
+    "after": "89ec8bc6161d5591",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Practice 11.3 already rejects an impossibility claim from incomplete sampling. This partition proves a necessary graph route for every continuous path and permits extra edges."
+      },
+      {
+        "slot": 8,
+        "because": "Practice 03.2 already asks about shifting a point along the same axis. A transverse shift tests the sign of the screw moment and the angular and pitch components."
+      },
+      {
+        "slot": 12,
+        "because": "Example 08.2 and practice 08.4 use a modest moment with like-signed vertical forces. The required couple reverses the left force and lower friction makes that jaw govern.",
+        "old": 30,
+        "next": 60
+      },
+      {
+        "slot": 16,
+        "because": "Practice 12.3 already names the tangent-motion and normal-force split. In a tilted frame the components must be projected from a pair of base-frame commands."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "robotics/mid-a",
+    "before": "19b2295be8230a64",
+    "after": "feb6c476c87df28b",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Example 01.2 already contrasts a circular tool with one requiring heading. Two point-on-line constraints here specify orientation indirectly."
+      },
+      {
+        "slot": 11,
+        "because": "Practice 06.2 already excludes axial velocity at full extension. A rigid off-axis marker changes the point Jacobian without changing either joint axis."
+      },
+      {
+        "slot": 12,
+        "because": "Example 07.2 and its program give the exact old constraint and minimizing pair. A bounded slider now forces a check of the active limit.",
+        "old": 4,
+        "next": -7
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "robotics/mid-b",
+    "before": "499cb1111614b397",
+    "after": "ef7af1fb88c9a2a3",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Examples 05.1 and 05.2 leave a right-angle elbow after removing the tool. An oblique tool here changes both wrist coordinates and the elbow is obtuse.",
+        "old": 90,
+        "next": 117.81813928465394
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "solids/final-b",
+    "before": "b78beb6c19256fab",
+    "after": "e74a5f5b6be619e4",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Week 11 practice 3 already asks which quantity survives a common offset on three grids. Adding an independent fourth direction lets students diagnose one extra channel error without identifying the common shift."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 20,
+        "fields": [
+          "solution.0.math",
+          "solution.1.math",
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solids/mid-a",
+    "before": "1d2d8461eb0ff10e",
+    "after": "94577be8e2578f38",
+    "revisions": [
+      {
+        "slot": 2,
+        "because": "Week 02 worked example 2 uses the same two crossed linear displacement terms and one identical coefficient. Equal marker shifts on unequal gauge lengths now require reconstructing the gradients before separating deformation and rotation."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "statics/final-a",
+    "before": "350792cc91b161d6",
+    "after": "46dfdb01d54de478",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Recall 11.1 uses exactly the original centered crate decision, and recall 11.2 asks about equality. Here an eccentric load and a linked couple change the two limiting conditions."
+      },
+      {
+        "slot": 15,
+        "because": "Example 12.1 already gives the same load, lead and lowering calculation. A multistart thread and a known opposing torque now require the signed actuator contribution on a backdriving screw.",
+        "old": 10.18062598377468,
+        "next": -2.7159775349027253
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "statics/final-b",
+    "before": "b45ae1937c52053c",
+    "after": "e217ab329580343e",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Recall 13.1 already compares two parallel axes at known offsets. The new data have unknown centroid and require recovering the sign of its location."
+      },
+      {
+        "slot": 13,
+        "because": "Practice 05.4 and recall 05.2 use the same hinge-axis balance. Here the attachment lies off the hinge plane and two cable components contribute torque in the same sense.",
+        "old": 212.5,
+        "next": 150
+      },
+      {
+        "slot": 16,
+        "because": "Practice 13.4 already asks for the smaller principal moment from a three-number set at one point. Here a shift of both coordinates must precede rotation to the weak axis.",
+        "old": 15,
+        "next": 8.78889744907202
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "statics/mid-b",
+    "before": "572613b33bfc78d6",
+    "after": "968fda2e68e23bde",
+    "revisions": [
+      {
+        "slot": 1,
+        "because": "Practice 01.3 and recall 01.1 already identify a permissible point shift. A tension-only replacement must also reproduce the force sense, even when the attachment lies on the right line."
+      },
+      {
+        "slot": 6,
+        "because": "Practice 06.1 and example 06.1 both compute the centroid after known removal. This specification reverses the problem to place a hole at the feasibility boundary.",
+        "old": 55.481544777486846,
+        "next": 116.74366543152522
+      },
+      {
+        "slot": 7,
+        "because": "Example 07.2 and recall 07.1 already identify the unloaded oblique member. The revised load requires a nonzero diagonal force and determines the difference between the horizontal forces."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "statistics/final-a",
+    "before": "6ef48ac0bdf5f9c0",
+    "after": "348acc02d5e1f888",
+    "revisions": [
+      {
+        "slot": 3,
+        "because": "Change a direct weighted mean into an inference about the underlying production mix.",
+        "old": 2.54,
+        "next": 2.55
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 1,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 8,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "statistics/final-b",
+    "before": "25115bcd4c6fa144",
+    "after": "12c73e76cb160088",
+    "revisions": [
+      {
+        "slot": 7,
+        "because": "Choose a measurement that separates columns after a fixed load–temperature protocol confounds them."
+      },
+      {
+        "slot": 12,
+        "because": "Use a paired difference and derive its variance before using the same power target.",
+        "old": 50,
+        "next": 42
+      },
+      {
+        "slot": 17,
+        "because": "Require a worst-case calibration reserve and a boundary check. The earlier width exercise needs just a single scale factor.",
+        "old": 71,
+        "next": 97
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 3,
+        "fields": [
+          "solution.0.math",
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 6,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 11,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 12,
+        "fields": [
+          "discrete.count"
+        ]
+      },
+      {
+        "slot": 15,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 17,
+        "fields": [
+          "discrete.count"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "statistics/mid-a",
+    "before": "588f6083a827ebb1",
+    "after": "22381b2147394791",
+    "revisions": [
+      {
+        "slot": 3,
+        "because": "The shared-supply problem repeated a channel model. Here the common condition changes both rates without forcing either failure.",
+        "old": 4.9399999999999995,
+        "next": 2.61
+      },
+      {
+        "slot": 6,
+        "because": "Vary the number of scans by casting and force the resampling plan to match a part-weighted estimand."
+      },
+      {
+        "slot": 7,
+        "because": "The previous zero-failure score endpoint appeared in full in a program trace. Move to a nonzero failure count and check against the score equation.",
+        "old": 8.762453925039232,
+        "next": 13.700734625099836
+      },
+      {
+        "slot": 12,
+        "because": "Challenge a fixed-plan coverage argument with two independent looks at the same mean."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 4,
+        "fields": [
+          "prompt",
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 8,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "statistics/mid-b",
+    "before": "bf065b376c0fa900",
+    "after": "fa53e52e351e1b6b",
+    "revisions": [
+      {
+        "slot": 4,
+        "because": "The old program and exam differed only by a time scaling. Now the observed and target intervals are separated.",
+        "old": 26.83843710533582,
+        "next": 20.469032175714993
+      },
+      {
+        "slot": 5,
+        "because": "Use a symmetric perturbation around a nonzero mean and ask which signal is uncorrelated."
+      }
+    ],
+    "amendments": [
+      {
+        "slot": 2,
+        "fields": [
+          "solution.2.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thermo/final-a",
+    "before": "cd77dbb5ff2e902b",
+    "after": "b649356f9c6ff62b",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 5,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 18,
+        "fields": [
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thermo/final-b",
+    "before": "265571e9a913071d",
+    "after": "c20241112c3042b1",
+    "revisions": [
+      {
+        "slot": 7,
+        "because": "Infer the cutoff ratio from heat addition. The former problem repeated all the worked Diesel geometry.",
+        "old": 791.7047464637366,
+        "next": 529.2355601361031
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "thermo/mid-b",
+    "before": "6b8b0f61ae478e64",
+    "after": "764e74e4ecbc5bb7",
+    "revisions": [],
+    "amendments": [
+      {
+        "slot": 2,
+        "fields": [
+          "solution.1.math"
+        ]
+      },
+      {
+        "slot": 3,
+        "fields": [
+          "solution.0.math",
+          "solution.1.math"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vibrations/final-a",
+    "before": "dcfcc48a19e322a9",
+    "after": "18ae16c3537a1629",
+    "revisions": [
+      {
+        "slot": 15,
+        "because": "Practice 06.3 already asks about negligible trial sensitivity. The new balance trial has finite sensitivity and stays on the rotor, changing which vector must be cancelled."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "vibrations/final-b",
+    "before": "6d8f61cd0f2a7759",
+    "after": "032e43bc1deeb4f3",
+    "revisions": [
+      {
+        "slot": 8,
+        "because": "Recall 03.1 uses the same 1.50 kg payload experiment with two undamped rates. The new record requires separating measured oscillation and decay before using a mass change.",
+        "old": 1.9285714285714286,
+        "next": 1.2619047619047619
+      },
+      {
+        "slot": 17,
+        "because": "Practice 07.3 and the assignment repeat full-period cancellation without damping. A damped full cycle tests exactly which parts of the state repeat."
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "vibrations/mid-a",
+    "before": "8a4253ab0991c5b0",
+    "after": "ef9cebbd12d87c6f",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "Practice 05.3 already asks for the effect of increasing damping well above crossover. At crossover two different probes tell different stories."
+      },
+      {
+        "slot": 7,
+        "because": "Practice 07.4 and the assignment both release a half-period force from rest at equilibrium. The displaced start here affects the release speed and the surviving energy.",
+        "old": 100,
+        "next": 36.05551275463989
+      },
+      {
+        "slot": 12,
+        "because": "Worked example 06.2 and recall 06.2 already use a single opposed pair. Three separated planes require signed moments and a check on the resultant.",
+        "old": 3.5530575843921692,
+        "next": 2.048
+      }
+    ],
+    "amendments": []
+  },
+  {
+    "id": "vibrations/mid-b",
+    "before": "335a5877ae51b988",
+    "after": "e371e176c71d9c92",
+    "revisions": [
+      {
+        "slot": 5,
+        "because": "The original reproduces the assignment’s exact resonance limit of 3. This mount must reject a disturbance above crossover, reversing the direction of the damping bound.",
+        "old": 0.17677669529663687,
+        "next": 0.304724700110022
+      }
+    ],
+    "amendments": []
+  }
+]

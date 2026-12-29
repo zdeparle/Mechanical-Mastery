@@ -47,7 +47,7 @@ verify('Thermal',c,[
  N(30*40*((.025-.003)+.75*.060)-30*40*.025),
  C(1,'One third of mass passes through the outer region because its speed is half that in the equal-area core.'),
  N(R(g=>20+40*exp(-90*g/1800)-35,0,100)),
- N(1000+.60*(sig*400**4-1000)),
+ N(R(g=>g+.75*(sig*340**4-g)-900,0,3000)),
  C(2,'Equal nontrivial temperature fractions require 3/√5=9/√t in this half-space model.'),
  N(.08*(.65*(2200+4.2*15)+.35*4.2*15)),
  C(0,'Under the substitution s=√x the heat input is constant per unit s, so the first segment supplies √(1/2) of the total.'),
@@ -56,9 +56,9 @@ verify('Thermal',c,[
  N(R(h=>.12*(30*h+.75*sig*(330**4-300**4))-40,0,20))
 ])
 verify('Thermal',d,[
- N(I(t=>84/(28*(80-t)),20,65)),
+ N(R(l=>25+70*2**(-(l+3.60)/3.60)-40,0,15)),
  C(0,'The screening denominator is insensitive to reversal, while the buoyant momentum contribution retains its direction.'),
- N(R(q=>q*((1-.8)/.8+1+(1-.5)/.5)-sig*(500**4-300**4),0,10000)),
+ N((.8/(1-.2*.6)-.5/(1-.5*.6))*.4*sig*(550**4-350**4)),
  C(2,'At the left boundary outward heat points toward decreasing x. Fourier conduction then has a positive slope.'),
  N(R(m=>m*4.18*12-.030*2280-.030*4.2*10,0,30)),
  C(1,'Parallel ends would change their temperature gap from 90 to −15 K, requiring the local hot and cold curves to cross.'),
@@ -70,7 +70,7 @@ verify('Thermal',d,[
  C(1,'At doubled height the fractional increase in Nusselt number is smaller than the rise in its definition length.'),
  N(20/.25),
  C(2,'Exchange reciprocity with the small sensor leaves the rest of the enclosure viewing itself.'),
- N(100-.4795*(100-20)),
+ N(R(t=>t+(23-t)*.711156-38,38,150)),
  N(6*I(u=>4*u*u,0,1.2**.25)/I(u=>4*u*u,0,.4**.25)),
  C(0,'For h proportional to x to the minus one half the local value at the trailing edge is half the integrated average.'),
  N(R(t=>(t-12000/1500-18)*.04*3600-1.2*PI*.025*12000,18,100)),

@@ -145,7 +145,7 @@ export default {
       hint:'Work input carries its full value as exergy. Apply the appropriate reservoir factor to the delivered heat.',
       solution:[
         {text:'The useful heat transfer has only 10 kW of work potential.',math:String.raw`\dot X_Q=70(1-300/350)=10\ \mathrm{kW}`},
-        {text:'Compare with the supplied work.',math:String.raw`\eta_X=100(10/70)=14.286\%`},
+        {text:'Compare with the supplied work.',math:'\\eta_X=\\frac{10}{70}=\\frac17\\approx14.286\\%'},
       ],
       check:'The other 60 kW of exergy is destroyed while the 70 kW energy transfer remains intact.',
     }},

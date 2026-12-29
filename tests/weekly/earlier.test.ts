@@ -5,6 +5,7 @@ import {transferable} from '../../src/core/records'
 import {weeks} from '../../src/degree/editions'
 import {investigations} from '../../src/degree/investigations'
 import {labKey} from '../../src/degree/labs/record'
+import rotations from '../assessment/rotations.json'
 import {papers} from '../../src/degree/papers'
 import {solutionFor} from '../../src/degree/paper'
 import {problemKey,type Work} from '../../src/degree/mark'
@@ -55,12 +56,13 @@ test('revising the line-density field keeps earlier lab reports, predictions, se
   assert(row.former?.[3].includes('3766f7f92f66'))
 })
 
-test('issued papers retain their length, givens for evaluation and original choice indices',async()=>{
+test('issued papers retain their original numerical keys and choice indices across explicitly recorded changes',async()=>{
   const current=papers.filter(r=>r.current),old=papers.filter(r=>!r.current)
   assert.equal(current.length,136)
   assert(old.length>=135)
   for(const pub of old){
     const prior=await pub.read()
+    const rotation=rotations.find(r=>r.id===pub.course+'/'+pub.id)
     const now=await current.find(r=>r.course===pub.course&&r.id===pub.id)!.read()
     assert.equal(prior.questions.length,now.questions.length)
     for(const [i,{task:q,week}] of prior.questions.entries()){
@@ -68,16 +70,24 @@ test('issued papers retain their length, givens for evaluation and original choi
       assert.equal(week,w)
       assert.equal(q.kind,t.kind)
       if(q.kind==='number'&&t.kind==='number'){
-        assert.equal(q.value,t.value)
+        const change=rotation?.revisions.find(r=>r.slot===i+1)
+        if(change){
+          assert.equal(q.value,change.old,'archived answer for '+rotation!.id+' #'+(i+1))
+          assert.equal(t.value,change.next,'new answer for '+rotation!.id+' #'+(i+1))
+        }else assert.equal(q.value,t.value)
         if(t.discrete){
           assert.equal(t.abs,0)
           assert.equal(t.rel??0,0)
           assert(q.abs>=t.abs&&(q.rel??0)>=(t.rel??0))
         }else{
           const exact=['graphics/final-a#9','graphics/final-b#16','controls/final-a#6','numerical/final-b#11']
-          if(exact.includes(pub.course+'/'+pub.id+'#'+(i+1))){
+          const limit=rotation?.amendments.some(a=>a.slot===i+1&&a.fields.includes('context'))
+          if(limit)assert.equal(t.context,'length limit')
+          if(limit||exact.includes(pub.course+'/'+pub.id+'#'+(i+1))){
             assert.equal(t.abs,0)
             assert(q.abs>=0)
+          }else if(rotation?.amendments.some(a=>a.slot===i+1&&a.fields.includes('abs'))){
+            assert(t.abs>0&&t.abs<q.abs)
           }else assert.equal(q.abs,t.abs)
           assert.equal(q.rel,t.rel)
         }

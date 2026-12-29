@@ -55,18 +55,19 @@ export default {
     }},
     {week:'11',task:{
       kind:'number',
-      prompt:'A sorter rail shifts after a fastener change. A straight-line small-rotation model gives lateral shift y = b + θh at height h. Shifts are +0.08 mm at 20 mm and +0.32 mm at 100 mm. Find the signed shift at the block contact height of 65 mm.',
-      label:'Contact shift', unit:'mm', value:0.215, abs:0.0005,
+      prompt:'A simulated sorter rail has a lateral shift that is affine in height over 0–120 mm. At 20 mm the shift reads +0.05 mm. At 100 mm it reads +0.29 mm. A separate channel measures the block at the 80 mm contact and reads +0.19 mm. The block can shift relative to the rail. All three readings include the same unknown additive reference offset. Ignore other measurement error. Compute the signed discrepancy at the contact, channel reading minus the prediction based on the two rail readings.',
+      label:'Contact discrepancy', unit:'mm', value:-0.04, abs:0.0005,
       slips:[
-        {value:0.195,feedback:'The slope term needs the intercept from a measured point.'},
-        {value:0.2,feedback:'A simple average corresponds to a height of 60 mm.'},
+        {value:0.04, feedback:'Use channel reading minus prediction. This reverses the requested sign.'},
+        {value:0.23, feedback:'This is the prediction at 80 mm, including the reference offset. Compare it with the channel.'},
+        {value:-0.1, feedback:'This compares the contact with the upper probe directly. Their heights differ by 20 mm.'},
       ],
-      hint:'Use the position of the contact height between the measured heights.',
+      hint:'Interpolate at the contact height. Follow the coefficient of the common offset through interpolation and subtraction.',
       solution:[
-        {text:'Estimate slope and the displacement of the base.',math:String.raw`\theta=(0.32-0.08)/80=0.003,\qquad b=0.08-20(0.003)=0.02\ \mathrm{mm}`},
-        {text:'Predict the displacement of the contact surface.',math:String.raw`y(65)=0.02+65(0.003)=0.215\ \mathrm{mm}`},
+        {text:'The contact lies three quarters of the distance between the two measured heights.', math:'\\hat y=0.25(0.05)+0.75(0.29)=0.23\\ \\mathrm{mm}'},
+        {text:'The interpolation weights sum to one. This carries the same reference offset into the prediction as into the channel reading, so their difference cancels it.', math:'e=0.19-0.23=-0.04\\ \\mathrm{mm}'},
       ],
-      check:'A third independent height can reveal local bending that two fitted points cannot detect.',
+      check:'Adding 0.10 mm to all three readings gives 0.29 − 0.33 mm, the same discrepancy. This disagreement alone does not identify a cause.',
     }},
     {week:'01',task:{
       kind:'choice',
@@ -275,7 +276,7 @@ export default {
         {text:'Count complete trials.',math:String.raw`n=\lfloor9.5/1.5\rfloor=6`},
       ],
       check:'The sixth trial ends at 0.048 mm worst case. A seventh could end at 0.054 mm.',
-    },{count:['trial','trials','trials/interval']})},
+    },{count:['trial', 'trials', 'trials/interval', 'trial/interval', 'trial per interval', 'trials per interval']})},
     {week:'11',task:{
       kind:'choice',
       prompt:'A sorter gate missed a bin. During repair the team both stiffened its mounting plate and reduced gate speed. The next six runs passed. Which follow-up would best discriminate the plate explanation from the speed explanation?',

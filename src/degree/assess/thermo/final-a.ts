@@ -81,7 +81,7 @@ export default {
       hint:'Recover each endpoint internal energy from its own enthalpy and specific volume. Interpolate only after matching the property basis.',
       solution:[
         {text:'Subtract flow work at the common saturation pressure.',math:String.raw`u_f=610-400(0.0011)=609.56,\quad u_g=2750-400(0.46)=2566\quad(\mathrm{kJ/kg})`},
-        {text:'The measured value lies between the endpoints. Its interval fraction is vapor mass fraction.',math:String.raw`100x=100(1030-609.56)/(2566-609.56)=21.490\%`},
+        {text:'The measured value lies between the endpoints. Its interval fraction is vapor mass fraction.',math:'x=\\frac{1030-609.56}{2566-609.56}\\approx21.490\\%'},
       ],
       check:'The vapor quality is below one quarter. Substituting this fraction into the mixture enthalpy and subtracting pressure times the mixture volume recovers 1030 kJ/kg.',
     }},
@@ -289,7 +289,7 @@ export default {
       hint:'Use the inlet speed in the actual kinetic energy change. The reference enthalpy drop gives the isentropic change directly.',
       solution:[
         {text:'Convert the actual speed change to an energy increase per unit mass.',math:String.raw`\Delta ke=(390^2-150^2)/2000=64.8\ \mathrm{kJ/kg}`},
-        {text:'The reference increase is 80 kJ/kg by the steady adiabatic balance.',math:String.raw`100\eta_n=100(64.8/80)=81.0\%`},
+        {text:'The reference increase is 80 kJ/kg by the steady adiabatic balance.',math:'\\eta_n=\\frac{64.8}{80}=0.810=81.0\\%'},
       ],
       check:'A lossless reference speed would be √(150² + 160000) ≈ 427.2 m/s. The actual exit is slower, as the efficiency suggests.',
     }},

@@ -24,7 +24,7 @@ export function studyNumber(value:number,significant=10){
 
 export function answerGuide(q:Extract<Exercise,{kind:'number'}>){
   if(q.discrete)return instruction(q)
-  if(q.context==='length limit')return 'Give the exact limit in mm. If the conversion repeats, keep at least 12 significant digits.'
+  if(q.context==='length limit')return 'Give the exact limit in '+q.unit+'. If the conversion repeats, keep at least 12 significant digits.'
   const unit=q.unit?' '+q.unit:''
   const rel=q.rel?' or '+studyNumber(q.rel*100,5)+'%, whichever is larger':''
   const note=q.context==='nonperiodic rate'?' Use reciprocal time units such as 1/s or 1/min.':
@@ -68,11 +68,13 @@ export function evaluate(task:Exercise,answer:string):Check{
   const parsed=readQuantity(task,answer)
   if('error' in parsed)return {state:'invalid',note:parsed.error}
   const tolerance={abs:task.abs,rel:task.rel??0}
-  const matches=(value:number)=>task.context==='length limit'
-    ?drawingLimit(answer,value)
-    :close(parsed.value,value,tolerance)
-  if(task.discrete?parsed.whole===exactKey(task):matches(task.value))return {state:'correct',note:task.check}
-  const slip=task.slips?.find(s=>matches(s.value))
+  const correct=task.discrete?parsed.whole===exactKey(task):
+    task.context==='length limit'?drawingLimit(answer,task.value,task.unit):close(parsed.value,task.value,tolerance)
+  if(correct)return {state:'correct',note:task.check}
+  // A diagnostic value can be a repeating decimal even when the drawing
+  // limit is exact. It can select feedback only after the answer missed.
+  const diagnostic=task.context==='length limit'?{abs:0,rel:5e-12}:tolerance
+  const slip=task.slips?.find(s=>close(parsed.value,s.value,diagnostic))
   if(parsed.whole===null&&!slip)return {state:'miss',note:instruction(task)+' Check the last complete increment before rounding.'}
   return {state:'miss',note:slip?.feedback??'Check the givens and your units. You can try again before reading the solution.'}
 }

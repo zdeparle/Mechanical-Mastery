@@ -9,7 +9,7 @@ const [u,w]=solve([6,-4,2],[-4,10,12])
 verify('Circuits',a,[
  N(I(t=>6*(-.4+.6*t/30),0,30)),
  N(R(r=>4.5*(1/6+1/r)-(12-4.5)/6,1,50)),
- C(0,'Node potentials 9 and 6 give both the required polarity and outward total of 6 mA.'),
+ C(0,'At A = 2 V, the 5 mA feed splits into a 1.5 mA sink and 3.5 mA through the floating source to B. B sits 1.5 V above A.'),
  N(v/(r+r)*v/2),
  C(1,'A bounded derivative cannot cause a finite jump in any storage state in zero elapsed time.'),
  N(R(t=>2+6*exp(-t/6)-3,1,20)),

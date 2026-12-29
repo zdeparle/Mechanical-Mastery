@@ -6,7 +6,8 @@ import {Action,Back,Fold,Tag} from '../../ui/base'
 import {courses,href,terms,type Course} from '../catalog'
 import {entryPath} from '../entry/record'
 import {history} from '../desk'
-import {resume} from '../paper'
+import {editionNote,resume} from '../paper'
+import {papers} from '../papers'
 import {reviews} from '../reviews'
 import {sheetPath} from '../review/plan'
 import {recallPath} from '../recall/record'
@@ -84,8 +85,8 @@ function StudyActions({record:r}:{record:CourseRecord}){
     <section className="head-rule stack-tight">
       <h3>Exam papers</h3>
       <small>{r.active.length} open · {r.finished.length} submitted</small>
-      {r.active.map(s=><Link href={resume(s)} key={s.id}>Resume {paperName(s.form)} · {new Date(s.started).toLocaleDateString()}</Link>)}
-      {r.finished.slice(0,2).map(s=><Link key={s.id} href={resume(s)}>Review {paperName(s.form)} · {new Date(s.finished).toLocaleDateString()}</Link>)}
+      {r.active.map(s=><Link href={resume(s)} key={s.id}>Resume {paperName(s.form)} · {new Date(s.started).toLocaleDateString()}{editionNote(papers,s)}</Link>)}
+      {r.finished.slice(0,2).map(s=><Link key={s.id} href={resume(s)}>Review {paperName(s.form)} · {new Date(s.finished).toLocaleDateString()}{editionNote(papers,s)}</Link>)}
       <Link href={href(c.id)+'#exams'}>All papers and results</Link>
     </section>
     <section className="head-rule stack-tight">

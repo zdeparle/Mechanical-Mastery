@@ -39,7 +39,6 @@ verify('Dynamics',b,[
 ])
 const A=[5,4],B=[1,2],n=[.6,.8]
 const AP=sub(A,scale(n,7.2/2)),BP=add(B,scale(n,7.2/3))
-const m1=[1,-2,5],m2=[2,-6,20]
 verify('Dynamics',c,[
  N(I(x=>(2+5*x)*(x-.30)**2,0,1.2)),
  C(2,'A moment transfer from G adds the moment of the resultant force applied through G, leaving centroidal inertia.'),
@@ -59,7 +58,7 @@ verify('Dynamics',c,[
  N(1.5*(hypot(2,4/3)**2-4)+.2*((3-4*.2/.40)**2-9)),
  N(R(alpha=>3+.5*alpha-4,0,10)),
  C(1,'Positive force at a negative-y radius gives positive torque. Their product with negative slip yields dissipated power.'),
- N(add([6,0,-4],cross(m1,m2))[0]),
+ N(2*2+(-2)*(4*5)-5*(3*(-2))+.20*40),
  N(I(x=>80*(.040*30*sin(x))**2/30,0,2*Math.PI)/(2*Math.PI))
 ])
 const xP=(t:number)=>.80+.9*t-t*t

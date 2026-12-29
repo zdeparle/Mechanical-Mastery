@@ -293,19 +293,19 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'A rigid body under an unknown applied moment about its mass center has principal moments (2, 3, 4) kg·m² in a right-handed body frame. At one instant its angular velocity components are (1, −2, 5) rad/s. The derivatives of these body components are (3, 0, −1) rad/s². Compute the first component of the applied moment about the mass center in the body frame.',
-      label:'First moment component', unit:'N·m', value:-4, abs:0.009,
+      prompt:'A rigid body has principal moments (2, 3, 4) kg·m² about its mass center in right-handed body axes. At one instant its angular velocity components are (3, −2, 5) rad/s and the first body component is increasing at 2 rad/s². In the same body axes, a force (0, 40, 0) N acts at position (0, 0, 0.20) m relative to the center. A drive couple is the only other contribution to the first moment component about that center. Find the signed first component of the drive couple.',
+      label:'Drive couple component', unit:'N·m', value:2, abs:0.009,
       slips:[
-        {value:6,feedback:'This differentiates the components without accounting for rotation of their basis. Include ω × H.'},
-        {value:16,feedback:'The transport term has the order ω crossed with H. Reversing the order reverses its sign.'},
+        {value:-6, feedback:'This is the required net first component. The offset force contributes to it.'},
+        {value:12, feedback:'This keeps only the body derivative of the first angular momentum component before accounting for the force. Include the rotating-axis term.'},
+        {value:-14, feedback:'The first component of r × F is negative here. Subtract that negative contribution when isolating the drive.'},
       ],
-      hint:'Compute the principal-axis angular momentum components. The inertial derivative adds a cross product to the derivative of body components.',
+      hint:'Use the first Euler equation in body principal axes. Compare that required net component with the one supplied by the applied force.',
       solution:[
-        {text:'Body components change both because angular momentum changes and because the axes turn. The applied moment equals the inertial derivative. Express that derivative in the rotating principal basis.',math:String.raw`\mathbf M_G=\left(\frac{d\mathbf H_G}{dt}\right)_{\rm body}+\boldsymbol\omega\times\mathbf H_G`},
-        {text:'The first component of the angular momentum derivative in the moving basis is 6 N·m. The angular momentum vector is (2, −6, 20) in SI units.',math:String.raw`(\boldsymbol\omega\times\mathbf H)_1=(-2)(20)-5(-6)=-10\ \mathrm{N\,m}`},
-        {text:'Add the two contributions in the same component order.',math:String.raw`M_1=I_1\dot\omega_1+(I_3-I_2)\omega_2\omega_3=6-10=-4.00\ \mathrm{N\,m}`},
+        {text:'The derivative term gives +4 N·m and the changing direction of the body axes contributes −10 N·m.', math:'M_1=I_1\\dot\\omega_1+(I_3-I_2)\\omega_2\\omega_3=4-10=-6\\ \\mathrm{N\\,m}'},
+        {text:'The applied force produces −8 N·m along axis one.', math:'M_{1,\\rm drive}=M_1-(\\mathbf r\\times\\mathbf F)_1=-6-(-8)=+2\\ \\mathrm{N\\,m}'},
       ],
-      check:'The transport contribution can have opposite sign to the angular acceleration. It would vanish in this component if the other two principal inertias matched.',
+      check:'Combining the drive and the force gives −6 N·m. After removing the −10 N·m transport term, the remaining +4 N·m gives 2 rad/s².',
     }},
     {week:'14',task:{
       kind:'number',

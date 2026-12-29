@@ -6,21 +6,21 @@ export default {
   questions:[
     {week:'08',task:{
       kind:'choice',
-      prompt:'For a zero-pressure-gradient plate assume the local friction coefficient follows the law below from the leading edge to L. Dynamic pressure and width are constant. Which fraction of the integrated friction force occurs over the first quarter of the plate length?',
-      math:String.raw`c_f(x)=Kx^{-1/2},\qquad K>0`,
-      correct:3,
+      prompt:'A flush force strip spans the full width of a smooth flat plate from x = 0.16L to x = 0.49L. The leading edge is at x = 0 and the trailing edge at L. Assume laminar flow with the supplied local friction law over the entire face, constant width, constant dynamic pressure and no disturbance from the strip. What fraction of the total shear force on this face does the strip register?',
+      math:'c_f(x)=K x^{-1/2},\\qquad K>0',
       options:[
-        {text:'25%',feedback:'Local wall shear is larger near the leading edge, so an area fraction alone cannot give force.'},
-        {text:'75%',feedback:'The stated inverse-square-root dependence integrates to a square-root growth of cumulative force.'},
-        {text:'100%',feedback:'The singularity is integrable. The remainder of the plate still carries positive friction.'},
-        {text:'50%',feedback:'The ratio of the cumulative forces is √(L/4)/√L = 0.5.'},
+        {text:'40%.', feedback:'This is the cumulative share upstream of the strip, from the leading edge to 0.16L.'},
+        {text:'70%.', feedback:'This is the cumulative share through 0.49L, including the area before the strip starts.'},
+        {text:'33%.', feedback:'That is the strip’s share of area. Shear per unit area decreases downstream under the stated law.'},
+        {text:'30%.', feedback:'The cumulative fraction increases from 0.40 to 0.70 between the two ends of the strip.'},
       ],
-      hint:'Integrate from a small positive lower endpoint, then let that endpoint tend to zero.',
+      correct:3,
+      hint:'Integrate local shear from the leading edge to a variable station first. Then isolate the contribution of the instrumented region.',
       solution:[
-        {text:'The shape of the cumulative force is',math:String.raw`D(0,x)=qbK\int_0^x s^{-1/2}\,ds=2qbK\sqrt{x}`},
-        {text:'All common constants cancel, giving a first-quarter fraction of one half.'},
+        {text:'Let a be distance measured from the leading edge. Width, dynamic pressure and the coefficient K cancel in the fraction. Although the local law diverges at the leading edge, its integral is finite.', math:'\\frac{F(0,a)}{F(0,L)}=\\frac{\\int_0^a x^{-1/2}\\,dx}{\\int_0^L x^{-1/2}\\,dx}=\\sqrt{a/L}'},
+        {text:'The strip measures only the increase in cumulative force between its two ends.', math:'\\frac{F(0.16L,0.49L)}{F(0,L)}=\\sqrt{0.49}-\\sqrt{0.16}=0.30'},
       ],
-      check:'The second half of total friction is spread over the remaining three quarters of the length in this ideal model.',
+      check:'The omitted upstream and downstream regions carry 40% and 30% respectively. Adding the strip’s 30% restores the total force.',
     }},
     {week:'09',task:{
       kind:'number',
@@ -306,7 +306,7 @@ export default {
       hint:'Form a ratio in which the unknown static pressure cancels. Subtract the reference before multiplying by 100.',
       solution:[
         {text:'Normalize both pressure definitions by p.',math:String.raw`(p_t-p)/p=(1.05)^{3.5}-1,\qquad q/p=0.175`},
-        {text:'Compute the relative excess.',math:String.raw`100\left[\frac{(1.05)^{3.5}-1}{0.175}-1\right]=6.407\%`},
+        {text:'Compute the relative excess.',math:'\\frac{p_t-p}{q}-1=\\frac{(1.05)^{3.5}-1}{0.175}-1\\approx6.407\\%'},
       ],
       check:'The first correction M²/4 predicts 6.25%, providing a check on the sign and approximate size.',
     }},

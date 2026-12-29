@@ -197,7 +197,7 @@ export default {
       hint:'Cancel common lift and pressure factors before comparing the two e times span-squared products.',
       solution:[
         {text:'Induced drag is inversely proportional to e b² on this basis.',math:String.raw`D_{i,2}/D_{i,1}=\frac{0.90(1.20)^2}{0.80(1.50)^2}=0.72`},
-        {text:'Express the reduction relative to the first wing.',math:String.raw`100(1-0.72)=28\%`},
+        {text:'Express the reduction relative to the first wing.',math:'1-0.72=0.28=28\\%'},
       ],
       check:'The greater span overcomes the drop in span efficiency. This comparison omits changes in profile drag and structure.',
     }},

@@ -59,17 +59,19 @@ function native(literal:string,by:Scale){
   return n%d===0n?n/d:null
 }
 
-/** A drawing limit has a finite decimal representation in millimeters.
+/** A drawing limit has a finite decimal representation in its native unit.
  * Convert both lengths to nanometers without rounding the typed value.
  * An equivalent reading in a unit such as inches can be a repeating
  * decimal. Only that conversion gets room for 12 significant digits. */
-export function drawingLimit(answer:string,mm:number){
+export function drawingLimit(answer:string,key:number,unit:string){
   const parts=quantityParts(answer)
   if('error' in parts)return false
-  const from=unitDetails(parts.suffix||'mm')
+  const from=unitDetails(parts.suffix||unit)
   if(from?.dimension!=='length')return false
   const scale=Math.round(from.scale*1e9)
-  const limit=native(String(mm),{numerator:1e6,denominator:1})
+  const targetScale=unit==='mm'?1e6:unit==='μm'?1e3:0
+  if(!targetScale)throw RangeError('Unsupported drawing unit.')
+  const limit=native(String(key),{numerator:targetScale,denominator:1})
   if(limit===null||!Number.isSafeInteger(scale)||scale<=0||scale/1e9!==from.scale)
     throw RangeError('Check the precision of the length conversion.')
   const [n,d]=fraction(parts.literal,{numerator:scale,denominator:1})

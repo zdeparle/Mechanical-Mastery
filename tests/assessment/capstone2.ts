@@ -44,7 +44,7 @@ for (let t=0;t<=200;t++) {
 verify('capstone2',c,[
  N((300-45-Math.max(...[-160,-220,-190,50,-20,30,210,280,200].map(Math.abs)))/1000),
  C(2,'The last required event is the durable acknowledgement, at 1.48 seconds.'),
- N((83-96)-(95-99)),N(linear(65,20,100,.08,.32)),
+ N((83-96)-(95-99)),N(.19-(.29-(.29-.05)*20/80)),
  C(0,'Gate inertia and drive configuration condition the stopping response.'),
  N((74+70)/2-(58+62)/2),N(36.04-2*1.24-33.45),
  C(3,'A documented unit change and both post-change service checks are required.'),

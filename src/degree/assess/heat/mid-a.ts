@@ -64,7 +64,7 @@ export default {
       solution:[
         {text:'An isothermal fin holds every point at the base excess temperature. With an insulated tip, only the lateral area PL exchanges heat. The real fin has less temperature excess away from the base, so its efficiency must be smaller than one.',math:String.raw`\dot Q_{\rm iso}=hPL\theta_b,\qquad \dot Q_{\rm fin}=k A_c m\theta_b\tanh(mL)`},
         {text:'Use SI lengths. The parameter is 20 m⁻¹ so mL = 1.',math:String.raw`\eta_f=\frac{\sqrt{hPkA_c}\,\theta_b\tanh(mL)}{hPL\theta_b}=\frac{\tanh(mL)}{mL}`},
-        {text:'Insert the dimensionless length and express the ratio in percent.',math:String.raw`100\eta_f=100\tanh(1)=76.16\%`},
+        {text:'Insert the dimensionless length and express the ratio in percent.',math:'\\eta_f=\\tanh(1)\\approx76.16\\%'},
       ],
       check:'At these conditions the tip has about 65% of the base excess temperature. The mean excess must lie between tip and base values.',
     }},

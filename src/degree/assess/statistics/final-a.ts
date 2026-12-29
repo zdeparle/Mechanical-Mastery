@@ -17,7 +17,7 @@ export default {
       hint:'Compute the critical sample mean under the baseline. Then standardize that same threshold under the lower true mean.',
       solution:[
         {text:'The sample mean has standard deviation 5/√25 = 1 N·m. Reject below the preplanned lower-tail threshold.',math:String.raw`c=18-1.645(1)=16.355\ \mathrm{N\,m}`},
-        {text:'Under the true mean 16, that threshold is 0.355 standard errors above the center.',math:String.raw`100P_{16}(\bar X<c)=100\Phi(0.355)=63.87\%`},
+        {text:'Under the true mean 16, that threshold is 0.355 standard errors above the center.',math:'P_{16}(\\bar X<c)=\\Phi(0.355)\\approx0.6387=63.87\\%'},
       ],
       check:'The threshold is below the baseline and above the proposed alternative. This gives 5% false alarms at baseline and greater than 50% detection at the alternative.',
     }},
@@ -40,18 +40,19 @@ export default {
     }},
     {week:'01',task:{
       kind:'number',
-      prompt:'A sampling plan selects equal numbers of housing castings from two lines. The first line supplies 75% of all pieces and has a sample mean mass of 2.40 kg. The second supplies the remaining 25% and has a sample mean of 2.96 kg. Assume representative random samples within each line and stable production shares. Estimate mean mass per piece in the production stream.',
-      label:'Production mean', unit:'kg', value:2.54, abs:0.003,
+      prompt:'Line A produces parts with mean mass 2.10 kg and line B produces parts with an unknown mean. Treat both line means as constant. In April, 60% of the parts came from A and the combined mean was 2.34 kg. In May, only 25% came from A. No other lines supplied parts. What combined mean mass should the May records show?',
+      label:'May production mean', unit:'kg', value:2.55, abs:0.003,
       slips:[
-        {value:2.68,feedback:'This weights by the equal sample counts. The production shares differ.'},
-        {value:2.82,feedback:'The larger weight belongs to the line with the lower sample mean. Check the line labels.'},
+        {value:2.34, feedback:'The recorded average applies to April’s mix. May gives greater weight to the heavier line.'},
+        {value:2.7, feedback:'This is the implied mean for B alone. A still supplies a quarter of the parts.'},
+        {value:2.25, feedback:'This would apply with three quarters of production from the lighter line A.'},
       ],
-      hint:'Ask how often a randomly selected production piece comes from each line. Use those fractions as weights.',
+      hint:'Use the April balance to estimate the unknown line mean before making the May prediction.',
       solution:[
-        {text:'The two sample means estimate the conditional means for the two production lines.',math:String.raw`\hat\mu=w_1\bar x_1+w_2\bar x_2`},
-        {text:'Weight by piece counts in the production stream.',math:String.raw`\hat\mu=0.75(2.40)+0.25(2.96)=2.54\ \mathrm{kg}`},
+        {text:'Represent 100 April parts by their total mass. Sixty from A account for 126 kg.', math:'\\bar m_B=\\frac{234-60(2.10)}{40}=2.70\\ \\mathrm{kg}'},
+        {text:'Reweight by May’s production fractions.', math:'\\bar m_{\\rm May}=0.25(2.10)+0.75(2.70)=2.55\\ \\mathrm{kg}'},
       ],
-      check:'The estimate lies one quarter of the way from 2.40 to 2.96 kg. Equal samples improve information about the smaller line but do not increase its production share.',
+      check:'Replacing 35% of production with parts heavier by 0.60 kg adds 0.21 kg to April’s mean.',
     }},
     {week:'10',task:{
       kind:'number',
@@ -130,7 +131,7 @@ export default {
       hint:'Convert the rate to the mean count on the actual interval. Use the complement of the first two count probabilities.',
       solution:[
         {text:'Twenty minutes is one third of an hour. The event count has Poisson mean 0.60.',math:String.raw`\lambda t=1.8(20/60)=0.60`},
-        {text:'Subtract probabilities of zero and exactly one from one.',math:String.raw`100P(N\ge2)=100[1-(1+0.6)e^{-0.6}]=12.1901\%`},
+        {text:'Subtract probabilities of zero and exactly one from one.',math:'P(N\\ge2)=1-(1+0.6)e^{-0.6}\\approx12.1901\\%'},
       ],
       check:'The chance of one or more interruptions is about 45.1%, larger than the requested chance of at least two. No independence between overlapping evaluation windows is needed for this marginal probability.',
     }},

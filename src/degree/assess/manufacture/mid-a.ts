@@ -8,7 +8,7 @@ export default {
     {week:'01',task:{
       kind:'number',
       prompt:'A cylindrical forging will be turned to a fixed axis defined by two pilot holes. The finished outside diameter can reach 64.10 mm. The raw cylindrical surface axis can be offset up to 0.45 mm from the pilot axis. The team requires at least 0.80 mm radial stock at every circumferential location before turning. Ignore tilt and form error. Find the minimum actual forging diameter guaranteeing the stock.',
-      label:'Minimum raw diameter', unit:'mm', value:66.6, abs:0.002,
+      label:'Minimum raw diameter', unit:'mm', value:66.6, abs:0, context:'length limit',
       slips:[
         {value:65.7,feedback:'A raw axis offset uses some of the radial stock on one side. Budget for that loss.'},
         {value:65.35,feedback:'The two allowances are radial. Convert their sum to a diameter difference.'},
@@ -119,7 +119,7 @@ export default {
         {text:'Only complete parts are permitted.',math:String.raw`N=\lfloor23.148/2.20\rfloor=10`},
       ],
       check:'Ten parts consume 22.0 minutes. Eleven require 24.2 minutes and cross the estimated limit.',
-    },{count:['part','parts']})},
+    },{count:['part', 'parts', 'part/edge', 'parts/edge', 'part per edge', 'parts per edge']})},
     {week:'01',task:{
       kind:'choice',
       prompt:'A purchasing comparison uses fixed setup charges plus constant variable cost per accepted unit. Both routes satisfy the drawing. Route A has fixed cost 1800 and variable cost 18 per unit. Route B has fixed cost 6000 and variable cost 11 per unit. A firm order is for 520 units. A possible future order of 200 units could reuse the same setup at no extra charge. No probability or cancellation penalty is provided. Which conclusion follows?',

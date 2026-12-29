@@ -48,7 +48,7 @@ export default {
       hint:'Count oxygen moles from both formula units. Use the actual total mass of the blend as the denominator.',
       solution:[
         {text:'The formula amounts contain 1.150 mol of oxygen atoms, with mass 18.40 g.',math:String.raw`m_{\rm O}=16[3(0.150)+2(0.350)]=18.40\ \mathrm g`},
-        {text:'The two compound masses add to 36.30 g. Convert the oxygen mass fraction to a percentage.',math:String.raw`100\frac{18.40}{0.150(102)+0.350(60)}=50.689\%`},
+        {text:'The two compound masses add to 36.30 g. Convert the oxygen mass fraction to a percentage.',math:'\\frac{18.40}{0.150(102)+0.350(60)}=\\frac{18.40}{36.30}\\approx50.689\\%'},
       ],
       check:'The oxygen percentage lies between the pure-compound values 47.06% and 53.33%.',
     }},
@@ -96,9 +96,9 @@ export default {
       hint:'Use a basis of one absorbed photon. Divide the mean radiated energy per absorption by the energy that arrived.',
       solution:[
         {text:'An emitted photon carries a smaller energy because its wavelength is longer. Multiply by the mean count emitted per absorption.',math:String.raw`\frac{E_{\rm light,out}}{E_{\rm in}}=0.80\,\frac{hc/640}{hc/480}=0.60`},
-        {text:'The marker stores no net energy over the full cycle. The rest leaves by other channels.',math:String.raw`100(1-0.60)=40.0\%`},
+        {text:'The marker stores no net energy over the full cycle. The rest leaves by other channels.',math:'1-0.60=0.40=40.0\\%'},
       ],
-      check:'For every 100 equal incident energy units absorbed, 20 are lost from cycles with no emission and another 20 from the energy difference in emitting cycles.',
+      check:'For every 100 absorbed photons the marker emits 80 photons on average. Each carries three quarters of the energy of an absorbed photon. That leaves the energy of 40 incident photons for nonradiative transfer.',
     }},
     {week:'12',task:{
       kind:'number',
@@ -176,7 +176,7 @@ export default {
       hint:'Use the change in C to infer extent. Recover the initial B inventory from the amount consumed and the amount left.',
       solution:[
         {text:'The amount of C increases by 1.80 mol. Each extent adds three C and consumes two B.',math:String.raw`\xi=(2.30-0.50)/3=0.60\ \mathrm{mol},\qquad n_{B,\rm used}=2\xi=1.20\ \mathrm{mol}`},
-        {text:'B began at 1.60 mol including the final 0.40 mol unreacted.',math:String.raw`X_B=100(1.20)/(1.20+0.40)=75.0\%`},
+        {text:'B began at 1.60 mol including the final 0.40 mol unreacted.',math:'X_B=\\frac{1.20}{1.20+0.40}=0.750=75.0\\%'},
       ],
       check:'Multiplying the initial 1.60 mol by the unconverted fraction of 0.25 restores the final 0.40 mol.',
     }},

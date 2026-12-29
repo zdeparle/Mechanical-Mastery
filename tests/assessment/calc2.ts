@@ -1,5 +1,4 @@
-import {strict as assert} from 'node:assert'
-import {N,C,integral as I,root,verify,sin,cos,tan,atan,exp,log,sqrt,abs,PI,hypot}from './reference'
+import {N,C,integral as I,verify,sin,cos,atan,exp,sqrt,PI,hypot}from './reference'
 import mA from '../../src/degree/assess/calc2/mid-a'
 import mB from '../../src/degree/assess/calc2/mid-b'
 const minimum=(test:(n:number)=>boolean)=>Array.from({length:100},(_,i)=>i+1).find(test)!

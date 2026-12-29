@@ -32,7 +32,7 @@ export default {
       hint:'Start with one unit of principal. Apply the periodic multiplier once per quarter.',
       solution:[
         {text:'The quarterly rate is 0.12/4 = 0.03.',math:String.raw`F/P=(1+0.12/4)^4=1.12550881`},
-        {text:'Remove the original unit of principal.',math:String.raw`100i_{\rm eff}=12.550881\%`},
+        {text:'Remove the original unit of principal.',math:'i_{\\rm eff}=1.12550881-1=0.12550881=12.550881\\%'},
       ],
       check:'The result is slightly larger than 12% and below the continuous-compounding value for the same nominal quote.',
     }},

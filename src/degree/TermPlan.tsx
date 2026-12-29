@@ -10,7 +10,8 @@ import {isDesign,fromLesson} from './project/brief'
 import {caseUrl} from './cases/record'
 import {labUrl} from './labs/record'
 import {history} from './desk'
-import {examLink,resume} from './paper'
+import {editionNote,examLink,resume} from './paper'
+import {papers} from './papers'
 import {termUrl,blocks,progress} from './term'
 import {connections} from './connections'
 import {recordPath} from './record/path'
@@ -85,7 +86,7 @@ export function TermPlan({term,week}:{term:number,week:number}){
                   const past=finished.filter(same).sort((a,b)=>b.finished-a.finished)[0]
                   const title=(week===7?'Midterm ':'Final ')+p.id.slice(-1).toUpperCase()
                   return <Link key={p.id} href={run||past?resume(run??past):examLink(course.id,p.id)}>
-                    {run?'Resume ':past?'Review ':''}{title}
+                    {run?'Resume ':past?'Review ':''}{title}{(run||past)&&editionNote(papers,run??past)}
                   </Link>
                 })}
               </div>}

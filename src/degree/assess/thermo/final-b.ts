@@ -101,19 +101,19 @@ export default {
     }},
     {week:'12',task:{
       kind:'number',
-      prompt:'An air-standard Diesel cycle has compression ratio 16, cutoff ratio 2.00, initial temperature 300 K and constant k = 1.40. Compression and expansion are isentropic. Heat addition occurs at constant pressure. Find the temperature at the end of expansion, just before constant-volume rejection.',
-      label:'Temperature after expansion', unit:'K', value:300*2**1.4, abs:0.6,
+      prompt:'In an ideal air-standard Diesel cycle the initial temperature is 300 K. Isentropic compression raises it to 900 K. Heat addition of 450 kJ/kg follows at constant pressure. Take cₚ = 1.00 kJ/(kg·K) and k = 1.40 throughout. Expansion is isentropic back to the initial volume. Find the temperature just before constant-volume heat rejection.',
+      label:'Temperature after expansion', unit:'K', value:529.2355601361031, abs:0.6,
       slips:[
-        {value:600,feedback:'This expands through the full compression ratio. The piston has already moved during constant-pressure heating.'},
-        {value:300*16**.4*2,feedback:'This is the temperature immediately after heat addition, before expansion.'},
+        {value:450, feedback:'That result uses the full compression ratio for expansion. Heat addition at constant pressure also increased volume.'},
+        {value:1350, feedback:'This is the temperature just after heat addition. Follow the working gas through expansion.'},
+        {value:300, feedback:'The gas returns to its initial volume at this point. It still has heat to reject before returning to its initial temperature.'},
       ],
-      hint:'Express each temperature as the previous one times a ratio. Expansion starts from the larger cutoff volume.',
+      hint:'Use the temperature rise at constant pressure to recover the ratio of volumes across heat addition. Express the expansion ratio using that ratio and the compression ratio.',
       solution:[
-        {text:'Compression raises temperature by 16 to the power 0.4. The constant-pressure leg then doubles it.',math:String.raw`T_2=300(16)^{0.4},\quad T_3=2T_2`},
-        {text:'Sketch the four state volumes using the clearance volume V₂ as the unit. Heat addition doubles volume at constant pressure. Expansion returns the cylinder to its original volume, so its volume ratio is smaller than the compression ratio.',math:String.raw`V_1:V_2:V_3:V_4=16:1:2:16,\qquad \frac{V_4}{V_3}=8`},
-        {text:'Expansion spans a volume ratio of 16/2 = 8.',math:String.raw`T_4=T_3(1/8)^{0.4}=300(2)^{1.4}=791.70\ \mathrm K`},
+        {text:'The constant-pressure leg ends at 1,350 K. The ideal gas volume ratio on that leg is 1.50.', math:'T_3=900+450/1.00,\\qquad r_c=T_3/T_2=1.50'},
+        {text:'Let r be the compression ratio. Then r to the power k − 1 is 900/300 = 3. The expansion volume ratio is r divided by the cutoff ratio.', math:'T_4=T_3(r_c/r)^{k-1}=\\frac{1350}{3}(1.50)^{0.40}\\approx529.2\\ \\mathrm K'},
       ],
-      check:'The compression ratio cancels from this particular exit temperature at fixed cutoff and initial temperature. It still influences the peak temperature and net work.',
+      check:'At equal volume the final-to-initial pressure ratio equals T₄/T₁. Here it is about 1.764, so heat still needs to leave the gas.',
     }},
     {week:'03',task:{
       kind:'choice',

@@ -120,7 +120,7 @@ export default {
     }},
     {week:'01',task:{
       kind:'number',
-      prompt:'A simulated sorting mechanism makes 18 positioning cycles per minute during active operation. It runs two 7.5-hour shifts on each of 220 days per year. Fraction of scheduled time actively cycling is 0.80. Each positioning cycle produces two distinct full spring-load cycles. Find expected spring-load cycles over three years at this duty.',
+      prompt:'A simulated sorting mechanism makes 18 positioning cycles per minute during active operation. It runs two 7.5-hour shifts on each of 220 days per year. Fraction of scheduled time actively cycling is 0.80. Each positioning cycle produces two full load cycles on the spring. How many load cycles does the spring experience on average over three years at this duty?',
       label:'Load cycles', unit:'load cycles', value:17107200, abs:1,
       slips:[
         {value:8553600,feedback:'That counts positioning cycles. Each has two full load cycles.'},
@@ -170,7 +170,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'A return spring has free length 75 mm, solid height 39 mm and rate 6.0 N/mm. A mechanism compresses it a further 14 mm from its installed rest length. The design requires at least 4 mm of remaining clearance to solid at full stroke and at least 60 N at rest. If the installation length is centered halfway within the feasible interval, what largest symmetric length tolerance preserves both requirements?',
-      label:'Symmetric half-tolerance', unit:'mm', value:4, abs:0.003,
+      label:'Symmetric half-tolerance', unit:'mm', value:4, abs:0, context:'length limit',
       slips:[
         {value:8,feedback:'The feasible interval is eight millimeters wide. A symmetric ± tolerance is the half-width.'},
         {value:2,feedback:'The full-stroke clearance is already included in the lower length bound. Use the full remaining feasible interval.'},

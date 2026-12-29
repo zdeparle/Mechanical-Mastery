@@ -32,7 +32,7 @@ export default {
       hint:'Balance the stoichiometric reaction on a one-mole fuel basis, then use the product ratio.',
       solution:[
         {text:'One mole of propane requires five moles of oxygen.',math:String.raw`\mathrm{C_3H_8}+5\mathrm{O_2}\rightarrow3\mathrm{CO_2}+4\mathrm{H_2O}`},
-        {text:'Excess oxygen equals the measured ratio times the three moles of CO₂.',math:String.raw`100(0.25)(3)/5=15\%`},
+        {text:'Excess oxygen equals the measured ratio times the three moles of CO₂.',math:'\\frac{(0.25)(3)}{5}=0.15=15\\%'},
       ],
       check:'The fuel uses 5 mol O₂ and leaves 0.75 mol unchanged. The corresponding air ratio is 1.15.',
     }},
@@ -96,7 +96,7 @@ export default {
       solution:[
         {text:'Net work is the sum of the stage drops less pump input.',math:String.raw`w=(3420-2850)+(3500-2420)-20=1630\ \mathrm{kJ/kg}`},
         {text:'Trace where heat enters the working fluid. The pump has already supplied 20 kJ/kg by shaft work when the fluid reaches the boiler. The second heat input starts at the first turbine exit.',math:String.raw`q_{\rm in}=\underbrace{3420-(160+20)}_{\rm boiler}+\underbrace{3500-2850}_{\rm reheat}=3890\ \mathrm{kJ/kg}`},
-        {text:'Boiler feed h is 180 kJ/kg. Include reheat.',math:String.raw`\eta=100\frac{1630}{3420-180+3500-2850}=41.90\%`},
+        {text:'Boiler feed h is 180 kJ/kg. Include reheat.',math:'\\eta=\\frac{1630}{3890}\\approx41.90\\%'},
       ],
       check:'The condenser rejects 2260 kJ/kg. The difference between 3890 supplied and 2260 rejected equals the net 1630 kJ/kg.',
     }},
@@ -191,7 +191,7 @@ export default {
       hint:'Use a single plant boundary and count only external fuel and net electricity.',
       solution:[
         {text:'Total purchased fuel input is 130 MW.',math:String.raw`P_{\rm net}=41+21-3.5=58.5\ \mathrm{MW}`},
-        {text:'Divide net output by total fuel rate.',math:String.raw`\eta=100(58.5/130)=45.0\%`},
+        {text:'Divide net output by total fuel rate.',math:'\\eta=\\frac{58.5}{130}=0.450=45.0\\%'},
       ],
       check:'The 48 MW exhaust transfer affects the internal cycle performance and cancels from the overall input ledger.',
     }},

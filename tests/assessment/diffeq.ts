@@ -23,7 +23,7 @@ for(const t of [0,.25])euler+=.25*yA(t,euler)
 const AB=solve([8,12,12],[-12,8,0])
 verify('Differential equations',a,[
  N(euler-1.25),
- C(3,'The rate is positive between one and two. Its reciprocal has a nonintegrable pole as the state approaches two from below.'),
+ C(3,"For a positive gap u=√(y−2) starts at 1 and obeys u′=−(3−u²)/2 ≤ −1. It reaches zero no later than t=1."),
  N(evolve(6,[54],(t,[m])=>[-3*m/(18-t)])[0]),
  N(evolve(PI/4,[3,-2],(t,[x,v])=>[v,-4*v-8*x])[0]),
  C(1,'The operator maps t² sin(3t)/12 to t cos(3t) plus sin(3t)/6. The latter is canceled by t cos(3t)/36.'),
@@ -31,13 +31,13 @@ verify('Differential equations',a,[
  N(evolve(1,evolve(1,[0,0],(t,[x,v])=>[v,3-x-2*v]),(t,[x,v])=>[v,-x-2*v])[0]),
  C(0,'For y=tan(t+π/4), the denominator cosine first vanishes at −3π/4 and π/4 around zero.'),
  N(R(t=>evolve(t,[4],(s,[x])=>[-2*s*x**1.5])[0]-4/9,0,2)),
- C(2,'The stated point and gradient uniquely select the level x²y + 3x + y² = 4 in a neighborhood.'),
+ C(2,"The gradient of y exp(x)+xy²+ln y gives the supplied form for every y>0. At (0,1) its y partial is 2 and its level is 1."),
  N(3*hypot(...AB)),
  N(evolve(.5,[0,3],(t,[x,v])=>[v,-4*x-4*v])[0])
 ])
 const mat=(t:number)=>evolve(t,[0,6],(s,[x,v])=>[v,-6*v-8*x])
 verify('Differential equations',b,[
- C(2,'Euler values 0, 3, 1.5 and 2.25 alternate around 2. Exact positive deviations decay without changing sign.'),
+ C(2,"The even subsequence ratio is −0.84. The odd subsequence has that same ratio, while the exact two-step ratio is exp(−2.8)."),
  N(I(y=>1/(y*y-4),3,6)),
  N(evolve(1,[2],(x,[y])=>[-(2*x+y)/(x+2*y)])[0]),
  C(0,'The initial pair x=1, x′=−12 puts a negative coefficient on the slow mode, forcing a crossing.'),
@@ -59,13 +59,13 @@ verify('Differential equations',c,[
  N(evolve(log(2),[0,0],(t,[x,y])=>[-2*x+y+3,x-2*y-1])[0]),
  C(0,'The radial energy decreases along every nonconstant trajectory. Its derivative vanishes only on the line y=0, whose only complete orbit is the equilibrium.'),
  N(dy[5]/120),
- N(-I(x=>sin(x)**2,0,PI)/I(sin,0,PI)),
+ N(2*cos(2*PI)+I(x=>1.5*sin(2*(PI-x))*sin(2*x),0,PI)),
  C(2,'The associated first-order system for the difference has initial state zero, no forcing and a continuous coefficient matrix.'),
- N(I(x=>x*(PI-x)*sin(3*x),0,PI)/I(x=>sin(3*x)**2,0,PI)),
+ N((I(x=>2*x*sin(2*PI*x/3),0,1)+I(x=>(3-x)*sin(2*PI*x/3),1,3))/I(x=>sin(2*PI*x/3)**2,0,3)),
  N(I(h=>1/(sqrt(h)-1),4,9)),
  C(1,'The slope term at the right cancels that at the left when integrated in space. Any line with slope g is steady.'),
  N(evolve(3,[1],(s,[y])=>[(log(1+s)-2*y)/(1+s)])[0]),
- C(3,'Insertion in the infinite-line traveling solution cancels the left-running term exactly.'),
+ C(3,"Insertion of −cf′/2 in the velocity integral of the d’Alembert solution adds f(x−ct)/4 and subtracts f(x+ct)/4 from the equal split."),
  N(p1),
  C(0,'N annihilates its image. The exponential of the nilpotent part is linear in t.'),
  N(evolve(PI/4,[1,-2],(t,[x,v])=>[v,4+6*cos(2*t)-4*x])[0]),
@@ -87,7 +87,7 @@ verify('Differential equations',d,[
  N(R(x=>2*x*(x-1)+5*x+1,-2,-.8)),
  C(3,'The load is orthogonal to the nullspace. A forced third sine plus any homogeneous second sine solves the two endpoints.'),
  N(R(t=>evolve(t,[0],(s,[x])=>[2*s*(1-x)**2/(1+s*s)],1000)[0]-.75,0,5)),
- N(I(x=>x*cos(PI*x/2),0,2)),
+ N(I(x=>cos(PI*x/4)*cos(PI*x),-2,2)/I(x=>cos(PI*x)**2,-2,2)),
  C(2,'The local potential xy² has partials y² and 2xy. Its level through (0,1) has nonvanishing gradient.'),
  N(R(t=>4*2*exp(-.01*PI*PI*t)-1,1,100)),
  C(1,'Following the right-going characteristic from x=5 meets the initial segment for travel distances four to six meters.'),
@@ -98,7 +98,7 @@ verify('Differential equations',d,[
  N(evolve(1,[1,-1],(s,[x,v])=>[v,-4*v-13*x])[0]),
  C(0,'Every sine term vanishes at the origin. The opposite one-sided traces cancel.'),
  N(derivative(u,1)+2*u(1)),
- C(2,'The signs of x′ at positive and negative x point inward in the first law and outward in the second. Both y components decay.'),
+ C(2,"In I the radial square decreases at rate −2y² and only the origin remains in y=0. In II y stays between y₀ and x₀² and x stays fixed, proving stability without attraction."),
  N(R(s=>cos(3*sqrt(s-2)),3,6)),
  N((wave(.5)+wave(1.5))/2+I(x=>24*PI*sin(3*PI*x/2),.5,1.5)/8)
 ])

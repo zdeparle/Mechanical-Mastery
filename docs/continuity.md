@@ -125,6 +125,12 @@ A formula problem is identified by course, week and edition. The question text, 
 
 Weekly section addresses are shared links. The number after `#idea-` identifies a heading within a particular week. Reordering that week never rewrites a student’s notes, answers or course position. The interactive reader and the script-free version both use the [original addresses](../scripts/reading-addresses.json). A change in the highlighted section while scrolling does not save any activity to the profile.
 
+### An exam that crosses a release
+
+A saved attempt has its own ID, course, form and edition. The [paper lookup](../src/degree/paper.ts) checks all four together with the duration and number of questions. A missing edition or a mismatched link leaves the saved work alone. The student can reconnect to check for an update. Only a new start can choose the current form. The issued paper archive contains course content. Personal answers remain in the learner’s profile.
+
+To exercise a transition, build the two commits separately and keep their output folders. In the newer checkout, use `node --import tsx scripts/check-exam-upgrade.ts /path/to/earlier/dist /path/to/newer/dist`. The first test pair uses the computing midterm before and after its stopping-rule revision. Use a different fixture when testing a different change. The check serves both builds in succession on a private loopback address, disconnects twice, compares a draft including its flag and notes, and verifies submission from two tabs and the original grade after another sitting.
+
 ### Checking storage for long courses
 
 Run `node --import tsx scripts/check-study-size.ts` to build a private, in-memory test set. The command uses the published course indexes and generated text. It makes no network calls, creates no accounts and uses no personal information. It validates an export, uploads batches into a temporary journal, then checks every returned revision through the same paging logic used by the server.

@@ -167,10 +167,10 @@ export default {
       hint:'Compute each port’s signed energy separately using the interval durations. Then form one ratio of the totals.',
       solution:[
         {text:'Electrical return reduces total import. Mechanical input from the load reduces net delivered work.',math:String.raw`E_e=300(3)+100(2)-50(2)=1000\ \mathrm J,\qquad W_m=220(3)+75(2)-80(2)=650\ \mathrm J`},
-        {text:'Both net totals remain positive, so the specified directional ratio is defined.',math:String.raw`100W_m/E_e=65.0\%`},
+        {text:'Both net totals remain positive, so the specified directional ratio is defined.',math:'\\frac{W_m}{E_e}=\\frac{650}{1000}=0.650=65.0\\%'},
         {text:'Accumulate both ports over the same intervals.',program:{source:'dt = [3, 2, 2]\nelec = [300, 100, -50]\nmech = [220, 75, -80]\n\ndef energy(power, duration):\n    if len(power) != len(duration):\n        raise ValueError("unaligned")\n    return sum(p*t for p, t in zip(power, duration))\n\ne, w = energy(elec, dt), energy(mech, dt)\nprint(e, w, round(100*w/e, 1))',output:'1000 650 65.0',explain:'The sign convention is the same for every row. Duration multiplies power before any ratio is computed.'}},
       ],
-      check:'The implied loss is 350 J. The segment losses are 240, 50 and 60 J, all nonnegative and totaling the same amount.',
+      check:'The cycle balance leaves 350 J after net mechanical output. The interval differences of 240, 50 and 60 J add to that total. Any one interval could also change the energy stored in the actuator.',
     }},
     {week:'04',task:{
       kind:'choice',

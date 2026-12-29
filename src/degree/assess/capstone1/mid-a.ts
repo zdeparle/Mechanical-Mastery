@@ -135,7 +135,7 @@ export default {
     {week:'02',task:{
       kind:'number',
       prompt:'For one marker cartridge the specified deposited line width is 0.80 to 1.20 mm inclusive at each test point. An optical width estimate has a hard error bound of ±0.06 mm. What is the smallest measured width that can be accepted under the rule that all compatible true widths must lie within the specified window?',
-      label:'Lower measured limit', unit:'mm', value:0.86, abs:0.001,
+      label:'Lower measured limit', unit:'mm', value:0.86, abs:0, context:'length limit',
       slips:[
         {value:0.74,feedback:'That value permits a possible true width below the lower specification. Move the acceptance limit inward.'},
         {value:0.8,feedback:'At a reading of 0.80 mm, the true width could be as small as 0.74 mm.'},

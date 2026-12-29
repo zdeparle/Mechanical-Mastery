@@ -7,8 +7,8 @@ export default {
   questions:[
     {week:'08',task:reported({
       kind:'number',
-      prompt:'A quarter bridge is excited at 5.000 V between its top rail and ground. The top left arm has resistance R(1 + 2ε) and the other three arms have resistance R. With no loading or offset, the right midpoint minus the left midpoint is +2.000 mV. Recover signed strain ε in microstrain using the exact divider equations. Give the result to 0.1 με.',
-      label:'Gauge strain', unit:'με', value:1e6*.0008/(1-.0008), abs:0.07,
+      prompt:'A quarter bridge is excited at 5.000 V between its top rail and ground. The top left arm has resistance R(1 + 2ε) and the other three arms have resistance R. With no loading or offset, the right midpoint minus the left midpoint is +2.000 mV. Recover signed strain ε in microstrain using the exact divider equations. Keep both midpoint voltages unrounded until you invert the divider.',
+      label:'Gauge strain', unit:'με', value:1e6*.0008/(1-.0008), abs:0.05,
       slips:[
         {value:-1e6*.0008/(1-.0008),feedback:'An increase in the upper-left resistance lowers the left midpoint. Check the right-minus-left polarity.'},
         {value:800,feedback:'The small-strain approximation drops a term that matters at this requested precision. Invert the exact divider.'},
@@ -17,7 +17,7 @@ export default {
       solution:[
         {text:'The right midpoint is fixed at half the excitation. The left midpoint is the voltage across the lower resistor.',math:String.raw`e=V_o/V_s=\frac12-\frac{1}{2+2\epsilon}=0.0004`},
         {text:'For positive strain the upper left resistance increases, pulling its midpoint down. The measured right-minus-left output must then be positive. Cross-multiply the divider equation before approximating any denominator.',math:String.raw`e=\frac{\epsilon}{2(1+\epsilon)}\quad\Longrightarrow\quad 2e=(1-2e)\epsilon`},
-        {text:'Rearrange before rounding.',math:String.raw`\epsilon=\frac{2e}{1-2e}=0.0008006405=800.6\ \mathrm{\mu\varepsilon}`},
+        {text:'Rearrange before rounding.',math:'\\epsilon=\\frac{2e}{1-2e}\\approx0.0008006405\\approx800.6\\ \\mathrm{\\mu\\varepsilon}'},
       ],
       check:'The exact strain is slightly larger than the linearized reading because the changed resistance also changes bridge current.',
     },'length ratio')},
@@ -49,7 +49,7 @@ export default {
       hint:'Convert the collected mass to the same volume-flow units as the indicated value.',
       solution:[
         {text:'The collection rate is 1.248 kg/s. Density converts mass to volume.',math:String.raw`Q_{\rm ref}=\frac{24.96}{998.4(20.00)}60000=75.0\ \mathrm{L/min}`},
-        {text:'Divide the signed excess by that reference.',math:String.raw`e=100(78.0-75.0)/75.0=+4.0\%`},
+        {text:'Divide the signed excess by that reference.',math:'e=\\frac{78.0-75.0}{75.0}=+0.040=+4.0\\%'},
       ],
       check:'Dividing this steady indication by 1.04 returns the collection result. One point does not establish a correction at every flow.',
     }},
@@ -185,21 +185,21 @@ export default {
     }},
     {week:'08',task:{
       kind:'choice',
-      prompt:'Two gauges at +45° and −45° to a round shaft axis share uniform thermal strain and axial strain. A small pure torsion adds equal and opposite normal strains along those directions. Which reduction isolates the engineering shear strain γ under the convention shown?',
-      math:String.raw`\epsilon_{\pm}=e_c\pm\gamma/2`,
-      correct:3,
+      prompt:'Two strain grids at +45° and −45° to a shaft axis share a common strain e. A positive engineering shear γ extends the +45° grid. With zero offsets, the +45° readout gives +600 μV at +2 μV per microstrain and the −45° readout gives −240 μV at −4 μV per microstrain. What signed engineering shear follows?',
+      math:'\\varepsilon_{+45}=e+\\gamma/2,\\qquad\\varepsilon_{-45}=e-\\gamma/2',
       options:[
-        {text:'Compute 2 × (ε₊ + ε₋).',feedback:'The sum retains the common component and cancels the torsion signal.'},
-        {text:'Compute (ε₊ + ε₋)/2.',feedback:'The average estimates the common strain.'},
-        {text:'Compute (ε₊ − ε₋)/2.',feedback:'That yields the tensor shear component, half the engineering shear strain.'},
-        {text:'Compute ε₊ − ε₋.',feedback:'The common term cancels and the two half-shear terms add.'},
+        {text:'+120 με.', feedback:'Half the difference is the shear contribution to one grid. The requested engineering shear is twice that contribution.'},
+        {text:'+180 με.', feedback:'Averaging the calibrated grids extracts the common normal strain. The shear terms cancel in this average.'},
+        {text:'+360 με.', feedback:'The negative channel voltage is divided by a negative sensitivity. Its grid strain is positive, so subtracting that strain reduces the result.'},
+        {text:'+240 με.', feedback:'The two calibrated strains are +300 and +60 microstrain. Subtraction cancels the shared term and retains the full signed shear.'},
       ],
-      hint:'Consider what would remain when the shaft carries only uniform axial strain.',
+      correct:3,
+      hint:'Apply each channel’s signed calibration separately. Then select the combination of strains that removes e.',
       solution:[
-        {text:'Subtract to eliminate strain common to the two gauges.',math:String.raw`\epsilon_+-\epsilon_-=(e_c+\gamma/2)-(e_c-\gamma/2)=\gamma`},
-        {text:'The sum provides a separate check on the common component.',math:String.raw`(\epsilon_++\epsilon_-)/2=e_c`},
+        {text:'Invert each voltage response. The second channel has negative gain, so both grids are extended.', math:'\\varepsilon_{+45}=600/2=300\\ \\mathrm{\\mu\\varepsilon},\\qquad\\varepsilon_{-45}=(-240)/(-4)=60\\ \\mathrm{\\mu\\varepsilon}'},
+        {text:'The two common terms cancel on subtraction. The opposite half-shear terms add.', math:'\\gamma=\\varepsilon_{+45}-\\varepsilon_{-45}=+240\\ \\mathrm{\\mu\\varepsilon}'},
       ],
-      check:'The cancellation assumes identical strain transfer and equal thermal response. A mismatch can leak common strain into the torque estimate.',
+      check:'The common strain is 180 με. Adding and subtracting 120 με and restoring the signed gains reproduces both voltage readings.',
     }},
     {week:'05',task:{
       kind:'number',
@@ -327,7 +327,7 @@ export default {
       solution:[
         {text:'The ratio rises with hydraulic power and falls with shaft power. In the first-order variance calculation their sensitivities enter squared. Zero correlation removes the cross term, leaving a sum of relative variances.',math:String.raw`\frac{d\eta}{\eta}=\frac{dP_h}{P_h}-\frac{dP_s}{P_s},\qquad \frac{u_\eta^2}{\eta^2}=u_r(P_h)^2+u_r(P_s)^2`},
         {text:'The central efficiency is 0.75 and the relative standard uncertainty is 0.020.',math:String.raw`u_\eta=0.75\sqrt{0.012^2+0.016^2}=0.015`},
-        {text:'The rule subtracts two absolute standard uncertainties from the central ratio.',math:String.raw`100(0.75-2\cdot0.015)=72.0\%`},
+        {text:'The rule subtracts two absolute standard uncertainties from the central ratio.',math:'\\eta-2u_\\eta=0.75-2(0.015)=0.720=72.0\\%'},
       ],
       check:'The guard lies three percentage points below the central estimate. It describes the stated review rule, without assigning an exact coverage probability.',
     }},

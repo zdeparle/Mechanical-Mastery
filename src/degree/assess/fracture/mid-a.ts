@@ -133,7 +133,7 @@ export default {
         {text:'Convert engaged shaft motion to complete stress cycles.',math:String.raw`n_{\rm cyc}=2(10080)=20160`},
       ],
       check:'The same count follows from 32 cycles per second for 630 engaged seconds.',
-    },{count:['cycle','cycles','loaded cycles']})},
+    },{count:['cycle', 'cycles', 'loaded cycles', 'load cycle', 'load cycles', 'stress cycle', 'stress cycles', 'complete stress cycles', 'complete loaded cycles']})},
     {week:'02',task:{
       kind:'choice',
       prompt:'An educational fracture record shows a smooth region with nested bands beginning near one machined corner and a rough torn region over the remaining cross section. No high-resolution cycle record or validated band-to-cycle calibration exists. Which report is defensible?',

@@ -9,7 +9,7 @@ const euler=(I:number,L:number)=>PI**2*2e11*I/L**2
 const thermal=(N:number)=>.5*(N/(100e9*.00025)+.0008)+.3*(N/(150e9*.0004)+.0002)
 verify('Mechanics of materials',a,[
  N(dot([-36e3/.000375*.5,0],[.5,sin(PI/3)])/1e6),
- C(2,'The vertical segment turns clockwise by three milliradians, the horizontal by one. Their mean turn is two and their angle closes by two.'),
+ C(2,'Edge angles turn by +2 and −3 mrad. Their mean is −0.5 mrad and the angle between them decreases by 5 mrad.'),
  N((.4*12000/(1e11*.0002)+.6*(12000/(1e11*.0003)-.00045))*1e3),
  C(0,'Twice the vertical stiffness at equal movement gives twice the reaction. Its off-center resultant has a moment the guide must oppose.'),
  N(I(x=>(40+150*x)/(75e9*42000e-12),0,.8)*180/PI),
@@ -65,7 +65,7 @@ verify('Mechanics of materials',d,[
  N(R(r=>(I(x=>4*(1-x)*(1.5-x),0,1)-I(x=>r*(1.5-x)**2,0,1.5))/45-.003,0,4)),
  N(36000/20*(.4/4-.6/8)),
  N(R(t=>dot([cos(-PI/12),sin(-PI/12)],[30*sin(PI/12)+t*cos(PI/12),t*sin(PI/12)-90*cos(PI/12)]),-90,0)),
- C(3,'An unknown isotropic shift adds a multiple of the identity, leaving eigenvalue spacing unchanged.'),
+ C(3,'The four-gauge trace check gives 260−40−350+50 = −80 microstrain.'),
  N((.033+.027)/75*1e6),
  N(R(s=>(80-s)*(40-s)-225,81,200)),
  C(2,'With force zero the predicted extension equals the prescribed movement. The positive axial stiffness makes this unique.'),

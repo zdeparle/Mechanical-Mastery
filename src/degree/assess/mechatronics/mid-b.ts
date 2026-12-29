@@ -121,18 +121,19 @@ export default {
     }},
     {week:'01',task:{
       kind:'number',
-      prompt:'A tracking requirement is an absolute physical error no larger than 85 μm. Worst-case reference offset, transmission error and readout error are bounded by 18, 24 and 7 μm. Other errors are negligible. At a constant 120 mm/s, what largest uncompensated time offset can the remaining worst-case allowance tolerate?',
-      label:'Time offset', unit:'ms', value:0.3, abs:0.001,
+      prompt:'Two carriages move steadily on one axis, the left at +50 mm/s and the right at −30 mm/s. A recorder samples both together and reports right position minus left position. Both readings contain the same additive datum error within ±5 μm. Separate errors can take any values within ±12 μm on the left and ±9 μm on the right. At what sample age does the worst possible absolute gap error first reach 65 μm? Use the uncorrected reading and ignore other errors.',
+      label:'Threshold sample age', unit:'ms', value:0.55, abs:0.001,
       slips:[
-        {value:0.7083333333,feedback:'That spends the entire error limit on timing. Other bounded errors share the budget.'},
-        {value:0.5,feedback:'A half millisecond alone gives 60 μm of motion. Test the sum with all three static terms.'},
+        {value:0.425, feedback:'This charges the datum uncertainty twice. The same shift is present in both coordinates and cancels when they are subtracted.'},
+        {value:2.2, feedback:'Subtracting the speed magnitudes gives 20 mm/s. With opposite signed velocities the two carriages close the gap at 80 mm/s.'},
+        {value:0.8125, feedback:'This spends the full 65 μm on motion. The two separate reading errors can also increase the reported gap.'},
       ],
-      hint:'Use adverse signs for all bounded static errors, then convert remaining travel to time.',
+      hint:'Write reported gap minus actual gap at use. Keep the signed velocities and the two appearances of the shared offset until they combine.',
       solution:[
-        {text:'Reserve the static contributions.',math:String.raw`e_t=85-18-24-7=36\ \mu\mathrm m`},
-        {text:'Divide by the speed in micrometers per millisecond.',math:String.raw`t_{\max}=36/120=0.300\ \mathrm{ms}`},
+        {text:'Let the separate reading errors be bᵣ and bₗ. The common additive error drops out. The true gap shrinks at 80 μm per millisecond, so an old reading overstates it in the absence of bias.', math:'\\dot g=-30-(+50)=-80\\ \\mathrm{mm/s}'},
+        {text:'With age t in milliseconds the signed gap error in micrometers is bᵣ − bₗ + 80t. The separate errors can enlarge it by 21 μm.', math:'9+12+80t\\le65\\ \\Rightarrow\\ t\\le0.550\\ \\mathrm{ms}'},
       ],
-      check:'At this offset the total adverse bound just reaches 85 μm. No statistical cancellation was assumed.',
+      check:'At 0.550 ms the true gap has closed by 44 μm. A right reading 9 μm high and a left reading 12 μm low use the remaining 21 μm exactly.',
     }},
     {week:'02',task:{
       kind:'choice',

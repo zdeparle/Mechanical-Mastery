@@ -1,4 +1,3 @@
-import {discrete} from '../../discrete'
 import type {Assessment} from '../../types'
 
 export default {
@@ -295,23 +294,23 @@ export default {
       ],
       check:'Diverse algorithms may address some processing errors while leaving physical dependencies unchanged.',
     }},
-    {week:'13',task:discrete({
+    {week:'13',task:{
       kind:'number',
-      prompt:'For a classroom demonstration plan, each completed map job is modeled as an independent trial with a common unknown rejection probability p. With zero observed rejections, the one-sided 95% upper limit is supplied below. How many complete jobs are needed at minimum for this limit to be at most 2.5%?',
-      math:String.raw`p_U=1-0.05^{1/n}`,
-      label:'Required jobs', unit:'', value:119, abs:0,
+      prompt:'A plotter review has 61 valid independent map jobs with no rejections under a frozen setup. Plan a fixed total sample size. Assume that all eligible jobs have the same rejection probability and use the supplied one-sided 95% zero-rejection limit. The target upper limit is 3%. The remaining jobs can be booked only in blocks of five. In each block exactly one reserved job is a calibration check excluded by design. The other four are independent map jobs under the same conditions. Assuming no rejections among them, how many additional job slots must be booked at minimum, including calibration slots?',
+      math:'p_U=1-0.05^{1/n},\\qquad n=\\text{number of independent map jobs}',
+      label:'Additional job slots', unit:'', value:50, abs:0, discrete:{"count":['slot', 'slots', 'job slot', 'job slots', 'job', 'jobs', 'trial', 'trials']},
       slips:[
-        {value:118,feedback:'The continuous lower bound is just above 118. Evaluate the inequality before choosing the integer count.'},
-        {value:120,feedback:'The simple rule of three gives this approximation. The supplied exact expression permits one fewer job.'},
+        {value:38, feedback:'This many more valid map jobs would reach the statistical target. Include the calibration slots and complete blocks.'},
+        {value:40, feedback:'Eight blocks produce only 32 valid jobs. Add those to the original 61 and check the limit.'},
+        {value:45, feedback:'Nine blocks produce 36 valid jobs for 97 in total. The target needs more.'},
       ],
-      hint:'Solve for n using logarithms or evaluate the two neighboring whole counts. Keep the definition of a complete job.',
+      hint:'Solve for the required number of valid independent map jobs. Deduct the 61 already complete before converting to blocks.',
       solution:[
-        {text:'If the rejection probability were exactly 2.5%, a job would pass with probability 0.975. Independence makes the probability of n consecutive passes a product. Require that outcome to have probability at most 5% under this boundary value.',math:String.raw`(0.975)^n\le0.05\quad\Rightarrow\quad n\ln(0.975)\le\ln(0.05)`},
-        {text:'Rearrange the upper-limit condition.',math:String.raw`n\ge\ln(0.05)/\ln(0.975)=118.325`},
-        {text:'Round up to 119 independently completed jobs with no rejections under this plan.'},
+        {text:'For zero observed rejections choose n so that 0.05 raised to the power 1/n is at least 0.97.', math:'n\\ge\\frac{\\ln(0.05)}{\\ln(0.97)}\\quad\\Longrightarrow\\quad n_{\\min}=99'},
+        {text:'The gap is 38 valid map jobs. Four per block requires ten complete blocks.', math:'5\\left\\lceil\\frac{99-61}{4}\\right\\rceil=50\\ \\text{slots}'},
       ],
-      check:'A sequence of 119 position samples in one job does not meet the independent job definition. The final bound depends on representative, complete observations.',
-    },{count:['job','jobs','trial','trials']})},
+      check:'Nine blocks give 97 eligible jobs. Ten give 101. Check the upper limit at both counts. A rejection would invalidate this zero-rejection calculation.',
+    }},
     {week:'14',task:{
       kind:'number',
       prompt:'At the plotter’s design review a 480 mm stroke must fit within 7.2 s including fixed serial overhead of 1.2 s. Physical pen-onset uncertainty after calibration is at most 2.5 ms. Its allowed spatial contribution is 0.21 mm. A separate motion controller permits speeds up to 90 mm/s. With constant drawing speed, find the highest feasible common speed in mm/s.',

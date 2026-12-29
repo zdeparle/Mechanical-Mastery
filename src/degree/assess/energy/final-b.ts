@@ -17,7 +17,7 @@ export default {
       hint:'Mark each output with the service actually satisfied during the test.',
       solution:[
         {text:'Only one heat demand is supplied.',math:String.raw`\dot Q_{\rm useful}=150\ \mathrm{kW},\qquad P_e=240\ \mathrm{kW}`},
-        {text:'Form the first-law product fraction.',math:String.raw`\eta=100(240+150)/800=48.75\%`},
+        {text:'Form the first-law product fraction.',math:'\\eta=\\frac{240+150}{800}=0.4875=48.75\\%'},
       ],
       check:'This efficiency sums useful energies. It does not assign equal economic value or work potential to heat and electricity.',
     }},
@@ -144,7 +144,7 @@ export default {
       hint:'Use the source and terminal temperature spans on the same mass basis.',
       solution:[
         {text:'At the source, the water gains 32 K. At the load it gives up 25 K.',math:String.raw`\dot Q_s=\dot m c_p(78-46),\qquad\dot Q_u=\dot m c_p(74-49)`},
-        {text:'Divide the difference by the source heat.',math:String.raw`100(\dot Q_s-\dot Q_u)/\dot Q_s=100(7/32)=21.875\%`},
+        {text:'Divide the difference by the source heat.',math:'\\frac{\\dot Q_s-\\dot Q_u}{\\dot Q_s}=\\frac7{32}=0.21875=21.875\\%'},
       ],
       check:'The 4 K outward and 3 K return losses account for all seven kelvins of the missing temperature change.',
     }},
@@ -178,7 +178,7 @@ export default {
       solution:[
         {text:'The reference curve must be sampled at the corresponding flow q/r. Scaling the head by the square of speed then cancels the speed factors on the quadratic term. The system curve stays fixed.',math:String.raw`r^2\left[45-0.08\left(\frac{q}{r}\right)^2\right]=45r^2-0.08q^2`},
         {text:'Apply similarity before equating the heads.',math:String.raw`H_r(10)=45r^2-8,\qquad H_s(10)=15+4=19`},
-        {text:'Choose the positive speed ratio.',math:String.raw`100r=100\sqrt{27/45}=77.46\%`},
+        {text:'Choose the positive speed ratio.',math:'r=\\sqrt{\\frac{27}{45}}\\approx77.46\\%'},
       ],
       check:'The resulting pump head is 27 − 8 = 19 m, composed of 15 m static lift and 4 m of flow loss.',
     }},
@@ -264,18 +264,20 @@ export default {
     }},
     {week:'07',task:{
       kind:'number',
-      prompt:'A gas turbine converts 36% of its 200 MW external fuel input into gross electricity. Of the remaining rate, 75% is delivered as heat to a bottoming cycle. The steam loop converts 28% of its heat input to gross electricity. Common electrical auxiliaries consume 4 MW. Find overall net electric efficiency as a percentage. No additional fuel enters.',
-      label:'Net efficiency', unit:'%', value:47.44, abs:0.005,
+      prompt:'A steady gas turbine takes 150 MW of fuel and generates 51 MW of gross electricity. All remaining fuel energy leaves as exhaust heat. A steam cycle converts 28.0% of the exhaust heat it receives to gross electricity. Common auxiliaries draw 4.00 MW. Assume no other fuel or electrical flows. What percentage of the available exhaust heat must reach the steam cycle for a net plant export of 66.80 MW?',
+      label:'Exhaust heat recovered', unit:'%', value:71.42857142857142, abs:0.005,
       slips:[
-        {value:49.44,feedback:'This percentage is before deducting plant auxiliaries.'},
-        {value:55,feedback:'The recovery fraction acts on the unused portion of the fuel input after gas-turbine generation.'},
+        {value:56.99855699855699, feedback:'A net export target requires the generators to supply the auxiliaries as well. Add the 4 MW to the export before finding the steam contribution.'},
+        {value:47.14285714285713, feedback:'This percentage uses the full fuel input as the denominator. The heat recovery unit sees only the energy remaining in the exhaust.'},
+        {value:20, feedback:'The 19.8 MW electrical shortfall equals 20% of the exhaust energy. The steam loop converts only part of the heat delivered to it.'},
       ],
-      hint:'Build the energy chain in MW, reducing the available rate at each conversion.',
+      hint:'Work backward from net export to gross steam output, then to the heat the steam cycle must receive. Compare that heat with the available exhaust rate.',
       solution:[
-        {text:'Gas generation is 72 MW. The steam heat input is three quarters of the remaining 128 MW.',math:String.raw`P_s=0.28(0.75)(200-72)=26.88\ \mathrm{MW}`},
-        {text:'Subtract auxiliaries and divide by external fuel.',math:String.raw`\eta=100(72+26.88-4)/200=47.44\%`},
+        {text:'The plant needs 70.80 MW gross to serve the electrical auxiliaries and still meet the export. Subtract the gas turbine contribution.', math:'P_{\\rm steam}=66.80+4.00-51.00=19.80\\ \\mathrm{MW}'},
+        {text:'The steam cycle needs about 70.714 MW of heat. After gas-turbine generation the exhaust has 99 MW available.', math:'\\dot Q_{\\rm steam}=19.80/0.28,\\qquad \\dot Q_{\\rm available}=150-51'},
+        {text:'The required fraction compares steam heat input with available exhaust heat.', math:'\\frac{19.80}{0.28(99)}=\\frac57\\approx71.4286\\%'},
       ],
-      check:'Net generation of 94.88 MW is below the combined gross 98.88 MW. Recovered heat is internal to the plant boundary.',
+      check:'Recovering five sevenths of the 99 MW and converting 28% yields 19.80 MW gross. Adding 51 MW and subtracting 4 MW restores the 66.80 MW export.',
     }},
     {week:'09',task:{
       kind:'choice',

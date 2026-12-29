@@ -29,7 +29,17 @@ export function verify(title:string,p:Assessment,refs:({value:number}|{index:num
     const label=title+' '+p.id+' exercise '+(i+1)
     if('value'in r){
       assert.ok(q.kind==='number',label)
-      assert.equal(evaluate(q,String(r.value)).state,'correct',label+' reference must earn credit')
+      let answer=r.value
+      if(q.context==='length limit'){
+        // Bisection can straddle a finite decimal by a few ulps. Recover
+        // the exact nanometer tick and verify the unrounded result too.
+        const scale=q.unit==='μm'?1e3:1e6
+        const nm=Math.round(r.value*scale)
+        assert(abs(nm-r.value*scale)<1e-5,label+' reference is off the nanometer grid')
+        answer=nm/scale
+        assert.equal(answer,q.value,label)
+      }
+      assert.equal(evaluate(q,String(answer)).state,'correct',label+' reference must earn credit')
       assert.ok(abs(q.value-r.value)<=1e-8*Math.max(1,abs(r.value)),label+' gives '+q.value+' vs '+r.value)
     }else{
       assert.ok(q.kind==='choice',label)

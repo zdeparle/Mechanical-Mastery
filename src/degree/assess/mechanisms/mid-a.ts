@@ -132,7 +132,7 @@ export default {
         {text:'The null space of the velocity constraints contains the admissible instantaneous motions.',math:String.raw`M_{\rm inst}=n_q-r=2`},
       ],
       check:'If all fourteen equations became independent at another regular design, the generic count would be one. A single pose does not determine the available travel range.',
-    },{count:['motion','motions','degree of freedom','degrees of freedom','DOF']})},
+    },{count:['motion', 'motions', 'degree of freedom', 'degrees of freedom', 'DOF', 'instantaneous motion', 'instantaneous motions', 'independent motion', 'independent motions']})},
     {week:'03',task:{
       kind:'choice',
       prompt:'An in-line slider-crank has a connecting rod longer than the crank radius. At outer dead center the links are collinear and a finite nonzero axial force acts on the slider. Under ideal frictionless quasistatic conditions, what torque is associated with that force?',
@@ -185,18 +185,18 @@ export default {
     }},
     {week:'06',task:{
       kind:'number',
-      prompt:'A 20-tooth input gear drives a separate 30-tooth idler, which drives a 60-tooth gear. That gear is fixed to a 24-tooth pinion on the same shaft. The pinion drives an 80-tooth output gear. All meshes are external on fixed parallel axes. For input +1500 rpm, find the signed output speed viewed from the same end.',
-      label:'Output speed', unit:'rpm', value:-150, abs:0.18,
+      prompt:'A 24-tooth motor pinion meshes externally with a 54-tooth gear. A 20-tooth pinion on the same rigid intermediate shaft as that gear meshes internally with an 80-tooth output ring. All axes are fixed and parallel, and all speeds use the same viewing end. What signed motor speed produces a ring speed of +160 rpm? Assume ideal rolling at the pitch circles.',
+      label:'Motor speed', unit:'rpm', value:-1440, abs:0.18,
       slips:[
-        {value:150,feedback:'There are three external meshes. Each reverses the sign, even though the idler tooth count cancels.'},
-        {value:-375,feedback:'This uses the 60-tooth gear as if it directly drove the last mesh. Its shaft also carries a 24-tooth pinion.'},
+        {value:1440, feedback:'The speed magnitude fits. Only the external mesh reverses direction when all speeds are viewed from the same end.'},
+        {value:-17.77777777777778, feedback:'This applies the motor-to-ring reduction to an already specified ring speed. Reconstruct the faster shaft from the slower one.'},
       ],
-      hint:'Distinguish the idler’s two meshes from the compound shaft. Treat the two gears fixed to that shaft as having equal speed.',
+      hint:'Start at the ring and reconstruct the intermediate speed. Determine which mesh has its two centers on the same side of the pitch contact.',
       solution:[
-        {text:'Two reversals through the idler produce a positive intermediate speed.',math:String.raw`n_{60}=1500(-20/30)(-30/60)=500\ \mathrm{rpm}`},
-        {text:'The 24-tooth pinion turns at the same speed. Its external mesh introduces one more reversal.',math:String.raw`n_{80}=500(-24/80)=-150\ \mathrm{rpm}`},
+        {text:'The pinion inside the ring turns in the same sense as the ring. Matching pitch speeds makes the smaller pinion rotate four times as fast.', math:'n_{20}=+160(80/20)=+640\\ \\mathrm{rpm}'},
+        {text:'The intermediate shaft locks the 54-tooth gear to that speed. The external mesh reverses direction at the motor.', math:'n_{24}=-640(54/24)=-1440\\ \\mathrm{rpm}'},
       ],
-      check:'The magnitude ratio is 10 to 1. Holding the center geometry feasible, changing only idler tooth count would preserve this kinematic ratio.',
+      check:'Starting at a motor speed of −1440 rpm gives +640 rpm at the intermediate shaft and +160 rpm at the ring. The net speed reduction is nine to one.',
     }},
   ],
 } satisfies Assessment

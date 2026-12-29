@@ -6,21 +6,21 @@ export default {
   questions:[
     {week:'01',task:{
       kind:'choice',
-      prompt:'A state starts above a stable equilibrium. A program advances it with forward Euler using a constant step of 0.30 s. Using exact arithmetic, compare the numerical trajectory with the exact response to the given law.',
-      math:String.raw`\dot x=-5(x-2),\qquad x(0)=6`,
-      correct:2,
+      prompt:'A scaled sensor obeys the law below, with time in seconds. Forward Euler repeats a 0.60 s step followed by a 0.10 s step. In exact arithmetic, compare the numerical and exact deviations x − 2 from equilibrium as the number of pairs grows.',
+      math:'\\dot x=-4(x-2),\\qquad x(0)=5',
       options:[
-        {text:'Euler and the exact response both approach 2 from above.',feedback:'The deviation after a numerical step has multiplier 1 − 5h. This is negative at the given step.'},
-        {text:'Euler moves away from 2 while the exact response approaches it.',feedback:'The Euler multiplier has magnitude below one. Sign alternation alone does not imply divergence.'},
-        {text:'Euler alternates about 2 and converges. The exact response stays above 2.',feedback:'Euler multiplies the deviation by −0.5. The exact deviation has a strictly positive exponential multiplier.'},
-        {text:'Euler reaches 2 in finite time. The exact response approaches it gradually.',feedback:'The nonzero multiplier can leave a nonzero deviation arbitrarily small but cannot send it exactly to zero in finite exact arithmetic.'},
+        {text:'Both deviations decay without changing sign at any step.', feedback:'The longer step multiplies the numerical deviation by −1.40, reversing its sign and increasing its magnitude.'},
+        {text:'Euler grows without bound. Exact decay is one-sided.', feedback:'The longer step amplifies the deviation, but the shorter step reduces it. Check their product before deciding growth.'},
+        {text:'Euler alternates and decays at pair ends. Exact decay is one-sided.', feedback:'The multiplier over two steps is −0.84. Both sampled subsequences decay while the exact solution approaches two from above.'},
+        {text:'Euler repeats a fixed cycle. Exact decay is one-sided.', feedback:'The two-step multiplier would need magnitude one for a nondecaying cycle. Its magnitude here is 0.84.'},
       ],
-      hint:'Subtract the equilibrium from both the equation and the time-step rule. Compare the two amplification factors.',
+      correct:2,
+      hint:'Shift the origin to equilibrium. Advance by one complete pair of steps before judging the long-term behavior.',
       solution:[
-        {text:'For z = x − 2, the exact evolution over a step multiplies z by a positive number.',math:String.raw`z(t+h)=e^{-5h}z(t),\qquad z(0)=4`},
-        {text:'The Euler factor changes sign but has magnitude one half.',math:String.raw`z_{n+1}=(1-5h)z_n=-0.50z_n`},
+        {text:'The exact deviation z = x − 2 remains positive. Euler multiplies z by 1 − 4h.', math:'z(t)=3e^{-4t},\\qquad (1-4(0.60))(1-4(0.10))=-0.84'},
+        {text:'At even steps the deviation has geometric decay with alternating sign. Each intervening value is a fixed finite multiple of the preceding even value.', math:'z_{2n}=3(-0.84)^n,\\qquad z_{2n+1}=-1.40z_{2n}'},
       ],
-      check:'The first two Euler values are 0 and 3. The exact solution stays strictly greater than 2 for every finite positive time.',
+      check:'The first pair takes the deviation from 3 to −4.20 and then −2.52. A growing individual step can be part of a decaying sequence.',
     }},
     {week:'02',task:{
       kind:'number',

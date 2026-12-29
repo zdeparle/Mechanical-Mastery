@@ -216,18 +216,19 @@ export default {
     }},
     {week:'10',task:{
       kind:'number',
-      prompt:'A small fairing is tested in air at 25 m/s and 1.20 kg/m³. A balance reads 14.5 N with fairing and support, and 2.5 N with the support alone. Assume support drag is additive and unchanged. The fairing has frontal area 0.080 m² and wetted area 0.32 m². Report the fairing drag coefficient based on frontal area.',
-      label:'Frontal drag coefficient', unit:'', value:0.4, abs:0.001,
+      prompt:'A fairing and balance give signed readings of 7.32 N at 12 m/s and 15.00 N at 20 m/s in air of density 1.20 kg/m³. An unknown constant zero offset adds to both readings. Treat the fairing coefficient as unchanged and neglect all other loads. Find its drag coefficient based on frontal area 0.100 m². The wetted area is 0.400 m².',
+      label:'Frontal drag coefficient', unit:'', value:0.5, abs:0.001,
       slips:[
-        {value:14.5/30,feedback:'The installed reading includes the support. Subtract the tare before forming a coefficient.'},
-        {value:0.1,feedback:'That coefficient uses wetted area. Report the specified frontal-area basis.'},
+        {value:0.625, feedback:'This treats the reading at 20 m/s as fairing drag alone. Both readings include the balance offset.'},
+        {value:0.125, feedback:'This normalizes the recovered load by the wetted area. Use the frontal area named in the question.'},
+        {value:2, feedback:'The change in squared speed is 20² − 12². Squaring the speed difference gives a different quantity.'},
       ],
-      hint:'Separate the measured body force from the support force, then normalize on the requested area.',
+      hint:'Write one force balance per speed. Subtract them before dividing by any reference area.',
       solution:[
-        {text:'The corrected force and dynamic pressure are independent parts of the reduction.',math:String.raw`D=14.5-2.5=12\ \mathrm N,\quad q=1.20(25)^2/2=375\ \mathrm{Pa}`},
-        {text:'Normalize by q times frontal area.',math:String.raw`C_D=12/[375(0.080)]=0.400`},
+        {text:'Let z denote the common offset. It disappears from the difference.', math:'F_2-F_1=\\tfrac12\\rho A C_D(V_2^2-V_1^2)'},
+        {text:'The difference in readings is 7.68 N. The difference in reference forces is 15.36 N.', math:'C_D=\\frac{15.00-7.32}{0.5(1.20)(0.100)(400-144)}=0.500'},
       ],
-      check:'Changing only the area convention changes the numerical coefficient but leaves predicted force unchanged.',
+      check:'The inferred aerodynamic loads are 4.32 and 12.00 N. The same 3.00 N offset explains both records.',
     }},
     {week:'06',task:{
       kind:'number',

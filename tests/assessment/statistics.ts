@@ -14,26 +14,25 @@ const choose=(n:number,k:number)=>facts(n)/(facts(n-k)*facts(k))
 verify('Statistics',a,[
  N(sqrt(.7*(400+4)+.3*(900+9)-23**2)),
  C(2,'P(A | B) = (.60+.30-.72)/.30 = .60. Both events occur on .18 of orders.'),
- N(100*(1-.97*(.9+.1*.8))),
+ N(100*(9400*.10*.15+600*.40*.50)/10000),
  N(100*I(x=>6*x*(1-x),0,.25)),
  N(sqrt(.36*16+.16*36-.48*12)),
- C(0,'The 300 scans originate in only 15 independent draw units, so keep full scan clusters.'),
- N(100*R(p=>p*p*40-1.96**2*p*(1-p),.0001,.9)),
+ C(0,'The independent unit is the casting. Equal weighting applies to the per-draw means, including repeated draws of a casting.'),
+ N(100*R(p=>60*(p-.05)**2-1.96**2*p*(1-p),.05,.9)),
  N(100*3*(4/12)*(3/11)*(8/10)),
  C(3,'The constant-hazard model makes survival over the next interval independent of time already survived.'),
  N(I(y=>y,0,1.5)/I(()=>1,0,1.5)),
  N(sqrt((36*144-36*35*144/99)/36**2)),
- C(1,'The random quantity under frequentist coverage is the pair of endpoints from each random sample.')
+ C(1,'Two independent fixed-sample procedures both cover on a proportion 0.95 × 0.95 of repetitions.')
 ])
-const survivors=(t:number)=>exp(-(t*t/160000))
 const pos=[-3,1,1,5]
 const T=PI/6
 verify('Statistics',b,[
  C(3,'Scatter concerns the random term. A nonzero mean error can persist at the stated torque.'),
  N(100*380/(380+576)),
  N(sum([3,4,5,6].map(k=>(k-2)*choose(6,k)*.15**k*.85**(6-k)))),
- N(100*I(x=>x/80000*survivors(x),200,300)/survivors(200)),
- C(1,'Square is nonconstant and deterministic. Integrating x cubed over symmetric support gives zero.'),
+ N(100*I(t=>2*t/250000*exp(-t*t/250000),400,500)/exp(-.25)),
+ C(1,'Integrating u³ on [−1,1] gives zero. The corresponding second integral contains 4u² and is strictly positive.'),
  N(sqrt((30*9+6*5*4*.4*9)/900)),
  N(R(s=>9*.18**2/s**2-2.70,.05,2)),
  N(sqrt((sum(pos.map(x=>x*x))-sum(pos)**2/4)/3)),
@@ -47,7 +46,7 @@ const [intercept,slope]=solve([12,60,1],[60,390,8])
 verify('Statistics',c,[
  N(100*rounded(normal(18-1.645-16),4)),
  C(0,'The motor is the independently sampled unit and each contributes one difference.'),
- N((3*2.40+2.96)/4),
+ N(2.34+.35*(2.34-2.10)/.40),
  N((.20-.075)**2/(.15*.85*(1/120+1/80))),
  N(21+2.228*.60*sqrt(1+intercept+8*slope)),
  C(1,'Taking the covariance of the two group-dependent rates yields a positive multiple of the product of their increases.'),
@@ -74,17 +73,17 @@ verify('Statistics',d,[
  C(1,'Changing outcomes for unreturned units leaves all sampled records unchanged but alters the population target.'),
  N(17.2-(14-6*1.5+9*1.5)),
  N(100/(5*4)),
- C(2,'The two predictor columns satisfy a nontrivial linear relation for every possible additional load.'),
+ C(2,'Only (10,30) violates the schedule. Its separate temperature contrast gives three independent columns.'),
  N((5*(60**2+64**2+68**2)-15*64**2)/2/(96/12)),
  N(first(k=>1-.80**k>=.95)),
  C(0,'Balanced within-batch allocation cancels the nuisance shift before averaging.'),
  N(100*(1-rounded(normal(1.5),5)+rounded(normal(-2),5))),
- N(first(k=>1.645*2.4/sqrt(k)<=1-1.282*2.4/sqrt(k))),
+ N(first(n=>1.20-1.645*sqrt(7/n)>=1.282*sqrt(7/n))),
  C(3,'The error difference is independent of the common offset even if its spread is not known.'),
  N(sqrt(sum([18,132,10,240].map((x,i)=>{const expected=[10.5,139.5,17.5,232.5][i];return (x-expected)**2/expected})))),
  N(100*(1-rounded(normal(1.5),4))),
  C(1,'Equal conditioned group sizes leave only two allocations of a single event. Each has probability half.'),
- N(first(k=>2*1.96*3/sqrt(k)<=1.40)),
+ N(first(n=>.15+1.96*3/sqrt(n)<=.75)),
  N(R(f=>50+2*f*50/25-86,0,20)),
  N(R(s=>.10+4*s*s-.82,0,1)),
  C(2,'The intrinsic reversals are −4 and +4 seconds. Low A at high B is the observed best and needs confirmation.')

@@ -15,7 +15,7 @@ verify('energy',a,[
  C(0,'A permutation does not change the sorted values but can place a peak before charging.'),
  N(100-100*(5.1-4.2)/5.1),N(295*(4.56-(1.8+2.6))),
  C(2,'Gross work and useful work per unit heating are different functions.'),
- N(R(b=>b*2700+(15-b)*300-15*780,0,15)),
+ N(R(b=>(6.5*260+b*2810)/(6.5+b)-860,0,10)),
 ])
 verify('energy',b,[
  C(3,'Only common cooling demand and a common purchase boundary permit ranking the alternatives.'),
@@ -56,7 +56,7 @@ verify('energy',d,[
  N(bins([100,300,160],[2,2,2],240)/.8),C(1,'The outlet is the ideal state plus the 15 percent shortfall in enthalpy drop.'),
  N(720/(50*4+10*3+720-50*12+10*3)),N(430-12+.75*(720-4)),
  C(0,'The energy inventory permits continuous 90 kW but a 60 kW deficit remains.'),
- N(100*(.36+(1-.36)*.75*.28-4/200)),C(3,'A control volume at the evaporator excludes subsequent outside warming.'),
+ N(R(r=>51+(150-51)*r/100*.28-4-66.8,0,100)),C(3,'A control volume at the evaporator excludes subsequent outside warming.'),
  N(R(m=>100*(m/108+.008)/(.622+m/108+.008)-2,0,1)),
  N(R(r=>180*r+120-600,0,5)),
 ])

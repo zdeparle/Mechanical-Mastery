@@ -171,7 +171,7 @@ export default {
     {week:'04',task:{
       kind:'number',
       prompt:'An external dimension H is the sum of three separately made lengths. The assembly target is 100.00 ± 0.20 mm. The first two lengths are 20.00 ± 0.035 and 30.00 ± 0.055 mm. The third has nominal 50.04 mm with a symmetric ±t tolerance. What is the greatest t that guarantees the assembly target in all independent combinations? Give micrometers.',
-      label:'Maximum symmetric half-tolerance', unit:'μm', value:70, abs:0.08,
+      label:'Maximum symmetric half-tolerance', unit:'μm', value:70, abs:0, context:'length limit',
       slips:[
         {value:110,feedback:'This allocates the remaining half-width as if the nominal sum were centered. The stack is already 0.04 mm high.'},
         {value:140,feedback:'This is the entire permitted tolerance width. The question asks for the ± value on the third length.'},
@@ -316,7 +316,7 @@ export default {
     {week:'14',task:{
       kind:'number',
       prompt:'A fixture uses a single replacement key for all base variants. At reference temperature the narrowest slot is 18.060 mm and the widest is 18.120 mm. The key will be specified at nominal width W with a symmetric ±0.010 mm manufacturing tolerance. During use each slot remains at its reference width and the key may grow by any amount from 0 to 0.020 mm. Total transverse clearance must always be at least 0.030 mm and at most 0.140 mm. Find the largest feasible nominal W. Ignore angular and form errors.',
-      label:'Largest common key width', unit:'mm', value:18, abs:0.0002,
+      label:'Largest common key width', unit:'mm', value:18, abs:0, context:'length limit',
       slips:[
         {value:18.02,feedback:'At this width the reference fit covers the lower clearance, but key growth can consume part of that margin.'},
         {value:17.99,feedback:'This is the smallest feasible nominal width from the maximum-clearance requirement. The requested limit is the other end of the range.'},

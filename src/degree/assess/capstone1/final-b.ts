@@ -302,7 +302,7 @@ export default {
       solution:[
         {text:'Separate challenges with a failed reference from those with a healthy one. Failure of the shared reference makes both local results useless. Only within the healthy branch can the independent local miss probabilities be multiplied.',math:String.raw`P(\text{both miss})=P(F)\cdot1+P(F^c)\,P(\text{both miss}\mid F^c)`},
         {text:'The common failure contributes 0.04. Otherwise both local channels must miss.',math:String.raw`P(M_1\cap M_2)=0.04+0.96(0.08)(0.10)`},
-        {text:'Convert to percent.',math:String.raw`100P=4.768\%`},
+        {text:'Convert to percent.',math:'P(M_1\\cap M_2)=0.04768=4.768\\%'},
       ],
       check:'Even perfect local performance in the healthy-reference branch would leave the 4% shared term in this illustrative model.',
     }},

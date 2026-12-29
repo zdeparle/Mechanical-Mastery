@@ -58,7 +58,7 @@ export default {
       kind:'number',
       prompt:'A simulated tunnel probe reads total pressure 108 kPa absolute and static pressure 100 kPa absolute. Assume reversible adiabatic deceleration of a calorically perfect gas with γ = 1.4. Find the upstream Mach number using the supplied relation. Give at least four decimal places.',
       math:String.raw`p_t/p=(1+0.2 M^2)^{3.5}`,
-      label:'Mach number', unit:'', value:Math.sqrt(5*(1.08**(2/7)-1)), abs:0.0001,
+      label:'Mach number', unit:'', value:Math.sqrt(5*(1.08**(2/7)-1)), abs:0.00005,
       slips:[
         {value:Math.sqrt(.08/.7),feedback:'This treats impact pressure as exactly equal to the kinetic pressure scale. Use the full pressure ratio.'},
         {value:5*(1.08**(2/7)-1),feedback:'This is M squared. Take the nonnegative square root.'},
@@ -66,7 +66,7 @@ export default {
       hint:'Use the absolute pressure ratio and undo the outer exponent first.',
       solution:[
         {text:'Invert the stagnation relation.',math:String.raw`M^2=[(108/100)^{1/3.5}-1]/0.2`},
-        {text:'Take the nonnegative root.',math:String.raw`M=\sqrt{5(1.08^{2/7}-1)}=0.333410`},
+        {text:'Take the nonnegative root.',math:'M=\\sqrt{5(1.08^{2/7}-1)}\\approx0.333410'},
       ],
       check:'At this Mach number 0.7pM² is about 7.78 kPa, slightly below the measured 8 kPa pressure difference.',
     }},
@@ -169,18 +169,20 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'An inviscid noncirculating cylinder model has surface pressure coefficient Cₚ = 1 − 4 sin²θ. Along the upper half from θ = 0° to 90°, at what angle does pressure first reach the freestream value?',
-      label:'Angle', unit:'°', value:30, abs:0.01,
+      prompt:'An ideal noncirculating cylinder is in a steady incompressible stream of dynamic pressure 180 Pa. One tap is at the upstream stagnation point. A second tap is between 0° and 90° from that point. Its pressure minus the stagnation tap pressure is −288 Pa. Under the supplied inviscid surface law, find the angle of the second tap in degrees.',
+      math:'C_p(\\theta)=\\frac{p(\\theta)-p_\\infty}{q_\\infty}=1-4\\sin^2\\theta',
+      label:'Tap angle', unit:'°', value:39.23152048359226, abs:0.01,
       slips:[
-        {value:45,feedback:'At 45° the squared sine is one half, giving a negative pressure coefficient.'},
-        {value:60,feedback:'The supplied relation uses sine rather than cosine. Solve the first-quadrant equation directly.'},
+        {value:53.72880156186106, feedback:'This treats the differential reading as pressure relative to the free stream. The reference tap is at stagnation and has coefficient +1.'},
+        {value:23.578178478201835, feedback:'The normalized pressure difference gives the square of the sine. Take its nonnegative square root on the stated arc.'},
+        {value:140.76847951640775, feedback:'This point has the same pressure in the ideal symmetric flow. It lies outside the permitted upstream quadrant.'},
       ],
-      hint:'Set the pressure coefficient equal to zero and use the allowed angle interval to select the root.',
+      hint:'Evaluate the coefficient at the reference tap. The transducer measures a difference of coefficients times dynamic pressure.',
       solution:[
-        {text:'The freestream pressure has Cₚ = 0.',math:String.raw`1-4\sin^2\theta=0\quad\Rightarrow\quad\sin\theta=1/2`},
-        {text:'In the specified quadrant the unique solution is θ = 30°.'},
+        {text:'At the front stagnation point the coefficient equals one. Subtract it before equating to the measured pressure difference.', math:'\\frac{-288}{180}=C_p(\\theta)-C_p(0)=-4\\sin^2\\theta'},
+        {text:'The sine is positive and increasing on the given upstream arc, selecting one root.', math:'\\sin^2\\theta=0.40,\\qquad \\theta=\\sin^{-1}\\!\\sqrt{0.40}\\approx39.23^\\circ'},
       ],
-      check:'At 30° the ideal tangential surface speed magnitude is 2U sin 30° = U, consistent with equal static pressure.',
+      check:'The second tap has coefficient −0.60 or pressure 108 Pa below the free stream. The first reads 180 Pa above it, so the difference is −288 Pa.',
     }},
     {week:'08',task:{
       kind:'choice',

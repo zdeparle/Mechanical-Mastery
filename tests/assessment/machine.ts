@@ -4,7 +4,6 @@ import c from '../../src/degree/assess/machine/final-a'
 import d from '../../src/degree/assess/machine/final-b'
 import {verify,N,C,integral as I,root as R,PI,sqrt,hypot} from './reference'
 import {solve} from './vector'
-const points=[[-40,-30],[-40,30],[40,-30],[40,30]]
 const force=(group:number[][],x:number,y:number,load:number,arm:number)=>{
  const a=-load*arm/group.reduce((j,[x,y])=>j+x*x+y*y,0)
  return [-a*y,-load/group.length+a*x]
@@ -13,11 +12,11 @@ const counts=Array.from({length:1000},(_,i)=>i+1)
 verify('Machine',a,[
  N(R(a=>a*.15*(.20/2+.35+.15/2)-.42,0,20)),
  C(3,'The largest squared vector magnitude is 850000 at the first simultaneous pair.'),
- N((79000*PI*3**4/32)/(12**2*(8*24*PI))),
+ N((5.40*8*19.5**3*9/2.5**4)*2.80**4/(8*19.2**3*8)),
  N(R(k=>k*(160-40)/240+k*(160+40)/640-1,0,2)),
  C(0,'Equal preload causes the two compliant displacement contributions to add, putting stiffnesses in series.'),
  N(R(f=>.30*f-.20*(18+.25*f-f),0,24)),
- N(Math.max(...points.map(([x,y])=>hypot(...force(points,x,y,4,75))))),
+ N((g=>{const w=2.60*45/g.reduce((a,[x,y])=>a+x*x+y*y,0);return Math.max(...g.map(([x,y])=>Math.hypot(2.60/4-y*w,x*w)))})([[45,0],[-45,0],[0,30],[0,-30]])),
  C(2,'A minus B varies from −0.6 to +1.2 over the preference interval.'),
  N(R(x=>2+3*x-8,0,5)),
  C(1,'For a fixed stroke the effective stress range is unchanged when both spring forces gain the same preload.'),
@@ -52,7 +51,7 @@ verify('Machine',c,[
  N(R(x=>{const lo=25*x,hi=25*(x+6);return(hi-lo)/360+(hi+lo)/1080-1},0,50)),
  C(0,'With one round locator at the origin the remaining motion is rotation. It creates transverse but no first-order longitudinal motion at the second locator.'),
  N(R(f=>f*(30/80+20/50)/200-(1-f)/600,0,1)),
- N(hypot(6,4*sqrt(2),2*sqrt(3))/sqrt(10)),
+ N(R(b=>Math.hypot(4*Math.sqrt(2),b*Math.sqrt(1.5),2*Math.sqrt(2.5))/Math.sqrt(8)-3,0,8)),
  C(2,'The minimum and maximum clamp bounds are monotone in retained preload, with opposite implications for slip and bolt margin.'),
  N(hypot(45000*12/(PI*24**4/64),sqrt(3)*60000*12/(PI*24**4/32))),
  N(R(e=>Math.max(...[-60,60].map(y=>Math.abs(1.8+3.6*e*y/(2*60**2))))-3,0,80)),
@@ -69,7 +68,7 @@ verify('Machine',d,[
  N(R(l=>Math.max(Math.abs(45+80*l),Math.abs(45-80*l))-165,0,5)),
  N(hypot(6-.75*6,6*sqrt(1-.75**2),4)),
  C(2,'The force is fixed so the torsional load per coil is fixed. Elastic displacement adds over the active coils.'),
- N(R(x=>(x/100)**60-.05,90,100)),
+ N(R(p=>(1-p/100)**36-.10,0,100)),
  C(0,'The relevant temperature location, statistic and exposure history all differ from the pilot housing reading.'),
  N(R(a=>90/a+180/540-.7,1,1000)),
  N(1000*(40*(1+23e-6*35)-39.94*(1+80e-6*35))),

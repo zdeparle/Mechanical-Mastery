@@ -166,8 +166,8 @@ export default {
     }},
     {week:'04',task:{
       kind:'number',
-      prompt:'An amplifier maps winding current to converter voltage with constant gain and a fixed offset. Calibrated outputs are 0.60 V at −4 A and 2.60 V at +6 A. An ideal 12-bit converter has a 4.096 V span and assigns code n to the bin from n to n + 1 mV. A code of 1875 is observed. Using the center of that bin, report the current in amperes to four decimal places.',
-      label:'Estimated current', unit:'A', value:2.3775, abs:0.0003,
+      prompt:'An amplifier maps winding current to converter voltage with constant gain and a fixed offset. Calibrated outputs are 0.60 V at −4 A and 2.60 V at +6 A. An ideal 12-bit converter has a 4.096 V span and assigns code n to the bin from n to n + 1 mV. A code of 1875 is observed. Estimate the current in amperes from the center of that bin. Keep the bin midpoint unrounded until you convert it to current.',
+      label:'Estimated current', unit:'A', value:2.3775, abs:0.00005,
       slips:[
         {value:2.375,feedback:'That value corresponds to the lower edge of the bin. The question calls for its center.'},
         {value:(1.8755-1.6)/.2,feedback:'The midpoint of the calibration voltages corresponds to +1 A. Find the actual zero-current offset.'},

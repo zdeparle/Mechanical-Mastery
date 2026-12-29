@@ -41,7 +41,7 @@ verify('capstone1',c,[
  C(3,'The gap between concepts can be 75-77 or 81-71.'),
  N(I(t=>.24/3*exp(-.12*(12-t)/3),0,12)),N(24*3.2*.85-32-14-12/.8),
  C(1,'Different algorithms can still share defective measurements.'),
- N(first(n=>.975**n<=.05)),N(maxInt(v=>v*.0025<=.21&&v<=90&&480/v+1.2<=7.2)),
+ N(5*Array.from({length:50},(_,k)=>k).find(k=>.97**(61+4*k)<=.05)!),N(maxInt(v=>v*.0025<=.21&&v<=90&&480/v+1.2<=7.2)),
 ])
 let rise=0
 for(let i=0;i<200;i++)rise=.75*rise+.35
