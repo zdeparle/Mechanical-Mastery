@@ -18,11 +18,12 @@ interface ReadingProps {
   reason?:ReactNode
   practice?:ReactNode
   reflection?:ReactNode
+  opened?:Set<string>
   onCheck?:()=>void
   onWorked?:()=>void
 }
-function Reveal({title,children,onOpen}:{title:string,children:ReactNode,onOpen?:()=>void}){
-  return <details className="fold" onToggle={e=>{if(e.currentTarget.open)onOpen?.()}}>
+function Reveal({name,title,children,onOpen}:{name:string,title:string,children:ReactNode,onOpen?:()=>void}){
+  return <details data-reveal={name} className="fold" onToggle={e=>{if(e.currentTarget.open)onOpen?.()}}>
     <summary>{title}<ChevronDown size={17} aria-hidden="true"/></summary>
     <div className="stack-tight">{children}</div>
   </details>
@@ -35,25 +36,27 @@ function PaperQuestion({decision:d}:{decision:Decision}){
     <ol>{choices.map(t=><li key={t}>{t}</li>)}</ol>
   </div>
 }
-function PaperCheck({decision:d}:{decision:Decision}){
+function PaperCheck({decision:d,part,opened}:{decision:Decision,part:string,opened?:Set<string>}){
+  if(opened&&!opened.has(part+'-clue')&&!opened.has(part+'-why'))return null
   return <div className="stack">
-    <PaperQuestion decision={d}/>
+    {!opened&&<PaperQuestion decision={d}/>}
     <div>
-      <Reveal title="A clue"><p>{d.clue}</p></Reveal>
-      <Reveal title="Check your reasoning"><p><strong>{d.right}</strong></p><p>{d.why}</p></Reveal>
+      {(!opened||opened.has(part+'-clue'))&&<Reveal name={part+'-clue'} title="A clue"><p>{d.clue}</p></Reveal>}
+      {(!opened||opened.has(part+'-why'))&&<Reveal name={part+'-why'} title="Check your reasoning"><p><strong>{d.right}</strong></p><p>{d.why}</p></Reveal>}
     </div>
   </div>
 }
-function PaperPractice({guide:g}:{guide:Guide}){
+function PaperPractice({guide:g,opened}:{guide:Guide,opened?:Set<string>}){
+  if(opened&&!['hint','solution','setup-clue','setup-why'].some(id=>opened.has(id)))return null
   const f=g.finish
   return <div className="stack">
-    <h3>Finish the calculation</h3><p>{f.prompt}</p>
-    {f.unit&&<p>Give your answer in {f.unit}.</p>}
+    {!opened&&<><h3>Finish the calculation</h3><p>{f.prompt}</p>
+      {f.unit&&<p>Give your answer in {f.unit}.</p>}</>}
     <div>
-      <Reveal title="Hint"><p>{f.hint}</p></Reveal>
-      <Reveal title="Show solution"><p>{f.solution}</p></Reveal>
+      {(!opened||opened.has('hint'))&&<Reveal name="hint" title="Hint"><p>{f.hint}</p></Reveal>}
+      {(!opened||opened.has('solution'))&&<Reveal name="solution" title="Show solution"><p>{f.solution}</p></Reveal>}
     </div>
-    <h3>Choose the setup</h3><PaperCheck decision={g.setup}/>
+    {!opened&&<h3>Choose the setup</h3>}<PaperCheck part="setup" decision={g.setup} opened={opened}/>
   </div>
 }
 const setting=(c:Control,input:Values)=>{
@@ -65,7 +68,7 @@ function TrialInputs({rig:r,comparison:c}:{rig:Rig,comparison:ReadingComparison}
   const shared=r.controls.filter(spec=>c.rows.every(row=>row.inputs[spec.key]===initial[spec.key]))
   const changes=r.controls.filter(spec=>!shared.includes(spec))
   const playback=c.rows.some(row=>row.fraction!==1)
-  return <Reveal title="Input values for each trial">
+  return <Reveal name="trials" title="Input values for each trial">
     {shared.length>0&&<div>
       <h4>Held fixed</h4>
       <ul>{shared.map(spec=><li key={spec.key}>{spec.label} · {setting(spec,initial)}</li>)}</ul>
@@ -92,11 +95,11 @@ export function ReadingTable({comparison:c}:{comparison:ReadingComparison}){
     </table>
   </div>
 }
-export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experiment,samples,reason,practice,reflection,onCheck,onWorked}:ReadingProps){
+export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experiment,samples,reason,practice,reflection,opened,onCheck,onWorked}:ReadingProps){
   const {rig:r,guide:g}=l
   const w=g?.example
   const comparison=readingFor(r)
-  return <article className="flow reading">
+  return <article data-reading={l.id} className="flow reading">
     <section className="stack">
       <h2>{l.title}</h2>
       <p className="lead">{g?.encounter??r.question}</p>
@@ -109,7 +112,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
       <ReadingTable comparison={comparison}/>
       <TrialInputs rig={r} comparison={comparison}/>
       {experiment}
-      <Reveal title="Compare with your prediction" onOpen={onCheck}>
+      <Reveal name="prediction" title="Compare with your prediction" onOpen={onCheck}>
         {firstChoice&&<p><b>Your first prediction</b> · {firstChoice}</p>}
         {g&&<><p><strong>{g.prediction.right}</strong></p><p>{g.prediction.why}</p></>}
         <p>{comparison.interpretation}</p>
@@ -123,10 +126,11 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
       <p>{r.assumptions}</p>
       {equation}
       <p>{r.symbols}</p>
-      <Reveal title="How the equation follows"><p>{r.derive}</p></Reveal>
+      <Reveal name="equation" title="How the equation follows"><p>{r.derive}</p></Reveal>
       <h4>When would this be wrong?</h4>
       <p>{r.counterexample}</p><p>{r.limit}</p>
-      {g&&(reason??<PaperCheck decision={g.reason}/>)}
+      {reason}
+      {g&&(!reason||opened)&&<PaperCheck part="reason" decision={g.reason} opened={opened}/>}
     </section>
     {g&&w&&<>
       <section className="stack explain">
@@ -138,7 +142,7 @@ export function ReadingArticle({lesson:l,equation,prediction,firstChoice,experim
         <p className="inkline">{w.result}</p>
         <div className="stack-tight"><h4>Check the result</h4><p>{w.check}</p></div>
       </section>
-      <Reveal title="Extra practice" onOpen={onWorked}>{practice??<PaperPractice guide={g}/>}</Reveal>
+      <Reveal name="practice" title="Extra practice" onOpen={onWorked}>{practice}{(!practice||opened)&&<PaperPractice guide={g} opened={opened}/>}</Reveal>
       <section className="stack">
         <h3>What changed?</h3>
         <p className="inkline">{g.takeaway}</p>

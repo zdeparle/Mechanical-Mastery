@@ -1,6 +1,13 @@
 import {useSyncExternalStore} from 'react'
 import type {AnchorHTMLAttributes} from 'react'
-const watch=(f:()=>void)=>{window.addEventListener('popstate',f);return ()=>window.removeEventListener('popstate',f)}
+const watch=(f:()=>void)=>{
+  window.addEventListener('popstate',f)
+  window.addEventListener('hashchange',f)
+  return ()=>{
+    window.removeEventListener('popstate',f)
+    window.removeEventListener('hashchange',f)
+  }
+}
 export const current=()=>location.pathname+location.search+location.hash
 export const safeRoute=(url:unknown):url is string=>typeof url==='string'&&/^\/(?!\/)[a-z0-9/?=&.%#:_~-]*$/i.test(url)
 export function go(to:string,replace=false){

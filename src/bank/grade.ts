@@ -25,6 +25,12 @@ function entry(texts: string[], fields: Field[]): number[] | Grade {
     const {label,unit,min,max} = fields[i]
     const parsed = parseQuantity(texts[i],unit)
     if ('error' in parsed) return invalid((texts.length>1?label+' — ':'')+parsed.error,parsed.pattern)
+    if ((unit==='bolts'||unit==='counts') && !Number.isSafeInteger(parsed.value)) {
+      return invalid(unit==='bolts'
+        ?'Use a whole number of bolts. Check whether that many can hold the required compression.'
+        :'Use a whole number of encoder counts. Check the gear ratio and the fraction of one turn.',
+      'outside-model')
+    }
     if ((min!==undefined && parsed.value<min) || (max!==undefined && parsed.value>max)) {
       const range = min!==undefined && max!==undefined ? 'in ['+min+', '+max+']' : min!==undefined ? 'at least '+min : 'at most '+max
       return invalid(label+' must be '+range+(unit?' '+unit:'')+' for this setup. Check the sign and reference.', 'outside-model')
@@ -103,6 +109,12 @@ export function grade(item: Item, answer: Answer): Grade {
     const hits=answer.length-extra.length
     if (!extra.length && hits===key.length) return success()
     const score = Math.max(0,hits/key.length-extra.length/(item.choices.length-key.length))
+    if(!extra.length&&item.kind==='fbd'&&item.omissions) {
+      // The learner has placed only real actions. Ask about one missing
+      // interaction without inferring a misconception from the omission.
+      const missing=key.find(id=>!answer.includes(id))
+      if(missing&&item.omissions[missing])return scored(score,item.omissions[missing])
+    }
     const error=extra.length?exact(item,[extra[0]]):undefined
     return scored(score,error?.clue??'One or more choices are missing. '+item.hints[0],error?.pattern)
   }

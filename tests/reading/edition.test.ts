@@ -17,8 +17,12 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert(e.model.states.every(s=>s.description))
     assert(e.model.sign&&e.model.limits&&e.model.readings.rows.length>=2)
     assert(e.media.chapters.every(c=>c.description&&c.lines.length))
+    assert.equal(e.coach.skill,id)
+    assert(e.coach.probes.every(p=>p.trial.expected!==undefined))
+    assert.equal(e.faults.length,3)
+    assert(e.faults.every(f=>f.matches.includes(f.issue)&&(f.matches.length===1||f.independentChecks.length>0)))
     const p=e.provenance
-    for(const f of [p.guideSource,p.questionSource,p.scriptSource,...p.numericalTests])await access(f)
+    for(const f of [p.guideSource,p.questionSource,p.scriptSource,p.coachSource,p.faultSource,...p.numericalTests])await access(f)
     assert(!versions.has(e.revision))
     versions.add(e.revision)
   }

@@ -10,10 +10,16 @@ export function Modal({title,children,close,wide=false}:{title:string,children:R
     const node=ref.current
     if(!node)return
     const prev=document.activeElement as HTMLElement|null
+    const origin=current()
     node.showModal()
+    node.querySelector<HTMLElement>('[data-initial-focus]')?.focus({preventScroll:true})
     const overflow=document.body.style.overflow
     document.body.style.overflow='hidden'
-    return ()=>{node.close();document.body.style.overflow=overflow;prev?.focus?.({preventScroll:true})}
+    return ()=>{
+      node.close()
+      document.body.style.overflow=overflow
+      if(current()===origin&&prev?.isConnected)prev.focus?.({preventScroll:true})
+    }
   },[])
   return <dialog ref={ref} aria-labelledby={titleId} className={wide?'wide-modal':''} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.currentTarget===e.target)close()}}>
     <div className="dialog-body">

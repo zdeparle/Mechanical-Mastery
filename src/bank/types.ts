@@ -7,6 +7,7 @@ export const slots = [
 ] as const
 export type Slot = typeof slots[number]
 export type Form = 'A' | 'B'
+export type Setup = 'primary' | 'alternate' | 'prose' | 'data'
 export type Answer = string | string[]
 export type Choice = { id: string; label: string }
 export type Difficulty = 1 | 2 | 3
@@ -34,6 +35,8 @@ export type Base = {
   skill: string
   slot: Slot
   version: number
+  /** Stable within this family. Older saved questions may predate this field. */
+  setup?: Setup
   seed: number
   form: Form
   stem: string
@@ -56,7 +59,9 @@ export type Base = {
 }
 export type Item = Base & (
   | { kind: 'single' | 'multi' | 'order'; choices: Choice[] }
-  | { kind: 'fbd'; choices: (Choice & { dx: number; dy: number })[]; body: string }
+  | { kind: 'fbd'; choices: (Choice & { dx: number; dy: number })[]; body: string
+      /** One follow-up per required arrow. Older saved diagrams can omit it. */
+      omissions?:Record<string,string> }
   | { kind: 'match'; left: string[]; choices: Choice[] }
   | { kind: 'number'; field: Field; /** includes primary */ values: number[] }
   | { kind: 'vector'; fields: Field[]; values: number[] }

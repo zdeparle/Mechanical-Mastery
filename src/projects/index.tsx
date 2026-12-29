@@ -1,10 +1,16 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Save } from 'lucide-react'
 import { Link, go, shortDate, useRoute } from '../core/route'
 import { uid, useSaved, useVault, vault } from '../core/vault'
 import { useJourney } from '../core/shelf'
 import { Action, Back, Fold, Journal, Mark, Tag } from '../ui/base'
 import { Desk, SavedReview, Specs, Worked } from './display'
+import { Data, Metrics } from './readouts'
+import { archiveRows, boundaryRun, compareDesign, compareRoute, preserve, selection } from './comparison'
+import { pointAt } from './timeline'
+import { directionCheck } from './feedback'
+import { parseQuantity } from '../bank/units'
+import type { Comparison } from './evidence'
 import {
   address,
   cases,
@@ -27,23 +33,12 @@ const projects: ProjectKey[] = ['rover', 'ghost', 'cooling']
 const skills = { rover: '06-03', ghost: '07-04', cooling: '11-04' }
 const helpKey = (c: Case) => 'projectHelp:' + c.id + ':' + Number(c.revised) + ':' + edition
 function listSaved(id: ProjectKey) {
-  return vault.list<Submission>('portfolio:').flatMap((row) => {
-    const saved = row.value
-    if (
-      !saved ||
-      saved.project !== id ||
-      !identifier(saved.id) ||
-      row.key !== 'portfolio:' + saved.id ||
-      saved.edition !== edition ||
-      typeof saved.draft?.revised !== 'boolean' ||
-      typeof saved.summary !== 'string' ||
-      typeof saved.title !== 'string'
-    )
-      return []
-    return [
-      { id: saved.id, at: row.at, revised: saved.draft.revised, summary: saved.summary, title: saved.title },
-    ]
-  })
+  return archiveRows(id, vault.list<Submission>('portfolio:'))
+}
+function focusSection(id: string) {
+  const section = document.getElementById(id)
+  section?.focus({ preventScroll: true })
+  section?.scrollIntoView({ block: 'start' })
 }
 
 export function Projects({ id }: { id: string }) {
@@ -62,8 +57,8 @@ function Directory({ missing }: { missing: boolean }) {
         <h1>Design projects</h1>
         {missing && <p role="status">That project is unavailable. Choose one of the three current briefs.</p>}
         <p className="lead">
-          Make a recommendation for the film crew. Run the test, defend a choice and return to the same machine
-          when the brief changes.
+          Make a recommendation for the film crew. Run the test, defend a choice and return to the same
+          machine when the brief changes.
         </p>
       </header>
       <div className="flow">
@@ -109,14 +104,17 @@ function Statement({
   draft,
   patch,
   save,
+  comparison,
 }: {
   report: Report
   draft: Draft
   patch: (d: Partial<Draft>) => void
   save: () => void
+  comparison: Comparison['data']
 }) {
   const [issue, show] = useState('')
   const { test } = report
+  const numeric = parseQuantity(draft.numeric, test.unit)
   const update = (d: Partial<Draft>) => {
     show('')
     patch(d)
@@ -173,6 +171,7 @@ function Statement({
               onChange={(e) => update({ numeric: e.target.value })}
             />
           </label>
+          {'value' in numeric && numeric.value <= 0 && <p role="status">{directionCheck(test)}</p>}
           <small>
             Use {test.unit} or an equivalent unit. A bare number uses {test.unit}. Tolerance ±{test.tolerance}{' '}
             {test.unit}.
@@ -180,6 +179,28 @@ function Statement({
         </div>
         <div className="stack">
           <h3>Tradeoff</h3>
+          <p>
+            <b>Current design</b> · {report.summary}
+          </p>
+          {comparison ? (
+            <div className="stack-tight">
+              <small>Evidence from your comparison</small>
+              {comparison.change && <p>{comparison.change}</p>}
+              <p>{comparison.result}</p>
+            </div>
+          ) : (
+            <p>Try two designs before committing. Keep a baseline to see the difference in the readings.</p>
+          )}
+          <Fold title="Use the readings in your explanation">
+            {comparison ? (
+              <Data table={{ ...comparison.data, title: 'Evidence for your review' }} />
+            ) : (
+              <Metrics now={report.result} />
+            )}
+          </Fold>
+          <button type="button" className="link" onClick={() => focusSection('project-comparison')}>
+            Review the comparison
+          </button>
           <label className="field">
             {test.defend}
             <textarea
@@ -189,6 +210,9 @@ function Statement({
               onChange={(e) => update({ defense: e.target.value, endorsed: false })}
             />
           </label>
+          <small>
+            For a stronger case, name one assumption and the measurement you would use to test it.
+          </small>
           <label className="row">
             <input
               type="checkbox"
@@ -210,8 +234,8 @@ function Statement({
         </div>
         {issue && <p role="alert">{issue}</p>}
         <small>
-          Your draft saves as you work. Each submitted review keeps its own settings, answers and results on the
-          project shelf.
+          Your draft saves as you work. Each submitted review keeps its own settings, answers and results on
+          the project shelf.
         </small>
       </div>
     </form>
@@ -220,6 +244,9 @@ function Statement({
 
 function Station({ id, selected }: { id: ProjectKey; selected: string | null }) {
   const db = useVault()
+  const { query, hash } = useRoute()
+  const cursor = useRef(1)
+  const submitted = useRef(false)
   const base = useMemo(() => cases[id](), [id])
   const [raw, save] = useSaved<Draft>('project:' + id, fresh(base))
   const writable = useMemo(() => readDraft(id, raw), [id, raw])
@@ -227,10 +254,46 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
   const review = useMemo(() => openSubmission(id, saved), [id, saved])
   const draft = review?.draft ?? writable ?? fresh(base)
   const c = useMemo(() => (draft.revised ? cases[id](true) : base), [id, base, draft.revised])
-  const report = useMemo(() => c.run(draft.values), [c, draft.values])
-  const [comparison, setComparison] = useState<Preserved | null | undefined>(undefined)
+  // readDraft copies inputs at the trust boundary. Keep the full solver and
+  // the two 241-row print tables stable while a learner types an explanation.
+  const controlKey = JSON.stringify(draft.values)
+  const report = useMemo(() => c.run(draft.values), [c, controlKey])
+  const [manual, setManual] = useState<{ baseline: Preserved | null; reference: Submission | null }>()
   const [message, alert] = useState('')
   const entries = listSaved(id)
+  const first = boundaryRun(id, entries)
+  const latest = review && review.id === first?.id ? boundaryRun(id, entries, true) : null
+  const requested = review ? query.get('compare') : null
+  const selectedRun = requested ? selection(id, requested, entries, first, review?.id ?? '') : null
+  const baseline = !review
+    ? draft.baseline
+    : manual
+      ? manual.baseline
+      : requested
+        ? selectedRun
+          ? preserve(selectedRun)
+          : null
+        : draft.baseline
+  const reference = manual
+    ? manual.reference &&
+      baseline &&
+      manual.reference.draft.revised === baseline.revised &&
+      JSON.stringify(manual.reference.draft.values) === JSON.stringify(baseline.values)
+      ? manual.reference
+      : null
+    : selectedRun
+  const missing =
+    !manual && !!requested && !selectedRun && !(requested === 'first' && first?.id === review?.id)
+  const baselineKey = JSON.stringify(baseline)
+  const data = useMemo(
+    () => (baseline ? compareDesign(c, draft.values, report, baseline) : null),
+    [c, report, baselineKey],
+  )
+  const context = { first, latest, reference, missing, data }
+  const point = review ? pointAt(query.get('at'), report, draft.t) : draft.t
+  useEffect(() => {
+    if (hash === '#project-comparison' || hash === '#project-replay') focusSection(hash.slice(1))
+  }, [hash])
   const route = address(id, review?.id)
   useJourney({
     id: skills[id],
@@ -256,18 +319,24 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
       </div>
     )
   const patch = (diff: Partial<Draft>) => save((old) => ({ ...(readDraft(id, old) ?? fresh(base)), ...diff }))
-  const compare = (v: Preserved | null) => {
-    if (review) setComparison(v)
-    else patch({ baseline: v })
+  const compare = (v: Preserved | null, source?: Submission) => {
+    setManual({ baseline: v, reference: source ?? null })
+    if (!review) patch({ baseline: v })
+    if (source) requestAnimationFrame(() => focusSection('project-comparison'))
   }
   const choose = (next: Draft) => {
     save(next)
     go(address(id))
   }
+  const markHelp = () => {
+    if (db.get(helpKey(c)) !== true) db.put(helpKey(c), true)
+  }
   const record = () => {
     const attempt = entries.filter((e) => e.revised === draft.revised).length + 1
-    const snapshot = submit(id, draft, uid(), attempt, db.get(helpKey(c)) === true)
-    db.put('portfolio:' + snapshot.id, snapshot)
+    if (submitted.current) return
+    const snapshot = submit(id, { ...draft, t: cursor.current }, uid(), attempt, db.get(helpKey(c)) === true)
+    if (!db.put('portfolio:' + snapshot.id, snapshot)) throw new Error('The submission was not saved.')
+    submitted.current = true
     go(snapshot.route)
   }
   return (
@@ -297,7 +366,10 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
       </header>
       {review && (
         <>
-          <SavedReview run={review} c={c} report={report} />
+          {first && review.id !== first.id && (
+            <Link href={compareRoute(id, review.id)}>Compare this design with the first submission</Link>
+          )}
+          <SavedReview run={review} c={c} report={report} seen={markHelp} />
           <div className="stack-tight">
             <div className="actions">
               {!c.revised && (
@@ -305,7 +377,10 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
                   Try the changed brief <ArrowRight size={17} />
                 </button>
               )}
-              <button className="secondary" onClick={() => choose({ ...draft, t: 1, endorsed: false })}>
+              <button
+                className="secondary"
+                onClick={() => choose({ ...draft, t: 1, endorsed: false, baseline: preserve(review) })}
+              >
                 Edit a copy
               </button>
               <Link href={address(id)}>Return to current draft</Link>
@@ -315,7 +390,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
               preserved.
             </small>
           </div>
-          <Worked c={c} seen={() => db.put(helpKey(c), true)} />
+          <Worked c={c} submitted={report} seen={markHelp} />
         </>
       )}
       <Specs c={c} />
@@ -324,7 +399,11 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
         draft={draft}
         report={report}
         patch={review ? undefined : patch}
-        baseline={comparison === undefined ? draft.baseline : comparison}
+        review={review}
+        context={context}
+        baseline={baseline}
+        cursor={cursor}
+        point={point}
         compare={compare}
       >
         {entries.length > 0 && (
@@ -345,7 +424,7 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
                           alert('This review is unavailable in the current version.')
                           return
                         }
-                        compare({ values: run.draft.values, revised: run.draft.revised })
+                        compare(preserve(run), run)
                         alert('Comparing with ' + run.title)
                       }}
                     >
@@ -367,12 +446,20 @@ function Station({ id, selected }: { id: ProjectKey; selected: string | null }) 
           ))}
         </div>
       </Desk>
-      {!review && <Statement report={report} draft={draft} patch={patch} save={record} />}
+      {!review && (
+        <Statement comparison={context.data} report={report} draft={draft} patch={patch} save={record} />
+      )}
       <div className="actions">
         <Link href="/progress">Project shelf</Link>
         <Link href="/projects">All projects</Link>
         {!review && c.revised && (
-          <button className="link" onClick={() => save(fresh(base))}>
+          <button
+            className="link"
+            onClick={() => {
+              setManual(undefined)
+              save(fresh(base))
+            }}
+          >
             Replace draft with original brief
           </button>
         )}

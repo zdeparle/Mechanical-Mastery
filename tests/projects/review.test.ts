@@ -59,7 +59,9 @@ test('Project data · all example combinations, accessible table widths, numeric
           for (const row of table.rows) {
             assert.equal(row.length, table.headers.length)
             for (const cell of row)
-              assert.ok(typeof cell === 'string' ? !/undefined|Infinity|NaN/.test(cell) : Number.isFinite(cell))
+              assert.ok(
+                typeof cell === 'string' ? !/undefined|Infinity|NaN/.test(cell) : Number.isFinite(cell),
+              )
           }
         }
         for (let i = 0; i <= 24; i++) {
@@ -84,7 +86,9 @@ test('Project scores · separate calculation, physical model, constraints and ex
     assert.throws(() => submit(id, { ...answer, numeric: '0 kg' }, 'x', 1, false))
     assert.equal(score(c.run(c.start), answer).design, 0)
     if (id !== 'ghost') {
-      const half = c.examples.map((e) => score(c.run(e.values), answer)).find((s) => s.feasible && !s.optimized)
+      const half = c.examples
+        .map((e) => score(c.run(e.values), answer))
+        .find((s) => s.feasible && !s.optimized)
       assert.equal(half?.design, 0.5)
     }
     const converted = { rover: '2250 W', ghost: '16000 N', cooling: '700 K/kW' }[id]
@@ -129,7 +133,10 @@ test('Project portfolio · immutable decision, revised credit, archival validati
     assert.ok(entries.every(validEntry))
     const imported = parseArchive(JSON.stringify({ schema: 2, app: 'mechanical-mastery', entries }))
     assert.deepEqual(openSubmission(id, imported[1].value), second)
-    assert.deepEqual(openSubmission(id, { ...second, total: -2, summary: 'modified', route: '//evil' }), second)
+    assert.deepEqual(
+      openSubmission(id, { ...second, total: -2, summary: 'modified', route: '//evil' }),
+      second,
+    )
     assert.equal(openSubmission(id, { ...second, id: 'not/a/key' }), null)
     assert.equal(openSubmission(id, { ...second, edition: 'wrong' }), null)
     assert.equal(openSubmission(id, { ...second, draft: { ...next, origin: null } }), null)

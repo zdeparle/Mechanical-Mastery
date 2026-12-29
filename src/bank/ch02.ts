@@ -1,5 +1,5 @@
 
-import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const calculus='https://openstax.org/books/calculus-volume-1/pages/'
@@ -115,7 +115,7 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       {label:'Mean temperature rate',figure:table(['Elapsed time (s)','Oven (°C)'],[[30,start],[30+duration,start-drop]],'Two readings from one cooling cycle.'),assumptions:'Positive rate means warming. Use only the recorded interval.'})
   }),
   test1:({b,pick})=>{
-    const v=pick(6,9,12), x=b?-4:5
+    const v=pick(6,8,12), x=b?-4:5
     return calc(
       b?`A carriage passes ${x+2*v} mm at 2 s and ${x+4*v} mm at 4 s. Its velocity stays constant. Predict its position at 6 s.`:
         'The carriage follows a straight position segment. Interpolate its position at 3 s.',
@@ -128,6 +128,23 @@ const rate=book(calculus+'3-4-derivatives-as-rates-of-change',trace,{
       {label:'Position',figure:b?undefined:plot('Time (s)','Position (mm)',[[2,x+2*v],[4,x+4*v]],'Uniform drive segment.')})
   },
   test2:({b,pick})=>{
+    if(pick(false,true)) {
+      const end=pick(20,32,40), shift=pick(3,5,4)
+      return one(
+        b?'The carriage travels steadily during a calibration pass. Which fault reproduces all three logged positions?':
+          `A carriage stops at 0, ${end/2} and ${end} mm. Its sensor reports ${shift}, ${end/2+shift} and ${end+shift} mm at those stops. Which fault reproduces all three readings?`,
+        b?'The reported position stays frozen at zero.':'The sensor adds the same zero offset at every stop.',
+        [[b?'The sensor adds a constant positive offset.':'The output is stuck at the first reading.',
+          b?'A fixed offset would shift all readings together while preserving the change between stops.':'A frozen output would repeat the same coordinate. The readings increase by the reference interval.','origin'],
+         ['The encoder reverses the direction of travel.','A reversal would turn an increasing coordinate into a decreasing one. Inspect the signed changes between stops.','sign'],
+         ['The scale reads half the true travel.','A halved scale should still give a nonzero change equal to half the reference increment.','slope']],
+        'Compare changes between consecutive readings before looking at the absolute positions.',
+        b?'The reference position increases twice. Subtract the logged positions at the beginning and end of each leg.':
+          'A position offset survives in each reading but cancels from a difference of two readings.',
+        b?`The carriage covers ${end} mm while the logger reports zero throughout. A frozen output loses the entire change and would report zero velocity.`:
+          `Each reading exceeds the reference by ${shift} mm. Each step still measures ${end/2} mm, so this fault shifts the origin while preserving the measured velocity.`,
+        {purpose:'model',figure:b?plot('Reference (mm)','Logged (mm)',[[0,0],[end/2,0],[end,0]],'Calibration positions reported at three carriage stops.'):undefined})
+    }
     const m=pick(20,24,32)
     return one(
       b?'Which change would reproduce the observed logger defect while leaving its time stamps alone?':
@@ -260,13 +277,13 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
   }, ({pick})=>{
     const a=pick(12,15,18), k=pick(2,3,4), target=pick(4,6,8), t=(a-target)/k
     return calc(
-      `A film grows to thickness h(t) = 5 + ${a}t − ${k/2}t² μm during deposition. The controller changes settings as soon as the growth rate falls to ${target} μm/s. When does it switch?`,
+      `During deposition the film thickness follows h(t) = (5 + ${a}t − ${k===2?'':k/2}t²) μm. The controller changes settings as soon as the growth rate falls to ${target} μm/s. When does it switch?`,
       's',t,[
         [a/k,'That is the instant growth stops. The control limit is a positive growth rate.','threshold'],
         [2*t,'That rate uses the whole interval from startup. The switch follows the slope at one instant.','mean-instant']],
       'The controller monitors the slope of the thickness history.',
       'The constant 5 μm is already present at startup. Differentiate the changing terms and set the result to the trigger value.',
-      `The growth rate is ${a} − ${k}t in μm/s. Solving ${a} − ${k}t = ${target} gives ${fmt(t)} s. Growth continues after the trigger if the settings stay unchanged.`,
+      `The growth rate is ${a} − ${k}t in μm/s. Solving ${a} − ${k}t = ${target} gives ${fmt(t)} s. The film is still growing when the controller acts.`,
       {label:'Trigger time',min:0,assumptions:'Time in seconds from startup. The fit describes the unchanged deposition settings until the trigger is reached.'})
   }),
   test1:({b,pick})=>{
@@ -283,7 +300,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
       {label:'Position estimate',...(b?{figure:table(['Current x (mm)','Tangent slope (mm/s)'],[[x,v]],'One motion control frame.')}:{})})
   },
   test2:({b,pick})=>{
-    const d=b?pick(3,4,2):pick(2,3,4), k=b?8:6
+    const d=b?pick(3,3.5,4.5):pick(2,2.5,4), k=b?8:6
     return calc(
       b?`A production camera needs a moment of rest. The fit is x(t) = at² + bt + c. Find the instant it reverses within the recorded 5 s.`:
         `A position command x(t) = 3t² − ${k*d}t + 60 mm runs for 5 s. Find the reversal time.`,
@@ -314,7 +331,7 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
     'The secant returns average velocity over its full time window.',
     'Widening the interval includes more of the slow approach and departure. Both can depress the reported peak while also reducing sensitivity to a single noisy count.',
     {purpose:'interpretation'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A brake test needs the instantaneous ${b?'acceleration':'velocity'} at a trigger time. The only available record is a smooth ${b?'velocity':'position'} curve. Which construction targets the requested value?`,
     'Fit the local slope around the trigger.',
     [['Integrate the full preceding trace.','An accumulated area has different units from the requested rate.','operation'],
@@ -323,7 +340,16 @@ const derivative=book(calculus+'3-1-defining-the-derivative',trace,{
     'Read the vertical-axis unit, then divide it by seconds.',
     'The slope of the tangent is the local time derivative.',
     `Find a local tangent to the ${b?'velocity':'position'} record at the trigger. Its slope estimates ${b?'acceleration':'velocity'} at that instant.`,
-    {purpose:'model'})
+    {purpose:'model'}), ()=>one(
+    'A stage can report position only at 1.9, 2.0 and 2.1 s. It moves smoothly with constant acceleration over the interval. Which estimate gives the exact signed velocity at 2.0 s in that model?',
+    'Subtract the two outer positions and divide by 0.2 s.',
+    [['Subtract the first position from the center position and divide by 0.1 s.','A backward difference includes only the earlier part. For constant acceleration it represents the midpoint of that earlier interval.','interval'],
+     ['Divide the position at 2.0 s by 2.0 s.','A coordinate depends on the chosen datum. Its ratio to elapsed time does not recover the local slope.','origin'],
+     ['Take the mean of the three position readings.','This preserves units of length. A velocity estimate needs a position change divided by time.','dimension']],
+    'Over this interval the velocity varies linearly with time.',
+    'For a linear velocity trace the mean over a symmetric interval equals the midpoint reading.',
+    'The displacement between 1.9 and 2.1 s divided by 0.2 s gives the mean velocity there. With constant acceleration that mean equals the instantaneous velocity at 2.0 s.',
+    {purpose:'model',assumptions:'Use exact positions and times in the same reference frame. The acceleration is constant and nonzero in this interval.'}))
 })
 
 
@@ -583,7 +609,7 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       {label:'Corner cut size',min:0,max:size/2,assumptions:'Negligible sheet thickness and fold radii. Cut size is the side of each removed square. The edges fold to 90°.'})
   }),
   test1:({b,pick})=>{
-    const v=pick(3,4,5), a=b?2:1
+    const v=pick(3,4.5,5), a=b?2:1
     const d=v*(6-a)
     return calc(
       b?'A trapezoidal speed command must fit in the intervals shown. Find the largest possible travel if both ramps are linear.':
@@ -597,7 +623,7 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
       {min:0,label:'Maximum travel',...(b?{figure:table(['Duration','Command'],[['2 s','From rest to peak'],['2 s','Hold peak'],['2 s','To rest'],['Speed cap',v+' m/s']],'Fixed six-second move.')}:{})})
   },
   test2:({b,pick})=>{
-    const best=pick(1,2,3)+(b?10:8)
+    const best=b?pick(11,12,13):pick(9,10,8)
     return one(
       b?`The controller caps a move at 15 J and 3 m/s. Trials lasting ${best-1} and ${best} s both peaked at 3 m/s and used 18 and 15 J respectively. At a peak of 2 m/s, the ${best+1} s trial used 12 J and the ${best+2} s trial used 11 J. Choose the shortest feasible trial.`:
         'The move must use at most 12 J and keep peak speed at or below 2 m/s. Select the shortest feasible row.',
@@ -626,7 +652,7 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
     'Only rows tied on the first objective advance to the second comparison.',
     'First keep the feasible rows with minimum energy. Within that set, choose the shortest cycle. This preserves the energy result while resolving the tie.',
     {purpose:'model'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A faster command cuts travel time by ${b?10:15}% while raising energy use by ${b?20:25}%. Both commands satisfy every hard constraint. Without an objective or preference, which is the better design?`,
     'Neither can be ranked above the other from these facts alone.',
     [['The faster command must win.','A battery-powered rig may place more value on energy than on a shorter take.','objective'],
@@ -634,7 +660,15 @@ const optimum=book(calculus+'4-7-applied-optimization-problems','Each exercise i
      ['Compare the two percentage changes and choose the larger.','A percent of energy and a percent of time need a common valuation before they can be combined.','dimension']],
     'Separate the hard limits from the ranking of feasible alternatives.',
     'One setting saves time and the other saves energy. Each gives up something the other preserves.',
-    'One command improves time at an energy cost. A decision requires a priority, a budget or a value for the tradeoff. Both remain viable on the stated evidence.')
+    'One command improves time at an energy cost. A decision requires a priority, a budget or a value for the tradeoff. Both remain viable on the stated evidence.'), ()=>one(
+    'A replacement move takes 8% less time and draws 5% less energy. Both moves meet every limit. Time and energy are the only objectives, and lower values of each are preferred. Which decision follows without assigning numerical weights?',
+    'Prefer the replacement on both objectives.',
+    [['Keep the original until the percentages match.','The two improvements can have different sizes. Both point in the same direction.','objective'],
+     ['Seek a tradeoff between lower time and higher energy.','Check the sign of the energy change. The replacement saves energy too.','sign'],
+     ['Add the percentages and claim a 13% cost reduction.','The measures have separate reference values. A total cost would require their financial weights.','dimension']],
+    'Mark the preferred direction for each measure before considering its size.',
+    'Both moves qualify, so compare their times and energies directly.',
+    'The replacement improves both criteria. Any positive weight on each would favor it, although the size of a combined benefit still depends on the weights.'))
 })
 
 export default {'02-01':rate,'02-02':derivative,'02-03':accumulation,'02-04':optimum} satisfies Chapter

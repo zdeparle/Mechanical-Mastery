@@ -10,19 +10,26 @@ import {mkdir} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
 import {chromium} from '@playwright/test'
 
-const allowed='https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
+const local=process.argv.includes('--local')
+const allowed=local?'http://127.0.0.1:5285':'https://mechanical-mastery-git-rebuild-785528-zachary-deparles-projects.vercel.app'
 const check=process.argv.includes('--account')
 const screenshots=process.env.MM_SHOTS
 const sha=process.env.MM_EXPECTED
-const io=createInterface({input:process.stdin,terminal:false})
-console.log('Waiting for preview access')
-const link=await new Promise(ok=>io.once('line',line=>ok(line.trim())))
-io.close()
-process.stdin.pause()
+async function access(){
+  if(local)return allowed
+  const io=createInterface({input:process.stdin,terminal:false})
+  console.log('Waiting for preview access')
+  const link=await new Promise(ok=>io.once('line',line=>ok(line.trim())))
+  io.close()
+  process.stdin.pause()
+  return link
+}
+const link=await access()
 if(new URL(link).origin!==allowed)throw Error('Unexpected preview address')
 const handle='preview_'+randomUUID().slice(0,16)
 const password=randomUUID()+randomUUID()
 const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+let server
 const accounts=[]
 const events=[]
 let stage='access',created=false,deleted=false
@@ -95,11 +102,12 @@ async function capture(p,slug){
   await p.screenshot({path:resolve(join(screenshots,slug+'.png'))})
 }
 try{
+  if(local)server=await (await import('vite')).preview({preview:{port:5285,host:'127.0.0.1',strictPort:true}})
   const a=await page()
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  if(!d.ok()||!v.counts||v.counts.lessons!==48||v.counts.families!==480||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
+  if(!d.ok()||!v.counts||v.counts.lessons!==48||v.counts.families!==480||v.counts.faults!==48||v.counts.coached!==48||v.counts.probes<240||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
   await capture(a,'log')
   stage='public routes'
@@ -130,13 +138,52 @@ try{
     await capture(a,'trial')
   }
   console.log('Verified the camera fix and the returning desk')
+  stage='fault investigation'
+  const learner=await page()
+  await learner.goto('/practice/fault?case=s06-03')
+  await btn(learner,'Read the second channel').click()
+  await btn(learner,'Test A').click()
+  await btn(learner,'Test B').click()
+  await learner.getByRole('checkbox').first().check()
+  await learner.evaluate(()=>window.scrollTo(0,0))
+  await capture(learner,'fault')
+  await btn(learner,'Check the evidence').click()
+  await learner.getByRole('heading',{name:'Case closed'}).waitFor()
+  await learner.reload()
+  await learner.getByRole('heading',{name:'Case closed'}).waitFor()
+  stage='ambiguous record'
+  await learner.goto('/practice/fault?case=s01-01')
+  await btn(learner,'Read the second channel').click()
+  await learner.getByRole('checkbox').first().check()
+  await learner.getByRole('checkbox').nth(1).check()
+  await btn(learner,'Check the evidence').click()
+  await learner.getByRole('combobox').selectOption('seconds')
+  await btn(learner,'Inspect the record').click()
+  await learner.getByRole('radio').first().check()
+  await btn(learner,'Confirm the cause').click()
+  await learner.getByRole('heading',{name:'Case closed'}).waitFor()
+  stage='follow-up after a missed moment'
+  await learner.goto('/quiz/04-01')
+  await btn(learner,'Show solution').click()
+  await btn(learner,'Next question').click()
+  await learner.getByLabel('Signed moment').fill('30 N m')
+  await btn(learner,'Check answer').click()
+  await learner.getByLabel('It shrinks to zero.',{exact:true}).check()
+  await btn(learner,'Compare my reasoning').click()
+  await learner.getByText(/force line passes through the socket/).waitFor()
+  await learner.getByText('Check a simulated reading',{exact:true}).click()
+  await learner.getByText('Check one step',{exact:true}).evaluate(h=>h.scrollIntoView({block:'center'}))
+  await capture(learner,'coach')
+  await learner.context().close()
+  accounts.splice(accounts.indexOf(learner),1)
+  console.log('Verified a saved fault, a tied diagnosis, the extra measurement and a calculated coach response')
   if(check){
     stage='script-free reading'
     await checkArticle()
     stage='private endpoint'
     const status=await api(a)
-    if(!status.ok||status.mode!=='private'||status.user||!status.private)throw Error('mode')
-    console.log('Guest gets private mode, no profile and no-store')
+    if(!status.ok||status.mode!==(local?'local':'private')||status.user||!status.private)throw Error('mode')
+    console.log('Guest gets',status.mode,'mode, no profile and no-store')
     stage='temporary registration'
     await identity(a,true)
     stage='saved test'
@@ -214,4 +261,5 @@ try{
   if(events.includes('page error'))process.exitCode=1
   console.log('Workspace responses',events.join(', '))
   await browser.close()
+  if(server)await server.close()
 }

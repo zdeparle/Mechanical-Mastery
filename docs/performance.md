@@ -1,25 +1,27 @@
 # Delivery, performance and capacity
 
-## Phone lab · 28 December 2026
+## Phone lab · 29 December 2026
 
 Run `npm run build` followed by `npm run profile:mobile`. The command starts a local preview, makes three cold Chromium visits per page and writes a local report in `.cache/mobile-lab.json`. Adjust `MM_SAMPLES` from 1 to 10 for repeated measurements. The simulated phone has a 390 × 844 CSS pixel viewport, 2× pixel ratio, touch input, 4× CPU slowdown, 150 ms latency, 1.6 Mb/s down and 750 kb/s up. Cache and service workers are disabled. The results below are medians from one local run.
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 448 ms | 1,688 ms | 0.052 | 48 ms | 447,467 |
-| Night shoot | 680 ms | 2,897 ms | 0.009 | 80 ms | 480,097 |
-| Motion lesson | 664 ms | 3,231 ms | 0.010 | 32 ms | 368,129 |
+| Public home | 452 ms | 1,716 ms | 0.052 | 40 ms | 451,980 |
+| Night shoot | 596 ms | 2,317 ms | 0.009 | 72 ms | 485,090 |
+| Motion lesson | 648 ms | 2,371 ms | 0.010 | 32 ms | 373,986 |
 
-The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. Prioritize faster access to the question even when the first text appears quickly.
+The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
+
+With the same first-frame method, moving the entry script and base stylesheet ahead of chapter preloads and raising script fetch priority changed the camera median from 2,550 to 2,317 ms and the motion median from 2,878 to 2,371 ms. The home median was effectively unchanged. One of the three pre-change motion runs had an 8.96 s main-thread stall. It is retained in the three-run sample. Short local tests cannot establish typical field behavior.
 
 ## Monthly scenarios
 
-Assume each learner makes ten cold page visits at the largest observed transfer above. This gives 4.80 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
+Assume each learner makes ten cold page visits at the largest observed transfer above. This gives 4.85 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
 
 | Monthly learners | Ten cold page visits each | Ten minutes of future video each | Combined estimate |
 | ---: | ---: | ---: | ---: |
-| 100 | 0.48 GB | 5.45 GB | 5.93 GB |
-| 1,000 | 4.80 GB | 54.54 GB | 59.34 GB |
+| 100 | 0.49 GB | 5.45 GB | 5.94 GB |
+| 1,000 | 4.85 GB | 54.54 GB | 59.39 GB |
 
 Use decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
 

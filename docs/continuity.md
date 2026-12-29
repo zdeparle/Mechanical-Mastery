@@ -10,6 +10,14 @@ Start in guest mode. The browser saves work immediately. Open **Settings → Exp
 4. On a shared computer, use **Sign out & clear** while connected. This syncs outstanding edits before removing the active browser copy. **Keep a local copy & leave** switches to guest mode and queues revocation if offline. Use it only on a trusted device. Sign back into the same account in this browser to recover the pending edits.
 5. **Remove this account** requires the password and explicit confirmation. It removes the private server document and this device’s account scope. Guest records, downloaded exports and other devices’ offline copies remain separate. Remove those copies on the corresponding devices.
 
+## Submitted work and saved readings
+
+The clock on a timed chapter test or cumulative exam runs while the learner visits another page. A background listener submits expired sheets when the app is active or returns to the foreground. If the browser was closed or the device was asleep, the next session uses the original deadline for the report. Study mode and untimed sheets have no deadline. These are self-administered checks.
+
+Placement reports store an optional unsure flag. A blank answer with low confidence is still blank. For older archives the matching saved question can supply the flag. Opening a solution on an unanswered item records that access separately. It does not alter the handed-in report. A correct answer marked as a guess counts in the test score and is excluded from independent evidence.
+
+A learner can explicitly save the settings and run position from a coach question. Its lab link opens at the recorded value and offers a return link to the original activity. The replay and the ordinary lab have different workspace keys. Weekly investigations and open samples also have separate records. Only a submitted graded question can add independent evidence.
+
 ## Local persistence and replay
 
 `src/core/vault.ts` uses the `entries` store in version 2 of IndexedDB `mechanical-mastery-v2`. Keys have a guest or opaque account prefix. The synchronous `mm2:journal:` write protects an in-flight edit. The matching journal entry is removed after commit. Reload replays newer journal values. Browser storage events and BroadcastChannel relay edits and identity changes to adjacent tabs. A storage warning calls for an export before closing the tab. A private browsing session may discard all local data.

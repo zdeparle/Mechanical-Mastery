@@ -1,7 +1,17 @@
 import { beam } from '../rail/model'
 import { eq, fmt, metric, round, select, source } from '../rigs/factory'
-import { range } from '../rigs/physics'
-import { bound, check, sample, table, validValues, type Case, type Report, type Values } from './types'
+import { range, transitionGap } from '../rigs/physics'
+import {
+  bound,
+  check,
+  sample,
+  table,
+  validValues,
+  type Case,
+  type Decision,
+  type Report,
+  type Values,
+} from './types'
 
 export const sections = [
   [20, 140],
@@ -42,8 +52,8 @@ function loadCase(section: number, payload: number, a: number) {
   const stress = (moment * (h / 2000)) / I / 1e6
   const ownSag = ((5 * w * L ** 4) / (384 * E * I)) * 1000,
     sag = center.sag + ownSag
-  const stressOk = stress <= 30,
-    sagOk = sag <= 2
+  const stressOk = transitionGap(stress, 30) <= 0,
+    sagOk = transitionGap(sag, 2) <= 0
   return {
     a,
     payload,
@@ -71,10 +81,84 @@ export function liftBounds(section: number, revised = false) {
   }))
 }
 
+/** More line pull adds the same point load at the trolley. The rail's own
+ * weight stays fixed. Each reserve is the signed line-force increment in N
+ * that takes the indicated channel exactly to its fictional cutoff.
+ */
+export function liftReserve(section: number, revised = false) {
+  const z = lift(section, revised)
+  const stressPerN = ((L / 4) * (sections[section][1] / 2000)) / z.I / 1e6
+  const sagPerN = (1000 * L ** 3) / (48 * E * z.I)
+  const stress = (30 - z.stress) / stressPerN
+  const sag = (2 - z.sag) / sagPerN
+  const high = liftBounds(section, revised)[2]
+  const extra = high.tension - z.tension
+  const reserve = Math.min(stress, sag)
+  return { stress, sag, governs: stress <= sag ? 'stress' : 'sag', reserve, extra, margin: reserve - extra }
+}
+
 const status = (r: ReturnType<typeof loadCase>) =>
-  r.feasible ? 'Within both limits' : !r.stressOk ? 'Stress over 30 MPa' : 'Sag over 2.00 mm'
+  !r.stressOk
+    ? 'Stress over 30 MPa'
+    : !r.sagOk
+      ? 'Sag over 2.00 mm'
+      : transitionGap(r.stress, 30) === 0
+        ? 'Stress at 30 MPa, exactly allowed'
+        : transitionGap(r.sag, 2) === 0
+          ? 'Sag at 2.00 mm, exactly allowed'
+          : 'Within both limits'
 export function ranking(revised = false) {
-  return sections.map((_, section) => ({ section, ...lift(section, revised) })).sort((a, b) => a.mass - b.mass)
+  return sections
+    .map((_, section) => ({ section, ...lift(section, revised) }))
+    .sort((a, b) => a.mass - b.mass)
+}
+function decision(
+  end: ReturnType<typeof lift>,
+  winner: ReturnType<typeof ranking>[number],
+  revised: boolean,
+  crossing: number,
+): Decision {
+  if (!end.sagOk)
+    return {
+      at: Math.min(1, crossing + 0.01),
+      title: 'The trolley drops out of alignment',
+      evidence: `At ${round(crossing, 4)} s the shot still meets the 2.00 mm limit. By the end it misses by ${round(end.sag - 2, 3)} mm. Peak stress still has ${round(30 - end.stress, 3)} MPa to spare.`,
+      investigate: `The rail’s own weight contributes ${round(end.ownSag, 3)} mm of sag. Compare the vertical depths of two cuts. Which one increases the second moment with less steel?`,
+      lesson: '06-03',
+    }
+  if (!end.stressOk)
+    return {
+      at: Math.min(1, crossing + 0.01),
+      title: 'The stress limit governs',
+      evidence: `Stress reaches 30 MPa at ${round(crossing, 4)} s and finishes ${round(end.stress - 30, 3)} MPa above the cutoff. The shot still has ${round(2 - end.sag, 3)} mm of sag allowance.`,
+      investigate:
+        'Compare the section modulus 2I/h with a wider cut. Extra depth raises I but also moves the extreme fiber farther from the neutral axis.',
+      lesson: '06-03',
+    }
+  if (end.mass > winner.mass) {
+    const comparison = winner.sag - end.sag
+    return {
+      at: 1,
+      title: 'Both limits pass with extra mass',
+      evidence: `Your cut adds ${round(end.mass - winner.mass, 2)} kg over the lightest passing choice. ${
+        comparison > 0
+          ? `It reduces sag by ${round(comparison, 3)} mm.`
+          : `It also sags ${round(-comparison, 3)} mm farther than that lighter choice.`
+      }`,
+      investigate:
+        'Which cut trades stress margin for mass? Keep your passing section as a baseline and try a lighter member with more vertical depth.',
+      lesson: '06-03',
+    }
+  }
+  return {
+    at: 1,
+    title: 'This is the lightest cut that clears the shot',
+    evidence: `At a trolley load of ${fmt(end.P)} N, stress has ${round(30 - end.stress, 3)} MPa of margin and the shot has ${round(2 - end.sag, 3)} mm of sag allowance left.`,
+    investigate: revised
+      ? 'Compare this cut at both accelerations. Which term disappears from the line tension when the prop enters at constant speed?'
+      : 'Inspect the high-load row of the sensitivity test. Which of the two limits would the crew reach first if line pull continued to rise?',
+    lesson: '03-01',
+  }
 }
 function experiment(input: Values, revised: boolean): Report {
   const { section } = validValues(controls, input),
@@ -86,13 +170,16 @@ function experiment(input: Values, revised: boolean): Report {
     [0, 'Start of take'],
     [1, 'Check design instant'],
   ]
+  let atLimit = 1
   if (initial.feasible && !end.feasible) {
     const [event, name] = end.stressOk
       ? ([crossing(2, initial.sag, end.sag), 'Sag reaches 2.00 mm'] as const)
       : ([crossing(30, initial.stress, end.stress), 'Stress reaches 30 MPa'] as const)
     events.splice(1, 0, [event, name], [Math.min(1, event + 0.01), 'Just past limit'])
+    atLimit = event
   }
   return {
+    decision: decision(end, winner, revised, atLimit),
     limits: [
       check('Bending stress', end.stressOk, `${round(end.stress, 3)} MPa against 30 MPa`),
       check('Midspan sag', end.sagOk, `${round(end.sag, 3)} mm against 2.00 mm`),
@@ -184,7 +271,15 @@ function experiment(input: Values, revised: boolean): Report {
       ),
       table(
         'If the load or acceleration varies',
-        ['Line pull', 'Prop (kg)', 'Acceleration (m/s²)', 'Tension (N)', 'Stress (MPa)', 'Sag (mm)', 'Result'],
+        [
+          'Line pull',
+          'Prop (kg)',
+          'Acceleration (m/s²)',
+          'Tension (N)',
+          'Stress (MPa)',
+          'Sag (mm)',
+          'Result',
+        ],
         liftBounds(section, revised).map((z) => [
           ['Lowest', 'Nominal', 'Highest'][z.side + 1],
           z.payload,
@@ -200,7 +295,7 @@ function experiment(input: Values, revised: boolean): Report {
     test: {
       question: revised
         ? 'Which change belongs in the load model once the prop rises at constant speed?'
-        : 'Which loads does a cut just beside the trolley have to account for?',
+        : 'Which downward loads act on the rail during the accelerating take?',
       options: revised
         ? [
             'Drop the prop load once speed is steady.',
@@ -223,7 +318,7 @@ function experiment(input: Values, revised: boolean): Report {
       calculation: `Lift power uses the moving line. Divide ${fmt(end.tension)} N × 1 m/s by 0.80 to get ${fmt(end.power)} W. The stationary trolley adds load to the rail without drawing lift power.`,
       defend: revised
         ? 'Which earlier rejection, if any, can you reverse? Defend your new cut with the changed load and the remaining margin.'
-        : 'Name the cut you would send to the shop. Compare it with the closest lighter rival and explain which limit matters.',
+        : 'Name the cut you would send to the shop. Compare it with the next lighter one, or with a heavier one if yours is lightest. Which limit matters?',
       criterion:
         'I named an alternative, quoted at least one numerical margin and explained why the changed load or geometry matters.',
     },
@@ -244,7 +339,7 @@ export function rover(revised = false): Case {
       ? 'The director has changed the shot. The prop enters already moving at a steady 1 m/s. Which rail would you order now?'
       : 'The set looks lunar. Gravity on the soundstage is 10 m/s² for this exercise. Which cut can carry the shot with the least steel?',
     given: [
-      'A stationary 50 kg trolley sits halfway along a 3 m simply supported rail. One ideal vertical line lifts the 150 kg prop. Drive efficiency is 80%.',
+      'A stationary 50 kg trolley sits halfway along a 3 m simply supported rail. One ideal vertical line lifts the 150 kg prop. Drive efficiency is 80%. Use g = 10 m/s².',
       revised
         ? 'The entire one-second take has zero acceleration. The prop rises at 1 m/s.'
         : 'Starting from rest, upward acceleration rises linearly from 0 to 2 m/s² in 1 second. The prop reaches 1 m/s at that instant.',
@@ -266,9 +361,9 @@ export function rover(revised = false): Case {
       eq`\delta_{\max}=\frac{PL^3}{48EI}+\frac{5wL^4}{384EI}`,
     ],
     theory: [
-      'The prop mass mₚ sets line tension T. The trolley mass mₜ stays at the same height. Pulling up is positive for prop motion. Take P and w as positive downward loads and each R as an upward reaction.',
+      'The prop mass mₚ sets line tension T. The trolley mass mₜ stays at the same height. Pulling up is positive for prop motion. Take P and w as positive downward loads and each R as an upward reaction. For input power in watts, use line speed v in m/s, tension in newtons and efficiency η as a fraction.',
       'Convert width b and vertical height h to metres. Multiply density ρ by the section area and length L for rail mass. Use E in Pa, I in m⁴ and distances in metres before converting stress to MPa and sag to mm.',
-      'By symmetry the moment and sag peak at midspan. Small elastic deflections let us add the point-load and distributed-load solutions. Each term increases with its own load, so the final frame governs.',
+      'By symmetry the moment and sag peak at midspan. Small elastic deflections let us add the point-load and distributed-load solutions. The final frame has the largest line pull during acceleration. At constant speed the load stays the same throughout the take.',
     ],
     exceptions: [
       'These fictional acceptance limits cannot rate lifting equipment. A real design needs the actual load history, rope dynamics, proof and safety requirements, connection checks and a qualified review.',

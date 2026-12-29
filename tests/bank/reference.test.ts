@@ -318,8 +318,8 @@ test('each allowed design setting agrees with an independent limit calculation',
     }
     if(slot==='test2') a.ok(fine[0].every(x=>!fine[1].includes(x)),skill+' A/B ranges overlap')
   }
-  a.equal(seen.size,26)
-  a.equal(settings,592)
+  a.equal(seen.size,30)
+  a.equal(settings,728)
 })
 
 test('saved rail drawings without a width limit keep their original scoring rule',async()=>{

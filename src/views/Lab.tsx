@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {ArrowRight,Copy,Play,Save} from 'lucide-react'
-import {Link,useRoute,shortDate,readable} from '../core/route'
+import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
 import {surfaceFor} from '../core/surfaces'
 import {useSaved,uid,useVault,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
@@ -50,6 +50,8 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const title=r.title,id=r.id,c=chapterFor(id)
   const db=useVault()
   const runs=db.list<SavedRun>('run:').filter(row=>row.value?.skill===id)
+  const stored=runs.find(row=>row.value?.id===surface.replay)?.value
+  const reading=surface.source==='replay'&&query.get('at')==='reading'&&stored
   const [name,setName]=useState(''),[alert,say]=useState('')
   const open=(run:SavedRun,replay=false)=>{
     b.apply(run.values,replay?0:typeof run.time==='number'?run.time:1)
@@ -58,10 +60,9 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   }
   useEffect(()=>{
     see(id,'investigated')
-    const stored=runs.find(row=>row.value?.id===surface.replay)?.value
     if(surface.source==='replay'&&!stored)say('This saved run isn’t on this desk. Check your account or try a preset.')
     if(db.entry(surface.key))return
-    if(stored&&surface.source==='replay')open(stored,!b.playback.reduced)
+    if(stored&&surface.source==='replay')open(stored,!reading&&!b.playback.reduced)
     if(surface.source==='rail'){
       const x=db.get<{edge:boolean,flip:boolean,position:number,mag:number}>('rail-v2')
       if(x)b.apply({edge:+x.edge,flip:+x.flip,position:x.position,magnification:x.mag})
@@ -78,6 +79,13 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
     <header className="rig-head stack-tight"><Tag>{c.machine} / {id.replace('-','.')} {challenge?' / Design review':''}</Tag><h1>{challenge?r.challenge?.title:title}</h1><p className="lead">{challenge?changed?r.challenge?.twist:r.challenge?.brief:r.question}</p></header>
     {surface.source==='lesson'&&<p className="inkline">You’re editing the lesson experiment. Your free-play setup stays separate.</p>}
     {surface.source==='rail'&&<p className="inkline">This is a copy of the shot. The camera lesson keeps the original take.</p>}
+    {reading&&<div className="inkline stack-tight">
+      <p>{reading.title} · Your free-play settings stay separate.</p>
+      <div className="actions">
+        <button className="link" onClick={()=>open(reading)}>Restore the recorded reading</button>
+        {safeRoute(reading.route)&&<Link href={reading.route}>Return to the question</Link>}
+      </div>
+    </div>}
     <div className="bench-layout">
       <div className="flow">
         <Instrument b={b}/>

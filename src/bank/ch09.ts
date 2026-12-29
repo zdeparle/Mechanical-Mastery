@@ -1,7 +1,7 @@
 
 import { ideal, gasConstant } from '../rigs/physics'
 import { carnot, entropyGain, linearWork, stored } from './relations'
-import { book, twoApplications, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, fmt, many, match, one, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-2/pages/'
@@ -108,6 +108,27 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       {label:'Insert mass gain',min:0,assumptions:'No leaks or reactions. Initially the wall and insert hold none of the tracked vapor. All final liquid outside the insert is on the wall.'})
   }),
   test1:({b,pick})=>{
+    if(pick(false,true)) {
+      const cells=pick(2,3,4)
+      if(b)return many(
+        'A partition divides a uniform gas into equal portions without changing the local state. Select the properties whose sample values agree with the original whole-tank values.',
+        ['Mass per unit volume','Volume per unit mass','Temperature'],
+        [['Number of molecules','Each smaller region contains only its share of the original gas molecules.','extensive'],
+         ['Total occupied volume','One region occupies a fraction of the original space. A per-mass ratio can remain fixed while that total changes.','extensive']],
+        'Compare one of the new samples with the original gas as a whole.',
+        'Mass and occupied volume fall by the same factor. Divide one by the other in both orders.',
+        `One portion has ${fmt(100/cells)}% of the original mass and the same percentage of the original volume. Both ratios are unchanged, and each region retains the initial temperature.`,
+        {purpose:'interpretation',figure:table(['Original mass','Original volume','Equal regions','Temperature'],[[cells*4+' kg',cells*2+' m³',cells,'295 K']],'Uniform gas divided into equal volumes without disturbance.')})
+      return many(
+        `A uniform gas fills a tank. Thin partitions isolate ${cells} equally sized samples without disturbing the gas. Which quantities for one sample fall to 1/${cells} of the original whole-tank values?`,
+        ['Sample mass','Occupied volume','Number of molecules'],
+        [['Pressure','Each region has the same number of molecules per unit volume and the same local state as before.','intensive'],
+         ['Density','The regional mass and volume shrink in the same proportion. Divide the two to check density.','intensive']],
+        'Look for quantities that can be counted or added over the separate regions.',
+        'The original amount is shared equally among the regions. Local pressure and mass per unit volume remain uniform.',
+        `The ${cells} portions contain equal shares of the molecules. Each has 1/${cells} of the mass and occupies 1/${cells} of the volume. Both pressure and density retain their original values.`,
+        {purpose:'interpretation'})
+    }
     const n=pick(2,3,4)
     if(b) return many(
       `A manifold connects the identical chambers in the record. Which quantities for the combined gas equal ${n} times the corresponding value in one chamber?`,
@@ -130,6 +151,29 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
       {purpose:'interpretation'})
   },
   test2:({b,pick})=>{
+    if(pick(false,true)) {
+      const T=pick(295,310,320)
+      if(b)return one(
+        'Two calibrated probes monitor opposite ends of a gas cell. A technician proposes a single equilibrium temperature because neither channel changed between samples. What should the reviewer conclude?',
+        'The temperature difference between positions persists at both recorded times.',
+        [['Both times support a single uniform temperature.','Compare the two ends of the cell within each row. Repeating a pair does not establish that the pair agrees.','equilibrium'],
+         ['The gas warms by 20 K during the interval.','The two columns mark locations. Follow the same column to measure a change over time.','axis'],
+         ['Use the cooler probe as the temperature of the entire cell.','The hotter side has a calibrated reading too. A single endpoint cannot describe both locations.','reference']],
+        'Read across one time stamp and then down each channel.',
+        'Equal successive readings at one location can coexist with unequal temperatures across the cell.',
+        `The west end reads ${T} K twice and the east end reads ${T+20} K twice. The 20 K difference is spatial. These records contradict a single equilibrium temperature.`,
+        {purpose:'model',figure:table(['Time (s)','West (K)','East (K)'],[[0,T,T+20],[8,T,T+20]],'Simultaneous end measurements repeated eight seconds apart.')})
+      return one(
+        `Two calibrated probes in a closed gas cell each read ${T} K at startup and again after 8 s. Which statement stays within the evidence?`,
+        'Both probes agree at the two sample times. Other places and times are untested.',
+        [['The entire gas remained in thermal equilibrium throughout the interval.','A gradient between the probes or a transient between samples would escape these four observations.','equilibrium'],
+         ['The observations rule out heat exchange with the walls.','Temperature readings alone do not measure heat transfer. Several transfers could produce zero net change.','boundary'],
+         ['The readings determine the absolute gas pressure at startup.','A pressure estimate needs more information, such as the amount of gas, the volume and an applicable equation of state.','reference']],
+        'Identify the places and times sampled before judging the whole cell.',
+        'A shared reading at two positions is consistent with uniformity. Ask what is known between those positions and samples.',
+        `Both probes report ${T} K at 0 and 8 s. The record supports agreement at those points. A claim covering the whole chamber would need wider spatial or temporal evidence.`,
+        {purpose:'model'})
+    }
     const high=pick(330,320,345)
     if(b) return one(
       'Two calibrated gas probes report the temperatures in opposite ends of a sealed chamber. A technician wants one steady temperature for this entire interval. Which entry is supported?',
@@ -166,7 +210,7 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
     'The line stores 30 − 24 = 6 g. Include that amount only if the line lies inside the chosen boundary.',
     'The line and B together gain everything A loses. The two receivers alone lose 6 g between them. The mass of the complete sealed rig remains constant.',
     {assumptions:'No external leakage. Gas can accumulate in the line. An increase of mass inside a chosen boundary is positive.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A battery outside an insulated, rigid ${b?'test vessel':'calibration bomb'} supplies a heater wire in the gas inside. The system includes both gas and wire. Which interaction brings energy across its boundary?`,
     'Electrical work through the power leads',
     [['Heat from the wire into the gas','That interaction occurs between two parts already inside the chosen system.','boundary'],
@@ -174,7 +218,16 @@ const states=book(base+'3-1-thermodynamic-systems','Identify what is inside the 
      ['No interaction because the vessel is insulated','Insulation restricts heat transfer. An electrical connection still crosses the wall.','heat']],
     'Draw a single loop around the gas and wire together.',
     'The only identified connection to the outside is the powered pair of leads.',
-    'Electrical energy crosses through the leads as work. The wire then transfers energy to the gas inside the boundary. For the gas alone, heat from the wire would cross the chosen boundary.'),
+    'Electrical energy crosses through the leads as work. The wire then transfers energy to the gas inside the boundary. For the gas alone, heat from the wire would cross the chosen boundary.'), ()=>one(
+    'An insulated rigid vessel contains a battery, resistor and gas. A switch entirely inside the vessel closes. For the boundary enclosing all three components, which energy transfer crosses the vessel wall during discharge?',
+    'None under the stated conditions.',
+    [['Electrical work from the battery to the resistor.','The electrical connection lies inside the selected boundary. This energy stays inside the vessel.','boundary'],
+     ['Heat from the resistor to the gas.','Both receiver and source of that heat are in the chosen system. The wall itself is insulated.','heat'],
+     ['Expansion work as the gas pressure rises.','A rising pressure cannot move this rigid outer wall. The boundary displacement is zero.','work']],
+    'Trace the outer wall and look for a crossing by a wire, shaft, moving face or heat path.',
+    'The battery can lose stored energy while the rest of the system gains it. The total includes all three components.',
+    'The insulated rigid wall and internal circuit admit no energy transfer across the outer boundary. Energy is redistributed inside as the battery discharges.',
+    {assumptions:'The vessel is sealed and stationary with insulated rigid walls. There are no wired connections through the wall, shafts or other external energy paths.'})),
 })
 
 
@@ -319,7 +372,7 @@ const gas=book(gasRef,gasRule,{
     'Hold nR fixed in p = nRT/V.',
     'Use p₂/p₁ = (T₂/T₁)/(V₂/V₁).',
     'Heating alone doubles pressure. Expansion alone halves it. Doubling both gives a factor of 2/2, leaving pressure unchanged.')),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A partition inside a rigid ${b?'chamber':'tank'} ruptures. Gas rushes into a vacuum and then settles. Which model can relate the two uniform endpoint states without inventing a pressure for the moving front?`,
     'Apply pV = nRT at each equilibrium endpoint and use a separate energy balance.',
     [['Assume the gas pressure stays uniform at every instant and integrate a reversible expansion curve.','Rapid flow into vacuum does not pass through a sequence of uniform equilibrium states.','equilibrium'],
@@ -328,7 +381,16 @@ const gas=book(gasRef,gasRule,{
     'Distinguish the initial and final equilibria from the rapid flow between them.',
     'Use the gas law where one temperature and one pressure represent the sample. Use energy conservation to connect states.',
     'The ideal gas law applies at the two uniform endpoints. An energy balance accounts for transfers during the expansion. A reversible pressure path would supply unsupported intermediate states.',
-    {purpose:'model',source:processes}),
+    {purpose:'model',source:processes}), ()=>one(
+    'A sealed gas cylinder is heated under a freely moving piston of fixed weight. The outside pressure stays constant and the piston moves slowly without friction. Which model describes the equilibrium states during the stroke?',
+    'A constant gas pressure fixed by force balance on the piston.',
+    [['A fixed gas volume because no molecules leave.','Sealing fixes the amount. The moving piston changes the enclosed volume.','mass-volume'],
+     ['A gas pressure fixed at the outside pressure alone.','The gas must also support the piston weight. Divide that extra force by the piston area.','force'],
+     ['A fixed temperature because the stroke is slow.','Slow motion supports mechanical equilibrium. It supplies no thermal condition that fixes the temperature.','rate']],
+    'Isolate the piston before choosing the relation between pressure, volume and temperature.',
+    'The upward force from the gas balances atmospheric force plus weight. Both opposing forces and piston area are fixed.',
+    'Gas pressure equals outside pressure plus W/A at each equilibrium position. The ideal gas relation then gives volume proportional to absolute temperature for this fixed amount.',
+    {purpose:'model'})),
 })
 
 
@@ -467,7 +529,7 @@ const balance=book(base+'3-3-first-law-of-thermodynamics',convention,{
     'Subtract Qₐ − Wₐ = Qᵦ − Wᵦ to relate the changes in each transfer.',
     `The extra ${b?80:60} J of work on B would reduce stored energy unless ${b?80:60} J of additional heat entered. Both changes cancel in Q − W.`),
   exam:({pick})=>{
-    const Q=pick(3.6,4.5,5.4), U=pick(2.4,3.3,3.6), A=pick(.02,.025,.03), s=pick(300,200,250)
+    const Q=pick(3.6,4.5,5.4), U=pick(2.4,3.45,3.6), A=pick(.02,.025,.03), s=pick(300,200,250)
     const p=1000*(Q-U)/(A*s)
     return calc(
       `Gas in a closed cylinder absorbs ${Q} kJ and gains ${U} kJ of internal energy. Its only work drives a piston of area ${A} m² outward by ${s} mm against a constant total resisting pressure. Find that pressure.`,
@@ -623,7 +685,7 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       `The gas gains ${n} × 8.31446 × ln(${r}) ≈ ${fmt(n*gasConstant*Math.log(r))} J/K. In the actual insulated expansion this increase comes from entropy generation.`,
       {label:'Gas entropy change',min:0,assumptions:'Ideal gas inside an isolated cell. The initial and final equilibrium states share one temperature. Neglect the partition’s energy.'})
   },
-  exam:({pick})=>{
+  exam:examRetake(({pick})=>{
     const Qin=pick(1000,1200,1500), W=.6*Qin, exhaust=.4*Qin
     return one(
       'A supplier claims these cycle readings for an engine with only two reservoirs. Which verdict follows from the figures?',
@@ -635,7 +697,19 @@ const engine=book(base+'4-6-entropy','Reservoir temperatures are uniform, consta
       'The reversible efficiency between 600 K and 300 K is 50%. Compare that with the listed work divided by the heat input.',
       `${W} + ${exhaust} = ${Qin} J, so the energy entries agree. The claimed output is 60% of input, above the reversible 50%. Reservoir entropy would change by ${fmt(exhaust/300-Qin/600)} J/K.`,
       {purpose:'interpretation',figure:table(['Source (600 K)','Work out','Sink (300 K)'],[[Qin+' J supplied',W+' J',exhaust+' J rejected']],'Claimed energy transfers in a complete cycle.')})
-  },
+  }, ({pick})=>{
+    const scale=pick(1,2,3)
+    return one(
+      'The table records one cycle of a two-reservoir heat engine. Which conclusion follows from the reported transfers?',
+      'The readings fit an irreversible cycle.',
+      [['Energy disappears during the reported cycle.','Add the useful work and rejected heat. Their sum matches the heat supplied.','energy'],
+       ['It is reversible because the energy balance closes.','Energy balance also holds for an irreversible cycle. Compare the reservoir entropy changes.','reversibility'],
+       ['The claimed efficiency exceeds the reversible limit.','The reservoirs permit up to 50% conversion in a reversible engine. Compare this with work divided by heat input.','limit']],
+      'Check the first law with all three energy readings, then examine the two temperatures.',
+      'The working fluid returns to its initial entropy. Sum the heat gained by each reservoir divided by that reservoir’s temperature.',
+      `The energy balance gives ${600*scale} = ${240*scale} + ${360*scale} J. The reservoirs change by −${scale} and +${fmt(1.2*scale)} J/K. Their positive sum permits an irreversible engine.`,
+      {purpose:'interpretation',figure:table(['Record','Value'],[['Hot reservoir','600 K'],['Cold reservoir','300 K'],['Heat supplied',600*scale+' J'],['Heat rejected',360*scale+' J'],['Work out',240*scale+' J']],'Reservoir temperatures and cycle energy readings.')})
+  }),
 })
 
 export default {'09-01':states,'09-02':gas,'09-03':balance,'09-04':engine} satisfies Chapter

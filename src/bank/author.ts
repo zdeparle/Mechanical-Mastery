@@ -2,7 +2,7 @@ import type { Answer, Base, Choice, Control, Field, Figure, Form, Item, Slot } f
 
 type Body<T> = T extends Base ? Omit<T, keyof Base> : never
 type Content = Pick<Base, 'stem'|'hints'|'solution'|'errors'|'key'>
-type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'|'version'>>
+type Settings = Partial<Pick<Base, 'assumptions'|'source'|'tools'|'difficulty'|'purpose'|'application'|'seconds'|'figure'|'version'|'setup'>>
 type Draft = Content & Body<Item> & Settings
 type Distractor<T> = [response: T, clue: string, pattern?: string]
 type Numeric = Settings & Partial<Field> & { also?: number[] }
@@ -41,8 +41,16 @@ export function book(source: string, assumptions: string, families: Book['famili
  * original branch keeps its own signed/directional data variants. */
 export function twoApplications(first: Family, next: Family): Family {
   return context=> context.b
-    ? {...next(context),version:2}
+    ? {...next(context),version:2,setup:'alternate'}
     : first({...context,b:context.pick(false,true)})
+}
+/** The cumulative forms draw complementary skills. Keep both original forms
+ * on seed zero. On the next delivery keep the purpose, change the decision,
+ * then return to the first setup with the other original conditions. */
+export function examRetake(first:Family, next:Family):Family {
+  return context=>context.pick(false,true)
+    ? {...next(context),version:2,setup:'alternate'}
+    : first({...context,b:context.pick(context.b,context.b,!context.b,!context.b)})
 }
 export function fmt(n: number, digits=5) {
   if (!Number.isFinite(n)) throw new RangeError('Non-finite answer')
@@ -71,6 +79,7 @@ export function many(stem: string, right: string[], wrong: Distractor<string>[],
     hints:[h1,h2],solution,...options}
 }
 type Arrow = [label:string, dx:number, dy:number]
+type RequiredArrow = [...Arrow, omission:string]
 function describeDirection(dx:number,dy:number) {
   const horizontal=dx>0?'right':'left'
   if(!dy)return horizontal
@@ -78,9 +87,10 @@ function describeDirection(dx:number,dy:number) {
   const angle=Math.atan2(Math.abs(dy),Math.abs(dx))*180/Math.PI
   return fmt(angle)+'° '+(dy>0?'above':'below')+' the '+horizontal+'ward horizontal'
 }
-export function fbd(stem: string, body: string, right: Arrow[], wrong: Distractor<Arrow>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
+export function fbd(stem: string, body: string, right: RequiredArrow[], wrong: Distractor<Arrow>[], h1: string, h2: string, solution: string, options: Settings={}): Draft {
   const vectors = [...right,...wrong.map(w=>w[0])]
   return {kind:'fbd',body,stem,key:right.map((_,i)=>String(i)),
+    omissions:Object.fromEntries(right.map((arrow,i)=>[String(i),arrow[3]])),
     choices:vectors.map(([name,dx,dy],i)=>({label:name+' ('+describeDirection(dx,dy)+')',dx,dy,id:String(i)})),
     errors:wrong.map(([,clue,pattern],i)=>({answer:[String(right.length+i)],clue,pattern})),
     hints:[h1,h2],solution,purpose:'model',...options}
@@ -152,6 +162,9 @@ function arrange(draft: Draft, seed: number, id: string, form: Form) {
   })
   const remap = (answer: Answer) => Array.isArray(answer) ? answer.map(s=>map.get(s)!) : map.get(answer)!
   draft.key = remap(draft.key)
+  if(draft.kind==='fbd'&&draft.omissions) {
+    draft.omissions=Object.fromEntries(Object.entries(draft.omissions).map(([id,clue])=>[map.get(id)!,clue]))
+  }
   for (const err of draft.errors) err.answer=remap(err.answer)
 }
 
@@ -172,6 +185,7 @@ export function buildItem(chapter: Chapter, skill: string, slot: Slot, seed=0, f
   const seconds = draft.kind==='design' || draft.kind==='sketch' ? 150 : draft.kind==='number' || draft.kind==='vector' ? 90 : 45
   return {
     id,skill,slot,version:1,seed,form,source:book.source,assumptions:book.assumptions,tools:['Scratch paper','Scientific calculator'],
+    setup:chapterTest?(draft.figure?'data':'prose'):'primary',
     prerequisites,difficulty,purpose:'concept',application,seconds,...draft,
   }
 }

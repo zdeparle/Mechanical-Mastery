@@ -10,7 +10,9 @@ import {startSheet,unfinished,expireAll} from '../core/cards'
 import {mixPlan,recallPlan,quizPlan,placementPlan,examPlan,chapterPlan,testMode,score} from '../core/sheets'
 import type {Plan,Sheet} from '../core/sheets'
 import {Action,Back,Tag,Loader,Fold} from '../ui/base'
-import {Select} from '../ui/controls'
+import {Select,useAsync} from '../ui/controls'
+import {probeFor} from '../course/coach'
+import {RepairProbe} from './Coach'
 import type {Form} from '../bank'
 import {Session} from './Session'
 import './practice.css'
@@ -126,7 +128,10 @@ function Hub(){
             {due.slice(0,3).map(e=><Link key={e.skill} className="ruled-row" href={'/review/'+e.skill}><span>{titleFor(e.skill)}<small>{e.repair?'Recheck a recent miss':e.needsApplication?'Try a less familiar application':'Return to a previous idea'}</small></span><ArrowRight size={18}/></Link>)}
           </div></>:<p>Nothing due today. Reviews begin after you solve two kinds of problem independently, including an application.</p>}
           <Link href="/mistakes">Open your mistake notebook</Link>
-          <Fold title="This week’s mystery fault">{eligible?<><p>Find an error drawn from a skill you’ve used independently. Look for which quantity breaks the model.</p><Start plan={{...mixPlan(book,5,[],0,true),origin:'/practice?week='+Math.floor(Date.now()/604800000)}} label="Inspect the fault"/></>:<p>Your first independent skill supplies the first fault. You can practice any topic now.</p>}</Fold>
+          <Fold title="This week’s mystery fault">
+            <p>{eligible?'One machine setting changed. Test three explanations against its recorder log. You may need an extra measurement.':'Try a camera investigation. Once you’ve demonstrated a skill independently, you’ll get a weekly fault drawn from your own work.'}</p>
+            <Action href={eligible?'/practice/fault':'/practice/fault?case=s06-03'}>{eligible?'Inspect the fault':'Try the camera case'}</Action>
+          </Fold>
         </section>
       </div>
       <aside className="flow">
@@ -146,12 +151,17 @@ function Repair({id}:{id:string}){
   const target=query.get('back')
   const returnTo=safeRoute(target)&&target.startsWith('/session/')?target:''
   const previous=skillFor(id)?.prerequisites??[]
-  const foundation=previous.find(p=>!book[p].independent)??previous.at(-1)
+  const missed=e.repair
+  const {value:probe}=useAsync(missed?.id??'none',()=>missed?probeFor(missed):Promise.resolve(null))
+  const suggested=probe?.prerequisite
+  const foundation=suggested&&previous.includes(suggested.skill)?suggested.skill:
+    previous.find(p=>!book[p].independent)??previous.at(-1)
   return <div className="page narrow flow">
     <Tag>Coach / {id.replace('-','.')}</Tag><h1>{titleFor(id)}</h1>
     {e.repair&&<section className="stack"><p>{e.repair.item.stem}</p><p className="inkline">{e.repair.grade.feedback}</p></section>}
-    {foundation&&<div className="stack"><h3>Check the groundwork</h3>
-      <p>One possible sticking point is {titleFor(foundation).toLowerCase()}. Try a short probe to see whether it needs attention.</p>
+    {missed&&<RepairProbe attempt={missed}/>}
+    {foundation&&<div className="stack"><h2>Check the groundwork</h2>
+      <p>{suggested?.skill===foundation?suggested.reason:'A quick check of '+titleFor(foundation).toLowerCase()+' can help you decide which step to revisit.'}</p>
       <Start plan={{kind:'repair',title:'Check the groundwork',form:'A',timed:false,minutes:2,items:[{skill:foundation,slot:'concept'}],returnTo:'/repair/'+id+(returnTo?'?back='+encodeURIComponent(returnTo):'')}} label="Try a prerequisite problem"/>
       <Link href={'/lesson/'+foundation+'?step=explain'}>Review {titleFor(foundation)}</Link>
     </div>}

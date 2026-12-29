@@ -3,7 +3,9 @@ import {strict as assert} from 'node:assert'
 import katex from 'katex'
 import {chapters,skills,courseVersion} from '../src/course/catalog'
 import {getLesson} from '../src/course/book'
-import {getItem,grade,slots,parseQuantity} from '../src/bank'
+import {guideFor as coachFor,trialReading} from '../src/course/coach'
+import {investigation} from '../src/core/fault'
+import {getItem,grade,slots,parseQuantity,setupId,setupIds} from '../src/bank'
 import {chapterPlan,examPlan,assemble} from '../src/core/sheets'
 import type {Manuscript,FilmManifest} from '../media/types'
 
@@ -21,12 +23,13 @@ function visit(id:string){
   active.delete(id);complete.add(id)
 }
 const counts={chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
+  faults:0,ambiguous:0,probes:0,coached:0,setups:0,
   terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
 assert.equal(skills.length,48)
 skills.forEach(s=>visit(s.id))
-const ids=new Set<string>()
+const ids=new Set<string>(),settings=new Set<string>(),probes=new Set<string>()
 const stems=new Map<string,string>()
 const similar=new Set<string>()
 const inventory=await read<FilmManifest>('public/films/manifest.json')
@@ -49,6 +52,30 @@ for(const s of skills){
     assert(output.description&&output.feedback&&output.metrics.length&&output.metrics.every(m=>Number.isFinite(m.value)),s.id+' has invalid readings')
     for(const plot of output.plots)for(const row of plot.series)assert(row.points.length&&row.points.flat().every(Number.isFinite),s.id+' has invalid samples')
   }
+  const coach=await coachFor(s.id)
+  assert(coach&&coach.skill===s.id&&coach.probes.length>=4)
+  for(const p of coach.probes){
+    assert(!probes.has(p.id)&&p.question&&p.explanation&&p.next)
+    probes.add(p.id)
+    if(p.prerequisite)assert(s.prerequisites.includes(p.prerequisite.skill))
+    const {reading}=trialReading(r,p)
+    assert(Math.abs(reading.value-p.trial.expected)<1e-9*Math.max(1,Math.abs(p.trial.expected)),p.id+' coach trial failed')
+  }
+  assert(slots.every(slot=>coach.probes.some(p=>p.topic===coach.topics[slot])))
+  counts.coached++
+  let ambiguous=false
+  for(const j of [0,1,2]){
+    const log=investigation(r,j)
+    assert(log.title&&log.brief&&log.why)
+    assert.notDeepEqual(log.reference.map(x=>x.text),log.target.output.map(x=>x.text))
+    assert.equal(log.checked(log.possible.map(p=>p.i)),'')
+    if(log.possible.length>1){
+      assert(r.controls.some(c=>log.separates(c.key)),s.id+' missing a discriminating test')
+      ambiguous=true
+    }
+  }
+  counts.faults++
+  if(ambiguous)counts.ambiguous++
   counts.models++
   if(r.presentation!=='readings')counts.illustrated++
   if(r.challenge){
@@ -73,6 +100,7 @@ for(const s of skills){
       assert.equal(item.skill,s.id)
       assert(l.families.includes(item.id))
       ids.add(item.id)
+      settings.add(setupId(item))
       assert(item.solution&&item.hints.length===2&&item.source&&item.assumptions&&item.errors.length&&item.tools.length,item.id+' missing feedback or provenance')
       for(const p of item.prerequisites)assert(graph.has(p))
       assert(grade(item,item.key).correct,item.id+' key failed')
@@ -88,6 +116,11 @@ for(const s of skills){
   }
 }
 counts.families=ids.size
+counts.probes=probes.size
+counts.setups=settings.size
+assert.equal(counts.faults,skills.length)
+assert.equal(counts.coached,skills.length)
+for(const s of skills)for(const slot of slots)for(const key of setupIds(s.id,slot))assert(settings.has(key),'Missing setup '+key)
 assert.equal(counts.families,480);assert.equal(counts.challenges,12)
 assert(!similar.size,'Repeated stems between families · '+[...similar].join(', '))
 for(const form of forms){
@@ -116,7 +149,7 @@ for(const project of ['rover','ghost','cooling']){
   try{await access('src/projects/'+project+'.ts');await access('src/projects/index.tsx');counts.projects++}
   catch{if(strict)throw Error('Missing project '+project)}
 }
-const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked data and sample answer keys. No claim of human review.'}
+const report={courseVersion,counts,duplicateStems:[...similar],verified:'Checked course data, experiment outputs, diagnostic comparisons and sample answer keys. Human review is recorded separately.'}
 await mkdir('.cache',{recursive:true});await writeFile('.cache/inventory.json',JSON.stringify(report,null,2))
 console.log(JSON.stringify(report,null,2))
 if(strict)assert.equal(counts.films,48,'A release needs 48 verified film editions. Continue using the preview branch.')

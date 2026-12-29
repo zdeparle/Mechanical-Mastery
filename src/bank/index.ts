@@ -29,4 +29,4 @@ export async function getItem(skill: string, slot: Slot, seed=0, form: Form='A')
   const chapter=(await loader()).default
   return buildItem(chapter,skill,slot,seed,form,prerequisites(skill))
 }
-export { scenarioId } from './scenario'
+export { scenarioId, setupId, setupIds, setupLabel } from './scenario'

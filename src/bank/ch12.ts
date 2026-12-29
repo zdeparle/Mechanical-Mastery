@@ -1,6 +1,6 @@
 
 import { fitLimits } from '../rigs/physics'
-import { book, twoApplications, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const fitsRef='https://www.tce.edu/sites/default/files/PDF/Mech-Assembly-Engineering.pdf#page=24'
@@ -105,6 +105,30 @@ const fits=book(fitsRef,fitRule,{
       {label:'Pin diameter',min:0,...toHalfMicron,assumptions:'Rigid circular profiles in a common transverse view. Plates stay fixed, the pin can translate, and tangency counts as a geometric fit. No chamfers, tilt or deformation.'})
   }),
   test1:({b,pick})=>{
+    if(pick(false,true)) {
+      const increment=pick(5,10,15)
+      if(b)return one(
+        'A drawing uses one basic diameter for the bore and shaft. The inspection card lists diameter deviations. Which clearance statement follows from the full limits?',
+        'Zero clearance occurs at the tightest pair. No pair has negative clearance.',
+        [['Every pair has strictly positive clearance.','Compare the smallest bore deviation with the largest shaft deviation. Their equality matters for a strict guarantee.','extremes'],
+         ['Some permissible shaft sizes exceed the smallest bore.','A shaft larger than that bore would require a deviation above the listed upper limit.','sign'],
+         ['The unknown basic diameter prevents comparing the limits.','Both deviations refer to the same basic size, which cancels in their difference.','reference']],
+        'Inspect the largest shaft at the smallest bore first.',
+        'Subtract the shaft deviation from the bore deviation at both clearance extremes. Check whether either difference is negative.',
+        `Minimum clearance is 45 − 45 = 0 μm and maximum clearance is 70 − ${45-increment} = ${25+increment} μm. Contact at the limit is possible even though interference is excluded by these dimensions.`,
+        {purpose:'interpretation',figure:table(['Part','Lower (μm)','Upper (μm)'],[['Bore',45,70],['Shaft',45-increment,45]],'Deviation limits relative to a shared basic diameter.')})
+      const lower=65+increment, upper=lower+10
+      return one(
+        `A bore ranges from 20.015 to 20.065 mm. A matching shaft ranges from ${(20+lower/1000).toFixed(3)} to ${(20+upper/1000).toFixed(3)} mm. What follows from the size limits alone before deformation?`,
+        'Every permitted pair has interference.',
+        [['Some combinations have positive clearance.','Try the widest bore and smallest shaft. Even that combination must have a gap for any positive clearance to be possible.','extremes'],
+         ['Every permitted pair has positive clearance.','The larger dimension is on the shaft. Check the order of the subtraction for a signed clearance.','sign'],
+         ['Only the tightest combination has interference.','Test the loosest combination too. Compare the smallest shaft with the largest bore.','extremes']],
+        'Find the most favorable dimensions for a loose fit.',
+        'Maximum clearance equals largest bore minus smallest shaft. Compare that result with zero.',
+        `Even the largest bore is ${increment} μm smaller than the smallest shaft. The clearance range is ${15-upper} to ${65-lower} μm. Both ends are negative.`,
+        {purpose:'interpretation'})
+    }
     const shift=pick(0,5,10), A=20+shift, B=30+shift
     if (b) return one(
       'The inspection card gives diameter deviations from one shared basic size. Which conclusion holds for every permissible combination?',
@@ -313,7 +337,7 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
     'Compare the spread within a fixed setup with the spread across independent reseatings.',
     'A wider spread after reseating points to an additional setup contribution. The two groups separate this effect from ordinary repeated readings. More trials may be needed to estimate it reliably.',
     {purpose:'model',source:biasRef})),
-  exam:({pick})=>{
+  exam:examRetake(({pick})=>{
     const x=pick(.112,.117,.12), r=pick(.018,.025,.03)
     return one(
       `An exercise accepts a gap only when its full error interval lies in 0.100–0.300 mm. A corrected indication is ${x.toFixed(3)} mm with a hard bound of ±${r} mm. Which decision is supported?`,
@@ -325,7 +349,16 @@ const dimensions=book(stackRef,'Treat ± dimensions as hard bounds, each capable
       'Compare the corrected indication minus the error bound with 0.100 mm.',
       `The possible interval is ${fmt(x-r)} to ${fmt(x+r)} mm. It straddles the lower requirement. The rule prevents acceptance, while a conforming part remains possible.`,
       {source:biasRef,purpose:'interpretation'})
-  },
+  }, ()=>one(
+    'The entire possible gap must fall in 0.100–0.300 mm, with both endpoints allowed. A corrected reading of 0.282 mm has a hard error bound of ±0.018 mm. What decision follows under this rule?',
+    'Accept. The largest possible gap just reaches the upper limit.',
+    [['Reject. The largest possible gap exceeds the upper limit.','Add the bound once to the corrected reading. The upper endpoint is included in the specification.','boundary'],
+     ['Hold. A value exactly at the upper endpoint is forbidden.','This rule expressly includes both endpoints. A strict inequality would be a different acceptance rule.','inequality'],
+     ['Reject. The lower bound is below the minimum gap.','Subtract 0.018 mm from the reading and compare the result with 0.100 mm.','bound']],
+    'Convert the reading and bound to micrometers to avoid losing digits.',
+    'The reading permits both positive and negative error within 18 μm. Compare each endpoint with its corresponding limit.',
+    'The possible interval is 264–300 μm, entirely inside the inclusive range 100–300 μm. This exercise permits equality at the limit.',
+    {purpose:'interpretation'})),
 })
 
 
@@ -425,7 +458,7 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
       {label:'Orbital radius',min:0,...toHalfMicron,source:cutter,assumptions:'The finishing tool cuts a true cylinder with the measured diameter. Ignore runout, deflection and thermal changes. No automatic cutter compensation is active.'})
   }),
   test1:({b,pick})=>{
-    const W=pick(36,42,40), P=W-5, off=b?.45:.35, allowance=b?.2:.3
+    const W=pick(36,42,40), P=W-pick(5,4,6), off=b?.45:.35, allowance=b?.2:.3
     return calc(
       b?'Use the worst dimensions in the job card. Find the smaller of the two remaining pocket walls.':
         `A part has outside width ${W} ± 0.30 mm. Its pocket can be as wide as ${P} mm and its center can shift by 0.35 mm. Find the smallest possible side wall.`,
@@ -467,7 +500,7 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
     'The path is checked against the proposed geometry before the trial cut.',
     'Define the required contacts, then give the insert corner clearance. Check the tool route before machining the sample. The seating trial checks whether the intended contacts survived the process.',
     {source:cutter})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A ${b?'printed manifold':'printed inspection housing'} contains a closed cavity. This process needs temporary support inside the cavity, removed mechanically after printing. The design has no access port. What change addresses the conflict?`,
     'Print two open halves and clean them before joining.',
     [['Increase the thickness of the outside walls.','More wall material leaves the trapped support with the same removal problem.','tool-access'],
@@ -475,7 +508,16 @@ const shop=book(printer,'The dimensions and process capabilities in this exercis
      ['Increase the cavity volume without adding an opening.','More internal space does not create a route for the tool or debris.','tool-access']],
     'Follow the required removal tool from outside the finished part.',
     'Make the cavity accessible during a manufacturing step that precedes final closure.',
-    'Two open halves allow support removal and inspection before assembly. The joint then needs its own checks for alignment, strength and sealing.'),
+    'Two open halves allow support removal and inspection before assembly. The joint then needs its own checks for alignment, strength and sealing.'), ()=>one(
+    'A one-piece printed manifold contains a long curved passage that requires internal support. The passage has inlet and outlet ports, but a rigid cutter cannot reach the bend. Which process change directly addresses support removal?',
+    'Use a qualified soluble support and flush the passage through the ports.',
+    [['Increase the outer wall thickness beside the bend.','A thicker wall changes stiffness and mass. The support still lies inside the same inaccessible path.','access'],
+     ['Use a shorter rigid cutter through the existing inlet.','A shorter straight tool still lacks a path around the bend.','reach'],
+     ['Raise the support density and keep mechanical removal.','More internal support adds material to remove while leaving access unchanged.','support']],
+    'Separate the temporary support needed during printing from the route available after printing.',
+    'The two open ports permit fluid circulation around the bend even though a rigid tool cannot follow it.',
+    'Compatible soluble support can be removed by flowing the specified solvent through the open passage. The process still needs inspection for residue before the passage is accepted.',
+    {source:'https://help.prusa3d.com/article/water-soluble-materials-pva-bvoh_162860',assumptions:'The shop can print two compatible materials. Existing inlet and outlet ports must stay in place. Keep the manifold in one piece and verify removal before accepting the part.'})),
 })
 
 
@@ -587,7 +629,7 @@ const validation=book(verification,'The data describe fictional verification and
   }),
   test1:({b,pick})=>{
     const x=pick(10,14,20), u=b?2:1, v=b?3:2
-    const d=b?6:4
+    const d=b?pick(6,8,7):pick(4,3,6)
     return calc(
       b?'How many combined standard uncertainties separate the two readings? Give the magnitude. The stated standard uncertainties are independent.':
         `A model predicts ${x} μm of motion with standard uncertainty 1 μm. A reference reads ${x+d} μm with independent standard uncertainty 2 μm. Divide their absolute difference by its combined standard uncertainty.`,
@@ -601,6 +643,30 @@ const validation=book(verification,'The data describe fictional verification and
       {label:'Scaled difference',source:uncertainty,min:0,...(b?{figure:table(['Source','Motion (μm)','Standard uncertainty (μm)'],[['Prediction',x,u],['Reference',x+d,v]],'Independent standard uncertainty estimates.')}:{})})
   },
   test2:({b,pick})=>{
+    if(pick(false,true)) {
+      const base=pick(2,4,6)
+      if(b)return one(
+        'A calculation uses three grids with the spacing halved each time. What should a reviewer report about the increments in predicted motion?',
+        'The changes grow under refinement in this sequence.',
+        [['The calculation shows first-order convergence.','First-order behavior would halve the magnitude of each successive change. Calculate both differences before choosing an order.','convergence'],
+         ['A smooth increase proves agreement with the actual machine.','Every row is a calculation. A physical comparison requires an independent observation.','validation'],
+         ['The finest value is exact because the grid is smallest.','The difference from the previous result has just grown. Its size gives no assurance of zero remaining error.','certainty']],
+        'Use the motion differences directly. The grid spacings tell you how the refinement was carried out.',
+        'Compute fine minus medium, then compare it with medium minus coarse.',
+        'The changes are +0.10 and +0.20 mm. The second is larger even though the spacing halves. Check the setup and obtain further evidence before assigning a converged result.',
+        {purpose:'interpretation',source:'https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html',
+         figure:table(['Spacing (mm)','Motion (mm)'],[[4,base],[2,base+.1],[1,base+.3]],'Three runs with the same loads and geometry.')})
+      return one(
+        `A solver predicts ${fmt(base+.2)}, ${fmt(base-.1)} and ${fmt(base+.05)} mm as the grid spacing is halved twice. Which conclusion is justified by the signed changes?`,
+        'The corrections reverse direction while their magnitude halves.',
+        [['Both corrections move the prediction downward.','Compare the third result with the second one. The second correction has the opposite sign.','convergence'],
+         ['The finest prediction must now match the physical part.','No experimental observation appears here. A shrinking numerical change cannot supply that comparison.','validation'],
+         ['The middle result must be exact because it lies between two refinements.','The middle spacing does not identify a known solution. Compare all three calculated values before judging the trend.','certainty']],
+        'Preserve the sign when subtracting neighboring predictions.',
+        'Compute the first change and the second change separately before taking their magnitudes.',
+        'The first correction is −0.30 mm and the second is +0.15 mm. The sequence turns back as the increments shrink. These runs alone do not establish a steady one-sided approach to a limit.',
+        {purpose:'interpretation',source:'https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html'})
+    }
     const ref=pick(2,4,6), delta=b?.06:.02, ratio=b?2:4
     const ys=[ref+ratio**2*delta,ref+ratio*delta,ref+delta]
     return one(
@@ -637,7 +703,7 @@ const validation=book(verification,'The data describe fictional verification and
     'Match geometry, gauge location and the length over which the instrument averages strain.',
     'Local strain provides evidence near the stress concentration. Compare the same spatial average, resolve the local mesh and check the material law before using that evidence to infer peak stress.',
     {purpose:'model',assumptions:'Small elastic response with a known material model, smooth machined hole and an accessible surface for a local strain gauge.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A ${b?'pump casing':'bearing housing'} simulation predicts a peak at a perfectly sharp reentrant corner. Each mesh refinement increases the peak, while remote displacements stabilize. The part has a visible fillet. Which model change best supports judging local stress?`,
     'Measure the fillet, model its radius and check local mesh convergence again.',
     [['Use the largest peak obtained so far as the exact local stress.','Continued growth gives no converged peak at the ideal sharp corner.','convergence'],
@@ -646,7 +712,16 @@ const validation=book(verification,'The data describe fictional verification and
     'Compare the local geometry in the idealization with the part that carries the load.',
     'A zero-radius corner can produce a singular elastic field. A physical radius supplies a local length scale to resolve.',
     'The radius affects the stress field precisely where the computed peak keeps growing. Model the observed geometry and refine there. A stable remote displacement cannot verify the local stress.',
-    {purpose:'model',source:'https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_geometry.23.003.html',assumptions:'Linear elastic solid with a sharp internal corner in the original model. The machined fillet is accessible for measurement. Keep loads and supports fixed when comparing meshes.'}),
+    {purpose:'model',source:'https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_geometry.23.003.html',assumptions:'Linear elastic solid with a sharp internal corner in the original model. The machined fillet is accessible for measurement. Keep loads and supports fixed when comparing meshes.'}), ()=>one(
+    'A housing has mirror symmetry about a vertical plane. Measured downward loads at mirrored pads are 400 N and 200 N. A half model with a symmetry boundary predicts equal support reactions even after refinement. Which change will let the model test the measured imbalance?',
+    'Model both halves with their measured loads.',
+    [['Apply 300 N to each side of the symmetric model.','Averaging preserves the total load while removing the moment from the unequal pair. The model would still enforce equal reactions.','selection'],
+     ['Compare only the sum of the two reactions with 600 N.','The sum tests vertical balance. It cannot show how the two supports share the load.','observable'],
+     ['Refine the half model again and retain the symmetry condition.','Refinement can converge within the imposed symmetry. It cannot permit the asymmetric response excluded by that constraint.','verification']],
+    'Reflect one loaded pad across the symmetry plane. Check both its position and its force.',
+    'A symmetric half model copies the same loading to both sides. The two measured forces have different magnitudes.',
+    'Model the complete housing with 400 N and 200 N at the measured locations. The net 600 N load and the moment from the imbalance are both retained. Compare the two reactions separately.',
+    {purpose:'model',source:'https://doc.comsol.com/6.4/doc/com.comsol.help.sme/sme_ug_solid.07.066.html',assumptions:'Static elastic housing with symmetric material and supports. Two vertical support reactions at equal nonzero offsets balance the pad loads. The pads lie on opposite sides of the symmetry plane. Ignore self-weight.'})),
 })
 
 export default {'12-01':fits,'12-02':dimensions,'12-03':shop,'12-04':validation} satisfies Chapter

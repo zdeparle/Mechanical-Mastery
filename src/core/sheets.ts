@@ -1,9 +1,9 @@
 import {chapters,skills,skillFor,titleFor} from '../course/catalog'
-import {getItem,grade,scenarioId} from '../bank'
+import {getItem,grade,scenarioId,setupId,setupIds} from '../bank'
 import type {Answer,Item,Slot,Form,Grade} from '../bank/types'
-import {attempted,reviewSlot,dayAt} from './study'
+import {attempted,reviewChoices,dayAt} from './study'
 import type {Activity,Attempt,Book,Confidence,Submission} from './study'
-export type Request={skill:string,slot:Slot,form?:Form}
+export type Request={skill:string,slot:Slot,form?:Form,alternatives?:Slot[]}
 export type Plan={kind:Activity,title:string,minutes:number,form:Form,items:Request[],timed:boolean,origin?:string,level?:number,mystery?:boolean,returnTo?:string}
 export type Response={
   item:Item,answer:Answer,confidence:Confidence,flag:boolean,unsure:boolean,
@@ -36,10 +36,11 @@ export function quizPlan(id:string):Plan{
 }
 export function recallPlan(id:string,book:Book,kind:'review'|'repair'='review',returnTo?:string):Plan{
   const e=book[id]
-  const slot=reviewSlot(e)
+  const alternatives=reviewChoices(e)
+  const slot=alternatives[0]
   const follow=slot==='apply'?'mixed':'apply'
   return {kind:kind==='repair'?kind:slot==='transfer'?'transfer':'review',title:kind==='repair'?'Check the repair':'From memory',minutes:kind==='repair'?4:2,form:'A',timed:false,
-    items:kind==='repair'?[{skill:id,slot},{skill:id,slot:follow}]:[{skill:id,slot}],returnTo}
+    items:kind==='repair'?[{skill:id,slot,alternatives},{skill:id,slot:follow,alternatives}]:[{skill:id,slot,alternatives}],returnTo}
 }
 export function mixPlan(book:Book,minutes:number,ids:string[]=[],level=0,mystery=false,now=Date.now()):Plan{
   const explicit=ids.filter(id=>skillFor(id))
@@ -85,25 +86,32 @@ export function duplicates(item:Item,history:Attempt[]){
 }
 export async function freshItem(spec:Request,history:Attempt[],start=0,strictForm=false){
   const rows=history.filter(a=>a.item.skill===spec.skill&&a.item.slot===spec.slot)
-  const used=new Map<string,number>()
+  const used=new Map<string,number>(),setups=new Set<string>()
   for(const a of rows){
     if(!attempted(a)&&!a.hints&&!a.reveal)continue
     const key=scenarioId(a.item)
+    setups.add(setupId(a.item))
     used.set(key,Math.max(used.get(key)??0,a.at))
   }
   const form=spec.form??'A'
   // The authoring audit bounds each complete seed cycle at twenty. Keep a
   // fixed test form, and search both forms for ordinary learning activities.
   const forms:Form[]=strictForm?[form]:[form,form==='A'?'B':'A']
-  let oldest:Item|undefined,stamp=Infinity
+  const preferSetup=!strictForm&&setupIds(spec.skill,spec.slot).some(k=>!setups.has(k))
+  let unused:Item|undefined,oldest:Item|undefined,stamp=Infinity
   for(const f of forms)for(let j=0;j<20;j++){
     const item=await getItem(spec.skill,spec.slot,start+j,f)
     const seen=used.get(scenarioId(item))
-    if(seen===undefined)return item
+    if(seen===undefined){
+      if(!preferSetup||!setups.has(setupId(item)))return item
+      unused??=item
+      continue
+    }
     if(seen<stamp){oldest=item;stamp=seen}
   }
   // Exhausted pools return the least recently seen case. The evidence
   // calculation will continue to treat it as practice.
+  if(unused)return unused
   if(!oldest)throw RangeError('No cases available for this question.')
   return oldest
 }
@@ -116,6 +124,15 @@ export async function assemble(plan:Plan,history:Attempt[],id:string,now=Date.no
     const seed=base||prior.filter(h=>h.item.slot===spec.slot&&h.item.form===plan.form).length
     const item=await freshItem({...spec,form:plan.form},prior,seed,sealedTest)
     const used=pool.filter(q=>q.skill===spec.skill).map(q=>q.slot)
+    // A depleted family cannot advance a recall. Search the other scheduled
+    // practice families before falling back to a clearly labelled repeat.
+    if(spec.alternatives&&['review','repair','transfer'].includes(plan.kind)&&(used.includes(item.slot)||duplicates(item,prior))){
+      for(const slot of spec.alternatives){
+        if(slot===item.slot||used.includes(slot)||!['concept','apply','debug','mixed','exit','transfer'].includes(slot))continue
+        const other=await freshItem({skill:spec.skill,slot},prior)
+        if(!duplicates(other,prior))return other
+      }
+    }
     if(plan.kind!=='mix'||((!plan.level||item.difficulty===plan.level)&&!used.includes(item.slot)))return item
     const candidates=await Promise.all((['mixed','concept','debug','apply','exit'] as Slot[]).filter(s=>s!==spec.slot).map(slot=>freshItem({skill:spec.skill,slot},prior,seed)))
     const options=[item,...candidates].filter(candidate=>!used.includes(candidate.slot))
@@ -148,7 +165,7 @@ export function finish(sheet:Sheet,session:string,now:number):Submission{
   const rows=sheet.questions.map((q,i):Attempt=>{
     const x=sheet.id+'-'+i
     return {id:x,question:x,session,at,day:dayAt(at),activity:sheet.kind,item:q.item,
-      answer:q.unsure?initialAnswer(q.item):q.answer,confidence:q.unsure?'guess':q.confidence,grade:validate(q),hints:0,reveal:false,try:1}
+      answer:q.unsure?initialAnswer(q.item):q.answer,confidence:q.unsure?'guess':q.confidence,unsure:q.unsure,grade:validate(q),hints:0,reveal:false,try:1}
   })
   return JSON.parse(JSON.stringify({id:sheet.id,at,rows,title:sheet.title,kind:sheet.kind,form:sheet.form,
     timed:!!sheet.deadline,reason:late?'expired':'submitted',seconds:Math.max(0,Math.round((at-sheet.started)/1000))})) as Submission

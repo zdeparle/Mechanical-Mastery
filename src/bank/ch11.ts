@@ -1,7 +1,7 @@
 
 import { convection, cooling, radiation, stefanBoltzmann } from '../rigs/physics'
 import { filmR, parallelR, slabR, timeToFraction } from './relations'
-import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const circuits='https://web.mit.edu/16.unified/www/SPRING/thermodynamics/notes/node118.html'
@@ -154,7 +154,7 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
     'Doubling one path resistance halves that path rate when both endpoint temperatures are held.',
     'With the same endpoint temperatures the original leak totals five units. Doubling fastener resistance reduces it to three. Doubling wall resistance leaves four and a half.',
     {purpose:'model',assumptions:'Fixed hot and cold endpoint temperatures. Two independent steady paths. Change only the named property in each choice.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A heated plate sends energy through a ${b?'joint and then a coating':'pad and then a spreader'}. A metal fastener links the same hot and cold surfaces directly. Which resistance model fits?`,
     'Two layer resistances in series, in parallel with the fastener.',
     [['All three in series.','A series model sends all heat through the fastener after crossing both layers. Trace the fastener’s direct connection to the hot surface.','series-parallel'],
@@ -163,7 +163,16 @@ const conduction=book(circuits,'Steady heat flow, constant properties, one-dimen
     'Mark where the heat can split and where it must pass sequentially.',
     'The two layers share one path. The fastener makes another path between the same boundaries.',
     'Heat rates add across routes that share a temperature difference. Combine the layers in series, then add the fastener conductance to the layer branch conductance.',
-    {purpose:'model'})
+    {purpose:'model'}), ()=>one(
+    'Heat enters one solid base plate, then divides through two separate pads to a common cold plate. The base has a uniform temperature on each face and a measurable through-thickness drop. Which resistance network fits these assumptions?',
+    'A shared base resistance in series with the two parallel pads.',
+    [['A separate full base resistance in each pad path.','The measured base drop carries the combined heat flow. Repeating the full base in both paths changes that drop.','shared-path'],
+     ['Three resistances in one chain.','Heat crossing the first pad does not have to cross the second pad. Their end temperatures are shared.','series'],
+     ['All three resistances on the same pair of temperature nodes.','The base and pads meet at an intermediate temperature. The hot face lies upstream of that junction.','parallel']],
+    'Follow the heat rate from the hot face to the place where it splits.',
+    'The two pads share both end temperatures. The base carries the sum of the pad rates.',
+    'The base sees the full heat rate and contributes a series drop. The pads share the next temperature drop, so their conductances add in parallel.',
+    {purpose:'model'}))
 })
 
 
@@ -252,7 +261,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       {label:'Second coefficient',min:0})
   }),
   test1:({b,pick})=>{
-    const A=pick(.2,.1,.25), h=b?25:30
+    const A=pick(.2,.1,.25), h=b?pick(25,40,45):pick(30,20,35)
     const q1=convection(h,A,35,25), q2=convection(h,A,45,25)
     return calc(
       b?`A heater with ${A} m² of exposed surface supplies ${fmt(q1)} W at 35 °C and ${fmt(q2)} W at 45 °C. The air temperature and h stay fixed. Infer h from the two steady readings.`:
@@ -266,7 +275,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
       {label:'Coefficient',min:0,purpose:'interpretation',figure:b?undefined:plot('Surface temperature (°C)','Heat rate (W)',[[25,0],[35,q1],[45,q2]],'Heater power required at three surface temperatures.')})
   },
   test2:({b,pick})=>{
-    const P=pick(12,16,20), T=b?35:30, limit=b?60:55, A=b?.15:.10
+    const P=b?pick(12,9,20):pick(12,16,20), T=b?35:30, limit=b?60:55, A=b?.15:.10
     const h=Math.ceil(P/(A*(limit-T)))
     return design(
       b?`Set the lowest whole-number air coefficient that keeps the display face at or below the listed limit while rejecting ${P} W.`:
@@ -296,7 +305,7 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
     'The rate is hA(Tₛ − Tair). The product of area and temperature difference must rise enough to compensate.',
     'More exposed area or a larger temperature difference can restore the old heat rate. Shifting both temperatures together leaves the driving difference unchanged.',
     {purpose:'model',assumptions:'Steady convection only. Treat h as fixed at the lower value for this comparison. Assume the proposed area and temperature adjustments are available.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `Two equal-area plates share the same free-stream air temperature. Plate B’s convection coefficient is ${b?'three times':'twice'} that of A. Its surface temperature rise above the air is only ${b?'one third':'half'} as large. How do their heat rates compare?`,
     'They are equal.',
     [['B rejects more.','Trace both the coefficient and the temperature difference. One rises while the other falls.','coefficient'],
@@ -304,7 +313,15 @@ const air=book(fins,'Steady heat exchange between a surface and a well-mixed str
      ['The areas must be known numerically.','The same area multiplies each expression. Cancel it in the ratio.','inversion']],
     'Compare the conductance times the temperature rise of each plate.',
     'Divide hᵦAΔTᵦ by hₐAΔTₐ.',
-    `The ratio is ${b?'3 × ⅓':'2 × ½'} = 1. Better airflow lets B reject the same power at a smaller rise above ambient.`)
+    `The ratio is ${b?'3 × ⅓':'2 × ½'} = 1. Better airflow lets B reject the same power at a smaller rise above ambient.`), ()=>one(
+    'Two equal-area plates reject heat into the same air stream. Plate A runs 30 K above the air. Plate B has three times the convection coefficient and runs 15 K above the air. Compare their heat rates.',
+    'B rejects 1.5 times as much heat as A.',
+    [['B rejects three times as much.','The coefficient triples. The temperature difference also changes and halves its effect.','difference'],
+     ['B rejects half as much.','That would follow from the temperature differences alone if the coefficients matched.','coefficient'],
+     ['They reject heat at equal rates.','To compensate exactly for three times the coefficient, B would need one third of A’s temperature excess.','ratio']],
+    'Separate the common area from the two quantities that differ.',
+    'The ratio of the rates equals the coefficient ratio times the temperature-excess ratio.',
+    'With equal areas, qB/qA = 3 × 15/30 = 1.5. The lower surface temperature on B still leaves enough temperature excess to reject more heat.'))
 })
 
 
@@ -411,7 +428,7 @@ const glow=book(surfaces,enclosing,{
       {label:'Coated fraction',min:0,max:100})
   }),
   test1:({b,pick})=>{
-    const P=pick(24,32,40), ratio=b?1.5:2
+    const P=pick(24,34,40), ratio=b?1.5:2
     return calc(
       b?`The finish on the small test panel is replaced. Use the coating log to predict the new net heat rate when the old one was ${P} W.`:
         `At fixed area and fixed wall and panel temperatures, a change from ε = 0.35 to 0.70 replaces a finish that radiated ${P} W net. Find the new rate.`,
@@ -456,7 +473,7 @@ const glow=book(surfaces,enclosing,{
     'Compare (2Tₛ)⁴ − (2Tw)⁴ with Tₛ⁴ − Tw⁴.',
     'Each fourth power grows by 2⁴. Their difference grows by the same factor of sixteen. With fixed area and emissivity the net radiation rate does too.',
     {purpose:'model'})),
-  exam:({b,pick})=>{
+  exam:examRetake(({b,pick})=>{
     const T=pick(310,320,340), d=b?20:10
     return one(
       'Two identical plates face separate enclosures. Use the thermometer records to compare their net outward radiation.',
@@ -468,7 +485,19 @@ const glow=book(surfaces,enclosing,{
       'Compare (T + ΔT)⁴ − T⁴ for the two wall temperatures.',
       `Both gaps are ${d} K. The fourth-power curve is steeper at ${T+50} K than at ${T} K, so plate B rejects more at the same temperature difference.`,
       {purpose:'interpretation',figure:table(['Plate','Surface (K)','Walls (K)'],[['A',T+d,T],['B',T+d+50,T+50]],'Identical nonzero emissivity and area.')})
-  },
+  }, ({pick})=>{
+    const d=pick(20,30,40)
+    return one(
+      'Two plates have equal area and emissivity but face separate black enclosures. Use the readings to compare the magnitudes of net radiation entering the plates.',
+      'Plate A gains more heat.',
+      [['Plate B gains more heat.','Each surface is cooler than its enclosure. Compare the fourth-power gaps at the two temperature levels.','magnitude'],
+       ['The heat gains are equal.','Equal temperature differences alone do not give equal fourth-power differences.','linearization'],
+       ['Both plates lose heat to their walls.','The walls are hotter in both tests. Energy enters the cooler plates.','sign']],
+      'Compare the wall and surface temperatures within each test first.',
+      'The fourth-power curve becomes steeper at larger absolute temperatures. The two tests have the same wall-to-plate difference.',
+      `Both plates receive radiation from hotter walls. An increase of ${d} K from 450 K gives a larger fourth-power difference than the same increase from 300 K, so A gains more.`,
+      {purpose:'interpretation',figure:table(['Test','Plate (K)','Wall (K)'],[['A',450,450+d],['B',300,300+d]],'Absolute plate and enclosure temperatures in two tests.')})
+  }),
 })
 
 

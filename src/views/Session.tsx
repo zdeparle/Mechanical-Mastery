@@ -6,13 +6,15 @@ import {amend,edit,submit,getReport,openSheet,probe,assist,gradePractice,markExp
 import {duplicates,expired,hasResponse,initialAnswer,score,sealed,secondsLeft,testMode,validate,questionId} from '../core/sheets'
 import type {Sheet,Response} from '../core/sheets'
 import {useBook,useJourney,historyRows} from '../core/shelf'
-import {attempted,calendarLabel,first} from '../core/study'
+import {attempted,calendarLabel} from '../core/study'
+import {mismatch,missed,reportGuide} from '../core/report'
 import type {Attempt,Submission} from '../core/study'
 import {answerText} from '../bank'
-import {skills,titleFor,chapterFor,skillFor} from '../course/catalog'
+import {titleFor,chapterFor} from '../course/catalog'
 import {Action,Back,Fold,Modal,Tag} from '../ui/base'
 import {ConfidenceSelect,stamp} from '../ui/controls'
 import {EvidenceFigure,Fields,ReviewItem,Solution,statusText} from '../ui/problem'
+import {RepairProbe} from './Coach'
 
 const address=(s:Sheet)=>'/session/'+s.id
 const backToLab=(path:string)=>safeRoute(path)&&/^\/(lab|challenge)\//.test(path)
@@ -97,7 +99,7 @@ function Desk({s}:{s:Sheet}){
             {placement&&<label className="row"><input type="checkbox" checked={q.unsure} onChange={e=>patch({unsure:e.target.checked,answer:initialAnswer(it),confidence:''})}/>I’m unsure</label>}
             {!q.unsure&&<ConfidenceSelect value={q.confidence} set={confidence=>patch({confidence})}/>}</>:<p><b>Your answer</b> · {answerText(it,q.answer)}</p>}
           {error&&<p role="alert">{error}</p>}
-          {!quiet&&<Coaching s={s} q={q} patch={patch} retry={check}/>}
+          {!quiet&&<Coaching s={s} q={q} patch={patch}/>}
           <div className="actions">
             {!quiet&&!graded&&<button className="primary" onClick={check}>Check answer</button>}
             {(graded||quiet)&&<button className="primary" disabled={busy} onClick={next}>{placement&&!hasResponse(q)?'Skip this question':nextText}<ArrowRight size={18}/></button>}
@@ -134,7 +136,7 @@ function Desk({s}:{s:Sheet}){
     </Modal>}
   </div>
 }
-function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>void,retry:()=>void}){
+function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>void}){
   const e=useBook()[q.item.skill]
   const [prefs]=usePrefs(),reduced=useReduced()
   const a=q.graded
@@ -146,7 +148,7 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
     {revealedElsewhere&&<small>This problem has appeared before. It can refresh your memory, but it can’t add fresh evidence.</small>}
     {a&&<div className="stack-tight inkline" role="status">
       <h2 className="subhead">{a.grade.correct&&prefs.celebrate&&!reduced&&<Check className="success-check" aria-hidden/>}{statusText(a)}</h2><p>{a.grade.feedback}</p>
-      <small>{known&&a.confidence!=='guess'?'First independent attempt':a.confidence==='guess'?'Marked as a guess':'Practice with support or a repeated case'}</small>
+      <small>{known&&a.confidence!=='guess'?'First try without help':a.confidence==='guess'?'Marked as a guess':'Practice with support or a repeated case'}</small>
       {a.grade.correct&&a.confidence==='guess'&&<label className="field">What decides which model fits here?<textarea rows={2} value={q.reasoning} onChange={e=>patch({reasoning:e.target.value})} maxLength={1200}/></label>}
     </div>}
     {a&&!a.grade.correct&&!q.reveal&&<div className="actions">
@@ -162,6 +164,7 @@ function Coaching({s,q,patch}:{s:Sheet,q:Response,patch:(d:Partial<Response>)=>v
       </div>
     </div>}
     {q.reveal&&<Solution item={q.item}/>}
+    {a&&!a.grade.correct&&!sealed(s.kind)&&<RepairProbe attempt={a}/>}
   </div>
 }
 function PracticeSummary({s}:{s:Sheet}){
@@ -182,6 +185,7 @@ function PracticeSummary({s}:{s:Sheet}){
   return <div className="page narrow flow problem">
     <Tag>{s.title}</Tag><h1>What changed?</h1>
     <p className="lead">{clean.length} of {s.questions.length} correct on a fresh, unaided first attempt. {result.partial?result.partial+' with partial credit. ':''}{s.questions.some(q=>q.hints||q.reveal)?'You also used the coach. Keep those cases for another try.':''}</p>
+    {s.questions.some((_,i)=>book[id].checkAgain?.question===questionId(s,i))&&<p className="inkline">Your review stays at the same interval. We’ll use a different problem on {calendarLabel(book[id].dueDay!)} so you can try it from memory.</p>}
     <div>{s.questions.map((q,i)=><Fold key={i} title={(i+1)+' · '+titleFor(q.item.skill)+' / '+(q.first?statusText(q.first):'Solution shown')}>
       {q.first?<ReviewItem a={q.first}/>:<><p>{q.item.stem}</p><Solution item={q.item}/></>}
       {q.graded&&q.tries>1&&<p>Last try · {answerText(q.item,q.graded.answer)} · {statusText(q.graded)}</p>}
@@ -195,40 +199,78 @@ function PracticeSummary({s}:{s:Sheet}){
     {error&&<p role="alert">{error} <Link href={back}>Open original</Link></p>}
   </div>
 }
+/** Load feedback only after a learner opens a submitted question. Opening
+ * an omitted solution counts as exposure but never adds a scored answer. */
+function SubmittedAnswer({a,index,note,flag}:{a:Attempt,index:number,note?:string,flag?:boolean}){
+  const [read,show]=useState(false)
+  const e=useBook()[a.item.skill]
+  const label=[index+' · '+titleFor(a.item.skill),statusText(a),flag?'Flagged':'',missed(a)&&a.confidence==='sure'?'Marked certain':''].filter(Boolean).join(' / ')
+  return <Fold title={label} whenOpened={()=>{if(!read){markExplanation(a);show(true)}}}>
+    {read&&<div className="stack">
+      <ReviewItem a={a}/>
+      {note&&<p>Your notes · {note}</p>}
+      {a.confidence==='guess'&&a.grade.correct&&<p>You marked this as a guess. Your test earns the point. A new case can show whether you can choose the same method independently.</p>}
+      {missed(a)&&<RepairProbe attempt={a}/>}
+      <div className="stack-tight"><p>Skill evidence · {e.state}</p><Link href={'/progress/'+a.item.skill}>Inspect the evidence</Link></div>
+    </div>}
+  </Fold>
+}
 export function Report({report:t,sheet}:{report:Submission,sheet?:Sheet}){
   const book=useBook(),placement=t.kind==='placement'
-  const rows=t.rows,r=score(rows)
-  const missed=[...new Set(rows.filter(a=>!a.grade.correct&&attempted(a)).map(a=>a.item.skill))]
-  const tried=rows.filter(attempted)
-  const sample=new Set(tried.map(a=>a.item.skill))
-  const good=tried.filter(a=>a.grade.correct&&a.confidence!=='guess')
-  const later=skills.filter(s=>!sample.has(s.id))
-  const best=missed[0]??later.find(s=>!book[s.id].independent&&s.prerequisites.every(p=>book[p].independent!==undefined||good.some(a=>a.item.skill===p)))?.id??later[0]?.id??'12-04'
+  const [filter,choose]=useState('all')
+  // Older reports can recover the difference between skipped and unsure
+  // from the matching local question. Never infer it from the grade alone.
+  const rows=t.rows.map((a,i)=>a.unsure===undefined&&sheet?.questions[i]?.unsure?{...a,unsure:true}:a)
+  const r=score(rows)
+  const {tried,showed,guessed,certain,repairs,unsampled,step,why,skipped,unsure,invalid}=reportGuide(rows,book)
   const chapter=t.kind==='chapter'?chapterFor(rows[0].item.skill).id:''
   const again=chapter?'/test/'+chapter:'/exam'
+  const withQuestion=rows.map((a,i)=>({a,i,q:sheet?.questions[i]}))
+  const flagged=withQuestion.filter(x=>x.q?.flag)
+  const choices:[string,string][]=[['all','All questions']]
+  if(repairs.length)choices.push(['errors','Missed or partial'])
+  if(certain.length+guessed.length)choices.push(['confidence','Confidence mismatches'])
+  if(r.empty)choices.push(['empty','Blank or incomplete'])
+  if(flagged.length)choices.push(['flagged','Flagged'])
+  const active=choices.some(([value])=>value===filter)?filter:'all'
+  const show=withQuestion.filter(({a,q})=>active==='all'||(active==='errors'?missed(a):active==='confidence'?mismatch(a):active==='empty'?!attempted(a):q?.flag))
+  const summary=(items:Attempt[])=>items.map(a=>titleFor(a.item.skill)).join(' · ')
   return <div className="page narrow flow problem">
     <Back href="/practice">Practice</Back><Tag>{placement?'Placement report':'Test report / Form '+t.form}</Tag>
     <h1>{placement?'Where to begin':t.title}</h1>
     {t.reason==='expired'&&<p className="inkline">Time ran out. We scored the last answers saved before the deadline.</p>}
     {placement?<section className="stack">
-      <p className="lead">{tried.length?'You tried '+tried.length+' different skills. '+good.length+' answers were correct without guessing.':'You skipped the questions. There’s no placement evidence yet.'}</p>
-      <p>{missed.length?'Start with the first problem that gave you trouble.':good.length?'Try an idea that builds on the skills you showed, or choose a different starting point.':'Begin with measurement and estimates, or choose a different starting point.'} One check is too little evidence to establish independence.</p>
-      <Action href={'/lesson/'+best}>{titleFor(best)}</Action>
-      <Fold title={'Skills without an answer · '+later.length}><p>{later.map(v=>v.title).join(' · ')}</p></Fold>
+      <p className="lead">{tried.length?'You answered '+tried.length+' of '+rows.length+' questions. '+showed.length+' correct without guessing.':'There’s no placement evidence from this check yet.'}</p>
+      <p>{why}</p>
+      <Action href={'/lesson/'+step.id}>{step.title}</Action>
+      <p className="caption">This is a suggested starting point. One diagnostic problem alone cannot establish independence.</p>
+      <div className="stack-tight">
+        {!!showed.length&&<p><strong>Answered correctly without guessing</strong> · {showed.map(titleFor).join(' · ')}</p>}
+        {!!skipped.length&&<p><strong>Skipped</strong> · {summary(skipped)}</p>}
+        {!!unsure.length&&<p><strong>Marked unsure</strong> · {summary(unsure)}</p>}
+        {!!invalid.length&&<p><strong>Incomplete entries</strong> · {summary(invalid)}</p>}
+        <Fold title={'Skills not sampled · '+unsampled.length}>
+          <p>The check never asked about these skills. You can try any of them directly.</p>
+          <div>{unsampled.map(s=><Link key={s.id} className="ruled-row" href={'/lesson/'+s.id}>{s.id.replace('-','.')} · {s.title}</Link>)}</div>
+        </Fold>
+      </div>
     </section>:<><div className="between"><span className="score">{readable(r.points)} / {r.total}</span><small>{t.timed?'Timed':'Untimed'} · {stamp(t.seconds)}</small></div>
-      <p>{r.correct} correct · {r.partial} partial · {r.missed} incorrect · {r.empty} blank or incomplete. {r.certainMiss>0?r.certainMiss+' missed despite high confidence. Review those first.':'Each problem is worth one point.'}</p></>}
+      <p>{r.correct} correct · {r.partial} partial · {r.missed} incorrect · {r.empty} blank or incomplete. Each problem is worth one point.</p></>}
     <section className="stack head-rule">
       <h2>{placement?'Skills sampled':'Your answers'}</h2>
+      {!!certain.length&&<p><strong>{certain.length} missed despite high confidence.</strong> Check which assumption or calculation led to that choice.</p>}
+      {!!guessed.length&&<p><strong>{guessed.length} correct while guessing.</strong> These answers count toward the score. They don’t establish independence.</p>}
       <p>Open a problem to compare your response with a worked solution.</p>
-      <div>{rows.map((a,i)=><Fold key={a.id} title={(i+1)+' · '+titleFor(a.item.skill)+' / '+statusText(a)} whenOpened={()=>markExplanation(a)}>
-        <ReviewItem a={a}/>
-        {sheet?.questions[i]?.notes&&<p>Your notes · {sheet.questions[i].notes}</p>}
-        <p>Skill evidence · {book[a.item.skill].state}</p><Link href={'/progress/'+a.item.skill}>Inspect the evidence</Link>
-      </Fold>)}</div>
+      {choices.length>1&&<label className="field">Show answers
+        <select value={active} onChange={e=>choose(e.target.value)}>{choices.map(([key,name])=><option key={key} value={key}>{name}</option>)}</select>
+      </label>}
+      <div><small role="status">Showing {show.length} of {rows.length} questions</small>
+        {show.map(({a,q,i})=><SubmittedAnswer key={a.id} index={i+1} a={a} note={q?.notes} flag={q?.flag}/>)}
+      </div>
     </section>
-    {missed.length>0&&<section className="stack head-rule"><h2>Repair plan</h2>
-      <p>Take one short check at a time. Then return to a different problem.</p>
-      {missed.slice(0,3).map(id=><Link href={'/repair/'+id} key={id}>{titleFor(id)}</Link>)}
+    {repairs.length>0&&<section className="stack head-rule"><h2>Repair plan</h2>
+      <p>Take one short check at a time. {certain.length?'Start with a question you felt sure about.':'Try a different problem after you review the explanation.'}</p>
+      {repairs.slice(0,3).map(id=><Link href={'/repair/'+id} key={id}>{titleFor(id)}</Link>)}
     </section>}
     <div className="actions">{!placement&&<Action href={again+'?form='+(t.form==='A'?'B':'A')}>Try form {t.form==='A'?'B':'A'}</Action>}<Link href="/learn">Browse lessons</Link><Link href="/progress">Progress</Link></div>
   </div>

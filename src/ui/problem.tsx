@@ -8,7 +8,7 @@ import {Plate,accent,ink,mint} from '../rigs/plate'
 import {Canvas,Fold,Slider} from './base'
 import './problem.css'
 
-export const statusText=(a:Attempt)=>a.reveal?'Solution shown':a.grade.status==='invalid'?'Incomplete entry':a.grade.status==='unanswered'?'Unanswered':a.grade.status==='partial'?'Partly correct':a.grade.correct?a.confidence==='guess'?'Correct guess':'Correct':'Incorrect'
+export const statusText=(a:Attempt)=>a.reveal?'Solution shown':a.unsure?'Marked unsure':a.grade.status==='invalid'?'Incomplete entry':a.grade.status==='unanswered'?'Unanswered':a.grade.status==='partial'?'Partly correct':a.grade.correct?a.confidence==='guess'?'Correct guess':'Correct':'Incorrect'
 export function EvidenceFigure({figure:f,after=false}:{figure?:Figure,after?:boolean}){
   if(!f)return null
   if(f.kind==='wrench')return <figure className="stack-tight">
@@ -85,19 +85,20 @@ export function Fields({item:m,value,set}:{item:Item,value:Answer,set:(a:Answer)
   }
   const single=m.kind==='single'
   return <fieldset>
-    <legend className="caption step-note">{single?'Choose one.':m.kind==='fbd'?'Isolate the '+m.body.toLowerCase()+'. Include each external force once.':'Select all that apply.'}</legend>
+    <legend className="caption step-note">{single?'Choose one.':m.kind==='fbd'?'Isolate the '+m.body+'. Include each external force once.':'Select all that apply.'}</legend>
     <div className="choices">{m.choices.map(c=><label key={c.id}>
       <input type={single?'radio':'checkbox'} name={group} value={c.id} checked={single?value===c.id:list.includes(c.id)} onChange={e=>set(single?c.id:e.target.checked?[...list,c.id]:list.filter(x=>x!==c.id))}/>
       <span>{c.label}</span>
     </label>)}</div>
-    {m.kind==='fbd'&&<div className="sheet stack-tight"><strong>Forces on {m.body.toLowerCase()}</strong>
+    {m.kind==='fbd'&&<div className="sheet stack-tight"><strong>Forces on {m.body}</strong>
+      <small role="status">{list.length} {list.length===1?'force selected':'forces selected'}</small>
       {list.length?m.choices.filter(c=>list.includes(c.id)).map(c=><span key={c.id}>{c.label}</span>):<small>No forces placed.</small>}
     </div>}
   </fieldset>
 }
 export function Solution({item:m}:{item:Item}){
   return <div className="stack-tight">
-    <h4>{m.kind==='design'?'One design that works':'Worked answer'}</h4>
+    <p><strong>{m.kind==='design'?'One design that works':'Worked answer'}</strong></p>
     <p>{answerText(m,m.key)}</p>
     <p>{m.solution}</p><small>{m.source}</small>
   </div>

@@ -1,0 +1,17 @@
+.fault .split{align-items:start}
+.fault .case-option,.fault .case-option label{display:flex;align-items:baseline;gap:.8rem;min-width:0}
+.fault .case-option{border-bottom:1px solid var(--rule);align-items:center;padding-block:.2rem;min-height:48px}
+.fault .case-option label{padding-block:.6rem;flex:1;cursor:pointer}
+.fault .case-option button{min-height:44px;flex-shrink:0}
+.fault .case-option input{flex:none}
+.fault .case-option span,.fault dd,.fault dt{overflow-wrap:anywhere}
+.fault dd{text-align:right}
+.fault table th{white-space:normal;line-height:1.32}
+.fault table td{font-variant-numeric:tabular-nums}
+.fault tr:nth-child(2){background:var(--wash)}
+.fault select{max-width:100%;width:100%;padding:.7rem;border:1px solid var(--gray);background:var(--paper)}
+.fault section,.fault .split>section,.fault fieldset{min-width:0}
+.fault legend{margin-bottom:.6rem}
+.fault .case-target{padding:.45rem .65rem;background:var(--wash);font-variant-numeric:tabular-nums}
+.fault .trial-output{display:block;margin-top:.22rem;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fault h2[tabindex]:focus-visible{outline:3px solid var(--oxide);outline-offset:3px}

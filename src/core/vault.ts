@@ -6,7 +6,11 @@ import type {Entry,Archive} from './records'
 const namespace='mechanical-mastery-v2', fallback='mm2:journal:', scopeKey='mm2:scope'
 const clock=()=>Date.now()
 export const uid=():string=>globalThis.crypto?.randomUUID?.()??clock().toString(36)+'-'+Math.random().toString(36).slice(2)
-export const sessionId=uid()
+// A restored tab can stay open for weeks. A later study day gets its own
+// session even without a navigation or reload. Elapsed time is checked
+// separately by the retention rule.
+const tabSession=uid()
+export const sessionId=(day:number)=>tabSession+'-day-'+day
 const storage={
   get(key:string){try{return localStorage.getItem(key)}catch{return null}},
   set(key:string,data:string){try{localStorage.setItem(key,data);return true}catch{return false}},
@@ -32,6 +36,14 @@ export class Vault{
   private records=new Map<string,Entry>()
   private listeners=new Set<Subscriber>()
   private version=0
+  private evidenceVersion=0
+  private sheetVersion=0
+  evidenceSnapshot=()=>this.evidenceVersion
+  sheetSnapshot=()=>this.sheetVersion
+  private resetIndex(){
+    this.records.clear();this.pending.clear()
+    this.evidenceVersion++;this.sheetVersion++
+  }
   private db?:IDBDatabase
   private channel?:BroadcastChannel
   private start?:Promise<void>
@@ -81,7 +93,7 @@ export class Vault{
     this.notify()
   }
   private async load(scope:string){
-    this.records.clear();this.pending.clear()
+    this.resetIndex()
     const prefix=scope+'/'
     if(this.db){
       const tx=this.db.transaction('entries','readonly')
@@ -116,7 +128,7 @@ export class Vault{
     }
     for(const key of storage.scan(fallback+prefix))storage.remove(key)
     if(scope===this.scope){
-      this.records.clear();this.pending.clear()
+      this.resetIndex()
       if(announce){this.notify();this.channel?.postMessage({id:this.id,switch:true})}
     }
   }
@@ -125,6 +137,10 @@ export class Vault{
     const ack=old?.rev===e.rev&&!pending&&this.pending.has(e.key)
     if(!ack&&!newer(e,old)&&!(authoritative&&e.key.startsWith('submit:')&&e.rev!==old?.rev))return false
     this.records.set(e.key,e)
+    if(e.rev!==old?.rev){
+      if(/^(answer|submit|seen):/.test(e.key))this.evidenceVersion++
+      if(/^(sheet|submit):/.test(e.key))this.sheetVersion++
+    }
     if(pending)this.pending.add(e.key);else this.pending.delete(e.key)
     return true
   }

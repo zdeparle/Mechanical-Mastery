@@ -8,7 +8,8 @@ export const edition = 'studio-1'
 export const cases = { rover, ghost, cooling: coolingCase }
 export const isProject = (id: string): id is ProjectKey => Object.hasOwn(cases, id)
 export const address = (id: ProjectKey, run = '') => '/projects/' + id + (run ? '?run=' + run : '')
-export const identifier = (s: unknown): s is string => typeof s === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(s)
+export const identifier = (s: unknown): s is string =>
+  typeof s === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(s)
 export type Statement = { choice: number; numeric: string; defense: string; endorsed: boolean }
 export type Preserved = { values: Values; revised: boolean }
 export type Draft = Preserved &
@@ -90,10 +91,11 @@ export function readDraft(id: ProjectKey, input: unknown): Draft | null {
     const c = cases[id](d.revised)
     const select = (v: Values) => validValues(c.controls, v)
     const baseline = d.baseline
-    if (baseline && typeof baseline.revised !== 'boolean') return null
+    if (baseline != null && (!baseline || typeof baseline.revised !== 'boolean')) return null
     const origin = d.origin
     if (
-      !!origin !== d.revised ||
+      (origin != null) !== d.revised ||
+      (d.revised && !origin) ||
       (origin && (!identifier(origin.id) || !validStatement(origin.answer) || origin.answer.choice < 0))
     )
       return null
@@ -133,10 +135,16 @@ export function score(result: Report, answer: Statement): Score {
   }
 }
 export function invalidReason(result: Report, answer: Statement): string {
-  if (answer.choice < 0 || answer.choice >= result.test.options.length)
+  if (!Number.isInteger(answer.choice) || answer.choice < 0 || answer.choice >= result.test.options.length)
     return 'Choose a physical explanation before submitting.'
   const parsed = parseQuantity(answer.numeric, result.test.unit)
-  if ('error' in parsed) return parsed.error
+  if ('error' in parsed) {
+    if (parsed.pattern === 'unit' && result.test.unit === 'K/W' && /W\s*\/\s*(?:K|°C)/i.test(answer.numeric))
+      return 'Watts per kelvin measures conductance. Report resistance as the temperature drop per watt.'
+    if (parsed.pattern === 'unit' && result.test.unit === 'Hz' && /rad\s*\/\s*s/i.test(answer.numeric))
+      return 'Convert the angular frequency in radians per second to complete cycles per second.'
+    return parsed.error
+  }
   return ''
 }
 export function submit(

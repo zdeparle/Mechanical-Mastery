@@ -1,5 +1,6 @@
 import {Component,lazy,Suspense,useEffect,useLayoutEffect,useRef} from 'react'
 import type {ErrorInfo,ReactNode} from 'react'
+import {focusFragment} from './core/fragment'
 import {Link,useRoute} from './core/route'
 import {useMedia,usePrefs,useVault} from './core/vault'
 import {skillFor,titleFor} from './course/catalog'
@@ -14,6 +15,7 @@ const Bracket=lazy(()=>import('./views/RailAnalysis').then(m=>({default:m.Bracke
 const Lab=lazy(()=>import('./views/Lab').then(m=>({default:m.Lab})))
 const Learn=lazy(()=>import('./views/Learn').then(m=>({default:m.Learn})))
 const Lesson=lazy(()=>import('./views/Lesson').then(m=>({default:m.Lesson})))
+const Fault=lazy(()=>import('./views/Fault').then(m=>({default:m.Fault})))
 const Practice=lazy(()=>import('./views/Practice').then(m=>({default:m.Practice})))
 const Progress=lazy(()=>import('./views/Progress').then(m=>({default:m.Progress})))
 const Mistakes=lazy(()=>import('./views/Progress').then(m=>({default:m.Mistakes})))
@@ -34,19 +36,20 @@ class PageBoundary extends Component<{children:ReactNode},{error:boolean}>{
   }
   render(){return this.state.error?<div className="page stack"><Tag>Page interrupted</Tag><h1>That page didn’t open.</h1><p>A course update or interrupted connection may have left a file unavailable. Reload to fetch it again. Your saved entries stay on this device.</p><div className="actions"><button className="primary" onClick={()=>location.reload()}>Reload</button><Link href="/">Go home</Link><Link href="/settings">Export my work</Link></div></div>:this.props.children}
 }
-const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',challenge:'Design review'}
+const titles:Record<string,string>={'':'How machines work',welcome:'How machines work',today:'Today',learn:'Lessons',lab:'Workshop',practice:'Practice',progress:'Progress',index:'Index',notebook:'Notes and clips',mistakes:'Mistake notebook',reference:'Reference',settings:'Settings',account:'Workshop access',projects:'Design projects',about:'Method and privacy',status:'Build log',harder:'Under the bracket',quiz:'Independent check',placement:'Find a starting point',session:'Problem sheet',exam:'Exam',test:'Chapter test',review:'Recall',repair:'Check the groundwork',mix:'Mixed practice',watch:'Field notes',challenge:'Design review'}
 export function Missing(){
   return <section className="page narrow flow"><Tag>404 / Out of sequence</Tag><h1>That page isn’t in this edition.</h1><p>Check the lesson number or search the index for the machine you were working on.</p><Action href="/index">Open the index</Action><Link href="/today">Return to my desk</Link></section>
 }
 function Page(){
   const {section,id,mode,query,path}=useRoute()
-  if(path.split('/').length>4)return <Missing/>
+  if(path.split('/').length>4||path.includes('//'))return <Missing/>
+  if(section==='practice'&&id==='fault'&&!mode)return <Fault/>
   if(section==='today'&&id==='session'&&!mode)return <Daily/>
   if(['','today','welcome'].includes(section)&&!id&&!mode)return <Home/>
   if(section==='lesson'&&id==='06-03'&&!mode&&!query.has('step'))return <Rail/>
-  if(section==='harder'&&id==='06-03')return <Bracket/>
-  if(section==='index')return <div className="page narrow stack"><Tag>Mechanical Mastery</Tag><h1>Index</h1><IndexList/></div>
-  if(section==='lab'&&(!id||skillFor(id))&&!mode||section==='challenge'&&skillFor(id)&&id.endsWith('-04'))return <Lab id={id} challenge={section==='challenge'}/>
+  if(section==='harder'&&id==='06-03'&&!mode)return <Bracket/>
+  if(section==='index'&&!id)return <div className="page narrow stack"><Tag>Mechanical Mastery</Tag><h1>Index</h1><IndexList/></div>
+  if(section==='lab'&&(!id||skillFor(id))&&!mode||section==='challenge'&&skillFor(id)&&id.endsWith('-04')&&!mode)return <Lab id={id} challenge={section==='challenge'}/>
   if(section==='learn'&&['','foundations','map'].includes(id)&&!mode)return <Learn/>
   if(section==='lesson'&&skillFor(id)&&['','text'].includes(mode))return <Lesson id={id} read={mode==='text'}/>
   if(!mode&&(['exam','placement','practice','mix'].includes(section)&&!id||['quiz','review','repair'].includes(section)&&skillFor(id)||section==='test'&&skillFor(id+'-01')||section==='session'&&/^[A-Za-z0-9_-]{8,90}$/.test(id)))return <Practice/>
@@ -81,13 +84,19 @@ export function App(){
     const topic=skillFor(id)?id==='06-03'?'Night shoot':titleFor(id):''
     const label=titles[section]??(topic?'':'Workshop')
     document.title=[label,topic,'Mechanical Mastery'].filter(Boolean).join(' · ')
-    if(hash){
-      const scroll=()=>document.getElementById(hash.slice(1))?.scrollIntoView()
-      requestAnimationFrame(scroll)
-      const token=setTimeout(scroll,300);return()=>clearTimeout(token)
-    }
-    if(previous.current&&previous.current!==url){window.scrollTo(0,0);main.current?.focus({preventScroll:true})}
+    const changed=previous.current&&previous.current!==url
     previous.current=url
+    if(hash)return focusFragment(hash)
+    if(changed){
+      window.scrollTo(0,0)
+      main.current?.focus({preventScroll:true})
+      // A browser closing a modal can clear focus after React commits the
+      // next page. Leave any intentional focus set by that page untouched.
+      const frame=requestAnimationFrame(()=>{
+        if(document.activeElement===document.body)main.current?.focus({preventScroll:true})
+      })
+      return ()=>cancelAnimationFrame(frame)
+    }
   },[path,section,id,hash,url])
   useEffect(()=>{document.documentElement.lang='en'},[])
   if(db.scope!=='guest'&&access.user?.id!==db.scope)return <main><Loader label="Opening your saved workspace…"/></main>
@@ -95,7 +104,7 @@ export function App(){
     <Header/>
     {db.problem&&<p className="sheet" role="alert">{db.problem} <Link href="/settings">Data controls</Link></p>}
     <main id="content" ref={main} tabIndex={-1}>
-      <PageBoundary key={db.scope+url}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>
+      <PageBoundary key={db.scope+url.split('#')[0]}><Suspense fallback={<Loader/>}><Page/></Suspense></PageBoundary>
     </main><Footer/>
   </>
 }

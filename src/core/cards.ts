@@ -3,6 +3,7 @@ import type {Sheet,Plan,Response} from './sheets'
 import {uid,vault,sessionId} from './vault'
 import {makeAttempt,record,historyRows} from './shelf'
 import type {Attempt,Submission} from './study'
+import {dayAt} from './study'
 
 export const draftKey=(id:string)=>'sheet:'+id
 export const reportKey=(id:string)=>'submit:'+id
@@ -21,7 +22,7 @@ export function submit(id:string,now=Date.now()){
   if(prior)return prior
   const s=openSheet(id)
   if(!s||!sealed(s.kind))return
-  const report=finish(s,sessionId,now)
+  const report=finish(s,sessionId(dayAt(expired(s,now)?s.deadline:now)),now)
   if(!vault.put(reportKey(id),report))return getReport(id)
   // Keep the original questions and notes on the device for post-test review.
   vault.put(draftKey(id),{...s,finished:report.at,review:false})
@@ -65,7 +66,8 @@ export function assist(s:Sheet,reveal:boolean){
 }
 export function markExplanation(a:Attempt){
   if(a.grade.status!=='unanswered'&&a.grade.status!=='invalid')return
-  record({...a,id:a.id+'-opened',at:Date.now(),reveal:true})
+  const at=Date.now(),day=dayAt(at)
+  record({...a,id:a.id+'-opened',at,day,session:sessionId(day),reveal:true})
 }
 export function expireAll(now=Date.now()){
   for(const s of unfinished())if(expired(s,now))submit(s.id,now)

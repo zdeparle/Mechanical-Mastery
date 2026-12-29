@@ -1,7 +1,7 @@
 
 import { gravity as g, pressure, pumpIntersection } from '../rigs/physics'
 import { boreArea, darcyLoss, head } from './relations'
-import { book, twoApplications, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, one, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -304,18 +304,18 @@ const passage=book(base+'14-5-fluid-dynamics',steady,{
       {label:'Outlet volume rate',min:0,assumptions:'Steady gas flow with one inlet and one outlet. Density is uniform across each port but can change between them.'})
   },
   exam:({pick})=>{
-    const inflow=pick(12,18,24), outflow=pick(9,12,15), area=pick(.2,.4,.5)
+    const inflow=pick(12,18,24), outflow=pick(9,21,15), area=pick(.2,.4,.5)
     const rate=(inflow-outflow)/(60*area)
     return calc(
       `A rectangular sump receives ${inflow} L/min while a pump removes ${outflow} L/min. Its horizontal area is ${area} m². Find the signed rate of water-level change in mm/s, upward positive.`,
       'mm/s',rate,[
         [inflow/(60*area),'The outlet is running too. Use only the water that accumulates.','boundary'],
         [rate*60,'That gives millimeters per minute. The level sensor reports each second.','time'],
-        [-rate,'More water arrives than leaves. The free surface rises.','sign']],
+        [-rate,rate<0?'The outlet removes water faster than it enters. With up positive, a falling level requires a negative rate.':'More water arrives than leaves. The free surface rises.','sign']],
       'Only the difference between the two volume rates goes into storage.',
       'One liter spread over one square meter adds one millimeter of depth. Divide by area and by 60.',
-      `The sump gains ${inflow-outflow} L/min across ${area} m². The water level rises at ${fmt(rate*60)} mm/min, or +${fmt(rate)} mm/s.`,
-      {label:'Rise rate',assumptions:'Storage is allowed. Two constant rates, a level free surface and straight vertical sides. No other flow or evaporation.'})
+      `The sump ${rate<0?'loses':'gains'} ${Math.abs(inflow-outflow)} L/min across ${area} m². The signed rate is ${fmt(rate*60)} mm/min, or ${rate<0?'':'+'}${fmt(rate)} mm/s.`,
+      {label:'Level change rate',assumptions:'Storage is allowed. Two constant rates, a level free surface and straight vertical sides. No other flow or evaporation.'})
   },
 })
 
@@ -423,7 +423,7 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       {label:'Dissipated head',min:0})
   }),
   test1:({b,pick})=>{
-    const rise=pick(5,7,4), loss=b?3:2
+    const rise=pick(5,7,9), loss=b?3:2
     return calc(
       b?'A pump moves water between the two open tanks in this record. Find the head it must add.':
         `A pump moves water between large open tanks. The receiving surface is ${rise} m higher. Friction and fittings consume 2 m of head. What head must the pump supply?`,
@@ -461,7 +461,7 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
       `The jet receives ${fmt(height-h)} m of velocity head. Taking √(2 × 9.81 × ${fmt(height-h)}) gives ${fmt(v)} m/s.`,
       {min:0,label:'Jet speed',assumptions:liquid+' The tank surface falls slowly enough to treat the flow as steady with negligible speed at the surface.'})
   },
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `Across a running ${b?'booster pump':'circulation pump'} the downstream tap reads higher pressure. Both taps have equal bore and elevation. Which balance can determine the head transferred by the shaft to the water when internal losses are known?`,
     'Mechanical energy with separate shaft input and internal loss terms',
     [['Lossless Bernoulli with no shaft term','At equal velocity and elevation that equation predicts equal pressure. The pump adds mechanical energy.','work'],
@@ -470,7 +470,16 @@ const mechanical=book(base+'14-6-bernoullis-equation',liquid,{
     'The shaft intersects the control volume between the two taps.',
     'The added shaft head equals the pressure rise in head units plus the stated internal loss.',
     'The shaft supplies mechanical energy. Some is dissipated inside the pump. Equal speed and elevation leave a pressure rise equal to shaft head minus loss.',
-    {source:pipeRef,purpose:'model'}),
+    {source:pipeRef,purpose:'model'}), ()=>one(
+    'Two taps bracket an energy-recovery turbine in a descending water line. The diameters differ. Measurements give steady flow, both pressures and the energy lost inside the section. Which model recovers the head extracted by the rotor?',
+    'Compare total heads and deduct the measured loss.',
+    [['Use the full upstream-to-downstream pressure drop.','Pressure alone omits elevation and speed changes. Some mechanical energy also dissipates inside the section.','pressure'],
+     ['Add the loss to the total head decrease.','Both turbine output and dissipation draw from the available decrease. Count each part once.','sign'],
+     ['Find the flow change from continuity and divide it by weight flow.','The same steady flow passes both taps. A turbine can extract energy without removing water.','mass-energy']],
+    'Identify the mechanical energy per unit weight arriving and leaving at the two taps.',
+    'The decrease in pressure, elevation and kinetic heads combined supplies both shaft output and dissipation.',
+    'Use H = p/(ρg) + z + v²/(2g) at each tap. The available decrease H₁ − H₂ equals rotor head plus loss, so the rotor receives H₁ − H₂ − hL.',
+    {purpose:'model'})),
 })
 
 
@@ -588,19 +597,19 @@ const network=book(pumpRef,curveRule,{
       `${H-off} m is flow-dependent loss. Dividing by ${q}² gives ${fmt((H-off)/q**2)} m/(L/min)².`,
       {label:'Loss coefficient',min:0,...(b?{figure:table(['Operating flow','Pump head'],[[q+' L/min',H+' m']],'Observed pump operating point above a 3 m static lift.')}:{})})
   },
-  test2:({b})=>{
-    const lift=b?3:2, Q=b?9:8, max=b?9:7, choice=b?87:77
+  test2:({b,pick})=>{
+    const lift=b?pick(3,3.5):pick(2,1.5), Q=b?pick(9,10):pick(8,7), max=b?pick(9,10.5):pick(7,5.2), choice=b?pick(87,95):pick(77,67)
     const {flow,head:h}=pumpIntersection(16*(choice/100)**2,.04,lift,.06)
     return design(
       b?'Select a whole-percent pump speed that satisfies both discharge requirements in the test record.':
-        'Choose a whole-percent speed. Keep flow at or above 8 L/min and pump head at or below 7 m. The curves are H = 16n² − 0.04Q² and H = 2 + 0.06Q², with n the speed fraction.',
+        `Choose a whole-percent speed. Keep flow at or above ${Q} L/min and pump head at or below ${max} m. The curves are H = 16n² − 0.04Q² and H = ${lift} + 0.06Q², with n the speed fraction.`,
       'pump',[lift,Q,max],[slider('Pump speed','%',50,100,1,55)],[choice],[
         [[55],'The low speed clears the head ceiling but leaves too little flow.','constraint'],
         [[100],'Full speed delivers the flow but exceeds the allowed head.','constraint']],
       'The crossing moves to larger flow and larger required head as speed rises.',
       `Check the head from H = ${lift} + 0.06Q² at the minimum flow of ${Q} L/min. Then increase speed only while H stays at or below ${max} m.`,
-      `At ${choice}% the operating point is about ${fmt(flow)} L/min and ${fmt(h)} m. All whole settings from ${b?'84 through 90':'73 through 80'}% meet both requirements.`,
-      {...(b?{figure:table(['Quantity','Requirement or curve'],[['Flow','≥ 9 L/min'],['Head','≤ 9 m'],['Pump','16n² − 0.04Q²'],['System','3 + 0.06Q²'],['n','Speed as a fraction']],'Pump curve and circuit head demand in meters.')}:{})})
+      `At ${choice}% the operating point is about ${fmt(flow)} L/min and ${fmt(h)} m. All whole settings from ${Math.ceil(25*Math.sqrt(lift+.1*Q**2))} through ${Math.floor(25*Math.sqrt(lift+.1*(max-lift)/.06))}% meet both requirements.`,
+      {...(b?{figure:table(['Quantity','Requirement or curve'],[['Flow','≥ '+Q+' L/min'],['Head','≤ '+max+' m'],['Pump','16n² − 0.04Q²'],['System',lift+' + 0.06Q²'],['n','Speed as a fraction']],'Pump curve and circuit head demand in meters.')}:{})})
   },
   mixed:twoApplications(({pick})=>{
     const lift=pick(12,14,10), H=pick(10,11,8)
@@ -624,7 +633,7 @@ const network=book(pumpRef,curveRule,{
     'To close the shortage, move toward lower rates on the decreasing pump curve and increasing system curve.',
     'At the old rate the clogged system demands too much head. The intersection moves toward lower flow, where the pump can supply higher head.',
     {purpose:'model',assumptions:'Continuous falling pump curve and strictly increasing system curves. Both intersections are unique and at positive rates. The pump speed is fixed.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `An ideal pressure regulator holds a fixed head difference across two ${b?'heat exchangers':'cooling branches'} in parallel. A bypass opens between the same nodes. The regulator remains within capacity. What changes?`,
     'Total supply rises while the original branch rates stay fixed.',
     [['Both original branches lose flow to the bypass.','That can happen with a falling pump curve. This regulator holds the original head difference.','boundary'],
@@ -633,7 +642,15 @@ const network=book(pumpRef,curveRule,{
     'Focus on the two endpoints of one unchanged cooling branch.',
     'At fixed head and resistance, each original flow is fixed. Add the new bypass rate at the junction.',
     'The regulator supplies the new bypass flow in addition to the unchanged cooler flows. A pump whose head falls with total flow would give a different result.',
-    {source:pipeRef,assumptions:'Fixed positive head across all three branches. Each branch has a fixed monotonic loss law. The regulator can supply the required total flow.'}),
+    {source:pipeRef,assumptions:'Fixed positive head across all three branches. Each branch has a fixed monotonic loss law. The regulator can supply the required total flow.'}), ()=>one(
+    'An ideal flow controller holds the total supply to two identical cooling branches constant. A third identical branch opens between the same headers. Each branch has head loss proportional to flow squared. What happens to the header head difference?',
+    'It drops to four ninths of its original value.',
+    [['It stays fixed because the supply rate stays fixed.','The fixed rate applies to the whole bank. Each branch now carries a smaller share of that rate.','boundary'],
+     ['It falls to two thirds of its original value.','This is the ratio of the new branch flow to the old branch flow. Use the quadratic head law.','exponent'],
+     ['It rises to nine fourths of its original value.','Each branch now carries less flow. A positive quadratic loss law requires less head at lower flow.','inversion']],
+    'Symmetry divides the total flow into equal branch shares.',
+    'Compare Q/3 after opening with Q/2 before. Square that ratio to compare the head losses.',
+    'One branch carries two thirds of its former rate. Its head loss drops to (2/3)² = 4/9 of the old value. All branches share this same header head difference.')),
 })
 
 export default {'10-01':reservoir,'10-02':passage,'10-03':mechanical,'10-04':network} satisfies Chapter

@@ -1,5 +1,5 @@
 import { torque, reactions } from '../rigs/physics'
-import { book, twoApplications, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, fbd, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const planar = 'Rigid planar parts. Counterclockwise moments and upward forces are positive. Ignore component weight unless stated.'
@@ -175,14 +175,14 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
     `The contact can push only along the normal. That direction is ${b?'horizontal for a vertical wall':'vertical for a horizontal floor'}. Neither a tangential force nor a couple is available.`,
     {purpose:'model'}),
   concept:twoApplications(({b})=>one(
-    `A rail bears on three vertical spring supports at its two ends and center. They start level with equal free heights. A ${b?120:90} N load is centered. The two outer springs are identical but stiffness data are missing. Can static force and moment balance alone fix the center reaction?`,
+    `A rail bears on three vertical spring supports at its two ends and center. They start level with equal free heights. A ${b?120:90} N force acts downward at the center. The two outer springs are identical but stiffness data are missing. Can static force and moment balance alone fix the center reaction?`,
     'No. The end reactions are equal, but the split also depends on deformation.',
     [['Yes. Each spring always takes one third.','Reflection swaps the two ends but leaves the center in place. Try a much softer middle spring.','determinacy'],
      ['Yes. The middle spring takes everything because it is under the load.','That split would leave both end springs uncompressed. Equilibrium also permits the ends to share the load.','determinacy'],
      ['Yes. Each outer spring takes half and the center takes zero.','That removes a support without accounting for contact and deformation.','support']],
     'Count the independent vertical reaction components and the independent balances that contain them.',
     'The outer reactions are equal by moments about center. The force equation still contains two unknown magnitudes.',
-    `For any admissible Rₘ, each end could carry (${b?120:90} − Rₘ)/2 N by equilibrium alone. Spring stiffnesses, rail flexibility and compatibility are needed to choose the physical split.`,
+    `Call the center reaction Rₘ in newtons. Each end carries (${b?120:90} − Rₘ)/2 N. Even a rigid rail could give different answers. A middle spring half as stiff as either end takes one fifth of the load. One twice as stiff takes half. The actual split needs the spring stiffnesses and the rail’s deformation model.`,
     {purpose:'model',assumptions:'Symmetric geometry, linear springs in contact, small displacements and no rail weight. No rigid-rail or equal-spring assumption.'}), ()=>one(
     'A perfectly rigid horizontal rail is carried on three identical vertical springs at its ends and midpoint. They start level, with no preload. A centered 90 N downward force acts. What does the center spring carry?',
     '30 N',
@@ -197,8 +197,8 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
     const L=pick(4,6,5,3), P=pick(240,300,500,180), x=pick(1,4,2,1)
     const r=reactions(P,L,x)
     return vector(
-      `A truss spans ${L} m between a left pin and a right roller on level ground. A light fixture pulls down with ${P} N at ${x} m from the left support. Find the two vertical reactions.`,
-      [['Left','N',r.left],['Right','N',r.right]],[
+      `A stable truss spans ${L} m between a left pin and a smooth right roller on level ground. A light fixture pulls down with ${P} N at ${x} m from the left support. Find the two vertical reactions.`,
+      [['Left','N',r.left],['Right','N',r.right,{min:0}]],[
         [[r.right,r.left],'The nearer support carries more. Taking moments about the left pin gives the right reaction.','reverse'],
         [[P/2,P/2],'Equal sharing needs the resultant load halfway across the support span.','symmetry']],
       'Ignore internal truss forces when drawing the entire assembly.',
@@ -208,7 +208,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
   debug:({b,pick})=>{
     const L=pick(6,4,8), q=pick(100,150,120)
     return one(
-      `A plank has a pin at x = 0 and a roller at x = ${L} m. A uniform load of ${q} N/m covers the ${b?'right':'left'} half. A partner places its resultant at midspan. Where should the equivalent force act instead?`,
+      `A horizontal plank has a pin at x = 0 and a roller at x = ${L} m. A uniform downward load of ${q} N/m covers the ${b?'right':'left'} half. A partner places its resultant at midspan. Where should the equivalent force act instead?`,
       `At x = ${b?.75*L:.25*L} m`,
       [[`At x = ${L/2} m`,'Midspan is the boundary of this patch. Mark the two ends of the loaded region before halving its length.','load-center'],
        [`At x = ${b?L:0} m`,'A force at the support has no moment there. Every slice of the distributed load away from that support contributes a moment.','load-center'],
@@ -245,7 +245,7 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
   }, ({pick})=>{
     const span=pick(1.2,1.5,2), over=pick(.3,.5,.4), W=pick(240,300,500), hold=W*over/span
     return calc(
-      `A display beam is pinned to the floor at A and rests on a roller at B, ${span} m to the right. A model weighing ${W} N hangs ${over} m beyond B. Find the signed vertical force on the beam at A.`,
+      `A horizontal display beam has an anchor pin at A and a smooth roller on level ground at B, ${span} m to the right. A model weighing ${W} N hangs ${over} m beyond B. Find the signed vertical force on the beam at A.`,
       'N',-hold,[
         [hold,'The load tends to lift A. Which way must the pin act to prevent that motion?','sign'],
         [W+hold,'This is the roller reaction at B. Include the pin force when balancing vertical forces.','support'],
@@ -256,10 +256,26 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
       {label:'Reaction at A'})
   }),
   test1:({b,pick})=>{
+    if(pick(false,true)) {
+      const span=pick(4,8,6)
+      return one(
+        b?'An unanchored rail rests on two smooth level pads. Use the load map to determine the vertical reactions at static equilibrium.':
+          `An unanchored rail rests on two smooth level pads at 0 and ${span} m. A single downward force acts at ${span/4} m from the left pad, between the pads. Which reaction pattern follows?`,
+        b?'Only the left pad carries load. The right reaction is zero.':'Both reactions are positive and the left one is larger.',
+        [[b?'Only the right pad carries load.':'Only the left pad carries load.','Take moments about the left pad. Determine whether the downward load has a lever arm there before inferring the right reaction.','reverse'],
+         ['The reactions split the load equally.','Equal reactions would place their resultant at midspan. Compare that position with the actual load location.','support'],
+         ['The right pad pulls the rail downward.','An unanchored pad can only press upward while in contact or carry no force.','support']],
+        'Take moments about the left pad. Its own reaction has zero arm there.',
+        b?'The applied load also passes through the left pad. Only the right reaction could create a moment about it.':
+          'The right reaction has four times the arm of the downward load about the left pad.',
+        b?'The load passes through the left pad, so the right reaction must vanish. The left reaction balances the full load. A zero reaction alone does not prove there is a gap.':
+          'The right pad carries one fourth of the load and the left pad carries the remaining three fourths. Both reactions are compressive, so the two-contact model is consistent.',
+        {purpose:'model',figure:b?table(['Feature','Position x (m)'],[['Left pad',0],['Right pad',span],['Downward load',0]],'Positions of two pad contacts and one applied load.'):undefined})
+    }
     const L=pick(4,8,6,10), x=b?-.5:L+.5
     return one(
-      b?'An unanchored rail rests on two smooth pads. Use the load map to predict which contact unloads when the force is applied.':
-        `Two smooth pads support an unanchored plank at 0 and ${L} m. A lone downward force acts at x = ${x} m. Which support loses contact?`,
+      b?'Two smooth level pads support an unanchored rail. Use the load map to decide which pad cannot stay in compression under the applied force.':
+        `Two smooth level pads support an unanchored plank at x = 0 and ${L} m. A lone downward force acts at x = ${x} m. Which pad cannot stay in compression?`,
       b?'The right pad unloads.':'The left pad unloads.',
       [[b?'The left pad unloads.':'The right pad unloads.','Trace a small rotation about the pad closest to the load. The other end of the rail rises.','reverse'],
        ['Both pads continue to support positive forces.','Two upward reactions have a resultant between the pads. The given load acts outside that interval.','support'],
@@ -283,18 +299,22 @@ const supports=book('https://engineeringstatics.org/Chapter_05.html',planar,{
       {label:'Load position',min:0,max:L,...(b?{figure:table(['Support','Vertical reaction (N)'],[['Pin, left',l],['Roller, right',r]],'Forces after subtracting fixture weight.')}:{})})
   },
   mixed:({b})=>fbd(
-    `A level beam is pinned on the left and supported by a floor roller on the right. A central force pulls down and a small horizontal force pulls ${b?'left':'right'} along its length. Construct the external force diagram. Choose each nonzero action once.`,
-    'Beam',
-    [['Center load',0,-1],['Axial pull',b?-1:1,0],['Pin vertical',0,1],['Pin horizontal',b?1:-1,0],['Roller reaction',0,1]],
+    `A horizontal beam has a pin at its left end and a smooth floor roller at its right end. At midspan, one load pulls 100 N down and another pulls 20 N ${b?'left':'right'} along the line through the supports. Construct the external force diagram.`,
+    'beam',
+    [['Center load',0,-1,'Which applied force has a turning effect about both supports?'],
+     ['Axial pull',b?-1:1,0,'A force along the support line has no moment about either support. Does it still enter horizontal force balance?'],
+     ['Pin vertical',0,1,'Take moments about the roller. Which action can balance the central load’s moment there?'],
+     ['Pin horizontal',b?1:-1,0,'The 20 N pull needs an opposing force. Which support prevents motion along the beam?'],
+     ['Roller reaction',0,1,'Take moments about the pin. Which contact at the other end can stop the beam from rotating?']],
     [[['Roller horizontal',b?1:-1,0],'A frictionless floor roller can only push upward.','support'],[['Force exerted on floor',0,-1],'That arrow acts on the floor. The isolated beam receives the opposite force from its support.','boundary']],
     'Retain all applied forces, then replace each support by its allowed reactions.',
     'The pin can supply two components. The roller supplies only a normal force.',
-    `The central load is balanced by two upward components. The pin also pushes ${b?'right':'left'} to balance the axial pull. No horizontal force comes from the roller.`,
-    {purpose:'model'}),
+    `The central load has half the arm of the roller about the pin. Each support therefore supplies 50 N upward. The horizontal pull has zero arm there. The pin supplies 20 N ${b?'right':'left'} to balance it because the smooth roller permits horizontal motion.`,
+    {purpose:'model',source:'https://engineeringstatics.org/Chapter_05-free-body-diagrams.html',assumptions:'Static beam of negligible weight. Ideal pin and roller at the same height on level ground. Show each nonzero component of a reaction separately. Arrows show direction only.'}),
   exam:({b,pick})=>{
     const W=pick(200,360,480), L=b?3:4
     return one(
-      `A constant downward load moves right between two level end supports. The chart shows one reaction. Which instrument and load does it identify?`,
+      `A constant downward load travels slowly to the right across a horizontal beam. A pin at the left end and a smooth roller at the right end support the beam. Which support and load magnitude fit the chart?`,
       `${b?'Left':'Right'} support, ${W} N load`,
       [[`${b?'Right':'Left'} support, ${W} N load`,'A support directly below the load carries all of it in this ideal model. Check the initial reading.','reverse'],
        [`${b?'Left':'Right'} support, ${W/2} N load`,'The middle reading shares the load between two supports.','symmetry'],
@@ -420,17 +440,31 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
       `F cos(${a}°) = ${N} N. The tension must be ${fmt(F)} N, with the vertical bar balancing the remaining component.`,
       {min:0,label:'Diagonal tension',...(b?{figure:table(['Joint action','Direction'],[[N+' N','Right'],['Guide bar','Vertical'],['Tie','60° above left horizontal']],'Three actions at the joint.')}:{})})
   },
-  test2:({b})=>one(
-    b?'A truss cut crosses the three force lines in the record. All external loads are known. Which single balance isolates member R?':
-      'A cut crosses three truss members A, B and C. A and B intersect at joint J. C misses J. All external forces are known. Which single balance isolates C?',
-    b?'Take moments about K.':'Take moments about J.',
-    [[b?'Take moments about M.':'Take moments about a point on C.','The target member needs a nonzero arm in the chosen moment equation.','line-of-action'],
-     ['Add vertical forces alone, regardless of the directions.','Both unwanted members can contribute vertical force. Use their common intersection to remove both from a moment balance.','axis'],
-     ['Take moments about a point on just one unwanted line.','Only one unwanted member would then have zero arm. Its neighbor would still contribute an unknown moment.','equilibrium']],
-    'Choose a reference that eliminates both unwanted unknowns.',
-    'The required point lies on both unwanted force lines and off the target line.',
-    b?'At K the P and Q moments vanish, while R has a nonzero arm. One moment equation can therefore determine R.':'At J both A and B have zero arm. The force in C still has a moment there and follows from the known external moments.',
-    {purpose:'model',...(b?{figure:table(['Member','Line information'],[['P','Passes K'],['Q','Intersects P only at K'],['R','Passes M and misses K']],'All applied actions on the cut body are known.')}:{})}),
+  test2:({b,pick})=>{
+    if(pick(false,true)) return one(
+      b?'A cut crosses three truss bars with the measured force directions below. Which one balance gives the axial force in R without first solving for P or Q?':
+        'A section cuts three truss members. A and B run horizontally at different heights, while C climbs at 35° to the right. All other forces on the cut body are known. Which single balance isolates C?',
+      b?'Balance the horizontal force components.':'Balance the vertical force components.',
+      [[b?'Balance the vertical force components.':'Balance the horizontal force components.','Both parallel bars contribute to force balance along their common direction. Choose the perpendicular projection.','axis'],
+       ['Take moments at the intersection of the two parallel lines.','Distinct parallel lines have no finite intersection for this moment calculation.','line-of-action'],
+       ['Take moments where the target crosses one of the parallel lines.','That point removes the target from the moment equation. The other parallel bar retains a nonzero arm.','equilibrium']],
+      'Identify a direction in which neither parallel bar has a component.',
+      `The two unwanted forces run ${b?'vertically':'horizontally'}. The inclined member has nonzero components along both coordinate axes.`,
+      `Project onto the ${b?'horizontal':'vertical'} axis. Both parallel forces disappear, leaving just the projected component of ${b?'R':'C'} to balance the known forces.`,
+      {purpose:'model',figure:b?table(['Member','Line of action'],[['P','Vertical at x = 1 m'],['Q','Vertical at x = 3 m'],['R','40° above horizontal']],'All other forces on the cut body are known.'):undefined,
+       assumptions:'Plane pin truss with straight two-force bars. Every external force on the isolated section, including supports, is known.'})
+    return one(
+      b?'A truss cut crosses the three force lines in the record. All external loads are known. Which single balance isolates member R?':
+        'A cut crosses three truss members A, B and C. A and B intersect at joint J. C misses J. All external forces are known. Which single balance isolates C?',
+      b?'Take moments about K.':'Take moments about J.',
+      [[b?'Take moments about M.':'Take moments about a point on C.','The target member needs a nonzero arm in the chosen moment equation.','line-of-action'],
+       ['Add vertical forces alone, regardless of the directions.','Both unwanted members can contribute vertical force. Use their common intersection to remove both from a moment balance.','axis'],
+       ['Take moments about a point on just one unwanted line.','Only one unwanted member would then have zero arm. Its neighbor would still contribute an unknown moment.','equilibrium']],
+      'Choose a reference that eliminates both unwanted unknowns.',
+      'The required point lies on both unwanted force lines and off the target line.',
+      b?'At K the P and Q moments vanish, while R has a nonzero arm. One moment equation can therefore determine R.':'At J both A and B have zero arm. The force in C still has a moment there and follows from the known external moments.',
+      {purpose:'model',...(b?{figure:table(['Member','Line information'],[['P','Passes K'],['Q','Intersects P only at K'],['R','Passes M and misses K']],'All applied actions on the cut body are known.')}:{})})
+  },
   mixed:twoApplications(({b})=>many(
     `A pin-connected ${b?'roof brace':'camera boom'} currently acts as a two-force member. Which changes would require checking a more general member model? Select all that apply.`,
     ['Hang a transverse load at midlength.','Apply a nonzero end couple.'],
@@ -448,7 +482,7 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
     'Two end forces alone must act along the line joining the pins for equilibrium.',
     'Length and section shape affect internal stresses and deformation. Two freely turning pins still leave two external forces. A loaded brace or an end couple changes the external actions.',
     {purpose:'model'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A designer counts ${b?'9 bars and 6 joints':'7 bars and 5 joints'} in a planar pin truss with three independent support reactions. The count m + r = 2j holds. What must still be checked before trusting a unique force solution?`,
     'Joint and member geometry may still permit a mechanism.',
     [['Nothing. The count proves stability.','A special geometry can make two equilibrium equations dependent even when the equation count matches.','determinacy'],
@@ -457,7 +491,16 @@ const truss=book('https://engineeringstatics.org/Chapter_06.html','Straight plan
     'Distinguish the number of equations from their independence.',
     'A redundant constraint in one region can coexist with a free motion elsewhere.',
     'Counting is a useful necessary check for a stable determinate truss, but it cannot establish independent constraints. Inspect the geometry and support directions or check equilibrium matrix rank.',
-    {purpose:'model'})
+    {purpose:'model'}), ()=>one(
+    'A planar pin truss has six joints, ten bars and three independent support reactions. It passes a separate stability check. What else is needed to predict the force split under a joint load?',
+    'Member stiffnesses and compatible joint motion.',
+    [['One more force balance on the truss as a whole.','Overall equilibrium is already contained in the joint balances. It supplies no extra independent equation.','balance'],
+     ['The member yield stresses alone.','A strength limit describes when a bar yields. It does not establish how a small elastic load is divided.','strength'],
+     ['A convention assigning every bar a positive tensile force.','Sign conventions define how answers are reported. They cannot supply the missing physical relation.','sign']],
+    'Count the member forces and support reactions, then count the independent components of joint balance.',
+    'There are thirteen force unknowns and at most twelve independent equilibrium equations. Elastic deformation must agree at shared joints.',
+    'The stable truss has one redundant force. A stiffness model relates bar forces to compatible joint motion and supplies the information absent from equilibrium alone.',
+    {purpose:'model',assumptions:'A stable planar truss of straight, linearly elastic bars with ideal pins, no initial strain or support settlement, small displacements and loads applied only at joints.'}))
 })
 
 
@@ -543,7 +586,7 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
       {label:'Minimum total weight',min:0,assumptions:'Level dry floor with unilateral contact. The combined weight remains centered. Quasi-static push. Equality at impending motion is allowed in this exercise.'})
   }),
   test1:({b,pick})=>{
-    const W=pick(600,800,400), P=b?W*.25:W*.2
+    const W=pick(600,800,400), P=b?pick(150,240,180):pick(120,280,160)
     return calc(
       b?'The sled is just about to slip in this pull test. Determine the static friction coefficient.':
         `A sled weighing ${W} N just starts to slip under a horizontal ground-level pull of ${P} N. Find μₛ.`,
@@ -556,10 +599,10 @@ const feet=book('https://engineeringstatics.org/Chapter_09.html','Rigid block on
       {label:'Static coefficient',min:0,...(b?{figure:table(['Normal reaction','Horizontal pull'],[[W+' N',P+' N']],'Force readings at first slip.')}:{})})
   },
   test2:({b,pick})=>{
-    const B=pick(1.2,1.6,1,2), W=b?600:800, x=B/(b?3:4)
+    const B=pick(1.2,1.32,1,2), W=b?600:800, x=B/(b?3:4)
     return calc(
       b?'Use the test record to infer the location of the floor’s resultant normal force measured to the right of the base center. The case remains at rest.':
-        `A case weighing 800 N has a centered load and a base ${B} m wide. A rightward push of ${fmt(W*x)} N acts 1 m above the ground. How far right of the base center does the vertical ground reaction act?`,
+        `A loaded case weighs 800 N. Its center of mass sits over the middle of its ${B} m base. It stays at rest under a rightward push of ${fmt(W*x)} N applied 1 m above the ground. How far right of the base center does the vertical ground reaction act?`,
       'm',x,[
         [B/2,'The edge is the tipping limit. Compare the actual push moment with the restoring moment about that edge.','pivot'],
         [0,'A centered normal reaction supplies no moment to balance the elevated push.','moment']],

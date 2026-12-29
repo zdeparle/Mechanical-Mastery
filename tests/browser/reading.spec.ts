@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test'
 import {skills} from '../../src/course/catalog'
 
-const article=(page:Page)=>page.locator('main article.reading')
+const article=(page:Page)=>page.locator('main#content article.reading')
 const disclosure=(page:Page,name:string)=>article(page).locator('summary').filter({hasText:name}).first()
 async function expand(page:Page,name:string){
   const summary=disclosure(page,name)
@@ -81,6 +81,34 @@ test('The exact reversal trial can be replayed and a collapsed experiment stops 
   await expand(page,'Try these settings')
   await expect(text.getByRole('button',{name:'Pause',exact:true})).toHaveCount(0)
 })
+for(const path of ['/lesson/06-03/text','/lesson/06-03']){
+  test('Paper reader keeps an open exercise and keyboard focus through a slow start at '+path,async({page})=>{
+    test.skip(!!process.env.MM_TEST_URL,'Exercises the prerendered version with the local production bundle.')
+    let release!:()=>void
+    const gate=new Promise<void>(accept=>{release=accept})
+    await page.route(/\/assets\/index-[\w-]+\.js$/,async route=>{
+      await gate
+      await route.continue()
+    })
+    const paper=page.locator('main:not(#content) article.reading')
+    try{
+      await page.goto(path,{waitUntil:'commit'})
+      await paper.getByText('Extra practice',{exact:true}).press('Enter')
+      await paper.getByText('Show solution',{exact:true}).press('Enter')
+      await expect(paper.locator('details[data-reveal="solution"][open]')).toBeVisible()
+    }finally{release()}
+    const text=article(page)
+    await expect(text.getByLabel('Answer in mm')).toBeVisible()
+    await expect(page).toHaveURL(/\/lesson\/06-03\/text$/)
+    const solution=text.locator('details[data-reveal="solution"][open]')
+    await expect(solution.locator('summary')).toBeFocused()
+    await expect(solution.locator('summary')).toBeInViewport()
+    await expect(solution.locator('p')).toContainText('0.125')
+    await text.getByLabel('Answer in mm').fill('125 µm')
+    await text.getByRole('button',{name:'Check step'}).click()
+    await expect(text.getByText(/result is within tolerance/)).toBeVisible()
+  })
+}
 test('Extra calculation supports alternate units and keeps guided attempts separate from the quiz',async({page})=>{
   await page.goto('/lesson/06-03/text')
   const text=article(page)
@@ -122,7 +150,7 @@ test.describe('The public article without JavaScript',()=>{
     const lesson=await getLesson('07-01')
     // Use the exact public body while leaving the application build directory untouched.
     const body=renderToStaticMarkup(createElement(Written,{l:lesson}))
-    await page.setContent('<!doctype html><html lang="en"><head><title>Reading</title></head><body><main>'+body+'</main></body></html>')
+    await page.setContent('<!doctype html><html lang="en"><head><title>Reading</title></head><body><main id="content">'+body+'</main></body></html>')
     const text=article(page)
     await expect(text.locator('math')).toBeAttached()
     await expect(text.locator('canvas,video,script,input,button')).toHaveCount(0)

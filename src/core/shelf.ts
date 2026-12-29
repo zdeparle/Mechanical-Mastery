@@ -1,5 +1,5 @@
-import {useEffect,useMemo,useState} from 'react'
-import {vault,useVault,sessionId,uid} from './vault'
+import {useEffect,useMemo,useState,useSyncExternalStore} from 'react'
+import {vault,sessionId,uid} from './vault'
 import type {Attempt,Exposure,Journey,Submission,Confidence,Activity,Clock} from './study'
 import {clock,uniqueAttempts,evidenceFor,dayAt} from './study'
 import type {Item,Answer,Grade} from '../bank/types'
@@ -7,26 +7,42 @@ import {safeRoute} from './route'
 import {skillFor} from '../course/catalog'
 export type SavedRun={id:string,skill:string,title:string,values:Record<string,number>,note?:string,time?:number,route?:string,success?:boolean,failed?:string}
 export type BuildReview={id:string,title:string,skill:string,run:string,decision:string,evidence:string,assumption:string,test:string,passed:boolean,twist:boolean}
+let rowCache:{revision:number,rows:Attempt[]}|undefined
 export function historyRows(){
-  return uniqueAttempts([...vault.list<Attempt>('answer:').flatMap(r=>r.value?[r.value]:[]),
-    ...vault.list<Submission>('submit:').flatMap(s=>s.value?.rows??[])])
+  const revision=vault.evidenceSnapshot()
+  if(rowCache?.revision!==revision){
+    const rows=uniqueAttempts([...vault.list<Attempt>('answer:').flatMap(r=>r.value?[r.value]:[]),
+      ...vault.list<Submission>('submit:').flatMap(s=>s.value?.rows??[])])
+    rowCache={revision,rows}
+  }
+  return rowCache.rows.slice()
 }
 export const exposureList=()=>vault.list<Exposure>('seen:').map(r=>r.value!)
+function calendarTick(){
+  const now=Date.now()
+  return dayAt(now)+'/'+Math.floor(now/60000)
+}
 export function useBook(){
-  const db=useVault(),v=db.snapshot()
-  const [day,set]=useState(()=>dayAt(Date.now()))
+  const revision=useSyncExternalStore(vault.subscribe,vault.evidenceSnapshot,vault.evidenceSnapshot)
+  const [when,set]=useState(calendarTick)
   useEffect(()=>{
-    const tick=()=>set(dayAt(Date.now()))
+    const tick=()=>{if(!document.hidden)set(calendarTick())}
     const token=setInterval(tick,30000)
     window.addEventListener('focus',tick)
-    return ()=>{clearInterval(token);window.removeEventListener('focus',tick)}
+    document.addEventListener('visibilitychange',tick)
+    return ()=>{
+      clearInterval(token)
+      window.removeEventListener('focus',tick)
+      document.removeEventListener('visibilitychange',tick)
+    }
   },[])
-  return useMemo(()=>evidenceFor(historyRows(),exposureList()),[v,day])
+  return useMemo(()=>evidenceFor(historyRows(),exposureList()),[revision,when])
 }
 export function makeAttempt(question:string,item:Item,answer:Answer,grade:Grade,activity:Activity,confidence:Confidence,hints=0,reveal=false,tries=1,timer:Clock=clock,id=uid()):Attempt{
   const at=timer.now()
   // Normalize any optional authoring fields before storage and transport.
-  return JSON.parse(JSON.stringify({id,at,day:timer.day(at),session:sessionId,question,item,answer,grade,activity,confidence,hints,reveal,try:tries}))
+  const day=timer.day(at)
+  return JSON.parse(JSON.stringify({id,at,day,session:sessionId(day),question,item,answer,grade,activity,confidence,hints,reveal,try:tries}))
 }
 export function record(a:Attempt){
   if(!vault.entry('answer:'+a.id))vault.put('answer:'+a.id,a)

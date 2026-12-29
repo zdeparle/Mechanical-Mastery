@@ -1,17 +1,17 @@
-import { memo, useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode, type RefObject } from 'react'
 import { Link, digits, readable } from '../core/route'
 import { Fold, Tag } from '../ui/base'
 import { Equation } from '../ui/math'
-import { Select, TransportButtons, useTransport } from '../ui/controls'
+import { Data, Metrics, settings } from './readouts'
+import { Frame } from './replay'
 import { ValueInput } from '../ui/rig'
-import { address, cases, type Draft, type Preserved, type Submission } from './review'
-import type { Case, Metric, Report, Table, Values } from './types'
-
-export function settings(c: Case, v: Values) {
-  return c.controls
-    .map((a) => a.label + ' ' + (a.options?.[v[a.key]] ?? readable(v[a.key], 5) + ' ' + a.unit))
-    .join(' · ')
-}
+import { address, type Draft, type Preserved, type Submission } from './review'
+import { ComparisonPanel, type Comparison } from './evidence'
+import { replayRoute } from './timeline'
+import { answerWithUnit, reasoning, quantityFeedback, nextPractice } from './feedback'
+import { sensitivity } from './sensitivity'
+import { titleFor } from '../course/catalog'
+import type { Case, Report, Table, Values } from './types'
 
 export function Specs({ c }: { c: Case }) {
   return (
@@ -72,16 +72,16 @@ function Rubric({ optimize }: { optimize: boolean }) {
   return (
     <div className="stack-tight">
       <p>
-        Five points are available over two briefs. Your first submission unlocks the changed conditions. You can
-        submit another design at any time.
+        Five points are available over two briefs. Your first submission unlocks the changed conditions. You
+        can submit another design at any time.
       </p>
       <ol>
         <li>
           <b>Physical model.</b> Earn one point for the explanation consistent with the evidence.
         </li>
         <li>
-          <b>Calculation.</b> Earn one point for a numerical check within the stated tolerance. Equivalent units
-          count.
+          <b>Calculation.</b> Earn one point for a numerical check within the stated tolerance. Equivalent
+          units count.
         </li>
         <li>
           <b>Constraints.</b>{' '}
@@ -100,37 +100,13 @@ function Rubric({ optimize }: { optimize: boolean }) {
       </ol>
       <p>
         The project shelf reports whether your design met the brief, including any minimum. Numerical and
-        written reasoning are scored separately here. Opening a worked comparison marks later attempts at that
-        brief as supported.
+        written reasoning are scored separately here. Opening a worked comparison or revealing a missed
+        calculation or explanation marks later attempts at that brief as supported. The shelf does not award
+        independent mastery for project reviews.
       </p>
     </div>
   )
 }
-function Metrics({ now, base }: { now: Metric[]; base?: Metric[] }) {
-  return (
-    <dl className="ledger">
-      {now.map((m) => {
-        const old = base?.find((b) => b.key === m.key && b.unit === m.unit)
-        return (
-          <div key={m.key}>
-            <dt>{m.label}</dt>
-            <dd>
-              {digits(m.value, m.digits)} <span className="mini">{m.unit}</span>
-            </dd>
-            {old && (
-              <dd style={{ font: 'inherit', letterSpacing: 'inherit' }}>
-                <small>
-                  Baseline {digits(old.value, old.digits)} {m.unit}
-                </small>
-              </dd>
-            )}
-          </div>
-        )
-      })}
-    </dl>
-  )
-}
-
 export function Limits({ report, reveal = false }: { report: Report; reveal?: boolean }) {
   return (
     <div className="stack-tight">
@@ -146,96 +122,6 @@ export function Limits({ report, reveal = false }: { report: Report; reveal?: bo
     </div>
   )
 }
-
-function Frame({
-  c,
-  report,
-  baseline,
-  value,
-  onStop,
-}: {
-  c: Case
-  report: Report
-  baseline?: Report
-  value: number
-  onStop?: (t: number) => void
-}) {
-  const [local, seek] = useState(value)
-  const player = useTransport(onStop ? value : local, c.playSeconds, onStop ?? seek)
-  const t = player.t
-  return (
-    <div className="stack" style={{ width: '100%' }}>
-      <h3>Replay the test</h3>
-      <p>{c.trace}</p>
-      <Metrics now={report.live(t)} base={baseline?.live(t)} />
-      <p className="inkline">{report.caption(t)}</p>
-      <TransportButtons label="Test replay" playback={player} seconds={c.playSeconds} />
-      <div className="row">
-        <small>Playback speed</small>
-        <Select<number>
-          label="Replay speed"
-          value={player.rate}
-          set={player.speed}
-          options={[
-            [0.25, '¼×'],
-            [0.5, '½×'],
-            [1, '1×'],
-            [2, '2×'],
-          ]}
-        />
-      </div>
-      <div className="actions">
-        {report.events?.map(([at, name]) => (
-          <button key={name} className="link" onClick={() => player.seek(at)}>
-            {name}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export const Data = memo(function Data({ table }: { table: Table }) {
-  return (
-    <div className="stack-tight">
-      <div
-        className={'scroll' + (table.rows.length > 12 ? ' table-series' : '')}
-        role="region"
-        aria-label={table.title}
-        tabIndex={0}
-      >
-        <table>
-          <caption>{table.title}</caption>
-          <thead>
-            <tr>
-              {table.headers.map((s) => (
-                <th scope="col" key={s}>
-                  {s}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, i) => (
-              <tr key={i}>
-                {row.map((v, j) =>
-                  j ? (
-                    <td key={j}>{v}</td>
-                  ) : (
-                    <th key={j} scope="row">
-                      {v}
-                    </th>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {table.note && <p className="caption">{table.note}</p>}
-    </div>
-  )
-})
 
 function MoreData({ table }: { table: Table }) {
   const [seen, setSeen] = useState(false)
@@ -291,8 +177,8 @@ function Controls({
         <h3>Fit the release</h3>
         {render('fitHz', 'fitZ')}
         <p>
-          Current fit error is <b>{digits(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less. Use
-          the simulated crests in the table.
+          Current fit error is <b>{digits(report.result[0].value, 5)} mm RMS</b>. Aim for 0.008 mm or less.
+          Use the simulated crests in the table.
         </p>
         <h3>Change the drive</h3>
         {render('mass', 'stiffness', 'profile')}
@@ -341,16 +227,31 @@ type DeskProps = {
   report: Report
   baseline: Preserved | null
   patch?: (d: Partial<Draft>) => void
-  compare: (baseline: Preserved | null) => void
+  compare: (baseline: Preserved | null, reference?: Submission) => void
+  review: Submission | null
+  context: Comparison
+  point: number
+  cursor: RefObject<number>
   children?: ReactNode
 }
-export function Desk({ c, draft, report, baseline, patch, compare, children }: DeskProps) {
-  const before = useMemo(
-    () => (baseline ? cases[c.id](baseline.revised).run(baseline.values) : undefined),
-    [c.id, baseline],
-  )
+export function Desk({
+  c,
+  draft,
+  report,
+  baseline,
+  patch,
+  compare,
+  children,
+  review,
+  context,
+  point,
+  cursor,
+}: DeskProps) {
+  const [reset, setReset] = useState(0)
+  const before = context.data?.before
   const main = c.id === 'rover' ? 1 : 0
-  const change = (key: string, n: number) => patch?.({ values: { ...draft.values, [key]: n }, endorsed: false })
+  const change = (key: string, n: number) =>
+    patch?.({ values: { ...draft.values, [key]: n }, endorsed: false })
   return (
     <>
       <div className="bench-layout">
@@ -361,35 +262,23 @@ export function Desk({ c, draft, report, baseline, patch, compare, children }: D
             <Metrics now={report.result} base={before?.result} />
             <Limits report={report} reveal={!patch} />
           </section>
-          <div className="stack-tight" style={{ width: '100%' }}>
-            {baseline && (
-              <>
-                <strong>Baseline · {baseline.revised ? 'Revised' : 'Original'} brief</strong>
-                <small>{settings(c, baseline.values)}</small>
-                <p>Each run keeps its own conditions. The replay compares matching times.</p>
-              </>
-            )}
-            <div className="actions">
-              {patch && (
-                <button
-                  className="secondary"
-                  onClick={() => compare({ revised: c.revised, values: draft.values })}
-                >
-                  {baseline ? 'Replace baseline' : 'Keep as baseline'}
-                </button>
-              )}
-              {baseline && (
-                <button className="link" onClick={() => compare(null)}>
-                  Clear comparison
-                </button>
-              )}
-            </div>
-          </div>
+          <ComparisonPanel
+            c={c}
+            draft={draft}
+            baseline={baseline}
+            compare={compare}
+            context={context}
+            review={review}
+          />
           <Frame
             c={c}
             report={report}
             baseline={before}
-            value={draft.t}
+            main
+            key={reset}
+            review={review ?? undefined}
+            value={point}
+            cursor={cursor}
             onStop={patch ? (t) => patch({ t }) : undefined}
           />
         </div>
@@ -399,7 +288,10 @@ export function Desk({ c, draft, report, baseline, patch, compare, children }: D
               <Controls c={c} v={draft.values} report={report} change={change} />
               <button
                 className="subtle"
-                onClick={() => patch({ values: { ...c.start }, t: 1, endorsed: false })}
+                onClick={() => {
+                  setReset(reset + 1)
+                  patch({ values: { ...c.start }, t: 1, endorsed: false })
+                }}
               >
                 Reset test controls
               </button>
@@ -416,49 +308,105 @@ export function Desk({ c, draft, report, baseline, patch, compare, children }: D
       <section className="head-rule stack">
         <h2>Test records</h2>
         <div className="folds">
-          {report.tables.map((table, i) => (i === main ? null : <MoreData table={table} key={table.title} />))}
+          {report.tables.map((table, i) =>
+            i === main ? null : <MoreData table={table} key={table.title} />,
+          )}
         </div>
       </section>
     </>
   )
 }
 
-export function SavedReview({ run, c, report }: { run: Submission; c: Case; report: Report }) {
+export function SavedReview({
+  run,
+  c,
+  report,
+  seen,
+}: {
+  run: Submission
+  c: Case
+  report: Report
+  seen: () => void
+}) {
   const { draft, score, original } = run
-  const { test } = report
+  const { test, decision } = report
+  const next = nextPractice(c, report, run)
+  const check = sensitivity(c, draft.values)
   return (
     <section className="stack head-rule">
       <Tag>
-        Saved review / {run.assisted ? 'Supported' : 'No worked comparison opened'} / Attempt {run.attempt}
+        Saved review / {run.assisted ? 'Supported' : 'No worked help recorded'} / Attempt {run.attempt}
       </Tag>
-      <h2>{run.pass ? 'The design meets the brief' : 'The design needs another pass'}</h2>
+      <h2>
+        {run.pass
+          ? 'The design meets the brief'
+          : score.feasible
+            ? c.id === 'rover'
+              ? 'The cut passes both limits with extra mass'
+              : 'The repair works with extra fan power'
+            : 'The design needs another pass'}
+      </h2>
       <p>{run.summary}</p>
-      <Limits report={report} reveal />
+      <div className="stack-tight">
+        <h3>{decision.title}</h3>
+        <p>{decision.evidence}</p>
+        <p>{decision.investigate}</p>
+        <div className="actions">
+          <Link href={replayRoute(run)}>Inspect this moment</Link>
+          <Link href={'/lesson/' + next + '?step=explain'}>Revisit {titleFor(next)}</Link>
+        </div>
+      </div>
+      <Fold title="Review the design limits">
+        <Limits report={report} reveal />
+      </Fold>
       <div className="stack">
         <h3>
           {readable(run.total, 3)} / {original ? 5 : 4} points
         </h3>
         {original && draft.origin && (
           <p>
-            <Link href={address(c.id, draft.origin.id)}>Original review</Link> · {readable(original.points, 2)}{' '}
-            / 4. Adaptation · {readable(run.adapt, 3)} / 1. Each point below adds one quarter to adaptation.
+            <Link href={address(c.id, draft.origin.id)}>Original review</Link> ·{' '}
+            {readable(original.points, 2)} / 4. Adaptation · {readable(run.adapt, 3)} / 1. Each point below
+            adds one quarter to adaptation.
           </p>
         )}
         <p>
           <b>Model · {+score.model}/1</b> · You chose “{test.options[draft.choice]}”
         </p>
-        <p>{test.explain}</p>
+        {!score.model && <p className="inkline">{reasoning(c, draft.choice)}</p>}
+        {(!score.model || !score.numerical) && (
+          <small>
+            Open a worked correction to check your reasoning. Later attempts on this brief will show the
+            support you used.
+          </small>
+        )}
+        {score.model ? (
+          <p>{test.explain}</p>
+        ) : (
+          <Fold title="Check the physical model" whenOpened={seen}>
+            <p>{test.explain}</p>
+          </Fold>
+        )}
         <p>
-          <b>Calculation · {+score.numerical}/1</b> · {test.numerical} Your answer was {draft.numeric}
-          {/[a-z°]/i.test(draft.numeric) ? '' : ' ' + test.unit}.
+          <b>Calculation · {+score.numerical}/1</b> · {test.numerical} Your answer was{' '}
+          {answerWithUnit(draft.numeric, test)}.
         </p>
-        <p>{test.calculation}</p>
+        {!score.numerical && <p className="inkline">{quantityFeedback(c, report, draft.numeric)}</p>}
+        {score.numerical ? (
+          <p>{test.calculation}</p>
+        ) : (
+          <Fold title="Work through the calculation" whenOpened={seen}>
+            <p>{test.calculation}</p>
+          </Fold>
+        )}
         <p>
           <b>Constraints · {score.design}/1</b> ·{' '}
           {score.optimized
             ? 'The submitted design meets every requirement.'
             : score.feasible
-              ? 'The design is feasible. The minimum still needs work.'
+              ? 'You earned full credit for feasibility. A lower ' +
+                (c.id === 'rover' ? 'rail mass' : 'fan power') +
+                ' earns the remaining half point.'
               : 'Review the limit checks above.'}
         </p>
         <p>
@@ -466,13 +414,27 @@ export function SavedReview({ run, c, report }: { run: Submission; c: Case; repo
           {score.written ? 'Self-assessed' : 'No self-assessment recorded'}
         </p>
         {draft.defense && <blockquote>{draft.defense}</blockquote>}
-        <p className="caption">{test.criterion}</p>
+        <p className="caption">Self-check · {test.criterion}</p>
+      </div>
+      <div className="stack-tight sub-rule">
+        <Tag>Assumption check / Ungraded</Tag>
+        <h3>{check.prompt}</h3>
+        <p>{check.assumption}</p>
+        <Fold title="Check my submitted settings">
+          {check.steps.map((step) => (
+            <p key={step}>{step}</p>
+          ))}
+          <p className="inkline">{check.test}</p>
+          <small>
+            The score uses the original stated limits for this brief. This wider test leaves it unchanged.
+          </small>
+        </Fold>
       </div>
     </section>
   )
 }
 
-export function Worked({ c, seen }: { c: Case; seen: () => void }) {
+export function Worked({ c, submitted, seen }: { c: Case; submitted: Report; seen: () => void }) {
   const [show, reveal] = useState(false),
     [index, select] = useState(-1)
   const current = c.examples[index]
@@ -514,11 +476,21 @@ export function Worked({ c, seen }: { c: Case; seen: () => void }) {
         <div className="stack">
           <h3>{current.name}</h3>
           <p>{settings(c, current.values)}</p>
-          <Metrics now={report.result} />
+          <small>Baseline · Your submitted settings on the same brief.</small>
+          <Metrics now={report.result} base={submitted.result} />
           <Limits report={report} reveal />
-          <Frame key={index} c={c} report={report} value={0} />
+          <Frame key={index} c={c} report={report} baseline={submitted} value={0} />
         </div>
       )}
+      <button
+        className="link"
+        onClick={() => {
+          select(-1)
+          reveal(false)
+        }}
+      >
+        Close worked comparisons
+      </button>
     </div>
   )
 }

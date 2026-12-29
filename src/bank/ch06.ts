@@ -1,6 +1,6 @@
 import { beam } from '../rail/model'
 import { euler, ix, reactions } from '../rigs/physics'
-import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const support = 'Prismatic elastic member on a pin and roller. Small deflections, no self-weight, shear deformation or dynamic effects. Loads act vertically through the section center.'
@@ -117,19 +117,19 @@ const rail = book(tables,support,{
   }),
   test1: ({b,pick}) => {
     const f=pick(40,60,80,50)
-    const d=pick(.2,.3,.4,.25)
+    const d=pick(.2,.3,.4,.25), ratio=b?pick(3,3.5,4,3.2):pick(2,1.5,2.5,1.8)
     const read= b ? undefined :
       plot('Center load (N)','Sag (mm)',[[0,0],[f,d],[2*f,2*d]],'Linear load test on the original rail.')
     return calc(
-      b?`The original rail sags ${2*d} mm under ${2*f} N at midspan. Its replacement must carry ${3*f} N with at most ${d} mm sag. Find the minimum ratio of new EI to old EI at the same span.`:
-        `The replacement must limit sag to ${2*d} mm at a central load of ${4*f} N. What minimum ratio of new EI to tested EI meets this limit at the same span?`,
-      '',b?3:2,[
-        [b?1/3:.5,'A ratio below one describes a softer beam. Here each millimeter of sag must carry more load.','inversion'],
+      b?`The original rail sags ${2*d} mm under ${2*f} N at midspan. Its replacement must carry ${fmt(ratio*f)} N with at most ${d} mm sag. Find the minimum ratio of new EI to old EI at the same span.`:
+        `The replacement must limit sag to ${2*d} mm at a central load of ${fmt(2*ratio*f)} N. What minimum ratio of new EI to tested EI meets this limit at the same span?`,
+      '',ratio,[
+        [1/ratio,'A ratio below one describes a softer beam. Here each millimeter of sag must carry more load.','inversion'],
         [1,'Compare the load corresponding to the allowed sag with the proposed load.','load'],
       ],
       'Find the load that would produce the permitted sag in the original rail.',
       'At fixed sag and span, P/EI is fixed.',
-      `${b?'Halving the original sag at the same EI halves the load. ':''}The original rail would carry ${b?f:2*f} N at the allowed deflection. The new load is ${b?3*f:4*f} N. Divide new load by old load to obtain EI₂/EI₁ = ${b?3:2}. Any smaller ratio misses the target.`,
+      `${b?'Halving the original sag at the same EI halves the load. ':''}The original rail would carry ${b?f:2*f} N at the allowed deflection. The new load is ${fmt((b?f:2*f)*ratio)} N. Divide new load by old load to obtain EI₂/EI₁ = ${ratio}. Any smaller ratio misses the target.`,
       {figure:read,purpose:'interpretation',label:'EI ratio',min:0})
   },
   test2: ({b,pick}) => {
@@ -175,7 +175,9 @@ const rail = book(tables,support,{
     {purpose:'model',source:bending})),
   exam: ({b,pick}) => {
     const h=pick(12,20,16,24), sigma=pick(24,18,30,21)
-    const loadFactor=b?1.5:2
+    // Cycle both loads through every section even on the assigned exam form.
+    const switchLoads=pick(false,false,false,false,true,true,true,true)
+    const loadFactor=b!==switchLoads?1.5:2
     return one(
       `An optical bench has a solid rectangular tie with vertical depth ${h} mm, fixed area and baseline peak stress ${sigma} MPa. The depth doubles at the same span and elastic modulus. The center load rises by a factor of ${loadFactor}. What happens to peak stress and sag?`,
       `${fmt(sigma*loadFactor/2)} MPa and ${loadFactor/4} of the former sag`,
@@ -216,13 +218,13 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
     const {left,right}=reactions(P,L,a)
     const V=left-P, M=right*(L-x)
     return vector(
-      `A pin and roller at 0 and ${L} m carry ${P} N downward at x = ${fmt(a,8)} m. Find signed shear and moment at x = ${x} m.`,
+      `A horizontal beam has a pin at x = 0 and a smooth roller at x = ${L} m. A ${P} N point load acts downward at x = ${fmt(a,8)} m. Find signed shear and moment at x = ${x} m.`,
       [['Shear','N',V],['Moment','N·m',M]],[
         [[left,left*x],'The cut is beyond the point load. Include that force in the left segment.','cut'],
         [[-V,M],'Shear is the upward force sum to the left. The right reaction has the opposite sign in that balance.','sign']],
       'Find the support reactions before cutting the member.',
       'To the right of the load, V = Rₗ − P. The simple right segment gives M = Rᵣ(L − x).',
-      `The reactions are ${fmt(left)} and ${fmt(right)} N. The left segment gives V = ${fmt(left)} − ${P} = ${fmt(V)} N. The right support gives M = ${fmt(right)} × ${x} = ${fmt(M)} N·m.`)
+      `The reactions are ${fmt(left)} and ${fmt(right)} N. The left segment gives V = ${fmt(left)} − ${P} = ${fmt(V)} N. The right support lies ${L} − ${x} m from the cut, giving M = ${fmt(right)} × ${L-x} = ${fmt(M)} N·m.`)
   },
   debug:twoApplications(({b,pick})=>{
     const q=pick(120,160,80), L=b?4:6
@@ -256,12 +258,12 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
         [[0,-M/2,-M,-M/2,0],'The bottom fibers lengthen under this downward load. Use the stated sagging-positive sign.','sign']],
       'Both simple end supports have zero end moment. Place the maximum under the load.',
       'Before the load, the slope is P/2. Beyond it, the slope is −P/2.',
-      `The triangular diagram rises by ${P/2} N·m per meter to ${M} N·m and falls at the same rate. Quarter-point values are ${M/2} N·m.`)
+      `Moment is 0 N·m at each end support. It rises by ${P/2} N·m per meter to ${M} N·m under the load and falls at the same rate. Both quarter points reach ${M/2} N·m.`)
   },
   transfer:twoApplications(({pick})=>{
     const a=pick(.3,.45,.25,.4), W=pick(90,80,120,60), P=pick(30,60,40,50)
     return calc(
-      `A wall-mounted arm carries a lamp head weighing ${W} N at ${a} m from the wall. The horizontal arm itself weighs ${P} N uniformly along that length. Find the signed bending moment just inside the wall connection.`,
+      `A horizontal arm is fixed into a wall. A lamp weighing ${W} N hangs at its free end ${a} m from the wall. The arm weighs ${P} N uniformly along that length. Find the signed internal bending moment at the wall face.`,
       'N·m',-a*(W+P/2),[
         [-a*W,'The arm’s own weight has a moment about the wall too. Place its resultant at half length.','load-center'],
         [-a*(W+P),'The head acts at the tip. The arm’s weight is spread along the span.','load-center'],
@@ -274,7 +276,7 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
     const length=pick(2,3,4), start=pick(60,100,160), end=pick(-40,-20,-80)
     const rate=(start-end)/length
     return calc(
-      `A cable tray carries a uniform downward load between two instrumented cuts ${length} m apart. The left cut reads +${start} N of shear and the right cut reads ${end} N. Find the downward load per meter.`,
+      `A horizontal cable tray carries only a uniform downward load between two instrumented cuts ${length} m apart. The left cut reads +${start} N of shear and the right cut reads ${end} N. Find the downward load per meter.`,
       'N/m',rate,[
         [(start+end)/length,'Shear crosses zero. The total drop includes the positive starting value and the magnitude of the negative ending value.','sign'],
         [start-end,'This is the force accumulated between the cuts. Divide by their spacing to get the load intensity.','distribution'],
@@ -298,7 +300,7 @@ const shear=book('https://engineeringstatics.org/Chapter_08.html','Planar static
       {purpose:'interpretation',label:'Final moment',figure:b?undefined:plot('x (m)','Shear (N)',[[0,V],[L,0]],'Linear shear segment with no applied couples.')})
   },
   test2:({b,pick})=>{
-    const L=b?6:4, a=L/4, P=pick(80,100,120)
+    const L=b?6:4, a=L/4, P=pick(80,100,110)
     return calc(
       b?'A lighting bridge has the two identical loads shown in the schedule. Find the maximum bending moment.':
         `A simply supported 4 m rail carries two downward lights of ${P} N each at x = 1 and 3 m, measured from the left end. Find the maximum bending moment.`,
@@ -459,17 +461,17 @@ const area=book('https://engineeringstatics.org/Chapter_10.html','Uniform sectio
       {min:0,label:'Offset contribution',...(b?{figure:table(['Part','Area (mm²)','y (mm)'],[['Upper',a,y+d],['Lower',a,y-d]],'Locations relative to the same datum.')}:{})})
   },
   test2:({b,pick})=>{
-    const a=pick(400,600,800), x=b?4:2
+    const a=pick(400,600,800), x=b?pick(4,8,-2):pick(2,-6,6)
     const y=20+x, yn=(20*a-.2*a*y)/(.8*a)
     return calc(
       b?`Use the section record to find the remaining centroid after machining away the pocket.`:
-        `The original section has area ${a} mm² and centroid at y = 20 mm. A pocket of area ${.2*a} mm² is removed at y = 22 mm, measured to its center. Where is the remaining centroid?`,
+        `The original section has area ${a} mm² and centroid at y = 20 mm. A pocket of area ${.2*a} mm² is removed at y = ${y} mm, measured to its center. Where is the remaining centroid?`,
       'mm',yn,[
-        [20+x*.25,'Removing material above the old center should shift the center down.','sign'],
+        [20+x*.25,'The centroid moves away from the removed material. Check which side of the old center contained the pocket.','sign'],
         [20,'The removed area is off center. Its first moment about the old centroid is nonzero.','axis']],
       'Treat the missing pocket as a negative area and negative first moment.',
       'Subtract Apocket ypocket from Aoriginal yoriginal and divide by the remaining area.',
-      `The remaining area is ${a*.8} mm². The centroid is (${a} × 20 − ${.2*a} × ${y})/${.8*a} = ${fmt(yn)} mm. It moves down because the cut is above the original center.`,
+      `The remaining area is ${a*.8} mm². The centroid is (${a} × 20 − ${.2*a} × ${y})/${.8*a} = ${fmt(yn)} mm. It moves ${x>0?'down':'up'} because the cut is ${x>0?'above':'below'} the original center.`,
       {source:'https://engineeringstatics.org/Chapter_07.html',label:'Centroid height',...(b?{figure:table(['Region','Area (mm²)','Center y (mm)'],[['Before',a,20],['Removed',.2*a,y]],'Pocket centroid and original center.')}:{})})
   },
   mixed:twoApplications(({b})=>order(
@@ -485,7 +487,7 @@ const area=book('https://engineeringstatics.org/Chapter_10.html','Uniform sectio
     'Treat the opening as missing material.',
     'A centered opening keeps the shared centroidal line. The result must lie below the solid value.',
     'Compute the outer and inner bh³/12 values about the shared line. Subtracting the inner contribution leaves a positive second moment smaller than the full rectangle’s.')),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A stack of ${b?'same-material plates':'identical strips'} is moved vertically as a rigid group without changing the shape. Which quantity stays unchanged for every such translation?`,
     'I about the section’s own horizontal centroidal axis',
     [['Height of the centroid above the shop floor','The measuring datum stays on the floor as the part moves.','reference'],
@@ -493,7 +495,15 @@ const area=book('https://engineeringstatics.org/Chapter_10.html','Uniform sectio
      ['First moment of area about the floor','The floor-based first moment contains the moving centroid height.','reference']],
     'Draw a line attached to the section and a second line fixed to the floor.',
     'Only one reference moves along with every patch of area.',
-    'Translation preserves the distance of every patch from the moving centroidal line, so the centroidal second moment is unchanged. A fixed floor datum gives different distances.')
+    'Translation preserves the distance of every patch from the moving centroidal line, so the centroidal second moment is unchanged. A fixed floor datum gives different distances.'), ()=>one(
+    'A machinist removes two equal small pockets from a symmetric section, one above and one below its horizontal centroidal axis at equal distances. Which statement follows for the remaining section?',
+    'The centroid height stays fixed and the second moment decreases.',
+    [['The centroid rises and the second moment stays fixed.','Equal mirrored removals have canceling first moments. Their second moments have the same sign.','first-second'],
+     ['Both the centroid height and second moment stay fixed.','Symmetry preserves the centroid. Each removed patch carried a positive second moment.','symmetry'],
+     ['The centroid stays fixed and the second moment increases.','The pockets remove material away from the axis. Subtract the two positive contributions from the original section.','void']],
+    'Separate a signed first moment from the squared distance used for the second moment.',
+    'The removed areas contribute equal and opposite first moments but add positive quantities to the original second moment.',
+    'The retained section stays symmetric in height. Removing both pockets reduces the sum of y² dA about the same axis. The farther the pockets lie from that axis, the larger the reduction.'))
 })
 
 
@@ -591,6 +601,21 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
       {label:'Solid diameter',min:0})
   }),
   test1:({b,pick})=>{
+    if(pick(false,true)) {
+      const EI=pick(600,800,1000), actual=b?2:1.5
+      const reference=Math.PI**2*EI/(1000*actual**2), K=b?.5:.6991556596428472
+      const observation=reference/K**2
+      return one(
+        b?`The column buckles near ${fmt(observation)} kN. Which ideal support condition fits this trial most closely?`:
+          `A ${actual} m post has EI = ${EI} N·m². It loses stability near ${fmt(observation)} kN. Which ideal end condition best reproduces the test?`,
+        b?'Fixed–fixed, K = 0.5':'Pin–fixed, K ≈ 0.699',
+        [['Pin–pin, K = 1','Two pins give the reference load for the physical length. The observed load is higher. Which restrictions on rotation could account for that?','support'],
+         [b?'Pin–fixed, K ≈ 0.699':'Fixed–fixed, K = 0.5',b?'One fixed end and one pin give about 2.05 times the pin–pin load. Compare this prediction with the larger value in the trial.':'Preventing rotation at both ends raises the pin–pin load by a factor of four. This predicts too high a load for the trial.','support']],
+        'Establish a reference with the physical length before changing the end conditions.',
+        'Use K = √(Ppin/Pobserved), where Ppin = π²EI/L².',
+        `The pin–pin reference is ${fmt(reference)} kN. The measured value is about ${fmt(1/K**2,3)} times that load. The inferred K ≈ ${fmt(K,4)} fits ${b?'two fixed ends':'one pin and one fixed end'} most closely.`,
+        {purpose:'interpretation',source:'https://gab.wallawalla.edu/~louie.yaw/Documents/PinnedFixedColumn.pdf#page=6',figure:b?table(['EI','Physical length','Trial'],[[EI+' N·m²','2.0 m','Axial only']],'Flexural rigidity and length in a column test.'):undefined})
+    }
     const EI=pick(600,800,1000), L=b?2:1.5
     const P=Math.PI**2*EI/(L*L)/1e3
     return one(
@@ -605,7 +630,7 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
       {purpose:'interpretation',...(b?{figure:table(['EI','Physical length','Trial'],[[EI+' N·m²','2.0 m','Axial only']],'Buckling test setup.')}:{})})
   },
   test2:({b,pick})=>{
-    const load=pick(6,9,12), L=b?1.5:2, K=b?1:1, E=b?70:200
+    const load=pick(6,9,12), L=b?1.5:2, K=1, E=b?70:200
     const I=load*1000*(K*L)**2/(Math.PI**2*E*1e9)*1e12
     return calc(
       b?`A supplier lists the allowed supports and material. Find the minimum weak-axis second moment for an ideal threshold of ${load} kN.`:
@@ -635,7 +660,7 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
     'With the same K in both directions, use π²E Imin/(KL)².',
     'Increasing E raises the elastic threshold in both planes. Reducing the length raises it through the inverse-square dependence. Improving only the stronger axis leaves the first mode unchanged.',
     {purpose:'model',assumptions:'Straight prismatic column, centered load, uniform material, elastic buckling and the same K in both principal planes.'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A ${b?'short actuator pin':'stocky spacer'} has a calculated Euler stress of 500 MPa. Its material first yields near 240 MPa. Which next step is justified?`,
     'Check yielding and inelastic stability before using the elastic threshold.',
     [['Adopt 500 MPa as the usable stress.','The ideal column model assumes linear elasticity up to its predicted threshold. Compare that range with the yield reading.','model-scope'],
@@ -644,7 +669,16 @@ const mast=book('https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-sp
     'Compare the material’s elastic range with the predicted instability stress.',
     'If yield occurs first, a model requiring elastic behavior at the higher stress has left its domain.',
     'The 500 MPa prediction depends on preserving elastic stiffness beyond 240 MPa. Examine compression yielding and an appropriate inelastic stability model before drawing a design conclusion.',
-    {purpose:'model',assumptions:'Centered compression at room temperature. Use the stated nominal section properties and yield stress.'})
+    {purpose:'model',assumptions:'Centered compression at room temperature. Use the stated nominal section properties and yield stress.'}), ()=>one(
+    'A slender column has a measured initial bow and a small lateral deflection under every positive compression tried. Which model can represent that response below the ideal Euler load?',
+    'Use the measured bow and include moments from the displaced load line.',
+    [['Treat the column as exactly straight and allow only axial shortening.','That geometry removes the initial offset responsible for the bending response.','imperfection'],
+     ['Use the measured material yield stress as a lateral force.','Yield stress describes a material limit and cannot replace the missing geometric offset.','dimension'],
+     ['Use the ideal critical load as a constant sideways force.','The critical load is an axial threshold for an ideal member. It does not act as a transverse load.','direction']],
+    'Look at where the force line lies relative to the center of a bowed section.',
+    'Even a small compressive load has a bending arm when the section center is offset. Further displacement changes that arm.',
+    'The initial bow creates an eccentricity. Compression acting through that offset produces bending, and the new deflection changes the moment. An imperfect-column analysis captures this gradual amplification.',
+    {purpose:'model',assumptions:'Slender, elastic column with a known initial bow. The applied compressive force acts on the straight line between the two pinned ends. Ignore lateral loads.'}))
 })
 
 export default {'06-01':shear,'06-02':area,'06-03':rail,'06-04':mast} satisfies Chapter

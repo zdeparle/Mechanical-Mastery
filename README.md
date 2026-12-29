@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/01-01`, `/lab/04-01`, `/practice` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
+Open the URL printed by Vite. Try `/lesson/06-03`, `/lesson/01-01`, `/lab/04-01`, `/practice`, `/practice/fault?case=s06-03` and `/projects`. A static file browser cannot run the modules. New builds show the working inventory at `/status`.
 
 ## Verify a change
 
@@ -21,11 +21,12 @@ npm run check:media
 npm run audit:source
 npx playwright install chromium-headless-shell firefox webkit
 npm run e2e
+node scripts/preview-smoke.mjs --local --account
 npm run profile:mobile
 npm audit
 ```
 
-`npm run check` runs TypeScript, numerical and state tests, the content audit, Vite and static rendering. `npm run audit:source` examines the staged Git index. Browser tests start a production preview on loopback port 5275. Set `MM_TEST_URL` to test another isolated origin you control. The browser projects use throwaway profiles. No user progress or login is required.
+`npm run check` runs TypeScript, numerical and state tests, the content audit, Vite and static rendering. `npm run audit:source` examines the staged Git index. Browser tests start a production preview on loopback port 5275. Set `MM_TEST_URL` to test another isolated origin you control. The browser projects use throwaway profiles. The local smoke test starts a separate preview on 5285. It creates and deletes a disposable SQLite account, hands a saved exam between two isolated browsers and checks the resulting report. No user progress or login is required.
 
 `npm run audit:release` applies the full publication gate, including 48 separate film editions. It intentionally fails on text-first builds. Keep the branch on preview while any release requirement remains open. See [release and recovery](docs/release.md), [build log](STATUS.md) and [coverage](docs/coverage.json).
 
@@ -33,7 +34,7 @@ npm audit
 
 | Path | Purpose |
 | --- | --- |
-| `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md) |
+| `src/course` | Stable skills, prerequisite graph, versioned lesson records and edited [guides](docs/guides.md), [coach comparisons](docs/coach.md) and [mystery faults](docs/faults.md) |
 | `src/rigs` and `src/rail` | SI calculations, assumptions, limits, challenges and [lab models](docs/rigs.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
 | `src/core` | Durable guest storage, evidence rules, review dates, test forms, submissions and navigation |

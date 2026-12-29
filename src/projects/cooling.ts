@@ -1,6 +1,16 @@
-import { cooling as oneNode, pumpIntersection, range } from '../rigs/physics'
+import { cooling as oneNode, pumpIntersection, range, transitionGap } from '../rigs/physics'
 import { control, eq, fmt, metric, round, select, source } from '../rigs/factory'
-import { bound, check, sample, table, validValues, type Case, type Values, type Report } from './types'
+import {
+  bound,
+  check,
+  sample,
+  table,
+  validValues,
+  type Case,
+  type Decision,
+  type Values,
+  type Report,
+} from './types'
 
 const speeds = Array.from({ length: 21 }, (_, i) => 5 * i)
 const controls = [
@@ -102,6 +112,16 @@ export function cameraBounds(input: Values, revised = false) {
     return { side, dR, ambient, heat, module: z.module, margin: limit - z.module }
   })
 }
+
+/** Invert the steady equation at the warm corner. The rating here is the
+ * largest nominal heat input compatible with all independent increments.
+ */
+export function studioAllowance(input: Values, revised = false) {
+  const q = cameraTest(input, revised)
+  const maximum = (limit - (q.ambient + 0.5)) / (q.R + 0.02 + 1 / q.UA) - 0.5
+  const warm = cameraBounds(input, revised)[2]
+  return { maximum, nominal: q.heat, margin: maximum - q.heat, warm: warm.module }
+}
 export function fanTrials(revised = false) {
   const { ambient, heat } = fixed(revised)
   return [0, 1, 2].flatMap((repair) => speeds.map((_, level) => model(revised, repair, level, ambient, heat)))
@@ -118,6 +138,59 @@ export function reducedCooling(seconds: number) {
   return oneNode(80, 20, range(seconds, 0, 600), 60)
 }
 
+function decision(
+  q: ReturnType<typeof cameraTest>,
+  found: ReturnType<typeof cameraTest>,
+  best: ReturnType<typeof quietest>,
+  revised: boolean,
+  crossing: number,
+): Decision {
+  if (!q.feasible) {
+    const at = Math.min(1, crossing + 1 / 60)
+    const when = `The module reaches 55 °C after ${round((crossing * span) / 60, 2)} min.`
+    if (q.repair !== best.repair)
+      return revised
+        ? {
+            at,
+            title: 'The heat reaches the sink but the air path resists it',
+            evidence: `${when} At full speed the as-found flow is ${round(found.flow * 1000, 3)} L/s. The healthy unit moves 10 L/s, yet both have a ${round(found.module - found.sink, 1)} K interface drop.`,
+            investigate:
+              'Compare pressure loss at the same flow. Which service action would move the crossing toward higher flow at the same fan speed?',
+            lesson: '10-04',
+          }
+        : {
+            at,
+            title: 'The large temperature drop occurs before the sink',
+            evidence: `${when} The as-found unit moves the same 10 L/s as the reference at full speed. Across its interface the drop rises from 4.8 K to ${round(found.module - found.sink, 1)} K.`,
+            investigate:
+              'Compare interface drops at equal heat input. Which repair can reduce this part of the thermal resistance?',
+            lesson: '11-01',
+          }
+    return {
+      at,
+      title: q.level ? 'The repaired unit still needs more airflow' : 'Natural convection falls short',
+      evidence: `${when} At ${speeds[q.level]}% speed the sink alone rises ${round(q.sink - q.ambient, 2)} K above the room. Contact adds another ${round(q.module - q.sink, 2)} K.`,
+      investigate:
+        'Hold the repair fixed and increase speed by one step. Which temperature difference falls, and which one stays fixed?',
+      lesson: '11-02',
+    }
+  }
+  const extra = q.fanWatts - best.fanWatts
+  return {
+    at: 1,
+    title: extra > 0 ? 'A cooler module costs more fan power' : 'This speed meets the limit at minimum power',
+    evidence:
+      extra > 0
+        ? `Your design spends ${round(extra, 5)} W more than the minimum and gains ${round(best.module - q.module, 3)} K of steady margin.`
+        : `The steady module has ${round(limit - q.module, 3)} K of margin. At the next lower setting, heat leaves the sink too slowly for continuous operation.`,
+    investigate:
+      extra > 0
+        ? 'Keep this run as a baseline. How many watts could you save by moving down one speed setting, and would the extra temperature rise fit?'
+        : 'Inspect the warmest sensitivity case. Is there a fan speed that would cover the entire wider range?',
+    lesson: '11-02',
+  }
+}
+
 function experiment(input: Values, revised: boolean): Report {
   const v = validValues(controls, input)
   const q = cameraTest(v, revised),
@@ -129,6 +202,7 @@ function experiment(input: Values, revised: boolean): Report {
     [0, 'Power on'],
     [1, 'After 30 minutes'],
   ]
+  let atLimit = 1
   if (!q.feasible && q.at(span).module > limit) {
     let lo = 0,
       hi = 1
@@ -137,7 +211,13 @@ function experiment(input: Values, revised: boolean): Report {
       if (q.at(mid * span).module > limit) hi = mid
       else lo = mid
     }
-    events.splice(1, 0, [hi, 'Temperature reaches 55 °C'])
+    atLimit = (hi + lo) / 2
+    events.splice(
+      1,
+      0,
+      [atLimit, 'Temperature reaches 55 °C'],
+      [Math.min(1, atLimit + 1 / 60), 'Thirty seconds later'],
+    )
   }
   const curveRows = sample(20, (f) => {
     const flow = q.maxFlow * f,
@@ -157,6 +237,7 @@ function experiment(input: Values, revised: boolean): Report {
       : 'At zero speed both curves meet at zero flow and pressure. Natural convection still carries heat.',
   )
   return {
+    decision: decision(q, found, best, revised, atLimit),
     summary: `${controls[0].options![v.repair]} · ${speeds[v.speed]}% · ${round(q.module)} °C · ${round(q.fanWatts, 4)} W`,
     limits: [check('Sustained module temperature', q.feasible, `${round(q.module, 3)} °C against 55 °C`)],
     objective: check(
@@ -193,11 +274,13 @@ function experiment(input: Values, revised: boolean): Report {
       const z = q.at(range(f) * span)
       return (
         `The module is ${round(z.module - z.sink, 2)} K above the sink. ` +
-        (z.module > limit
-          ? 'It has already passed the studio limit.'
-          : q.feasible
-            ? 'The heat sink approaches equilibrium from below.'
-            : 'This frame is still cool enough. The steady calculation predicts overheating later.')
+        (transitionGap(z.module, limit) === 0
+          ? 'The module is exactly at the 55 °C limit and still gaining heat.'
+          : z.module > limit
+            ? 'It has already passed the studio limit.'
+            : q.feasible
+              ? 'The heat sink approaches equilibrium from below.'
+              : 'This frame is still cool enough. The steady calculation predicts overheating later.')
       )
     },
     tables: [
@@ -232,7 +315,14 @@ function experiment(input: Values, revised: boolean): Report {
       ),
       table(
         'Separate heat and room test',
-        ['Experiment', 'Input (W)', 'Ambient (°C)', 'Fan flow (L/s)', 'Steady module (°C)', 'Steady sink (°C)'],
+        [
+          'Experiment',
+          'Input (W)',
+          'Ambient (°C)',
+          'Fan flow (L/s)',
+          'Steady module (°C)',
+          'Steady sink (°C)',
+        ],
         [
           free,
           cameraTest({ ...v, testW: 0 }, revised, true),
@@ -334,7 +424,7 @@ export function coolingCase(revised = false): Case {
       : 'At full fan speed a sealed 24 W camera still overheats in the 35 °C studio. Is the air path obstructed or is heat trapped at the interface?',
     given: [
       `The camera and external heat sink start at ${ambient} °C. All ${heat} W of internal heat must cross one interface and reach the room through the sink. The fan sits outside the enclosure.`,
-      'The healthy interface has resistance 0.20 K/W. A seating fault raises it to 0.70 K/W. An inlet obstruction instead raises the flow resistance. Exactly one fault is present.',
+      'The healthy interface has resistance 0.20 K/W. Poor seating raises that resistance. An inlet obstruction raises the resistance to airflow. Exactly one fault is present. Use the full-speed inspection to find which one.',
       'Choose one service action and a fan speed in 5% increments. Reseating restores normal contact. Clearing the inlet restores normal flow resistance. Working on a healthy part leaves it unchanged.',
       'The separate heat and room controls affect only the ungraded test table. Its air temperature and heat input can differ from the studio.',
     ],

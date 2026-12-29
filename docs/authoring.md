@@ -11,7 +11,7 @@ npm run lesson -- 06-03
 npm run dev
 ```
 
-The first command assembles `.cache/editions/06-03.json` directly from the course sources. It includes the full guide, experiment presets, trial values, numerical conventions, written scenes, response-specific clues, both seed-zero assessment forms, evidence rules and source locations. The revision identifies the content in that snapshot. Keep it local because it includes reserved worked answers. To inspect all 48, run `npm run lesson -- --all`. Edit the source that owns the field, then regenerate. The browser build reads the same source files and loads only the parts needed for the current route.
+The first command assembles `.cache/editions/06-03.json` directly from the course sources. It includes the full guide, experiment presets, trial values, numerical conventions, written scenes, response-specific clues, both seed-zero assessment forms, coach questions and numerical checks, all three possible changes in the mystery fault, evidence rules and source locations. The revision identifies the content in that snapshot. Keep it local because it includes reserved worked answers. To inspect all 48, run `npm run lesson -- --all`. Edit the source that owns the field, then regenerate. The browser build reads the same source files and loads only the parts needed for the current route.
 
 Use the URL printed by Vite. Open `/lesson/06-03` for the guided experience, `/lesson/06-03/text` for the accessible article, `/lab/06-03` to test arbitrary inputs and `/watch/06-03?mode=read` for the written scenes. Try `/quiz/06-03` without help, then with a plausible wrong assumption. Use the production preview to inspect static HTML and offline behavior.
 
@@ -46,6 +46,9 @@ The complete working example is the `06-03` record generated above. Follow these
 5. [Reading trials](../src/course/reading.ts) feed both HTML and the live comparison. The learner can finish the 64 N case in micrometers or millimeters. The accepted displacement is 0.125 mm with a 0.0005 mm absolute tolerance.
 6. [Question families](../src/bank/ch06.ts) distinguish a fixed-width assumption from confusing the stress and sag ratios. A numerical match supplies a clue. A single response cannot establish a misconception. [Evidence rules](../src/core/study.ts) separate assisted practice, first attempts and delayed independent application.
 7. [Scene script](../media/episodes/06-03.ts) associates an explanation with the actual section, view and load position. A matching handoff keeps the comparison reproducible. The written edition can be checked separately from a rendered and published film.
+
+8. [Coach comparisons](../src/course/coach/chapters/06.ts) connect the observed response to one further decision. The user can check the decision against a computed reading. Keep a neutral question for inconclusive evidence. The [selection checks](../tests/coach/guides.test.ts) cover these cases.
+9. [Mystery faults](../src/course/faults.ts) ask the learner to infer a change from two recorded values. In the rail case, positions 0.25 m and 0.75 m give the same local drop. The force at A separates the explanations. When two changes match both readings, accept either as possible and ask the learner to identify every compatible setting before making another measurement. Verify each proposed input and every compatible answer in [the fault checks](../tests/core/fault.test.ts).
 
 ## Validate and publish
 

@@ -30,7 +30,6 @@ async function page(path:string,title:string,description:string,children:ReactNo
     '<meta property="og:url" content="'+address+'">',
     '<meta property="og:description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+address+'">',
-    preload(path),
     path==='/404'?'<meta name="robots" content="noindex">':''
   ].join('\n  ')
   const content=html(<div className="page narrow flow">
@@ -39,7 +38,13 @@ async function page(path:string,title:string,description:string,children:ReactNo
     <nav className="head-rule actions"><a href="/learn">Lessons</a><a href="/lab">Workshop</a><a href="/reference">Handbook</a></nav>
     <noscript>To adjust a machine or save your work, enable JavaScript. The written lessons stay available here.</noscript>
   </div>)
-  const body=source.replace(/<title>[^]*?<meta property="og:type"[^>]*>/,()=>meta).replace('<!--spread-->',()=>content)
+  // Start the main module before admitting the lesson's smaller chunks.
+  // Keep the CSS cascade identical on a direct link and a client-side visit.
+  const body=source
+    .replace(/<title>[^]*?<meta property="og:type"[^>]*>/,()=>meta)
+    .replace('<script type="module"','<script type="module" fetchpriority="high"')
+    .replace('</head>',()=>preload(path)+'\n </head>')
+    .replace('<!--spread-->',()=>content)
   const file=path==='/'?'dist/index.html':'dist'+path+'.html'
   await mkdir(dirname(file),{recursive:true})
   await writeFile(file,body)

@@ -25,6 +25,18 @@ try{
       await page.addInitScript(()=>{
         const sample={lcp:0,cls:0,element:'',long:0,events:[],shifts:[]}
         window.study=sample
+        // Measure on the frame where the mounted control first has layout.
+        // Playwright's locator polling can otherwise add several hundred ms.
+        const selector=location.pathname==='/'?'main#content a.primary':'main#content input[type=radio]'
+        const mark=new MutationObserver(()=>{
+          const el=document.querySelector(selector)
+          if(!el)return
+          const onFrame=()=>{
+            if(!sample.control&&el.isConnected&&el.getClientRects().length){sample.control=performance.now();mark.disconnect()}
+          }
+          requestAnimationFrame(onFrame)
+        })
+        mark.observe(document,{childList:true,subtree:true})
         let first=-1,last=-1,sum=0
         function listen(type,callback,more={}){
           if(!PerformanceObserver.supportedEntryTypes.includes(type))return
@@ -43,16 +55,19 @@ try{
       await page.goto(new URL(route,origin).toString(),{waitUntil:'domcontentloaded'})
       const control=route==='/'?page.getByRole('link',{name:'Try a lesson',exact:true}):page.getByRole('radio').first()
       await control.waitFor({timeout:30000})
-      const ready=Math.round(await page.evaluate(()=>performance.now()))
+      const observed=Math.round(await page.evaluate(()=>performance.now()))
+      const resources=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.startsWith(location.origin+'/assets/')).map(e=>({
+        asset:new URL(e.name).pathname.slice(8),start:Math.round(e.startTime),end:Math.round(e.responseEnd),bytes:e.transferSize
+      })))
       await page.evaluate(()=>document.fonts.ready)
       await page.waitForTimeout(650)
       const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((sum,x)=>sum+x.transferSize,0)+performance.getEntriesByType('navigation')[0].transferSize)
       await control.tap()
       await page.waitForTimeout(650)
       const sample=await page.evaluate(()=>window.study)
-      const data={route,pass:pass+1,ready,lcp:Math.round(sample.lcp),cls:Number(sample.cls.toFixed(3)),element:sample.element,long:Math.round(sample.long),
+      const data={route,pass:pass+1,ready:Math.round(sample.control??observed),observed,lcp:Math.round(sample.lcp),cls:Number(sample.cls.toFixed(3)),element:sample.element,long:Math.round(sample.long),
         interaction:sample.events.length?Math.max(...sample.events):'<16 or unreported',bytes,shifts:sample.shifts}
-      results.push(data)
+      results.push({...data,resources})
       console.log(JSON.stringify(data))
     }finally{await context.close()}
   }

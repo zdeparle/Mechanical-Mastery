@@ -5,6 +5,7 @@ import { skills, prerequisites } from '../../src/course/catalog'
 import { slots, getItem, grade, answerText, parseQuantity, scenarioId, simulate } from '../../src/bank'
 import type { Item } from '../../src/bank'
 import type { Chapter } from '../../src/bank/author'
+import { close } from '../../src/bank/units'
 
 const found = new Set<string>()
 const books: Chapter={}
@@ -70,6 +71,13 @@ function checkFields(item: Item) {
     if (item.kind==='number') for (const value of item.values) a.ok(grade(item,String(value)).correct)
     if (item.kind==='sketch') a.equal(item.xs.length,item.values.length)
     if (item.kind==='vector') a.equal(item.fields.length,item.values.length)
+    // A prose rounding check only. An incidental number can also match, so
+    // the separate reference suite still checks the underlying calculation.
+    const numbers=Array.from(item.solution.replaceAll('−','-').matchAll(/[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/gi),m=>Number(m[0]))
+    item.values.forEach((value,k)=>{
+      const field=item.kind==='vector'?item.fields[k]:item.field
+      a.ok(numbers.some(n=>close(n,value,field)),'solution text omits a result within tolerance for '+value)
+    })
   }
   if (item.kind==='design') {
     const meters=simulate(item,item.key)
@@ -159,19 +167,19 @@ for (const skill of [...found].sort()) test('bank '+skill,async()=>{
         distinctAnswers.add(answerText(item,item.key))
         contexts.add(item.stem.replace(/[0-9]+(?:\.[0-9]+)?/g,'#'))
         scenarios.add(scenarioId(item))
-        if (mode) {
-          exposure[mode].add(scenarioId(item))
-          const previous=last.get(form)
-          // Compare adjacent prompts on each delivery form. Require a new
-          // response even when units change and the learner enters only digits.
-          if (previous && seed===previous.seed+1) {
-            a.notEqual(answerText(item,item.key),answerText(previous,previous.key),'same adjacent answer')
-            if ('values' in item && previous.kind===item.kind) {
-              a.ok(!grade(item,previous.key).correct,'previous numerical key passes retake')
-            }
+        if (mode) exposure[mode].add(scenarioId(item))
+        const previous=last.get(form)
+        // Compare adjacent prompts on each delivery form. Require a new
+        // worked response even when units change and only digits are entered.
+        // A design can admit multiple valid settings under the new limits.
+        if (previous && seed===previous.seed+1) {
+          a.notEqual(scenarioId(item),scenarioId(previous),'repeated adjacent prompt')
+          a.notEqual(answerText(item,item.key),answerText(previous,previous.key),'same adjacent answer')
+          if ('values' in item && previous.kind===item.kind) {
+            a.ok(!grade(item,previous.key).correct,'previous numerical key passes retake')
           }
-          last.set(form,item)
         }
+        last.set(form,item)
         const result=grade(item,item.key)
         a.equal(result.score,1,JSON.stringify(result))
         a.equal(result.status,'correct')
@@ -211,7 +219,7 @@ for (const skill of [...found].sort()) test('bank '+skill,async()=>{
       }
     }
     a.ok(stems.size>1,defaultA.id+' needs an alternate scenario')
-    if (mode) a.ok(distinctAnswers.size>=2, defaultA.id+' needs two different worked answers')
+    a.ok(distinctAnswers.size>=2, defaultA.id+' needs two different worked answers')
     if(slot==='transfer'){
       a.ok(stems.size>=6,defaultA.id+' needs six data settings')
       a.ok(contexts.size>=2,defaultA.id+' needs two different applications')
@@ -320,4 +328,41 @@ test('shop units convert at the boundary and preserve force, mass and moment',as
   const wrench=await getItem('04-01','apply')
   a.equal(grade(wrench,'11.0634 ft·lbf').status,'correct')
   a.equal(grade(wrench,'11.0634 ft·lb').status,'invalid')
+})
+
+
+test('mechanical counts have whole readings and identify the counted quantity',async()=>{
+  const screws=await getItem('08-03','transfer',0,'B')
+  const encoder=await getItem('08-01','transfer',0,'B')
+  a.ok(screws.kind==='number'&&encoder.kind==='number')
+  for(const answer of ['4','4 bolts','4 fasteners','4 count'])a.ok(grade(screws,answer).correct)
+  for(const answer of ['-450','−450 counts','−450 encoder counts','-450 ticks'])a.ok(grade(encoder,answer).correct)
+  for(const [item,answer] of [[screws,'3.8 bolts'],[screws,'4 teeth'],[screws,'4 ticks'],[encoder,'−449.9'],[encoder,'−450 bolts']] as const){
+    a.equal(grade(item,answer).status,'invalid')
+  }
+  a.equal(grade(screws,'3 bolts').pattern,'rounding')
+  a.equal(grade(encoder,'450 counts').pattern,'sign')
+  // Previously issued generic-count questions retain their answer rule.
+  const original={...encoder,field:{...encoder.field,unit:'count'}}
+  a.ok(grade(original,'-450 count').correct)
+})
+
+test('inverse powers in SI products preserve prefixes, dimensions and temperature differences',()=>{
+  const pairs:[string,string,number][]=[
+    ['3 m s⁻¹','mm/s',3000],['3 mm s^-1','m/s',.003],['36 km h^-1','m/s',10],
+    ['1 kg m s^-2','N',1],['2 kg·m²·s⁻²','J',2],['2 kg·m·s⁻¹','N·s',2],
+    ['1 kg m² s^-3','W',1],['6 N mm⁻²','MPa',6],['1 kg m^-1 s^-2','Pa',1],
+    ['2 N s m^-1','N·s/m',2],['60 rev min^-1','rad/s',2*Math.PI],
+    ['2 g cm⁻³','kg/m³',2000],['60 L min⁻¹','m³/s',.001],['600 g s^-1','kg/s',.6],
+    ['120 W m^-2 K^-1','W/(m²·K)',120],['1 kW m⁻² K⁻¹','W/(m²·K)',1000],
+    ['180 Δ°F','ΔK',100],['−18 °F min^-1','K/s',-1/6],['1000 W K^-1','kW/K',1],
+    ['0.8 kJ K^-1','J/K',800],['2 W m^-1 K^-1','W/(m·K)',2],
+  ]
+  for(const [x,u,y] of pairs){
+    const v=parseQuantity(x,u)
+    a.ok('value'in v&&Math.abs(v.value-y)<1e-10,x+' → '+u)
+  }
+  for(const [x,u] of [['10 ms⁻¹','m/s'],['3 kg m⁻²','kg/m³'],['45 Δ°F','°C'],['5 W m⁻²K⁻¹/s','W/(m²·K)']]){
+    a.ok('error' in parseQuantity(x,u),x)
+  }
 })

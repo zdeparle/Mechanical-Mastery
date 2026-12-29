@@ -1,5 +1,5 @@
 import { projectileY, radians } from '../rigs/physics'
-import { book, twoApplications, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, sketch, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -103,7 +103,7 @@ const units=book(physics+'1-3-unit-conversion','Use the stated nominal values an
       {label:'Sheet speed',min:0,assumptions:'Uniform bead, steady pump and sheet, negligible shrinkage. All sealant stays on the sheet. One milliliter equals one cubic centimeter.'})
   }),
   test1: ({b,pick})=>{
-    const L=pick(1.5,1.2,2.4,1.8), s=b?450:300
+    const L=pick(1.5,1.35,2.4,1.8), s=b?450:300
     return calc(
       b?'Use the belt log to express the marker speed in kilometers per hour.':
         `A marker advances ${L} m every ${s} ms. The service menu expects km/h. What value belongs there?`,
@@ -281,7 +281,7 @@ const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',p
     'Drop a vertical line between the original and reflected endpoints.',
     'The new endpoint is (x, −y). Compare the squared lengths.',
     'Reflection leaves the horizontal coordinate in place. Reversing the sign of y leaves x² + y² unchanged, so length stays fixed too.')),
-  exam: ({b,pick})=>{
+  exam: examRetake(({b,pick})=>{
     const x=pick(1,3,2), y=pick(4,7,5), t=b?-1:1
     return one(
       `An overhead tracker reports offsets from the same starting mark. Which frame shows the greatest straight-line separation from that mark?`,
@@ -293,7 +293,19 @@ const vectors=book(physics+'2-2-coordinate-systems-and-components-of-a-vector',p
       'Add the squared offsets in each row.',
       `Frame A gives ${y*y} cm². B gives ${x*x+(y-1)**2} cm². C gives ${x*x+y*y} cm², the largest squared distance.`,
       {purpose:'interpretation',figure:table(['Frame','Δx (cm)','Δy (cm)'],[['A',t*y,0],['B',-x,y-1],['C',x,-t*y]],'Three measured offsets.')})
-  }
+  }, ({pick})=>{
+    const k=pick(1,2,3)
+    return one(
+      'A positioning controller reports the target and three actual stops in one coordinate frame. Which stop misses the target by the least straight-line distance?',
+      'Stop B',
+      [['Stop A','The x error is small there. Include the vertical miss when comparing squared distances.','component'],
+       ['Stop C','The height nearly matches at C. Compare both components after subtracting the target coordinates.','component'],
+       ['A and C tie for closest.','Those two misses are equal in length. Compare their common value with the remaining reading.','ranking']],
+      'Take the target as a temporary origin.',
+      'Subtract target x and y separately, square each error and add. The smallest sum gives the smallest distance.',
+      `At A and C the squared errors are ${26*k*k} mm². At B the two errors are ${3*k} and ${3*k} mm, giving ${18*k*k} mm². Stop B is closer even though neither individual component is the smallest.`,
+      {purpose:'interpretation',figure:table(['Record','x (mm)','y (mm)'],[['Target',10*k,8*k],['A',11*k,13*k],['B',13*k,11*k],['C',15*k,9*k]],'Target and three measured stop coordinates.')})
+  })
 })
 
 const line='Straight track, positive to the right. Treat each described leg as uniform in its indicated direction. Turns take negligible time.'
@@ -403,7 +415,7 @@ const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
       b?{figure:table(['Time window','Command'],[['Start','x = '+x+' m'],['0–2 s','−2 m/s'],['2–3 s','Hold'],['3–4 s','+2 m/s']],'Drive command log.')}:{})
   },
   test2: ({b,pick})=>{
-    const d=pick(8,12,14,16), v=b?3:2
+    const d=pick(8,12,14,17), v=b?3:2
     return calc(
       b?'Two carts move on parallel lanes from the logged positions. When do their centers reach the same along-track coordinate?':
         `Cart A starts at the origin moving right at 2 m/s. On a parallel track B starts at x = ${d} m moving left at 1 m/s. How long until they pass each other?`,
@@ -424,7 +436,7 @@ const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
     'Test the method on a short outward stroke followed by a matching return.',
     'Each signed leg contributes vΔt to displacement and |v|Δt to distance.',
     b?'Wear counts every stroke, so sum |v|Δt. A reversal adds distance even when net motion is zero.':'Net motion allows opposing strokes to cancel, so sum vΔt. A return stroke contributes negative motion if it runs to the left.',{purpose:'model'}),
-  exam: ({b})=>one(
+  exam: examRetake(({b})=>one(
     `A logger reports an average speed of ${b?5:3} m/s and an average velocity of ${b?'+6':'−4'} m/s over the same interval. Which conclusion follows?`,
     'At least one reading, unit or time window is wrong.',
     [['A reversal alone explains the pair.','Retracing any segment adds distance while canceling some displacement. Average speed can only be larger than or equal to the magnitude of average velocity.','path'],
@@ -432,7 +444,15 @@ const speed=book(physics+'3-1-position-displacement-and-average-velocity',line,{
      ['The origin must have been misplaced.','A coordinate offset cancels when you subtract two positions.','origin']],
     'Both averages have the same positive time denominator.',
     'A path cannot be shorter than the separation between its endpoints.',
-    'The magnitude of average velocity cannot exceed average speed. Here the claimed endpoint separation is larger than the claimed distance traveled.')
+    'The magnitude of average velocity cannot exceed average speed. Here the claimed endpoint separation is larger than the claimed distance traveled.'), ()=>one(
+    'During a straight-track run the mean speed is 5 m/s and the mean velocity is +5 m/s. The two calibrated readings cover exactly the same interval. Which motion is compatible with both?',
+    'Rightward travel with a brief pause.',
+    [['A leftward start followed by a longer rightward leg.','A nonzero return leg adds distance beyond the net displacement. The two given averages would differ.','reversal'],
+     ['A round trip ending at the starting point.','A return to the starting position gives zero mean velocity.','distance'],
+     ['Travel entirely to the left.','Mean velocity has the sign of the net displacement. The reading here is positive.','sign']],
+    'Multiply both averages by the common duration.',
+    'Total distance and signed displacement have the same positive value. Any leftward travel adds length without increasing the displacement.',
+    'Both readings can follow a rightward run interrupted by a pause. For instance, 10 m to the right in one second and a one-second dwell give both averages as +5 m/s.'))
 })
 
 const gravity='Vertical axis positive up. Near Earth use g = 10 m/s² downward and neglect air resistance. Treat objects as points until contact.'
@@ -571,7 +591,7 @@ const falling=book(physics+'3-5-free-fall',gravity,{
     'During a free flight, velocity changes by the same negative amount each second.',
     'Sort the signed velocities from largest to smallest.',
     'The ball starts upward, slows to zero, then speeds up downward. The signed velocity decreases throughout even though the speed eventually increases.'),
-  exam: ({b})=>one(
+  exam: examRetake(({b})=>one(
     `A model for a falling tracker assumes a constant downward acceleration. The measured downward speed approaches a steady ${b?12:18} m/s over a long drop. What should the team investigate first?`,
     'A speed-dependent upward drag force',
     [['Whether the time axis begins at zero','Moving the origin shifts every time label equally and cannot flatten the velocity trace.','origin'],
@@ -580,7 +600,16 @@ const falling=book(physics+'3-5-free-fall',gravity,{
     'Ask what the slope of the measured speed curve approaches.',
     'At a steady descent the net force tends to zero although weight remains.',
     'An upward drag that increases with speed can approach the weight and give terminal speed. A constant-acceleration model cannot predict this plateau.',
-    {purpose:'model',assumptions:'Near-Earth test at ordinary speeds. The sensor remains calibrated. The air is still and the tracker falls vertically.',source:physics+'6-4-drag-force-and-terminal-speed'})
+    {purpose:'model',assumptions:'Near-Earth test at ordinary speeds. The sensor remains calibrated. The air is still and the tracker falls vertically.',source:physics+'6-4-drag-force-and-terminal-speed'}), ()=>one(
+    'A dropped marker in a vacuum tube starts at rest. A camera reports downward speeds of 2, 4 and 6 m/s at 0.3, 0.5 and 0.7 s on its clock. Which correction makes the constant-gravity model fit all three readings?',
+    'Put the release at 0.1 s on the camera clock.',
+    [['Put the release at 0.2 s on the camera clock.','A fall of 0.1 s before the first reading would produce only 1 m/s. Check the intercept.','origin'],
+     ['Reduce gravity to a constant 8 m/s².','The observed gain is 2 m/s every 0.2 s. A smaller acceleration conflicts with the slope.','rate'],
+     ['Add a drag force that increases with speed.','Growing drag would reduce successive gains in speed. The measured increments are equal in the evacuated tube.','model-scope']],
+    'Compute the speed change between consecutive frames before deciding whether to change gravity.',
+    'The gain per second matches 10 m/s². Extrapolate the straight speed line back to zero.',
+    'It takes 0.2 s to reach 2 m/s from rest. The clock reads 0.3 s then, so release occurred at 0.1 s. Times since release of 0.4 and 0.6 s reproduce the next two observations.',
+    {purpose:'model'}))
 })
 
 export default {'01-01':units,'01-02':vectors,'01-03':speed,'01-04':falling} satisfies Chapter

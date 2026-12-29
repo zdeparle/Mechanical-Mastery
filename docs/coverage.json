@@ -12,7 +12,9 @@
     "families": 480,
     "chapterForms": 24,
     "cumulativeForms": 2,
-    "projects": 3
+    "projects": 3,
+    "faultInvestigations": 48,
+    "skillsWithCoaching": 48
   },
   "verification": {
     "data": "npm run audit:content",
@@ -33,7 +35,9 @@
     "films": "one local narrated proof, no films published",
     "technical": "model and guide checks in tests",
     "assessment": "three-engine learner journeys, answer keys and 24,000 seeded variants",
-    "accounts": "guest replay, offline test handoff, recovery and account isolation verified against local SQLite",
+    "investigations": "48 cases, 144 changed settings, 9 cases can require a further observation",
+    "coaching": "258 follow-ups with computed readings, broad family and specific error selection",
+    "accounts": "local recovery and isolation verified, hosted private account passed offline handoff, second browser submission and deletion",
     "accessibility": "keyboard and motion paths, automated accessibility checks on 29 routes, manual review in progress",
     "devices": "three browser engines on Mac and a throttled phone profile, physical devices unverified",
     "production": "preserved original, pending release checks"

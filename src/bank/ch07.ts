@@ -1,6 +1,6 @@
 
 import { angular } from '../rigs/physics'
-import { book, twoApplications, calc, fmt, many, match, one, order, plot, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, fmt, many, match, one, order, plot, table, vector } from './author'
 import type { Chapter } from './author'
 
 const physics='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -144,7 +144,7 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'Check whether ω and α vanish separately.',
     'Tangential acceleration has magnitude |α|r and inward acceleration has magnitude ω²r.',
     'From rest only the tangential term survives. At steady speed only the inward term survives. A spinning roller gaining speed has both contributions.')),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A roll of film unwinds onto a printer at fixed belt speed. Its working radius ${b?'falls as film leaves':'shrinks to half'}. Which speed command keeps the film taut without slip?`,
     'Raise angular speed in inverse proportion to radius.',
     [['Keep angular speed fixed.','A shrinking radius gives less film per turn. The belt continues to pull the same length per second.','radius'],
@@ -153,7 +153,16 @@ const spin=book(physics+'10-1-rotational-variables',axis,{
     'Compare the amount of film delivered by one revolution early and late in the roll.',
     'Set the instantaneous rim speed rω equal to the unchanged belt speed.',
     'The required speed is v/r. Halving the working radius doubles the required angular speed. A fixed-rate drive falls behind as the roll empties.',
-    {source:physics+'10-3-relating-angular-and-translational-quantities',purpose:'model',assumptions:'Flexible film moves without slip at the instant of contact. Ignore stretch and dynamics of the tensioner.'})
+    {source:physics+'10-3-relating-angular-and-translational-quantities',purpose:'model',assumptions:'Flexible film moves without slip at the instant of contact. Ignore stretch and dynamics of the tensioner.'}), ()=>one(
+    'A winding drum gains radius as film builds up. Its angular speed is held constant. Which sensor record best tests whether the outer film still moves with the drum without slipping?',
+    'Compare film speed with the current outer radius times angular speed.',
+    [['Compare film speed with the original bare-drum radius times angular speed.','Each new layer changes where the film touches the rotating surface. The original radius describes only the first layer.','radius'],
+     ['Compare motor current with the first winding trial at the same speed.','Motor current can respond to load torque and losses. It gives no direct comparison of the two surface velocities.','torque'],
+     ['Compare total film length with the number of turns times the final circumference.','The circumference changes through the run. Using the last circumference for every turn can suggest false slip.','integration']],
+    'Choose two measurements at the same instant on opposite sides of the film contact.',
+    'Without slip, the film speed must equal the tangential speed of the drum’s current outer surface.',
+    'Compare the measured film speed with ωr using the radius at that instant. A changing radius gives a changing surface speed even though the angular speed is fixed.',
+    {purpose:'model',assumptions:'A taut, inextensible film contacts a circular outer surface. The drive rotates about a stationary axle. Measure angular speed in rad/s.'}))
 })
 
 
@@ -422,7 +431,7 @@ const natural=book(physics+'15-1-simple-harmonic-motion',vibration,{
       {label:'Effective mass',min:0,...(b?{figure:table(['Mount stiffness','Angular frequency'],[[k/1000+' kN/m','100 rad/s']],'Undamped single-mode identification.')}:{})})
   },
   test2:({b,pick})=>{
-    const m=pick(.2,.4,.5), k1=pick(6000,8000,10000), k2=b?2*k1:k1
+    const m=pick(.2,.4,.5), k1=pick(6000,9000,12500), k2=b?2*k1:k1
     const f=angular(k1+k2,m)/(2*Math.PI)
     return calc(
       b?`Two guides resist the same carriage displacement. Find the combined natural frequency for an effective mass of ${m} kg.`:
@@ -579,7 +588,7 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
       {label:'Damping ratio',min:0,source:harmonic})
   }),
   test1:({b,pick})=>{
-    const m=pick(.5,.25,1), w=b?160:100,z=pick(.1,.2,.15)
+    const m=pick(.5,.25,1), w=b?160:100,z=pick(.1,.24,.15)
     const c=2*m*w*z
     return calc(
       b?'Determine the viscous coefficient from the free-response identification sheet.':
@@ -620,15 +629,15 @@ const decay=book(chapter+'2%20Free%20vibration%20of%20SDOF%20System%20%281%29.pd
     'At ζ = 1 the ideal response from rest approaches equilibrium on its original side.',
     'With no damping, stored energy cycles without loss. At 0.25 some energy leaves each cycle. Critical damping removes the repeated crossings for this release condition.')),
   exam:({pick})=>{
-    const a=pick(.05,.08,.1), b=2*a
+    const a=pick(.05,.08,.1), b=pick(.1,.12,.25)
     return calc(
       `Two mounts have the same undamped natural frequency. A has ζ = ${a} and B has ζ = ${b}. Starting from equal envelope amplitudes, find the ratio of their times tB/tA to reach 10% of the initial amplitude.`,
-      '',.5,[
-        [2,'The larger decay rate reaches the same fraction sooner. Put the time for B in the numerator.','inversion'],
+      '',a/b,[
+        [b/a,'The larger decay rate reaches the same fraction sooner. Put the time for B in the numerator.','inversion'],
         [1,'The undamped frequency is shared. The envelope rate also depends on the damping ratio.','frequency-decay']],
       'The free-displacement envelope decays as exp(−ζωₙt).',
       'At the same remaining fraction, ζωₙt is shared. The time ratio is ζA/ζB.',
-      `The damping ratio doubles from ${a} to ${b}. The envelope decay rate doubles, so the same threshold is reached in half the time. tB/tA = 0.5.`,
+      `B’s exponential decay constant is ${fmt(b/a)} times that of A because both have the same undamped frequency. For a shared threshold, the times are inversely proportional to those constants. Thus tB/tA = ${a}/${b} ≈ ${fmt(a/b)}.`,
       {label:'Time ratio',min:0})
   }
 })

@@ -20,11 +20,11 @@ export function IndexList({close}:{close?:()=>void}){
   const {value,error:indexError}=useHandbook(!!query)
   const matches=subjects(query,value)
   const tools=[['projects/rover','Save the rover'],['projects/ghost','Fix the ghost print'],['projects/cooling','Keep the camera cool'],
-    ['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
+    ['practice/fault','Weekly mystery fault'],['placement','Placement check'],['exam','Cumulative exam'],['account','Account & sign in'],['reference','Formula sheet']]
   const links=primary.concat(more,query?tools:[]).filter(([,label])=>hits(label,query))
   const termMatch=value?.some(a=>a.terms.some(([t])=>hits(t,query)))
   return <>
-    <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" autoFocus={!!close} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
+    <label className="line-search"><Search size={22}/><input type="search" maxLength={120} aria-label="Find lessons, rigs and tools" data-initial-focus={close?'':undefined} placeholder="Preload, camera, 06.03…" value={term} onChange={e=>set(e.target.value)}/></label>
     {query&&<small role="status">{matches.length} {matches.length===1?'lesson':'lessons'}{indexError?' · Searching titles and subjects only':''}</small>}
     <div className="search-results">
       {query&&termMatch&&<Link href={'/reference/glossary?q='+encodeURIComponent(query)} onClick={close}>Definitions matching “{query}” <ChevronRight size={17}/></Link>}
@@ -47,7 +47,12 @@ export function Header(){
     const shortcut=(e:KeyboardEvent)=>{
       if(e.key==='Escape'){if(menu){setMenu(false);trigger.current?.focus()};return}
       if(document.querySelector('dialog[open]')||e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable]'))return
-      if(((e.metaKey||e.ctrlKey)&&e.key==='k')||e.key==='/'){e.preventDefault();setSearch(true);setMenu(false)}
+      if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){
+        e.preventDefault()
+        if(menu)trigger.current?.focus()
+        setSearch(true)
+        setMenu(false)
+      }
     }
     const outside=(e:PointerEvent)=>{if(e.target instanceof Element&&!menuRef.current?.contains(e.target))setMenu(false)}
     window.addEventListener('keydown',shortcut);window.addEventListener('pointerdown',outside)
@@ -59,14 +64,16 @@ export function Header(){
     <nav className="main-nav" aria-label="Workshop">
       <Link href="/learn" aria-current={section==='learn'?'page':undefined}>Lessons</Link>
       <Link href="/lab" aria-current={section==='lab'?'page':undefined}>Workshop</Link>
-      <button onClick={()=>setSearch(true)} aria-haspopup="dialog" title="Search the index (/)">Index</button>
+      <button onClick={()=>setSearch(true)} aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search the index (Ctrl or ⌘ + K)">Index</button>
     </nav>
-    <div className="utilities" ref={menuRef}>
+    <div className="utilities" ref={menuRef} onBlur={e=>{
+      if(e.relatedTarget instanceof Node&&!e.currentTarget.contains(e.relatedTarget))setMenu(false)
+    }}>
       <button ref={trigger} className="profile" title="Account and workshop menu" aria-label={menu?'Close account and workshop menu':(initials||'My desk')+' · Account and workshop menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>
         {menu?<X size={23}/>:<><span className="mobile-menu"><Menu/></span>
         {section===''&&!db.get('journey')&&db.scope==='guest'?<span className="guest-link">My desk <ArrowUpRight size={21}/></span>:<span className="avatar">{initials||<UserRound size={20}/>}</span>}</>}
       </button>
-      {menu&&<nav className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button onClick={()=>{setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
+      {menu&&<nav className="nav-drawer" aria-label="All areas"><Link href="/account" onClick={()=>setMenu(false)}>{access.user?'@'+access.user.handle:'Account & sign in'}<UserRound size={16}/></Link>{access.user&&<button disabled={access.syncing||!access.connected} onClick={()=>accounts.sync()}>{access.syncing?'Syncing…':!access.connected?'Offline':db.dirty?'Sync now · '+db.dirty+' local':'Sync now'}</button>}<button aria-haspopup="dialog" onClick={()=>{trigger.current?.focus();setMenu(false);setSearch(true)}}>Search the index <Search size={18}/></button>{primary.concat(more).map(([path,name])=><Link href={'/'+path} key={path} onClick={()=>setMenu(false)}>{name}<ChevronRight size={17}/></Link>)}</nav>}
     </div>
     {search&&<Modal title="Index" close={()=>setSearch(false)}><IndexList close={()=>setSearch(false)}/></Modal>}
   </header>

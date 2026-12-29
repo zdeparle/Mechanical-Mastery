@@ -10,6 +10,7 @@ import {drawCamera} from '../rigs/camera'
 import {Action,Canvas,Slider,Tag} from '../ui/base'
 import {Select} from '../ui/controls'
 import type {Setup} from '../core/take'
+import type {Sheet} from '../core/sheets'
 import './home.css'
 const lessons=[['08-01','Why shift gears?'],['06-03','Why does the rail bend?'],['09-02','What drives a piston?']]
 const builds=[['08-01','Gear trains'],['09-02','Piston motion'],['10-04','Inside a pump']]
@@ -44,6 +45,19 @@ export function Home(){
   const title=returning?visit?night?<>Night <em>shoot</em></>:start.name:'Choose a starting point':<>How machines <em>work.</em></>
   const desc=visit?start.detail:returning?'Start with a short challenge on a camera rail, or choose a path through the lessons.':'Take a machine apart. Predict what happens when you change one thing. Then put it to the test.'
   const target=visit?start.route:returning?'/learn':'/lesson/06-03'
+  const sheet=target.startsWith('/session/')?db.get<Sheet>('sheet:'+target.slice(9)):undefined
+  const submitted=sheet&&!!db.entry('submit:'+sheet.id)
+  const checked=sheet&&(submitted||!!sheet.finished)
+  const activePlan=target.startsWith('/today/session?')?db.get<Today>(todayKey(new URL(target,location.origin).searchParams.get('plan')??'')):undefined
+  const action=!visit?returning?'Choose a path':'Try a lesson':
+    activePlan?activePlan.finished?'Read session notes':'Resume session':
+    submitted?sheet.kind==='placement'?'View placement report':'View test report':
+    checked?'Review my answers':
+    target.startsWith('/practice/fault?')?start.minutes===1?'Review the diagnosis':'Resume investigation':
+    target.startsWith('/lab/')?'Resume experiment':
+    target.startsWith('/session/')?sheet?.deadline?'Resume timed test':'Resume practice':
+    target.startsWith('/projects/')?'Resume project':
+    target.startsWith('/watch/')?'Resume the explanation':'Resume lesson'
   const chapter=chapterFor(start.id)
   const click=()=>{
     if(adjusting&&(!visit||night)){
@@ -56,11 +70,11 @@ export function Home(){
     <div className="home-lead">
       <div className="home-copy">
         {returning&&<Tag>{visit?'Continue learning':'Today'}</Tag>}
-        <h1>{title}</h1><p>{desc}</p>
-        <div className="actions"><Link className="primary" onClick={click} href={target}>{visit?(target.startsWith('/today/session')?(active?'Resume session':'Read session notes'):'Resume '+(target.startsWith('/lab/')?'experiment':target.startsWith('/session/')?'practice':target.startsWith('/projects/')?'project':'lesson')):returning?'Choose a path':'Try a lesson'} <ArrowRight/></Link>
+        <h1>{title}</h1><p>{checked?submitted?'See how you answered and choose a problem to revisit.':'Compare your first answers with the worked solutions.':desc}</p>
+        <div className="actions"><Link className="primary" onClick={click} href={target}>{action} <ArrowRight/></Link>
           {!returning&&<Link className="link" href="/learn">Browse lessons</Link>}
         </div>
-        {returning&&<div className="mono">{visit?start.id.replace('-','.')+'  /  '+chapter.name+' · '+start.minutes+' min':'A short session can start with just five minutes.'}</div>}
+        {returning&&<div className="mono">{visit?start.id.replace('-','.')+'  /  '+chapter.name+(checked?' · Completed':' · '+start.minutes+' min'):'A short session can start with just five minutes.'}</div>}
       </div>
       {night?<div className="lead-rail">
         <Link href={visit?target:'/lesson/06-03'} onClick={click} className="hero-rig surface" aria-label="Open the camera experiment">

@@ -1,4 +1,4 @@
-import {scenarioId} from '../bank/scenario'
+import {scenarioId,setupId,setupIds} from '../bank/scenario'
 import type {Answer,Grade,Item,Slot} from '../bank/types'
 import {chapterFor,skills,skillFor,titleFor} from '../course/catalog'
 export const DAY=86400000
@@ -15,6 +15,7 @@ export type Attempt={
   item:Item
   answer:Answer
   confidence:Confidence
+  unsure?:boolean
   grade:Grade
   hints:number
   reveal:boolean
@@ -34,6 +35,7 @@ export const reviewDays=[1,3,7,14,30] as const
 export const calendarLabel=(day:number)=>new Date((day+.5)*DAY).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
 export const identity=(item:Item)=>item.id+'/'+item.form+'/'+item.version+'/'+item.seed
 export const attempted=(r:Attempt)=>['correct','partial','incorrect'].includes(r.grade.status)
+export const exposed=(r:Attempt)=>attempted(r)||r.reveal||r.hints>0
 export const first=(r:Attempt)=>attempted(r)&&!r.hints&&!r.reveal&&r.try===1
 export const unaided=(r:Attempt)=>first(r)&&r.grade.correct&&r.confidence!=='guess'
 export const sortAttempts=(a:Attempt,b:Attempt)=>a.at-b.at||a.id.localeCompare(b.id)
@@ -42,22 +44,46 @@ export function uniqueAttempts(rows:Attempt[]){
 }
 export type Evidence={
   skill:string,state:SkillState,rows:Attempt[],firsts:Attempt[],eligible:Attempt[],exposures:Exposure[],
+  setups:string[],newApplications:Attempt[],delayed:Attempt[],
   families:string[],application:boolean,independent?:number,retained?:number,transfer?:number,
-  due:boolean,dueDay?:number,last?:number,repair?:Attempt,reviewIndex:number,patterns:string[],needsApplication:boolean
+  due:boolean,dueDay?:number,last?:number,repair?:Attempt,checkAgain?:Attempt,reviewIndex:number,patterns:string[],needsApplication:boolean
 }
 export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=clock):Evidence{
   const rows=uniqueAttempts(attempts.filter(a=>a.item.skill===id))
   const exposures=seen.filter(e=>e.skill===id)
   const used=new Set<string>(),families=new Set<string>(),history=new Map<string,Set<string>>()
-  const eligible:Attempt[]=[],firsts:Attempt[]=[]
+  const eligible:Attempt[]=[],firsts:Attempt[]=[],newApplications:Attempt[]=[],delayed:Attempt[]=[]
+  // The same fixture with new numbers is a new question, but not a new
+  // application. A second apparatus can show transfer within one family.
+  const setups=new Set<string>()
+  const supportAt=new Map<string,number>(),shownAt=new Map<string,number>()
+  for(const r of rows)if(r.hints||r.reveal){
+    const setup=setupId(r.item),scenario=scenarioId(r.item)
+    supportAt.set(setup,Math.min(supportAt.get(setup)??Infinity,r.at))
+    shownAt.set(scenario,Math.min(shownAt.get(scenario)??Infinity,r.at))
+  }
   let application=false,independent:number|undefined,retained:number|undefined,transfer:number|undefined,dueDay:number|undefined
-  let day=0,index=0,base=0,session='',repair:Attempt|undefined,lastCheck=-Infinity
+  let day=0,index=0,base=0,session='',repair:Attempt|undefined,checkAgain:Attempt|undefined,lastCheck=-Infinity
   for(const a of rows){
-    const key=scenarioId(a.item)
-    const fresh=!used.has(key)
-    if(attempted(a)||a.reveal||a.hints)used.add(key)
-    if(!fresh||!first(a))continue
+    if(!exposed(a))continue
+    const key=scenarioId(a.item),setup=setupId(a.item)
+    const fresh=!used.has(key),unfamiliar=!setups.has(setup)&&(supportAt.get(setup)??Infinity)>a.at
+    used.add(key)
+    setups.add(setup)
+    // Help on a due recall postpones that one check. It is practice, so
+    // don't advance the interval or infer an error from a requested hint.
+    if(fresh&&dueDay!==undefined&&a.day>=dueDay&&['review','transfer','repair'].includes(a.activity)&&
+      ((shownAt.get(key)??Infinity)<=a.at||a.confidence==='guess'&&a.grade.correct)){
+      dueDay=a.day+1
+      checkAgain=a
+    }
+    // An offline device can sync a hint in the same millisecond as an
+    // answer on another device. Lexical order of IDs cannot confer credit.
+    if(!fresh||!first(a)||(shownAt.get(key)??Infinity)<=a.at)continue
     firsts.push(a)
+    const later=independent!==undefined&&a.session!==session&&a.day-day>=7&&a.at-independent>=7*DAY
+    if(later)delayed.push(a)
+    if(unfamiliar&&a.item.application)newApplications.push(a)
     if(!unaided(a)){
       if(!a.grade.correct){
         const tag=a.grade.pattern
@@ -67,6 +93,7 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
           history.set(tag,bucket)
         }
         repair=a
+        checkAgain=undefined
         if(independent!==undefined || a.activity!=='placement'){
           dueDay=a.day+1
           lastCheck=a.day
@@ -77,26 +104,28 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
       continue
     }
     eligible.push(a)
-    const unfamiliar=!families.has(a.item.id) && !rows.some(r=>r.at<a.at&&r.item.id===a.item.id&&(attempted(r)||r.reveal||r.hints))
     families.add(a.item.id)
     application ||= a.item.application
     if(a.item.slot==='transfer')transfer=a.at
-    if(repair)repair=undefined
+    // A batch exam is one instant. Another result in the same batch
+    // cannot demonstrate recovery after receiving that feedback.
+    if(repair&&a.at>repair.at)repair=undefined
     if(independent===undefined&&families.size>=2&&application){
       independent=a.at;session=a.session;day=base=a.day
+      checkAgain=undefined
       dueDay=day+reviewDays[0]
       lastCheck=day
       index=0
       continue
     }
-    if(independent!==undefined&&retained===undefined&&unfamiliar&&a.item.application&&
-      a.session!==session&&a.day-day>=7&&a.at-independent>=7*DAY){
+    if(later&&retained===undefined&&unfamiliar&&a.item.application){
       retained=a.at
     }
     // A late return advances only one rung. A local date change while traveling
     // cannot turn a second success on that same scheduled date into two checks.
     if(dueDay!==undefined&&a.day>=dueDay&&a.day>lastCheck){
       lastCheck=a.day
+      checkAgain=undefined
       if(independent===undefined){dueDay=undefined;continue}
       const next=reviewDays[index+1]
       const step=next===undefined?30:next-reviewDays[index]
@@ -106,25 +135,41 @@ export function progress(id:string,attempts:Attempt[],seen:Exposure[]=[],timer=c
   }
   const today=timer.day(timer.now())
   return {skill:id,rows,firsts,eligible,exposures,application,independent,retained,transfer,
+    setups:[...setups],newApplications,delayed,
     state:retained!==undefined?'Retained':independent!==undefined?'Independent':rows.some(a=>attempted(a)||a.hints||a.reveal)||exposures.length?'In progress':'New',
-    families:Array.from(families),due:dueDay!==undefined&&dueDay<=today,dueDay,repair,
+    families:Array.from(families),due:dueDay!==undefined&&dueDay<=today,dueDay,repair,checkAgain,
     last:Math.max(0,...exposures.map(e=>e.at),...rows.filter(r=>attempted(r)||r.hints||r.reveal).map(r=>r.at))||undefined,
     reviewIndex:index,patterns:Array.from(history).filter(([,set])=>set.size>1).map(([p])=>p),
     needsApplication:independent!==undefined&&retained===undefined&&today-day>=7&&timer.now()-independent>=7*DAY}
 }
 export type Book=Record<string,Evidence>
 export function evidenceFor(attempts:Attempt[],seen:Exposure[]=[],timer=clock):Book{
-  return Object.fromEntries(skills.map(s=>[s.id,progress(s.id,attempts,seen,timer)]))
+  const bySkill=new Map<string,Attempt[]>(),byExposure=new Map<string,Exposure[]>()
+  for(const row of attempts){
+    const id=row.item.skill
+    if(!bySkill.has(id))bySkill.set(id,[])
+    bySkill.get(id)!.push(row)
+  }
+  for(const e of seen){
+    if(!byExposure.has(e.skill))byExposure.set(e.skill,[])
+    byExposure.get(e.skill)!.push(e)
+  }
+  const now=timer.now()
+  const at={now:()=>now,day:(stamp:number)=>timer.day(stamp)}
+  return Object.fromEntries(skills.map(({id})=>[id,progress(id,bySkill.get(id)??[],byExposure.get(id)??[],at)]))
 }
 export function reviewList(book:Book,max=3){
   return Object.values(book).filter(e=>e.due).sort((a,b)=>Number(!!b.repair)-Number(!!a.repair)||(a.dueDay??0)-(b.dueDay??0)||a.skill.localeCompare(b.skill)).slice(0,max)
 }
-export function reviewSlot(e:Evidence):Slot{
-  if(e.needsApplication&&!e.rows.some(r=>r.item.slot==='transfer'&&attempted(r)))return 'transfer'
-  const pool:Slot[]=e.needsApplication?['exit','apply','mixed','transfer']:['mixed','concept','apply','debug','exit']
-  const recent=e.rows.filter(r=>attempted(r)||r.reveal||r.hints).map(r=>r.item.slot)
-  return pool.find(s=>!recent.includes(s))??pool.toSorted((a,b)=>recent.lastIndexOf(a)-recent.lastIndexOf(b))[0]
+export function reviewChoices(e:Evidence):Slot[]{
+  const pool:Slot[]=e.needsApplication?['transfer','exit','apply','mixed','debug']:['mixed','concept','apply','debug','exit']
+  const seen=new Set(e.setups)
+  const recent=e.rows.filter(exposed).map(r=>r.item.slot)
+  const unused=(slot:Slot)=>setupIds(e.skill,slot).some(k=>!seen.has(k))
+  const rank=(slot:Slot)=>e.needsApplication&&unused(slot)?0:!recent.includes(slot)?1:unused(slot)?2:3
+  return pool.toSorted((a,b)=>rank(a)-rank(b)||(rank(a)===3?recent.lastIndexOf(a)-recent.lastIndexOf(b):0))
 }
+export function reviewSlot(e:Evidence){return reviewChoices(e)[0]}
 export function ready(book:Book,id:string){return book[id]?.independent!==undefined}
 export function gaps(book:Book,id:string){
   return (skillFor(id)?.prerequisites??[]).filter(key=>!ready(book,key))
@@ -140,12 +185,16 @@ export function schedule(book:Book,minutes:number,goal:Mode,last?:Journey){
   return {reviews,start,mix,reason:reviews.length?reason:last?'Resume at the point you left open.':goal==='build'?'Begin with the working camera rail.':'Start with a skill whose prerequisites you have covered.'}
 }
 export function summary(book:Book){
-  const all=Object.values(book),firsts=all.flatMap(e=>e.firsts),delayed=firsts.filter(r=>{
-    const origin=book[r.item.skill]?.independent
-    return origin!==undefined&&r.at-origin>=7*DAY
+  const all=Object.values(book),firsts=all.flatMap(e=>e.firsts),delayed=all.flatMap(e=>e.delayed)
+  const novel=all.flatMap(e=>e.newApplications.filter(a=>e.delayed.includes(a)))
+  const recovery=all.filter(e=>{
+    const miss=e.firsts.find(r=>!r.grade.correct)
+    return miss&&e.eligible.some(a=>a.at>miss.at&&miss.question!==a.question)
   })
-  const recovery=all.flatMap(e=>e.firsts.filter((a,i)=>unaided(a)&&e.firsts.slice(0,i).some(m=>!m.grade.correct&&m.question!==a.question)))
   const count=(rows:Attempt[])=>({n:rows.length,correct:rows.filter(unaided).length})
-  return {first:count(firsts),delayed:count(delayed),transfer:count(firsts.filter(a=>a.item.slot==='transfer')),recovered:new Set(recovery.map(r=>r.item.skill)).size,missed:all.filter(e=>e.firsts.some(a=>!a.grade.correct)).length,
+  return {first:count(firsts),delayed:count(delayed),transfer:count(firsts.filter(a=>a.item.slot==='transfer')),novel:count(novel),
+    assisted:all.reduce((n,e)=>n+new Set(e.rows.filter(a=>a.hints||a.reveal).map(a=>a.question)).size,0),
+    retries:all.reduce((n,e)=>n+e.rows.filter(a=>a.try>1&&attempted(a)).length,0),
+    recovered:recovery.length,missed:all.filter(e=>e.firsts.some(a=>!a.grade.correct)).length,
     patterns:all.filter(e=>e.patterns.length).length,independent:all.filter(s=>s.independent!==undefined).length,retained:all.filter(s=>s.retained!==undefined).length}
 }

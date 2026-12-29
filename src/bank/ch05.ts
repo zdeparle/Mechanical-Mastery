@@ -1,6 +1,6 @@
 
 import { axial, shaft } from '../rigs/physics'
-import { book, twoApplications, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, order, plot, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const base='https://openstax.org/books/university-physics-volume-1/pages/'
@@ -92,7 +92,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
       {label:'Specimen strain',assumptions:'The uniform gauge section and the grips contribute all axial motion. Grip compliance repeats at equal force. The calibration bar has negligible extension.'})
   }),
   test1:({b,pick})=>{
-    const w=pick(12,16,20), t=b?4:3, F=pick(3.6,4.8,6)
+    const w=pick(12,16,20), t=b?4:3, F=pick(3.6,4.32,6.6)
     return calc(
       b?'Read the press record. Find the signed engineering stress on the original rectangular face.':
         `A ${w} mm wide, 3 mm thick strip carries ${F} kN of tension along its length. Find the signed average axial stress.`,
@@ -135,7 +135,7 @@ const stress=book(base+'12-3-stress-strain-and-elastic-modulus',tension,{
     'Compression gives negative normal stress and shortening gives negative strain. The original gauge length and the force magnitude stay positive.',
     {purpose:'model',assumptions:'Straight uniform specimen compressed axially from its unloaded reference length. Tension and extension are positive.'})),
   exam:({pick})=>{
-    const n=pick(10,12,8), d=pick(20,16,25), F=pick(24,18,30)
+    const n=pick(10,12,8), d=pick(20,16,25), F=pick(24,18,35)
     return calc(
       `A tie is made of ${n} identical solid circular wires of diameter ${d} mm carrying ${F} kN total tension equally. Find the average axial stress in any one wire.`,
       'MPa',4*F*1000/(n*Math.PI*d*d),[
@@ -318,7 +318,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
     'Use k = EA/L. Only the denominator changes.',
     `The shorter member stretches ${b?'one third':'half'} as much per newton. Its stiffness is therefore ${b?'three':'two'} times as large.`),
   concept:twoApplications(({b})=>one(
-    `Bars A and B connect the same two rigid plates. Their stiffnesses differ. The plates move apart by ${b?0.3:0.2} mm without rotating. What must the two bars share?`,
+    `Parallel bars A and B connect the same two rigid plates. Their stiffnesses differ. The plates move apart by ${b?0.3:0.2} mm along the bars without rotating. What must the two bars share?`,
     'Equal extension',
     [['Equal force','The same movement requires more force from the stiffer member.','compatibility'],
      ['Equal normal stress regardless of material','The stress also depends on modulus and initial gauge length.','force-stress'],
@@ -350,7 +350,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
   debug:({pick})=>{
     const k=pick(8,12,20), F=pick(6,9,12)
     return vector(
-      `Bars of stiffness ${k} and ${2*k} kN/mm support a guided translating plate in parallel. A note splits the total ${F} kN tensile load equally. Find the force in each bar.`,
+      `Two initially unstressed parallel bars of stiffness ${k} and ${2*k} kN/mm support a rigid plate. A frictionless guide allows only axial translation. A note splits a ${F} kN tensile load equally. Find the force in each bar.`,
       [['Softer bar','kN',F/3],['Stiffer bar','kN',2*F/3]],[
         [[F/2,F/2],'Those forces balance the total but stretch the two bars by different amounts. The guide forbids that motion.','compatibility'],
         [[2*F/3,F/3],'At equal travel, the stiffer bar develops more force. Check the order of the readings.','inversion']],
@@ -409,7 +409,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
       {label:'Tie stiffness',min:0,assumptions:'One axial force passes through a linear elastic frame and tie. The replacement has negligible extension. Both runs use identical connections without slip.'})
   }),
   test1:({b,pick})=>{
-    const F=pick(4,8,12), d=b?.4:.2
+    const F=pick(4,9,12), d=b?.4:.2
     return calc(
       b?'Inspect the tensile readings and recover the axial stiffness from the change between them.':
         `A tension tester reports ${F} kN at 0.30 mm and ${2*F} kN at 0.50 mm on the same linear branch. Find the specimen’s axial stiffness.`,
@@ -448,7 +448,7 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
     'Write stiffness as EA/L and compare each modified expression with the original.',
     'The last modification changes numerator and denominator by the same factor.',
     'Doubling the area doubles force per unit extension. Doubling the length halves it. Applying both changes restores the original ratio.')),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `Two identical tension links connect rigid guided plates. A third identical link is installed alongside them without slack. The same total force is applied again. What happens to the plate movement?`,
     'It falls to two thirds of its old value.',
     [['It rises by half.','More parallel load paths resist the same movement more strongly.','inversion'],
@@ -457,7 +457,15 @@ const bars=book('https://mechref.engr.illinois.edu/sol/axial.html','Small-strain
     'The guided plate gives every link the same extension.',
     'The combined stiffness increases from 2k to 3k.',
     'For fixed force F the motion changes from F/(2k) to F/(3k). The new-to-old ratio is 2/3.',
-    {figure:table(['Test','Link count','Pull (kN)'],[['Before',2,b?12:9],['After',3,b?12:9]],'Total force held fixed.')}),
+    {figure:table(['Test','Link count','Pull (kN)'],[['Before',2,b?12:9],['After',3,b?12:9]],'Total force held fixed.')}), ()=>one(
+    'A tensile link is cut at midlength and joined again with a perfectly rigid connector of negligible length. The two half-length segments remain in line. Under the same pull, what happens to total elastic extension?',
+    'It stays the same.',
+    [['It halves because each segment is shorter.','Each half stretches half as far as the original link. Add both extensions along the load path.','series'],
+     ['It doubles because both segments carry the full pull.','Both transmit the same force, but their combined length remains the original length.','length'],
+     ['It falls to one quarter because the force also halves.','An in-line joint transmits the force from one piece to the next. Force splitting requires separate parallel paths.','parallel']],
+    'Isolate the connector and balance the pulls from its two sides.',
+    'Each segment carries the same force with the same material and area. Its extension is proportional to its length.',
+    'The halves extend by FL/(2EA) each. Their sum FL/(EA) matches the extension before cutting. Real connector compliance would add a separate contribution.')),
 })
 
 
@@ -574,7 +582,7 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
       {min:0,label:'Torque limit',...(b?{figure:table(['Diameter','Shear limit'],[[d+' mm','45 MPa']],'Shaft and exercise criterion.')}:{})})
   },
   test2:({b,pick})=>{
-    const a=pick(12,16,20), r=b?1.5:2
+    const a=pick(12,16,20), r=b?pick(1.5,1.75,1.2):pick(2,1.25,1.8)
     return calc(
       b?'By what factor does torsional stiffness increase between these two uniform shafts of equal material and length?':
         `Replace a ${a} mm shaft with a ${a*r} mm shaft of identical material and length. Calculate the ratio of new to old torsional stiffness.`,
@@ -604,7 +612,7 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
     'For each shaft, peak shear is 16T/(πd³).',
     'Increasing d lowers peak shear. Two shafts sharing the total torque equally each carry half of it, which halves their individual peak stress.',
     {purpose:'model'})),
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A ${b?'hexagonal':'rectangular'} drive extension replaces a round shaft. A worksheet uses the new polar second moment in the circular formula τ = Tr/J. What should the analyst do?`,
     'Use the torsional stress field for the actual shape.',
     [['Use the distance to the farthest corner as r.','The linear radial stress law depends on the circular section. A corner is not generally the peak shear location.','model-scope'],
@@ -613,7 +621,16 @@ const twist=book('https://mechref.engr.illinois.edu/sol/torsion.html','Uniform s
     'Examine the shape of the end face after a small twist. A noncircular cross section can warp.',
     'For general sections the torsion constant and the stress field depend on shape and restraint.',
     'The circular law relies on the symmetry of a round shaft. Use a section-specific torsion constant for the stiffness and the appropriate stress solution for that shape.',
-    {purpose:'model',assumptions:'Uniform, linear elastic material under pure torque. The section has no holes. Consider a region away from the ends.'})
+    {purpose:'model',assumptions:'Uniform, linear elastic material under pure torque. The section has no holes. Consider a region away from the ends.'}), ()=>one(
+    'A redesign adds a small-radius shoulder to a circular shaft at its bearing seat. The transmitted torque stays unchanged. Which model best addresses the peak shear stress close to that shoulder?',
+    'Resolve the transition or use a matching stress concentration factor.',
+    [['Use the smaller uniform section’s nominal stress as the exact peak.','That section gives a useful nominal stress. The abrupt geometry disturbs the local field.','local'],
+     ['Average the two diameters before evaluating the uniform formula.','Averaging removes the very change of section that concentrates the stress.','geometry'],
+     ['Infer the peak from the measured twist of the complete shaft alone.','Total twist combines deformation along the whole shaft and can miss a highly localized peak.','local-global']],
+    'Decide whether the requested quantity is local to the shape change.',
+    'A torsion formula for a uniform cylinder assumes a section away from load introduction and abrupt changes.',
+    'The shoulder changes the local stress field. A resolved transition model or a concentration factor for the measured geometry and torsional loading addresses that peak.',
+    {purpose:'model',source:'https://huginn.eng.umd.edu/ebooks/ENES220_2018/resources/_pdfs_/Chapter_9_rev_6_5th_ed_11_6_2017-RJB_and_JWD_6.pdf',assumptions:'Elastic circular shaft with two different diameters and a small measured fillet at the shoulder. Only steady torque acts.'}))
 })
 
 export default {'05-01':stress,'05-02':yieldPoint,'05-03':bars,'05-04':twist} satisfies Chapter

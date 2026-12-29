@@ -28,7 +28,8 @@ function shape(f:unknown){
 }
 function item(v:unknown):boolean{
   if(!object(v)||!skill(v.skill)||!text(v.slot)||v.id!==v.skill+'-'+v.slot||!int(v.version,1)||!int(v.seed)||
-    !one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
+    !one(v.slot,'concept','apply','debug','exit','mixed','transfer','test1','test2','exam','diagnostic')||
+    !optional(v.setup,x=>one(x,'primary','alternate','data','prose'))||!one(v.form,'A','B')||!text(v.stem)||!text(v.assumptions)||!text(v.source)||!texts(v.tools)||!texts(v.hints)||
     !list(v.prerequisites,skill)||!bool(v.application)||!num(v.seconds,0)||!text(v.solution)||!answer(v.key)||
     !optional(v.figure,shape)||!list(v.errors,o=>object(o)&&answer(o.answer)&&text(o.clue)&&optional(o.pattern,text)))return false
   const option=(c:unknown)=>object(c)&&named(c.id)&&text(c.label)
@@ -47,7 +48,7 @@ const confidence=(v:unknown)=>one(v,'','guess','maybe','sure')
 const activity=(v:unknown)=>one(v,'lesson','review','mix','placement','chapter','cumulative','repair','transfer')
 function attempt(v:unknown):boolean{
   if(!object(v)||!named(v.id)||!named(v.question)||!named(v.session)||!times(v.at)||!int(v.day,-1e8,1e8)||!activity(v.activity)||
-    !item(v.item)||!answer(v.answer)||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
+    !item(v.item)||!answer(v.answer)||!optional(v.unsure,bool)||!confidence(v.confidence)||!int(v.hints,0,10)||!bool(v.reveal)||!int(v.try,0))return false
   const g=v.grade
   return object(g)&&one(g.status,'unanswered','invalid','incorrect','partial','correct')&&bool(g.correct)&&num(g.score,0,1)&&text(g.feedback)&&optional(g.pattern,text)
 }
@@ -84,6 +85,14 @@ function validValue(key:string,value:unknown):boolean{
   }
   if(!object(v))return false
   switch(type){
+    case 'fault':return v.version===1&&skill(v.skill)&&key==='fault:'+id&&(/^w\d{1,7}$/.test(id)||id==='s'+v.skill)
+      &&int(v.issue,0,2)&&list(v.selected,x=>int(x,0,2),0,3)&&new Set(v.selected).size===v.selected.length
+      &&list(v.tried,x=>int(x,0,2),0,3)&&new Set(v.tried).size===v.tried.length
+      &&fields(v,['recorded','solution','diagnosed','complete'],bool)&&int(v.rounds,0,100000)
+      &&text(v.test,40)&&text(v.inspected,40)&&int(v.final,-1,2)&&(!v.complete||v.diagnosed===true)
+      &&(v.run===''||named(v.run))
+    case 'coach':return skill(id)&&named(key.slice(12))&&named(v.probe)&&String(v.probe).startsWith(id+'-')
+      &&one(v.choice,'','a','b','?')&&bool(v.checked)&&(!v.checked||!!v.choice)
     case 'agenda':return named(id)&&v.id===id&&times(v.created)&&times(v.finished)&&(v.minutes===5||v.minutes===15||v.minutes===30)
       &&one(v.goal,'foundations','refresh','build')&&object(v.trial)&&one(v.trial.prediction,'','a','b','?')
       &&bool(v.trial.opened)&&int(v.trial.selected,0,20)&&list(v.trial.seen,x=>int(x,0,20),0,20)&&bool(v.trial.interpret)&&text(v.trial.note,2000)

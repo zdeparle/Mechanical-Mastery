@@ -8,7 +8,7 @@ export function surfaceFor(id:string,query:URLSearchParams,entry:'lesson'|'lab'|
   const source:Surface=entry==='challenge'?'challenge':replay?'replay':from==='lesson'?'lesson':
     from==='rail'&&id==='06-03'?'rail':from==='challenge'&&id.endsWith('-04')?'challenge':from==='lab'?'lab':entry
   const key=source==='replay'?'replay:'+id+':'+replay:(source==='lesson'?'experiment':source==='rail'?'take':source)+':'+id
-  const tail=source==='replay'?'run='+replay:'from='+source
+  const tail=source==='replay'?'run='+replay+(query.get('at')==='reading'?'&at=reading':''):'from='+source
   const workshop=source==='challenge'?'/challenge/'+id:'/lab/'+id+(source==='lab'?'':'?'+tail)
   const guided=(step:string)=>'/lesson/'+id+'?step='+step+(source==='lesson'?'':'&'+tail)
   return {source,key,workshop,guided,replay}

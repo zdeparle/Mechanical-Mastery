@@ -12,7 +12,7 @@ function normalize(unit: string) {
     .replace(/\s*([·/^])\s*/gu,'$1')
     .replace(/\(\s+/gu,'(').replace(/\s+\)/gu,')')
     .replace(/°\s+([CFR])/gu,'°$1')
-    .replace(/([a-zA-Z)])\^(-?1|[2-5])\b/gu,'$1$2')
+    .replace(/([a-zA-Z)])\^(-?[1-5])\b/gu,'$1$2')
     .replace(/\s+/gu,'·')
 }
 function add(dimension: string, ...groups: [number, string, number?][]) {
@@ -22,7 +22,9 @@ function add(dimension: string, ...groups: [number, string, number?][]) {
       if (convert.has(key)) throw new Error('Duplicate unit ' + unit)
       convert.set(key, { dimension, scale, offset })
       // Accept compact products (Nmm, kgm²) as well as N mm and kg·m².
-      if (key.includes('·') && !key.endsWith('·N')) {
+      // m·s⁻¹ is a speed. Compacting that to ms⁻¹ would turn the meter
+      // into a prefix and change the physical quantity to inverse time.
+      if (key.includes('·') && !key.endsWith('·N') && !/-[1-5]/u.test(key)) {
         const compact=key.replaceAll('·','')
         if (convert.has(compact)) throw new Error('Ambiguous compact unit ' + unit)
         convert.set(compact,{dimension,scale,offset})
@@ -68,7 +70,38 @@ add('heat flux', [1,'W/m²'],[1e3,'kW/m²'])
 add('heat transfer coefficient', [1,'W/(m²·K)|W/(m²·°C)|W/m²·K|W/m²·°C'])
 add('entropy or heat capacity', [1,'J/K|J/°C'],[1e3,'kJ/K|kJ/°C'])
 add('amount of substance', [1,'mol'],[1e-3,'mmol'])
+// Keep the original generic target for already-issued questions. New
+// commands and part lists specify what was counted.
 add('count', [1,'count|cycles|teeth|parts'])
+add('encoder count',[1,'counts|ticks|tick|encoder counts|encoder count'])
+add('bolt count',[1,'bolts|bolt|fasteners|fastener'])
+
+// NIST SP 811 §6.1.6 also permits division to be written with negative
+// exponents. These are aliases for the same physical dimensions above.
+add('velocity',[1,'m·s⁻¹'],[.001,'mm·s⁻¹'],[.01,'cm·s⁻¹'],[1/3.6,'km·h⁻¹'])
+add('acceleration',[1,'m·s⁻²'],[.001,'mm·s⁻²'],[.01,'cm·s⁻²'])
+add('angular speed',[1,'rad·s⁻¹'],[Math.PI/180,'°·s⁻¹'],[Math.PI/30,'rev·min⁻¹'])
+add('angular acceleration',[1,'rad·s⁻²'],[Math.PI/180,'°·s⁻²'])
+add('volume per time',[1,'m³·s⁻¹'],[1e-3,'L·s⁻¹'],[1/60000,'L·min⁻¹'],[1e-6,'mL·s⁻¹|cm³·s⁻¹'])
+add('mass flow',[1,'kg·s⁻¹'],[1e-3,'g·s⁻¹'])
+add('density',[1,'kg·m⁻³'],[1e3,'g·cm⁻³'])
+add('specific volume',[1,'m³·kg⁻¹'],[1e-3,'L·kg⁻¹'])
+add('force',[1,'kg·m·s⁻²'])
+add('moment',[1,'kg·m²·s⁻²|newton·metre|newton·metres'])
+add('impulse',[1,'kg·m·s⁻¹'])
+add('power',[1,'J·s⁻¹|N·m·s⁻¹|kg·m²·s⁻³'],[1e3,'kJ·s⁻¹'])
+add('force per length',[1,'N·m⁻¹'],[1e3,'N·mm⁻¹|kN·m⁻¹'],[1e6,'kN·mm⁻¹|N/μm'])
+add('viscous coefficient',[1,'N·s·m⁻¹'])
+add('pressure or stress',[1,'N·m⁻²|kg·m⁻¹·s⁻²'],[1e6,'N·mm⁻²'])
+add('temperature difference',[5/9,'Δ°F|ΔF|Δ°R'])
+add('temperature rate',[1,'K·s⁻¹|°C·s⁻¹'],[1/60,'K·min⁻¹|°C·min⁻¹'],
+  [5/9,'°F/s|°F·s⁻¹'],[5/540,'°F/min|°F·min⁻¹'])
+add('thermal resistance',[1,'K·W⁻¹|°C·W⁻¹'])
+add('thermal conductance',[1,'W·K⁻¹|W·°C⁻¹'])
+add('thermal conductivity',[1,'W·m⁻¹·K⁻¹|W·m⁻¹·°C⁻¹'])
+add('heat flux',[1,'W·m⁻²'],[1e3,'kW·m⁻²'])
+add('heat transfer coefficient',[1,'W·m⁻²·K⁻¹|W·m⁻²·°C⁻¹'],[1e3,'kW·m⁻²·K⁻¹|kW/(m²·K)'])
+add('entropy or heat capacity',[1,'J·K⁻¹|J·°C⁻¹'],[1e3,'kJ·K⁻¹'])
 
 // Exact factors from the international inch, avoirdupois pound and
 // conventional standard gravity. Keep US gallons explicit in written input.
@@ -109,6 +142,7 @@ export function parseQuantity(raw: string, unit: string): Parsed {
   const suffix = match[2].trim()
   if (!suffix) return { value: given }
   let from = convert.get(normalize(suffix))
+  if ((target.dimension==='bolt count'||target.dimension==='encoder count') && /^counts?$/u.test(suffix)) from=target
   if (target.dimension==='force' && from?.dimension==='mass') return {
     error:'That unit reports mass. Use a force unit such as N, kN or lbf. Converting a mass to its weight also requires the local gravity.',
     pattern:'unit',

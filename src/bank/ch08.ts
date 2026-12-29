@@ -1,7 +1,7 @@
 
 import { axial, joint, gearPair, preloadBounds } from '../rigs/physics'
 import { goodman, stressCycle } from './relations'
-import { book, twoApplications, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
+import { book, twoApplications, examRetake, calc, design, fmt, many, match, one, sketch, slider, table, vector } from './author'
 import type { Chapter } from './author'
 
 const pair='External spur gears with fixed parallel shafts and no tooth skipping. View both shafts from the same side. Counterclockwise is positive. Use speed and torque magnitudes in power calculations.'
@@ -95,11 +95,11 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       `The pinion needs ${force} × ${d/2000} = ${fmt(demand)} N·m. The corresponding motor torque is ${fmt(demand)}/(5 × ${eta}) ≈ ${fmt(demand/(5*eta))} N·m.`,
       {min:0,label:'Motor torque',assumptions:'Steady motion. The reducer efficiency includes all drive losses upstream of an ideal rack and pinion.'})
   }, ({pick})=>{
-    const driver=pick(20,18,24), wheel=pick(60,72,84), ticks=pick(1200,1600,2000), angle=pick(45,36,54)
+    const driver=pick(20,18,24), wheel=pick(60,72,84), ticks=pick(1200,1600,2800), angle=pick(45,36,54)
     const command= -ticks*angle*wheel/(360*driver)
     return calc(
       `A rotary table must index +${angle}°. Its ${wheel}-tooth wheel meshes directly with a motor pinion of ${driver} teeth. The motor encoder gives ${ticks} counts per turn. What signed motor count commands this move?`,
-      'count',command,[
+      'counts',command,[
         [-command,'One external mesh reverses the rotation. The pinion must turn clockwise for this table move.','sign'],
         [-ticks*angle/360,'That is the encoder count for an equal-angle motor turn. The larger output gear moves through a smaller angle.','ratio'],
         [command*(driver/wheel)**2,'One turn of the small pinion only advances the large gear partway. The motor sweeps the greater angle.','inversion']],
@@ -109,7 +109,7 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       {label:'Motor command',abs:0,rel:0,assumptions:'One external gear mesh without backlash. View both shafts from the same side. Counterclockwise is positive. The encoder counts directly on the motor shaft.'})
   }),
   test1:({b,pick})=>{
-    const r=b?3:4, T=pick(2,4,6), eta=b?.8:.9, t=Number(fmt(T*r*eta))
+    const r=b?3:4, T=pick(2,4,6), eta=b?pick(.8,.78,.88):pick(.9,.85,.93), t=Number(fmt(T*r*eta))
     return calc(
       b?'Use the two dynamometer records to estimate transmission efficiency as a percentage.':
         `An input delivers ${T} N·m at 1200 rpm. The output supplies ${t} N·m at 300 rpm. Find steady transmission efficiency as a percentage.`,
@@ -119,7 +119,7 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
         [100*(1-eta),'This is the fraction lost. Report the part that arrives at the load.','reference']],
       'Power on either shaft is proportional to torque times rpm.',
       `Divide ${t} × ${1200/r} by ${T} × 1200. Both rpm conversion factors cancel.`,
-      `The motor supplies ${fmt(T*40*Math.PI)} W. The load receives ${fmt(t*40*Math.PI/r)} W. The ratio is ${eta}, or ${eta*100}%.`,
+      `The motor supplies ${fmt(T*40*Math.PI)} W. The load receives ${fmt(t*40*Math.PI/r)} W. The ratio is ${eta}, or ${fmt(eta*100)}%.`,
       {label:'Efficiency',min:0,max:100,...(b?{figure:table(['Shaft','Torque (N·m)','Speed (rpm)'],[['Motor',T,1200],['Load',t,400]],'Steady motor input and load output, all magnitudes.')}:{})})
   },
   test2:({b,pick})=>{
@@ -149,7 +149,7 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
       `The motor delivers ${P*t*60} kJ. Of this, 28% or ${fmt(.28*P*t*60)} kJ becomes loss.`,
       {label:'Energy lost',min:0})
   },
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A contact microphone detects a tone at the tooth engagement frequency of a ${b?20:24}-tooth pinion driving a ${b?60:48}-tooth gear. How does the frequency counted at the wheel compare with that at the pinion?`,
     'The counts per second agree.',
     [[`The wheel counts ${b?'three':'two'} times as many contacts per second.`,'The wheel has more teeth per turn but makes fewer turns each second.','reference'],
@@ -157,7 +157,15 @@ const gearbox=book('https://users.wpi.edu/~rbe1001book/Transmissions.html',pair,
      ['The counts differ by the power loss fraction.','Energy loss reduces delivered torque at a fixed speed. The two members share one mesh.','efficiency']],
     'Listen to a single pair of mating teeth enter contact.',
     'Every event belongs to both wheels. Compare teeth per turn times turns per second.',
-    'Each new engagement involves a tooth from each gear. The slower wheel brings more teeth around per turn, so both products give the same frequency.'),
+    'Each new engagement involves a tooth from each gear. The slower wheel brings more teeth around per turn, so both products give the same frequency.'), ()=>one(
+    'A pickup records one pulse per revolution from a marked input tooth. A second pickup records one pulse each time any input tooth enters the mesh. The pinion has 20 teeth. How do the pulse rates compare?',
+    'The mesh pickup counts twenty times as fast.',
+    [['The two pickup rates agree.','One sensor counts complete input turns. The other counts all engagements within each turn.','event'],
+     ['The marked-tooth pickup counts twenty times as fast.','The marked tooth arrives once while twenty distinct teeth pass the mesh. Check the order of the comparison.','inversion'],
+     ['The output gear tooth count determines the ratio of these pulse rates.','Both observed events occur on the input pinion. The driven gear changes output speed but does not change the input tooth count.','boundary']],
+    'Follow one complete rotation of the marked tooth.',
+    'Count how many different teeth pass the contact before the original mark returns.',
+    'One complete turn gives one marked-tooth pulse and twenty mesh pulses. Multiplying both counts by the same input rotation rate preserves their ratio.')),
 })
 
 
@@ -408,8 +416,8 @@ const contact=book(bolted,axialJoint,{
     const pull=pick(38,60,48), initial=pick(10,12,8), C=pick(.2,.25,.3), keep=pick(2,3,2)
     const n=Math.ceil((1-C)*pull/(initial-keep))
     return calc(
-      `A rigid flange uses identical bolts at ${initial} kN preload each. A central pull of ${pull} kN divides equally among them. With C = ${C}, what is the fewest bolts that leave at least ${keep} kN of clamp per bolt?`,
-      'count',n,[
+      `A rigid flange uses identical bolts at ${initial} kN preload each. A central pull of ${pull} kN divides equally among them. With C = ${C}, what minimum number of bolts leaves at least ${keep} kN of clamp per bolt?`,
+      'bolts',n,[
         [n-1,'This arrangement gives each bolt a larger share of the pull. Check the remaining clamp per bolt against the stated minimum.','rounding'],
         [Math.ceil(pull/(initial-keep)),'Only part of each external load share relieves compression. The remainder increases bolt tension.','load-share'],
         [Math.ceil(C*pull/(initial-keep)),'C is the bolt’s share of each added load. Use the complementary share for the loss of compression.','load-share']],
@@ -419,30 +427,30 @@ const contact=book(bolted,axialJoint,{
       {label:'Bolt count',min:1,rel:0,abs:0,assumptions:'Ideal equal-load spring model, no eccentricity or prying. C is the fraction of each pull share that increases bolt tension while closed. Only residual compression enters this exercise.'})
   }),
   test1:({b,pick})=>{
-    const P=pick(10,12,14), F=b?10:8, C=b?.3:.25
+    const P=pick(10,12,14), F=b?10:8, rise=b?pick(3,4,2):pick(2,1,3), relieved=F-rise, C=rise/F
     return calc(
       b?'Infer the closed-joint load fraction C from the bolt load cell.':
-        `At zero pull, the clamp reads ${P} kN. Under an 8 kN pull the clamp reads ${P-6} kN. The faces stay together. Find C.`,
+        `At zero pull, the clamp reads ${P} kN. Under an 8 kN pull the clamp reads ${P-relieved} kN. The faces stay together. Find C.`,
       '',C,[
         [1-C,'The amount of compression released per added load is 1 − C. Bolt tension increases by the complementary share.','load-share'],
-        [b?3/(P+3):6/P,'The change in force must be divided by the applied pull increment. The readings include the initial preload.','reference']],
+        [b?rise/(P+rise):relieved/P,'The change in force must be divided by the applied pull increment. The readings include the initial preload.','reference']],
       'Use the change in a single instrument reading and compare it with the pull increment.',
       b?'Bolt tension rises by CF. Subtract the initial preload before dividing.':'Clamp drops by (1 − C)F. Subtract the observed drop fraction from one.',
-      b?`Bolt tension rises by 3 kN over 10 kN of pull. C = 3/10 = 0.30.`:'Clamp falls by 6 kN over 8 kN of pull. The bolt takes 8 − 6 = 2 kN, so C = 2/8 = 0.25.',
-      {label:'Load fraction',min:0,max:1,...(b?{figure:table(['External pull (kN)','Bolt reading (kN)'],[[0,P],[F,P+C*F]],'Closed joint with a load cell in series with the bolt.')}:{})})
+      b?`Bolt tension rises by ${rise} kN over ${F} kN of pull. C = ${rise}/${F} = ${C}.`:`Clamp falls by ${relieved} kN over ${F} kN of pull. The bolt takes ${F} − ${relieved} = ${rise} kN, so C = ${rise}/${F} = ${C}.`,
+      {label:'Load fraction',min:0,max:1,...(b?{figure:table(['External pull (kN)','Bolt reading (kN)'],[[0,P],[F,P+rise]],'Closed joint with a load cell in series with the bolt.')}:{})})
   },
-  test2:({b})=>{
-    const load=b?16:12, limit=b?24:21, minimum=b?3:2, feasible=b?17:14
+  test2:({b,pick})=>{
+    const load=b?pick(16,18):pick(12,10), limit=b?pick(24,28):pick(21,16), minimum=b?pick(3,4):2, feasible=b?pick(17,20):pick(14,12)
     return design(
       b?'Set a nominal preload that meets both limits across the full scatter band on this fixture.':
-        'Select a preload for a 12 kN pull and C = 0.25. Actual preload can differ from nominal by ±10%. Keep at least 2 kN of compression and at most 21 kN of bolt tension.',
+        `Select a preload for a ${load} kN pull and C = 0.25. Actual preload can differ from nominal by ±10%. Keep at least ${minimum} kN of compression and at most ${limit} kN of bolt tension.`,
       'mount',[load,.25,.1,minimum,limit],[slider('Nominal preload','kN',8,24,1,10)],[feasible],[
         [[10],'The preload at the low end of the band can let the joint lose too much compression.','uncertainty'],
-        [[20],'Check the high end of the installation range against the bolt tension limit.','constraint']],
+        [[load===18?24:20],'Check the high end of the installation range against the bolt tension limit.','constraint']],
       'Check the least compression at low preload and the greatest bolt tension at high preload.',
       `For nominal setting P, require 0.90P − ${load*.75} ≥ ${minimum} and 1.10P + ${load*.25} ≤ ${limit}, in kN.`,
-      `Any whole setting from ${b?'17 through 18':'13 through 16'} kN works. At ${feasible} kN nominal, minimum squeeze is ${fmt(.9*feasible-.75*load)} kN and maximum bolt tension is ${fmt(1.1*feasible+.25*load)} kN.`,
-      {version:2,...(b?{figure:table(['Pull','C','Scatter','Least clamp','Bolt limit'],[['16 kN','0.25','±10%','3 kN','24 kN']],'Symmetric scatter around the nominal setting.')}:{})})
+      `Any whole setting from ${Math.ceil((minimum+.75*load)/.9)} through ${Math.floor((limit-.25*load)/1.1)} kN works. At ${feasible} kN nominal, minimum squeeze is ${fmt(.9*feasible-.75*load)} kN and maximum bolt tension is ${fmt(1.1*feasible+.25*load)} kN.`,
+      {version:2,...(b?{figure:table(['Pull','C','Scatter','Least clamp','Bolt limit'],[[load+' kN','0.25','±10%',minimum+' kN',limit+' kN']],'Symmetric scatter around the nominal setting.')}:{})})
   },
   mixed:({pick})=>{
     const P=pick(9,12,15), step=P/1.5
@@ -456,7 +464,7 @@ const contact=book(bolted,axialJoint,{
       `The faces open at ${2*step} kN. Before that point use ${P} + 0.25F. Beyond it the bolt alone carries F.`,
       `The tension readings are ${force.join(', ')} kN. The slope increases from a quarter to one when the compressed members stop unloading.`,{min:0})
   },
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `On a ${b?'motor foot':'bearing pedestal'}, a load applied beyond the bolt line lifts one edge while the opposite edge stays pressed down. Which model can examine this observation?`,
     'A bending plate with an offset force and contact that can open locally',
     [['One axial spring pair with a higher fitted preload','One average compression cannot represent simultaneous opening and contact at different positions.','boundary'],
@@ -465,7 +473,16 @@ const contact=book(bolted,axialJoint,{
     'The two edges of the same foot have different normal displacements.',
     'Represent the moment from the offset load and allow the pressure distribution to change.',
     'An offset pull bends or rotates the foot. A model with deformable geometry and contact that carries compression only can show one edge lifting while the other still bears.',
-    {purpose:'model',assumptions:'An eccentric service load acts on an initially compressed interface. The recorded edge motions are simultaneous.'}),
+    {purpose:'model',assumptions:'An eccentric service load acts on an initially compressed interface. The recorded edge motions are simultaneous.'}), ()=>one(
+    'A thin pressure cover seals around a perimeter gasket. The total bolt tension exceeds the total separating force, yet a sensor shows a local pressure drop between neighboring bolts. What calculation directly tests the sealing concern?',
+    'Find the contact-pressure distribution along the gasket.',
+    [['Compare the sum of all bolt forces with the separating load again.','The global check permits load to concentrate near the bolts while a short span loses contact pressure.','local-global'],
+     ['Replace the gasket by a rigid surface and suppress any gap.','A permanently tied contact removes the possible opening that the model needs to test.','boundary'],
+     ['Use the mean bolt tension as the contact pressure everywhere.','Pressure requires force per unit area. The local area and distribution both matter for sealing.','dimension']],
+    'The reading comes from one location midway between fasteners.',
+    'Account for cover bending and gasket compression between the bolt locations. Compare the local minimum with the required pressure.',
+    'The force sum constrains the integral of the contact pressure. A flexible cover and compressible gasket can still have low-pressure regions between bolts. The distribution tests the local requirement.',
+    {purpose:'model',assumptions:'An elastic cover and compressible gasket can deform locally. Steady separating pressure acts on the cover. The exercise concerns local seal pressure.'})),
 })
 
 
@@ -600,7 +617,7 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
       `The third test ended at ${upper} cycles with no fracture observed. Its failure time could be much later. The two fractures show that this stress level did cause failures.`,
       {purpose:'interpretation',figure:table(['Specimen','Cycles','Stop reason'],[['A',lower,'Fracture'],['B',limit,'Fracture'],['C',upper,'Operator stop, intact']],'Simulated constant-amplitude tests on nominally identical coupons.')})
   },
-  exam:({b})=>one(
+  exam:examRetake(({b})=>one(
     `A ${b?'pump shaft':'roller axle'} spins under a fixed downward transverse load. At one stationary cross section the bending moment is steady. What does a material point on the rotating outer surface experience from bending alone?`,
     'Alternating tension and compression each turn',
     [['Constant tensile stress because the applied load is steady','The point rotates through both sides of the bending axis. Track it through half a turn.','reference'],
@@ -609,7 +626,16 @@ const fatigue=book('https://digital.library.unt.edu/ark:/67531/metadc899202/m1/3
     'Mark a point at the top of the shaft and follow it to the bottom.',
     'The distance from the neutral axis changes sign once the point moves to the opposite side.',
     'At one extreme the marked fiber is in tension. Half a turn later it is in compression. A steady load in the room gives a reversing bending stress in the rotating material.',
-    {assumptions:'Straight circular shaft under a bending moment fixed in space. Elastic small-deflection bending. Ignore axial force, torsional stress and residual stresses.'}),
+    {assumptions:'Straight circular shaft under a bending moment fixed in space. Elastic small-deflection bending. Ignore axial force, torsional stress and residual stresses.'}), ()=>one(
+    'A tie rod holds a constant axial tension throughout every machine cycle. The rod does not bend or rotate. What does the ideal axial stress history contain?',
+    'A tensile mean and zero alternating stress.',
+    [['A zero mean and a nonzero alternating stress.','That history would cross from tension to compression. The specified load never changes sign.','mean'],
+     ['Equal mean and alternating stresses.','Equal positive values would imply a minimum stress of zero. This tie stays loaded.','range'],
+     ['A nonzero alternating stress equal to half the fixed tension divided by area.','Half-range uses the difference between the maximum and minimum stresses. Both are equal here.','amplitude']],
+    'Write the two extreme tensile stresses from one cycle.',
+    'Their average is the mean. Half their difference is the amplitude.',
+    'The maximum and minimum both equal F/A. The mean is F/A and the alternating stress is zero. A repeated machine motion alone need not cycle every component’s stress.',
+    {assumptions:'Constant force and cross section in a uniform elastic tie. Ignore thermal changes, vibration and load introduction effects.'})),
 })
 
 export default {'08-01':gearbox,'08-02':stretch,'08-03':contact,'08-04':fatigue} satisfies Chapter

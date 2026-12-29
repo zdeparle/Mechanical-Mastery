@@ -7,6 +7,16 @@ export type RowCell = number | string
 export type Table = { title: string; headers: string[]; rows: RowCell[][]; note?: string }
 export type Limit = { name: string; pass: boolean; detail: string }
 export type Example = { name: string; values: Values; why: string }
+/** Physical, reproducible point of interest, derived anew from the controls.
+ * A clip or annotation is a pointer into a replay, never a separate simulation.
+ */
+export type Decision = {
+  at: number
+  title: string
+  evidence: string
+  investigate: string
+  lesson: string
+}
 export interface Test {
   question: string
   options: string[]
@@ -29,6 +39,7 @@ export interface Report {
   result: Metric[]
   live: (fraction: number) => Metric[]
   caption: (fraction: number) => string
+  decision: Decision
   /** Normalized times at which the learner can inspect a particular event. */
   events?: [number, string][]
   tables: Table[]

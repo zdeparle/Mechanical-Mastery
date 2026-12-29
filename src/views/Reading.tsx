@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import type {ReactNode} from 'react'
 import {ChevronDown} from 'lucide-react'
 import {Link,digits} from '../core/route'
@@ -9,6 +9,7 @@ import {readingFor} from '../course/reading'
 import {Action} from '../ui/base'
 import {Equation} from '../ui/math'
 import {Instrument,Inputs,TableReadout,type Bench} from '../ui/rig'
+import {readingStart,restoreReading} from '../core/readingStart'
 import {ReadingArticle} from './ReadingArticle'
 
 interface ReadingStudy {
@@ -85,8 +86,10 @@ function Samples({bench:b}:{bench:Bench}){
 export function Reading({lesson:l,bench,prediction,firstChoice,reason,practice,note,lastReading,saveNote,saveReading}:ReadingStudy){
   const {id,rig:r,guide:g}=l
   const [draft,write]=useSaved('reflection:'+id,note)
+  const [start]=useState(()=>readingStart(id))
+  useLayoutEffect(()=>restoreReading(start),[start])
   return <>
-    <ReadingArticle lesson={l} equation={<Equation value={r.formula}/>}
+    <ReadingArticle lesson={l} opened={start?.opened} equation={<Equation value={r.formula}/>}
       prediction={prediction} firstChoice={firstChoice}
       experiment={<Trials bench={bench} keep={saveReading}/>} samples={<Samples bench={bench}/>}
       onCheck={()=>see(id,'explained')} reason={reason} practice={practice}
