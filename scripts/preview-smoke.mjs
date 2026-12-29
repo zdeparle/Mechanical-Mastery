@@ -122,6 +122,22 @@ async function valve(p,photo=false){
   if(!path?.startsWith('/challenge/10-04?design='))throw Error('missing review')
   return path
 }
+async function compareRail(p){
+  await p.goto('/today')
+  await btn(p,'5 minutes').click()
+  await btn(p,'Start this session').click()
+  await p.getByRole('radio',{name:'No. The sag falls to about 0.78 mm.',exact:true}).check()
+  await btn(p,'Run the first case').click()
+  const readings=p.getByRole('table',{name:'Compare recorded trials'})
+  await readings.getByText('3.125 mm',{exact:true}).waitFor()
+  if(await readings.getByText('0.195 mm',{exact:true}).count())throw Error('early result')
+  await p.getByRole('group',{name:'Choose a case'}).getByRole('button').nth(1).click()
+  await readings.getByText('0.195 mm',{exact:true}).waitFor()
+  await btn(p,'Compare with my prediction').click()
+  await p.getByRole('heading',{name:'Yes. The sag falls to about 0.20 mm.'}).waitFor()
+  const url=new URL(p.url())
+  return url.pathname+url.search
+}
 async function capture(p,slug){
   if(!screenshots)return
   await mkdir(screenshots,{recursive:true})
@@ -136,8 +152,8 @@ try{
   stage='inventory'
   const d=await a.request.get('/inventory.json')
   const v=await d.json()
-  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
-  const minimum={workedCases:48,examples:69,mathFeedback:108,probes:265,comparisons:122,stepChecks:98,matches:56,multiple:8}
+  const required={railCases:4,railCutChecks:464,tools:9,calculations:23,conversions:44,lessons:48,refreshers:48,inspections:48,contrasts:96,families:480,shortStudies:48,shortPrompts:96,channelChecks:288,faults:48,coached:48,targets:48,briefs:24,adjustments:24,chapterForms:24,examForms:2}
+  const minimum={workedCases:48,examples:69,mathFeedback:125,probes:358,setups:921,comparisons:122,stepChecks:98,matches:56,multiple:8}
   if(!d.ok()||!v.counts||Object.entries(required).some(([k,n])=>v.counts[k]!==n)||
     Object.entries(minimum).some(([k,n])=>!(v.counts[k]>=n))||sha&&v.version!==sha.slice(0,8))throw Error('inventory')
   console.log('Confirmed edition',v.version,'and course inventory')
@@ -195,6 +211,12 @@ try{
     await cases.getByRole('button').nth(1).click()
     await btn(a,'Compare with my prediction').click()
     await capture(a,'trial')
+    await a.locator('.quick-next summary').press('Enter')
+    await a.getByRole('radio',{name:'No. It falls to one quarter.'}).check()
+    await btn(a,'Check my answer').click()
+    await a.getByText(/That factor offsets part/).waitFor()
+    await a.evaluate(()=>window.scrollTo(0,0))
+    await capture(a,'short')
   }
   console.log('Verified the camera fix and the returning desk')
   stage='fault investigation'
@@ -210,6 +232,15 @@ try{
   await learner.getByRole('heading',{name:'Case closed'}).waitFor()
   await learner.reload()
   await learner.getByRole('heading',{name:'Case closed'}).waitFor()
+  stage='one working instrument'
+  await learner.locator('summary').filter({hasText:'What if a channel failed?'}).press('Enter')
+  await learner.getByRole('radio',{name:'No extra reading'}).check()
+  await btn(learner,'Check my choice').click()
+  await learner.getByText('The trials still tie.').waitFor()
+  await learner.getByRole('radio',{name:'Recover · Pin reaction'}).check()
+  await btn(learner,'Check my choice').click()
+  await learner.getByText(/75.00 N in A and 25.00 N in B/).waitFor()
+  console.log('Separated two equal camera drops by measuring a support reaction')
   stage='ambiguous record'
   await learner.goto('/practice/fault?case=s01-01')
   await btn(learner,'Read the second channel').click()
@@ -306,10 +337,13 @@ try{
   await learner.goto('/tools/beam')
   await learner.getByRole('combobox',{name:'Try an example'}).selectOption({label:'Camera rail'})
   await btn(learner,'Keep for comparison').click()
+  stage='edit beam dimensions'
   await learner.getByRole('textbox',{name:'Section width b',exact:true}).fill('1 cm')
   await learner.getByRole('textbox',{name:'Vertical depth h',exact:true}).fill('40')
+  stage='read the calculated bending stress'
   await learner.locator('[data-result="stress"]').getByText('9.375',{exact:true}).waitFor()
   await learner.locator('#inputs').evaluate(el=>el.scrollIntoView({block:'start'}))
+  stage='capture the beam comparison'
   await capture(learner,'beam')
   stage='return a paused camera to beam bending'
   await btn(learner,'Copy to the rail lab').click()
@@ -356,6 +390,27 @@ try{
   await learner.locator('summary').filter({hasText:'Separate force test'}).press('Enter')
   await learner.getByRole('region',{name:'Separate force test on the selected head'}).waitFor()
   console.log('Verified the simulated toolhead fit and the separate force test')
+  stage='unit-aware readings and scene return'
+  await learner.goto('/watch/01-01?mode=read&chapter=5')
+  await btn(learner,'Explore this setup').click()
+  await btn(learner,'Compare with example').click()
+  const panelValues=learner.getByRole('row').filter({hasText:'Panel reading'}).getByRole('cell')
+  await panelValues.nth(2).waitFor()
+  if((await panelValues.allTextContents()).join('|')!=='1800 mm|1.8 m|1800 mm')throw Error('mixed display units')
+  await learner.goto('/watch/04-02?mode=read&chapter=4')
+  const scene=learner.locator('main')
+  await scene.getByRole('textbox').fill('Identify where the force acts.')
+  await btn(learner,'Try in the lab').click()
+  await btn(learner,'Compare with example').click()
+  await btn(learner,'Save run in notebook').click()
+  await learner.goto('/notebook')
+  await learner.getByRole('link',{name:/Scene 4.*Saved reading/}).first().click()
+  const phase=scene.getByRole('slider',{name:'Run position',exact:true})
+  if(await phase.inputValue()!=='0.8')throw Error('unrestored scene')
+  await scene.getByRole('link',{name:'Return to the scene'}).click()
+  await scene.locator('#scene-4').waitFor()
+  if(await scene.getByRole('textbox').inputValue()!=='Identify where the force acts.')throw Error('missing scene response')
+  console.log('Verified the same length in meters and millimeters, then reopened a notebook reading at 80% and returned to section four')
   stage='a second worked case'
   await learner.goto('/lesson/11-03?step=worked#case')
   const casePage=learner.locator('main#content .worked-case')
@@ -384,6 +439,18 @@ try{
     console.log('Guest gets',status.mode,'mode, no profile and no-store')
     stage='temporary registration'
     await identity(a,true)
+    stage='short session with a changed condition'
+    const plan=await compareRail(a)
+    await a.locator('.quick-next summary').press('Enter')
+    await a.getByRole('radio',{name:'Yes. Stress and sag change in the same ratio.'}).check()
+    await btn(a,'Check my answer').click()
+    await a.getByPlaceholder('Optional field note').fill('Check both support reactions.')
+    await btn(a,'Keep this run').click()
+    await a.getByRole('link',{name:'Open saved run'}).waitFor()
+    await a.getByRole('group',{name:'Choose a case'}).getByRole('button').first().click()
+    await btn(a,'Keep this run').click()
+    await btn(a,'Finish session').click()
+    await a.getByText('A stopping point.').waitFor()
     stage='private design pair'
     const designPath=await valve(a)
     stage='private comparison'
@@ -421,6 +488,18 @@ try{
     await b.getByText(/isn’t on this device/).waitFor()
     stage='second browser'
     await identity(b)
+    stage='resumed short session'
+    await b.goto(plan)
+    await b.getByText('A stopping point.').waitFor()
+    await b.getByText(/Check both support reactions/).waitFor()
+    await b.getByText(/Yes. Stress and sag change in the same ratio/).waitFor()
+    const runs=b.getByRole('link',{name:/Open saved run ·/})
+    if(await runs.count()!==2)throw Error('missing pair')
+    await runs.last().click()
+    await b.locator('main').getByText('9.375 MPa',{exact:true}).first().waitFor()
+    await b.getByRole('link',{name:'Return to the question'}).click()
+    await b.getByText('A stopping point.').waitFor()
+    console.log('Reopened both short-session records and checked the saved on-edge reading on a second device')
     stage='resumed design pair'
     await b.goto(designPath)
     await b.getByText('This review uses both setups as saved.',{exact:true}).waitFor()
@@ -460,7 +539,10 @@ try{
     console.log('Verified offline reload, isolated profile, sync and one submitted report')
   }
 }catch(e){
-  console.error('Hosted check interrupted during',stage,'·',e.name)
+  // The full Playwright stack can contain a protected access URL. Retain
+  // only the failing script line for diagnosis on this machine and in CI.
+  const step=String(e.stack??'').match(/preview-smoke\.mjs:(\d+):\d+/)?.[1]
+  console.error(local?'Local check interrupted during':'Hosted check interrupted during',stage,'·',e.name,step?'· line '+step:'')
   process.exitCode=1
 }finally{
   if(created){

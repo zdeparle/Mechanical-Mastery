@@ -69,7 +69,13 @@ Keep work in progress on the preview branch. A successful automated test records
 
 ## Reviewing all assessment setups
 
-The instructor file keeps both seed-zero examples in `assessment[].forms`. It also includes one item in `variants` for each additional setup reached by the [audit seeds](../scripts/seeds.ts). The 960 opening examples cover 728 distinct setups. This edition adds 140 more examples for 868 setups across the course. They illustrate the same 480 families. Each entry in `errors` names the setup, form and seed, so an editor can inspect the exact question that generated the response. Compare that key with `coach.setups` before reusing a clue across two different machines. A setup missing from the sample stops the content audit. No instructor file is served with the website.
+The instructor file keeps both seed-zero examples in `assessment[].forms`. It also includes one item in `variants` for each additional setup reached by the [audit seeds](../scripts/seeds.ts). The 960 opening examples cover 728 distinct setups. This edition adds 193 more examples for 921 setups across the course. They illustrate the same 480 families. Each entry in `errors` names the setup, form and seed, so an editor can inspect the exact question that generated the response. Compare that key with `coach.setups` before reusing a clue across two different machines. A setup missing from the sample stops the content audit. No instructor file is served with the website.
+
+## Editing a short session
+
+Start with two numbered rows in [the reading comparison](../src/course/reading.ts). The [short session](../src/course/shortSession.ts) chooses them with zero-based indices in presentation order. The row labels and all displayed quantities come from those original trials. Change one input or the sampling instant, keep the tracked unit fixed and ask a question the comparison can actually answer. Include the boundary conditions in the setup. Give the second question a short heading that leaves the answer open.
+
+Use `shortSession` in the instructor file to review the exact settings, two row indices, measurements, warnings, first question and follow-up. Keep saved choices tied to the question they saw. A new measurement pair or changed meaning of a choice requires a new session edition and a reader for old records. Run `node --import tsx --test tests/core/shortSession.test.ts tests/reading/edition.test.ts` and `npm run e2e -- tests/browser/short-session.spec.ts`. See [Today](sessions.md) for the return paths.
 
 ## Editing a design comparison
 

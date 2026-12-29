@@ -31,12 +31,33 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
     assert.deepEqual(e.prerequisites,prerequisites)
     assert(e.model.states.every(s=>s.description))
     assert(e.model.sign&&e.model.limits&&e.model.readings.rows.length>=2)
+    const {edition:revision,study,rows,column}=e.shortSession
+    assert.equal(revision,2)
+    assert(study.prompt&&study.follow.why)
+    assert.deepEqual(rows,study.pair.map(n=>e.model.readings.rows[n]))
+    assert(rows.every(row=>row.readings[column].key===study.track))
     assert(e.media.chapters.every(c=>c.description&&c.lines.length))
     assert.equal(e.comparison?.id,id)
     assert.equal(e.coach.skill,id)
     assert(e.coach.probes.every(p=>p.trial.expected!==undefined))
     assert.equal(e.faults.length,3)
     assert(e.faults.every(f=>f.matches.includes(f.issue)&&(f.matches.length===1||f.independentChecks.length>0)))
+    assert.equal(e.faults.filter(f=>f.manualStart).length,1)
+    for(const f of e.faults){
+      if(id==='12-04')assert(f.recorderGuide?.detail.includes('−0.091 mm'))
+      assert.deepEqual(f.singleChannelChecks.map(c=>c.keep),[0,1])
+      for(const check of f.singleChannelChecks){
+        const {text,label}=f.options[f.issue].output[check.keep]
+        assert.equal(check.channel,label)
+        assert.equal(check.text,text)
+        const matches=f.options.filter(p=>p.output[check.keep].text===text).map(p=>p.i)
+        assert.deepEqual(check.matches,matches)
+        assert(check.choices.every(c=>c.feedback?.detail.includes(text)))
+        assert(check.choices.some(c=>c.valid))
+        assert.equal(check.choices.find(c=>c.key==='none')?.valid,matches.length===1)
+        assert.equal(check.choices.find(c=>c.key==='recover')?.valid,matches.length>1&&f.matches.length===1)
+      }
+    }
     assert.equal(e.math.id,id)
     assert(e.math.verify&&e.math.reference.url)
     assert.equal(e.inspection.initial.id,id)
@@ -57,7 +78,7 @@ test('every instructor edition joins the guide, lab, signed model conventions, s
       assert(brief.inspection.label&&brief.inspection.detail)
     }
     const p=e.provenance
-    for(const f of [p.guideSource,p.comparisonSource,p.questionSource,p.scriptSource,p.coachSource,p.coachSetupSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
+    for(const f of [p.guideSource,p.shortSessionSource,p.comparisonSource,p.questionSource,p.scriptSource,p.coachSource,p.coachSetupSource,p.faultSource,p.calculatorSource,p.practiceSource,p.stepSource,...p.designSources,...p.numericalTests])await access(f)
     assert(!versions.has(e.revision))
     versions.add(e.revision)
   }

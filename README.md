@@ -39,6 +39,7 @@ npm audit
 | `src/design` | [Design decisions, numerical margins and saved comparisons](docs/design.md) |
 | `src/rail` | [The camera, scanning probe, lifting support and two constrained designs](docs/rail.md) |
 | `src/tools` | [Mechanics](docs/mechanics-tools.md), [gas, flow and heat](docs/thermal-tools.md), [unit conversion](docs/converter.md) and the [rail handoff](docs/calculators.md#moving-between-the-calculator-and-the-rail) |
+| `src/course/shortSession.ts` | [Two-run experiments, follow-ups and saved readings](docs/sessions.md) |
 | `src/core/inverse.ts` and `src/course/targets.ts` | [Calculator questions and the bounded search](docs/calculators.md) |
 | `src/bank` | Authored [question families](docs/bank.md), unit conversion, simulation constraints and grading |
 | `src/refresh` and `src/inspection` | [Just-in-time math](docs/math.md) and [predictions from the current lab](docs/inspection.md) |

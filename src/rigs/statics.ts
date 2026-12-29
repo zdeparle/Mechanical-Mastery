@@ -202,18 +202,27 @@ export function stage(v:Values,t=1) {
 }
 const outcomes=['Sliding','Left foot lift','Simultaneous onset']
 function stageFeedback(v:Values,r:ReturnType<typeof stage>) {
-  if(!v.prediction&&!r.onset)
-    return 'Predict which comes first. Compare the force needed for sliding with the force that brings the left support reading to zero.'
+  if(!r.onset){
+    if(!v.prediction)return 'Predict which comes first. Compare the force needed for sliding with the force that brings the left support reading to zero.'
+    if(v.prediction!==r.mode+1){
+      if(v.prediction===1)return 'For sliding alone to come first, the left foot must still carry load when the grip runs out. Compare the slip threshold with the push needed to unload the foot.'
+      if(v.prediction===2)return 'At lift, the left foot carries no load. Check whether the floor can supply that much horizontal force with some grip still to spare.'
+      return 'For both to start together, one push must use all the available grip and bring the left normal to zero. Compare the two force thresholds.'
+    }
+  }
   if(r.mode===2)
-    return `Both limits coincide at ${fmt(r.first)} N. The left normal reaches zero just as friction reaches its limit. Move the lamp one step and compare again.`
-  if(v.prediction&&v.prediction-1!==r.mode)
-    return 'Compare the two thresholds. Which contact condition gives way at the smaller push?'
+    return 'Both limits coincide at '+fmt(r.first,4)+' N. The left normal reaches zero just as friction reaches its limit. Move the lamp one step and compare again.'
   if(r.mode===0)
     return 'Friction runs out while the left foot still carries load. '+(v.position<4?
       'Move the lamp right to reduce the tipping threshold.':
       v.height<3?'The lamp is over the right foot. Raise the push point to reduce the lift threshold.':
       'The lamp is over the right foot. Would more grip change which limit comes first?')
   return 'The left foot unloads while friction capacity remains. Increase the distance from the lamp to the right foot.'
+}
+// Keep genuinely different thresholds legible without changing a verdict.
+// If the gap is below the table precision, give its signed value separately.
+function stagePlaces(x:number){
+  return x===0?2:Math.min(8,Math.max(2,Math.ceil(-Math.log10(Math.abs(x)))+1))
 }
 const tipping=rig({
   id:'04-04',assembly:true,title:'The edge of the stage',
@@ -232,17 +241,25 @@ const tipping=rig({
   counterexample:'Increasing grip can stop sliding and leave tipping as the first failure. Moving the lamp toward the right foot shortens its stabilizing arm even though the total weight is unchanged.',
   solve:(v,t)=>{
     const r=stage(v,t),label=outcomes[r.mode]
+    const gap=transitionGap(r.slide,r.tip),places=stagePlaces(gap)
+    const digits=Math.max(places,stagePlaces(r.first-r.force))
+    const close=gap!==0&&fmt(r.slide,places)===fmt(r.tip,places)
+      ?' Slip threshold minus lift threshold is '+gap.toExponential(3)+' N.':''
+    const left=fmt(r.left,stagePlaces(r.left))
+    const measuredLeft=r.left>0&&left==='0'?r.left.toExponential(3):left
+    const status=r.onset?label+' at this push.':v.prediction===r.mode+1?
+      label+' at '+fmt(r.first,places)+' N would set the limit.':'Both feet still carry load.'
     // Balance the moments about the right foot at the slip force.
     const station=transitionGap(400+4*v.load,v.height*r.slide)/v.load
     const tie=eventGrid(0,4,20,transitionGap(station,4)===0?4:station,'Equal limits')
     return {
-      metrics:[metric('left','Left normal','N',r.left),metric('right','Right normal','N',r.right),metric('force','Push reached','N',r.force),metric('slide','Slip threshold','N',r.slide),metric('tip','Lift threshold','N',r.tip)],
+      metrics:[metric('left','Left normal','N',r.left,stagePlaces(r.left)),metric('right','Right normal','N',r.right),metric('force','Push reached','N',r.force,digits),metric('slide','Slip threshold','N',r.slide,places),metric('tip','Lift threshold','N',r.tip,places)],
       plots:[{...plot('Competing limits','Lamp position','m','Push','N',[
         level('Slip',r.slide),tie.trace('Lift',x=>stage({...v,position:x}).tip),level('Command',t*v.push)
       ],v.position),landmark:tie.landmark}],
-      description:`Lamp at ${fmt(v.position)} m. A rightward push of ${fmt(r.force)} N leaves ${fmt(r.left)} N on the left and ${fmt(r.right)} N on the right. ${label} limits the push to ${fmt(r.first)} N.`,
+      description:`Lamp at ${fmt(v.position,8)} m. A rightward push of ${fmt(r.force,digits)} N leaves ${measuredLeft} N on the left and ${fmt(r.right)} N on the right. ${status}${close}`,
       feedback:stageFeedback(v,r),
-      warning:r.onset?`${label} at ${fmt(r.first)} N. Replay stops here, before any post-limit motion.`:undefined
+      warning:r.onset?`${label} at ${fmt(r.first,places)} N. Replay stops here, before any post-limit motion.`:undefined
     }
   },
   paint:(p,v,t,{baseline})=>{

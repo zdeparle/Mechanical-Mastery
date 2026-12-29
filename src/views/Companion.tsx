@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Bookmark,BookOpen,Clapperboard} from 'lucide-react'
-import {Link,useRoute} from '../core/route'
+import {go,Link,useRoute} from '../core/route'
 import {useSaved,vault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import type {LessonRecord} from '../course/book'
@@ -13,7 +13,7 @@ import {useAsync} from '../ui/controls'
 import {ModelNote} from '../ui/rig'
 import {Player} from './CompanionPlayer'
 import {Workshop} from './CompanionLab'
-import {bookIndex,chapterIndex,indexTitle,order,positionKey,readEdition,readManuscript,transcriptOf} from './companionState'
+import {bookIndex,chapterIndex,indexTitle,order,positionKey,readEdition,readingCue,readingIndex,readingRoute,readManuscript,transcriptOf} from './companionState'
 import type {FilmPlace,VideoEdition} from './companionState'
 import type {FilmManifest,Manuscript} from '../../media/types'
 import './companion.css'
@@ -52,28 +52,31 @@ export function Companion({id}:{id:string}){
 function Book({s}:{s:LessonRecord}){
   const text=useAsync(s.id,async()=>readManuscript(await data(publicText(s.media.companion)),s.id))
   const edition=useAsync(s.id,()=>filmFor(s))
-  const {query}=useRoute()
+  const {query,hash,url}=useRoute()
   const [choice,choose]=useState<'text'|'film'|undefined>()
   const [failure,fail]=useState(false)
   const [jump,begin]=useState<number>()
   const [current,focus]=useState<number>()
   const id=s.id,video=edition.value
-  const reader=choice==='text'||!video||failure||choice!=='film'&&query.get('mode')==='read'
+  const wantsText=query.get('mode')==='read'||readingIndex(hash)!==undefined
+  const reader=choice==='text'||!video||failure||choice!=='film'&&wantsText
   const transcript=!!(text.error&&video)
   const written=text.value??(transcript&&video?transcriptOf(video.film):undefined)
   const name=written?.title??video?.film.title??s.title
-  useJourney({id,route:'/watch/'+id,name,detail:'Return to the explanation and try a setup.',minutes:4})
+  useJourney({id,route:'/watch/'+id,name,detail:'Return to the explanation and try a setup.',minutes:4},!reader)
   useEffect(()=>{see(id,'entered')},[id])
-  function showText(i:number){
+  function showText(i:number,failed=false){
     focus(i)
-    choose('text')
+    if(failed)fail(true)
+    else choose('text')
+    go(readingCue(url,i),true)
   }
   function retry(){
     fail(false)
     choose('film')
     if(edition.error)edition.retry()
   }
-  if((!text.value&&!video&&!text.error)||(video===undefined&&!edition.error&&query.get('mode')!=='read'))return <Issue retry={text.retry}/>
+  if((!text.value&&!video&&!text.error)||(video===undefined&&!edition.error&&!wantsText))return <Issue retry={text.retry}/>
   return <article className="page stack watch">
     <header className="stack watch-head">
       <div className="between">
@@ -92,7 +95,7 @@ function Book({s}:{s:LessonRecord}){
     {reader?written?<Reader s={s} text={written} video={!failure&&video?video:undefined} query={query} first={current}
       watch={n=>{begin(n);choose('film')}}/>:<Issue error={text.error} retry={text.retry}/>:
       <Player edition={video} query={query} begin={jump} r={s.rig} onRead={showText}
-        onFail={i=>{focus(i);fail(true)}}/>}
+        onFail={i=>showText(i,true)}/>}
     <footer className="stack head-rule">
       <Tag>Continue with {id.replace('-','.')}</Tag>
       <div className="actions">
@@ -109,28 +112,34 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
   const {id,chapters}=text
   const version='read-'+(text.version??courseVersion)
   const key=positionKey(id,version)
-  const [index,select]=useState(()=>{
-    const previous=earlierReading(id,version)?.previous
-    const saved=vault.get<FilmPlace>(key)??(previous&&!vault.entry(key)?vault.get<FilmPlace>(positionKey(id,previous)):undefined)
-    const hint=first??(video&&query.has('t')?chapterIndex(video.film.chapters,Number(query.get('t'))):undefined)
-    return bookIndex(hint===undefined?query:new URLSearchParams(),chapters.length,hint??saved?.chapter)
-  })
+  const {hash,url}=useRoute()
+  const previous=earlierReading(id,version)?.previous
+  const [prior]=useSaved<FilmPlace|null>(previous?positionKey(id,previous):key,null)
+  const [saved]=useSaved<FilmPlace|null>(key,previous&&!vault.entry(key)?prior:null)
+  // The latest selection in this reader wins over an old entry query.
+  const cue=readingIndex(hash,chapters.length)
+  const hint=cue??first??(video&&query.has('t')?chapterIndex(video.film.chapters,Number(query.get('t'))):undefined)
+  const index=bookIndex(hint===undefined?query:new URLSearchParams(),chapters.length,hint??saved?.chapter)
+  const requested=hint!==undefined||/^[1-9]\d*$/.test(query.get('chapter')??'')
   const [all,expand]=useState(false)
   const [mark,toggle]=useSaved<{route:string,title:string}|null>('bookmark:scene-'+id+'-'+index,null)
   const top=useRef<HTMLElement>(null)
   const chapter=chapters[index]
   const figure=chapter.decision??chapter.figure
   const last=index===chapters.length-1
-  const route='/watch/'+id+'?chapter='+(index+1)+'&mode=read'
+  const route=readingRoute(id,index)
+  useJourney({id,route,name:text.title,detail:'Section '+(index+1)+' · '+chapter.title,minutes:4})
   useEffect(()=>{
-    if(vault.get<FilmPlace>(key)?.chapter!==index)vault.put<FilmPlace>(key,{chapter:index,time:0})
-  },[key,index])
+    // A passive visit must let late account records restore their own section.
+    if(requested&&vault.get<FilmPlace>(key)?.chapter!==index)vault.put<FilmPlace>(key,{chapter:index,time:0})
+  },[key,index,requested])
   const navigate=(i:number)=>{
-    select(i)
-    requestAnimationFrame(()=>{
+    expand(false)
+    if(cue!==i)go(readingCue(url,i),true)
+    else{
       top.current?.focus({preventScroll:true})
       top.current?.scrollIntoView({block:'start'})
-    })
+    }
   }
   const markLabel=mark?'Remove section bookmark':'Bookmark this section'
   const groups=Array.from({length:Math.ceil(chapter.lines.length/2)},(_,i)=>chapter.lines.slice(i*2,i*2+2).join(' '))
@@ -143,7 +152,7 @@ function Reader({s,text,video,first,query,watch}:ReaderProps){
           {c.decision&&<span className="sr"> · includes a question</span>}
         </button></div>)}
     </nav>
-    <section className="stack watch-leaf" tabIndex={-1} ref={top} aria-labelledby="watch-heading">
+    <section className="stack watch-leaf" id={'scene-'+(index+1)} tabIndex={-1} ref={top} aria-labelledby="watch-heading">
       <div className="between">
         <div className="row"><span className="caption">Section {order(index)} of {chapters.length}</span>
           <button className="icon" aria-label={markLabel} title={markLabel} aria-pressed={!!mark} onClick={()=>toggle(mark?null:{title:chapter.title,route})}><Bookmark size={19} fill={mark?'currentColor':'none'}/></button></div>

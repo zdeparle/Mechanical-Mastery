@@ -1,3 +1,4 @@
+import {reviewExpected} from './review-cycle'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {answerText,getItem,grade,isPracticeSlot,scenarioId,setupId,setupIds,setupLabel,type Item,type Slot} from '../../src/bank'
@@ -135,6 +136,310 @@ function check(q:Item) {
     case '12-03-mixed':assert.equal(answer.includes('soluble support'),q.stem.includes('Joining separate pieces is forbidden'));break
     case '12-04-concept':assert.equal(answer.includes('physical comparison is still missing'),q.stem.includes('No physical strip'));break
     case '12-04-debug':near(Math.abs((b-a)/(c-b)),3);assert.equal(answer.includes('change direction'),(c-b)*(b-a)<0);break
+    case '01-02-mixed':{
+      const [,u,v]=data[0]
+      const sorted=data.slice(1).map(([id,p,r])=>({id,d:Math.hypot(Number(p)-Number(u),Number(r)-Number(v))})).sort((l,r)=>l.d-r.d)
+      assert.ok(sorted[0].d<sorted[1].d&&sorted[2].d<sorted[3].d)
+      near(sorted[1].d,sorted[2].d)
+      assert.equal(answer,sorted[0].id+' nearest, '+sorted[3].id+' farthest')
+      break
+    }
+    case '01-03-concept':{
+      near(x,b+c)
+      near(y,2*a)
+      break
+    }
+    case '01-03-debug':{
+      near(x,Math.abs(b-a)+Math.abs(c-b))
+      near(y,c-a)
+      break
+    }
+    case '01-03-mixed':{
+      near(x+y,a*b)
+      near(c,(answer.includes('left')?-1:1)*b)
+      assert.equal(answer.match(c<0?/left/g:/right/g)?.length,2)
+      break
+    }
+    case '01-04-apply':{
+      near(x,(q.stem.includes('before')?1:-1)*9.8*a)
+      break
+    }
+    case '01-04-exit':{
+      for(const [time,speed] of data)near((Number(time)-x)*10,Number(speed))
+      break
+    }
+    case '02-01-concept':{
+      assert.equal(answer,q.stem.includes('pressure')?'kPa/min':'K/s')
+      break
+    }
+    case '02-01-mixed':{
+      const stationary=data.slice(1).flatMap(([at,p],i)=>p===data[i][1]&&Number(p)!==0?[[Number(data[i][0]),Number(at)]]:[])
+      assert.deepEqual(stationary,[[x,y]])
+      break
+    }
+    case '02-03-concept':{
+      near(x,a*b)
+      assert.match(answer,/^A displacement/)
+      break
+    }
+    case '02-03-debug':{
+      near(x,a*(c-b))
+      break
+    }
+    case '02-04-mixed':{
+      const [r,s]=data
+      const faster=Number(r[1])<Number(s[1])?r:s
+      const lower=Number(r[2])<Number(s[2])?r:s
+      assert.equal(answer.startsWith(faster[0]),true)
+      assert.equal(answer.includes('needs a priority'),faster!==lower)
+      assert.ok(answer.includes(faster===lower?'Prefer '+lower[0]:lower[0]+' uses less energy'))
+      break
+    }
+    case '03-01-concept':{
+      const upper=q.stem.includes('from the upper')
+      assert.equal(answer,'The '+(upper?'upper':'lower')+' cable pulling '+(upper?'up':'down')+' on the connector.')
+      break
+    }
+    case '03-01-mixed':{
+      assert.ok(q.stem.includes('attach directly to the '+answer.split(' ')[2].slice(0,-1)+','))
+      break
+    }
+    case '03-02-concept':{
+      assert.equal(answer,q.stem.includes('moves left')?'Zero, then rightward.':'Zero, then leftward.')
+      break
+    }
+    case '03-03-concept':{
+      near(x,a*b*(q.stem.includes('rises')?1:-1))
+      break
+    }
+    case '03-03-debug':{
+      const energies=data.map(([,p,t])=>Number(p)*Number(t))
+      assert.ok(answer.startsWith(data[energies.indexOf(Math.max(...energies))][0]))
+      assert.equal(new Set(energies).size,2)
+      break
+    }
+    case '03-03-mixed':{
+      const energy=data.map(([,p,t])=>Number(p)*Number(t))
+      near(Math.max(...energy.map(Math.abs)),x)
+      near(energy.find((_,i)=>answer.startsWith(data[i][0]))!,answer.includes('adds')?x:-x)
+      break
+    }
+    case '03-04-apply':{
+      near(x,a*b+c+d)
+      assert.notEqual(Math.sign(x),Math.sign(b))
+      break
+    }
+    case '03-04-debug':{
+      near((a+c)*x,a*b)
+      assert.ok((a+c)*x*x<a*b*b)
+      assert.match(answer,/less kinetic/)
+      break
+    }
+    case '03-04-mixed':{
+      near(a*b+c*d,0)
+      near(a*x+c*y,0)
+      near(a*b*b+c*d*d,a*x*x+c*y*y)
+      assert.ok(y>x)
+      break
+    }
+    case '04-01-concept':{
+      assert.equal(answer.startsWith('Positive'),q.stem.includes('below'))
+      break
+    }
+    case '04-02-debug':{
+      const suspect=data.filter(([,l,r])=>Number(l)+Number(r)!==a)
+      assert.equal(suspect.length,1)
+      const change=answer.includes('raise')?y:-y
+      const left=Number(suspect[0][1])+(answer.includes('left')?change:0)
+      const right=Number(suspect[0][2])+(answer.includes('right')?change:0)
+      near(Number(suspect[0][0]),x)
+      near(right*b,a*x)
+      near(left+right,a)
+      break
+    }
+    case '04-03-exit':{
+      const k=q.stem.includes('stiffness 2k')?2:1
+      const projection=Math.cos(a*Math.PI/180)
+      near(x+2*x/k*projection**2,digits(q.stem).at(-1)!)
+      assert.match(answer,/compatible pin motion/)
+      break
+    }
+    case '05-03-concept':{
+      near(x*c,a*b)
+      assert.match(answer,/kN\/mm$/)
+      break
+    }
+    case '05-03-exit':{
+      near(a*b,c*x)
+      break
+    }
+    case '05-03-mixed':{
+      near(x,c)
+      near(y*b,a*c)
+      assert.ok(d<y/2)
+      break
+    }
+    case '05-04-debug':{
+      const selected=data.find(([,radius])=>Number(radius)===b)
+      assert.ok(selected)
+      near(x/a,Number(selected[2]))
+      assert.ok(answer.includes('profile '+selected[0]))
+      assert.ok(x>a)
+      break
+    }
+    case '06-01-debug':{
+      const first=Number(data[0][1]),last=Number(data[2][1])
+      assert.ok(first*last<0)
+      assert.equal(answer.includes('maximum'),first>0)
+      near(x,b+(c-a)*first/2)
+      break
+    }
+    case '06-02-concept':{
+      near(x*a*a,b*b)
+      break
+    }
+    case '06-02-debug':{
+      near(d,a*c**3/12)
+      near(x,b*c**3/12)
+      break
+    }
+    case '06-02-mixed':{
+      near(x+2*(d+b*c*c),a)
+      assert.match(answer,/Centroid still on the midline/)
+      break
+    }
+    case '06-04-debug':{
+      near(x,Math.min(a*b/1000,c))
+      assert.equal(answer.startsWith('Yield'),a*b/1000<c)
+      break
+    }
+    case '06-04-mixed':{
+      near(x,a*b)
+      assert.match(answer,/update the arm/)
+      assert.ok(q.solution.includes(q.stem.includes('to the right')?'to the right':'to the left'))
+      break
+    }
+    case '07-02-concept':{
+      near((b/a)**2,answer.includes('falls')?1/9:16)
+      break
+    }
+    case '07-04-concept':{
+      near(Math.min(b/a,d/c),.5)
+      assert.equal(answer.startsWith('L'),b/a<d/c)
+      break
+    }
+    case '07-04-mixed':{
+      near(b/a,c/b)
+      assert.equal(answer.startsWith('Undamped'),a===b)
+      assert.ok(a>=b&&b>=c&&c>0)
+      break
+    }
+    case '08-01-mixed':{
+      near(x*c,a*b)
+      assert.equal(answer.includes('counterclockwise'),!q.stem.includes('counterclockwise'))
+      break
+    }
+    case '08-03-concept':{
+      near(x,a)
+      assert.match(answer,/compression/)
+      break
+    }
+    case '09-01-apply':{
+      near(x*(answer.includes('loss')?-1:1),(a-b)*c)
+      assert.match(answer,/open system/)
+      break
+    }
+    case '09-01-concept':{
+      assert.ok(answer.startsWith('Mass stays fixed'))
+      assert.match(answer,q.stem.includes('cools')?/heat leaves and the volume shrinks/:/heat enters and the volume grows/)
+      break
+    }
+    case '09-02-apply':{
+      near((x-b)*1000*c,a)
+      assert.equal(answer.includes('decreases'),q.stem.includes('cooled'))
+      break
+    }
+    case '09-02-concept':{
+      near(x*(a+273.15),b+273.15)
+      break
+    }
+    case '10-01-debug':{
+      const pressure=data.map(row=>Number(row[1]))
+      near(pressure[2]-pressure[1],pressure[1]-pressure[0])
+      near(x*(answer.includes('below')?-1:1),2*pressure[0]-pressure[1])
+      assert.match(answer,/Uniform density/)
+      break
+    }
+    case '10-02-concept':{
+      near(c*x,a*b)
+      assert.notEqual(x,b)
+      break
+    }
+    case '10-03-mixed':{
+      near(b+a*a/2,x+c*c/2)
+      assert.ok(x>0)
+      break
+    }
+    case '11-01-debug':{
+      const dropAcrossWebs=x-a
+      near(dropAcrossWebs/b+dropAcrossWebs/c,1)
+      assert.ok(x>a&&x<a+Math.min(b,c))
+      assert.match(answer,/common layer/)
+      break
+    }
+    case '11-03-apply':{
+      const gains=data.map(([,s,t])=>{
+        const S=Number(s),T=Number(t)
+        return (T-S)*(T+S)*(T*T+S*S)
+      })
+      near(Number(data[0][2])-Number(data[0][1]),Number(data[1][2])-Number(data[1][1]))
+      assert.ok(gains.every(g=>g>0))
+      assert.equal(answer.startsWith('North'),gains[0]>gains[1])
+      near(x,Math.max(...gains)/Math.min(...gains),.005)
+      break
+    }
+    case '11-03-concept':{
+      near(x-273.15,a)
+      assert.notEqual(x,Math.abs(a-b))
+      break
+    }
+    case '11-04-concept':{
+      near(x,b)
+      assert.notEqual(a,b)
+      break
+    }
+    case '12-01-mixed':{
+      const differences=[a-c,b-c,a-d,b-d]
+      near(x,Math.min(...differences))
+      near(y,Math.max(...differences))
+      break
+    }
+    case '12-02-mixed':{
+      for(const [name,center,bound] of data){
+        const lo=Number(center)-Number(bound),hi=Number(center)+Number(bound)
+        assert.ok(lo<b&&hi>a)
+        if(lo>=a&&hi<=b){
+          assert.ok(lo===a||hi===b)
+          assert.ok(answer.includes('Accept '+name+'. Its interval reaches the '+(lo===a?'lower':'upper')+' limit'))
+        }else assert.ok(answer.includes('Hold '+name))
+      }
+      break
+    }
+    case '12-04-apply':{
+      assert.ok(b<c&&c<d)
+      near(c*(1+x/100),d)
+      assert.match(answer,q.stem.includes('pad')?/measured contact width/:/measured bend radius/)
+      assert.match(answer,/Check local convergence/)
+      break
+    }
+    case '12-04-mixed':{
+      const side=b>c?'left':'right'
+      assert.ok(answer.includes(side+' reaction'))
+      near(x,(b+c)/2)
+      assert.ok(q.solution.includes(a*Math.abs(b-c)+' N·m'))
+      break
+    }
+
     default:throw Error('Missing second check for '+q.id)
   }
 }
@@ -157,7 +462,7 @@ test('each practice follow-up has two independent conditions, a reviewed solutio
       for(let seed=0;seed<20;seed++){
         const q=await getItem(skill,slot,seed,form)
         whole.add(setupId(q))
-        assert.equal(setupId(q)===key,[6,11].includes(seed%12),id)
+        assert.equal(setupId(q)===key,reviewExpected(id,seed,form),id)
         if(q.setup!==setup)continue
         assert.equal(q.version,setup==='workshop'?3:2)
         assert.equal(setupLabel(q),title)

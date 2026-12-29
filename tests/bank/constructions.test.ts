@@ -3,6 +3,7 @@ import test from 'node:test'
 import {getItem,grade,scenarioId,setupId,setupIds,setupLabel,slots,type Item,type Slot} from '../../src/bank'
 import {checkCard,checkIndex} from '../../src/bank/checks'
 import {reviews} from '../../src/bank/checks/reviews'
+import {reviewExpected} from './review-cycle'
 import {practiceProfile,isPracticeSlot} from '../../src/bank/blueprint'
 import {hasWorkshop} from '../../src/bank/scenario'
 import {skills} from '../../src/course/catalog'
@@ -231,9 +232,10 @@ test('the workshop allowlist is restricted to exact registered practice keys',as
     assert.ok(isPracticeSlot(slot))
     actual.push(id+'-'+slot)
     assert.equal(setupIds(id,slot).length,3)
-    for(const seed of [0,1,2,3,4,5,6,8,11,13,18,19,20,103]){
-      const q=await getItem(id,slot,seed)
-      assert.equal(q.setup==='workshop',Object.hasOwn(reviews,q.id)?[6,11].includes(seed%12):seed%5===3)
+    for(const form of forms)for(const seed of [0,1,2,3,4,5,6,8,9,11,13,18,19,20,103]){
+      const q=await getItem(id,slot,seed,form)
+      const expected=Object.hasOwn(reviews,q.id)?reviewExpected(q.id,seed,form):seed%5===3
+      assert.equal(q.setup==='workshop',expected,q.id+' '+form+' '+seed)
     }
   }
   assert.deepEqual(actual.sort(),listed.sort())

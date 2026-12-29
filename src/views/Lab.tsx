@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
-import {ArrowRight,Copy,Play,Save} from 'lucide-react'
+import {ArrowRight,Copy,Pause,Play,Save} from 'lucide-react'
 import {Link,useRoute,shortDate,readable,safeRoute} from '../core/route'
-import {beamPath,surfaceFor} from '../core/surfaces'
+import {beamPath,surfaceFor,readingRun,savedRunPath} from '../core/surfaces'
 import {useSaved,uid,useVault} from '../core/vault'
 import {see,useJourney} from '../core/shelf'
 import {gaugeLink} from '../rail/transfer'
@@ -23,8 +23,9 @@ export function RunIndex(){
   return <section className="head-rule stack">
     <div className="between"><h2>Saved runs</h2><span className="mono">{runs.length}</span></div>
     {!runs.length?<p>Save a setup in any lab. You can run it again, add a note or compare it with a new design.</p>:
-      <div>{runs.slice(0,all?runs.length:5).map(({key,value:r,at})=>r&&<Link key={key} className="ruled-row" href={'/lab/'+r.skill+'?run='+r.id}>
-        <span><small>{shortDate(at)} · {titleFor(r.skill)}</small>{r.title}</span>{r.failed&&<small>Review failure</small>}<Play size={18}/>
+      <div>{runs.slice(0,all?runs.length:5).map(({key,value:r,at})=>r&&<Link key={key} className="ruled-row" href={savedRunPath(r)}>
+        <span><small>{shortDate(at)} · {titleFor(r.skill)}</small>{r.title}</span>{r.failed&&<small>Review failure</small>}
+        {readingRun(r)?<span className="row"><small>Saved reading</small><Pause aria-hidden size={18}/></span>:<Play aria-hidden size={18}/>}
       </Link>)}</div>}
     {runs.length>5&&<button className="link" onClick={()=>show(!all)}>{all?'Show fewer':'Show all runs'}</button>}
   </section>
@@ -61,6 +62,8 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
   const runs=db.list<SavedRun>('run:').filter(row=>row.value?.skill===id)
   const stored=runs.find(row=>row.value?.id===surface.replay)?.value
   const reading=surface.source==='replay'&&query.get('at')==='reading'&&stored
+  const modified=reading&&(Math.abs((reading.time??1)-b.playback.t)>1e-9||
+    r.controls.some(c=>v[c.key]!== (reading.values[c.key]??r.defaults[c.key])))
   const [name,setName]=useState(''),[alert,say]=useState('')
   const [inspect,showInspection]=useState(false)
   const open=(run:SavedRun,replay=false)=>{
@@ -77,7 +80,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
       const x=db.get<{edge:boolean,flip:boolean,position:number,mag:number}>('rail-v2')
       if(x)b.apply({edge:+x.edge,flip:+x.flip,position:x.position,magnification:x.mag})
     }
-  },[id,surface.key])
+  },[id,surface.key,stored?.id])
   useJourney({id,name:challenge?r.challenge?.title??title:title,detail:challenge?'Review a design against two briefs':'Return to the lab with your last settings',minutes:5,route:surface.workshop+(challenge&&hash==='#one-change'?'#one-change':'')})
   function save(){
     const label=name.trim()||title+' · '+(runs.length+1)
@@ -95,10 +98,10 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
     </p>}
     {surface.source==='rail'&&<p className="inkline">This is a copy of the shot. The camera lesson keeps the original take.</p>}
     {reading&&<div className="inkline stack-tight">
-      <p>{reading.title} · Your free-play settings stay separate.</p>
+      <p><b>{reading.title}</b> · {modified?'You’re viewing a changed setup. The saved reading is still available.':'Your free-play settings stay separate.'}</p>
       <div className="actions">
         <button className="link" onClick={()=>open(reading)}>Restore the recorded reading</button>
-        {safeRoute(reading.route)&&<Link href={reading.route}>Return to the question</Link>}
+        {safeRoute(reading.route)&&<Link href={reading.route}>{reading.route.startsWith('/watch/')?'Return to the scene':reading.route.startsWith('/practice/fault')?'Return to the case':'Return to the question'}</Link>}
       </div>
     </div>}
     <div className="bench-layout">
@@ -140,7 +143,7 @@ function Station({rig:r,challenge}:{rig:Rig,challenge:boolean}){
               <button className="subtle" onClick={()=>{const copy=uid();db.put('run:'+copy,{...r0,id:copy,title:r0.title+' · copy'});say('Saved a copy')}}><Copy size={15}/>Duplicate</button>
             </div>
             <label className="field">{r0.failed?'Why did it fail?':'Field note'}
-              <textarea rows={2} maxLength={1000} value={r0.note??''} onChange={e=>db.put('run:'+r0.id,{...r0,note:e.target.value})}/>
+              <textarea rows={2} maxLength={2000} value={r0.note??''} onChange={e=>db.put('run:'+r0.id,{...r0,note:e.target.value})}/>
             </label>
           </div>)}
         </Fold>}

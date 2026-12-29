@@ -1,7 +1,32 @@
-import {calc,fmt,one} from '../author'
+import {calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
+  '04-01-concept':({b})=>one(
+    'A vertical latch pivots at a pin. A finger pushes horizontally to the right at a point '+(b?'below':'above')+' the pin. Counterclockwise is positive. What sign does the finger’s moment have?',
+    b?'Positive for any nonzero rightward push.':'Negative for any nonzero rightward push.',[
+      ['Zero, because the push has no vertical component.','A horizontal force can turn a latch. Its arm is the vertical separation between its line of action and the pin.','arm'],
+      ['The force reading is needed to determine the sign.','Increasing a rightward push increases the moment magnitude. The turning sense stays the same.','magnitude'],
+      [b?'Negative for any nonzero rightward push.':'Positive for any nonzero rightward push.','Imagine the latch free to move. Trace the point moving right and identify its rotation around the pin.','sign']],
+    'Draw the horizontal line through the point where the finger presses.',
+    'About the pin, the horizontal force contributes −yFₓ when y is positive upward.',
+    b?'The point lies below the pin, so y is negative. The rightward push gives a positive counterclockwise moment.':'The point lies above the pin, so y is positive. The rightward push gives a negative clockwise moment.',
+    {assumptions:'Planar motion. The finger applies a single nonzero force. Evaluate that force alone about the pin.'}),
+  '04-02-debug':({b})=>{
+    const W=b?320:240,row=b?2:0,delta=b?-30:20,side=b?'left':'right'
+    const rows=[1,2,3].map((x,i)=>[x,W*(4-x)/4+(i===row&&b?delta:0),W*x/4+(i===row&&!b?delta:0)])
+    return one(
+      'A trolley weighing '+W+' N stops at three positions along a rail of span 4 m. The log gives positions from the left support and the upward reactions at both ends. Which correction restores equilibrium at all three stations?',
+      'At '+(row+1)+' m, '+(b?'raise':'reduce')+' the '+side+' reading by '+Math.abs(delta)+' N.',[
+        ['No correction. The support sum may vary as the trolley moves.','The trolley weight stays fixed. The two upward readings must add to the same total at every station.','equilibrium'],
+        ['At 2 m, reduce each reading by 10 N.','The centered trolley puts equal shares on both ends. Their recorded sum at that station already balances the weight.','symmetry'],
+        ['Interchange the left and right columns.','As the trolley approaches the right support its reaction grows. Exchanging columns reverses that trend and leaves any error in the total untouched.','reverse'],
+        ['At '+(row+1)+' m, '+(b?'raise the right':'reduce the left')+' reading by '+Math.abs(delta)+' N.','That restores the force sum. Take moments about an end to check which reading is wrong.','load-center']],
+      'Add the left and right readings in each row to locate the suspect station.',
+      'Take moments about the left support. Right reaction times span must equal trolley weight times position.',
+      'At '+(row+1)+' m the readings add to '+(W+delta)+' N. Moment balance requires '+W*(row+1)/4+' N on the right, leaving '+W*(3-row)/4+' N on the left. '+(b?'Raise':'Reduce')+' the '+side+' reading by '+Math.abs(delta)+' N.',
+      {figure:table(['Position (m)','Left (N)','Right (N)'],rows,'Three stationary trolley positions.'),assumptions:'Point load, negligible rail weight, pin at the left end and roller on level ground at the right.'})
+  },
   '04-03-concept':({b})=>one(
     'A straight link rises to the right from pin A to pin B. It carries '+(b?'tension':'compression')+' and no intermediate load. On the isolated link, which way does pin A push or pull?',
     b?'Down and left, along the link.':'Up and right, along the link.',
@@ -21,6 +46,19 @@ export default {
     'A moment eliminates lines through its center. A force projection eliminates lines perpendicular to its axis.',
     'For I the wanted line misses H, so only its moment remains unknown about H. For II the parallel lines contribute nothing to the '+(b?'horizontal':'vertical')+' balance. The diagonal has a nonzero component there.',
     {assumptions:'Planar pin-jointed trusses, cut through straight two-force members. All applied loads and reactions on each retained part are known. Neglect member weight.'}),
+  '04-03-exit':({b})=>{
+    const load=b?360:280,k=b?2:1,F=load*k/(k+1)
+    return one(
+      'Three elastic truss bars meet at one loaded pin. One runs vertically upward. Two run up to opposite sides at 45° to vertical. All far ends are fixed. The inclined bars each have axial stiffness k and the vertical bar has stiffness '+(b?'2k':'k')+'. A downward force of '+load+' N acts at the pin. Which argument gives the vertical bar tension?',
+      'Use compatible pin motion and stiffness. The vertical bar carries '+F+' N.',[
+        ['Add an overall force balance to the pin balances. It supplies the missing equation.','Summing joint balances cannot give an independent force law. The pin has three unknown member forces and only two in-plane balances.','balance'],
+        ['Use the three yield stresses to divide the load.','Yield stresses limit elastic behavior. The compatible extensions and elastic stiffnesses determine the forces before yield.','strength'],
+        ['Treat all three bars as vertical. The vertical bar carries '+fmt(load*k/(k+2))+' N.','An inclined member stretches by only a projection of the vertical motion. Its force also needs projecting back onto the vertical.','projection']],
+      'Symmetry leaves the pin with a small downward displacement δ.',
+      'An inclined bar extends by δ cos 45°. Multiply its stiffness by that extension and project the resulting tension vertically.',
+      'The two inclined bars supply 2kδ cos²45° = kδ upward. The vertical bar supplies '+(b?'2kδ':'kδ')+'. Together they balance '+load+' N, so the vertical bar carries '+k+'/'+(k+1)+' of it, or '+F+' N.',
+      {assumptions:'Planar symmetric truss, frictionless pin, initially unstressed straight bars, small displacements and linear elasticity. Ignore gravity on the bars.'})
+  },
   '04-03-mixed':({b})=>one(
     'A triangular frame has three noncollinear pins, three bars and three roller reactions. The equation count balances. The roller reaction lines are '+(b?'all vertical':'distinct and concurrent at a point O')+'. What prevents a unique planar solution for arbitrary loads?',
     b?'There is no horizontal restraint.':'The reactions cannot resist a net applied moment about O.',

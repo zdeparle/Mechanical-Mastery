@@ -15,6 +15,7 @@ export type DailyTask={
   status:''|'done'|'skipped'
   sheet:string
 }
+export type ShortChoice=''|'a'|'b'|'?'
 export type Today={
   id:string
   created:number
@@ -22,7 +23,11 @@ export type Today={
   minutes:5|15|30
   goal:Mode
   tasks:DailyTask[]
-  trial:{prediction:''|'a'|'b'|'?',opened:boolean,selected:number,seen:number[],interpret:boolean,note:string}
+  trial:{
+    prediction:ShortChoice,opened:boolean,selected:number,seen:number[],interpret:boolean,note:string
+    /** Absence preserves the original session, including its original row order. */
+    edition?:2, follow?:{choice:ShortChoice,checked:boolean}, runs?:[string,string]
+  }
 }
 export const todayKey=(id:string)=>'agenda:'+id
 export const todayRoute=(id:string)=>'/today/session?plan='+id
@@ -84,7 +89,7 @@ export function dayPlan(book:Book,duration:number,goal:Mode,last?:Journey,remind
 export function makeDay(id:string,tasks:DailyTask[],goal:Mode,created=Date.now()):Today{
   const total=tasks.reduce((v,t)=>v+t.minutes,0)
   if(total!==5&&total!==15&&total!==30)throw Error('Unknown duration')
-  return {id,created,goal,minutes:total,finished:0,tasks,trial:{prediction:'',opened:false,selected:0,seen:[],interpret:false,note:''}}
+  return {id,created,goal,minutes:total,finished:0,tasks,trial:{edition:2,prediction:'',opened:false,selected:0,seen:[],interpret:false,note:''}}
 }
 export function updateTask(plan:Today,i:number,patch:Partial<DailyTask>,now=Date.now()):Today{
   if(i!==ongoing(plan)||i<0)return plan
@@ -97,4 +102,27 @@ export function dayLink(plan:Today):Journey{
   return {id:step.skills[0],route:todayRoute(plan.id),name:plan.finished?'Session notes':taskName(step),
     detail:plan.finished?'See the decisions you made today.':step.why,
     minutes:index===-1?1:plan.tasks.slice(index).reduce((n,s)=>n+s.minutes,0)}
+}
+
+// A prior render can still dispatch a field change when another tab has
+// already recorded the other run. Keep the latest fields and the original
+// choices once disclosed, without writing stale values back from the form.
+export function reviseTrial(base:Today,latest:Today,patch:Partial<Today['trial']>):Today{
+  const current=latest.trial
+  const i=ongoing(base)
+  if(base.id!==latest.id||base.created!==latest.created||latest.finished||ongoing(latest)!==i
+    ||latest.tasks[i]?.kind!=='trial'||current.edition!==base.trial.edition)return latest
+  if(patch.prediction!==undefined&&current.opened)return latest
+  if(patch.follow&&current.follow?.checked)return latest
+  const trial={...current,...patch}
+  if(patch.seen)trial.seen=[...new Set([...current.seen,...patch.seen])]
+  if(patch.runs){
+    const saved:[string,string]=[current.runs?.[0]??'',current.runs?.[1]??'']
+    for(const j of [0,1] as const){
+      const previous=base.trial.runs?.[j]??''
+      if(saved[j]===previous&&patch.runs[j]!==previous)saved[j]=patch.runs[j]
+    }
+    trial.runs=saved
+  }
+  return {...latest,trial}
 }

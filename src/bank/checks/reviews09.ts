@@ -2,6 +2,29 @@ import {calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
+  '09-01-apply':({b})=>{
+    const incoming=b?6:12,outgoing=b?10:9,dt=b?5:4,change=(incoming-outgoing)*dt
+    return one(
+      'A rigid gas receiver has a feed of '+incoming+' g/s and a withdrawal of '+outgoing+' g/s for '+dt+' s. The boundary is fixed at the inner wall and cuts across both ports. Which account of the receiver contents fits?',
+      'An open system with a mass '+(b?'loss of ':'gain of ')+Math.abs(change)+' g.',[
+        ['An open system with steady stored mass because both meter readings are steady.','Steady individual rates need not be equal. Their difference measures the rate at which stored mass changes.','storage'],
+        ['An isolated system because the vessel has rigid walls.','The boundary cuts the open ports. Rigidity prevents a change in shell volume but cannot stop those mass flows.','isolation'],
+        ['An open system with a mass '+(b?'gain of ':'loss of ')+Math.abs(change)+' g.','Choose inward flow as positive for the stored mass. Compare the feed with the withdrawal.','boundary']],
+      'Imagine labeling every gram crossing each port in one second.',
+      'Use the incoming mass during the interval minus the outgoing mass during the same interval.',
+      'Storage changes at '+(incoming-outgoing)+' g/s. Over '+dt+' s the receiver '+(b?'loses ':'gains ')+Math.abs(change)+' g. This is an open, unsteady control volume.',
+      {assumptions:'The two mass flow rates remain constant throughout the interval. The receiver contains enough gas for the withdrawal. There is no leakage.'})
+  },
+  '09-01-concept':({b})=>one(
+    'A gas cell has a flexible, leak-tight diaphragm. A bath '+(b?'cools the gas and the diaphragm retracts.':'heats the gas and the diaphragm moves outward.')+' Which description fits the gas?',
+    b?'Mass stays fixed, heat leaves and the volume shrinks.':'Mass stays fixed, heat enters and the volume grows.',[
+      ['It is isolated because its wall blocks gas flow.','The wall stops gas molecules from crossing. Its thermal contact with the bath still permits heat transfer.','heat'],
+      ['Its volume stays fixed because the gas mass is fixed.','The diaphragm moves. A fixed amount of gas can occupy different volumes.','state'],
+      [b?'Gas must leave as the cell contracts.':'Gas must enter as the cell expands.','A change in the space enclosed by the moving diaphragm requires no mass transfer through it.','boundary']],
+    'Follow the same gas molecules throughout the motion.',
+    'Check which interactions the wall blocks and which changes the moving diaphragm allows.',
+    b?'The bath receives heat from a fixed amount of gas. The inward stroke reduces the occupied volume. The gas is a closed system.':'The bath supplies heat to a fixed amount of gas. The outward stroke increases the occupied volume. The gas is a closed system.',
+    {assumptions:'The boundary follows the gas surface. The bath exchanges heat with the gas through a conducting wall.'}),
   '09-01-exit':({b})=>one(
     'Two rigid, insulated enclosures contain air and a resistor. In '+(b?'B':'A')+' the battery is outside and the leads cross the wall. The other battery is inside. Each resistor receives '+(b?'45':'30')+' J. What energy enters each complete enclosure through its wall?',
     b?'A receives zero. B receives 45 J of electrical work.':'A receives 30 J of electrical work. B receives zero.',
@@ -26,6 +49,33 @@ export default {
     b?'Both probes give 304 K and later 316 K. The sampled points agree at each instant, but the shared reading changes. Other positions and intermediate times remain unmeasured.':'At each time the outlet reads 316 K and the inlet 304 K. The persistent spatial difference rules out a uniform equilibrium temperature at those instants.',
     {assumptions:'Calibrated probes with negligible lag and reading error for this test. Station names identify positions near closed ports. No other measurements are available.',
      figure:table(['Time (s)','Inlet (K)','Outlet (K)'],b?[[2,304,304],[7,316,316]]:[[2,304,316],[7,304,316]],'Temperature record at two locations and two times.')}),
+  '09-02-apply':({b})=>{
+    const load=b?90:160,A=b?.015:.02,air=b?99:102,p=air+load/(1000*A)
+    return one(
+      'Gas sealed beneath a free piston is slowly '+(b?'cooled':'heated')+'. The piston and weights exert '+load+' N downward in addition to outside air at '+air+' kPa absolute. Piston area is '+A+' m². Which model fits the gas throughout the stroke?',
+      'Pressure stays near '+p+' kPa absolute while volume '+(b?'decreases.':'increases.'),[
+        ['Volume stays constant because the gas cannot escape.','The piston can move. The seal fixes the amount of gas while permitting a change in volume.','mass-volume'],
+        ['Pressure stays near '+air+' kPa absolute because the piston slides freely.','The gas must also support the downward load. Divide that load by the piston area to find the pressure above ambient.','force'],
+        ['Temperature stays constant because the piston moves slowly.','A slow stroke permits force balance at each step. It does not impose a constant gas temperature.','rate'],
+        ['Pressure stays near '+(air-load/(1000*A))+' kPa absolute.','Pressure below ambient would leave both the piston weight and the pressure difference acting downward. Check the sign of the external load.','equilibrium']],
+      'Isolate the piston and its weights, then balance the upward gas force against both downward forces.',
+      'Pressure above ambient is the applied weight divided by area. Use consistent pressure units.',
+      'The load adds '+fmt(load/A/1000)+' kPa to the air pressure. The gas remains near '+p+' kPa absolute. At fixed pressure, volume follows absolute temperature and therefore '+(b?'falls.':'rises.'),
+      {assumptions:'Ideal gas, constant outside pressure, constant weight, free frictionless piston, no stops and negligible piston acceleration.'})
+  },
+  '09-02-concept':({b})=>{
+    const from=b?76.85:26.85,to=b?6.85:56.85,Ti=from+273.15,Tf=to+273.15
+    return one(
+      'A sealed rigid sensor cavity contains ideal gas. Its temperature changes from '+from+' °C to '+to+' °C. Which multiplier converts the initial absolute pressure to the final absolute pressure?',
+      fmt(Tf/Ti)+' times the initial pressure',[
+        [fmt((Tf-Ti)/Ti)+' times the initial pressure','This is the fractional change. The multiplier for the final pressure includes the starting value as well.','reference'],
+        [fmt(to/from)+' times the initial pressure','Celsius readings have an offset from absolute zero. Convert both temperatures before taking a ratio.','absolute'],
+        [fmt(Ti/Tf)+' times the initial pressure','To multiply the first pressure into the second, divide the final absolute temperature by the initial one.','inversion']],
+      'Write the ideal-gas law for the same cavity before and after the temperature change.',
+      'The ratio p/T is constant here when T is in kelvins. Add 273.15 to each Celsius reading.',
+      'The gas goes from '+fmt(Ti)+' to '+fmt(Tf)+' K. The final pressure is '+fmt(Tf/Ti)+' times its initial value. Its fractional change alone is '+fmt((Tf-Ti)/Ti)+'.',
+      {assumptions:'The amount of gas and cavity volume are constant. Compare two equilibrium states.'})
+  },
   '09-02-mixed':({b})=>one(
     'Gas at 180 kPa absolute fills a 2 L bulb. A valve suddenly opens into an evacuated '+(b?'4':'1')+' L bulb. The final uniform temperature matches the initial one. Which report follows from the gas law?',
     b?'Final pressure 60 kPa. The moving front needs a separate model.':'Final pressure 120 kPa. The moving front needs a separate model.',

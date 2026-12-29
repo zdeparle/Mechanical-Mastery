@@ -18,6 +18,7 @@ export interface ReadingRow {
   inputs:Values
   fraction:number
   readings:Metric[]
+  warning?:string
 }
 export interface ReadingComparison {
   caption:string
@@ -203,13 +204,13 @@ export function readingFor(rig:Rig):ReadingComparison {
   if(!study)throw new Error('Missing reading comparison for '+rig.id)
   const rows=study.trials.map(([label,overrides,fraction=1])=>{
     const inputs=rig.normalize(overrides)
-    const {metrics}=rig.solve(inputs,fraction)
+    const {metrics,warning}=rig.solve(inputs,fraction)
     const readings=study.columns.map(key=>{
       const value=metrics.find(m=>m.key===key)
       if(!value||!Number.isFinite(value.value))throw new Error('Invalid metric '+key+' for '+rig.id+' trial '+label)
       return value
     })
-    return {label,inputs,fraction,readings}
+    return {label,inputs,fraction,readings,...(warning?{warning}:{})}
   })
   const comparison={caption:study.caption,rows,interpretation:study.interpretation}
   computed.set(rig,comparison)

@@ -61,12 +61,28 @@ export function difference(value:number,prior:number,base:string,unit:string){
   return {delta,deltaUnit:to==='%'?'percentage points':to}
 }
 
+/** A panel can report the same quantity in two native units. Keep the
+ * reading as labeled, even when the simulated encoder is misconfigured. */
+function priorValue(id:string,m:Metric,prior?:Metric){
+  if(!prior||prior.key!==m.key)return
+  const from=readingUnit(id,prior),to=readingUnit(id,m)
+  if(from===to)return prior.value
+  try{
+    const x=convertQuantity(prior.value,from,to)
+    // A label switch on the same reading can round once in the instrument
+    // and once in conversion. Do not erase a same-unit change.
+    const eps=2*Number.EPSILON*Math.max(Math.abs(x),Math.abs(m.value))
+    return Math.abs(x-m.value)<=eps?m.value:x
+  }catch{return}
+}
+
 type Measured={value:number,unit:string,before?:number,delta?:number,deltaUnit?:string}
 export function measurement(id:string,m:Metric,selection?:string,prior?:Metric):Measured{
   const base=readingUnit(id,m)
   const unit=preferredUnit(base,selection)
   const value=convertQuantity(m.value,base,unit)
-  if(!prior||prior.key!==m.key||prior.unit!==m.unit)return {value,unit}
-  const before=convertQuantity(prior.value,base,unit)
-  return {value,unit,before,...difference(m.value,prior.value,base,unit)}
+  const original=priorValue(id,m,prior)
+  if(original===undefined)return {value,unit}
+  const before=convertQuantity(original,base,unit)
+  return {value,unit,before,...difference(m.value,original,base,unit)}
 }

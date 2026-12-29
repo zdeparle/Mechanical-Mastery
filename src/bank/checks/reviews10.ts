@@ -1,4 +1,4 @@
-import {calc,fmt,one} from '../author'
+import {calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -12,6 +12,19 @@ export default {
     'Set the gauge reading at the free surface before tracing either sensor depth.',
     'Both readings have the form ρgh. Use the full depth of each sensor in the ratio.',
     b?'The ratio is 1.80/0.30 = 6. The increase alone is five times the first reading.':'The ratio is 1.50/0.30 = 5. The increase alone is four times the first reading.'),
+  '10-01-debug':({b})=>{
+    const p=b?-4:6,rows=[1,2,3].map(h=>[h,fmt(p+9.81*h)])
+    return one(
+      'A probe samples a covered tank at three depths below the liquid surface. A technician suggests that density rises steadily with depth. Which reading of the data fits the hydrostatic model?',
+      'Uniform density fits. The gas cap is '+Math.abs(p)+' kPa '+(b?'below':'above')+' the room pressure.',[
+        ['Density rises steadily, so each meter adds a larger pressure increment.','Subtract adjacent readings. A strictly increasing density would cause greater pressure gains over successive equal depths.','slope'],
+        ['Uniform density fits and the gas cap must be at room pressure.','A straight pressure trace can have a nonzero intercept. Continue the measured trend back to zero depth.','reference'],
+        ['The gas cap is at '+fmt(p+9.81)+' kPa above room pressure.','The upper tap is already submerged. Remove the contribution from the liquid above it.','boundary']],
+      'Check the pressure change over each equal step in depth.',
+      'For a uniform liquid, extrapolate the measured straight line to the surface to recover the gas pressure on the same gauge.',
+      'Pressure rises by 9.81 kPa per meter in both intervals. Removing the first meter from the upper reading leaves '+p+' kPa gauge, so the gas is '+Math.abs(p)+' kPa '+(b?'below':'above')+' room pressure.',
+      {figure:table(['Depth (m)','Gauge pressure (kPa)'],rows,'Gauge readings referenced to the room.'),assumptions:'Liquid at rest in uniform gravity. Consider either a uniform liquid or one whose density increases steadily throughout the tank. Treat the readings as exact and neglect gas and capillary gradients.'})
+  },
   '10-01-exit':({b})=>{
     const liquid=b?'brine':'oil',rho=b?1100:850,p=b?37.7685:36.6894,depth=p*1000/(rho*9.81)
     return calc(
@@ -35,6 +48,19 @@ export default {
       'For circular passages the common π/4 cancels. Write dᵢ²vᵢ = dₒ²vₒ.',
       'The exit area is 1/'+fmt(v/u)+' of the inlet area. Its diameter is 1/'+fmt(Math.sqrt(v/u))+' of '+d+' mm, or '+fmt(d*Math.sqrt(ratio))+' mm.',
       {label:'Exit diameter',min:0,assumptions:'Steady incompressible water fills the nozzle. Speeds are cross-sectional averages. There is no leakage.'})
+  },
+  '10-02-concept':({b})=>{
+    const inlet=b?90:36,outlet=b?30:72,u=b?2:6
+    return one(
+      'Steady flow enters a full passage of area '+inlet+' mm² at '+u+' m/s and leaves through an opening of area '+outlet+' mm². What is the mean exit speed?',
+      fmt(u*inlet/outlet)+' m/s',[
+        [u+' m/s because the flow is steady','Steady flow keeps each station’s reading constant in time. A different cross section can have a different speed.','steady'],
+        [fmt(u*outlet/inlet)+' m/s','The same volume passes each section per second. A smaller section needs a higher speed.','inversion'],
+        [fmt(u*(inlet/outlet)**2)+' m/s','The dimensions supplied are already areas. Their ratio enters the volume balance once.','area-scale']],
+      'Follow the volume crossing the inlet and outlet in one second.',
+      'Set the two area–speed products equal. A common unit of area cancels.',
+      'The exit speed is '+u+' × '+inlet+'/'+outlet+' = '+fmt(u*inlet/outlet)+' m/s. It remains steady at this value even though the inlet meter reads '+u+' m/s.',
+      {assumptions:'Steady incompressible flow. The passage has one inlet and one outlet, no leakage and no accumulation. Use mean normal speeds.'})
   },
   '10-02-exit':({b})=>{
     const a=b?7:11,c=b?11:16,out=b?31:17,area=b?.5:.4,net=a+c-out,rate=net/area/60
@@ -68,6 +94,19 @@ export default {
     'A pump must cover its loss in addition to the useful rise. Only part of the total head drop can reach a turbine shaft.',
     b?'The pump needs 9 + 1 = 10 m of input. The turbine has 6 − 1 = 5 m available as shaft output.':'The pump needs 6 + 1 = 7 m of input. The turbine has 9 − 1 = 8 m available as shaft output.',
     {assumptions:'Separate steady incompressible streams. Total head includes pressure, velocity and elevation. The stated losses account for all internal dissipation. Use shaft work magnitudes per unit weight.'}),
+  '10-03-mixed':({b})=>{
+    const u=b?6:2,v=b?2:4,p=b?74:95,change=(u**2-v**2)/2
+    return one(
+      'Water moves through a horizontal '+(b?'diffuser':'nozzle')+'. At the first tap the speed is '+u+' m/s and the static pressure is '+p+' kPa gauge. At the second tap the speed is '+v+' m/s. Which static pressure should its gauge show?',
+      (p+change)+' kPa gauge',[
+        ['0 kPa gauge because the passage ends downstream.','A downstream tap need not be open to the room. Use the pressure at the first tap and calculate the change to the second.','reference'],
+        [(p-change)+' kPa gauge','The kinetic term and static pressure must change in opposite directions here. Check whether the stream gains speed.','pressure-speed'],
+        [p+' kPa gauge','The elevations match. The kinetic terms differ, so pressure must also change.','elevation']],
+      'Carry the upstream static pressure through the equation as a separate term.',
+      'For a level lossless run, add ρ(v₁² − v₂²)/2 to the first pressure. This correction is in pascals for SI inputs.',
+      'The static pressure changes by '+change+' kPa. The second tap reads '+p+' + ('+change+') = '+(p+change)+' kPa gauge. The gauge pressure would be zero only where the water pressure equals the reference pressure.',
+      {assumptions:'Steady incompressible water at 1000 kg/m³. Uniform section speeds and common gauge reference. No losses, pumps or turbines. Both taps are inside the filled passage.'})
+  },
   '10-04-concept':({b})=>one(
     'At 14 L/min a pump curve reads '+(b?'13':'7')+' m while the existing circuit requires 10 m. Which statement describes the proposed rate?',
     b?'There is 3 m of excess head.':'The available head is 3 m short.',

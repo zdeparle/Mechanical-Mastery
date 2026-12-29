@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {skills} from '../../src/course/catalog'
 import {cases} from '../../src/course/faults'
-import {faultWeek,investigation,sample,weekly} from '../../src/core/fault'
+import {displaySetting,faultWeek,investigation,sample,weekly} from '../../src/core/fault'
 import {evidenceFor} from '../../src/core/study'
 import {loadRig} from '../../src/rigs'
 import {validPayload} from '../../src/core/payload'
@@ -38,6 +38,11 @@ test('all 48 recorder logs and 144 possible changed settings have exactly the in
       if(expected.length===2){
         assert(c.separates(tie[2]),msg)
         assert(r.controls.some(x=>!c.separates(x.key)),msg)
+        const edited=new Set(c.possible.map(p=>p.c.key))
+        for(const control of r.controls){
+          assert.equal(c.separates(control.key),edited.has(control.key),msg+' '+control.key)
+        }
+        assert.equal(c.separates('missing'),false,msg)
       }
       for(let mask=0;mask<8;mask++){
         const picked=[0,1,2].filter(i=>mask&(1<<i))
@@ -96,4 +101,17 @@ test('field notes and a partially tested hypothesis are restorable without impor
   for(const diff of [{skill:'01-02'},{issue:3},{selected:[1,1]},{tried:[-1]},{final:4},{version:2},{complete:true}]){
     assert.equal(validPayload(key,{...value,...diff}),false)
   }
+})
+
+test('an extra measurement must separate the predictions at the precision on the setup card',async()=>{
+  const r=await loadRig('07-02')
+  // Synthetic pair with equal total inertia. At 10 mm radius a billionth
+  // of a kilogram adds a ten-millionth of a kg·mm² at the shaft.
+  const c=investigation({...r,defaults:{...r.defaults,mass:.3-1e-9,rotor:30-1e-7}},0)
+  assert.deepEqual(c.possible.map(p=>p.i),[0,1])
+  const [mass,rotor]=c.possible
+  assert.notEqual(mass.values.mass,rotor.values.mass)
+  assert.equal(displaySetting(mass.c,mass.values),displaySetting(mass.c,rotor.values))
+  assert.equal(c.separates('mass'),false)
+  assert.equal(c.separates('rotor'),true)
 })

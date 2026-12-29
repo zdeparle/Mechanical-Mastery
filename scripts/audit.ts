@@ -10,7 +10,8 @@ import {getLesson} from '../src/course/book'
 import {guideFor as coachFor,trialReading} from '../src/course/coach'
 import {followUpSeeds} from './seeds'
 import {setupTopics} from '../src/course/coach/setups'
-import {investigation} from '../src/core/fault'
+import {shortStudy} from '../src/course/shortSession'
+import {investigation,singleChannel} from '../src/core/fault'
 import {checkStep,stepChecks} from '../src/course/stepFeedback'
 import {targets} from '../src/course/targets'
 import {mathTitles,loadMath} from '../src/refresh/catalog'
@@ -40,7 +41,7 @@ function visit(id:string){
 }
 const counts={...await checkTools(),...await checkRailCases(),chapters:chapters.length,lessons:0,models:0,illustrated:0,challenges:0,families:0,instances:0,
   workedCases:0,faults:0,ambiguous:0,probes:0,coached:0,setups:0,stepChecks:0,targets:0,matches:0,multiple:0,briefs:0,adjustments:0,comparisons:0,refreshers:0,mathFeedback:0,inspections:0,contrasts:0,
-  terms:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
+  terms:0,shortStudies:0,shortPrompts:0,channelChecks:0,readings:0,scenes:0,checkpoints:0,films:0,chapterForms:0,examForms:0,projects:0}
 assert.equal(chapters.length,12)
 assert.equal(graph.size,48)
 assert.equal(skills.length,48)
@@ -64,6 +65,17 @@ for(const s of skills){
   assert(c.source.label&&new URL(c.source.url).protocol==='https:',s.id+' source')
   if(c.connection)assert(graph.has(c.connection)&&c.connection<c.id,s.id+' earlier lesson')
   counts.workedCases++
+  const short=shortStudy(r)
+  const [left,right]=short.rows
+  assert(left.label!==right.label&&short.study.setup,s.id+' missing a second short trial')
+  const inputs=r.controls.filter(c=>left.inputs[c.key]!==right.inputs[c.key])
+  assert.equal(inputs.length+Number(left.fraction!==right.fraction),1,s.id+' needs one controlled change')
+  assert.equal(left.readings[short.column].unit,right.readings[short.column].unit,s.id+' changed units')
+  for(const prompt of [short.study,short.study.follow]){
+    assert(prompt.prompt.endsWith('?')&&prompt.right&&prompt.other&&prompt.right!==prompt.other&&prompt.why,s.id+' short session')
+    counts.shortPrompts++
+  }
+  counts.shortStudies++
   assert(stepChecks(s.id).length,s.id+' needs calculation feedback')
   for(const [candidate,question] of stepChecks(s.id)){
     const check=checkStep(g,candidate.toString())
@@ -134,6 +146,12 @@ for(const s of skills){
   for(const j of [0,1,2]){
     const log=investigation(r,j)
     assert(log.title&&log.brief&&log.why)
+    for(const keep of [0,1] as const){
+      const single=singleChannel(log,keep)
+      assert(single.matches.some(row=>row.i===j)&&single.choices.some(c=>c.valid),s.id+' missing a defensible instrument check')
+      assert(single.choices.every(c=>single.explain(c.key)),s.id+' instrument feedback')
+      counts.channelChecks++
+    }
     assert.notDeepEqual(log.reference.map(x=>x.text),log.target.output.map(x=>x.text))
     assert.equal(log.checked(log.possible.map(p=>p.i)),'')
     if(log.possible.length>1){
@@ -208,6 +226,9 @@ counts.families=ids.size
 counts.probes=probes.size
 counts.setups=settings.size
 assert.equal(counts.faults,skills.length)
+assert.equal(counts.shortStudies,skills.length)
+assert.equal(counts.shortPrompts,skills.length*2)
+assert.equal(counts.channelChecks,skills.length*6)
 assert.equal(counts.workedCases,skills.length)
 assert.equal(counts.coached,skills.length)
 for(const key of Object.keys(setupTopics))assert(settings.has(key),'Missing coach setup '+key)

@@ -3,9 +3,9 @@ import {useRoute,Link,go} from '../core/route'
 import {useBook,useJourney} from '../core/shelf'
 import {useSaved,useVault,vault} from '../core/vault'
 import {skillFor,titleFor} from '../course/catalog'
-import {cases} from '../course/faults'
-import {displaySetting,faultKey,faultRoute,faultWeek,investigation,sample,weekly,weekLabel} from '../core/fault'
-import type {Investigation} from '../core/fault'
+import {cases,recorderGuide} from '../course/faults'
+import {displaySetting,faultKey,faultRoute,faultWeek,investigation,sample,singleChannel,trialLabels as labels,weekly,weekLabel} from '../core/fault'
+import type {Investigation,InvestigationModel} from '../core/fault'
 import type {Rig} from '../rigs/types'
 import {loadRig} from '../rigs'
 import {Action,Back,Fold,Tag,saveRun} from '../ui/base'
@@ -15,7 +15,6 @@ import {Issue} from '../ui/load'
 import {useAsync} from '../ui/controls'
 import './fault.css'
 
-const labels=['A','B','C']
 export function Fault(){
   const db=useVault(),book=useBook()
   const {query}=useRoute()
@@ -27,14 +26,17 @@ export function Fault(){
   const saved=db.get<Investigation>(faultKey(id))
   const entry=saved??(example?sample(example):id===current?weekly(book,week):null)
   useEffect(()=>{
-    if(entry&&!vault.get(faultKey(id)))vault.put(faultKey(id),entry)
-  },[id,entry?.skill])
+    // Weekly selection depends on the current book. A manual sample already
+    // has a stable default, so wait for an edit before creating its record.
+    // Opening it must not timestamp an empty draft ahead of a synced one.
+    if(!example&&entry&&!vault.get(faultKey(id)))vault.put(faultKey(id),entry)
+  },[id,example,entry?.skill])
   return <div className="page flow guide fault">
     <div className="between">
       <Back href="/practice">Practice</Back>
       <Tag>{example?'Open case':id===current?'Week of '+weekLabel(week):'Saved investigation'}</Tag>
     </div>
-    {entry?<LoadCase id={id} initial={entry} key={id+entry.skill}/>:<>
+    {entry?<LoadCase id={id} initial={entry} key={id+entry.skill+':'+entry.issue}/>:<>
       <h1>{id===current?'The weekly mystery fault':'That case isn’t on this desk.'}</h1>
       <p className="lead">{id===current?'Your weekly case draws on skills you’ve demonstrated independently. Try a sample while you build up your first skill.':'Try the current fault or a sample from the camera rail.'}</p>
       <div className="actions">
@@ -69,8 +71,11 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
   const [equation,showEquation]=useState(false)
   const noteId='fault-'+id,route=faultRoute(id)
   const [note,write]=useSaved<Note>('note:'+noteId,{id:noteId,text:'',title,route})
+  const guide=recorderGuide[r.id]
   const remaining=possible.length>1
-  const control=r.controls.find(c=>c.key===s.inspected)
+  const control=r.controls.find(c=>c.key===s.inspected&&separates(c.key))
+  const inspected=control??target.c
+  const other=possible.find(p=>p.i!==target.i)
   const run=s.run&&vault.get('run:'+s.run)?s.run:''
   useJourney({id:r.id,name:title,route,detail:s.complete?'Read your diagnosis and replay the changed setup.':'Find the change that explains the recorder log.',minutes:s.complete?1:4})
   function grade(){
@@ -102,10 +107,10 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
     say('')
   }
   function replay(){
-    const key=run||saveRun(r.id,'Fault · '+title,target.values,{time:1,note:note.text.slice(0,1000)})
+    const key=run||saveRun(r.id,'Fault · '+title,target.values,{time:1,route,note:note.text.slice(0,2000)})
     if(!key)return
     if(!run)patch({run:key})
-    go('/lab/'+r.id+'?run='+key)
+    go('/lab/'+r.id+'?run='+key+'&at=reading')
   }
   const row=(name:string,readings:typeof reference,hidden=false)=><tr key={name}>
     <th scope="row">{name}</th><td>{readings[0].text}</td><td>{hidden?'Sealed':readings[1].text}</td>
@@ -141,7 +146,14 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
           <dl>{r.controls.map(c=><div className="ruled-row" key={c.key}><dt>{c.label}</dt><dd>{displaySetting(c,r.defaults)}</dd></div>)}</dl>
         </Fold>
         <Fold title="What the model assumes" whenOpened={()=>showEquation(true)}>
-          <div className="stack-tight"><p>{r.assumptions}</p><p>{r.sign}</p>{equation&&<Equation value={r.formula}/>}<p>{r.symbols}</p><p>{r.limit}</p></div>
+          <div className="stack-tight">
+            <p>{r.assumptions}</p><p>{r.sign}</p>
+            {equation&&<Equation value={r.formula}/>}
+            <p>{r.symbols}</p>
+            {guide&&<p>{guide.detail}</p>}
+            {equation&&guide?.formula&&<Equation value={guide.formula}/>}
+            <p>{r.limit}</p>
+          </div>
         </Fold>
         <small>Use the trials to test a prediction. This investigation is ungraded and leaves your review dates unchanged.</small>
       </section>
@@ -173,8 +185,8 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
         </div>}
         {s.diagnosed&&<div className="inkline stack-tight" role="status">
           {s.solution&&<small>Your last selection · {s.selected.map(i=>labels[i]).join(', ')||'None'}</small>}
-          <strong>{possible.map(p=>labels[p.i]).join(' and ')} {remaining?'both fit':'is the only match'}.</strong>
-          <p>{why}</p>
+          <strong>{possible.map(p=>labels[p.i]).join(' and ')} {remaining?'both fit the recorder log':'is the only match'}.</strong>
+          {s.complete?<p>{why}</p>:<p>Use one independent reading to tell those two setups apart.</p>}
         </div>}
         {s.diagnosed&&remaining&&!s.complete&&<div className="stack">
           <h3>One more measurement</h3>
@@ -198,9 +210,13 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
         {feedback&&<p className="inkline" role="status">{feedback}</p>}
         {s.complete&&<div className="stack head-rule">
           <h3>{s.solution?'Worked diagnosis':'Case closed'}</h3>
-          {remaining&&<p>{control?control.label+' was '+displaySetting(control,target.values)+'.':'The first log cannot distinguish the two changes. An independent check of '+target.c.label+' gives '+displaySetting(target.c,target.values)+'.'}</p>}
+          {s.solution&&s.final>=0&&<small>Your last proposed cause · {labels[s.final]}</small>}
+          {other&&<p>An independent check of {inspected.label} gives {displaySetting(inspected,target.values)}. Trial {labels[other.i]} would require {displaySetting(inspected,other.values)}.</p>}
           <p>The changed entry was <strong>{labels[target.i]} · {target.name}</strong>. The reference value was {displaySetting(target.c,r.defaults)}.</p>
           {remaining&&<p>With only the first two readings, naming a single cause would have been a guess.</p>}
+          <Fold title="What if a channel failed?">
+            <ChannelCheck model={model}/>
+          </Fold>
           <button className="primary" onClick={replay}>{run?'Replay the saved setup':'Save this run and open the lab'}</button>
           <Link href={'/lesson/'+r.id+'/text'}>Read the lesson · {titleFor(r.id)}</Link>
           <Link href={'/review/'+r.id}>Try an independent check</Link>
@@ -210,9 +226,48 @@ function CaseDesk({id,r,s,patch}:{id:string,r:Rig,s:Investigation,patch:(v:Parti
     <section className="stack head-rule">
       <h2>Field note</h2>
       <label className="field">Which reading changed your mind? What else would you measure?
-        <textarea rows={3} maxLength={3000} value={note.text} onChange={e=>write({id:noteId,text:e.target.value,route,title})}/>
+        <textarea rows={3} maxLength={3000} value={note.text} onChange={e=>{
+          if(!vault.get(faultKey(id)))patch({})
+          write({id:noteId,text:e.target.value,route,title})
+        }}/>
       </label>
       <div className="between"><small>Saved in Notes & clips as you type.</small><Link href="/notebook">Open notebook</Link></div>
     </section>
   </>
+}
+
+function ChannelCheck({model}:{model:InvestigationModel}){
+  // Lead with the reading that leaves more possibilities. Both are available.
+  const [keep,setKeep]=useState<0|1>(()=>
+    singleChannel(model,1).matches.length>singleChannel(model,0).matches.length?1:0)
+  const [choice,pick]=useState('')
+  const [checked,check]=useState(false)
+  const {reading,choices,explain}=singleChannel(model,keep)
+  const result=checked&&explain(choice)
+  return <div className="stack-tight">
+    <p>Start again with A, B and C. Suppose you can trust only one reading from the unknown run. Use the fewest extra readings needed to identify the change.</p>
+    <label className="field">Surviving channel
+      <select value={keep} onChange={e=>{
+        setKeep(e.target.value==='1'?1:0)
+        pick('')
+        check(false)
+      }}>
+        {model.reference.map((m,i)=><option key={m.key} value={i}>{m.label}</option>)}
+      </select>
+    </label>
+    <p className="case-target" role="status">{reading.label} · <strong>{reading.text}</strong></p>
+    <fieldset className="stack-tight">
+      <legend>Which check would settle it?</legend>
+      {choices.map(c=><label className="case-option" key={c.key}>
+        <input name="survivor" type="radio" checked={c.key===choice} onChange={()=>{pick(c.key);check(false)}}/>
+        <span>{c.key==='none'?'':c.key==='recover'?'Recover · ':'Inspect · '}{c.label}</span>
+      </label>)}
+    </fieldset>
+    <button type="button" className="secondary" disabled={!choice} onClick={()=>check(true)}>Check my choice</button>
+    {result&&<div className="inkline stack-tight" role="status">
+      <strong>{result.title}</strong>
+      <p>{result.detail}</p>
+    </div>}
+    <small>Switch channels or try another check. This exercise leaves the case record unchanged.</small>
+  </div>
 }

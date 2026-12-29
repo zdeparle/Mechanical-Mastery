@@ -130,8 +130,7 @@ test('every direct comparison can actually elicit the same tagged response in th
       assert.equal(next.skill,source.skill)
       assert.notEqual(scenarioId(next),scenarioId(source))
       assert.ok(recheckSlots.some(slot=>slot===next.slot))
-      if(!reserved.has(slot))assert.ok(direct(pick.relation),signature)
-      if(!direct(pick.relation))continue
+      assert.ok(direct(pick.relation),signature)
       matched++
       assert.ok(!source.application||next.application)
       if(source.kind==='number')assert.ok(next.kind==='number'||next.kind==='vector')
@@ -153,6 +152,7 @@ test('every direct comparison can actually elicit the same tagged response in th
       assert.deepEqual(decisionFor(source,before),decisionFor(next,target),signature)
     }
   }
+  assert.equal(matched,seen.size)
   t.diagnostic(seen.size+' distinct setup and error positions · '+matched+' direct checks')
 })
 

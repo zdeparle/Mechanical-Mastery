@@ -1,4 +1,4 @@
-import {calc,fmt,one} from '../author'
+import {calc,fmt,one,table} from '../author'
 import type {Checks} from './attach'
 
 export default {
@@ -25,6 +25,22 @@ export default {
     'Consider each design separately at the same temperature difference.',
     'The heat rate is kAΔT/L. Keep conductivity fixed and change just the quantity named.',
     b?'Halving the conduction length doubles the rate. The other design triples the area at unchanged flux and carries three times the total heat rate.':'A threefold thickness gives one third the original gradient. Halving the area in the second design halves the total rate at unchanged flux.'),
+  '11-01-debug':({b})=>{
+    const r=b?.75:1,p=b?1.5:2,q=b?3:2
+    const parallel=(a:number,c:number)=>a*c/(a+c)
+    const webs=parallel(p,q),total=r+webs
+    return one(
+      'Heat crosses one ceramic layer of resistance '+r+' K/W, then splits between two webs of '+p+' and '+q+' K/W leading to a common cold plate. Which model and total resistance fit?',
+      'Add the common layer to the parallel webs, giving '+fmt(total)+' K/W.',[
+        ['Put a full ceramic layer in each web path, giving '+fmt(parallel(r+p,r+q))+' K/W.','Both webs share one upstream layer. That layer carries all the heat before the flow divides.','shared-path'],
+        ['Put the two webs in series with the ceramic, giving '+fmt(r+p+q)+' K/W.','The heat entering one web does not have to cross the other. Both webs span the same two temperatures.','series'],
+        ['Put all three resistances in parallel, giving '+fmt(parallel(r,webs))+' K/W.','The upstream layer sees a different pair of endpoint temperatures. All heat must cross it.','parallel'],
+        ['Add the ceramic resistance to the mean web resistance, giving '+fmt(r+(p+q)/2)+' K/W.','The two web heat rates add for the same temperature drop. Add their conductances before converting back to resistance.','parallel-branch']],
+      'Trace the path from the hot surface to the junction where the flow splits.',
+      'Add the web conductances, 1/R₁ and 1/R₂. Take the reciprocal to find their equivalent resistance.',
+      'The webs in parallel give '+fmt(webs)+' K/W. The common layer carries the full heat rate and contributes another '+r+' K/W. The total is '+fmt(total)+' K/W.',
+      {assumptions:'Steady conduction. The junction at the split is isothermal. Neglect other resistances and heat leaks.'})
+  },
   '11-01-exit':({b})=>{
     const P=b?15:16,r=b?.35:.5,total=36/P
     return calc(
@@ -48,4 +64,49 @@ export default {
     'Subtract the air temperature from each surface temperature.',
     'Compute heat flux h(Tsurface − Tair) before comparing the equal-area plates.',
     'A gives 10 × 30 = 300 W/m². B gives '+(b?'40 × 6 = 240 W/m². The heat rate ratio is 240/300 = 0.8.':'20 × 20 = 400 W/m². The heat rate ratio is 400/300 = 4/3.')+' Both fluxes point into the air.'),
+  '11-03-apply':({b})=>{
+    const temps=b?[[290,320],[410,440]]:[[420,440],[310,330]]
+    const higher=b?'South':'North',lower=b?'North':'South'
+    const gaps=temps.map(([surface,wall])=>wall**4-surface**4)
+    const ratio=Math.max(...gaps)/Math.min(...gaps)
+    const sums=temps.map(([surface,wall])=>wall+surface)
+    const linear=Math.max(...sums)/Math.min(...sums)
+    return one(
+      'Two identical tiles face separate black enclosures. Which tile gains heat faster by radiation, and by what approximate factor?',
+      higher+' gains '+fmt(ratio,3)+' times as much as '+lower+'.',[
+        [lower+' gains '+fmt(ratio,3)+' times as much as '+higher+'.','For the same temperature difference the fourth powers are farther apart at higher absolute temperatures. Check which tile occupies the warmer chamber.','magnitude'],
+        ['Both gain heat at the same rate.','The differences in kelvins match. The exact expression depends on both absolute temperatures as well.','linearization'],
+        ['Both tiles lose heat to their walls.','Each enclosure is warmer than its tile. Incident radiation exceeds the tile’s emission.','sign'],
+        [higher+' gains '+fmt(linear,3)+' times as much as '+lower+'.','This compares the sums of the temperatures. The fourth-power gap also includes a factor of the sum of their squares.','temperature-power']],
+      'Compare each wall with its tile. Form one net heat gain for each chamber before taking the ratio.',
+      'The shared factors cancel in the ratio. Use Tw⁴ − Ts⁴ for each chamber, with wall temperature Tw and surface temperature Ts.',
+      'Both walls are '+(temps[0][1]-temps[0][0])+' K warmer than their tiles. The fourth-power gaps are '+fmt(gaps[0])+' K⁴ for North and '+fmt(gaps[1])+' K⁴ for South. The larger divided by the smaller gives '+fmt(ratio,3)+'. '+higher+' gains heat faster.',
+      {figure:table(['Chamber','Tile (K)','Wall (K)'],[['North',...temps[0]],['South',...temps[1]]],'Two independent steady radiation readings.'),assumptions:'Equal exposed areas and the same positive, constant gray emissivity. Each tile sees only its own isothermal black enclosure. Compare radiation alone.'})
+  },
+  '11-03-concept':({b})=>{
+    const temp=b?-35:48,room=b?5:23
+    return one(
+      'A surface sensor reads '+temp+' °C in a room at '+room+' °C. A radiation model asks for the surface temperature in kelvins before taking the fourth power. Which input should it receive?',
+      fmt(temp+273.15)+' K',[
+        [fmt(273.15-temp)+' K','Water freezes near 273.15 K. The signed Celsius reading tells how far above or below that mark the surface lies.','offset'],
+        [temp+' K','The number on a Celsius display is referenced to freezing. An absolute temperature starts at absolute zero.','absolute-temperature'],
+        [Math.abs(temp-room)+' K','This is the magnitude of the temperature difference. The fourth-power terms use the two absolute readings separately.','temperature-power']],
+      'Locate the surface temperature relative to zero degrees Celsius.',
+      'Add the signed Celsius reading to 273.15 to obtain kelvins.',
+      'The surface is '+Math.abs(temp)+' K '+(temp>0?'above':'below')+' the Celsius zero point. Its absolute temperature is '+fmt(temp+273.15)+' K. The room has its own separate fourth-power term.',
+      {assumptions:'The sensor reports thermodynamic surface temperature on the Celsius scale. Use the ordinary absolute temperature conversion.'})
+  },
+  '11-04-concept':({b})=>{
+    const start=b?6:65,bath=b?36:15
+    return one(
+      'An unpowered probe at '+start+' °C is immersed in a stirred bath held at '+bath+' °C. What reading does it approach after a very long time?',
+      bath+' °C',[
+        [start+' °C','The sensor stores thermal energy initially. Its temperature can change while it exchanges heat with the bath.','steady'],
+        [(start-bath)+' °C','That number is the initial probe-to-bath difference. This offset tends to zero while the bath stays at its set temperature.','reference'],
+        [(start+bath)/2+' °C','The bath is held at a fixed temperature. There are no two freely changing bodies with equal heat capacities here.','boundary']],
+      'Consider the sign of the heat rate while the probe is warmer or cooler than the bath.',
+      'At the final steady reading, the probe exchanges no net heat with the bath.',
+      'The probe '+(start>bath?'cools':'warms')+' until its temperature matches the bath. Its initial offset decays, leaving a reading of '+bath+' °C.',
+      {assumptions:'Positive thermal conductance to a large, constant-temperature bath. Ignore all other thermal paths and internal heat generation.'})
+  },
 } satisfies Checks

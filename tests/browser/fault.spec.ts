@@ -37,6 +37,8 @@ test('Resolve the mirrored rail by keyboard, keep the evidence and reopen the ex
   await press(p,'Save this run and open the lab')
   await expect(p).toHaveURL(/\/lab\/06-03\?run=/)
   await expect(p.getByLabel('Final camera position value')).toHaveValue('0.25')
+  await p.getByRole('link',{name:'Return to the case'}).press('Enter')
+  await expect(p.getByRole('heading',{name:'Case closed'})).toBeVisible()
   await p.goto('/progress/06-03')
   await expect(p.getByText(/no independent success/)).toBeVisible()
 })

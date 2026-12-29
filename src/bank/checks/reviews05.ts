@@ -67,6 +67,45 @@ export default {
     'Choose the first endpoint of the horizontal segment.',
     b?'Stress increases from 0 to 107 to 214 MPa, then remains at 214 MPa while strain grows from 0.20% to 0.45%. The plateau starts at 214 MPa.':'The first two increments add 166 MPa each. Stress stays at 332 MPa as strain then grows from 0.20% to 0.45%. The plateau starts at 332 MPa.',
     {figure:table(['Strain (%)','Stress (MPa)'],[[0,0],[0.10,b?107:166],[0.20,b?214:332],[0.45,b?214:332],[0.90,b?246:380]],'Idealized loading record for a new specimen.')}),
+  '05-03-concept':({b})=>{
+    const E=b?70:110,A=b?30:20,L=b?300:400,k=E*A/L
+    return one(
+      'An elastic tie has modulus '+E+' GPa, area '+A+' mm² and length '+L+' mm. What axial stiffness can be entered on a test sheet before choosing the load?',
+      k+' kN/mm',[
+        ['No stiffness until the applied force is specified.','In the linear elastic range, force and extension rise in the same proportion. Their ratio follows from the dimensions and modulus.','model-scope'],
+        [fmt(L/(E*A))+' kN/mm','That number is extension per unit force. Stiffness reports the force needed for one unit of extension.','inversion'],
+        ['Only the maximum permissible load.','Modulus sets an elastic slope. A load limit also needs a strength or deformation criterion.','strength-stiffness']],
+      'Imagine doubling the test force while remaining elastic. What happens to the extension?',
+      'Use k = EA/L. One gigapascal is one kilonewton per square millimeter.',
+      'The axial rigidity EA is '+E*A+' kN. Spreading the strain over '+L+' mm gives a force–extension slope of '+k+' kN/mm throughout the stated range.',
+      {assumptions:'Uniform section and material. Small extensions under centered axial tension. Neglect grip motion.'})
+  },
+  '05-03-exit':({b})=>{
+    const old=b?5:3,next=b?2:5,x=b?.24:.5,delta=x*old/next
+    return one(
+      'A guided platen moves '+x+' mm under a fixed axial load shared by '+old+' identical ties in parallel. The fixture is rebuilt with '+next+' such ties in parallel and loaded again. Which displacement should the new gauge show?',
+      fmt(delta)+' mm',[
+        [fmt(x/next)+' mm','This treats the first measurement as if one tie had carried the load. The original group already had '+old+' parallel paths.','reference'],
+        [x+' mm','The alloy and individual ties are unchanged. The number of paths contributing to the total stiffness has changed.','stiffness'],
+        [fmt(x*next/old)+' mm','At a fixed applied force a stiffer group moves less. Deflection scales inversely with the number of identical parallel ties.','inversion']],
+      'The rigid platen gives all ties the same extension. Start with the initial force divided by one tie’s stiffness.',
+      'Equate the original and replacement group forces, each equal to tie count times one tie’s stiffness times travel.',
+      'Writing k for one stiffness gives '+old+'k × '+x+' = '+next+'k × δ. The new movement is '+fmt(delta)+' mm. '+(b?'Removing paths increases motion.':'Adding paths reduces motion.'),
+      {assumptions:'All ties are taut, identical and linear elastic, with no initial tension. The rigid platen translates without rotation. Measure each movement from its unloaded state.'})
+  },
+  '05-03-mixed':({b})=>{
+    const oldF=b?10:4,F=b?5:8,reference=b?1.5:.6,first=b?.2:.3,total=reference*F/oldF,second=total-first
+    return one(
+      'An intact rod stretches '+reference+' mm at '+oldF+' kN. It is divided into unequal pieces, then rejoined end to end without losing any length. The pull changes to '+F+' kN. The short piece now stretches '+first+' mm. Which pair gives the force in the long piece and extension of the full assembly?',
+      F+' kN and '+fmt(total)+' mm',[
+        [F+' kN and '+fmt(second)+' mm','The longer piece supplies this part of the motion. Include the measured extension of the shorter piece as well.','series'],
+        [F/2+' kN and '+fmt(total/2)+' mm','There is only one load path. Cut at the connector to see which force must cross that section.','parallel'],
+        [F+' kN and '+fmt(first*2)+' mm','Equal force and cross section give equal strain. Unequal lengths then give unequal extensions.','length']],
+      'Isolate the connector. It has no external support or applied force.',
+      'Use the same elastic strain in both pieces. Compare FL/(EA) for the whole length with the sum for the two pieces.',
+      'Each piece carries '+F+' kN. The total length and stiffness are unchanged, so the new extension is '+reference+' × '+F+'/'+oldF+' = '+fmt(total)+' mm. The pieces contribute '+first+' and '+fmt(second)+' mm.',
+      {assumptions:'Uniform linear elastic rod. The rigid connector has negligible length and compliance. The pieces remain collinear under small axial tension.'})
+  },
   '05-04-concept':({b})=>one(
     'A solid circular shaft has a radius of 12 mm and elastic torsional shear of 72 MPa at the surface. What is the magnitude at radius '+(b?'8':'3')+' mm from the axis?',
     b?'48 MPa':'18 MPa',
@@ -76,6 +115,21 @@ export default {
     'Locate the target point between the center and the outer surface.',
     'A straight shear profile joins zero on the axis to 72 MPa at 12 mm.',
     'Each millimeter of radius adds 72/12 = 6 MPa. At '+(b?'8 mm that gives 48 MPa.':'3 mm that gives 18 MPa.')),
+  '05-04-debug':({b})=>{
+    const nominal=b?48:60,K=b?1.5:1.4,other=b?2.1:1.8
+    const rows=b?[['G',1,other],['H',3,K]]:[['G',2,K],['H',.5,other]]
+    return one(
+      'A shaft carries steady torque across a retaining-ring groove. Nominal shear at the root diameter is '+nominal+' MPa. The measured groove fillet radius is '+(b?3:2)+' mm. Which estimate of peak shear is justified?',
+      'Use profile '+(b?'H':'G')+' to obtain '+fmt(K*nominal)+' MPa.',[
+        ['Take '+nominal+' MPa at the root diameter as the peak.','The root diameter sets the reference section. The groove shape still redistributes stress locally.','local'],
+        ['Use a uniform shaft of average diameter.','Averaging removes the change of radius that concentrates the stress. The profiles retain the measured geometry.','geometry'],
+        ['Infer the peak from the shaft’s total twist.','Twist integrates deformation along the shaft. A narrow peak can have little influence on that overall reading.','local-global'],
+        ['Use profile '+(b?'G':'H')+' to obtain '+fmt(other*nominal)+' MPa.','The multiplication fits a different groove. Match the measured radius to the row before using its factor.','section-property']],
+      'Identify the profile that matches the actual shaft and the stress used to normalize its factor.',
+      'The torsional factor is peak elastic shear divided by nominal shear at the specified diameter.',
+      'Profile '+(b?'H':'G')+' has the measured fillet radius. Its factor uses the same reference as the stated nominal stress. The peak is '+K+' × '+nominal+' = '+fmt(K*nominal)+' MPa.',
+      {figure:table(['Profile','Fillet radius (mm)','Torsional factor Kₜ'],rows,'Illustrative groove factors relative to the nominal shear at the root diameter.'),source:'https://huginn.eng.umd.edu/ebooks/ENES220_2018/resources/_pdfs_/Chapter_9_rev_6_5th_ed_11_6_2017-RJB_and_JWD_6.pdf',assumptions:'Linear elastic response under pure torque. Both profiles have the same groove depth and reference diameter. Use only the supplied exercise factors.'})
+  },
   '05-04-mixed':({b})=>one(
     'A spreadsheet uses τ = Tr/J for a solid round bar. The replacement is '+(b?'a prismatic bar with an equilateral triangular section':'a concentric circular tube')+' of equal material area. Which review comment fits this replacement?',
     b?'Use a torsional stress solution for the triangular section.':'Use the circular formula with the tube’s own polar second moment and outer radius.',

@@ -5,6 +5,8 @@ export type Domain=Pick<Control,'min'|'max'|'step'|'integer'>
 export type SearchResult={
   matches:Trial[]
   nearest?:Trial
+  below?:Trial
+  above?:Trial
   low?:Trial
   high?:Trial
   all:boolean
@@ -41,7 +43,7 @@ export function probeFor(rig:Rig,fixed:Values,t:number,input:string,metric:strin
  * inferred from a sign change or a line through two sampled points. The
  * search is intentionally conservative near a jump or an excluded region.
  * Counts are of sampled values, never claims of uniqueness. */
-export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,target:number,signal?:AbortSignal):Promise<SearchResult>{
+export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,target:number,signal?:AbortSignal,initial?:number):Promise<SearchResult>{
   const {min,max,integer,step}=domain
   if(![min,max,step,target].every(Number.isFinite)||!(max>min)||!(step>0)||
     (integer&&(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||max-min>1000)))
@@ -55,7 +57,10 @@ export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,targe
   const stats:SearchResult={matches:[],all:false,plateau:false,sampled:n+1,evaluated:0,rejected:0,limited:false,tolerance:tol}
   const residual=(r:Trial)=>Math.abs(r.y-target)
   const hit=(r:Trial)=>residual(r)<=tol
-  const crosses=(a:Trial,b:Trial)=>(a.y<target)!==(b.y<target)
+  // Agreement at the search tolerance need not locate an extremum.
+  // Keep the sign of a small residual until only roundoff remains.
+  const exact=(r:Trial)=>residual(r)<=32*Number.EPSILON*Math.max(1,Math.abs(target))
+  const crosses=(a:Trial,b:Trial)=>!exact(a)&&!exact(b)&&(a.y<target)!==(b.y<target)
   const seen=new Map<number,Trial|undefined>()
   let start=performance.now()
   async function sample(x:number){
@@ -75,13 +80,22 @@ export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,targe
     if(!stats.low||r.y<stats.low.y)stats.low=r
     if(!stats.high||r.y>stats.high.y)stats.high=r
     if(!stats.nearest||residual(r)<residual(stats.nearest))stats.nearest=r
+    if(r.y<target&&(!stats.below||r.y>stats.below.y))stats.below=r
+    if(r.y>target&&(!stats.above||r.y<stats.above.y))stats.above=r
     return r
   }
   const add=(r:Trial|undefined)=>{
     if(!r||!hit(r))return
     const i=stats.matches.findIndex(q=>Math.abs(q.x-r.x)<=width*1e-8)
     if(i<0)stats.matches.push(r)
-    else if(residual(r)<residual(stats.matches[i]))stats.matches[i]=r
+    else{
+      // A tangent at a stop can round to the same reading just inside it.
+      // Within machine precision prefer the actual stop.
+      const old=stats.matches[i]
+      if(exact(r)&&exact(old)&&(r.x===min||r.x===max||old.x===min||old.x===max)){
+        if(r.x===min||r.x===max)stats.matches[i]=r
+      }else if(residual(r)<residual(old))stats.matches[i]=r
+    }
   }
   async function refine(a:Trial,b:Trial){
     // Refine beyond display precision to keep an applied result stable
@@ -93,32 +107,78 @@ export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,targe
       const mid=await sample(x)
       if(!mid)break
       if(residual(mid)<residual(best))best=mid
-      if(residual(best)<=tol*1e-5)break
-      if(crosses(lo,mid))hi=mid
+      if(best.y===target)break
+      if((lo.y<target)!==(mid.y<target))hi=mid
       else lo=mid
     }
     add(best)
   }
+  // Include the current calculation. A hand-entered value may be
+  // off the slider grid, or in a narrow interval of available readings.
+  const gridX=Array.from({length:n+1},(_,i)=>i===n?max:min+(integer?i:width*(i/n)))
+  if(!integer&&initial!==undefined&&initial>min&&initial<max&&!gridX.includes(initial)){
+    gridX.push(initial)
+    gridX.sort((a,b)=>a-b)
+  }
+  stats.sampled=gridX.length
   const scan:(Trial|undefined)[]=[]
-  for(let i=0;i<=n;i++)scan.push(await sample(i===n?max:min+(integer?i:width*i/n)))
+  for(const x of gridX)scan.push(await sample(x))
+  // Missing endpoint data need not exclude a whole sampling interval.
+  // Approach a boundary from the available side, retaining a break at
+  // the missing sample. For example, Darcy f is absent at zero flow.
+  if(!integer)for(let i=gridX.length-1;i>0&&!stats.limited;i--){
+    const left=scan[i-1],right=scan[i]
+    if(Boolean(left)===Boolean(right))continue
+    let known=left?gridX[i-1]:gridX[i],missing=left?gridX[i]:gridX[i-1]
+    const edge:Trial[]=[]
+    for(let k=0;k<24&&!stats.limited;k++){
+      const mid=known+(missing-known)/2
+      if(mid===known||mid===missing)break
+      const q=await sample(mid)
+      if(q){known=mid;edge.push(q)}
+      else missing=mid
+    }
+    scan.splice(i,0,...(left?edge:edge.reverse()))
+  }
+  // Equal neighbors can straddle an extremum halfway between samples.
+  // Check an isolated equal pair before treating it as a flat interval.
+  if(!integer)for(let i=scan.length-1;i>0&&!stats.limited;i--){
+    const a=scan[i-1],b=scan[i]
+    if(!a||!b||a.y!==b.y||scan[i-2]?.y===a.y||scan[i+1]?.y===a.y)continue
+    const mid=a.x+(b.x-a.x)/2
+    if(mid>a.x&&mid<b.x)scan.splice(i,0,await sample(mid))
+  }
   stats.all=scan.every(r=>r&&hit(r))
-  for(let i=0;i<=n;i++){
+  if(stats.all&&!integer){
+    stats.plateau=true
+    add(scan[0]);add(scan.at(-1))
+    return stats
+  }
+  for(let i=0;i<scan.length;i++){
     const a=scan[i]
     if(!a)continue
+    if(integer){add(a);continue}
     const prev=scan[i-1],b=scan[i+1]
-    if(hit(a)){
-      if(!integer&&prev&&hit(prev)&&b&&hit(b)){stats.plateau=true;continue}
-      add(a)
+    if(hit(a)&&((prev&&prev.y===a.y)||(b&&b.y===a.y))){
+      stats.plateau=true
+      if(prev?.y!==a.y||b?.y!==a.y)add(a)
       continue
     }
-    if(integer||!b||hit(b))continue
-    if(crosses(a,b)){await refine(a,b);continue}
-    // Look for a tangent or two crossings hidden inside the same grid
-    // interval. Minimize the oriented distance, which can go negative.
-    if(!prev||hit(prev)||crosses(prev,a)||residual(a)>=residual(prev)||residual(a)>residual(b))continue
-    const direction=a.y>target?1:-1
+    if(a.y===target||exact(a)&&(!prev||residual(a)<residual(prev))&&(!b||residual(a)<residual(b)))add(a)
+    if(b&&crosses(a,b)){await refine(a,b);continue}
+    if(prev&&crosses(prev,a))continue
+    if((prev&&residual(a)>=residual(prev))||(b&&residual(a)>residual(b)))continue
+
+    // A local extremum of the reading can hide a tangent or two roots.
+    // The last interval still matters when its end is the closest sample.
+    // Use the more distant side for orientation even if the end itself
+    // hits the target. There may be a second root beside that end.
+    const lower=prev??a,upper=b??a
+    if((lower.y===a.y&&upper.y===a.y)||crosses(lower,upper))continue
+    const outer=residual(lower)>residual(upper)?lower:upper
+    const direction=outer.y>target?1:-1
     const distance=(r:Trial)=>direction*(r.y-target)
-    let lo=prev.x,hi=b.x,best=a
+    let lo=lower.x,hi=upper.x,best=a
     for(let k=0;k<44;k++){
       const left=await sample(lo+(hi-lo)/3),right=await sample(hi-(hi-lo)/3)
       if(!left||!right)break
@@ -127,12 +187,12 @@ export async function seek(domain:Domain,point:(x:number)=>Trial|undefined,targe
       if(distance(left)<=distance(right))hi=right.x
       else lo=left.x
     }
-    if(!hit(best)&&crosses(prev,best)){
-      await refine(prev,best)
-      await refine(best,b)
-      continue
-    }
-    add(best)
+    const first=crosses(lower,best),second=crosses(best,upper)
+    if(first)await refine(lower,best)
+    if(second)await refine(best,upper)
+    // A nonstationary end may be near the target without reaching it.
+    // Keep that reading for the nearest fallback if no root is found.
+    if(!first&&!second&&(best!==a||prev&&b))add(best)
   }
   if(!stats.matches.length)add(stats.nearest)
   stats.matches.sort((a,b)=>a.x-b.x)

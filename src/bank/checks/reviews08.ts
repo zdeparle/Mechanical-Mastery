@@ -21,6 +21,33 @@ export default {
     'Multiply pinion revolutions per second by pinion teeth per revolution.',
     b?'The marked tooth returns four times per second. Each of the 30 teeth engages once per pinion revolution, giving 120 engagements per second on either gear.':'The mark returns at 4 Hz. The 16 teeth produce 16 × 4 = 64 engagements per second, observed on either side of the mesh.',
     {assumptions:'A single external pair at steady speed with no missing teeth or slip. Each tooth entering the mesh produces one count, even with overlapping contact.'}),
+  '08-01-mixed':({b})=>{
+    const pin=b?24:18,wheel=b?36:54,angle=b?135:240,dir=b?'clockwise':'counterclockwise',opposite=b?'counterclockwise':'clockwise'
+    const teeth=pin*angle/360,movement=angle*pin/wheel
+    return one(
+      'An indexing pinion with '+pin+' teeth turns '+angle+'° '+dir+'. It directly drives an external wheel with '+wheel+' teeth. How far and in which direction does the wheel turn?',
+      movement+'° '+opposite,[
+        [angle+'° '+opposite,'Equal angular travel would carry different numbers of teeth through this mesh. Count the teeth passing contact on each wheel.','tooth-count'],
+        [angle*wheel/pin+'° '+opposite,'The larger wheel travels through a smaller angle for the same number of tooth passages. Check which tooth count divides the result.','ratio'],
+        [movement+'° '+dir,'At the pitch point the two pitch circles have the same tangential velocity. An external mesh therefore requires opposite senses of turn.','direction']],
+      'Convert the pinion angle to a fraction of a revolution.',
+      'Multiply that fraction by the pinion tooth count. Divide by the driven tooth count to get the fraction of an output revolution.',
+      'The pinion advances '+teeth+' teeth. The driven wheel turns through '+teeth+'/'+wheel+' of a revolution, or '+movement+'° '+opposite+'.',
+      {assumptions:'Fixed parallel shafts with external spur gears. View both from the same side. Treat the pitch circles as rolling without slip. Ignore backlash.'})
+  },
+  '08-03-concept':({b})=>{
+    const F=b?9:15
+    return one(
+      'One through-bolt holds three plates in a stack. Bolt tension is '+F+' kN before the assembly enters service. What compressive force crosses the interface between the middle and bottom plates?',
+      F+' kN of compression',[
+        [2*F+' kN of compression','The head and nut apply forces at opposite ends of the stack. Isolate the bottom plate to count the load crossing this particular cut.','boundary'],
+        [fmt(F/3)+' kN of compression','These plates sit in series. An internal interface carries the full load to the next plate.','series'],
+        ['No compression until an external load acts.','Tightening has already put the bolt in tension. The plates supply the balancing compression.','preload']],
+      'Isolate the bottom plate and identify what pushes on its two faces.',
+      'Balance the force from the nut against the interface force from the middle plate.',
+      'The nut presses the bottom plate toward the stack with '+F+' kN. The middle plate must push back with '+F+' kN, so compression at that interface equals the preload.',
+      {assumptions:'No service load or other supports, full face contact, negligible weight, central bolt with the nut on the bottom. Use total force across the interface.'})
+  },
   '08-03-debug':({b})=>one(
     'An offset pull bends a seal cover. A bending model that permits local opening predicts pressures of '+(b?'0.12, 0.36 and 0.62':'0, 0.28 and 0.64')+' MPa at three seal stations. Every station must exceed 0.10 MPa. A single axial spring pair predicts positive total clamp. What can the engineer conclude?',
     b?'All three sampled pressures pass. The regions between samples still need checking.':'The first station fails the pressure requirement even with positive total clamp.',

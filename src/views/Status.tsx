@@ -8,6 +8,8 @@ import {getLesson} from '../course/book'
 type Inventory={version:string,built:string,counts:Record<string,number>}
 const labels=[
   ['chapters','Chapters',12],['lessons','Written lessons',48],['models','Experiments',48],['challenges','Chapter design reviews',12],
+  ['shortStudies','Two-run experiments for Today',48],['shortPrompts','Predictions and follow-ups',96],
+  ['channelChecks','Single-instrument checks',288],
   ['workedCases','Second worked examples',48],['refreshers','Math refreshers',48],['inspections','Lab predictions',48],
   ['tools','General tools',9],['calculations','Calculator setups',23],['conversions','Unit categories',44],
   ['briefs','Design briefs',24],['adjustments','One-control exercises',24],['targets','Inverse calculations',48],
@@ -16,6 +18,16 @@ const labels=[
   ['readings','Scene-by-scene readers',48],['projects','Design projects',3],['films','Published narrated films',48]
 ] as const
 const checkpoints=[
+  {
+    title:'What can you tell from two readings?',
+    changes:[
+      ['/today','Take five minutes','Make a prediction, run two cases and compare the readings. Save each run and reopen either one at the same instant.'],
+      ['/practice/fault?case=s06-03','Two camera positions, one drop','Work out which side of the rail carried the camera. Then disconnect one instrument. What can you still tell?'],
+      ['/practice/fault?case=s07-02','Weigh the print head','Check which changes agree with the two readings. If two explanations still fit, decide what else to measure.'],
+      ['/reference/06-03','Find both camera positions','The same sag can occur on each side of center. Ask the calculator for a second measurement that tells the two settings apart.'],
+      ['/mistakes','Try the missed decision again','A fresh problem can test the same physical choice. The notebook keeps the first answer beside later attempts.'],
+    ]
+  },
   {
     title:'Can one adjustment fix it?',
     changes:[
@@ -129,9 +141,12 @@ async function inventory():Promise<Inventory>{
     const [{mathTitles},{cases:changes}]=await Promise.all([import('../refresh/catalog'),import('../inspection/inspect')])
     const [{allTools},{quantities}]=await Promise.all([import('../tools/catalog'),import('../tools/conversion/catalog')])
     const {studies}=await import('../design/adjustment/cases')
+    const {studies:short}=await import('../course/shortSession')
     const calculators=await allTools()
     const setups=calculators.flatMap(t=>t.cases)
     return {version:'local',built:'',counts:{tools:calculators.length+1,calculations:setups.length,examples:setups.reduce((n,s)=>n+s.examples.length,0),conversions:quantities.length,chapters:chapters.length,lessons:lessons.filter(l=>l.guide).length,models:lessons.length,
+      shortStudies:Object.keys(short).length,shortPrompts:Object.values(short).reduce((n,s)=>n+1+Number(!!s.follow),0),
+      channelChecks:Object.keys(cases).length*3*2,
       workedCases:lessons.filter(l=>l.comparison).length,refreshers:Object.keys(mathTitles).length,inspections:Object.keys(changes).length,
       contrasts:Object.values(changes).reduce((n,change)=>n+change.conditions.length,0),
       targets:Object.keys(targets).length,adjustments:Object.values(studies).flat().length,briefs:lessons.filter(l=>l.rig.challenge).length*2,

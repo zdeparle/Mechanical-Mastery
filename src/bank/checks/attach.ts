@@ -8,6 +8,10 @@ export type Checks=Record<string,Family>
 // existing setup. It never adds a setup or a second evidence family.
 export type Variations=Record<string,[primary:Family|null,alternate:Family|null]>
 
+const residues=(period:number,second:number)=>Array.from({length:period},(_,i)=>i===6||i===second)
+const ordinary=residues(12,11),longCycle=residues(20,11),early=residues(12,9)
+const preserveEleven=new Set(['05-03-exit','06-01-debug','12-04-mixed'])
+
 /** A chapter supplies only the writing. Neither the source assessment
  * function nor its seed is passed into the new practice problem. */
 export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={},reviews:Checks={}):Chapter {
@@ -59,8 +63,13 @@ export function withChecks(chapter:Chapter,checks:Checks,variations:Variations={
     families[slot]=context=>{
       // Leave both openings and each condition of the previous setup
       // available before offering another application in this family.
-      if(!context.pick(false,false,false,false,false,false,true,false,false,false,false,true))
-        return original(context)
+      // The timed drop and primary controller procedure use lists of
+      // length five. Each of the three named workshops has a unique
+      // earlier reading at residue eleven on one form. Take nine
+      // instead and leave that reading available.
+      const fives=id==='01-04-apply'||(id==='02-04-mixed'&&!context.b)
+      const cycle=fives?longCycle:preserveEleven.has(id)?early:ordinary
+      if(!context.pick(...cycle))return original(context)
       return {...make(context),purpose,setup,version:setup==='workshop'?3:2}
     }
   }

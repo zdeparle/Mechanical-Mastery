@@ -114,6 +114,13 @@ function validValue(key:string,value:unknown):boolean{
       &&one(v.choice,'','a','b','?')&&bool(v.checked)&&(!v.checked||!!v.choice)
     case 'agenda':return named(id)&&v.id===id&&times(v.created)&&times(v.finished)&&(v.minutes===5||v.minutes===15||v.minutes===30)
       &&one(v.goal,'foundations','refresh','build')&&object(v.trial)&&one(v.trial.prediction,'','a','b','?')
+      &&optional(v.trial.edition,x=>x===2)&&(v.trial.edition===2||v.trial.runs===undefined&&v.trial.follow===undefined)
+      &&(v.trial.edition!==2||(
+        list(v.trial.seen,x=>int(x,0,1),0,2)&&new Set(v.trial.seen).size===v.trial.seen.length
+        &&(v.trial.opened?!!v.trial.prediction&&v.trial.seen[0]===0&&v.trial.seen.includes(v.trial.selected):v.trial.selected===0&&!v.trial.seen.length)
+        &&(v.trial.interpret?v.trial.seen.length===2:v.trial.runs===undefined&&v.trial.follow===undefined)))
+      &&optional(v.trial.follow,f=>object(f)&&one(f.choice,'','a','b','?')&&bool(f.checked)&&(!f.checked||!!f.choice))
+      &&optional(v.trial.runs,r=>Array.isArray(r)&&list(r,x=>x===''||named(x),2,2)&&r[0]!==r[1])
       &&bool(v.trial.opened)&&int(v.trial.selected,0,20)&&list(v.trial.seen,x=>int(x,0,20),0,20)&&bool(v.trial.interpret)&&text(v.trial.note,2000)
       &&list(v.tasks,t=>object(t)&&one(t.kind,'recall','trial','quiz','mix')&&list(t.skills,skill,1,2)
         &&optional(t.slots,slots=>t.kind==='mix'&&Array.isArray(t.skills)&&list(slots,x=>one(x,'concept','apply','exit','debug','mixed'),t.skills.length,t.skills.length))

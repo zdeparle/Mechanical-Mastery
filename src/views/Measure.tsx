@@ -1,4 +1,4 @@
-import {useId,useState} from 'react'
+import {useEffect,useId,useState} from 'react'
 import {convertQuantity,unitChoices} from '../bank/units'
 import {magnitude,measurement,preferredUnit,readingUnit,readSetting,unitName} from '../core/measurement'
 import {Link} from '../core/route'
@@ -23,6 +23,10 @@ function Entry({b,c,units,choose}:{b:Bench,c:Control,units:DisplayUnits,choose:(
   const [draft,edit]=useState<string>()
   const [error,warn]=useState('')
   const v=b.values[c.key]
+  const ticks=(v-c.min)/c.step
+  const betweenSteps=Math.abs(ticks-Math.round(ticks))>1e-9
+  // A solver result can replace an invalid entry from another part of this page.
+  useEffect(()=>{edit(undefined);warn('')},[v])
   const format=(x:number)=>magnitude(convertQuantity(x,c.unit,unit),12)
   const label=(x:number)=>format(x)+(unit?' '+unit:'')
   const cancel=()=>{edit(undefined);warn('')}
@@ -51,7 +55,8 @@ function Entry({b,c,units,choose}:{b:Bench,c:Control,units:DisplayUnits,choose:(
       <UnitMenu base={c.unit} current={unit} label={c.label+' input unit'} choose={u=>{cancel();choose(u)}}/>
     </div>
     <small id={id+'-help'}>{error?<span role="alert">{error} Previous value kept. Press Escape to restore it.</span>:
-      (c.integer?'Whole numbers from ':'Range ')+format(c.min)+' to '+label(c.max)}</small>
+      (c.integer?'Whole numbers from ':'Range ')+format(c.min)+' to '+label(c.max)}
+      {!error&&betweenSteps&&' This calculation keeps the value between slider steps. Moving the slider selects a step.'}</small>
     <input type="range" aria-label={c.label+' adjustment'} min={c.min} max={c.max} step={c.step}
       value={v} aria-valuetext={label(v)} onChange={e=>apply(e.currentTarget.valueAsNumber)}/>
   </div>
@@ -69,12 +74,16 @@ export function Measure({b}:{b:Bench}){
       {result.metrics.map(m=>{
         const prior=reference?.metrics.find(a=>a.key===m.key)
         const {value,unit,before,delta,deltaUnit}=measurement(r.id,m,units['o.'+m.key],prior)
+        const oldUnit=prior&&readingUnit(r.id,prior)
+        const original=prior&&prior.unit!==m.unit&&oldUnit!==unit?magnitude(prior.value,8)+' '+oldUnit:undefined
         return <div className="measurement" key={m.key}>
           <dt>{m.label}</dt>
           <dd className="measurement-fields"><span className="reading-value">{magnitude(value,8)}</span>
             <UnitMenu base={readingUnit(r.id,m)} current={unit} label={m.label+' output unit'} choose={update('o.'+m.key)}/>
           </dd>
-          {before!==undefined&&delta!==undefined&&<dd><small>Before {magnitude(before,8)} {unit} · Change {delta>0?'+':''}{magnitude(delta,7)} {deltaUnit}</small></dd>}
+          {before!==undefined&&delta!==undefined&&<dd><small>
+            Before {original?original+' ('+magnitude(before,8)+' '+unit+')':magnitude(before,8)+' '+unit} · Change {delta>0?'+':''}{magnitude(delta,7)} {deltaUnit}
+          </small></dd>}
         </div>
       })}
     </dl>

@@ -89,6 +89,10 @@ A salted scrypt verifier uses N = 131072, r = 8 and p = 1. The server stores fin
 
 For a health check, a signed-out GET to `/api/workspace` should return `mode: private` and `user: null` on the configured host. This confirms configuration only. Test actual storage with a throwaway account, two isolated contexts and deletion. Investigate a spike in 429 or 503 status counts using deployment metadata and quota totals. Keep request bodies, credentials, private paths, session data and responses out of logs. If a release breaks sync, preserve pending work, return to the last compatible build, then verify a two-device round trip before resuming. See [release recovery](release.md) and [usage planning](performance.md).
 
+## Returning to a measurement
+
+A saved [short session](sessions.md), coaching comparison, fault or written demonstration carries a route back to the question and a position in the experiment. The notebook link uses `at=reading`. The replay uses a separate working record keyed by skill and run identifier. If that working copy changes, the recorded observation stays available. **Restore the recorded reading** restores its controls and position. Opening a chapter design or the original camera shot still plays the corresponding run when motion is allowed.
+
 ## Keeping the question with the answer
 
 A chapter review on the same machine can compare different candidates from one edition to the next. The earlier edition reconstructs the second proposal with its original rule. The second edition stores the settings for both alternatives. A pending answer is linked to its original inputs and candidate. Changing the working controls leaves the written notes in place and separates a stale answer from the new comparison. An invalid saved candidate cannot silently become a different question.

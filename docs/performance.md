@@ -6,9 +6,9 @@ Run `npm run build` followed by `npm run profile:mobile`. The command starts a l
 
 | Entry | Initial LCP | First control visible | Layout shift | First tap latency | Bytes transferred |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Public home | 1,204 ms | 1,188 ms | 0.001 | 40 ms | 476,300 |
-| Night shoot | 612 ms | 1,725 ms | 0.001 | 72 ms | 512,017 |
-| Motion lesson | 652 ms | 1,958 ms | 0.001 | 32 ms | 416,631 |
+| Public home | 1,220 ms | 1,206 ms | 0.001 | 40 ms | 479,557 |
+| Night shoot | 628 ms | 1,722 ms | 0.001 | 72 ms | 515,265 |
+| Motion lesson | 612 ms | 1,924 ms | 0.001 | 32 ms | 420,067 |
 
 The initial largest paint is text. The control timing includes loading the interactive question. The tap sample is the longest recorded interaction during a single scripted tap. These are laboratory observations. There is no field 75th percentile, population INP or physical handset measurement. Local preview compression and real network routing can differ. A mutation observer records the first frame with a laid-out control. The report also includes the later time at which the automation observed the control and a list of public resources. The original locator-only timing included polling delay.
 
@@ -20,12 +20,12 @@ In an earlier comparison using the same first-frame method, moving the entry scr
 
 ## Monthly scenarios
 
-Assume each learner makes ten cold page visits at the largest observed transfer above. At 512,017 bytes per visit this gives 5.12 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
+Assume each learner makes ten cold page visits at the largest observed transfer above. At 515,265 bytes per visit this gives 5.15 MB per learner before later interactions and caching. The 130 s local film proof weighs 11,816,587 bytes including audio, or 727 kb/s. Ten minutes of future playback at that rate would add 54.54 MB per learner. No published film bytes are transferred by the current preview. A hypothetical library of 48 such 130 s renditions would need 567 MB before alternate qualities, captions, posters, source files or version history.
 
 | Monthly learners | Ten cold page visits each | Ten minutes of future video each | Combined estimate |
 | ---: | ---: | ---: | ---: |
-| 100 | 0.51 GB | 5.45 GB | 5.97 GB |
-| 1,000 | 5.12 GB | 54.54 GB | 59.66 GB |
+| 100 | 0.52 GB | 5.45 GB | 5.97 GB |
+| 1,000 | 5.15 GB | 54.54 GB | 59.69 GB |
 
 Totals use unrounded values and decimal GB. Repeat viewing, seeking, retries, deeper lesson interactions and deployment traffic can increase these totals. An entire course viewing at the proof size would consume about 567 GB for 1,000 people. [Film notes](films.md) give the measured input. There is no authorized public media store in this estimate.
 

@@ -88,7 +88,7 @@ test('every reviewed error has two distinct, independently graded practice respo
   assert.deepEqual(hit,new Set(available.keys()))
   t.diagnostic(openings.size+' openings, '+positions.size+' assessment positions, '+delivered+' deliveries, '+pairs+' reviewed pairs')
   assert.equal(openings.size,67)
-  assert.equal(positions.size,193)
+  assert.equal(positions.size,286)
 })
 
 test('the changed answer is available once and cannot count two settings as two families',async t=>{

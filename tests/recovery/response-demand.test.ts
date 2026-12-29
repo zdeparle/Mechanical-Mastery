@@ -138,7 +138,9 @@ test('an ordering mistake gets a new control interface and never a shorter proce
       assert.ok(original.stem.includes('export')!==item.stem.includes('export'))
     }
   }
-  assert.equal(shorter,12)
+  // Two repeated four-step deliveries now have a separate workshop.
+  // The two five-step procedures retain every scheduled occurrence.
+  assert.equal(shorter,10)
   assert.equal(longer,8)
 })
 

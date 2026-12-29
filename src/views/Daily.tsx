@@ -3,27 +3,29 @@ import {ArrowRight,Check} from 'lucide-react'
 import {Link,digits,go,useRoute,shortDate} from '../core/route'
 import {useVault,vault} from '../core/vault'
 import {useBook,useJourney,see} from '../core/shelf'
-import {dayLink,ongoing,taskName,todayKey,todayRoute,updateTask} from '../core/daily'
+import {dayLink,ongoing,taskName,todayKey,todayRoute,updateTask,reviseTrial} from '../core/daily'
 import type {Today,DailyTask} from '../core/daily'
 import {recallPlan,quizPlan,type Plan} from '../core/sheets'
 import {openSheet,startSheet} from '../core/cards'
 import {readingFor,type ReadingRow} from '../course/reading'
 import type {LessonRecord} from '../course/book'
-import {titleFor} from '../course/catalog'
+import {titleFor,chapterFor} from '../course/catalog'
 import {Action,Back,Fold,Tag,saveRun} from '../ui/base'
 import {WithLesson} from '../ui/load'
 import {ModelNote} from '../ui/rig'
 import {blank,Pick,label,Example} from './Lesson'
+import {ShortSession,ShortRecap} from './ShortSession'
 import './learn.css'
 
-function amend(plan:Today,change:Partial<Today>){
+function amend(plan:Today,edit:(current:Today)=>Today){
   const key=todayKey(plan.id)
   const latest=vault.get<Today>(key)
-  if(!latest||latest.finished||ongoing(plan)!==ongoing(latest))return
-  vault.put(key,{...latest,...change})
+  if(!latest||latest.finished||ongoing(plan)!==ongoing(latest)||latest.created!==plan.created)return
+  const next=edit(latest)
+  if(next!==latest)vault.put(key,next)
 }
 function complete(plan:Today,status:DailyTask['status']){
-  amend(plan,updateTask(plan,ongoing(plan),{status}))
+  amend(plan,latest=>updateTask(latest,ongoing(plan),{status}))
 }
 const line=({value,digits:places,unit}:ReadingRow['readings'][number])=>digits(value,places)+(unit?' '+unit:'')
 function Decision({plan,lesson}:{plan:Today,lesson:LessonRecord}){
@@ -32,14 +34,15 @@ function Decision({plan,lesson}:{plan:Today,lesson:LessonRecord}){
   const selected=cases.rows[trial.selected]??cases.rows[0]
   const shown=cases.rows.filter((_,i)=>trial.seen.includes(i))
   const [saved,report]=useState('')
-  const set=(v:Partial<Today['trial']>)=>amend(plan,{trial:{...trial,...v}})
+  const set=(v:Partial<Today['trial']>)=>amend(plan,latest=>reviseTrial(plan,latest,v))
+  if(trial.edition===2)return <ShortSession plan={plan} lesson={lesson} set={set} complete={()=>complete(plan,'done')} last={ongoing(plan)===plan.tasks.length-1}/>
   const expose=(i:number)=>{
     see(lesson.id,'investigated')
     set({opened:true,selected:i,seen:[...new Set([...trial.seen,i])]})
     report('')
   }
   const keep=()=>{
-    const id=saveRun(r.id,r.title+' · '+selected.label,selected.inputs,{time:selected.fraction,note:trial.note})
+    const id=saveRun(r.id,r.title+' · '+selected.label,selected.inputs,{time:selected.fraction,note:trial.note,route:todayRoute(plan.id)})
     report(id)
   }
   return <section className="split guide">
@@ -72,7 +75,7 @@ function Decision({plan,lesson}:{plan:Today,lesson:LessonRecord}){
         <label className="field">{g.reflect}<textarea rows={3} placeholder="Optional field note" maxLength={2000} value={trial.note} onChange={e=>set({note:e.target.value})}/></label>
         <div className="actions">
           <button className="primary" onClick={()=>complete(plan,'done')}>{ongoing(plan)===plan.tasks.length-1?'Finish session':'Continue'}<ArrowRight size={18}/></button>
-          {saved?<Link href={'/lab/'+r.id+'?run='+saved}>Open saved run</Link>:<button className="link" onClick={keep}>Keep this run</button>}
+          {saved?<Link href={'/lab/'+r.id+'?run='+saved+'&at=reading'}>Open saved run</Link>:<button className="link" onClick={keep}>Keep this run</button>}
         </div>
       </>}
     </div>:<aside className="sheet stack"><Tag>Before the run</Tag><p>{r.assumptions}</p>
@@ -98,7 +101,7 @@ function Task({plan,step}:{plan:Today,step:DailyTask}){
       items:step.skills.map((skill,i)=>({skill,slot:step.slots?.[i]??'mixed'}))}
     try{
       const sheet=await startSheet({...topic,origin:to+'&step='+i,returnTo:to})
-      amend(plan,updateTask(plan,i,{sheet:sheet.id}))
+      amend(plan,latest=>latest.tasks[i].sheet?latest:updateTask(latest,i,{sheet:sheet.id}))
       if(location.pathname+location.search===to)go('/session/'+sheet.id)
     }catch{warn('The problems couldn’t load. Reconnect to try again, or skip this step.')}
     finally{wait(false)}
@@ -119,7 +122,8 @@ function Recap({plan}:{plan:Today}){
     <Tag>{shortDate(plan.created)} / Session notes</Tag>
     <h1>{n?'A stopping point.':'Session set aside.'}</h1>
     <p>{n} of {plan.tasks.length} {plan.tasks.length===1?'step':'steps'} completed. You can come back to any question sheet. Skipped work stays out of your score.</p>
-    {trial.status==='done'&&<WithLesson id={id}>{({rig,guide})=><section className="stack head-rule">
+    {trial.status==='done'&&plan.trial.edition===2&&<WithLesson id={id}>{lesson=><ShortRecap lesson={lesson} plan={plan}/>}</WithLesson>}
+    {trial.status==='done'&&plan.trial.edition===undefined&&<WithLesson id={id}>{({rig,guide})=><section className="stack head-rule">
       <h2>{titleFor(id)}</h2>
       <p>You predicted “{label(guide!.prediction,plan.trial.prediction)}”.</p>
       <p className="inkline">{guide!.takeaway}</p>
@@ -145,7 +149,11 @@ function Active({plan}:{plan:Today}){
       <Back href="/today">Save & leave</Back>
       <span className="mono">Step {i+1} of {plan.tasks.length} · About {step.minutes} min</span>
     </div>
-    <header className="stack-tight"><Tag>{plan.minutes}-minute session</Tag><h1 ref={h} tabIndex={-1}>{taskName(step)}</h1><p>{step.why}</p></header>
+    <header className="stack-tight">
+      <Tag>{plan.minutes}-minute session</Tag>
+      <h1 ref={h} tabIndex={-1}>{step.kind==='trial'&&plan.trial.edition===2?chapterFor(step.skills[0]).machine:taskName(step)}</h1>
+      <p>{step.why}</p>
+    </header>
     <Task plan={plan} step={step} key={i}/>
     <div className="between head-rule"><small>Opening a hint or skipping a step never erases earlier work.</small><button className="link" onClick={()=>complete(plan,'skipped')}>Skip this step</button></div>
   </div>
@@ -155,5 +163,5 @@ export function Daily(){
   const db=useVault()
   const key=query.get('plan')??''
   const plan=db.get<Today>(todayKey(key))
-  return plan?<Active plan={plan}/>:<section className="page narrow stack"><Tag>Today</Tag><h1>This plan isn’t on this desk.</h1><p>Check that you’re using the profile where you started it, or build a new session.</p><Action href="/today">Return to Today</Action></section>
+  return plan?<Active plan={plan} key={plan.id}/>:<section className="page narrow stack"><Tag>Today</Tag><h1>This plan isn’t on this desk.</h1><p>Check that you’re using the profile where you started it, or build a new session.</p><Action href="/today">Return to Today</Action></section>
 }

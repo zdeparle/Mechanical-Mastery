@@ -24,6 +24,9 @@ The first preview saves work in this browser. Later builds also support [account
 15. After one wrong wrench answer, try a fresh recheck from the notebook. If the controller asks for an angle of pull, enter 150°. On Progress open **Where did I improve?** Compare the earlier moment with the later angle, including the working behind each. The two responses have different units.
 16. Open `/lesson/11-03/text#case` with JavaScript disabled. Expand the case and try the shield question before reading its explanation. Restore JavaScript and compare the same case against the separate settings of the camera enclosure.
 
+17. Use a fresh profile on `/today`. Choose five minutes and predict 0.78 mm. Read the flat and upright columns, then open **What happens to bending stress?**. Choose the same-ratio explanation. Confirm 37.500 and 9.375 MPa. Save both readings and finish. Open either saved reading in the notebook, change the setup and reload. Restore the recorded value and return to the question.
+18. Open `/practice/fault?case=s06-03`. Check the simulated sag, inspect the second channel and close the case. Under **What if a channel failed?** keep the drop channel. Ask for no extra reading. Then recover the pin reaction. Switch to the reaction alone and explain whether the other channel would still help.
+
 ## What to distinguish
 
 Numerical tests check calculations under stated assumptions. A second calculation is not an independent professional sign-off. Browser tests use simulated viewport sizes. No claim is made about a real device without an observed run. The written scene reader is separate from the movie inventory. Only published, metadata-checked movies count toward the release target.

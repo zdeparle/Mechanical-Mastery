@@ -44,6 +44,15 @@ export function replayAt(f:Film,time:number){
   const i=chapterIndex(f.chapters,time)
   return f.chapters[Math.max(0,i-(time-f.chapters[i].time<2?1:0))].time
 }
+// Keep a changing cue in the fragment, so a step between sections does not
+// remount the route, fetch both editions again, or discard keyboard focus.
+export function readingIndex(hash:string,length=Number.MAX_SAFE_INTEGER){
+  const match=/^#scene-([1-9]\d*)$/.exec(hash)
+  const section=match?Number(match[1]):0
+  return section>0&&section<=length?section-1:undefined
+}
+export const readingCue=(url:string,index:number)=>url.split('#')[0]+'#scene-'+(index+1)
+export const readingRoute=(id:string,index:number)=>readingCue('/watch/'+id+'?chapter='+(index+1)+'&mode=read',index)
 export function bookIndex(q:URLSearchParams,length:number,saved=0){
   const raw=q.get('chapter'),chosen=raw!==null&&/^[1-9]\d*$/.test(raw)?Number(raw)-1:saved
   return Math.floor(clamp(chosen,length-1))

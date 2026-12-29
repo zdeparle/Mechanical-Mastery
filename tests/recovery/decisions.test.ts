@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {getItem,grade,setupId,type Form,type Item,type Slot} from '../../src/bank'
+import {getItem,grade,scenarioId,setupId,type Form,type Item,type Slot} from '../../src/bank'
 import {assemble,canPreferRecheck} from '../../src/core/sheets'
 import {casebook,direct,relation,recheckPlan,recheckSlots} from '../../src/recovery'
 import {authoredRule,decisionFor,matchingRule,sameError} from '../../src/recovery/decisions'
@@ -121,6 +121,7 @@ function routed(m:Item,index:number,signal:string) {
 
 test('different labels identify a precise shared decision in 12 more baseline cases on both forms',async t=>{
   const seedZero=new Set<string>(),position=new Set<string>()
+  const distinct=new Set<string>(),formPairs=new Set<string>()
   let comparisons=0
   for(const [skill,[source,i,signal],[target,j,marker]] of reviewed){
     const from=await pool(skill,source),to=await pool(skill,target)
@@ -145,6 +146,9 @@ test('different labels identify a precise shared decision in 12 more baseline ca
         const success=answer(next,1,{activity:'repair'})
         const entry=casebook(record([miss,success]))[0]
         assert.equal(entry.status,'checked',key)
+        const pair=JSON.stringify([scenarioId(m),i,scenarioId(next),j])
+        distinct.add(pair)
+        formPairs.add(m.form+next.form+pair)
         comparisons++
       }
       const selected=await recheckPlan(casebook(record([miss])),[miss])
@@ -159,7 +163,9 @@ test('different labels identify a precise shared decision in 12 more baseline ca
   assert.equal(position.size,14)
   // New practice setups replace some repeated deliveries. Both forms
   // and all earlier conditions must remain reachable on their old setup.
-  assert.equal(comparisons,6538)
+  assert.equal(distinct.size,109)
+  assert.equal(formPairs.size,344)
+  assert.equal(comparisons,6094)
   t.diagnostic(comparisons+' pairs across all 20 seeds, both forms and each reviewed error position')
 })
 

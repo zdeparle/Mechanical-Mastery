@@ -1,4 +1,4 @@
-import {cases} from '../course/faults'
+import {cases,firstIssue} from '../course/faults'
 import {digits,readable} from '../rigs/format'
 import type {Control,Rig,Values} from '../rigs/types'
 import {dayAt} from './study'
@@ -13,7 +13,7 @@ export const faultWeek=(at=Date.now())=>Math.floor((dayAt(at)+3)/7)
 export const weekLabel=(week:number)=>new Date((week*7-3+.5)*86400000).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
 export const faultKey=(key:string)=>'fault:'+key
 export const faultRoute=(key:string)=>'/practice/fault?case='+key
-export const sample=(skill:string,issue=0):Investigation=>({
+export const sample=(skill:string,issue:number=firstIssue[skill]??0):Investigation=>({
   version:1,skill,issue,selected:[],tried:[],recorded:false,rounds:0,solution:false,
   diagnosed:false,test:'',inspected:'',final:-1,complete:false,run:''
 })
@@ -28,6 +28,9 @@ export function weekly(book:Book,week:number){
 export function displaySetting(c:Control,values:Values){
   const v=values[c.key]
   return c.options?.[v]??readable(v,7)+(c.unit?' '+c.unit:'')
+}
+function separatesReadings(text:string[]){
+  return text.length>1&&new Set(text).size===text.length
 }
 export function investigation(r:Rig,issue:number){
   const [title,brief,keys,changes,why]=cases[r.id]
@@ -50,7 +53,10 @@ export function investigation(r:Rig,issue:number){
   // invisible floating-point differences to invalidate a sound diagnosis.
   const conflict=(i:number)=>options[i].output.findIndex((m,j)=>m.text!==target.output[j].text)
   const possible=options.filter(a=>conflict(a.i)<0)
-  const separates=(key:string)=>new Set(possible.map(p=>p.values[key])).size===possible.length
+  const separates=(key:string)=>{
+    const c=r.controls.find(c=>c.key===key)
+    return !!c&&separatesReadings(possible.map(p=>displaySetting(c,p.values)))
+  }
   const checked=(selected:number[])=>{
     if(!selected.length)return 'Choose at least one possible change.'
     const i=selected.find(idx=>conflict(idx)>=0)
@@ -64,3 +70,45 @@ export function investigation(r:Rig,issue:number){
   return {title,brief,why,reference:read(r.defaults),options,target,possible,separates,checked}
 }
 export type InvestigationModel=ReturnType<typeof investigation>
+export const trialLabels=['A','B','C']
+
+/** One trustworthy reading. Consider all three changes again, even when the
+ * original investigation has already ruled one out. A redundant inspection
+ * is distinct from a check that resolves two live possibilities. */
+export function singleChannel(model:InvestigationModel,keep:0|1){
+  const {options,target}=model
+  const lost=keep===0?1:0
+  const reading=target.output[keep]
+  const matches=options.filter(p=>p.output[keep].text===reading.text)
+  // The quarter-span and three-quarter-span trials edit the same control.
+  const controls=new Map(options.map(p=>[p.c.key,p.c]))
+  const choice=(key:string,label:string,values:string[])=>({
+    key,label,values,valid:key==='none'?matches.length===1:separatesReadings(values)
+  })
+  const choices=[
+    choice('none','No extra reading',[]),
+    choice('recover',model.reference[lost].label,matches.map(p=>p.output[lost].text)),
+    ...Array.from(controls.values(),c=>choice('inspect-'+c.key,c.label,matches.map(p=>displaySetting(c,p.values))))
+  ]
+  function explain(key:string){
+    const c=choices.find(c=>c.key===key)
+    if(!c)return
+    const names=matches.map(p=>trialLabels[p.i]).join(' and ')
+    if(matches.length===1){
+      const others=options.filter(p=>p.i!==matches[0].i)
+      return {
+        title:c.valid?'That reading is enough.':'You can stop one step earlier.',
+        detail:'Only '+names+' gives '+reading.text+'. '+others.map(p=>trialLabels[p.i]+' gives '+p.output[keep].text).join(' and ')+'.'
+      }
+    }
+    const common=names+' both give '+reading.text+'. '
+    if(c.valid)return {
+      title:'That separates the trials.',
+      detail:common+c.label+' would be '+matches.map((p,i)=>c.values[i]+' in '+trialLabels[p.i]).join(' and ')+'.'
+    }
+    const suggestion=key==='recover'?'Inspect a setup value directly.':'Look for a quantity these two trials predict differently.'
+    const stillSame=key==='none'?'':c.label+' stays at '+c.values[0]+' in both trials. '
+    return {title:'The trials still tie.',detail:common+stillSame+suggestion}
+  }
+  return {reading,matches,choices,explain}
+}
